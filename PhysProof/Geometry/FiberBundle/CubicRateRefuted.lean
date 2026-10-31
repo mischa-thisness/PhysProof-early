@@ -172,7 +172,7 @@ noncomputable def sqrtShear : PlanarConnectionC1 (Quaternion ℝ) where
   cont₂ := by
     have : Continuous fun p : ℝ × ℝ => sqrtCap p.2 • quatJ :=
       (sqrtCap_continuous.comp continuous_snd).smul continuous_const
-    simpa [Function.uncurry] using this
+    convert this using 1 <;> rfl
   anti₁ := fun _ _ => star_quatI
   anti₂ := by
     intro _ t
@@ -214,12 +214,12 @@ noncomputable def gJ : ℝ → Quaternion ℝ :=
 theorem gI_isEdgeTransport (ε : ℝ) :
     IsEdgeTransport sqrtShear.toPlanarConnection.bottom ε gI :=
   ⟨by simp [gI], fun t ht => by
-    simpa [gI] using hasDerivWithinAt_exp_neg_smul quatI ε t ht⟩
+    convert hasDerivWithinAt_exp_neg_smul quatI ε t ht using 1 <;> rfl⟩
 
 theorem gI_isEdgeTransport_top (ε T : ℝ) :
     IsEdgeTransport (sqrtShear.toPlanarConnection.top T) ε gI :=
   ⟨by simp [gI], fun t ht => by
-    simpa [gI] using hasDerivWithinAt_exp_neg_smul quatI ε t ht⟩
+    convert hasDerivWithinAt_exp_neg_smul quatI ε t ht using 1 <;> rfl⟩
 
 /-- `exp` of a multiple of `j` commutes with `j` — recorded because it is what
 makes the vertical transport an exponential of the accumulated phase at all,

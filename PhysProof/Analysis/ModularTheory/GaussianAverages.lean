@@ -155,7 +155,7 @@ lemma cstarMatrix_vector_nonneg {n : Type uN} [Fintype n] [DecidableEq n]
   have he : (∑ i, ∑ j, inner ℂ (h i) (((star Z*Z) i j:H →L[ℂ] H) (h j))) =
       ∑ k, inner ℂ (∑ i, (Z k i:H →L[ℂ] H) (h i)) (∑ j, (Z k j:H →L[ℂ] H) (h j)) := by
     simp only [CStarMatrix.mul_apply,CStarMatrix.star_eq_conjTranspose,
-      CStarMatrix.conjTranspose_apply,AddSubmonoidClass.coe_finset_sum,hmul,
+      CStarMatrix.conjTranspose_apply,AddSubmonoidClass.coe_finsetSum,hmul,
       StarMemClass.coe_star,ContinuousLinearMap.sum_apply,ContinuousLinearMap.mul_apply,
       inner_sum,ContinuousLinearMap.star_eq_adjoint,ContinuousLinearMap.adjoint_inner_right,
       sum_inner]
@@ -189,9 +189,9 @@ def gramKernelPairing (S : StandardModularData H)
 lemma continuous_gramKernelPairing (S : StandardModularData H)
     (b : m → S.M.commutant.toStarSubalgebra) (h : m → H) :
     Continuous (S.gramKernelPairing b h) := by
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro j _
   exact continuous_const.inner (S.continuous_modularKernel_apply _ _)
 
@@ -255,10 +255,10 @@ lemma kernelAverage_gram_vector_nonneg (S : StandardModularData H)
       ∑ i, ∑ j, inner ℂ (h i)
         ((S.kernelAverage n t (star (b j)*b i):H →L[ℂ] H) (h j)) := by
     simp only [gramKernelPairing,Finset.mul_sum,← mul_assoc]
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro i _
-      rw [integral_finset_sum]
+      rw [integral_finsetSum]
       · apply Finset.sum_congr rfl
         intro j _
         change (∫ r, gaussianFourierWeight n t r*inner ℂ (h i)
@@ -279,7 +279,7 @@ lemma kernelAverage_gram_vector_nonneg (S : StandardModularData H)
           ((S.modularKernel r (star (b j)*b i):H →L[ℂ] H).le_opNorm (h j) |>.trans
             (mul_le_mul_of_nonneg_right (S.norm_modularKernel_le r _) (norm_nonneg _))) (norm_nonneg _))
     · intro i _
-      apply integrable_finset_sum
+      apply integrable_finsetSum
       intro j _
       apply integrable_smul_bounded_orbit (integrable_gaussianFourierWeight n t)
         (continuous_const.inner (S.continuous_modularKernel_apply _ _))

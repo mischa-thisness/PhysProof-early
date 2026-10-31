@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "exact current pin matches; rc10 excluded",
+    "failed probe does not report absence"
+  ],
+  "outputs": [
+    "AXLE_API_URL = https://axle.axiommath.ai\nAXLE_ENV     = lean-4.29.0\nAPI key      = ABSENT (tools disabled, env probe still works)\nenvironments (2): ['match', 'lean-4.36.0-rc10']\nProject toolchain: leanprover/lean4:v4.36.0-rc1\nMatching toolchain environments: ['match']\nToolchain equality alone does not establish matching dependencies or project imports.\npermitted_sorries (permanent-by-design): []\n",
+    "AXLE_API_URL = https://axle.axiommath.ai\nAXLE_ENV     = lean-4.29.0\nAPI key      = ABSENT (tools disabled, env probe still works)\nenvironments probe fail-soft: {'ok': False, 'error': 'probe unavailable'}\npermitted_sorries (permanent-by-design): []\n"
+  ]
+}

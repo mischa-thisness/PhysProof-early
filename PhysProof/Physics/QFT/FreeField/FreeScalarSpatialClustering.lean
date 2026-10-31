@@ -23,6 +23,9 @@ namespace PhysProof.FreeScalarSpatialClustering
 
 open BoseFockSpace FockAntiunitary FockIsometricIntertwiner
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] BoseFockSpace ScalarFockSpace
+
 /-- A purely spatial translation, in the existing time-first coordinates. -/
 def spatialVector (a : PauliJordan.Momentum) : MinkowskiSpace :=
   Fin.cons 0 (WithLp.ofLp a)

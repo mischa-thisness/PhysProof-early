@@ -222,8 +222,8 @@ theorem hasContinuousDivision_of_local_coords
     change δ (p, q) = c i q * (c i p)⁻¹
     rw [h1, mul_inv_cancel_right]
   have hform : ContinuousOn (fun pq : P × P => c i pq.2 * (c i pq.1)⁻¹) W :=
-    ((hc i).comp continuous_snd.continuousOn (fun x hx => hx.2)).mul
-      ((hc i).comp continuous_fst.continuousOn (fun x hx => hx.1)).inv
+    ((hc i).comp continuous_snd.continuousOn (fun x (hx : x ∈ W) => hx.2)).mul
+      ((hc i).comp continuous_fst.continuousOn (fun x (hx : x ∈ W) => hx.1)).inv
   have hon : ContinuousOn δ (W ∩ F) := (hform.mono Set.inter_subset_left).congr heq
   -- `W ∩ F` is a neighbourhood of `pq` within `F`.
   have hnhds : W ∩ F ∈ nhdsWithin pq F :=

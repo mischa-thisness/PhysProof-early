@@ -669,7 +669,6 @@ theorem constructive_yang_mills_existence_unbounded_action_yields_false
   obtain ⟨_, _, _, _, _, _, _, hcl⟩ := h (fun φ => -(φ 0)) (fun _ x => x 0)
   obtain ⟨⟨C, hC⟩, _, _, _⟩ := hcl
   have hlt := hC (fun _ => 1 - C)
-  simp only at hlt
   linarith
 
 assert_no_sorry constructive_yang_mills_existence_unbounded_action_yields_false

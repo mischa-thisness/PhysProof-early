@@ -29,8 +29,11 @@ theorem zero_sector_eq_inner_smul (H : Type*) [NormedAddCommGroup H]
     simp
   have he (y : UniformSpace.Completion (BosonNParticleSpaceAlg H 0)) :
       y = inner ℂ v y • v := by
+    have hcont : Continuous (fun a : UniformSpace.Completion (BosonNParticleSpaceAlg H 0) =>
+        inner ℂ v a • v) :=
+      (Continuous.inner (𝕜 := ℂ) continuous_const continuous_id).smul continuous_const
     refine UniformSpace.Completion.induction_on y
-      (isClosed_eq continuous_id ((continuous_const.inner continuous_id).smul continuous_const)) ?_
+      (isClosed_eq continuous_id hcont) ?_
     intro a
     obtain ⟨c, ha⟩ := sym_zero_pure_form H a
     have hc : C a = c • v := by
@@ -89,25 +92,30 @@ theorem zero_energy_eq_rankOne :
         (vacuum (OneParticleSpace m hm)) := by
   apply ContinuousLinearMap.ext
   intro Ψ
+  let Φ : BoseFockSpace (OneParticleSpace m hm) := Ψ
   apply Subtype.ext
   funext n
+  let x : Sector m n := Φ.1 n
   change ((((sectorPVM m n).marginalPVMB 0).proj ({0} : Set ℝ)
-    (measurableSet_singleton 0)).toClm (Ψ.1 n)) =
-    (inner ℂ (vacuum (OneParticleSpace m hm)) Ψ • vacuum (OneParticleSpace m hm)).1 n
-  have hi : inner ℂ (vacuum (OneParticleSpace m hm)) Ψ =
-      inner ℂ (pureTensor (OneParticleSpace m hm) 0 Fin.elim0) (Ψ.1 0) :=
+    (measurableSet_singleton 0)).toClm x) =
+    (@inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ (vacuum (OneParticleSpace m hm)) Φ •
+      vacuum (OneParticleSpace m hm)).1 n
+  have hi : @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ (vacuum (OneParticleSpace m hm)) Φ =
+      inner ℂ (pureTensor (OneParticleSpace m hm) 0 Fin.elim0) (Φ.1 0) :=
     lp.inner_single_left 0 _ _
   cases n with
   | zero =>
-    rw [sector_zero_energy_vacuum]
-    change Ψ.1 0 = inner ℂ (vacuum (OneParticleSpace m hm)) Ψ •
+    refine (sector_zero_energy_vacuum m x).trans ?_
+    change Φ.1 0 = @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _
+      (vacuum (OneParticleSpace m hm)) Φ •
       (pureTensor (OneParticleSpace m hm) 0 Fin.elim0)
     rw [hi]
-    exact zero_sector_eq_inner_smul (OneParticleSpace m hm) (Ψ.1 0)
+    exact zero_sector_eq_inner_smul (OneParticleSpace m hm) (Φ.1 0)
   | succ n =>
     rw [sector_zero_energy_positive m hm (n + 1) (by omega)]
     change (0 : BosonNParticleSpace (OneParticleSpace m hm) (n + 1)) =
-      inner ℂ (vacuum (OneParticleSpace m hm)) Ψ • (vacuum (OneParticleSpace m hm)).1 (n + 1)
+      @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ (vacuum (OneParticleSpace m hm)) Φ •
+        (vacuum (OneParticleSpace m hm)).1 (n + 1)
     have hz : (vacuum (OneParticleSpace m hm)).1 (n + 1) = 0 :=
       lp.single_apply_ne 2 0 _ (by omega)
     rw [hz, smul_zero]
@@ -135,19 +143,21 @@ theorem above_threshold_eq_id_sub_rankOne :
   rw [← zero_energy_eq_rankOne]
   apply ContinuousLinearMap.ext
   intro Ψ
+  let Φ : BoseFockSpace (OneParticleSpace m hm) := Ψ
   apply Subtype.ext
   funext n
+  let x : Sector m n := Φ.1 n
   change (((sectorPVM m n).marginalPVMB 0).proj (Set.Ici (2 * Real.pi * m))
-    measurableSet_Ici).toClm (Ψ.1 n) +
+    measurableSet_Ici).toClm x +
       (((sectorPVM m n).marginalPVMB 0).proj ({0} : Set ℝ)
-        (measurableSet_singleton 0)).toClm (Ψ.1 n) = Ψ.1 n
+        (measurableSet_singleton 0)).toClm x = x
   cases n with
   | zero =>
     rw [ScalarJointSpectralGap.vacuum_sector_above_threshold_zero m hm,
-      sector_zero_energy_vacuum]
+      sector_zero_energy_vacuum m x]
     exact zero_add _
   | succ n =>
-    rw [ScalarJointSpectralGap.sector_above_threshold_apply m hm (n + 1) (by omega),
+    rw [ScalarJointSpectralGap.sector_above_threshold_apply m hm (n + 1) (by omega) x,
       sector_zero_energy_positive m hm (n + 1) (by omega)]
     exact add_zero _
 
@@ -156,11 +166,12 @@ theorem zero_energy_oneParticle (f : OneParticleSpace m hm) :
     (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj
       ({0} : Set ℝ) (measurableSet_singleton 0)).toClm
         (oneParticleEmbedding (OneParticleSpace m hm) f) = 0 := by
+  let x : Sector m 1 := (pureTensor (OneParticleSpace m hm) 1).toMultilinearMap (Fin.snoc 0 f)
   change ((DirectSumBorelPVM.directSum (sectorPVM m)).proj
-    ((fun q : Fin 4 → ℝ => q 0) ⁻¹' ({0} : Set ℝ)) _).toClm (lp.single 2 1 _) = 0
+    ((fun q : Fin 4 → ℝ => q 0) ⁻¹' ({0} : Set ℝ)) _).toClm (lp.single 2 1 x) = 0
   rw [DirectSumBorelPVM.directSum_single]
   change lp.single 2 1 ((((sectorPVM m 1).marginalPVMB 0).proj ({0} : Set ℝ)
-    (measurableSet_singleton 0)).toClm _) = 0
+    (measurableSet_singleton 0)).toClm x) = 0
   rw [sector_zero_energy_positive m hm 1 one_pos]
   simp [OrthogonalProjection.zero]
 

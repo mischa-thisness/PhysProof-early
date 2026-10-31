@@ -33,7 +33,7 @@ theorem gram : roots * rootsᵀ = cartan := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [roots, Matrix.mul_apply, Matrix.transpose_apply,
-      cartan, CartanMatrix.E₈, Fin.sum_univ_succ]
+      cartan, CartanMatrix.E_eight_eq, Fin.sum_univ_succ]
 
 theorem root_dot_root (i j : Fin 8) : roots i ⬝ᵥ roots j = cartan i j := by
   exact congrFun (congrFun gram i) j
@@ -110,7 +110,7 @@ theorem root_mem_lattice (i : Fin 8) : roots i ∈ rootLattice :=
 
 theorem reflected_root_mem_lattice (i j : Fin 8) : reflection i (roots j) ∈ rootLattice := by
   rw [reflection_root]
-  have h : cartan i j • roots i = CartanMatrix.E₈ i j • roots i := by
+  have h : cartan i j • roots i = CartanMatrix.E 8 i j • roots i := by
     simp [cartan, Matrix.map_apply, Int.cast_smul_eq_zsmul]
   rw [h]
   exact rootLattice.sub_mem (root_mem_lattice j)

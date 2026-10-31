@@ -1,0 +1,26 @@
+{
+  "path": "PhysProof/Linter.lean",
+  "before_sha256": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+  "after_sha256": "51e99d580c749906555c4bf2cb3b5b6d1a41213832b0071df235ecef4d8e3093",
+  "upstream_commit": "bf597c77bf9b8e66720d724928207f5911533113",
+  "upstream_file": "Batteries/Tactic/Lint/Misc.lean",
+  "upstream_sha256": "85419f6a2a62e4fc619634e73b6e1aace0a242e1d27004d63026f171cad4f474",
+  "historical_exemptions": [
+    "PhysProof.LocalAlgebraNet",
+    "PhysProof.HKTheory",
+    "TrianglePattern.TriangleFamily"
+  ],
+  "root_unchanged": true,
+  "scope": "Restore legacy imported-environment hard gate; retain independent default-on builtin checker. No theorem or trust assumption changes.",
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "targeted_build_candidate_sha256": "cbc760f07ffae4a3fba667d8a4cad479192d5266e9eddc1dfbeefc9746c38d02",
+  "independent_review": {
+    "reviewer": "rc2_poincare_delta",
+    "verdict": "accepted",
+    "source_sha256": "51e99d580c749906555c4bf2cb3b5b6d1a41213832b0071df235ecef4d8e3093",
+    "helper_bodies": "byte-identical upstream",
+    "registered_linter": "exact upstream body after only namespace qualifications/public visibility and historical exact-name exceptions",
+    "existing_honesty_linters_and_root": "unchanged",
+    "scope": "Source review; final full build separate"
+  }
+}

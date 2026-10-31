@@ -99,9 +99,10 @@ theorem segalLocalAlgebra_commute {K L : Set h}
 
 /-- The first actual field excitation is orthogonal to the vacuum. -/
 theorem segalField_vacuum_inner_zero (f : h) :
-    @inner ℂ (BoseFockSpace h) _ (segalField f (vacuum h)) (vacuum h) = 0 := by
-  rw [← inner_conj_symm (segalField f (vacuum h)) (vacuum h),
-    segalField_vacuum_vev_zero, map_zero]
+    @inner ℂ (BoseFockSpace h) _ (segalField f (vacuum h)) (vacuum h) = 0 :=
+  (inner_conj_symm (𝕜 := ℂ) (E := BoseFockSpace h)
+    (segalField f (vacuum h)) (vacuum h)).symm.trans
+    ((congrArg (starRingEnd ℂ) (segalField_vacuum_vev_zero f)).trans (map_zero _))
 
 /-- A nonzero off-diagonal vacuum matrix coefficient occurs inside the local series interval. -/
 theorem segalUnitaryGroup_offDiagonal_control (f : h) (hf : f ≠ 0) :
@@ -114,10 +115,16 @@ theorem segalUnitaryGroup_offDiagonal_control (f : h) (hf : f ≠ 0) :
   have hk0 : k 0 = 0 := by
     simp only [k, x, segalUnitaryGroup_zero, segalField_vacuum_inner_zero]
   have hd : HasDerivAt k (Complex.I * @inner ℂ h _ f f) 0 := by
-    simpa only [k, x, inner_smul_right, inner_zero_left, add_zero,
-      segalField_vacuum_inner_eq] using
-      (hasDerivAt_const (0 : ℝ) x).inner ℂ
-        (segalUnitaryGroup_hasDerivAt_zero f (vacuum_mem_finiteParticle h))
+    have hd1 := (hasDerivAt_const (0 : ℝ) x).inner ℂ
+      (segalUnitaryGroup_hasDerivAt_zero f (vacuum_mem_finiteParticle h))
+    have hd2 : inner ℂ x (Complex.I • segalField f (vacuum h)) +
+        inner ℂ 0 (((segalUnitaryGroup f).U 0).toClm (vacuum h)) =
+        Complex.I * inner ℂ f f :=
+      (congrArg₂ (· + ·)
+        ((inner_smul_right (𝕜 := ℂ) (E := BoseFockSpace h) _ _ _).trans
+          (congrArg (Complex.I * ·) (segalField_vacuum_inner_eq f f)))
+        (inner_zero_left (𝕜 := ℂ) (E := BoseFockSpace h) _)).trans (add_zero _)
+    exact hd2 ▸ hd1
   by_contra! hc
   have hev : ∀ᶠ t : ℝ in 𝓝 0, |t| < segalAnalyticRadius f / 2 := by
     filter_upwards [Metric.ball_mem_nhds (0 : ℝ)
@@ -140,8 +147,9 @@ theorem segalUnitaryGroup_nonscalar_control (f : h) (hf : f ≠ 0) :
         c • ContinuousLinearMap.id ℂ (BoseFockSpace h) := by
   obtain ⟨t, ht0, ht, hk⟩ := segalUnitaryGroup_offDiagonal_control f hf
   refine ⟨t, ht0, ht, fun c he => hk ?_⟩
-  rw [he, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
-    inner_smul_right, segalField_vacuum_inner_zero, mul_zero]
+  rw [he, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply]
+  exact (inner_smul_right (𝕜 := ℂ) (E := BoseFockSpace h) _ _ _).trans
+    ((congrArg (c * ·) (segalField_vacuum_inner_zero f)).trans (mul_zero c))
 
 /-- Any allowed nonzero mode gives a nonscalar element of the actual generated algebra. -/
 theorem segalLocalAlgebra_has_nonscalar {K : Set h} (f : h) (hfK : f ∈ K) (hf : f ≠ 0) :

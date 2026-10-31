@@ -318,7 +318,7 @@ theorem H1_cech_blocked_unconditional :
     ?_, CechSet.TriangleWitness.h1Nontrivial_triangle⟩
   unfold H1CechBlocked
   refine iff_of_true CechSet.TriangleWitness.h1Nontrivial_triangle ?_
-  exact ⟨"a", by decide,
+  exact ⟨"a", by change "a" ∈ CechSet.TriangleWitness.tops; decide,
     ("blocked_exhibit", ProofKind.specified), by simp, rfl⟩
 
 /-- **Satisfiability of the Ĥ² correspondence — degenerate instance,
@@ -373,7 +373,7 @@ theorem H2_cech_cornucopia_unconditional :
     CechSet.TetrahedronWitness.h2Nontrivial_tetrahedron⟩
   unfold H2CechCornucopia
   refine iff_of_true CechSet.TetrahedronWitness.h2Nontrivial_tetrahedron ?_
-  exact ⟨"a", by decide,
+  exact ⟨"a", by change "a" ∈ CechSet.TetrahedronWitness.tops; decide,
     ("cornucopia_exhibit", ProofKind.axiomDischarged), by simp, rfl⟩
 
 -- ─────────────────────────────────────────────────────────────────

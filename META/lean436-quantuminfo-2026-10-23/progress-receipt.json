@@ -1,0 +1,52 @@
+{
+  "status": "partial_dependency_migration",
+  "recorded_at": "2026-10-24T00:04:57.847424+00:00",
+  "author": "Codex QuantumInfo migration worker",
+  "investigation": "lean436-quantuminfo-2026-10-23",
+  "physproof_base": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "dependency_original_pin": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "dependency_reviewed_inherited_base": "38b8b753fe860adff08b7a22e5fdcd1230594c49",
+  "dependency_published_checkpoint": "73b6ad21a94bc9606459ea8fe5039ae83432c17a",
+  "dependency_public_branch": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo/tree/codex/lean436-compat",
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "mathlib_revision": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "validated": {
+    "build": "build-47-targeted.log",
+    "exit_code": 0,
+    "jobs": 18212,
+    "scope": [
+      "StatMech",
+      "QuantumInfo.Finite.CPTPMap.Bundled",
+      "QuantumInfo.Finite.CPTPMap.CPTP",
+      "QuantumInfo.Finite.CPTPMap.Unbundled",
+      "QuantumInfo.Finite.Entropy.SSA",
+      "QuantumInfo.Finite.Entropy.VonNeumann",
+      "QuantumInfo.Finite.MState",
+      "QuantumInfo.Finite.POVM",
+      "QuantumInfo.Finite.Qubit.Basic"
+    ],
+    "source_manifest": "build47-source-manifest.json",
+    "qualifier": "Incremental local wrapper elaboration; not clean independent full-project replay or verified-kernel certificate."
+  },
+  "pending": [
+    "Relative helper source port and full module validation",
+    "Entanglement (ninth direct PhysProof import, imports Relative through aggregate Entropy)",
+    "Full registered-library build after Relative and further downstream fixes",
+    "SteinsLemma API preparation remains uncompiled/uncommitted"
+  ],
+  "lexical_admissions": {
+    "sorry": 62,
+    "axiom": 1,
+    "native_decide": 0
+  },
+  "axiom_location": "QuantumInfo/Finite/Entropy/DPI.lean:423 sandwichedRenyiEntropy_DPI_ax (pre-existing)",
+  "logs": {
+    "first_full_attempt": "build-43-full.log",
+    "all_failure_logs_preserved": true
+  },
+  "helper_merge": "b73b6cd301c8ebf64c89427898cd215d83d3a9ee (LimSupInf, reviewed two zero_le argument removals; signed history retained)",
+  "scope_exclusions": [
+    "Relative.lean frozen for isolated helper",
+    "LimSupInf.lean helper completed and exact SHA merged"
+  ]
+}

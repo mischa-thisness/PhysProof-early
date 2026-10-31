@@ -1,0 +1,103 @@
+import Lean
+open Lean Meta
+
+/-! Reference-comparison probe for E8 batch 3 (Lean v4.36.0-rc2). Imports the named modules and emits one line
+per constant declared in them, compiler-internal ones included:
+* `typeHash`: a 64-bit structural hash of the type that, unlike `Expr.hash`, also covers binder names, binder
+  info, metadata and `let` non-dependence;
+* `dataHash`: the same hash of the value of non-Prop definitions after every proof subterm is replaced by one
+  marker constant, so a changed proof does not count but a changed datum does;
+* `hasSorry` (type, or value with `allowOpaque`, so theorem proofs are inspected too), every axiom outside
+  propext / Classical.choice / Quot.sound (`collectAxioms`, transitive), `internal`, and instance status and
+  priority;
+plus one `extensions` line per module with the number of entries the module contributes to each persistent
+environment extension (instances, simp sets, other attributes), so a hidden global attribute change shows up.
+Run on the port and on the reference compile (the base source in the port's own RC2 context). -/
+
+def standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+
+def eraseProofs (e : Expr) : MetaM Expr :=
+  Meta.transform e (pre := fun e => do
+    let isP ← try Meta.isProof e catch _ => pure false
+    if isP then return .done (mkConst `ERASED_PROOF) else return .continue)
+
+def biCode : BinderInfo → UInt64
+  | .default => 11 | .implicit => 13 | .strictImplicit => 17 | .instImplicit => 19
+
+/-- Binder-aware structural hash, memoized on object identity within one call. -/
+unsafe def fullHash (e : Expr) : UInt64 :=
+  (go e).run' {} |>.run
+where
+  go (e : Expr) : StateT (Std.HashMap USize UInt64) Id UInt64 := do
+    let k := ptrAddrUnsafe e
+    if let some v := (← get)[k]? then return v
+    let v ← match e with
+      | .bvar i => pure (mixHash 1 (hash i))
+      | .fvar id => pure (mixHash 2 (hash id.name))
+      | .mvar id => pure (mixHash 3 (hash id.name))
+      | .sort l => pure (mixHash 4 (hash l))
+      | .const n ls => pure (mixHash 5 (mixHash (hash n) (hash ls)))
+      | .app f a => do pure (mixHash 6 (mixHash (← go f) (← go a)))
+      | .lam n t b bi => do pure (mixHash 7 (mixHash (mixHash (hash n) (biCode bi)) (mixHash (← go t) (← go b))))
+      | .forallE n t b bi => do pure (mixHash 8 (mixHash (mixHash (hash n) (biCode bi)) (mixHash (← go t) (← go b))))
+      | .letE n t v b nd => do
+          pure (mixHash 9 (mixHash (mixHash (hash n) (if nd then 23 else 29)) (mixHash (← go t) (mixHash (← go v) (← go b)))))
+      | .lit (.natVal n) => pure (mixHash 10 (hash n))
+      | .lit (.strVal s) => pure (mixHash 12 (hash s))
+      | .mdata d b => do pure (mixHash 14 (mixHash (hash (toString d)) (← go b)))
+      | .proj s i b => do pure (mixHash 15 (mixHash (hash s) (mixHash (hash i) (← go b))))
+    modify (·.insert k v)
+    return v
+
+def kindOf : ConstantInfo → String
+  | .axiomInfo _ => "axiom" | .defnInfo _ => "def" | .thmInfo _ => "theorem"
+  | .opaqueInfo _ => "opaque" | .quotInfo _ => "quot" | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "ctor" | .recInfo _ => "rec"
+
+unsafe def mainImpl (args : List String) : IO UInt32 := do
+  match args with
+  | out :: mods =>
+    Lean.initSearchPath (← Lean.findSysroot)
+    enableInitializersExecution
+    let imports := mods.toArray.map fun m => ({ module := m.toName } : Import)
+    let env ← importModules imports {} (trustLevel := 1024) (loadExts := true)
+    let modIdxs := mods.filterMap fun m => env.getModuleIdx? m.toName
+    let ctx : Core.Context := { fileName := "<dumpref>", fileMap := default, maxHeartbeats := 0, options := {} }
+    let st : Core.State := { env }
+    let mut lines : Array String := #[]
+    for (n, ci) in env.constants.map₁.toList do
+      let some idx := env.getModuleIdxFor? n | continue
+      unless modIdxs.contains idx do continue
+      let user := (privateToUserName? n).getD n
+      let modName := env.header.moduleNames[idx.toNat]!
+      let ((isP, dataHash), _) ← (MetaM.run' (do
+          let isP ← try isProp ci.type catch _ => pure false
+          let dh ← match ci with
+            | .defnInfo d => if isP then pure "" else
+                (try pure (toString (fullHash (← eraseProofs d.value))) catch _ => pure "<erase-failed>")
+            | _ => pure ""
+          return (isP, dh))).toIO ctx st
+      let (axs, _) ← (collectAxioms (m := CoreM) n).toIO ctx st
+      let extra := (axs.toList.filter (fun a => !standard.contains a)).map toString
+      let (prio, _) ← (getInstancePriority? n).toIO ctx st
+      let sorryAny := ci.type.hasSorry || ((ci.value? (allowOpaque := true)).map (·.hasSorry)).getD false
+      let j := Json.mkObj [("module", toJson modName.toString), ("name", toJson n.toString),
+        ("kind", toJson (kindOf ci)), ("internal", toJson user.isInternal),
+        ("typeHash", toJson (toString (fullHash ci.type))), ("isProp", toJson isP),
+        ("dataHash", toJson dataHash), ("hasSorry", toJson sorryAny), ("nonStandardAxioms", toJson extra),
+        ("isInstance", toJson (isInstanceCore env n)), ("instancePriority", toJson (prio.map toString))]
+      lines := lines.push j.compress
+    let pExts ← persistentEnvExtensionsRef.get
+    for m in mods do
+      let some idx := env.getModuleIdx? m.toName | continue
+      let counts := pExts.toList.filterMap fun ext =>
+        let c := (ext.getModuleEntries env idx).size
+        if c == 0 then none else some (ext.name.toString, toJson c)
+      lines := lines.push (Json.mkObj [("module", toJson m), ("name", toJson s!"<extensions:{m}>"),
+        ("kind", toJson "extensions"), ("extCounts", Json.mkObj counts)]).compress
+    IO.FS.writeFile out (String.intercalate "\n" (lines.qsort (· < ·)).toList ++ "\n")
+    IO.eprintln s!"DUMPREF: {lines.size} lines from {modIdxs.length} modules -> {out}"
+    return 0
+  | _ => IO.eprintln "usage: out.jsonl Module..."; return 3
+
+def main (args : List String) : IO UInt32 := unsafe mainImpl args

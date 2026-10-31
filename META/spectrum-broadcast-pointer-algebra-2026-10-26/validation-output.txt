@@ -1,0 +1,48 @@
+[8334/8334] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra (55s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean -o /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.olean -i /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.ilean -c /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.c --setup /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-pointer-algebra-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:667:0: PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.systemBlock.{u_1, u_2} {ι : Type u_1} {a : Type u_2}
+  [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a] (ρ : MState (ι × a)) (x y : a) : Matrix ι ι ℂ
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:668:0: PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.common_loss_zero_iff_blocks_commute.{u_1, u_2, u_3, u_4}
+  {ι : Type u_1} {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a]
+  [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c)) :
+  commonPointerLoss ρ = 0 ↔ BlocksCommute ρ
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:669:0: PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.exists_basis_sbs_iff_blocks_commute.{u_1, u_2, u_3, u_4}
+  {ι : Type u_1} {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a]
+  [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c))
+  (hs : OriginalLocalSaturation ρ) :
+  (∃ U, FixedPointerSBS3 (pointerPrior (rotated ρ U)) (rotated ρ U)) ↔
+    BlocksCommute ρ ∧ conditionalTotalCorrelation ρ = 0
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:733:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.simultaneous_hermitian_diagonalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:734:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.simultaneous_star_closed_diagonalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:735:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.common_loss_zero_iff_blocks_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:736:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.exists_basis_sbs_iff_blocks_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:737:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.zx_cross_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:738:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.zx_incompatible_record_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:739:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.zx_mixed_singular_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:740:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.zx_determinant_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:741:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.mixed_commuting_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:742:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.inactive_commuting_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:743:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.coherent_commuting_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8334 jobs).

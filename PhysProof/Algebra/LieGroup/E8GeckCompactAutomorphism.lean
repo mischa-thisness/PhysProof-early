@@ -18,6 +18,11 @@ open E8GeckRealStructure E8GeckCompactComplexification
 open Filter
 open scoped Topology InnerProductSpace
 local instance : DecidableEq Root := Classical.decEq _
+-- RC2: `LieRing.ofAssociativeRing` is an `@[instance_reducible] def`, no longer a global
+-- instance (Mathlib/Algebra/Lie/OfAssociative.lean:45-63); restore the 4.30 instance locally,
+-- at the priority 4.30 gave it. Needed for `LieRing (Matrix Doubled Doubled ℝ)` under
+-- `compactAlgebra` and `LieRing (Module.End ℝ Space)` under `LieAlgebra.ad`.
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- A named copy permits the earned Killing norm without replacing an existing norm. -/
 def Space : Type := Compact
@@ -101,7 +106,11 @@ theorem equiv_norm (g : Aut) (x : Space) : ‖equiv g x‖ = ‖x‖ :=
 theorem aut_opNorm_le (g : Aut) : ‖(g.val : Space →L[ℝ] Space)‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
   intro x
-  simpa only [one_mul] using (equiv_norm g x).le
+  -- RC2: Lean core `simpa ... using e` now closes against the goal at reducible transparency
+  -- (Lean/Elab/Tactic/Simpa.lean:119-121,164-166), where 4.30 used the ambient default; the
+  -- coercion `↑↑g x` and `equiv g x` agree only after unfolding `equiv`. `using!` is RC2's
+  -- documented opt-in for the 4.30 default-transparency close (Init/Tactics.lean:816).
+  simpa only [one_mul] using! (equiv_norm g x).le
 
 /-- Bilinearity and actual finite dimension earn continuity of the Lie bracket. -/
 def continuousBracket : Space →L[ℝ] Space →L[ℝ] Space :=
@@ -116,7 +125,9 @@ theorem isClosed_automorphismSubgroup :
   change IsClosed {u : (Space →L[ℝ] Space)ˣ | ∀ x y,
     (u : Space →L[ℝ] Space) ⁅x,y⁆ = ⁅(u : Space →L[ℝ] Space) x,
       (u : Space →L[ℝ] Space) y⁆}
-  simp only [Set.setOf_forall]
+  -- RC2: `Set.setOf_forall` is a deprecated alias of the identical `Set.ofPred_forall`
+  -- (Mathlib/Data/Set/Lattice/Indexed.lean:116,119).
+  simp only [Set.ofPred_forall]
   refine isClosed_iInter fun x => isClosed_iInter fun y => ?_
   exact isClosed_eq (Units.continuous_val.clm_apply continuous_const)
     (continuous_lie.comp ((Units.continuous_val.clm_apply continuous_const).prodMk
@@ -233,7 +244,15 @@ theorem flipAut_square : flipAut * flipAut = 1 := by
 /-- The actual compact Cartan direction changes sign. -/
 theorem flip_cartan (i : base.support) :
     flipLinear (compactCartanGenerator i) = -compactCartanGenerator i := by
-  rw [compactCartanGenerator, flipLinear_element]
+  -- RC2: `compactCartanGenerator` carries `dagger_h i : dagger _ = _` as its membership proof, and
+  -- metavariable assignments are now type-checked at `.implicit` (`backward.isDefEq.
+  -- respectTransparency.types`, Lean/Meta/ExprDefEq.lean:57-61,666-667), so `rw` cannot
+  -- instantiate `flipLinear_element`'s `?hp` with it; restate the unfolded goal with a
+  -- membership-typed proof (the same term, re-ascribed).
+  have hh : generators.h i ∈ symmetricSpace := dagger_h i
+  change flipLinear (element 0 (generators.h i) skewAlgebra.zero_mem hh) =
+    -element 0 (generators.h i) skewAlgebra.zero_mem hh
+  rw [flipLinear_element]
   apply Subtype.ext
   change block 0 (-generators.h i) = -block 0 (generators.h i)
   simpa only [neg_one_smul, smul_zero] using block_smul (-1) 0 (generators.h i)

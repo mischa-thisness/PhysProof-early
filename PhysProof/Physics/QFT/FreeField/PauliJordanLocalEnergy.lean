@@ -52,7 +52,8 @@ theorem fderiv_fieldJet (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz)
     fderiv ℝ (fieldJet m hm h v) z w = fieldHessian m hm h z w v := by
   have hd := ((contDiff_infty_iff_fderiv.mp (contDiff_energyField m hm h)).2.differentiable
     (by simp) z).hasFDerivAt.clm_apply (hasFDerivAt_const v z)
-  simpa only [fieldJet, fieldHessian, ContinuousLinearMap.add_apply,
+  unfold fieldJet fieldHessian
+  simpa only [ContinuousLinearMap.add_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero, zero_add,
     ContinuousLinearMap.flip_apply] using
     congrArg (fun L : ClassicalParameter →L[ℝ] ℝ => L w) hd.fderiv
@@ -61,7 +62,7 @@ theorem fieldHessian_symm (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz)
     (z v w : ClassicalParameter) :
     fieldHessian m hm h z v w = fieldHessian m hm h z w v := by
   apply (contDiff_energyField m hm h).contDiffAt.isSymmSndFDerivAt
-  simpa only [minSmoothness_of_isRCLikeNormedField] using
+  simpa only [minSmoothness_of_isRCLikeNormedField, Nat.cast_ofNat] using
     ENat.natCast_le_of_coe_top_le_withTop (N := (∞ : WithTop ℕ∞)) le_rfl 2
 
 /-- Restriction of the actual Hessian to any affine time or spatial slice. -/

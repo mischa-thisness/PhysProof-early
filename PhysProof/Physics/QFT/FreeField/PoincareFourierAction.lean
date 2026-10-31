@@ -104,6 +104,7 @@ theorem lorentzEuclidean_measurePreserving (Λ : RestrictedLorentzGroup) :
     refine ⟨(Λ.val.mulVecLin.toContinuousLinearMap.continuous).measurable, ?_⟩
     have h := Real.map_matrix_volume_pi_eq_smul_volume_pi
       (show Λ.val.det ≠ 0 by rw [Λ.prop.2.1]; norm_num)
+    change Measure.map (fun x : Fin 4 → ℝ => Λ.val *ᵥ x) volume = _ at h
     simpa [Λ.prop.2.1] using h
   exact (PiLp.volume_preserving_toLp (Fin 4)).comp
     (hmat.comp (PiLp.volume_preserving_ofLp (Fin 4)))
@@ -185,9 +186,11 @@ theorem rationalBoost_matrix : rationalBoost.val =
        0, 1, 0, 0;
        0, 0, 1, 0;
        15 / 8, 0, 0, 17 / 8] := by
+  change sl2cToLorentzMatrix (⟨!![(2 : ℂ), 0; 0, 1 / 2], by
+    norm_num [Matrix.det_fin_two]⟩ : SL2C) = _
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [rationalBoost, sl2c_to_lorentz, sl2cToLorentzMatrix,
+    norm_num [sl2cToLorentzMatrix,
       fromHermitian2, sl2cAct, toHermitian2, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.conjTranspose_apply, Fin.ext_iff]
 

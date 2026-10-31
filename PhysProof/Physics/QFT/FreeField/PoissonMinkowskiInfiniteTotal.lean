@@ -39,7 +39,7 @@ open PoissonMinkowskiCovariance (unitCube unitCube_measurable unitCube_volume)
 open PoissonMinkowskiWindowLaw (unitCube_bounded)
 
 /-- Closed unit cubes separated by two units along the time axis. -/
-def trialCube (n : ℕ) : Set Spacetime :=
+noncomputable def trialCube (n : ℕ) : Set Spacetime :=
   translation (timeEvent (3 * n)) '' unitCube
 
 #check trialCube
@@ -112,7 +112,6 @@ theorem oneEvents_independent (ρ : ℝ≥0) : iIndepSet oneEvent (samplingLaw �
 theorem oneEvent_probability (ρ : ℝ≥0) (n : ℕ) :
     samplingLaw ρ (oneEvent n) = poissonMeasure ρ {1} := by
   have h := congrArg (fun μ : Measure ℝ => μ {1}) (trialCount_law ρ n)
-  dsimp only at h
   rw [Measure.map_apply (trialCount_measurable n) (measurableSet_singleton _),
     Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)] at h
   have he : (fun k : ℕ => (k : ℝ)) ⁻¹' ({1} : Set ℝ) = {1} := by ext k; simp
@@ -152,7 +151,7 @@ theorem oneEvent_mass (ω : Sample) (n : ℕ) (h : ω ∈ oneEvent n) :
   apply (ENNReal.toReal_eq_toReal_iff'
     (sampleMeasure_bounded_lt_top ω _ (trialCube_measurable n) (trialCube_bounded n)).ne
     (by norm_num)).mp
-  simpa only [ENNReal.toReal_one] using h
+  simpa only [oneEvent, Set.mem_setOf_eq, measureReal_def, ENNReal.toReal_one] using h
 
 /-- Arbitrarily many disjoint occupied cubes force infinite total mass by finite additivity. -/
 theorem infinite_total_of_trials (ω : Sample) (hω : ω ∈ infinitelyManyTrials) :

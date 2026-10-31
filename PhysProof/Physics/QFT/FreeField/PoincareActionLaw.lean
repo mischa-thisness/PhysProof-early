@@ -80,6 +80,7 @@ theorem poincareActTestFn_translation_apply (a : MinkowskiSpace) (f : SchwartzSp
     poincareActTestFn (a, (1 : SL2C)) f x =
       f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm
         ((WithLp.equiv 2 (Fin 4 → ℝ)) x - a)) := by
+  change poincareActTestFn (show PoincareCover from (a, (1 : SL2C))) f x = _
   rw [poincareActTestFn_apply, poincareInverseCoordinate_translation]
 
 /-- A nonzero time translation moves the origin to negative time under pullback. -/

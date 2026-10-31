@@ -1,0 +1,101 @@
+{
+  "dependency_revision": "45c70394f5b070ba54dafa242340964b0e32a1ea",
+  "original_base_revision": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+  "evidence_grade": "Single-entry installed-primary-source review and local generated-reader validation",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "tests/glossary-generation.mjs"
+      ],
+      "exit_code": 0,
+      "log": "dependency-generation.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/glossary-tooltips.mjs"
+      ],
+      "exit_code": 0,
+      "log": "dependency-tooltips.log"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/html/glossary.js"
+      ],
+      "exit_code": 0,
+      "log": "dependency-glossary-js-syntax.log"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/lib/glossary-index.js"
+      ],
+      "exit_code": 0,
+      "log": "dependency-index-js-syntax.log"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check-glossary-semantic.py"
+      ],
+      "exit_code": 0,
+      "log": "dependency-semantic.log"
+    },
+    {
+      "command": [
+        "node",
+        "esbuild.config.mjs"
+      ],
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "log": "dependency-local-bundle.log"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "log": "dependency-dashboard-js-validation.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "log": "dependency-smoke.log"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check-glossary-coverage.py",
+        "--gate",
+        "--require-reviewed",
+        "--corpus",
+        "--output",
+        "META/lean436-glossary-decide-2026-10-23/dependency-coverage.json"
+      ],
+      "exit_code": 1,
+      "log": "dependency-coverage.log",
+      "expected_baseline_failure": true
+    }
+  ],
+  "scope_receipt": "dependency-scope-check.json",
+  "coverage_comparison": "dependency-coverage-comparison.json",
+  "input_sha256": {
+    "dashboard/src/data/glossary-entries.json": "a7b96b9c24d577ef6de4b579864559b6217ae393e3d4b6068ca0fe952882e5fc",
+    "dashboard/src/html/glossary.js": "3881f296aaa798c8f7579fbc7044a339fdf295d400249731412bb4013e41868f",
+    "dashboard/src/lib/glossary-index.js": "6b36bcc211026c890ec43995cfb18d00e1f1c4f56182ea3216786c979871c8b0",
+    "docs/generated/dashboard-glossary.md": "c6d0d66a7a62f2ca6efd46d7ea64ccc921a933da90ab2a5ddc6e3cf169b2ffd6"
+  },
+  "strict_coverage": "Expected failure: 36 mapping errors and 303 stale reviews; exact error and stale-ID sets unchanged from merged dependency baseline.",
+  "normal_hook_status": "Pending normal signed commit after dependency advance.",
+  "local_bundle_limit": "SKIP_PREBUILD=1 used only for local smoke iteration; normal commit hooks run without bypasses."
+}

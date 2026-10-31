@@ -93,8 +93,8 @@ theorem weighted_sliceProduct_seminorm_le (F : SplitSchwartz) (t : ℝ) (k n : �
   rw [le_div_iff₀ ht, mul_comm]
   have hx : ‖x‖ ≤ ‖(t, x)‖ := le_max_right _ _
   have ht2 : t ^ 2 ≤ ‖(t, x)‖ ^ 2 := by
-    simpa only [Real.norm_eq_abs, sq_abs] using
-      pow_le_pow_left₀ (norm_nonneg t) (le_max_left ‖t‖ ‖x‖) 2
+    have h := pow_le_pow_left₀ (norm_nonneg t) (show ‖t‖ ≤ ‖(t, x)‖ from le_max_left ‖t‖ ‖x‖) 2
+    rwa [Real.norm_eq_abs, sq_abs] at h
   have hD := norm_iteratedFDeriv_sliceProduct_le F t n x
   have hk : ‖x‖ ^ k * ‖iteratedFDeriv ℝ n (sliceProduct t F) x‖ ≤
       SchwartzMap.seminorm ℝ k n F := by
@@ -226,6 +226,7 @@ theorem massShellCoordinates_measurePreserving : MeasurePreserving massShellCoor
   have h₃ := (MeasurePreserving.id (volume : Measure ℝ)).prod
     (PiLp.volume_preserving_toLp (Fin 3))
   convert h₃.comp (h₂.comp h₁) using 1
+  ext x <;> rfl
 
 /-- The inverse coordinate split also preserves the standard Lebesgue volumes. -/
 theorem massShellCoordinates_symm_measurePreserving :
@@ -236,8 +237,9 @@ theorem massShellCoordinates_symm_measurePreserving :
 private theorem inner_split_shell (m : ℝ) (hm : 0 < m) (t : ℝ) (x p : Momentum) :
     inner ℝ (massShellCoordinates.symm (t, x)) (massShellEmbed m hm p) =
       t * onShellEnergy m hm p + inner ℝ x p := by
-  simp [PiLp.inner_apply, Fin.sum_univ_succ, massShellCoordinates, massShellEmbed]
-  change onShellEnergy m hm p * t = t * onShellEnergy m hm p
+  change inner ℝ (WithLp.toLp 2 (Fin.cons t x.ofLp)) (massShellEmbed m hm p) =
+    t * onShellEnergy m hm p + inner ℝ x p
+  simp [PiLp.inner_apply, Fin.sum_univ_succ, massShellEmbed]
   ring
 
 /-- Pointwise identification with the full inverse Fourier transform on the shell.

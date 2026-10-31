@@ -421,9 +421,20 @@ try:
     # so the modal's waffle map, per-domain reach bars, and per-file ledger
     # see every *_matches_derived theorem across all 138 validation files.
     _dfiles_with = len(set(_it['file'] for _it in _ditems))
+    _dwave_w_rx = _dre.compile(r'_w\d+_')
+    _dwave_s_rx = _dre.compile(r'_s\d+_')
+    _dwave_w_count = sum(1 for _it in _ditems if _dwave_w_rx.search(_it['thm']))
+    _dwave_s_count = sum(
+        1 for _it in _ditems
+        if not _dwave_w_rx.search(_it['thm']) and _dwave_s_rx.search(_it['thm'])
+    )
+    _dwave_count = _dwave_w_count + _dwave_s_count
+    _dcore_count = len(_ditems) - _dwave_count
     sorry_db['derived_bounds'] = {
         'count': len(_ditems), 'items': _ditems,
         'files_with': _dfiles_with, 'files_total': _dfiles_total,
+        'core_count': _dcore_count, 'wave_w_count': _dwave_w_count,
+        'wave_s_count': _dwave_s_count, 'wave_count': _dwave_count,
     }
 except Exception:
     pass

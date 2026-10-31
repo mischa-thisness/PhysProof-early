@@ -175,8 +175,8 @@ theorem continuousOn_det {X : Type*} [TopologicalSpace X]
     funext x
     exact det_eq_sum_perm_row (g x)
   rw [hrw]
-  exact continuousOn_finset_sum _ fun σ _ =>
-    continuousOn_const.mul (continuousOn_finset_prod _ fun i _ => hg i (σ i))
+  exact continuousOn_finsetSum _ fun σ _ =>
+    continuousOn_const.mul (continuousOn_finsetProd _ fun i _ => hg i (σ i))
 
 /-! ## Jacobi's formula -/
 
@@ -200,7 +200,7 @@ theorem hasDerivWithinAt_det
           ∑ j, (∏ i ∈ Finset.univ.erase j, g t i (σ i)) • g' j (σ j)) s t := by
     intro σ
     exact HasDerivWithinAt.const_mul _
-      (HasDerivWithinAt.fun_finset_prod (u := Finset.univ)
+      (HasDerivWithinAt.fun_finsetProd (u := Finset.univ)
         (f := fun i τ => g τ i (σ i)) (f' := fun i => g' i (σ i))
         (fun i _ => hg i (σ i)))
   -- Sum over permutations.

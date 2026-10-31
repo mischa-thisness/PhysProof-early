@@ -1,0 +1,390 @@
+⚠ [6317/6323] Replayed PhysProof.Foundations.Complexity.CookLevin.Model
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6319/6345] Built PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational (3.3s)
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Computability.Partrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Data.Rat.Denumerable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Computability.Primrec.List` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Data.Nat.GCD.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean:243:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean:308:0: PhysProof.EncodedIntegerRational.primrec_int_add : Primrec₂ fun a b ↦ a + b
+info: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean:309:0: PhysProof.EncodedIntegerRational.primrec_int_mul : Primrec₂ fun a b ↦ a * b
+info: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean:310:0: PhysProof.EncodedIntegerRational.computable_rat_num : Computable Rat.num
+info: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean:311:0: PhysProof.EncodedIntegerRational.computable_rat_den : Computable Rat.den
+info: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean:317:0: 'PhysProof.EncodedIntegerRational.computable_rat_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean:318:0: 'PhysProof.EncodedIntegerRational.computable_rat_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6320/6345] Ran PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational:irArts
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Computability.Partrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Data.Rat.Denumerable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Computability.Primrec.List` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean: imports `Mathlib.Data.Nat.GCD.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6321/6345] Ran PhysProof.Foundations.Complexity.CookLevin.Model:irArts
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6328/6345] Replayed PhysProof.Foundations.Complexity.FiniteMachineTrace
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:12:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.Complexity.Binary`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:20: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:37: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:43:35: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:76:1: 'theorem polynomial_eval_mono (p : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : p.eval a ≤ p.eval b := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq
+  | monomial n x =>
+    simpa only [Polynomial.eval_monomial] using
+      Nat.mul_le_mul_left x
+        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [6329/6345] Ran PhysProof.Foundations.Complexity.FiniteMachineTrace:irArts
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6330/6345] Replayed PhysProof.Foundations.Complexity.CookLevin.Encoding
+warning: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:74:0: PhysProof.CookLevin.pairBits_injective : Function.Injective pairBits
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:75:0: PhysProof.CookLevin.exactConcatenation_injective (p : Polynomial ℕ) {x y u v : List Bool}
+  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :
+  x = y ∧ u = v
+⚠ [6332/6345] Replayed PhysProof.Foundations.Complexity.CookLevin.CertificatePadding
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:41:6: `rcases h with ⟨rfl, rfl⟩`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:42:6: `rw [readHeader_sound bits n rest he]`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:100:0: PhysProof.CookLevin.CertificatePadding.bounded_iff_exact_envelope (bound : ℕ) (accepts : List Bool → Prop) :
+  (∃ certificate, certificate.length ≤ bound ∧ accepts certificate) ↔
+    ∃ bits, bits.length = 2 * bound + 1 ∧ ∃ certificate, decode bits = some certificate ∧ accepts certificate
+⚠ [6334/6345] Replayed PhysProof.Foundations.Complexity.CookLevin.MachinePrimitives
+warning: PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean:11:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin.Machines`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6336/6345] Replayed PhysProof.Foundations.Complexity.CookLevin.StackMachines
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:9:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin.Machines`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:189:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:215:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:216:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:240:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:374:0: PhysProof.CookLevin.Machines.MachineCopy.copyInTime {K Λ σ β : Type} [DecidableEq K] (source destination scratch : K)
+  (sourceDestination : source ≠ destination) (sourceScratch : source ≠ scratch)
+  (destinationScratch : destination ≠ scratch) (fallback : β) (firstLabel secondLabel : Λ) (exit : Option Λ)
+  (program : Λ → TM2.Stmt (MachineCopy.Alphabet β) Λ (σ × Option β))
+  (atFirst : program firstLabel = MachineTransfer.loopAt source scratch id fallback firstLabel (some secondLabel))
+  (atSecond : program secondLabel = MachineCopy.forkLoop scratch source destination fallback secondLabel exit)
+  (base : K → List β) (scratchEmpty : base scratch = []) (ambient : σ) (register : Option β) :
+  StateTransition.EvalsToInTime (TM2.step program) { l := some firstLabel, var := (ambient, register), stk := base }
+    (some
+      { l := exit, var := (ambient, none), stk := Function.update base destination (base source ++ base destination) })
+    (2 * ((base source).length + 1))
+⚠ [6337/6345] Built PhysProof.Foundations.Complexity.FiniteAlphabet (4.1s)
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:74:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:101:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:117:0: PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet (tm : FinTM2) :
+  ∃ A, A.Finite ∧ ∀ (input : List (tm.Γ tm.k₀)) (c : tm.Cfg), Reaches tm.step (initList tm input) c → Within A c.stk
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:177:6: This simp argument is unused:
+  List.head?_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eraseStacks_update, eraseStacks]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:183:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:184:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:247:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:248:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:249:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:284:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:365:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:373:0: PhysProof.TM2FiniteAlphabet.restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) : TM2ComputableInPolyTime ea eb f
+⚠ [6338/6345] Ran PhysProof.Foundations.Complexity.FiniteAlphabet:irArts
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [6339/6345] Building PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine (2.0s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean -o /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.olean -i /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.ilean -c /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.c --setup /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.setup.json --json
+warning: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:146:28: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑counter.length
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:146:28: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:182:2: Type mismatch: After simplification, term
+  h
+ has type
+  @Trace (TM2.Cfg (fun x ↦ Bool) (Fin 4) State) (TM2.step program) (word.length + (word.length + (rest.length + 4)))
+    (cfg 0 (List.replicate word.length true ++ false :: (word ++ rest)) []) (haltList machine [true])
+but is expected to have type
+  @Trace machine.Cfg (TM2.step machine.m) (word.length + (word.length + (rest.length + 4)))
+    (cfg 0 (List.replicate word.length true ++ false :: (word ++ rest)) []) (haltList machine [true])
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:196:28: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+where
+ a := ↑n
+ b := ↑counter.length
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:196:28: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:208:19: unsolved goals
+case e'_3.e'_5
+extra : ℕ
+b : Bool
+bits : List Bool
+ih :
+  Trace (TM2.step program) (bits.length + extra + 3) (cfg 1 bits (List.replicate (bits.length + extra + 1) true))
+    (haltList machine [false])
+⊢ False
+
+case e'_3.e'_6
+extra : ℕ
+b : Bool
+bits : List Bool
+ih :
+  Trace (TM2.step program) (bits.length + extra + 3) (cfg 1 bits (List.replicate (bits.length + extra + 1) true))
+    (haltList machine [false])
+⊢ False
+
+case e'_4
+extra : ℕ
+b : Bool
+bits : List Bool
+ih :
+  Trace (TM2.step program) (bits.length + extra + 3) (cfg 1 bits (List.replicate (bits.length + extra + 1) true))
+    (haltList machine [false])
+⊢ List.replicate (extra + (bits.length + 2)) true = true :: List.replicate (extra + (bits.length + 1)) true
+warning: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:211:12: This simp argument is unused:
+  List.replicate_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:224:40: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a + b ≥ 1
+where
+ a := ↑bits.length
+ b := ↑(n - (bits.length + 1))
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:224:40: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a + b ≥ 1
+where
+ a := ↑bits.length
+ b := ↑(n - (bits.length + 1))
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:247:4: Type mismatch: After simplification, term
+  run
+ has type
+  @Trace (TM2.Cfg (fun x ↦ Bool) (Fin 4) State) (TM2.step program) (2 * bits.length + 3) (initList machine bits)
+    (haltList machine [false])
+but is expected to have type
+  @Trace machine.Cfg machine.step (2 * bits.length + 3) (initList machine bits) (haltList machine [false])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:305:0: PhysProof.CookLevin.Machines.FrameValidityMachine.validTrace (word rest : List Bool) :
+  Trace machine.step ((pairBits (word, rest)).length + 3) (initList machine (pairBits (word, rest)))
+    (haltList machine [true])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:306:0: PhysProof.CookLevin.Machines.FrameValidityMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 3,
+    Trace machine.step steps (initList machine bits) (haltList machine [(unpairBits bits).isSome])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:307:0: PhysProof.CookLevin.Machines.FrameValidityMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id (fun b ↦ [b]) fun bits ↦ (unpairBits bits).isSome
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:308:0: assert_pure_kernel failed: 'PhysProof.CookLevin.Machines.FrameValidityMachine.validTrace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:309:0: assert_pure_kernel failed: 'PhysProof.CookLevin.Machines.FrameValidityMachine.noHeaderTrace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:310:0: assert_pure_kernel failed: 'PhysProof.CookLevin.Machines.FrameValidityMachine.shortTrace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:311:0: assert_pure_kernel failed: 'PhysProof.CookLevin.Machines.FrameValidityMachine.computableInPolyTime' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+✖ [6342/6345] Building PhysProof.Foundations.Complexity.CookLevin.PaddingMachine (3.2s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean -o /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.olean -i /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.ilean -c /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.c --setup /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.setup.json --json
+error: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:246:38: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  3*a + b ≤ 0
+where
+ a := ↑certificate.length
+ b := ↑(bound - certificate.length)
+error: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:246:38: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≤ 0
+  a ≥ 0
+  2*a - 3*b ≤ -2
+where
+ a := ↑(bound - certificate.length)
+ b := ↑bound
+info: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:294:0: PhysProof.CookLevin.Machines.PaddingMachine.paddingTrace (bound : ℕ) (certificate : List Bool) :
+  Trace machine.step (bound + 3 * certificate.length + (bound - certificate.length) + 5)
+    (initList machine (inputBits (bound, certificate))) (haltList machine (CertificatePadding.pad bound certificate))
+info: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:295:0: PhysProof.CookLevin.Machines.PaddingMachine.computableInPolyTime :
+  TM2ComputableInPolyTime inputBits id fun p ↦ CertificatePadding.pad p.1 p.2
+error: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:297:0: assert_pure_kernel failed: 'PhysProof.CookLevin.Machines.PaddingMachine.paddingTrace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:298:0: assert_pure_kernel failed: 'PhysProof.CookLevin.Machines.PaddingMachine.computableInPolyTime' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+✖ [6344/6345] Building PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine (2.9s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean -o /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.olean -i /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.ilean -c /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.c --setup /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.setup.json --json
+warning: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+error: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:160:24: `simp` made no progress
+info: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:177:0: PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace (word certificate : List Bool) :
+  Trace (TM2.step program) (3 * word.length + 4) (initList machine (pairBits (word, certificate)))
+    (cfg none certificate [] word [])
+error: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:178:0: assert_pure_kernel failed: 'PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+Some required targets logged failures:
+- PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine
+- PhysProof.Foundations.Complexity.CookLevin.PaddingMachine
+- PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine
+error: build failed

@@ -210,8 +210,8 @@ theorem zState_matrix (r : Prob) :
     (zState r).m = !![(1 + (r : ℂ)) / 2, 0; 0, (1 - (r : ℂ)) / 2] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [zState, MState.m, HermitianMat.diagonal, ProbDistribution.coin,
-      ProbDistribution.funlike_apply, -HermitianMat.mat_apply]
+    simp [zState, ← MState.mat_M, MState.coe_ofClassical, HermitianMat.diagonal_mat,
+      Matrix.diagonal, Prob.coe_one_minus, -HermitianMat.mat_apply]
   ring
 
 theorem xState_matrix (r : Prob) :
@@ -331,7 +331,8 @@ def basisPOVM : POVM (Fin 2) (Fin 2) :=
           HermitianMat.diagonal ℂ ![0, 1] := by
         ext i j
         fin_cases i <;> fin_cases j <;>
-          norm_num [HermitianMat.diagonal, -HermitianMat.mat_apply, Matrix.one_apply]
+          norm_num [HermitianMat.mat_sub, HermitianMat.mat_one,
+            HermitianMat.diagonal_mat, Matrix.diagonal, -HermitianMat.mat_apply, Matrix.one_apply]
       rw [he]
       apply HermitianMat.zero_le_iff.mpr
       apply Matrix.posSemidef_diagonal_iff.mpr
@@ -342,15 +343,18 @@ theorem orthogonal_control :
     (basisPOVM.measure basisZero 0 : ℝ) = 1 ∧
     (basisPOVM.measure basisOne 1 : ℝ) = 1 ∧ TrDistance basisZero basisOne = 1 := by
   have h0 : (basisPOVM.measure basisZero 0 : ℝ) = 1 := by
-    norm_num [POVM.measure, basisPOVM, effectPOVM, basisZero, MState.ofClassical,
-      HermitianMat.inner_eq_re_trace, HermitianMat.diagonal, ProbDistribution.coin,
-      ProbDistribution.mk', ProbDistribution.funlike_apply, Matrix.trace,
-      Matrix.mul_apply, Fin.sum_univ_two, -HermitianMat.mat_apply]
+    change ⟪basisPOVM.mats 0, basisZero.M⟫ = 1
+    rw [HermitianMat.inner_eq_re_trace]
+    norm_num [basisPOVM, effectPOVM, basisZero, MState.coe_ofClassical,
+      HermitianMat.diagonal_mat, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal,
+      Fin.sum_univ_two, -HermitianMat.mat_apply, -MState.mat_M]
   have h1 : (basisPOVM.measure basisOne 1 : ℝ) = 1 := by
-    norm_num [POVM.measure, basisPOVM, effectPOVM, basisOne, MState.ofClassical,
-      HermitianMat.inner_eq_re_trace, HermitianMat.diagonal, ProbDistribution.coin,
-      ProbDistribution.mk', ProbDistribution.funlike_apply, Matrix.trace,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, -HermitianMat.mat_apply]
+    change ⟪basisPOVM.mats 1, basisOne.M⟫ = 1
+    rw [HermitianMat.inner_eq_re_trace]
+    norm_num [basisPOVM, effectPOVM, basisOne, MState.coe_ofClassical,
+      HermitianMat.mat_sub, HermitianMat.mat_one,
+      HermitianMat.diagonal_mat, Matrix.diagonal, Matrix.trace, Matrix.mul_apply,
+      Fin.sum_univ_two, Matrix.one_apply, -HermitianMat.mat_apply, -MState.mat_M]
   exact ⟨h0, h1, (perfect_readout_iff basisZero basisOne).mp ⟨basisPOVM, h0, h1⟩⟩
 
 assert_pure_kernel effectPOVM

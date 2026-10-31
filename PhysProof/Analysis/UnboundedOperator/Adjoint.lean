@@ -528,7 +528,7 @@ theorem IsSelfAdjoint.isClosed {T : UnboundedOperator H}
       -- T.toFun ⟨↑v, hmem⟩ = choose = T*.toFun v by hsa.2
       rw [← hv]
       have hmem' : (↑(⟨↑v, hmem⟩ : T.domain) : H) ∈ T.adjointDomain := by
-        convert v.property using 1
+        exact v.property
       exact Prod.ext rfl (hsa.2 ⟨↑v, hmem⟩ hmem').symm
   rw [hset]
   exact adjoint_isClosed T hclosable

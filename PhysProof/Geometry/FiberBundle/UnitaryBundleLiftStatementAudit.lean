@@ -225,7 +225,7 @@ noncomputable def rampShear (c : 𝔸) (hc : star c = -c) : PlanarConnection �
   bd₁ := by
     intro s t
     rw [nnnorm_smul]
-    apply mul_le_of_le_one_left (zero_le _)
+    apply mul_le_of_le_one_left zero_le
     rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs, NNReal.coe_one,
       abs_of_nonneg (le_max_right _ _)]
     exact max_le (min_le_right t 1) zero_le_one
@@ -234,7 +234,7 @@ noncomputable def rampShear (c : 𝔸) (hc : star c = -c) : PlanarConnection �
     have : Continuous fun p : ℝ × ℝ => (max (min p.2 1) 0) • c :=
       ((continuous_snd.min continuous_const).max continuous_const).smul
         continuous_const
-    simpa [Function.uncurry] using this
+    convert this using 1 <;> rfl
   cont₂ := continuous_const
   anti₁ := by
     intro s t

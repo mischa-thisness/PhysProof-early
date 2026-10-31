@@ -1,0 +1,11 @@
+name = "PhysProof"
+
+[[lean_lib]]
+name = "LibraryProbe"
+
+[[lean_lib]]
+name = "PrivateBroken"
+defaultTargets = ["PhysProof", "PhysProof.Orphan"]
+
+[[lean_lib]]
+name = "PhysProof"

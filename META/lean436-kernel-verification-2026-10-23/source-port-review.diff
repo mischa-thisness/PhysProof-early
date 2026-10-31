@@ -1,0 +1,1669 @@
+diff --git a/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean b/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean
+index 790fa9559..3a2ab1d06 100644
+--- a/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean
++++ b/PhysProof/Algebra/LieGroup/UnitarySphereSection.lean
+@@ -248,7 +248,8 @@ theorem continuous_northSectionFun (n : ℕ) : Continuous (northSectionFun n) :=
+   apply Continuous.matrix_diagonal
+   apply continuous_pi; intro i
+   by_cases hi : i = (1 : Fin (n + 2))
+-  · simpa [correction, hi] using (continuous_reflection (n + 1)).matrix_det.star
++  · simpa only [correction, hi, ite_true] using
++      (continuous_reflection (n + 1)).matrix_det.fun_star
+   · simpa [correction, hi] using
+       (continuous_const : Continuous (fun _ : northBase (n + 1) => (1 : ℂ)))
+ 
+diff --git a/PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean b/PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean
+index 7eeba45fb..ec406e22a 100644
+--- a/PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean
++++ b/PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean
+@@ -7,6 +7,7 @@ Retained upstream notices are in NOTICE.md; see LICENSES/Apache-2.0.txt.
+ -/
+ import Mathlib.Analysis.CStarAlgebra.Classes
+ import Mathlib.Analysis.Complex.CauchyIntegral
++import Mathlib.Analysis.Analytic.Order
+ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+ import Mathlib.Tactic
+ 
+@@ -106,8 +107,9 @@ lemma hasDerivAt_partialLogSum (m : ℕ) (z : ℂ) :
+                 rw [← pow_add, show j + j = 2 * j by omega, pow_mul]
+                 norm_num
+       rw [hsum]
+-      simpa [partialLogSum] using
+-        (((hasDerivAt_logTaylor (m + 1) (-z)).comp z (hasDerivAt_neg z)).neg)
++      convert ((hasDerivAt_logTaylor (m + 1) (-z)).comp z (hasDerivAt_neg z)).neg using 1
++      · rfl
++      · ring
+ 
+ lemma differentiable_partialLogSum (m : ℕ) :
+     Differentiable ℂ (fun z : ℂ => partialLogSum m z) := by
+@@ -306,9 +308,8 @@ lemma weierstrassFactor_ne_zero_of_ne_one (m : ℕ) {z : ℂ} (hz : z ≠ 1) :
+ 
+ lemma differentiable_weierstrassFactor (m : ℕ) :
+     Differentiable ℂ (fun z : ℂ => weierstrassFactor m z) := by
+-  simpa [weierstrassFactor] using
+-    ((differentiable_const (c := (1 : ℂ))).sub differentiable_id).mul
+-      (differentiable_exp.comp (differentiable_partialLogSum m))
++  convert ((differentiable_const (c := (1 : ℂ))).sub differentiable_id).mul
++    (differentiable_exp.comp (differentiable_partialLogSum m)) using 1 <;> rfl
+ 
+ theorem analyticOrderAt_weierstrassFactor_div_self (m : ℕ) {a : ℂ} (ha : a ≠ 0) :
+     analyticOrderAt (fun z : ℂ => weierstrassFactor m (z / a)) a = (1 : ℕ∞) := by
+@@ -477,7 +478,9 @@ theorem logDeriv_weierstrassFactor_one_div {a z : ℂ} (ha : a ≠ 0) (hz : z 
+     have hdiv : z / a = 1 := by
+       exact (sub_eq_zero.mp hzero).symm
+     exact hz ((div_eq_one_iff_eq ha).1 hdiv)
+-  rw [hE, logDeriv_mul z hf (exp_ne_zero (z / a)) (by fun_prop) (by fun_prop)]
++  rw [hE]
++  change logDeriv ((fun w : ℂ => 1 - w / a) * (fun w : ℂ => exp (w / a))) z = _
++  rw [logDeriv_mul z hf (exp_ne_zero (z / a)) (by fun_prop) (by fun_prop)]
+   have hleft : logDeriv (fun w : ℂ => 1 - w / a) z = 1 / (z - a) := by
+     rw [logDeriv_apply]
+     have hderiv : deriv (fun w : ℂ => 1 - w / a) z = -(1 / a) := by
+diff --git a/PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean b/PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean
+index 49f71a99e..6f74af598 100644
+--- a/PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean
++++ b/PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean
+@@ -72,7 +72,7 @@ lemma mem_Rect {z w : ℂ} (zRe_lt_wRe : z.re ≤ w.re) (zIm_lt_wIm : z.im ≤ w
+   exact and_assoc
+ 
+ lemma square_neg (p : ℂ) (c : ℝ) : Square p (-c) = Square p c := by
+-  simpa [Square] using Rectangle.symm
++  simpa [Square, sub_eq_add_neg] using Rectangle.symm
+ 
+ theorem Set.left_not_mem_uIoo {a b : ℝ} : a ∉ Set.uIoo a b :=
+   fun ⟨h1, h2⟩ ↦ (left_lt_sup.mp h2) (le_of_not_ge (inf_lt_left.mp h1))
+@@ -242,8 +242,10 @@ theorem Complex.nhds_hasBasis_square (p : ℂ) : (𝓝 p).HasBasis (0 < ·) (Squ
+   suffices
+       (𝓝 p.re ×ˢ 𝓝 p.im).HasBasis (0 < ·)
+         (equivRealProdCLM.symm.toHomeomorph ⁻¹' Square p ·)
+-    by simpa only [← nhds_prod_eq, Homeomorph.map_nhds_eq, Homeomorph.image_preimage]
+-      using this.map equivRealProdCLM.symm.toHomeomorph
++    by
++      convert this.map equivRealProdCLM.symm.toHomeomorph using 1 <;>
++        simp only [← nhds_prod_eq, Homeomorph.map_nhds_eq, Homeomorph.image_preimage]
++      rfl
+   apply ((nhds_basis_Icc_pos p.re).prod_same_index_mono (nhds_basis_Icc_pos p.im) ?_ ?_).congr
+   · intro; rfl
+   · intros
+diff --git a/PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean b/PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean
+index 301ccdcd5..7ec305039 100644
+--- a/PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean
++++ b/PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean
+@@ -121,21 +121,21 @@ lemma square_completion_bound {ι : Type*} [Fintype ι]
+     _ ≤ ∫ x, ∑ i, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 := by
+       apply integral_mono
+         ((hV.mul hq).integrable_of_hasCompactSupport hcq.mul_left)
+-        (integrable_finset_sum _ fun i _ => idb i)
++        (integrable_finsetSum _ fun i _ => idb i)
+       intro x
+       simpa only [Finset.sum_mul, Pi.mul_apply] using
+         mul_le_mul_of_nonneg_right (hdiv x) (sq_nonneg ‖f x‖)
+     _ = ∑ i, ∫ x, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 :=
+-      integral_finset_sum _ fun i _ => idb i
++      integral_finsetSum _ fun i _ => idb i
+     _ ≤ ∑ i, ((∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
+         (∫ x, (b i x) ^ 2 * ‖f x‖ ^ 2)) := Finset.sum_le_sum fun i _ => hbound i
+     _ = (∑ i, ∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
+         ∫ x, ∑ i, (b i x) ^ 2 * ‖f x‖ ^ 2 := by
+-      rw [Finset.sum_add_distrib, integral_finset_sum _ fun i _ => ib i]
++      rw [Finset.sum_add_distrib, integral_finsetSum _ fun i _ => ib i]
+     _ ≤ _ := by
+       apply add_le_add (le_refl _)
+       rw [← integral_const_mul]
+-      apply integral_mono (integrable_finset_sum _ fun i _ => ib i) (iq.const_mul C)
++      apply integral_mono (integrable_finsetSum _ fun i _ => ib i) (iq.const_mul C)
+       intro x
+       simpa only [Finset.sum_mul, Pi.mul_apply] using
+         mul_le_mul_of_nonneg_right (hbnd x) (sq_nonneg ‖f x‖)
+@@ -221,21 +221,21 @@ lemma square_completion_bound_of_memLp {ι : Type*} [Fintype ι]
+     linarith
+   calc
+     _ ≤ ∫ x, ∑ i, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 := by
+-      apply integral_mono hVq (integrable_finset_sum _ fun i _ => idb i)
++      apply integral_mono hVq (integrable_finsetSum _ fun i _ => idb i)
+       intro x
+       simpa only [Finset.sum_mul, Pi.mul_apply] using
+         mul_le_mul_of_nonneg_right (hdiv x) (sq_nonneg ‖f x‖)
+     _ = ∑ i, ∫ x, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 :=
+-      integral_finset_sum _ fun i _ => idb i
++      integral_finsetSum _ fun i _ => idb i
+     _ ≤ ∑ i, ((∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
+         (∫ x, (b i x) ^ 2 * ‖f x‖ ^ 2)) := Finset.sum_le_sum fun i _ => hbound i
+     _ = (∑ i, ∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
+         ∫ x, ∑ i, (b i x) ^ 2 * ‖f x‖ ^ 2 := by
+-      rw [Finset.sum_add_distrib, integral_finset_sum _ fun i _ => ib i]
++      rw [Finset.sum_add_distrib, integral_finsetSum _ fun i _ => ib i]
+     _ ≤ _ := by
+       apply add_le_add (le_refl _)
+       rw [← integral_const_mul]
+-      apply integral_mono (integrable_finset_sum _ fun i _ => ib i) (iq.const_mul C)
++      apply integral_mono (integrable_finsetSum _ fun i _ => ib i) (iq.const_mul C)
+       intro x
+       simpa only [Finset.sum_mul, Pi.mul_apply] using
+         mul_le_mul_of_nonneg_right (hbnd x) (sq_nonneg ‖f x‖)
+diff --git a/PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean b/PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean
+index 80acbe3a7..68dece6ad 100644
+--- a/PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean
++++ b/PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean
+@@ -16,9 +16,9 @@ namespace PhysProof
+ noncomputable section
+ 
+ open MeasureTheory Filter
+-open scoped Topology BigOperators ContDiff
++open scoped Topology BigOperators
+ open MeasureTheory Filter
+-open scoped Topology BigOperators ContDiff InnerProductSpace Convolution
++open scoped Topology BigOperators InnerProductSpace Convolution
+ namespace CoulombAtom
+ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
+ 
+diff --git a/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean b/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+index a589d9b8b..f090ab05a 100644
+--- a/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
++++ b/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+@@ -381,7 +381,7 @@ instance gaussianMeasureOnH_isProbabilityMeasure
+     (b : OrthonormalBasis ι ℝ H) (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
+     IsProbabilityMeasure (gaussianMeasureOnH b m S) := by
+   unfold gaussianMeasureOnH
+-  exact Measure.isProbabilityMeasure_map b.repr.symm.continuous.aemeasurable
++  infer_instance
+ 
+ open Matrix in
+ /-- The matrix quadratic form `star x ⬝ᵥ (covarianceMatrix b cov) *ᵥ x`
+diff --git a/PhysProof/Analysis/Hermitian/CauchyInterlacing.lean b/PhysProof/Analysis/Hermitian/CauchyInterlacing.lean
+index f14548154..f3e6388e6 100644
+--- a/PhysProof/Analysis/Hermitian/CauchyInterlacing.lean
++++ b/PhysProof/Analysis/Hermitian/CauchyInterlacing.lean
+@@ -796,7 +796,7 @@ private lemma check_count_two (s : ℝ) :
+     (Finset.univ.filter (fun j : Fin 2 => ![(0:ℝ), 1] j < s)).card
+       = (if (0:ℝ) < s then 1 else 0) + (if (1:ℝ) < s then 1 else 0) := by
+   rw [Finset.card_filter, Fin.sum_univ_two]
+-  simp
++  simp <;> rfl
+ 
+ -- non-degeneracy: the common value is `1`, not `0`, so the equality below has content.
+ example : (Finset.univ.filter (fun j : Fin 2 => ![(0:ℝ), 1] j < 1)).card = 1 := by
+diff --git a/PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean b/PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean
+index 5a4fbb99f..8b7b95e6d 100644
+--- a/PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean
++++ b/PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean
+@@ -266,10 +266,9 @@ theorem courant_fischer_min_max_base
+       calc (⨅ x : { x : H // x ≠ 0 }, T.rayleighQuotient (x : H))
+           ≤ T.rayleighQuotient (v : H) := ciInf_le hbddBelow_rhs ⟨(v : H), hvH_ne⟩
+         _ ≤ _ := le_ciSup_of_le hbdd_inner ⟨v, hvH_ne⟩ le_rfl
+-  -- Close: `convert hMathlib using 2` consumes hInfEq via unification
+-  -- (the ℝ-equality goal aligns to Mathlib's iInf form because
+-  -- `T.rayleighQuotient x = RCLike.re ⟪Tx, x⟫ / ‖x‖²` definitionally).
+-  convert hMathlib using 2
++  -- Rewrite the established equality before applying Mathlib's eigenvalue theorem.
++  rw [hInfEq]
++  exact hMathlib
+ 
+ /-- **Sub-helper for the inductive step.** If `v₀` is an eigenvector
+ of the self-adjoint operator `T` (i.e., `T v₀ = μ • v₀` for some
+diff --git a/PhysProof/Analysis/MargolusLevitinBound.lean b/PhysProof/Analysis/MargolusLevitinBound.lean
+index 4b693ff42..6e2204236 100644
+--- a/PhysProof/Analysis/MargolusLevitinBound.lean
++++ b/PhysProof/Analysis/MargolusLevitinBound.lean
+@@ -28,9 +28,8 @@ theorem mul_cos_le_sin_of_nonneg {x : ℝ} (hx : 0 ≤ x) (hxpi : x ≤ Real.pi)
+     · fun_prop
+     · intro y hy
+       convert ((Real.hasDerivAt_sin y).sub
+-        ((hasDerivAt_id y).mul (Real.hasDerivAt_cos y))).hasDerivWithinAt using 1
+-      simp only [id_eq]
+-      ring
++        ((hasDerivAt_id y).mul (Real.hasDerivAt_cos y))).hasDerivWithinAt using 1 <;>
++        first | rfl | (simp only [id_eq]; ring)
+     · intro y hy
+       have hy' := interior_subset hy
+       have hs := Real.sin_nonneg_of_mem_Icc hy'
+diff --git a/PhysProof/Analysis/Matrix/DeterminantDerivative.lean b/PhysProof/Analysis/Matrix/DeterminantDerivative.lean
+index 40d66c68c..727d43b93 100644
+--- a/PhysProof/Analysis/Matrix/DeterminantDerivative.lean
++++ b/PhysProof/Analysis/Matrix/DeterminantDerivative.lean
+@@ -175,8 +175,8 @@ theorem continuousOn_det {X : Type*} [TopologicalSpace X]
+     funext x
+     exact det_eq_sum_perm_row (g x)
+   rw [hrw]
+-  exact continuousOn_finset_sum _ fun σ _ =>
+-    continuousOn_const.mul (continuousOn_finset_prod _ fun i _ => hg i (σ i))
++  exact continuousOn_finsetSum _ fun σ _ =>
++    continuousOn_const.mul (continuousOn_finsetProd _ fun i _ => hg i (σ i))
+ 
+ /-! ## Jacobi's formula -/
+ 
+@@ -200,7 +200,7 @@ theorem hasDerivWithinAt_det
+           ∑ j, (∏ i ∈ Finset.univ.erase j, g t i (σ i)) • g' j (σ j)) s t := by
+     intro σ
+     exact HasDerivWithinAt.const_mul _
+-      (HasDerivWithinAt.fun_finset_prod (u := Finset.univ)
++      (HasDerivWithinAt.fun_finsetProd (u := Finset.univ)
+         (f := fun i τ => g τ i (σ i)) (f' := fun i => g' i (σ i))
+         (fun i _ => hg i (σ i)))
+   -- Sum over permutations.
+diff --git a/PhysProof/Analysis/Measure/CylindricalBasic.lean b/PhysProof/Analysis/Measure/CylindricalBasic.lean
+index d0d7aecac..d7e9271c4 100644
+--- a/PhysProof/Analysis/Measure/CylindricalBasic.lean
++++ b/PhysProof/Analysis/Measure/CylindricalBasic.lean
+@@ -209,8 +209,7 @@ marginals are the push-forwards `ν.map (ω ↦ (ω (f i))ᵢ)`; linear consiste
+ def ofMeasure (ν : Measure (WeakDual ℝ E)) [IsProbabilityMeasure ν] :
+     CylindricalMeasure E where
+   marginal _ f := ν.map (WeakDual.evalAt f)
+-  isProbabilityMeasure _ f :=
+-    Measure.isProbabilityMeasure_map (WeakDual.measurable_evalAt f).aemeasurable
++  isProbabilityMeasure _ _ := inferInstance
+   consistent f M := by
+     rw [Measure.map_map (measurable_mulVec M) (WeakDual.measurable_evalAt f)]
+     congr 1
+diff --git a/PhysProof/Analysis/Measure/Kolmogorov.lean b/PhysProof/Analysis/Measure/Kolmogorov.lean
+index 8bb44366f..4ea09ba65 100644
+--- a/PhysProof/Analysis/Measure/Kolmogorov.lean
++++ b/PhysProof/Analysis/Measure/Kolmogorov.lean
+@@ -12,6 +12,7 @@ import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
+ import Mathlib.MeasureTheory.Constructions.Polish.Basic
+ import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+ import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
++import Mathlib.Analysis.Real.Cardinality
+ import Mathlib.Tactic
+ import PhysProof.Util.AssertPureKernel
+ 
+@@ -170,7 +171,7 @@ instance bitFamily_isProbabilityMeasure (e : E ≃ᵐ (ℕ → Bool))
+     (A : Finset (I × ℕ)) : IsProbabilityMeasure (bitFamily e P A) :=
+   by
+     unfold bitFamily
+-    exact Measure.isProbabilityMeasure_map (measurable_extract e A).aemeasurable
++    infer_instance
+ 
+ /-- Consistent coordinate marginals induce consistent binary marginals. -/
+ lemma bitFamily_projective (e : E ≃ᵐ (ℕ → Bool))
+@@ -313,7 +314,7 @@ theorem projective_exists_of_cantor_equiv (e : E ≃ᵐ (ℕ → Bool))
+     ∃ μ : ProbabilityMeasure (I → E),
+       IsProjectiveLimit (α := fun _ : I => E) (μ : Measure (I → E)) P := by
+   obtain ⟨μ, hμ⟩ := exists_bit_limit e P hP
+-  refine ⟨μ.map (encodeEquiv e I).symm.measurable.aemeasurable, ?_⟩
++  refine ⟨μ.map (encodeEquiv e I).symm, ?_⟩
+   exact decoded_isProjectiveLimit e P hP (μ : Measure _) hμ
+ 
+ /-- Kolmogorov extension for real coordinates, without countability of the index set. -/
+diff --git a/PhysProof/Analysis/Measure/SignedRiesz.lean b/PhysProof/Analysis/Measure/SignedRiesz.lean
+index 33520e261..9cb496e29 100644
+--- a/PhysProof/Analysis/Measure/SignedRiesz.lean
++++ b/PhysProof/Analysis/Measure/SignedRiesz.lean
+@@ -1106,7 +1106,7 @@ lemma signedRieszPosMeasure_integral
+   -- the integrals coincide and `convert` closes definitionally.
+   convert RealRMK.integral_rieszMeasure
+             (bddPosPartExtPLMcs φ)
+-            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
++            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2 <;> rfl
+ 
+ /-- **Integral pairing for the negative part:** for any `f : C(K, ℝ)`,
+     `∫ x, f x ∂μ⁻ = bddNegPartExtCLM φ f`. Same proof shape as
+@@ -1117,7 +1117,7 @@ lemma signedRieszNegMeasure_integral
+   unfold signedRieszNegMeasure
+   convert RealRMK.integral_rieszMeasure
+             (bddNegPartExtPLMcs φ)
+-            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
++            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2 <;> rfl
+ 
+ /-! ### Final assembly: signed Riesz representation
+ 
+@@ -1273,7 +1273,7 @@ theorem signed_riesz_representation
+     -- `fc : C_c(K, ℝ)` corresponds to a `f : C(K, ℝ)` via `continuousMapEquiv.symm`.
+     have h := h_int_add (CompactlySupportedContinuousMap.continuousMapEquiv.symm fc)
+     -- The underlying functions agree pointwise.
+-    convert h using 2
++    convert h using 2 <;> rfl
+   -- Step 4: convert measure equality into signed-measure equality
+   -- and then to `μ' = signedRieszMeasure φ`.
+   -- Reformulate as: μ'.pos.toSignedMeasure - μ'.neg.toSignedMeasure
+diff --git a/PhysProof/Analysis/ModularTheory/TomitaFundamental.lean b/PhysProof/Analysis/ModularTheory/TomitaFundamental.lean
+index 07c4a816a..94d2c8920 100644
+--- a/PhysProof/Analysis/ModularTheory/TomitaFundamental.lean
++++ b/PhysProof/Analysis/ModularTheory/TomitaFundamental.lean
+@@ -92,7 +92,7 @@ lemma vectorState_star_mul (xi : H) (a : H →L[ℂ] H) :
+ omit [CompleteSpace H] in
+ lemma re_vectorState_mono (xi : H) {a b : H →L[ℂ] H} (hab : a ≤ b) :
+     (vectorStateLM xi a).re ≤ (vectorStateLM xi b).re := by
+-  have hp := ((ContinuousLinearMap.le_def a b).mp hab).re_inner_nonneg_right xi
++  have hp := (ContinuousLinearMap.le_def.mp hab).re_inner_nonneg_right xi
+   change 0 ≤ (inner ℂ xi ((b - a) xi)).re at hp
+   change (inner ℂ xi (a xi)).re ≤ (inner ℂ xi (b xi)).re
+   simpa only [ContinuousLinearMap.sub_apply, inner_sub_right, Complex.sub_re, sub_nonneg] using hp
+diff --git a/PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean b/PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean
+index 4b190b9d6..7c77b7971 100644
+--- a/PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean
++++ b/PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean
+@@ -47,7 +47,7 @@ theorem cauchyBound_le {p : ℂ[X]} {M l : ℝ} (hM : 0 ≤ M) (hl : 0 < l)
+   have hnn : p.cauchyBound ≤ M' / l' + 1 := by
+     simpa only [Polynomial.cauchyBound, add_comm] using h
+   have h' : (p.cauchyBound : ℝ) ≤ ((M' / l' + 1 : NNReal) : ℝ) := hnn
+-  simpa [M', l'] using h'
++  exact h'
+ 
+ /-- A coefficient bound and a lower bound for the leading coefficient bound all roots. -/
+ theorem norm_root_lt {p : ℂ[X]} {z : ℂ} {M l : ℝ}
+diff --git a/PhysProof/Analysis/UnboundedOperator/Adjoint.lean b/PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+index d26834447..59ba687a5 100644
+--- a/PhysProof/Analysis/UnboundedOperator/Adjoint.lean
++++ b/PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+@@ -528,7 +528,7 @@ theorem IsSelfAdjoint.isClosed {T : UnboundedOperator H}
+       -- T.toFun ⟨↑v, hmem⟩ = choose = T*.toFun v by hsa.2
+       rw [← hv]
+       have hmem' : (↑(⟨↑v, hmem⟩ : T.domain) : H) ∈ T.adjointDomain := by
+-        convert v.property using 1
++        exact v.property
+       exact Prod.ext rfl (hsa.2 ⟨↑v, hmem⟩ hmem').symm
+   rw [hset]
+   exact adjoint_isClosed T hclosable
+diff --git a/PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean b/PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean
+index 06ba1a580..ae96c509e 100644
+--- a/PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean
++++ b/PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean
+@@ -151,7 +151,8 @@ noncomputable def mulL2 (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ 
+       rw [Lp.norm_def, Lp.norm_def,
+         eLpNorm_congr_ae (MemLp.coeFn_toLp (mulL2_memLp hφ hM f))]
+       have hbound : eLpNorm (fun x => φ x * f x) 2 μ ≤ ENNReal.ofReal M * eLpNorm f 2 μ := by
+-        refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul ?_ 2
++        refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul
++          (mulL2_memLp hφ hM f).aestronglyMeasurable ?_ 2
+         filter_upwards [hM] with x hx
+         rw [norm_mul]
+         exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
+@@ -353,7 +354,8 @@ theorem mulL2_essRange_subset_spectrum [IsFiniteMeasure μ] (hφ : Measurable φ
+   have hbnd : ‖(algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) ψ‖
+       ≤ (k / 2) * ‖ψ‖ := by
+     rw [Lp.norm_def, Lp.norm_def]
+-    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2)) ?_
++    refine le_trans (ENNReal.toReal_mono ?_
++      (eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Lp.aestronglyMeasurable _) hae 2)) ?_
+     · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.memLp ψ).eLpNorm_ne_top
+     · rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
+   calc ‖(algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) ψ‖
+@@ -500,7 +502,7 @@ theorem mulL2_le_opNorm_of_lt [IsFiniteMeasure μ] (hφ : Measurable φ)
+         _ ≤ a⁻¹ * ‖φ x‖ := mul_le_mul_of_nonneg_left hax.le (by positivity)
+     · simp [Set.indicator_of_notMem hxS]
+   have he : eLpNorm (⇑ψ) 2 μ ≤ ENNReal.ofReal a⁻¹ * eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ :=
+-    eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2
++    eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Lp.aestronglyMeasurable _) hae 2
+   have hfin : eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ ≠ ∞ := (Lp.memLp _).eLpNorm_ne_top
+   have hnorm : ‖ψ‖ ≤ a⁻¹ * ‖mulL2 hφ hM hM0 ψ‖ := by
+     rw [Lp.norm_def, Lp.norm_def]
+diff --git a/PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean b/PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean
+index f6a38f601..5a4348bc1 100644
+--- a/PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean
++++ b/PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean
+@@ -6,6 +6,7 @@ PhysProof changes: namespace and import paths; Lean 4.30 compatibility.
+ See LICENSES/Apache-2.0.txt.
+ -/
+ import PhysProof.Combinatorics.PlaneColoring.Basic
++import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+ 
+ namespace PhysProof
+ 
+diff --git a/PhysProof/Foundations/InformationTheory/LossUniqueness.lean b/PhysProof/Foundations/InformationTheory/LossUniqueness.lean
+index 85947048e..edc7e1352 100644
+--- a/PhysProof/Foundations/InformationTheory/LossUniqueness.lean
++++ b/PhysProof/Foundations/InformationTheory/LossUniqueness.lean
+@@ -203,7 +203,7 @@ theorem loss_forced_to_log (F F' : ℝ → ℝ)
+       have hct := hc t ht
+       field_simp
+       linear_combination hct
+-    simpa [hGdef, hzero] using hsub
++    convert hsub using 1 <;> first | rfl | exact hzero.symm
+   have hconst : ∀ t ∈ Ioo (0:ℝ) 1, G t = G (1/2) := by
+     intro t ht
+     have hdiff : DifferentiableOn ℝ G (Ioo (0:ℝ) 1) := fun s hs =>
+diff --git a/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean b/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean
+index 2f4105f37..d1d0fc2d7 100644
+--- a/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean
++++ b/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean
+@@ -785,7 +785,6 @@ theorem reward_negative_while_models_differ :
+     push_cast; linarith
+   · intro h
+     have := congrArg (fun d => d.prob 0) h
+-    simp only at this
+     rw [e0] at this
+     have e1' : (awayLearner 1).prob 0 = 1 / 4 := by simpa using e1
+     rw [e1'] at this; norm_num at this
+diff --git a/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean b/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean
+index 6b76af1d0..23d1b7a10 100644
+--- a/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean
++++ b/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean
+@@ -530,9 +530,9 @@ theorem bfExecOne_preserves_noInput
+     | loop body =>
+       simp only [BFInstruction.noInput] at hInstr
+       simp only [bfExecOne, BFState.current] at hexec
+-      split at hexec
+-      · simp at hexec; exact hexec.1 ▸ hRest
+-      · simp at hexec
++      by_cases hzero : s.tape s.pointer == 0
++      · simp [hzero] at hexec; exact hexec.1 ▸ hRest
++      · simp [hzero] at hexec
+         rw [← hexec.1]
+         intro i hi
+         simp only [List.mem_append] at hi
+diff --git a/PhysProof/Foundations/Metatheory/SheafOfSorries.lean b/PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+index d6715b942..75f761c69 100644
+--- a/PhysProof/Foundations/Metatheory/SheafOfSorries.lean
++++ b/PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+@@ -318,7 +318,7 @@ theorem H1_cech_blocked_unconditional :
+     ?_, CechSet.TriangleWitness.h1Nontrivial_triangle⟩
+   unfold H1CechBlocked
+   refine iff_of_true CechSet.TriangleWitness.h1Nontrivial_triangle ?_
+-  exact ⟨"a", by decide,
++  exact ⟨"a", by change "a" ∈ CechSet.TriangleWitness.tops; decide,
+     ("blocked_exhibit", ProofKind.specified), by simp, rfl⟩
+ 
+ /-- **Satisfiability of the Ĥ² correspondence — degenerate instance,
+@@ -373,7 +373,7 @@ theorem H2_cech_cornucopia_unconditional :
+     CechSet.TetrahedronWitness.h2Nontrivial_tetrahedron⟩
+   unfold H2CechCornucopia
+   refine iff_of_true CechSet.TetrahedronWitness.h2Nontrivial_tetrahedron ?_
+-  exact ⟨"a", by decide,
++  exact ⟨"a", by change "a" ∈ CechSet.TetrahedronWitness.tops; decide,
+     ("cornucopia_exhibit", ProofKind.axiomDischarged), by simp, rfl⟩
+ 
+ -- ─────────────────────────────────────────────────────────────────
+diff --git a/PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean b/PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean
+index 82423e04d..8e160be8a 100644
+--- a/PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean
++++ b/PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean
+@@ -184,10 +184,12 @@ instance (n : ℕ) : DecidableRel (chainLabeledCauset n).order :=
+ 
+ -- Smoke tests (CLAUDE.md principle 6): on the 3-chain the past of the last
+ -- element is exactly the two earlier elements — `0` is in it, `2` is not.
+-example : (0 : Fin 3) ∈ (chainLabeledCauset 3).pastOfLast (by decide) :=
+-  Finset.mem_filter.2 ⟨Finset.mem_univ _, by decide⟩
+-example : (2 : Fin 3) ∉ (chainLabeledCauset 3).pastOfLast (by decide) :=
+-  fun h => absurd (Finset.mem_filter.1 h).2 (by decide)
++example : (0 : Fin 3) ∈ (chainLabeledCauset 3).pastOfLast (by decide) := by
++  change (0 : Fin 3) ∈ Finset.univ.filter (fun i : Fin 3 => i.val < 2 ∧ i ≤ 2)
++  decide
++example : (2 : Fin 3) ∉ (chainLabeledCauset 3).pastOfLast (by decide) := by
++  change (2 : Fin 3) ∉ Finset.univ.filter (fun i : Fin 3 => i.val < 2 ∧ i ≤ 2)
++  decide
+ 
+ -- ============================================================
+ -- TRANSITION RULES
+diff --git a/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean b/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
+index 48ab62e68..01d70ca09 100644
+--- a/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
++++ b/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
+@@ -358,6 +358,7 @@ theorem hingeArea_vertex {mesh : SimplicialMesh 2}
+   change hingeArea h = 1
+   unfold hingeArea simplexVolume
+   conv_lhs => rw [show h.hingeVertices.card = 1 from hc]
++  rfl
+ 
+ -- `hingeArea_vertex` instantiated on the s904 witness: the theorem is not
+ -- vacuous, a concrete `Hinge 2 _` exists and its area is the conventional 1.
+diff --git a/PhysProof/Foundations/ProofEconomy/FilterPrecision.lean b/PhysProof/Foundations/ProofEconomy/FilterPrecision.lean
+index cb60fed2b..a60788cf9 100644
+--- a/PhysProof/Foundations/ProofEconomy/FilterPrecision.lean
++++ b/PhysProof/Foundations/ProofEconomy/FilterPrecision.lean
+@@ -455,7 +455,7 @@ theorem precision_tendsto_zero_of_rare (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
+       ((tendsto_const_nhds.sub tendsto_id).mul tendsto_const_nhds)
+   have hne : (0 * c + (1 - 0) * ε) ≠ 0 := by simpa using hε.ne'
+   have h3 := h1.div h2 hne
+-  simpa [precision] using h3
++  convert h3 using 1 <;> first | rfl | simp
+ 
+ /-- **The false-pass rate a target precision requires.** For a base rate
+     strictly between 0 and 1, a filter with completeness `c > 0` delivers
+@@ -488,7 +488,7 @@ theorem searchSuccess_tendsto_one {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1) :
+     Tendsto (searchSuccess p) atTop (𝓝 1) := by
+   have h := tendsto_pow_atTop_nhds_zero_of_lt_one (sub_nonneg.2 hp1) (by linarith : 1 - p < 1)
+   have h' := (tendsto_const_nhds (x := (1 : ℝ))).sub h
+-  simpa [searchSuccess] using h'
++  convert h' using 1 <;> first | rfl | simp
+ 
+ /-- **Completeness below one still drives success to one.** Retrying against
+     a sound verifier that accepts each good attempt with probability
+diff --git a/PhysProof/Foundations/ProofEconomy/Frontier.lean b/PhysProof/Foundations/ProofEconomy/Frontier.lean
+index ca0cb6dac..6464d6f9d 100644
+--- a/PhysProof/Foundations/ProofEconomy/Frontier.lean
++++ b/PhysProof/Foundations/ProofEconomy/Frontier.lean
+@@ -378,7 +378,7 @@ theorem provableWithin_finite (concl : List α → Option S) (k : ℕ) :
+ theorem frontier_infinite {concl : List α → Option S} (hinf : {s | Provable concl s}.Infinite)
+     (k : ℕ) : {s | Provable concl s ∧ ¬ ProvableWithin concl k s}.Infinite := by
+   have := hinf.diff (provableWithin_finite concl k)
+-  simpa [Set.diff_eq, Set.setOf_and] using this
++  convert this using 1 <;> ext s <;> simp
+ 
+ /-- **Difficulty is unbounded.** For every budget, some provable statement lies
+     beyond it. Over a finite alphabet this is equivalent to its hypothesis
+diff --git a/PhysProof/Foundations/ProofEconomy/LivingNetwork.lean b/PhysProof/Foundations/ProofEconomy/LivingNetwork.lean
+index fb48a5e3c..ca71cefc9 100644
+--- a/PhysProof/Foundations/ProofEconomy/LivingNetwork.lean
++++ b/PhysProof/Foundations/ProofEconomy/LivingNetwork.lean
+@@ -257,7 +257,8 @@ theorem retraction_iff {deps : R → Set R} {A : Set R} {x r : R}
+ theorem supported_diff_iff {deps : R → Set R} {A : Set R} {x r : R} :
+     Supported deps (A \ {x}) r ↔
+       Supported deps A r ∧ ¬ Relation.ReflTransGen (DependsOn deps) r x :=
+-  ⟨fun h => ⟨h.mono (fun _ hy => hy.1), fun hdep => retraction_kills_dependents hdep h⟩,
++  ⟨fun h => ⟨h.mono (fun y (hy : y ∈ A \ {x}) => hy.1),
++      fun hdep => retraction_kills_dependents hdep h⟩,
+    fun h => supported_after_retraction h.1 h.2⟩
+ 
+ /-- Support implies accessibility: there is no infinite descending chain of
+diff --git a/PhysProof/Foundations/ProofEconomy/Renewal.lean b/PhysProof/Foundations/ProofEconomy/Renewal.lean
+index 0d662125f..4d3ed445b 100644
+--- a/PhysProof/Foundations/ProofEconomy/Renewal.lean
++++ b/PhysProof/Foundations/ProofEconomy/Renewal.lean
+@@ -613,6 +613,7 @@ theorem discounted_hasSum {P₀ s r δ : ℝ} (h : |δ * renewalRatio s r| < 1)
+   have hg := (hasSum_geometric_of_abs_lt_one h).mul_left (s * P₀)
+   convert hg using 1
+   · funext t; rw [harvest_eq]; simp only [mul_pow]; ring
++  · exact div_eq_mul_inv _ _
+ 
+ /-- The discounted closed forms, compared. With `δ < 1`, a positive stock,
+     `s < s'` and both denominators positive, the faster harvester's closed form
+@@ -706,6 +707,7 @@ theorem harvestA_hasSum {P₀ s r a : ℝ} (h₀ : 0 < s * (1 - r) - a)
+   rw [hne] at hg
+   convert hg using 1
+   · funext t; simp only [harvestA, poolA]; ring
++  · exact div_eq_mul_inv _ _
+ 
+ /-- **Effective renewal.** For `s ≠ 0`, the attempt model's closed form is the
+     per-solution model's closed form `P₀ / (1 − r_eff)` at the effective
+@@ -954,7 +956,7 @@ theorem pool_tendsto_zero {P₀ s r : ℝ} (h₀ : 0 < s * (1 - r)) (h₂ : s *
+   have habs : |renewalRatio s r| < 1 := by
+     rw [abs_lt]; unfold renewalRatio; constructor <;> linarith
+   have := (tendsto_pow_atTop_nhds_zero_of_abs_lt_one habs).const_mul P₀
+-  simpa [pool] using this
++  convert this using 1 <;> first | rfl | simp
+ 
+ /-! ## The renewable cycle (`r = 1`) -/
+ 
+diff --git a/PhysProof/Foundations/TrianglePattern.lean b/PhysProof/Foundations/TrianglePattern.lean
+index 022bbb072..8681876ba 100644
+--- a/PhysProof/Foundations/TrianglePattern.lean
++++ b/PhysProof/Foundations/TrianglePattern.lean
+@@ -111,13 +111,9 @@ asserting the three vertices project to the same Role value.
+ This is the type-level abstraction of the Triangle pattern that
+ crystallised across sessions 272–469 in `Foundations/`.
+ 
+-`@[nolint checkUnivs]` (s573): the four universe parameters (three
+-heterogeneous vertex types + the shared Role type) legitimately only
+-co-occur — the bundle is heterogeneous by design and is used with
+-explicit universe arguments. This is the false-positive case the
+-`checkUnivs` linter documents. Surfaced when the module was wired into
+-the root build (it had been orphaned). -/
+-@[nolint checkUnivs]
++The four universe parameters (three heterogeneous vertex types and the
++shared Role type) intentionally co-occur. The historical `checkUnivs`
++opt-out is unnecessary in Mathlib 4.36, which no longer registers that linter. -/
+ structure TriangleFamily where
+   /-- The first vertex's type. -/
+   V₁ : Type u₁
+diff --git a/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean b/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
+index fbb739754..21c5b1504 100644
+--- a/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
++++ b/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
+@@ -135,6 +135,7 @@ breaks: The flat trail-and-level picture hides that the real object is a connect
+ 
+ import Mathlib.Analysis.ODE.PicardLindelof
+ import Mathlib.Analysis.ODE.Gronwall
++import Mathlib.Analysis.ODE.ExistUnique
+ import Mathlib.Analysis.Calculus.TangentCone.Real
+ import Mathlib.Analysis.Calculus.Deriv.Basic
+ import Mathlib.Analysis.Calculus.Deriv.Add
+@@ -506,7 +507,7 @@ theorem abelianHorizontalLift_unique
+       intro t ht
+       have ht' : t ∈ Set.Icc (0 : ℝ) 1 := ⟨ht.1, ht.2.le⟩
+       have hd : HasDerivWithinAt (fun t => f t - g t) 0 (Set.Icc (0 : ℝ) 1) t := by
+-        simpa using (hf t ht').sub (hg t ht')
++        convert (hf t ht').sub (hg t ht') using 1 <;> simp
+       exact hd.derivWithin (uniqueDiffOn_Icc_zero_one t ht')
+   intro x hx
+   have hx0 := hconst x hx
+@@ -889,7 +890,9 @@ example : ¬ ∃ v : ℝ, HasDerivWithinAt
+ example : HasDerivWithinAt
+     (fun u : ℝ => if u ≤ (1/2 : ℝ) then u else u) (1 : ℝ)
+     (Set.Icc (0 : ℝ) 1) (1/2 : ℝ) := by
+-  simpa using hasDerivWithinAt_id ((1 : ℝ)/2) (Set.Icc (0:ℝ) 1)
++  convert hasDerivWithinAt_id ((1 : ℝ)/2) (Set.Icc (0:ℝ) 1) using 1
++  funext u
++  simp
+ 
+ /-- **Shifted FTC witness for the abelian lift.** For a continuous drift, the primitive
+     `u ↦ c + ∫ₛᵘ liftField` solves the abelian horizontal-lift ODE `ġ = liftField t` at
+@@ -1245,7 +1248,7 @@ theorem exists_isPicardLindelof_of_linear
+   · -- sup-norm bound: `‖A t x‖ ≤ M‖x‖ ≤ M(‖x₀‖ + a)` on the ball
+     intro t ht x hx
+     have hxb : ‖x‖ ≤ ‖x₀‖ + av := by
+-      have hd : dist x x₀ ≤ av := by simpa using hx
++      have hd : dist x x₀ ≤ av := hx
+       have h1 : ‖x - x₀‖ ≤ av := by rwa [dist_eq_norm] at hd
+       have h2 : ‖x‖ - ‖x₀‖ ≤ ‖x - x₀‖ := norm_sub_norm_le x x₀
+       linarith
+@@ -1502,8 +1505,7 @@ theorem horizontalLift_Icc_unique_of_linear
+     hcont₂ (hright g₂ hg₂) (fun t _ => Set.mem_univ _) h0
+   -- the state-Lipschitz constant of `x ↦ −(A t) x` is `‖A t‖₊`, weakened to `M`
+   have hlip : LipschitzWith ‖A t‖₊ (fun x : E => -(A t x)) := by
+-    have h := (-(A t)).lipschitz
+-    simpa [ContinuousLinearMap.neg_apply, nnnorm_neg] using h
++    exact (A t).lipschitzWith.neg
+   exact (hlip.weaken (by exact_mod_cast hA t ht)).lipschitzOnWith
+ 
+ /-- **Existence AND uniqueness of the chart-local linear horizontal lift on `[a,b]`.**
+@@ -1685,7 +1687,8 @@ example (g₀ : ℝ) (g : ℝ → ℝ) (hg0 : g 0 = g₀)
+     rw [h10, hc]
+     linarith
+   · have h1 : HasDerivAt (fun u : ℝ => -(10 * u)) (-10) t := by
+-      simpa using ((hasDerivAt_id t).const_mul (10 : ℝ)).neg
++      convert ((hasDerivAt_id t).const_mul (10 : ℝ)).neg using 1 <;>
++        first | rfl | norm_num
+     have h2 := (h1.exp.const_mul g₀).hasDerivWithinAt (s := Set.Icc (0 : ℝ) 1)
+     convert h2 using 1
+     simp; ring
+diff --git a/PhysProof/Geometry/FiberBundle/PrincipalBundle.lean b/PhysProof/Geometry/FiberBundle/PrincipalBundle.lean
+index b6d6a62dd..ece381357 100644
+--- a/PhysProof/Geometry/FiberBundle/PrincipalBundle.lean
++++ b/PhysProof/Geometry/FiberBundle/PrincipalBundle.lean
+@@ -222,8 +222,8 @@ theorem hasContinuousDivision_of_local_coords
+     change δ (p, q) = c i q * (c i p)⁻¹
+     rw [h1, mul_inv_cancel_right]
+   have hform : ContinuousOn (fun pq : P × P => c i pq.2 * (c i pq.1)⁻¹) W :=
+-    ((hc i).comp continuous_snd.continuousOn (fun x hx => hx.2)).mul
+-      ((hc i).comp continuous_fst.continuousOn (fun x hx => hx.1)).inv
++    ((hc i).comp continuous_snd.continuousOn (fun x (hx : x ∈ W) => hx.2)).mul
++      ((hc i).comp continuous_fst.continuousOn (fun x (hx : x ∈ W) => hx.1)).inv
+   have hon : ContinuousOn δ (W ∩ F) := (hform.mono Set.inter_subset_left).congr heq
+   -- `W ∩ F` is a neighbourhood of `pq` within `F`.
+   have hnhds : W ∩ F ∈ nhdsWithin pq F :=
+diff --git a/PhysProof/Mathlib/SchurHadamard.lean b/PhysProof/Mathlib/SchurHadamard.lean
+index e2213003d..270b8f8ff 100644
+--- a/PhysProof/Mathlib/SchurHadamard.lean
++++ b/PhysProof/Mathlib/SchurHadamard.lean
+@@ -1,7 +1,7 @@
+ /-
+ Copyright (c) 2026 TJHeeringa. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSES/Apache-2.0.txt.
+-Authors: TJHeeringa (Mathlib PR #37297; backported verbatim into PhysProof)
++Authors: TJHeeringa (Mathlib PR #37297); PhysProof compatibility update
+ -/
+ 
+ /- @dashboard
+@@ -11,8 +11,8 @@ phase: 0
+ difficulty: medium
+ blocks:
+ blockedBy:
+-desc: Verbatim backport of Mathlib PR #37297 (Schur product theorem for Hadamard product). PhysProof is pinned to v4.30.0-rc1 which predates the PR.
+-relevance: Matrix.PosSemidef.hadamard, Matrix.PosDef.hadamard, and the Kronecker-sandwich rewrites (dotProduct_hadamard_mulVec_eq_kronecker). Will be deleted when PhysProof upgrades past PR #37297.
++desc: Schur product theorem supplied by Mathlib 4.36, with the original general bilinear identities retained in the PhysProof compatibility namespace.
++relevance: Stable import for Matrix.PosSemidef.hadamard, Matrix.PosDef.hadamard, and the original nonassociative Kronecker-sandwich identities.
+ ref: Schur 1911; Mathlib PR #37297 by TJHeeringa
+ links:
+   - Choudhury-Vishwakarma 2020: Sharp nonzero lower bounds for the Schur product theorem | https://arxiv.org/abs/1910.03537 | paper
+@@ -22,15 +22,21 @@ contagion: 0
+ ---
+ # Schur Product Theorem (Hadamard)
+ 
+-Mathlib-gap backport required by PhysProof downstream. See narrative for context.
++Compatibility import retained for PhysProof downstream. See narrative for context.
+ -/
+ 
+ /- NARRATIVE
+-This file is a verbatim backport of Mathlib pull request #37297 by TJHeeringa: the Schur product theorem, which states that the Hadamard (entrywise) product of two positive-semidefinite matrices is again positive semidefinite. PhysProof is pinned to Mathlib v4.30.0-rc1, which does not yet contain the PR, and the theorem is needed inline so that the PermanentPosSemidef module can reduce the permanent bound to a tensor-of-PSD-matrices argument. The canonical proof uses the vectorization of a PSD matrix M as M = sum_i (u_i u_i^*) and the identity (A circ B) = diag(vec a)^T (A otimes B) diag(vec a), turning the Hadamard product into a Kronecker sandwich between "vectorized diagonals". The backport will be deleted when PhysProof upgrades past the Mathlib pin that includes PR #37297.
++This file originally backported Mathlib pull request #37297 by TJHeeringa:
++the Schur product theorem for the Hadamard product. Mathlib 4.36 now supplies
++the same positive-semidefinite and positive-definite results, so PhysProof
++uses those upstream declarations through this stable import. The original
++Kronecker bilinear identities allowed a nonassociative semiring, while the
++upstream versions currently assume a semiring. Those two more general
++statements are preserved in PhysProof.SchurHadamard with their original proofs.
+ -/
+ 
+ /- PLAIN
+-Picture two spreadsheets of the same shape, each a kind of consistency table that always passes a balance check (no way of weighting its rows ever sums to a negative total). This file proves that if you multiply the two tables cell-by-cell into a single new table — the **Hadamard product** — the result still passes that very same balance check. It is the entrywise-multiply-and-stay-consistent fact (the **Schur product theorem**), fully proved here with no gaps, and borrowed temporarily from a newer version of the math library.
++Picture two spreadsheets of the same shape, each a kind of consistency table that always passes a balance check (no way of weighting its rows ever sums to a negative total). This file provides the theorem that if you multiply the two tables cell-by-cell into a single new table — the **Hadamard product** — the result still passes that very same balance check. It is the entrywise-multiply-and-stay-consistent fact (the **Schur product theorem**), fully proved with no gaps in the math library, alongside the original general bilinear identities retained here.
+ confidence: 72
+ breaks: The 'balance check' only gestures at positive-semidefinite (a non-negative quadratic form / non-negative eigenvalues), and the grids show nothing of the Kronecker-sandwich vectorization the proof actually rides on.
+ <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+@@ -74,61 +80,19 @@ import Mathlib.LinearAlgebra.Matrix.Vec
+ import Mathlib.LinearAlgebra.Matrix.PosDef
+ 
+ /-!
+-# Schur product theorem for the Hadamard product (backport of Mathlib PR #37297)
++# Schur product theorem compatibility import
+ 
+-PhysProof is pinned to Mathlib `v4.30.0-rc1`, which does not yet contain
+-[Mathlib PR #37297](https://github.com/leanprover-community/mathlib4/pull/37297)
+-"Schur product theorem for Hadamard product" by TJHeeringa. This file mirrors
+-that PR verbatim so the result can be used inside PhysProof.
+-
+-## Main results
+-
+-* `Matrix.IsHermitian.hadamard` — the Hadamard product preserves Hermitian-ness.
+-* `Matrix.dotProduct_hadamard_mulVec_eq_kronecker` — rewrites a Hadamard
+-  sandwich as a Kronecker sandwich between "vectorized diagonals".
+-* `Matrix.star_dotProduct_hadamard_mulVec_eq_kronecker` — `star`-variant.
+-* `Matrix.PosSemidef.hadamard` — Schur product theorem (positive semidefinite).
+-* `Matrix.PosDef.hadamard` — Schur product theorem (positive definite).
+-
+-Once PhysProof moves to a Mathlib pin that includes PR #37297, this file
+-can be deleted and every downstream import swapped to
+-`Mathlib.Analysis.Matrix.Order`.
+-
+-## References
+-
+-* Schur, J. (1911). "Bemerkungen zur Theorie der beschränkten Bilinearformen
+-  mit unendlich vielen Veränderlichen." *Journal für die Reine und Angewandte
+-  Mathematik*, 1911(140), 1–28.
++Mathlib 4.36 supplies the Schur product theorem from PR #37297. Keep this
++module as a stable import and preserve the original nonassociative versions
++of the two bilinear identities under `PhysProof.SchurHadamard`.
+ -/
+ 
+-namespace Matrix
+-
+-open scoped Kronecker ComplexOrder
+-
+-variable {α R 𝕜 m n ι : Type*}
++namespace PhysProof.SchurHadamard
+ 
+-/-! ### Diagonal · map star helper -/
++open Matrix
++open scoped Kronecker
+ 
+-section MapDiagonalStar
+-variable [AddMonoid α] [StarAddMonoid α] [DecidableEq n]
+-
+-/-- `(diagonal d).map star = diagonal (star d)`, where `star` on the right is
+-    the pointwise `Pi.star`. A convenience lemma used in
+-    `star_dotProduct_hadamard_mulVec_eq_kronecker`. -/
+-theorem map_diagonal_star (d : n → α) :
+-    (diagonal d).map (star : α → α) = diagonal (star d) :=
+-  diagonal_map (star_zero _)
+-
+-end MapDiagonalStar
+-
+-/-! ### Hadamard preserves Hermitian -/
+-
+-/-- The Hadamard (entrywise) product of two Hermitian matrices is Hermitian. -/
+-theorem IsHermitian.hadamard [CommMonoid α] [StarMul α] {A B : Matrix n n α}
+-    (hA : A.IsHermitian) (hB : B.IsHermitian) : (A ⊙ B).IsHermitian := by
+-  rw [IsHermitian, conjTranspose_hadamard, hB.eq, hA.eq, hadamard_comm]
+-
+-/-! ### Kronecker reduction identities -/
++variable {R m n : Type*}
+ 
+ /-- A Hadamard sandwich expressed via a Kronecker sandwich between
+     vectorized diagonal matrices. -/
+@@ -148,64 +112,13 @@ theorem star_dotProduct_hadamard_mulVec_eq_kronecker
+       star (vec (diagonal x)) ⬝ᵥ (A ⊗ₖ B) *ᵥ vec (diagonal x') := by
+   rw [dotProduct_hadamard_mulVec_eq_kronecker, ← map_diagonal_star, star_vec]
+ 
+-end Matrix
+-
+-/-! ### Small Finset helper -/
+-
+-namespace Finset
+-variable {α : Type*}
+-
+-/-- Restricting a finset to its own membership predicate is defeq to its attach. -/
+-@[simp]
+-theorem subtype_mem_eq_attach (s : Finset α) [DecidablePred (· ∈ s)] :
+-    s.subtype (· ∈ s) = s.attach := by
+-  ext; simp
+-
+-end Finset
+-
+-/-! ### The Schur product theorem -/
+-
+-namespace Matrix
+-
+-open scoped Kronecker ComplexOrder
+-
+-variable {𝕜 ι : Type*} [RCLike 𝕜]
+-
+-/-- [**Schur product theorem**][schur1911] (positive semidefinite version): the Hadamard
+-    (entrywise) product of positive semidefinite matrices is positive semidefinite. -/
+-theorem PosSemidef.hadamard {A B : Matrix ι ι 𝕜}
+-    (hA : A.PosSemidef) (hB : B.PosSemidef) : (A ⊙ B).PosSemidef := by
+-  classical
+-  refine ⟨hA.isHermitian.hadamard hB.isHermitian, fun x ↦ ?_⟩
+-  have hAB : ((A ⊙ B).submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosSemidef := by
+-    have hAs := hA.submatrix ((↑) : x.support → ι)
+-    have hBs := hB.submatrix ((↑) : x.support → ι)
+-    rw [submatrix_hadamard, posSemidef_iff_dotProduct_mulVec]
+-    refine ⟨hAs.isHermitian.hadamard hBs.isHermitian, fun y ↦ ?_⟩
+-    rw [star_dotProduct_hadamard_mulVec_eq_kronecker]
+-    exact (hAs.kronecker hBs).dotProduct_mulVec_nonneg _
+-  simpa [Finsupp.sum, ← Finset.sum_attach x.support, ← Finset.subtype_mem_eq_attach,
+-    ← Finsupp.subtypeDomain_apply, ← Finsupp.support_subtypeDomain] using hAB.2 _
+-
+-/-- **Schur product theorem**: the Hadamard (entrywise) product of positive definite
+-    matrices is positive definite. -/
+-theorem PosDef.hadamard {A B : Matrix ι ι 𝕜}
+-    (hA : A.PosDef) (hB : B.PosDef) : (A ⊙ B).PosDef := by
+-  classical
+-  refine ⟨hA.isHermitian.hadamard hB.isHermitian, fun x hx ↦ ?_⟩
+-  have hAB : ((A ⊙ B).submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosDef := by
+-    have hAs : (A.submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosDef :=
+-      hA.submatrix Subtype.coe_injective
+-    have hBs : (B.submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosDef :=
+-      hB.submatrix Subtype.coe_injective
+-    rw [submatrix_hadamard, posDef_iff_dotProduct_mulVec]
+-    refine ⟨hAs.isHermitian.hadamard hBs.isHermitian, fun y hy ↦ ?_⟩
+-    rw [star_dotProduct_hadamard_mulVec_eq_kronecker]
+-    exact (hAs.kronecker hBs).dotProduct_mulVec_pos <| by simpa
+-  simp_rw [RCLike.star_def, hadamard_apply, Finsupp.sum,
+-    ← Finset.sum_attach x.support, ← Finset.subtype_mem_eq_attach,
+-    ← Finsupp.subtypeDomain_apply, ← Finsupp.support_subtypeDomain]
+-  refine hAB.2 ?_
+-  simpa [← Finsupp.support_nonempty_iff] using Finsupp.support_nonempty_iff.mpr hx
+-
+-end Matrix
++
++end PhysProof.SchurHadamard
++
++#check Matrix.map_diagonal_star
++#check Matrix.IsHermitian.hadamard
++#check Matrix.PosSemidef.hadamard
++#check Matrix.PosDef.hadamard
++#check Finset.subtype_mem_eq_attach
++#check PhysProof.SchurHadamard.dotProduct_hadamard_mulVec_eq_kronecker
++#check PhysProof.SchurHadamard.star_dotProduct_hadamard_mulVec_eq_kronecker
+diff --git a/PhysProof/Physics/Classical/Lagrangian.lean b/PhysProof/Physics/Classical/Lagrangian.lean
+index 248fa7b40..2182f3f94 100644
+--- a/PhysProof/Physics/Classical/Lagrangian.lean
++++ b/PhysProof/Physics/Classical/Lagrangian.lean
+@@ -420,7 +420,7 @@ private lemma fderiv_uncurry_lagrangian_eq (L : AutonomousLagrangian ℝ) (qt vt
+         ((fderiv ℝ Φ (qt, vt)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) qt := by
+       have := HasFDerivAt.comp qt hL.differentiableAt.hasFDerivAt
+         (hasFDerivAt_prodMk_left (𝕜 := ℝ) qt vt)
+-      simpa only [Function.comp_def] using this
++      convert this using 1 <;> rfl
+     rw [show ((ηt, (0 : ℝ)) : ℝ × ℝ) = ContinuousLinearMap.inl ℝ ℝ ℝ ηt from by
+       simp [ContinuousLinearMap.inl_apply]]
+     rw [← ContinuousLinearMap.comp_apply, h1.fderiv.symm]; exact fderiv_eq_deriv_mul
+@@ -428,7 +428,7 @@ private lemma fderiv_uncurry_lagrangian_eq (L : AutonomousLagrangian ℝ) (qt vt
+         ((fderiv ℝ Φ (qt, vt)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) vt := by
+       have := HasFDerivAt.comp vt hL.differentiableAt.hasFDerivAt
+         (hasFDerivAt_prodMk_right (𝕜 := ℝ) qt vt)
+-      simpa only [Function.comp_def] using this
++      convert this using 1 <;> rfl
+     rw [show (((0 : ℝ), v't) : ℝ × ℝ) = ContinuousLinearMap.inr ℝ ℝ ℝ v't from by
+       simp [ContinuousLinearMap.inr_apply]]
+     rw [← ContinuousLinearMap.comp_apply, h2.fderiv.symm]; exact fderiv_eq_deriv_mul
+diff --git a/PhysProof/Physics/Classical/YangMillsClassical.lean b/PhysProof/Physics/Classical/YangMillsClassical.lean
+index f800d9639..1370cfde5 100644
+--- a/PhysProof/Physics/Classical/YangMillsClassical.lean
++++ b/PhysProof/Physics/Classical/YangMillsClassical.lean
+@@ -720,7 +720,7 @@ theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
+   simp only [covariantDerivative, fieldStrength]
+   -- == Part 1: Smoothness infrastructure ==
+   have hAi : ∀ i, ContDiff ℝ ⊤ (fun y => A.toFun y i) := fun i =>
+-    (contDiff_apply ℝ gAlg i).comp A.smooth
++    (contDiff_apply ℝ (fun _ : Fin 4 => gAlg) i).comp A.smooth
+   have hfAi : ∀ i, ContDiff ℝ ⊤ (fderiv ℝ (fun y => A.toFun y i)) := fun i =>
+     (hAi i).fderiv_right le_top
+   -- == Part 2: fderiv expansion of field-strength components ==
+diff --git a/PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean b/PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean
+index cb98d451a..93f85aaae 100644
+--- a/PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean
++++ b/PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean
+@@ -113,7 +113,7 @@ theorem population_hasDerivAt {a : ℝ → ℂ} {da : ℂ} {t : ℝ}
+     HasDerivAt (fun s => population (a s)) (2 * (star (a t) * da).re) t := by
+   have hr := (hasDerivAt_re ha).mul (hasDerivAt_re ha)
+   have hi := (hasDerivAt_im ha).mul (hasDerivAt_im ha)
+-  convert hr.add hi using 1
++  convert hr.add hi using 1 <;> try rfl
+   simp [mul_re]
+   ring
+ 
+@@ -139,7 +139,8 @@ theorem population_transfer {h EL ER K t : ℝ} {a b : ℝ → ℂ}
+ theorem total_population_hasDerivAt {h EL ER K t : ℝ} {a b : ℝ → ℂ}
+     (hab : CoupledAt h EL ER K a b t) :
+     HasDerivAt (fun s => population (a s) + population (b s)) 0 t := by
+-  simpa using (population_transfer hab).1.add (population_transfer hab).2
++  convert (population_transfer hab).1.add (population_transfer hab).2 using 1 <;>
++    first | rfl | simp
+ 
+ theorem total_population_conserved {h EL ER K : ℝ} {a b : ℝ → ℂ}
+     (hab : ∀ t, CoupledAt h EL ER K a b t) (s t : ℝ) :
+@@ -229,7 +230,7 @@ noncomputable def resonant (a₀ b₀ : ℂ) (t : ℝ) : ℂ :=
+ theorem resonant_hasDerivAt (a₀ b₀ : ℂ) (t : ℝ) :
+     HasDerivAt (resonant a₀ b₀) (I * resonant b₀ a₀ t) t := by
+   convert ((Real.hasDerivAt_cos t).ofReal_comp.mul_const a₀).add
+-    (((Real.hasDerivAt_sin t).ofReal_comp.const_mul I).mul_const b₀) using 1
++    (((Real.hasDerivAt_sin t).ofReal_comp.const_mul I).mul_const b₀) using 1 <;> try rfl
+   simp [resonant]
+   ring_nf
+   simp [I_sq, sub_eq_add_neg]
+diff --git a/PhysProof/Physics/CondensedMatter/TorsionalResonance.lean b/PhysProof/Physics/CondensedMatter/TorsionalResonance.lean
+index 14b3eb9a5..40e7893a1 100644
+--- a/PhysProof/Physics/CondensedMatter/TorsionalResonance.lean
++++ b/PhysProof/Physics/CondensedMatter/TorsionalResonance.lean
+@@ -52,16 +52,18 @@ def stiffness (k b g : ℝ) : ℝ := k-b^2*g
+ theorem torque_derivative (k b z g : ℝ) (F : ℝ → ℝ) (hF : HasDerivAt F g z) :
+     HasDerivAt (torque k b z F) (-stiffness k b g) 0 := by
+   have hz : HasDerivAt (fun x : ℝ => z-b*x) (-b) 0 := by
+-    simpa using (hasDerivAt_const 0 z).sub ((hasDerivAt_id 0).const_mul b)
++    convert (hasDerivAt_const 0 z).sub ((hasDerivAt_id 0).const_mul b) using 1 <;>
++      first | rfl | simp
+   have hc := (show HasDerivAt F g (z-b*0) by simpa using hF).comp 0 hz
+   have h := ((hasDerivAt_id (0 : ℝ)).const_mul (-k)).sub
+     ((hc.sub_const (F z)).const_mul b)
+-  convert h using 1 <;> simp [torque, stiffness] <;> ring
++  convert h using 1 <;> first | rfl | (simp [torque, stiffness]; ring)
+ 
+ def affineForce (F0 g : ℝ) (z : ℝ) : ℝ := F0+g*z
+ 
+ theorem affine_force_derivative (F0 g z : ℝ) : HasDerivAt (affineForce F0 g) g z := by
+-  convert ((hasDerivAt_id z).const_mul g).const_add F0 using 1 <;> simp [affineForce]
++  convert ((hasDerivAt_id z).const_mul g).const_add F0 using 1 <;>
++    first | rfl | simp [affineForce]
+ 
+ theorem affine_torque (k b z F0 g x : ℝ) :
+     torque k b z (affineForce F0 g) x = -stiffness k b g*x := by
+@@ -77,12 +79,12 @@ def modeVelocity (A w : ℝ) (t : ℝ) : ℝ := -A*w*Real.sin (w*t)
+ 
+ theorem mode_derivative (A w t : ℝ) : HasDerivAt (mode A w) (modeVelocity A w t) t := by
+   have h := (((hasDerivAt_id t).const_mul w).cos).const_mul A
+-  convert h using 1 <;> simp [mode, modeVelocity] <;> ring
++  convert h using 1 <;> first | rfl | (simp [mode, modeVelocity]; ring)
+ 
+ theorem mode_velocity_derivative (A w t : ℝ) :
+     HasDerivAt (modeVelocity A w) (-w^2*mode A w t) t := by
+   have h := (((hasDerivAt_id t).const_mul w).sin).const_mul (-A*w)
+-  convert h using 1 <;> simp [mode, modeVelocity] <;> ring
++  convert h using 1 <;> first | rfl | (simp [mode, modeVelocity]; ring)
+ 
+ def frequency (I K : ℝ) : ℝ := Real.sqrt (K/I)
+ 
+diff --git a/PhysProof/Physics/QFT/Axioms/PoincareGroup.lean b/PhysProof/Physics/QFT/Axioms/PoincareGroup.lean
+index 3534f60fd..26eb94702 100644
+--- a/PhysProof/Physics/QFT/Axioms/PoincareGroup.lean
++++ b/PhysProof/Physics/QFT/Axioms/PoincareGroup.lean
+@@ -658,7 +658,7 @@ private theorem sl2cToLorentzMatrix_preserves_metric (A : SL2C) :
+   · -- M is symmetric
+     ext i j
+     have hη := minkowskiMetric_symm
+-    simp only [hM_def, transpose_apply, sub_apply, mul_apply, Fin.sum_univ_four]
++    simp only [hM_def, transpose_apply, Matrix.sub_apply, mul_apply, Fin.sum_univ_four]
+     fin_cases i <;> fin_cases j <;> simp_all (config := { decide := true }) <;> ring
+   · -- x^T M x = 0 for all x
+     intro x
+@@ -707,7 +707,8 @@ private lemma sl2c_cayley_hamilton (A : SL2C) :
+   have hdet : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
+     have := A.prop; rw [det_fin_two] at this; exact this
+   ext i j
+-  simp only [mul_apply, Fin.sum_univ_two, smul_apply, smul_eq_mul, sub_apply, one_apply]
++  simp only [mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
++    Matrix.sub_apply, one_apply]
+   fin_cases i <;> fin_cases j <;> simp (config := { decide := true })
+   · linear_combination -hdet
+   · ring
+@@ -744,7 +745,9 @@ private lemma sl2c_has_sqrt_of_trace (A : SL2C)
+     have expand : (A.val + 1) * (A.val + 1) = A.val * A.val + A.val + A.val + 1 := by
+       simp [Matrix.add_mul, Matrix.mul_add]; abel
+     rw [expand, hCH, add_smul]
+-    ext i j; simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, one_apply]; ring
++    ext i j
++    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, one_apply]
++    ring
+   rw [hAI_sq, smul_smul, inv_mul_cancel₀ htr, one_smul]
+ 
+ /-- For a square B * B, det(Λ(B * B)) = det(Λ(B))² = 1. -/
+@@ -1088,14 +1091,13 @@ theorem jostPath_one :
+ 
+ /-- The Jost path is continuous in the real parameter `t`. -/
+ theorem jostPath_continuous : Continuous jostPath := by
+-  unfold jostPath
+-  refine Continuous.add ?_ ?_
+-  · refine Continuous.smul ?_ continuous_const
+-    refine Complex.continuous_ofReal.comp ?_
+-    exact Real.continuous_cos.comp (continuous_id.mul continuous_const)
+-  · refine Continuous.smul ?_ continuous_const
+-    refine Complex.continuous_ofReal.comp ?_
+-    exact Real.continuous_sin.comp (continuous_id.mul continuous_const)
++  have hc : Continuous (fun t : ℝ => (Real.cos (t * Real.pi) : ℂ)) :=
++    Complex.continuous_ofReal.comp (Real.continuous_cos.comp
++      (continuous_id.mul continuous_const))
++  have hs : Continuous (fun t : ℝ => (Real.sin (t * Real.pi) : ℂ)) :=
++    Complex.continuous_ofReal.comp (Real.continuous_sin.comp
++      (continuous_id.mul continuous_const))
++  exact (hc.smul continuous_const).add (hs.smul continuous_const)
+ 
+ /-- Algebraic helper for `jostPath_metric_preserve`: from
+     `Aᵀ·η + η·A = 0` and `A·A = -1`, deduce `Aᵀ·η·A = η`. -/
+diff --git a/PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean b/PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean
+index 949d070cd..bf010ea5d 100644
+--- a/PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean
++++ b/PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean
+@@ -289,6 +289,7 @@ def blockPermConfig (n : ℕ) (σ : Equiv.Perm (Fin n)) (x : Configuration n) :
+   rw [blockPermConfig_coord]
+   apply congrArg (WithLp.equiv 2 (Fin (4 * n) → ℝ) x)
+   ext
++  change 4 * ((i : ℕ) / 4) + (i : ℕ) % 4 = (i : ℕ)
+   simp [Nat.div_add_mod]
+ 
+ theorem blockPermConfig_symm_apply (n : ℕ) (σ : Equiv.Perm (Fin n))
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean b/PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean
+index 0e0ee8230..9a0d7a585 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean
+@@ -155,7 +155,7 @@ theorem continuous_edgeFactor (eb : E × Bool) :
+   unfold edgeFactor
+   by_cases h : eb.2
+   · simpa [h] using (continuous_apply eb.1)
+-  · simpa [h] using (continuous_apply eb.1).inv
++  · simpa [h] using (continuous_apply (A := fun _ : E => GaugeGroup N) eb.1).fun_inv
+ 
+ /-- **The plaquette holonomy**: the literal ordered product of the four
+ oriented edge factors — order written out because `SU(N)` does not
+@@ -189,7 +189,7 @@ omit [Fintype E] in
+ theorem continuous_wilsonGibbsAction (P : Finset (Fin 4 → E × Bool)) :
+     Continuous (wilsonGibbsAction (N := N) (E := E) P) := by
+   unfold wilsonGibbsAction
+-  refine continuous_finset_sum _ fun p _ => ?_
++  refine continuous_finsetSum _ fun p _ => ?_
+   refine Continuous.sub continuous_const (Continuous.mul continuous_const ?_)
+   exact Complex.continuous_re.comp
+     ((continuous_subtype_val.comp (continuous_plaqHolonomy p)).matrix_trace)
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean b/PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean
+index e400ec7f8..e65541d13 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean
+@@ -72,7 +72,7 @@ theorem integrable_pairing [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+   apply Integrable.mono' (integrable_const (|C| * (|F| * |G|)))
+     ((hc.comp measurable_fst).mul (hfm.mul hgm)).aestronglyMeasurable
+   exact Filter.Eventually.of_forall fun p => by
+-    simp only [Real.norm_eq_abs, abs_mul]
++    simp only [Pi.mul_apply, Function.comp_apply, Real.norm_eq_abs, abs_mul]
+     exact mul_le_mul
+       ((hC p.1).trans (le_abs_self C))
+       (mul_le_mul ((hF p.1 p.2.1).trans (le_abs_self F))
+diff --git a/PhysProof/Physics/Quantum/BranchingStateCuts.lean b/PhysProof/Physics/Quantum/BranchingStateCuts.lean
+index bab105508..561d42991 100644
+--- a/PhysProof/Physics/Quantum/BranchingStateCuts.lean
++++ b/PhysProof/Physics/Quantum/BranchingStateCuts.lean
+@@ -127,7 +127,7 @@ theorem overlap_le [Nonempty α] (θ : α → ℝ) (r : ℝ)
+   let i : α := Classical.choice inferInstance
+   calc
+     overlap θ ≤ ∏ j ∈ ({i} : Finset α), Real.cos (θ j) :=
+-      Finset.prod_le_prod_of_subset_of_le_one (Finset.subset_univ _)
++      Finset.prod_le_prod_of_subset_of_le_one₀ (Finset.subset_univ _)
+         (fun j _ => h0 j) (fun j _ _ => (hr j).trans hr1)
+     _ = Real.cos (θ i) := by simp
+     _ ≤ r := hr i
+diff --git a/PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean b/PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean
+index c1163d72d..7e3629a67 100644
+--- a/PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean
++++ b/PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean
+@@ -118,7 +118,8 @@ theorem finiteLaguerre_equation {N : ℕ} (hN : SupportedRadialDegree N) (g l :
+ 
+ theorem finiteLaguerre_degree {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
+     (finiteLaguerre N g l).natDegree ≤ N := by
+-  rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;> compute_degree!
++  rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;>
++    simp only [← map_mul, ← map_add, ← map_ofNat] <;> compute_degree!
+ 
+ theorem finiteLaguerre_top {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
+     (finiteLaguerre N g l).coeff N = (2 * l) ^ N := by
+diff --git a/PhysProof/Physics/Quantum/DirichletBox.lean b/PhysProof/Physics/Quantum/DirichletBox.lean
+index 06ced9248..bcbd39be8 100644
+--- a/PhysProof/Physics/Quantum/DirichletBox.lean
++++ b/PhysProof/Physics/Quantum/DirichletBox.lean
+@@ -116,7 +116,7 @@ theorem dirichlet_mode_quantized (L k : ℝ) (hL : 0 < L) (f : ℝ → ℝ)
+   -- regularity
+   have hf1 : Differentiable ℝ f := hf.differentiable (by norm_num)
+   have hf2 : Differentiable ℝ (deriv f) := by
+-    have h := (contDiff_succ_iff_deriv (n := 1)).mp (by simpa using hf)
++    have h := (contDiff_succ_iff_deriv (n := 1)).mp (by convert hf using 1 <;> norm_num)
+     exact h.2.2.differentiable (by norm_num)
+   have hdf : ∀ x, HasDerivAt f (deriv f x) x := fun x => (hf1 x).hasDerivAt
+   have hddf : ∀ x, HasDerivAt (deriv f) (-(k ^ 2) * f x) x := by
+@@ -124,11 +124,11 @@ theorem dirichlet_mode_quantized (L k : ℝ) (hL : 0 < L) (f : ℝ → ℝ)
+   have hsin : ∀ x, HasDerivAt (fun x => Real.sin (k * x)) (Real.cos (k * x) * k) x := by
+     intro x
+     have := (Real.hasDerivAt_sin (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    convert this using 1 <;> first | rfl | simp
+   have hcos : ∀ x, HasDerivAt (fun x => Real.cos (k * x)) (-Real.sin (k * x) * k) x := by
+     intro x
+     have := (Real.hasDerivAt_cos (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    convert this using 1 <;> first | rfl | simp
+   -- invariant A
+   set A : ℝ → ℝ := fun x => deriv f x * Real.cos (k * x) + k * f x * Real.sin (k * x) with hA
+   have hAd : ∀ x, HasDerivAt A 0 x := by
+@@ -176,7 +176,8 @@ theorem dirichlet_mode_quantized (L k : ℝ) (hL : 0 < L) (f : ℝ → ℝ)
+       intro x
+       have h := (hdf x).sub ((hasDerivAt_id x).const_mul (deriv f 0))
+       convert h using 1
+-      rw [hconst x]; simp
++      · rfl
++      · rw [hconst x]; simp
+     have hlin : ∀ x, f x = deriv f 0 * x := by
+       intro x
+       have := const_of_hasDerivAt_zero C hCd x
+@@ -275,11 +276,11 @@ theorem sin_deriv2 (k x : ℝ) :
+   have h1 : deriv (fun x => Real.sin (k * x)) = fun x => k * Real.cos (k * x) := by
+     funext y
+     have := (Real.hasDerivAt_sin (k * y)).comp y ((hasDerivAt_id y).const_mul k)
+-    simpa [mul_comm] using this.deriv
++    convert this.deriv using 1 <;> first | rfl | ring
+   rw [h1]
+   have h2 : HasDerivAt (fun x => Real.cos (k * x)) (-Real.sin (k * x) * k) x := by
+     have := (Real.hasDerivAt_cos (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    convert this using 1 <;> first | rfl | simp
+   rw [(h2.const_mul k).deriv]; ring
+ 
+ /-- The `(n+1)`-th sine mode of `[0, L]`, `sin((n+1)πx/L)`: an EXISTENCE
+diff --git a/PhysProof/Physics/Quantum/HilbertSpaceQM.lean b/PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+index fef3dac0c..182c9c353 100644
+--- a/PhysProof/Physics/Quantum/HilbertSpaceQM.lean
++++ b/PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+@@ -648,7 +648,8 @@ theorem survivalAmplitude_hasDerivAt (H_op : Observable H) (ψ : QuantumState H)
+       ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1))) t :=
+     timeEvolution_hasDerivAt_apply H_op ψ t
+   have h := hf.inner ℂ hg
+-  simpa only [survivalAmplitude, inner_smul_right, inner_zero_left, add_zero] using h
++  convert h using 1 <;>
++    first | rfl | simp only [survivalAmplitude, inner_smul_right, inner_zero_left, add_zero]
+ 
+ /-- The **initial slope** of the survival amplitude is `-i⟨H⟩`: `A'(0) = -i·⟨H⟩_ψ`.
+ A corollary of `survivalAmplitude_hasDerivAt` at `t = 0` with the reality of
+@@ -859,7 +860,7 @@ theorem survivalProbability_hasDerivAt (H_op : Observable H) (ψ : QuantumState
+       (2 * inner (𝕜 := ℝ) (survivalAmplitude H_op ψ t)
+         (-Complex.I * inner (𝕜 := ℂ) ψ.1 (H_op.op (timeEvolution H_op t ψ.1)))) t := by
+   have h := (survivalAmplitude_hasDerivAt H_op ψ t).norm_sq
+-  simpa [survivalProbability] using h
++  convert h using 1 <;> rfl
+ 
+ /-- **Mandelstam–Tamm rate inequality** (the analytic heart): the survival
+ probability changes no faster than the energy spread allows,
+@@ -1002,7 +1003,7 @@ theorem survivalAngle_hasDerivAt_lobe (H_op : Observable H) (ψ : QuantumState H
+   have h1mP_pos : 0 < 1 - P t := by linarith
+   have hs1mP_pos : 0 < Real.sqrt (1 - P t) := Real.sqrt_pos.mpr h1mP_pos
+   refine ⟨-(1 / Real.sqrt (1 - (Real.sqrt (P t)) ^ 2)) * (D / (2 * Real.sqrt (P t))), ?_, ?_⟩
+-  · simpa [Function.comp] using hcomp
++  · convert hcomp using 1 <;> rfl
+   · rw [hsq]
+     have hbound : |D| ≤ 2 * stdDev H_op ψ * Real.sqrt (P t * (1 - P t)) := by
+       have := survivalProbability_deriv_abs_le H_op ψ t
+@@ -1053,7 +1054,7 @@ theorem sqrt_one_sub_survivalProbability_le (H_op : Observable H) (ψ : QuantumS
+     have hbound : |D| ≤ 2 * ΔE * Real.sqrt (P s * (1 - P s)) :=
+       survivalProbability_deriv_abs_le H_op ψ s
+     have h1mP_d : HasDerivAt (fun u => 1 - P u) (-D) s := by
+-      simpa using (hasDerivAt_const s (1:ℝ)).sub hP_d
++      convert (hasDerivAt_const s (1:ℝ)).sub hP_d using 1 <;> first | rfl | simp
+     have hg_d : HasDerivAt g (-D / (2 * Real.sqrt (1 - P s))) s :=
+       h1mP_d.sqrt (ne_of_gt h1mP_pos)
+     refine ⟨-D / (2 * Real.sqrt (1 - P s)), hg_d, ?_⟩
+diff --git a/PhysProof/Physics/Quantum/IdentityChannelCapacity.lean b/PhysProof/Physics/Quantum/IdentityChannelCapacity.lean
+index 8ff04dfdb..0f8f32d8d 100644
+--- a/PhysProof/Physics/Quantum/IdentityChannelCapacity.lean
++++ b/PhysProof/Physics/Quantum/IdentityChannelCapacity.lean
+@@ -168,9 +168,10 @@ def basisCode (n : ℕ) : Code n where
+ theorem basisCode_error (n : ℕ) : averageError (basisCode n) = 0 := by
+   have hdiag (a : Fin (2^n)) : (basisProjection a * basisProjection a).trace.re = 1 := by
+     simp [basisProjection, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
+-  simp only [averageError, basisCode, hdiag, Finset.sum_const, Finset.card_univ,
++  change 1 - (∑ a : Fin (2 ^ n),
++    (basisProjection a * basisProjection a).trace.re) / (2 ^ n : ℕ) = 0
++  simp only [hdiag, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+     nsmul_eq_mul, mul_one]
+-  erw [Fintype.card_fin]
+   rw [div_self (by positivity), sub_self]
+ 
+ theorem basisCode_rate {n : ℕ} (hn : 0 < n) :
+diff --git a/PhysProof/Physics/Quantum/MargolusLevitinFinite.lean b/PhysProof/Physics/Quantum/MargolusLevitinFinite.lean
+index dc96b0d84..f1d0e7e7f 100644
+--- a/PhysProof/Physics/Quantum/MargolusLevitinFinite.lean
++++ b/PhysProof/Physics/Quantum/MargolusLevitinFinite.lean
+@@ -71,8 +71,8 @@ theorem cosine_lower_bound {x : ℝ} (hx : 0 ≤ x) :
+   · let f : ℝ → ℝ := fun y => Real.cos y - 1 + 2 / Real.pi * (y + Real.sin y)
+     have hd (y : ℝ) : HasDerivAt f
+         (-Real.sin y + 2 / Real.pi * (1 + Real.cos y)) y := by
+-      simpa [f] using ((Real.hasDerivAt_cos y).sub_const 1).add
+-        (((hasDerivAt_id y).add (Real.hasDerivAt_sin y)).const_mul (2 / Real.pi))
++      convert ((Real.hasDerivAt_cos y).sub_const 1).add
++        (((hasDerivAt_id y).add (Real.hasDerivAt_sin y)).const_mul (2 / Real.pi)) using 1 <;> rfl
+     have hanti : AntitoneOn f (Icc (Real.pi / 2) Real.pi) := by
+       apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _)
+         (fun y _ => (hd y).continuousAt.continuousWithinAt)
+@@ -192,9 +192,7 @@ theorem evolve_hasDerivAt {ι : Type*} [Fintype ι]
+     have hr := (((hasDerivAt_id t).const_mul (E i)).div_const hbar).neg
+     simpa using hr.ofReal_comp.mul_const Complex.I
+   have h := hphase.cexp.const_mul (ψ i)
+-  convert h using 1
+-  simp only [evolve]
+-  ring
++  convert h using 1 <;> first | rfl | (simp only [evolve, WithLp.ofLp_toLp]; ring)
+ 
+ /-- The spectral overlap is the actual Hilbert-space inner product. -/
+ theorem inner_evolve {ι : Type*} [Fintype ι]
+diff --git a/PhysProof/Physics/Quantum/MetrologySensitivity.lean b/PhysProof/Physics/Quantum/MetrologySensitivity.lean
+index 44f5c980c..34a8b621f 100644
+--- a/PhysProof/Physics/Quantum/MetrologySensitivity.lean
++++ b/PhysProof/Physics/Quantum/MetrologySensitivity.lean
+@@ -85,7 +85,9 @@ theorem weight_nonneg (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+ theorem weight_sum (p : ℝ) : ∀ n, ∑ s, weight p n s = 1 := by
+   intro n
+   induction n with
+-  | zero => simp [Sample, weight]
++  | zero =>
++    change ∑ _ : Unit, (1 : ℝ) = 1
++    simp
+   | succ n ih =>
+     have h : average p (n+1) (fun _ => 1) = 1 := by
+       rw [average_succ]
+@@ -162,7 +164,8 @@ theorem event_probability_valid (N : ℕ) (eta V phi : ℝ)
+ theorem event_probability_derivative (N : ℕ) (eta V phi : ℝ) :
+     HasDerivAt (eventProbability N eta V) (eventSlope N eta V phi) phi := by
+   have h := (((hasDerivAt_id phi).const_mul (N : ℝ)).sin.const_mul V).const_add 1
+-  convert h.const_mul (eta/2) using 1 <;> simp [eventProbability, eventSlope] <;> ring
++  convert h.const_mul (eta/2) using 1 <;>
++    first | rfl | (simp [eventProbability, eventSlope]; ring)
+ 
+ /-- Probabilities are strictly inside the regular domain when visibility is below one. -/
+ theorem event_probability_regular (N : ℕ) (eta V phi : ℝ)
+diff --git a/PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean b/PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean
+index d9eaa449c..056298f86 100644
+--- a/PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean
++++ b/PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean
+@@ -151,13 +151,13 @@ theorem PoissonMixture.countWeight_hasSum {n : ℕ} (m : PoissonMixture n) :
+     HasSum m.countWeight 1 := by
+   have h := hasSum_sum (s := Finset.univ)
+     (fun i _ => (poissonWeight_hasSum (m.rate i)).mul_left (m.weight i))
+-  simpa [PoissonMixture.countWeight, m.weight_sum] using h
++  convert h using 1 <;> first | rfl | simp [m.weight_sum]
+ 
+ theorem PoissonMixture.first_hasSum {n : ℕ} (m : PoissonMixture n) :
+     HasSum (fun k : ℕ => (k : ℝ) * m.countWeight k) m.mean := by
+   have h := hasSum_sum (s := Finset.univ)
+     (fun i _ => (poissonWeight_first_hasSum (m.rate i)).mul_left (m.weight i))
+-  convert h using 1
++  convert h using 1 <;> try rfl
+   funext k
+   simp only [PoissonMixture.countWeight, Finset.mul_sum]
+   apply Finset.sum_congr rfl
+@@ -168,7 +168,7 @@ theorem PoissonMixture.second_hasSum {n : ℕ} (m : PoissonMixture n) :
+     HasSum (fun k : ℕ => (k : ℝ) * ((k : ℝ) - 1) * m.countWeight k) m.second := by
+   have h := hasSum_sum (s := Finset.univ)
+     (fun i _ => (poissonWeight_second_hasSum (m.rate i)).mul_left (m.weight i))
+-  convert h using 1
++  convert h using 1 <;> try rfl
+   funext k
+   simp only [PoissonMixture.countWeight, Finset.mul_sum]
+   apply Finset.sum_congr rfl
+@@ -319,7 +319,7 @@ theorem thresholdWeight_nonneg (rate : ℝ) (hr : 0 ≤ rate) (k : ℕ) :
+ theorem thresholdWeight_hasSum (rate : ℝ) : HasSum (thresholdWeight rate) 1 := by
+   have h := (hasSum_ite_eq 0 (Real.exp (-rate))).add
+     (hasSum_ite_eq 1 (1 - Real.exp (-rate)))
+-  simpa [thresholdWeight] using h
++  convert h using 1 <;> first | rfl | simp
+ 
+ /-- The binary weights aggregate zero and all positive counts of the same Poisson law. -/
+ theorem thresholdWeight_from_poisson (rate : ℝ) :
+diff --git a/PhysProof/Targets/GridAreaLaw.lean b/PhysProof/Targets/GridAreaLaw.lean
+index 820505526..f20de73e5 100644
+--- a/PhysProof/Targets/GridAreaLaw.lean
++++ b/PhysProof/Targets/GridAreaLaw.lean
+@@ -23,7 +23,7 @@ open GridQuantumState
+ /-- The open square grid, with both directions of each nearest-neighbour edge. -/
+ def grid (L : ℕ) : SimpleGraph (Vertex L) where
+   Adj v w := ForwardAdjacent v w ∨ ForwardAdjacent w v
+-  symm := fun _ _ h => h.symm
++  symm := ⟨fun _ _ h => h.symm⟩
+   loopless := ⟨by
+     intro v
+     simp only [ForwardAdjacent]
+diff --git a/PhysProof/Topology/PresentationVanKampen.lean b/PhysProof/Topology/PresentationVanKampen.lean
+index a929ab670..0041f6084 100644
+--- a/PhysProof/Topology/PresentationVanKampen.lean
++++ b/PhysProof/Topology/PresentationVanKampen.lean
+@@ -109,12 +109,12 @@ theorem path_induction_open_cover {ι : Type*} (U : ι → Set X)
+ 
+ /-- Compatibility with Mathlib's categorical multiplication convention. -/
+ theorem fundamentalGroup_mul_def (b : X) (p q : FundamentalGroup X b) :
+-    p * q = q.trans p := rfl
++    p * q = FundamentalGroup.fromPath (q.toPath.trans p.toPath) := rfl
+ 
+ def basedPathClass (b : X) (s : ∀ a : X, Path b a)
+     {a c : X} (p : Path a c) : FundamentalGroup X b :=
+-  (Path.Homotopic.Quotient.mk (s a)).trans
+-    ((Path.Homotopic.Quotient.mk p).trans (Path.Homotopic.Quotient.mk (s c)).symm)
++  FundamentalGroup.fromPath ((Path.Homotopic.Quotient.mk (s a)).trans
++    ((Path.Homotopic.Quotient.mk p).trans (Path.Homotopic.Quotient.mk (s c)).symm))
+ 
+ @[simp] theorem basedPathClass_refl (b : X) (s : ∀ a : X, Path b a) (a : X) :
+     basedPathClass b s (Path.refl a) = 1 := by
+@@ -125,7 +125,10 @@ def basedPathClass (b : X) (s : ∀ a : X, Path b a)
+ theorem basedPathClass_trans (b : X) (s : ∀ a : X, Path b a)
+     {a c d : X} (p : Path a c) (q : Path c d) :
+     basedPathClass b s (p.trans q) = basedPathClass b s q * basedPathClass b s p := by
+-  simp only [basedPathClass, fundamentalGroup_mul_def, Path.Homotopic.Quotient.mk_trans]
++  apply CategoryTheory.End.ext
++  simp only [basedPathClass, fundamentalGroup_mul_def, FundamentalGroup.fromPath,
++    FundamentalGroup.fromArrow, FundamentalGroup.toPath, FundamentalGroup.toArrow,
++    Path.Homotopic.Quotient.mk_trans]
+   simp only [Path.Homotopic.Quotient.trans_assoc,
+     ← Path.Homotopic.Quotient.trans_assoc (Path.Homotopic.Quotient.mk (s c)).symm,
+     Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.refl_trans]
+@@ -138,7 +141,7 @@ theorem basedPathClass_homotopic (b : X) (s : ∀ a : X, Path b a)
+ 
+ theorem basedPathClass_loop (b : X) (s : ∀ a : X, Path b a)
+     (hs : (s b).Homotopic (Path.refl b)) (p : Path b b) :
+-    basedPathClass b s p = Path.Homotopic.Quotient.mk p := by
++    basedPathClass b s p = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) := by
+   have hh : Path.Homotopic.Quotient.mk (s b) = Path.Homotopic.Quotient.refl b :=
+     Quotient.sound hs
+   simp only [basedPathClass, hh, Path.Homotopic.Quotient.refl_trans]
+@@ -153,7 +156,9 @@ theorem subgroup_eq_top_of_open_cover {ι : Type*} (U : ι → Set X)
+     H = ⊤ := by
+   apply top_unique
+   intro g _
++  rcases g with ⟨g⟩
+   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
++  change FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) ∈ H
+   rw [← basedPathClass_loop b s hs p]
+   apply path_induction_open_cover U hU hcover (fun p => basedPathClass b s p ∈ H)
+     (fun a => by rw [basedPathClass_refl]; exact H.one_mem)
+@@ -291,6 +296,7 @@ theorem fundamentalGroupMap_surjective_of_open_cover
+       exact replaceable_of_simplyConnected U (V i) (hUV i) r spoke p hi
+         (hspV i a (hi p.source_mem_range)) (hspV i c (hi p.target_mem_range))
+   intro g
++  rcases g with ⟨g⟩
+   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
+   obtain ⟨q, hq, hh⟩ := hp p
+   let p' := ((spoke (b : X)).symm.trans q).trans (spoke (b : X))
+@@ -298,7 +304,8 @@ theorem fundamentalGroupMap_surjective_of_open_cover
+     have hs := hspU b b.property
+     simpa only [p', Path.trans_range, Path.symm_range] using
+       union_subset (union_subset hs hq) hs
+-  refine ⟨Path.Homotopic.Quotient.mk (pathIn p' hp'), ?_⟩
++  refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (pathIn p' hp')), ?_⟩
++  apply CategoryTheory.End.ext
+   change Path.Homotopic.Quotient.mk ((pathIn p' hp').map continuous_subtype_val) =
+     Path.Homotopic.Quotient.mk p
+   rw [pathIn_map]
+diff --git a/PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean b/PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean
+index 5552323f8..9d092e7f4 100644
+--- a/PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean
++++ b/PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean
+@@ -184,7 +184,7 @@ noncomputable def residuePolyT (lam : ℚ) (k : ℕ) (c : ℕ → ℚ) : ℚ[X]
+ 
+ theorem residuePolyT_eval (lam : ℚ) (k : ℕ) (c : ℕ → ℚ) (t : ℚ) :
+     (residuePolyT lam k c).eval t = residue lam k c (1 + 2 * t / (k : ℚ)) := by
+-  simp only [residuePolyT, residue, eval_finset_sum, eval_mul, eval_C, eval_comp, eval_add,
++  simp only [residuePolyT, residue, eval_finsetSum, eval_mul, eval_C, eval_comp, eval_add,
+     eval_one, eval_X, gegenbauerPoly_eval]
+   refine sum_congr rfl fun j _ => ?_
+   congr 2
+diff --git a/PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean b/PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean
+index d515d98dc..7b3edb107 100644
+--- a/PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean
++++ b/PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean
+@@ -216,7 +216,7 @@ theorem alpha1_closed_form (hm : ∀ i, 0 < m i) (hsol : IsB1Solution γ m px py
+   have hΦ' : ∀ s, HasDerivAt Φ (2 * a s * Φ s) s := by
+     intro s
+     have := ((hI' s).const_mul 2).exp
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     simp only [hΦ_def]; ring
+   have hΦ0 : Φ 0 = 1 := by simp [hΦ_def, hI_def]
+   have hΦpos : ∀ s, 0 < Φ s := fun s => Real.exp_pos _
+@@ -224,26 +224,24 @@ theorem alpha1_closed_form (hm : ∀ i, 0 < m i) (hsol : IsB1Solution γ m px py
+   have hwΦ' : ∀ s, HasDerivAt (fun u => w u * Φ u) 0 s := by
+     intro s
+     have := (hw' s).mul (hΦ' s)
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     ring
+   have hwΦ : ∀ s, w s * Φ s = w₀ := by
+     intro s
+     have := is_const_of_deriv_eq_zero (fun u => (hwΦ' u).differentiableAt)
+       (fun u => (hwΦ' u).deriv) s 0
+-    simp only at this
+     rw [this, hΦ0, hw0, mul_one]
+   -- `(aΦ)' = w₀`, so `aΦ = C₀ + w₀ t`
+   have hψ' : ∀ s, HasDerivAt (fun u => a u * Φ u - (C₀ + w₀ * u)) 0 s := by
+     intro s
+     have := ((ha' s).mul (hΦ' s)).sub ((hasDerivAt_id s).const_mul w₀ |>.const_add C₀)
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     have := hwΦ s
+     linear_combination -this
+   have hψ : ∀ s, a s * Φ s = C₀ + w₀ * s := by
+     intro s
+     have := is_const_of_deriv_eq_zero (fun u => (hψ' u).differentiableAt)
+       (fun u => (hψ' u).deriv) s 0
+-    simp only at this
+     rw [hΦ0, h0] at this
+     linarith
+   -- `Φ' = 2(C₀ + w₀ t)`, so `Φ = 1 + 2C₀ t + w₀ t²`
+@@ -253,17 +251,16 @@ theorem alpha1_closed_form (hm : ∀ i, 0 < m i) (hsol : IsB1Solution γ m px py
+       have h1' := ((hasDerivAt_id s).const_mul (2 * C₀)).const_add 1
+       have h2' := ((hasDerivAt_pow 2 s).const_mul w₀)
+       have := h1'.add h2'
+-      convert this using 1
++      convert this using 1 <;> try rfl
+       norm_num
+     have := (hΦ' s).sub hq
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     have := hψ s
+     linear_combination -2 * this
+   have hΦq : ∀ s, Φ s = 1 + 2 * C₀ * s + w₀ * s ^ 2 := by
+     intro s
+     have := is_const_of_deriv_eq_zero (fun u => (hΦq' u).differentiableAt)
+       (fun u => (hΦq' u).deriv) s 0
+-    simp only at this
+     rw [hΦ0] at this
+     linarith
+   have hpos := hΦpos t
+@@ -329,7 +326,7 @@ theorem hasDerivAt_sqrt_gW (t : ℝ) :
+   have hg : HasDerivAt gW (3 / 2 + 11 / 4 * t) t := by
+     have := (((hasDerivAt_id t).const_mul (3 / 2 : ℝ)).const_add 1).add
+       ((hasDerivAt_pow 2 t).const_mul (11 / 8 : ℝ))
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     norm_num
+     try ring
+   exact hg.sqrt (gW_pos t).ne'
+@@ -344,23 +341,23 @@ theorem witness_isB1 : IsB1Solution 2 mW pxW pyW pzW := by
+     rw [alphaW]
+   · have hq : HasDerivAt (fun s : ℝ => -3 - 11 / 2 * s) (-(11 / 2)) t := by
+       have := ((hasDerivAt_id t).const_mul (11 / 2 : ℝ)).const_sub (-3)
+-      convert this using 1; simp
++      convert this using 1 <;> first | rfl | simp
+     have := hq.div (hasDerivAt_sqrt_gW t) hr0
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     simp only [pyW, pxW]
+     field_simp
+     rw [hr]
+     unfold gW
+     ring
+   · have := (hasDerivAt_const t (11 / 4 : ℝ)).div (hasDerivAt_sqrt_gW t) hr0
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     simp only [pyW]
+     field_simp
+     rw [hr]
+     unfold gW
+     ring
+   · have := (hasDerivAt_const t (Real.sqrt 87 / 4)).div (hasDerivAt_sqrt_gW t) hr0
+-    convert this using 1
++    convert this using 1 <;> try rfl
+     simp only [pzW]
+     field_simp
+     rw [hr]
+diff --git a/PhysProof/Validation/TheoPhysEvalGPT6Test.lean b/PhysProof/Validation/TheoPhysEvalGPT6Test.lean
+index fe8f9ad06..36e63ce3f 100644
+--- a/PhysProof/Validation/TheoPhysEvalGPT6Test.lean
++++ b/PhysProof/Validation/TheoPhysEvalGPT6Test.lean
+@@ -1,5 +1,7 @@
+ import Mathlib.Analysis.Calculus.Deriv.Prod
++import Mathlib.Analysis.Calculus.Deriv.Inv
+ import Mathlib.Analysis.ODE.Gronwall
++import Mathlib.Analysis.ODE.ExistUnique
+ import Mathlib.Analysis.SpecialFunctions.Sqrt
+ import Mathlib.Tactic
+ import Mathlib.Util.AssertNoSorry
+@@ -62,8 +64,9 @@ theorem denominator_hasDerivAt (C0 C1 t : ℝ) :
+     ((hasDerivAt_id t).const_mul (2 * C0))).add
+       (((hasDerivAt_id t).pow 2).const_mul (initialBeta C0 C1))
+   convert h using 1
+-  simp only [id_eq]
+-  ring
++  · rfl
++  · simp only [id_eq]
++    ring
+ 
+ /-- The rational candidate obeys the first reduced SLLOD equation. -/
+ theorem analyticAlpha_hasDerivAt (C0 C1 t : ℝ)
+@@ -72,11 +75,12 @@ theorem analyticAlpha_hasDerivAt (C0 C1 t : ℝ)
+       (analyticBeta C0 C1 t - 2 * analyticAlpha C0 C1 t ^ 2) t := by
+   have hN : HasDerivAt (fun s : ℝ => C0 + initialBeta C0 C1 * s)
+       (initialBeta C0 C1) t := by
+-    simpa only [mul_one] using
+-      ((hasDerivAt_id t).const_mul (initialBeta C0 C1)).const_add C0
++    convert ((hasDerivAt_id t).const_mul (initialBeta C0 C1)).const_add C0 using 1 <;>
++      first | rfl | ring
+   convert hN.div (denominator_hasDerivAt C0 C1 t) hD using 1
+-  unfold analyticAlpha analyticBeta
+-  field_simp
++  · rfl
++  · unfold analyticAlpha analyticBeta
++    field_simp
+ 
+ /-- The same candidate obeys the second reduced SLLOD equation. -/
+ theorem analyticBeta_hasDerivAt (C0 C1 t : ℝ)
+@@ -85,9 +89,10 @@ theorem analyticBeta_hasDerivAt (C0 C1 t : ℝ)
+       (-2 * analyticAlpha C0 C1 t * analyticBeta C0 C1 t) t := by
+   convert (hasDerivAt_const t (initialBeta C0 C1)).div
+     (denominator_hasDerivAt C0 C1 t) hD using 1
+-  unfold analyticAlpha analyticBeta
+-  field_simp
+-  ring
++  · rfl
++  · unfold analyticAlpha analyticBeta
++    field_simp
++    ring
+ 
+ /-- Both initial values are fixed by the original two scalar data. -/
+ theorem analytic_initial_data (C0 C1 : ℝ) :
+@@ -234,11 +239,12 @@ theorem weightedNormSq_hasDerivAt (w : ι → ℝ) (x y z : ι → ℝ → ℝ)
+   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
+     ((((hx i).pow 2).add ((hy i).pow 2)).add ((hz i).pow 2)).const_mul (w i))
+   convert h using 1
+-  simp only [weightedNormSq, shearMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
+-  apply Finset.sum_congr rfl
+-  intro i _
+-  norm_num
+-  ring
++  · rfl
++  · simp only [weightedNormSq, shearMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
++    apply Finset.sum_congr rfl
++    intro i _
++    norm_num
++    ring
+ 
+ /-- Differentiating `S = ∑ wᵢ xᵢ yᵢ` gives its closed moment equation. -/
+ theorem shearMoment_hasDerivAt (w : ι → ℝ) (x y : ι → ℝ → ℝ) (γ a t : ℝ)
+@@ -250,10 +256,11 @@ theorem shearMoment_hasDerivAt (w : ι → ℝ) (x y : ι → ℝ → ℝ) (γ a
+   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
+     ((hx i).const_mul (w i)).mul (hy i))
+   convert h using 1
+-  simp only [shearMoment, transverseMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
+-  apply Finset.sum_congr rfl
+-  intro i _
+-  ring
++  · rfl
++  · simp only [shearMoment, transverseMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
++    apply Finset.sum_congr rfl
++    intro i _
++    ring
+ 
+ /-- Differentiating `Y = ∑ wᵢ yᵢ²` gives its closed moment equation. -/
+ theorem transverseMoment_hasDerivAt (w : ι → ℝ) (y : ι → ℝ → ℝ) (a t : ℝ)
+@@ -263,11 +270,12 @@ theorem transverseMoment_hasDerivAt (w : ι → ℝ) (y : ι → ℝ → ℝ) (a
+   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
+     ((hy i).pow 2).const_mul (w i))
+   convert h using 1
+-  simp only [transverseMoment, Finset.mul_sum]
+-  apply Finset.sum_congr rfl
+-  intro i _
+-  norm_num
+-  ring
++  · rfl
++  · simp only [transverseMoment, Finset.mul_sum]
++    apply Finset.sum_congr rfl
++    intro i _
++    norm_num
++    ring
+ 
+ /-- The Gaussian choice makes the kinetic-norm derivative vanish exactly. -/
+ theorem gaussian_cancels_norm_rate (w x y z : ι → ℝ) (γ : ℝ)
+@@ -308,15 +316,17 @@ theorem particle_thermostat_reduction (w : ι → ℝ) (x y z : ι → ℝ → 
+   refine ⟨hN, ?_, ?_⟩
+   · have hS := (shearMoment_hasDerivAt w x y γ a t hx hy).const_mul (-γ)
+     convert hS.div hN hQ using 1
+-    rw [ha]
+-    unfold particleAlpha particleBeta
+-    field_simp
+-    ring
++    · rfl
++    · rw [ha]
++      unfold particleAlpha particleBeta
++      field_simp
++      ring
+   · have hY := (transverseMoment_hasDerivAt w y a t hy).const_mul (γ ^ 2)
+     convert hY.div hN hQ using 1
+-    unfold particleBeta
+-    field_simp
+-    ring
++    · rfl
++    · unfold particleBeta
++      field_simp
++      ring
+ 
+ /-- The unnormalized shear trajectory expands into the thermostat denominator.
+ This is the normalization connection, before any square root is chosen. -/
+@@ -553,10 +563,11 @@ theorem a3aFlowScale_hasDerivAt (t : ℝ) :
+     ne_of_gt (Real.sqrt_pos.2 hD)
+   have h := ((denominator_hasDerivAt (3 / 4) (1 / 4) t).sqrt (ne_of_gt hD)).inv hs
+   convert h using 1
+-  unfold analyticAlpha a3aFlowScale
+-  have hsq := Real.sq_sqrt (le_of_lt hD)
+-  field_simp
+-  rw [hsq]
++  · rfl
++  · unfold analyticAlpha a3aFlowScale
++    have hsq := Real.sq_sqrt (le_of_lt hD)
++    field_simp
++    rw [hsq]
+ 
+ /-- All three concrete momentum components satisfy the B1 equations at every
+ real time, with the thermostat computed from those same momenta. -/
+@@ -568,14 +579,16 @@ theorem a3a_flow_component_equations (t : ℝ) :
+   have hs := a3aFlowScale_hasDerivAt t
+   refine ⟨?_, hs, ?_⟩
+   · have hn : HasDerivAt (fun s : ℝ => -3 - (11 / 2) * s) (-(11 / 2)) t := by
+-      simpa only [zero_sub, mul_one] using
+-        (hasDerivAt_const t (-3 : ℝ)).sub ((hasDerivAt_id t).const_mul (11 / 2))
++      convert (hasDerivAt_const t (-3 : ℝ)).sub ((hasDerivAt_id t).const_mul (11 / 2)) using 1 <;>
++        first | rfl | ring
+     convert hn.mul hs using 1
+-    unfold a3aFlowX a3aFlowY
+-    ring
++    · rfl
++    · unfold a3aFlowX a3aFlowY
++      ring
+   · convert hs.const_mul (Real.sqrt 12) using 1
+-    unfold a3aFlowZ
+-    ring
++    · rfl
++    · unfold a3aFlowZ
++      ring
+ 
+ /-- The concrete global flow has exactly the two scalar initial data in A3a. -/
+ theorem a3a_flow_initial_data :

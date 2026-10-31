@@ -85,6 +85,9 @@ def zeroMachine : FinTM2 where
   initialState := false
   m := zeroProgram
 
+-- Expose the bundled machine's component types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] zeroMachine
+
 theorem zeroStep (input output : List Bool) :
     TM2.step zeroProgram (cfg (some ()) (true :: input) output) =
       some (cfg (some ()) input (false :: false :: output)) := by

@@ -235,8 +235,8 @@ def main() -> int:
         plays.append(render_play(
             idx,
             f"Start `{blocker}` refactor in isolated worktree",
-            f"Recurring named blocker `{blocker}` is confirmed missing in Mathlib v4.30. "
-            "Doing it in PhysProof (as a localized definition/instance) unblocks multiple open sorrys.",
+            f"Recurring named blocker `{blocker}` appears in recorded attempts. "
+            "Recheck it against the pinned Mathlib before choosing an in-house definition or instance.",
             "multi-session — this is architectural work, not a proof",
             "high — single session may show no visible progress; needs dedicated worktree + branch",
             "no prior attempt at this scope; precedent exists for Lp-via-def pattern (GOTCHAS.md #7)",

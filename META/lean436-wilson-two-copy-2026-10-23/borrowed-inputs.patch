@@ -1,0 +1,1607 @@
+diff --git a/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean b/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
+index efc37ad34..3b094b116 100644
+--- a/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
++++ b/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
+@@ -179,9 +179,13 @@ def soLinearEquiv' (n : ℕ) (soN : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ))
+           linarith
+     , by
+       intro f
+-      refine ⟨⟨fun i j => if h : i < j then f ⟨(i, j), h⟩
+-        else if h' : j < i then -f ⟨(j, i), h'⟩ else 0, (hsoN _).mpr ?_⟩, ?_⟩
+-      · ext i j; simp only [transpose_apply, neg_apply]
++      refine ⟨⟨Matrix.of (fun i j => if h : i < j then f ⟨(i, j), h⟩
++        else if h' : j < i then -f ⟨(j, i), h'⟩ else 0), (hsoN _).mpr ?_⟩, ?_⟩
++      · ext i j
++        change (if h : j < i then f ⟨(j, i), h⟩
++          else if h' : i < j then -f ⟨(i, j), h'⟩ else 0) =
++          -(if h : i < j then f ⟨(i, j), h⟩
++            else if h' : j < i then -f ⟨(j, i), h'⟩ else 0)
+         by_cases hij : i < j
+         · simp only [dif_pos hij, dif_neg (not_lt.mpr (le_of_lt hij))]
+         · by_cases hji : j < i
+@@ -272,7 +276,7 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
+       let diagIm : Fin (m + 1) → ℝ := fun k =>
+         if h : k.val < m then f (Sum.inr ⟨k.val, by omega⟩)
+         else -(∑ j : Fin m, f (Sum.inr ⟨j.val, by omega⟩))
+-      let X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := fun i j =>
++      let X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Matrix.of fun i j =>
+         if h : i < j then ⟨f (Sum.inl (Sum.inl ⟨(i, j), h⟩)),
+                            f (Sum.inl (Sum.inr ⟨(i, j), h⟩))⟩
+         else if h' : j < i then
+@@ -280,7 +284,9 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
+                            f (Sum.inl (Sum.inr ⟨(j, i), h'⟩))⟩)
+         else ⟨0, diagIm i⟩
+       refine ⟨⟨X, (hsuN X).mpr ⟨?_, ?_⟩⟩, ?_⟩
+-      · ext i j; simp only [conjTranspose_apply, neg_apply, X]
++      · ext i j
++        change star (X j i) = -(X i j)
++        simp only [X, Matrix.of_apply]
+         by_cases hij : i < j
+         · simp only [dif_pos hij, dif_neg (not_lt.mpr hij.le), dif_pos hij]
+           simp
+@@ -291,7 +297,7 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
+             simp only [dif_neg (lt_irrefl i)]
+             apply Complex.ext <;> simp [Complex.conj_re, Complex.conj_im]
+       · change ∑ k : Fin (m + 1), X k k = 0
+-        simp only [X, dif_neg (lt_irrefl _)]
++        simp only [X, Matrix.of_apply, dif_neg (lt_irrefl _)]
+         apply Complex.ext
+         · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).re = 0; rw [re_sum]; simp
+         · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).im = 0; rw [im_sum]
+@@ -301,7 +307,7 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
+           simp only [Fin.val_castSucc, Fin.val_last, dif_neg (lt_irrefl m)]
+           have : ∀ k : Fin m, k.val < m := fun k => k.isLt
+           simp_rw [dif_pos (this _)]; simp
+-      · ext idx; simp only [LinearMap.coe_mk, AddHom.coe_mk, suExtract, X]
++      · ext idx; simp only [LinearMap.coe_mk, AddHom.coe_mk, suExtract, X, Matrix.of_apply]
+         rcases idx with (⟨⟨i, j⟩, hij⟩ | ⟨⟨i, j⟩, hij⟩) | ⟨k, hk⟩
+         · simp [dif_pos hij]
+         · simp [dif_pos hij]
+@@ -393,7 +399,9 @@ instance (n : ℕ) : TopologicalSpace (SpecialUnitaryGroup n) :=
+ same subspace topology. This identity homeomorphism preserves every matrix entry. -/
+ def nativeHomeomorph (n : ℕ) :
+     SpecialUnitaryGroup n ≃ₜ Matrix.specialUnitaryGroup (Fin n) ℂ :=
+-  Homeomorph.setCongr (by
++  Homeomorph.setCongr (s := {A : Matrix (Fin n) (Fin n) ℂ |
++      A * A.conjTranspose = 1 ∧ A.det = 1})
++    (t := (Matrix.specialUnitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))) (by
+     apply Set.ext
+     intro A
+     change (A * A.conjTranspose = 1 ∧ A.det = 1) ↔
+@@ -686,8 +694,8 @@ theorem simultaneous_diag_commuting_hermitian (n : ℕ)
+   -- Step 1: Convert to symmetric linear maps
+   set T_A := A.toEuclideanLin with hT_A_def
+   set T_B := B.toEuclideanLin with hT_B_def
+-  have hTA : T_A.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hA
+-  have hTB : T_B.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hB
++  have hTA : T_A.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
++  have hTB : T_B.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hB
+   -- Step 2: Show the linear maps commute
+   have hcommLin : Commute T_A T_B := by
+     rw [Commute, SemiconjBy]
+@@ -704,7 +712,10 @@ theorem simultaneous_diag_commuting_hermitian (n : ℕ)
+     (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥ }
+   -- JointEig is Fintype: there are finitely many eigenvalue pairs
+   letI : Fintype JointEig := by
+-    apply Set.Finite.fintype
++    change Fintype {p : ℂ × ℂ //
++      (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥}
++    apply Set.Finite.fintype (s := {p : ℂ × ℂ |
++      (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥})
+     show Set.Finite {p : ℂ × ℂ |
+       (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥}
+     apply Set.Finite.subset (s := Set.range (fun (p : Module.End.Eigenvalues T_A ×
+@@ -858,7 +869,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
+   open Matrix Complex in
+   -- Hermitian decomposition: U = A_re + I • A_im where both are Hermitian and commute.
+   -- Then apply simultaneous_diag_commuting_hermitian and recover eigenvalues on unit circle.
+-  set M := U.val with hM_def
++  set M : Matrix (Fin n) (Fin n) ℂ := U.val with hM_def
+   have hUU : star M * M = 1 := Unitary.coe_star_mul_self U
+   have hMU : M * star M = 1 := Unitary.coe_mul_star_self U
+   -- Step 1: Define Hermitian decomposition
+@@ -888,7 +899,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
+     rw [neg_smul, smul_sub, neg_sub]
+     -- Goal: 2⁻¹ • I • star M - 2⁻¹ • I • M = 2⁻¹ • I • (star M - M)
+     ext i j
+-    simp only [smul_apply, sub_apply, Pi.smul_apply, smul_eq_mul]
++    simp only [Matrix.smul_apply, Matrix.sub_apply, Pi.smul_apply, smul_eq_mul]
+     ring
+   -- Step 4: A_re and A_im commute
+   have hcomm : A_re * A_im = A_im * A_re := by
+@@ -933,8 +944,8 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
+   have hU_reconstr : M = A_re + Complex.I • A_im := by
+     simp only [hA_re_def, hA_im_def]
+     ext i j
+-    simp only [add_apply, smul_apply, Pi.smul_apply, smul_eq_mul,
+-      star_apply, sub_apply, starRingEnd_apply]
++    simp only [Matrix.add_apply, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul,
++      star_apply, Matrix.sub_apply, starRingEnd_apply]
+     -- Goal: M i j = 2⁻¹ * (M i j + star(M j i)) + I * (2⁻¹ * (I * (star(M j i) - M i j)))
+     -- The key is I*I = -1. Rearrange to use it.
+     have hI2 : Complex.I * Complex.I = -1 := I_mul_I
+@@ -950,7 +961,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
+     rw [hU_reconstr, hA_re_diag, hA_im_diag]
+     -- Both sides are V * (some diagonal) * V*. Work entirely entry-level.
+     ext i j
+-    simp only [mul_apply, add_apply, smul_apply, diagonal_apply,
++    simp only [mul_apply, Matrix.add_apply, Matrix.smul_apply, diagonal_apply,
+       Pi.smul_apply, smul_eq_mul, hf_def, star_apply]
+     -- Reduce: combine the two sums via distributivity
+     -- LHS: ∑_k (∑_l V_il * δ_lk * a_l) * V*_kj + I * ∑_k (∑_l V_il * δ_lk * b_l) * V*_kj
+diff --git a/PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean b/PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean
+index 63bca79a3..5eef54b03 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean
+@@ -738,7 +738,7 @@ private def SU2_to_SO3 : SpecialUnitaryGroup 2 →* SpecialOrthogonalGroup 3 whe
+ private def negIdentitySU2 : SpecialUnitaryGroup 2 :=
+   ⟨-1, by
+     constructor
+-    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]; exact neg_neg _
++    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]
+     · simp [Matrix.det_neg, Fintype.card_fin]⟩
+ 
+ /-- -I ≠ I in SU(2). -/
+diff --git a/PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean b/PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean
+index d4a8b59a5..dfcc879cd 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean
+@@ -36,7 +36,7 @@ theorem unitary_conj_eq_specialUnitary_conj {n : ℕ} (hn : 0 < n)
+       (Nat.ne_of_gt hn)).mp
+     rw [← norm_pow, hc, norm_inv, unitary_det_norm_one, inv_one, one_pow]
+   have hcu : c * star c = 1 := by
+-    simpa only [hcn, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) c
++    simpa only [starRingEnd_apply, hcn, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) c
+   have hVd : V.val.det ≠ 0 := by
+     intro h
+     have := unitary_det_norm_one V
+@@ -104,6 +104,7 @@ theorem exists_diagonal_mem_of_noncentral {n : ℕ} (hn : 0 < n)
+     rw [hall j i]
+     exact mul_comm _ _
+   apply hAc
++  change A ∈ Subgroup.center (SU n)
+   have h := Subgroup.Normal.conj_mem
+     (inferInstance : (Subgroup.center (SU n)).Normal) D hDc W
+   simpa only [D, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using h
+diff --git a/PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean b/PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean
+index 0e5ef3476..b0df8d630 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean
+@@ -27,7 +27,8 @@ private instance unique_one : Unique (SU 1) where
+     fin_cases i
+     fin_cases j
+     have hd : U.val.det = 1 := U.prop.2
+-    simpa only [Matrix.det_fin_one, Matrix.one_apply_eq] using hd
++    change U.val 0 0 = 1
++    simpa only [Matrix.det_fin_one] using hd
+ 
+ /-- SU(n+1) is simply connected, including the singleton base case SU(1). -/
+ theorem simplyConnected_succ (n : ℕ) : SimplyConnectedSpace (SU (n + 1)) := by
+diff --git a/PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean b/PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean
+index e355b093e..389d3fbe4 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean
+@@ -104,6 +104,7 @@ theorem firstColumn_eq_iff (n : ℕ) (a b : SU (n + 1)) :
+     ext i
+     have h := congrArg (fun g : SU (n + 1) => g.val i 0) (mul_inv_cancel_left a b)
+     change (∑ j, a.val i j * (a⁻¹ * b).val j 0) = b.val i 0 at h
++    change a.val i 0 = b.val i 0
+     simpa only [hab, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+       Finset.mem_univ, if_true] using h
+ 
+diff --git a/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean b/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean
+index f1d41dc57..872a613d8 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean
+@@ -24,7 +24,7 @@ abbrev Complement (e : Fin 2 ↪ Fin n) := {i : Fin n // i ∉ range e}
+ 
+ /-- Put the chosen pair first, followed by all complementary coordinates. -/
+ def indexEquiv (e : Fin 2 ↪ Fin n) : Fin 2 ⊕ Complement e ≃ Fin n :=
+-  (e.toEquivRange.sumCongr (Equiv.refl _)).trans (Equiv.sumCompl (range e))
++  (e.toEquivRange.sumCongr (Equiv.refl _)).trans (Equiv.Set.sumCompl (range e))
+ 
+ @[simp] theorem indexEquiv_inl (e : Fin 2 ↪ Fin n) (i : Fin 2) :
+     indexEquiv e (Sum.inl i) = e i := rfl
+@@ -119,7 +119,7 @@ theorem liftMatrix_apply_of_not_mem_range (e : Fin 2 ↪ Fin n)
+       have hij : i ≠ e j := fun h => hi ⟨j, h.symm⟩
+       simpa [i', hij] using liftMatrix_apply_complement_image e A i' j
+   | inr j =>
+-      simpa [i', Subtype.ext_iff] using liftMatrix_apply_complement e A i' j
++      convert liftMatrix_apply_complement e A i' j using 1 <;> simp [i', Subtype.ext_iff] <;> rfl
+ 
+ /-- An untouched column is the corresponding column of the identity. -/
+ theorem liftMatrix_apply_of_not_mem_range_right (e : Fin 2 ↪ Fin n)
+@@ -132,7 +132,7 @@ theorem liftMatrix_apply_of_not_mem_range_right (e : Fin 2 ↪ Fin n)
+       have hij : e i ≠ j := fun h => hj ⟨i, h⟩
+       simpa [j', hij] using liftMatrix_apply_image_complement e A i j'
+   | inr i =>
+-      simpa [j', Subtype.ext_iff] using liftMatrix_apply_complement e A i j'
++      convert liftMatrix_apply_complement e A i j' using 1 <;> simp [j', Subtype.ext_iff] <;> rfl
+ 
+ @[simp] theorem embed_apply_of_not_mem_range (e : Fin 2 ↪ Fin n)
+     (A : SpecialUnitaryGroup 2) {i : Fin n} (hi : i ∉ range e) (j : Fin n) :
+@@ -241,6 +241,7 @@ def unitaryConjugate (V : Matrix.unitaryGroup (Fin 2) ℂ)
+     constructor
+     · have h := (Matrix.unitaryGroup (Fin 2) ℂ).mul_mem
+         ((Matrix.unitaryGroup (Fin 2) ℂ).mul_mem V.property hA) V⁻¹.property
++      rw [← Unitary.star_eq_inv V, Unitary.coe_star] at h
+       simpa only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose] using h
+     · have hV := congrArg Matrix.det (Matrix.mem_unitaryGroup_iff.mp V.property)
+       simpa only [Matrix.det_mul, Matrix.det_one, A.property.2, mul_one] using hV⟩
+@@ -296,7 +297,8 @@ theorem noncentral_comap_of_diagonal
+       ext i j
+       by_cases hij : i = j
+       · subst j
+-        simpa only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq] using hf (e i)
++        simp only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq]
++        exact hf (e i)
+       · simp [hij]⟩
+   let C : SpecialUnitaryGroup 2 := unitaryConjugate L rotation * rotation⁻¹
+   have hcomm : embed e C = D * embed e rotation * D⁻¹ * (embed e rotation)⁻¹ := by
+diff --git a/PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean b/PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean
+index 85ee0ed78..5ceccc3ac 100644
+--- a/PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean
++++ b/PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean
+@@ -42,7 +42,9 @@ theorem differentiableOn_divisorPartialProduct_div_pow_sub
+     have hdiff_inv :
+         DifferentiableOn ℂ (fun z : ℂ => ((z - z₀) ^ k)⁻¹) ((Set.univ : Set ℂ) \ {z₀}) :=
+       hdiff_den.inv hne
+-    simpa [div_eq_mul_inv] using (hdiff_prod.mono (by intro z hz; exact hz.1)).mul hdiff_inv
++    convert (hdiff_prod.mono (by intro z hz; exact hz.1)).mul hdiff_inv using 1
++    funext z
++    exact div_eq_mul_inv _ _
+ 
+ theorem differentiableOn_divisorCanonicalProduct_div_pow_sub
+     (m : ℕ) (f : ℂ → ℂ) (h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.univ : Set ℂ) =>
+diff --git a/PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean b/PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean
+index addcac34c..0b1405e42 100644
+--- a/PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean
++++ b/PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean
+@@ -38,7 +38,7 @@ theorem zero_free_polynomial_growth_is_exp_poly {H : ℂ → ℂ} {n : ℕ}
+     intro z
+     exact ((hH.analyticAt z).deriv).differentiableAt
+   have hL : Differentiable ℂ L := by
+-    simpa [L] using (hderivH.div hH h_nonzero)
++    convert hderivH.div hH h_nonzero using 1 <;> rfl
+   let h : ℂ → ℂ := fun z => Complex.wedgeIntegral (0 : ℂ) z L
+   have hh_deriv : ∀ z, HasDerivAt h (L z) z := by
+     intro z
+@@ -71,7 +71,7 @@ theorem zero_free_polynomial_growth_is_exp_poly {H : ℂ → ℂ} {n : ℕ}
+       have :
+           deriv F z =
+             ((Complex.exp (k z) * L z) * H z - Complex.exp (k z) * deriv H z) / (H z) ^ 2 := by
+-        simpa [F] using hDiv.deriv
++        convert hDiv.deriv using 1 <;> rfl
+       rw [this]
+       have hnum :
+           (Complex.exp (k z) * L z) * H z - Complex.exp (k z) * deriv H z = 0 := by
+@@ -221,7 +221,7 @@ theorem zero_free_polynomial_growth_is_exp_poly {H : ℂ → ℂ} {n : ℕ}
+             (tendsto_id.atTop_div_const (r := (2 : ℝ)) (by norm_num : (0 : ℝ) < 2))
+           have hpow : Tendsto (fun R : ℝ => (R / 2) ^ m) atTop atTop :=
+             (Filter.tendsto_pow_atTop (α := ℝ) (n := m) hm0).comp hdiv
+-          simpa using hpow.inv_tendsto_atTop
++          convert hpow.inv_tendsto_atTop using 1 <;> rfl
+         have hdiv : Tendsto (fun R : ℝ => (1 + R) / R) atTop (𝓝 (1 : ℝ)) := by
+           have hinv' : Tendsto (fun R : ℝ => (R : ℝ)⁻¹) atTop (𝓝 (0 : ℝ)) := tendsto_inv_atTop_zero
+           have hadd : Tendsto (fun R : ℝ => (1 : ℝ) + (R : ℝ)⁻¹) atTop (𝓝 (1 : ℝ)) := by
+@@ -303,7 +303,7 @@ theorem zero_free_polynomial_growth_is_exp_poly {H : ℂ → ℂ} {n : ℕ}
+     have hsub :
+         iteratedDeriv m f 0 =
+           iteratedDeriv m k 0 - iteratedDeriv m (fun _ : ℂ => k 0) 0 := by
+-      simpa [f] using (iteratedDeriv_sub (n := m) (x := (0 : ℂ)) hkcd hccd)
++      convert iteratedDeriv_sub (n := m) (x := (0 : ℂ)) hkcd hccd using 1 <;> rfl
+     have hconst0 : iteratedDeriv m (fun _ : ℂ => k 0) 0 = 0 := by
+       simp [iteratedDeriv_const, hm0]
+     have hf_eq : iteratedDeriv m f 0 = iteratedDeriv m k 0 := by
+diff --git a/PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean b/PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean
+index 2e708f671..b101e3a23 100644
+--- a/PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean
++++ b/PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean
+@@ -104,10 +104,10 @@ lemma integrated_potential_stability {N M : ℕ} {Z : ℝ} (hZ : 0 ≤ Z) (hM :
+     · simpa only [h, ite_true] using hrep i j h.ne'
+     · simp only [h, ite_false]; exact integrable_zero _ ℝ volume
+   have hp := integral_mono_ae
+-    (((integrable_finset_sum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ))).sub
++    (((integrable_finsetSum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ))).sub
+       (hf.norm.integrable_sq.const_mul (2 * Z ^ 2 * M)))
+-    (((integrable_finset_sum _ fun i _ => hnu i).const_mul (-Z)).add
+-      (integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ => hpair i j))
++    (((integrable_finsetSum _ fun i _ => hnu i).const_mul (-Z)).add
++      (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hpair i j))
+     (show ∀ᵐ x : Configuration N,
+       -(1 / 8 : ℝ) * (∑ i, ‖f x‖ ^ 2 / ‖x i‖ ^ 2) - 2 * Z ^ 2 * M * ‖f x‖ ^ 2 ≤
+         -Z * (∑ i, ‖f x‖ ^ 2 / ‖x i‖) +
+@@ -120,14 +120,14 @@ lemma integrated_potential_stability {N M : ℕ} {Z : ℝ} (hZ : 0 ≤ Z) (hM :
+       simpa only [Finset.mul_sum, div_eq_mul_inv, one_mul, mul_assoc, mul_left_comm, mul_comm] using hh)
+   simp only [Pi.sub_apply, Pi.add_apply] at hp
+   rw [integral_sub
+-    ((integrable_finset_sum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ)))
++    ((integrable_finsetSum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ)))
+     (hf.norm.integrable_sq.const_mul (2 * Z ^ 2 * M)),
+-    integral_add ((integrable_finset_sum _ fun i _ => hnu i).const_mul (-Z))
+-    (integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ => hpair i j)] at hp
++    integral_add ((integrable_finsetSum _ fun i _ => hnu i).const_mul (-Z))
++    (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hpair i j)] at hp
+   simp only [integral_const_mul] at hp
+-  rw [integral_finset_sum _ (fun i _ => hH i), integral_finset_sum _ (fun i _ => hnu i),
+-    integral_finset_sum _ (fun i _ => integrable_finset_sum _ fun j _ => hpair i j)] at hp
+-  simp_rw [integral_finset_sum _ (fun j _ => hpair _ j)] at hp
++  rw [integral_finsetSum _ (fun i _ => hH i), integral_finsetSum _ (fun i _ => hnu i),
++    integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ => hpair i j)] at hp
++  simp_rw [integral_finsetSum _ (fun j _ => hpair _ j)] at hp
+   have he : (∑ i : Fin N, ∑ j : Fin N,
+       ∫ x, if j < i then ‖f x‖ ^ 2 / ‖x i - x j‖ else 0) =
+       ∑ i : Fin N, ∑ j : Fin N,
+diff --git a/PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean b/PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean
+index f437c86a3..2e55f76b0 100644
+--- a/PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean
++++ b/PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean
+@@ -53,12 +53,12 @@ lemma square_completion_potential_bound {ι : Type*} [Fintype ι]
+     ring
+   calc
+     _ ≤ ∫ x, ∑ i, (fderiv ℝ (b i) x (v i) - (b i x) ^ 2) * ‖f x‖ ^ 2 := by
+-      apply integral_mono hVq (integrable_finset_sum _ fun i _ => isub i)
++      apply integral_mono hVq (integrable_finsetSum _ fun i _ => isub i)
+       intro x
+       simpa only [Finset.sum_mul] using
+         mul_le_mul_of_nonneg_right (hdiv x) (sq_nonneg ‖f x‖)
+     _ = ∑ i, ∫ x, (fderiv ℝ (b i) x (v i) - (b i x) ^ 2) * ‖f x‖ ^ 2 :=
+-      integral_finset_sum _ fun i _ => isub i
++      integral_finsetSum _ fun i _ => isub i
+     _ ≤ _ := by
+       apply Finset.sum_le_sum
+       intro i _
+diff --git a/PhysProof/Analysis/Hermitian/ComplexJacobiCount.lean b/PhysProof/Analysis/Hermitian/ComplexJacobiCount.lean
+index e4313840c..0d05f1637 100644
+--- a/PhysProof/Analysis/Hermitian/ComplexJacobiCount.lean
++++ b/PhysProof/Analysis/Hermitian/ComplexJacobiCount.lean
+@@ -221,8 +221,10 @@ theorem count_eq_card_eigenvalues₀_lt {n : ℕ} {A : Matrix (Fin n) (Fin n) 
+   classical
+   rw [count_eq_card_eigenvalues_lt hA t hminors]
+   let e : Fin (Fintype.card (Fin n)) ≃ Fin n := Fintype.equivOfCardEq (Fintype.card_fin _)
+-  simpa only [Matrix.IsHermitian.eigenvalues, e, Finset.sum_boole] using
+-    (Equiv.sum_comp e.symm (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0))
++  have h := Equiv.sum_comp e.symm (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)
++  simp only [Finset.sum_boole, Nat.cast_id] at h
++  convert h using 1
++  rfl
+ 
+ /-- A Hermitian matrix whose off-diagonal entries are genuinely non-real. -/
+ def imaginaryCoupling : Matrix (Fin 2) (Fin 2) ℂ := !![0, Complex.I; -Complex.I, 0]
+diff --git a/PhysProof/Analysis/Hermitian/FiniteGapMesh.lean b/PhysProof/Analysis/Hermitian/FiniteGapMesh.lean
+index ce674801f..751c45b0f 100644
+--- a/PhysProof/Analysis/Hermitian/FiniteGapMesh.lean
++++ b/PhysProof/Analysis/Hermitian/FiniteGapMesh.lean
+@@ -225,8 +225,10 @@ theorem count_eq_card_ordered_lt {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
+   classical
+   rw [ComplexJacobiCount.count_eq_card_eigenvalues₀_lt hA t hminors]
+   let e := (Fin.castOrderIso (Fintype.card_fin n).symm).toEquiv
+-  simpa only [orderedEigenvalues, Finset.sum_boole] using
+-    (Equiv.sum_comp e (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)).symm
++  have h := (Equiv.sum_comp e (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)).symm
++  simp only [Finset.sum_boole, Nat.cast_id] at h
++  convert h using 1
++  rfl
+ 
+ /-- Coercing a mesh point exposes its integer numerator and positive denominator. -/
+ @[simp] theorem meshPoint_cast (n B k : ℕ) :
+diff --git a/PhysProof/Analysis/Hermitian/TensorDifference.lean b/PhysProof/Analysis/Hermitian/TensorDifference.lean
+index 84bc8c823..6a06d1ad4 100644
+--- a/PhysProof/Analysis/Hermitian/TensorDifference.lean
++++ b/PhysProof/Analysis/Hermitian/TensorDifference.lean
+@@ -76,8 +76,8 @@ theorem eigenvalues_sub_isRoot_tensorDifference {A : Matrix n n ℂ}
+   apply isRoot_charpoly_tensorDifference
+       ((WithLp.ofLp_eq_zero 2).ne.mpr (hA.eigenvectorBasis.orthonormal.ne_zero i))
+       ((WithLp.ofLp_eq_zero 2).ne.mpr (hA.eigenvectorBasis.orthonormal.ne_zero j))
+-  · simpa only [RCLike.real_smul_eq_coe_smul] using hA.mulVec_eigenvectorBasis i
+-  · simpa only [RCLike.real_smul_eq_coe_smul] using hA.mulVec_eigenvectorBasis j
++  · convert hA.mulVec_eigenvectorBasis i using 1
++  · convert hA.mulVec_eigenvectorBasis j using 1
+ 
+ theorem charpoly_tensorDifference_ne_zero (A : Matrix n n ℂ) :
+     (tensorDifference A).charpoly ≠ 0 :=
+diff --git a/PhysProof/Analysis/Measure/MinlosConcentration.lean b/PhysProof/Analysis/Measure/MinlosConcentration.lean
+index 3bacda5da..37f20a8a2 100644
+--- a/PhysProof/Analysis/Measure/MinlosConcentration.lean
++++ b/PhysProof/Analysis/Measure/MinlosConcentration.lean
+@@ -318,7 +318,7 @@ lemma pushforward_charfun_eq
+     ∫ y : Fin k → ℝ, exp (I * ↑(∑ j, v j * y j))
+       ∂(ν.map (fun ω j => ω (e j))) = Φ (∑ j, v j • e j) := by
+   have hg : Measurable (fun ω : E → ℝ => (fun j => ω (e j) : Fin k → ℝ)) :=
+-    measurable_pi_lambda _ (fun j => measurable_pi_apply (e j))
++    measurable_pi_iff.mpr (fun j => measurable_pi_apply (e j))
+   rw [integral_map hg.aemeasurable (Continuous.aestronglyMeasurable (by fun_prop))]
+   exact h_cf_joint k v e
+ 
+@@ -847,10 +847,10 @@ private lemma joint_kernel_bound_finite
+   let toLp := MeasurableEquiv.toLp (p := 2) (X := Fin (n + 1) → ℝ)
+   let eval_z : (E → ℝ) → V := fun ω => toLp (fun j => ω (z j))
+   have h_meas_z : Measurable eval_z :=
+-    toLp.measurable.comp (measurable_pi_lambda _ (fun j => measurable_pi_apply (z j)))
++    toLp.measurable.comp (measurable_pi_iff.mpr (fun j => measurable_pi_apply (z j)))
+   let μ := ν.map eval_z
+   haveI h_prob : IsProbabilityMeasure μ :=
+-    Measure.isProbabilityMeasure_map h_meas_z.aemeasurable
++    inferInstance
+   let μ' : ProbabilityMeasure V := ⟨μ, h_prob⟩
+   -- Step 1: Coordinate access: (eval_z ω) i = ω (z i)
+   have h_coord : ∀ (ω : E → ℝ) (i : Fin (n + 1)), (eval_z ω) i = ω (z i) := by
+@@ -1280,10 +1280,10 @@ private lemma tail_bound_uniform
+     let toLp := MeasurableEquiv.toLp (p := 2) (X := Fin (k + 1) → ℝ)
+     let eval_e : (E → ℝ) → V := fun ω => toLp (fun j => ω (e j))
+     have h_meas_e : Measurable eval_e :=
+-      toLp.measurable.comp (measurable_pi_lambda _ (fun j => measurable_pi_apply (e j)))
++      toLp.measurable.comp (measurable_pi_iff.mpr (fun j => measurable_pi_apply (e j)))
+     let μ := ν.map eval_e
+     haveI h_prob : IsProbabilityMeasure μ :=
+-      Measure.isProbabilityMeasure_map h_meas_e.aemeasurable
++      inferInstance
+     let μ' : ProbabilityMeasure V := ⟨μ, h_prob⟩
+     have h_coord : ∀ (ω : E → ℝ) (i : Fin (k + 1)), (eval_e ω) i = ω (e i) := fun _ _ => rfl
+     have h_inner_V : ∀ (ω : E → ℝ) (v : V),
+diff --git a/PhysProof/Analysis/Measure/MinlosProjection.lean b/PhysProof/Analysis/Measure/MinlosProjection.lean
+index aa420969f..244e6ae31 100644
+--- a/PhysProof/Analysis/Measure/MinlosProjection.lean
++++ b/PhysProof/Analysis/Measure/MinlosProjection.lean
+@@ -178,9 +178,9 @@ private lemma extensionFun_eq (d : ℕ → E) (hd : DenseRange d)
+     rw [Filter.Eventually, mem_nhdsWithin]
+     have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+       refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-      change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++      change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+       simp_rw [map_sum, Finset.sum_apply]
+-      exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++      exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+     refine ⟨{x | (s.sup p) (x - d n) < ε / ((C : ℝ) + 1)},
+       isOpen_lt (h_cont_sp.comp (continuous_sub_right _)) continuous_const,
+       by simp only [Set.mem_setOf_eq, sub_self, map_zero]; exact div_pos hε hCε, ?_⟩
+@@ -226,9 +226,9 @@ private lemma extensionFun_continuous (d : ℕ → E) (hd : DenseRange d)
+     rw [h1] at hql_c hbd_c; rw [(hql_c.trans h2).symm]; exact hbd_c
+   have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+     refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-    change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++    change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+     simp_rw [map_sum, Finset.sum_apply]
+-    exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++    exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+   -- Image filter is Cauchy in ℝ, hence convergent by completeness
+   have h_cauchy : Cauchy (Filter.map ω (nhdsWithin x (Set.range d))) := by
+     haveI : (nhdsWithin x (Set.range d)).NeBot :=
+@@ -287,9 +287,9 @@ private lemma extensionFun_map_add (d : ℕ → E) (hd : DenseRange d)
+   obtain ⟨s, C, hC⟩ := hbd
+   have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+     refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-    change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++    change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+     simp_rw [map_sum, Finset.sum_apply]
+-    exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++    exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+   -- g(d m + d n) = g(d m) + g(d n) via ℚ-linearity + extendFrom_eq
+   have hg_add_dense : ∀ m n, g (d m + d n) = g (d m) + g (d n) := by
+     intro m n
+@@ -410,9 +410,9 @@ private lemma extensionFun_map_smul (d : ℕ → E) (hd : DenseRange d)
+       rw [Filter.Eventually, mem_nhdsWithin]
+       have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+         refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-        change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++        change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+         simp_rw [map_sum, Finset.sum_apply]
+-        exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++        exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+       refine ⟨{x | (s.sup p) (x - (q : ℝ) • d n) < ε / ((C : ℝ) + 1)},
+         isOpen_lt (h_cont_sp.comp (continuous_sub_right _)) continuous_const,
+         by simp [sub_self, map_zero, div_pos hε hCε], ?_⟩
+@@ -1000,7 +1000,7 @@ theorem projection_ae_eq [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E]
+ lemma isProbabilityMeasure_map_projection [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E]
+     (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] :
+     IsProbabilityMeasure (ν.map (measurableProjection (E := E))) :=
+-  Measure.isProbabilityMeasure_map measurable_measurableProjection.aemeasurable
++  inferInstance
+ 
+ /-- The characteristic functional of ν.map P equals Φ. -/
+ lemma charFunctional_map_projection [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E]
+diff --git a/PhysProof/Analysis/ModularTheory/FourierKernels.lean b/PhysProof/Analysis/ModularTheory/FourierKernels.lean
+index d1b77ba51..8d406a5d8 100644
+--- a/PhysProof/Analysis/ModularTheory/FourierKernels.lean
++++ b/PhysProof/Analysis/ModularTheory/FourierKernels.lean
+@@ -169,8 +169,8 @@ lemma norm_kernelAverage_of_nonneg (S : StandardModularData H) (n : ℕ) (t : 
+   have hle : b ≤ (‖b‖:ℂ) • (1:S.M.commutant.toStarSubalgebra) := by
+     rw [← heq]
+     exact hb.isSelfAdjoint.le_algebraMap_norm_self
+-  apply (CStarAlgebra.norm_le_norm_of_nonneg_of_le (S.kernelAverage_nonneg n t b hb)
+-    (S.kernelAverage_mono n t hle)).trans
++  apply (CStarAlgebra.norm_le_norm_of_le_of_nonneg (S.kernelAverage_mono n t hle)
++    (S.kernelAverage_nonneg n t b hb)).trans
+   rw [S.kernelAverage_smul,norm_smul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg b)]
+   nlinarith [S.norm_kernelAverage_one_le n t,norm_nonneg b]
+ 
+diff --git a/PhysProof/Analysis/ModularTheory/FourierOperators.lean b/PhysProof/Analysis/ModularTheory/FourierOperators.lean
+index f5501c3d1..b06896af0 100644
+--- a/PhysProof/Analysis/ModularTheory/FourierOperators.lean
++++ b/PhysProof/Analysis/ModularTheory/FourierOperators.lean
+@@ -118,9 +118,9 @@ lemma fourierKernel_gram_vector_nonneg (S : StandardModularData H)
+       ((S.kernelAverage n t (star (b j)*b i):H →L[ℂ] H) (h j))) atTop
+       (𝓝 (∑ i,∑ j,inner ℂ (h i)
+         ((S.fourierKernel t (star (b j)*b i):H →L[ℂ] H) (h j)))) := by
+-    apply tendsto_finset_sum
++    apply tendsto_finsetSum
+     intro i _
+-    apply tendsto_finset_sum
++    apply tendsto_finsetSum
+     intro j _
+     exact tendsto_const_nhds.inner (S.fourierKernel_strong_tendsto t _ _)
+   exact ge_of_tendsto (Complex.continuous_re.continuousAt.tendsto.comp ht)
+diff --git a/PhysProof/Analysis/ModularTheory/GaussianAverages.lean b/PhysProof/Analysis/ModularTheory/GaussianAverages.lean
+index bb8496d37..9725e0a7f 100644
+--- a/PhysProof/Analysis/ModularTheory/GaussianAverages.lean
++++ b/PhysProof/Analysis/ModularTheory/GaussianAverages.lean
+@@ -155,7 +155,7 @@ lemma cstarMatrix_vector_nonneg {n : Type uN} [Fintype n] [DecidableEq n]
+   have he : (∑ i, ∑ j, inner ℂ (h i) (((star Z*Z) i j:H →L[ℂ] H) (h j))) =
+       ∑ k, inner ℂ (∑ i, (Z k i:H →L[ℂ] H) (h i)) (∑ j, (Z k j:H →L[ℂ] H) (h j)) := by
+     simp only [CStarMatrix.mul_apply,CStarMatrix.star_eq_conjTranspose,
+-      CStarMatrix.conjTranspose_apply,AddSubmonoidClass.coe_finset_sum,hmul,
++      CStarMatrix.conjTranspose_apply,AddSubmonoidClass.coe_finsetSum,hmul,
+       StarMemClass.coe_star,ContinuousLinearMap.sum_apply,ContinuousLinearMap.mul_apply,
+       inner_sum,ContinuousLinearMap.star_eq_adjoint,ContinuousLinearMap.adjoint_inner_right,
+       sum_inner]
+@@ -189,9 +189,9 @@ def gramKernelPairing (S : StandardModularData H)
+ lemma continuous_gramKernelPairing (S : StandardModularData H)
+     (b : m → S.M.commutant.toStarSubalgebra) (h : m → H) :
+     Continuous (S.gramKernelPairing b h) := by
+-  apply continuous_finset_sum
++  apply continuous_finsetSum
+   intro i _
+-  apply continuous_finset_sum
++  apply continuous_finsetSum
+   intro j _
+   exact continuous_const.inner (S.continuous_modularKernel_apply _ _)
+ 
+@@ -255,10 +255,10 @@ lemma kernelAverage_gram_vector_nonneg (S : StandardModularData H)
+       ∑ i, ∑ j, inner ℂ (h i)
+         ((S.kernelAverage n t (star (b j)*b i):H →L[ℂ] H) (h j)) := by
+     simp only [gramKernelPairing,Finset.mul_sum,← mul_assoc]
+-    rw [integral_finset_sum]
++    rw [integral_finsetSum]
+     · apply Finset.sum_congr rfl
+       intro i _
+-      rw [integral_finset_sum]
++      rw [integral_finsetSum]
+       · apply Finset.sum_congr rfl
+         intro j _
+         change (∫ r, gaussianFourierWeight n t r*inner ℂ (h i)
+@@ -279,7 +279,7 @@ lemma kernelAverage_gram_vector_nonneg (S : StandardModularData H)
+           ((S.modularKernel r (star (b j)*b i):H →L[ℂ] H).le_opNorm (h j) |>.trans
+             (mul_le_mul_of_nonneg_right (S.norm_modularKernel_le r _) (norm_nonneg _))) (norm_nonneg _))
+     · intro i _
+-      apply integrable_finset_sum
++      apply integrable_finsetSum
+       intro j _
+       apply integrable_smul_bounded_orbit (integrable_gaussianFourierWeight n t)
+         (continuous_const.inner (S.continuous_modularKernel_apply _ _))
+diff --git a/PhysProof/Analysis/ModularTheory/StrongIntegrals.lean b/PhysProof/Analysis/ModularTheory/StrongIntegrals.lean
+index fed4d1cc3..3fe03da91 100644
+--- a/PhysProof/Analysis/ModularTheory/StrongIntegrals.lean
++++ b/PhysProof/Analysis/ModularTheory/StrongIntegrals.lean
+@@ -111,7 +111,7 @@ lemma integral_comp_simple {X : Type uX} {Y : Type uY} {E : Type uE} [Measurable
+       simp [Ne.symm hy]
+     · intro hn
+       exact (hn (q.mem_range_self x)).elim
+-  rw [he,integral_finset_sum]
++  rw [he,integral_finsetSum]
+   · apply Finset.sum_congr rfl
+     intro y _
+     rw [integral_indicator (q.measurableSet_preimage _),setIntegral_const]
+@@ -167,7 +167,6 @@ lemma integral_positive_kernel {X : Type uX} [PseudoMetricSpace X] [SecondCounta
+   simp_rw [hs] at hp
+   convert hp using 1
+   simp only [Finset.smul_sum, Complex.real_smul, mul_assoc]
+-  congr 1
+ 
+ end BoundedRecovery
+ 
+diff --git a/PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean b/PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean
+index 01178d87c..1f6e84ea6 100644
+--- a/PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean
++++ b/PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean
+@@ -1703,9 +1703,6 @@ theorem offDiagIntegralB_id_proj_self (E : BorelPVM H) (w : H) {S : Set ℝ}
+         ((hintC.restrict (s := S)).smul_measure ENNReal.ofReal_ne_top)
+         (hintC.restrict (s := Sᶜ)),
+       integral_smul_measure, ENNReal.toReal_ofReal (mul_self_nonneg _)]
+-    -- +- the two sides differ only in the `SMul ℝ ℂ` instance path
+-    -- +- (NormedSpace-derived vs elaborator default); definitionally equal
+-    with_unfolding_all rfl
+   have hn2 : ‖(2 : ℂ)‖ * ‖(2 : ℂ)‖ = (4 : ℝ) := by norm_num
+   have hn0 : ‖(0 : ℂ)‖ * ‖(0 : ℂ)‖ = (0 : ℝ) := by norm_num
+   have hn3 : ‖(1 - Complex.I)‖ * ‖(1 - Complex.I)‖ = (2 : ℝ) := by
+@@ -1828,7 +1825,7 @@ theorem tendsto_pvmSumB_self_integral_of_continuous (E : BorelPVM H)
+   have hsum_eq : ∀ n, pvmSumB E f n x x = ∫ t, g n t ∂μ := by
+     intro n
+     simp only [hg_def]
+-    rw [MeasureTheory.integral_finset_sum _ (fun k _ =>
++    rw [MeasureTheory.integral_finsetSum _ (fun k _ =>
+       (MeasureTheory.integrable_const _).indicator measurableSet_Ico)]
+     simp only [pvmSumB]
+     apply Finset.sum_congr rfl
+diff --git a/PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean b/PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean
+index 467737d5b..d23f9e7c5 100644
+--- a/PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean
++++ b/PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean
+@@ -322,7 +322,7 @@ theorem diagMeasure_compl_closedBall [Nontrivial H] (v : H) :
+     calc diagMeasure T v K = RealRMK.rieszMeasure (diagPLM T v) K := rfl
+     _ ≤ ENNReal.ofReal (diagPLM T v gc) := hcontent
+     _ = 0 := by rw [hzero, ENNReal.ofReal_zero]
+-  exact absurd (le_antisymm hle0 (zero_le _)) hK_pos.ne'
++  exact absurd (le_antisymm hle0 zero_le) hK_pos.ne'
+ 
+ instance diagMeasure_isFiniteMeasure [Nontrivial H] (v : H) :
+     IsFiniteMeasure (diagMeasure T v) := by
+@@ -2149,6 +2149,7 @@ theorem isPiSystem_Icc' :
+     IsPiSystem { S : Set ℝ | ∃ l u : ℝ, l ≤ u ∧ Set.Icc l u = S } := by
+   have h := isPiSystem_Icc (α := ℝ) (ι := ℝ) (ι' := ℝ) id id
+   convert h using 2
++  rfl
+ 
+ /-- **Stage A** — with `U` a closed bounded interval, the composition law
+ extends from intervals `S` to all Borel `S`. The predicate is routed through
+@@ -2772,7 +2773,7 @@ theorem inner_cfc_specProj_borel (g : C_c(ℝ, ℝ)) {C : ℝ}
+           ((specProj T (⋃ i, f i)) y))) := by
+       have := ((innerSL ℂ ((T.cfcApply ⇑g).toClm x)).continuous.tendsto
+         ((specProj T (⋃ i, f i)) y)).comp hstrong
+-      simpa only [Function.comp_def, innerSL_apply, map_sum] using this
++      simpa only [Function.comp_def, innerSL_apply_apply, map_sum] using this
+     have hsum : ∀ v : H, HasSum (fun i => ∫ s in f i, g s ∂(diagMeasure T v))
+         (∫ s in ⋃ i, f i, g s ∂(diagMeasure T v)) := by
+       intro v
+@@ -3224,7 +3225,7 @@ theorem integral_grid_indicator_sum (v : H) (c : ℕ → ℝ) (n : ℕ) :
+         c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t) ∂(diagMeasure T v)
+       = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+           c k * diagMass T v (gridCell n k) := by
+-  rw [integral_finset_sum _ (fun k _ => integrable_grid_indicator T v n k (c k))]
++  rw [integral_finsetSum _ (fun k _ => integrable_grid_indicator T v n k (c k))]
+   refine Finset.sum_congr rfl (fun k _ => ?_)
+   have hrw : (fun t => c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
+       = (gridCell n k).indicator (fun _ => c k) := by
+@@ -3257,7 +3258,7 @@ theorem integral_gridSymbol_mul (v : H) (n : ℕ) {φ : ℝ → ℝ} (hm : Measu
+     rw [symbol_mul_indicator]
+     exact (integrable_of_bdd T hm hb v).indicator (gridCell_measurable n k)
+   simp only [gridSymbol_mul n φ]
+-  rw [integral_finset_sum _ hint]
++  rw [integral_finsetSum _ hint]
+   exact Finset.sum_congr rfl (fun k _ => integral_const_mul _ _)
+ 
+ 
+@@ -3277,21 +3278,21 @@ theorem norm_stepApprox_sub_sq (n : ℕ) (x : H) :
+       (diagMeasure T x) :=
+     integrable_of_bdd T ((measurable_gridSymbol n).mul (measurable_gridSymbol n))
+       (C := (n : ℝ) * n) (fun t => by
+-        rw [Real.norm_eq_abs, abs_mul]
++        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+         exact mul_le_mul (abs_gridSymbol_le n t) (abs_gridSymbol_le n t)
+           (abs_nonneg _) hn0) x
+   have hcross : Integrable (fun t => gridSymbol n t * idCut T t)
+       (diagMeasure T x) :=
+     integrable_of_bdd T ((measurable_gridSymbol n).mul hidm)
+       (C := (n : ℝ) * (specRadius T + 1)) (fun t => by
+-        rw [Real.norm_eq_abs, abs_mul]
++        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+         have h2 : |idCut T t| ≤ specRadius T + 1 := by
+           have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
+         exact mul_le_mul (abs_gridSymbol_le n t) h2 (abs_nonneg _) hn0) x
+   have hidsq : Integrable (fun t => idCut T t * idCut T t) (diagMeasure T x) :=
+     integrable_of_bdd T (hidm.mul hidm)
+       (C := (specRadius T + 1) * (specRadius T + 1)) (fun t => by
+-        rw [Real.norm_eq_abs, abs_mul]
++        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+         have h2 : |idCut T t| ≤ specRadius T + 1 := by
+           have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
+         exact mul_le_mul h2 h2 (abs_nonneg _) hr0) x
+@@ -3480,7 +3481,7 @@ theorem diagMeasure_compl_spectrum (v : H) :
+     calc diagMeasure T v K = RealRMK.rieszMeasure (diagPLM T v) K := rfl
+     _ ≤ ENNReal.ofReal (diagPLM T v gc) := hcontent
+     _ = 0 := by rw [hzero, ENNReal.ofReal_zero]
+-  exact absurd (le_antisymm hle0 (zero_le _)) hK_pos.ne'
++  exact absurd (le_antisymm hle0 zero_le) hK_pos.ne'
+ 
+ /-- No mass off the spectrum. -/
+ theorem diagMass_eq_zero_of_disjoint_spectrum (v : H) {S : Set ℝ}
+diff --git a/PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean b/PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean
+index 78b8db46a..06ee442c9 100644
+--- a/PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean
++++ b/PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean
+@@ -302,7 +302,7 @@ noncomputable def conjPVM (E : ProjectionValuedMeasure H) : ProjectionValuedMeas
+     have h := E.proj_iUnion_disjoint f hf (Θ.toFun x)
+     have hcont := (Θ.continuous.tendsto _).comp h
+     simp only [Function.comp_def] at hcont
+-    convert hcont using 1
++    convert hcont using 1 <;> try rfl
+     funext n
+     rw [Θ.map_sum]
+     rfl
+diff --git a/PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean b/PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean
+index 5822e6904..bd6719f6b 100644
+--- a/PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean
++++ b/PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean
+@@ -105,7 +105,7 @@ theorem local_band_shift_bound (E : BorelPVM H) (r ε : ℝ) (hε : 0 < ε) (x :
+   let g : ℝ → ℂ := fun t => (r : ℂ) • i t
+   have hi : Measurable i := measurable_const.indicator measurableSet_Ioo
+   have hf : Measurable f := hi.mul idℂ_measurable
+-  have hg : Measurable g := measurable_const.smul hi
++  have hg : Measurable g := measurable_const.fun_smul hi
+   have hib : ∀ t, ‖i t‖ ≤ 1 := by
+     intro t
+     by_cases ht : t ∈ S <;> simp [i, ht]
+diff --git a/PhysProof/Analysis/UnboundedOperator/Closure.lean b/PhysProof/Analysis/UnboundedOperator/Closure.lean
+index 43c61348e..4d09b7520 100644
+--- a/PhysProof/Analysis/UnboundedOperator/Closure.lean
++++ b/PhysProof/Analysis/UnboundedOperator/Closure.lean
+@@ -175,9 +175,8 @@ theorem ofLinearPMap_isSelfAdjoint {f : H →ₗ.[ℂ] H} (hd : Dense (f.domain
+     have hxfd : (↑x : H) ∈ f.adjoint.domain := by rw [hdomeq]; exact x.property
+     have hfa := LinearPMap.adjoint_isFormalAdjoint hd ⟨↑x, hxfd⟩ ⟨v, hv⟩
+     have hval : f.adjoint ⟨↑x, hxfd⟩ = f.toFun x := by
+-      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property),
+-        LinearPMap.toFun_eq_coe]
+-      congr
++      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property)]
++      rfl
+     rw [← hspec]
+     show @inner ℂ H _ (↑x : H) (f.toFun ⟨v, hv⟩) = @inner ℂ H _ (f.toFun x) (↑v)
+     rw [LinearPMap.toFun_eq_coe, ← hfa, hval]
+diff --git a/PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean b/PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean
+index 5558948c1..eb2050647 100644
+--- a/PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean
++++ b/PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean
+@@ -167,7 +167,7 @@ lemma finiteSupp_dense : Dense (finiteSupp : Set DiagH) := by
+     coefficient sequence keeps it in `ℓ²` (the support cannot grow). -/
+ lemma mulMemℓp (coef : ℕ → ℂ) {x : DiagH} (hx : { i : ℕ | x i ≠ 0 }.Finite) :
+     Memℓp (fun k => coef k * x k) 2 := by
+-  refine (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++  refine (memℓp_zero ?_).of_exponent_ge zero_le
+   refine hx.subset ?_
+   intro k hk
+   simp only [ne_eq, Set.mem_setOf_eq] at hk ⊢
+diff --git a/PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean b/PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean
+index 6191fd531..b9e04f187 100644
+--- a/PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean
++++ b/PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean
+@@ -142,11 +142,11 @@ lemma indSymbol_mul (lam : ι → ℝ) (S T : Set ℝ) (i : ι) :
+   · rw [indSymbol_apply_mem hS, indSymbol_apply_mem hT,
+       indSymbol_apply_mem (Set.mem_inter hS hT)]; ring
+   · rw [indSymbol_apply_mem hS, indSymbol_apply_notMem hT,
+-      indSymbol_apply_notMem (fun h => hT h.2)]; ring
++      indSymbol_apply_notMem (S := S ∩ T) (fun h => hT h.2)]; ring
+   · rw [indSymbol_apply_notMem hS, indSymbol_apply_mem hT,
+-      indSymbol_apply_notMem (fun h => hS h.1)]; ring
++      indSymbol_apply_notMem (S := S ∩ T) (fun h => hS h.1)]; ring
+   · rw [indSymbol_apply_notMem hS, indSymbol_apply_notMem hT,
+-      indSymbol_apply_notMem (fun h => hS h.1)]; ring
++      indSymbol_apply_notMem (S := S ∩ T) (fun h => hS h.1)]; ring
+ 
+ /-- Additivity of the indicator symbol on a disjoint union. -/
+ lemma indSymbol_union_disjoint (lam : ι → ℝ) {S T : Set ℝ}
+@@ -159,19 +159,19 @@ lemma indSymbol_union_disjoint (lam : ι → ℝ) {S T : Set ℝ}
+   · by_cases hT : lam i ∈ T
+     · rw [indSymbol_apply_mem (Set.mem_union_right _ hT),
+         indSymbol_apply_notMem hS, indSymbol_apply_mem hT, zero_add]
+-    · rw [indSymbol_apply_notMem (fun h => h.elim hS hT),
++    · rw [indSymbol_apply_notMem (S := S ∪ T) (fun h => h.elim hS hT),
+         indSymbol_apply_notMem hS, indSymbol_apply_notMem hT, add_zero]
+ 
+ /-- Subtractivity on a set difference (for `T ⊆ S`). -/
+ lemma indSymbol_diff (lam : ι → ℝ) {S T : Set ℝ} (hTS : T ⊆ S) (i : ι) :
+     indSymbol lam (S \ T) i = indSymbol lam S i - indSymbol lam T i := by
+   by_cases hT : lam i ∈ T
+-  · rw [indSymbol_apply_notMem (fun h => h.2 hT),
++  · rw [indSymbol_apply_notMem (S := S \ T) (fun h => h.2 hT),
+       indSymbol_apply_mem (hTS hT), indSymbol_apply_mem hT, sub_self]
+   · by_cases hS : lam i ∈ S
+     · rw [indSymbol_apply_mem ((Set.mem_diff _).mpr ⟨hS, hT⟩),
+         indSymbol_apply_mem hS, indSymbol_apply_notMem hT, sub_zero]
+-    · rw [indSymbol_apply_notMem (fun h => hS h.1),
++    · rw [indSymbol_apply_notMem (S := S \ T) (fun h => hS h.1),
+         indSymbol_apply_notMem hS, indSymbol_apply_notMem hT, sub_zero]
+ 
+ /-! ### Coordinatewise extensionality and algebra of `diagOnBasis` -/
+diff --git a/PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean b/PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
+index 979a15494..ca67b9591 100644
+--- a/PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
++++ b/PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
+@@ -425,6 +425,10 @@ theorem tendsto_clampIntegrals_diagOpMax (lam : ℕ → ℝ) (x : DiagH)
+     funext k
+     simp only [lp.coeFn_sub, Pi.sub_apply, mulLp_apply, smul_eq_mul, hy₀,
+       maxImage_apply, hχ]
++    change (lam k : ℂ) * x k - clampId N (lam k) * x k =
++      (if (N : ℝ) < |lam k| then
++        ((lam k : ℂ) - clampId N (lam k)) * ((lam k : ℂ))⁻¹ else 0) *
++        ((lam k : ℂ) * x k)
+     rcases le_or_gt |lam k| (N : ℝ) with hle | hlt
+     · -- inside the window: the clamp is exact, both sides vanish
+       rw [clampId_of_abs_le N hle, if_neg (not_lt.mpr hle)]
+diff --git a/PhysProof/Analysis/UnboundedOperator/JointBorelRectangles.lean b/PhysProof/Analysis/UnboundedOperator/JointBorelRectangles.lean
+index 9ca04059c..c1ea9c68f 100644
+--- a/PhysProof/Analysis/UnboundedOperator/JointBorelRectangles.lean
++++ b/PhysProof/Analysis/UnboundedOperator/JointBorelRectangles.lean
+@@ -47,12 +47,17 @@ theorem commuting_constant (E : BorelPVM H) : Commuting (fun _ : ι => E) := by
+   rw [← E.proj_inter, ← E.proj_inter]
+   exact congrArg OrthogonalProjection.toClm (E.proj_congr (Set.inter_comm S T) _ _)
+ 
++private theorem rectangle_pairwise (E : ι → BorelPVM H) (hE : Commuting E)
++    (s : Finset ι) (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
++    (↑s : Set ι).Pairwise (Commute on fun i => ((E i).proj (S i) (hS i)).toClm) :=
++  fun i _ j _ _ => hE i j _ _ _ _
++
+ /-- The operator assigned to a rectangle, restricting the coordinates in `s`.
+ The finite noncommutative product is independent of enumeration. -/
+ def rectangleOp (E : ι → BorelPVM H) (hE : Commuting E) (s : Finset ι)
+     (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) : H →L[ℂ] H :=
+   s.noncommProd (fun i => ((E i).proj (S i) (hS i)).toClm)
+-    (fun i _ j _ _ => hE i j _ _ _ _)
++    (rectangle_pairwise E hE s S hS)
+ 
+ @[simp] theorem rectangleOp_empty (E : ι → BorelPVM H) (hE : Commuting E)
+     (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
+@@ -206,10 +211,9 @@ theorem rectangleOp_iUnion_coordinate [DecidableEq ι] (E : ι → BorelPVM H)
+     (rectangleOp_update E hE s i hi S hS (T k) (hT k))
+   have hlim := congrArg (fun L : H →L[ℂ] H => L x)
+     (rectangleOp_update E hE s i hi S hS (⋃ k, T k) (MeasurableSet.iUnion hT))
+-  dsimp only at hterm hlim
+   rw [hlim]
+   convert (E i).proj_iUnion_disjoint T hT hdis
+-    (rectangleOp E hE (s.erase i) S hS x) using 1
++    (rectangleOp E hE (s.erase i) S hS x) using 1 <;> try rfl
+   funext n
+   apply Finset.sum_congr rfl
+   intro k _
+@@ -339,7 +343,8 @@ theorem mixed_rectangle_zero :
+   simp only [rectangleOp, Finset.univ_fin2, Finset.noncommProd_insert_of_notMem,
+     Finset.mem_singleton, Fin.zero_eq_one_iff, Nat.reduceEqDiff, not_false_eq_true,
+     Finset.noncommProd_singleton]
+-  change (twoLevel.proj {0} _).toClm.comp (twoLevel.proj {1} _).toClm = 0
++  change (twoLevel.proj {0} (MeasurableSet.singleton 0)).toClm.comp
++    (twoLevel.proj {1} (MeasurableSet.singleton 1)).toClm = 0
+   rw [← twoLevel.proj_inter]
+   have h : ({0} : Set ℝ) ∩ {1} = ∅ := by ext x; simp
+   rw [twoLevel.proj_congr h _ MeasurableSet.empty, twoLevel.proj_empty]
+diff --git a/PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean b/PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean
+index 612d731cb..05edceb4a 100644
+--- a/PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean
++++ b/PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean
+@@ -427,7 +427,7 @@ private lemma gappedOperator_range_orthogonal_eq_zero (Δ : ℝ) (hΔ : 0 < Δ)
+       intro n
+       have h1 : (Set.Icc (-(n : ℝ)) n).indicator h
+           =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] h :=
+-        indicator_ae_eq_restrict measurableSet_Icc
++        indicator_ae_eq_restrict measurableSet_Icc.nullMeasurableSet
+       have h2 : (Set.Icc (-(n : ℝ)) n).indicator h
+           =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] 0 :=
+         ae_restrict_of_ae (hwindow n)
+diff --git a/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean b/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
+index bdcbe5ed1..a3ca1216e 100644
+--- a/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
++++ b/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
+@@ -3360,7 +3360,6 @@ theorem stepApproxLimit_not_indicatorCalculus
+   have hone : ((diracPVM (1 / 3)).proj {(1 : ℝ) / 3}).toClm (1 : ℂ) = 1 :=
+     diracPVM_proj_mem (Set.mem_singleton _) 1
+   have := congrArg (fun T : ℂ →L[ℂ] ℂ => T (1 : ℂ)) hkey
+-  simp only at this
+   rw [hzero, hone] at this
+   exact zero_ne_one this
+ 
+diff --git a/PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean b/PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean
+index d49cce25c..102e388cb 100644
+--- a/PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean
++++ b/PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean
+@@ -7,7 +7,7 @@ blocks: spectral_measure_uniqueness
+ blockedBy: spectral_measure
+ desc: Bridge lemmas linking scalarPVMMeasure with Mathlib's lintegral; base cases for indicator and simple-function integration
+ relevance: The existing PVM integration machinery (integralBounded, stepApprox) is stated in terms of projection-valued norms. Mathlib's ext_of_forall_integral_eq_of_IsFiniteMeasure is the finishing step for measure uniqueness — but it needs the PVM side rewritten as ∫⁻ f d(scalarPVMMeasure). This file provides the base cases (indicator, simple functions) needed to bridge the two languages.
+-diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finset_sum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
++diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finsetSum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
+ links:
+   - Westra 2008: Spectral Theorem for self-adjoint operators via PVM integration | https://arxiv.org/abs/0807.3437 | paper
+   - Colbrook-Horning-Townsend 2020: Computing spectral measures of self-adjoint operators | https://arxiv.org/abs/2006.01766 | paper
+@@ -160,7 +160,7 @@ $$\int_{\mathbb{R}} \sum_{k < n} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t
+ 
+ This is the linearity step that extends the indicator base case
+ (`lintegral_indicator_scalarPVMMeasure`) to finite simple functions. The proof
+-is direct: apply `lintegral_finset_sum` to pull the sum outside the integral,
++is direct: apply `lintegral_finsetSum` to pull the sum outside the integral,
+ then `lintegral_const_mul` to pull each constant outside, then the indicator
+ base case on each term.
+ 
+@@ -174,7 +174,7 @@ theorem lintegral_simpleFun_scalarPVMMeasure
+       c k * Set.indicator (Set.Ico (a k) (a (k+1))) (fun _ => (1 : ℝ≥0∞)) t)
+       ∂(scalarPVMMeasure E x)) =
+     (Finset.range n).sum (fun k => c k * scalarPVMMeasure E x (Set.Ico (a k) (a (k+1)))) := by
+-  -- Step 1: Interchange ∫⁻ and the finite sum via `lintegral_finset_sum`.
++  -- Step 1: Interchange ∫⁻ and the finite sum via `lintegral_finsetSum`.
+   -- We need each summand `fun t => c k * indicator _ _ t` measurable.
+   have hmeas : ∀ k ∈ Finset.range n,
+       Measurable (fun t => c k * Set.indicator (Set.Ico (a k) (a (k+1)))
+@@ -182,7 +182,7 @@ theorem lintegral_simpleFun_scalarPVMMeasure
+     intro k _
+     refine Measurable.const_mul ?_ (c k)
+     exact (measurable_indicator_const_iff (1 : ℝ≥0∞)).mpr measurableSet_Ico
+-  rw [lintegral_finset_sum (Finset.range n) hmeas]
++  rw [lintegral_finsetSum (Finset.range n) hmeas]
+   -- Step 2: For each k, pull `c k` outside via `lintegral_const_mul`.
+   refine Finset.sum_congr rfl (fun k _ => ?_)
+   have hind_meas : Measurable fun t =>
+diff --git a/PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean b/PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean
+index f7139e5bd..844390809 100644
+--- a/PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean
++++ b/PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean
+@@ -193,7 +193,8 @@ theorem fourierInv_translate {V : Type*} [NormedAddCommGroup V] [InnerProductSpa
+         FourierTransform.fourierInv f ξ := by
+   have hshift := congrFun (VectorFourier.fourierIntegral_comp_add_right Real.fourierChar
+     (volume : Measure V) (-innerₗ V) f (-a)) ξ
+-  change VectorFourier.fourierIntegral _ _ _ _ _ = _
++  change VectorFourier.fourierIntegral _ _ _ _ _ =
++    _ * VectorFourier.fourierIntegral _ _ _ f ξ
+   simpa only [Function.comp_def, sub_eq_add_neg, LinearMap.neg_apply, innerₗ_apply_apply,
+     inner_neg_left, neg_neg, Circle.smul_def, Real.fourierChar_apply, smul_eq_mul,
+     mul_comm Complex.I] using hshift
+diff --git a/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean b/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+index 1da1ac302..1ed9c7a0a 100644
+--- a/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
++++ b/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+@@ -2521,8 +2521,9 @@ noncomputable def offDiagSesq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+         exact offDiagIntegral_add_left_of_bounded E x₁ x₂ y hf_meas hf_bdd
+       map_smul' := fun c x => by
+         ext y
+-        simpa [smul_eq_mul] using
+-          offDiagIntegral_conj_smul_left E c x y hf_meas hf_bdd }
++        change offDiagIntegral E f (c • x) y =
++          (starRingEnd ℂ) c * offDiagIntegral E f x y
++        exact offDiagIntegral_conj_smul_left E c x y hf_meas hf_bdd }
+     (2 * C)
+     (fun x => by
+       have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+diff --git a/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean b/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean
+index 2b5c1c310..d7e0f4890 100644
+--- a/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean
++++ b/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean
+@@ -183,7 +183,8 @@ theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurabl
+       = fun n : ℕ => (∫⁻ x, ({x | (n : ℝ) < ‖φ x‖}.indicator (fun y => ‖g y‖ₑ ^ (2 : ℝ))) x ∂μ)
+           ^ ((1 : ℝ) / 2) := by
+     funext n
+-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
++    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)
++      (hg.aestronglyMeasurable.indicator (measurableSet_lt measurable_const hφ.norm))]
+     have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+     rw [h2]
+     congr 1
+@@ -204,7 +205,7 @@ theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurabl
+       filter_upwards with x
+       by_cases hx : x ∈ {x | (n : ℝ) < ‖φ x‖}
+       · rw [Set.indicator_of_mem hx]
+-      · rw [Set.indicator_of_notMem hx]; exact zero_le _
++      · rw [Set.indicator_of_notMem hx]; exact zero_le
+     · exact (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by norm_num) (by norm_num)
+         hg.eLpNorm_lt_top).ne
+     · filter_upwards with x
+@@ -248,7 +249,7 @@ theorem unbdMulDomain_dense {φ : α → ℂ} (hφ : Measurable φ) :
+   rw [mem_closure_iff_seq_limit]
+   have hex : ∀ n : ℕ, ∃ g : Lp ℂ 2 μ,
+       (g : α → ℂ) =ᵐ[μ] {x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ) := fun n =>
+-    ⟨(MemLp.indicator (measurableSet_normLe hφ (n : ℝ)) (Lp.memLp f)).toLp
++    ⟨(MemLp.indicator (measurableSet_normLe hφ (n : ℝ)).nullMeasurableSet (Lp.memLp f)).toLp
+         ({x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ)), MemLp.coeFn_toLp _⟩
+   choose g hgcoe using hex
+   have hgmem : ∀ n, g n ∈ unbdMulDomain (μ := μ) φ := by
+diff --git a/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean b/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean
+index d99f3bc0a..c2f0fc25a 100644
+--- a/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean
++++ b/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean
+@@ -302,7 +302,7 @@ theorem unbdMulUO_essRange_subset_spectrum [SigmaFinite μ] {φ : α → ℂ} (h
+         linarith
+       · rw [Set.indicator_of_notMem hxS]; simp
+     rw [Lp.norm_def, Lp.norm_def]
+-    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2)) ?_
++    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Lp.aestronglyMeasurable _) hae 2)) ?_
+     · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.memLp ψ).eLpNorm_ne_top
+     · rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hε0.le]
+   -- `0 < ‖ψ‖ ≤ ‖R‖·‖shift ψ‖ ≤ ‖R‖·ε·‖ψ‖ < ‖ψ‖`.
+@@ -337,9 +337,10 @@ theorem unbdMulUO_isClosed {φ : α → ℂ} (hφ : Measurable φ)
+     (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x) :
+     (unbdMulUO (μ := μ) hφ).IsClosed := by
+   have hcl : (unbdMulOp (μ := μ) φ).IsClosed := (unbdMulOp_isSelfAdjoint hφ hreal).isClosed
+-  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+-  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
+-    ofLinearPMap_graph]
++  have hd : Dense ((unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
++    unbdMulDomain_dense hφ
++  change _root_.IsClosed ((ofLinearPMap (unbdMulOp φ) hd).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
++  rw [ofLinearPMap_graph]
+   exact hcl
+ 
+ /-! ### Self-adjointness in the in-house `UnboundedOperator` sense (real symbol) -/
+@@ -375,9 +376,10 @@ multiplication operator is closed for *every* measurable symbol. It strengthens
+ real-symbol closedness also follows from this theorem, the reality hypothesis dropped. -/
+ theorem unbdMulUO_isClosed_of_measurable {φ : α → ℂ} (hφ : Measurable φ) :
+     (unbdMulUO (μ := μ) hφ).IsClosed := by
+-  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+-  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
+-    ofLinearPMap_graph]
++  have hd : Dense ((unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
++    unbdMulDomain_dense hφ
++  change _root_.IsClosed ((ofLinearPMap (unbdMulOp φ) hd).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
++  rw [ofLinearPMap_graph]
+   apply IsSeqClosed.isClosed
+   intro p q hmem hpq
+   -- componentwise `L²` limits
+diff --git a/PhysProof/Foundations/Complexity/QMAReversible.lean b/PhysProof/Foundations/Complexity/QMAReversible.lean
+index bf924761a..baa895196 100644
+--- a/PhysProof/Foundations/Complexity/QMAReversible.lean
++++ b/PhysProof/Foundations/Complexity/QMAReversible.lean
+@@ -110,8 +110,9 @@ theorem not_implements (work witness : ℕ) (target : Fin (work + 1)) :
+   have hr : ∀ t, (fun i => r i (t i)) = qmaNOTPermutation work target t := by
+     intro t
+     funext i
+-    by_cases hi : i = target <;> simp [r, qmaNOTPermutation, qmaBitFlip, hi]
+-  simp only [hr]
++    change r i (t i) = qmaBitFlip work target t i
++    by_cases hi : i = target <;> simp [r, qmaBitFlip, hi]
++  simp only [hr] <;> rfl
+ 
+ theorem not_wellFormed (work witness : ℕ) (hw : witness ≤ work)
+     (target : Fin (work + 1)) :
+@@ -147,7 +148,9 @@ theorem append_implements (work witness : ℕ) (first second : List QMAGate)
+   unfold QMACircuit.ImplementsPermutation at *
+   rw [circuitMatrix_append, hr, hq]
+   ext s t
+-  simp [Matrix.mul_apply, Equiv.trans_apply]
++  change (∑ k, (if s = q k then (1 : ℂ) else 0) *
++    (if k = r t then 1 else 0)) = if s = q (r t) then 1 else 0
++  simp
+ 
+ /-- Flipping the measured zero ancilla accepts with the entire witness mass.
+ The statement includes arbitrary complex witnesses and the zero-qubit case. -/
+@@ -158,7 +161,11 @@ theorem not_output_acceptance (work witness : ℕ) (hw : witness ≤ work)
+   rw [permutation_acceptance _ _ (qmaNOTPermutation work (Fin.last work))
+     (not_implements work witness (Fin.last work))]
+   have hpad : ¬ work < witness := Nat.not_lt.mpr hw
+-  simp [qmaNOTPermutation, qmaBitFlip, qmaBasisPad, hpad, EuclideanSpace.norm_sq_eq,
++  change (∑ x : SourceSpinBasis witness,
++    if qmaBitFlip work (Fin.last work)
++      (qmaBasisPad ⟨work, witness, qmaNotGates work⟩ x) (Fin.last work) = 1
++    then Complex.normSq (ψ.ofLp x) else 0) = ‖ψ‖ ^ 2
++  simp [qmaBitFlip, qmaBasisPad, hpad, EuclideanSpace.norm_sq_eq,
+     Complex.normSq_eq_norm_sq]
+ 
+ #check not_implements
+diff --git a/PhysProof/Foundations/Metatheory/LiveImportHollow.lean b/PhysProof/Foundations/Metatheory/LiveImportHollow.lean
+index 09fedd292..240ba1efe 100644
+--- a/PhysProof/Foundations/Metatheory/LiveImportHollow.lean
++++ b/PhysProof/Foundations/Metatheory/LiveImportHollow.lean
+@@ -184,6 +184,9 @@ open PhysProof.CategoryTheory.CechSet
+ -- The fragment: 11 live modules, 13 live direct-import edges
+ -- ─────────────────────────────────────────────────────────────────
+ 
++-- The enum deriving handler must unfold the List-to-Multiset coercion
++-- in its generated completeness proof on Lean 4.36.
++set_option backward.isDefEq.respectTransparency false in
+ /-- The 11 modules of the live fragment: the union of the full
+     transitive-import down-sets of the three roots (s879 export).
+     Constructor ↦ full module name:
+diff --git a/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean b/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean
+index bfb59ef58..81dbd327b 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean
+@@ -240,7 +240,7 @@ noncomputable def densityOperator_equiv_MState
+       nonneg := HermitianMat.zero_le_iff.mpr hpsd
+       tr := by
+         -- HermitianMat trace for ℂ equals Matrix trace (via trace_eq_trace_rc)
+-        simp only [HermitianMat.trace_eq_re_trace, HermitianMat.mat_mk]
++        change (Matrix.trace M).re = 1
+         -- Matrix trace equals LinearMap trace via the basis
+         have h : Matrix.trace M = LinearMap.trace ℂ _ ρ.op :=
+           (LinearMap.trace_eq_matrix_trace ℂ b.toBasis ρ.op).symm
+diff --git a/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean b/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+index 5481625aa..6aebf2edc 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+@@ -194,7 +194,6 @@ instance). The von Neumann reading above is the intended physical
+ interpretation, and `hsystem_entropy` pins the system entropy to it.
+ 
+ Reference: Zurek (2009), §1, Fig. 1. -/
+-@[nolint checkUnivs] -- H_S and H_E universes only appear together in max
+ structure QDarwinismSetup (N : ℕ) where
+   /-- The system Hilbert space. -/
+   H_S : Type*
+diff --git a/PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean b/PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean
+index 1f7ec40fc..c7523aabb 100644
+--- a/PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean
++++ b/PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean
+@@ -57,9 +57,10 @@ def reverse (γ : IntervalPath a b) : IntervalPath a b where
+   pos := fun t => γ.pos (a + b - t)
+   vel := fun t => -γ.vel (a + b - t)
+   deriv := fun t ht => by
+-    simpa only [Function.comp_apply, neg_one_smul] using
+-      (γ.deriv _ (reverseTime_mapsTo a b ht)).scomp t
+-        ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b)) (reverseTime_mapsTo a b)
++    have h := (γ.deriv _ (reverseTime_mapsTo a b ht)).scomp t
++      ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b)) (reverseTime_mapsTo a b)
++    simp only [Function.comp_apply, neg_one_smul] at h
++    convert h using 1 <;> rfl
+   cont_vel := (γ.cont_vel.comp (continuous_const.sub continuous_id).continuousOn
+     (reverseTime_mapsTo a b)).neg
+ 
+@@ -128,10 +129,12 @@ theorem Horizontal.reverse {P : OpenPlanarConnection 𝔸} {γ : IntervalPath a
+     {g : ℝ → 𝔸} (hg : P.Horizontal γ g) :
+     P.Horizontal γ.reverse (fun t => g (a + b - t)) := by
+   intro t ht
+-  simpa only [Function.comp_apply, neg_one_smul, along_reverse, neg_mul, neg_neg] using
+-    (hg _ (IntervalPath.reverseTime_mapsTo a b ht)).scomp t
+-      ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b))
+-      (IntervalPath.reverseTime_mapsTo a b)
++  have h := (hg _ (IntervalPath.reverseTime_mapsTo a b ht)).scomp t
++    ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b))
++    (IntervalPath.reverseTime_mapsTo a b)
++  simp only [Function.comp_apply, neg_one_smul] at h
++  simp only [along_reverse, neg_mul, neg_neg]
++  convert h using 1 <;> rfl
+ 
+ omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+ /-- Local smoothness and the base path give a continuous pulled-back coefficient. -/
+@@ -157,8 +160,10 @@ theorem exists_horizontal [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
+     (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (P.along γ t)) hab C
+     (fun t ht => (ContinuousLinearMap.opNorm_mul_apply_le ℝ 𝔸 _).trans
+       (by exact_mod_cast hC t ht))
+-    (fun x => by simpa only [ContinuousLinearMap.mul_apply'] using
+-      ((P.along_continuousOn γ h).mul continuousOn_const).neg) (z : 𝔸)
++    (fun x => by
++      convert ((P.along_continuousOn γ h).mul
++        (continuousOn_const : ContinuousOn (fun _ : ℝ => x) (Icc a b))).neg using 1 <;> rfl)
++    (z : 𝔸)
+   have hg : P.Horizontal γ g := fun t ht => by
+     simpa only [ContinuousLinearMap.mul_apply'] using hgd t ht
+   exact ⟨g, hg0, hg, matrixLift_mem_unitary_Icc _ g C hC
+diff --git a/PhysProof/Geometry/FiberBundle/PlaquetteModel.lean b/PhysProof/Geometry/FiberBundle/PlaquetteModel.lean
+index c7487064e..8572a580f 100644
+--- a/PhysProof/Geometry/FiberBundle/PlaquetteModel.lean
++++ b/PhysProof/Geometry/FiberBundle/PlaquetteModel.lean
+@@ -208,7 +208,7 @@ theorem sqUB_small {η : ℝ} (hη : 0 < η) :
+     ∃ δ > 0, ∀ ε : ℝ, 0 ≤ ε → ε ≤ δ → ‖P.sqU ε + P.sqB ε‖ ≤ η * ε := by
+   have hcont : Continuous (Function.uncurry (fun a t => P.A₁ t a)) := by
+     have h := P.cont₁.comp continuous_swap
+-    simpa [Function.uncurry, Function.comp] using h
++    convert h using 1 <;> rfl
+   obtain ⟨δ, hδ, hcon⟩ :=
+     edge_concentrates (g := fun a t => P.A₁ t a) hcont (half_pos hη)
+   refine ⟨δ, hδ, fun ε hε0 hεδ => ?_⟩
+@@ -231,19 +231,19 @@ theorem sq_firstOrder_sum (ε : ℝ) :
+   have c1 : Continuous fun σ : ℝ => P.A₁ σ ε := by
+     have h := P.cont₁.comp
+       (continuous_id.prodMk (continuous_const : Continuous fun _ : ℝ => ε))
+-    simpa [Function.uncurry] using h
++    convert h using 1 <;> rfl
+   have c2 : Continuous fun σ : ℝ => P.A₁ σ 0 := by
+     have h := P.cont₁.comp
+       (continuous_id.prodMk (continuous_const : Continuous fun _ : ℝ => (0 : ℝ)))
+-    simpa [Function.uncurry] using h
++    convert h using 1 <;> rfl
+   have c3 : Continuous fun τ : ℝ => P.A₂ ε τ := by
+     have h := P.cont₂.comp
+       ((continuous_const : Continuous fun _ : ℝ => ε).prodMk continuous_id)
+-    simpa [Function.uncurry] using h
++    convert h using 1 <;> rfl
+   have c4 : Continuous fun τ : ℝ => P.A₂ 0 τ := by
+     have h := P.cont₂.comp
+       ((continuous_const : Continuous fun _ : ℝ => (0 : ℝ)).prodMk continuous_id)
+-    simpa [Function.uncurry] using h
++    convert h using 1 <;> rfl
+   rw [PlanarConnection.firstOrderTerm,
+     intervalIntegral.integral_sub (c1.intervalIntegrable 0 ε)
+       (c2.intervalIntegrable 0 ε),
+diff --git a/PhysProof/Geometry/FiberBundle/QuaternionSphere.lean b/PhysProof/Geometry/FiberBundle/QuaternionSphere.lean
+index 01080a7e4..3fee8066b 100644
+--- a/PhysProof/Geometry/FiberBundle/QuaternionSphere.lean
++++ b/PhysProof/Geometry/FiberBundle/QuaternionSphere.lean
+@@ -150,7 +150,7 @@ theorem unique_horizontal (P : SmoothPlanarConnection (Quaternion ℝ))
+   have heq (w : TangentSpace (𝓡 3) g) : connectionForm P x g (v, w) = 0 ↔
+       dInclude g w = -(P.baseForm x v * (g : Quaternion ℝ)) :=
+     P.form_eq_zero_iff x v (unitaryEquiv.symm g) (dInclude g w)
+-  simpa only [heq] using horizontal_tangent P x v g
++  simpa only [heq, dInclude] using horizontal_tangent P x v g
+ 
+ /-- A skew quaternion generates a genuine vertical tangent and the connection
+ form recovers that generator on this tangent. -/
+diff --git a/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean b/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean
+index edad269b6..a54624fd7 100644
+--- a/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean
++++ b/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean
+@@ -137,16 +137,17 @@ theorem quadratic_force_derivative (F0 g q z s : ℝ) :
+   have h := (((hasDerivAt_id s).sub_const z).const_mul g).const_add F0
+   have hq := ((((hasDerivAt_id s).sub_const z).pow 2).const_mul q).div_const 2
+   convert h.add hq using 1
+-  simp
+-  ring
++  · rfl
++  · simp
++    ring
+ 
+ theorem quadratic_curvature (F0 g q z s : ℝ) :
+     deriv (deriv (quadraticForce F0 g q z)) s = q := by
+   have he : deriv (quadraticForce F0 g q z) = fun t => g+q*(t-z) :=
+     funext (fun t => (quadratic_force_derivative F0 g q z t).deriv)
+   rw [he]
+-  convert ((((hasDerivAt_id s).sub_const z).const_mul q).const_add g).deriv using 1
+-  simp
++  convert ((((hasDerivAt_id s).sub_const z).const_mul q).const_add g).deriv using 1 <;>
++    first | rfl | simp
+ 
+ theorem quadratic_regularity (F0 g q z : ℝ) : ContDiff ℝ 2 (quadraticForce F0 g q z) := by
+   unfold quadraticForce
+diff --git a/PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean b/PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean
+index 25a43afaf..691e3986a 100644
+--- a/PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean
++++ b/PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean
+@@ -198,7 +198,7 @@ theorem isWalk_reverseWalk {d L : ℕ} {l : List (Edge d L × Bool)}
+   | cons e t ih =>
+       have ht : IsWalk (reverseWalk t) b (edgeTgt e) := ih h.2
+       have hlast : IsWalk [((e.1, !e.2) : Edge d L × Bool)] (edgeTgt e) a :=
+-        ⟨by simp, by simpa using h.1⟩
++        ⟨by simp, by simpa only [IsWalk, edgeTgt_flip] using h.1⟩
+       simpa [reverseWalk, List.reverse_append] using isWalk_append ht hlast
+ 
+ /-- A straight run of `n` links from `x` in direction `μ`, all forward. -/
+diff --git a/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean b/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean
+index ae6227938..6df4a26be 100644
+--- a/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean
++++ b/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean
+@@ -134,6 +134,7 @@ theorem abs_plaqExpectation_le_one (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+     (Filter.Eventually.of_forall fun U => by
+       rw [Real.norm_eq_abs]; exact abs_plaqObservable_le_one p U)
+   rw [Real.norm_eq_abs] at h
++  change |∫ U, plaqObservable p U ∂wilsonGibbs P β| ≤ 1
+   simpa [probReal_univ] using h
+ 
+ /-- Upper half of the two-sided bound. -/
+diff --git a/PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean b/PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean
+index 45c35840e..72acf0bd9 100644
+--- a/PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean
++++ b/PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean
+@@ -172,7 +172,7 @@ theorem abs_loopExpectation_le_one (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+     (Filter.Eventually.of_forall fun U => by
+       rw [Real.norm_eq_abs]; exact abs_loopObservable_le_one l U)
+   rw [Real.norm_eq_abs] at h
+-  simpa [probReal_univ] using h
++  simpa [loopExpectation, probReal_univ] using h
+ 
+ /-! ## `W : ℕ → ℕ → ℝ`, the shape `creutzRatio` consumes -/
+ 
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean b/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean
+index 8f0cec28e..c5b9a563a 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean
+@@ -76,7 +76,7 @@ theorem continuous_activationWeight (P : Finset (Fin 4 → E × Bool))
+     Continuous (activationWeight (N := N) P β A) := by
+   unfold activationWeight
+   apply continuous_const.mul
+-  apply continuous_finset_prod
++  apply continuous_finsetProd
+   intro p _
+   unfold activity
+   exact (Real.continuous_exp.comp
+@@ -150,7 +150,8 @@ theorem activatedJointUnnormalized_fst (P : Finset (Fin 4 → E × Bool))
+ theorem activatedJoint_fst (P : Finset (Fin 4 → E × Bool))
+     {β : ℝ} (hβ : 0 ≤ β) :
+     (activatedJoint (N := N) P β).map Prod.fst = wilsonGibbs P β := by
+-  rw [activatedJoint, Measure.map_smul, activatedJointUnnormalized_fst P hβ]
++  rw [activatedJoint, Measure.map_smul _ measurable_fst.aemeasurable,
++    activatedJointUnnormalized_fst P hβ]
+   rfl
+ 
+ /-- The unnormalized joint mass is the positive Wilson partition function. -/
+@@ -160,7 +161,6 @@ theorem activatedJointUnnormalized_univ (P : Finset (Fin 4 → E × Bool))
+       ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β) := by
+   have hm := congrArg (fun μ : Measure (ConfigSpace N E) => μ Set.univ)
+     (activatedJointUnnormalized_fst (N := N) P hβ)
+-  dsimp only at hm
+   rw [Measure.map_apply measurable_fst MeasurableSet.univ, Set.preimage_univ] at hm
+   rw [hm, withDensity_apply _ MeasurableSet.univ, setLIntegral_univ]
+   exact (ofReal_integral_eq_lintegral_ofReal
+@@ -221,6 +221,7 @@ theorem activationWeight_zero (P : Finset (Fin 4 → E × Bool))
+   classical
+   by_cases h : A = emptyActivation P
+   · subst A
++    rw [if_pos rfl]
+     simp [activationWeight, emptyActivation]
+   · have hne : A.val ≠ ∅ := by
+       intro he
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean b/PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean
+index 86671ab6e..23c989a6a 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean
+@@ -294,7 +294,7 @@ theorem card_plaqsThrough_le_two_mul {d L : ℕ} [NeZero L] (e : Edge d L) :
+ are distinct and share a link. -/
+ def plaqGraph (d L : ℕ) : SimpleGraph (TorusPlaq d L) where
+   Adj p q := p ≠ q ∧ ∃ e, e ∈ plaqEdges p ∧ e ∈ plaqEdges q
+-  symm := fun _ _ ⟨hne, e, hp, hq⟩ => ⟨hne.symm, e, hq, hp⟩
++  symm := ⟨fun _ _ ⟨hne, e, hp, hq⟩ => ⟨hne.symm, e, hq, hp⟩⟩
+   loopless := ⟨fun _ ⟨hne, _⟩ => hne rfl⟩
+ 
+ instance (d L : ℕ) : DecidableRel (plaqGraph d L).Adj := fun p q =>
+diff --git a/PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean b/PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean
+index dc326c803..035619575 100644
+--- a/PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean
++++ b/PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean
+@@ -261,7 +261,7 @@ private theorem energy_hasFDerivAt (m : ℝ) (hm : 0 < m) (p : Momentum) :
+     HasFDerivAt (energy m) ((energy m p)⁻¹ • innerSL ℝ p) p := by
+   have h := ((hasStrictFDerivAt_norm_sq p).hasFDerivAt.add_const (m ^ 2)).sqrt
+     (by positivity : ‖p‖ ^ 2 + m ^ 2 ≠ 0)
+-  convert h using 1
++  convert h using 1 <;> try rfl
+   ext x
+   simp only [energy, ContinuousLinearMap.smul_apply, smul_eq_mul]
+   field_simp
+@@ -373,6 +373,7 @@ private def rationalBoost : RestrictedLorentzGroup :=
+ private theorem rationalBoost_rest :
+     shellMap 3 rationalBoost 0 = WithLp.toLp 2 ![4, 0, 0] := by
+   ext i
++  change (rationalBoost.val *ᵥ WithLp.ofLp (shell 3 0)) i.succ = ![4, 0, 0] i
+   fin_cases i <;>
+     norm_num [shellMap_apply, rationalBoost, Matrix.mulVec, dotProduct,
+       Fin.sum_univ_succ, shell, energy, Matrix.cons_val_succ, Matrix.cons_val_zero,
+diff --git a/PhysProof/Physics/Quantum/CoulombAction.lean b/PhysProof/Physics/Quantum/CoulombAction.lean
+index 7076efb42..a9350f6c0 100644
+--- a/PhysProof/Physics/Quantum/CoulombAction.lean
++++ b/PhysProof/Physics/Quantum/CoulombAction.lean
+@@ -1,4 +1,4 @@
+-import Mathlib.Analysis.Distribution.SchwartzSpace
++import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+ import PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability
+ import PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest
+ import PhysProof.Analysis.UnboundedOperator.Adjoint
+diff --git a/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean b/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean
+index e4bac6839..80c978ac4 100644
+--- a/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean
++++ b/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean
+@@ -160,7 +160,7 @@ theorem count_constant (b : Bool) : ∀ n, count n (constantSample n b) = n*(if
+   | zero => simp [count]
+   | succ n ih =>
+     simp only [count, constantSample, ih, Nat.cast_add, Nat.cast_one]
+-    split_ifs <;> ring
++    cases b <;> norm_num <;> ring
+ 
+ def correlatedMSE (p : ℝ) (n : ℕ) (estimator : Sample n → ℝ) (truth : ℝ) : ℝ :=
+   ∑ b : Bool, bitWeight p b * (estimator (constantSample n b)-truth)^2
+diff --git a/PhysProof/Physics/Quantum/HarmonicOscillator.lean b/PhysProof/Physics/Quantum/HarmonicOscillator.lean
+index 697b271ef..fd5ff19b7 100644
+--- a/PhysProof/Physics/Quantum/HarmonicOscillator.lean
++++ b/PhysProof/Physics/Quantum/HarmonicOscillator.lean
+@@ -240,7 +240,7 @@ private theorem hasDerivAt_ofReal_mul {x : ℝ} (ψ : ℝ → ℂ)
+   have h1 : HasDerivAt (fun (y : ℝ) => (↑y : ℂ)) 1 x := by
+     have := Complex.ofRealCLM.hasDerivAt (x := x)
+     rwa [show Complex.ofRealCLM 1 = (1 : ℂ) from rfl] at this
+-  simpa [one_mul] using h1.mul hψ.hasDerivAt
++  convert h1.mul hψ.hasDerivAt using 1 <;> first | rfl | simp
+ 
+ /-- The position-momentum commutation relation: [x̂, p̂]ψ(x) = iψ(x).
+     This is the fundamental CCR in position representation. -/
+diff --git a/PhysProof/Physics/Quantum/PhotonCountingBackground.lean b/PhysProof/Physics/Quantum/PhotonCountingBackground.lean
+index 9ceb594df..3c362180a 100644
+--- a/PhysProof/Physics/Quantum/PhotonCountingBackground.lean
++++ b/PhysProof/Physics/Quantum/PhotonCountingBackground.lean
+@@ -99,7 +99,8 @@ private theorem hasSum_product {f g : ℕ → ℝ} {a b : ℝ}
+ 
+ /-- The joint distribution over all count pairs is normalized. -/
+ theorem jointWeight_hasSum (s b : CountLaw) : HasSum (jointWeight s b) 1 := by
+-  simpa [jointWeight] using hasSum_product s.normalized b.normalized s.nonneg b.nonneg
++  convert hasSum_product s.normalized b.normalized s.nonneg b.nonneg using 1 <;>
++    first | rfl | simp
+ 
+ /-- Mean of the actual summed count on the product probability space. -/
+ theorem independent_first_hasSum (s b : CountLaw) :
+diff --git a/PhysProof/Topology/SphereCover.lean b/PhysProof/Topology/SphereCover.lean
+index c00364625..e6f4f65f2 100644
+--- a/PhysProof/Topology/SphereCover.lean
++++ b/PhysProof/Topology/SphereCover.lean
+@@ -130,15 +130,17 @@ theorem simplyConnected [FiniteDimensional ℝ E] (n : ℕ)
+     (fun _ => isOpen_compl_singleton) (by simpa only [iUnion_const, isOpen_compl_singleton.interior_eq] using cap_cover v)
+     (fun _ _ h => False.elim (h (Subsingleton.elim _ _)))
+     (fun _ => overlap_pathConnected n hd v) (fun _ => inferInstance) b
+-  obtain ⟨q,hq⟩ := hs (Path.Homotopic.Quotient.mk p)
++  obtain ⟨q,hq⟩ := hs (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+   have hq' : q = 1 := by
+     have hu : Nonempty (Unique (Path.Homotopic.Quotient b b)) :=
+       (simply_connected_iff_unique_homotopic (Cap v)).mp inferInstance |>.2 b b
++    apply CategoryTheory.End.ext
+     exact @Subsingleton.elim (Path.Homotopic.Quotient b b)
+-      (@Unique.instSubsingleton _ hu.some) q (Path.Homotopic.Quotient.refl b)
++      (@Unique.instSubsingleton _ hu.some) q.toPath (Path.Homotopic.Quotient.refl b)
++  have hp : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = 1 := by
++    rw [← hq,hq',map_one]
+   apply Path.Homotopic.Quotient.eq.mp
+-  rw [← hq,hq',map_one]
+-  rfl
++  exact congrArg FundamentalGroup.toPath hp
+ end
+ 
+ open Set Metric Topology
+diff --git a/PhysProof/Topology/TwoChartSimplyConnected.lean b/PhysProof/Topology/TwoChartSimplyConnected.lean
+index 96231d038..1c3995273 100644
+--- a/PhysProof/Topology/TwoChartSimplyConnected.lean
++++ b/PhysProof/Topology/TwoChartSimplyConnected.lean
+@@ -65,13 +65,14 @@ theorem loops_nullhomotopic_of_mem (U V : Set X)
+     (by simpa only [iUnion_const] using hcover)
+     (fun _ _ h => False.elim (h (Subsingleton.elim _ _)))
+     (fun _ => hUV) (fun _ => inferInstance) b
+-  obtain ⟨q, hq⟩ := hs (Path.Homotopic.Quotient.mk p)
++  obtain ⟨q, hq⟩ := hs (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+   have hq' : q = 1 := by
+-    change q = Path.Homotopic.Quotient.refl b
++    apply CategoryTheory.End.ext
+     exact @Subsingleton.elim (Path.Homotopic.Quotient b b) _ _ _
++  have hp : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = 1 := by
++    rw [← hq, hq', map_one]
+   apply Path.Homotopic.Quotient.eq.mp
+-  rw [← hq, hq', map_one]
+-  rfl
++  exact congrArg FundamentalGroup.toPath hp
+ 
+ /-- A two-open-cover form of the simply connected van Kampen criterion.
+ The intersection hypothesis includes nonemptiness. -/
+diff --git a/lake-manifest.json b/lake-manifest.json
+index 65c83eb41..555f5dd65 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -1,21 +1,17 @@
+-{
+- "version": "1.3.0",
++{"version": "1.3.0",
+  "packagesDir": ".lake/packages",
+- "packages": [
+-  {
+-   "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo",
++ "packages":
++ [{"url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo",
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+-   "rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
++   "rev": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+    "name": "quantumInfo",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
++   "inputRev": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+    "inherited": false,
+-   "configFile": "lakefile.lean"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/mathlib4",
++   "configFile": "lakefile.lean"},
++  {"url": "https://github.com/leanprover-community/mathlib4",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -24,10 +20,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "v4.36.0-rc1",
+    "inherited": false,
+-   "configFile": "lakefile.lean"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/plausible",
++   "configFile": "lakefile.lean"},
++  {"url": "https://github.com/leanprover-community/plausible",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -36,10 +30,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+    "inherited": true,
+-   "configFile": "lakefile.toml"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/LeanSearchClient",
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -48,10 +40,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+    "inherited": true,
+-   "configFile": "lakefile.toml"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/import-graph",
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/import-graph",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -60,10 +50,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+    "inherited": true,
+-   "configFile": "lakefile.toml"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/ProofWidgets4",
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -72,10 +60,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+    "inherited": true,
+-   "configFile": "lakefile.lean"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/aesop",
++   "configFile": "lakefile.lean"},
++  {"url": "https://github.com/leanprover-community/aesop",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -84,10 +70,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+    "inherited": true,
+-   "configFile": "lakefile.toml"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/quote4",
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/quote4",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -96,10 +80,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+    "inherited": true,
+-   "configFile": "lakefile.toml"
+-  },
+-  {
+-   "url": "https://github.com/leanprover-community/batteries",
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/batteries",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+@@ -108,10 +90,8 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+    "inherited": true,
+-   "configFile": "lakefile.toml"
+-  },
+-  {
+-   "url": "https://github.com/leanprover/lean4-cli",
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover/lean4-cli",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover",
+@@ -120,10 +100,7 @@
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "v4.36.0-rc1",
+    "inherited": true,
+-   "configFile": "lakefile.toml"
+-  }
+- ],
++   "configFile": "lakefile.toml"}],
+  "name": "PhysProof",
+  "lakeDir": ".lake",
+- "fixedToolchain": false
+-}
++ "fixedToolchain": false}
+diff --git a/lakefile.toml b/lakefile.toml
+index 2c7c18d9b..ccb8b8a01 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -21,7 +21,7 @@ rev = "v4.36.0-rc1"
+ [[require]]
+ name = "quantumInfo"
+ git = "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+-rev = "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
++rev = "abd2e3686654ea4790e44209f53e0404e7414c1e"
+ 
+ [[lean_lib]]
+ name = "PhysProof"

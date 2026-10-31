@@ -1,0 +1,22 @@
+{
+  "review": "Owner source-diff review plus repository nested comment/string stripper and canonical named-declaration matcher. After removing only the two explicitly allowed new noncomputable annotations, the entire source is byte-for-byte identical to the base. Headers, complete declaration bodies, guards and options are therefore preserved. The only source changes add noncomputable to the two private gap-cell definitions; all declaration bodies and mathematical types remain byte-for-byte unchanged.",
+  "base": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "sha256": "b90feef8f74e0d4546d7211c5b2cfc3217386836a2764de8c3a838712edcca2c",
+      "declaration_headers_preserved": 47,
+      "computational_declarations_preserved": 12,
+      "assert_pure_kernel_preserved": 21,
+      "assert_no_sorry_preserved": 15,
+      "option_lines_preserved": [],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 1,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ]
+}

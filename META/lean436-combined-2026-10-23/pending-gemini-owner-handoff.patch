@@ -1,0 +1,128 @@
+--- a/PhysProof/Validation/Math2Test.lean
++++ b/PhysProof/Validation/Math2Test.lean
+@@ -226,7 +226,7 @@
+ -/
+ 
+ import PhysProof.Validation.Measurement
+-import Mathlib.Combinatorics.Enumerative.Catalan
++import Mathlib.Combinatorics.Enumerative.Catalan.Tree
+ import Mathlib.Combinatorics.Enumerative.Bell
+ import Mathlib.Util.AssertNoSorry
+ import PhysProof.Util.AssertPureKernel
+@@ -380,8 +380,8 @@
+ theorem etp_order_five_closed_form :
+     etp_enumerated_laws_by_order[5] = catalan 6 * Nat.bell 7 / 2 := by
+   rw [catalan_eq_centralBinom_div]
+-  simp [etp_enumerated_laws_by_order, Nat.bell_succ, Fin.sum_univ_succ, Nat.choose,
+-    Nat.centralBinom]
++  norm_num [etp_enumerated_laws_by_order, Nat.bell_succ, ← Nat.range_succ_eq_Iic,
++    Finset.sum_range_succ, Nat.choose, Nat.centralBinom]
+ 
+ /-- **Our reading of Tao's "3 billion implications" at order five.** Tao does
+     not say which count he meant. Ordered pairs of distinct laws of order
+@@ -470,12 +470,12 @@
+   refine ⟨?_, ?_, etp_order_five_closed_form, rfl⟩
+   · unfold math2_w5_odd_order_closed_form
+     have hc : catalan 2 = 2 := by rw [catalan_eq_centralBinom_div]; decide
+-    have hb : Nat.bell 3 = 5 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++    have hb : Nat.bell 3 = 5 := by norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+     rw [hc, hb]
+     rfl
+   · unfold math2_w5_odd_order_closed_form
+     have hc : catalan 4 = 14 := by rw [catalan_eq_centralBinom_div]; decide
+-    have hb : Nat.bell 5 = 52 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++    have hb : Nat.bell 5 = 52 := by norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+     rw [hc, hb]
+     rfl
+ 
+@@ -532,8 +532,8 @@
+   have hc4 : catalan 4 = 14 := by rw [catalan_eq_centralBinom_div]; decide
+   have hc5 : catalan 5 = 42 := by rw [catalan_eq_centralBinom_div]; decide
+   have hc6 : catalan 6 = 132 := by rw [catalan_eq_centralBinom_div]; decide
+-  have hb2 : Nat.bell 2 = 2 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
+-  have hb7 : Nat.bell 7 = 877 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++  have hb2 : Nat.bell 2 = 2 := by norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
++  have hb7 : Nat.bell 7 = 877 := by norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+   · rw [hc0, hc1, hc2]
+   · rw [hc0, hc1, hc2, hc3, hc4]
+@@ -652,9 +652,9 @@
+     etp_implication_edges.value / igp24_transitive_groups_degree24.value = 11014471 / 12500 ∧
+     (11014471 / 12500 : ℚ) ∈ Set.Icc (881 : ℚ) 882 := by
+   have hc3 : catalan 3 = 5 := by rw [catalan_eq_centralBinom_div]; decide
+-  have hb4 : Nat.bell 4 = 15 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++  have hb4 : Nat.bell 4 = 15 := by norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+   have hc5 : catalan 5 = 42 := by rw [catalan_eq_centralBinom_div]; decide
+-  have hb6 : Nat.bell 6 = 203 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++  have hb6 : Nat.bell 6 = 203 := by norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+   have h2 : math2_w5_odd_order_closed_form 2 = 37 := by
+     unfold math2_w5_odd_order_closed_form
+     rw [hc3, hb4]
+@@ -681,7 +681,7 @@
+     (205 / 2347 : ℚ) ∈ Set.Icc (87 / 1000 : ℚ) (88 / 1000) ∧
+     math2_w5_directed_edges etp_equational_laws.value = etp_implication_edges.value := by
+   have hc4 : catalan 4 = 14 := by rw [catalan_eq_centralBinom_div]; decide
+-  have hb5 : Nat.bell 5 = 52 := by simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++  have hb5 : Nat.bell 5 = 52 := by norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+   have h3 : math2_w5_odd_order_closed_form 3 = etp_enumerated_laws_by_order[3] := by
+     change catalan 4 * Nat.bell 5 / 2 = 364
+     rw [hc4, hb5]
+@@ -876,7 +876,7 @@
+ example : catalan 6 = 132 ∧ Nat.bell 7 = 877 := by
+   refine ⟨?_, ?_⟩
+   · rw [catalan_eq_centralBinom_div]; decide
+-  · simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++  · norm_num [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+ 
+ assert_pure_kernel math2_val_etp_graph_matches_derived
+ assert_pure_kernel math2_val_order_five_catalan_bell_matches_derived
+--- a/PhysProof/Validation/MetrologyConfidenceBridge.lean
++++ b/PhysProof/Validation/MetrologyConfidenceBridge.lean
+@@ -183,9 +183,9 @@
+     inversePhase (273 / 800) = Real.pi / 8 ∧
+     detectorProbability (Real.pi / 8) - detectorProbability (-Real.pi / 8) = 123 / 400 := by
+   have hneg : (-Real.pi / 8) ∈ phaseBranch := by
+-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
++    constructor <;> linarith [Real.pi_pos]
+   have hpos : (Real.pi / 8) ∈ phaseBranch := by
+-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
++    constructor <;> linarith [Real.pi_pos]
+   have hend := met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived
+   refine ⟨hneg, hpos, ?_, ?_, ?_⟩
+   · rw [← hend.2.2.1]
+@@ -204,7 +204,7 @@
+       (fun s => (1 / 10 : ℝ) < |frequency 500 s - detectorProbability 0|) ≤ 1 / 20 ∧
+     meanSquareError (detectorProbability 0) 16 (frequency 16) (detectorProbability 0) = 39 / 4096 := by
+   have h0 : (0 : ℝ) ∈ phaseBranch := by
+-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
++    constructor <;> linarith [Real.pi_pos]
+   have hp0 : 0 ≤ detectorProbability 0 := by rw [central_calibration.1]; norm_num
+   have hp1 : detectorProbability 0 ≤ 1 := by rw [central_calibration.1]; norm_num
+   refine ⟨h0, ?_, ?_, ?_⟩
+@@ -242,7 +242,7 @@
+     inversePhase (423 / 1600) = Real.pi / 24 ∧
+     TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+   have hpi24 : (Real.pi / 24) ∈ phaseBranch := by
+-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
++    constructor <;> linarith [Real.pi_pos]
+   have hp_pi24 : detectorProbability (Real.pi / 24) = 423 / 1600 := by
+     rw [nominal_fringe (Real.pi / 24),
+         show 4 * (Real.pi / 24) = Real.pi / 6 by ring,
+@@ -267,7 +267,7 @@
+     (-Real.pi / 8) ∉ confidenceSet detectorProbability phaseBranch 16 (1 / 10) (1 / 100) sample16 ∧
+     TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+   have hneg24 : (-Real.pi / 24) ∈ phaseBranch := by
+-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
++    constructor <;> linarith [Real.pi_pos]
+   have hp_neg24 : detectorProbability (-Real.pi / 24) = 177 / 1600 := by
+     rw [nominal_fringe (-Real.pi / 24),
+         show 4 * (-Real.pi / 24) = -(Real.pi / 6) by ring,
+@@ -431,7 +431,7 @@
+ example : (19/20 : ℝ) ≤ eventMass (3/16) 500
+     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
+   have h0 : (0 : ℝ) ∈ phaseBranch := by
+-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
++    constructor <;> linarith [Real.pi_pos]
+   simpa only [central_calibration.1] using exact_model_coverage_500 0 h0
+ 
+ example : inversePhase (3/16) = 0 := by norm_num [inversePhase]

@@ -85,7 +85,7 @@ theorem strong_potential (x : ℝ) :
   have hp (s : ℝ) : HasDerivAt (fun y : ℝ => -3*y^2/2-10*y^3)
       (torque 4 1 1 strongForce s) s := by
     convert ((((hasDerivAt_id s).pow 2).const_mul (-3)).div_const 2).sub
-      (((hasDerivAt_id s).pow 3).const_mul 10) using 1
+      (((hasDerivAt_id s).pow 3).const_mul 10) using 1 <;> try rfl
     rw [ht]
     simp only [id_eq]
     ring

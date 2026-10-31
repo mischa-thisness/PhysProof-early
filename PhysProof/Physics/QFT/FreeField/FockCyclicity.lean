@@ -96,8 +96,8 @@ theorem creation_single (f : h) (n : ℕ) (v : BosonNParticleSpace h n) :
   funext k
   cases k with
   | zero =>
-    rw [creation_sector0]
-    exact (lp.single_apply_ne 2 (n + 1) _ (by omega)).symm
+    exact (creation_sector0 h f (lp.single 2 n v : BoseFockSpace h)).trans
+      (lp.single_apply_ne 2 (n + 1) _ (by omega)).symm
   | succ k =>
     rw [DomainEscaper.creation_coe_succ f _ (single_mem_finiteParticle h n v) k]
     by_cases hk : k = n

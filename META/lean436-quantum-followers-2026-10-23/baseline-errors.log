@@ -1,0 +1,60 @@
+error: PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean:165:8: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (↥CoulombHilbert) (coulombControl.toLp 2 volume) 0
+but is expected to have type
+  @Eq (↥(Lp ℂ 2 volume)) (coulombControl.toLp 2 volume) (SchwartzMap.toLp 0 2 volume)
+error: PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean:50:66: unsolved goals
+f : Sample 0 → ℝ
+⊢ ∑ x ∈ {PUnit.unit}, f x = f ()
+error: PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean:58:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ?f x
+in the target expression
+  ∑ s, f s = ∑ s, f (none, s) + ∑ s, f (some true, s) + ∑ s, f (some false, s)
+
+n : ℕ
+f : Sample (n + 1) → ℝ
+⊢ ∑ s, f s = ∑ s, f (none, s) + ∑ s, f (some true, s) + ∑ s, f (some false, s)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    s
+  has type
+    Option Bool × Sample n
+  but is expected to have type
+    Sample (n + 1)
+  in the application
+    f s
+error: PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean:152:60: unsolved goals
+D : ProbDistribution (Option Bool)
+n : ℕ
+⊢ ((∑ s, ↑((attempts D n) s) * if retainedCount s = 0 then 1 else 0) =
+      ∑ x, if retainedCount x = 0 then ↑((attempts D n) x) else 0) ∨
+    ↑(D none) = 0
+error: PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean:162:15: Application type mismatch: The argument
+  rfl
+has type
+  ?m.30 = ?m.30
+but is expected to have type
+  (∑ s, ↑((attempts D n) s) * if retainedCount s = 0 ∧ noRetainedFalse s then 1 else 0) =
+    ∑ x, if retainedCount x = 0 ∧ noRetainedFalse x then ↑((attempts D n) x) else 0
+in the application
+  Or.inl rfl
+error: PhysProof/Physics/Quantum/GridProductGround.lean:128:23: `dsimp` made no progress
+error: PhysProof/Physics/Quantum/GridLocalAction.lean:126:2: `dsimp` made no progress
+error: PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean:114:4: Type mismatch: After simplification, term
+  hc
+ has type
+  ↑(∑ b ∈ {true, false}, ⟨of fun x y ↦ basisKet b θ x * (starRingEnd ℂ) (basisKet b θ y), ⋯⟩) i k = 1 i k
+but is expected to have type
+  basisKet true θ i * (starRingEnd ℂ) (basisKet true θ k) + basisKet false θ i * (starRingEnd ℂ) (basisKet false θ k) =
+    1 i k
+error: PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean:186:4: 'change' tactic failed, pattern
+  ↑√(R.weight k) * (↑(√2)⁻¹ * phase α) = ↑(√2)⁻¹ * (phase α * ↑√(R.weight k))
+is not definitionally equal to target
+  ↑√(R.weight k) * ((↑√2)⁻¹ * phase α) = (↑√2)⁻¹ * (phase α * ↑√(R.weight k))
+error: PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean:192:4: 'change' tactic failed, pattern
+  ↑√(R.weight k) * phase (R.angle k) * (↑(√2)⁻¹ * phase β) = ↑(√2)⁻¹ * (phase β * (↑√(R.weight k) * phase (R.angle k)))
+is not definitionally equal to target
+  ↑√(R.weight k) * phase (R.angle k) * ((↑√2)⁻¹ * phase β) = (↑√2)⁻¹ * (phase β * (↑√(R.weight k) * phase (R.angle k)))

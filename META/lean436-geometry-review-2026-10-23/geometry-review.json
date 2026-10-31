@@ -1,0 +1,96 @@
+{
+  "reviewer": "/root/upgrade_surface, independent of root geometry author",
+  "source_worktree": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+  "compared_to_commit": "3e88158ea5739acaf6d45840fe68a691398f57b3",
+  "recorded_at_utc": "2026-10-24T01:32:11.871216+00:00",
+  "result": "PASS: no statement or trust weakening found",
+  "scope": "Three source diffs against recorded HEAD. No source edits or builds by reviewer.",
+  "files": [
+    {
+      "path": "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean",
+      "base_blob_sha256": "ae8533b70bf8d79751051c33e8a8c27da65207ef41123089f8c430bddb5517ad",
+      "reviewed_source_sha256": "5751f73bbf469bbcc3b47d58d77e760fd7dd7fc18b8a5ef12d610e914fe79dc6",
+      "declaration_headers_preserved": 17,
+      "guard_lines_preserved": 7,
+      "option_lines_preserved": 1,
+      "code_tokens_before_and_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "base_blob_sha256": "86bc4af609c55ce8bac0275d10e02f85c9c7a0a221bb0da2b654ad60aa5450d0",
+      "reviewed_source_sha256": "be9ce218cc29c0764cdc44b96ec4b38af3f1e942a45533c5f545dcb11d4b36f2",
+      "declaration_headers_preserved": 30,
+      "guard_lines_preserved": 9,
+      "option_lines_preserved": 1,
+      "code_tokens_before_and_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "base_blob_sha256": "1c2433d5b3efba3e830e0348290f10dbecbf3ba5d1a296665c958bf5c8d11912",
+      "reviewed_source_sha256": "b5334413f0df00cef57330f0482dd844660e890e284080a5b2e93a1a2eb5224f",
+      "declaration_headers_preserved": 53,
+      "guard_lines_preserved": 6,
+      "option_lines_preserved": 4,
+      "code_tokens_before_and_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "findings": {
+    "QuaternionSphere": "unique_horizontal keeps its original existence-and-uniqueness conclusion. heq rewrites the same horizontal condition; convert discharges only definitional equality with dInclude using rfl.",
+    "OpenPlanarTransport": "reverse retains exactly the same pos and vel data; only its derivative proof changes. Horizontal.reverse uses the same reflected-time chain rule and sign identities. exists_horizontal changes only the continuity proof supplied to the same ODE existence theorem, explicitly typing the constant x. Interval, containment, initial value, unitary preservation and hypotheses are unchanged.",
+    "SpecialOrthogonalGroup": "negIdentitySU2 still has underlying matrix -1 and the same SU(2) membership obligation. Removing exact neg_neg after simp removes a now-unreachable finishing proof; no representation or determinant statement changes."
+  },
+  "computational_data": "Unchanged: two changed definitions alter proof fields only (path.deriv and SU(2) membership). Other edits are theorem proofs.",
+  "new_options": 0,
+  "new_admissions_axioms_native_or_unsafe": 0,
+  "validation_receipts": [
+    {
+      "path": "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean",
+      "command_receipt": "/home/mischa/.codex/worktrees/lean436-upgrade/PhysProof/META/lean436-upgrade-2026-10-23/build35-geometry-two-command.json",
+      "command_receipt_sha256": "1f05ddf5a2a97d87c73e8fe432801ddd93be49e1568570451d28014b1edc57d7",
+      "source_hash_matches_recorded_input": true,
+      "build_receipt_reports_inputs_unchanged": true,
+      "target_passed": true,
+      "whole_run_exit_code": 0,
+      "note": "Both geometry targets passed in build35 (18135 jobs)."
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "command_receipt": "/home/mischa/.codex/worktrees/lean436-upgrade/PhysProof/META/lean436-upgrade-2026-10-23/build35-geometry-two-command.json",
+      "command_receipt_sha256": "1f05ddf5a2a97d87c73e8fe432801ddd93be49e1568570451d28014b1edc57d7",
+      "source_hash_matches_recorded_input": true,
+      "build_receipt_reports_inputs_unchanged": true,
+      "target_passed": true,
+      "whole_run_exit_code": 0,
+      "note": "Both geometry targets passed in build35 (18135 jobs)."
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "command_receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build33-geometry-nine-command.json",
+      "command_receipt_sha256": "a2cd53c2016d46f4441f9e6a7f9e7f8e17a239cb18bbbd540d1997def3636517",
+      "source_hash_matches_recorded_input": true,
+      "build_receipt_reports_inputs_unchanged": true,
+      "target_passed": true,
+      "whole_run_exit_code": 1,
+      "note": "SpecialOrthogonalGroup target passed in build33; other targets in that run failed."
+    }
+  ],
+  "evidence_grade": "Independent source review and source-hash linkage to existing target build receipts; no fresh build or external-kernel replay."
+}

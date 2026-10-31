@@ -30,6 +30,8 @@ theorem vectorAction_kernel_iff {n : ℕ} (g : Spin n) :
         intro i
         have h := vectorAction_spec g (axis i)
         rw [hg] at h
+        change ι (quadraticForm n) (axis i) =
+          g.val * ι (quadraticForm n) (axis i) * star g.val at h
         have hm := congrArg (fun a : Clifford n => a * g.val) h
         change g.val * ι (quadraticForm n) (axis i) =
           ι (quadraticForm n) (axis i) * g.val
@@ -64,7 +66,7 @@ theorem mem_vectorAction_kernel_iff {n : ℕ} (i : Fin n) (g : Spin n) :
 theorem vectorAction_kernel_set {n : ℕ} (i : Fin n) :
     ((vectorAction n).ker : Set (Spin n)) = {1, minusOne i} := by
   ext g
-  simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using
+  simpa only [SetLike.mem_coe, Set.mem_insert_iff, Set.mem_singleton_iff] using
     mem_vectorAction_kernel_iff i g
 
 /-- The kernel is nontrivial whenever a coordinate exists. -/

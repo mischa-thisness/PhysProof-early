@@ -93,8 +93,17 @@ private theorem inner_eq_double_tsum {a b : ℕ → BoseFockSpace h}
     {x y : BoseFockSpace h} (ha : HasSum a x) (hb : HasSum b y) :
     @inner ℂ (BoseFockSpace h) _ x y =
       ∑' m, ∑' n, @inner ℂ (BoseFockSpace h) _ (a m) (b n) := by
-  rw [← ha.tsum_eq, ← hb.tsum_eq, AnalyticOrbit.inner_tsum_x ha.summable]
-  exact tsum_congr (fun _ => AnalyticOrbit.inner_x_tsum hb.summable)
+  rw [← ha.tsum_eq, ← hb.tsum_eq]
+  exact (AnalyticOrbit.inner_tsum_x ha.summable).trans
+    (tsum_congr (fun _ => AnalyticOrbit.inner_x_tsum hb.summable))
+
+@[simp] private theorem fock_inner_smul_right (x y : BoseFockSpace h) (r : ℂ) :
+    inner ℂ x (r • y) = r * inner ℂ x y :=
+  inner_smul_right (𝕜 := ℂ) (E := BoseFockSpace h) x y r
+
+@[simp] private theorem fock_inner_smul_left (x y : BoseFockSpace h) (r : ℂ) :
+    inner ℂ (r • x) y = starRingEnd ℂ r * inner ℂ x y :=
+  inner_smul_left (𝕜 := ℂ) (E := BoseFockSpace h) x y r
 
 private theorem weighted_inner_swap (x y z w : BoseFockSpace h)
     (he : @inner ℂ (BoseFockSpace h) _ x y = @inner ℂ (BoseFockSpace h) _ z w)
@@ -105,7 +114,7 @@ private theorem weighted_inner_swap (x y z w : BoseFockSpace h)
       @inner ℂ (BoseFockSpace h) _
         (((Complex.I * ((-t : ℝ) : ℂ)) ^ n / (n.factorial : ℂ)) • z)
         (((Complex.I * (s : ℂ)) ^ m / (m.factorial : ℂ)) • w) := by
-  simp only [inner_smul_left, inner_smul_right, conj_negative_time_coefficient]
+  simp only [fock_inner_smul_left, fock_inner_smul_right, conj_negative_time_coefficient]
   rw [he]
   ring
 
@@ -172,8 +181,11 @@ theorem segalUnitaryGroup_commute_local (f g : h)
         ((segalUnitaryGroup g).U t).toClm (((segalUnitaryGroup f).U s).toClm Ψ) := by
     apply (finiteParticle_dense h).eq_of_inner_right ℂ
     intro Φ hΦ
-    simpa only [StronglyContUnitaryGroup.inner_unitaryGroup_neg, neg_neg] using
-      segalUnitaryGroup_mixed_inner_local f g hfg hΦ hΨ s t hs ht
+    have hm := segalUnitaryGroup_mixed_inner_local f g hfg hΦ hΨ s t hs ht
+    have h1 := (segalUnitaryGroup f).inner_unitaryGroup_neg (-s) Φ (((segalUnitaryGroup g).U t).toClm Ψ)
+    have h2 := (segalUnitaryGroup g).inner_unitaryGroup_neg (-t) Φ (((segalUnitaryGroup f).U s).toClm Ψ)
+    rw [neg_neg] at h1 h2
+    exact h1.symm.trans (hm.trans h2)
   have he : ((segalUnitaryGroup f).U s).toClm.comp ((segalUnitaryGroup g).U t).toClm =
       ((segalUnitaryGroup g).U t).toClm.comp ((segalUnitaryGroup f).U s).toClm := by
     apply ContinuousLinearMap.ext_on (s := (finiteParticle h : Set (BoseFockSpace h)))

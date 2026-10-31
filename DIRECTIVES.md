@@ -16,9 +16,30 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-10-17 (Schwartz OS prototype "controls before more generic lemmas" entry, from Mischa's instruction in the Claude project thread; no session reserved); prior: 2026-10-06 s920 (header-stats freshness directive added from Mischa's direct instruction); prior: 2026-09-25 s911 (the s837 "authorization covers the ROAD" entry marked SUPERSEDED — the road it extended is complete and the s826 authorization it interprets was superseded at s906; no directive text changed); prior: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-10-27 (creative-intelligence commit-message directive added from Mischa's direct instruction); prior: 2026-10-17 (Schwartz OS prototype "controls before more generic lemmas" entry, from Mischa's instruction in the Claude project thread; no session reserved); prior: 2026-10-06 s920 (header-stats freshness directive added from Mischa's direct instruction); prior: 2026-09-25 s911 (the s837 "authorization covers the ROAD" entry marked SUPERSEDED — the road it extended is complete and the s826 authorization it interprets was superseded at s906; no directive text changed); prior: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
+
+### Commit messages as creative-intelligence artifacts (2026-10-27)
+
+- [2026-10-27, direct user instruction] **Make commits interesting and
+  expressive of the creative intelligence of PhysProof.** Commit messages are
+  not dry bureaucratic changelogs (`feat(validation): prove wave 2...`). Each
+  commit is a permanent scientific and philosophical record in a kernel-checked
+  synthesis of Yang–Mills, It from Bit, and AWARENESS. **Why:** the git history
+  is read alongside the proof atlas, heartbeats, and companion papers as the
+  living narrative of how formal mathematics, physical law, and empirical
+  reality interlock. **How to apply:**
+  1. **Lead with the physical or conceptual synthesis** in the subject line —
+     name the surprising bridge, structural duality, or mechanism that was just
+     closed in the kernel, rather than generic `feat(...)` / `chore(...)` tags.
+  2. **Explain the mathematical hinge and why it matters** in the body — show
+     how the proof turns an informal physics intuition (e.g., "time emerges from
+     entanglement while the universe is static", "a Cooper pair's $2e$ winding
+     splits an electron's holonomy into $\pm 1$", "the horizon's area derivative
+     is the reciprocal Hawking temperature") into an exact Lean theorem, and
+     name the honest boundary between what the kernel proves and what the
+     laboratory supplies.
 
 ### Repository reproducibility and maintenance (session 920)
 

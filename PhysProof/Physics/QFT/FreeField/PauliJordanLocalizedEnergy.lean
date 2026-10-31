@@ -156,7 +156,7 @@ theorem integrable_localizedEnergyRate (m : ℝ) (hm : 0 < m) (h : SpatialSchwar
   · exact integrable_compact_slice_product
       (contDiff_jointDerivative hφ timeDirection).continuous
       (compact_jointDerivative hc timeDirection) (contDiff_localEnergy m hm h).continuous t
-  · exact integrable_finset_sum _ (fun i _ => integrable_compact_slice_product
+  · exact integrable_finsetSum _ (fun i _ => integrable_compact_slice_product
       (contDiff_jointDerivative hφ (spaceDirection i)).continuous
       (compact_jointDerivative hc (spaceDirection i))
       (contDiff_localFlux_apply m hm h i).continuous t)
@@ -211,14 +211,14 @@ theorem hasDerivAt_localizedEnergy (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz)
       _ = ∫ x : Momentum, A x - ∑ i : Fin 3, C i x :=
         integral_congr_ae (Filter.Eventually.of_forall hp)
       _ = (∫ x, A x) - ∑ i : Fin 3, ∫ x, C i x := by
-        rw [integral_sub hA (integrable_finset_sum _ (fun i _ => hC i)),
-          integral_finset_sum _ (fun i _ => hC i)]
+        rw [integral_sub hA (integrable_finsetSum _ (fun i _ => hC i)),
+          integral_finsetSum _ (fun i _ => hC i)]
       _ = (∫ x, A x) + ∑ i : Fin 3, ∫ x, B i x := by
         simp_rw [hibp]
         rw [Finset.sum_neg_distrib, sub_neg_eq_add]
       _ = ∫ x : Momentum, A x + ∑ i : Fin 3, B i x := by
-        rw [integral_add hA (integrable_finset_sum _ (fun i _ => hB i)),
-          integral_finset_sum _ (fun i _ => hB i)]
+        rw [integral_add hA (integrable_finsetSum _ (fun i _ => hB i)),
+          integral_finsetSum _ (fun i _ => hB i)]
       _ = _ := rfl
   exact (hasDerivAt_integral_compact_spacetime (hφ.mul he) hc.mul_right t).congr_deriv hid
 

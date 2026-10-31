@@ -1,0 +1,32 @@
+{
+  "author": "Codex finite POVM information worker",
+  "session": 1025,
+  "task": "finite-quantum-povm-information-2026-10-26",
+  "substantive_result": "Actual finite ensemble POVM readout has an earned normalized Born joint law and obeys 0 <= measured information <= Holevo information <= prior Shannon entropy. An explicit duplicated-outcome rectangular isometry and purification entropy identity reduce the bound to proved strong subadditivity. Full prior-information attainment exists iff active density supports are orthogonal, and local such readouts plus full conditional correlation zero characterize the existing actual cq SBS state.",
+  "controls": [
+    "Four-outcome half-Z/half-X POVM is genuinely nonprojective and has noncommuting effects; measured information on fair Z records is exactly log(2)/2, whereas Holevo and prior entropy are log(2).",
+    "Three genuinely mixed, singular orthogonal records admit a POVM attaining log(3); an uninformative measurement on these same records gives zero.",
+    "Commuting overlapping noisy records carry positive information and attain Holevo information strictly below the prior entropy.",
+    "Every finite POVM on the existing noncommuting mixed pair has information strictly below log(2).",
+    "Inactive overlapping records remain unrestricted; deterministic priors give zero information for every POVM.",
+    "Parity records admit perfect local POVMs and pairwise conditional factorization but retain positive full conditional correlation and fail actual SBS."
+  ],
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "scope": "Actual arbitrary finite POVMs, density matrices and natural-log entropies; no rank or nonzero Born-outcome assumptions.",
+  "next_boundary": "No general CPTP/relative-entropy DPI, no optimizer over unbounded outcome cardinalities, no quantitative near-saturation orthogonalization, and no original opaque/discord interface migration.",
+  "source_sha256": "228872e7ef72880ba1d284bc5384ca9af6bdf8bc07ce55b0be13b5eed1a42fb1",
+  "unsuccessful_attempts": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

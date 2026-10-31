@@ -1,0 +1,181 @@
+⚠ [5630/5635] Replayed QuantumInfo.ForMathlib.Misc
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean:146:8: This simp argument is unused:
+  Equiv.sigmaFiberEquiv_symm_apply_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [implies_true, Equiv.trans_apply, Equiv.sigmaCongrRight_apply, Equiv.sigmaFiberEquiv_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5631/5635] Ran QuantumInfo.ForMathlib.Misc:irArts
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [5632/5635] Building ClassicalInfo.Prob (5.0s)
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.Convex.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Data.NNReal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Data.EReal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Tactic.Finiteness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Topology.UnitInterval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/ClassicalInfo/Prob.lean -o /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/ClassicalInfo/Prob.olean -i /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/ClassicalInfo/Prob.ilean -c /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/ClassicalInfo/Prob.c --setup /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/ClassicalInfo/Prob.setup.json --json
+warning: ClassicalInfo/Prob.lean:9:0: 'Mathlib.Data.NNReal.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.NNReal.Basic
+warning: ClassicalInfo/Prob.lean:48:29: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+error: ClassicalInfo/Prob.lean:134:80: unsolved goals
+n : ℝ
+hn✝ : 0 ≤ n ∧ n ≤ 1
+m : ℝ
+hn : 0 ≤ m ∧ m ≤ 1
+⊢ NNReal.mk n ⋯ = NNReal.mk m ⋯ ↔ n = m
+error: ClassicalInfo/Prob.lean:203:2: `fun_prop` was unable to prove `Continuous fun p => NNReal.mk ↑p ⋯`
+
+Issues:
+  No theorems found for `NNReal.mk` in order to prove `Continuous fun p => NNReal.mk ↑p ⋯`
+error: ClassicalInfo/Prob.lean:268:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  to_U ↑(mkT ?h)
+in the target expression
+  to_U ↑(mkT ⋯) = to_U x₂
+
+T : Type u_1
+U : Type u_2
+inst✝¹ : AddCommMonoid U
+inst✝ : Module ℝ U
+inst : Mixable U T
+x₁ x₂ : T
+⊢ to_U ↑(mkT ⋯) = to_U x₂
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mix_ab._proof_1 Prob.zero_le_coe (mix._proof_1 0) (Prob.add_one_minus 0) x₁ x₂
+  has type
+    ↑0 • to_U x₁ + ↑(1 - 0) • to_U x₂ ∈ Set.range to_U
+  but is expected to have type
+    ∃ t, to_U t = ↑0 • to_U x₁ + ↑(1 - 0) • to_U x₂
+  in the application
+    mkT ⋯
+error: ClassicalInfo/Prob.lean:308:4: Type mismatch: After simplification, term
+  (mkT (mix_ab._proof_1 ha hb hab (f₁ d) (f₂ d))).property
+ has type
+  @Eq (U d) (to_U ↑(mkT ⋯)) (a • to_U (f₁ d) + b • to_U (f₂ d))
+but is expected to have type
+  @Eq (U d) (to_U ↑(mkT ⋯)) (((a • fun d => to_U (f₁ d)) + b • fun d => to_U (f₂ d)) d)
+error: ClassicalInfo/Prob.lean:346:4: Type mismatch
+  Eq.symm (mkT ?m.239).property
+has type
+  ?m.244 = to_U ↑(mkT ?m.239)
+but is expected to have type
+  to_U (mix_ab ha hb hab x y) = a • to_U x + b • to_U y
+error: ClassicalInfo/Prob.lean:457:2: Type mismatch: After simplification, term
+  ne_of_gt hp
+ has type
+  ¬↑p = 0
+but is expected to have type
+  ¬p = 0
+warning: ClassicalInfo/Prob.lean:463:13: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ClassicalInfo/Prob.lean:463:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ClassicalInfo/Prob.lean:499:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✖ [5634/5635] Building QuantumInfo.ForMathlib.Matrix (18s)
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Algebra.Spectrum.Quasispectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Data.Multiset.Functor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.Kronecker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.IsDiag` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Tactic.Bound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/QuantumInfo/ForMathlib/Matrix.lean -o /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Matrix.olean -i /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Matrix.ilean -c /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Matrix.c --setup /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Matrix.setup.json --json
+warning: QuantumInfo/ForMathlib/Matrix.lean:63:36: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:64:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:66:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:197:81: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:229:14: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:646:12: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: QuantumInfo/ForMathlib/Matrix.lean:656:12: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: QuantumInfo/ForMathlib/Matrix.lean:851:11: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:851:36: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: QuantumInfo/ForMathlib/Matrix.lean:1046:89: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1046:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1224:10: Unused tactic linter: `(funext z; exact starRingEnd_apply z)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1224:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1245:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuantumInfo/ForMathlib/Matrix.lean:1322:48: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Algebra.algebraMap_eq_smul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1311:8: Unused tactic linter: `change
+  (star v ⬝ᵥ (A.mulVec v)) =
+    ∑ i, (hA.eigenvalues i) * (star (hA.eigenvectorBasis i) ⬝ᵥ v) * (star v ⬝ᵥ (hA.eigenvectorBasis i))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: QuantumInfo/ForMathlib/Matrix.lean:1435:10: Unknown constant `IsSelfAdjoint.spectrum_nonempty`
+Some required targets logged failures:
+- ClassicalInfo.Prob
+- QuantumInfo.ForMathlib.Matrix
+error: build failed

@@ -1,0 +1,217 @@
+[
+  {
+    "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+    "prior_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+    "prior_sha256": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  },
+  {
+    "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+    "prior_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+    "prior_sha256": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  },
+  {
+    "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
+    "prior_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+    "prior_sha256": "08e17f286a2a3356472c49c1c45ec4392808c41de95f0bd2265ce3e01f4f4512",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "3d7e348d0847e8d83801b5cfeb4314c6f0bc2aa61fc810ce837b55257102eec7",
+    "changed": true,
+    "role": "anchor_or_support",
+    "declaration_headers_preserved": 9,
+    "imports_options_guards_preserved": true,
+    "code_token_counts": {
+      "sorry": {
+        "before": 0,
+        "after": 0
+      },
+      "admit": {
+        "before": 0,
+        "after": 0
+      },
+      "axiom": {
+        "before": 0,
+        "after": 0
+      },
+      "native_decide": {
+        "before": 0,
+        "after": 0
+      },
+      "unsafe": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "finding": "Six proof adjustments explicitly convert ContDiff numeral indices and trigonometric/affine derivative functions. The C2 regularity, global Helmholtz ODE, both Dirichlet boundary conditions, nonzero interior witness, integer mode quantization and frequency lower bound are unchanged. No laboratory validation is inferred."
+  },
+  {
+    "file": "PhysProof/Physics/Quantum/GridBellGate.lean",
+    "prior_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+    "prior_sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  },
+  {
+    "file": "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+    "prior_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+    "prior_sha256": "cca39a45b4d0ea62a4d0f86940ac2116274e30c37e96da04772112f51e402731",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "cca39a45b4d0ea62a4d0f86940ac2116274e30c37e96da04772112f51e402731",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  },
+  {
+    "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+    "prior_review_revision": "5218f5a8c61abfd987aa64125819a5d1102e9ed6",
+    "prior_sha256": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+    "changed": true,
+    "role": "anchor_or_support",
+    "declaration_headers_preserved": 60,
+    "imports_options_guards_preserved": true,
+    "code_token_counts": {
+      "sorry": {
+        "before": 0,
+        "after": 0
+      },
+      "admit": {
+        "before": 0,
+        "after": 0
+      },
+      "axiom": {
+        "before": 0,
+        "after": 0
+      },
+      "native_decide": {
+        "before": 0,
+        "after": 0
+      },
+      "unsafe": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "finding": "Four derivative proofs change simpa to explicit definitional conversion for survival amplitude, survival probability, survival angle and square-root complement. Observable/QuantumState data, bounded self-adjoint time-independent scope and Mandelstam-Tamm conclusions are unchanged. No Margolus-Levitin or experimental claim is added."
+  },
+  {
+    "file": "PhysProof/Targets/GridAreaLaw.lean",
+    "prior_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+    "prior_sha256": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+    "changed": true,
+    "role": "anchor_or_support",
+    "declaration_headers_preserved": 5,
+    "imports_options_guards_preserved": true,
+    "code_token_counts": {
+      "sorry": {
+        "before": 1,
+        "after": 1
+      },
+      "admit": {
+        "before": 0,
+        "after": 0
+      },
+      "axiom": {
+        "before": 0,
+        "after": 0
+      },
+      "native_decide": {
+        "before": 0,
+        "after": 0
+      },
+      "unsafe": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "finding": "The sole edit wraps the same symmetry function in the new Symmetric structure constructor. Adj, boundary, UniformAreaLaw and its existing sorry are unchanged; the general uniform gap-only area law remains open. The actual-circuit entropy theorem and Bell-gate support files are byte-identical to their reviewed sources."
+  },
+  {
+    "file": "PhysProof/Targets/GridCircuitBoundary.lean",
+    "prior_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+    "prior_sha256": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  },
+  {
+    "file": "PhysProof/Validation/LandauerLadderTest.lean",
+    "prior_review_revision": "c546e311e87a8e69e218155085d7ec43b42f6219",
+    "prior_sha256": "dba434260ecbc5dcbe322f43f480091c0ac181522aa3370da3818a259f0ca64c",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "dba434260ecbc5dcbe322f43f480091c0ac181522aa3370da3818a259f0ca64c",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  },
+  {
+    "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+    "prior_review_revision": null,
+    "prior_sha256": "efdbbfabdf926467b68bc164dcaa6e999020bdaf0ca98c358992c66a897f07ab",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "efdbbfabdf926467b68bc164dcaa6e999020bdaf0ca98c358992c66a897f07ab",
+    "changed": false,
+    "role": "numerical_transcription",
+    "prior_review_basis": "Exact source hash in existing claim-audit.json (no per-file reviewed revision recorded)",
+    "finding": "Byte-identical to recorded numerical transcription source; no empirical values, uncertainty, DOI or encoded scope changed."
+  },
+  {
+    "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+    "prior_review_revision": null,
+    "prior_sha256": "50e13f30774dc178a359d22f4755f9d48b7772119898228288f76d7ea7e394d3",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "50e13f30774dc178a359d22f4755f9d48b7772119898228288f76d7ea7e394d3",
+    "changed": false,
+    "role": "numerical_transcription",
+    "prior_review_basis": "Exact source hash in existing claim-audit.json (no per-file reviewed revision recorded)",
+    "finding": "Byte-identical to recorded numerical transcription source; no empirical values, uncertainty, DOI or encoded scope changed."
+  },
+  {
+    "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+    "prior_review_revision": null,
+    "prior_sha256": "0112e1652f6b6d023d5fea3d71e9cd2dbf14adfcc61aed758c8b141fc6f159ad",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "0112e1652f6b6d023d5fea3d71e9cd2dbf14adfcc61aed758c8b141fc6f159ad",
+    "changed": false,
+    "role": "numerical_transcription",
+    "prior_review_basis": "Exact source hash in existing claim-audit.json (no per-file reviewed revision recorded)",
+    "finding": "Byte-identical to recorded numerical transcription source; no empirical values, uncertainty, DOI or encoded scope changed."
+  },
+  {
+    "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+    "prior_review_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
+    "prior_sha256": "11b886147d3812c58d9856fa535b154e84880ebf3daf28648399a2d4f9f8adaa",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "11b886147d3812c58d9856fa535b154e84880ebf3daf28648399a2d4f9f8adaa",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  },
+  {
+    "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+    "prior_review_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
+    "prior_sha256": "42a2f154ed6482624b75624e00a76c9bfef4c9bce350ceb6d78ff4dcc9d9df42",
+    "reviewed_commit": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+    "current_sha256": "42a2f154ed6482624b75624e00a76c9bfef4c9bce350ceb6d78ff4dcc9d9df42",
+    "changed": false,
+    "role": "anchor_or_support",
+    "finding": "Byte-identical to its recorded reviewed revision; formal and empirical scope unchanged."
+  }
+]

@@ -96,7 +96,9 @@ theorem walkCount_le_pow (D : ℕ) (hD : ∀ v : V, G.degree v ≤ D)
       walkCount G u (n + 1) ≤ ∑ w : G.neighborSet u, walkCount G w n :=
         walkCount_succ_le G u n
       _ ≤ ∑ _w : G.neighborSet u, D ^ n := Finset.sum_le_sum fun w _ => ih w
-      _ = G.degree u * D ^ n := by simp
+      _ = G.degree u * D ^ n := by
+        simp only [Finset.sum_const, Finset.card_univ,
+          SimpleGraph.card_neighborSet_eq_degree, nsmul_eq_mul, Nat.cast_id]
       _ ≤ D * D ^ n := Nat.mul_le_mul_right _ (hD u)
       _ = D ^ (n + 1) := by rw [pow_succ, Nat.mul_comm]
 

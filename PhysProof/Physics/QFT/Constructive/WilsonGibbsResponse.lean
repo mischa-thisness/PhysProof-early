@@ -102,7 +102,9 @@ theorem hasDerivAt_weightedIntegral (S : X → ℝ) (hS : Continuous S)
 theorem hasDerivAt_partitionZ (S : X → ℝ) (hS : Continuous S) (β : ℝ) :
     HasDerivAt (partitionZ μ S)
       (-(∫ x, Real.exp (-β * S x) * S x ∂μ)) β := by
-  simpa only [partitionZ, mul_one, one_mul] using
+  change HasDerivAt (fun b => ∫ x, Real.exp (-b * S x) ∂μ)
+    (-(∫ x, Real.exp (-β * S x) * S x ∂μ)) β
+  simpa only [mul_one, one_mul] using
     hasDerivAt_weightedIntegral μ S hS (fun _ => 1) measurable_const
       zero_le_one (fun _ => by norm_num) β
 

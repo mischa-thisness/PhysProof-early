@@ -210,7 +210,8 @@ noncomputable def reluDigitalEncoding : DigitalEncoding where
 /-- The witness decodes to ReLU itself: non-constant and non-linear, so the
     structure is inhabited by a real network, not only by the zero one. -/
 theorem reluDigitalEncoding_decode (x : ℝ) : reluDigitalEncoding.decode x = relu x := by
-  simp [reluDigitalEncoding, DigitalEncoding.decode, reluMLP, Matrix.one_apply]
+  change reluMLP (n := 1) (m := 1) (k := 1) 1 0 1 0 (fun _ => x) 0 = relu x
+  simp [reluMLP, Matrix.one_apply]
 
 theorem digitalEncoding_nonempty : Nonempty DigitalEncoding := ⟨reluDigitalEncoding⟩
 

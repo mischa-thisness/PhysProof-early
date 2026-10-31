@@ -104,6 +104,7 @@ theorem firstColumn_eq_iff (n : ℕ) (a b : SU (n + 1)) :
     ext i
     have h := congrArg (fun g : SU (n + 1) => g.val i 0) (mul_inv_cancel_left a b)
     change (∑ j, a.val i j * (a⁻¹ * b).val j 0) = b.val i 0 at h
+    change a.val i 0 = b.val i 0
     simpa only [hab, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
       Finset.mem_univ, if_true] using h
 

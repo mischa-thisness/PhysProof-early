@@ -47,7 +47,7 @@ theorem cauchyBound_le {p : ℂ[X]} {M l : ℝ} (hM : 0 ≤ M) (hl : 0 < l)
   have hnn : p.cauchyBound ≤ M' / l' + 1 := by
     simpa only [Polynomial.cauchyBound, add_comm] using h
   have h' : (p.cauchyBound : ℝ) ≤ ((M' / l' + 1 : NNReal) : ℝ) := hnn
-  simpa [M', l'] using h'
+  exact h'
 
 /-- A coefficient bound and a lower bound for the leading coefficient bound all roots. -/
 theorem norm_root_lt {p : ℂ[X]} {z : ℂ} {M l : ℝ}

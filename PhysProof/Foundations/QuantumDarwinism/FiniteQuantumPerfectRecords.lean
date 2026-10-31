@@ -406,17 +406,22 @@ theorem weighted_perfect_readout_iff_supports (w : ProbDistribution ι) (ρ : ι
 def blockRecord (i : Fin 3) : MState (Fin 3 × Fin 2) :=
   MState.ofClassical (ProbDistribution.mk'
     (fun j => if j.1 = i then 1 / 2 else 0)
-    (by intro j; dsimp only; split_ifs <;> norm_num)
+    (by intro j; split_ifs <;> norm_num)
     (by norm_num [Fintype.sum_prod_type, Fin.sum_univ_two, Finset.sum_add_distrib]))
 
 #check blockRecord
 
+@[simp] private theorem mk'_coe {X : Type*} [Fintype X] (f : X → ℝ) (h1 h2) (x : X) :
+    ((ProbDistribution.mk' f h1 h2) x : ℝ) = f x := rfl
+
 theorem blockRecord_matrix (i : Fin 3) :
     (blockRecord i).m = Matrix.diagonal
       (fun j : Fin 3 × Fin 2 => if j.1 = i then (1 / 2 : ℂ) else 0) := by
+  unfold blockRecord
+  rw [← MState.mat_M, MState.coe_ofClassical, HermitianMat.diagonal_mat]
   ext j k
-  simp [blockRecord, MState.m, MState.ofClassical, HermitianMat.diagonal,
-    ProbDistribution.mk', ProbDistribution.funlike_apply, apply_ite, -HermitianMat.mat_apply]
+  simp only [Matrix.diagonal_apply, mk'_coe]
+  split_ifs <;> norm_num
 
 theorem blockRecord_orthogonal (i j : Fin 3) (hij : i ≠ j) :
     (blockRecord i).m * (blockRecord j).m = 0 := by

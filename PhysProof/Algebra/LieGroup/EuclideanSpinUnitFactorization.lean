@@ -179,7 +179,8 @@ theorem spin_zero_eq_one (g : Spin 0) : g = 1 := by
       have hv := hl v (by simp)
       simp [quadraticForm_apply] at hv
   apply Subtype.ext
-  simpa only [he, vectorWord_nil] using hg
+  rw [he, vectorWord_nil] at hg
+  exact hg
 
 /-- Dimension one still contains the genuine nonidentity scalar minus one, as a two-vector word. -/
 theorem spin_one_minusOne_word :
@@ -215,7 +216,8 @@ theorem vectorAction_pair_det {n : ℕ} (v w : Fin n → ℝ)
     apply LinearMap.ext
     intro z
     have ha := reflectionPairLift_action x y hx hy (toLp 2 z)
-    simpa only [reflectionPairLift, hux, huy] using ha
+    simp only [reflectionPairLift, hux, huy] at ha
+    exact ha
   rw [hm, LinearMap.det_toLin']
   exact (reflectionPair x y hx hy).property.2
 

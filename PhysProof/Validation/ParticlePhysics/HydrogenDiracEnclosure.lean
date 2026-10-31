@@ -50,7 +50,7 @@ probability interpretation is inferred from this deterministic containment. -/
 theorem alpha_envelope_in_couplingBox {a : ℝ}
     (ha : (729735255 / 100000000000 : ℝ) ≤ a)
     (hb : a ≤ (729735259 / 100000000000 : ℝ)) : couplingBox (a ^ 2) := by
-  constructor <;> dsimp [couplingBox] <;> nlinarith
+  constructor <;> nlinarith
 
 private theorem sqrt_bounds {x lo hi : ℝ} (hhi : 0 ≤ hi)
     (hl : lo ^ 2 ≤ x) (hh : x ≤ hi ^ 2) : lo ≤ Real.sqrt x ∧ Real.sqrt x ≤ hi := by

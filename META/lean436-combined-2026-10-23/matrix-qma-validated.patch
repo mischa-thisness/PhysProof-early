@@ -1,0 +1,167 @@
+--- a/PhysProof/Foundations/Complexity/QMAReversible.lean
++++ b/PhysProof/Foundations/Complexity/QMAReversible.lean
+@@ -110,8 +110,9 @@
+   have hr : ∀ t, (fun i => r i (t i)) = qmaNOTPermutation work target t := by
+     intro t
+     funext i
+-    by_cases hi : i = target <;> simp [r, qmaNOTPermutation, qmaBitFlip, hi]
+-  simp only [hr]
++    change r i (t i) = qmaBitFlip work target t i
++    by_cases hi : i = target <;> simp [r, qmaBitFlip, hi]
++  simp only [hr] <;> rfl
+ 
+ theorem not_wellFormed (work witness : ℕ) (hw : witness ≤ work)
+     (target : Fin (work + 1)) :
+@@ -147,7 +148,9 @@
+   unfold QMACircuit.ImplementsPermutation at *
+   rw [circuitMatrix_append, hr, hq]
+   ext s t
+-  simp [Matrix.mul_apply, Equiv.trans_apply]
++  change (∑ k, (if s = q k then (1 : ℂ) else 0) *
++    (if k = r t then 1 else 0)) = if s = q (r t) then 1 else 0
++  simp
+ 
+ /-- Flipping the measured zero ancilla accepts with the entire witness mass.
+ The statement includes arbitrary complex witnesses and the zero-qubit case. -/
+@@ -158,7 +161,11 @@
+   rw [permutation_acceptance _ _ (qmaNOTPermutation work (Fin.last work))
+     (not_implements work witness (Fin.last work))]
+   have hpad : ¬ work < witness := Nat.not_lt.mpr hw
+-  simp [qmaNOTPermutation, qmaBitFlip, qmaBasisPad, hpad, EuclideanSpace.norm_sq_eq,
++  change (∑ x : SourceSpinBasis witness,
++    if qmaBitFlip work (Fin.last work)
++      (qmaBasisPad ⟨work, witness, qmaNotGates work⟩ x) (Fin.last work) = 1
++    then Complex.normSq (ψ.ofLp x) else 0) = ‖ψ‖ ^ 2
++  simp [qmaBitFlip, qmaBasisPad, hpad, EuclideanSpace.norm_sq_eq,
+     Complex.normSq_eq_norm_sq]
+ 
+ #check not_implements
+--- a/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
++++ b/PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
+@@ -179,9 +179,13 @@
+           linarith
+     , by
+       intro f
+-      refine ⟨⟨fun i j => if h : i < j then f ⟨(i, j), h⟩
+-        else if h' : j < i then -f ⟨(j, i), h'⟩ else 0, (hsoN _).mpr ?_⟩, ?_⟩
+-      · ext i j; simp only [transpose_apply, neg_apply]
++      refine ⟨⟨Matrix.of (fun i j => if h : i < j then f ⟨(i, j), h⟩
++        else if h' : j < i then -f ⟨(j, i), h'⟩ else 0), (hsoN _).mpr ?_⟩, ?_⟩
++      · ext i j
++        change (if h : j < i then f ⟨(j, i), h⟩
++          else if h' : i < j then -f ⟨(i, j), h'⟩ else 0) =
++          -(if h : i < j then f ⟨(i, j), h⟩
++            else if h' : j < i then -f ⟨(j, i), h'⟩ else 0)
+         by_cases hij : i < j
+         · simp only [dif_pos hij, dif_neg (not_lt.mpr (le_of_lt hij))]
+         · by_cases hji : j < i
+@@ -272,7 +276,7 @@
+       let diagIm : Fin (m + 1) → ℝ := fun k =>
+         if h : k.val < m then f (Sum.inr ⟨k.val, by omega⟩)
+         else -(∑ j : Fin m, f (Sum.inr ⟨j.val, by omega⟩))
+-      let X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := fun i j =>
++      let X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Matrix.of fun i j =>
+         if h : i < j then ⟨f (Sum.inl (Sum.inl ⟨(i, j), h⟩)),
+                            f (Sum.inl (Sum.inr ⟨(i, j), h⟩))⟩
+         else if h' : j < i then
+@@ -280,7 +284,9 @@
+                            f (Sum.inl (Sum.inr ⟨(j, i), h'⟩))⟩)
+         else ⟨0, diagIm i⟩
+       refine ⟨⟨X, (hsuN X).mpr ⟨?_, ?_⟩⟩, ?_⟩
+-      · ext i j; simp only [conjTranspose_apply, neg_apply, X]
++      · ext i j
++        change star (X j i) = -(X i j)
++        simp only [X, Matrix.of_apply]
+         by_cases hij : i < j
+         · simp only [dif_pos hij, dif_neg (not_lt.mpr hij.le), dif_pos hij]
+           simp
+@@ -291,7 +297,7 @@
+             simp only [dif_neg (lt_irrefl i)]
+             apply Complex.ext <;> simp [Complex.conj_re, Complex.conj_im]
+       · change ∑ k : Fin (m + 1), X k k = 0
+-        simp only [X, dif_neg (lt_irrefl _)]
++        simp only [X, Matrix.of_apply, dif_neg (lt_irrefl _)]
+         apply Complex.ext
+         · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).re = 0; rw [re_sum]; simp
+         · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).im = 0; rw [im_sum]
+@@ -301,7 +307,7 @@
+           simp only [Fin.val_castSucc, Fin.val_last, dif_neg (lt_irrefl m)]
+           have : ∀ k : Fin m, k.val < m := fun k => k.isLt
+           simp_rw [dif_pos (this _)]; simp
+-      · ext idx; simp only [LinearMap.coe_mk, AddHom.coe_mk, suExtract, X]
++      · ext idx; simp only [LinearMap.coe_mk, AddHom.coe_mk, suExtract, X, Matrix.of_apply]
+         rcases idx with (⟨⟨i, j⟩, hij⟩ | ⟨⟨i, j⟩, hij⟩) | ⟨k, hk⟩
+         · simp [dif_pos hij]
+         · simp [dif_pos hij]
+@@ -393,7 +399,9 @@
+ same subspace topology. This identity homeomorphism preserves every matrix entry. -/
+ def nativeHomeomorph (n : ℕ) :
+     SpecialUnitaryGroup n ≃ₜ Matrix.specialUnitaryGroup (Fin n) ℂ :=
+-  Homeomorph.setCongr (by
++  Homeomorph.setCongr (s := {A : Matrix (Fin n) (Fin n) ℂ |
++      A * A.conjTranspose = 1 ∧ A.det = 1})
++    (t := (Matrix.specialUnitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))) (by
+     apply Set.ext
+     intro A
+     change (A * A.conjTranspose = 1 ∧ A.det = 1) ↔
+@@ -686,8 +694,8 @@
+   -- Step 1: Convert to symmetric linear maps
+   set T_A := A.toEuclideanLin with hT_A_def
+   set T_B := B.toEuclideanLin with hT_B_def
+-  have hTA : T_A.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hA
+-  have hTB : T_B.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hB
++  have hTA : T_A.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
++  have hTB : T_B.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hB
+   -- Step 2: Show the linear maps commute
+   have hcommLin : Commute T_A T_B := by
+     rw [Commute, SemiconjBy]
+@@ -704,7 +712,10 @@
+     (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥ }
+   -- JointEig is Fintype: there are finitely many eigenvalue pairs
+   letI : Fintype JointEig := by
+-    apply Set.Finite.fintype
++    change Fintype {p : ℂ × ℂ //
++      (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥}
++    apply Set.Finite.fintype (s := {p : ℂ × ℂ |
++      (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥})
+     show Set.Finite {p : ℂ × ℂ |
+       (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥}
+     apply Set.Finite.subset (s := Set.range (fun (p : Module.End.Eigenvalues T_A ×
+@@ -858,7 +869,7 @@
+   open Matrix Complex in
+   -- Hermitian decomposition: U = A_re + I • A_im where both are Hermitian and commute.
+   -- Then apply simultaneous_diag_commuting_hermitian and recover eigenvalues on unit circle.
+-  set M := U.val with hM_def
++  set M : Matrix (Fin n) (Fin n) ℂ := U.val with hM_def
+   have hUU : star M * M = 1 := Unitary.coe_star_mul_self U
+   have hMU : M * star M = 1 := Unitary.coe_mul_star_self U
+   -- Step 1: Define Hermitian decomposition
+@@ -888,7 +899,7 @@
+     rw [neg_smul, smul_sub, neg_sub]
+     -- Goal: 2⁻¹ • I • star M - 2⁻¹ • I • M = 2⁻¹ • I • (star M - M)
+     ext i j
+-    simp only [smul_apply, sub_apply, Pi.smul_apply, smul_eq_mul]
++    simp only [Matrix.smul_apply, Matrix.sub_apply, Pi.smul_apply, smul_eq_mul]
+     ring
+   -- Step 4: A_re and A_im commute
+   have hcomm : A_re * A_im = A_im * A_re := by
+@@ -933,8 +944,8 @@
+   have hU_reconstr : M = A_re + Complex.I • A_im := by
+     simp only [hA_re_def, hA_im_def]
+     ext i j
+-    simp only [add_apply, smul_apply, Pi.smul_apply, smul_eq_mul,
+-      star_apply, sub_apply, starRingEnd_apply]
++    simp only [Matrix.add_apply, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul,
++      star_apply, Matrix.sub_apply, starRingEnd_apply]
+     -- Goal: M i j = 2⁻¹ * (M i j + star(M j i)) + I * (2⁻¹ * (I * (star(M j i) - M i j)))
+     -- The key is I*I = -1. Rearrange to use it.
+     have hI2 : Complex.I * Complex.I = -1 := I_mul_I
+@@ -950,7 +961,7 @@
+     rw [hU_reconstr, hA_re_diag, hA_im_diag]
+     -- Both sides are V * (some diagonal) * V*. Work entirely entry-level.
+     ext i j
+-    simp only [mul_apply, add_apply, smul_apply, diagonal_apply,
++    simp only [mul_apply, Matrix.add_apply, Matrix.smul_apply, diagonal_apply,
+       Pi.smul_apply, smul_eq_mul, hf_def, star_apply]
+     -- Reduce: combine the two sums via distributivity
+     -- LHS: ∑_k (∑_l V_il * δ_lk * a_l) * V*_kj + I * ∑_k (∑_l V_il * δ_lk * b_l) * V*_kj

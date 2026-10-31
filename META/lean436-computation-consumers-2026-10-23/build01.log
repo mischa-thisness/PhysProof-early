@@ -1,0 +1,767 @@
+⚠ [6306/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.Model
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6307/6517] Ran PhysProof.Foundations.Complexity.CookLevin.Model:irArts
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6320/6517] Replayed PhysProof.Foundations.Complexity.FiniteMachineTrace
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:12:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.Complexity.Binary`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:20: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:37: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:43:35: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:76:1: 'theorem polynomial_eval_mono (p : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : p.eval a ≤ p.eval b := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq
+  | monomial n x =>
+    simpa only [Polynomial.eval_monomial] using
+      Nat.mul_le_mul_left x
+        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [6321/6517] Ran PhysProof.Foundations.Complexity.FiniteMachineTrace:irArts
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6324/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.Encoding
+warning: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:74:0: PhysProof.CookLevin.pairBits_injective : Function.Injective pairBits
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:75:0: PhysProof.CookLevin.exactConcatenation_injective (p : Polynomial ℕ) {x y u v : List Bool}
+  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :
+  x = y ∧ u = v
+⚠ [6326/6517] Replayed PhysProof.Foundations.Complexity.FiniteAlphabet
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:104:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:105:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:119:0: PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet (tm : FinTM2) :
+  ∃ A, A.Finite ∧ ∀ (input : List (tm.Γ tm.k₀)) (c : tm.Cfg), Reaches tm.step (initList tm input) c → Within A c.stk
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:250:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:251:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:252:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:287:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:368:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:376:0: PhysProof.TM2FiniteAlphabet.restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) : TM2ComputableInPolyTime ea eb f
+⚠ [6327/6517] Ran PhysProof.Foundations.Complexity.FiniteAlphabet:irArts
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteAlphabet.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6330/6517] Replayed PhysProof.Foundations.Complexity.PolyTime
+warning: PhysProof/Foundations/Complexity/PolyTime.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/PolyTime.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:192:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:2:0: * `id: poly_time`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:2:0: * `id: poly_time`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:4:0: * `phase: 10
+difficulty: medium
+blocks:
+blockedBy:
+witness_level: intended
+domain: metamathematics
+desc: P and NP as typed predicates over Mathlib's multi-stack Turing-machine model — Carneiro's TM2, bundled as Spelier–van Gent's FinTM2, with a Polynomial ℕ step bound — the first use of TM2ComputableInPolyTime in PhysProof, and the one direction of the relationship between the two classes that is a theorem. (i) DecisionProblem := List Bool → Bool. (ii) InP L := Nonempty (TM2ComputableInPolyTime id (fun b => [b]) L): some machine reads x on its input stack, leaves [L x] on its output stack, and does so within time.eval x.length steps for a fixed polynomial time. (iii) InNP L, the verifier form (Arora–Barak, Computational Complexity, Def. 2.1): a polynomial p and a verifier V ∈ P such that x ∈ L iff some certificate u of length EXACTLY p(|x|) has V (x ++ u) = true — plain list concatenation, no separator symbol and no pairing function, since a polynomial with natural coefficients is monotone, |x| ↦ |x| + p(|x|) is strictly increasing, and the verifier recovers the split from the total length; nothing is smuggled through the encoding. (iv) InP.toInNP and p_subset_np: P ⊆ NP with p := 0, V := L and the empty certificate. (v) p_eq_np_iff: NP ⊆ P is equivalent to P = NP, stated with no binders on either side so it cannot be the conditional-form pattern. (vi) PNeNP := ∃ L, InNP L ∧ ¬ InP L, the conjecture as a typed Prop, and pNeNP_iff: PNeNP ↔ ¬ (NP ⊆ P) — PNeNP is proved nowhere; its permanent-by-design sorry is reserved for the session-904 companion module Foundations/Metatheory/PvsNPCompiled.lean, not for this file. (vii) Inhabitation: constTrueMachine (two stacks indexed by Bool, one label, one Boolean register: peek the input; if empty push true and halt, else pop and loop — |x| + 1 steps, time := X + 1), the one-step lemmas constTrue_step_cons and constTrue_step_nil (the TM2 semantics unfolded index by index), the run constTrue_iter (induction on the input through Function.iterate_succ_apply), initList_constTrue and haltList_constTrue (Mathlib's initial and halting configurations are the hand-written stacks), the identity-alphabet lemmas map_refl_invFun_in and map_refl_invFun_out stated at the stack element types, the packaged witness constTrueComputable, and inP_const_true / inNP_const_true: the language "everything" is in P and hence in NP, so InP and InNP are exhibited non-empty and the definitions are not vacuous. Zero sorrys, zero axioms.
+relevance: The Clay Mathematics Institute's statement of the problem (Cook 2000) asks whether every language whose membership certificates can be checked in polynomial time can be decided in polynomial time; this module makes that sentence a Lean Prop. The verifier definition is the one used because it is the form in which the problem is posed — Arora–Barak Def. 2.1, the certificate glued to the input, checked by a machine in P — rather than the nondeterministic-machine form, which would need a second machine model before the question could even be typed. The companion paper's thesis is that P versus NP is the polynomial-budget form of session 902's verification_asymmetry (Foundations/Interpretability/VerificationAsymmetry.lean): there, checking a certificate is computable and searching for one is not, on one predicate; here the budget is a polynomial on both sides and the question is whether the search can be brought under the same bound as the check. The one theorem is P ⊆ NP — a fast answer is a fast audit with an empty receipt; the conjecture itself is typed here and left open by design, with the honest sorry reserved for the session-904 companion Metatheory module rather than placed in this file.
+diffRationale: Medium. The definitions and the class-level theorems are one-liners over Mathlib — InP is Nonempty of TM2ComputableInPolyTime, InNP is an existential over Polynomial ℕ, P ⊆ NP is the empty certificate, the two iff-theorems are propositional. The work is the constant-true machine: exhibiting a FinTM2 and proving its run means unfolding the TM2 step semantics on a concrete Stmt, which closes by congr 2; funext k; cases k <;> rfl (the stack function is compared index by index) once the configurations are written as inStacks / outStacks; the run is an induction on the input through Function.iterate_succ_apply with flip_bind_some as the one-step rewrite; and the two identity-alphabet lemmas must be stated at the stack element types constTrueMachine.Γ k₀ / Γ k₁ — Bool only up to unfolding — so that rw matches them at instances transparency inside outputsFun. Zero sorrys, zero axioms.
+ref: Cook, "The complexity of theorem-proving procedures", Proc. 3rd ACM STOC, 151–158 (1971); Karp, "Reducibility among combinatorial problems", Complexity of Computer Computations, 85–103 (1972); Levin, Problemy Peredachi Informatsii 9(3), 115–116 (1973); Hartmanis & Stearns, Trans. Amer. Math. Soc. 117, 285–306 (1965); Edmonds, Canad. J. Math. 17, 449–467 (1965); Cobham, "The intrinsic computational difficulty of functions", Logic, Methodology and Philosophy of Science, North-Holland, 24–30 (1965); Arora & Barak, Computational Complexity: A Modern Approach, Cambridge (2009), Def. 2.1; Cook, "The P versus NP problem", Clay Mathematics Institute (2000); Fortnow, Commun. ACM 52(9), 78 (2009); Balbach, AFP Cook_Levin (2023); Gäher & Kunze, ITP 2021; Carneiro, Mathlib Computability/TuringMachine (TM2); Spelier & van Gent, Mathlib Computability/TuringMachine/Computable (FinTM2, TM2ComputableInPolyTime)
+url: https://physproof.thisness.us/p-vs-np
+links:
+  - The Polynomial Haystack, Compiled (paper) | https://physproof.thisness.us/p-vs-np | paper
+  - Cook 1971, The complexity of theorem-proving procedures | https://doi.org/10.1145/800157.805047 | paper
+  - Cook 2000, The P versus NP problem (Clay Mathematics Institute) | https://www.claymath.org/millennium/p-vs-np/ | paper
+  - Mathlib, Computability/TuringMachine/Computable (FinTM2, TM2ComputableInPolyTime) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Computable.html | node
+  - The Extractable Fraction, Compiled (paper) | https://physproof.thisness.us/extractable-fraction | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-09-11`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:4:0: * `phase: 10`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:16:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:10:7: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/PolyTime.lean:3:0: * `label: P and NP over Mathlib's TM2 (P ⊆ NP)`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/PolyTime.lean:510:0: 'PhysProof.Complexity.p_subset_np' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:512:0: 'PhysProof.Complexity.p_eq_np_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:514:0: 'PhysProof.Complexity.pNeNP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:516:0: 'PhysProof.Complexity.inP_const_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:518:0: 'PhysProof.Complexity.inNP_const_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:522:0: InP : DecisionProblem → Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:523:0: InNP : DecisionProblem → Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:524:0: InP.toInNP : InP ?m.1 → InNP ?m.1
+info: PhysProof/Foundations/Complexity/PolyTime.lean:525:0: p_subset_np : ∀ (L : DecisionProblem), InP L → InNP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:526:0: p_eq_np_iff : (∀ (L : DecisionProblem), InNP L → InP L) ↔ ∀ (L : DecisionProblem), InP L ↔ InNP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:527:0: PNeNP : Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:528:0: pNeNP_iff : PNeNP ↔ ¬∀ (L : DecisionProblem), InNP L → InP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:529:0: constTrueMachine : Turing.FinTM2
+info: PhysProof/Foundations/Complexity/PolyTime.lean:530:0: constTrueComputable : Turing.TM2ComputableInPolyTime (fun x ↦ x) (fun b ↦ [b]) fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:531:0: inP_const_true : InP fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:532:0: inNP_const_true : InNP fun x ↦ true
+⚠ [6331/6517] Ran PhysProof.Foundations.Complexity.PolyTime:irArts
+warning: PhysProof/Foundations/Complexity/PolyTime.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/PolyTime.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6332/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge
+warning: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:52:0: PhysProof.CookLevin.inNP_iff_unrestricted_alphabet (L : List Bool → Prop) :
+  InNP L ↔
+    ∃ p verify,
+      Nonempty (Turing.TM2ComputableInPolyTime pairBits (fun b ↦ [b]) verify) ∧
+        ∀ (x : List Bool), L x ↔ ∃ w, w.length ≤ Polynomial.eval x.length p ∧ verify (x, w) = true
+info: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:53:0: PhysProof.CookLevin.original_inP_iff_finite_alphabet (L : Complexity.DecisionProblem) :
+  Complexity.InP L ↔ ∃ h, FiniteAlphabet h.tm
+⚠ [6334/6517] Replayed PhysProof.Foundations.Complexity.FiniteComposition
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:11:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:437:4: `simp [boundaryCfg, transferCfg, twoStacks, Machine.single, source, target,
+      sourceAlphabet, targetAlphabet, auxiliary]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/FiniteComposition.lean:439:4: `exact ⟨fun _ => rfl, fun _ => rfl⟩`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 437!
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:438:54: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:552:61: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:587:1: 'theorem output_length (M : Machine) {s t : List Bool} {n : ℕ} (h : Trace M.step n (M.initialCfg s) (M.finalCfg t)) :
+    t.length ≤ s.length + n * M.growth := by
+  simpa only [initial_volume, final_volume] using
+    M.trace_volume h' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:651:1: 'theorem length_bound (P : PolyProgram ea eb f) (a : α) : (eb (f a)).length ≤ P.sizeBound.eval (ea a).length :=
+  by
+  obtain ⟨n, hn, ht⟩ := P.outputs a
+  have hl := P.machine.output_length ht
+  simp only [sizeBound, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_mul, Polynomial.eval_C]
+  exact
+    hl.trans
+      (Nat.add_le_add_left (Nat.mul_le_mul_right _ hn)
+        _)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:676:1: 'def congr (P : PolyProgram ea eb f) (f' : α → β) (h : ∀ a, f a = f' a) : PolyProgram ea eb f'
+    where
+  machine := P.machine
+  time := P.time
+  outputs
+    a := by rw [← h a];
+    exact P.outputs a' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6335/6517] Ran PhysProof.Foundations.Complexity.FiniteComposition:irArts
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6336/6517] Replayed PhysProof.Foundations.Complexity.PolyTimeClosure
+warning: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:66:0: PhysProof.Complexity.InP.precompose {L : DecisionProblem} (hL : InP L) {f : List Bool → List Bool}
+  (hf : Turing.TM2ComputableInPolyTime id id f) : InP (L ∘ f)
+info: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:67:0: PhysProof.Complexity.InP.complement {L : DecisionProblem} (hL : InP L) : InP fun x ↦ !L x
+⚠ [6338/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.FramingMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean:115:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean:133:0: PhysProof.CookLevin.framedOriginalVerifier (V : Complexity.DecisionProblem)
+  (h : TM2ComputableInPolyTime id (fun b ↦ [b]) V) :
+  TM2ComputableInPolyTime pairBits (fun b ↦ [b]) fun p ↦ V (p.1 ++ p.2)
+⚠ [6340/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.MachinePrimitives
+warning: PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean:11:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin.Machines`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+ℹ [6342/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.BitTransfer
+info: PhysProof/Foundations/Complexity/CookLevin/BitTransfer.lean:78:0: PhysProof.CookLevin.Machines.BitTransfer.fromTapes {K Λ σ : Type} {Γ : K → Type} [DecidableEq K] (src dst : K)
+  (hne : src ≠ dst) (ea : Γ src ≃ Bool) (eb : Γ dst ≃ Bool) (label : Λ) (target : Option Λ)
+  (code : Λ → TM2.Stmt Γ Λ (σ × Option Bool)) (hcode : code label = loop src dst ea eb label target)
+  (base : (k : K) → List (Γ k)) (s : σ) :
+  Trace (TM2.step code) ((base src).length + 1) { l := some label, var := (s, none), stk := base }
+    { l := target, var := (s, none),
+      stk := tapesAt src dst base [] (List.map (fun a ↦ eb.symm (ea a)) (base src).reverse ++ base dst) }
+⚠ [6344/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.MachineEmbedding
+warning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:200:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:220:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:230:0: PhysProof.CookLevin.Machines.MachineComposition.embeddedExecution {K E Λ Λextra σ τ : Type} {Γ : K → Type}
+  {Δ : E → Type} [DecidableEq K] [DecidableEq E] (haltTarget : Option (Λ ⊕ Λextra)) (extraState : τ)
+  (extraTapes : (e : E) → List (Δ e)) (source : Λ → Turing.TM2.Stmt Γ Λ σ)
+  (extra : Λextra → Turing.TM2.Stmt (MachineEmbedding.Alphabet Γ Δ) (Λ ⊕ Λextra) (σ × τ))
+  {start finish : Turing.TM2.Cfg Γ Λ σ} {budget : ℕ}
+  (execution : StateTransition.EvalsToInTime (Turing.TM2.step source) start (some finish) budget) :
+  StateTransition.EvalsToInTime (Turing.TM2.step (MachineEmbedding.program haltTarget source extra))
+    (MachineEmbedding.configuration haltTarget extraState extraTapes start)
+    (some (MachineEmbedding.configuration haltTarget extraState extraTapes finish)) budget
+⚠ [6346/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:185:39: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:185:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:193:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:246:54: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:246:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:319:0: PhysProof.CookLevin.Machines.MapSecondMachine.run (M : Machine) {n : ℕ} {word output : List Bool}
+  (h : Trace M.step n (M.initialCfg word) (M.finalCfg output)) (question : List Bool) :
+  Trace (machine M).step (n + 4 * question.length + 2 * word.length + 2 * output.length + 9)
+    ((machine M).initialCfg (pairBits (question, word))) ((machine M).finalCfg (pairBits (question, output)))
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:320:0: PhysProof.CookLevin.Machines.MapSecondMachine.computable {α β : Type} {ea : α → List Bool} {eb : β → List Bool}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) :
+  TM2ComputableInPolyTime (pairEncoding ea) (pairEncoding eb) fun p ↦ (p.1, f p.2)
+⚠ [6348/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.SwapMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:58:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:93:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:117:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:131:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:141:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:151:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:161:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:218:0: PhysProof.CookLevin.Machines.SwapMachine.computable : TM2ComputableInPolyTime pairBits pairBits Prod.swap
+⚠ [6350/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.DuplicateMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:124:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:134:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:181:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:182:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:184:0: PhysProof.CookLevin.Machines.DuplicateMachine.computable : TM2ComputableInPolyTime id pairBits fun word ↦ (word, word)
+⚠ [6352/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.CertificatePadding
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:41:6: `rcases h with ⟨rfl, rfl⟩`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:42:6: `rw [readHeader_sound bits n rest he]`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:100:0: PhysProof.CookLevin.CertificatePadding.bounded_iff_exact_envelope (bound : ℕ) (accepts : List Bool → Prop) :
+  (∃ certificate, certificate.length ≤ bound ∧ accepts certificate) ↔
+    ∃ bits, bits.length = 2 * bound + 1 ∧ ∃ certificate, decode bits = some certificate ∧ accepts certificate
+ℹ [6354/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean:108:0: PhysProof.CookLevin.MarkerEnvelope.recovered_question (p : Polynomial ℕ) (x w y envelope : List Bool)
+  (hw : w.length = Polynomial.eval x.length (witnessPolynomial p)) (hs : unpack (x ++ w) = some (y, envelope))
+  (he : envelope.length = 2 * Polynomial.eval y.length p + 1) : x = y
+ℹ [6356/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:309:0: PhysProof.CookLevin.Machines.MarkerParserMachine.computable : TM2ComputableInPolyTime id outputBits unpack
+⚠ [6358/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:316:0: PhysProof.CookLevin.Machines.FrameValidityMachine.validTrace (word rest : List Bool) :
+  Trace machine.step ((pairBits (word, rest)).length + 3) (initList machine (pairBits (word, rest)))
+    (haltList machine [true])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:317:0: PhysProof.CookLevin.Machines.FrameValidityMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 3,
+    Trace machine.step steps (initList machine bits) (haltList machine [(unpairBits bits).isSome])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:318:0: PhysProof.CookLevin.Machines.FrameValidityMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id (fun b ↦ [b]) fun bits ↦ (unpairBits bits).isSome
+⚠ [6360/6517] Replayed PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:442:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.validTrace (word rest : List Bool) :
+  Trace machine.step (3 * word.length + rest.length + 4) (initList machine (pairBits (word, rest)))
+    (haltList machine (outputBits (some word)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:443:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 4,
+    Trace machine.step steps (initList machine bits) (haltList machine (outputBits (CertificatePadding.decode bits)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:444:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id outputBits CertificatePadding.decode
+⚠ [6504/6517] Replayed PhysProof.Foundations.Complexity.QuantumEncoding
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean: imports `Mathlib.Data.Nat.Size` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean: imports `Mathlib.Data.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean:12:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6505/6517] Ran PhysProof.Foundations.Complexity.QuantumEncoding:irArts
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean: imports `Mathlib.Data.Nat.Size` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean: imports `Mathlib.Data.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6506/6517] Replayed PhysProof.Foundations.Complexity.QMA
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Order.BourbakiWitt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean:17:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMA.lean:2:0: * `SPDX-License-Ide`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMA.lean:2:13: * `Identifier: Apache-2.0`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMA.lean:4:0: * `Source: lean/OAI/MathematicalPhysics/ContinuumCoulomb/Quantum/QuantumVerifier.lean
+PhysProof changes: namespace/imports; extracted only circuit prerequisites.
+See LICENSES/Apache-2.0.txt.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMA.lean:4:0: * `Source: l`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMA.lean:4:77: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMA.lean:3:0: * `Adapted from OpenAI math adc7f1241b42e322a6451854ab7e4b4c146bf78a.`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMA.lean:220:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [6507/6517] Ran PhysProof.Foundations.Complexity.QMA:irArts
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Order.BourbakiWitt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMA.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6508/6517] Replayed PhysProof.Foundations.Complexity.QMAUnitary
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean: imports `Mathlib.LinearAlgebra.UnitaryGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:2:0: * `SPDX-License-Ide`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:2:13: * `Identifier: Apache-2.0`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:4:0: * `adc7f1241b42e322a6451854ab7e4b4c146bf78a,lean/OAI/MathematicalPhysics/ContinuumCoulomb/Reduction/SourcePauli.lean:16-30.
+The remaining proofs connect the previously ported verifier to probability bounds.
+See LICENSES/Apache-2.0.txt.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:4:0: * `adc7f1241`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:5:66: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:3:0: * `The two sourceTensor laws are extracted from OpenAI math`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:33:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:85:47: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:87:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:88:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:167:27: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean:179:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: PhysProof/Foundations/Complexity/QMAUnitary.lean:267:0: PhysProof.Complexity.Quantum.gate_unitary (work : ℕ) (g : QMAGate) (hg : QMAGate.WellFormed (work + 1) g) :
+  qmaGateMatrix work g ∈ unitaryGroup (SourceSpinBasis (work + 1)) ℂ
+info: PhysProof/Foundations/Complexity/QMAUnitary.lean:268:0: PhysProof.Complexity.Quantum.circuit_unitary (c : QMACircuit) (hc : c.WellFormed) :
+  qmaCircuitMatrix c ∈ unitaryGroup (SourceSpinBasis (c.work + 1)) ℂ
+info: PhysProof/Foundations/Complexity/QMAUnitary.lean:269:0: PhysProof.Complexity.Quantum.acceptance_mem_unitInterval (c : QMACircuit) (hc : c.WellFormed)
+  (ψ : EuclideanSpace ℂ (SourceSpinBasis c.witness)) (hψ : ‖ψ‖ = 1) : qmaAcceptance c hc ψ ∈ Set.Icc 0 1
+⚠ [6509/6517] Ran PhysProof.Foundations.Complexity.QMAUnitary:irArts
+warning: PhysProof/Foundations/Complexity/QMAUnitary.lean: imports `Mathlib.LinearAlgebra.UnitaryGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6510/6517] Built PhysProof.Foundations.Complexity.CookLevin.ContextClosure (6.2s)
+info: PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean:114:0: PhysProof.CookLevin.ContextClosure.mapFirst {α β γ : Type} (ec : γ → List Bool) {ea : α → List Bool}
+  {eb : β → List Bool} {f : α → β} (P : PolyProgram ea eb f) :
+  PolyProgram (pairEncoding ea ec) (pairEncoding eb ec) fun p ↦ (f p.1, p.2)
+info: PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean:115:0: PhysProof.CookLevin.ContextClosure.fanout {α β γ : Type} {ea : α → List Bool} {eb : β → List Bool} {ec : γ → List Bool}
+  {f : α → β} {g : α → γ} (P : PolyProgram ea eb f) (Q : PolyProgram ea ec g) :
+  PolyProgram ea (pairEncoding eb ec) fun a ↦ (f a, g a)
+info: PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean:116:0: PhysProof.CookLevin.ContextClosure.conjunction {α : Type} {ea : α → List Bool} {f g : α → Bool}
+  (P : PolyProgram ea (fun b ↦ [b]) f) (Q : PolyProgram ea (fun b ↦ [b]) g) :
+  PolyProgram ea (fun b ↦ [b]) fun a ↦ f a && g a
+✖ [6512/6517] Building PhysProof.Foundations.Complexity.QMAClassical (6.2s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/PhysProof/Foundations/Complexity/QMAClassical.lean -o /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/QMAClassical.olean -i /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/Complexity/QMAClassical.ilean -c /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/QMAClassical.c --setup /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/build/ir/PhysProof/Foundations/Complexity/QMAClassical.setup.json --json
+warning: PhysProof/Foundations/Complexity/QMAClassical.lean:2:0: * `SPDX-License-Ide`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAClassical.lean:2:13: * `Identifier: Apache-2.0`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAClassical.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/QMAClassical.lean:107:13: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Foundations/Complexity/QMAClassical.lean:117:41: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: PhysProof/Foundations/Complexity/QMAClassical.lean:194:4: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℝ
+    (qmaAcceptance { work := 1, witness := 1, gates := [QMAGate.controlledNot 0 1] } copyWitness_wellFormed
+      (qmaBasisWitness 1 fun x ↦ 0))
+    (if
+        { toFun := qmaControlledNot 1 0 1, invFun := qmaControlledNot 1 0 1, left_inv := ⋯, right_inv := ⋯ }
+            (qmaBasisPad { work := 1, witness := 1, gates := [QMAGate.controlledNot 0 1] } fun x ↦ 0) 1 =
+          1 then
+      1
+    else 0)
+but is expected to have type
+  @Eq ℝ
+    (qmaAcceptance { work := 1, witness := 1, gates := [QMAGate.controlledNot 0 1] } copyWitness_wellFormed
+      (qmaBasisWitness 1 fun x ↦ 0))
+    0
+error: PhysProof/Foundations/Complexity/QMAClassical.lean:194:4: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℝ
+    (qmaAcceptance { work := 1, witness := 1, gates := [QMAGate.controlledNot 0 1] } copyWitness_wellFormed
+      (qmaBasisWitness 1 fun x ↦ 1))
+    (if
+        { toFun := qmaControlledNot 1 0 1, invFun := qmaControlledNot 1 0 1, left_inv := ⋯, right_inv := ⋯ }
+            (qmaBasisPad { work := 1, witness := 1, gates := [QMAGate.controlledNot 0 1] } fun x ↦ 1) 1 =
+          1 then
+      1
+    else 0)
+but is expected to have type
+  @Eq ℝ
+    (qmaAcceptance { work := 1, witness := 1, gates := [QMAGate.controlledNot 0 1] } copyWitness_wellFormed
+      (qmaBasisWitness 1 fun x ↦ 1))
+    1
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:201:0: PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation (c : QMACircuit)
+  (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) : Prop
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:202:0: PhysProof.Complexity.Quantum.permutation_acceptance (c : QMACircuit) (hc : c.WellFormed)
+  (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) (hr : c.ImplementsPermutation r)
+  (ψ : EuclideanSpace ℂ (SourceSpinBasis c.witness)) :
+  qmaAcceptance c hc ψ = ∑ w, if r (qmaBasisPad c w) (Fin.last c.work) = 1 then Complex.normSq (ψ.ofLp w) else 0
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:203:0: PhysProof.Complexity.Quantum.qmaBasisWitness (n : ℕ) (w : SourceSpinBasis n) : EuclideanSpace ℂ (SourceSpinBasis n)
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:204:0: PhysProof.Complexity.Quantum.permutation_soundness (c : QMACircuit) (hc : c.WellFormed)
+  (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) (hr : c.ImplementsPermutation r)
+  (hreject : ∀ (w : SourceSpinBasis c.witness), r (qmaBasisPad c w) (Fin.last c.work) ≠ 1)
+  (ψ : EuclideanSpace ℂ (SourceSpinBasis c.witness)) : qmaAcceptance c hc ψ = 0
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:205:0: PhysProof.Complexity.Quantum.permutation_completeness (c : QMACircuit) (hc : c.WellFormed)
+  (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) (hr : c.ImplementsPermutation r) (w : SourceSpinBasis c.witness)
+  (haccept : r (qmaBasisPad c w) (Fin.last c.work) = 1) : ∃ ψ, ‖ψ‖ = 1 ∧ qmaAcceptance c hc ψ = 1
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:206:0: PhysProof.Complexity.Quantum.qmaCNOTPermutation (work : ℕ) (control target : Fin (work + 1)) (hct : control ≠ target) :
+  Equiv.Perm (SourceSpinBasis (work + 1))
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:207:0: PhysProof.Complexity.Quantum.copyWitnessCircuit : QMACircuit
+info: PhysProof/Foundations/Complexity/QMAClassical.lean:208:0: PhysProof.Complexity.Quantum.inQMA_of_permutation_verifier (P : PromiseProblem BinaryEncoding.BitString)
+  (V : QuantumVerifier) (r : (x : BinaryEncoding.BitString) → Equiv.Perm (SourceSpinBasis ((V.generate x).work + 1)))
+  (hr : ∀ (x : BinaryEncoding.BitString), (V.generate x).ImplementsPermutation (r x))
+  (hyes : ∀ x ∈ P.yes, ∃ w, (r x) (qmaBasisPad (V.generate x) w) (Fin.last (V.generate x).work) = 1)
+  (hno :
+    ∀ x ∈ P.no,
+      ∀ (w : SourceSpinBasis (V.generate x).witness),
+        (r x) (qmaBasisPad (V.generate x) w) (Fin.last (V.generate x).work) ≠ 1) :
+  InQMA P
+error: PhysProof/Foundations/Complexity/QMAClassical.lean:216:0: assert_pure_kernel failed: 'PhysProof.Complexity.Quantum.copyWitness_basis' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+⚠ [6513/6517] Built PhysProof.Foundations.Complexity.CookLevin.WordSelectors (2.8s)
+warning: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:115:2: `simp [headMachine, Machine.single]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:115:2: Try this:
+  [apply] simp only [List.map_cons, List.tail_cons]
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:116:2: `exact List.map_id _`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 115!
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:171:0: PhysProof.CookLevin.Machines.WordSelectors.second : PolyProgram pairBits id Prod.snd
+⚠ [6516/6517] Built PhysProof.Foundations.Complexity.CookLevin.UnaryDecision (3.1s)
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:80:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:87:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:224:0: PhysProof.CookLevin.Machines.UnaryDecision.equality :
+  PolyProgram (ContextClosure.pairEncoding natBits natBits) (fun b ↦ [b]) fun p ↦ decide (p.1 = p.2)
+Some required targets logged failures:
+- PhysProof.Foundations.Complexity.QMAClassical
+error: build failed

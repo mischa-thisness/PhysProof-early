@@ -1,0 +1,19 @@
+{
+  "task": "finite-quantum-povm-decoding-2026-10-26",
+  "base": "4a7161abbc9f92cd0ed5e35d71e21779158e84a2",
+  "session": 1025,
+  "scope": [
+    "Actual zero-safe posterior of Born joint law, MAP decoder and optimality among deterministic postprocessors.",
+    "Actual coarse-grained label POVM with weighted error bounded by natural-log information deficit.",
+    "Division-free pairwise min-prior trace-distance bound and fair binary/Helstrom corollaries.",
+    "Nonprojective halfZX, full-rank noisy records, nearly deterministic identical records, impossible outcome and exact/inactive controls."
+  ],
+  "proof_route": "Scalar log inequality and exact finite entropy chain, followed by actual POVM coarse-graining and already earned Helstrom bound. No generic DPI or Fano inversion.",
+  "preserved": "All original interfaces and axioms unchanged; no support-projection near-orthogonality inference, no new simultaneous orthogonal-state construction or approximate SBS conclusion.",
+  "plan": [
+    "Construct posterior and entropy chain.",
+    "Earn MAP error bound and actual coarse-grained measurement.",
+    "Prove weighted trace-distance and binary consequences.",
+    "Prove controls, strict closures, retain all attempts and freeze exact evidence for independent review."
+  ]
+}

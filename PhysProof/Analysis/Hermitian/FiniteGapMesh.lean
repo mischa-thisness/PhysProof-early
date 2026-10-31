@@ -225,8 +225,10 @@ theorem count_eq_card_ordered_lt {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
   classical
   rw [ComplexJacobiCount.count_eq_card_eigenvalues₀_lt hA t hminors]
   let e := (Fin.castOrderIso (Fintype.card_fin n).symm).toEquiv
-  simpa only [orderedEigenvalues, Finset.sum_boole] using
-    (Equiv.sum_comp e (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)).symm
+  have h := (Equiv.sum_comp e (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)).symm
+  simp only [Finset.sum_boole, Nat.cast_id] at h
+  convert h using 1
+  rfl
 
 /-- Coercing a mesh point exposes its integer numerator and positive denominator. -/
 @[simp] theorem meshPoint_cast (n B k : ℕ) :

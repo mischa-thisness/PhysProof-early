@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/kernel_semantics",
+  "scope": "Independent source-only review; no Lean execution by reviewer. Worker build receipt separately inspected and rehashed.",
+  "result": "PASS; no semantic, statement, or trust blockers",
+  "source_sha256": "47b589eb8beef89688e159e04d19ca31ecbc5757bfad256d7dfca11b8d703852",
+  "diff_sha256": "a3cc2da54bf73d97228607dc01fdb88d39dd2ff79381be5791f1fcf9258e3ea6",
+  "baseline_commit": "313fa34f7597c0f6667aa07c68a3831653e282de",
+  "findings": [
+    "Eight proof-site changes preserve theorem headers, computable definitions, assumptions, options, and guards.",
+    "Explicit uncurry, id simplification, congrArg/trans, scalar/dimension rfl transports preserve the original propositions.",
+    "h.apply picks the same (0,1) Hermitian entry; original finite matrix control retained.",
+    "Existing three axioms unchanged; no added admissions or noncomputable escape."
+  ],
+  "worker_build_inspected": {
+    "receipt_sha256": "4d5e23c40c6825c83ed87f2f3fecf0debcfe5a170d3b5cca6ba53434180cbbcd",
+    "log_sha256": "898e71a2e8ad553d54e3f673516aa577b336b454d59e2bb696b56892a645072e",
+    "exit_code": 0,
+    "elapsed_seconds": 13.478130616946146,
+    "inputs_unchanged": true
+  }
+}

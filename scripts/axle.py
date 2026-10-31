@@ -16,10 +16,11 @@ authoritative (see META/axle-integration-proposal-2026-06-08.md). This client is
 Config (env, or `.env` fallback — same convention as sync-annotations.py):
     AXLE_API_KEY   required to call tools (POST /api/v1/<tool>); absent ⇒ disabled.
     AXLE_API_URL   default https://axle.axiommath.ai
-    AXLE_ENV       default stock env (lean-4.29.0). NOTE: stock is Mathlib-only and
-                   tops out at 4.29.0; PhysProof is v4.30.0-rc1 + own lib, so stock
-                   only elaborates Mathlib-only leaves until a custom env is baked
-                   (Track A). `environments` is UNAUTHENTICATED and works with no key.
+    AXLE_ENV       default stock env (lean-4.29.0). Stock is Mathlib-only and may
+                   differ from PhysProof's lean-toolchain pin; query `environments`
+                   before choosing an environment. Checking project imports needs
+                   a matching custom environment (Track A). `environments` is
+                   UNAUTHENTICATED and works with no key.
 
 CLI:
     python3 scripts/axle.py environments                      # GET /v1/environments (no key needed)
@@ -327,7 +328,14 @@ def main(argv=None):
         if r.get("ok"):
             names = [e.get("name") for e in r.get("items", [])]
             print(f"environments ({len(names)}): {names}")
-            print(f"4.30 present? {'YES' if any('4.30' in (n or '') for n in names) else 'NO — custom env needed for PhysProof (Track A)'}")
+            project_toolchain = (PROJECT_ROOT / "lean-toolchain").read_text().strip()
+            project_version = project_toolchain.rsplit(":", 1)[-1].removeprefix("v")
+            matches = [e.get("name") for e in r.get("items", [])
+                       if str(e.get("lean_toolchain") or "").rsplit(":", 1)[-1]
+                       .removeprefix("v") == project_version]
+            print(f"Project toolchain: {project_toolchain}")
+            print(f"Matching toolchain environments: {matches or 'none reported'}")
+            print("Toolchain equality alone does not establish matching dependencies or project imports.")
         else:
             print(f"environments probe fail-soft: {r}")
         print(f"permitted_sorries (permanent-by-design): {permitted_sorries_for()}")

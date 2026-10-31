@@ -104,6 +104,8 @@ theorem variance_decomposition (P : Finset (Fin 4 → E × Bool)) (B : Finset E)
     (hF.sub (measurable_heatBath P B β hF)).aemeasurable hzero
   have hv := variance_fun_sub hF2 hK2
   rw [covariance_heatBath_eq_variance P B β hF hM hbound] at hv
+  change variance (fun U => F U - heatBath P B β F U) (wilsonGibbs P β) =
+    ∫ U, (F U - heatBath P B β F U) ^ 2 ∂wilsonGibbs P β at hr
   linarith
 
 /-- Conditional averaging cannot increase the actual Wilson variance. -/

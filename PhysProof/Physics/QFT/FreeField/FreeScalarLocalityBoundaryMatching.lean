@@ -18,6 +18,9 @@ namespace PhysProof.FreeScalarLocalityBoundaryMatching
 open BoseFockSpace FreeScalarVacuumAlgebraNet FreeScalarComplexTimeCorrelation
 open FreeScalarCompactLocalMode FreeScalarEuclideanDecay
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] BoseFockSpace ScalarFockSpace
+
 /-- Pure coordinate-time translation in the existing Poincare cover. -/
 def timeElement (t : ℝ) : PoincareCover := ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C))
 
@@ -42,7 +45,7 @@ theorem analyticOnNhd_lower (A B : globalAlgebra m hm) :
     (analyticOnNhd_id.neg) ?_
   intro z hz
   change 0 < (-z).im
-  simpa only [Complex.neg_im, neg_pos] using hz
+  simpa only [mem_setOf_eq, Complex.neg_im, neg_pos] using hz
 
 theorem continuousOn_lower (A B : globalAlgebra m hm) :
     ContinuousOn (lower m hm A B) {z : ℂ | z.im ≤ 0} := by

@@ -52,16 +52,18 @@ def stiffness (k b g : ℝ) : ℝ := k-b^2*g
 theorem torque_derivative (k b z g : ℝ) (F : ℝ → ℝ) (hF : HasDerivAt F g z) :
     HasDerivAt (torque k b z F) (-stiffness k b g) 0 := by
   have hz : HasDerivAt (fun x : ℝ => z-b*x) (-b) 0 := by
-    simpa using (hasDerivAt_const 0 z).sub ((hasDerivAt_id 0).const_mul b)
+    convert (hasDerivAt_const 0 z).sub ((hasDerivAt_id 0).const_mul b) using 1 <;>
+      first | rfl | simp
   have hc := (show HasDerivAt F g (z-b*0) by simpa using hF).comp 0 hz
   have h := ((hasDerivAt_id (0 : ℝ)).const_mul (-k)).sub
     ((hc.sub_const (F z)).const_mul b)
-  convert h using 1 <;> simp [torque, stiffness] <;> ring
+  convert h using 1 <;> first | rfl | (simp [torque, stiffness]; ring)
 
 def affineForce (F0 g : ℝ) (z : ℝ) : ℝ := F0+g*z
 
 theorem affine_force_derivative (F0 g z : ℝ) : HasDerivAt (affineForce F0 g) g z := by
-  convert ((hasDerivAt_id z).const_mul g).const_add F0 using 1 <;> simp [affineForce]
+  convert ((hasDerivAt_id z).const_mul g).const_add F0 using 1 <;>
+    first | rfl | simp [affineForce]
 
 theorem affine_torque (k b z F0 g x : ℝ) :
     torque k b z (affineForce F0 g) x = -stiffness k b g*x := by
@@ -77,12 +79,12 @@ def modeVelocity (A w : ℝ) (t : ℝ) : ℝ := -A*w*Real.sin (w*t)
 
 theorem mode_derivative (A w t : ℝ) : HasDerivAt (mode A w) (modeVelocity A w t) t := by
   have h := (((hasDerivAt_id t).const_mul w).cos).const_mul A
-  convert h using 1 <;> simp [mode, modeVelocity] <;> ring
+  convert h using 1 <;> first | rfl | (simp [mode, modeVelocity]; ring)
 
 theorem mode_velocity_derivative (A w t : ℝ) :
     HasDerivAt (modeVelocity A w) (-w^2*mode A w t) t := by
   have h := (((hasDerivAt_id t).const_mul w).sin).const_mul (-A*w)
-  convert h using 1 <;> simp [mode, modeVelocity] <;> ring
+  convert h using 1 <;> first | rfl | (simp [mode, modeVelocity]; ring)
 
 def frequency (I K : ℝ) : ℝ := Real.sqrt (K/I)
 

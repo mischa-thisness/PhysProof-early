@@ -145,7 +145,7 @@ lemma K_injective (S : CyclicSeparatingData H) : Function.Injective S.K := by
 
 lemma Q_positive (S : CyclicSeparatingData H) : 0 ≤ S.Q := CFC.sqrt_nonneg _
 lemma Q_selfAdjoint (S : CyclicSeparatingData H) : IsSelfAdjoint S.Q :=
-  (ContinuousLinearMap.nonneg_iff_isPositive _).mp S.Q_positive |>.isSelfAdjoint
+  ContinuousLinearMap.nonneg_iff_isPositive.mp S.Q_positive |>.isSelfAdjoint
 
 lemma Q_sq (S : CyclicSeparatingData H) : S.Q*S.Q=S.K :=
   CFC.sqrt_mul_sqrt_self _ S.K_positive
@@ -171,7 +171,7 @@ lemma Q_dense (S : CyclicSeparatingData H) : DenseRange S.Q :=
   selfAdjoint_denseRange _ S.Q_selfAdjoint S.Q_injective
 
 lemma K_dense (S : CyclicSeparatingData H) : DenseRange S.K :=
-  selfAdjoint_denseRange _ ((ContinuousLinearMap.nonneg_iff_isPositive _).mp S.K_positive).isSelfAdjoint S.K_injective
+  selfAdjoint_denseRange _ (ContinuousLinearMap.nonneg_iff_isPositive.mp S.K_positive).isSelfAdjoint S.K_injective
 
 lemma norm_B_eq_Q (S : CyclicSeparatingData H) (x : H) : ‖S.B x‖ = ‖S.Q x‖ := by
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp

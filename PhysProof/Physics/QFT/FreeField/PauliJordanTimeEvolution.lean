@@ -61,7 +61,7 @@ theorem hasDerivAt_timePhase (m : ℝ) (hm : 0 < m) (t : ℝ) (p : Momentum) :
         timePhase m hm t p) t := by
   have hd := ((((hasDerivAt_id t).const_mul (2 * Real.pi)).mul_const
     (onShellEnergy m hm p)).ofReal_comp.mul_const Complex.I).cexp
-  convert hd using 1
+  refine hd.congr_deriv ?_
   simp only [timePhase, id_eq, mul_one]
   push_cast
   ring
@@ -135,8 +135,9 @@ def spatialLaplacian : SpatialSchwartz →L[ℝ] SpatialSchwartz :=
 /-- The finite coordinate expression for the actual spatial Laplacian. -/
 theorem spatialLaplacian_eq_sum (h : SpatialSchwartz) :
     spatialLaplacian h = ∑ i : Fin 3, spatialCoordinateDeriv i (spatialCoordinateDeriv i h) := by
-  simpa only [EuclideanSpace.basisFun_apply] using
-    (SchwartzMap.laplacian_eq_sum (EuclideanSpace.basisFun (Fin 3) ℝ) h)
+  have hl := SchwartzMap.laplacian_eq_sum (EuclideanSpace.basisFun (Fin 3) ℝ) h
+  simp only [EuclideanSpace.basisFun_apply] at hl
+  exact hl
 
 /-- Complexification commutes with spatial directional differentiation. -/
 theorem spatialComplex_lineDeriv (v : Momentum) (h : SpatialSchwartz) :

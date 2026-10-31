@@ -8,6 +8,13 @@ substitution does not show up in `#print axioms`
 (https://github.com/leanprover/lean4/issues/7463). These are the sites where
 "machine-checked" stops meaning "kernel-checked".
 
+The native result itself DOES appear in the axiom closure: Lean 4.36 uses
+generated per-use `<declaration>._native.<tactic>.ax...` axioms; older Lean
+used `Lean.ofReduceBool`. This scanner's `native_decide_uses` is a lexical
+count of that spelling only. The companion `detect-kernel-trust-extension.py`
+covers `decide +native`, `bv_decide` and generated-axiom references. Neither
+source scan establishes a theorem's compiled transitive axiom dependencies.
+
 Why this replaced the shell version (session 853)
 -------------------------------------------------
 `csimp-scan.sh` was wrong in both directions simultaneously, and could not

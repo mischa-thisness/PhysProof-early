@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "evidence_grade": "Tooling tests and real small fixtures, not full PhysProof selected certification",
+  "runner_sha256": "72b0e3b73b398300ac044eb73ca1fd3d4a17cbe866b94095ea45fe3a30db097f",
+  "unit_tests": 25,
+  "maintenance_tests": 16,
+  "real_controls": {
+    "result": {
+      "passed": true,
+      "exit_code": 0,
+      "errors": [],
+      "runner_sha256": "72b0e3b73b398300ac044eb73ca1fd3d4a17cbe866b94095ea45fe3a30db097f"
+    },
+    "by_axiom": {
+      "passed": false,
+      "exit_code": 1,
+      "errors": [
+        "ValueError: paranoid failed (exit 1); see paranoid.log"
+      ],
+      "runner_sha256": "72b0e3b73b398300ac044eb73ca1fd3d4a17cbe866b94095ea45fe3a30db097f"
+    },
+    "by_sorry": {
+      "passed": false,
+      "exit_code": 1,
+      "errors": [
+        "ValueError: paranoid failed (exit 1); see paranoid.log"
+      ],
+      "runner_sha256": "72b0e3b73b398300ac044eb73ca1fd3d4a17cbe866b94095ea45fe3a30db097f"
+    },
+    "by_native": {
+      "passed": false,
+      "exit_code": 1,
+      "errors": [
+        "ValueError: paranoid failed (exit 1); see paranoid.log"
+      ],
+      "runner_sha256": "72b0e3b73b398300ac044eb73ca1fd3d4a17cbe866b94095ea45fe3a30db097f"
+    },
+    "absent": {
+      "passed": false,
+      "exit_code": 1,
+      "errors": [
+        "ValueError: export failed (exit 134); see export.log"
+      ],
+      "runner_sha256": "72b0e3b73b398300ac044eb73ca1fd3d4a17cbe866b94095ea45fe3a30db097f"
+    },
+    "transplant": {
+      "passed": true,
+      "exit_code": 0,
+      "original_source_export_preserved": true,
+      "runner_sha256": "72b0e3b73b398300ac044eb73ca1fd3d4a17cbe866b94095ea45fe3a30db097f"
+    }
+  },
+  "pinned_dependency_fixture": {
+    "passed": true
+  },
+  "files": {
+    "rebuild-evidence.tar.gz": "0d28efdb592f5985813bac7427b92499708f36fc59b7c6aa09850a407e69d2ea",
+    "rebuild-followup.md": "187eec4398030c5dc57be5c17ea5a05b57e3054f78ac6faa702b31252c47a88c",
+    "rebuild-tests.log": "0fc86bba335360e1873b1eb2eb51309ac88dd5bbecc1c0ac3f28ebd4322ae37e",
+    "rebuild-maintenance-tests.log": "0dcf20ac69b72e6280e663cb7cfd36f27317db926691f49be4df8a2faf92c5d9"
+  },
+  "superseded_claim": "Schema-version-1 freshness receipts do not establish source correspondence; retained exports retain their kernel-acceptance evidence."
+}

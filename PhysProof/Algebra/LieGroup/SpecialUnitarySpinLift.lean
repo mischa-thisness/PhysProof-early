@@ -33,7 +33,7 @@ theorem existsUnique_pointedLift (n : ℕ) :
     ∃! F : C(SU n, Spin (n * 2)),
       F 1 = 1 ∧ toSpecialOrthogonal (n * 2) ∘ F = realification n := by
   letI : SimplyConnectedSpace (SU n) := native_simplyConnected n
-  letI : LocPathConnectedSpace (SU n) := SpecialUnitaryLocPathConnected.locPathConnected n
+  letI : LocallyPathConnectedSpace (SU n) := SpecialUnitaryLocPathConnected.locPathConnected n
   exact (toSpecialOrthogonal_isCoveringMap (n * 2)).existsUnique_continuousMap_lifts
     ⟨realification n, continuous_realification n⟩ 1 1 (by simp)
 

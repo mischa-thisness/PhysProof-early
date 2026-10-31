@@ -1,0 +1,40 @@
+{
+  "recorded_at_utc": "2026-10-24T01:47:40.693790+00:00",
+  "reviewer": "/root/upgrade_surface, independent of root author",
+  "scope": "Final twelve-file build42 source snapshot versus 5f91241f9d0a57df30a5faef747b3d055d30cff5",
+  "status": "PASS: independent source review finds no statement or trust weakening; exact hashes match successful targeted build42 receipt",
+  "findings": {
+    "FourierLocalization": "Removes a dsimp step that no longer changes the Fourier inversion hypothesis. Bump kernel/function definitions and the Fourier identity are unchanged.",
+    "SpecialUnitaryTwoPlaneGeneration": "Normalizes complex conjugation via starRingEnd_apply and explicitly identifies a matrix entry before deriving I = 1. SU phase matrices and the nonidentity statement are unchanged.",
+    "QMAGateAction": "Adds rfl after simplification in controlledNot_basis. Gate matrices and basis transformation statement are unchanged.",
+    "NormedBaseTransport": "The horizontal existence proof supplies an explicitly typed constant continuity proof to the same ODE theorem. The path definition preserves pos and vel exactly and changes only the derivative proof.",
+    "OpenFrameChange": "Separates the definitional function equality from the derivative algebra equality in convert. Frame transformation law and horizontal transport claim are unchanged.",
+    "HaagKastler": "Two declaration-local linter.checkUnivs false options replace two obsolete nolint attributes, preserving the intended existing lint suppression without changing kernel checking. poincareActOnRegion is explicitly noncomputable because its existing body uses the noncomputable sl2c_to_lorentz; type and body are identical. This changes compiler eligibility metadata, not the mathematical function. The two existing axioms are preserved, so this is not a claim of axiom-free certification.",
+    "CoulombRelativeBound": "Adds starRingEnd_apply to normalize complex conjugation in the same kinetic/gradient energy identity.",
+    "PageWoottersTwoTimeInstrument": "Unfolds the existing inputDensity definition in its positivity/trace proof. Density matrix, state, branch probabilities and normalization claim are unchanged.",
+    "AharonovBohmLocalMeasurement": "localReadout retains identical Kraus-square matrices and positivity fields. Its normalization now composes the typed HermitianMat.mat_finset_sum equality directly with joint_complete, avoiding rewrite instance elaboration. agreement retains its identical piecewise probability function; only its nonnegativity proof loses a redundant dsimp.",
+    "GridEdgeCircuit": "Only an anonymous concrete Bell-edge example gains explicit EdgeSites/bellEdge unfolding in simp. All named declarations, circuit entropy statements and their proofs, gate data and guards are unchanged. The material-paper whole-file source pin will require an explicitly reviewed refresh at a signed final source commit.",
+    "AharonovBohmPhaseChannelBridge": "Stages HermitianMat.mat_smul normalization before matrix-entry expansion in two POVM normalization proofs and three probability proofs. Joint and port POVM data, rational controls, probability conclusions and empirical scope are unchanged. The interim recursive unfolding was removed before this passing snapshot.",
+    "SpecialOrthogonalReflections": "Both matrix orthogonality and even reflection-factorization proofs stage simplification on their hypothesis, then use convert/rfl for definitional equality. The matrix/isometry/reflection data and factorization conclusion are unchanged."
+  },
+  "computational_definition_assessment": "All mathematical data and function bodies preserved. Changed structure proofs: NormedBaseTransport.path.deriv, localReadout.normalized, agreement nonnegativity, jointReadout.normalized, portReadout.normalized. poincareActOnRegion gains only noncomputable. No input definitions/outputs/physical premises weakened.",
+  "named_header_count": 316,
+  "guard_count": 156,
+  "new_transparency_options": 0,
+  "new_linter_options": 2,
+  "new_admissions_axioms_native_or_unsafe": 0,
+  "scanner_limit": "Declaration-segment comparison includes commands until the next named declaration: causalComplement is flagged due to the following local linter option, and entropy_edge_circuit_product_le due to its following anonymous example. Manual diff review separates these from actual definition/proof changes.",
+  "hash_manifest": "snapshot03-hashes.json",
+  "hash_manifest_sha256": "394fa08e2926c46c530065c9157169d737687b1fa5e7a4e1f33a98abc1dc02b9",
+  "evidence_grade": "Independent source review linked by exact before/after hashes to the author's cached targeted build; no fresh reviewer build or verified-kernel replay.",
+  "targeted_build_receipt": {
+    "path": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build42-twelve-followers-command.json",
+    "sha256": "cebd63ff0a422fed79fb8960b944e5ebc7a125a92a8fcee4d2e90a3d597370c5",
+    "log_path": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build42-twelve-followers.log",
+    "log_sha256": "236a1b2a33fa1408f2fa72a408f747bc6bb2de07dbc1696b35e66eb8892a836e",
+    "exit_code": 0,
+    "jobs": 18504,
+    "inputs_unchanged": true,
+    "all_12_reviewed_hashes_match_both_before_and_after": true
+  }
+}

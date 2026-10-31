@@ -111,13 +111,9 @@ asserting the three vertices project to the same Role value.
 This is the type-level abstraction of the Triangle pattern that
 crystallised across sessions 272–469 in `Foundations/`.
 
-`@[nolint checkUnivs]` (s573): the four universe parameters (three
-heterogeneous vertex types + the shared Role type) legitimately only
-co-occur — the bundle is heterogeneous by design and is used with
-explicit universe arguments. This is the false-positive case the
-`checkUnivs` linter documents. Surfaced when the module was wired into
-the root build (it had been orphaned). -/
-@[nolint checkUnivs]
+The four universe parameters (three heterogeneous vertex types and the
+shared Role type) intentionally co-occur. The historical `checkUnivs`
+opt-out is unnecessary in Mathlib 4.36, which no longer registers that linter. -/
 structure TriangleFamily where
   /-- The first vertex's type. -/
   V₁ : Type u₁

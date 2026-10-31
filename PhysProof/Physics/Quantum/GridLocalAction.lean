@@ -123,7 +123,6 @@ theorem zeroExterior_control :
   dsimp only
   intro h
   have ht := congrArg (fun M => M.trace.re) h
-  dsimp only at ht
   rw [reducedDensity_trace_re, reducedDensity_trace_re, allZeroState_norm] at ht
   norm_num [liftLocal_zero, asMap] at ht
 

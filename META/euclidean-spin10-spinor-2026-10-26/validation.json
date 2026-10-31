@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "author": "Codex root isolated Spin10 spinor worker",
+  "session_id": 1025,
+  "task": "euclidean-spin10-spinor-2026-10-26",
+  "base": "1802cca0208890c4ad582a1f5a38a8a236cba0ea",
+  "branch": "codex/euclidean-spin10-spinor-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26",
+  "sources": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+      "lines": 441
+    }
+  ],
+  "validation": {
+    "final_attempt": {
+      "attempt": 14,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 0,
+      "seconds": 39.35809803009033,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-14.log",
+      "raw_sha256": "d977884d813c3d084ee57001c9ba443f04105e1dfdde5566e10d9359a6b9cde4",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-14.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-14.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-14.log.gz",
+      "tracked_raw_gzip_sha256": "58f1e56dd78e3bbb9cde576ca29eddc17519948fa37bb9866a2804a559fde15b",
+      "log_sha256": "d977884d813c3d084ee57001c9ba443f04105e1dfdde5566e10d9359a6b9cde4"
+    },
+    "guard_names": [
+      "evaluation",
+      "continuous_dirac_vector",
+      "continuous_chiral_vector",
+      "chiralWitness",
+      "chiralWitness_ne_zero",
+      "chiral_minusOne_ne_one",
+      "chiral_intertwiner_zero",
+      "evenIndex",
+      "oddIndex",
+      "basisPair",
+      "pairPhase",
+      "flip_pair",
+      "dirac_basisPair_apply",
+      "volume",
+      "volume_phase",
+      "dirac_volume",
+      "chiral_volume",
+      "chiral",
+      "mem_chiral_iff",
+      "dirac_preserves_chiral",
+      "chiralRep",
+      "chiralCoordinates",
+      "chiral_dimension",
+      "chiral_minusOne",
+      "parity",
+      "parity_flip",
+      "grading",
+      "grading_gamma",
+      "grading_clifford",
+      "grading_dirac",
+      "BasisIndex",
+      "DiracSpace",
+      "site",
+      "flip",
+      "rawPhase",
+      "flip_square",
+      "flip_commute",
+      "rawPhase_square",
+      "rawPhase_anticommute",
+      "gamma",
+      "vector",
+      "vector_basis",
+      "cliffordRep_vector",
+      "gamma_square",
+      "gamma_anticommute",
+      "vector_square",
+      "cliffordRep",
+      "diracRep",
+      "dirac_dimension",
+      "dirac_minusOne"
+    ],
+    "guard_count": 50,
+    "printed_axiom_closures": {
+      "PhysProof.EuclideanSpin10Spinor.continuous_chiral_vector": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.chiral_intertwiner_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.dirac_volume": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.chiral_volume": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.chiralRep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.chiral_dimension": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.chiral_minusOne": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.grading_dirac": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.cliffordRep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.diracRep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin10Spinor.dirac_minusOne": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "reported_jobs": 8283,
+    "own_diagnostics": 0,
+    "inherited_style_warnings": 184,
+    "inherited_admission_warnings": 0,
+    "PANIC": 0
+  },
+  "preservation": {
+    "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/baseline.json",
+    "baseline_sha256": "84ebbdc7f495eecf345e348b3370ed1bcc169a1d9627795ba5233c8427340b79",
+    "tracked_baseline_gzip": "META/euclidean-spin10-spinor-2026-10-26/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "1402b0f6ed812263c587e9e00b1e0c4f5cc4183e73fe227de9d3a97fad4fd381",
+    "existing_lean": 2435,
+    "configs": 4,
+    "exact_base_git_blob_equality": true
+  },
+  "input_sha256": {
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean": "2b58162e8e07af6b981611819ebc1c37e7a4f633470be52223e09b801d84e624",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    ".lake/packages/mathlib/Mathlib/NumberTheory/Zsqrtd/GaussianInt.lean": "0b64c16580e123e3173e4db3c49e91d09a50785e69079249648d13fe9007d8b4",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/CliffordAlgebra/Basic.lean": "26a267a077a5406ee3a5a22a0d2acd5051e7a8a0545f5010065af9de6a3d277d",
+    ".lake/packages/mathlib/Mathlib/Analysis/Complex/Basic.lean": "2233a892e4a9cbdc9250806652511d921b081773edf6f33e94e5652bb49f1b93",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/ModuleTopology.lean": "a29a1f3e362aa53bad76951109e9908a2b32f5ab65f75fc44570aa2960b9eb4e",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/MulAction.lean": "3aa089066db292625d8734a3f45a3fb250396c141ed42681259b87c8474411c9"
+  },
+  "input_scope": "Explicit selected sources/APIs plus pinned packages; not all transitive source inputs.",
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.olean": "0d67944a87cbefa73b9e14785117ac2958c4b7af2fbfbde4bbb899441a4b870f",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.ilean": "584feed1684bb3c35640a4153cec0cc1036c1eb451abfe454389275e8e695faa",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.c": "5be6fee5efa65205adf6f24ee7563b65f58771355378ffe28a289857e8f5891b",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.setup.json": "b7bd0c5b70f55c5297f3f7fab1a734ec76ee23229a73e3a495991b9b8d82d5b9"
+  },
+  "environment": {
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "dependency_repositories": {
+      "quantumInfo": {
+        "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "tracked_and_untracked_clean": true
+      },
+      "mathlib": {
+        "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "tracked_and_untracked_clean": true
+      },
+      "plausible": {
+        "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "tracked_and_untracked_clean": true
+      },
+      "LeanSearchClient": {
+        "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "tracked_and_untracked_clean": true
+      },
+      "importGraph": {
+        "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "tracked_and_untracked_clean": true
+      },
+      "proofwidgets": {
+        "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "tracked_and_untracked_clean": true
+      },
+      "aesop": {
+        "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "tracked_and_untracked_clean": true
+      },
+      "Qq": {
+        "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "tracked_and_untracked_clean": true
+      },
+      "batteries": {
+        "head": "bf597c77bf9b8e66720d724928207f5911533113",
+        "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "tracked_and_untracked_clean": true
+      },
+      "Cli": {
+        "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "tracked_and_untracked_clean": true
+      }
+    },
+    "cpu_affinity": [
+      16,
+      17
+    ],
+    "private_cache": true,
+    "LAKE_NO_EMIT": "1"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 117.69018769264221,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "c4f351eb081e6891bf98414ffaaa443152fc49a493b724e940592df43bd96eea",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-01.log",
+      "raw_sha256": "bc850e12aa9497470f41c46d307cb42fedee277f2092d4022a72df194c2f1bb3",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-01.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-01.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-01.log.gz",
+      "tracked_raw_gzip_sha256": "e57d82440467c801924c9ab5e58fc7a01c60cd72d6684e850dba3ad4d76d0982",
+      "log_sha256": "bc850e12aa9497470f41c46d307cb42fedee277f2092d4022a72df194c2f1bb3"
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 0,
+      "seconds": 42.883734703063965,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "bd5e4baefd8a638d7072b91504f31fef71407e8c94a57eb3b2d37bd1f3308bd7",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-02.log",
+      "raw_sha256": "dd0cb02cc01a62c5c24df3f5859996e4a9e2f840211356aaea5a94c5d640fa21",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-02.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-02.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-02.log.gz",
+      "tracked_raw_gzip_sha256": "a72c6c4c349869722e51dd1d99d4666ba7f1552d1cf920629e21c41133cae765",
+      "log_sha256": "dd0cb02cc01a62c5c24df3f5859996e4a9e2f840211356aaea5a94c5d640fa21"
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 188.1682848930359,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "f59e61895c0039675750d86cb5b9fb5ccbc89cb059abbf29761cf379b8709cf9",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-03.log",
+      "raw_sha256": "56db623cd297bfa30e251e6b90a296eab4be5a6642c37f6834f2abb9abd161e6",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-03.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-03.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-03.log.gz",
+      "tracked_raw_gzip_sha256": "9e30233af6aec4a7db6d275643780ab7323137f4676199fc69dd172478eca228",
+      "log_sha256": "56db623cd297bfa30e251e6b90a296eab4be5a6642c37f6834f2abb9abd161e6"
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 112.07011938095093,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "1547b3906e2e777fdc603c289d75da6330e92ee7505653c70ce9f25ab80b7242",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-04.log",
+      "raw_sha256": "52e83694fbdb1658c2d50a34571815a10239898d7888da74586eaa00f8fe3cbb",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-04.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-04.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-04.log.gz",
+      "tracked_raw_gzip_sha256": "21b8b3c7c0505985ff5513388572c7291994905cf18c80ac1ae43e60b890eb1c",
+      "log_sha256": "52e83694fbdb1658c2d50a34571815a10239898d7888da74586eaa00f8fe3cbb"
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 55.18957996368408,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "e90ebf116452b12b084405372a5aa6e3cc6af5b563735f1f5ea29a7d018ee98c",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-05.log",
+      "raw_sha256": "dad61545d0efce144e5aa63124cd674deebf2d7d0b1657d0b372cfb37213b9ff",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-05.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-05.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-05.log.gz",
+      "tracked_raw_gzip_sha256": "4eed4d0e5b6befa275148f37dfe36ac56f531e6de59d0a86ff0a2a577ede2e40",
+      "log_sha256": "dad61545d0efce144e5aa63124cd674deebf2d7d0b1657d0b372cfb37213b9ff"
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 46.3619487285614,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "baf4bbebc74918eb1dd0163a5cd87abc1c21e3508ce1de697143406fbf7b6dd4",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-06.log",
+      "raw_sha256": "b7272c542c81407810a1578a5d85052e3aa06fa7dc000ec2a12eeaabd39790d6",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-06.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-06.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-06.log.gz",
+      "tracked_raw_gzip_sha256": "9aaa1b9608276e3ffdd4cdff91e44c30161d7808f01c1614473a23236e435cb7",
+      "log_sha256": "b7272c542c81407810a1578a5d85052e3aa06fa7dc000ec2a12eeaabd39790d6"
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 38.999321699142456,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "a194de551448ef9b2e7e0fa8f6696190ddb51b5be2d2a2ca3c563eee21188c65",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-07.log",
+      "raw_sha256": "a947e07410c8a9d0437b2161b77aa72f47ec9f1768ce628bade9b0337c6b345a",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-07.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-07.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-07.log.gz",
+      "tracked_raw_gzip_sha256": "e1307b131e3292070c768dea26169ffad840ba70b6e7ead6d471e1f9b1458235",
+      "log_sha256": "a947e07410c8a9d0437b2161b77aa72f47ec9f1768ce628bade9b0337c6b345a"
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 0,
+      "seconds": 162.51861929893494,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "0f8538d1cf0a8ffa93becaef1f717743b2fb29ba1d0eceac0e6a8dbdd15d7de3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-08.log",
+      "raw_sha256": "71fba6b2c5cf475b51a738f8c08f28c921fff2af2c258afe822b71f046d9b475",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-08.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-08.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-08.log.gz",
+      "tracked_raw_gzip_sha256": "a52b6b56a10bde82f10ed2a89e0993000910ec65ee4c872539a5fedfa933a8d6",
+      "log_sha256": "71fba6b2c5cf475b51a738f8c08f28c921fff2af2c258afe822b71f046d9b475"
+    },
+    {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 0,
+      "seconds": 103.56828832626343,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "bc014d3fd95f6b8fcf279f7edf038f657fc6de4b7e7faf7a4177d1778e858bb0",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-09.log",
+      "raw_sha256": "8801e207b099a58c4067f8b2b85bb742aeb7f387e185cdebb006ef0ce71f56c4",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-09.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-09.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-09.log.gz",
+      "tracked_raw_gzip_sha256": "c56f5fe9fdd0c59388af4b7b69ea5cf5ae11e7ec64caf1671d088e6d350a7cfa",
+      "log_sha256": "8801e207b099a58c4067f8b2b85bb742aeb7f387e185cdebb006ef0ce71f56c4"
+    },
+    {
+      "attempt": 10,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 70.7860848903656,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "1d73871b4fd9dfe200715e788a5ef1a461539058794bab293f10c1ccad476eac",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-10.log",
+      "raw_sha256": "26b96cd5b3243a4b1fa3ccfc795a29d95bf99c5eb204f6417ee974abb98e2836",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-10.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-10.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-10.log.gz",
+      "tracked_raw_gzip_sha256": "9d55443ef8ff3bb41b53c232eacc875a9e93033a1ad62eea697499d45da40def",
+      "log_sha256": "26b96cd5b3243a4b1fa3ccfc795a29d95bf99c5eb204f6417ee974abb98e2836"
+    },
+    {
+      "attempt": 11,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 55.534456968307495,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "36bf089ea1699e8accd223291bd67ae9d0f80ca0c76bbb75314242e9b1d11686",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-11.log",
+      "raw_sha256": "3870555b83c0305ff5f7c6c5c4fa36cd4a709434d53402182bddb983317b6f2d",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-11.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-11.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-11.log.gz",
+      "tracked_raw_gzip_sha256": "eecbd5d337acbc4c4e0e68644a7b92b9721748bd15c502dbf11a5852885c7f9d",
+      "log_sha256": "3870555b83c0305ff5f7c6c5c4fa36cd4a709434d53402182bddb983317b6f2d"
+    },
+    {
+      "attempt": 12,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 72.36330032348633,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "5dd2b080562c036edf039b4272e41c3b9da2682b627704884266bcd187270db8",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-12.log",
+      "raw_sha256": "7d79b1b7dfa77154b94dc5ec04467c4379f9908dcff2003bab712d57e5acb155",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-12.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-12.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-12.log.gz",
+      "tracked_raw_gzip_sha256": "8e0edadb40e8888ac3f8b0c3285d1033358093594822c199a5645204f4031036",
+      "log_sha256": "7d79b1b7dfa77154b94dc5ec04467c4379f9908dcff2003bab712d57e5acb155"
+    },
+    {
+      "attempt": 13,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 1,
+      "seconds": 126.92950057983398,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "285bb34efd022105ac55eeb693b6ae398da7b06bbd870cfaf56a46307b283ce6",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-13.log",
+      "raw_sha256": "b3bcb713c92ce5d37a4f1e17258cef0db4359b9e5dbc70f5c68f029e39854b75",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-13.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-13.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-13.log.gz",
+      "tracked_raw_gzip_sha256": "4ab05de9915c950f1e317950d88b64ff6b8cab68041b583935060a8b5ef56ecb",
+      "log_sha256": "b3bcb713c92ce5d37a4f1e17258cef0db4359b9e5dbc70f5c68f029e39854b75"
+    },
+    {
+      "attempt": 14,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor"
+      ],
+      "exit_code": 0,
+      "seconds": 39.35809803009033,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "source_sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-14.log",
+      "raw_sha256": "d977884d813c3d084ee57001c9ba443f04105e1dfdde5566e10d9359a6b9cde4",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/build-14.lean",
+      "tracked_source_snapshot": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-14.lean",
+      "tracked_raw_gzip": "META/euclidean-spin10-spinor-2026-10-26/attempts/build-14.log.gz",
+      "tracked_raw_gzip_sha256": "58f1e56dd78e3bbb9cde576ca29eddc17519948fa37bb9866a2804a559fde15b",
+      "log_sha256": "d977884d813c3d084ee57001c9ba443f04105e1dfdde5566e10d9359a6b9cde4"
+    }
+  ],
+  "document_sha256": {
+    "META/euclidean-spin10-spinor-2026-10-26/setup.json": "3805d1773f8d19a6e8b282debdab05f5e81af3c07c867ba653e59498c12a9aaa",
+    "META/euclidean-spin10-spinor-2026-10-26/scans.json": "2ddd0202149120360bfa06bdc804bf33ffadd0f164a21fce465e36da2a990955",
+    "META/euclidean-spin10-spinor-2026-10-26/report.md": "bfa40383cad591e6cd45ba8320dd6074863b2d68d7d608dfe0fabceb38c0c67e",
+    "META/euclidean-spin10-spinor-2026-10-26/outcome.json": "6d7ac55b4a0fee88a242a6e9b73ba442167dd9bf0a4b1ddff154abd68dbcb8ed",
+    "META/euclidean-spin10-spinor-2026-10-26/dependency-repositories.json": "c59984ff204e780973f05188a4ffa6a529b22513b6a9aeca2923516ba5eb37af",
+    "META/euclidean-spin10-spinor-2026-10-26/attempts.json": "49fc4759677d2a295f65207a2c7216916f71e5707a5267ec4decb8c5f95b8013"
+  },
+  "scope_limits": [
+    "No original axiom or opaque interface modified.",
+    "No irreducibility, unitarity, anomaly cancellation or branching theorem.",
+    "Orbit continuity is for each fixed vector; the named zero-intertwiner result goes false to true.",
+    "Incremental targeted build; no clean replay or public integration claim."
+  ]
+}

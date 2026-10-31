@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-30T01:30:47.333600+00:00",
+  "reviewer": "/root/upgrade_recovery_audit",
+  "baseline": "df154638e1d3e03aae81fe3c9601f491a29500ae",
+  "decision": "Source review accepted, pending targeted RC2 build",
+  "sha256": {
+    "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean": "ece0a7b085609b0f341f3aedb995f994e019ec1fdb9ba5256361f001001b4a19",
+    "PhysProof/Targets/MassGapFromLattice.lean": "f613f4f20341dab76b2b36faaa8e3c22833c16cca9b5d990aff12ddf569ce4c2",
+    "PhysProof/Targets/GrandUnification.lean": "ee65a817e127042c62919712bd8cb15d8effc35c8a0332cc1203f22e790a157f",
+    "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean": "ad288c3389d66b909e867a6363f270b6a3c13d119a21b848943bbc26df4e8bfa"
+  },
+  "preservation": "No weakened mathematical claims, changed physical data, new admissions or altered trust assumptions. Assertion and option lines remain identical. Only the expected substitutions reproduce current bytes.",
+  "exceptions": [
+    "GrandUnification generic instCompactSimpleLieGroupSU_mathlib changes from instance to def with identical parameters, result and fields; concrete SU3 and SU5 instances remain registered and call it explicitly.",
+    "QDRepeatedWitnessBridge changes a nonnegativity proof argument inside the highPowerDensity data definition. Weights, component states, dimension, normalization proof and all theorem statements remain identical."
+  ],
+  "mathlib_signature_check": "Verified actual RC2 source 9d581dfff2e41de989072ea63abf3daf69311520: continuous_finsetSum; eLpNorm_le_eLpNorm_of_exponent_le now omits explicit measurability; eLpNorm_le_of_ae_bound requires AEStronglyMeasurable, supplied by existing transferMatrix_memLp."
+}

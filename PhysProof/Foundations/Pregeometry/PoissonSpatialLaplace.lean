@@ -60,7 +60,7 @@ variable {X : Type*} [MeasurableSpace X]
 assumption on its placement distribution. -/
 theorem sampleCountingMeasure_integrable (f : X → ℝ) (hf : Measurable f)
     (ω : ℕ × (ℕ → X)) : Integrable f (sampleCountingMeasure ω) := by
-  apply integrable_finset_sum_measure.2
+  apply integrable_finsetSum_measure.2
   intro i _
   exact integrable_dirac' hf.stronglyMeasurable (by finiteness)
 
@@ -68,7 +68,7 @@ theorem sampleCountingMeasure_integrable (f : X → ℝ) (hf : Measurable f)
 theorem sampleCountingMeasure_integral (f : X → ℝ) (hf : Measurable f)
     (ω : ℕ × (ℕ → X)) :
     (∫ x, f x ∂sampleCountingMeasure ω) = ∑ i ∈ Finset.range ω.1, f (ω.2 i) := by
-  rw [sampleCountingMeasure, integral_finset_sum_measure]
+  rw [sampleCountingMeasure, integral_finsetSum_measure]
   · exact Finset.sum_congr rfl (fun i _ => integral_dirac' f _ hf.stronglyMeasurable)
   · intro i _
     exact integrable_dirac' hf.stronglyMeasurable (by finiteness)

@@ -1,0 +1,11 @@
+# Lean 4.36 Wilson and reconstruction frontier
+
+The coordinator-approved base is `e4036e68416bb19ebc35301af2ab526afba8c4c0`. The isolated branch `codex/lean436-wilson-reconstruction-2026-10-23` owns WilsonLatticeSeparation, Reconstruction and WilsonBlockResampling under `lean436-wilson-reconstruction-2026-10-23`, with WilsonGibbsResponse separately claimed under `lean436-gibbs-response-2026-10-23`. The fourth file was added only after the first frozen three-module build finished.
+
+All four modules passed together through the absolute project wrapper: **18,343 jobs, exit 0**, with all seven recorded inputs unchanged (four owned sources plus the three pins/configuration files). All 159 declaration headers, 129 assertion commands, imports, options and computational definitions are preserved. Reconstruction's one pre-existing sorry and all existing axiom declarations remain unchanged; no admission or option was added.
+
+The proof-only changes are a small kernel-decided cyclic-distance equality for the lattice lower bound, removal of a no-progress simplification in time-translation composition, explicit types for the existing projection-continuity proofs, and an explicit integral-function goal for the partition-function derivative. The first build's two unavailable `Continuous.apply` references were replaced with the original composition proofs under explicit types. Its failed receipt and logs remain as build01 evidence.
+
+This run used the tracked combined source and pins directly, with no borrowed tracked source edits. The ten private installed dependency checkouts matched their exact manifest revisions and were clean. Existing private compiled artifacts were reused incrementally. The receipt records CPU affinity 2,3, two Lean threads, `LAKE_NO_EMIT=1` and the exact command. This establishes local compilation at the recorded scope; it is not a clean full-library rebuild or an independent multi-kernel certificate.
+
+Evidence: `build-receipt.json`, `build-final.log`, `build-final-console.log`, `statement-audit.json`, `preservation-review.json`, `source-hashes.json`, `dependency-identities.json`, `baseline.json`, and `validate.py`. No other seat's source, running build inputs, global lifecycle, or publication state was changed. Integration and publication remain coordinator actions.

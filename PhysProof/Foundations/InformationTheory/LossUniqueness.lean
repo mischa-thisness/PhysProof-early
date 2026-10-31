@@ -203,7 +203,7 @@ theorem loss_forced_to_log (F F' : ℝ → ℝ)
       have hct := hc t ht
       field_simp
       linear_combination hct
-    simpa [hGdef, hzero] using hsub
+    convert hsub using 1 <;> first | rfl | exact hzero.symm
   have hconst : ∀ t ∈ Ioo (0:ℝ) 1, G t = G (1/2) := by
     intro t ht
     have hdiff : DifferentiableOn ℝ G (Ioo (0:ℝ) 1) := fun s hs =>

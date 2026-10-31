@@ -221,8 +221,10 @@ theorem count_eq_card_eigenvalues₀_lt {n : ℕ} {A : Matrix (Fin n) (Fin n) �
   classical
   rw [count_eq_card_eigenvalues_lt hA t hminors]
   let e : Fin (Fintype.card (Fin n)) ≃ Fin n := Fintype.equivOfCardEq (Fintype.card_fin _)
-  simpa only [Matrix.IsHermitian.eigenvalues, e, Finset.sum_boole] using
-    (Equiv.sum_comp e.symm (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0))
+  have h := Equiv.sum_comp e.symm (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)
+  simp only [Finset.sum_boole, Nat.cast_id] at h
+  convert h using 1
+  rfl
 
 /-- A Hermitian matrix whose off-diagonal entries are genuinely non-real. -/
 def imaginaryCoupling : Matrix (Fin 2) (Fin 2) ℂ := !![0, Complex.I; -Complex.I, 0]

@@ -85,7 +85,9 @@ theorem weight_nonneg (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) :
 theorem weight_sum (p : ℝ) : ∀ n, ∑ s, weight p n s = 1 := by
   intro n
   induction n with
-  | zero => simp [Sample, weight]
+  | zero =>
+    change ∑ _ : Unit, (1 : ℝ) = 1
+    simp
   | succ n ih =>
     have h : average p (n+1) (fun _ => 1) = 1 := by
       rw [average_succ]
@@ -162,7 +164,8 @@ theorem event_probability_valid (N : ℕ) (eta V phi : ℝ)
 theorem event_probability_derivative (N : ℕ) (eta V phi : ℝ) :
     HasDerivAt (eventProbability N eta V) (eventSlope N eta V phi) phi := by
   have h := (((hasDerivAt_id phi).const_mul (N : ℝ)).sin.const_mul V).const_add 1
-  convert h.const_mul (eta/2) using 1 <;> simp [eventProbability, eventSlope] <;> ring
+  convert h.const_mul (eta/2) using 1 <;>
+    first | rfl | (simp [eventProbability, eventSlope]; ring)
 
 /-- Probabilities are strictly inside the regular domain when visibility is below one. -/
 theorem event_probability_regular (N : ℕ) (eta V phi : ℝ)

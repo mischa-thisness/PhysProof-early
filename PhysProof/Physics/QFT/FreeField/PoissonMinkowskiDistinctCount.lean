@@ -85,7 +85,7 @@ theorem sampleMeasure_compl_retainedLocations (ω : Sample) :
   rw [sampleMeasure, Measure.sum_apply _ hm, ENNReal.tsum_eq_zero]
   intro n
   rw [shellMeasure, Measure.map_apply measurable_subtype_coe hm,
-    sampleCountingMeasure, Measure.finset_sum_apply]
+    sampleCountingMeasure, Measure.finsetSum_apply]
   apply Finset.sum_eq_zero
   intro i hi
   have hx : ((ω n).2 i).val ∈ retainedLocations ω :=
@@ -98,12 +98,12 @@ theorem sampleMeasure_singleton_ge_one (ω : Sample) (x : Spacetime)
   classical
   rcases hx with ⟨⟨n, i⟩, rfl⟩
   rw [sampleMeasure_singleton_of_mem ω n _ ((ω n).2 i).property,
-    sampleCountingMeasure, Measure.finset_sum_apply]
+    sampleCountingMeasure, Measure.finsetSum_apply]
   calc
     1 = Measure.dirac ((ω n).2 i) {((ω n).2 i)} := by simp
     _ ≤ ∑ j ∈ Finset.range (ω n).1, Measure.dirac ((ω n).2 j) {((ω n).2 i)} :=
       Finset.single_le_sum (f := fun j => Measure.dirac ((ω n).2 j) {((ω n).2 i)})
-        (fun _ _ => zero_le _) (Finset.mem_range.mpr i.isLt)
+        (fun _ _ => zero_le) (Finset.mem_range.mpr i.isLt)
 
 /-- Exactly one atom at each actual retained location, on the earned certificate. -/
 theorem sampleMeasure_singleton_eq_one (ω : Sample) (hω : GoodSample ω)

@@ -6,6 +6,7 @@ PhysProof changes: namespace and import paths; Lean 4.30 compatibility.
 See LICENSES/Apache-2.0.txt.
 -/
 import PhysProof.Combinatorics.PlaneColoring.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace PhysProof
 

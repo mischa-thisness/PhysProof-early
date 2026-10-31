@@ -207,13 +207,13 @@ theorem vacuumState_star_mul (A : globalAlgebra m hm) :
     vacuumState m hm (star A * A) =
       ((‖(A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
         (vacuum (OneParticleSpace m hm))‖ ^ 2 : ℝ) : ℂ) := by
-  change @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
-    ((star (A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm))
-      ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) (vacuum (OneParticleSpace m hm)))) = _
-  rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right,
-    inner_self_eq_norm_sq_to_K]
-  simp only [Complex.ofReal_pow]
-  rfl
+  let Ω : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
+  let B : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm := A
+  change @inner ℂ (ScalarFockSpace m hm) _ Ω ((star B) (B Ω)) =
+    ((‖B Ω‖ ^ 2 : ℝ) : ℂ)
+  rw [ContinuousLinearMap.star_eq_adjoint]
+  exact (ContinuousLinearMap.adjoint_inner_right B Ω (B Ω)).trans
+    ((inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (B Ω)).trans (Complex.ofReal_pow ‖B Ω‖ 2).symm)
 
 theorem vacuumState_positive (A : globalAlgebra m hm) :
     0 ≤ (vacuumState m hm (star A * A)).re := by
@@ -225,13 +225,10 @@ theorem vacuumState_star_mul_im (A : globalAlgebra m hm) :
   rw [vacuumState_star_mul, Complex.ofReal_im]
 
 @[simp] theorem vacuumState_one : vacuumState m hm 1 = 1 := by
-  change @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
-    (vacuum (OneParticleSpace m hm)) = 1
-  have hn : ‖vacuum (OneParticleSpace m hm)‖ = 1 := vacuum_norm _
-  rw [inner_self_eq_norm_sq_to_K]
-  change ((‖vacuum (OneParticleSpace m hm)‖ : ℝ) : ℂ) ^ 2 = 1
-  rw [hn]
-  norm_num
+  let Ω : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
+  change @inner ℂ (ScalarFockSpace m hm) _ Ω Ω = 1
+  have hn : ‖Ω‖ = 1 := vacuum_norm _
+  exact (inner_self_eq_norm_sq_to_K (𝕜 := ℂ) Ω).trans (by rw [hn]; norm_num)
 
 /-- Every constructed Poincare transformation fixes the actual Fock vacuum. -/
 theorem poincareFockEquiv_vacuum (g : PoincareCover) :
@@ -241,17 +238,19 @@ theorem poincareFockEquiv_vacuum (g : PoincareCover) :
 theorem vacuumState_invariant (g : PoincareCover) (A : globalAlgebra m hm) :
     vacuumState m hm (action m hm g A) = vacuumState m hm A := by
   let e := poincareFockEquiv m hm g
-  have hΩ : e (vacuum (OneParticleSpace m hm)) = vacuum (OneParticleSpace m hm) :=
-    poincareFockEquiv_vacuum m hm g
-  have hi : e.symm (vacuum (OneParticleSpace m hm)) = vacuum (OneParticleSpace m hm) := by
+  let Ω : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
+  have hΩ : e Ω = Ω := poincareFockEquiv_vacuum m hm g
+  have hi : e.symm Ω = Ω := by
     apply e.injective
     rw [LinearIsometryEquiv.apply_symm_apply, hΩ]
-  change @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
-    (e ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
-      (e.symm (vacuum (OneParticleSpace m hm))))) = _
+  change @inner ℂ (ScalarFockSpace m hm) _ Ω
+    (e ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) (e.symm Ω))) =
+    @inner ℂ (ScalarFockSpace m hm) _ Ω
+      ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω)
   rw [hi]
-  simpa only [hΩ] using e.inner_map_map (vacuum (OneParticleSpace m hm))
-    ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) (vacuum (OneParticleSpace m hm)))
+  exact (congrArg (fun x => @inner ℂ (ScalarFockSpace m hm) _ x
+    (e ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω))) hΩ.symm).trans
+    (e.inner_map_map Ω ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω))
 
 /-- This is only time invariance, the actual content of `HKTheory.spectralCondition`. -/
 theorem vacuumState_time_invariant (t : ℝ) (A : globalAlgebra m hm) :

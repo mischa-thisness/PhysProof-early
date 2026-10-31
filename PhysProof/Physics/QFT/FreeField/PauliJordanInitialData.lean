@@ -101,14 +101,14 @@ theorem integral_massShell_eq_density (m : ℝ) (hm : 0 < m) (g : Momentum → �
     (∫ p, g p ∂massShellMeasure m hm) =
       ∫ p, (1 / (2 * onShellEnergy m hm p) : ℝ) • g p := by
   unfold massShellMeasure
-  rw [integral_withDensity_eq_integral_toReal_smul
-    (Measurable.ennreal_ofReal (measurable_const.div
-      (measurable_const.mul (onShellEnergy_contDiff m hm).continuous.measurable)))
+  have hm_meas : Measurable (fun p => ENNReal.ofReal (1 / (2 * onShellEnergy m hm p))) :=
+    Measurable.ennreal_ofReal (measurable_const.div
+      (measurable_const.mul (onShellEnergy_contDiff m hm).continuous.measurable))
+  rw [integral_withDensity_eq_integral_toReal_smul hm_meas
     (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
   congr 1
   ext p
   rw [ENNReal.toReal_ofReal (massShellDensity_pos m hm p).le]
-  rfl
 
 /-- Reality of spatial tests gives conjugate inverse Fourier values at opposite momenta. -/
 theorem spatialInverseFourier_neg (h : SpatialSchwartz) (p : Momentum) :
@@ -134,7 +134,8 @@ theorem integral_spatialInverseFourier (h : SpatialSchwartz) :
   change fourier (fourierInv (SchwartzMap.postcompCLM Complex.ofRealCLM h) :
     SchwartzMap Momentum ℂ) 0 = (h 0 : ℂ) at hi
   rw [SchwartzMap.fourier_coe, Real.fourier_eq] at hi
-  simpa only [inner_zero_right, neg_zero, AddChar.map_zero_eq_one, one_smul] using hi
+  simp only [inner_zero_right, neg_zero, AddChar.map_zero_eq_one, one_smul] at hi
+  exact hi
 
 /-- Zero displacement at time zero, proved by momentum reflection and real tests. -/
 theorem timeKernel_zero (m : ℝ) (hm : 0 < m) : timeKernel m hm 0 = 0 := by
@@ -188,7 +189,7 @@ private theorem hasDerivAt_densityTimeIntegrand (m : ℝ) (hm : 0 < m)
     (onShellEnergy m hm p)).ofReal_comp.mul_const Complex.I).cexp
   have hd' := (hd.mul_const (g p)).const_mul
     ((1 / (2 * onShellEnergy m hm p) : ℝ) : ℂ)
-  convert hd' using 1
+  refine (hd'.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => rfl)).congr_deriv ?_
   simp only [mul_one, id_eq, timePhase]
   have hw : (onShellEnergy m hm p : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (ne_of_gt (onShellEnergy_pos m hm p))

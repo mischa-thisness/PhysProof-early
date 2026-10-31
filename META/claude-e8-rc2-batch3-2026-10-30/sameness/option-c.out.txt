@@ -1,0 +1,11 @@
+== Lean v4.30.0-rc1
+exit 0
+
+== Lean v4.36.0-rc2
+OptC.lean:10:60: warning: `Submodule.IsCompl.projection` has been deprecated: Use `Submodule.projection` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection` to `projection x`).
+OptC.lean:14:65: warning: `Submodule.IsCompl.projection` has been deprecated: Use `Submodule.projection` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection` to `projection x`).
+exit 0

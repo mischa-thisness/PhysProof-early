@@ -1,0 +1,163 @@
+import PhysProof.Algebra.LieGroup.E8GeckCompactDerivation
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Analysis.Calculus.MeanValue
+
+/-!
+# Exponentials of the actual compact E8 derivations
+
+The actual operator exponential preserves the compact Lie bracket, by a
+zero-derivative argument using the earned derivation identity. It yields
+continuous one-parameter subgroups in the identity component of the actual
+automorphism group. The operator derivative is identified; no manifold tangent
+algebra or connectedness of the full automorphism group is asserted.
+-/
+
+noncomputable section
+namespace PhysProof.E8GeckCompactExponential
+open E8GeckCompactAutomorphism E8GeckCompactDerivation
+open scoped Topology
+
+/-- The Banach-algebra exponential of the actual continuous derivation. -/
+def expOperator (D : Derivation) (t : ℝ) : Space →L[ℝ] Space :=
+  NormedSpace.exp (t • continuousOperator D)
+
+@[simp] theorem expOperator_zero (D : Derivation) : expOperator D 0 = 1 := by
+  simp [expOperator]
+
+theorem expOperator_add (D : Derivation) (s t : ℝ) :
+    expOperator D (s+t) = expOperator D s * expOperator D t := by
+  rw [expOperator, add_smul, NormedSpace.exp_add_of_commute]
+  exact ((Commute.refl (continuousOperator D)).smul_left s).smul_right t
+
+theorem expOperator_inverse (D : Derivation) (t : ℝ) :
+    expOperator D t * expOperator D (-t) = 1 := by
+  rw [← expOperator_add, add_neg_cancel, expOperator_zero]
+
+theorem expOperator_inverse_left (D : Derivation) (t : ℝ) :
+    expOperator D (-t) * expOperator D t = 1 := by
+  rw [← expOperator_add, neg_add_cancel, expOperator_zero]
+
+theorem hasDerivAt_expOperator (D : Derivation) (t : ℝ) :
+    HasDerivAt (expOperator D) (continuousOperator D * expOperator D t) t :=
+  NormedSpace.hasDerivAt_exp_smul_const' _ _
+
+theorem hasDerivAt_expOperator_apply (D : Derivation) (x : Space) (t : ℝ) :
+    HasDerivAt (fun s => expOperator D s x) (D (expOperator D t x)) t := by
+  simpa using (hasDerivAt_expOperator D t).clm_apply (hasDerivAt_const t x)
+
+private theorem transported_derivative (D : Derivation) (x y : Space) (t : ℝ) :
+    HasDerivAt (fun s => expOperator D (-s) ⁅expOperator D s x,expOperator D s y⁆) 0 t := by
+  have hb := continuousBracket.hasDerivAt_of_bilinear
+    (fun _ => hasDerivAt_expOperator_apply D x t)
+    (fun _ => hasDerivAt_expOperator_apply D y t)
+  have hn : HasDerivAt (fun s => expOperator D (-s))
+      (-(expOperator D (-t) * continuousOperator D)) t := by
+    simpa only [expOperator, smul_neg, neg_smul, mul_neg] using
+      NormedSpace.hasDerivAt_exp_smul_const (-continuousOperator D) t
+  have h := hn.clm_apply hb
+  convert h using 1
+  change (0 : Space) = -(expOperator D (-t) (D ⁅expOperator D t x,expOperator D t y⁆)) +
+    expOperator D (-t) (⁅expOperator D t x,D (expOperator D t y)⁆ +
+      ⁅D (expOperator D t x),expOperator D t y⁆)
+  rw [D.apply_lie_eq_add, add_comm ⁅D _,_⁆, neg_add_cancel]
+
+/-- The operator exponential genuinely preserves the actual compact E8 bracket. -/
+theorem expOperator_lie (D : Derivation) (t : ℝ) (x y : Space) :
+    expOperator D t ⁅x,y⁆ = ⁅expOperator D t x,expOperator D t y⁆ := by
+  have h := is_const_of_deriv_eq_zero
+    (fun s => (transported_derivative D x y s).differentiableAt)
+    (fun s => (transported_derivative D x y s).deriv) t 0
+  simp only [neg_zero, expOperator_zero, ContinuousLinearMap.one_apply] at h
+  have he := congrArg (expOperator D t) h
+  have hi := DFunLike.congr_fun (expOperator_inverse D t)
+    ⁅expOperator D t x,expOperator D t y⁆
+  change expOperator D t (expOperator D (-t) _) = _ at hi
+  exact he.symm.trans hi
+
+/-- The explicit opposite-time operator supplies both inverse identities. -/
+def expUnit (D : Derivation) (t : ℝ) : (Space →L[ℝ] Space)ˣ where
+  val := expOperator D t
+  inv := expOperator D (-t)
+  val_inv := expOperator_inverse D t
+  inv_val := expOperator_inverse_left D t
+
+/-- A curve in the actual automorphism subgroup, with no assumed bracket property. -/
+def expAut (D : Derivation) (t : ℝ) : Aut :=
+  ⟨expUnit D t, expOperator_lie D t⟩
+
+@[simp] theorem expAut_apply (D : Derivation) (t : ℝ) (x : Space) :
+    equiv (expAut D t) x = expOperator D t x := rfl
+
+@[simp] theorem expAut_zero (D : Derivation) : expAut D 0 = 1 := by
+  apply Subtype.ext
+  apply Units.ext
+  exact expOperator_zero D
+
+theorem expAut_add (D : Derivation) (s t : ℝ) :
+    expAut D (s+t) = expAut D s * expAut D t := by
+  apply Subtype.ext
+  apply Units.ext
+  exact expOperator_add D s t
+
+theorem expAut_neg (D : Derivation) (t : ℝ) : expAut D (-t) = (expAut D t)⁻¹ := by
+  apply Subtype.ext
+  apply Units.ext
+  rfl
+
+theorem continuous_expOperator (D : Derivation) : Continuous (expOperator D) :=
+  fun s => (hasDerivAt_expOperator D s).continuousAt
+
+theorem continuous_expAut (D : Derivation) : Continuous (expAut D) := by
+  apply Continuous.subtype_mk
+  apply Units.continuous_iff.mpr
+  exact ⟨continuous_expOperator D, (continuous_expOperator D).comp continuous_neg⟩
+
+/-- Every point lies in the actual connected identity component. -/
+theorem expAut_mem_identityComponent (D : Derivation) (t : ℝ) :
+    expAut D t ∈ Subgroup.connectedComponentOfOne Aut := by
+  have ht : t ∈ connectedComponent (0 : ℝ) := by
+    rw [PreconnectedSpace.connectedComponent_eq_univ]
+    trivial
+  have h := (continuous_expAut D).mapsTo_connectedComponent 0 ht
+  simpa only [expAut_zero] using h
+
+/-- The actual operator derivative at zero recovers the original derivation. -/
+theorem expOperator_derivative_zero (D : Derivation) :
+    HasDerivAt (expOperator D) (continuousOperator D) 0 := by
+  simpa only [expOperator_zero, mul_one] using hasDerivAt_expOperator D 0
+
+theorem zero_derivation_control (t : ℝ) : expAut 0 t = 1 := by
+  apply Subtype.ext
+  apply Units.ext
+  change NormedSpace.exp (t • continuousOperator 0) = 1
+  have h : continuousOperator 0 = 0 := by ext x; rfl
+  simp [h]
+
+/-- A concrete compact skew generator moves a concrete compact Cartan vector. -/
+theorem nonidentity_motion_control :
+    ∃ t : ℝ, equiv (expAut (innerEquiv skewVector) t) cartanVector ≠ cartanVector := by
+  by_contra h
+  push_neg at h
+  have he : (fun t => expOperator (innerEquiv skewVector) t cartanVector) =
+      fun _ : ℝ => cartanVector := funext h
+  have hd := hasDerivAt_expOperator_apply (innerEquiv skewVector) cartanVector 0
+  rw [he] at hd
+  have hz := hd.unique (hasDerivAt_const (0 : ℝ) cartanVector)
+  simp only [expOperator_zero, ContinuousLinearMap.one_apply, innerEquiv_apply] at hz
+  exact bracket_control hz
+
+#check expOperator_lie
+#check continuous_expAut
+#check expAut_mem_identityComponent
+#check nonidentity_motion_control
+assert_pure_kernel transported_derivative
+assert_pure_kernel expOperator_lie
+assert_pure_kernel continuous_expAut
+assert_pure_kernel expAut_mem_identityComponent
+assert_pure_kernel expOperator_derivative_zero
+assert_pure_kernel zero_derivation_control
+assert_pure_kernel nonidentity_motion_control
+#print axioms expOperator_lie
+#print axioms expAut_mem_identityComponent
+#print axioms nonidentity_motion_control
+end PhysProof.E8GeckCompactExponential

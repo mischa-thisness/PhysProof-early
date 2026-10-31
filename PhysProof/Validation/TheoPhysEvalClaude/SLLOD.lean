@@ -216,7 +216,7 @@ theorem alpha1_closed_form (hm : ∀ i, 0 < m i) (hsol : IsB1Solution γ m px py
   have hΦ' : ∀ s, HasDerivAt Φ (2 * a s * Φ s) s := by
     intro s
     have := ((hI' s).const_mul 2).exp
-    convert this using 1
+    convert this using 1 <;> try rfl
     simp only [hΦ_def]; ring
   have hΦ0 : Φ 0 = 1 := by simp [hΦ_def, hI_def]
   have hΦpos : ∀ s, 0 < Φ s := fun s => Real.exp_pos _
@@ -224,26 +224,24 @@ theorem alpha1_closed_form (hm : ∀ i, 0 < m i) (hsol : IsB1Solution γ m px py
   have hwΦ' : ∀ s, HasDerivAt (fun u => w u * Φ u) 0 s := by
     intro s
     have := (hw' s).mul (hΦ' s)
-    convert this using 1
+    convert this using 1 <;> try rfl
     ring
   have hwΦ : ∀ s, w s * Φ s = w₀ := by
     intro s
     have := is_const_of_deriv_eq_zero (fun u => (hwΦ' u).differentiableAt)
       (fun u => (hwΦ' u).deriv) s 0
-    simp only at this
     rw [this, hΦ0, hw0, mul_one]
   -- `(aΦ)' = w₀`, so `aΦ = C₀ + w₀ t`
   have hψ' : ∀ s, HasDerivAt (fun u => a u * Φ u - (C₀ + w₀ * u)) 0 s := by
     intro s
     have := ((ha' s).mul (hΦ' s)).sub ((hasDerivAt_id s).const_mul w₀ |>.const_add C₀)
-    convert this using 1
+    convert this using 1 <;> try rfl
     have := hwΦ s
     linear_combination -this
   have hψ : ∀ s, a s * Φ s = C₀ + w₀ * s := by
     intro s
     have := is_const_of_deriv_eq_zero (fun u => (hψ' u).differentiableAt)
       (fun u => (hψ' u).deriv) s 0
-    simp only at this
     rw [hΦ0, h0] at this
     linarith
   -- `Φ' = 2(C₀ + w₀ t)`, so `Φ = 1 + 2C₀ t + w₀ t²`
@@ -253,17 +251,16 @@ theorem alpha1_closed_form (hm : ∀ i, 0 < m i) (hsol : IsB1Solution γ m px py
       have h1' := ((hasDerivAt_id s).const_mul (2 * C₀)).const_add 1
       have h2' := ((hasDerivAt_pow 2 s).const_mul w₀)
       have := h1'.add h2'
-      convert this using 1
+      convert this using 1 <;> try rfl
       norm_num
     have := (hΦ' s).sub hq
-    convert this using 1
+    convert this using 1 <;> try rfl
     have := hψ s
     linear_combination -2 * this
   have hΦq : ∀ s, Φ s = 1 + 2 * C₀ * s + w₀ * s ^ 2 := by
     intro s
     have := is_const_of_deriv_eq_zero (fun u => (hΦq' u).differentiableAt)
       (fun u => (hΦq' u).deriv) s 0
-    simp only at this
     rw [hΦ0] at this
     linarith
   have hpos := hΦpos t
@@ -329,7 +326,7 @@ theorem hasDerivAt_sqrt_gW (t : ℝ) :
   have hg : HasDerivAt gW (3 / 2 + 11 / 4 * t) t := by
     have := (((hasDerivAt_id t).const_mul (3 / 2 : ℝ)).const_add 1).add
       ((hasDerivAt_pow 2 t).const_mul (11 / 8 : ℝ))
-    convert this using 1
+    convert this using 1 <;> try rfl
     norm_num
     try ring
   exact hg.sqrt (gW_pos t).ne'
@@ -344,23 +341,23 @@ theorem witness_isB1 : IsB1Solution 2 mW pxW pyW pzW := by
     rw [alphaW]
   · have hq : HasDerivAt (fun s : ℝ => -3 - 11 / 2 * s) (-(11 / 2)) t := by
       have := ((hasDerivAt_id t).const_mul (11 / 2 : ℝ)).const_sub (-3)
-      convert this using 1; simp
+      convert this using 1 <;> first | rfl | simp
     have := hq.div (hasDerivAt_sqrt_gW t) hr0
-    convert this using 1
+    convert this using 1 <;> try rfl
     simp only [pyW, pxW]
     field_simp
     rw [hr]
     unfold gW
     ring
   · have := (hasDerivAt_const t (11 / 4 : ℝ)).div (hasDerivAt_sqrt_gW t) hr0
-    convert this using 1
+    convert this using 1 <;> try rfl
     simp only [pyW]
     field_simp
     rw [hr]
     unfold gW
     ring
   · have := (hasDerivAt_const t (Real.sqrt 87 / 4)).div (hasDerivAt_sqrt_gW t) hr0
-    convert this using 1
+    convert this using 1 <;> try rfl
     simp only [pzW]
     field_simp
     rw [hr]

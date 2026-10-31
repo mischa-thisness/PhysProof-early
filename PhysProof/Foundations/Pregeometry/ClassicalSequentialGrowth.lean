@@ -184,10 +184,12 @@ instance (n : ℕ) : DecidableRel (chainLabeledCauset n).order :=
 
 -- Smoke tests (CLAUDE.md principle 6): on the 3-chain the past of the last
 -- element is exactly the two earlier elements — `0` is in it, `2` is not.
-example : (0 : Fin 3) ∈ (chainLabeledCauset 3).pastOfLast (by decide) :=
-  Finset.mem_filter.2 ⟨Finset.mem_univ _, by decide⟩
-example : (2 : Fin 3) ∉ (chainLabeledCauset 3).pastOfLast (by decide) :=
-  fun h => absurd (Finset.mem_filter.1 h).2 (by decide)
+example : (0 : Fin 3) ∈ (chainLabeledCauset 3).pastOfLast (by decide) := by
+  change (0 : Fin 3) ∈ Finset.univ.filter (fun i : Fin 3 => i.val < 2 ∧ i ≤ 2)
+  decide
+example : (2 : Fin 3) ∉ (chainLabeledCauset 3).pastOfLast (by decide) := by
+  change (2 : Fin 3) ∉ Finset.univ.filter (fun i : Fin 3 => i.val < 2 ∧ i ≤ 2)
+  decide
 
 -- ============================================================
 -- TRANSITION RULES

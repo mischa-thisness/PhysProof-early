@@ -1219,7 +1219,7 @@ private theorem computable_list_map {α β : Type*} [Primcodable α] [Primcodabl
     simp [hk0]
 
 private theorem primrec_nat_list_prod : Primrec (fun l : List ℕ => l.prod) := by
-  simpa only [List.prod_eq_foldr] using
+  simpa only [List.prod_eq_foldr, id_eq] using
     (Primrec.list_foldr Primrec.id (Primrec.const 1)
       (Primrec.nat_mul.comp (Primrec.fst.comp Primrec.snd)
         (Primrec.snd.comp Primrec.snd)).to₂)
@@ -1403,6 +1403,8 @@ theorem LatticeHamiltonianDesc.computable_scaledBondEntry (L site1 site2 : ℕ) 
         (Primrec.nat_mul.comp hd hd))
       (Primrec.nat_add.comp (Primrec.nat_mul.comp (hti site1) hd) (hti site2))
   have ha := (primrec_bondAgreement L site1 site2).comp (hd.pair (hs.pair ht))
+  change Computable (fun p : LatticeHamiltonianDesc × (ℕ × ℕ) =>
+    p.1.scaledBondEntry L site1 site2 p.2.1 p.2.2)
   simpa only [scaledBondEntry, Bool.cond_decide] using
     ha.decide.to_comp.cond
       (computable_scaledInteractionEntry.comp Computable.fst hi.to_comp)
@@ -1524,8 +1526,9 @@ theorem LatticeHamiltonianDesc.scaledFiniteVolumeData_toMatrix
   change GaussianInt.toComplex (EncodedGaussianMatrix.toGaussian
     (EncodedGaussianMatrix.entry (desc.scaledFiniteVolumeData L) i j)) =
     (desc.commonDenom : ℂ) * desc.finiteVolumeHamiltonian L i j
-  rw [scaledFiniteVolumeData_entry]
-  exact desc.scaledFiniteVolumeEntry_cast L i j
+  exact (congrArg (GaussianInt.toComplex ∘ EncodedGaussianMatrix.toGaussian)
+    (desc.scaledFiniteVolumeData_entry L i j)).trans
+      (desc.scaledFiniteVolumeEntry_cast L i j)
 
 /-- Denominator clearing preserves Hermiticity of the assembled Hamiltonian itself. -/
 theorem LatticeHamiltonianDesc.scaledFiniteVolumeData_isHermitian_iff
@@ -1534,8 +1537,10 @@ theorem LatticeHamiltonianDesc.scaledFiniteVolumeData_isHermitian_iff
       GaussianInt.toComplex).IsHermitian ↔ (desc.finiteVolumeHamiltonian L).IsHermitian := by
   rw [scaledFiniteVolumeData_toMatrix]
   have hD : (desc.commonDenom : ℝ) ≠ 0 := by exact_mod_cast desc.commonDenom_pos.ne'
-  simpa only [Complex.ofReal_natCast] using
-    HermitianPositiveScaling.isHermitian_complex_smul_iff (desc.finiteVolumeHamiltonian L) hD
+  convert HermitianPositiveScaling.isHermitian_complex_smul_iff
+    (desc.finiteVolumeHamiltonian L) hD using 1
+  simp only [Complex.ofReal_natCast]
+  rfl
 
 /-- The original positive gap is the strict bottom gap after exact positive scaling. -/
 theorem LatticeHamiltonianDesc.finiteVolumeHasGap_iff_scaled_eigenvalues
@@ -1555,11 +1560,16 @@ theorem LatticeHamiltonianDesc.finiteVolumeHasGap_iff_scaled_eigenvalues
   have hD : (0 : ℝ) < desc.commonDenom := by exact_mod_cast desc.commonDenom_pos
   have heq := desc.scaledFiniteVolumeData_toMatrix L
   have hs := HermitianPositiveScaling.gap_pos_iff_of_eq_complex_smul hA hB hD
-    (by simpa only [Complex.ofReal_natCast] using heq)
+    (by
+      convert heq using 1
+      simp only [Complex.ofReal_natCast]
+      rfl)
     ⟨desc.localDim ^ (L * L) - 2, by simp only [Fintype.card_fin]; omega⟩
     ⟨desc.localDim ^ (L * L) - 1, by simp only [Fintype.card_fin]; omega⟩
-  simpa only [finiteVolumeHasGap, finiteVolumeGap, dif_neg (not_lt.mpr hN),
-    dif_pos hA, gt_iff_lt, sub_pos] using hs.symm
+  convert hs.symm using 1 <;>
+    simp only [finiteVolumeHasGap, finiteVolumeGap, dif_neg (not_lt.mpr hN),
+      dif_pos hA, gt_iff_lt, sub_pos]
+  all_goals rfl
 
 /-- The original finite-volume gap agrees with the effective matrix predicate,
 including low dimensions and non-Hermitian assembled matrices. -/
@@ -1609,8 +1619,8 @@ private theorem latticeBonds_one : latticeBonds 1 = {(0, 0)} := by decide
 private theorem finiteVolumeAssemblyControl_not_hermitian :
     ¬ finiteVolumeAssemblyControl.interaction.IsHermitian := by
   intro h
-  have he := congrArg Complex.re (congrFun (congrFun h (0 : Fin 4)) (1 : Fin 4))
-  norm_num [Matrix.conjTranspose, LatticeHamiltonianDesc.interaction,
+  have he := congrArg Complex.re (h.apply (0 : Fin 4) (1 : Fin 4))
+  norm_num [LatticeHamiltonianDesc.interaction,
     finiteVolumeAssemblyControl] at he
 
 private theorem finiteVolumeAssemblyControl_matrix :
@@ -1625,8 +1635,8 @@ private theorem finiteVolumeAssemblyControl_matrix :
     have he : k = 0 := by apply Fin.ext; have := k.isLt; omega
     exact (hk he).elim
   change embedBondInteraction 2 1 0 0 finiteVolumeAssemblyControl.interaction i j = _
-  rw [embedBondInteraction, dif_neg (by decide : (2 : ℕ) ≠ 0)]
-  simp only [Matrix.of_apply, if_pos hguard]
+  simp only [embedBondInteraction, dif_neg (by decide : (2 : ℕ) ≠ 0),
+    Matrix.of_apply, if_pos hguard]
   fin_cases i <;> fin_cases j
   all_goals first
     | change (⟨(0 : ℚ), (0 : ℚ)⟩ : ℂ) = (0 : ℂ)

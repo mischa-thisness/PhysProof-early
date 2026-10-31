@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "args": [
+        "--require-certificate-pass"
+      ],
+      "expected_rejection": "Selected certificate has not passed",
+      "exit_code": 1,
+      "output_not_created": true
+    },
+    {
+      "args": [
+        "--comparison-commit",
+        "e4036e68416bb19ebc35301af2ab526afba8c4c0"
+      ],
+      "expected_rejection": "Comparison checkout is not the requested commit",
+      "exit_code": 1,
+      "output_not_created": true
+    }
+  ],
+  "note": "Completed-certificate/export branch awaits the real certificate; no successful kernel verdict was synthesized."
+}

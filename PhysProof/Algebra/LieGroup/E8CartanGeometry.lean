@@ -1,5 +1,5 @@
-import Mathlib.Data.Matrix.Cartan
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import PhysProof.Util.AssertPureKernel
@@ -51,7 +51,7 @@ theorem lower_triangular : lower.BlockTriangular OrderDual.toDual := by
   fin_cases i <;> fin_cases j <;> norm_num [lower] at *
 
 theorem lower_det : lower.det = 1 := by
-  rw [Matrix.det_of_lowerTriangular lower lower_triangular]
+  rw [Matrix.det_of_isLowerTriangular lower lower_triangular]
   norm_num [lower, Fin.prod_univ_succ]
 
 /-- Exact factorization, with no assumed matrix positivity or determinant. -/
@@ -60,7 +60,7 @@ theorem factorization : lower * Matrix.diagonal pivots * lowerᴴ = cartan := by
   rw [Matrix.mul_apply]
   simp_rw [Matrix.mul_diagonal, Matrix.conjTranspose_apply, star_trivial]
   fin_cases i <;> fin_cases j <;>
-    norm_num [lower, pivots, cartan, CartanMatrix.E₈, Fin.sum_univ_succ]
+    norm_num [lower, pivots, cartan, CartanMatrix.E_eight_eq, Fin.sum_univ_succ]
 
 theorem real_det : cartan.det = 1 := by
   rw [← factorization, Matrix.det_mul, Matrix.det_mul, Matrix.det_conjTranspose,
@@ -70,7 +70,7 @@ theorem real_det : cartan.det = 1 := by
 /-- The integer Cartan matrix is unimodular. This does not use Mathlib's
 unproved determinant placeholder. -/
 theorem integer_det : CartanMatrix.E₈.det = 1 := by
-  have h : (CartanMatrix.E₈.det : ℝ) = 1 := by
+  have h : ((CartanMatrix.E 8).det : ℝ) = 1 := by
     rw [Int.cast_det]
     exact real_det
   exact_mod_cast h
@@ -109,7 +109,7 @@ theorem adjacent_control : cartan 0 2 = -1 := by
 
 /-- A disconnected pair is orthogonal in this same explicit form. -/
 theorem orthogonal_control : cartan 0 1 = 0 := by
-  norm_num [cartan, CartanMatrix.E₈]
+  norm_num [cartan, CartanMatrix.E_eight_eq]
 
 example : CartanMatrix.E₈.det = 1 := integer_det
 example (x : Fin 8 → ℝ) (hx : x ≠ 0) : 0 < x ⬝ᵥ (cartan *ᵥ x) :=

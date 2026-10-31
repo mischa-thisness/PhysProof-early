@@ -1,0 +1,19 @@
+{
+  "reviewer": "upgrade_recovery_audit",
+  "scope": "Final source review of 19 Lean and 6 configuration/documentation files against df154; not compiler or external-kernel execution",
+  "verdict": "accepted",
+  "inventory": "final-source-inventory-v2.json",
+  "inventory_sha256": "ac60a0969560bb2f6a15a65dc207449b740d5f9afcf268bd17fa1075fb37ab00",
+  "unchanged_command_counts": {
+    "theorem_lemma_headers": 1139,
+    "assert_pure_kernel": 806,
+    "assert_no_sorry": 822,
+    "set_option": 20
+  },
+  "imports_before": 97,
+  "imports_after": 101,
+  "additional_final_changes": "Two historical nolint annotations restored; one explicit PhysProof.Linter import. SpinfoamModel matches 4.30 main byte-for-byte; Redundancy differs only by that import. No universe/generalization change.",
+  "new_source_admissions_axioms_native_decide_unsafe": false,
+  "previous_review": "final-independent-source-review.json",
+  "root_unchanged": true
+}

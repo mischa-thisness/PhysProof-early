@@ -494,7 +494,6 @@ theorem cq_mutualInfo_zero_active (p : ProbDistribution ι) (ρ : ι → MState 
   apply MState.ext_m
   ext x y
   have hh := congrArg (fun σ : MState (ι × d) => σ.m (i,x) (i,y)) he
-  dsimp only at hh
   rw [quantum_cq_blocks,SpectrumBroadcastIndependenceBoundary.prod_apply,
     SpectrumBroadcastIndependenceBoundary.classical_apply] at hh
   simp only [ite_true] at hh
@@ -529,7 +528,7 @@ theorem three_mixed_saturation_control :
       (fun i j hij _ _ => blockRecord_orthogonal i j hij)
   have hq := (quantum_sbs_iff_local_saturation _ _).mp three_mixed_sbs_control.1
   refine ⟨?_,blockRecord_mixed,hq⟩
-  simpa only [Hₛ_uniform,Finset.card_univ,Fintype.card_fin] using hs
+  simpa only [Hₛ_uniform,Finset.card_univ,Fintype.card_fin,Nat.cast_ofNat] using hs
 
 /-- Two active orthogonal records saturate even when a zero-prior record overlaps them. -/
 theorem inactive_saturation_control :

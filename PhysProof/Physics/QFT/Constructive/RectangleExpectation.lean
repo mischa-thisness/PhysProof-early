@@ -172,7 +172,7 @@ theorem abs_loopExpectation_le_one (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
     (Filter.Eventually.of_forall fun U => by
       rw [Real.norm_eq_abs]; exact abs_loopObservable_le_one l U)
   rw [Real.norm_eq_abs] at h
-  simpa [probReal_univ] using h
+  simpa [loopExpectation, probReal_univ] using h
 
 /-! ## `W : ℕ → ℕ → ℝ`, the shape `creutzRatio` consumes -/
 

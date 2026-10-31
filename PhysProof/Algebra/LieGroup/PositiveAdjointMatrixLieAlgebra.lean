@@ -18,6 +18,11 @@ noncomputable section
 namespace PhysProof.PositiveAdjointMatrixLieAlgebra
 open Matrix
 open scoped Kronecker
+-- RC2: `LieRing.ofAssociativeRing` is an `@[instance_reducible] def`, no longer a global
+-- instance (Mathlib/Algebra/Lie/OfAssociative.lean:46-47; 4.30 had `instance (priority := 100)`
+-- at :49); restore it locally at the 4.30 priority, as Mathlib's own consumers do
+-- (e.g. Mathlib/Algebra/Lie/Classical.lean:87).
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Adjoint for the Gram matrix Q. -/

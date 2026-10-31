@@ -163,7 +163,8 @@ theorem extend_conjugate (K : Submodule ℝ E) (e : E ≃ₗᵢ[ℝ] F)
     rw [e.symm_apply_apply]
     exact h.trans (congr_arg e (extend_apply_mem K f ⟨y, hy⟩).symm)
   · intro x hx
-    rw [extend_apply_orthogonal _ _ x hx]
+    refine (extend_apply_orthogonal (K.map e.toLinearMap)
+      ((eK.symm.trans f).trans eK) x hx).trans ?_
     rw [← K.map_orthogonal_equiv e] at hx
     obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hx
     simp [LinearIsometryEquiv.trans_apply, extend_apply_orthogonal K f y hy]

@@ -224,8 +224,7 @@ theorem unitQuaternion_set_eq_sphere :
 
 /-- Unit real quaternions form a three-sphere and are path connected. -/
 instance instPathConnectedSpaceUnitQuaternion : PathConnectedSpace UnitQuaternion := by
-  apply isPathConnected_iff_pathConnectedSpace.mp
-  change IsPathConnected {q : Quaternion ℝ | Quaternion.normSq q = 1}
+  apply isPathConnected_iff_pathConnectedSpace (F := {q : Quaternion ℝ | Quaternion.normSq q = 1}).mp
   rw [unitQuaternion_set_eq_sphere]
   apply isPathConnected_sphere ?_ 0 (by norm_num)
   rw [← Module.finrank_eq_rank, Quaternion.finrank_eq_four]

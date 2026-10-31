@@ -1,0 +1,802 @@
+{
+  "at": "2026-10-26T00:41:23.965569+00:00",
+  "reviewer": "Codex root sole independent mathematical reviewer",
+  "session_id": 1025,
+  "task": "spectrum-broadcast-pointer-algebra-2026-10-26",
+  "verdict": "PASS",
+  "base": "4acf65af0d0730c35267e2fd718181887fa5f507",
+  "sources": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+      "sha256": "5514754515790fde5f92059420f4493ed0a333072e677a9b2e8f473ee2ea24b0",
+      "lines": 745
+    }
+  ],
+  "all_source_lines_read": true,
+  "validation_sha256": "699ff12860162faa74a22ec31aa8cbffe5b8822f03205f99149310295144d906",
+  "report_sha256": "40823bca3e78e8bad74936057c9f1875ed1a7514244ec6f43cd379f768ac339a",
+  "outcome_sha256": "69c3727169610326139934bb293beb575123846129dfe8da4674c1892fad07cc",
+  "mathematical_findings": [
+    "Actual local matrix blocks retain the system coordinates after genuine partial traces. Hermiticity supplies adjoint closure by swapping the environment indices, and the same system unitary conjugates every block.",
+    "Local pointer fixedness is exactly block diagonality. The predecessor common-loss theorem supplies a single attained admissible unitary; injective conjugation transports commutativity back. No independent fragment basis is substituted for the common unitary.",
+    "The converse forms Hermitian real and imaginary generators using A+A* and i(A-A*). Adjoint closure makes all their pairs commute. The reconstruction A=(Hreal-i Himag)/2 has the correct sign.",
+    "Finite-dimensional complex Hermitian operators admit a spanning orthogonal joint-eigenspace family. The full character function type is not declared finite: only nonzero eigenspaces are restricted and proved finite. The subordinate orthonormal basis yields a genuine unitary, with its adjoint on the correct conjugation side. No full-rank or nondegenerate-spectrum premise is introduced.",
+    "The actual SBS corollary preserves original local saturation and original conditional total correlation zero. It is a construction-level equivalence and does not retire the original opaque StrongQD axiom.",
+    "The Z/X negative control is a positive normalized state built by mixtures, tensor products and relabeling. Its actual reductions are calculated. Independently optimized projective discords vanish, while cross-fragment ordered products have entries3/64 and1/64, hence no common diagonalizing basis and strictly positive attained common loss.",
+    "The system marginal is maximally mixed, so every basis is admissible. The pure third spectator explicitly violates local saturation because system entropy log2 is positive but its mutual information is zero. Therefore this is not falsely presented as a counterexample to the saturation-qualified theorem.",
+    "The nonidempotent matrix entries and an actual zero row earn mixedness and determinant0 separately. Positive mixed-record, inactive-block and coherent-coordinate controls retain the predecessor premises and conclusions.",
+    "All61 declarations are strictly guarded and all11 printed closures are standard-only. No resource increase, admission or trust escape occurs. Inherited native compiler panics and admission warnings remain disclosed and are not certified away by these logical closures."
+  ],
+  "evidence_checks": {
+    "exact_base_files": 2314,
+    "preexisting_lean": 2310,
+    "configs": 4,
+    "primary_inputs": 17,
+    "primary_inputs_claim_full_transitive_graph": false,
+    "artifacts": 8,
+    "evidence_documents": 10,
+    "attempts": 9,
+    "gzip_roundtrips": 27,
+    "tracked_clean_pinned_packages": 10,
+    "strict_guards": 61,
+    "standard_only_prints": 11,
+    "own_diagnostics": 0,
+    "inherited_warnings": 99,
+    "inherited_admission_warnings": 19,
+    "inherited_CPTP_panics": 5,
+    "zero_scans": 9
+  },
+  "review_changes_requested_and_resolved": [],
+  "limits": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "No full-project validation, canonical integration, deployment or public readback.",
+    "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+    "All pre-existing Lean/config files unchanged and match exact predecessor Git blobs; package tracked sources clean at pinned manifest commits.",
+    "The common-pointer optimizer is not independently optimized, unrestricted, environment-side or arbitrary-POVM discord.",
+    "Z/X countercontrol explicitly fails local information saturation; it is not a counterexample to the saturation-qualified SBS theorem.",
+    "No approximate record orthogonalization or sharp quantitative lower bound on the positive common loss.",
+    "Singular and degenerate states are included; simultaneous diagonalization does not require full rank or distinct eigenvalues.",
+    "No original axiom removed or opaque statement changed.",
+    "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+    "Explicit primary-input list is not claimed as the full transitive import graph.",
+    "Independent review rechecks source-bound private incremental evidence; no duplicate clean-cache replay was run."
+  ],
+  "worker_validation": {
+    "schema_version": 1,
+    "task": "spectrum-broadcast-pointer-algebra-2026-10-26",
+    "author": "Codex quantum pointer algebra worker",
+    "session": 1025,
+    "base_commit": "4acf65af0d0730c35267e2fd718181887fa5f507",
+    "dependency_tasks": [
+      "spectrum-broadcast-common-pointer-2026-10-25"
+    ],
+    "branch": "codex/spectrum-broadcast-pointer-algebra-2026-10-26",
+    "validated_at": "2026-10-26T00:38:19.149090+00:00",
+    "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+    "source_sha256": "5514754515790fde5f92059420f4493ed0a333072e677a9b2e8f473ee2ea24b0",
+    "source_git_blob": "54f7b3a2a86217dc477d3bd9c48a5e29cdbffffa",
+    "source_lines": 745,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "configs": [
+      {
+        "path": "lean-toolchain",
+        "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      },
+      {
+        "path": "lakefile.toml",
+        "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+      },
+      {
+        "path": "scripts/lake-build.sh",
+        "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+      }
+    ],
+    "packages": [
+      {
+        "name": "quantumInfo",
+        "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "tracked_status": ""
+      },
+      {
+        "name": "mathlib",
+        "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "tracked_status": ""
+      },
+      {
+        "name": "plausible",
+        "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "tracked_status": ""
+      },
+      {
+        "name": "LeanSearchClient",
+        "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "tracked_status": ""
+      },
+      {
+        "name": "importGraph",
+        "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "tracked_status": ""
+      },
+      {
+        "name": "proofwidgets",
+        "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "tracked_status": ""
+      },
+      {
+        "name": "aesop",
+        "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "tracked_status": ""
+      },
+      {
+        "name": "Qq",
+        "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "tracked_status": ""
+      },
+      {
+        "name": "batteries",
+        "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "tracked_status": ""
+      },
+      {
+        "name": "Cli",
+        "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "tracked_status": ""
+      }
+    ],
+    "command": [
+      "taskset",
+      "-c",
+      "18,19",
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+    ],
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex quantum pointer algebra worker",
+      "PHYSPROOF_INVESTIGATION_ID": "spectrum-broadcast-pointer-algebra-2026-10-26",
+      "PHYSPROOF_SESSION_ID": "1025",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1",
+      "LEAN_NUM_THREADS": "2"
+    },
+    "cpu_affinity": "18,19 inherited before every wrapper launch; environment variable alone is not claimed to cap internal threads.",
+    "exit_code": 0,
+    "jobs": 8334,
+    "new_module_seconds": 55.0,
+    "new_module_warnings": 0,
+    "pure_kernel_assertions": [
+      "systemBlock",
+      "systemBlock_star",
+      "systemBlock_rotated",
+      "pointer_fixed_iff_blocks_diagonal",
+      "BlockIndex",
+      "localSystemBlock",
+      "swapBlock",
+      "localSystemBlock_star",
+      "localSystemBlock_rotated",
+      "local_fixed_iff_blocks_diagonal",
+      "BlocksCommute",
+      "diagonal_commute",
+      "blocks_commute_of_common_pointer",
+      "hermitianParts",
+      "hermitianParts_hermitian",
+      "commute_smul_left",
+      "commute_smul_right",
+      "hermitianParts_commute",
+      "simultaneous_hermitian_diagonalization",
+      "hermitianParts_reconstruct",
+      "simultaneous_star_closed_diagonalization",
+      "common_loss_zero_iff_blocks_commute",
+      "exists_basis_sbs_iff_blocks_commute",
+      "uniformQubit",
+      "zPair",
+      "doubleHadamard",
+      "xPair",
+      "zxMixture",
+      "zxState",
+      "fairWeights_complex",
+      "uniformQubit_matrix",
+      "zPair_matrix",
+      "hadamard_pauli",
+      "xPair_matrix",
+      "noisyZ",
+      "noisyX",
+      "product_matrix",
+      "noisyZ_matrix",
+      "noisyX_matrix",
+      "zxMixture_apply",
+      "zxState_apply",
+      "zx_fragments",
+      "zx_system_marginal",
+      "noisyZ_fixed",
+      "noisyX_rotated_matrix",
+      "noisyX_rotated_fixed",
+      "discord_zero_of_rotated_fixed",
+      "zx_individual_discord_zero",
+      "zx_cross_products",
+      "zx_not_blocks_commute",
+      "zx_common_loss_pos",
+      "uniformQubit_rotation",
+      "zx_every_basis_admissible",
+      "zx_system_entropy",
+      "zx_not_saturated",
+      "zx_incompatible_record_control",
+      "zx_mixed_singular_control",
+      "zx_determinant_zero",
+      "mixed_commuting_control",
+      "inactive_commuting_control",
+      "coherent_commuting_control"
+    ],
+    "all_new_declarations_guarded": true,
+    "printed_axioms": {
+      "simultaneous_hermitian_diagonalization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "simultaneous_star_closed_diagonalization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "common_loss_zero_iff_blocks_commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exists_basis_sbs_iff_blocks_commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "zx_cross_products": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "zx_incompatible_record_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "zx_mixed_singular_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "zx_determinant_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "mixed_commuting_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inactive_commuting_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "coherent_commuting_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 1,
+        "seconds": 21.3553364276886,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "568a7b935aeb4a9cce6037a48fd0f99de3a03b6ee4aec343a70cc01146efac27",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-01.log",
+        "raw_sha256": "a6ed787d166e42dc71edfe80e73d317b53975e23e7449a4d1810959f86f6410d",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-01.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-01.json",
+        "attempt_receipt_sha256": "3b82872f60c4dc6298cf3833df22bcc93421abaa79a24253dec6e2770834679a",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:57:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:114:0: `diagonal_commute` does not use the following hypothesis in its type:"
+        ]
+      },
+      {
+        "attempt": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 1,
+        "seconds": 41.63954782485962,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "efc2c40d6a42785c2d6a0983d562f3e5adf78241405e8131ffc19f1b9faa5685",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-02.log",
+        "raw_sha256": "d26a48d71f0c98488fcc3103917ca6302003b78538dd06583cef270447ff4d91",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-02.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-02.json",
+        "attempt_receipt_sha256": "a0e13e213c26c64ee08ad6e47a0ba0c22cc4c47f55b829f16138f088a0e75cc4",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:142:2: unsolved goals",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:147:2: unsolved goals",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:138:0: `hermitianParts_hermitian` does not use the following hypothesis in its type:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:138:0: `hermitianParts_hermitian` does not use the following hypothesis in its type:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:160:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.hermitianParts_commute`:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:160:0: `hermitianParts_commute` does not use the following hypothesis in its type:",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:182:58: Application type mismatch: The argument"
+        ]
+      },
+      {
+        "attempt": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 1,
+        "seconds": 59.39977407455444,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "dfcbdb7fbea36e0d8c5f91b79348bc49e0f801a6c9bf2804cbbc863f6a65114d",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-03.log",
+        "raw_sha256": "fc50b0b628931d91334d3114f9511717ca8a435572f4db097d4ddf6911a59bc9",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-03.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-03.json",
+        "attempt_receipt_sha256": "ba4f654862fad6bd8ad5440eb9dc4772246152968266a2488f151e8387a83a99",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:143:2: unsolved goals",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:148:2: unsolved goals",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:208:12: failed to synthesize instance of type class",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:211:27: failed to synthesize instance of type class",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:217:7: failed to synthesize instance of type class",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:216:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:180:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:246:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.hermitianParts_reconstruct`:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:245:0: `hermitianParts_reconstruct` does not use the following hypothesis in its type:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:245:0: `hermitianParts_reconstruct` does not use the following hypothesis in its type:",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:256:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.simultaneous_hermitian_diagonalization'",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:283:10: Unknown identifier `FixedPointerSBS3`",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:291:38: Unknown identifier `cqState`"
+        ]
+      },
+      {
+        "attempt": 4,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 1,
+        "seconds": 26.81404948234558,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "b80d9daafb0343ade86ec6cca30e37d984091c96960e864303e4a5ee70f5bc4b",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-04.log",
+        "raw_sha256": "25a91d62aa28f1c7d588e0197cafe7cd580ff90ca9dbdbebbfee97940f013ea4",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-04.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-04.json",
+        "attempt_receipt_sha256": "f69cb7bd172648dac5333420c7432cf055dd1f0b88c716f3dc515d3461827e62",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:244:6: failed to synthesize",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:253:74: unexpected token 'omit'; expected 'lemma'",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:320:2: 'change ((fairWeights k : \u211d) : \u2102) = _' tactic does nothing",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:327:31: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:327:51: This simp argument is unused:",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:371:64: unsolved goals",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:382:64: unsolved goals"
+        ]
+      },
+      {
+        "attempt": 5,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 1,
+        "seconds": 52.052475452423096,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "4b2ca84b0cee93dba3a6a6d99010cc695891ce63eead30ec96b0778e2baf7fdd",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-05.log",
+        "raw_sha256": "215cdc87a8c92ad5112c5428cfc76a7ed54dbdc9f32f2641571b56265543ae15",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-05.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-05.json",
+        "attempt_receipt_sha256": "d2c25b6f54369828a984a9a36762d0d089e0b2466d599f9644024436efeed091",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:244:6: failed to synthesize",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:244:26: Application type mismatch: The argument",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:327:12: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:328:12: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:457:49: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:480:49: This simp argument is unused:",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:502:11: typeclass instance problem is stuck"
+        ]
+      },
+      {
+        "attempt": 6,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 0,
+        "seconds": 54.799347162246704,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "2dbdd51b8294af80e2b695ec5b1854544f13c44aaf41c63988d67b40739cf2cf",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-06.log",
+        "raw_sha256": "f0b6690648650f24e4ba4a1bbc0c68b23bf6e2705b596a9cce447ec86f575425",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-06.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-06.json",
+        "attempt_receipt_sha256": "1c0dfde01415eb961e65fe139d91e539df5b8310cd9f8924df07678c9ea8cac7",
+        "new_leaf_diagnostics": [
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:327:12: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:328:12: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:457:49: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:480:49: This simp argument is unused:"
+        ]
+      },
+      {
+        "attempt": 7,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 1,
+        "seconds": 41.48703956604004,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "2685a67175c534a3588b72d8049eb0340d2cbae6c8e6f81a3ba69481422bb453",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-07.log",
+        "raw_sha256": "24cac6df1c95b16b7b6a822c83e9e0fd6d8516ca9083c53e1ea0c29791a78600",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-07.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-07.json",
+        "attempt_receipt_sha256": "a9c1ca8659986a74bf77597d9c4f74ed659e7227740286d8acf0150800a0d939",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:518:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:548:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+        ]
+      },
+      {
+        "attempt": 8,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 1,
+        "seconds": 56.343947649002075,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "97276c8de846e548604efac79550c3f50324b4e438d4848e41c408003b79ba3d",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-08.log",
+        "raw_sha256": "594e4fb0059c23168fc4019028caabac705dfd9098d306907a3cdb6ea1ae6aab",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-08.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-08.json",
+        "attempt_receipt_sha256": "ef8474f2831a61796340a1fcbe5925b3b47a3d41e86eea7fb0b169d8f167f225",
+        "new_leaf_diagnostics": [
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:552:100: This line exceeds the 100 character limit, please shorten it!",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean:623:8: Unknown identifier `totalCorrelation`"
+        ]
+      },
+      {
+        "attempt": 9,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra"
+        ],
+        "exit_code": 0,
+        "seconds": 60.99542951583862,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "source_sha256": "5514754515790fde5f92059420f4493ed0a333072e677a9b2e8f473ee2ea24b0",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-09.log",
+        "raw_sha256": "05407ab91ecb4d588c533387523ed1b9d5b64741f46983010e9afee0f9bf31ed",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-09.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-09.json",
+        "attempt_receipt_sha256": "3465231ad08cb6015bac42af6afe861965eba42de55a41ee8d434dd60f8e71c5",
+        "new_leaf_diagnostics": []
+      }
+    ],
+    "artifacts": [
+      {
+        "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.ilean",
+        "sha256": "454605b5bb2858daaf92050e5bacde960ad90d23fb102f728c43307b0a522209",
+        "bytes": 178779
+      },
+      {
+        "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.ilean.hash",
+        "sha256": "e8b17d1fe568080f06a2d37a2190136476bb616ccf5a2a683bd4168da1a32e68",
+        "bytes": 16
+      },
+      {
+        "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.olean",
+        "sha256": "ff607b0843a1de468a748ad408e9efe499165d0147e6936ff0339b5ca737b8af",
+        "bytes": 3419944
+      },
+      {
+        "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.olean.hash",
+        "sha256": "4f8d61f95a4b929c578844ef81aeaa7c791f9da7ccf18d01ee3141548f2f0fba",
+        "bytes": 16
+      },
+      {
+        "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.trace",
+        "sha256": "7ae0362c5a7b4939af2ca6bf1490e32916bc95fdefd7692bdb92a74a332f1f8f",
+        "bytes": 9075
+      },
+      {
+        "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.c",
+        "sha256": "2dd64d6d102a52b9884d88d6e81a6a0dcc1ac04f8e151f380a574029788decfe",
+        "bytes": 4898
+      },
+      {
+        "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.c.hash",
+        "sha256": "fed22eba55c755dc3cedf7d0fa00501139cd7cf8babb428c279c686d29f35360",
+        "bytes": 16
+      },
+      {
+        "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.setup.json",
+        "sha256": "074ca0c19fc87ae3de016abfce1b1e90358180aa39568f0e73dff3e71fa8d76c",
+        "bytes": 6550015
+      }
+    ],
+    "primary_inputs": [
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+        "sha256": "5514754515790fde5f92059420f4493ed0a333072e677a9b2e8f473ee2ea24b0",
+        "bytes": 35644
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+        "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+        "bytes": 22866
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+        "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79",
+        "bytes": 23493
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+        "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3",
+        "bytes": 24327
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+        "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+        "bytes": 25362
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+        "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+        "bytes": 27261
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+        "sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+        "bytes": 40377
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+        "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+        "bytes": 38921
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+        "sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+        "bytes": 34821
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+        "sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+        "bytes": 21043
+      },
+      {
+        "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+        "sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+        "bytes": 26625
+      },
+      {
+        "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/JointEigenspace.lean",
+        "sha256": "901b240b008bc3c2e240072ba271db3076c43ea600fd57da95df20d05380902c",
+        "bytes": 6921
+      },
+      {
+        "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "sha256": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+        "bytes": 59848
+      },
+      {
+        "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Subspace.lean",
+        "sha256": "18ce42983d2eddb677d5b29cbd4dcc0b5600ea269c7b6a499820d859979256cf",
+        "bytes": 12443
+      },
+      {
+        "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finite.lean",
+        "sha256": "03324d5569abec9bb63e95a79b959245064c6df6970f33ad62d581214ae984fe",
+        "bytes": 23256
+      },
+      {
+        "path": ".lake/packages/mathlib/Mathlib/Algebra/DirectSum/Module.lean",
+        "sha256": "f92700858631383655a4e245ad54ef9257b6d2cc02a18fe1f3f99ba8fca1ebe5",
+        "bytes": 24540
+      },
+      {
+        "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+        "sha256": "18fd46c88d720a62e6ffc03b220827109dd812caa3a7f51683bb36265aaa9bd8",
+        "bytes": 37664
+      }
+    ],
+    "retained_raw": {
+      "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-09.log",
+      "sha256": "05407ab91ecb4d588c533387523ed1b9d5b64741f46983010e9afee0f9bf31ed"
+    },
+    "build_runner": {
+      "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/run-build.py",
+      "sha256": "910f354355c45b45d4332fea847a1e5983ded40da35c36d148156b1c6549a37c"
+    },
+    "baseline": {
+      "count": 2314,
+      "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/baseline.json",
+      "sha256": "d838a75faf543305864d02033fd5e37f006e1ebb343f42fd88188d3354375d62",
+      "all_rechecked_unchanged": true,
+      "all_match_exact_base_git_blobs": true
+    },
+    "inherited_compiler_diagnostics": {
+      "panic_count": 5,
+      "panics": [
+        {
+          "line": 9563,
+          "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+          "section": "\u26a0 [8308/8334] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9629,
+          "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+          "section": "\u26a0 [8308/8334] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9694,
+          "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+          "section": "\u26a0 [8308/8334] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9764,
+          "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+          "section": "\u26a0 [8308/8334] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9834,
+          "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+          "section": "\u26a0 [8308/8334] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        }
+      ],
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-algebra-2026-10-26/build-09.log",
+      "raw_sha256": "05407ab91ecb4d588c533387523ed1b9d5b64741f46983010e9afee0f9bf31ed",
+      "new_leaf_panic_count": 0,
+      "warning_count": 99,
+      "sorry_diagnostic_count": 19,
+      "clean_dependency_replay": false
+    },
+    "new_axioms": 0,
+    "retired_axioms": 0,
+    "evidence": [
+      {
+        "path": "claim.json",
+        "sha256": "447b7d43e84314297929dacc231c30ad9b623aeb3cbf6e1d3101d29691ce0301"
+      },
+      {
+        "path": "honesty.json",
+        "sha256": "d64c9ce7d3fe0e7374aa542f23fa412790f2ff6879421fe5e20d44a5c58e8565"
+      },
+      {
+        "path": "imported-diagnostics.json",
+        "sha256": "8dd223e1959362aead42dbd2614b9460d26fe48836dd10ea1384425ff8f960c6"
+      },
+      {
+        "path": "outcome.json",
+        "sha256": "69c3727169610326139934bb293beb575123846129dfe8da4674c1892fad07cc"
+      },
+      {
+        "path": "preserved-sources.json",
+        "sha256": "cb1eb454e351224a376aebd42d0d4d2162850b2a62e30615c22975c20f60e554"
+      },
+      {
+        "path": "primary-inputs.json",
+        "sha256": "7eaab8b222464ec09a9be0f16eb263134f882d54af88ad33aa5aa6f619c72b44"
+      },
+      {
+        "path": "report.md",
+        "sha256": "40823bca3e78e8bad74936057c9f1875ed1a7514244ec6f43cd379f768ac339a"
+      },
+      {
+        "path": "retention-manifest.json",
+        "sha256": "4657601d210c50e3f59720c630fb90398adab7eada2b8812862e2ed8f93d8625"
+      },
+      {
+        "path": "setup.json",
+        "sha256": "7b58fdf180427134f6d87e9bdd8f99231061005b041b465b7d3a80e86c8ebeab"
+      },
+      {
+        "path": "validation-output.txt",
+        "sha256": "b9489cee8fb4ea877fabfb580ed91b021b338663ad3ed42c6f561c943089290a"
+      }
+    ],
+    "independent_review": "Pending frozen external source/evidence review before signed submission. Review receipt will remain separately source-bound; no claim of an independent build.",
+    "limitations": [
+      "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+      "No full-project validation, canonical integration, deployment or public readback.",
+      "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+      "All pre-existing Lean/config files unchanged and match exact predecessor Git blobs; package tracked sources clean at pinned manifest commits.",
+      "The common-pointer optimizer is not independently optimized, unrestricted, environment-side or arbitrary-POVM discord.",
+      "Z/X countercontrol explicitly fails local information saturation; it is not a counterexample to the saturation-qualified SBS theorem.",
+      "No approximate record orthogonalization or sharp quantitative lower bound on the positive common loss.",
+      "Singular and degenerate states are included; simultaneous diagonalization does not require full rank or distinct eigenvalues.",
+      "No original axiom removed or opaque statement changed.",
+      "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+      "Explicit primary-input list is not claimed as the full transitive import graph."
+    ]
+  }
+}

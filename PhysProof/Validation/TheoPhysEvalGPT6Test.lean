@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 import Mathlib.Util.AssertNoSorry
@@ -62,8 +64,9 @@ theorem denominator_hasDerivAt (C0 C1 t : ℝ) :
     ((hasDerivAt_id t).const_mul (2 * C0))).add
       (((hasDerivAt_id t).pow 2).const_mul (initialBeta C0 C1))
   convert h using 1
-  simp only [id_eq]
-  ring
+  · rfl
+  · simp only [id_eq]
+    ring
 
 /-- The rational candidate obeys the first reduced SLLOD equation. -/
 theorem analyticAlpha_hasDerivAt (C0 C1 t : ℝ)
@@ -72,11 +75,12 @@ theorem analyticAlpha_hasDerivAt (C0 C1 t : ℝ)
       (analyticBeta C0 C1 t - 2 * analyticAlpha C0 C1 t ^ 2) t := by
   have hN : HasDerivAt (fun s : ℝ => C0 + initialBeta C0 C1 * s)
       (initialBeta C0 C1) t := by
-    simpa only [mul_one] using
-      ((hasDerivAt_id t).const_mul (initialBeta C0 C1)).const_add C0
+    convert ((hasDerivAt_id t).const_mul (initialBeta C0 C1)).const_add C0 using 1 <;>
+      first | rfl | ring
   convert hN.div (denominator_hasDerivAt C0 C1 t) hD using 1
-  unfold analyticAlpha analyticBeta
-  field_simp
+  · rfl
+  · unfold analyticAlpha analyticBeta
+    field_simp
 
 /-- The same candidate obeys the second reduced SLLOD equation. -/
 theorem analyticBeta_hasDerivAt (C0 C1 t : ℝ)
@@ -85,9 +89,10 @@ theorem analyticBeta_hasDerivAt (C0 C1 t : ℝ)
       (-2 * analyticAlpha C0 C1 t * analyticBeta C0 C1 t) t := by
   convert (hasDerivAt_const t (initialBeta C0 C1)).div
     (denominator_hasDerivAt C0 C1 t) hD using 1
-  unfold analyticAlpha analyticBeta
-  field_simp
-  ring
+  · rfl
+  · unfold analyticAlpha analyticBeta
+    field_simp
+    ring
 
 /-- Both initial values are fixed by the original two scalar data. -/
 theorem analytic_initial_data (C0 C1 : ℝ) :
@@ -234,11 +239,12 @@ theorem weightedNormSq_hasDerivAt (w : ι → ℝ) (x y z : ι → ℝ → ℝ)
   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
     ((((hx i).pow 2).add ((hy i).pow 2)).add ((hz i).pow 2)).const_mul (w i))
   convert h using 1
-  simp only [weightedNormSq, shearMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
-  apply Finset.sum_congr rfl
-  intro i _
-  norm_num
-  ring
+  · rfl
+  · simp only [weightedNormSq, shearMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    norm_num
+    ring
 
 /-- Differentiating `S = ∑ wᵢ xᵢ yᵢ` gives its closed moment equation. -/
 theorem shearMoment_hasDerivAt (w : ι → ℝ) (x y : ι → ℝ → ℝ) (γ a t : ℝ)
@@ -250,10 +256,11 @@ theorem shearMoment_hasDerivAt (w : ι → ℝ) (x y : ι → ℝ → ℝ) (γ a
   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
     ((hx i).const_mul (w i)).mul (hy i))
   convert h using 1
-  simp only [shearMoment, transverseMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
-  apply Finset.sum_congr rfl
-  intro i _
-  ring
+  · rfl
+  · simp only [shearMoment, transverseMoment, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
 
 /-- Differentiating `Y = ∑ wᵢ yᵢ²` gives its closed moment equation. -/
 theorem transverseMoment_hasDerivAt (w : ι → ℝ) (y : ι → ℝ → ℝ) (a t : ℝ)
@@ -263,11 +270,12 @@ theorem transverseMoment_hasDerivAt (w : ι → ℝ) (y : ι → ℝ → ℝ) (a
   have h := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
     ((hy i).pow 2).const_mul (w i))
   convert h using 1
-  simp only [transverseMoment, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  norm_num
-  ring
+  · rfl
+  · simp only [transverseMoment, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    norm_num
+    ring
 
 /-- The Gaussian choice makes the kinetic-norm derivative vanish exactly. -/
 theorem gaussian_cancels_norm_rate (w x y z : ι → ℝ) (γ : ℝ)
@@ -308,15 +316,17 @@ theorem particle_thermostat_reduction (w : ι → ℝ) (x y z : ι → ℝ → �
   refine ⟨hN, ?_, ?_⟩
   · have hS := (shearMoment_hasDerivAt w x y γ a t hx hy).const_mul (-γ)
     convert hS.div hN hQ using 1
-    rw [ha]
-    unfold particleAlpha particleBeta
-    field_simp
-    ring
+    · rfl
+    · rw [ha]
+      unfold particleAlpha particleBeta
+      field_simp
+      ring
   · have hY := (transverseMoment_hasDerivAt w y a t hy).const_mul (γ ^ 2)
     convert hY.div hN hQ using 1
-    unfold particleBeta
-    field_simp
-    ring
+    · rfl
+    · unfold particleBeta
+      field_simp
+      ring
 
 /-- The unnormalized shear trajectory expands into the thermostat denominator.
 This is the normalization connection, before any square root is chosen. -/
@@ -553,10 +563,11 @@ theorem a3aFlowScale_hasDerivAt (t : ℝ) :
     ne_of_gt (Real.sqrt_pos.2 hD)
   have h := ((denominator_hasDerivAt (3 / 4) (1 / 4) t).sqrt (ne_of_gt hD)).inv hs
   convert h using 1
-  unfold analyticAlpha a3aFlowScale
-  have hsq := Real.sq_sqrt (le_of_lt hD)
-  field_simp
-  rw [hsq]
+  · rfl
+  · unfold analyticAlpha a3aFlowScale
+    have hsq := Real.sq_sqrt (le_of_lt hD)
+    field_simp
+    rw [hsq]
 
 /-- All three concrete momentum components satisfy the B1 equations at every
 real time, with the thermostat computed from those same momenta. -/
@@ -568,14 +579,16 @@ theorem a3a_flow_component_equations (t : ℝ) :
   have hs := a3aFlowScale_hasDerivAt t
   refine ⟨?_, hs, ?_⟩
   · have hn : HasDerivAt (fun s : ℝ => -3 - (11 / 2) * s) (-(11 / 2)) t := by
-      simpa only [zero_sub, mul_one] using
-        (hasDerivAt_const t (-3 : ℝ)).sub ((hasDerivAt_id t).const_mul (11 / 2))
+      convert (hasDerivAt_const t (-3 : ℝ)).sub ((hasDerivAt_id t).const_mul (11 / 2)) using 1 <;>
+        first | rfl | ring
     convert hn.mul hs using 1
-    unfold a3aFlowX a3aFlowY
-    ring
+    · rfl
+    · unfold a3aFlowX a3aFlowY
+      ring
   · convert hs.const_mul (Real.sqrt 12) using 1
-    unfold a3aFlowZ
-    ring
+    · rfl
+    · unfold a3aFlowZ
+      ring
 
 /-- The concrete global flow has exactly the two scalar initial data in A3a. -/
 theorem a3a_flow_initial_data :

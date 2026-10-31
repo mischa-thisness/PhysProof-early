@@ -27,6 +27,7 @@ theorem pureFock_succ (n : ℕ) (v : Fin (n + 1) → h) :
     pureFock h (n + 1) v = creation h (v 0) (pureFock h n (Fin.tail v)) := by
   rw [creation_pureFock, Fin.cons_self_tail]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- One-particle isometries preserve inner products between pure tensors,
     including tensors lying in different particle sectors. -/
 theorem inner_pureFock_map (T : h →ₗᵢ[ℂ] h) (n m : ℕ)
@@ -152,6 +153,7 @@ theorem dense_pureSpan (S : Set h) (hS : Dense ((Submodule.span ℂ S) : Set h))
     exact segalField_mem_pureSpan h S (hfs f (by simp))
       (ih (fun g hg => hfs g (by simp [hg])))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- A bounded vacuum-preserving covariance map associated with a one-particle
     linear isometry preserves the inner product on the whole completed Fock space.
     No invariance of the finite-particle domain by `U` is a premise. -/
@@ -232,7 +234,9 @@ theorem vacuum_projection_control :
   dsimp only
   let P := InnerProductSpace.rankOne ℂ (vacuum ℂ) (vacuum ℂ)
   have hΩ : P (vacuum ℂ) = vacuum ℂ := by
-    simp only [P, InnerProductSpace.rankOne_apply, vacuum_inner_self, one_smul]
+    simp only [P, InnerProductSpace.rankOne_apply]
+    change (@inner ℂ (BoseFockSpace ℂ) _ (vacuum ℂ) (vacuum ℂ)) • vacuum ℂ = vacuum ℂ
+    rw [vacuum_inner_self, one_smul]
   refine ⟨hΩ, ?_, ?_⟩
   · intro f hf x _
     have hf0 : f = 0 := Set.mem_singleton_iff.mp hf
@@ -240,7 +244,10 @@ theorem vacuum_projection_control :
     simp only [segalField_zero, map_zero]
   · intro hi
     have hP : P (segalField (1 : ℂ) (vacuum ℂ)) = 0 := by
-      simp only [P, InnerProductSpace.rankOne_apply, segalField_vacuum_vev_zero, zero_smul]
+      simp only [P, InnerProductSpace.rankOne_apply]
+      change (@inner ℂ (BoseFockSpace ℂ) _ (vacuum ℂ)
+        (segalField (1 : ℂ) (vacuum ℂ))) • vacuum ℂ = 0
+      rw [segalField_vacuum_vev_zero, zero_smul]
     have hn := hi.dist_eq (segalField (1 : ℂ) (vacuum ℂ)) 0
     change dist (P (segalField (1 : ℂ) (vacuum ℂ))) (P 0) = _ at hn
     rw [hP, map_zero, dist_self, dist_zero_right, segalField_vacuum_norm] at hn

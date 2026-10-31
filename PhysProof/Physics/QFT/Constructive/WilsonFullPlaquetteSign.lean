@@ -45,7 +45,7 @@ theorem meanAction_eq_card_sub_aggregate (P : Finset (Fin 4 → E × Bool)) (β 
       (P.card : ℝ) - aggregatePlaquetteExpectation (N := N) P β := by
   letI := wilsonGibbs_isProbability (N := N) P β
   simp_rw [wilsonGibbsAction_eq_sum_plaqAction, plaqAction]
-  rw [integral_finset_sum P (f := fun p U => 1 - plaqObservable (N := N) p U)
+  rw [integral_finsetSum P (f := fun p U => 1 - plaqObservable (N := N) p U)
     (fun p _ => (integrable_const (1 : ℝ)).sub
       (integrable_plaqObservable (N := N) P β p))]
   simp_rw [integral_sub (integrable_const (1 : ℝ)) (integrable_plaqObservable (N := N) P β _)]

@@ -130,15 +130,17 @@ theorem simplyConnected [FiniteDimensional ℝ E] (n : ℕ)
     (fun _ => isOpen_compl_singleton) (by simpa only [iUnion_const, isOpen_compl_singleton.interior_eq] using cap_cover v)
     (fun _ _ h => False.elim (h (Subsingleton.elim _ _)))
     (fun _ => overlap_pathConnected n hd v) (fun _ => inferInstance) b
-  obtain ⟨q,hq⟩ := hs (Path.Homotopic.Quotient.mk p)
+  obtain ⟨q,hq⟩ := hs (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
   have hq' : q = 1 := by
     have hu : Nonempty (Unique (Path.Homotopic.Quotient b b)) :=
       (simply_connected_iff_unique_homotopic (Cap v)).mp inferInstance |>.2 b b
+    apply CategoryTheory.End.ext
     exact @Subsingleton.elim (Path.Homotopic.Quotient b b)
-      (@Unique.instSubsingleton _ hu.some) q (Path.Homotopic.Quotient.refl b)
+      (@Unique.instSubsingleton _ hu.some) q.toPath (Path.Homotopic.Quotient.refl b)
+  have hp : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = 1 := by
+    rw [← hq,hq',map_one]
   apply Path.Homotopic.Quotient.eq.mp
-  rw [← hq,hq',map_one]
-  rfl
+  exact congrArg FundamentalGroup.toPath hp
 end
 
 open Set Metric Topology

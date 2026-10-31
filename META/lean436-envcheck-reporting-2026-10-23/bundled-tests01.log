@@ -1,0 +1,17 @@
+....F.............
+======================================================================
+FAIL: test_clean_summary_and_cache_retain_replay_scope (__main__.BundledReplayTests.test_clean_summary_and_cache_retain_replay_scope) (force=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/lean436-envcheck-reporting/PhysProof/tests/lean436-envcheck-regression.py", line 224, in test_clean_summary_and_cache_retain_replay_scope
+    self.assertEqual(INTEGRITY.classify(output), "pass")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'warning' != 'pass'
+- warning
++ pass
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 13.459s
+
+FAILED (failures=1)
