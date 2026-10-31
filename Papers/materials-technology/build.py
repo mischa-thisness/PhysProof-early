@@ -85,6 +85,27 @@ source_review_updates=[
         'reviewed':'2026-10-23',
         'scope':'Lean 4.36 compatibility only: the edge-crossing count proof explicitly identifies Boolean and propositional crossing filters by endpoint-membership cases. All declaration headers, circuit and boundary definitions, entropy bounds, edge-use hypotheses, guards and options are unchanged. The finite circuit preparation assumptions and the open general gap-only area-law boundary remain unchanged; no engineering or empirical claim is added.',
     },
+    {
+        'file':'PhysProof/Validation/QuantumSpeedLimitTest.lean',
+        'previous_revision':'18a794490eda0eaf22e79b0e0bd2f4451cb1a88f',
+        'revision':'5237f6af1082f681ca98496b706cb9910ca02af7',
+        'reviewed':'2026-10-23',
+        'scope':'Rebound on 2026-10-31, no new review: 18a794490e is on no branch, so a public clone cannot read it. 5237f6af1, the Session 1010 Wave 32 landing on main, carries the byte-identical blob 91c021b1122a2bcd76dc6fa43ab4e1d75ff59d65, so the 2026-10-23 review applies unchanged.',
+    },
+    {
+        'file':'PhysProof/Validation/QuantumInfo/CHSHPrediction.lean',
+        'previous_revision':'18a794490eda0eaf22e79b0e0bd2f4451cb1a88f',
+        'revision':'5237f6af1082f681ca98496b706cb9910ca02af7',
+        'reviewed':'2026-10-23',
+        'scope':'Rebound on 2026-10-31, no new review: 18a794490e is on no branch, so a public clone cannot read it. 5237f6af1, the Session 1010 Wave 32 landing on main, carries the byte-identical blob b25eb326745fd9faa70e4965a5c158b7e8e2e278, so the 2026-10-23 review applies unchanged.',
+    },
+    {
+        'file':'PhysProof/Validation/LandauerLadderTest.lean',
+        'previous_revision':'c546e311e87a8e69e218155085d7ec43b42f6219',
+        'revision':'5237f6af1082f681ca98496b706cb9910ca02af7',
+        'reviewed':'2026-10-23',
+        'scope':'Rebound on 2026-10-31, no new review: c546e311e is on no branch, so a public clone cannot read it. 5237f6af1, the Session 1010 Wave 32 landing on main, carries the byte-identical blob 29eba3fcf5dc984185b1ffdbc8c5ac4f38da69ec, so the 2026-10-23 review applies unchanged.',
+    },
 ]
 effective_source_reviews=dict(source_reviews)
 for review in source_review_updates:
