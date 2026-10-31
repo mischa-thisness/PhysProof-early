@@ -1,0 +1,36 @@
+import LeanChecker
+open Lean
+-- Probe copy of LeanChecker.replayFromImports (Lean 4.36.0-rc2) with a switch for the final freeRegions.
+unsafe def replayVariant (module : Name) (free : Bool) : IO Unit := do
+  let mFile ← findOLean module
+  let mut fnames := #[mFile]
+  let sFile := OLeanLevel.server.adjustFileName mFile
+  if (← sFile.pathExists) then
+    fnames := fnames.push sFile
+    let pFile := OLeanLevel.private.adjustFileName mFile
+    if (← pFile.pathExists) then
+      fnames := fnames.push pFile
+  let parts ← readModuleDataParts fnames
+  if h : parts.size = 0 then throw <| IO.userError "failed to read module data" else
+  let (mod, _) := parts[0]
+  let (_, s) ← importModulesCore mod.imports |>.run
+  let env ← finalizeImport s mod.imports {} 0 false false (isModule := true)
+  let mut newConstants := {}
+  for name in parts[parts.size-1].1.constNames, ci in parts[parts.size-1].1.constants do
+    newConstants := newConstants.insert name ci
+  discard <| env.toKernelEnv.replay newConstants
+  if free then env.freeRegions
+
+unsafe def probe : IO Unit := do
+  let some mode ← IO.getEnv "PROBE_MODE" | return
+  let some listPath ← IO.getEnv "PROBE_LIST" | return
+  let args := (← IO.FS.readFile listPath).splitOn "\n" |>.filter (!·.isEmpty)
+  initSearchPath (← findSysroot)
+  for arg in args do
+    match mode with
+    | "upstream" => replayFromImports arg.toName
+    | "free" => replayVariant arg.toName true
+    | "nofree" => replayVariant arg.toName false
+    | _ => throw <| IO.userError "mode"
+    IO.eprintln s!"replayed {arg}"
+#eval probe
