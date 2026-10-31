@@ -4,9 +4,12 @@ Standalone GPU page: every module and declaration of the PhysProof Lean source
 as a polar "proof sun". Real ES modules bundled by a second esbuild stage
 (see `../../esbuild.config.mjs`) into ONE iife script served same-origin at
 `/atlas/atlas.<hash>.js`; the HTML shell is built by `shell.js` and served by
-`serve.js` from the Worker (`../index.js`). No CDN scripts, no WASM, no blob
-workers (CSP: `script-src 'self'`). Data comes from `/api/atlas/*` (see
-`data/format.js` ROUTES) produced by `scripts/build-proof-atlas.py`.
+`serve.js` from the Worker (`../index.js`). The bundle loads no CDN script, WASM
+or blob worker; the page is served with the site-wide CSP (`securityHeaders` in
+`../index.js`), which the shell's inline theme bootstrap and the Worker's
+injected scripts rely on. Data comes from `/api/atlas/*` (see `data/format.js`
+ROUTES; the client reads `/api/atlas/manifest/v2`) produced by
+`scripts/build-proof-atlas.py`.
 
 Contract of record: `data/format.js` (binary layout, enums, routes, KV keys).
 Never hard-code project statistics in prose here (check-doc-freshness); counts
@@ -57,7 +60,7 @@ renderer = createRenderer(gl, atlas, {palette})
 renderer.setCamera(cam)                 // mat3 + scale (px per world unit)
 renderer.setLayoutT(t)                  // 0 = sun, 1 = strata (animated by ui)
 renderer.setSession(s)                  // time-lapse: nodes with BRTH > s hidden; sorrys with PROV > s shown as SORRY_OPEN
-renderer.setLens(id)                    // 'purity' | 'kind' | 'region' | 'age' | 'frontier' → LUT selection
+renderer.setLens(id)                    // 'purity' | 'kind' | 'region' | 'age' | 'frontier' | 'empirical' → LUT selection
 renderer.setStage(name)                 // 'galaxy' (default) | 'blueprint' — re-uploads the LUT + u_stage
 renderer.setMask(u8: Uint8Array(N))     // highlight weights (0 = dim when a selection exists, 255 = lit)
 renderer.setSelection(idx | -1)          // drives edge emphasis + star edges
@@ -88,9 +91,11 @@ double-tap; `fitTo(bounds)`; `flyTo({cx,cy,scale}, ms)`. Reduced motion →
 no inertia, `flyTo` snaps.
 
 ## State + URL (`state.js`)
-`{layout:'sun'|'strata', lens, stage:'galaxy'|'blueprint', zone:'<SECTOR>/<band>'|null, focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null, v:'x,y,s', t:<session>|null, names:'plain'|'lean', debug}`.
+`{layout:'sun'|'strata', lens, stage:'galaxy'|'blueprint', zone:'<SECTOR>/<band>'|null, focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null, v:'x,y,s', t:<session>|null, names:'plain'|'lean', book:bool, validation:<row id>|null, tour:<id>|null, stop:<n>|null, debug, nogl}`.
 `pushState` on focus change; debounced `replaceState` (250 ms) for camera;
-`popstate` restores focus + camera. Query keys: `layout lens stage zone focus v t names debug nogl`.
+`popstate` restores focus + camera. Query keys: `layout lens stage zone focus v t names book validation tour stop debug nogl`.
+`?validation=<row id>` (or `all`) opens the Unified Validation trail panel
+(`ui/validation.js`); `?book=1` and `?tour=<id>&stop=<n>` are described below.
 
 **Deep-link trap.** `store.get()` returns the LIVE state object, not a copy.
 Read boot-time URL values from the `initial` object `fromURL()` returned, or a
@@ -172,10 +177,13 @@ The atlas annotates itself rather than answering questions on demand:
 manifest built before them; each feature must render nothing at all rather than
 throw, and `tests/atlas-render.mjs` asserts both directions.
 
-## Bands, labels, palette, UI — see the plan (`~/.claude/plans/...`) for the
-authored copy of the guide card, the status→colour/glyph table, label caps
-(band 0: continents; band 1: modules ≤ 40 + landmarks ≤ 12; band 2: decls ≤ 120;
-min 12 px), inspect-panel sections, keyboard map, mobile sheet, a11y.
+## Bands, labels, palette, UI
+Each piece lives with its code: the guide card copy in `ui/guide.js`, the
+status→colour/glyph table in `ui/legend.js`, label caps in the `labels.js`
+header (band 0: continents; band 1: modules ≤ 40 + landmarks ≤ 12; band 2:
+decls ≤ 120, fewer on tablets and phones; min 12 px), the inspect-panel
+sections in the `ui/inspect.js` header (a bottom sheet at ≤ 599 px), and the
+keyboard map in the `interact.js` header.
 Colours come from CSS tokens (`getComputedStyle`), never hex in shaders;
 new tokens live in `../styles/theme.js` as `--atlas-*`. Red/amber are status
 colours only; region hues use `--atlas-region-0..12`.
@@ -186,7 +194,8 @@ colours only; region hues use `--atlas-region-0..12`.
   full viewer link `/?file=<path>#L<line>`.
 * Open in Graph view: `/#node:<file basename without .lean>`.
 * Glossary links: `/glossary#<slug>` — every slug used must exist in
-  `../html/glossary.js` (coverage gate).
+  `../html/glossary.js` (coverage gate). That file is generated: edit
+  `../data/glossary-entries.json` and run `scripts/build-glossary.py`.
 
 ## Offline harness (`tests/atlas-render.mjs`)
 `node tests/atlas-render.mjs [--data DIR] [--out DIR] [--require-gl]` bundles

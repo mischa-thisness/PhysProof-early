@@ -1,7 +1,7 @@
 // Theme CSS custom properties - the single source of truth for all dashboard colors
 // Uses light-dark() for dual light/dark values, controlled by color-scheme property.
 // Manual override via data-theme attribute on <html> element.
-export const THEME_CSS = `
+export const THEME_CSS = String.raw`
 :root {
   color-scheme: light dark;
 
@@ -81,18 +81,6 @@ export const THEME_CSS = `
   --simulation-stripe-bg: light-dark(#000000, #ffffff);
   --simulation-stripe-text: light-dark(#cccccc, #333333);
 
-  /* Per-phase proven fills (mostly phase color, dimmed) */
-  --node-fill-proven-0: light-dark(#d8dadc, #3a3a3a);   /* grey */
-  --node-fill-proven-1: light-dark(#e8cccc, #6b1818);   /* red */
-  --node-fill-proven-2: light-dark(#ebdcc8, #6b350a);   /* orange */
-  --node-fill-proven-3: light-dark(#ede5b8, #6b5500);   /* gold */
-  --node-fill-proven-4: light-dark(#c4e8d2, #0a5528);   /* green */
-  --node-fill-proven-5: light-dark(#dccce8, #44206b);   /* violet */
-  --node-fill-proven-6: light-dark(#e8ccdb, #6b1844);   /* pink */
-  --node-fill-proven-7: light-dark(#c0e0dc, #0a4e48);   /* teal */
-  --node-fill-proven-8: light-dark(#f5ebc8, #b8930a);    /* gold — grand unified proof */
-  --node-fill-proven-9: light-dark(#e8e8e8, #1a1a1a);    /* simulation */
-
   /* Graph node strokes (darken for light bg contrast) */
   --node-stroke-default: light-dark(#adb5bd, #4a4a4a);
   --node-stroke-proven: light-dark(#177a5b, #1D9E75);
@@ -109,8 +97,6 @@ export const THEME_CSS = `
   /* Edges and decorations */
   --edge-default: light-dark(#ccc, #333);
   --edge-critical: light-dark(#a28de8, #a28de8);
-  --link-hover: var(--accent);
-  --modal-bg: var(--bg1);
   --code-bg: var(--bg2);
 
   /* Difficulty badge colors */
@@ -125,7 +111,6 @@ export const THEME_CSS = `
   --glow-working: light-dark(#9a6213, #BA7517);
 
   /* Severity / error colors */
-  --error-text: light-dark(#cc3344, #ff4466);
   --warning-text: light-dark(#b8860b, #f59e0b);
   --success-text: light-dark(#1bb05f, #22DD77);
 
@@ -143,26 +128,8 @@ export const THEME_CSS = `
   --ev-deadend: light-dark(#7c6f64, #A8998A);
   --error-msg: light-dark(#9b1a1a, #b91c1c);
 
-  /* Detail link badge colors */
-  --badge-paper-bg: light-dark(#d6e4f1, #1a2a3a);
-  --badge-paper-text: light-dark(#3b5fcc, #a28de8);
-  --badge-wiki-bg: light-dark(#d6efd6, #1a2a1a);
-  --badge-wiki-text: light-dark(#3a8a3a, #6bbd6b);
-  --badge-mathlib-bg: light-dark(#ead6f0, #2a1a2a);
-  --badge-mathlib-text: light-dark(#6b3fcc, #a28de8);
-  --badge-lean-bg: light-dark(#f0ead6, #2a2a1a);
-  --badge-lean-text: light-dark(#9a8832, #dbbb5b);
-  --badge-textbook-bg: light-dark(#ead6f0, #2a1a2a);
-  --badge-textbook-text: light-dark(#6b3fcc, #a28de8);
-  --badge-experiment-bg: light-dark(#d6efd6, #1a2a1a);
-  --badge-experiment-text: light-dark(#3a8a3a, #6bbd6b);
-  --badge-open-bg: light-dark(#f0ead6, #2a2a1a);
-  --badge-open-text: light-dark(#9a8832, #dbbb5b);
-
   /* Misc accent colors */
   --ant-cargo: light-dark(#6b3fcc, #a28de8);
-  --sysmetrics-module-text: light-dark(#5d49a8, #a08be4);
-  --code-block-bg: light-dark(#f1f3f5, #0a0a0a);
 
   /* Graph animation colors */
   --particle-color: light-dark(#177a5b, #1D9E75);
@@ -271,8 +238,6 @@ export const THEME_CSS = `
      ground with white lines (Herschel's cyanotype process). */
   --atlas-bp-ground:     #0B2B4A;   /* stage background */
   --atlas-bp-ground-2:   #09223C;   /* vignette / outside the neatline */
-  --atlas-bp-grid-minor: rgba(232,241,248,0.06);  /* 24 px backdrop grid */
-  --atlas-bp-grid-major: rgba(232,241,248,0.11);  /* 120 px backdrop grid */
   --atlas-bp-line:       #E8F1F8;   /* object lines, neatline, frame */
   --atlas-bp-line-2:     rgba(232,241,248,0.55);  /* dimension / extension / leader */
   --atlas-bp-line-3:     rgba(232,241,248,0.30);  /* hidden / ghost / hatching */
@@ -286,7 +251,6 @@ export const THEME_CSS = `
   --atlas-bp-frontier:   #7FD8FF;   /* every prerequisite already proved */
   --atlas-bp-bedrock:    rgba(232,241,248,0.85);  /* Mathlib stars / plates */
   --atlas-bp-panel:      rgba(9,34,60,0.90);      /* margin chrome ground */
-  --atlas-bp-panel-2:    rgba(11,43,74,0.72);     /* margin chrome inner rows */
   /* the empirical layer on the cyanotype (flat, like the rest of the blueprint family) */
   --atlas-bp-emp-1:      #9FF0DC;   /* discriminating */
   --atlas-bp-emp-2:      #62C9B0;   /* weak */
