@@ -1,0 +1,1542 @@
+{
+ "schema": 1,
+ "task": "claude-e8-rc2-batch3-2026-10-30",
+ "agent": "Claude Code worker (Opus 5.5)",
+ "investigation_id": "claude-e8-rc2-batch3-2026-10-30",
+ "session_id": null,
+ "branch": "claude/e8-rc2-batch3-2026-10-30",
+ "base": "1ad5c77920b4a517bb95e94da48ddc45b6dca60f",
+ "candidate": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+ "dependency": "claude-e8-rc2-batch2-2026-10-30",
+ "source_commit": "cb3714d1c6d01639fb95ffcfa4528aa3b7435455",
+ "built_tree": "working-tree bytes of the eight owned files equal source_commit (sha256 below): the compile run built them before the commit; the replay ran after it",
+ "owned_source_sha256": {
+  "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean": "8a7df3486a1d26a98a157f6b726c63e36cc66c2c308941bc6a71b76d2008c1da",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean": "90a4ab0931fff731f375a39a47ea52f017cf37b5a9997e62d1869786675be949",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean": "d7fc8f2fc99e27f5accea6359621dbc691d2262dff8b072926351a6db5724118",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean": "a2b9c9536abbdb90f7be4e1fde28cd92a9425406d938d9c0a8052d7ad15bf293",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean": "546e64969b3debb75038e4cf93d875b146e3a5b6d2f48f5433d67ee02d873e65",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863"
+ },
+ "owned_source_matches_source_commit": true,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a)",
+ "packages_at_build": {
+  "Cli": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+  "LeanSearchClient": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+  "Qq": "b0256621cb88178e9ad932a53633077b3029e621",
+  "aesop": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+  "batteries": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+  "importGraph": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+  "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "plausible": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+  "proofwidgets": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+  "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+ },
+ "packages_note": "revisions from lake-manifest.json at source_commit; .lake/packages is the reflink copy of the Codex RC2-prep packages used for batches 1 and 2 (not re-queried with git: no git is run inside .lake clones)",
+ "lake_seed": "same checkout as batches 1 and 2; .lake/build carried batch-1 and batch-2 outputs",
+ "raw_logs": {
+  "compile_run": "/home/mischa/projects/PhysProof-scratch/claude-e8-rc2/batch3/build.log",
+  "replay_run": "/home/mischa/projects/PhysProof-scratch/claude-e8-rc2/batch3/run3/build.log",
+  "note": "raw full logs are retained outside the repository (scratch); their SHA-256 is recorded per run"
+ },
+ "wrapper_sidecars_of_compile_run": {
+  "path": "<worktree>/.last-build-output (+ .target, .exit), written by scripts/lake-build.sh",
+  "target": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+  "exit": "0",
+  "log_sha256": "b51d34c1a810220ac6298a3d23de589dfa0549226ec389226bdd01eebab577a9"
+ },
+ "compile_run": {
+  "command": "not recorded by the attempt that ran it (worker turn 2026-10-31T00:31Z), nor its environment; its log builds to PhysProof.Algebra.LieGroup.E8GeckCompactSimple with the same job count as the recorded replay. The worktree has no .env, so scripts/lake-build.sh could not emit to the dashboard either way",
+  "started_utc": "2026-10-31T00:31:03Z",
+  "finished_utc": "2026-10-31T00:34:13Z",
+  "exit_code": 0,
+  "full_log_sha256": "b51d34c1a810220ac6298a3d23de589dfa0549226ec389226bdd01eebab577a9",
+  "full_log_lines": 22762,
+  "result_lines": [
+   "Build completed successfully (18261 jobs)."
+  ],
+  "errors": 0,
+  "error_lines": [],
+  "owned_module_progress": {
+   "E8GeckCompactComplexification": "Built PhysProof.Algebra.LieGroup.E8GeckCompactComplexification (5.5s)",
+   "E8GeckCompactSimplicity": "Built PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity (4.0s)",
+   "E8GeckCompactAutomorphism": "Built PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism (3.7s)",
+   "E8GeckCompactDerivation": "Built PhysProof.Algebra.LieGroup.E8GeckCompactDerivation (1.7s)",
+   "E8GeckCompactExponential": "Built PhysProof.Algebra.LieGroup.E8GeckCompactExponential (1.8s)",
+   "E8GeckCompactLocalSlice": "Built PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice (5.6s)",
+   "E8GeckCompactGroupSimplicity": "Built PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity (4.7s)",
+   "E8GeckCompactSimple": "Built PhysProof.Algebra.LieGroup.E8GeckCompactSimple (2.4s)"
+  },
+  "print_axioms": [
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 323,
+    "decl": "PhysProof.E8GeckCompactComplexification.lieEquivalence",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 324,
+    "decl": "PhysProof.E8GeckCompactComplexification.backward_forward",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 325,
+    "decl": "PhysProof.E8GeckCompactComplexification.compact_dimension",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 326,
+    "decl": "PhysProof.E8GeckCompactComplexification.compact_complex_dimension",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 327,
+    "decl": "PhysProof.E8GeckCompactComplexification.mixed_bracket_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 328,
+    "decl": "PhysProof.E8GeckCompactComplexification.imaginary_bracket_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 329,
+    "decl": "PhysProof.E8GeckCompactComplexification.mixed_bracket_nonzero",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 330,
+    "decl": "PhysProof.E8GeckCompactComplexification.imaginary_sign_negative_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 366,
+    "decl": "PhysProof.E8GeckCompactSimplicity.complex_exists_scalar",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 367,
+    "decl": "PhysProof.E8GeckCompactSimplicity.complex_idempotent_dichotomy",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 368,
+    "decl": "PhysProof.E8GeckCompactSimplicity.idealProjection",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 369,
+    "decl": "PhysProof.E8GeckCompactSimplicity.ideal_dichotomy",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 370,
+    "decl": "PhysProof.E8GeckCompactSimplicity.isSimple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 371,
+    "decl": "PhysProof.E8GeckCompactSimplicity.cartan_generator_ideal_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 372,
+    "decl": "PhysProof.E8GeckCompactSimplicity.nonabelian_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 373,
+    "decl": "PhysProof.E8GeckCompactSimplicity.product_not_simple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 346,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 347,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.equiv_inner",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 348,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.isCompact_automorphismSubgroup",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 349,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.noSmallSubgroups",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 350,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.flipLinear_lie",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 351,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.flipAut_square",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 352,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.flipAut_ne_one",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 353,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.ofLieEquiv_lieEquiv",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 191,
+    "decl": "PhysProof.E8GeckCompactDerivation.unique_inner",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 192,
+    "decl": "PhysProof.E8GeckCompactDerivation.derivation_dimension",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 193,
+    "decl": "PhysProof.E8GeckCompactDerivation.derivation_adjoint",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 194,
+    "decl": "PhysProof.E8GeckCompactDerivation.adjoint_conjugation",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 195,
+    "decl": "PhysProof.E8GeckCompactDerivation.nonzero_derivation_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 196,
+    "decl": "PhysProof.E8GeckCompactDerivation.identity_not_derivation",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 260,
+    "decl": "PhysProof.E8GeckCompactExponential.expOperator_lie",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 261,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_add",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 262,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_mem_identityComponent",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 263,
+    "decl": "PhysProof.E8GeckCompactExponential.expOperator_derivative_zero",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 264,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_family_injective",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 265,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_conjugation",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 266,
+    "decl": "PhysProof.E8GeckCompactExponential.zero_derivation_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 267,
+    "decl": "PhysProof.E8GeckCompactExponential.nonidentity_motion_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 268,
+    "decl": "PhysProof.E8GeckCompactExponential.identityComponent_nontrivial_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 447,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.kernel_eq_derivation_image",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 448,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.complement_rigidity",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 449,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.slice_strict_derivative",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 450,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.sliceInverse_strict_derivative",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 451,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.aut_local_exponential",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 452,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.exponential_locally_injective",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 453,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.identity_not_kernel_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 454,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.nonzero_kernel_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 455,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.zero_map_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 464,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.differenceSpan_lie",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 465,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.differences_span_top",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 466,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.commutatorCurve_strict_derivative",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 467,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.normal_parametrization",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 468,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.normal_isOpen",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 469,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.groupSimple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 470,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.noncommuting_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 471,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.center_eq_bot",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 472,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.trivial_subgroup_not_open",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 80,
+    "decl": "PhysProof.E8GeckCompactSimple.noSmallSubgroups",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 81,
+    "decl": "PhysProof.E8GeckCompactSimple.compactSimple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 82,
+    "decl": "PhysProof.E8GeckCompactSimple.normal_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 83,
+    "decl": "PhysProof.E8GeckCompactSimple.center_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 84,
+    "decl": "PhysProof.E8GeckCompactSimple.motion_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 85,
+    "decl": "PhysProof.E8GeckCompactSimple.identity_neighborhood_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 86,
+    "decl": "PhysProof.E8GeckCompactSimple.abelian_excluded",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "owned_module_warnings": {
+   "E8GeckCompactComplexification": {
+    "module-system import notice": 6,
+    "header linter (copyright)": 1,
+    "deprecated: TensorProduct.induction_on": 4
+   },
+   "E8GeckCompactSimplicity": {
+    "module-system import notice": 2,
+    "header linter (copyright)": 1,
+    "deprecated: TensorProduct.induction_on": 7,
+    "deprecated: Submodule.IsCompl.projection": 1,
+    "deprecated: Submodule.IsCompl.projection_eq_self_iff": 4,
+    "deprecated: Submodule.IsCompl.projection_apply_mem": 5,
+    "deprecated: Submodule.IsCompl.projection_apply_eq_zero_iff": 1,
+    "deprecated: Submodule.IsCompl.projection_add_projection_eq_self": 1,
+    "linter suggestion (Try this)": 1
+   },
+   "E8GeckCompactAutomorphism": {
+    "header linter (copyright)": 1
+   },
+   "E8GeckCompactDerivation": {
+    "module-system import notice": 4,
+    "header linter (copyright)": 1,
+    "linter suggestion (Try this)": 1
+   },
+   "E8GeckCompactExponential": {
+    "module-system import notice": 4,
+    "header linter (copyright)": 1
+   },
+   "E8GeckCompactLocalSlice": {
+    "module-system import notice": 4,
+    "header linter (copyright)": 1,
+    "deprecated: ContinuousLinearMap.sub_apply": 2,
+    "deprecated: ContinuousLinearMap.add_apply": 2,
+    "deprecated: ContinuousLinearMap.smul_apply": 1,
+    "deprecated: ContinuousLinearMap.zero_apply": 3,
+    "deprecated: ContinuousLinearMap.one_apply": 2,
+    "deprecated: Submodule.coe_norm": 1,
+    "deprecated: Submodule.linearProjOfIsCompl": 1,
+    "deprecated: Submodule.IsCompl.projection_apply_mem": 1,
+    "deprecated: Submodule.IsCompl.projection_add_projection_eq_self": 1,
+    "deprecated: ContinuousLinearMap.mul_apply": 1,
+    "deprecated: Submodule.linearProjOfIsCompl_apply_left": 1,
+    "deprecated: Submodule.IsCompl.projection_apply_eq_zero_iff": 1,
+    "deprecated: ContinuousLinearMap.neg_apply": 1
+   },
+   "E8GeckCompactGroupSimplicity": {
+    "module-system import notice": 6,
+    "header linter (copyright)": 1,
+    "linter suggestion (Try this)": 3,
+    "deprecated: ContinuousLinearMap.one_apply": 2,
+    "deprecated: ContinuousLinearMap.add_apply": 1,
+    "deprecated: ContinuousLinearMap.sum_apply": 1
+   },
+   "E8GeckCompactSimple": {
+    "header linter (copyright)": 1,
+    "linter suggestion (Try this)": 1
+   }
+  },
+  "admission_warnings": [],
+  "committed_log": "build.log",
+  "committed_log_sha256": "69ad3b2b98bffde1e5c283bb54ce4fe17456bfc505fa5d1902ffbf178e2adc57"
+ },
+ "replay_run": {
+  "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+  "environment": {
+   "LAKE_NO_EMIT": "1",
+   "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+   "PHYSPROOF_INVESTIGATION_ID": "claude-e8-rc2-batch3-2026-10-30",
+   "PHYSPROOF_SESSION_ID": "unset"
+  },
+  "started_utc": "2026-10-31T00:40:29Z",
+  "finished_utc": "2026-10-31T00:40:34Z",
+  "wall_s": 4.4,
+  "exit_code": 0,
+  "full_log_sha256": "61bd729c768a1706c0efa06f9125a324f99c391ff9d870c2c16a95cba09f15aa",
+  "full_log_lines": 22762,
+  "result_lines": [
+   "Build completed successfully (18261 jobs)."
+  ],
+  "errors": 0,
+  "error_lines": [],
+  "owned_module_progress": {
+   "E8GeckCompactComplexification": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactComplexification",
+   "E8GeckCompactSimplicity": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity",
+   "E8GeckCompactAutomorphism": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism",
+   "E8GeckCompactDerivation": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactDerivation",
+   "E8GeckCompactExponential": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactExponential",
+   "E8GeckCompactLocalSlice": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice",
+   "E8GeckCompactGroupSimplicity": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity",
+   "E8GeckCompactSimple": "Replayed PhysProof.Algebra.LieGroup.E8GeckCompactSimple"
+  },
+  "print_axioms": [
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 323,
+    "decl": "PhysProof.E8GeckCompactComplexification.lieEquivalence",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 324,
+    "decl": "PhysProof.E8GeckCompactComplexification.backward_forward",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 325,
+    "decl": "PhysProof.E8GeckCompactComplexification.compact_dimension",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 326,
+    "decl": "PhysProof.E8GeckCompactComplexification.compact_complex_dimension",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 327,
+    "decl": "PhysProof.E8GeckCompactComplexification.mixed_bracket_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 328,
+    "decl": "PhysProof.E8GeckCompactComplexification.imaginary_bracket_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 329,
+    "decl": "PhysProof.E8GeckCompactComplexification.mixed_bracket_nonzero",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactComplexification",
+    "line": 330,
+    "decl": "PhysProof.E8GeckCompactComplexification.imaginary_sign_negative_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 366,
+    "decl": "PhysProof.E8GeckCompactSimplicity.complex_exists_scalar",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 367,
+    "decl": "PhysProof.E8GeckCompactSimplicity.complex_idempotent_dichotomy",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 368,
+    "decl": "PhysProof.E8GeckCompactSimplicity.idealProjection",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 369,
+    "decl": "PhysProof.E8GeckCompactSimplicity.ideal_dichotomy",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 370,
+    "decl": "PhysProof.E8GeckCompactSimplicity.isSimple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 371,
+    "decl": "PhysProof.E8GeckCompactSimplicity.cartan_generator_ideal_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 372,
+    "decl": "PhysProof.E8GeckCompactSimplicity.nonabelian_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimplicity",
+    "line": 373,
+    "decl": "PhysProof.E8GeckCompactSimplicity.product_not_simple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 346,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 347,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.equiv_inner",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 348,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.isCompact_automorphismSubgroup",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 349,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.noSmallSubgroups",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 350,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.flipLinear_lie",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 351,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.flipAut_square",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 352,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.flipAut_ne_one",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactAutomorphism",
+    "line": 353,
+    "decl": "PhysProof.E8GeckCompactAutomorphism.ofLieEquiv_lieEquiv",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 191,
+    "decl": "PhysProof.E8GeckCompactDerivation.unique_inner",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 192,
+    "decl": "PhysProof.E8GeckCompactDerivation.derivation_dimension",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 193,
+    "decl": "PhysProof.E8GeckCompactDerivation.derivation_adjoint",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 194,
+    "decl": "PhysProof.E8GeckCompactDerivation.adjoint_conjugation",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 195,
+    "decl": "PhysProof.E8GeckCompactDerivation.nonzero_derivation_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactDerivation",
+    "line": 196,
+    "decl": "PhysProof.E8GeckCompactDerivation.identity_not_derivation",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 260,
+    "decl": "PhysProof.E8GeckCompactExponential.expOperator_lie",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 261,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_add",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 262,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_mem_identityComponent",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 263,
+    "decl": "PhysProof.E8GeckCompactExponential.expOperator_derivative_zero",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 264,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_family_injective",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 265,
+    "decl": "PhysProof.E8GeckCompactExponential.expAut_conjugation",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 266,
+    "decl": "PhysProof.E8GeckCompactExponential.zero_derivation_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 267,
+    "decl": "PhysProof.E8GeckCompactExponential.nonidentity_motion_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactExponential",
+    "line": 268,
+    "decl": "PhysProof.E8GeckCompactExponential.identityComponent_nontrivial_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 447,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.kernel_eq_derivation_image",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 448,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.complement_rigidity",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 449,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.slice_strict_derivative",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 450,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.sliceInverse_strict_derivative",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 451,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.aut_local_exponential",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 452,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.exponential_locally_injective",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 453,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.identity_not_kernel_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 454,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.nonzero_kernel_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactLocalSlice",
+    "line": 455,
+    "decl": "PhysProof.E8GeckCompactLocalSlice.zero_map_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 464,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.differenceSpan_lie",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 465,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.differences_span_top",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 466,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.commutatorCurve_strict_derivative",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 467,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.normal_parametrization",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 468,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.normal_isOpen",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 469,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.groupSimple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 470,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.noncommuting_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 471,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.center_eq_bot",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactGroupSimplicity",
+    "line": 472,
+    "decl": "PhysProof.E8GeckCompactGroupSimplicity.trivial_subgroup_not_open",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 80,
+    "decl": "PhysProof.E8GeckCompactSimple.noSmallSubgroups",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 81,
+    "decl": "PhysProof.E8GeckCompactSimple.compactSimple",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 82,
+    "decl": "PhysProof.E8GeckCompactSimple.normal_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 83,
+    "decl": "PhysProof.E8GeckCompactSimple.center_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 84,
+    "decl": "PhysProof.E8GeckCompactSimple.motion_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 85,
+    "decl": "PhysProof.E8GeckCompactSimple.identity_neighborhood_control",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "module": "E8GeckCompactSimple",
+    "line": 86,
+    "decl": "PhysProof.E8GeckCompactSimple.abelian_excluded",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "owned_module_warnings": {
+   "E8GeckCompactComplexification": {
+    "module-system import notice": 6,
+    "header linter (copyright)": 1,
+    "deprecated: TensorProduct.induction_on": 4
+   },
+   "E8GeckCompactSimplicity": {
+    "module-system import notice": 2,
+    "header linter (copyright)": 1,
+    "deprecated: TensorProduct.induction_on": 7,
+    "deprecated: Submodule.IsCompl.projection": 1,
+    "deprecated: Submodule.IsCompl.projection_eq_self_iff": 4,
+    "deprecated: Submodule.IsCompl.projection_apply_mem": 5,
+    "deprecated: Submodule.IsCompl.projection_apply_eq_zero_iff": 1,
+    "deprecated: Submodule.IsCompl.projection_add_projection_eq_self": 1,
+    "linter suggestion (Try this)": 1
+   },
+   "E8GeckCompactAutomorphism": {
+    "header linter (copyright)": 1
+   },
+   "E8GeckCompactDerivation": {
+    "module-system import notice": 4,
+    "header linter (copyright)": 1,
+    "linter suggestion (Try this)": 1
+   },
+   "E8GeckCompactExponential": {
+    "module-system import notice": 4,
+    "header linter (copyright)": 1
+   },
+   "E8GeckCompactLocalSlice": {
+    "module-system import notice": 4,
+    "header linter (copyright)": 1,
+    "deprecated: ContinuousLinearMap.sub_apply": 2,
+    "deprecated: ContinuousLinearMap.add_apply": 2,
+    "deprecated: ContinuousLinearMap.smul_apply": 1,
+    "deprecated: ContinuousLinearMap.zero_apply": 3,
+    "deprecated: ContinuousLinearMap.one_apply": 2,
+    "deprecated: Submodule.coe_norm": 1,
+    "deprecated: Submodule.linearProjOfIsCompl": 1,
+    "deprecated: Submodule.IsCompl.projection_apply_mem": 1,
+    "deprecated: Submodule.IsCompl.projection_add_projection_eq_self": 1,
+    "deprecated: ContinuousLinearMap.mul_apply": 1,
+    "deprecated: Submodule.linearProjOfIsCompl_apply_left": 1,
+    "deprecated: Submodule.IsCompl.projection_apply_eq_zero_iff": 1,
+    "deprecated: ContinuousLinearMap.neg_apply": 1
+   },
+   "E8GeckCompactGroupSimplicity": {
+    "module-system import notice": 6,
+    "header linter (copyright)": 1,
+    "linter suggestion (Try this)": 3,
+    "deprecated: ContinuousLinearMap.one_apply": 2,
+    "deprecated: ContinuousLinearMap.add_apply": 1,
+    "deprecated: ContinuousLinearMap.sum_apply": 1
+   },
+   "E8GeckCompactSimple": {
+    "header linter (copyright)": 1,
+    "linter suggestion (Try this)": 1
+   }
+  },
+  "admission_warnings": [],
+  "committed_log": "build-replay.log",
+  "committed_log_sha256": "2eb1f2ab550e469948e24b231b4146c6096b1040277475ef34ec34eb59f0dce5"
+ },
+ "assert_pure_kernel_guards": {
+  "per_file": {
+   "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean": 25,
+   "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean": 30,
+   "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean": 41,
+   "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean": 27,
+   "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean": 31,
+   "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean": 54,
+   "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean": 47,
+   "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean": 8
+  },
+  "total": 263,
+  "note": "assert_pure_kernel throws an elaboration error on any axiom beyond propext, Classical.choice, Quot.sound (PhysProof/Util/AssertPureKernel.lean:60-76); 0 build errors means every guard passed"
+ },
+ "print_axioms_summary": {
+  "count": 64,
+  "source_print_axioms_commands": {
+   "E8GeckCompactComplexification": 8,
+   "E8GeckCompactSimplicity": 8,
+   "E8GeckCompactAutomorphism": 8,
+   "E8GeckCompactDerivation": 6,
+   "E8GeckCompactExponential": 9,
+   "E8GeckCompactLocalSlice": 9,
+   "E8GeckCompactGroupSimplicity": 9,
+   "E8GeckCompactSimple": 7
+  },
+  "count_matches_source": true,
+  "only_standard_three": true,
+  "offenders": []
+ },
+ "ok": true
+}

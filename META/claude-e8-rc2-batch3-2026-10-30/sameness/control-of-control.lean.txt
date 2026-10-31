@@ -1,0 +1,22 @@
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimple
+/-! Value sameness for the two CompactLocalSlice definition bodies respelled in RC2
+(`projectKernel`, `projectComplement`), plus `idealProjection`, whose unchanged text now resolves
+through Mathlib's deprecated alias. This one file is compiled unchanged against the Lean 4.30 build
+of the cutoff and against the RC2 port. Each right-hand side uses only constants that exist under
+the same names and signatures in both Mathlib versions (`Submodule.subtype`, `LinearMap.fst`,
+`Submodule.prodEquivOfIsCompl`), and in both versions the projection is defined as
+`p.subtype ∘ₗ (LinearMap.fst R p q ∘ₗ ↑(prodEquivOfIsCompl p q h).symm)`
+(4.30 Projection.lean:141-151, RC2 Projection.lean:125-138). So `rfl` in both versions shows
+that each definition has the same value in both. -/
+open PhysProof.E8GeckCompactLocalSlice PhysProof.E8GeckCompactDual PhysProof.E8GeckCompactSimplicity
+-- the lakefile sets maxHeartbeats = 500000 for the whole library; a bare `lean` run needs it explicitly
+set_option maxHeartbeats 500000
+
+-- control of the control: with the CORRECT expression, fail_if_success must error
+example : True := by
+  fail_if_success
+    have : projectKernel = LinearMap.toContinuousLinearMap
+      (kernel.subtype ∘ₗ (LinearMap.fst ℝ kernel complement ∘ₗ
+        ↑(Submodule.prodEquivOfIsCompl kernel complement isCompl_kernel_complement).symm)) := rfl
+  trivial
+
