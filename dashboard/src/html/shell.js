@@ -63,7 +63,6 @@ const HTML_HEAD = `<!DOCTYPE html>
 <link rel="alternate" type="application/rss+xml" title="PhysProof Heartbeats" href="/heartbeats.xml">
 ${FONT_HEAD}
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" integrity="sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js" integrity="sha384-trt5UkaI73mRdcngswspDe4cRMaS9HcWgFr+IgtdUGBbsS4/9FF7MDIX7xl+O9zI" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
 `;
@@ -128,76 +127,6 @@ const HTML_BODY = `
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('doc-modal')">&times;</button>
     <div class="modal-body" id="doc-modal-body">Loading...</div>
-  </div>
-</div>
-
-<div id="fun100-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('fun100-modal')">&times;</button>
-    <div class="modal-body" id="fun100-body">Loading Fun-100-Done...</div>
-  </div>
-</div>
-
-<div id="crazy200-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('crazy200-modal')">&times;</button>
-    <div class="modal-body" id="crazy200-body">Loading Crazy-200-Done...</div>
-  </div>
-</div>
-
-<div id="curious300-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('curious300-modal')">&times;</button>
-    <div class="modal-body" id="curious300-body">Loading Curious-300-Done...</div>
-  </div>
-</div>
-
-<div id="deep400-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('deep400-modal')">&times;</button>
-    <div class="modal-body" id="deep400-body">Loading Deep-400-Done...</div>
-  </div>
-</div>
-
-<div id="honest500-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('honest500-modal')">&times;</button>
-    <div class="modal-body" id="honest500-body">Loading Honest-500-Done...</div>
-  </div>
-</div>
-
-<div id="patient600-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('patient600-modal')">&times;</button>
-    <div class="modal-body" id="patient600-body">Loading Patient-600-Done...</div>
-  </div>
-</div>
-
-<div id="lucid700-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('lucid700-modal')">&times;</button>
-    <div class="modal-body" id="lucid700-body">Loading Lucid-700-Done...</div>
-  </div>
-</div>
-
-<div id="building800-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('building800-modal')">&times;</button>
-    <div class="modal-body" id="building800-body">Loading Building-800-Done...</div>
-  </div>
-</div>
-
-<div id="statement-audit-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('statement-audit-modal')">&times;</button>
-    <div class="modal-body" id="statement-audit-body" style="white-space:normal;line-height:1.7;font-size:12px">Loading Statement Audit...</div>
-  </div>
-</div>
-
-<div id="telescope-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('telescope-modal')">&times;</button>
-    <div class="modal-body" id="telescope-body" style="white-space:normal;line-height:1.7;font-size:12px">Loading The Formalization Telescope...</div>
   </div>
 </div>
 
@@ -325,34 +254,6 @@ const HTML_BODY = `
   </div>
 </div>
 
-<div id="energy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('energy-modal')">&times;</button>
-    <div class="modal-body" id="energy-modal-body"></div>
-  </div>
-</div>
-
-<div id="entropy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('entropy-modal')">&times;</button>
-    <div class="modal-body" id="entropy-modal-body"></div>
-  </div>
-</div>
-
-<div id="spectral-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('spectral-modal')">&times;</button>
-    <div class="modal-body" id="spectral-modal-body"></div>
-  </div>
-</div>
-
-<div id="darwinism-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('darwinism-modal')">&times;</button>
-    <div class="modal-body" id="darwinism-modal-body"></div>
-  </div>
-</div>
-
 <div id="proof-kind-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content modal-content-report">
     <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('proof-kind-modal')">&times;</button>
@@ -367,13 +268,6 @@ const HTML_BODY = `
   </div>
 </div>
 
-<div id="effort-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('effort-modal')">&times;</button>
-    <div class="modal-body" id="effort-modal-body" style="white-space:normal"></div>
-  </div>
-</div>
-
 <div id="emission-analytics-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content modal-content-report">
     <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('emission-analytics-modal')">&times;</button>
@@ -381,24 +275,10 @@ const HTML_BODY = `
   </div>
 </div>
 
-<div id="unblocked-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('unblocked-modal')">&times;</button>
-    <div class="modal-body" id="unblocked-modal-body"></div>
-  </div>
-</div>
-
 <div id="blocked-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content modal-content-report">
     <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('blocked-modal')">&times;</button>
     <div class="modal-body" id="blocked-modal-body"></div>
-  </div>
-</div>
-
-<div id="stuck-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('stuck-modal')">&times;</button>
-    <div class="modal-body" id="stuck-modal-body"></div>
   </div>
 </div>
 
@@ -500,15 +380,18 @@ ${CLIENT_APP_JS}
   }
   .hyp-panel-toggle:hover { background: var(--amber); color: #000; }
   .hyp-panel-toggle.open { right: 360px; }
+  /* Closed, the panel is off-screen; visibility keeps its link and filter out
+     of the tab order. The delayed visibility change lets the slide-out finish. */
   .hyp-panel {
     position: fixed; top: 0; right: -360px; z-index: 9998;
     width: 360px; height: 100vh;
     background: var(--bg1); border-left: 1px solid var(--border);
-    transition: right 0.25s ease;
+    visibility: hidden;
+    transition: right 0.25s ease, visibility 0s linear 0.25s;
     overflow: hidden;
     display: flex; flex-direction: column;
   }
-  .hyp-panel.open { right: 0; }
+  .hyp-panel.open { right: 0; visibility: visible; transition: right 0.25s ease; }
   .hyp-panel-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 14px; border-bottom: 1px solid var(--border);
@@ -591,14 +474,14 @@ ${CLIENT_APP_JS}
   .hyp-card.is-reply { border-left-color: var(--cyan); opacity: 0.85; }
 </style>
 
-<button class="hyp-panel-toggle" id="hyp-toggle" title="Annotations">&#9998;</button>
-<div class="hyp-panel" id="hyp-panel">
+<button class="hyp-panel-toggle" id="hyp-toggle" title="Annotations" aria-label="Annotations" aria-controls="hyp-panel" aria-expanded="false">&#9998;</button>
+<div class="hyp-panel" id="hyp-panel" role="region" aria-label="Annotations">
   <div class="hyp-panel-header">
     <span>Annotations</span>
     <a href="https://hypothes.is/users/mischa" target="_blank" rel="noopener noreferrer">Open in Hypothesis &#x2197;</a>
   </div>
   <div class="hyp-panel-meta" id="hyp-meta">
-    <input type="text" id="hyp-search" placeholder="filter by text/tag/uri..." />
+    <input type="text" id="hyp-search" placeholder="filter by text/tag/uri..." aria-label="Filter annotations" />
   </div>
   <div class="hyp-panel-list" id="hyp-list">
     <div class="hyp-loading">Click the pencil to load annotations</div>
@@ -717,7 +600,10 @@ ${CLIENT_APP_JS}
     toggle.addEventListener("click", function () {
       var open = panel.classList.toggle("open");
       toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.innerHTML = open ? "&#10005;" : "&#9998;";
+      // Focus left inside the closing panel would sit on a hidden control.
+      if (!open && panel.contains(document.activeElement)) toggle.focus();
       if (open && !loaded) {
         loaded = true;
         loadAnnotations();
@@ -769,9 +655,12 @@ export function buildSpaHtml(opts) {
     + COMPONENT_CSS + '\n'
     + PAPER_CSS + '\n'
     + LEAN_REFS_CSS + '\n'
-    // LAST: the responsive tier model owns phone/tablet/desktop-narrow layout.
-    // Later in the cascade means it wins at equal specificity without
-    // !important. See dashboard/src/styles/responsive.js.
+    // The responsive tier model comes after the legacy sheets above, so it
+    // beats them at equal specificity. It is not the last word: the feature
+    // sheets below, the #pp-design-system contract (FOUNDATION, APP_DESIGN,
+    // PAPER_FEATURE) and CSS that views install at run time (Progress and
+    // Roadmap insert theirs just before the contract) all follow it and win
+    // ties. See "Shared sources" in dashboard/DESIGN.md.
     + RESPONSIVE_CSS + '\n'
     + SESSION_CONTINUITY_CSS + '\n'
     + SURFACE_REFRESH_CSS + '\n'

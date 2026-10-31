@@ -1,9 +1,11 @@
 // Responsive tier model (session 851).
 //
-// One place that owns how the dashboard behaves at each viewport tier. It is
-// appended LAST in shell.js, so equal-specificity rules here win over base.js /
-// components.js without needing !important; !important appears only where an
-// INLINE style set by JS has to be beaten (each such rule says which one).
+// The legacy sheets' tier rules. It follows base.js and components.js in the
+// head style, so equal-specificity rules here win over them without needing
+// !important; !important appears only where an INLINE style set by JS has to
+// be beaten (each such rule says which one). It is not last: the later sheets
+// and the design-system contract, which has its own header and touch-target
+// tier rules, follow it (order in dashboard/DESIGN.md, Shared sources).
 //
 // The three tiers, matching the JS predicate _isCompact() in client-app.js:
 //
@@ -21,7 +23,7 @@
 // Hazard note: never type a raw backtick in this file, not even inside a
 // comment and not even in a matched pair -- an even pair silently evaluates
 // the whole stylesheet to 0 and blanks it with a clean build (s584).
-export const RESPONSIVE_CSS = `
+export const RESPONSIVE_CSS = String.raw`
 /* ===================================================================== */
 /* == HEADER LAYOUT (<=1279): compact tiers AND narrow desktop ========= */
 /* ===================================================================== */
@@ -143,7 +145,7 @@ export const RESPONSIVE_CSS = `
 /* Text inputs at 16px on touch devices: anything smaller makes iOS Safari
    zoom the layout viewport on focus, which strands the rest of the page. */
 @media (max-width: 1023px) and (pointer: coarse) {
-  .search-bar input, #graph-search, #cmdk-input, .lean-search, .lean-outline-filter, #hyp-search { font-size: 16px !important; }
+  #graph-search, #cmdk-input, .lean-search, .lean-outline-filter, #hyp-search { font-size: 16px !important; }
 }
 
 /* ===================================================================== */
@@ -251,7 +253,6 @@ export const RESPONSIVE_CSS = `
 /* ===================================================================== */
 @media (min-width: 1024px) and (max-width: 1279px) {
   #stickbug-canvas, .stickbug-speech { display: none !important; }
-  .search-bar input { width: 150px; }
   .main-3col { grid-template-columns: 1fr 300px; }
   .pp-stats { margin-left: 0; }
 }
@@ -366,7 +367,7 @@ export const RESPONSIVE_CSS = `
   .mreport-title, .mreport-updated, .mreport-section-title, .mreport-mission-label,
   .mreport-glance-label, .mreport-glance-sub, .mreport-drill-tag,
   .mreport-drill-secondary, .mreport-related-chip, .mreport-prose table th,
-  .vz-fact-label, .vz-badge, .vz-legend, .vz-foot, .vz-links,
+  .vz-fact-label, .vz-legend, .vz-foot, .vz-links,
   .hst-cap, .hst-chip, .hst-cm-head, .hst-cm-l, .hst-cm-side, .hst-cm-side span,
   .hst-step-n, .hst-step-c, .hst-step-d, .hst-layer-d, .hst-here, .hst-up,
   .hst-led-cnt, .hst-fix span,
@@ -376,7 +377,7 @@ export const RESPONSIVE_CSS = `
   .lean-sorry-badge, .lean-search-count,
   .analytics-periods button, .analytics-stat-label,
   .intel-link, .legend-item, .search-result-file, .search-result-score,
-  .cp-node, .hardnow-stars, .hardnow-att, .hardnow-more, .pp-progress-pct,
+  .hardnow-stars, .hardnow-att, .hardnow-more, .pp-progress-pct,
   .pp-stat-sub, .detail-empty, .wheeler-text, .fierce-text, .self-ref-footer,
   .graph-list-empty, .sorry-card-badge, .sorry-card-file, .sorry-filter-label,
   .feed-title, .feed-lens-pill, .feed-count, .hardnow-decl, .hardnow-sep,
@@ -399,7 +400,7 @@ export const RESPONSIVE_CSS = `
   .mreport-prose, .mreport-prose code, .mreport-prose table,
   .mreport-prose details summary, .mreport-hook, .mreport-mission,
   .mreport-refs, .mreport-drill-row, .mreport-drill-primary, .mreport-formula,
-  .vz-domrow, .vz-exp-row, .vz-upcard,
+  .vz-domrow, .vz-exp-row,
   .hst-h, .hst-why, .hst-code, .hst-limits li, .hst-limits code, .hst-ask,
   .hst-det summary, .hst-layer-t, .hst-step-t,
   .rg-gap,
@@ -463,14 +464,14 @@ export const RESPONSIVE_CSS = `
   .mreport-title, .mreport-updated, .mreport-section-title, .mreport-mission-label,
   .mreport-glance-label, .mreport-glance-sub, .mreport-drill-tag,
   .mreport-drill-secondary, .mreport-related-chip, .mreport-prose table th,
-  .vz-fact-label, .vz-badge, .vz-legend, .vz-foot, .vz-links,
+  .vz-fact-label, .vz-legend, .vz-foot, .vz-links,
   .hst-cap, .hst-chip, .hst-cm-head, .hst-cm-l, .hst-cm-side, .hst-cm-side span,
   .hst-step-n, .hst-step-c, .hst-step-d, .hst-layer-d, .hst-led-cnt,
   .rg-gap th, .rg-cut, .rg-term,
   .lean-meta-bar, .lean-outline-ns, .lean-outline-kind, .lean-outline-flag,
   .lean-anno-mark, .lean-anno-axiom, .lean-anno-tag, .lean-sorry-badge,
   .analytics-periods button, .analytics-stat-label,
-  .intel-link, .legend-item, .cp-node, .detail-empty,
+  .intel-link, .legend-item, .detail-empty,
   .hardnow-stars, .hardnow-att, .hardnow-more, .pp-progress-pct, .pp-stat-sub { font-size: 12px !important; }
 
   .detail-content, .detail-meta, .detail-narrative, .detail-desc, .detail-dep,
@@ -485,7 +486,7 @@ export const RESPONSIVE_CSS = `
   .mreport-prose, .mreport-prose code, .mreport-prose table,
   .mreport-prose details summary, .mreport-hook, .mreport-mission,
   .mreport-refs, .mreport-drill-row, .mreport-drill-primary,
-  .vz-domrow, .vz-exp-row, .vz-upcard,
+  .vz-domrow, .vz-exp-row,
   .hst-h, .hst-why, .hst-code, .hst-limits li, .hst-ask, .hst-layer-t, .hst-step-t,
   .rg-gap, .lean-outline-list, .lean-outline-filter, .lean-sorry-bar,
   .analytics-table table, .search-result-snippet, .sorry-item, .sorry-meta { font-size: 13px !important; }
