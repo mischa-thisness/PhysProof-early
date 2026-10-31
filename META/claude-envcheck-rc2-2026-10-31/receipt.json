@@ -1,0 +1,122 @@
+{
+ "investigation": "claude-envcheck-rc2-investigation-2026-10-31",
+ "date": "2026-10-31",
+ "checkout": "integration worktree at origin/main 8662eb646 (oleans from the RC2 full build, 20,407 jobs)",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "trusted_libraries": {
+  "LeanChecker.olean": "b3f1987d8d618cbe990dd1243118f1e761bdfcbebe84bde879cccf96e1320f40",
+  "Lean/Replay.olean": "762948882fd4c2afb72f615010b2509625028af82944eaa754c89d58545d4e2e"
+ },
+ "adapter": {
+  "path": "scripts/EnvcheckCoverage.lean",
+  "sha256": "928013ba65497ea535c941c798a706a7babbfdd1342f13a1bb1e053c7635789f"
+ },
+ "symptom": "make envcheck-force: 'bundled replay helper failed (exit -11)'; same with ulimit -s unlimited",
+ "minimal_reproductions": [
+  {
+   "what": "adapter, replay action, one module per run",
+   "modules": [
+    "PhysProof.Foundations.Convention"
+   ],
+   "exit": 0
+  },
+  {
+   "what": "adapter, replay action, one module per run",
+   "modules": [
+    "PhysProof"
+   ],
+   "exit": 0
+  },
+  {
+   "what": "adapter, replay action, one module per run",
+   "modules": [
+    "PhysProof.Algebra.LieGroup.CompactSimple"
+   ],
+   "exit": 0
+  },
+  {
+   "what": "adapter, replay action, one module per run",
+   "modules": [
+    "PhysProof.Algebra.LieGroup.E8CartanGeometry"
+   ],
+   "exit": 0
+  },
+  {
+   "what": "adapter, replay action, two modules in one process",
+   "modules": [
+    "PhysProof.Foundations.Convention",
+    "PhysProof.Foundations.Units"
+   ],
+   "exit": 139
+  },
+  {
+   "what": "adapter, replay action, the same module twice in one process",
+   "modules": [
+    "PhysProof.Foundations.Convention",
+    "PhysProof.Foundations.Convention"
+   ],
+   "exit": 139
+  },
+  {
+   "what": "adapter, replay action, two modules in one process",
+   "modules": [
+    "PhysProof.Algebra.LieGroup.CompactSimple",
+    "PhysProof.Algebra.LieGroup.E8CartanGeometry"
+   ],
+   "exit": 139
+  },
+  {
+   "what": "stock toolchain binary: lake env leanchecker A B",
+   "modules": [
+    "PhysProof.Foundations.Convention",
+    "PhysProof.Foundations.Units"
+   ],
+   "exit": 139
+  },
+  {
+   "what": "stock toolchain binary: lake env leanchecker A",
+   "modules": [
+    "PhysProof.Foundations.Convention"
+   ],
+   "exit": 0
+  },
+  {
+   "what": "freeregions-variant.lean.txt, PROBE_MODE=upstream (calls LeanChecker.replayFromImports)",
+   "modules": [
+    "PhysProof.Foundations.Convention",
+    "PhysProof.Foundations.Units"
+   ],
+   "exit": 139
+  },
+  {
+   "what": "freeregions-variant.lean.txt, PROBE_MODE=free (verbatim copy of replayFromImports)",
+   "modules": [
+    "PhysProof.Foundations.Convention",
+    "PhysProof.Foundations.Units"
+   ],
+   "exit": 139
+  },
+  {
+   "what": "freeregions-variant.lean.txt, PROBE_MODE=nofree (the same copy without the final env.freeRegions)",
+   "modules": [
+    "PhysProof.Foundations.Convention",
+    "PhysProof.Foundations.Units"
+   ],
+   "exit": 0
+  }
+ ],
+ "full_replay_one_process_per_module": {
+  "modules": 1061,
+  "module_list_sha256": "3ecfe258f7f90d684941b6721bca4c079df890d3b5fb39039e03139e336488b1",
+  "workers": 3,
+  "wall_seconds": 1062,
+  "exit_0": 1061,
+  "envelopes": {
+   "information": 1061
+  },
+  "errors_or_warnings": 0,
+  "each_run_replayed_exactly_its_own_module": true,
+  "bundled_replayFromImports_unchanged": true,
+  "harness": "per-module-replay.sh.txt (xargs -P 3 -n 1 over .lake/envcheck-modules.txt)"
+ }
+}
