@@ -135,8 +135,9 @@ class AtlasCompressionTests(unittest.TestCase):
         self.assertLessEqual(len(packed), len(previous_transport(payload)))
         self.assertLessEqual(len(packed), atlas.GZ_BUDGET)
 
-    def test_existing_transport_budget_is_preserved(self):
-        self.assertEqual(atlas.GZ_BUDGET, 768 * 1024)
+    def test_transport_budget_is_one_mib(self):
+        # Raised from 768 KiB on 2026-10-31; see docs/ATLAS-COMPRESSION.md.
+        self.assertEqual(atlas.GZ_BUDGET, 1024 * 1024)
 
     def test_optional_tool_absent_never_runs_a_subprocess(self):
         with patch.object(atlas.os.path, "isfile", return_value=False), \

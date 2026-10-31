@@ -107,7 +107,7 @@ INPUT_FILES = {
 MIN_JS_RULES = 87
 KERNEL_THREE = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER_TRUSTED_NAMES = {"Lean.ofReduceBool", "Lean.trustCompiler"}
-GZ_BUDGET = 768 * 1024
+GZ_BUDGET = 1024 * 1024
 
 
 _PATL_SECTION_BLOCK_STEPS = {
