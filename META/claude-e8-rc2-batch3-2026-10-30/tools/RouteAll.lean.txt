@@ -1,0 +1,74 @@
+import Lean
+open Lean Meta
+
+/-! Cross-version route check: import the named modules and emit, for every non-internal constant
+declared in them, the constants used by its type and (for non-Prop definitions) by its value,
+split into two sets:
+* `inst`: instances, class-parent/field projections and class constructors (the instance route);
+* `core`: every other constant (what the statement or definition is about).
+Run once against the Lean 4.30 build of the cutoff and once against the RC2 port. Equal `core`
+sets mean the two elaborations name the same mathematical constants; differences confined to
+`inst` are instance-route drift. Auxiliary `_proof_N`/`match_N`/`eq_N`/`eq_def` names are dropped, since
+their numbering is version-specific. Private declarations are kept (their mangled prefix names the
+module, which is the same in both versions). Works under both toolchains. -/
+
+def digitsAfter (s : String) (k : Nat) : Bool :=
+  let t := s.toList.drop k
+  !t.isEmpty && t.all Char.isDigit
+
+def isAux (n : Name) : Bool :=
+  n.components.any fun c => match c with
+    | .str _ s => s.startsWith "_proof_" || (s.startsWith "match_" && digitsAfter s 6)
+        || (s.startsWith "eq_" && digitsAfter s 3) || s == "eq_def"
+        || s.startsWith "_auxLemma" || s.startsWith "_simp_"
+    | _ => false
+
+def instish (env : Environment) (c : Name) : Bool :=
+  isInstanceCore env c ||
+  (match env.getProjectionFnInfo? c with | some i => i.fromClass | none => false) ||
+  (match env.find? c with
+    | some (.ctorInfo ci) => isClass env ci.induct
+    | _ => false)
+
+def split (env : Environment) (e : Expr) : Array String × Array String := Id.run do
+  let mut core : Array String := #[]
+  let mut inst : Array String := #[]
+  for c in e.getUsedConstants do
+    if isAux c then continue
+    if instish env c then inst := inst.push c.toString else core := core.push c.toString
+  return (core.qsort (· < ·), inst.qsort (· < ·))
+
+unsafe def mainImpl (args : List String) : IO UInt32 := do
+  match args with
+  | out :: mods =>
+    Lean.initSearchPath (← Lean.findSysroot)
+    enableInitializersExecution
+    let imports := mods.toArray.map fun m => ({ module := m.toName } : Import)
+    let env ← importModules imports {} (trustLevel := 1024) (loadExts := true)
+    let modIdxs := mods.filterMap fun m => env.getModuleIdx? m.toName
+    let ctx : Core.Context := { fileName := "<route>", fileMap := default, maxHeartbeats := 0, options := {} }
+    let st : Core.State := { env }
+    let mut lines : Array String := #[]
+    for (n, ci) in env.constants.map₁.toList do
+      let some idx := env.getModuleIdxFor? n | continue
+      unless modIdxs.contains idx do continue
+      let user := (privateToUserName? n).getD n
+      if user.isInternal || isAux n then continue
+      let modName := env.header.moduleNames[idx.toNat]!
+      let r ← (MetaM.run' (do try isProp ci.type catch _ => pure false)).toIO ctx st
+      let (isP, _) := r
+      let (tc, ti) := split env ci.type
+      let (vc, vi) : Array String × Array String := match ci with
+        | .defnInfo d => if isP then (#[], #[]) else split env d.value
+        | _ => (#[], #[])
+      let j := Json.mkObj [("module", toJson modName.toString), ("name", toJson n.toString),
+        ("levelParams", toJson ci.levelParams.length), ("isProp", toJson isP),
+        ("typeCore", toJson tc), ("typeInst", toJson ti),
+        ("valueCore", toJson vc), ("valueInst", toJson vi)]
+      lines := lines.push j.compress
+    IO.FS.writeFile out (String.intercalate "\n" (lines.qsort (· < ·)).toList ++ "\n")
+    IO.eprintln s!"ROUTE: {lines.size} constants from {modIdxs.length} modules -> {out}"
+    return 0
+  | _ => IO.eprintln "usage: out.jsonl Module..."; return 3
+
+def main (args : List String) : IO UInt32 := unsafe mainImpl args
