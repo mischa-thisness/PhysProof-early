@@ -30,8 +30,9 @@ theorem matrixHom_orthogonal {n : ℕ} (e : Vec n ≃ₗᵢ[ℝ] Vec n) :
     matrixHom n e * (matrixHom n e).transpose = 1 := by
   have h := e.toMatrix_mem_unitaryGroup (EuclideanSpace.basisFun (Fin n) ℝ)
     (EuclideanSpace.basisFun (Fin n) ℝ)
-  simpa only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_eq_transpose_of_trivial] using h
+  simp only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose,
+    Matrix.conjTranspose_eq_transpose_of_trivial] at h
+  convert h using 1 <;> rfl
 
 /-- A concrete orthogonal matrix acts by a Euclidean linear isometry. -/
 def isometryOfOrthogonal {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
@@ -171,8 +172,9 @@ theorem exists_even_reflection_factorization {n : ℕ} (A : SpecialOrthogonalGro
   obtain ⟨l, hl, he⟩ := (isometryOfOrthogonal A.val A.property.1).reflections_generate_dim
   have hp : A.val = (l.map reflectionMatrix).prod := by
     have h := congrArg (matrixHom n) he
-    simpa only [matrixHom_isometryOfOrthogonal, map_list_prod, List.map_map,
-      Function.comp_def, reflectionMatrix] using h
+    simp only [matrixHom_isometryOfOrthogonal, map_list_prod, List.map_map,
+      Function.comp_def] at h
+    convert h using 1 <;> rfl
   let t := l.filter fun v => v ≠ 0
   have ht : ∀ v ∈ t, v ≠ 0 := by
     intro v hv

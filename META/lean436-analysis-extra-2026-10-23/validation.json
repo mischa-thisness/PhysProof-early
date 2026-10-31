@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "base_commit": "605757b6b5949b6e1ef85ddffd59409516385f28",
+  "scope": "Lean4.36 compatibility for six existing analysis modules; statements and guards preserved",
+  "build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.DirichletBox",
+      "PhysProof.Analysis.Polynomial.RationalComplexRootBounds",
+      "PhysProof.Analysis.ComplexAnalysis.Hadamard.Products",
+      "PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle",
+      "PhysProof.Analysis.ModularTheory.TomitaFundamental",
+      "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness"
+    ],
+    "exit_code": 0,
+    "jobs": 7431,
+    "log": "META/lean436-analysis-extra-2026-10-23/build02.log",
+    "log_sha256": "2e5b71d54e3f8ac16a92a491aaeb246900e3f09576efacf991076d58a0904503",
+    "toolchain": "leanprover/lean4:v4.36.0-rc1",
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "sources": [
+    {
+      "path": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "sha256": "3d7e348d0847e8d83801b5cfeb4314c6f0bc2aa61fc810ce837b55257102eec7",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 9,
+      "assert_no_sorry_guards": 6,
+      "assert_pure_kernel_guards": 5
+    },
+    {
+      "path": "PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean",
+      "sha256": "34c47deb47b1a2ee95cc79f3ae1d1820e2b6e83718e340d011701c3018d28857",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 11,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 9
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean",
+      "sha256": "07f0e4d6578dbec8a7536b8685bacfbff5ab7a17c4a2dd72e36e04542038cfae",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 31,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 0
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean",
+      "sha256": "7de03b12c3420de5d7b06d4204c6bef9f588fa5ba737a7f50f8478eecf6f634c",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 43,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 0
+    },
+    {
+      "path": "PhysProof/Analysis/ModularTheory/TomitaFundamental.lean",
+      "sha256": "822cbb6ad9aa294a4446a1bb096e41067c6a4c0a47fc71a7a9a507fe82626758",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 21,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 0
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "sha256": "c309a6e6de822062deaca3e244faae7ab8f0925a79a5a78425c2c364f10a29d9",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 21,
+      "assert_no_sorry_guards": 1,
+      "assert_pure_kernel_guards": 3
+    }
+  ],
+  "remaining": "Integrate with root-owned4.36pins and build combined project. No new independent checker receipt for this batch."
+}

@@ -1,0 +1,77 @@
+{
+  "assembled_at": "2026-10-30T22:04:33.948023+00:00",
+  "task": "lean436-rc2-candidate-2026-10-30",
+  "owner": "Codex RC2 candidate assembly",
+  "branch": "codex/lean436-rc2-candidate-2026-10-30",
+  "authorization": "User explicitly requested assembly and publication of this exact main cutoff with the verified RC2 prep commit, for Gemini Argon and Claude to start isolated migration batches.",
+  "parents_in_order": [
+    "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+    "1e3df27e6fdc73faf0fde2af433aef6eec8e61ab"
+  ],
+  "merge_base": "d51a094084613af61f0ade24dea61fe793e8312c",
+  "automatic_merge_tree_before_this_report": "0457eab642157fe30d1da3efb0df0777d49c07ee",
+  "merge_conflicts": 0,
+  "manual_source_edits": false,
+  "overlapping_changed_paths": [
+    "README.md",
+    "docs/AUDIT-PROTOCOL.md"
+  ],
+  "parent_preservation": {
+    "main_exclusive_paths_match_parent": 3078,
+    "prep_exclusive_paths_match_parent": 2469,
+    "method": "Compared complete Git tree entries, including mode and object ID, for every exclusively changed path."
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "dependency_revisions": {
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "plausible": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+    "LeanSearchClient": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+    "importGraph": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+    "proofwidgets": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+    "aesop": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+    "Qq": "b0256621cb88178e9ad932a53633077b3029e621",
+    "batteries": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+    "Cli": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b"
+  },
+  "baseline_evidence": {
+    "commit": "1e3df27e6fdc73faf0fde2af433aef6eec8e61ab",
+    "full_build_receipt": "/home/mischa/.codex/verification/lean436-rc2-exact-build-2026-10-29/receipt.json",
+    "selected_kernel_receipt": "/home/mischa/.codex/verification/lean436-rc2-selected-2026-10-29/receipt.json",
+    "selected_kernel_receipt_sha256": "58bd76e9f092dcbce31df94ddca08e2ea9c8d94992ea20d11c34d503edcd418c",
+    "scope": "Receipts certify the prep commit only; they do not certify this merged candidate."
+  },
+  "candidate_validation": {
+    "full_lean_build": "pending worker migrations",
+    "selected_kernel_replay": "pending final combined commit",
+    "normal_git_hooks": "Required at merge commit; results recorded in the external publication receipt."
+  },
+  "worker_batches": {
+    "Gemini 4 Argon": {
+      "modules": [
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure"
+      ],
+      "validation": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure",
+      "follow_on": "PoissonSpatial Batch 2, then PoissonMinkowski"
+    },
+    "Claude": {
+      "modules": [
+        "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+        "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry",
+        "PhysProof.Algebra.LieGroup.E8FiniteRoots",
+        "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate",
+        "PhysProof.Algebra.LieGroup.E8RootSystem"
+      ],
+      "validation": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+      "follow_on": "Approved E8GeckConstruction LieAlgebra.Basis parameter update, then downstream E8Geck modules"
+    }
+  },
+  "worker_contract": "Branch isolated worktrees from the exact signed candidate SHA, acquire exact path claims, keep private writable .lake, preserve theorem statements, use LAKE_NO_EMIT=1 and the build wrapper, commit with normal hooks/signing, push and submit fixed SHAs with source-bound receipts. Do not advance the shared candidate branch directly.",
+  "next_integration_gate": "Review and integrate fixed worker submissions, run a full RC2 build and fresh selected-kernel verification on the final combined commit, then canonical integration checks under the designated main integrator.",
+  "documentation_followup": "Inherited README version references still say RC1. Canonical documentation refresh remains pending and is not evidence that this candidate has passed its combined build.",
+  "canonical_main_updated": false,
+  "site_published": false
+}

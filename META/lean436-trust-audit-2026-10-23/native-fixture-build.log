@@ -1,0 +1,8 @@
+ℹ [2/4] Built TrustFixture (1.3s)
+info: TrustFixture.lean:23:0: 'TrustFixture.pure' does not depend on any axioms
+info: TrustFixture.lean:24:0: 'TrustFixture.native' depends on axioms: [native._native.native_decide.ax_1_1]
+info: TrustFixture.lean:25:0: 'TrustFixture.alias' depends on axioms: [alias._native.decide.ax_1_1]
+info: TrustFixture.lean:26:0: 'TrustFixture.configured' depends on axioms: [configured._native.decide.ax_1_1]
+info: TrustFixture.lean:27:0: 'TrustFixture.bits' depends on axioms: [propext, Classical.choice, Quot.sound, bits._native.bv_decide.ax_1_5]
+info: TrustFixture.lean:28:0: 'TrustFixture.transitive' depends on axioms: [native._native.native_decide.ax_1_1]
+Build completed successfully (4 jobs).

@@ -322,7 +322,7 @@ theorem diagMeasure_compl_closedBall [Nontrivial H] (v : H) :
     calc diagMeasure T v K = RealRMK.rieszMeasure (diagPLM T v) K := rfl
     _ ≤ ENNReal.ofReal (diagPLM T v gc) := hcontent
     _ = 0 := by rw [hzero, ENNReal.ofReal_zero]
-  exact absurd (le_antisymm hle0 (zero_le _)) hK_pos.ne'
+  exact absurd (le_antisymm hle0 zero_le) hK_pos.ne'
 
 instance diagMeasure_isFiniteMeasure [Nontrivial H] (v : H) :
     IsFiniteMeasure (diagMeasure T v) := by
@@ -2149,6 +2149,7 @@ theorem isPiSystem_Icc' :
     IsPiSystem { S : Set ℝ | ∃ l u : ℝ, l ≤ u ∧ Set.Icc l u = S } := by
   have h := isPiSystem_Icc (α := ℝ) (ι := ℝ) (ι' := ℝ) id id
   convert h using 2
+  rfl
 
 /-- **Stage A** — with `U` a closed bounded interval, the composition law
 extends from intervals `S` to all Borel `S`. The predicate is routed through
@@ -2772,7 +2773,7 @@ theorem inner_cfc_specProj_borel (g : C_c(ℝ, ℝ)) {C : ℝ}
           ((specProj T (⋃ i, f i)) y))) := by
       have := ((innerSL ℂ ((T.cfcApply ⇑g).toClm x)).continuous.tendsto
         ((specProj T (⋃ i, f i)) y)).comp hstrong
-      simpa only [Function.comp_def, innerSL_apply, map_sum] using this
+      simpa only [Function.comp_def, innerSL_apply_apply, map_sum] using this
     have hsum : ∀ v : H, HasSum (fun i => ∫ s in f i, g s ∂(diagMeasure T v))
         (∫ s in ⋃ i, f i, g s ∂(diagMeasure T v)) := by
       intro v
@@ -3224,7 +3225,7 @@ theorem integral_grid_indicator_sum (v : H) (c : ℕ → ℝ) (n : ℕ) :
         c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t) ∂(diagMeasure T v)
       = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
           c k * diagMass T v (gridCell n k) := by
-  rw [integral_finset_sum _ (fun k _ => integrable_grid_indicator T v n k (c k))]
+  rw [integral_finsetSum _ (fun k _ => integrable_grid_indicator T v n k (c k))]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   have hrw : (fun t => c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
       = (gridCell n k).indicator (fun _ => c k) := by
@@ -3257,7 +3258,7 @@ theorem integral_gridSymbol_mul (v : H) (n : ℕ) {φ : ℝ → ℝ} (hm : Measu
     rw [symbol_mul_indicator]
     exact (integrable_of_bdd T hm hb v).indicator (gridCell_measurable n k)
   simp only [gridSymbol_mul n φ]
-  rw [integral_finset_sum _ hint]
+  rw [integral_finsetSum _ hint]
   exact Finset.sum_congr rfl (fun k _ => integral_const_mul _ _)
 
 
@@ -3277,21 +3278,21 @@ theorem norm_stepApprox_sub_sq (n : ℕ) (x : H) :
       (diagMeasure T x) :=
     integrable_of_bdd T ((measurable_gridSymbol n).mul (measurable_gridSymbol n))
       (C := (n : ℝ) * n) (fun t => by
-        rw [Real.norm_eq_abs, abs_mul]
+        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
         exact mul_le_mul (abs_gridSymbol_le n t) (abs_gridSymbol_le n t)
           (abs_nonneg _) hn0) x
   have hcross : Integrable (fun t => gridSymbol n t * idCut T t)
       (diagMeasure T x) :=
     integrable_of_bdd T ((measurable_gridSymbol n).mul hidm)
       (C := (n : ℝ) * (specRadius T + 1)) (fun t => by
-        rw [Real.norm_eq_abs, abs_mul]
+        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
         have h2 : |idCut T t| ≤ specRadius T + 1 := by
           have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
         exact mul_le_mul (abs_gridSymbol_le n t) h2 (abs_nonneg _) hn0) x
   have hidsq : Integrable (fun t => idCut T t * idCut T t) (diagMeasure T x) :=
     integrable_of_bdd T (hidm.mul hidm)
       (C := (specRadius T + 1) * (specRadius T + 1)) (fun t => by
-        rw [Real.norm_eq_abs, abs_mul]
+        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
         have h2 : |idCut T t| ≤ specRadius T + 1 := by
           have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
         exact mul_le_mul h2 h2 (abs_nonneg _) hr0) x
@@ -3480,7 +3481,7 @@ theorem diagMeasure_compl_spectrum (v : H) :
     calc diagMeasure T v K = RealRMK.rieszMeasure (diagPLM T v) K := rfl
     _ ≤ ENNReal.ofReal (diagPLM T v gc) := hcontent
     _ = 0 := by rw [hzero, ENNReal.ofReal_zero]
-  exact absurd (le_antisymm hle0 (zero_le _)) hK_pos.ne'
+  exact absurd (le_antisymm hle0 zero_le) hK_pos.ne'
 
 /-- No mass off the spectrum. -/
 theorem diagMass_eq_zero_of_disjoint_spectrum (v : H) {S : Set ℝ}

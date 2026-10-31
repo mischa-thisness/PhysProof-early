@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "task": "lean436-scan-checks-2026-10-23",
+  "recorded_at": "2026-10-24T03:08:45.085299+00:00",
+  "scope": "Full cached ScanChecks target compilation and preserved native checks; not whole-project or strict six-kernel certification",
+  "full_target_passed": true,
+  "source_checkpoint": "a369a128bb43e71985160b2d1419c48641086c83",
+  "jobs": 1801,
+  "elapsed_seconds": 6655.643,
+  "command_receipt_sha256": "f6aea13d984098fa0a785ee8db8ad3bd19de69969b5397c49ff8d1dba2e4de5c",
+  "log_sha256": "d7e84e445348a1d92e4ccd095b2a98cbb308fba2ea8289245a448db4df03e12b",
+  "source_input_count": 906,
+  "source_inputs_unchanged": true,
+  "project_source_closure": {
+    "PhysProof.Foundations.ItFromBit.Brainfuck": {
+      "sha256": "50cdac2388f8a3aa404bdaadd5a4c52430e6b19309d2fb39b0b02c2e26298f9e",
+      "combined_sha256": "50cdac2388f8a3aa404bdaadd5a4c52430e6b19309d2fb39b0b02c2e26298f9e"
+    },
+    "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation": {
+      "sha256": "facb5300856b5e0a62286bb1f334c695d1386b56211b0c9ed351af32eea58a96",
+      "combined_sha256": "facb5300856b5e0a62286bb1f334c695d1386b56211b0c9ed351af32eea58a96"
+    },
+    "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames": {
+      "sha256": "9928f8269d7882f92a8038a10649a0f08582cdad1b6f53b342ce7ab7c2a53d8f",
+      "combined_sha256": "9928f8269d7882f92a8038a10649a0f08582cdad1b6f53b342ce7ab7c2a53d8f"
+    },
+    "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative": {
+      "sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9",
+      "combined_sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9"
+    },
+    "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks": {
+      "sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+      "combined_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461"
+    },
+    "PhysProof.Foundations.ItFromBit.GapDetector": {
+      "sha256": "4305c71fc7e1ebadec512bfdde142760eca590c0e9b57c490e30aff6a9fdb34d",
+      "combined_sha256": "4305c71fc7e1ebadec512bfdde142760eca590c0e9b57c490e30aff6a9fdb34d"
+    },
+    "PhysProof.Foundations.ItFromBit.Interpreter": {
+      "sha256": "d4bbd044086dddb8aeb2c4104eb672938d23bc10f3836c700690ba8e0a10c300",
+      "combined_sha256": "d4bbd044086dddb8aeb2c4104eb672938d23bc10f3836c700690ba8e0a10c300"
+    },
+    "PhysProof.Util.AssertPureKernel": {
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "combined_sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "current_setup_matches_import_preflight": true,
+  "setup_sha256": "734c62899d84e75daef9c0befbddacb59131766fdc7fec8ea08325a68c2472c0",
+  "import_module_count": 892,
+  "import_artifact_count": 4432,
+  "mid_run_imports_unchanged_at_completion": true,
+  "import_artifacts_match_combined": true,
+  "import_preflight_sha256": "3204812d7217b19895d5435115e0b07e0a67b809d6ea6293061b674eb29bb882",
+  "combined_head_at_comparison": "0ff852f031eb56166a86baabc062c53dc5cbabc6",
+  "pin_differences_at_completion": {
+    "quantumInfo": [
+      "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "abd2e3686654ea4790e44209f53e0404e7414c1e"
+    ]
+  },
+  "configuration_at_completion": {
+    "lean-toolchain": {
+      "preview_sha256": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+      "combined_sha256": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4"
+    },
+    "lakefile.toml": {
+      "preview_sha256": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+      "combined_sha256": "71a16acd766dd13ed22967dbe397d1eaa562684049c334a585cbd61a951d5277"
+    },
+    "lake-manifest.json": {
+      "preview_sha256": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+      "combined_sha256": "f4de0d8ccf6a3076f2b355de9b8b02717fc4309584c82f81d09bbb591b37455e"
+    }
+  },
+  "parsed_configuration_equal_except_outside_closure_quantuminfo_revision": true,
+  "pin_difference_scope": "Any QuantumInfo pin difference is outside the bound setup import closure; all used import artifacts match exactly.",
+  "lean_binary": {
+    "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean",
+    "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "version": "Lean (version 4.36.0-rc1, x86_64-unknown-linux-gnu, commit c9afcddf514a6772bd4d649f7cfc04eff0b9f15e, Release)"
+  },
+  "transfer_files": {
+    ".lake/build/lib/lean/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.ilean": {
+      "sha256": "34f5c9c978ad4cd916dc66a9a7ad83ebe7bb09ccccad6cf711f63cfc9f75f619",
+      "size": 100644
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.ilean.hash": {
+      "sha256": "338c61e0cb5b15d49ab6cd91639139438fcf1df2ff83ebd2bd964afccbd03a60",
+      "size": 16
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.olean": {
+      "sha256": "071a4f611fe19571cfd1152e2fb7080c3d0a3e2b91e5e7b2a944be2d370a6390",
+      "size": 1531008
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.olean.hash": {
+      "sha256": "4cdd2729351143b070af4878beaf1a6db99fff38220feb8c8b289afb38634a61",
+      "size": 16
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.trace": {
+      "sha256": "60da15ca59fd41857c7b722a8cc357506f75ad383c58d37aeaf02cb7d45660ea",
+      "size": 39818
+    },
+    ".lake/build/ir/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.c": {
+      "sha256": "5e6dec6d47918a1e9629667f6c6e0346b4494e6b978ecbcddebb96f75133749a",
+      "size": 174857
+    },
+    ".lake/build/ir/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.c.hash": {
+      "sha256": "6b6314c9d7deca7360e3323c9479e4373e5aaabf47cad3753e36a980d2966a69",
+      "size": 16
+    },
+    ".lake/build/ir/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.setup.json": {
+      "sha256": "734c62899d84e75daef9c0befbddacb59131766fdc7fec8ea08325a68c2472c0",
+      "size": 863156
+    }
+  },
+  "transfer_rule": "Coordinator copies these exact relative paths to its private .lake only after verifying hashes; Lake must independently accept target/import traces before the final full-project wrapper build.",
+  "sampled_resources": {
+    "sample_count": 103,
+    "first": {
+      "utc": "2026-10-24T01:22:27.041375+00:00",
+      "pid": 904632,
+      "start_ticks": "60093017",
+      "clock_ticks_per_second": 100,
+      "user_ticks": 46390,
+      "system_ticks": 242,
+      "minor_faults": 71992,
+      "major_faults": 3181,
+      "rss": "7344 kB",
+      "swap": "115972 kB",
+      "threads": "24",
+      "host_mem_available": "26242948 kB",
+      "read_bytes": 377352192,
+      "write_bytes": 0
+    },
+    "last": {
+      "utc": "2026-10-24T03:04:28.457858+00:00",
+      "pid": 904632,
+      "start_ticks": "60093017",
+      "clock_ticks_per_second": 100,
+      "user_ticks": 631508,
+      "system_ticks": 510,
+      "minor_faults": 104335,
+      "major_faults": 33884,
+      "rss": "9212 kB",
+      "swap": "156796 kB",
+      "threads": "24",
+      "host_mem_available": "25218332 kB",
+      "read_bytes": 801943552,
+      "write_bytes": 0
+    },
+    "max_sampled_rss_kib": 1123960,
+    "max_sampled_swap_kib": 156872,
+    "limits": "Sampling started after the build began; values are sampled observations, not lifetime maxima."
+  },
+  "independent_review_sha256": "3eaaf6a3e969140e027b709eddf0fffcbb344292e489bcdce46a5a7d34e959b4",
+  "limits": [
+    "Preserved native_decide checks still trust compiled evaluation.",
+    "Project import sources and artifacts match the compared combined checkout; this is not a whole-checkout clean rebuild.",
+    "The import-artifact comparison began mid-run; no pre-start hash claim is made for those compiled inputs."
+  ]
+}

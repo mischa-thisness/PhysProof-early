@@ -92,12 +92,11 @@ theorem projection_eq_energy_band :
         measurableSet_Ici).toClm := by
   apply ContinuousLinearMap.ext
   intro v
-  apply lp.ext
+  apply Subtype.ext
   funext n
-  change ((DirectSumBorelPVM.directSum (sectorPVM m)).proj (massiveBand m) _).toClm v n =
-    (((DirectSumBorelPVM.directSum (sectorPVM m)).marginalPVMB 0).proj
-      (Ici (2 * Real.pi * m)) measurableSet_Ici).toClm v n
-  rw [DirectSumBorelPVM.directSum_proj_apply, DirectSumBorelPVM.marginal_apply]
+  let x : Sector m n := v.1 n
+  change ((sectorPVM m n).proj (massiveBand m) (measurableSet_massiveBand m)).toClm x =
+    (((sectorPVM m n).marginalPVMB 0).proj (Ici (2 * Real.pi * m)) measurableSet_Ici).toClm x
   by_cases hn : n = 0
   · subst n
     rw [sector_zero m hm, ScalarJointSpectralGap.vacuum_sector_above_threshold_zero m hm]

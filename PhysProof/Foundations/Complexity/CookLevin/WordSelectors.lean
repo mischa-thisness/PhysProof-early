@@ -31,7 +31,7 @@ theorem tailTrace (bits : List Bool) :
   funext k
   cases k
   cases bits <;> simp [tailMachine, Machine.single]
-  exact ⟨fun _ => rfl, fun _ => rfl⟩
+  rfl
 
 noncomputable def tail : PolyProgram id id List.tail where
   machine := tailMachine

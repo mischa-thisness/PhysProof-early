@@ -32,7 +32,7 @@ def coordinatePair {n : ℕ} (j : Fin n) : Fin 2 ↪ Fin (n + 1) where
 @[simp] theorem coordinatePair_one {n : ℕ} (j : Fin n) : coordinatePair j 1 = j.succ := rfl
 
 theorem mul_star_of_norm_one (z : ℂ) (hz : ‖z‖ = 1) : z * star z = 1 := by
-  simpa only [hz, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) z
+  simpa only [hz, one_pow, RCLike.ofReal_one, starRingEnd_apply] using RCLike.mul_conj (K := ℂ) z
 
 /-- The two-dimensional determinant-one diagonal phase matrix. -/
 def phaseTwo (z : ℂ) (hz : ‖z‖ = 1) : SU 2 :=
@@ -167,8 +167,8 @@ theorem phaseProduct_complexPhase_ne_one :
     phaseProduct complexPhaseCoordinates complexPhaseCoordinates_norm ≠ 1 := by
   intro h
   have he := congrArg (fun A : SU 3 => A.val 1 1) h
-  dsimp only at he
   rw [phaseProduct_complexPhase] at he
+  change Complex.I = (1 : Matrix (Fin 3) (Fin 3) ℂ) 1 1 at he
   have hi : Complex.I = 1 := by simpa using he
   have him := congrArg Complex.im hi
   norm_num at him

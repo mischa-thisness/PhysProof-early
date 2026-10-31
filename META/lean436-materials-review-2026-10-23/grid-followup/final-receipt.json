@@ -1,0 +1,24 @@
+{
+  "task": "lean436-materials-review-2026-10-23",
+  "followup": "GridEdgeCircuit source review after final root12 compatibility port",
+  "prior_submission": "c4f363fd4e596ac9f328811181ceb0377f5b7b0a",
+  "reviewed_source_commit": "b39ee34c44d445a109ff535c854bdd04e3283d76",
+  "signed_dependency_merge": "9ab245d4fc7dd4ca1e8f8500769d811f967b5c2a",
+  "source_sha256": "50d567b7d6af9da71808f6c802108af345387fd8fdb7e4d223f885847f346e19",
+  "review": "One anonymous example adds EdgeSites and bellEdge unfolding. All seven named declaration headers and their proofs, computational data, guards and options are unchanged; application assumptions and open-area-law limit unchanged.",
+  "scope": [
+    "Papers/materials-technology/build.py",
+    "Papers/materials-technology/index.html",
+    "Papers/materials-technology/paper.md",
+    "Papers/materials-technology/claim-audit.json",
+    "META/lean436-materials-review-2026-10-23/grid-followup"
+  ],
+  "commands": [
+    "python3 Papers/materials-technology/build.py",
+    "python3 META/lean436-materials-review-2026-10-23/grid-followup/validate.py"
+  ],
+  "validation_sha256": "f1cd2c03c67253435de42aab7bf48c0368ee5e1c8b1344baabed8933b5452466",
+  "history": "Original reviews, the earlier three migration updates and all prior META receipts remain unchanged. New source review is appended.",
+  "evidence_grade": "Source/generator/syntax validation linked to author cached build42. No new Lean build, independent kernel replay, dashboard browser smoke or publication.",
+  "registry": "Renewed the same owner-reserved materials claim on its original branch/worktree; no canonical integrate or release action."
+}

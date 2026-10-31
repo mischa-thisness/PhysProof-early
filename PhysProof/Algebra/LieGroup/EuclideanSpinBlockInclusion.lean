@@ -185,9 +185,9 @@ theorem blockSpin_eq_one_iff {m n : ℕ} (g : Spin m) (h : Spin n) :
       rcases (vectorAction_kernel_iff h).mp hh with hh | hh
     · exact Or.inl ⟨Subtype.ext hg, Subtype.ext hh⟩
     · exact False.elim (hn (by simpa only [blockSpin_val, hg, hh, map_one, map_neg,
-        one_mul] using hpv))
+        one_mul, Submonoid.coe_one] using hpv))
     · exact False.elim (hn (by simpa only [blockSpin_val, hg, hh, map_one, map_neg,
-        mul_one] using hpv))
+        mul_one, Submonoid.coe_one] using hpv))
     · exact Or.inr ⟨hg, hh⟩
   · rintro (⟨rfl, rfl⟩ | ⟨hg, hh⟩)
     · exact map_one (blockSpin m n)
@@ -254,7 +254,10 @@ theorem gut_block_halfTurn_ne_one :
   intro h
   have hv := gut_block_halfTurn_action
   rw [h, map_one] at hv
+  change Fin.append (axis (0 : Fin 6)) (axis (0 : Fin 4)) =
+    Fin.append (-axis (0 : Fin 6)) (-axis (0 : Fin 4)) at hv
   have he := congrFun hv (Fin.castAdd 4 (0 : Fin 6))
+  rw [Fin.append_left, Fin.append_left] at he
   norm_num [axis] at he
 
 /-- The exact two-element kernel for the actual six-plus-four-dimensional product. -/

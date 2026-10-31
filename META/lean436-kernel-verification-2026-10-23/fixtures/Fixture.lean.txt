@@ -1,0 +1,7 @@
+namespace Fixture
+theorem result : 2 + 2 = 4 := rfl
+axiom unrelated : False
+theorem by_axiom : False := unrelated
+theorem by_sorry : 2 + 2 = 4 := by sorry
+theorem by_native : 2 + 2 = 4 := by native_decide
+end Fixture

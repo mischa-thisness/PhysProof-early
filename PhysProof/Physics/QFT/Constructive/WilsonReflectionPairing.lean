@@ -197,7 +197,7 @@ theorem matrixPairing_eq_sum [NeZero L] (ν : Fin d) (β : ℝ)
     integrable_scalarPairing (N := N) (d := d) (L := L) ν β
       (f := fun U => realEntry k (F U)) (g := fun U => realEntry k (G U))
       (boundedMeasurable_realEntry F hF k) (boundedMeasurable_realEntry G hG k)
-  have hsum := integral_finset_sum (μ := wilsonGibbs (N := N) (torusPlaquettes d L) β)
+  have hsum := integral_finsetSum (μ := wilsonGibbs (N := N) (torusPlaquettes d L) β)
     (s := (Finset.univ : Finset (Fin N × Fin N × Bool)))
     (f := fun k U => realEntry k (F U) * realEntry k (G (reflectConfig ν U)))
     (fun k _ => hi k)

@@ -58,8 +58,9 @@ theorem box_open : IsOpen box := by
 theorem box_bounded : Bornology.IsBounded box := by
   apply (Metric.isBounded_ball (x := (0 : MinkowskiSpace)) (r := 1)).subset
   intro x hx
-  simpa only [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff (by norm_num : (0 : ℝ) < 1),
-    Real.norm_eq_abs] using hx
+  simp only [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff (by norm_num : (0 : ℝ) < 1),
+    Real.norm_eq_abs]
+  exact hx
 
 theorem zero_mem_box : (0 : MinkowskiSpace) ∈ box := by simp [box]
 
@@ -127,6 +128,9 @@ theorem massShell_test_ne_zero (m : ℝ) (hm : 0 < m) :
   exact congr_fun
     ((Continuous.ae_eq_iff_eq (massShellMeasure m hm) hcont continuous_const).mp hae) 0
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] BoseFockSpace ScalarFockSpace
+
 /-- A centered nonscalar bounded observable lives in the actual bounded box algebra.
 Its positive variance is earned from a nonzero vacuum-to-one-particle coefficient. -/
 theorem local_observable_control (m : ℝ) (hm : 0 < m) :
@@ -144,13 +148,17 @@ theorem local_observable_control (m : ℝ) (hm : 0 < m) :
       FreeScalarLocalAlgebras.generator_mem m hm _ f (test_support _) t⟩
   let c := vacuumState m hm (embed m hm box U)
   let A : regionAlgebra m hm box := U - c • 1
+  have hemb : embed m hm box A = embed m hm box U - c • 1 := by
+    apply Subtype.ext; rfl
   have hA : vacuumState m hm (embed m hm box A) = 0 := by
-    simp [A, c, map_sub, map_smul]
+    rw [hemb, map_sub, (vacuumState m hm).map_smul, vacuumState_one,
+      smul_eq_mul, mul_one, sub_self]
+  have h0 : inner ℂ (segalField v Ω) Ω = 0 := segalField_vacuum_inner_zero v
   have hoff : inner ℂ (segalField v Ω)
       ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω) ≠ 0 := by
     have he : (A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω =
         ((segalUnitaryGroup v).U t).toClm Ω - c • Ω := rfl
-    rw [he, inner_sub_right, inner_smul_right, segalField_vacuum_inner_zero, mul_zero, sub_zero]
+    rw [he, inner_sub_right, inner_smul_right, h0, mul_zero, sub_zero]
     exact ht
   have hne : (A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω ≠ 0 := by
     intro h
@@ -161,7 +169,7 @@ theorem local_observable_control (m : ℝ) (hm : 0 < m) :
   · intro d hd
     apply hoff
     rw [hd, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply]
-    exact (inner_smul_right _ _ _).trans (by rw [segalField_vacuum_inner_zero, mul_zero])
+    exact (inner_smul_right _ _ _).trans (by rw [h0, mul_zero])
 
 #check test
 #check local_observable_control

@@ -455,7 +455,7 @@ theorem precision_tendsto_zero_of_rare (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
       ((tendsto_const_nhds.sub tendsto_id).mul tendsto_const_nhds)
   have hne : (0 * c + (1 - 0) * ε) ≠ 0 := by simpa using hε.ne'
   have h3 := h1.div h2 hne
-  simpa [precision] using h3
+  convert h3 using 1 <;> first | rfl | simp
 
 /-- **The false-pass rate a target precision requires.** For a base rate
     strictly between 0 and 1, a filter with completeness `c > 0` delivers
@@ -488,7 +488,7 @@ theorem searchSuccess_tendsto_one {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1) :
     Tendsto (searchSuccess p) atTop (𝓝 1) := by
   have h := tendsto_pow_atTop_nhds_zero_of_lt_one (sub_nonneg.2 hp1) (by linarith : 1 - p < 1)
   have h' := (tendsto_const_nhds (x := (1 : ℝ))).sub h
-  simpa [searchSuccess] using h'
+  convert h' using 1 <;> first | rfl | simp
 
 /-- **Completeness below one still drives success to one.** Retrying against
     a sound verifier that accepts each good attempt with probability

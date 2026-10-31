@@ -57,6 +57,7 @@ theorem vacuum_inner_pureFock_succ (n : ℕ) (v : Fin (n + 1) → h) :
   rw [pureFock_succ]
   exact vacuum_inner_creation _ (pureFock_mem_finiteParticle h n _)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Contraction recursion lifts one-particle coefficient decay to every
     positive-degree pure tensor. The testing tensor may have any degree. -/
 theorem tendsto_inner_pureFock
@@ -102,8 +103,9 @@ theorem tendsto_inner_pureFock
           simpa only [mul_zero] using hc.mul
             (ih (m + 1) (by omega) (Fin.tail v) (fun i => w (j.succAbove i))
               (fun i => hv i.succ) (fun i => hw (j.succAbove i)))
-      simpa only [Finset.sum_const_zero] using tendsto_finset_sum Finset.univ (fun j _ => hs j)
+      simpa only [Finset.sum_const_zero] using tendsto_finsetSum Finset.univ (fun j _ => hs j)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Any fixed positive-degree pure tensor has weakly null orbit under the
     actual bounded covariance implementers, against every completed vector. -/
 theorem tendsto_inner_orbit_pureFock
@@ -135,8 +137,9 @@ theorem tendsto_inner_orbit_pureFock
       exact tendsto_inner_pureFock h l S T hmix n m hm v w hv hw
     | zero => simpa only [inner_zero_left] using (tendsto_const_nhds (x := (0 : ℂ)))
     | add y z _ _ hy hz => simpa only [inner_add_left, add_zero] using hy.add hz
-    | smul c y _ hy => simpa only [inner_smul_left, mul_zero] using hy.const_mul (star c)
+    | smul c y _ hy => simpa only [inner_smul_left, mul_zero] using hy.const_mul ((starRingEnd ℂ) c)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Weak mixing on complex-total one-particle labels forces every common
     invariant vector of the bounded covariance family to be a vacuum multiple.
     The nontrivial filter prevents a vacuous decay hypothesis. -/
@@ -229,7 +232,11 @@ theorem one_particle_not_vacuum_control :
     ¬ ∃ c : ℂ, pureFock ℂ 1 (fun _ => (1 : ℂ)) = c • vacuum ℂ := by
   rintro ⟨c, hc⟩
   have hz := vacuum_inner_pureFock_succ ℂ 0 (fun _ => (1 : ℂ))
-  rw [hc, inner_smul_right, vacuum_inner_self, mul_one] at hz
+  rw [hc] at hz
+  have hc0 : c = 0 := by
+    have hz' : c * @inner ℂ (BoseFockSpace ℂ) _ (vacuum ℂ) (vacuum ℂ) = 0 :=
+      (inner_smul_right (𝕜 := ℂ) (E := BoseFockSpace ℂ) (vacuum ℂ) (vacuum ℂ) c).symm.trans hz
+    simpa only [vacuum_inner_self, mul_one] using hz'
   subst c
   have hn := congrArg norm hc
   rw [one_particle_norm_control, zero_smul, norm_zero] at hn

@@ -1,0 +1,10 @@
+{
+  "reviewer": "/root/rc2_dependency_assessment",
+  "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean",
+  "before_sha256": "13368597cc0397ddbe489a15ef03605e04a4d1ea3151f5456dddc276615217c2",
+  "candidate_sha256": "8dc9a6dcc34dac04ed2ba07cc7bf1bc047d616596d4c83c3b599dc2dbec3ec07",
+  "repair": "Two simp-only bridges: transfer plus LinearMap.mkContinuous_apply, and RCLike.re_eq_complex_re. Supporting Mathlib lemmas are rfl equalities.",
+  "preservation": "All statements, mathematical definitions, guards and trust assumptions unchanged.",
+  "validation": "Pending application and full rerun.",
+  "attempt_note": "An initial unanchored replacement guard found a second similar line in the existing definition and aborted before writing. Build07 therefore runs with Wilson unchanged, validating the newly applied Neural and readout candidates. This exact candidate includes line endings and matches the independently reviewed hash."
+}

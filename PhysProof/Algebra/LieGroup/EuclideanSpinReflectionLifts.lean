@@ -146,7 +146,9 @@ theorem one_dimensional_specialOrthogonal_eq_one (A : SpecialOrthogonalGroup 1) 
   ext i j
   fin_cases i
   fin_cases j
-  simpa only [Matrix.det_fin_one, Matrix.one_apply_eq] using A.property.2
+  have hd := A.property.2
+  rw [Matrix.det_fin_one] at hd
+  exact hd
 
 /-- In dimension one the identity spin lift also suffices. -/
 theorem one_dimensional_identity_lift (A : SpecialOrthogonalGroup 1) :

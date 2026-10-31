@@ -100,7 +100,7 @@ theorem horizontal_gauge (u : BaseUnitaryFrame E 𝔸) (P : OpenBaseConnection E
     (γ.deriv t ht)).mul (hg t ht)
   have cancel (w : 𝔸) : star (u.val (γ.pos t)) * (u.val (γ.pos t) * w) = w := by
     rw [← mul_assoc, Unitary.star_mul_self_of_mem (u.mem_unitary _), one_mul]
-  convert hd using 1
+  convert hd using 1 <;> try rfl
   change -((u.val (γ.pos t) * P.form (γ.pos t) (γ.vel t) -
     fderiv ℝ u.val (γ.pos t) (γ.vel t)) *
       star (u.val (γ.pos t)) * (u.val (γ.pos t) * g t)) = _

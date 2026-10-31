@@ -1,0 +1,46 @@
+Merge made by the 'ort' strategy.
+ .../ci-lean436-envcheck-regression.py.log          |    5 +
+ .../ci-lean436-trust-scan.py.log                   |    5 +
+ .../ci-trust-wiring-tests.log                      |    6 +
+ .../ci-trust-wiring-validation.json                |   27 +
+ .../historical-artifact-evidence.tar.gz            |  Bin 0 -> 714071 bytes
+ .../historical-artifact-followup.md                |   31 +
+ .../historical-artifact-tests.log                  |   24 +
+ .../historical-artifact-validation.json            |   25 +
+ .../historical-maintenance-tests.log               |    6 +
+ .../rebuild-evidence.tar.gz                        |  Bin 0 -> 5104132 bytes
+ .../rebuild-followup.md                            |   54 +
+ .../rebuild-maintenance-tests.log                  |    6 +
+ .../rebuild-tests.log                              |   22 +
+ .../rebuild-validation.json                        |   63 +
+ .../report.md                                      |    7 +
+ .../source-port-review-pending.patch               |  254 +++
+ .../source-port-review.diff                        | 1669 ++++++++++++++
+ .../source-port-review.json                        | 2339 ++++++++++++++++++++
+ .../source-port-review.md                          |   89 +
+ .../trust-replay-review-and-ci.md                  |   75 +
+ docs/REPRODUCIBILITY.md                            |   74 +-
+ scripts/verify-checkout.py                         |    3 +
+ scripts/verify-kernels.py                          |  187 +-
+ tests/test-repository-maintenance.py               |   17 +
+ tests/test-verify-kernels.py                       |   93 +-
+ 25 files changed, 5014 insertions(+), 67 deletions(-)
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/ci-lean436-envcheck-regression.py.log
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/ci-lean436-trust-scan.py.log
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/ci-trust-wiring-tests.log
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/ci-trust-wiring-validation.json
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/historical-artifact-evidence.tar.gz
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/historical-artifact-followup.md
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/historical-artifact-tests.log
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/historical-artifact-validation.json
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/historical-maintenance-tests.log
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/rebuild-evidence.tar.gz
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/rebuild-followup.md
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/rebuild-maintenance-tests.log
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/rebuild-tests.log
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/rebuild-validation.json
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/source-port-review-pending.patch
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/source-port-review.diff
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/source-port-review.json
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/source-port-review.md
+ create mode 100644 META/lean436-kernel-verification-2026-10-23/trust-replay-review-and-ci.md

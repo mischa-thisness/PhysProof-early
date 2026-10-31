@@ -191,6 +191,7 @@ theorem integrable_original_pairing (ν : Fin 4) (β : ℝ)
   apply WilsonPositiveKernel.integrable_of_abs_le _
     (hF.mul (hF.comp (measurable_linkReflectConfig ν))) (M := |M| ^ 2)
   intro U
+  change |F U * F (linkReflectConfig ν U)| ≤ |M| ^ 2
   rw [abs_mul, pow_two]
   exact mul_le_mul ((hM U).trans (le_abs_self M))
     ((hM _).trans (le_abs_self M)) (abs_nonneg _) (abs_nonneg _)

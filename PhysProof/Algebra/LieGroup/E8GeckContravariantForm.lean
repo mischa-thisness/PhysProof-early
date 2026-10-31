@@ -17,6 +17,10 @@ noncomputable section
 namespace PhysProof.E8GeckContravariantForm
 open Matrix E8RootSystem E8SimpleBase E8GeckConstruction
 local instance : DecidableEq Root := Classical.decEq _
+-- RC2: `LieRing.ofAssociativeRing` is an `@[instance_reducible] def`, no longer a global
+-- instance (Mathlib/Algebra/Lie/OfAssociative.lean:45-63); restore the 4.30 instance locally,
+-- at the priority 4.30 gave it, exactly as Mathlib's own consumers do.
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 def finiteGram : Matrix (Fin 8) (Fin 8) ℝ :=
   fun i j => ((|CartanMatrix.E₈ i j| : ℤ) : ℝ)
@@ -33,8 +37,10 @@ theorem finiteGram_factorization :
   ext i j
   simp only [signMatrix, diagonal_mul, mul_diagonal, diagonal_conjTranspose,
     star_trivial]
+  -- RC2: `CartanMatrix.E₈` is now `abbrev E₈ := E 8` over a generic formula; its 4.30 literal
+  -- is `CartanMatrix.E_eight_eq` (Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean:95-107).
   fin_cases i <;> fin_cases j <;>
-    norm_num [finiteGram, treeSign, E8CartanGeometry.cartan, CartanMatrix.E₈]
+    norm_num [finiteGram, treeSign, E8CartanGeometry.cartan, CartanMatrix.E_eight_eq]
 
 theorem finiteGram_positive : finiteGram.PosDef := by
   have h : IsUnit signMatrix := by
@@ -147,21 +153,24 @@ theorem raising_lowering_adjoint (i : base.support) :
     have h := congrArg (fun A : Matrix base.support base.support ℝ => A b a)
       cartanGram_positive.isHermitian
     simpa only [conjTranspose_apply, star_trivial] using h
+  -- RC2: new root-namespace simp aliases `mul_apply`/`zero_apply`
+  -- (Mathlib/Algebra/Group/IsApply.lean:89,111) now win over `open Matrix`;
+  -- qualify to the lemmas these names meant in 4.30.
   ext (a | a) (b | b)
   · simp [raising, lowering, RootPairing.GeckConstruction.e,
-      RootPairing.GeckConstruction.f, gram, mul_apply, Fintype.sum_sum_type]
+      RootPairing.GeckConstruction.f, gram, Matrix.mul_apply, Fintype.sum_sum_type]
   · have ha : |(base.cartanMatrix i a : ℝ)| = |(base.cartanMatrix a i : ℝ)| := by
       simpa only [cartanGram, Int.cast_abs] using hsym i a
     simp [raising, lowering, RootPairing.GeckConstruction.e,
-      RootPairing.GeckConstruction.f, gram, mul_apply, Fintype.sum_sum_type,
+      RootPairing.GeckConstruction.f, gram, Matrix.mul_apply, Fintype.sum_sum_type,
       cartanGram, Matrix.one_apply, ite_and, eq_comm, ha]
   · simp [raising, lowering, RootPairing.GeckConstruction.e,
-      RootPairing.GeckConstruction.f, gram, mul_apply, Fintype.sum_sum_type,
+      RootPairing.GeckConstruction.f, gram, Matrix.mul_apply, Fintype.sum_sum_type,
       cartanGram, Matrix.one_apply, ite_and, eq_comm]
   · simp only [raising, lowering, RootPairing.GeckConstruction.e,
-      RootPairing.GeckConstruction.f, gram, mul_apply, Fintype.sum_sum_type,
+      RootPairing.GeckConstruction.f, gram, Matrix.mul_apply, Fintype.sum_sum_type,
       transpose_apply, fromBlocks_apply₁₂,
-      fromBlocks_apply₂₁, fromBlocks_apply₂₂, of_apply, zero_apply,
+      fromBlocks_apply₂₁, fromBlocks_apply₂₂, of_apply, Matrix.zero_apply,
       mul_zero, zero_mul, Finset.sum_const_zero, zero_add]
     simp only [Matrix.one_apply, mul_ite, ite_mul, mul_one, one_mul,
       mul_zero, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
@@ -181,7 +190,9 @@ theorem raising_lowering_adjoint (i : base.support) :
     · rw [if_neg h, if_neg (mt heq.mpr h)]
 
 theorem gram_symmetric : gramᵀ = gram := by
-  simpa only [IsHermitian, conjTranspose, star_trivial, Matrix.map_id] using
+  -- RC2: `simpa ... using` now closes at reducible transparency (Lean/Elab/Tactic/Simpa.lean:49-56,
+  -- 120-121), so `gramᵀ.map star` no longer unifies with `gramᵀ`; rewrite `ᴴ` to `ᵀ` directly.
+  simpa only [IsHermitian, conjTranspose_eq_transpose_of_trivial] using
     gram_positive.isHermitian
 
 theorem lowering_raising_adjoint (i : base.support) :

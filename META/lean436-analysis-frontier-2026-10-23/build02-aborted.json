@@ -1,0 +1,7 @@
+{
+  "result": "aborted by worker; not validation evidence",
+  "reason": "wrapper launched from parent cwd with --dir, selecting old toolchain before Lake changed directory",
+  "process": "only own build process and its descendants terminated",
+  "remedy": "private preview .lake preserved outside preview, caches copied afresh from frozen root preview; next invocation uses actual preview cwd plus explicit ELAN_TOOLCHAIN",
+  "foreign_writes": false
+}

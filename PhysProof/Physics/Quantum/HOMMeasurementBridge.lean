@@ -122,6 +122,7 @@ theorem splitterChannel_density (t r : ℝ) (h : t ^ 2 + r ^ 2 = 1)
 /-- The operational binary POVM reads the same coincidence event as the wavefunction. -/
 theorem coincidence_measure_density (ψ : State) (hψ : totalProbability ψ = 1) :
     (coincidenceMeasurement.measure (density ψ hψ) true : ℝ) = coincidence ψ := by
+  change ∑ i, Complex.normSq (ψ i) = 1 at hψ
   unfold coincidenceMeasurement
   rw [event_measure_density]
   simp [coincidence, Fintype.sum_prod_type, Fin.sum_univ_two]

@@ -364,15 +364,19 @@ theorem litFalse_card {n : ℕ} (σ : Fin n → Bool) :
   have h : Finset.univ.filter (fun l : Literal n => litTrue σ l = false) =
       Finset.univ.map ⟨fun i : Fin n => ((i, !σ i) : Literal n),
         fun i j hij => (Prod.mk.inj hij).1⟩ := by
-    ext ⟨i, b⟩
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map,
-      Function.Embedding.coeFn_mk, Prod.mk.injEq, litTrue]
+    apply Finset.ext
+    rintro ⟨i, b⟩
     constructor
-    · intro hb
-      refine ⟨i, rfl, ?_⟩
-      cases b <;> cases hσ : σ i <;> simp_all
-    · rintro ⟨j, rfl, rfl⟩
-      simp
+    · intro hl
+      have hb := (Finset.mem_filter.mp hl).2
+      refine Finset.mem_map.mpr ⟨i, Finset.mem_univ _, ?_⟩
+      change (i, !σ i) = (i, b)
+      cases b <;> cases hσ : σ i <;> simp_all [litTrue]
+    · intro hl
+      obtain ⟨j, _, he⟩ := Finset.mem_map.mp hl
+      change (j, !σ j) = (i, b) at he
+      rcases Prod.mk.inj he with ⟨rfl, rfl⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simp [litTrue]⟩
   rw [h, Finset.card_map, Finset.card_univ, Fintype.card_fin]
 
 /-- **A conjunction of three coordinate predicates on a triple counts as a
@@ -436,8 +440,15 @@ theorem sat_by_card {n m : ℕ} (σ : Fin n → Bool) :
   have h : Finset.univ.filter (fun F : Formula n m => F.Sat σ) =
       Fintype.piFinset (fun _ : Fin m =>
         Finset.univ.filter (fun c : Clause3 n => satisfies σ c = true)) := by
-    ext F
-    simp [Formula.Sat, Fintype.mem_piFinset]
+    apply Finset.ext
+    intro F
+    constructor
+    · intro h
+      exact Fintype.mem_piFinset.mpr fun i =>
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp h).2 i⟩
+    · intro h
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun i =>
+        (Finset.mem_filter.mp (Fintype.mem_piFinset.mp h i)).2⟩
   rw [h, Fintype.card_piFinset_const, satisfied_card]
 
 /-- **The union bound: at most `2^n (7n³)^m` satisfiable formulas.** A

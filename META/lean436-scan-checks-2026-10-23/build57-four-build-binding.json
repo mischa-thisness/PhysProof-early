@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-10-24T02:58:08.880991+00:00",
+  "scope": "Bind independent four-file source review to coordinator cached local build57, not a reviewer build or full-project certification",
+  "reviewer": "/root/kernel_semantics/scalarfield_lean436",
+  "binding_checked_by": "/root/kernel_semantics",
+  "source_review_file": "build57-four-source-review.json",
+  "source_review_sha256": "e81a73274c568639fb675f63cb48fb1fb01a73e1296994a1707d762555f3a203",
+  "coordinator_receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build57-gut-wilson-followers-command.json",
+  "receipt_sha256": "ce6b86f220524c2cf0b9763ae973fec48d0341ebd344f65cea98772eb6c18104",
+  "coordinator_log": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build57-gut-wilson-followers.log",
+  "log_sha256": "afc51c17156a178efd6e043ecad0147e8535dd5e127494d92d3a2d9e4ca23b27",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.SU2Irreps",
+    "PhysProof.Physics.GUT.StandardModelGroup",
+    "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
+    "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering"
+  ],
+  "head_before": "098e3959af015a4c1dae567c4226cd6eb08b82e7",
+  "head_after": "098e3959af015a4c1dae567c4226cd6eb08b82e7",
+  "exit_code": 0,
+  "elapsed_seconds": 168.611,
+  "jobs": 18245,
+  "all_recorded_inputs_unchanged": true,
+  "recorded_source_input_count": 913,
+  "all_four_reviewed_source_hashes_match_before_after_and_current": true,
+  "source_review_result": "No remaining source-review blockers; local StandardModel deriving option explicitly disclosed",
+  "prior_failed_variants": "build56-initial-four-source-review.json"
+}

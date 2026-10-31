@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/upgrade_surface/qi_final_review",
+  "base_commit": "4d89209fc0d1ca6ffcdad3ca970c1c00a06edea3",
+  "source_sha256": "d81d56aa81b9a2af6f8c5ddaef3b0337cf6f0e2962f28c46f35d8b503951890b",
+  "declarations_preserved": 383,
+  "assert_no_sorry_unchanged": 59,
+  "assert_pure_kernel_unchanged": 55,
+  "code_tokens_baseline_and_final": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe": 0
+  },
+  "new_declaration_scoped_options": 43,
+  "existing_options_unchanged": 3,
+  "method": "Reversing 21 reviewed API/proof substitutions, the explicit inner_pureTensor composition and added option lines reconstructs base source exactly. Headers, definitions, instances, imports, attributes, guard order and original comments preserved.",
+  "scope": "Source review only; build and independent strict replay are separate evidence."
+}

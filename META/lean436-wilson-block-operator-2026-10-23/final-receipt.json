@@ -1,0 +1,51 @@
+{
+  "status": "Owned block-operator migration passed cached local target build; ready for coordinator integration.",
+  "claim": "lean436-wilson-block-operator-2026-10-23",
+  "base": "cf19f93c82517b6aa11e585c8144057f384b3099",
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
+    "sha256": "df633cb1a10b94a6971d4b82d21c308ab8e199841b2e2eadb48a1f459c5dd569"
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wilson-block-operator/scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wilson-block-operator/.lake/block-operator-preview",
+    "exit_code": 0,
+    "elapsed_seconds": 17.8,
+    "inputs_unchanged": true
+  },
+  "jobs": 7365,
+  "threads": 2,
+  "LAKE_NO_EMIT": "1",
+  "preservation": {
+    "declaration_headers": 38,
+    "complete_non_theorem_segments": 6,
+    "guards": 36,
+    "options": [
+      "set_option autoImplicit false"
+    ],
+    "trust_tokens": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0
+    }
+  },
+  "project_source_closure_modules": 33,
+  "other_source_and_configs_exact_base": true,
+  "clean_pinned_packages": 10,
+  "evidence": {
+    "source-preservation.json": "f527d2bea9b82e43673172703060906f4224a3c338c29b876dc4f709c295927e",
+    "closure-package-audit.json": "930ffd9d746ae6baa238d7529e3668dedadebbd49e49603fb33397734806da98",
+    "build01-command.json": "518d69a4c11e088cc9ce09c7ab6a6ed1317b19d5c521de877d78383a0bb0cf39",
+    "build01.log": "2c8774d4feeda5a7d01af7620c06a0ad1a3daca5591186b9e78f1489fa7b02a3",
+    "seed-receipt.json": "ed7f77ffb385d7117c22aede4bbbda153cb8a07dd7453c0aaba2a7b377e42f96"
+  },
+  "limits": [
+    "Cached local target build; no independent clean build, full-project success, multi-kernel replay, canonical integration or publication asserted."
+  ]
+}

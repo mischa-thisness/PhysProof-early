@@ -52,6 +52,9 @@ def machine : FinTM2 where
   initialState := none
   m := program
 
+-- Expose the bundled machine's component types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine
+
 def cfg (label : Fin 5) (input scratch output remaining header : List Bool) : Cfg :=
   ⟨some label, none, fun k => if k = 0 then input else if k = 1 then scratch
     else if k = 2 then output else if k = 3 then remaining else header⟩
@@ -149,7 +152,8 @@ theorem headerTrace (n m : ℕ) (bits scratch output header : List Bool) :
       (cfg 1 bits scratch output (List.replicate (n + m) true) header) := by
   induction n generalizing m with
   | zero =>
-    simpa only [Nat.zero_add] using
+    simpa only [Nat.zero_add, natBits, List.replicate_zero, List.nil_append,
+      List.singleton_append] using
       Trace.cons (headerFalse bits scratch output (List.replicate m true) header) (.refl _)
   | succ n ih =>
     simpa [natBits, List.replicate_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
@@ -239,8 +243,11 @@ theorem paddingTrace (bound : ℕ) (certificate : List Bool) :
     (List.replicate (2 * (bound - certificate.length)) false) certificate.length
   simp only [List.length_reverse, List.reverse_reverse] at restore
   have h := header.trans (scan.trans (zeros.trans restore))
-  convert h using 1
-  omega
+  have hcount : bound + 1 + (certificate.length + 1 + (bound - certificate.length + 1 +
+      (certificate.length + certificate.length + 2))) =
+      bound + 3 * certificate.length + (bound - certificate.length) + 5 := by omega
+  rw [hcount] at h
+  exact h
 
 theorem paddingTimeBound (bound : ℕ) (certificate : List Bool) :
     bound + 3 * certificate.length + (bound - certificate.length) + 5 ≤
@@ -262,7 +269,7 @@ noncomputable def computableInPolyTime :
     · change (flip bind machine.step)^[steps]
         (some (initList machine ((inputBits p).map id))) =
           some (haltList machine ((CertificatePadding.pad p.1 p.2).map id))
-      simpa only [List.map_id] using (paddingTrace p.1 p.2).iterate_eq
+      simpa only [List.map_id, steps] using (paddingTrace p.1 p.2).iterate_eq
     · simpa [steps] using paddingTimeBound p.1 p.2
 
 theorem finiteAlphabet : FiniteAlphabet machine := by

@@ -632,7 +632,6 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
       exact sub_eq_zero.mp hD_fderiv_zero
     -- Evaluate at w: fderiv H(q,·)(pt)(w) = (innerSL ℝ v₀)(w) = inner v₀ w
     have h := congr_fun (congr_arg DFunLike.coe hH_fderiv) w
-    simp only at h
     rw [h]
     exact innerSL_apply_apply (𝕜 := ℝ) v₀ w
   -- Envelope identity (ENV-Q): ∂H/∂q at the Legendre-dual point equals -∂L/∂q.
@@ -885,7 +884,7 @@ theorem hamiltonian_energy_conservation {Q : Type*} [NormedAddCommGroup Q]
   have hchain : HasDerivAt (fun s => H (q s, p s))
       ((fderiv ℝ H (q t, p t)) (deriv q t, deriv p t)) t := by
     have := hH_at.comp_hasDerivAt t hqp_deriv
-    convert this using 1
+    simpa only [Function.comp_def] using this
   -- It suffices to show the derivative value equals 0
   suffices h : (fderiv ℝ H (q t, p t)) (deriv q t, deriv p t) = 0 by rwa [h] at hchain
   -- Decompose by linearity: D_H(q̇, ṗ) = D_H(q̇, 0) + D_H(0, ṗ)

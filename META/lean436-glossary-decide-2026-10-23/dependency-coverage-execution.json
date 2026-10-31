@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "scripts/check-glossary-coverage.py",
+    "--gate",
+    "--require-reviewed",
+    "--corpus",
+    "--output",
+    "META/lean436-glossary-decide-2026-10-23/dependency-coverage.json"
+  ],
+  "exit_code": 1,
+  "log": "dependency-coverage.log",
+  "expected_baseline_failure": true
+}

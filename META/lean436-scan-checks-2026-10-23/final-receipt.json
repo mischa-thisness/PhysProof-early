@@ -1,0 +1,32 @@
+{
+  "task": "lean436-scan-checks-2026-10-23",
+  "recorded_at": "2026-10-24T03:09:20.481867+00:00",
+  "source_checkpoint": "a369a128bb43e71985160b2d1419c48641086c83",
+  "comparison_checkpoint": "0ff852f031eb56166a86baabc062c53dc5cbabc6",
+  "result": "Full cached ScanChecks target passed with preserved native checks and exact compared import closure",
+  "jobs": 1801,
+  "elapsed_seconds": 6655.643,
+  "scope": "Worker source/validation submission; no whole-project build, strict Scan six-kernel certificate, canonical integration or publication claim",
+  "full_validation": "full-validation.json",
+  "full_validation_sha256": "f2ac926d7bde3931fb8ce314718086d8542e59a39936f94cc22e843c323ec3f3",
+  "transfer_file_count": 8,
+  "transfer_bytes": 2709531,
+  "evidence_hashes": {
+    "full-followup.md": "6851170b14dee505a04608b14f263c67df51b0dfaf1770094434a72776b781bd",
+    "full01-command.json": "f6aea13d984098fa0a785ee8db8ad3bd19de69969b5397c49ff8d1dba2e4de5c",
+    "full01.log": "d7e84e445348a1d92e4ccd095b2a98cbb308fba2ea8289245a448db4df03e12b",
+    "full01-resources.jsonl": "0b8fad24e69b3f4dbd013388d17d5f45248905c14776fac5b81fbe6711ba1be4",
+    "collect-full-result.py": "31dfb031455875af7edc9dc599a1f1227d3fdaa6a0d1c8560f519b5a94bcf712",
+    "collector-config-controls.json": "78fce7187884e2c9fc55857bf75d6942e2d70759f6b6ffc17be0db6030ef959a",
+    "independent-scan-source-review.json": "3eaaf6a3e969140e027b709eddf0fffcbb344292e489bcdce46a5a7d34e959b4",
+    "independent-collector-review.json": "1a013eb6d1c7a317158882148f3f2d32f3f0dbecf6d0c156a3c841d030efab6d",
+    "independent-collector-config-review.json": "1efd1f4a8f515ca221dc70ef4c9a0abd4b5ee0a866444817ee4d629669f1d842",
+    "scan-transfer-preflight.json": "3204812d7217b19895d5435115e0b07e0a67b809d6ea6293061b674eb29bb882"
+  },
+  "remaining_coordinator_work": [
+    "Copy exact8 artifact paths after hashing",
+    "Require Lake to accept target/import traces with current source/config",
+    "Run complete project wrapper build and separate ordinary replay",
+    "Bind strict selected certificate to final source scope separately"
+  ]
+}

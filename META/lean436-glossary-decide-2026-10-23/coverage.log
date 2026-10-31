@@ -1,0 +1,344 @@
+Glossary coverage:
+  entries: 631 | UI anchor refs: 40
+  inventory: 56 paper/essay sources; 77 source domains; 908 Lean modules; 54 current manuals
+  review records: 332 source; 631 editorial; 299 pending source verification
+  evidence binding: 332 current; 0 legacy records need binding for strict completion
+  findings: 36 hard; 301 advisory
+  ADVISORY stale-source-review: sorry-db source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: honest-count source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: proof-indigestion source changed: PhysProof/Validation/ProofEconomyTest.lean
+  ADVISORY stale-source-review: renewable-cycle source changed: PhysProof/Foundations/ProofEconomy/Renewal.lean
+  ADVISORY stale-source-review: extractable-fraction source changed: PhysProof/Validation/VericodingTest.lean
+  ADVISORY stale-source-review: vericoding source changed: PhysProof/Validation/VericodingTest.lean
+  ADVISORY stale-source-review: proof-kind source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: sorry-transitive source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: conditional-form source changed: scripts/detect-conditional-form.py
+  ADVISORY stale-source-review: silent-findings source changed: scripts/classify-proof-kind.py; source changed: scripts/register-axiom-discharged.py
+  ADVISORY stale-source-review: witness-depth source changed: docs/WITNESS-DEPTH.md
+  ADVISORY stale-source-review: session source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: regime source changed: DIRECTIVES.md
+  ADVISORY stale-source-review: fatigued-blocker source changed: docs/YANG-MILLS-CONSTRUCTION.md
+  ADVISORY stale-source-review: triangle source changed: PhysProof/Foundations/TrianglePattern.lean
+  ADVISORY stale-source-review: it-from-bit source changed: PhysProof/Foundations/ItFromBit/ItFromBit.lean
+  ADVISORY stale-source-review: pillar source changed: dashboard/src/html/client-app.js; source changed: docs/PROJECT-CONTEXT.md
+  ADVISORY stale-source-review: graph-lenses source changed: dashboard/src/html/client-app.js
+  ADVISORY stale-source-review: constructive-proof-chain source changed: PhysProof/Targets/ConstructiveProofChain.lean
+  ADVISORY stale-source-review: digital-physics-bootstrap source changed: PhysProof/Targets/DigitalPhysicsBootstrap.lean
+  ADVISORY stale-source-review: adjoint-operator source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+  ADVISORY stale-source-review: self-adjoint-operator source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean; source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+  ADVISORY stale-source-review: symmetric-operator source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+  ADVISORY stale-source-review: bounded-unbounded-operator source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean; source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+  ADVISORY stale-source-review: operator-domain source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
+  ADVISORY stale-source-review: dense-domain-set source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
+  ADVISORY stale-source-review: closable-operator source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
+  ADVISORY stale-source-review: operator-spectrum source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+  ADVISORY stale-source-review: unitary-operator source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+  ADVISORY stale-source-review: orthogonal-projection source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+  ADVISORY stale-source-review: spectral-theorem source changed: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean; source changed: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean; source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
+  ADVISORY stale-source-review: compact-operator source changed: PhysProof/Analysis/HilbertSchmidt.lean
+  ADVISORY stale-source-review: hilbert-schmidt-operator source changed: PhysProof/Analysis/HilbertSchmidt.lean
+  ADVISORY stale-source-review: hilbert-direct-sum source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: hilbert-tensor-product source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: symmetric-antisymmetric source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: operator-exponential source changed: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean; source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+  ADVISORY stale-source-review: power-series source changed: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean
+  ADVISORY stale-source-review: borel-sigma-algebra source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
+  ADVISORY stale-source-review: characteristic-function source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+  ADVISORY stale-source-review: polarization-identity source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+  ADVISORY stale-source-review: sesquilinear-form source changed: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
+  ADVISORY stale-source-review: distribution source changed: PhysProof/Analysis/Distribution/TemperedDistribution.lean
+  ADVISORY stale-source-review: lie-group-algebra source changed: PhysProof/Algebra/LieGroup/SU2Irreps.lean
+  ADVISORY stale-source-review: compact-simple-lie-group source changed: PhysProof/Algebra/LieGroup/CompactSimple.lean
+  ADVISORY stale-source-review: principal-bundle source changed: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean; source changed: PhysProof/Geometry/FiberBundle/LocalTriviality.lean
+  ADVISORY stale-source-review: hodge-star source changed: PhysProof/Geometry/Riemannian/HodgeStar.lean
+  ADVISORY stale-source-review: simplicial-complex source changed: PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
+  ADVISORY stale-source-review: partial-order source changed: PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+  ADVISORY stale-source-review: sheaf-cohomology source changed: PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+  ADVISORY stale-source-review: sheaf-of-sorries source changed: PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+  ADVISORY stale-source-review: module-dag source changed: PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+  ADVISORY stale-source-review: hurwitz-zeta-residue source changed: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean
+  ADVISORY stale-source-review: quantum-state source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+  ADVISORY stale-source-review: observable-measurement source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+  ADVISORY stale-source-review: hamiltonian source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean; source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean; source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+  ADVISORY stale-source-review: ground-state-vacuum source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
+  ADVISORY stale-source-review: entanglement source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+  ADVISORY stale-source-review: quantum-field source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
+  ADVISORY stale-source-review: gauge-theory source changed: PhysProof/Physics/Classical/YangMillsClassical.lean
+  ADVISORY stale-source-review: path-integral-action source changed: PhysProof/Physics/QFT/Constructive/WickRotation.lean
+  ADVISORY stale-source-review: lagrangian source changed: PhysProof/Physics/Classical/Lagrangian.lean
+  ADVISORY stale-source-review: euler-lagrange source changed: PhysProof/Physics/Classical/Lagrangian.lean
+  ADVISORY stale-source-review: hamiltonian-classical source changed: PhysProof/Physics/Classical/Hamiltonian.lean
+  ADVISORY stale-source-review: noether-theorem source changed: PhysProof/Physics/Classical/Noether.lean
+  ADVISORY stale-source-review: field-strength source changed: PhysProof/Physics/Classical/YangMillsClassical.lean
+  ADVISORY stale-source-review: bianchi-identity source changed: PhysProof/Physics/Classical/YangMillsClassical.lean; source changed: PhysProof/Geometry/FiberBundle/Curvature.lean
+  ADVISORY stale-source-review: gauge-connection source changed: PhysProof/Geometry/FiberBundle/Connection.lean
+  ADVISORY stale-source-review: curvature-2form source changed: PhysProof/Geometry/FiberBundle/Curvature.lean; source changed: PhysProof/Physics/Classical/YangMillsClassical.lean
+  ADVISORY stale-source-review: su-n source changed: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
+  ADVISORY stale-source-review: spin-group-spinor source changed: PhysProof/Physics/GUT/Spin10Model.lean
+  ADVISORY stale-source-review: group-representation source changed: PhysProof/Algebra/LieGroup/Representations.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
+  ADVISORY stale-source-review: fundamental-adjoint-rep source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean; source changed: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
+  ADVISORY stale-source-review: standard-model-group source changed: PhysProof/Physics/GUT/StandardModelGroup.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
+  ADVISORY stale-source-review: standard-model source changed: PhysProof/Physics/GUT/StandardModelGroup.lean
+  ADVISORY stale-source-review: su2-irrep source changed: PhysProof/Algebra/LieGroup/SU2Irreps.lean
+  ADVISORY stale-source-review: spin-spinor source changed: PhysProof/Algebra/LieGroup/SU2Irreps.lean
+  ADVISORY stale-source-review: general-relativity source changed: PhysProof/Physics/Quantum/JacobsonDerivation.lean
+  ADVISORY stale-source-review: minkowski-euclidean-signature source changed: PhysProof/Physics/QFT/Constructive/WickRotation.lean
+  ADVISORY stale-source-review: black-hole-horizon source changed: PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean
+  ADVISORY stale-source-review: coupling-constant source changed: PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
+  ADVISORY stale-source-review: continuum-limit source changed: PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
+  ADVISORY stale-source-review: planck-units source changed: PhysProof/Foundations/PhysicalConstants.lean
+  ADVISORY stale-source-review: fundamental-constants source changed: PhysProof/Foundations/PhysicalConstants.lean
+  ADVISORY stale-source-review: sigma-significance source changed: PhysProof/Validation/Measurement.lean; source changed: PhysProof/Validation/TestablePrediction.lean
+  ADVISORY stale-source-review: variational-principle source changed: PhysProof/Physics/Classical/Lagrangian.lean
+  ADVISORY stale-source-review: falsifiability source changed: PhysProof/Validation/TestablePrediction.lean
+  ADVISORY stale-source-review: szilard-engine source changed: PhysProof/Validation/LandauerTest.lean
+  ADVISORY stale-source-review: mandelstam-tamm source changed: PhysProof/Validation/QuantumSpeedLimitTest.lean; source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+  ADVISORY stale-source-review: landauer source changed: PhysProof/Validation/LandauerTest.lean
+  ADVISORY stale-source-review: wightman source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
+  ADVISORY stale-source-review: pvm source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+  ADVISORY stale-source-review: mass-gap source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
+  ADVISORY stale-source-review: spectral-gap source changed: scripts/compute-universe-metrics.py; source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+  ADVISORY stale-source-review: point-spectrum source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+  ADVISORY stale-source-review: essential-self-adjointness source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+  ADVISORY stale-source-review: ladder-operators source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: fock-space source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: jacobson-equation-of-state source changed: PhysProof/Physics/Quantum/JacobsonDerivation.lean
+  ADVISORY stale-source-review: quantum-speed-limit source changed: PhysProof/Validation/QuantumSpeedLimitTest.lean; source changed: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean
+  ADVISORY stale-source-review: observable-selfadjoint source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+  ADVISORY stale-source-review: vacuum-state source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
+  ADVISORY stale-source-review: uncertainty-principle source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+  ADVISORY stale-source-review: schrodinger-equation source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean; source changed: PhysProof/Physics/Quantum/SchrodingerEquation.lean
+  ADVISORY stale-source-review: second-quantization source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: creation-annihilation-operators source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: symmetric-exterior-power source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: free-field source changed: PhysProof/Physics/QFT/FreeField/ScalarField.lean
+  ADVISORY stale-source-review: wightman-functions source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
+  ADVISORY stale-source-review: projection-valued-measure-form source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+  ADVISORY stale-source-review: one-parameter-unitary-group source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+  ADVISORY stale-source-review: essential-self-adjointness-core source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+  ADVISORY stale-source-review: harmonic-oscillator source changed: PhysProof/Physics/Quantum/HarmonicOscillator.lean
+  ADVISORY stale-source-review: density-operator source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+  ADVISORY stale-source-review: strong-subadditivity source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean; source changed: PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean
+  ADVISORY stale-source-review: envariance source changed: PhysProof/Foundations/QuantumDarwinism/Envariance.lean
+  ADVISORY stale-source-review: schmidt-decomposition source changed: PhysProof/Foundations/QuantumDarwinism/Envariance.lean
+  ADVISORY stale-source-review: einselection-pointer-states source changed: PhysProof/Foundations/QuantumDarwinism/Einselection.lean
+  ADVISORY stale-source-review: spectrum-broadcast-structure source changed: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean
+  ADVISORY stale-source-review: quantum-discord source changed: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean
+  ADVISORY stale-source-review: born-rule-from-bits source changed: PhysProof/Foundations/Probability/BornRuleFromBits.lean
+  ADVISORY stale-source-review: no-cloning source changed: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
+  ADVISORY stale-source-review: constructor-task source changed: PhysProof/Foundations/ConstructorTheory/Task.lean
+  ADVISORY stale-source-review: margolus-levitin source changed: PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean
+  ADVISORY stale-source-review: gaussian-measure source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+  ADVISORY stale-source-review: bravais-lattice source changed: PhysProof/Physics/CondensedMatter/CrystalLattice.lean
+  ADVISORY stale-source-review: bloch-theorem source changed: PhysProof/Physics/CondensedMatter/BlochTheory.lean
+  ADVISORY stale-source-review: band-gap source changed: PhysProof/Physics/CondensedMatter/BandGap.lean
+  ADVISORY stale-source-review: tight-binding source changed: PhysProof/Physics/CondensedMatter/TightBinding.lean; source changed: PhysProof/Physics/CondensedMatter/BandGap.lean
+  ADVISORY stale-source-review: georgi-glashow-su5 source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
+  ADVISORY stale-source-review: spin10-gut source changed: PhysProof/Physics/GUT/Spin10Model.lean
+  ADVISORY stale-source-review: pati-salam source changed: PhysProof/Physics/GUT/PatiSalam.lean
+  ADVISORY stale-source-review: fermion-generation source changed: PhysProof/Physics/GUT/Spin10Model.lean
+  ADVISORY stale-source-review: higgs-symmetry-breaking source changed: PhysProof/Physics/GUT/SymmetryBreaking.lean
+  ADVISORY stale-source-review: proton-decay source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
+  ADVISORY stale-source-review: asymptotic-freedom source changed: PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean
+  ADVISORY stale-source-review: glueball source changed: PhysProof/Validation/ParticlePhysics/GlueballTest.lean
+  ADVISORY stale-source-review: einstein-from-thermodynamics source changed: PhysProof/Physics/Quantum/JacobsonDerivation.lean
+  ADVISORY stale-source-review: gw150914 source changed: PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean
+  ADVISORY stale-source-review: fine-structure-constant source changed: PhysProof/Validation/FundamentalConstantsTest.lean
+  ADVISORY stale-source-review: planck-2018 source changed: PhysProof/Validation/CosmologyGravity/CMBTest.lean
+  ADVISORY stale-source-review: turing-machine source changed: PhysProof/Foundations/ItFromBit/RegisterMachine.lean; source changed: PhysProof/Foundations/ItFromBit/TuringComplete.lean
+  ADVISORY stale-source-review: register-machine-model source changed: PhysProof/Foundations/ItFromBit/RegisterMachine.lean; source changed: PhysProof/Foundations/ItFromBit/TuringComplete.lean
+  ADVISORY stale-source-review: computational-complexity source changed: PhysProof/Foundations/Complexity/PolyTime.lean
+  ADVISORY stale-source-review: p-vs-np source changed: PhysProof/Foundations/Complexity/PolyTime.lean
+  ADVISORY stale-source-review: phase-transition source changed: PhysProof/Foundations/Complexity/RandomSAT.lean
+  ADVISORY stale-source-review: filter-precision source changed: PhysProof/Foundations/ProofEconomy/FilterPrecision.lean
+  ADVISORY stale-source-review: bf-gap-detector source changed: PhysProof/Foundations/ItFromBit/GapDetector.lean
+  ADVISORY stale-source-review: fuel-bounded-execution source changed: PhysProof/Foundations/ItFromBit/Interpreter.lean
+  ADVISORY stale-source-review: spectral-gap-undecidability source changed: PhysProof/Targets/SpectralGapUndecidability.lean
+  ADVISORY stale-source-review: computable-real source changed: PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean
+  ADVISORY stale-source-review: information-medium source changed: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
+  ADVISORY stale-source-review: mutual-information source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+  ADVISORY stale-source-review: reversible-computation source changed: PhysProof/Foundations/ReversibleComputation.lean
+  ADVISORY stale-source-review: graph-basics source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: connectivity source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: laplacian source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: density-matrix source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean; source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: vn-entropy source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean; source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: quantum-darwinism source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean; source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: redundancy source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean; source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: cheeger source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: dependency-dag source changed: scripts/build-proof-atlas.py; source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: algebraic-connectivity source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: graph-energy source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: articulation-point source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: cascade source changed: scripts/contagion-priority.py
+  ADVISORY stale-source-review: trust-pyramid source changed: docs/DASHBOARD-GUIDE.md; source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: frontier-lens source changed: dashboard/src/html/client-app.js
+  ADVISORY stale-source-review: graph-color-modes source changed: dashboard/src/html/client-app.js
+  ADVISORY stale-source-review: proof-atlas source changed: scripts/build-proof-atlas.py; source changed: dashboard/src/atlas/main.js
+  ADVISORY stale-source-review: bedrock source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: dependency-depth source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: fan-in source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: atlas-continent source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: proof-lineage source changed: dashboard/src/atlas/main.js
+  ADVISORY stale-source-review: bedrock-star source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: time-lapse source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: atlas-book source changed: dashboard/src/atlas/main.js
+  ADVISORY stale-source-review: atlas-tours source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: blueprint-stage source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: empirical-lens source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: band-dot source changed: scripts/build-proof-atlas.py
+  ADVISORY stale-source-review: evidence-flood source changed: dashboard/src/atlas/main.js
+  ADVISORY stale-source-review: bekenstein-ratio source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: node-temperature source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: spectral-centrality source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: shannon-entropy-tokens source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: kolmogorov-density source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: pdg source changed: PhysProof/Validation/ParticleZooTest.lean
+  ADVISORY stale-source-review: codata source changed: PhysProof/Validation/FundamentalConstantsTest.lean
+  ADVISORY stale-source-review: measurement-struct source changed: PhysProof/Validation/Measurement.lean
+  ADVISORY stale-source-review: consistent-with source changed: PhysProof/Validation/Consistency.lean
+  ADVISORY stale-source-review: falsifier source changed: PhysProof/Validation/Falsifiability.lean
+  ADVISORY stale-source-review: testable-prediction-class source changed: PhysProof/Validation/TestablePrediction.lean
+  ADVISORY stale-source-review: validation-as-proof source changed: PhysProof/Validation/TestablePrediction.lean
+  ADVISORY stale-source-review: cross-validation source changed: PhysProof/Validation/CrossValidation.lean
+  ADVISORY stale-source-review: experimental-tension source changed: PhysProof/Validation/Consistency.lean
+  ADVISORY stale-source-review: empirical-pill source changed: dashboard/src/html/client-app.js; source changed: docs/DASHBOARD-GUIDE.md; source changed: dashboard/src/html/validation-report.js
+  ADVISORY stale-source-review: precision-ladder source changed: dashboard/src/html/client-app.js; source changed: dashboard/src/html/validation-report.js; source changed: docs/DASHBOARD-GUIDE.md
+  ADVISORY stale-source-review: charter source changed: docs/YANG-MILLS-CONSTRUCTION.md
+  ADVISORY stale-source-review: mathlib-debt source changed: PhysProof/Axioms/MathLibDebt.lean
+  ADVISORY stale-source-review: axiom-discharge source changed: scripts/detect-axiom-discharge.py
+  ADVISORY stale-source-review: exfalso source changed: scripts/detect-exfalso-vacuous.py
+  ADVISORY stale-source-review: supersession source changed: Makefile; source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: testable-prediction source changed: PhysProof/Validation/TestablePrediction.lean
+  ADVISORY stale-source-review: confidence source changed: PROTOCOLS.md
+  ADVISORY stale-source-review: universe-metrics source changed: docs/DASHBOARD-GUIDE.md; source changed: scripts/compute-universe-metrics.py
+  ADVISORY stale-source-review: contagion source changed: scripts/axiom-contagion.py
+  ADVISORY stale-source-review: integrity source changed: Makefile
+  ADVISORY stale-source-review: autonomy-levels source changed: DIRECTIVES.md; source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: directives source changed: DIRECTIVES.md
+  ADVISORY stale-source-review: temporal-awareness source changed: scripts/temporal-check.sh; source changed: DIRECTIVES.md
+  ADVISORY stale-source-review: session-objective source changed: scripts/compose-briefing.py; source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: priority-ranking source changed: scripts/contagion-priority.py
+  ADVISORY stale-source-review: statement-triage source changed: scripts/validate-statements.py
+  ADVISORY stale-source-review: triage-verdict source changed: scripts/validate-statements.py
+  ADVISORY stale-source-review: release-audit source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: mutation-testing source changed: PhysProof/Validation/MutationTest.lean
+  ADVISORY stale-source-review: parallel-session source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: worktree-isolation source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: obligations source changed: scripts/proof-obligations.py; source changed: Makefile
+  ADVISORY stale-source-review: mathlib source changed: lake-manifest.json
+  ADVISORY stale-source-review: lake-olean source changed: docs/REPRODUCIBILITY.md
+  ADVISORY stale-source-review: stones-theorem source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+  ADVISORY stale-source-review: lattice-gauge source changed: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean
+  ADVISORY stale-source-review: transfer-matrix source changed: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean
+  ADVISORY stale-source-review: renormalization-group source changed: PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
+  ADVISORY stale-source-review: constructor-theory source changed: PhysProof/Foundations/ConstructorTheory/Task.lean; source changed: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
+  ADVISORY stale-source-review: brainfuck source changed: PhysProof/Foundations/ItFromBit/GapDetector.lean
+  ADVISORY stale-source-review: born-rule source changed: PhysProof/Foundations/Probability/BornRuleFromBits.lean; source changed: PhysProof/Foundations/QuantumDarwinism/Envariance.lean
+  ADVISORY stale-source-review: pregeometry source changed: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean
+  ADVISORY stale-source-review: causal-set source changed: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean
+  ADVISORY stale-source-review: regge source changed: PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
+  ADVISORY stale-source-review: holographic-entropy source changed: PhysProof/Targets/HolographicEntropy.lean
+  ADVISORY stale-source-review: bousso source changed: PhysProof/Targets/HolographicEntropy.lean
+  ADVISORY stale-source-review: barbero-immirzi source changed: PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean
+  ADVISORY stale-source-review: gut source changed: PhysProof/Targets/GrandUnification.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean; source changed: PhysProof/Physics/GUT/Spin10Model.lean
+  ADVISORY stale-source-review: bootstrap source changed: PhysProof/Targets/DigitalPhysicsBootstrap.lean
+  ADVISORY stale-source-review: resolvent source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+  ADVISORY stale-source-review: nelson-analytic-vector source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean; source changed: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean
+  ADVISORY stale-source-review: operator-closure source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
+  ADVISORY stale-source-review: deficit-angle source changed: PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
+  ADVISORY stale-source-review: faithful-embedding source changed: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean
+  ADVISORY stale-source-review: classical-sequential-growth source changed: PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean
+  ADVISORY stale-source-review: page-wootters source changed: PhysProof/Validation/PageWoottersTimeEmergenceTest.lean
+  ADVISORY stale-source-review: moreva-2014 source changed: PhysProof/Validation/PageWoottersTimeEmergenceTest.lean
+  ADVISORY stale-source-review: cubitt-undecidability source changed: PhysProof/Targets/SpectralGapUndecidability.lean
+  ADVISORY stale-source-review: haag-kastler source changed: PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+  ADVISORY stale-source-review: gut-embeddings source changed: PhysProof/Targets/GrandUnification.lean; source changed: PhysProof/Physics/GUT/Spin10Model.lean
+  ADVISORY stale-source-review: higgs-mechanism source changed: PhysProof/Physics/GUT/SymmetryBreaking.lean
+  ADVISORY stale-source-review: gribov-ambiguity source changed: PhysProof/Geometry/FiberBundle/GaugeTransformation.lean
+  ADVISORY stale-source-review: ccr-car source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: lean-class source changed: PhysProof/Validation/TestablePrediction.lean
+  ADVISORY stale-source-review: sorry-keyword source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: tactic-contradiction source changed: scripts/detect-exfalso-vacuous.py
+  ADVISORY stale-source-review: continuous-linear-map source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
+  ADVISORY stale-source-review: finset-fintype source changed: PhysProof/Foundations/Complexity/RandomSAT.lean
+  ADVISORY stale-source-review: filter-tendsto source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
+  ADVISORY stale-source-review: module-submodule source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
+  ADVISORY stale-source-review: deriv-fderiv source changed: PhysProof/Physics/Classical/Lagrangian.lean
+  ADVISORY stale-source-review: quotient-setoid source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
+  ADVISORY stale-source-review: hadamard-factorization source changed: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean
+  ADVISORY stale-source-review: sat source changed: PhysProof/Foundations/Complexity/RandomSAT.lean
+  ADVISORY stale-source-review: cnf source changed: PhysProof/Foundations/Complexity/RandomSAT.lean
+  ADVISORY stale-source-review: horizontal-lift source changed: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
+  ADVISORY stale-source-review: validation-omnibus source changed: PhysProof/Validation/Omnibus.lean
+  ADVISORY stale-source-review: source-revision source changed: docs/REPRODUCIBILITY.md
+  ADVISORY stale-source-review: verification-receipt source changed: docs/REPRODUCIBILITY.md
+  ADVISORY stale-source-review: ghz source changed: PhysProof/Validation/QuantumInfo/MerminGHZTest.lean
+  ADVISORY stale-source-review: quantum-teleportation source changed: PhysProof/Validation/QuantumInfo/TeleportationTest.lean
+  ADVISORY stale-source-review: superdense-coding source changed: PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean
+  ADVISORY stale-source-review: casimir-effect source changed: PhysProof/Validation/CondensedMatter/CasimirQHETest.lean
+  ADVISORY stale-source-review: superconductivity source changed: PhysProof/Validation/CondensedMatter/SuperconductorTest.lean
+  ADVISORY stale-source-review: quantum-hall-effect source changed: PhysProof/Validation/CondensedMatter/CasimirQHETest.lean
+  ADVISORY stale-source-review: neutrino-oscillation source changed: PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean
+  ADVISORY stale-source-review: inhabitation-only source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: warrant-empty source changed: scripts/classify-proof-kind.py
+  ADVISORY stale-source-review: source-inspection source changed: docs/REPRODUCIBILITY.md
+  ADVISORY stale-source-review: kernel-replay source changed: docs/REPRODUCIBILITY.md
+  ADVISORY stale-source-review: yang-mills source changed: docs/YANG-MILLS-CONSTRUCTION.md
+  ADVISORY stale-source-review: provenance source changed: docs/REPRODUCIBILITY.md
+  ADVISORY stale-source-review: reproducibility source changed: docs/REPRODUCIBILITY.md
+  ADVISORY stale-source-review: entanglement-area-law source changed: PhysProof/Targets/GridAreaLaw.lean
+  ADVISORY stale-source-review: dirichlet-mode source changed: PhysProof/Physics/Quantum/DirichletBox.lean
+  ADVISORY stale-source-review: uncertainty-multiplier source changed: PhysProof/Validation/QuantumInfo/CHSHPrediction.lean
+  ADVISORY stale-source-review: survival-probability source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+  ADVISORY stale-source-review: reduced-mass source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
+  ADVISORY stale-source-review: finite-mass-correction source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
+  ADVISORY stale-source-review: fine-structure-centroid source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
+  ADVISORY stale-source-review: omitted-correction-budget source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean; source changed: PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean
+  ADVISORY stale-source-review: wilson-plaquette source changed: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean
+  ADVISORY stale-source-review: gibbs-measure source changed: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean
+  ADVISORY stale-source-review: edge-isoperimetric-inequality source changed: PhysProof/Physics/Quantum/GridEntropy.lean; source changed: PhysProof/Targets/GridIsoperimetry.lean
+  ADVISORY stale-source-review: living-network source changed: PhysProof/Foundations/ProofEconomy/LivingNetwork.lean
+  ADVISORY stale-source-review: proof-length-frontier source changed: PhysProof/Foundations/ProofEconomy/Frontier.lean
+  ADVISORY stale-source-review: coordination-integrator source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: path-claim source changed: docs/COORDINATION.md
+  ADVISORY stale-source-review: verified-handoff source changed: docs/COORDINATION.md
+  ADVISORY pending-source-verification:  299 entries have no valid source-verification record; editorial review is counted separately
+  HARD new-module-review:  PhysProof/Algebra/LieGroup/EuclideanSpin.lean
+  HARD new-module-review:  PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean
+  HARD new-module-review:  PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean
+  HARD new-module-review:  PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean
+  HARD new-module-review:  PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean
+  HARD new-module-review:  PhysProof/Analysis/MargolusLevitinBound.lean
+  HARD new-module-review:  PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean
+  HARD new-module-review:  PhysProof/Analysis/SpectralTheory/BorelPVM4SubspaceInvariance.lean
+  HARD new-module-review:  PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean
+  HARD new-module-review:  PhysProof/Analysis/SpectralTheory/DirectSumBorelCalculus.lean
+  HARD new-module-review:  PhysProof/Analysis/SpectralTheory/DirectSumBorelPVM.lean
+  HARD new-module-review:  PhysProof/Analysis/UnboundedOperator/BorelPVMInvariantSubspace.lean
+  HARD new-module-review:  PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean
+  HARD new-module-review:  PhysProof/Analysis/UnboundedOperator/JointBorelRectangles.lean
+  HARD new-module-review:  PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean
+  HARD new-module-review:  PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean
+  HARD new-module-review:  PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean
+  HARD new-module-review:  PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean
+  HARD new-module-review:  PhysProof/Foundations/Pregeometry/PoissonCount.lean
+  HARD new-module-review:  PhysProof/Foundations/Pregeometry/PoissonSpatial.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/FockCyclicity.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/PauliJordan.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean
+  HARD new-module-review:  PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean
+  ADVISORY changelog is 61 sessions behind
+  Scope: Concept mappings are authored coverage requirements, not a proof that every idea has a glossary entry. Source inventory discovers additions; occurrence counts measure lexical mentions only. Scientific accuracy and analogy fidelity require source review; source-path existence is not that review.

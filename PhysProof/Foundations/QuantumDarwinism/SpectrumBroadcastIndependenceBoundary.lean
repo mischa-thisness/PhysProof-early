@@ -73,6 +73,18 @@ def push {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
     [DecidableEq α] [DecidableEq β] (ρ : MState α) (σ : MState β)
     (a b : α) (c d : β) : (ρ.prod σ).m (a,c) (b,d) = ρ.m a b * σ.m c d := rfl
 
+private theorem ofClassical_m {α : Type*} [Fintype α] [DecidableEq α]
+    (p : ProbDistribution α) :
+    (MState.ofClassical p).m = Matrix.diagonal (fun x => (p x : ℂ)) := rfl
+
+@[simp] private theorem mk'_coe {α : Type*} [Fintype α]
+    (f : α → ℝ) (h₁ : ∀ i, 0 ≤ f i) (hN : ∑ i, f i = 1) (a : α) :
+    (ProbDistribution.mk' f h₁ hN a : ℝ) = f a := rfl
+
+@[simp] private theorem prod_coe {α β : Type*} [Fintype α] [Fintype β]
+    (p : ProbDistribution α) (q : ProbDistribution β) (x : α × β) :
+    (ProbDistribution.prod p q x : ℝ) = (p x.1 : ℝ) * (q x.2 : ℝ) := rfl
+
 /-- Finite summation really is the partial trace of the diagonal quantum state. -/
 theorem classical_traceRight {α β : Type*} [Fintype α] [Fintype β]
     [DecidableEq α] [DecidableEq β] (p : ProbDistribution (α × β)) :
@@ -115,7 +127,7 @@ def parityState : MState E := MState.ofClassical parityDist
 
 /-- One fragment is uniform on records 1 and 2. -/
 def recordDist : ProbDistribution Q := .mk' (fun a => if a.val = 0 then 0 else 1 / 2)
-  (fun a => by dsimp; split <;> norm_num) (by norm_num [Fin.sum_univ_succ])
+  (fun a => by split <;> norm_num) (by norm_num [Fin.sum_univ_succ])
 
 /-- The actual one-fragment state in the parity branch. -/
 def recordState : MState Q := MState.ofClassical recordDist
@@ -182,12 +194,12 @@ theorem parity_singles : parityState.traceRight = recordState ∧
 
 /-- A retained diagonal entry detects the three-fragment correlation. -/
 theorem parity_entry : parityState.m (1,1,1) (1,1,1) = (1 / 4 : ℂ) := by
-  norm_num [parityState, classical_apply, parityDist, parityProb, ProbDistribution.mk']
+  norm_num [parityState, classical_apply, parityDist, parityProb]
 
 /-- The corresponding entry in the genuine product reference. -/
 theorem independent_entry : independentState.m (1,1,1) (1,1,1) = (1 / 8 : ℂ) := by
   simp only [independentState, prod_apply, recordState, classical_apply, ite_true]
-  norm_num [recordDist, ProbDistribution.mk']
+  norm_num [recordDist]
 
 /-- All product factors would be fixed by the marginals; their joint entry is wrong. -/
 theorem parity_not_product : ¬ ∃ a b c : MState Q, parityState = a.prod (b.prod c) := by
@@ -231,15 +243,14 @@ theorem joint_blocks (s t : Fin 2) (e f : E) :
     jointState.m (s,e) (t,f) =
       if s = t then (1 / 2 : ℂ) * (conditionalState s).m e f else 0 := by
   simp only [jointState, classical_apply, conditionalState, conditionalDist, zeroState,
-    parityState, broadcastDist, ProbDistribution.mk', ProbDistribution.funlike_apply]
+    parityState, broadcastDist, mk'_coe]
   split_ifs <;> simp_all
 
 /-- The constructed full states disagree at a specific recorded configuration. -/
 theorem joint_entry_gap : jointState.m (1,1,1,1) (1,1,1,1) = (1/8 : ℂ) ∧
     jointReference.m (1,1,1,1) (1,1,1,1) = (1/16 : ℂ) := by
   constructor <;> norm_num [jointState, jointReference, classical_apply, broadcastDist,
-    conditionalDist, referenceDist, parityDist, parityProb, recordDist,
-    ProbDistribution.prod, ProbDistribution.mk']
+    conditionalDist, referenceDist, parityDist, parityProb, recordDist]
 
 /-- The existing matrix trace distance separates distinct density matrices. -/
 theorem traceDistance_pos_of_ne {d : Type*} [Fintype d] [DecidableEq d]
@@ -284,9 +295,9 @@ theorem record_readout : recordPOVM.measure recordState = ProbDistribution.const
   change ⟪recordPOVM.mats s, recordState.M⟫_ℝ = _
   rw [HermitianMat.inner_eq_re_trace]
   fin_cases s <;>
-    norm_num [recordPOVM, recordState, recordDist, MState.coe_ofClassical,
+    norm_num [recordPOVM, recordState, recordDist, ofClassical_m,
       HermitianMat.diagonal_mat, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal,
-      Fin.sum_univ_succ, ProbDistribution.mk', ProbDistribution.constant]
+      Fin.sum_univ_succ]
 
 /-- The other branch carries a genuinely different local density state. -/
 def zeroRecord : MState Q := MState.ofClassical (ProbDistribution.constant 0)
@@ -299,9 +310,9 @@ theorem zero_readout : recordPOVM.measure zeroRecord = ProbDistribution.constant
   change ⟪recordPOVM.mats s, zeroRecord.M⟫_ℝ = _
   rw [HermitianMat.inner_eq_re_trace]
   fin_cases s <;>
-    norm_num [recordPOVM, zeroRecord, MState.coe_ofClassical,
+    norm_num [recordPOVM, zeroRecord, ofClassical_m,
       HermitianMat.diagonal_mat, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal,
-      Fin.sum_univ_succ, ProbDistribution.constant]
+      Fin.sum_univ_succ]
   all_goals norm_num [Fin.ext_iff]
   all_goals rfl
 
@@ -311,12 +322,12 @@ theorem records_orthogonal : zeroRecord.m * recordState.m = 0 := by
   rw [Matrix.diagonal_mul_diagonal]
   ext a b
   fin_cases a <;> fin_cases b <;>
-    norm_num [Matrix.diagonal, recordDist, ProbDistribution.mk', ProbDistribution.constant]
+    norm_num [Matrix.diagonal, recordDist]
 
 /-- The actual spectral entropy of the parity branch. -/
 theorem parity_entropy : Sᵥₙ parityState = 2 * Real.log 2 := by
   rw [parityState, Sᵥₙ_ofClassical]
-  norm_num [Hₛ, H₁, parityDist, parityProb, ProbDistribution.mk',
+  norm_num [Hₛ, H₁, parityDist, parityProb,
     Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,
     show Real.log 4 = 2 * Real.log 2 by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]
@@ -325,7 +336,7 @@ theorem parity_entropy : Sᵥₙ parityState = 2 * Real.log 2 := by
 /-- The actual one-fragment spectral entropy. -/
 theorem record_entropy : Sᵥₙ recordState = Real.log 2 := by
   rw [recordState, Sᵥₙ_ofClassical]
-  norm_num [Hₛ, H₁, recordDist, ProbDistribution.mk', Fin.sum_univ_succ,
+  norm_num [Hₛ, H₁, recordDist, Fin.sum_univ_succ,
     Real.negMulLog, Real.log_div]
   ring
 
@@ -336,7 +347,7 @@ theorem classical_prod {α β : Type*} [Fintype α] [Fintype β]
   apply MState.ext_m
   ext ⟨a, c⟩ ⟨b, d⟩
   by_cases h : a = b <;> by_cases k : c = d <;>
-    simp [prod_apply, classical_apply, h, k, ProbDistribution.prod]
+    simp [prod_apply, classical_apply, h, k, prod_coe]
 
 /-- Identical independent records have the expected three actual pair marginals. -/
 theorem homogeneous_pairs (σ : MState Q) :
@@ -353,7 +364,7 @@ theorem homogeneous_pairs (σ : MState Q) :
     ext ⟨a, c, e⟩ ⟨b, d, f⟩
     change σ.m a b * (σ.m e f * σ.m c d) = σ.m a b * (σ.m c d * σ.m e f)
     ring
-  exact ⟨h12, by simpa [pair13, hs] using h12, by simp [pair23]⟩
+  exact ⟨h12, by simpa [pair13, pair12, hs] using h12, by simp [pair23]⟩
 
 /-- The independent reference has independent pairs, computed by partial trace. -/
 theorem independent_pairs : pair12 independentState = recordState.prod recordState ∧
@@ -377,7 +388,7 @@ theorem conditional_pairs (s : Fin 2) :
   rw [referenceConditional_eq]
   by_cases h : s = 0
   · simp [conditionalState, h]
-  · simp only [conditionalState, h, if_false]
+  · simp only [conditionalState, h, ite_false]
     exact ⟨parity_pair12.trans independent_pairs.1.symm,
       parity_pair13.trans independent_pairs.2.1.symm,
       parity_pair23.trans independent_pairs.2.2.symm⟩
@@ -386,8 +397,7 @@ theorem conditional_pairs (s : Fin 2) :
 theorem reference_blocks (s t : Fin 2) (e f : E) :
     jointReference.m (s,e) (t,f) =
       if s = t then (1 / 2 : ℂ) * (referenceConditional s).m e f else 0 := by
-  simp only [jointReference, classical_apply, referenceConditional, broadcastDist,
-    ProbDistribution.mk', ProbDistribution.funlike_apply]
+  simp only [jointReference, classical_apply, referenceConditional, broadcastDist, mk'_coe]
   split_ifs <;> simp_all
 
 /-- Keep the system and fragments 1 and 2, tracing out fragment 3. -/
@@ -508,7 +518,7 @@ theorem jointRecord_blocks (s t : Fin 2) (a b : Q) :
     jointRecord.m (s,a) (t,b) =
       if s = t then (1/2 : ℂ) * (localRecord s).m a b else 0 := by
   simp only [jointRecord, jointRecordDist, classical_apply, localRecord, zeroRecord,
-    recordState, broadcastDist, ProbDistribution.mk', ProbDistribution.funlike_apply]
+    recordState, broadcastDist, mk'_coe]
   split_ifs <;> simp_all
 
 /-- The computed single-fragment state really is a partial trace of the full example. -/
@@ -566,7 +576,7 @@ theorem broadcast_system {α : Type*} [Fintype α] [DecidableEq α]
   apply ProbDistribution.ext
   intro s
   apply Subtype.ext
-  simp [push_apply, broadcastDist, ProbDistribution.mk', Fintype.sum_prod_type,
+  simp [push_apply, broadcastDist, mk'_coe, Fintype.sum_prod_type,
     Finset.sum_ite_irrel, ← Finset.mul_sum, ProbDistribution.uniform]
 
 /-- The recorded system has strictly positive entropy, rather than a single fixed label. -/
@@ -577,40 +587,26 @@ theorem system_entropy : Sᵥₙ jointState.traceRight = Real.log 2 := by
 theorem joint_entropy : Sᵥₙ jointState = 2 * Real.log 2 := by
   rw [jointState, Sᵥₙ_ofClassical]
   norm_num [Hₛ, H₁, broadcastDist, conditionalDist, parityDist, parityProb,
-    ProbDistribution.mk', ProbDistribution.constant, Fintype.sum_prod_type,
-    Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,
+    Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,
     show Real.log 8 = 3 * Real.log 2 by
       rw [show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow]; norm_num]
-  all_goals norm_num [Fin.ext_iff]
-  all_goals ring
+  ring
 
 theorem jointRecord_entropy : Sᵥₙ jointRecord = (3/2 : ℝ) * Real.log 2 := by
   rw [jointRecord, Sᵥₙ_ofClassical]
   norm_num [Hₛ, H₁, jointRecordDist, broadcastDist, recordDist,
-    ProbDistribution.mk', ProbDistribution.constant, Fintype.sum_prod_type,
-    Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,
+    Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,
     show Real.log 4 = 2 * Real.log 2 by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]
-  all_goals norm_num [Fin.ext_iff]
-  all_goals rw [Real.log_div (by norm_num : (1 : ℝ) ≠ 0) (by norm_num : (4 : ℝ) ≠ 0),
-    Real.log_one,
-    show Real.log 4 = 2 * Real.log 2 by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]
-  all_goals ring
+  ring
 
 theorem local_mixture_entropy : Sᵥₙ jointRecord.traceLeft = (3/2 : ℝ) * Real.log 2 := by
   rw [jointRecord, classical_traceLeft, Sᵥₙ_ofClassical]
   norm_num [Hₛ, H₁, push_apply, jointRecordDist, broadcastDist, recordDist,
-    ProbDistribution.mk', ProbDistribution.constant, Fintype.sum_prod_type,
-    Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,
+    Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,
     show Real.log 4 = 2 * Real.log 2 by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]
-  all_goals norm_num [Fin.ext_iff]
-  all_goals rw [Real.log_div (by norm_num : (1 : ℝ) ≠ 0) (by norm_num : (4 : ℝ) ≠ 0),
-    Real.log_one,
-    show Real.log 4 = 2 * Real.log 2 by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]
-  all_goals ring
+  ring
 
 /-- Actual quantum mutual information, earned from the actual reduced density state. -/
 theorem single_mutualInfo : qMutualInfo (jointSingle jointState) = Real.log 2 := by

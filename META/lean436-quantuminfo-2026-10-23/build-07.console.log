@@ -1,0 +1,538 @@
+⚠ [5661/5821] Replayed QuantumInfo.ForMathlib.Misc
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean:146:8: This simp argument is unused:
+  Equiv.sigmaFiberEquiv_symm_apply_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [implies_true, Equiv.trans_apply, Equiv.sigmaCongrRight_apply, Equiv.sigmaFiberEquiv_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5662/5821] Ran QuantumInfo.ForMathlib.Misc:irArts
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5663/5821] Replayed QuantumInfo.ForMathlib.Matrix
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Algebra.Spectrum.Quasispectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Data.Multiset.Functor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.Kronecker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.IsDiag` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Tactic.Bound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean:63:36: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:64:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:66:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:197:81: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:229:14: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:646:12: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: QuantumInfo/ForMathlib/Matrix.lean:656:12: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: QuantumInfo/ForMathlib/Matrix.lean:851:11: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:851:36: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: QuantumInfo/ForMathlib/Matrix.lean:1046:89: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1046:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1224:10: Unused tactic linter: `(funext z; exact starRingEnd_apply z)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1224:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1245:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuantumInfo/ForMathlib/Matrix.lean:1322:48: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Algebra.algebraMap_eq_smul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1311:8: Unused tactic linter: `change
+  (star v ⬝ᵥ (A.mulVec v)) =
+    ∑ i, (hA.eigenvalues i) * (star (hA.eigenvectorBasis i) ⬝ᵥ v) * (star v ⬝ᵥ (hA.eigenvectorBasis i))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1429:4: Unused tactic linter: `all_goals try rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [5664/5821] Ran QuantumInfo.ForMathlib.Matrix:irArts
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Algebra.Spectrum.Quasispectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Data.Multiset.Functor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.Kronecker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.IsDiag` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Tactic.Bound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5665/5821] Replayed QuantumInfo.ForMathlib.IsMaximalSelfAdjoint
+warning: QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5666/5821] Ran QuantumInfo.ForMathlib.IsMaximalSelfAdjoint:irArts
+warning: QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5669/5821] Replayed QuantumInfo.ForMathlib.ContinuousLinearMap
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Topology.Algebra.Module.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Analysis.InnerProductSpace.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean:7:0: 'Mathlib.Topology.Algebra.Module.LinearMap' has been deprecated: please replace this import by
+
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
+⚠ [5670/5821] Ran QuantumInfo.ForMathlib.ContinuousLinearMap:irArts
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Topology.Algebra.Module.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Analysis.InnerProductSpace.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/ContinuousLinearMap.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5671/5821] Replayed QuantumInfo.ForMathlib.Tactic.Commutes.Attribute
+warning: QuantumInfo/ForMathlib/Tactic/Commutes/Attribute.lean: imports `Mathlib.Init` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5672/5821] Ran QuantumInfo.ForMathlib.Tactic.Commutes.Attribute:irArts
+warning: QuantumInfo/ForMathlib/Tactic/Commutes/Attribute.lean: imports `Mathlib.Init` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5673/5821] Replayed QuantumInfo.ForMathlib.Tactic.Commutes
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.BigOperators.Group.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.BigOperators.Ring.List` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Action.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Center` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Commute.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Commute.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Commute.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Invertible.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Opposite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Pi.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.GroupWithZero.Commute` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.GroupWithZero.Semiconj` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Ring.Commute` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Ring.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Star.SelfAdjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Int.Cast.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Nat.Cast.Commute` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Rat.Cast.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.GroupTheory.GroupAction.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.LinearAlgebra.Matrix.ZPow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5674/5821] Ran QuantumInfo.ForMathlib.Tactic.Commutes:irArts
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.BigOperators.Group.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.BigOperators.Ring.List` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Action.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Center` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Commute.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Commute.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Commute.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Invertible.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Opposite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Pi.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Group.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.GroupWithZero.Commute` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.GroupWithZero.Semiconj` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Ring.Commute` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Ring.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Algebra.Star.SelfAdjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Int.Cast.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Nat.Cast.Commute` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.Data.Rat.Cast.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.GroupTheory.GroupAction.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Tactic/Commutes.lean: imports `Mathlib.LinearAlgebra.Matrix.ZPow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [18122/18127] Building QuantumInfo.ForMathlib.Isometry (10s)
+warning: QuantumInfo/ForMathlib/Isometry.lean: imports `Mathlib.Analysis.InnerProductSpace.JointEigenspace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Isometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Bernstein` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Isometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Isometry.lean: imports `Mathlib.LinearAlgebra.Matrix.Permutation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Isometry.lean: imports `Mathlib.LinearAlgebra.Matrix.IsDiag` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Isometry.lean: imports `Mathlib.Tactic.NormNum.GCD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/QuantumInfo/ForMathlib/Isometry.lean -o /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Isometry.olean -i /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Isometry.ilean -c /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Isometry.c --setup /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Isometry.setup.json --json
+warning: QuantumInfo/ForMathlib/Isometry.lean:100:33: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:102:10: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:100:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:269:4: `push Not` made no progress on the goal
+error: QuantumInfo/ForMathlib/Isometry.lean:297:35: Invalid field `map_commute`: The environment does not contain `AlgEquiv.map_commute`, so it is not possible to project the field `map_commute` from an expression
+  toLpLinAlgEquiv 2
+of type
+  Matrix ?m.21 ?m.21 ?m.22 ≃ₐ[?m.22] Module.End ?m.22 (WithLp 2 (?m.21 → ?m.22))
+warning: QuantumInfo/ForMathlib/Isometry.lean:337:0: Definition `Commute.isSymmetric_directSumDecomposition` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: QuantumInfo/ForMathlib/Isometry.lean:543:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QuantumInfo/ForMathlib/Isometry.lean:536:189: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [Matrix.mulVec, dotProduct, Finset.mul_sum _ _ _, mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:538:58: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [Matrix.mul_apply, mul_assoc, mul_comm, Finset.mul_sum _ _ _, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:538:73: This simp argument is unused:
+  Finset.mul_sum _ _ _
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [Matrix.mul_apply, mul_assoc, mul_comm, mul_left_comm, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:542:30: This simp argument is unused:
+  Finset.mul_sum _ _ _
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [inner, mul_assoc, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:542:52: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [inner, Finset.mul_sum _ _ _, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:542:63: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [inner, Finset.mul_sum _ _ _, mul_assoc, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:542:73: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [inner, Finset.mul_sum _ _ _, mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:577:47: This simp argument is unused:
+  h_simp2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:578:19: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [Pi.single_apply, Matrix.mulVec, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:578:24: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [hij, Matrix.mulVec, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:580:44: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [mul_comm, mul_left_comm, Finset.mul_sum _ _ _]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:583:55: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [mul_comm, Finset.mul_sum _ _ _]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:584:59: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [mul_assoc, mul_left_comm, Finset.mul_sum _ _ _]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:584:84: This simp argument is unused:
+  Finset.mul_sum _ _ _
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [mul_assoc, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:600:75: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:602:10: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:604:10: Unused tactic linter: `simp [← unitary.star_eq_inv]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:605:75: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:607:10: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:609:10: Unused tactic linter: `simp [← unitary.star_eq_inv]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:604:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:609:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:600:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:605:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: QuantumInfo/ForMathlib/Isometry.lean:635:2: `simp` made no progress
+⚠ [18124/18127] Built QuantumInfo.ForMathlib.HermitianMat.Basic (15s)
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.Bernstein` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Tactic.NormNum.GCD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:144:8: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:144:8: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:414:46: This simp argument is unused:
+  Matrix.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [conj_apply_mat, Matrix.zero_mul, mat_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:532:53: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:532:65: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:532:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:681:19: `SetLike.le_def` has been deprecated: Use `IsConcreteLE.le_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.le_def` to `IsConcreteLE.le_iff x`).
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵L̵i̵k̵e̵.̵l̵e̵_̵d̵e̵f̵I̲s̲C̲o̲n̲c̲r̲e̲t̲e̲L̲E̲.̲l̲e̲_̲i̲f̲f̲
+⚠ [18125/18127] Ran QuantumInfo.ForMathlib.HermitianMat.Basic:irArts
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.Bernstein` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean: imports `Mathlib.Tactic.NormNum.GCD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [18126/18127] Building QuantumInfo.ForMathlib.Majorization (26s)
+warning: QuantumInfo/ForMathlib/Majorization.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/QuantumInfo/ForMathlib/Majorization.lean -o /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Majorization.olean -i /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Majorization.ilean -c /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Majorization.c --setup /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Majorization.setup.json --json
+error: QuantumInfo/ForMathlib/Majorization.lean:243:34: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  star (det ?M)
+in the target expression
+  (Mᴴ.submatrix (fun i => ((↑i✝).orderEmbOfFin ⋯) i) fun j => ((↑j✝).orderEmbOfFin ⋯) j).det =
+    star (of (fun S T => (M.submatrix (fun i => ((↑S).orderEmbOfFin ⋯) i) fun j => ((↑T).orderEmbOfFin ⋯) j).det) j✝ i✝)
+
+d : Type u_1
+inst✝¹ : Fintype d
+inst✝ : DecidableEq d
+M : Matrix d d ℂ
+k : ℕ
+i✝ j✝ : { S // #S = k }
+⊢ (Mᴴ.submatrix (fun i => ((↑i✝).orderEmbOfFin ⋯) i) fun j => ((↑j✝).orderEmbOfFin ⋯) j).det =
+    star (of (fun S T => (M.submatrix (fun i => ((↑S).orderEmbOfFin ⋯) i) fun j => ((↑T).orderEmbOfFin ⋯) j).det) j✝ i✝)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    of (fun S T => (M.submatrix (fun i => ((↑S).orderEmbOfFin ⋯) i) fun j => ((↑T).orderEmbOfFin ⋯) j).det) j✝
+warning: QuantumInfo/ForMathlib/Majorization.lean:254:12: `Matrix.det_of_upperTriangular` has been deprecated: Use `Matrix.det_of_isUpperTriangular` instead
+
+Hint: Replace the deprecated name:
+  M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵o̵f̵_̵u̵p̵p̵e̵r̵T̵r̵i̵a̵n̵g̵u̵l̵a̵r̵d̲e̲t̲_̲o̲f̲_̲i̲s̲U̲p̲p̲e̲r̲T̲r̲i̲a̲n̲g̲u̲l̲a̲r̲
+error: QuantumInfo/ForMathlib/Majorization.lean:264:8: Type mismatch: After simplification, term
+  Eq.ge S.property
+ has type
+  k ≤ #↑S
+but is expected to have type
+  #↑S ≤ #(image (fun j => ((↑S).orderEmbOfFin ⋯) j) univ)
+warning: QuantumInfo/ForMathlib/Majorization.lean:297:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:297:67: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:297:79: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:426:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:426:67: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:426:79: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: QuantumInfo/ForMathlib/Majorization.lean:517:8: Type mismatch: After simplification, term
+  hσ
+ has type
+  @Eq ℝ (singularValuesSorted M i) (singularValues M ((Fintype.equivFin d).symm ⟨↑(σ ⟨↑i, ⋯⟩), ⋯⟩))
+but is expected to have type
+  @Eq ℝ (singularValuesSorted M i)
+    (singularValues M ((Fintype.equivFin d).symm ((Equiv.ofBijective (fun i => ⟨↑(σ ⟨↑i, ⋯⟩), ⋯⟩) ⋯) i)))
+error: QuantumInfo/ForMathlib/Majorization.lean:602:116: Type mismatch: After simplification, term
+  congr_arg (fun l => l[i]!) hσ
+ has type
+  @Eq ℝ (singularValuesSorted M i) (singularValues M ((Fintype.equivFin d).symm ⟨↑(σ ⟨↑i, ⋯⟩), ⋯⟩))
+but is expected to have type
+  @Eq ℝ (singularValuesSorted M i)
+    (singularValues M ((Fintype.equivFin d).symm ((Equiv.ofBijective (fun i => ⟨↑(σ ⟨↑i, ⋯⟩), ⋯⟩) ⋯) i)))
+error: QuantumInfo/ForMathlib/Majorization.lean:608:4: Type mismatch: After simplification, term
+  Eq.symm hσ
+ has type
+  @Eq ℝ (singularValues M ((Fintype.equivFin d).symm (σ i))) (singularValuesSorted M i)
+but is expected to have type
+  @Eq ℝ (singularValues M ((Equiv.ofBijective (fun i => (Fintype.equivFin d).symm (σ i)) ⋯) i))
+    (singularValuesSorted M i)
+error: QuantumInfo/ForMathlib/Majorization.lean:621:8: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a ≤ #(image (⇑((image ⇑σ {i | ↑i < k}).orderEmbOfFin ⋯)) univ)
+Error: Application type mismatch: The argument
+  card_image_of_injective {i | ↑i < k} (Equiv.injective σ)
+has type
+  #(image ⇑σ {i | ↑i < k}) = #{i | ↑i < k}
+but is expected to have type
+  _a = #{i | ↑i < k}
+in the application
+  congrArg (fun _a => _a = k) (card_image_of_injective {i | ↑i < k} (Equiv.injective σ))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case h.refine'_2
+d : Type u_1
+inst✝¹ : Fintype d
+inst✝ : DecidableEq d
+M : Matrix d d ℂ
+k : ℕ
+hk : k ≤ Fintype.card d
+σ : Fin (Fintype.card d) ≃ d
+hσ : ∀ (i : Fin (Fintype.card d)), singularValues M (σ i) = singularValuesSorted M i
+h_contra :
+  ∀ (x : Finset d) (x_1 : #x = k),
+    ¬∏ x_2, singularValues M ((x.orderEmbOfFin ⋯) x_2) = ∏ i, singularValuesSorted M ⟨↑i, ⋯⟩
+h_prod_eq : ∏ x ∈ image ⇑σ {i | ↑i < k}, singularValues M x = ∏ i, singularValuesSorted M ⟨↑i, ⋯⟩
+⊢ #(image ⇑σ {i | ↑i < k}) ≤ #(image (⇑((image ⇑σ {i | ↑i < k}).orderEmbOfFin ⋯)) univ)
+warning: QuantumInfo/ForMathlib/Majorization.lean:620:102: This simp argument is unused:
+  Finset.card_image_of_injective
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.Injective]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:620:134: This simp argument is unused:
+  Function.Injective
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.card_image_of_injective]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:676:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QuantumInfo/ForMathlib/Majorization.lean:677:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QuantumInfo/ForMathlib/Majorization.lean:726:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:726:64: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Majorization.lean:727:14: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: QuantumInfo/ForMathlib/Majorization.lean:884:26: Tactic `assumption` failed
+
+n : ℕ
+x y : Fin (n + 1) → ℝ
+hx_pos : ∀ (i : Fin (n + 1)), 0 < x i
+hy_pos : ∀ (i : Fin (n + 1)), 0 < y i
+hx_anti : Antitone x
+h_log_maj : ∀ (k : ℕ) (x_1 : k ≤ n + 1), ∏ i, x ⟨↑i, ⋯⟩ ≤ ∏ i, y ⟨↑i, ⋯⟩
+d : Fin (n + 1) → ℝ := fun i => Real.log (y i / x i)
+D : Fin (n + 1) → ℝ := fun k => ∑ i ≤ k, d i
+hn : n + 1 ≠ 0
+h_neg : ∑ i, x i * Real.log (y i / x i) < 0
+h_abel : ∀ (m : Fin (n + 1)), ∑ i ≤ m, x i * d i = x m * D m + ∑ i < m, (x i - x (i + 1)) * D i
+⊢ ↑?m.688 = ↑?m.689
+Some required targets logged failures:
+- QuantumInfo.ForMathlib.Isometry
+- QuantumInfo.ForMathlib.Majorization
+error: build failed

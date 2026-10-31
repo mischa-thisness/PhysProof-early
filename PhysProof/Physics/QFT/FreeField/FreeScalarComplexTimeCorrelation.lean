@@ -21,6 +21,9 @@ open scoped Topology
 namespace PhysProof.FreeScalarComplexTimeCorrelation
 open BoseFockSpace BorelPVM FreeScalarEuclideanDecay FockAntiunitary
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] BoseFockSpace ScalarFockSpace
+
 /-- The positive-energy band times the actual positive-phase exponential. -/
 def symbol (Δ : ℝ) (z : ℂ) (x : ℝ) : ℂ :=
   (Ici Δ).indicator (fun _ => (1 : ℂ)) x * Complex.exp (Complex.I * z * (x : ℂ))
@@ -62,8 +65,8 @@ theorem symbol_hasDerivAt (Δ : ℝ) (x : ℝ) (z : ℂ) :
     HasDerivAt (fun w => symbol Δ w x) (derivativeSymbol Δ z x) z := by
   have h := ((((hasDerivAt_id z).const_mul Complex.I).mul_const (x : ℂ)).cexp).const_mul
     ((Ici Δ).indicator (fun _ => (1 : ℂ)) x)
-  convert h using 1
-  simp only [symbol, derivativeSymbol, mul_one, id_eq]
+  refine h.congr_deriv ?_
+  dsimp only [symbol, derivativeSymbol, id_eq]
   ring
 
 /-- The derivative is uniformly bounded on every strictly positive-height half-plane.
@@ -205,9 +208,10 @@ theorem correlation_real (u v : BoseFockSpace (OneParticleSpace m hm)) (t : ℝ)
       BoseFockSpace (OneParticleSpace m hm) := E.expOp t
   let Ω := vacuum (OneParticleSpace m hm)
   have hfix : T Ω = Ω := (FreeScalarTranslationSpectrum.vacuum_control m hm).2.1 0 t
+  have hΩ1 : inner ℂ Ω Ω = 1 := vacuum_inner_self
   have hv : inner ℂ Ω (centered m hm v) = 0 := by
     change inner ℂ Ω (v - inner ℂ Ω v • Ω) = 0
-    simp only [inner_sub_right, inner_smul_right, Ω, vacuum_inner_self, mul_one, sub_self]
+    simp only [inner_sub_right, inner_smul_right, hΩ1, mul_one, sub_self]
   have htv : inner ℂ Ω (T (centered m hm v)) = 0 := by
     rw [← hfix]
     exact (expOp_inner_preserving E t Ω (centered m hm v)).trans hv

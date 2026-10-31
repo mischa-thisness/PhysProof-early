@@ -105,7 +105,7 @@ theorem lorentzPullback_restriction (m : ℝ) (hm : 0 < m) (A : SL2C)
     congrFun (SchwartzMap.fourierInv_coe (toComplexSchwartz q)) z
   simp only [Function.comp_apply] at *
   unfold massShellRestrictionFn
-  rw [hFourier, PoincareFourierAction.fourierInv_poincareActTestFn, hFourier]
+  rw [hFourier, PoincareFourierAction.fourierInv_poincareActTestFn ((0, A) : PoincareCover), hFourier]
   change _ = FourierTransform.fourierInv (fun x => (f x : ℂ))
     (massShellEmbed m hm (lorentzShellMap m (sl2c_to_lorentz A) p))
   rw [embed_lorentzShellMap]
@@ -124,7 +124,7 @@ theorem poincareOneParticle_restriction (m : ℝ) (hm : 0 < m) (g : PoincareCove
   change oneParticleTranslation m hm g.1
     (lorentzPullback m hm (sl2c_to_lorentz g.2) (massShellRestriction m hm f)) = _
   rw [lorentzPullback_restriction, oneParticleTranslation_restriction,
-    ← poincareActTestFn_mul]
+    ← poincareActTestFn_mul ((g.1, (1 : SL2C)) : PoincareCover) ((0, g.2) : PoincareCover)]
   have hg : (⟨g.1, (1 : SL2C)⟩ * ⟨0, g.2⟩ : PoincareCover) = g := by
     rcases g with ⟨a, A⟩
     change (⟨a + lorentzAction (sl2c_to_lorentz 1) 0, 1 * A⟩ : PoincareCover) = ⟨a, A⟩

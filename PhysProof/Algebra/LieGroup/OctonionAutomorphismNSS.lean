@@ -36,7 +36,7 @@ theorem exists_power_neighborhood (A : Type*) [NormedRing A]
       (ContinuousLinearEquiv.refl ℝ A :
         A →L[ℝ] A)
       (0 : A) := by
-    convert @hasStrictFDerivAt_exp_zero ℝ A _ _ _ _
+    convert @hasStrictFDerivAt_exp_zero ℝ A _ _ _ _ <;> rfl
   -- By the IFT, exp is a local homeomorphism near 0.
   let e := hexp.toOpenPartialHomeomorph NormedSpace.exp
   -- e.source is open, contains 0; exp is injective on e.source.

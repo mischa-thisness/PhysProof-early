@@ -61,6 +61,9 @@ def machine : FinTM2 where
   initialState := none
   m := program
 
+-- Expose bundled configuration types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine FinTM2.Cfg FinTM2.step
+
 def cfg (label : Fin 7) (input scratch output counter : List Bool) : Cfg :=
   ⟨some label, none, fun k => if k = 0 then input else if k = 1 then scratch
     else if k = 2 then output else counter⟩
@@ -274,7 +277,7 @@ theorem takeTrace (word rest scratch output : List Bool) :
   induction word generalizing scratch with
   | nil => exact .cons (takeDone rest scratch output) (.refl _)
   | cons b word ih =>
-    simpa [List.reverse_cons, List.append_assoc] using
+    simpa [List.reverse_cons, List.append_assoc, List.replicate_succ] using
       Trace.cons (takeCons b true (word ++ rest) scratch output _) (ih (b :: scratch))
 
 theorem validTrace (word rest : List Bool) :
@@ -287,7 +290,7 @@ theorem validTrace (word rest : List Bool) :
   simp only [List.append_nil] at take
   have h := header.trans (take.trans (discardTrace rest word.reverse []))
   simp only [List.length_reverse, List.reverse_reverse, List.append_nil] at h
-  convert h using 1 <;> first | omega | simp only [pairBits, List.append_assoc]
+  convert h using 1 <;> first | rfl | omega | simp only [pairBits, List.append_assoc]
 
 theorem noHeaderTrace (n : ℕ) (counter : List Bool) :
     Trace (TM2.step program) (2 * n + counter.length + 4)
@@ -296,6 +299,7 @@ theorem noHeaderTrace (n : ℕ) (counter : List Bool) :
   | zero =>
     exact Trace.cons (headerEmpty [] counter) (rejectTrace [] [] counter)
   | succ n ih =>
+    rw [List.replicate_succ]
     convert Trace.cons (headerTrue (List.replicate n true) [] [] counter)
       (ih (true :: counter)) using 1
     simp only [List.length_cons]
@@ -331,7 +335,7 @@ theorem shortTrace (n : ℕ) (bits : List Bool) (h : bits.length < n) :
   have take := shortTakeTrace bits [] (n - bits.length - 1)
   rw [← hn] at take
   have run := header.trans take
-  convert run using 1
+  convert run using 1 <;> try rfl
   simp only [List.length_nil]
   omega
 
@@ -343,10 +347,11 @@ theorem allTrace (bits : List Bool) :
   cases he : readHeader bits with
   | none =>
     refine ⟨2 * bits.length + 4, le_rfl, ?_⟩
+    change Trace (TM2.step program) _ _ _
     have run := noHeaderTrace bits.length []
     simpa only [List.length_nil, Nat.add_zero, ← FrameValidityMachine.noHeader_eq bits he,
       ← initCfg, CertificatePadding.decode, unpairBits, he, Option.bind_none,
-      Option.map_none, outputBits] using run
+      Option.map_none, outputBits, bind] using run
   | some p =>
     rcases p with ⟨n, rest⟩
     have hs := CertificatePadding.readHeader_sound bits n rest he
@@ -388,7 +393,7 @@ noncomputable def computableInPolyTime :
         (some (initList machine (bits.map id))) =
           some (haltList machine ((outputBits (CertificatePadding.decode bits)).map id))
       simpa only [List.map_id] using trace.iterate_eq
-    · simpa using bound
+    · simpa [steps] using bound
 
 theorem finiteAlphabet : FiniteAlphabet machine := by
   intro k

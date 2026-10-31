@@ -52,7 +52,8 @@ theorem staple_dependsOn (x : Site 4 4) (μ ν : Fin 4) (hμν : μ ≠ ν)
     DependsOn (stapleHolonomy (N := N) x μ ν I a) (ClosedPositive ν) := by
   intro U V h
   apply stapleHolonomy_eq_of_eqOn x μ ν hμν hx I a ha U V
-  simpa only [closedPositiveLinks_eq] using h
+  intro e he
+  exact h e (by simpa only [closedPositiveLinks_eq] using he)
 
 /-- The actual rectangular Cauchy–Schwarz inequality. The reflected heights
 are at most two; the tangential width may wind around the torus arbitrarily. -/

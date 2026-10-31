@@ -1,0 +1,40 @@
+{
+  "task": "lean436-materials-review-2026-10-23",
+  "worker": "/root/upgrade_surface",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-materials-review",
+  "branch": "codex/lean436-materials-review-2026-10-23",
+  "base": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+  "base_reason": "Explicit parent handoff dependency: signed combined Lean 4.36 source checkpoint with all materials anchors clean. Read-only dirty-anchor check returned no paths.",
+  "owned_paths": [
+    "Papers/materials-technology/build.py",
+    "Papers/materials-technology/index.html",
+    "Papers/materials-technology/paper.md",
+    "Papers/materials-technology/claim-audit.json",
+    "META/lean436-materials-review-2026-10-23"
+  ],
+  "readings": [
+    ".agents/skills/papers-index/SKILL.md",
+    "docs/POST-PUBLICATION-PLAN.md"
+  ],
+  "prior_review_preservation": "The original source_reviews dictionary is preserved verbatim; three explicit ordered source_review_updates record previous and newly reviewed revisions. Every current anchor still must match its reviewed Git blob.",
+  "source_review": {
+    "DirichletBox.lean": "Six proof adjustments explicitly convert ContDiff numeral indices and trigonometric/affine derivative functions. The C2 regularity, global Helmholtz ODE, both Dirichlet boundary conditions, nonzero interior witness, integer mode quantization and frequency lower bound are unchanged. No laboratory validation is inferred.",
+    "HilbertSpaceQM.lean": "Four derivative proofs change simpa to explicit definitional conversion for survival amplitude, survival probability, survival angle and square-root complement. Observable/QuantumState data, bounded self-adjoint time-independent scope and Mandelstam-Tamm conclusions are unchanged. No Margolus-Levitin or experimental claim is added.",
+    "GridAreaLaw.lean": "The sole edit wraps the same symmetry function in the new Symmetric structure constructor. Adj, boundary, UniformAreaLaw and its existing sorry are unchanged; the general uniform gap-only area law remains open. The actual-circuit entropy theorem and Bell-gate support files are byte-identical to their reviewed sources."
+  },
+  "all_source_inventory": "META/lean436-materials-review-2026-10-23/anchor-inventory.json",
+  "validation": "META/lean436-materials-review-2026-10-23/validation.json",
+  "normal_generator_command": "python3 Papers/materials-technology/build.py",
+  "validation_command": "python3 META/lean436-materials-review-2026-10-23/validate.py",
+  "evidence_grade": "Source review and generator/syntax validation. No Lean source changed, no new theorem or empirical claim, no fresh kernel replay or local dashboard browser smoke; parent and glossary worker own combined dashboard/full-project validation and integration.",
+  "other_outputs": "No other paper outputs changed or staged.",
+  "evidence_sha256": {
+    "anchor-inventory.json": "0e41990c1166a1c0d36b1be809523747c8037df5ec22b60faaeb037e8d429ec4",
+    "reviewed-source.patch": "b73814f109599c0a95bf3b9ea7da17df927a6d9a44a9cdffd94e057c11a1c47f",
+    "prior-source-reviews.json": "fa5064c737bc9c758c4d4098948c035dd69b2df61bccc06500d01852e24d1cb2",
+    "generator.log": "769e0fd42ae39cbdeffdb8f2c50f46890736a9d9424ba2323be56b0e13fa4d28",
+    "validate.py": "05b49eb321fbf62c500fae0bc61edc67d8852909e958fcff12b8207a3ef5e816",
+    "validation.log": "9a1a82eba33ca07365a80b21e27875053a7ad0f4f3d64dcb256c44a9a2e61854",
+    "validation.json": "d28ac63502f90ffdf3d1e0d2b45c2c43a4925139fc94fd27492c96bbf9053285"
+  }
+}

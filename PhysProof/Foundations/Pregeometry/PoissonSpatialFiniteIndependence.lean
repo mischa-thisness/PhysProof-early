@@ -54,8 +54,6 @@ variable {ι : Type*} [Fintype ι]
 theorem norm_charFunDual_finite_le_one (ν : Measure (ι → ℝ)) [IsProbabilityMeasure ν]
     (L : StrongDual ℝ (ι → ℝ)) : ‖charFunDual ν L‖ ≤ 1 := by
   rw [charFunDual_eq_charFun_map_one]
-  haveI : IsProbabilityMeasure (ν.map L) :=
-    Measure.isProbabilityMeasure_map L.measurable.aemeasurable
   exact norm_charFun_le_one 1
 
 variable {X : Type*} [MeasurableSpace X]
@@ -70,7 +68,7 @@ theorem charFunDual_disjoint_indicator_family [DecidableEq ι]
       1 + ∑ i, (μ.real (A i) : ℂ) *
         (Complex.exp ((L (Pi.single i 1) : ℂ) * Complex.I) - 1) := by
   have hm : Measurable (fun x i => (A i).indicator (fun _ => (1 : ℝ)) x) :=
-    measurable_pi_lambda _ (fun i => measurable_const.indicator (hA i))
+    Measurable.of_eval (fun i => measurable_const.indicator (hA i))
   rw [charFunDual_apply, integral_map_of_stronglyMeasurable hm (by fun_prop)]
   have he (x : X) :
       Complex.exp ((L (fun i => (A i).indicator (fun _ => (1 : ℝ)) x) : ℂ) * Complex.I) =
@@ -102,8 +100,8 @@ theorem charFunDual_disjoint_indicator_family [DecidableEq ι]
   have hint (i : ι) : Integrable ((A i).indicator
       (fun _ => Complex.exp ((L (Pi.single i 1) : ℂ) * Complex.I) - 1)) μ :=
     (integrable_const _).indicator (hA i)
-  rw [integral_add (integrable_const (1 : ℂ)) (integrable_finset_sum _ (fun i _ => hint i)),
-    integral_finset_sum _ (fun i _ => hint i)]
+  rw [integral_add (integrable_const (1 : ℂ)) (integrable_finsetSum _ (fun i _ => hint i)),
+    integral_finsetSum _ (fun i _ => hint i)]
   simp only [integral_indicator_const _ (hA _), integral_const, probReal_univ, one_smul]
   rfl
 
@@ -116,7 +114,7 @@ theorem charFunDual_count_family_fixed_size
       charFunDual (μ.map (fun x i => (A i).indicator (fun _ => (1 : ℝ)) x)) L ^ n := by
   let mark : X → ι → ℝ := fun x i => (A i).indicator (fun _ => (1 : ℝ)) x
   have hm : Measurable mark :=
-    measurable_pi_lambda _ (fun i => measurable_const.indicator (hA i))
+    Measurable.of_eval (fun i => measurable_const.indicator (hA i))
   have hi : iIndepFun (fun (j : ℕ) (x : ℕ → X) => mark (x j)) (placementLaw μ) :=
     iIndepFun_infinitePi (fun _ : ℕ => hm)
   have hcoordmeas (j : ℕ) : Measurable (fun x : ℕ → X => mark (x j)) :=
@@ -125,7 +123,7 @@ theorem charFunDual_count_family_fixed_size
       fun x => ∑ j ∈ Finset.range n, mark (x j) := by
     funext x i
     simp [countIn, mark, Finset.sum_apply]
-  rw [hvectors, (hi.restrict (Finset.range n)).charFunDual_map_fun_finset_sum_eq_prod
+  rw [hvectors, (hi.restrict (Finset.range n)).charFunDual_map_fun_finsetSum_eq_prod
     (fun j _ => (hcoordmeas j).aemeasurable)]
   have hcoord (j : ℕ) :
       (placementLaw μ).map (fun x : ℕ → X => mark (x j)) = μ.map mark := by
@@ -144,7 +142,7 @@ theorem charFunDual_countIn_family [DecidableEq ι]
       Complex.exp (∑ i, (r : ℂ) * (μ.real (A i) : ℂ) *
         (Complex.exp ((L (Pi.single i 1) : ℂ) * Complex.I) - 1)) := by
   have hm : Measurable (fun ω i => countIn (A i) ω) :=
-    measurable_pi_lambda _ (fun i => countIn_measurable (A i) (hA i))
+    Measurable.of_eval (fun i => countIn_measurable (A i) (hA i))
   have hint := integrable_regional_character (spatialLaw r μ)
     (fun ω => L (fun i => countIn (A i) ω)) (L.measurable.comp hm) 1
   simp only [Complex.ofReal_one, one_mul] at hint
@@ -159,10 +157,6 @@ theorem charFunDual_countIn_family [DecidableEq ι]
     rw [← charFunDual_count_family_fixed_size μ A hA n L, charFunDual_apply,
       integral_map_of_stronglyMeasurable hmeas (by fun_prop)]
   simp_rw [hfixed]
-  haveI : IsProbabilityMeasure (μ.map
-      (fun x i => (A i).indicator (fun _ => (1 : ℝ)) x)) :=
-    Measure.isProbabilityMeasure_map
-      (measurable_pi_lambda _ (fun i => measurable_const.indicator (hA i))).aemeasurable
   rw [integral_poisson_power r _ (norm_charFunDual_finite_le_one _ L),
     charFunDual_disjoint_indicator_family μ A hA hdisj L]
   congr 1
@@ -203,12 +197,13 @@ theorem countIn_family_law_of_pairwise_disjoint
 
 /-- Uniform placement at three locations is a concrete probability measure. -/
 noncomputable def uniformThreePlacement : Measure (Fin 3) :=
-  (PMF.uniformOfFintype (Fin 3)).toMeasure
+  (PMF.ofFintype (fun _ : Fin 3 => (1 / 3 : ℝ≥0∞)) (by simp [ENNReal.mul_inv_cancel])).toMeasure
 
 #check uniformThreePlacement
 
 instance uniformThreePlacement_isProbabilityMeasure : IsProbabilityMeasure uniformThreePlacement :=
-  inferInstanceAs (IsProbabilityMeasure (PMF.uniformOfFintype (Fin 3)).toMeasure)
+  inferInstanceAs (IsProbabilityMeasure
+    (PMF.ofFintype (fun _ : Fin 3 => (1 / 3 : ℝ≥0∞)) (by simp [ENNReal.mul_inv_cancel])).toMeasure)
 
 /-- Every one of the three locations has positive probability one third. -/
 theorem uniformThreePlacement_singleton (i : Fin 3) :

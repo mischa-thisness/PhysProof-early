@@ -36,7 +36,7 @@ theorem unitary_conj_eq_specialUnitary_conj {n : ℕ} (hn : 0 < n)
       (Nat.ne_of_gt hn)).mp
     rw [← norm_pow, hc, norm_inv, unitary_det_norm_one, inv_one, one_pow]
   have hcu : c * star c = 1 := by
-    simpa only [hcn, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) c
+    simpa only [starRingEnd_apply, hcn, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) c
   have hVd : V.val.det ≠ 0 := by
     intro h
     have := unitary_det_norm_one V
@@ -63,7 +63,7 @@ theorem mem_of_unitary_conj {n : ℕ} (hn : 0 < n) (N : Subgroup (SU n)) [N.Norm
     change B.val = W.val * A.val * W.val.conjTranspose
     exact hB.trans (hW A.val)
   rw [he]
-  exact Subgroup.Normal.conj_mem inferInstance A hA W
+  exact Subgroup.Normal.conj_mem A hA W
 
 /-- A noncentral normal subgroup contains a diagonal matrix with two distinct
 entries. The diagonalization is performed inside the same subgroup. -/
@@ -104,8 +104,9 @@ theorem exists_diagonal_mem_of_noncentral {n : ℕ} (hn : 0 < n)
     rw [hall j i]
     exact mul_comm _ _
   apply hAc
+  change A ∈ Subgroup.center (SU n)
   have h := Subgroup.Normal.conj_mem
-    (inferInstance : (Subgroup.center (SU n)).Normal) D hDc W
+    (H := Subgroup.center (SU n)) D hDc W
   simpa only [D, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using h
 
 /-- Spectral diagonalization with the diagonal itself in SU(n). -/

@@ -49,7 +49,8 @@ example : ∃ g h : G₂, g * h ≠ h * g :=
 
 -- Its trivial center does not mean the whole group is trivial.
 example : ∃ g : G₂, g ≠ 1 ∧ g ∉ Subgroup.center G₂ := by
-  refine ⟨Octonion.gradingAut, Octonion.gradingAut_ne_one, ?_⟩
+  let g : G₂ := Octonion.gradingAut
+  refine ⟨g, Octonion.gradingAut_ne_one, ?_⟩
   rw [G₂_center_eq_bot_constructed, Subgroup.mem_bot]
   exact Octonion.gradingAut_ne_one
 

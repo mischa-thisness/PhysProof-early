@@ -63,7 +63,7 @@ theorem color_matrix (x : StandardModelGroup) : (betaPlus x).1.val =
   rw [betaPlus_SU4]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.reindex_apply, Matrix.submatrix,
-    finSumFinEquiv, Matrix.fromBlocks, Fin.addCases]
+    finSumFinEquiv, Matrix.fromBlocks, Fin.addCases] <;> rfl
 
 /-- The color part of the corrected exterior-square action has hypercharge -2. -/
 theorem color_action (x : StandardModelGroup)
@@ -242,6 +242,7 @@ theorem continuous_betaPlus : Continuous betaPlus := by
       · exact continuous_hypercharge_power 3
       · exact continuous_hypercharge_power (-3)
     exact hv.subtype_mk _
+  change Continuous (fun x : StandardModelGroup => ((betaPlus x).1, (betaPlus x).2.1, (betaPlus x).2.2))
   exact h4.prodMk (hL.prodMk hR)
 
 /-- Connectedness suffices for covering uniqueness; the hypercharge circle remains present. -/

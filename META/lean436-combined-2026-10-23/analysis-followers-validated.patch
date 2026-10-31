@@ -1,0 +1,222 @@
+--- a/PhysProof/Analysis/Measure/MinlosProjection.lean
++++ b/PhysProof/Analysis/Measure/MinlosProjection.lean
+@@ -178,9 +178,9 @@
+     rw [Filter.Eventually, mem_nhdsWithin]
+     have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+       refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-      change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++      change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+       simp_rw [map_sum, Finset.sum_apply]
+-      exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++      exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+     refine ⟨{x | (s.sup p) (x - d n) < ε / ((C : ℝ) + 1)},
+       isOpen_lt (h_cont_sp.comp (continuous_sub_right _)) continuous_const,
+       by simp only [Set.mem_setOf_eq, sub_self, map_zero]; exact div_pos hε hCε, ?_⟩
+@@ -226,9 +226,9 @@
+     rw [h1] at hql_c hbd_c; rw [(hql_c.trans h2).symm]; exact hbd_c
+   have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+     refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-    change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++    change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+     simp_rw [map_sum, Finset.sum_apply]
+-    exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++    exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+   -- Image filter is Cauchy in ℝ, hence convergent by completeness
+   have h_cauchy : Cauchy (Filter.map ω (nhdsWithin x (Set.range d))) := by
+     haveI : (nhdsWithin x (Set.range d)).NeBot :=
+@@ -287,9 +287,9 @@
+   obtain ⟨s, C, hC⟩ := hbd
+   have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+     refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-    change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++    change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+     simp_rw [map_sum, Finset.sum_apply]
+-    exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++    exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+   -- g(d m + d n) = g(d m) + g(d n) via ℚ-linearity + extendFrom_eq
+   have hg_add_dense : ∀ m n, g (d m + d n) = g (d m) + g (d n) := by
+     intro m n
+@@ -410,9 +410,9 @@
+       rw [Filter.Eventually, mem_nhdsWithin]
+       have h_cont_sp : Continuous (fun x : E => (s.sup p) x) := by
+         refine Seminorm.continuous_of_le ?_ (Seminorm.finset_sup_le_sum p s)
+-        change Continuous (fun x => Seminorm.coeFnAddMonoidHom ℝ E (∑ i ∈ s, p i) x)
++        change Continuous (fun x => FunLike.coeAddMonoidHom (Seminorm ℝ E) E ℝ (∑ i ∈ s, p i) x)
+         simp_rw [map_sum, Finset.sum_apply]
+-        exact continuous_finset_sum _ (fun i _ => hp_top.continuous_seminorm i)
++        exact continuous_finsetSum _ (fun i _ => hp_top.continuous_seminorm i)
+       refine ⟨{x | (s.sup p) (x - (q : ℝ) • d n) < ε / ((C : ℝ) + 1)},
+         isOpen_lt (h_cont_sp.comp (continuous_sub_right _)) continuous_const,
+         by simp [sub_self, map_zero, div_pos hε hCε], ?_⟩
+@@ -1000,7 +1000,7 @@
+ lemma isProbabilityMeasure_map_projection [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E]
+     (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν] :
+     IsProbabilityMeasure (ν.map (measurableProjection (E := E))) :=
+-  Measure.isProbabilityMeasure_map measurable_measurableProjection.aemeasurable
++  inferInstance
+ 
+ /-- The characteristic functional of ν.map P equals Φ. -/
+ lemma charFunctional_map_projection [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E]
+--- a/PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean
++++ b/PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean
+@@ -42,7 +42,9 @@
+     have hdiff_inv :
+         DifferentiableOn ℂ (fun z : ℂ => ((z - z₀) ^ k)⁻¹) ((Set.univ : Set ℂ) \ {z₀}) :=
+       hdiff_den.inv hne
+-    simpa [div_eq_mul_inv] using (hdiff_prod.mono (by intro z hz; exact hz.1)).mul hdiff_inv
++    convert (hdiff_prod.mono (by intro z hz; exact hz.1)).mul hdiff_inv using 1
++    funext z
++    exact div_eq_mul_inv _ _
+ 
+ theorem differentiableOn_divisorCanonicalProduct_div_pow_sub
+     (m : ℕ) (f : ℂ → ℂ) (h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.univ : Set ℂ) =>
+--- a/PhysProof/Analysis/ModularTheory/GaussianAverages.lean
++++ b/PhysProof/Analysis/ModularTheory/GaussianAverages.lean
+@@ -155,7 +155,7 @@
+   have he : (∑ i, ∑ j, inner ℂ (h i) (((star Z*Z) i j:H →L[ℂ] H) (h j))) =
+       ∑ k, inner ℂ (∑ i, (Z k i:H →L[ℂ] H) (h i)) (∑ j, (Z k j:H →L[ℂ] H) (h j)) := by
+     simp only [CStarMatrix.mul_apply,CStarMatrix.star_eq_conjTranspose,
+-      CStarMatrix.conjTranspose_apply,AddSubmonoidClass.coe_finset_sum,hmul,
++      CStarMatrix.conjTranspose_apply,AddSubmonoidClass.coe_finsetSum,hmul,
+       StarMemClass.coe_star,ContinuousLinearMap.sum_apply,ContinuousLinearMap.mul_apply,
+       inner_sum,ContinuousLinearMap.star_eq_adjoint,ContinuousLinearMap.adjoint_inner_right,
+       sum_inner]
+@@ -189,9 +189,9 @@
+ lemma continuous_gramKernelPairing (S : StandardModularData H)
+     (b : m → S.M.commutant.toStarSubalgebra) (h : m → H) :
+     Continuous (S.gramKernelPairing b h) := by
+-  apply continuous_finset_sum
++  apply continuous_finsetSum
+   intro i _
+-  apply continuous_finset_sum
++  apply continuous_finsetSum
+   intro j _
+   exact continuous_const.inner (S.continuous_modularKernel_apply _ _)
+ 
+@@ -255,10 +255,10 @@
+       ∑ i, ∑ j, inner ℂ (h i)
+         ((S.kernelAverage n t (star (b j)*b i):H →L[ℂ] H) (h j)) := by
+     simp only [gramKernelPairing,Finset.mul_sum,← mul_assoc]
+-    rw [integral_finset_sum]
++    rw [integral_finsetSum]
+     · apply Finset.sum_congr rfl
+       intro i _
+-      rw [integral_finset_sum]
++      rw [integral_finsetSum]
+       · apply Finset.sum_congr rfl
+         intro j _
+         change (∫ r, gaussianFourierWeight n t r*inner ℂ (h i)
+@@ -279,7 +279,7 @@
+           ((S.modularKernel r (star (b j)*b i):H →L[ℂ] H).le_opNorm (h j) |>.trans
+             (mul_le_mul_of_nonneg_right (S.norm_modularKernel_le r _) (norm_nonneg _))) (norm_nonneg _))
+     · intro i _
+-      apply integrable_finset_sum
++      apply integrable_finsetSum
+       intro j _
+       apply integrable_smul_bounded_orbit (integrable_gaussianFourierWeight n t)
+         (continuous_const.inner (S.continuous_modularKernel_apply _ _))
+--- a/PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean
++++ b/PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean
+@@ -167,7 +167,7 @@
+     coefficient sequence keeps it in `ℓ²` (the support cannot grow). -/
+ lemma mulMemℓp (coef : ℕ → ℂ) {x : DiagH} (hx : { i : ℕ | x i ≠ 0 }.Finite) :
+     Memℓp (fun k => coef k * x k) 2 := by
+-  refine (memℓp_zero ?_).of_exponent_ge (zero_le 2)
++  refine (memℓp_zero ?_).of_exponent_ge zero_le
+   refine hx.subset ?_
+   intro k hk
+   simp only [ne_eq, Set.mem_setOf_eq] at hk ⊢
+--- a/PhysProof/Analysis/UnboundedOperator/JointBorelRectangles.lean
++++ b/PhysProof/Analysis/UnboundedOperator/JointBorelRectangles.lean
+@@ -47,12 +47,17 @@
+   rw [← E.proj_inter, ← E.proj_inter]
+   exact congrArg OrthogonalProjection.toClm (E.proj_congr (Set.inter_comm S T) _ _)
+ 
++private theorem rectangle_pairwise (E : ι → BorelPVM H) (hE : Commuting E)
++    (s : Finset ι) (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
++    (↑s : Set ι).Pairwise (Commute on fun i => ((E i).proj (S i) (hS i)).toClm) :=
++  fun i _ j _ _ => hE i j _ _ _ _
++
+ /-- The operator assigned to a rectangle, restricting the coordinates in `s`.
+ The finite noncommutative product is independent of enumeration. -/
+ def rectangleOp (E : ι → BorelPVM H) (hE : Commuting E) (s : Finset ι)
+     (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) : H →L[ℂ] H :=
+   s.noncommProd (fun i => ((E i).proj (S i) (hS i)).toClm)
+-    (fun i _ j _ _ => hE i j _ _ _ _)
++    (rectangle_pairwise E hE s S hS)
+ 
+ @[simp] theorem rectangleOp_empty (E : ι → BorelPVM H) (hE : Commuting E)
+     (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
+@@ -206,10 +211,9 @@
+     (rectangleOp_update E hE s i hi S hS (T k) (hT k))
+   have hlim := congrArg (fun L : H →L[ℂ] H => L x)
+     (rectangleOp_update E hE s i hi S hS (⋃ k, T k) (MeasurableSet.iUnion hT))
+-  dsimp only at hterm hlim
+   rw [hlim]
+   convert (E i).proj_iUnion_disjoint T hT hdis
+-    (rectangleOp E hE (s.erase i) S hS x) using 1
++    (rectangleOp E hE (s.erase i) S hS x) using 1 <;> try rfl
+   funext n
+   apply Finset.sum_congr rfl
+   intro k _
+@@ -339,7 +343,8 @@
+   simp only [rectangleOp, Finset.univ_fin2, Finset.noncommProd_insert_of_notMem,
+     Finset.mem_singleton, Fin.zero_eq_one_iff, Nat.reduceEqDiff, not_false_eq_true,
+     Finset.noncommProd_singleton]
+-  change (twoLevel.proj {0} _).toClm.comp (twoLevel.proj {1} _).toClm = 0
++  change (twoLevel.proj {0} (MeasurableSet.singleton 0)).toClm.comp
++    (twoLevel.proj {1} (MeasurableSet.singleton 1)).toClm = 0
+   rw [← twoLevel.proj_inter]
+   have h : ({0} : Set ℝ) ∩ {1} = ∅ := by ext x; simp
+   rw [twoLevel.proj_congr h _ MeasurableSet.empty, twoLevel.proj_empty]
+--- a/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean
++++ b/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean
+@@ -302,7 +302,7 @@
+         linarith
+       · rw [Set.indicator_of_notMem hxS]; simp
+     rw [Lp.norm_def, Lp.norm_def]
+-    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2)) ?_
++    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Lp.aestronglyMeasurable _) hae 2)) ?_
+     · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.memLp ψ).eLpNorm_ne_top
+     · rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hε0.le]
+   -- `0 < ‖ψ‖ ≤ ‖R‖·‖shift ψ‖ ≤ ‖R‖·ε·‖ψ‖ < ‖ψ‖`.
+@@ -337,9 +337,10 @@
+     (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x) :
+     (unbdMulUO (μ := μ) hφ).IsClosed := by
+   have hcl : (unbdMulOp (μ := μ) φ).IsClosed := (unbdMulOp_isSelfAdjoint hφ hreal).isClosed
+-  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+-  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
+-    ofLinearPMap_graph]
++  have hd : Dense ((unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
++    unbdMulDomain_dense hφ
++  change _root_.IsClosed ((ofLinearPMap (unbdMulOp φ) hd).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
++  rw [ofLinearPMap_graph]
+   exact hcl
+ 
+ /-! ### Self-adjointness in the in-house `UnboundedOperator` sense (real symbol) -/
+@@ -375,9 +376,10 @@
+ real-symbol closedness also follows from this theorem, the reality hypothesis dropped. -/
+ theorem unbdMulUO_isClosed_of_measurable {φ : α → ℂ} (hφ : Measurable φ) :
+     (unbdMulUO (μ := μ) hφ).IsClosed := by
+-  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+-  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
+-    ofLinearPMap_graph]
++  have hd : Dense ((unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
++    unbdMulDomain_dense hφ
++  change _root_.IsClosed ((ofLinearPMap (unbdMulOp φ) hd).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
++  rw [ofLinearPMap_graph]
+   apply IsSeqClosed.isClosed
+   intro p q hmem hpq
+   -- componentwise `L²` limits
+--- a/PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean
+@@ -27,7 +27,8 @@
+     fin_cases i
+     fin_cases j
+     have hd : U.val.det = 1 := U.prop.2
+-    simpa only [Matrix.det_fin_one, Matrix.one_apply_eq] using hd
++    change U.val 0 0 = 1
++    simpa only [Matrix.det_fin_one] using hd
+ 
+ /-- SU(n+1) is simply connected, including the singleton base case SU(1). -/
+ theorem simplyConnected_succ (n : ℕ) : SimplyConnectedSpace (SU (n + 1)) := by

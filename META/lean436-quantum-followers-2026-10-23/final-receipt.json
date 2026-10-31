@@ -1,0 +1,72 @@
+{
+  "task": "lean436-quantum-followers-2026-10-23",
+  "base_commit": "5da9df5c16e15178291ad98c77ab6ed5397c425d",
+  "branch": "codex/lean436-quantum-followers-2026-10-23",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean": "d192f326dc1d5eadea6644d3f34d8fa412a0e339eda2e8a16fe38517cc017691",
+    "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean": "8c0e05a44e5c95367038a4fed6c8eab257b2e1efdedfd6152598a98e67287ceb",
+    "PhysProof/Physics/Quantum/GridProductGround.lean": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d",
+    "PhysProof/Physics/Quantum/GridLocalAction.lean": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+    "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean": "302360dc5a12c4115f1bdb8a8e3eeae5a475b8f5ae243f3fb1d8ccaf1671ed52",
+    "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": "f9ffa817e4092a0a7880da7fe7adf71fae84668121b5c847cfdd5cdd9994268b"
+  },
+  "pins": {
+    "lean": "leanprover/lean4:v4.36.0-rc1",
+    "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+    "quantumInfo": "abd2e3686654ea4790e44209f53e0404e7414c1e"
+  },
+  "changes": {
+    "CoulombSchwartzOperator": "Compose the original embedding-zero equation with map_zero before applying injectivity; nonzero control preserved.",
+    "AttemptedMeasurementTrials": "Use explicitly typed finite sums; normalize pointwise zero-event indicator equalities while retaining each side's original Decidable instance. Classical choice was already present in eventMass. The trial definitions and probability formulas are unchanged.",
+    "GridProductGround": "Remove a dsimp step that now makes no progress.",
+    "GridLocalAction": "Remove a dsimp step that now makes no progress.",
+    "PageWoottersClockPOVM": "Normalize the Hermitian matrix sum before simplifying rank-one matrix entries.",
+    "AharonovBohmPhaseChannel": "Use ring directly on the new complex inverse-cast normal form, removing obsolete change steps."
+  },
+  "preservation": {
+    "declaration_headers": 165,
+    "computational_declarations": 51,
+    "assert_pure_kernel": 108,
+    "assert_no_sorry": 0,
+    "new_options": 0,
+    "forbidden_code_tokens_all_zero": true,
+    "review": "Owner diff review plus reproducible audit-source.py; no independent reviewer available during this lane.",
+    "receipt": "source-preservation.json"
+  },
+  "build": {
+    "wrapper": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-quantum-followers/scripts/lake-build.sh",
+    "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-quantum-followers/.lake/quantum-followers-preview",
+    "targets": [
+      "PhysProof.Physics.Quantum.CoulombSchwartzOperator",
+      "PhysProof.Physics.Quantum.AttemptedMeasurementTrials",
+      "PhysProof.Physics.Quantum.GridProductGround",
+      "PhysProof.Physics.Quantum.GridLocalAction",
+      "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
+      "PhysProof.Physics.Quantum.AharonovBohmPhaseChannel"
+    ],
+    "environment": {
+      "LEAN_NUM_THREADS": "4",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "PHYSPROOF_AGENT": "Codex quantum followers compatibility worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-quantum-followers-2026-10-23"
+    },
+    "exit_code": 0,
+    "jobs": 18272,
+    "log": "build06.log",
+    "log_sha256": "7de7e72628dd2e83db0758b4276fc39e27bd7f98d902ef51878110b61edaddd4",
+    "all_six_source_hashes_equal_before_after": true,
+    "other_baseline_inputs_unchanged": 906,
+    "warnings": "Existing style, simp and Mathlib module-system warnings remain."
+  },
+  "input_provenance": {
+    "copy_record": "copy-provenance.json",
+    "baseline": "baseline-inputs.json",
+    "final": "final-input-delta.json",
+    "package_revisions": "package-revisions.json",
+    "all_ten_package_heads_match_manifest": true
+  },
+  "evidence_grade": "Local incremental six-target elaboration and original source trust guards in a private combined preview; not a full-project build, independent clean build, external-kernel replay, integration or publication.",
+  "remaining_work": "Parent integrates exact worker commit and runs broad/full validation and kernel checks."
+}

@@ -96,6 +96,7 @@ theorem controlledNot_basis (work : ℕ) (control target : Fin (work + 1))
   rw [qmaBasisVector, Matrix.mulVec_single_one]
   funext s
   simp [qmaGateMatrix, qubit_val, Matrix.col_apply, qmaBasisVector, Pi.single_apply]
+  rfl
 
 #check sourceTensor_at_basis
 #check hadamard_basis

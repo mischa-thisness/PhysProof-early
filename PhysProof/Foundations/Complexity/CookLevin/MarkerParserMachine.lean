@@ -62,17 +62,20 @@ def machine : Machine where
   initial := (none, none)
   code := code
 
+-- Expose bundled configuration types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine cfg
+
 theorem initialCfg_eq (bits : List Bool) :
     machine.initialCfg bits = cfg (some 0) bits [] [] [] := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg]
 
 theorem finalCfg_eq (bits : List Bool) :
     machine.finalCfg bits = cfg none [] [] bits [] := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg]
 
 theorem reverseTrace (bits : List Bool) :
     Trace (TM2.step code) (bits.length + 1)
@@ -80,7 +83,7 @@ theorem reverseTrace (bits : List Bool) :
   have h := BitTransfer.fromTapes (0 : Fin 4) 1 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (0 : Fin 8) (some 1) code rfl
     (cfg (some 0) bits [] [] []).stk (none : Option Bool)
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -91,7 +94,7 @@ theorem headerReverse (output header : List Bool) :
   have h := BitTransfer.fromTapes (3 : Fin 4) 0 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (3 : Fin 8) (some 4) code rfl
     (cfg (some 3) [] [] output header).stk (none : Option Bool)
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -102,7 +105,7 @@ theorem headerPrepend (input output : List Bool) :
   have h := BitTransfer.fromTapes (0 : Fin 4) 2 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (4 : Fin 8) (some 5) code rfl
     (cfg (some 4) input [] output []).stk (none : Option Bool)
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -220,7 +223,7 @@ theorem finishTrace (bits acc : List Bool) :
   simp only [Nat.add_zero, List.reverse_reverse, List.length_reverse] at *
   have h := h1.trans (h2.trans (h3.trans (Trace.cons
     (tagStep (natBits bits.length ++ (bits.reverse ++ acc))) (.refl _))))
-  convert h using 1
+  convert h using 1 <;> try rfl
   · simp [natBits]; omega
   · simp [outputBits, pairBits, List.append_assoc]
 
@@ -279,6 +282,7 @@ theorem allTrace (bits : List Bool) :
   refine ⟨bits.length + 1 + steps, ?_, ?_⟩
   · simp only [List.length_reverse, List.length_nil] at hb; omega
   · rw [initialCfg_eq, finalCfg_eq]
+    change Trace (TM2.step code) _ _ _
     simpa [unpack] using (reverseTrace bits).trans ht
 
 noncomputable def polyProgram : PolyProgram id outputBits unpack where
@@ -291,7 +295,9 @@ noncomputable def computable : TM2ComputableInPolyTime id outputBits unpack := p
 example : ∃ steps, steps ≤ 40 ∧ Trace machine.step steps
     (machine.initialCfg (pack [true, true] [false, true]))
     (machine.finalCfg (outputBits (some ([true, true], [false, true])))) := by
-  simpa [pack, escape, unpack_pack] using allTrace (pack [true, true] [false, true])
+  have h := allTrace (pack [true, true] [false, true])
+  rw [unpack_pack] at h
+  simpa [pack, escape] using h
 
 example : ∃ steps, steps ≤ 12 ∧ Trace machine.step steps
     (machine.initialCfg [true]) (machine.finalCfg [false]) := by

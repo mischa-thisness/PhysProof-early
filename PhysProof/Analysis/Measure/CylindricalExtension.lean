@@ -298,7 +298,7 @@ omit [AddCommGroup E] [Module ℝ E] in
 measurable for the product σ-algebras. -/
 theorem measurable_toFinsetCoords (S : Finset E) :
     Measurable (fun v : Fin S.card → ℝ => fun x : S => v (S.equivFin x)) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  measurable_pi_iff.mpr fun _ => measurable_pi_apply _
 
 /-- **Marginal on a finite set of test vectors.** `finsetMarginal μ S` is the
 marginal of `μ` for the family enumerated by `S.equivFin.symm : Fin S.card → S`,
@@ -309,8 +309,9 @@ def finsetMarginal (μ : CylindricalMeasure E) (S : Finset E) : Measure (S → �
     (fun v (x : S) => v (S.equivFin x))
 
 instance (μ : CylindricalMeasure E) (S : Finset E) :
-    IsProbabilityMeasure (μ.finsetMarginal S) :=
-  Measure.isProbabilityMeasure_map (measurable_toFinsetCoords S).aemeasurable
+    IsProbabilityMeasure (μ.finsetMarginal S) := by
+  unfold finsetMarginal
+  infer_instance
 
 /-- **Projectivity.** Restricting the marginal on `S` to `T ⊆ S` gives the
 marginal on `T`: this is `marginal_comp` at the reindexing
@@ -325,7 +326,7 @@ theorem finsetMarginal_isProjective (μ : CylindricalMeasure E) :
     funext j
     simp [σ]
   have hσ : Measurable (fun v : Fin S.card → ℝ => v ∘ σ) :=
-    measurable_pi_lambda _ fun _ => measurable_pi_apply _
+    measurable_pi_iff.mpr fun _ => measurable_pi_apply _
   simp only [finsetMarginal]
   rw [Measure.map_map (Finset.measurable_restrict₂ (X := fun _ : E => ℝ) hTS)
       (measurable_toFinsetCoords S),
@@ -373,7 +374,7 @@ omit [AddCommGroup E] [Module ℝ E] in
 measurable for the product σ-algebras. -/
 theorem measurable_evalFamily {n : ℕ} (f : Fin n → E) :
     Measurable (fun ω : E → ℝ => fun i => ω (f i)) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  measurable_pi_iff.mpr fun _ => measurable_pi_apply _
 
 /-- A projective limit of the `Finset E`-indexed family reproduces every
 marginal in the `Fin n → E` language. The family `f` need not be injective: the
@@ -394,12 +395,12 @@ theorem extendsAlg_of_isProjectiveLimit (μ : CylindricalMeasure E) (ν : Measur
   rw [← hf] at hcomp
   have h1 : ν.map (fun ω i => ω (f i)) =
       (ν.map (S.restrict (π := fun _ : E => ℝ))).map (fun w (i : Fin n) => w ⟨f i, hS i⟩) := by
-    rw [Measure.map_map (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
+    rw [Measure.map_map (measurable_pi_iff.mpr fun _ => measurable_pi_apply _)
       (Finset.measurable_restrict (X := fun _ : E => ℝ) S)]
     rfl
   rw [h1, hν S, hcomp]
   simp only [finsetMarginal]
-  rw [Measure.map_map (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
+  rw [Measure.map_map (measurable_pi_iff.mpr fun _ => measurable_pi_apply _)
     (measurable_toFinsetCoords S)]
   rfl
 
@@ -553,7 +554,6 @@ theorem map_linearCombination_sub_eq_dirac_zero (μ : CylindricalMeasure E)
     exact measurable_const.mul (measurable_pi_apply (Fin.castSucc i))
   have hmap := congrArg (fun m : Measure (Fin (n + 1) → ℝ) => m.map L)
     ((h (n + 1) g).trans hcons)
-  simp only at hmap
   rw [Measure.map_map hL (measurable_evalFamily g),
     Measure.map_map hL (measurable_mulVec M)] at hmap
   have hcomp1 : (L ∘ fun (ω : E → ℝ) (i : Fin (n + 1)) => ω (g i)) =
@@ -773,10 +773,10 @@ theorem sum_charFn_sub_eq_integral_norm_sq_of_extendsAlg (μ : CylindricalMeasur
       (∑ j : Fin n, ∫ ω : E → ℝ, z i * starRingEnd ℂ (z j) * (u i ω * starRingEnd ℂ (u j ω)) ∂ν) =
         ∫ ω : E → ℝ, ∑ j : Fin n, z i * starRingEnd ℂ (z j) * (u i ω * starRingEnd ℂ (u j ω)) ∂ν := by
     intro i
-    exact (integral_finset_sum Finset.univ fun j _ => hint_pair i j).symm
+    exact (integral_finsetSum Finset.univ fun j _ => hint_pair i j).symm
   simp_rw [hsum_inner]
-  rw [← integral_finset_sum Finset.univ (fun i _ =>
-    integrable_finset_sum Finset.univ fun j _ => hint_pair i j)]
+  rw [← integral_finsetSum Finset.univ (fun i _ =>
+    integrable_finsetSum Finset.univ fun j _ => hint_pair i j)]
   congr 1
   funext ω
   let S : ℂ := ∑ i : Fin n, z i * u i ω
@@ -2393,7 +2393,7 @@ theorem measurable_sum_one_sub_cos_smul_eval {m : ℕ} (t : Fin m → ℝ) (f : 
 theorem integrable_sum_one_sub_cos_smul_eval (ν : Measure (E → ℝ)) [IsProbabilityMeasure ν]
     {m : ℕ} (t : Fin m → ℝ) (f : E) :
     Integrable (fun ω : E → ℝ => ∑ k : Fin m, (1 - Real.cos (t k * ω f))) ν :=
-  integrable_finset_sum Finset.univ fun k _ => integrable_one_sub_cos_smul_eval ν (t k) f
+  integrable_finsetSum Finset.univ fun k _ => integrable_one_sub_cos_smul_eval ν (t k) f
 
 /-- **Multi-frequency cosine-sag integral representation under `ExtendsAlg`:**
 for any finite frequency family `t : Fin m → ℝ`,
@@ -2404,7 +2404,7 @@ theorem sum_one_sub_re_charFn_smul_eq_integral_of_extendsAlg
     ∑ k : Fin m, (1 - (μ.charFn (t k • f)).re) =
       ∫ ω : E → ℝ, (∑ k : Fin m, (1 - Real.cos (t k * ω f))) ∂ν := by
   haveI : IsProbabilityMeasure ν := isProbabilityMeasure_of_extendsAlg μ ν h
-  rw [integral_finset_sum Finset.univ fun k _ => integrable_one_sub_cos_smul_eval ν (t k) f]
+  rw [integral_finsetSum Finset.univ fun k _ => integrable_one_sub_cos_smul_eval ν (t k) f]
   refine Finset.sum_congr rfl fun k _ => ?_
   exact one_sub_re_charFn_smul_eq_integral_one_sub_cos_of_extendsAlg μ ν h (t k) f
 
@@ -2566,10 +2566,10 @@ theorem real_linearCombination_of_rat_linearCombination_of_continuous
   have hd : DenseRange (Pi.map (fun _ : Fin n => ((↑) : ℚ → ℝ))) :=
     DenseRange.piMap (fun _ => Rat.denseRange_cast)
   have hF : Continuous (fun v : Fin n → ℝ => ω (∑ i, v i • f i)) :=
-    hω.comp (continuous_finset_sum Finset.univ fun i _ =>
+    hω.comp (continuous_finsetSum Finset.univ fun i _ =>
       (continuous_apply i).smul continuous_const)
   have hG : Continuous (fun v : Fin n → ℝ => ∑ i, v i * ω (f i)) :=
-    continuous_finset_sum Finset.univ fun i _ =>
+    continuous_finsetSum Finset.univ fun i _ =>
       (continuous_apply i).mul continuous_const
   have heq := hd.equalizer hF hG (funext hq)
   exact congrFun heq c
@@ -2600,7 +2600,7 @@ variable [TopologicalSpace E]
 `WeakDual.cylinderMeasurableSpace` to the product σ-algebra `MeasurableSpace.pi`. -/
 theorem _root_.PhysProof.WeakDual.measurable_coeFn :
     Measurable (fun ω : WeakDual ℝ E => (ω : E → ℝ)) :=
-  measurable_pi_lambda _ fun f => WeakDual.measurable_eval f
+  measurable_pi_iff.mpr fun f => WeakDual.measurable_eval f
 
 /-- Pushing forward a measure `ν_dual` on `WeakDual ℝ E` that satisfies
 `CylindricalMeasure.Extends ν_dual μ` along the coercion `WeakDual ℝ E → (E → ℝ)`
@@ -2637,7 +2637,7 @@ it serves as the non-degenerate control for the extension theorem. -/
 def gaussianLine : CylindricalMeasure ℝ where
   marginal _ f := (ProbabilityTheory.gaussianReal 0 1).map (fun x i => f i * x)
   isProbabilityMeasure _ f :=
-    Measure.isProbabilityMeasure_map (measurable_gaussianLineCoords f).aemeasurable
+    inferInstance
   consistent f M := by
     rw [Measure.map_map (measurable_mulVec M) (measurable_gaussianLineCoords f)]
     congr 1
@@ -2788,7 +2788,6 @@ theorem gaussianLine_extension_law_one (ν : Measure (ℝ → ℝ)) (h : Extends
   change ν.map (fun ω (_ : Fin 1) => ω 1)
     = (ProbabilityTheory.gaussianReal 0 1).map (fun x (_ : Fin 1) => (1 : ℝ) * x) at h1
   have h2 := congrArg (fun m : Measure (Fin 1 → ℝ) => m.map (fun v => v 0)) h1
-  simp only at h2
   rw [Measure.map_map (measurable_pi_apply 0) (measurable_evalFamily (fun _ : Fin 1 => (1 : ℝ))),
     Measure.map_map (measurable_pi_apply 0)
       (measurable_gaussianLineCoords (fun _ : Fin 1 => (1 : ℝ)))] at h2

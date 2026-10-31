@@ -68,8 +68,7 @@ theorem one_percent_null_sharp (ρ : MState (Fin 6 → Bool))
   apply allSuccess_bound
   have h := monotone_ceiling (targetPOVM targetB targetB_norm) ρ
     onePercent cutCeiling (by norm_num [onePercent]) (represented_acceptance_bound ρ hρ)
-  convert h using 1
-  norm_num [onePercent]
+  convert h using 1 <;> norm_num [onePercent, yesProbability]
 
 /-- Both endpoint errors are attained by explicit normalized densities. -/
 theorem endpoints_attained :

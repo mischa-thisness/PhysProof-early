@@ -183,7 +183,7 @@ theorem covariance_tendsto_zero (A B : regionAlgebra m hm box) :
     Tendsto (covariance m hm A B) atTop (𝓝 0) := by
   have hμ : 0 < 2 * Real.pi * m := mul_pos (mul_pos (by norm_num) Real.pi_pos) hm
   have he : Tendsto (fun L : ℝ => Real.exp (-(2 * Real.pi * m) * L)) atTop (𝓝 0) := by
-    simpa only [Function.comp_def, neg_mul] using
+    simpa only [Function.comp_def, neg_mul, id_eq] using
       Real.tendsto_exp_neg_atTop_nhds_zero.comp (Tendsto.const_mul_atTop hμ tendsto_id)
   have hb := he.const_mul
     (‖(A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)‖ *

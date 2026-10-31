@@ -1,0 +1,53 @@
+error: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:552:4: Tactic `split` failed: Could not split an `if` or `match` expression in the type
+  (if (s.tape s.pointer == 0) = true then some (rest, s) else some (body ++ [BFInstruction.loop body] ++ rest, s)) =
+    some (p', s')
+of `hexec`
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case loop
+s : BFState
+p' : List BFInstruction
+s' : BFState
+rest body : List BFInstruction
+hnoInput : BFProg.noInput (BFInstruction.loop body :: rest)
+hne : BFInstruction.loop body :: rest ≠ []
+hexec :
+  (if (s.tape s.pointer == 0) = true then some (rest, s) else some (body ++ [BFInstruction.loop body] ++ rest, s)) =
+    some (p', s')
+hInstr : (BFInstruction.loop body).noInput
+⊢ s'.inputBuf = s.inputBuf
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:563:12: `simp [bfRun] at hrun` is a flexible tactic modifying `hrun`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:563:34: `subst hrun`
+uses `hrun`, which was modified by the flexible tactic `simp` on line 563!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:569:6: `simp at hrun` is a flexible tactic modifying `hrun`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:569:20: `subst hrun`
+uses `hrun`, which was modified by the flexible tactic `simp` on line 569!
+error: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:631:2: unsolved goals
+case neg
+c8 c9 c10 counter v : UInt8
+rest : List UInt8
+j : ℤ
+hctr : ¬counter = 0
+h✝ : ¬j = 12
+⊢ (if j = 13 then counter - 1 else if j = 8 then c8 else if j = 9 then c9 else if j = 10 then c10 else 0) =
+    if j = 8 then c8
+    else if j = 9 then c9 else if j = 10 then c10 else if j = 11 then 0 else if j = 13 then counter - 1 else 0
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:640:10: This simp argument is unused:
+  BFState.write
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mkBitmapScanState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:640:25: This simp argument is unused:
+  mkBitmapScanState
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [BFState.write]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

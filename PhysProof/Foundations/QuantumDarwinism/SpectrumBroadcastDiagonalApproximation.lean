@@ -68,7 +68,7 @@ theorem binaryGap_hasDeriv (b x : ℝ) (hx : 0 < x) (hx1 : x < 1) :
       ((hasDerivAt_id x).mul_const (Real.log b))).sub
         (hsub.mul_const (Real.log (1 - b)))).sub
           ((((hasDerivAt_id x).sub_const b).pow 2).const_mul 2))
-  convert h using 1
+  refine h.congr_deriv ?_
   dsimp [binaryGap, binaryGapDeriv]
   ring
 
@@ -79,8 +79,7 @@ theorem binaryGapDeriv_hasDeriv (b x : ℝ) (hx : 0 < x) (hx1 : x < 1) :
     ((Real.hasDerivAt_log (sub_pos.mpr hx1).ne').comp x hsub)).sub_const
       (Real.log b)).add_const (Real.log (1-b))).sub
         (((hasDerivAt_id x).sub_const b).const_mul 4))
-  convert h using 1
-  dsimp [binaryGapDeriv]
+  refine h.congr_deriv ?_
   ring
 
 theorem binary_curvature_nonneg (x : ℝ) (hx : 0 < x) (hx1 : x < 1) :
@@ -374,7 +373,8 @@ theorem cq_traceDistance {ι α β γ : Type*} [Fintype ι] [Fintype α] [Fintyp
     (p : ProbDistribution ι) (q r : ι → ProbDistribution (α × β × γ)) :
     TrDistance (cqState p q) (cqState p r) =
       ∑ s, (p s : ℝ) * TrDistance (MState.ofClassical (q s)) (MState.ofClassical (r s)) := by
-  simp only [cqState, traceDistance_classical, cqDistribution, ProbDistribution.mk',
+  simp only [cqState, traceDistance_classical]
+  simp only [cqDistribution, ProbDistribution.mk',
     ProbDistribution.funlike_apply, Fintype.sum_prod_type, ← mul_sub, abs_mul,
     abs_of_nonneg (Prob.zero_le_coe), ← Finset.mul_sum]
   simp only [mul_div_assoc, Finset.sum_div]
@@ -489,7 +489,8 @@ theorem unsupported_distance_control :
     klDivD (toFinDist (ProbDistribution.constant (0 : Fin 2)))
       (toFinDist (ProbDistribution.constant (1 : Fin 2))) = 0 := by
   refine ⟨?_, kl_support_essential.1⟩
-  norm_num [traceDistance_classical, Fin.sum_univ_two, ProbDistribution.constant]
+  rw [traceDistance_classical]
+  norm_num [Fin.sum_univ_two, ProbDistribution.constant]
 
 #check productReference
 #check diagonal_approximation

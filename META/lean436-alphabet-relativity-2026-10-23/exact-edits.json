@@ -1,0 +1,22 @@
+{
+  "PhysProof/Foundations/Awareness/AlphabetRelativity.lean": [
+    [
+      "  intro a b hab\n  simpa [execAlph] using hab",
+      "  change Function.Injective (fun p : Bool => [p])\n  intro a b hab\n  simpa using hab"
+    ],
+    [
+      "  have hb := h true\n  simp [inertAlph] at hb",
+      "  have hb := h true\n  change ([true] : List Bool) = [true, true] at hb\n  simp at hb"
+    ],
+    [
+      "   \u27e8true, false, by simp [execSystem, execAlph]\u27e9,",
+      "   \u27e8true, false, by\n     change ([true, true] : List Bool) \u2260 [true, false]\n     simp\u27e9,"
+    ]
+  ],
+  "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean": [
+    [
+      "by simpa only [gapProblem, flatCount_tinyGapDetector] using h.2",
+      "by simpa only [gapProblem, search, flatCount_tinyGapDetector] using h.2"
+    ]
+  ]
+}

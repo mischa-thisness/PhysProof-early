@@ -1,0 +1,136 @@
+{
+ "schema": 1,
+ "task": "claude-e8-rc2-batch1-2026-10-30",
+ "agent": "Claude Code worker (Opus 5.5)",
+ "investigation_id": "claude-e8-rc2-batch1-2026-10-30",
+ "session_id": null,
+ "branch": "claude/e8-rc2-batch1-2026-10-30",
+ "base": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+ "source_commit": "f22ea7c931b7f74f7fb75da2518e1d0cfaa7eea0",
+ "built_tree": "working tree byte-identical to source_commit for the five owned paths (sha256 below); built before committing, no edits between build and commit",
+ "owned_source_sha256": {
+  "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914",
+  "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "96c0e0f51f2544d7c508383b057b15f00fd4ba622c832a08565ad0f3ea42dec5",
+  "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3",
+  "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+  "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f"
+ },
+ "toolchain": "leanprover/lean4:v4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a)",
+ "packages_at_build": {
+  "Cli": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+  "LeanSearchClient": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+  "Qq": "b0256621cb88178e9ad932a53633077b3029e621",
+  "aesop": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+  "batteries": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+  "importGraph": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+  "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "plausible": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+  "proofwidgets": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+  "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+ },
+ "lake_seed": ".lake/packages reflink-copied (cp -a --reflink=always) from ~/.codex/worktrees/lean436-wilson-two-copy/PhysProof/.lake/packages; revisions equal the candidate lake-manifest.json; .lake/build started empty",
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.E8RootSystem",
+ "environment": {
+  "LAKE_NO_EMIT": "1",
+  "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+  "PHYSPROOF_INVESTIGATION_ID": "claude-e8-rc2-batch1-2026-10-30",
+  "PHYSPROOF_SESSION_ID": "unset"
+ },
+ "started_utc": "2026-10-30T22:41:33Z",
+ "finished_utc": "2026-10-30T22:45:05Z",
+ "wall": "3:31.95",
+ "exit_code": 0,
+ "result_line": "Build completed successfully (5225 jobs).",
+ "errors": 0,
+ "assert_pure_kernel_guards_passing": 77,
+ "print_axioms": [
+  {
+   "decl": "PhysProof.E8CartanGeometry.factorization",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8CartanGeometry.integer_det",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8CartanGeometry.positive_definite",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8CartanGeometry.quadratic_pos",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8FiniteRoots.real_reflection_mem_iff",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8FiniteRoots.real_roots_span",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8FiniteRoots.root_count",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootOrbitCertificate.node_injective",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootOrbitCertificate.node_step",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.all_reflections_closed",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_crystallographic",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_irreducible",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_isRootSystem",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_reduced",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.gram",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.reflection_dot",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.reflection_lattice_iff",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.roots_linearIndependent",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  }
+ ],
+ "warnings": {
+  "module_system_import_advice": 20,
+  "style_longLine": 15,
+  "style_header_copyright": 5,
+  "deprecated_CartanMatrix_E8_in_statements_or_data_kept_by_design": 4,
+  "unusedTactic": 1,
+  "unnecessarySeqFocus": 1
+ },
+ "full_log_sha256": "d699bb5cbd83f968148ba3856b67e9adab339744d68a606972177ab34708262c",
+ "full_log_lines": 5534,
+ "committed_log": "build.log = full log minus trace: lines and dependency-package Replayed/Built/Ran lines; every PhysProof line, warning, info and the result line are kept",
+ "committed_log_sha256": "d25df533ff64548eb70f3054d000401480617ef13ed4e75192904958e3733c86"
+}

@@ -74,7 +74,7 @@ def diamond (x y : Spacetime) : Set Spacetime := {z | Precedes x z ∧ Precedes 
 #check diamond
 
 theorem diamond_closed (x y : Spacetime) : IsClosed (diamond x y) := by
-  simp only [diamond, Precedes, MinkowskiPrecedes, lorentzInner_apply, Pi.sub_apply]
+  simp only [diamond, Precedes, MinkowskiPrecedes, lorentzInner_apply, Pi.sub_apply, Set.setOf_and]
   apply IsClosed.inter
   · apply IsClosed.inter
     · apply isClosed_le (α := ℝ) (β := Spacetime) <;> fun_prop
@@ -210,7 +210,7 @@ future causal vector is nonpositive. This also covers massless vectors. -/
 theorem restricted_isOrthochronous (Λ : RestrictedLorentzGroup) :
     IsOrthochronous (fun u => Λ.val *ᵥ u) := by
   have hrow := congr_fun (congr_fun (MassShellLorentz.lorentz_transpose_metric Λ) 0) 0
-  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+  simp only [Matrix.mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
     Fin.sum_univ_four] at hrow
   simp (config := { decide := true }) only [Fin.isValue, if_true, if_false] at hrow
   have hv : FuturePointingCausal ![Λ.val 0 0, -Λ.val 0 1, -Λ.val 0 2, -Λ.val 0 3] := by
@@ -385,11 +385,12 @@ theorem boosted_chain_interval :
     poincarePoint g 0 ≠ 0 ∧
       Pregeometry.causalVolume (poincareOrderIso g _ (chainEvent 0))
         (poincareOrderIso g _ (chainEvent 2)) = 3 := by
-  dsimp only
+  intro g
   refine ⟨?_, ?_⟩
   · intro h
     have ht := congrArg (fun x : Spacetime => x 0) h
-    norm_num [poincarePoint_apply] at ht
+    rw [poincarePoint_apply] at ht
+    norm_num [g, lorentzEuclidean_apply] at ht
   · rw [causalVolume_poincare, chain_interval_three]
 
 /-- A timelike diamond contains the actual volume-one cube, not only a finite example. -/

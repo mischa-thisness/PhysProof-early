@@ -1,0 +1,23 @@
+{
+  "task_id": "derived-modal-explanatory-2026-10-26",
+  "owner": "Gemini 4 Argon",
+  "base_commit": "ba5f0cd1ef876f9016de24a05c96d8188e119f8e",
+  "owned_paths": [
+    "dashboard/src/html/validation-report.js",
+    "dashboard/src/styles/validation-report.js",
+    "META/derived-modal-2026-10-26/validation.json"
+  ],
+  "summary": "Upgraded the Source-Marked Derivation Bridges (#derived-modal) UI with rich educational and explanatory sections: (1) Why Validation-as-Proof is novel and load-bearing for PhysProof, including the roadside-sign vs. road-physics plain-language analogy and explicit 3-claim epistemic boundary; (2) The 4-Layer Verification Stack pipeline (Core Theory -> Kernel Bridge -> Omnibus & Anti-Widening Ratchet -> SHA-256 Trail Audit); (3) Live decomposition of the 2,379 *_matches_derived* theorem markers into 551 Core Derivation Bridges vs. 1,828 Wave-Sweep Parametric/Algebraic Locks (1,042 _wN_ + 786 _sNNN_), plus concrete guidance on refactoring/consolidating wave corollaries and the 5 next first-principles physics derivations ready to prove; (4) Six Landmark First-Principles Bridges & Open Frontier showcase cards with direct Lean source links; and (5) Interactive ledger toolbar filtering Core bridges vs. Wave locks and searching by file/theorem.",
+  "validation_commands": [
+    "npm --prefix dashboard run build",
+    "node scripts/validate-dashboard-js.js",
+    "node tests/validation-report-test.mjs",
+    "node tests/header-stats-regression.mjs"
+  ],
+  "results": {
+    "esbuild_bundle": "PASS (dist/index.js, dist/atlas/atlas.js, dist/argon/argon.js)",
+    "validate_dashboard_js": "PASS (All pre-deploy validation checks passed; V8 syntax OK, 2,767,115 chars)",
+    "validation_report_test": "PASS (all 12 test suites passed, including 365 reviewed bound rows, 6 featured trails, HOM model law guard, and unavailable-state boundaries)",
+    "header_stats_regression": "PASS (derived naming census stays distinct from reviewed rows and benchmark records)"
+  }
+}

@@ -129,7 +129,7 @@ theorem mass_le_push (p : ProbDistribution α) (f : α → β) (a : α) :
   rw [push_apply]
   have h := Finset.single_le_sum (s := Finset.univ) (a := a)
     (f := fun x => if f x = f a then (p x : ℝ) else 0)
-    (fun x _ => by dsimp; split <;> first | exact Prob.zero_le_coe | exact le_rfl)
+    (fun x _ => by split <;> first | exact Prob.zero_le_coe | exact le_rfl)
     (Finset.mem_univ a)
   simpa using h
 
@@ -292,12 +292,14 @@ def cqDistribution (p : ProbDistribution ι) (q : ι → ProbDistribution (α ×
 def cqState (p : ProbDistribution ι) (q : ι → ProbDistribution (α × β × γ)) :
     MState (ι × (α × β × γ)) := MState.ofClassical (cqDistribution p q)
 
+@[simp] private theorem mk'_coe {X : Type*} [Fintype X] (f : X → ℝ) (h1 h2) (x : X) :
+    ((ProbDistribution.mk' f h1 h2) x : ℝ) = f x := rfl
+
 theorem cq_blocks (p : ProbDistribution ι) (q : ι → ProbDistribution (α × β × γ))
     (s t : ι) (e f : α × β × γ) :
     (cqState p q).m (s,e) (t,f) =
       if s = t then (p s : ℂ) * (MState.ofClassical (q s)).m e f else 0 := by
-  simp only [cqState, classical_apply, cqDistribution, ProbDistribution.mk',
-    ProbDistribution.funlike_apply]
+  simp only [cqState, classical_apply, cqDistribution, mk'_coe]
   split_ifs <;> simp_all
 
 /-- Orthogonality of all actual local density records on positive-weight branches. -/
@@ -426,10 +428,12 @@ theorem localRecord_activeOrthogonal :
   intro s t _ _ hst
   fin_cases s <;> fin_cases t
   · exact (hst rfl).elim
-  · simpa only [localRecord, if_pos rfl, show (1 : Fin 2) ≠ 0 by decide, if_false,
-      and_self] using records_orthogonal
-  · simpa only [localRecord, if_pos rfl, show (1 : Fin 2) ≠ 0 by decide, if_false,
-      and_self] using records_orthogonal_reverse
+  · change zeroRecord.m * recordState.m = 0 ∧ zeroRecord.m * recordState.m = 0 ∧
+      zeroRecord.m * recordState.m = 0
+    exact ⟨records_orthogonal, records_orthogonal, records_orthogonal⟩
+  · change recordState.m * zeroRecord.m = 0 ∧ recordState.m * zeroRecord.m = 0 ∧
+      recordState.m * zeroRecord.m = 0
+    exact ⟨records_orthogonal_reverse, records_orthogonal_reverse, records_orthogonal_reverse⟩
   · exact (hst rfl).elim
 
 /-- The conditional-product reference meets the full criterion with two active records. -/
@@ -495,7 +499,8 @@ theorem indistinguishable_active_control :
   have he := congrArg (fun m : Matrix Q Q ℂ => m 0 0) ho.1
   change (zeroState.traceRight.m * zeroState.traceRight.m) 0 0 = 0 at he
   rw [zero_product] at he
-  simp [zeroRecord, classical_apply, Matrix.mul_apply, ProbDistribution.constant] at he
+  simp only [MState.traceRight_prod_eq, zeroRecord, classical_apply, Matrix.mul_apply] at he
+  simp [ProbDistribution.constant] at he
 
 /-- Both labels occur and the actual reference marginal is read by the explicit POVM. -/
 theorem positive_reference_control : FixedPointerSBS3 fairWeights jointReference ∧

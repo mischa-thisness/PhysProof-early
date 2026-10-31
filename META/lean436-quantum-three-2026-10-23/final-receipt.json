@@ -1,0 +1,93 @@
+{
+  "status": "Submitted worker target-build evidence; pending canonical integration and full-project validation.",
+  "base": "b39ee34c44d445a109ff535c854bdd04e3283d76",
+  "branch": "codex/lean436-quantum-three-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-quantum-three",
+  "owned_sources": [
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+      "sha256": "1abde7f2723f1717adec8fcad0056f17dedac20317bf0023a87b95188147fa20",
+      "declaration_headers_preserved": 28,
+      "computational_declarations_preserved": 8,
+      "assert_pure_kernel_preserved": 9,
+      "assert_no_sorry_preserved": 0,
+      "option_lines_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean",
+      "sha256": "1e5b2f417011b4d54bf938cc8cb5fb29dc55b196a7275cf88da2f1457eb97fcd",
+      "declaration_headers_preserved": 32,
+      "computational_declarations_preserved": 3,
+      "assert_pure_kernel_preserved": 31,
+      "assert_no_sorry_preserved": 0,
+      "option_lines_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "sha256": "cb0fd2dafdc87cdf6e43c739dd77278471f7e39cf4a22c1095157ba6fcd933c5",
+      "declaration_headers_preserved": 12,
+      "computational_declarations_preserved": 5,
+      "assert_pure_kernel_preserved": 7,
+      "assert_no_sorry_preserved": 0,
+      "option_lines_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "source_review": "All changes are theorem proof bodies or recordZReadout.normalized proof field. Original statement headers, computational data, numerical values, physical/empirical scope, pure-kernel/no-sorry guards and options preserved. No new options, imports, declarations or admissions.",
+  "repairs": {
+    "PageWoottersFiniteWindow": "Normalize the identity function and nonzero frequency explicitly in the derivative conversion.",
+    "AharonovBohmLocalDetectionBridge": "Normalize Hermitian scalar/matrix projections before entrywise calculations; explicitly typed finite-sum equality transports the existing POVM normalization proof.",
+    "GridCircuitBoundary": "Prove equality of the Boolean and proposition crossing filters by endpoint membership cases."
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-quantum-three/scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.PageWoottersFiniteWindow",
+      "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+      "PhysProof.Targets.GridCircuitBoundary"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-quantum-three/.lake/quantum-three-preview",
+    "exit_code": 0,
+    "jobs": 18300,
+    "inputs_unchanged": true,
+    "elapsed_seconds": 13.87,
+    "evidence": "build02-command.json",
+    "existing_warnings": "Dependency deprecations/header/module lint warnings and flexible-tactic warnings are present; none are compilation errors.",
+    "source_audit": "source-preservation.json",
+    "closure_audit": "closure-audit.json",
+    "package_revisions": "package-revisions.json"
+  },
+  "limitations": [
+    "Incremental targeted wrapper build, not an independent clean full-project build or external verified-kernel replay.",
+    "Five borrowed preview files outside the recursive owned-target PhysProof import closure remain untouched and unstaged.",
+    "Materials GridCircuitBoundary source-review append intentionally deferred at parent request until the broad migration source settles.",
+    "Worker submission does not establish canonical integration or publication."
+  ]
+}

@@ -50,7 +50,8 @@ theorem cliffordConjugation_iota_mem {n : ℕ} (g : Spin n) (v : Fin n → ℝ) 
       LinearMap.range (ι (quadraticForm n)) := by
   have h := spinGroup.conjAct_smul_ι_mem_range_ι
     (x := spinGroup.toUnits g) g.property v
-  simpa only [ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct] using h
+  rw [ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct] at h
+  exact h
 
 /-- Restriction of actual conjugation to the embedded vector space. -/
 def vectorActionLinear {n : ℕ} (g : Spin n) : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=

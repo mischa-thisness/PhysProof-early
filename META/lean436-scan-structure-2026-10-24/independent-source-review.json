@@ -1,0 +1,15 @@
+{
+  "reviewer": "/root/kernel_semantics",
+  "scope": "Independent source-only review; no Lean compilation by reviewer",
+  "base_commit": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+  "base_sha256": "c30fd981796e67951b9c98a26696074798f4cec75bc60efa4b96d12566f5ff91",
+  "source_sha256": "5eec78dea06551218e269c8eaea182af130fd2cc4ed6d0258e9d1969f8b0f5a8",
+  "diff_sha256": "57d4de239f9fc8ca1af5801c19ea0ebd31e189e3b5aed87d8c5c3503f0a4b26a",
+  "verdict": "No blockers",
+  "findings": [
+    "Whole file equals baseline with exactly the two-line replacement.",
+    "Same tape-equality claim and all headers/data/options/guards/native checks preserved.",
+    "Boolean equalities normalized before exhaustive conditional split; no added assumption or admission.",
+    "Source-scoped diff check passed."
+  ]
+}

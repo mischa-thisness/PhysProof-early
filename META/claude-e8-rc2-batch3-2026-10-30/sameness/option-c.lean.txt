@@ -1,0 +1,16 @@
+import PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice
+-- Option C for the two flagged bodies (from the original E8 session's critic, rerun here): dot notation
+-- without an argument, which compiles from the same text in 4.30 and RC2 (through the deprecated alias in RC2).
+set_option maxHeartbeats 500000
+namespace PhysProof.E8GeckCompactLocalSlice
+open E8GeckCompactAutomorphism E8GeckCompactDerivation E8GeckCompactExponential
+-- Option C text, checked in both versions against that version's `projectKernel`.
+open Submodule in
+noncomputable def projectKernelC : Operator →L[ℝ] Operator :=
+  LinearMap.toContinuousLinearMap isCompl_kernel_complement.projection
+example : projectKernelC = projectKernel := rfl
+open Submodule in
+noncomputable def projectComplementC : Operator →L[ℝ] Operator :=
+  LinearMap.toContinuousLinearMap isCompl_kernel_complement.symm.projection
+example : projectComplementC = projectComplement := rfl
+end PhysProof.E8GeckCompactLocalSlice

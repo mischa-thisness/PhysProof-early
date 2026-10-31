@@ -10,6 +10,7 @@ import PhysProof.Foundations.Computability.CounterUniversality.TuringSimulation
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Computability.TuringMachine.ToPartrec
+import Mathlib.Computability.RE
 
 namespace PhysProof.CounterUniversality
 

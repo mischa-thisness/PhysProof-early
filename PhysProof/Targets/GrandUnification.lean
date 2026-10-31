@@ -197,8 +197,9 @@ theorem suEquiv_one (n : ℕ) :
     in-house instance `instCompactSimpleLieGroupSU` (SOConnectivity.lean).
     No field uses `sorry`. `#print axioms` lists only `propext`,
     `Classical.choice` and `Quot.sound`. -/
-@[nolint impossibleInstance] -- hn : 2 ≤ n not inferrable; applied explicitly via instCompactSimpleSU3/SU5
-instance instCompactSimpleLieGroupSU_mathlib (n : ℕ) (hn : 2 ≤ n) :
+-- Keep the dimension bound explicit; the concrete SU3 and SU5 instances below
+-- register their structures through this constructor.
+def instCompactSimpleLieGroupSU_mathlib (n : ℕ) (hn : 2 ≤ n) :
     CompactSimpleLieGroup (↥(Matrix.specialUnitaryGroup (Fin n) ℂ)) where
   topGroup := by
     haveI := instIsTopologicalGroupSU n

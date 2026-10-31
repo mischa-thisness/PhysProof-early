@@ -82,7 +82,7 @@ theorem mismatch_maps_to_one_PS : inclSM_PS kernelMismatch = 1 := by
       (1 : Matrix (Fin 2) (Fin 2) ℂ)
     have hn : phase ^ (-3 : ℤ) = 1 := by rw [zpow_neg, phase_zpow_three, inv_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [phase_zpow_three, hn, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [phase_cube, phase_zpow_three, hn, Matrix.diagonal]
 
 /-- Exact SU(5) image: a nonidentity scalar color block and the identity weak block. -/
 theorem mismatch_SU5_matrix : (inclSM kernelMismatch).val =

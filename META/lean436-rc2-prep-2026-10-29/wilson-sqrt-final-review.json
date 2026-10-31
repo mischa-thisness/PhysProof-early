@@ -1,0 +1,11 @@
+{
+  "scope": "Final source review and targeted compiler acceptance; not external-kernel certification",
+  "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+  "sha256": "0fc7a4dafb7372a84034358a58aa8d21432fee7a3c61f936d29236c8b777535d",
+  "review": "Independent reviewer accepted final source after diagnostic probes removed",
+  "build": "build14-wilson-sqrt.json",
+  "resource_options_unchanged": true,
+  "sqrtTransfer_rhs_unchanged": "CFC.sqrt (transfer \u03bd h\u03b2)",
+  "instance": "Local Prop-valued specialization of existing Mathlib IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus; no added mathematical premise",
+  "data_instances": "Explicit Mathlib CStarAlgebra operator import supplies existing upstream data instances; no custom Module/Ring/scalar/inner-product/operator/measure data introduced"
+}

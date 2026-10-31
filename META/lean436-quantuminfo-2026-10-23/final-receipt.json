@@ -1,0 +1,111 @@
+{
+  "status": "full_dependency_upgrade_complete",
+  "recorded_at": "2026-10-24T00:33:59.399673+00:00",
+  "author": "Codex QuantumInfo migration worker",
+  "investigation": "lean436-quantuminfo-2026-10-23",
+  "physproof_base": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "owned_paths": [
+    ".lake/packages/quantumInfo",
+    "META/lean436-quantuminfo-2026-10-23"
+  ],
+  "dependency": {
+    "original_physproof_pin": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+    "reviewed_inherited_base": "38b8b753fe860adff08b7a22e5fdcd1230594c49",
+    "final_revision": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+    "signature": "G",
+    "checkout_clean": true,
+    "public_branch": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo/tree/codex/lean436-compat",
+    "public_https_ls_remote": "Exact branch revision matches final_revision",
+    "lean_toolchain": "leanprover/lean4:v4.36.0-rc1",
+    "lean_compiler_commit": "c9afcddf514a6772bd4d649f7cfc04eff0b9f15e",
+    "mathlib_revision": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+    "registered_libraries": [
+      "QuantumInfo",
+      "ClassicalInfo",
+      "StatMech"
+    ]
+  },
+  "build": {
+    "command": "LEAN_NUM_THREADS=4 LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=<receipt>/build-60-full.log bash /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/scripts/lake-build.sh QuantumInfo ClassicalInfo StatMech",
+    "cwd": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo",
+    "exit_code": 0,
+    "jobs": 18252,
+    "log": "build-60-full.log",
+    "all_source_and_pin_hashes_stable": true,
+    "all_hashes_match_final_commit": true,
+    "before_manifest": "build60-source-before.json",
+    "after_manifest": "build60-source-after.json",
+    "evidence_grade": "Incremental local wrapper elaboration of all registered library targets; not an independent clean rebuild and not strict verified-kernel replay."
+  },
+  "additional_validation": [
+    {
+      "scope": "Nine explicit direct PhysProof consumer targets",
+      "log": "build-54-consumers.log",
+      "exit_code": 0,
+      "jobs": 18213,
+      "at_dependency_revision": "82662e5809ce4745ac801c37e1073fac47aa6a43"
+    },
+    {
+      "scope": "ClassicalInfo StatMech",
+      "log": "build-55-classical-statmech.log",
+      "exit_code": 0,
+      "jobs": 5835
+    }
+  ],
+  "log_sha256": {
+    "build-54-consumers.log": "4e7613affcffded270defce9535c9f0154ad0f5dc6da94bfe26020960e051397",
+    "build-55-classical-statmech.log": "89ccbcefed101a71e5d7742d74e1d2c784f4190c9ce3fae548d759e2a05de477",
+    "build-60-full.log": "860f19ad0457209b68c97b94ac5a5d07543084589d7771e0640a5460099c7b0c"
+  },
+  "preservation": {
+    "all_mathematical_statements_preserved": true,
+    "no_new_admissions_or_axioms": true,
+    "no_new_unsafe_or_global_backward_flags": true,
+    "lexical_census": {
+      "scope": "83 tracked Lean files including lakefile, comments/strings excluded",
+      "inherited_base": {
+        "sorry": 62,
+        "axiom": 1,
+        "native_decide": 0
+      },
+      "final": {
+        "sorry": 62,
+        "axiom": 1,
+        "native_decide": 0
+      },
+      "original_pin_sorry": 64,
+      "difference_from_original": "Two original admissions were proved in the independently reviewed inherited migration history."
+    },
+    "api_exceptions": [
+      "Commute.log_left/log_right renamed with trailing primes to avoid new Mathlib declaration collisions; propositions/attributes preserved.",
+      "Two Relative entropy gcongr attributes become gcongr only: theorem and gcongr behavior preserved; automatic grw registration suppressed.",
+      "Equivalent set-predicate application replaced by membership notation where new Set representation requires it."
+    ],
+    "steins": "All59 original declarations and the same3admission sites/obligations preserved."
+  },
+  "helper_commits": [
+    "b73b6cd301c8ebf64c89427898cd215d83d3a9ee",
+    "e573585dd61399f7c99920372e5b790a003fb600",
+    "191725b7fe179a1f75c9524912cff02ca951de10"
+  ],
+  "helper_merge_policy": "Exact signed commits reviewed and merged, preserving history; no force pushes.",
+  "review_receipts": [
+    "inherited-432-review.json",
+    "working-diff-review.json",
+    "peer-review-checkpoint73b.json",
+    "peer-review-through-build54.json",
+    "peer-review-resource-extras.json",
+    "peer-review-steins-final.json",
+    "admission-census-current.json"
+  ],
+  "remaining_work_for_parent": [
+    "Pin final public dependency SHA in PhysProof and validate PhysProof on4.36.",
+    "Keep migration/build evidence separate from strict verified-kernel certification; dependency retains existing admissions and DPI axiom."
+  ],
+  "scope_limits": [
+    "No changes to canonical main or its .lake.",
+    "No lifecycle/session reservation/emitter/deploy.",
+    "No full-project PhysProof claim is made by this dependency receipt."
+  ],
+  "historical_attempts": "All failed and successful build logs1\u201360 retained; earlier partial receipts are superseded only for current completion status."
+}

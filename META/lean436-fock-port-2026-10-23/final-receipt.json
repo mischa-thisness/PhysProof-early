@@ -1,0 +1,64 @@
+{
+  "task": "lean436-fock-port-2026-10-23",
+  "base_commit": "4d89209fc0d1ca6ffcdad3ca970c1c00a06edea3",
+  "branch": "codex/lean436-fock-port-2026-10-23",
+  "owned_source": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+  "source_sha256": "d81d56aa81b9a2af6f8c5ddaef3b0337cf6f0e2962f28c46f35d8b503951890b",
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "mathlib_revision": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "build": {
+    "wrapper": "/home/mischa/.codex/worktrees/lean436-fock-port/PhysProof/scripts/lake-build.sh",
+    "cwd": "/home/mischa/.codex/worktrees/lean436-fock-port/PhysProof/.lake/fock-preview",
+    "target": "PhysProof.Physics.QFT.FreeField.FockSpace",
+    "environment": {
+      "LEAN_NUM_THREADS": "4",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "PHYSPROOF_AGENT": "Codex FockSpace compatibility worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-fock-port-2026-10-23"
+    },
+    "exit_code": 0,
+    "jobs": 18143,
+    "log": "build04-fock.log",
+    "log_sha256": "f9aadb50fc6df44d63c99dce2889d326191e29b5b9527519b0212c279a5bdf4d",
+    "source_hash_before_and_after_equal": true,
+    "warnings": "Existing style and Mathlib module-system import warnings remain."
+  },
+  "evidence_grade": "Local incremental targeted elaboration in a private preview with frozen prerequisite ports; not a full-project build, independent clean build, strict external-kernel replay, canonical integration or publication.",
+  "preview_inputs": {
+    "baseline_manifest": "preview-baseline-manifest.json",
+    "baseline_manifest_sha256": "296540bb4761e933de1b963661b7d0213c71cd782afdf452f5983d4149d05dfc",
+    "final_delta": "preview-final-delta.json",
+    "source_and_config_files": 906,
+    "unchanged_other_inputs": 905,
+    "different_preview_files_from_tracked_base": 101,
+    "package_revisions": "package-revisions.json",
+    "dependency_note": "Private preview was seeded by parent from its frozen compatibility source set. Its quantumInfo pin remains c5b75059; this target does not import QuantumInfo. Overall migration pins final QuantumInfo separately."
+  },
+  "preservation": {
+    "reviewer": "/root/upgrade_surface/qi_final_review",
+    "base_commit": "4d89209fc0d1ca6ffcdad3ca970c1c00a06edea3",
+    "source_sha256": "d81d56aa81b9a2af6f8c5ddaef3b0337cf6f0e2962f28c46f35d8b503951890b",
+    "declarations_preserved": 383,
+    "assert_no_sorry_unchanged": 59,
+    "assert_pure_kernel_unchanged": 55,
+    "code_tokens_baseline_and_final": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0
+    },
+    "new_declaration_scoped_options": 43,
+    "existing_options_unchanged": 3,
+    "method": "Reversing 21 reviewed API/proof substitutions, the explicit inner_pureTensor composition and added option lines reconstructs base source exactly. Headers, definitions, instances, imports, attributes, guard order and original comments preserved.",
+    "scope": "Source review only; build and independent strict replay are separate evidence."
+  },
+  "option_rationale": "transparency-scopes.json",
+  "prior_attempt_logs": [
+    "build01-fock.log",
+    "build02-fock.log",
+    "build03-fock.log"
+  ],
+  "remaining_work": "Parent must integrate exact worker SHA with prerequisite migrations and run full-project and strict kernel checks."
+}

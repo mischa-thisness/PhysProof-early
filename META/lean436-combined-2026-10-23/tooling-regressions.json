@@ -1,0 +1,62 @@
+{
+  "head": "39b4d72077d22aa03696192cf50e4092ca95b284",
+  "tests": [
+    {
+      "name": "kernel-wrapper",
+      "command": [
+        "python3",
+        "tests/test-verify-kernels.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.229,
+      "log": "META/lean436-combined-2026-10-23/kernel-wrapper-tests.log"
+    },
+    {
+      "name": "maintenance",
+      "command": [
+        "python3",
+        "tests/test-repository-maintenance.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.264,
+      "log": "META/lean436-combined-2026-10-23/maintenance-tests.log"
+    },
+    {
+      "name": "bundled-replay",
+      "command": [
+        "python3",
+        "tests/lean436-envcheck-regression.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.654,
+      "log": "META/lean436-combined-2026-10-23/bundled-replay-tests.log"
+    },
+    {
+      "name": "trust-scanner",
+      "command": [
+        "python3",
+        "tests/lean436-trust-scan.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1,
+      "log": "META/lean436-combined-2026-10-23/trust-scanner-tests.log"
+    },
+    {
+      "name": "legacy-wrapper",
+      "command": [
+        "bash",
+        "tests/envcheck-wrapper-regression.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.556,
+      "log": "META/lean436-combined-2026-10-23/legacy-wrapper-tests.log"
+    }
+  ],
+  "source_hashes": {
+    "scripts/envcheck.sh": "3321ea115a011815841c42c6935b177705822baa775c64952db285c005635ff8",
+    "scripts/verify-checkout.py": "30728c5ce4d131aeea0e910a21416f53eba7583112a540e13111d75dc72fb5c1",
+    "scripts/verify-kernels.py": "81488f367e4af3ef0f852700454c8808aa1d403940a142827e681e7dc9ef6efb",
+    "scripts/EnvcheckCoverage.lean": "928013ba65497ea535c941c798a706a7babbfdd1342f13a1bb1e053c7635789f",
+    "scripts/compiler-trust-scan.py": "1142dafd0fafeddb4d356b16d843b11d6313cfe4cfeaadfd31b35e9efa46e7d3"
+  }
+}

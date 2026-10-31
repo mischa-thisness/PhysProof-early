@@ -61,7 +61,7 @@ noncomputable def finiteMeasureEvaluations (ν : FiniteMeasure X)
 
 theorem finiteMeasureEvaluations_measurable :
     Measurable (finiteMeasureEvaluations (X := X)) :=
-  measurable_pi_lambda _ (fun A => finiteMeasure_eval_measurable A.1 A.2)
+  Measurable.of_eval (fun A => finiteMeasure_eval_measurable A.1 A.2)
 
 /-- The evaluation comap is the actual Giry sigma-algebra, without any claim about
 the measurability of the evaluation map's image. -/
@@ -117,7 +117,7 @@ theorem finiteMeasureLaw_ext_disjoint
   apply finiteMeasureLaw_ext P Q
   intro ι _ A hA
   let mark : X → (ι → Bool) := fun x i => if x ∈ A i then true else false
-  have hm : Measurable mark := measurable_pi_lambda _ (fun i =>
+  have hm : Measurable mark := Measurable.of_eval (fun i =>
     Measurable.ite (hA i) measurable_const measurable_const)
   let cell : (ι → Bool) → Set X := fun b => mark ⁻¹' {b}
   have hc (b : ι → Bool) : MeasurableSet (cell b) := hm (measurableSet_singleton b)
@@ -127,7 +127,7 @@ theorem finiteMeasureLaw_ext_disjoint
   let R : ((ι → Bool) → ℝ) → (ι → ℝ) := fun z i =>
     ∑ b ∈ Finset.univ.filter (fun b : ι → Bool => b i = true), z b
   have hR : Measurable R := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact Finset.measurable_fun_sum _ (fun b _ => measurable_pi_apply b)
   have hsplit (i : ι) : A i =
@@ -150,7 +150,7 @@ theorem finiteMeasureLaw_ext_disjoint
     rw [hsplit i]
     exact measureReal_biUnion_finset (fun b _ c _ hbc => hd hbc) (fun b _ => hc b)
   have hcells : Measurable (fun (ν : FiniteMeasure X) b => (ν : Measure X).real (cell b)) :=
-    measurable_pi_lambda _ (fun b => finiteMeasure_eval_measurable (cell b) (hc b))
+    Measurable.of_eval (fun b => finiteMeasure_eval_measurable (cell b) (hc b))
   rw [heval, ← Measure.map_map hR hcells, ← Measure.map_map hR hcells, h _ cell hc hd]
 
 /-- Restriction is measurable for the actual Giry measurable-space instance. -/
@@ -159,8 +159,8 @@ theorem finiteMeasure_restrict_measurable (A : Set X) (hA : MeasurableSet A) :
   apply Measurable.subtype_mk
   apply Measure.measurable_of_measurable_coe
   intro B hB
-  simpa only [Measure.restrict_apply hB, Function.comp_def] using
-    (Measure.measurable_coe (hB.inter hA)).comp measurable_subtype_coe
+  simp only [Measure.restrict_apply hB]
+  exact (Measure.measurable_coe (hB.inter hA)).comp measurable_subtype_coe
 
 /-- Normalizing a positive-mass region gives exactly the same regional intensities. -/
 theorem conditional_regional_rate (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ]
@@ -177,14 +177,11 @@ theorem countingMeasureLaw_restrict_of_nonzero
     letI : IsProbabilityMeasure μ[|A] := cond_isProbabilityMeasure hμA
     (countingMeasureLaw r μ).map (fun ν : FiniteMeasure X => ν.restrict A) =
       countingMeasureLaw (r * (μ A).toNNReal) μ[|A] := by
-  letI : IsProbabilityMeasure μ[|A] := cond_isProbabilityMeasure hμA
+  have : IsProbabilityMeasure μ[|A] := cond_isProbabilityMeasure hμA
   have hm := finiteMeasure_restrict_measurable A hA
-  letI : IsProbabilityMeasure ((countingMeasureLaw r μ).map
-      (fun ν : FiniteMeasure X => ν.restrict A)) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
   apply finiteMeasureLaw_ext_disjoint
   intro ι _ B hB hd
-  rw [Measure.map_map (measurable_pi_lambda _
+  rw [Measure.map_map (Measurable.of_eval
     (fun i => finiteMeasure_eval_measurable (B i) (hB i))) hm]
   have heval : (fun ν : FiniteMeasure X => fun i =>
       ((ν.restrict A : FiniteMeasure X) : Measure X).real (B i)) =
@@ -222,7 +219,7 @@ theorem countingMeasureLaw_restrict_of_null
     apply (FiniteMeasure.null_iff_toMeasure_null _ A).2
     change (sampleCountingMeasure ω) A = 0
     have hr : ((sampleCountingMeasure ω) A).toReal = 0 := by
-      simpa only [← measureReal_def, sampleCountingMeasure_eval ω A hA] using hω
+      simpa only [← measureReal_def, sampleCountingMeasure_eval ω A hA, Pi.zero_apply] using hω
     exact (ENNReal.toReal_eq_zero_iff _).1 hr |>.resolve_right (measure_ne_top _ _)
   change (spatialLaw r μ).map (fun ω => (sampleFiniteMeasure ω).restrict A) = _
   rw [Measure.map_congr hz, Measure.map_const]

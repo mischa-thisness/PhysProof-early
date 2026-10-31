@@ -1,0 +1,401 @@
+{
+  "scope": "Exact new leaf only; heuristic checks supplement source review and strict declaration closures.",
+  "source_sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+  "scans": {
+    "axiom-discharge": {
+      "command": [
+        "python3",
+        "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26/scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-26T01:04:04.475786+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      },
+      "stderr": ""
+    },
+    "conditional-form": {
+      "command": [
+        "python3",
+        "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26/scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-26T01:04:04.531888+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 29,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      },
+      "stderr": ""
+    },
+    "exfalso-vacuous": {
+      "command": [
+        "python3",
+        "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26/scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-26T01:04:04.573838+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      },
+      "stderr": ""
+    },
+    "unused-hypothesis": {
+      "command": [
+        "python3",
+        "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26/scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-26T01:04:04.621007+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      },
+      "stderr": ""
+    },
+    "vacuous": {
+      "command": [
+        "python3",
+        "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26/scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "total": 0,
+        "by_severity": {},
+        "by_pattern": {},
+        "findings": []
+      },
+      "stderr": ""
+    },
+    "kernel-trust-extension": {
+      "command": [
+        "python3",
+        "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26/scripts/detect-kernel-trust-extension.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-26T01:04:04.729998+00:00",
+        "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "escape_sites": [],
+        "findings": [],
+        "advisories": [],
+        "headline_blast_radius": [
+          {
+            "role": "AWARENESS capstone (declared grade)",
+            "module": "PhysProof.Foundations.Awareness.PhysProof",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS capstone (rich grade, s706)",
+            "module": "PhysProof.Foundations.Awareness.Rich",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS predicate core",
+            "module": "PhysProof.Foundations.Awareness.Core",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "ItFromBit capstone",
+            "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills target",
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills continuum limit",
+            "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 info-thermodynamic",
+            "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic",
+            "module": "PhysProof.Foundations.Holography.BekensteinBousso",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic (area theorem)",
+            "module": "PhysProof.Foundations.Holography.AreaTheorem",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 pregeometric",
+            "module": "PhysProof.Foundations.Pregeometry.Triangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75",
+            "module": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a74",
+            "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75-\u00a76",
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a78",
+            "module": "PhysProof.Foundations.Metatheory.HonestGaps",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Deepfake Medium (Chiang reply)",
+            "module": "PhysProof.Foundations.Metatheory.ChiangTest",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Compression Is Intelligence",
+            "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (Tao ICM 2026)",
+            "module": "PhysProof.Foundations.Metatheory.TaoICM",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (exposition channel)",
+            "module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 The Aware Sun",
+            "module": "PhysProof.Foundations.Awareness.Sun",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          }
+        ],
+        "module_tiers": {
+          "EuclideanSpin10Spinor": "kernel-pure"
+        },
+        "stats": {
+          "files_scanned": 1,
+          "modules": 1,
+          "import_edges": 1,
+          "escape_sites": 0,
+          "escape_sites_suppressed": 0,
+          "escapes_by_kind": {},
+          "disclosure_tiers": {},
+          "findings": 0,
+          "findings_by_severity": {},
+          "advisories": 0,
+          "module_tier_counts": {
+            "kernel-pure": 1,
+            "compiler-trusted-direct": 0,
+            "compiler-trusted-transitive": 0
+          },
+          "module_tier_pct": {
+            "kernel-pure": 100.0,
+            "compiler-trusted-direct": 0.0,
+            "compiler-trusted-transitive": 0.0
+          },
+          "headline_anchors": 19,
+          "headline_direct": 0,
+          "headline_transitive_possible": 0,
+          "headline_refuted_pure_kernel": 0,
+          "headline_clear": 0,
+          "headline_missing": 19
+        },
+        "methodology": {
+          "comment_and_string_stripping": true,
+          "attribution": "nearest preceding declaration header; `attribute [...] g` re-attributed to g",
+          "blast_radius_bound": "module-import closure is an OVER-approximation of proof dependency; `transitive-possible` means 'not ruled out by imports', never 'does depend'",
+          "not_covered": "sorry/sorryAx contagion (axiom-contagion.py), project-axiom stratification (axiom-stratification.py), `partial def` (kernel-opaque, deliberately excluded)",
+          "suppression": "compiler-trusted-by-design"
+        }
+      },
+      "stderr": ""
+    },
+    "construction-tautology": {
+      "command": [
+        "python3",
+        "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-2026-10-26/scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-26T01:04:04.792520+00:00",
+        "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input",
+        "undisclosed": [
+          {
+            "name": "dirac_dimension",
+            "kind": "theorem",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input/EuclideanSpin10Spinor.lean",
+            "line": 125,
+            "closer": "simp-local",
+            "locality": 1.0,
+            "unfold_locality": 1.0,
+            "project_symbols": 1,
+            "same_file_symbols": [
+              "DiracSpace"
+            ],
+            "same_dir_symbols": [],
+            "elsewhere_symbols": [],
+            "external_symbol_count": 1,
+            "stipulation_span": 109,
+            "stipulation_symbol": "PhysProof.EuclideanSpin10Spinor.DiracSpace",
+            "disclosed": false,
+            "disclosure_scope": null,
+            "disclosure_terms": [],
+            "severity": "medium",
+            "opaque_computation": false,
+            "note": null,
+            "statement_preview": "Module.finrank \u2102 DiracSpace = 32",
+            "proof_preview": "by simp [DiracSpace, BasisIndex]",
+            "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+          },
+          {
+            "name": "volume_phase",
+            "kind": "theorem",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input/EuclideanSpin10Spinor.lean",
+            "line": 287,
+            "closer": "decide",
+            "locality": 1.0,
+            "unfold_locality": 1.0,
+            "project_symbols": 3,
+            "same_file_symbols": [
+              "BasisIndex",
+              "pairPhase",
+              "parity"
+            ],
+            "same_dir_symbols": [],
+            "elsewhere_symbols": [],
+            "external_symbol_count": 1,
+            "stipulation_span": 24,
+            "stipulation_symbol": "PhysProof.EuclideanSpin10Spinor.pairPhase",
+            "disclosed": false,
+            "disclosure_scope": null,
+            "disclosure_terms": [],
+            "severity": "low",
+            "opaque_computation": false,
+            "note": "search is visible in the statement \u2014 the kernel (or the compiler, for native_decide) did real exhaustive work; flagged only because every symbol searched over is locally defined",
+            "statement_preview": "\u2200 s : BasisIndex, pairPhase 0 s * (pairPhase 1 s * (pairPhase 2 s * (pairPhase 3 s * pairPhase 4 s))) = if parity s then (\u27e80,-1\u27e9 : GaussianInt) else \u27e80,1\u27e9",
+            "proof_preview": "by decide",
+            "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.EuclideanSpin10Spinor.pairPhase` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+          }
+        ],
+        "disclosed": [],
+        "stats": {
+          "files_scanned": 1,
+          "proof_decls_scanned": 29,
+          "definitional_closures": 6,
+          "excluded_unfolding_lemma": 0,
+          "excluded_interface_lemma": 4,
+          "excluded_numeric_or_nonlocal": 0,
+          "excluded_low_locality": 0,
+          "suppressed": 0,
+          "by_closer": {
+            "decide": 5,
+            "simp-local": 1
+          },
+          "interface_lemma_examples": [
+            {
+              "name": "rawPhase_square",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input/EuclideanSpin10Spinor.lean",
+              "line": 37,
+              "owner": "rawPhase"
+            },
+            {
+              "name": "rawPhase_anticommute",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input/EuclideanSpin10Spinor.lean",
+              "line": 41,
+              "owner": "rawPhase"
+            },
+            {
+              "name": "parity_flip",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input/EuclideanSpin10Spinor.lean",
+              "line": 136,
+              "owner": "PhysProof.EuclideanSpin10Spinor.parity"
+            },
+            {
+              "name": "flip_pair",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input/EuclideanSpin10Spinor.lean",
+              "line": 266,
+              "owner": "PhysProof.EuclideanSpin10Spinor.flip"
+            }
+          ],
+          "undisclosed_count": 2,
+          "disclosed_count": 0,
+          "total_findings": 2,
+          "disclosed_ratio": 0.0,
+          "undisclosed_high": 0,
+          "undisclosed_by_scope_module_disclosed": 0,
+          "top_files": [
+            "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-spinor/scan-input/EuclideanSpin10Spinor.lean"
+          ]
+        }
+      },
+      "stderr": ""
+    }
+  }
+}

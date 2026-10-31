@@ -1,0 +1,57 @@
+{
+  "task": "finite-quantum-povm-information-2026-10-26",
+  "proposed_source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+  "proposed_meta": "META/finite-quantum-povm-information-2026-10-26",
+  "base": "fc054bf3f819eaddb8077d4f1bb4bb4546927f0c",
+  "dependency_task": "spectrum-broadcast-pointer-algebra-2026-10-26",
+  "assigned_session": 1025,
+  "statement_scope": "Finite actual ensemble p : ProbDistribution iota, rho : iota -> MState d, and any finite POVM Lambda : POVM X d; finite types and decidable equality, no positive prior, full rank, nonzero outcome probability or projectivity assumption.",
+  "endpoints": [
+    "bornJoint p rho Lambda (i,x) = p i * Lambda.measure (rho i) x, as an actual normalized ProbDistribution (iota x X), with both actual marginals.",
+    "readoutState p rho Lambda = cqState p (fun i => MState.ofClassical (Lambda.measure (rho i))) = MState.ofClassical (bornJoint p rho Lambda).",
+    "measuredInformation p rho Lambda := qMutualInfo (readoutState p rho Lambda), with the actual Shannon joint-entropy formula.",
+    "0 <= measuredInformation p rho Lambda <= holevoInformation p rho <= H_s p.",
+    "For every fixed arbitrary Lambda, measuredInformation = H_s p implies active pairwise support orthogonality; this is not an iff for that fixed measurement.",
+    "(exists Lambda : POVM iota d, measuredInformation p rho Lambda = H_s p) iff active pairwise state products are zero. The converse constructs an actual perfect POVM, with inactive states unrestricted.",
+    "If direct, the existing actual cq SBS criterion can use the existential full-prior-information readout condition for each fragment plus the original full conditional-correlation-zero hypothesis."
+  ],
+  "proof_route": [
+    "Set K_x = sqrt(Lambda.mats x) and V_(x,b,z),a = if z=x then K_x(b,a) else0. Positivity, pow_half_mul and POVM normalization prove V dagger V=I.",
+    "Construct actual isometric state embedding V rho V dagger, with positivity and trace one proved. Optionally expose the singleton-Kraus CPTP channel if its existing constructor remains standard-only.",
+    "Lift rho.purify by V on its physical index. Prove normalization, the embedded physical marginal, and the unchanged opposite marginal. Two applications of S_vn_of_partial_eq with MState.purify_spec earn entropy preservation, including singular states.",
+    "Linearity gives ensembleMean_embed; hence the embedded ensemble has unchanged Holevo information.",
+    "The duplicated outcome makes the retained X marginal diagonal with the actual Born probabilities. Apply the existing pure qMutualInfo_strong_subadditivity once to the cq state of the embedded ensemble, obtaining actual measured MI <= original cq MI = Holevo information.",
+    "Use the earned Holevo upper bound and exact saturation criterion. For the existence direction, use the actual weighted perfect POVM and prove its Born joint state is the diagonal perfectly copied label distribution."
+  ],
+  "missing_lemmas_to_earn": [
+    "rectangular_embed and its matrix formula/positivity/trace normalization",
+    "embed_purification normalization and both partial trace identities",
+    "embed_entropy and ensembleMean_embed",
+    "povm_dilation_isometry and retained_Born_marginal",
+    "Born joint normalization, both marginals, actual cq/diagonal identities and Shannon MI formula",
+    "actual measured Holevo bound and full-prior saturation endpoints"
+  ],
+  "primary_apis": [
+    "QuantumInfo.Finite.POVM: POVM.measure, measurementMap, measureDiscard, measureDiscard_apply, traceLeft_measurementMap_eq_measure are actual definitions/proofs; measureForget_eq_kraus is proof_wanted and is excluded.",
+    "QuantumInfo.Finite.Entropy.VonNeumann: S_vn_of_partial_eq, MState.purify_spec and actual qMutualInfo definitions; existing project leaf has strict guards for SSA.",
+    "FiniteQuantumHolevoSaturation: cq_mutualInfo_eq_holevo, cq_mutualInfo_le_pointerEntropy, cq_mutualInfo_eq_pointerEntropy_iff, cq_saturation_iff_perfect_readout.",
+    "FiniteQuantumPerfectRecords: weighted_perfect_readout_iff and weightedSuccess_eq_one_iff.",
+    "HermitianMat.pow_half_mul and actual POVM normalization supply the dilation identity."
+  ],
+  "controls": [
+    "A four-outcome nonprojective POVM formed from half-weight Z projectors and half-weight X projectors; on the fair Z-record ensemble measured information is log2/2 while Holevo information is log2. Earn normalization, nonprojectivity and noncommuting effects.",
+    "Three positive-prior genuinely mixed orthogonal records attain log3 through the actual perfect POVM; an uninformative POVM gives zero even on readable records, ruling out the false fixed-measurement converse.",
+    "Commuting overlapping noisy records measured in their shared basis attain their Holevo information strictly below prior entropy, distinguishing measuredMI=Holevo from measuredMI=Hprior.",
+    "Existing noncommuting mixed active records obey strict measuredInformation < Hprior for every finite POVM, using earned nonorthogonality and Holevo bounds.",
+    "Inactive/zero-prior states remain unrestricted; a deterministic prior gives information zero for every POVM without dividing by outcome probabilities."
+  ],
+  "boundaries": [
+    "Original StrongQDImpliesApproxSBS remains opaque and unchanged; its axiom is not discharged.",
+    "Original QDarwinismSetup carries entropy oracles without actual joint-state/reduction consistency; low_discord repeats an MI bound; classicalCorrelation is the documented interval surrogate.",
+    "No optimization over unbounded outcome cardinality, no accessible-information optimizer theorem, and no claim that projective measurements suffice for general POVM optimization.",
+    "No environment-side/general-POVM discord identified with earlier first-factor projective discord or commonPointerLoss.",
+    "No admitted generic DPI or contaminated qRelativeEnt path. Matrix.cfc_conj_isometry requires both isometry and coisometry and is invalid for the rectangular dilation; use purification instead.",
+    "This bounded ensemble Holevo proof does not claim a general all-CPTP MI/relative-entropy DPI theorem, equality classification, or a quantitative approximate-SBS theorem from the old original premises."
+  ],
+  "status": "Read-only proposal; no new source/claim created at this timestamp. Exact new scope follows parent authorization after this proposal becomes concrete."
+}

@@ -174,7 +174,7 @@ def cubicClock : IntervalClock (-1) 1 0 1 where
     have hhi := hmono ht.2
     constructor <;> norm_num at hlo hhi ⊢ <;> linarith
   deriv := fun t _ => by
-    convert (((hasDerivWithinAt_id t (Icc (-1) 1)).pow 3).add_const 1).div_const 2 using 1
+    convert (((hasDerivWithinAt_id t (Icc (-1) 1)).pow 3).add_const 1).div_const 2 using 1 <;> try rfl
     norm_num
   cont_speed := by fun_prop
 
@@ -219,7 +219,7 @@ def backtrackingClock : IntervalClock 0 1 0 1 where
     nlinarith
   deriv := fun t _ => by
     convert (hasDerivWithinAt_id t (Icc 0 1)).mul
-      ((((hasDerivWithinAt_id t (Icc 0 1)).const_mul 4).sub_const 3).pow 2) using 1
+      ((((hasDerivWithinAt_id t (Icc 0 1)).const_mul 4).sub_const 3).pow 2) using 1 <;> try rfl
     simp only [Pi.pow_apply, id_eq]
     ring
   cont_speed := by fun_prop
@@ -260,7 +260,7 @@ theorem overlap_derivative :
     (f := fun t : ℝ => (t, 1 / 2)) 0 hd
   have h' : HasDerivAt (fun t : ℝ => SmoothUnitaryFrame.rotating.val (t, 1 / 2)) quatI 0 := by
     convert ((Real.hasDerivAt_cos 0).smul_const (1 : Quaternion ℝ)).add
-      ((Real.hasDerivAt_sin 0).smul_const quatI) using 1
+      ((Real.hasDerivAt_sin 0).smul_const quatI) using 1 <;> try rfl
     simp
   exact h.unique h'
 

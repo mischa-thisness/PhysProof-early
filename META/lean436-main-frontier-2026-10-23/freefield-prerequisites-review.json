@@ -1,0 +1,48 @@
+{
+  "reviewer": "codex-trust-audit",
+  "comparison_source": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+  "comparison_head": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+  "reviewed_patch": "Only proof-body edits: split simp/convert with definitional equalities; second reflexivity obligation; explicit PoincareCover coercion; explicit complex completion CLM and one_smul witness. No header, guard, option or admission changes.",
+  "files": {
+    "PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean": {
+      "before_sha256": "aefd4a83b55b40be98461d83429a141fbf1b4db04059e8ef9c865ce3d629f7c3",
+      "after_sha256": "3a0a9553a92fa7db343a9da86e454ee632b09c72d6c16cacd8696183e39ba9c3",
+      "declaration_headers": 24,
+      "headers_unchanged": true,
+      "guards": 11,
+      "guards_unchanged": true,
+      "options_unchanged": true,
+      "admission_tokens_unchanged": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean": {
+      "before_sha256": "9cc307e63a988c7e4ee30ec213eb245dcb9b0e2ad1ef5963cf35a6c466476f29",
+      "after_sha256": "cecaf58e9f99f0f88bcc3beb44f9c7966bfe5ce8de0919aca5666647863e0a6a",
+      "declaration_headers": 7,
+      "headers_unchanged": true,
+      "guards": 6,
+      "guards_unchanged": true,
+      "options_unchanged": true,
+      "admission_tokens_unchanged": true
+    },
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": {
+      "before_sha256": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+      "after_sha256": "942a93b29a2317becaefe87fcdda3b79c66e969aad58cd3f56473480c904637c",
+      "declaration_headers": 7,
+      "headers_unchanged": true,
+      "guards": 7,
+      "guards_unchanged": true,
+      "options_unchanged": true,
+      "admission_tokens_unchanged": true
+    },
+    "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean": {
+      "before_sha256": "c0e26ab69f54e7a33628f26b35f029371df1608b7e99e10528f59df890e82761",
+      "after_sha256": "b4ded50d86fa24fffe646cc29af60405e7d49011f649ab3d5a301fb5a43af683",
+      "declaration_headers": 34,
+      "headers_unchanged": true,
+      "guards": 12,
+      "guards_unchanged": true,
+      "options_unchanged": true,
+      "admission_tokens_unchanged": true
+    }
+  }
+}

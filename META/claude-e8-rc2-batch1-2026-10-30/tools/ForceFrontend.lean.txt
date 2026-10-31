@@ -1,0 +1,40 @@
+import Lean
+open Lean Elab
+
+/-! Probe-only frontend: elaborates a module exactly like `lean -o`, reports every message,
+and then writes the .olean EVEN WHEN there were errors (declarations that failed to elaborate
+are present with `sorryAx`, as Lean's error recovery leaves them). This lets downstream modules
+be probed before upstream fixes exist. Never use its oleans as build evidence. -/
+
+unsafe def mainImpl (args : List String) : IO UInt32 := do
+  match args with
+  | [fileName, modName, oleanOut] =>
+    let input ← IO.FS.readFile fileName
+    Lean.initSearchPath (← Lean.findSysroot)
+    enableInitializersExecution
+    let mainModuleName := modName.toName
+    let mut opts : Options := {}
+    opts := opts.insert `pp.unicode.fun (.ofBool true)
+    opts := opts.insert `autoImplicit (.ofBool false)
+    opts := opts.insert `relaxedAutoImplicit (.ofBool false)
+    opts := opts.insert `linter.mathlibStandardSet (.ofBool true)
+    opts := opts.insert `maxSynthPendingDepth (.ofNat 3)
+    opts := opts.insert `maxHeartbeats (.ofNat 500000)
+    let inputCtx := Parser.mkInputContext input fileName
+    opts := Lean.internal.cmdlineSnapshots.setIfNotSet opts true
+    opts := Elab.async.setIfNotSet opts true
+    let fopts := opts
+    let ctx := { inputCtx with }
+    let setup (stx : Elab.HeaderSyntax) : Language.ProcessingT IO (Except Language.Lean.HeaderProcessedSnapshot Language.Lean.SetupImportsResult) := do
+      return .ok { imports := stx.imports, isModule := stx.isModule, mainModuleName, opts := fopts, trustLevel := 1024, plugins := #[] }
+    let snap ← Language.Lean.process setup none ctx
+    let snaps := Language.toSnapshotTree snap
+    let hasErrors ← snaps.runAndReport fopts false {}
+    let some cmdState := Language.Lean.waitForFinalCmdState? snap
+      | IO.eprintln "FORCE: header failed, no environment"; return 2
+    writeModule cmdState.env oleanOut
+    IO.eprintln s!"FORCE: wrote {oleanOut} (hasErrors={hasErrors})"
+    return if hasErrors then 1 else 0
+  | _ => IO.eprintln "usage: file module olean"; return 3
+
+def main (args : List String) : IO UInt32 := unsafe mainImpl args

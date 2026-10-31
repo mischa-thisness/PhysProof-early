@@ -1,0 +1,14 @@
+info: trustFixture: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✖ [2/4] Building TrustFixture (1.9s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-trust-audit-2026-10-23/fixture/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-trust-audit-2026-10-23/fixture/TrustFixture.lean -o /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-trust-audit-2026-10-23/fixture/.lake/build/lib/lean/TrustFixture.olean -i /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-trust-audit-2026-10-23/fixture/.lake/build/lib/lean/TrustFixture.ilean -c /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-trust-audit-2026-10-23/fixture/.lake/build/ir/TrustFixture.c --setup /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-trust-audit-2026-10-23/fixture/.lake/build/ir/TrustFixture.setup.json --json
+info: TrustFixture.lean:23:0: 'TrustFixture.pure' does not depend on any axioms
+info: TrustFixture.lean:24:0: 'TrustFixture.native' depends on axioms: [native._native.native_decide.ax_1_1]
+info: TrustFixture.lean:25:0: 'TrustFixture.alias' depends on axioms: [alias._native.decide.ax_1_1]
+info: TrustFixture.lean:26:0: 'TrustFixture.configured' depends on axioms: [configured._native.decide.ax_1_1]
+info: TrustFixture.lean:27:0: 'TrustFixture.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TrustFixture.lean:28:0: 'TrustFixture.transitive' depends on axioms: [native._native.native_decide.ax_1_1]
+error: TrustFixture.lean:31:0: native fixture has no generated native axiom: TrustFixture.bits: [propext, Classical.choice, Quot.sound]
+Some required targets logged failures:
+- TrustFixture
+error: build failed

@@ -1,0 +1,36 @@
+{
+  "task": "lean436-poisson-minkowski-b-2026-10-30",
+  "base_commit": "0da505e79193dd3a693e5d454d2080204c23aebd",
+  "total_assert_pure_kernel_guards": 119,
+  "all_theorem_statements_preserved": true,
+  "changes": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+      "summary": "Replaced `NoAtoms` with its underlying Mathlib 4.36 typeclass `NullSingletonClass` (`NoAtoms` is a definitional `abbrev` for `NullSingletonClass`) in `shellVolume_noAtoms` and `shellPlacement_noAtoms`."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+      "summary": "Updated `Measure.finset_sum_apply` -> `Measure.finsetSum_apply` and `zero_le _` -> `zero_le` inside proof bodies of `sampleMeasure_compl_retainedLocations` and `sampleMeasure_singleton_ge_one`."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+      "summary": "Added `Set.setOf_and` in `diamond_closed`, qualified `Matrix.mul_apply` in `restricted_isOrthochronous`, and replaced `dsimp only` with `intro g` / `rw [poincarePoint_apply]` in `boosted_chain_interval`."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+      "summary": "Marked `trialCube` `noncomputable def` (required by Lean 4.36 because `translation` is `noncomputable`), removed no-op `dsimp only at h` in `oneEvent_probability`, and unfolded `oneEvent` / `measureReal_def` in `oneEvent_mass`."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+      "summary": "Unchanged; compiled cleanly under Lean 4.36.0-rc2."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+      "summary": "Removed no-op `dsimp only at hmap` after `congrArg` in `bounded_zero_probability`."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+      "summary": "Unchanged; compiled cleanly under Lean 4.36.0-rc2."
+    }
+  ]
+}

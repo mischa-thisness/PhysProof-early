@@ -42,7 +42,9 @@ theorem differentiableOn_divisorPartialProduct_div_pow_sub
     have hdiff_inv :
         DifferentiableOn ℂ (fun z : ℂ => ((z - z₀) ^ k)⁻¹) ((Set.univ : Set ℂ) \ {z₀}) :=
       hdiff_den.inv hne
-    simpa [div_eq_mul_inv] using (hdiff_prod.mono (by intro z hz; exact hz.1)).mul hdiff_inv
+    convert (hdiff_prod.mono (by intro z hz; exact hz.1)).mul hdiff_inv using 1
+    funext z
+    exact div_eq_mul_inv _ _
 
 theorem differentiableOn_divisorCanonicalProduct_div_pow_sub
     (m : ℕ) (f : ℂ → ℂ) (h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.univ : Set ℂ) =>

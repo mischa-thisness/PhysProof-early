@@ -71,8 +71,8 @@ theorem cosine_lower_bound {x : ℝ} (hx : 0 ≤ x) :
   · let f : ℝ → ℝ := fun y => Real.cos y - 1 + 2 / Real.pi * (y + Real.sin y)
     have hd (y : ℝ) : HasDerivAt f
         (-Real.sin y + 2 / Real.pi * (1 + Real.cos y)) y := by
-      simpa [f] using ((Real.hasDerivAt_cos y).sub_const 1).add
-        (((hasDerivAt_id y).add (Real.hasDerivAt_sin y)).const_mul (2 / Real.pi))
+      convert ((Real.hasDerivAt_cos y).sub_const 1).add
+        (((hasDerivAt_id y).add (Real.hasDerivAt_sin y)).const_mul (2 / Real.pi)) using 1 <;> rfl
     have hanti : AntitoneOn f (Icc (Real.pi / 2) Real.pi) := by
       apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _)
         (fun y _ => (hd y).continuousAt.continuousWithinAt)
@@ -192,9 +192,7 @@ theorem evolve_hasDerivAt {ι : Type*} [Fintype ι]
     have hr := (((hasDerivAt_id t).const_mul (E i)).div_const hbar).neg
     simpa using hr.ofReal_comp.mul_const Complex.I
   have h := hphase.cexp.const_mul (ψ i)
-  convert h using 1
-  simp only [evolve]
-  ring
+  convert h using 1 <;> first | rfl | (simp only [evolve, WithLp.ofLp_toLp]; ring)
 
 /-- The spectral overlap is the actual Hilbert-space inner product. -/
 theorem inner_evolve {ι : Type*} [Fintype ι]

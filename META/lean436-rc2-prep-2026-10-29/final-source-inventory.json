@@ -1,0 +1,125 @@
+{
+  "comparison_base": "df154638e1d3e03aae81fe3c9601f491a29500ae",
+  "current_head": "c179f5b36eabc1f9378bd051435dffa34193fbef",
+  "description": "Final RC2 candidate source inventory, including the signed Claude docstring cherry-pick and subsequent compatibility deltas. Build and checker evidence are separate.",
+  "changed_files": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "sha256": "2db23e52bcbd65e686050e71a77706b5d7d92224ffefabc4991137e55d904b07",
+      "base_sha256": "bc6c9cd0fb5068bdcc6b37af70a7192d87ed0c194458230ce34b45d899e46ddf"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "sha256": "ee6cba7f09bb52d0c6cff72d0b79869caf7647ff7a09ef6366771397854d5b5f",
+      "base_sha256": "27788bdf84c6846935e5a5a223ea15fa629ae61f7ec546fdcb7b2206a01798da"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean",
+      "sha256": "6d264450c73613173589bfa64cca984f6850abe67a082c12d6421f9d1896b6bd",
+      "base_sha256": "5a3807bb254172fdf1c467c36eb3617ed8a1ea294cf7abd63f1b78b62721affe"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean",
+      "sha256": "3b263116e11a773e744edcbd06b4addb0db0a3d8a3219d3779bb59f0737ef8e3",
+      "base_sha256": "f717d8102c7553fc888365fabb34a053c3d95e74375c78fe28b667653545f809"
+    },
+    {
+      "path": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "sha256": "2ec7c23ec7d99f64abbfd508ce5e9dc345cd2b422add70286f8ca6c72e41d494",
+      "base_sha256": "e1b6585d2bb7ea9dec4c012e5e0d32d1a50dd5e378b06c7cf848f48d837d55e3"
+    },
+    {
+      "path": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+      "sha256": "ece0a7b085609b0f341f3aedb995f994e019ec1fdb9ba5256361f001001b4a19",
+      "base_sha256": "c90f6bca2bdd0277c7e419cb5d2ec60d30379d04a9ae2d881be0a57ff767e734"
+    },
+    {
+      "path": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "sha256": "478ac72fb158455bc8cd6c59eb080421629f319068a86a9724b3398dc92e7d9d",
+      "base_sha256": "4c99db05df4932080f2f0e682c26aea909f08d8b35f2bb17a45ba911f1edf6d9"
+    },
+    {
+      "path": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "sha256": "0be9eec574217babc4e95df2de1f58ef1de0336ec63d270f89b36ab5090cd94b",
+      "base_sha256": "3612352ffe41c973739405c48ed9c2da99e7bcd3f2ca21bc208e30732451ef9b"
+    },
+    {
+      "path": "PhysProof/Linter.lean",
+      "sha256": "51e99d580c749906555c4bf2cb3b5b6d1a41213832b0071df235ecef4d8e3093",
+      "base_sha256": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1",
+      "base_sha256": "86fe6fda5c15d8525b4b18e7bae34d6f151199591319192ab33b6e7258f3a439"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean",
+      "sha256": "8dc9a6dcc34dac04ed2ba07cc7bf1bc047d616596d4c83c3b599dc2dbec3ec07",
+      "base_sha256": "13368597cc0397ddbe489a15ef03605e04a4d1ea3151f5456dddc276615217c2"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+      "sha256": "0fc7a4dafb7372a84034358a58aa8d21432fee7a3c61f936d29236c8b777535d",
+      "base_sha256": "451560cff4439d4001784fd565446cc129f3cbdbf65b5b1a04ae40dfe7028996"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "sha256": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50",
+      "base_sha256": "f071cf21b866b0f8fff8ee6ae460f985dfbd3c57e1c4a9f540b027821c0dbe65"
+    },
+    {
+      "path": "PhysProof/Targets/GrandUnification.lean",
+      "sha256": "ee65a817e127042c62919712bd8cb15d8effc35c8a0332cc1203f22e790a157f",
+      "base_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610"
+    },
+    {
+      "path": "PhysProof/Targets/MassGapFromLattice.lean",
+      "sha256": "238c0a53f33951a2135be2a8a4f29fa317a0a1e3b81e0036f83bb507aa57d116",
+      "base_sha256": "e093689b73daaad0bc4a317117f7ac1d7920a73f6934096d472684dac0699845"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "sha256": "59f94bdaa69c17efae8586c8420c4131c2d247dcd96708449600a1b75505494f",
+      "base_sha256": "b9443d63928ef456cdefb041edf974a1d6e2ed7659e45493ef1ccdb6071bd876"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "sha256": "ad288c3389d66b909e867a6363f270b6a3c13d119a21b848943bbc26df4e8bfa",
+      "base_sha256": "ff2623dee33b210f2ed7d631d0da709c182436c77dbe620ceec19f1256f67791"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "sha256": "f2f600862cec0d7b73dcd08b6be2ba703b9b47def14810d8ca1ccee0c59f6460",
+      "base_sha256": "dfaf1b1a3154a32c7e2864940c66596a0d0f5a48294dbde9377c1ee4fa60373c"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "base_sha256": "f4de0d8ccf6a3076f2b355de9b8b02717fc4309584c82f81d09bbb591b37455e"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "base_sha256": "71a16acd766dd13ed22967dbe397d1eaa562684049c334a585cbd61a951d5277"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "base_sha256": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4"
+    },
+    {
+      "path": "scripts/verify-kernels.py",
+      "sha256": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c",
+      "base_sha256": "b9528af66b3f48188242a840e4cfc9121556e80a2eaed9896fb66adbd59c74c9"
+    },
+    {
+      "path": "tests/coordination/lean/lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "base_sha256": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4"
+    }
+  ],
+  "changed_lean_file_count": 17,
+  "root_sha256": "062335325bd72907037baa436ffc0156e420fcd95baf41c6565e1b321fc77741",
+  "root_unchanged": true
+}

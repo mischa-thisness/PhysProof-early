@@ -1,0 +1,27 @@
+name = "PhysProof"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PhysProof"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+maxHeartbeats = 500000
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc1"
+
+# Public compatibility fork; pinned alongside the Lean/Mathlib migration.
+# See docs/REPRODUCIBILITY.md for a credential-free checkout verification.
+[[require]]
+name = "quantumInfo"
+git = "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+rev = "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+
+[[lean_lib]]
+name = "PhysProof"

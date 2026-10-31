@@ -1,0 +1,18 @@
+{
+  "reviewer": "/root/rc2_dependency_assessment",
+  "status": "Reviewed candidate, not applied or built",
+  "reason": "Mathlib Subgroup.Normal became a native class. Its generated conj_mem projection takes normality implicitly. The separate conj_mem' theorem still takes an explicit normality argument and is deliberately unchanged.",
+  "preservation": "Three proof-body substitutions. All declaration binders, conclusions, definitions and trust guards remain unchanged.",
+  "files": [
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean",
+      "before_sha256": "5a3807bb254172fdf1c467c36eb3617ed8a1ea294cf7abd63f1b78b62721affe",
+      "candidate_sha256": "6d264450c73613173589bfa64cca984f6850abe67a082c12d6421f9d1896b6bd"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean",
+      "before_sha256": "f717d8102c7553fc888365fabb34a053c3d95e74375c78fe28b667653545f809",
+      "candidate_sha256": "3b263116e11a773e744edcbd06b4addb0db0a3d8a3219d3779bb59f0737ef8e3"
+    }
+  ]
+}

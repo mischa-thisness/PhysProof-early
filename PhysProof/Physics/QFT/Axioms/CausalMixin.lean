@@ -440,7 +440,9 @@ theorem canonical_covariance (A : LocCovQFTTheory) {g : MinkowskiSpace → Minko
       = A.push (causalSymmetryMorphism hg) (canonicalEmbed A O x) := by
   change A.push (minkowskiRegionEmbed (g '' O)) (A.push (causalSymmetryOnRegion hg O) x)
       = A.push (causalSymmetryMorphism hg) (A.push (minkowskiRegionEmbed O) x)
-  rw [← A.push_comp, causalSymmetry_embed_comm hg O, A.push_comp]
+  exact (A.push_comp (minkowskiRegionEmbed (g '' O))
+    (causalSymmetryOnRegion hg O) x).symm.trans
+      (A.push_comp (causalSymmetryMorphism hg) (minkowskiRegionEmbed O) x)
 
 /-- **The restated Haag-Kastler recovery — the honest companion, now stateable and
 proved at its declared grade.**

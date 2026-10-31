@@ -154,6 +154,7 @@ theorem continuous_quotientSpin10 : Continuous quotientSpin10 := by
 theorem quotientSpin10_isClosedEmbedding : Topology.IsClosedEmbedding quotientSpin10 :=
   continuous_quotientSpin10.isClosedEmbedding quotientSpin10_injective
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The matching block signs cancel, while each block sign is a genuine Clifford minus-one. -/
 theorem block_sign_controls :
     productSpin10 diagonalSign = 1 ∧
@@ -185,6 +186,7 @@ theorem individual_weak_sign_controls :
     · exact hn (congrArg (fun p : PatiSalamGroup => p.2.2) h)
     · exact hn (congrArg (fun p : PatiSalamGroup => p.2.1) h).symm
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The central quarter-turn reverses the six-block and fixes the four-block. -/
 theorem quarterIdentity_vector_control (v : Fin 6 → ℝ) (w : Fin 4 → ℝ) :
     vectorAction 10 (productSpin10 (SpecialUnitaryExteriorSquareAction.quarterIdentity, 1, 1))
@@ -195,6 +197,7 @@ theorem quarterIdentity_vector_control (v : Fin 6 → ℝ) (w : Fin 4 → ℝ) :
     SpecialUnitaryExteriorSquareAction.central_action_controls.2.1]
   simp [Matrix.neg_mulVec, Matrix.one_mulVec]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- This visible quarter-turn represents a nonidentity quotient class. -/
 theorem quarterIdentity_quotient_ne_one :
     (QuotientGroup.mk (SpecialUnitaryExteriorSquareAction.quarterIdentity, 1, 1) :
@@ -204,7 +207,10 @@ theorem quarterIdentity_quotient_ne_one :
   simp only [quotientSpin10_mk, map_one] at he
   have hv := quarterIdentity_vector_control (axis 0) 0
   rw [he, map_one] at hv
+  change Fin.append (axis (0 : Fin 6)) (0 : Fin 4 → ℝ) =
+    Fin.append (-axis (0 : Fin 6)) (0 : Fin 4 → ℝ) at hv
   have hc := congrFun hv (Fin.castAdd 4 (0 : Fin 6))
+  rw [Fin.append_left, Fin.append_left] at hc
   norm_num [axis] at hc
 
 /-- The precisely specified sign subgroup, rather than an opaque proposition, is quotiented out. -/

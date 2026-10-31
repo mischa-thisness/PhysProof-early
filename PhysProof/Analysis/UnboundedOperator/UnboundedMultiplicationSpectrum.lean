@@ -302,7 +302,7 @@ theorem unbdMulUO_essRange_subset_spectrum [SigmaFinite μ] {φ : α → ℂ} (h
         linarith
       · rw [Set.indicator_of_notMem hxS]; simp
     rw [Lp.norm_def, Lp.norm_def]
-    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2)) ?_
+    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Lp.aestronglyMeasurable _) hae 2)) ?_
     · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.memLp ψ).eLpNorm_ne_top
     · rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hε0.le]
   -- `0 < ‖ψ‖ ≤ ‖R‖·‖shift ψ‖ ≤ ‖R‖·ε·‖ψ‖ < ‖ψ‖`.
@@ -337,9 +337,10 @@ theorem unbdMulUO_isClosed {φ : α → ℂ} (hφ : Measurable φ)
     (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x) :
     (unbdMulUO (μ := μ) hφ).IsClosed := by
   have hcl : (unbdMulOp (μ := μ) φ).IsClosed := (unbdMulOp_isSelfAdjoint hφ hreal).isClosed
-  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
-  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
-    ofLinearPMap_graph]
+  have hd : Dense ((unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
+    unbdMulDomain_dense hφ
+  change _root_.IsClosed ((ofLinearPMap (unbdMulOp φ) hd).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+  rw [ofLinearPMap_graph]
   exact hcl
 
 /-! ### Self-adjointness in the in-house `UnboundedOperator` sense (real symbol) -/
@@ -375,9 +376,10 @@ multiplication operator is closed for *every* measurable symbol. It strengthens
 real-symbol closedness also follows from this theorem, the reality hypothesis dropped. -/
 theorem unbdMulUO_isClosed_of_measurable {φ : α → ℂ} (hφ : Measurable φ) :
     (unbdMulUO (μ := μ) hφ).IsClosed := by
-  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
-  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
-    ofLinearPMap_graph]
+  have hd : Dense ((unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
+    unbdMulDomain_dense hφ
+  change _root_.IsClosed ((ofLinearPMap (unbdMulOp φ) hd).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+  rw [ofLinearPMap_graph]
   apply IsSeqClosed.isClosed
   intro p q hmem hpq
   -- componentwise `L²` limits

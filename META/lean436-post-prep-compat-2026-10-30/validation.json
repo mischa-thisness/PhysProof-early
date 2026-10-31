@@ -1,0 +1,528 @@
+{
+  "tasks": [
+    "lean436-post-prep-compat-2026-10-30",
+    "lean436-post-prep-compat-downstream-2026-10-30"
+  ],
+  "owner": "Gemini 4 Argon",
+  "branch": "gemini/lean436-post-prep-compat-2026-10-30",
+  "base_commit": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+  "dependencies": {
+    "lean436-rc2-combined-candidate-2026-10-30": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+    "lean436-rc2-candidate-2026-10-30": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+    "lean436-poisson-spatial-2026-10-30": "2a67d84f9874636626da22555a56b3fd0c66b6b8",
+    "lean436-poisson-spatial-batch2-2026-10-30": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+    "lean436-poisson-minkowski-a-2026-10-30": "0da505e79193dd3a693e5d454d2080204c23aebd",
+    "lean436-poisson-minkowski-b-2026-10-30": "91c202987c163c8a63edfa59a3cf72d857988dc8",
+    "claude-e8-rc2-batch1-2026-10-30": "b8939d0e90247e1d63c2680bda0bcfbd3f516402",
+    "claude-e8-rc2-batch2-2026-10-30": "1ad5c77920b4a517bb95e94da48ddc45b6dca60f",
+    "claude-e8-rc2-batch3-2026-10-30": "93fba10b48b90c2e6bb7287fd7e289402e92ee6e"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "validation_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+  "jobs_completed": "20407/20407",
+  "exit_code": 0,
+  "declarations_linted": 34620,
+  "auto_declarations_linted": 27855,
+  "linter_errors": 0,
+  "sorry_introduced": 0,
+  "custom_axioms_introduced": 0,
+  "statement_preservation": {
+    "statement_weakening_found": false,
+    "added_admissions_or_custom_axioms_found": false,
+    "guard_occurrences_preserved": 1713,
+    "loc_path_connected_alias_replacements": {
+      "count": 8,
+      "from": "LocPathConnectedSpace",
+      "to": "LocallyPathConnectedSpace",
+      "files": [
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean"
+      ],
+      "note": "Replaced deprecated Mathlib alias LocPathConnectedSpace with its defining typeclass LocallyPathConnectedSpace."
+    },
+    "added_private_helpers": {
+      "count": 22,
+      "note": "22 private helper declarations (private theorem / private lemma) added across the 70 files to factor RC2 elaboration and algebraic steps without altering public theorem statements."
+    },
+    "local_unsafe_reducibility_workarounds": {
+      "count": 6,
+      "files": [
+        "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean"
+      ],
+      "note": "File-scoped attribute [local reducible] under set_option allowUnsafeReducibility true on semireducible Fock/one-particle carrier abbreviations (BoseFockSpace, ScalarFockSpace, OneParticleSpace) so simp/rw at implicit transparency matches carrier instances."
+    },
+    "star_alg_equiv_coercion_instance": {
+      "file": "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean",
+      "declaration": "instance {A B : Type*} [Semiring A] [Semiring B] [Algebra \u2102 A] [Algebra \u2102 B] [Star A] [Star B] : CoeOut (A \u2243\u22c6\u2090[\u2102] B) (A \u2192\u22c6\u2090[\u2102] B)",
+      "rationale": "Retained at module scope because both SegalFieldAlgebraCovariance.lean and its downstream importer FreeScalarVacuumAlgebraNet.lean apply Subalgebra.map to (\u2191(conjStarAlgEquiv ...)), where Mathlib v4.36.0-rc2 requires an explicit CoeOut from StarAlgEquiv to StarAlgHom."
+    }
+  },
+  "build_log": {
+    "path": "META/lean436-post-prep-compat-2026-10-30/build-full-rc2-passed.log",
+    "sha256": "d5dbcd3555099891640aaaa734feefde873eca45be9475aabdbe5aa82ec32f1b"
+  },
+  "modified_files_count": 70,
+  "source_hashes": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "6cb91ae3476818d3908998a72954e814a2759406e4d8fc57a8dfa7a12818a58e"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "016ad16e79720b8ae34725b8150576dcbaada8884e352605acf1d722855c17b7"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "bcefc80112d1850d550d6bc4f9d42c8368a33d93e320344bf1bb7e4ac6070d10"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "14b953e0792d8e5749f890f988c7634ae5b367ab386e11a17632dde3f2428906"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "3086e2f8d537a5201833d09739dbfd8012f4bb623744fb7aef6a9567a7f23692"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "e11a69152d5b9c84490f830b54db9a0d7de79f78c5a5797bbd950458ba00cb13"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "4fd53c849c556c7374b46d001af2c106575838fa368e0d3af108f53c72849006"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "7d425a3e404b75d3469a1cebd1bfcc731f79c80b89900b8f3308145b04e17132"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "99b783dd8657cd6ed51e15d35e8b031c5d8977b75e3744d39e78faf0c404dd6c"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "58c52484b42e8cb5b3974217225df939d7dd2d105dfa6c5859eafb36e81aa86f"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "0cfb9b5ccc368c91dc3a63d59b1496027f106fd0cce301b3a7d4393b1a16127d"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "b7ba3e2f610481d32a7e89b88b2b1e8128cfacdd78450f304eb2cf230f6b535a"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "e80eae15e086f336cedc75f775f3bb94bd5fb9c4ad972e77dadd52b39a9a09ce"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "a349813c01ec9610d02891937f09b85de86c7ddf82c5e66b7b95748dd40ae9ba"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "e6f91fe19e29c48be3807df0180fd04cc449e9503d6bd4aa61a182256b29cf93"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "0578ab7b193e3f7248c01df1499cb744918becc447b301f3a21d22286eab8814"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "777458207f57b4edc468582d44a140a74b8335bca44d6f7850a038817ed49cb7"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "71d2d17f8d569115033f4376acb3a21d8150e1ee9efc446f001fa7a51a31dd4f"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "a9c9d945618f6ec0b800adc1f83df38335d46de396b013617f85058ddac0d5a7"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "ec268e08e9e9b742d50b24087034e9ac1ebeb160a3199b289f85915434fe2a40"
+    },
+    {
+      "path": "PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "1d1aa907e2a869ca5cf7dcd107d927a3e3d35cf94267a167855895bcf0c3ba54"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "d74f76c243e4b588036c1ac4aebb5818284b87c2bdb22042c96fec1adf7ac266"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "8692f69cc2315eb1db6c51bc72361facc698ecba30182002eeb6c5911f2def50"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "d2e0bf78c1ccc09d421ab6543b772f2aa3f2f61687e2589803885009f880ba46"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "dceb5fbcbe59621b050b5c7d24e7cc4cd286a1cc54e1432244d7bd06c492a1a1"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "49894a050b858e85c9baebe56b73cb03999a1a130d9bd3e4130f6bfcc6966316"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "67d5ca31cd2698ec288baecb378597afa24043a1f7cad7fed09346aebb520057"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "55e3a1441ce0f019077a437e117f7d0082a43a7a7a9d70e3b31671773566a228"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "bb46028ee4183bc363e81c81ce52c44c2d84ec39bddab6ee70ff4687f11b99d2"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "cd9e8cfa313b77aee6fcdd330e75f4347aedc9f358fecd2e568b3922b1161fbc"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "91bbc8bf2b7187c2c3b367af4ff536fe9a4512996d21a9eb3804546e0ce4c5d3"
+    },
+    {
+      "path": "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "749f3a7ee16e931d1d14d0aceffc4dbb4583b5f74fd7c14be73665511904c249"
+    },
+    {
+      "path": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "6476f57443811cc4e24cd0cc96b6cf7f306aff9c9c01ec244b44e6a8cc6fd704"
+    },
+    {
+      "path": "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "ade840a4eed38b5590d6b847bcf47d9605ced06dbce53b2c5270f0d7a932541a"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "d400c4fb112fda465c38f5735eb06a05be018aae04ad85aaf88e57729e1eeb82"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "d0c329f0a19367b49270fd15f83b94bbb90940d488054207e09fd7624f88b5ad"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "e90a98e06912e38ff2c03203aa038f571d240e8e57d51e3e1a36834bb88b913b"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "d4fa213193acc8749f78ae4ac891cff50c239f2c8d4988130263880562f278cd"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "277d8087330dbd55622a47ec506f4c7eed28bbac1f0dcfbcee84e66bedf94803"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "f11d28088f92a3213fb66a4f275c74314aec9fd98bd7e762c538cfe65d8dd2d0"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "855766aba4a5782db365ba81b8d241fa6a4d0dcd9e5fb97425bd887929268ee7"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "b3aa9e3e4b3e84c37fdf479668d1ed398a32de17d521afed97906ce4811a0bb9"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "e3cbba2cda9de7aca9fde8adc903588e49e50463c178797aab22c91416decb61"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "0bb1947b388d8e690207aabf39abcfde946b0439e6e14cfe55527628df501f60"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "9fd41bc8a8349eebb16420dd01116e6d25f6f896f890465951d7f7f2f59d70f6"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "8136931f80f58998e42d73014ea70b85079ef6aa91b811d07602c496ef9de714"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "83b9a6fb6ad43b465c1f9689d78c670b6a254b1650564404bcb303d2ab6616e6"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "0d3dd221dbf09797ffe29c6dabc93d5470e179ff6e60cf5dee4538549c70cc04"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "33dd2b755e2a622a4a735bb45beef23838aabb648e20cf9b4ca76c93fab4d2d6"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "5e3d0a2d0d2c8f3c72567b9b981d2959e23469db3d4c6da3f0e5dcac8e828ef8"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "e97274f7b7a005341793e497652848dba42adf0232bf802fdccea512d305d2d6"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "60a18cc139bb152fc5eb7032a1ff593adf7ddfd0f437e98ee986f66826df2cf0"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "9427ef17396891440ff2b1b23c86cbde571a85300c5f8d4ea8578d0bb085ef27"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "f2312b444e9525a10a7212920bf786426352b12c908b0be5ff9e35ff839fd31a"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "eda6ff2948505dd3a729e8999b999f61bf5ac71a559793efcf0f37c41f421f01"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "ac0fc4da39d3d0e082418cdc9e09a79e42e3563f43528fc2be6551daaf54f0f9"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "8fdffd3aeded37e2009194d7c7ef226c3de609cefb4e21ae24471690e0634a23"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "7964074894c0da3022da9de927ef99264b7aa9a50b621ff2b704db1572f6ffa1"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "df421fd7e30eb99d715cfdd9cafccab9b90faf81655a59a0f90a5c3668dec373"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "04ecaed20bdece72640a672e9a2dffc5e8d72bb532710fde0e116353941cf65d"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "5d30ae55b84f645e2bf4e7e93453387669ec0d27affe48e1b079a60b729a9064"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "14e2742dbe0994509a5034599d512bd5819e6d3a8aa34ceec9a45bad9dcd006d"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "a2b1e42a5101c0333cdef2675107064aed3b23147072bbf294bac123b29855c8"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "b13e27e0a0dcac99fb6cca8ee6a61a204454c1df74997d007b780a6b0d9f5550"
+    },
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "kind": "lean_module",
+      "algo": "sha256",
+      "digest": "868c6f92dc2839ccb55c9994f8c585bff8fa2fe7d0603b935e46a9ab8836cd36"
+    }
+  ],
+  "previous_submitted_commit": "55734a6fe9f9d16ed8d85b502b2a2d94324514bb",
+  "mathlib_tag": "v4.36.0-rc2",
+  "distinct_build_attempts": [
+    {
+      "attempt": "failed-5e7-combined-candidate-baseline",
+      "commit": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+      "exit_code": 1,
+      "log_path": "/home/mischa/projects/PhysProof/.worktrees/gemini-lean436-rc2-combined-candidate-2026-10-30/META/lean436-rc2-combined-candidate-2026-10-30/build-full-rc2.log",
+      "log_bytes": 13012355,
+      "log_sha256": "cb891290ac0ff51ac6755b506e6c786ff4adcbec0f475adf62e71f99e46784a1",
+      "note": "Initial full-build attempt on combined RC2 candidate 5e7c67167a61727672769450a47ab2e5d3c5a7e9 that exposed the 5 post-prep leaf chains."
+    },
+    {
+      "attempt": "precommit-55734-incremental-full-build",
+      "source_commit": "55734a6fe9f9d16ed8d85b502b2a2d94324514bb",
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "jobs_completed": "20407/20407",
+      "physproof_log_entries": {
+        "Built": 3,
+        "Replayed": 1058
+      },
+      "declarations_linted": 34620,
+      "auto_declarations_linted": 27855,
+      "linter_errors": 0,
+      "log_path": "META/lean436-post-prep-compat-2026-10-30/build-full-rc2-passed.log",
+      "log_bytes": 13540480,
+      "log_sha256": "d5dbcd3555099891640aaaa734feefde873eca45be9475aabdbe5aa82ec32f1b",
+      "log_blob": "e335e1b53457477ffea84b31d37b0ec27754e708",
+      "grade": "Incremental full repository build run before commit 55734a6fe9f9d16ed8d85b502b2a2d94324514bb, with post hoc hashes matching all 70 changed Lean sources."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:305:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:431:0: @unbdMulUO_isClosed_of_measurable : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ}
+  (hφ : Measurable φ), (unbdMulUO hφ).IsClosed
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:432:0: @unbdMulUO_isSelfAdjoint : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} (hφ : Measurable φ),
+  (∀ᵐ (x : α) ∂μ, (starRingEnd ℂ) (φ x) = φ x) → (unbdMulUO hφ).IsSelfAdjoint
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:433:0: @unbdMulUO : {α : Type u_2} →
+  [inst : MeasurableSpace α] → {μ : Measure α} → {φ : α → ℂ} → Measurable φ → UnboundedOperator ↥(Lp ℂ 2 μ)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:434:0: @unbdMulUO_shiftByScalar_coeFn : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ}
+  (hφ : Measurable φ) (z : ℂ) (g : ↥(unbdMulUO hφ).domain),
+  ↑↑(((unbdMulUO hφ).shiftByScalar z) g) =ᵐ[μ] fun x ↦ (φ x - z) * ↑↑↑g x
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:435:0: @exists_measurableSet_subset_pos_lt_top : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} [SigmaFinite μ]
+  {A : Set α}, MeasurableSet A → μ A ≠ 0 → ∃ S, MeasurableSet S ∧ S ⊆ A ∧ 0 < μ S ∧ μ S < ∞
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:436:0: @unbdMulUO_spectrum_subset : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ}
+  (hφ : Measurable φ), (unbdMulUO hφ).spectrum ⊆ essRange φ μ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:437:0: @unbdMulUO_essRange_subset_spectrum : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} [SigmaFinite μ]
+  {φ : α → ℂ} (hφ : Measurable φ), essRange φ μ ⊆ (unbdMulUO hφ).spectrum
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:438:0: @unbdMulUO_spectrum : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} [SigmaFinite μ] {φ : α → ℂ}
+  (hφ : Measurable φ), (unbdMulUO hφ).spectrum = essRange φ μ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:439:0: @unbdMulUO_isClosed : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} (hφ : Measurable φ),
+  (∀ᵐ (x : α) ∂μ, (starRingEnd ℂ) (φ x) = φ x) → (unbdMulUO hφ).IsClosed
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:57:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:58:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:80:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:82:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:87:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7975/7975] Ran PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum:irArts
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean: imports `Mathlib.MeasureTheory.Function.ConvergenceInMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean: imports `Mathlib.Topology.Sequences` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (7975 jobs).

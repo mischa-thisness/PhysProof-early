@@ -131,7 +131,9 @@ theorem stapleHolonomy_eq_of_internal (x : Site d 4) (μ ν : Fin d) (hμ : μ �
     (hx : x ν = 1) (I a : ℕ) (ha : a ≤ 1) (U V : ConfigSpace N (Edge d 4))
     (hUV : ∀ e, (if e.2 = ν then e.1 ν = 1 else e.1 ν = 1 ∨ e.1 ν = 2) → U e = V e) :
     stapleHolonomy x μ ν I a U = stapleHolonomy x μ ν I a V :=
-  loopHolonomy_eq_of_eqOn _ U V (fun e he => hUV e he) _
+  loopHolonomy_eq_of_eqOn
+    {e | if e.2 = ν then e.1 ν = 1 else e.1 ν = 1 ∨ e.1 ν = 2}
+    U V (fun e he => hUV e he) _
     (fun _ h => staple_internal x μ ν hμ hx I a ha h)
 
 /-- Height two crosses the second mirror and cannot use only internal positive links. -/

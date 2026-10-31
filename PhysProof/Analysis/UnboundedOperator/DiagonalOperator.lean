@@ -167,7 +167,7 @@ lemma finiteSupp_dense : Dense (finiteSupp : Set DiagH) := by
     coefficient sequence keeps it in `ℓ²` (the support cannot grow). -/
 lemma mulMemℓp (coef : ℕ → ℂ) {x : DiagH} (hx : { i : ℕ | x i ≠ 0 }.Finite) :
     Memℓp (fun k => coef k * x k) 2 := by
-  refine (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  refine (memℓp_zero ?_).of_exponent_ge zero_le
   refine hx.subset ?_
   intro k hk
   simp only [ne_eq, Set.mem_setOf_eq] at hk ⊢

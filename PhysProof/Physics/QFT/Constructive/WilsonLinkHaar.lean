@@ -258,7 +258,9 @@ theorem continuous_orient (ν : Fin d) (i : FullIndex ν) :
   · change Continuous (fun g : GaugeGroup N => if i.1.2 = ν then g⁻¹ else g)
     by_cases h : i.1.2 = ν
     · simpa only [if_pos h] using (continuous_inv : Continuous (Inv.inv : GaugeGroup N → _))
-    · simpa only [if_neg h] using (continuous_id : Continuous (id : GaugeGroup N → _))
+    · simp only [if_neg h]
+      change Continuous (id : GaugeGroup N → _)
+      exact continuous_id
 
 def orientEquiv (ν : Fin d) (i : FullIndex ν) : GaugeGroup N ≃ᵐ GaugeGroup N where
   toFun := orient ν i
@@ -297,7 +299,9 @@ theorem measurePreserving_splitConfig (ν : Fin d) :
     · change MeasurePreserving (fun g : GaugeGroup N => if i.1.2 = ν then g⁻¹ else g) _ _
       by_cases h : i.1.2 = ν
       · simpa only [if_pos h] using Measure.measurePreserving_inv (suHaar N)
-      · simpa only [if_neg h] using MeasurePreserving.id (suHaar N)
+      · simp only [if_neg h]
+        change MeasurePreserving (id : GaugeGroup N → _) (suHaar N) (suHaar N)
+        exact MeasurePreserving.id (suHaar N)
   have h1 := (measurePreserving_piCongrLeft
     (fun _ : Edge d 4 => suHaar N) (splitEdgeEquiv ν)).symm
   have h2 := measurePreserving_pi (fun _ : FullIndex ν => suHaar N)
@@ -473,7 +477,7 @@ theorem measurePreserving_glue_wilsonGibbs (ν : Fin d) (β : ℝ) :
     exact (measurePreserving_glue ν).setLIntegral_comp_preimage hs hρ
   refine ⟨measurable_glue ν, ?_⟩
   unfold doubledGibbs wilsonGibbs gibbsMeasure
-  rw [Measure.map_smul, partitionZ_glue]
+  rw [Measure.map_smul _ (measurable_glue ν).aemeasurable, partitionZ_glue]
   exact congrArg (fun μ => (ENNReal.ofReal (partitionZ (configMeasure N (Edge d 4))
     (wilsonGibbsAction (torusPlaquettes d 4)) β))⁻¹ • μ) hmap
 

@@ -7,7 +7,7 @@ blocks: spectral_measure_uniqueness
 blockedBy: spectral_measure
 desc: Bridge lemmas linking scalarPVMMeasure with Mathlib's lintegral; base cases for indicator and simple-function integration
 relevance: The existing PVM integration machinery (integralBounded, stepApprox) is stated in terms of projection-valued norms. Mathlib's ext_of_forall_integral_eq_of_IsFiniteMeasure is the finishing step for measure uniqueness — but it needs the PVM side rewritten as ∫⁻ f d(scalarPVMMeasure). This file provides the base cases (indicator, simple functions) needed to bridge the two languages.
-diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finset_sum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
+diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finsetSum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
 links:
   - Westra 2008: Spectral Theorem for self-adjoint operators via PVM integration | https://arxiv.org/abs/0807.3437 | paper
   - Colbrook-Horning-Townsend 2020: Computing spectral measures of self-adjoint operators | https://arxiv.org/abs/2006.01766 | paper
@@ -160,7 +160,7 @@ $$\int_{\mathbb{R}} \sum_{k < n} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t
 
 This is the linearity step that extends the indicator base case
 (`lintegral_indicator_scalarPVMMeasure`) to finite simple functions. The proof
-is direct: apply `lintegral_finset_sum` to pull the sum outside the integral,
+is direct: apply `lintegral_finsetSum` to pull the sum outside the integral,
 then `lintegral_const_mul` to pull each constant outside, then the indicator
 base case on each term.
 
@@ -174,7 +174,7 @@ theorem lintegral_simpleFun_scalarPVMMeasure
       c k * Set.indicator (Set.Ico (a k) (a (k+1))) (fun _ => (1 : ℝ≥0∞)) t)
       ∂(scalarPVMMeasure E x)) =
     (Finset.range n).sum (fun k => c k * scalarPVMMeasure E x (Set.Ico (a k) (a (k+1)))) := by
-  -- Step 1: Interchange ∫⁻ and the finite sum via `lintegral_finset_sum`.
+  -- Step 1: Interchange ∫⁻ and the finite sum via `lintegral_finsetSum`.
   -- We need each summand `fun t => c k * indicator _ _ t` measurable.
   have hmeas : ∀ k ∈ Finset.range n,
       Measurable (fun t => c k * Set.indicator (Set.Ico (a k) (a (k+1)))
@@ -182,7 +182,7 @@ theorem lintegral_simpleFun_scalarPVMMeasure
     intro k _
     refine Measurable.const_mul ?_ (c k)
     exact (measurable_indicator_const_iff (1 : ℝ≥0∞)).mpr measurableSet_Ico
-  rw [lintegral_finset_sum (Finset.range n) hmeas]
+  rw [lintegral_finsetSum (Finset.range n) hmeas]
   -- Step 2: For each k, pull `c k` outside via `lintegral_const_mul`.
   refine Finset.sum_congr rfl (fun k _ => ?_)
   have hind_meas : Measurable fun t =>

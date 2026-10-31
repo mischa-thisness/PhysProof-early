@@ -1,0 +1,17 @@
+control-of-control.lean.txt is the negative control of probe.lean.txt with the swapped expression replaced by the TRUE one.
+fail_if_success must then fail, and it does in both toolchains, so the negative control is load-bearing.
+
+== RC2 (Lean v4.36.0-rc2, the port)
+ControlCheck.lean:17:2: error: The tactic provided to `fail_if_success` succeeded but was expected to fail:
+exit 1
+
+== Lean v4.30.0-rc1 (the cutoff build)
+Ctl430.lean:17:2: error: The tactic provided to `fail_if_success` succeeded but was expected to fail:
+  have :
+      projectKernel =
+        LinearMap.toContinuousLinearMap
+          (kernel.subtype ∘ₗ
+            (LinearMap.fst ℝ kernel complement ∘ₗ
+              ↑(Submodule.prodEquivOfIsCompl kernel complement isCompl_kernel_complement).symm)) :=
+      rfl
+exit 1

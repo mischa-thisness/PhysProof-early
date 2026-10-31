@@ -55,7 +55,7 @@ theorem continuous_lorentzShellMap (m : ℝ) (hm : 0 < m) :
   intro i
   change Continuous (fun z : RestrictedLorentzGroup × PauliJordan.Momentum =>
     ∑ j, z.1.val j i.succ * MassShellLorentz.shell m z.2 j)
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro j _
   apply Continuous.mul
   · exact (continuous_subtype_val.comp continuous_fst).matrix_elem j i.succ
@@ -102,7 +102,9 @@ theorem continuous_oneParticleTranslation (m : ℝ) (hm : 0 < m)
   apply UnboundedOperator.continuous_of_phase_family_relation
     (translationFrequency m hm) hq hc (u : Lp ℂ 2 (massShellMeasure m hm))
   intro a
-  simpa only [oneParticleTranslation, UnboundedOperator.phaseSymbol, one_mul] using
+  change (UnboundedOperator.phaseL2 (translationFrequency m hm a) (hq a) 1 u :
+    Lp ℂ 2 (massShellMeasure m hm)) =ᵐ[_] _
+  simpa only [UnboundedOperator.phaseSymbol, one_mul] using
     UnboundedOperator.phaseL2_coeFn (translationFrequency m hm a) (hq a) 1 u
 
 /-- The uniform isometry bound upgrades phase orbit continuity to joint continuity. -/
@@ -128,7 +130,7 @@ theorem continuous_poincareOneParticle (m : ℝ) (hm : 0 < m)
       (g.1, lorentzPullback m hm (sl2c_to_lorentz g.2) u)) :=
     (continuous_fst : Continuous (fun g : PoincareCover => g.1)).prodMk hL
   have hc := (continuous_oneParticleTranslation_joint m hm).comp hp
-  simpa only [Function.comp_apply] using hc
+  exact hc
 
 /-- All completed Fock orbits are continuous. The extension uses the actual
 dense complex span of real-test restrictions and earned finite-particle covariance. -/
@@ -203,8 +205,9 @@ theorem continuous_moved_vector_control :
         poincare 8 hm (0, A) x ≠ x := by
   obtain ⟨h, hs, h0, hu, hx, hn, hd, _, hmove⟩ := lorentz_nonidentity_control
   refine ⟨h, hs, h0, hu, hx, hn, hd, continuous_poincare 8 _ _, ?_⟩
-  rw [poincare_pureLorentz]
-  exact hmove
+  let A : SL2C := ⟨!![(2 : ℂ), 0; 0, 1 / 2], by norm_num [Matrix.det_fin_two]⟩
+  have hp := poincare_pureLorentz 8 (by norm_num) A
+  exact fun heq => hmove ((congrFun (congrArg DFunLike.coe hp) _).symm.trans heq)
 
 example (x : ScalarFockSpace 1 (by norm_num)) :
     Continuous (fun a : MinkowskiSpace => poincare 1 (by norm_num) (a, 1) x) :=

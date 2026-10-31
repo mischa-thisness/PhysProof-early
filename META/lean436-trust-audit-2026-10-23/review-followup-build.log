@@ -1,0 +1,11 @@
+info: PhysProof: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/9] Built PhysProof.Included (40ms)
+✔ [3/9] Built PhysProof.Orphan (39ms)
+✔ [4/9] Built LeanChecker (649ms)
+✔ [6/9] Built PhysProof (40ms)
+ℹ [8/9] Built NativeConfig (709ms)
+info: NativeConfig.lean:5:0: 'directConfig' depends on axioms: [directConfig._native.decide.ax_1_1]
+info: NativeConfig.lean:6:0: 'flagsThenRecord' depends on axioms: [flagsThenRecord._native.decide.ax_1_1]
+info: NativeConfig.lean:7:0: 'recordThenFlag' depends on axioms: [recordThenFlag._native.decide.ax_1_1]
+Build completed successfully (9 jobs).

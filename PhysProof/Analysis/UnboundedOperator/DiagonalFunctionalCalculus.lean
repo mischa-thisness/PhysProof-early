@@ -386,7 +386,7 @@ lemma tendsto_mulLp_norm_zero_of_pointwise (f₀ : lp (fun _ : ι => ℂ) 2)
         (Or.inr h2.le)).tendsto.comp h1')
       simp only [Function.comp_def] at h3
       rwa [Real.zero_rpow (ne_of_gt h2)] at h3
-    have := tendsto_finset_sum F hterm
+    have := tendsto_finsetSum F hterm
     simpa using this
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp
     (hhead.eventually (gt_mem_nhds (half_pos hε2)))

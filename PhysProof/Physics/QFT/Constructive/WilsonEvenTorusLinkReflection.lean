@@ -394,7 +394,9 @@ theorem continuous_orientEven (ν : Fin d) (i : FullIndexEven m ν) :
   · change Continuous (fun g : GaugeGroup N => if i.1.2 = ν then g⁻¹ else g)
     by_cases h : i.1.2 = ν
     · simpa only [if_pos h] using (continuous_inv : Continuous (Inv.inv : GaugeGroup N → _))
-    · simpa only [if_neg h] using (continuous_id : Continuous (id : GaugeGroup N → _))
+    · simp only [if_neg h]
+      change Continuous (id : GaugeGroup N → _)
+      exact continuous_id
 
 def orientEquivEven (ν : Fin d) (i : FullIndexEven m ν) : GaugeGroup N ≃ᵐ GaugeGroup N where
   toFun := orientEven ν i
@@ -439,7 +441,9 @@ theorem measurePreserving_splitConfig_link_even (ν : Fin d) :
     · change MeasurePreserving (fun g : GaugeGroup N => if i.1.2 = ν then g⁻¹ else g) _ _
       by_cases h : i.1.2 = ν
       · simpa only [if_pos h] using Measure.measurePreserving_inv (suHaar N)
-      · simpa only [if_neg h] using MeasurePreserving.id (suHaar N)
+      · simp only [if_neg h]
+        change MeasurePreserving (id : GaugeGroup N → _) (suHaar N) (suHaar N)
+        exact MeasurePreserving.id (suHaar N)
   have h1 := (measurePreserving_piCongrLeft
     (fun _ : Edge d (2 * m) => suHaar N) (splitEdgeEquiv_link_even ν)).symm
   have h2 := measurePreserving_pi (fun _ : FullIndexEven m ν => suHaar N)
@@ -620,7 +624,7 @@ theorem measurePreserving_glueEven_wilsonGibbs (ν : Fin d) (β : ℝ) :
     exact (measurePreserving_glueEven ν).setLIntegral_comp_preimage hs hρ
   refine ⟨measurable_glueEven ν, ?_⟩
   unfold doubledGibbsEven wilsonGibbs gibbsMeasure
-  rw [Measure.map_smul, partitionZ_glueEven]
+  rw [Measure.map_smul _ (measurable_glueEven ν).aemeasurable, partitionZ_glueEven]
   exact congrArg (fun μ => (ENNReal.ofReal (partitionZ (configMeasure N (Edge d (2 * m)))
     (wilsonGibbsAction (torusPlaquettes d (2 * m))) β))⁻¹ • μ) hmap
 
@@ -728,7 +732,7 @@ def crossingActionEven (ν : Fin d) (U : ConfigSpace N (Edge d (2 * m))) : ℝ :
 theorem continuous_positiveActionEven (ν : Fin d) :
     Continuous (positiveActionEven (N := N) (m := m) ν) := by
   unfold positiveActionEven
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro p _
   by_cases h : PositivePlaqEven m ν p
   · simpa [h] using continuous_plaqAction (N := N) (plaqTuple p)
@@ -738,7 +742,7 @@ theorem continuous_positiveActionEven (ν : Fin d) :
 theorem continuous_crossingActionEven (ν : Fin d) :
     Continuous (crossingActionEven (N := N) (m := m) ν) := by
   unfold crossingActionEven
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro p _
   by_cases h : CrossingPlaqEven m ν p
   · simpa [h] using continuous_plaqAction (N := N) (plaqTuple p)

@@ -1,0 +1,140 @@
+[
+  {
+    "line": 370,
+    "column": 2,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:370:2: Type mismatch: After simplification, term\n  this\n has type\n  @Tendsto \u211d \u211d\n    ((fun x \u21a6 \u221ax) \u2218 fun t \u21a6 \u222b (p : EuclideanSpace \u211d (Fin 3)), (\u2016Qm m hm \u03c3 t p\u2016 * \u2016F p\u2016) ^ 2 \u2202massShellMeasure m hm)\n    (\ud835\udcdd[\u2260] 0) (\ud835\udcdd 0)\nbut is expected to have type\n  @Tendsto \u211d \u211d (fun t \u21a6 \u221a(\u222b (p : EuclideanSpace \u211d (Fin 3)), (\u2016Qm m hm \u03c3 t p\u2016 * \u2016F p\u2016) ^ 2 \u2202massShellMeasure m hm))\n    (\ud835\udcdd[\u2260] 0) (\ud835\udcdd 0)"
+  },
+  {
+    "line": 474,
+    "column": 42,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:474:42: Function expected at\n  zero_le\nbut this term has type\n  0 \u2264 ?m.87\n\nNote: Expected a function because this term is being applied to the argument\n  2"
+  },
+  {
+    "line": 485,
+    "column": 42,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:485:42: Function expected at\n  zero_le\nbut this term has type\n  0 \u2264 ?m.217\n\nNote: Expected a function because this term is being applied to the argument\n  2"
+  },
+  {
+    "line": 496,
+    "column": 8,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:496:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  inner ?m.326 ?x ?x\nin the target expression\n  inner \u2102 (vacuum h) (vacuum h) = 1\n\nh : Type\ninst\u271d\u00b2 : NormedAddCommGroup h\ninst\u271d\u00b9 : InnerProductSpace \u2102 h\ninst\u271d : CompleteSpace h\na b : h\nh\u03a6 :\n  Mem\u2113p\n    (fun n \u21a6\n      match n with\n      | 0 => 0\n      | k.succ => (creationH h a k) (\u2191(vacuum h) k))\n    2\nh\u03a8 : Mem\u2113p (fun n \u21a6 (annihilationH h a n) (\u2191(oneP b) (n + 1))) 2\nhadj : inner \u2102 (creation h a (vacuum h)) (oneP b) = inner \u2102 (vacuum h) (annihilation h a (oneP b))\nhccr : annihilation h a (creation h b (vacuum h)) = inner \u2102 a b \u2022 vacuum h\n\u22a2 inner \u2102 (vacuum h) (vacuum h) = 1"
+  },
+  {
+    "line": 501,
+    "column": 35,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:501:35: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  inner ?m.386 ?x (?r \u2022 ?y)\nin the target expression\n  inner \u2102 (vacuum h) (inner \u2102 a b \u2022 vacuum h) = inner \u2102 a b\n\nh : Type\ninst\u271d\u00b2 : NormedAddCommGroup h\ninst\u271d\u00b9 : InnerProductSpace \u2102 h\ninst\u271d : CompleteSpace h\na b : h\nh\u03a6 :\n  Mem\u2113p\n    (fun n \u21a6\n      match n with\n      | 0 => 0\n      | k.succ => (creationH h a k) (\u2191(vacuum h) k))\n    2\nh\u03a8 : Mem\u2113p (fun n \u21a6 (annihilationH h a n) (\u2191(oneP b) (n + 1))) 2\nhadj : inner \u2102 (creation h a (vacuum h)) (oneP b) = inner \u2102 (vacuum h) (annihilation h a (oneP b))\nhccr : annihilation h a (creation h b (vacuum h)) = inner \u2102 a b \u2022 vacuum h\nhvv : inner \u2102 (vacuum h) (vacuum h) = 1\n\u22a2 inner \u2102 (vacuum h) (inner \u2102 a b \u2022 vacuum h) = inner \u2102 a b"
+  },
+  {
+    "line": 508,
+    "column": 58,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:508:58: unsolved goals\nh : Type\ninst\u271d\u00b2 : NormedAddCommGroup h\ninst\u271d\u00b9 : InnerProductSpace \u2102 h\ninst\u271d : CompleteSpace h\nc : \u2102\na b k : h\n\u22a2 inner \u2102 (c \u2022 (oneP a - oneP b) - oneP k) (c \u2022 (oneP a - oneP b) - oneP k) =\n    c *\n        ((starRingEnd \u2102) c * (inner \u2102 a a - inner \u2102 b a) - inner \u2102 k a -\n          ((starRingEnd \u2102) c * (inner \u2102 a b - inner \u2102 b b) - inner \u2102 k b)) -\n      ((starRingEnd \u2102) c * (inner \u2102 a k - inner \u2102 b k) - inner \u2102 k k)"
+  },
+  {
+    "line": 510,
+    "column": 70,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:510:70: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  inner \u2102 (c \u2022 (oneP a - oneP b) - oneP k) (c \u2022 (oneP a - oneP b) - oneP k)\nin the target expression\n  \u221a(RCLike.re (inner \u2102 (c \u2022 (oneP a - oneP b) - oneP k) (c \u2022 (oneP a - oneP b) - oneP k))) =\n    \u221a(RCLike.re (inner \u2102 (c \u2022 (a - b) - k) (c \u2022 (a - b) - k)))\n\nh : Type\ninst\u271d\u00b2 : NormedAddCommGroup h\ninst\u271d\u00b9 : InnerProductSpace \u2102 h\ninst\u271d : CompleteSpace h\nc : \u2102\na b k : h\nhX :\n  inner \u2102 (c \u2022 (oneP a - oneP b) - oneP k) (c \u2022 (oneP a - oneP b) - oneP k) =\n    inner \u2102 (c \u2022 (a - b) - k) (c \u2022 (a - b) - k)\n\u22a2 \u221a(RCLike.re (inner \u2102 (c \u2022 (oneP a - oneP b) - oneP k) (c \u2022 (oneP a - oneP b) - oneP k))) =\n    \u221a(RCLike.re (inner \u2102 (c \u2022 (a - b) - k) (c \u2022 (a - b) - k)))"
+  },
+  {
+    "line": 547,
+    "column": 8,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:547:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Tendsto ?m.289 ?m.290 (\ud835\udcdd ?m.291)\nin the target expression\n  Tendsto (fun t \u21a6 (\u2191t * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm \u03c8 - \u03c8)) (\ud835\udcdd[\u2260] 0) (\ud835\udcdd (oneP kL))\n\nm : \u211d\nhm : 0 < m\n\u03c3 : \u211d\nRS : SchwartzSpace4 \u2192 SchwartzMap (EuclideanSpace \u211d (Fin 3)) \u2102\nhshift :\n  \u2200 (t : \u211d) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 3)),\n    (RS (poincareActTestFn (timeShift t) f)) p =\n      Complex.exp (Complex.I * \u2191(\u03c3 * (2 * Real.pi * t * onShellEnergy m hm p))) * (RS f) p\nU : PoincareCover \u2192 ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm\nP : Fin 4 \u2192 UnboundedOperator (ScalarFockSpace m hm)\nf : SchwartzSpace4\nG : StronglyContUnitaryGroup (ScalarFockSpace m hm)\nhGU : \u2200 (t : \u211d), (G.U t).toClm = U (Pi.single 0 t, 1)\n_hGext : G.generator.IsExtensionOf (P 0)\nhPext : (P 0).IsExtensionOf G.generator\nkL : OneParticleSpace m hm := MemLp.toLp (fun p \u21a6 \u2191(rMul m hm \u03c3 p) * (RS f) p) \u22ef\nhkL : kL = MemLp.toLp (fun p \u21a6 \u2191(rMul m hm \u03c3 p) * (RS f) p) \u22ef\n\u03c8 : ScalarFockSpace m hm := oneP (schwartzL2 m hm (RS f))\nhU : \u2200 (t : \u211d), (U (timeShift t)) \u03c8 = oneP (schwartzL2 m hm (RS (poincareActTestFn (timeShift t) f)))\nh\u03c8 : \u03c8 = oneP (schwartzL2 m hm (RS f))\nhU\u03c8 : \u2200 (t : \u211d), (G.U t).toClm \u03c8 = oneP (schwartzL2 m hm (RS (poincareActTestFn (timeShift t) f)))\n\u22a2 Tendsto (fun t \u21a6 (\u2191t * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm \u03c8 - \u03c8)) (\ud835\udcdd[\u2260] 0) (\ud835\udcdd (oneP kL))\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    oneP kL\n  has type\n    BoseFockSpace (OneParticleSpace m hm)\n  but is expected to have type\n    ScalarFockSpace m hm\n  in the application\n    \ud835\udcdd (oneP kL)"
+  },
+  {
+    "line": 741,
+    "column": 4,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:741:4: Type mismatch: After simplification, term\n  this\n has type\n  @Eq \u2102 ((FourierTransform.fourier a + Complex.I \u2022 FourierTransform.fourier b).toFun (massShellEmbed m hm 0))\n    (h.toFun (massShellEmbed m hm 0))\nbut is expected to have type\n  @Eq \u2102\n    ((FourierTransform.fourier a) (massShellEmbed m hm 0) +\n      Complex.I * (FourierTransform.fourier b) (massShellEmbed m hm 0))\n    (h (massShellEmbed m hm 0))"
+  },
+  {
+    "line": 1026,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1026:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.L2_quot_tendsto' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1032,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1032:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.fwdShellL2_nonzero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1035,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1035:0: inner_oneP contains sorry"
+  },
+  {
+    "line": 1036,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1036:0: norm_oneP_quot contains sorry"
+  },
+  {
+    "line": 1037,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1037:0: stone_oneParticle contains sorry"
+  },
+  {
+    "line": 1038,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1038:0: pre_s919_free_scalar_axioms_inconsistent contains sorry"
+  },
+  {
+    "line": 1039,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1039:0: repaired_oneParticle_energy_ge contains sorry"
+  },
+  {
+    "line": 1040,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1040:0: repaired_oneParticle_energy_pos contains sorry"
+  },
+  {
+    "line": 1041,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1041:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.inner_oneP' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1042,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1042:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.norm_oneP_quot' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1043,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1043:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.stone_oneParticle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1044,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1044:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1045,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1045:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1046,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1046:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\nSome required targets logged failures:\n- PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect"
+  }
+]

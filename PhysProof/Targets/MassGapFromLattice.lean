@@ -681,8 +681,8 @@ theorem transferMatrix_memLp {G : Type*}
       apply Complex.continuous_ofReal.comp
       unfold temporalPlaquetteAction
       apply Continuous.mul continuous_const
-      apply continuous_finset_sum _ (fun x _ => ?_)
-      apply continuous_finset_sum _ (fun i _ => ?_)
+      apply continuous_finsetSum _ (fun x _ => ?_)
+      apply continuous_finsetSum _ (fun i _ => ?_)
       apply Continuous.sub continuous_const
       apply Continuous.mul continuous_const
       exact htrace.comp (by
@@ -1161,9 +1161,9 @@ private theorem transferMatrix_contraction_axiom {G : Type*}
   -- Step 3b: `‖ψ‖₁ ≤ ‖ψ‖₂` on the probability space.
   have hL1L2 : ∫ U', ‖ψ.toFun U'‖ ∂μs ≤ ‖ψ‖ := by
     rw [MeasureTheory.integral_norm_eq_lintegral_enorm hψmeas,
-      ← MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+      ← MeasureTheory.eLpNorm_one_eq_lintegral_enorm hψmeas]
     have h12 := MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le (μ := μs)
-      (p := 1) (q := 2) (by norm_num) hψmeas
+      (f := ψ.toFun) (p := 1) (q := 2) (by norm_num)
     have hψnorm : ‖ψ‖ = (MeasureTheory.eLpNorm ψ.toFun 2 μs).toReal :=
       MeasureTheory.Lp.norm_def _
     rw [hψnorm]
@@ -1174,6 +1174,7 @@ private theorem transferMatrix_contraction_axiom {G : Type*}
     MeasureTheory.Lp.norm_toLp _ _
   rw [hT]
   have hb2 := MeasureTheory.eLpNorm_le_of_ae_bound (p := 2) (μ := μs)
+    (transferMatrix_memLp β trace n htrace ψ).aestronglyMeasurable
     (Filter.Eventually.of_forall fun U => (hpt U).trans hL1L2)
   rw [MeasureTheory.measure_univ, ENNReal.one_rpow, one_mul] at hb2
   calc _ ≤ (ENNReal.ofReal ‖ψ‖).toReal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hb2
