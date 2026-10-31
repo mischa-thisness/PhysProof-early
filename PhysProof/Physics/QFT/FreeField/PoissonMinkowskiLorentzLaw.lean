@@ -71,7 +71,7 @@ theorem measure_eq_iSup_bounded (ν : Measure Spacetime) (A : Set Spacetime) :
   rw [← hm.measure_iUnion, Metric.iUnion_inter_closedBall_nat]
 
 theorem boundedEvaluations_measurable : Measurable boundedEvaluations :=
-  measurable_pi_lambda _ (fun A => Measure.measurable_coe A.2.1)
+  Measurable.of_eval (fun A => Measure.measurable_coe A.2.1)
 
 /-- The comap is the actual Giry space, with no measurable-image shortcut. -/
 theorem boundedEvaluations_comap :
@@ -128,7 +128,7 @@ theorem measureLaw_ext_of_bounded_restrictions
   have hW : MeasurableSet W := MeasurableSet.iUnion hA
   have hbW : Bornology.IsBounded W := Bornology.isBounded_iUnion.mpr hb
   let E := fun (ν : Measure Spacetime) i => ν (A i)
-  have hm : Measurable E := measurable_pi_lambda _ (fun i => Measure.measurable_coe (hA i))
+  have hm : Measurable E := Measurable.of_eval (fun i => Measure.measurable_coe (hA i))
   have he : E ∘ (fun ν : Measure Spacetime => ν.restrict W) = E := by
     funext ν i
     exact (Measure.restrict_apply (hA i)).trans
@@ -150,8 +150,6 @@ theorem countingMeasureLaw_lorentz (ρ : ℝ≥0) (Λ : RestrictedLorentzGroup) 
   have hT : Measurable T := (lorentzEuclidean_measurePreserving Λ).measurable
   have hmT : Measurable (fun ν : Measure Spacetime => ν.map T) :=
     Measure.measurable_map T hT
-  letI : IsProbabilityMeasure ((countingMeasureLaw ρ).map (fun ν => ν.map T)) :=
-    Measure.isProbabilityMeasure_map hmT.aemeasurable
   apply measureLaw_ext_of_bounded_restrictions
   intro W hW hbW
   let V := T ⁻¹' W

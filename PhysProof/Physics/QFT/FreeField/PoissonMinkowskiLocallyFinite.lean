@@ -227,7 +227,7 @@ noncomputable def countingMeasureLaw (ρ : ℝ≥0) : Measure (Measure Spacetime
 
 instance countingMeasureLaw_probability (ρ : ℝ≥0) :
     IsProbabilityMeasure (countingMeasureLaw ρ) :=
-  Measure.isProbabilityMeasure_map sampleMeasure_measurable.aemeasurable
+  inferInstanceAs (IsProbabilityMeasure ((samplingLaw ρ).map sampleMeasure))
 
 /-- Each coordinate's regional count is integrable under the full independent product. -/
 theorem shell_count_integrable (ρ : ℝ≥0) (n : ℕ) (A : Set Spacetime)
@@ -244,7 +244,7 @@ theorem compact_count_integrable (ρ : ℝ≥0) (K : Set Spacetime) (hK : IsComp
       fun ω => ∑ n ∈ Finset.range N, countIn (Subtype.val ⁻¹' K) (ω n) :=
     funext (fun ω => sampleMeasure_real_bounded ω K hK.measurableSet N hN)
   rw [he]
-  exact integrable_finset_sum _ (fun n _ => shell_count_integrable ρ n K hK.measurableSet)
+  exact integrable_finsetSum _ (fun n _ => shell_count_integrable ρ n K hK.measurableSet)
 
 theorem expected_shell_count (ρ : ℝ≥0) (n : ℕ) (A : Set Spacetime)
     (hA : MeasurableSet A) :
@@ -289,7 +289,7 @@ theorem expected_compact_count (ρ : ℝ≥0) (K : Set Spacetime) (hK : IsCompac
   have he : (fun ω => (sampleMeasure ω).real K) =
       fun ω => ∑ n ∈ Finset.range N, countIn (Subtype.val ⁻¹' K) (ω n) :=
     funext (fun ω => sampleMeasure_real_bounded ω K hK.measurableSet N hN)
-  rw [he, integral_finset_sum _ (fun n _ => shell_count_integrable ρ n K hK.measurableSet)]
+  rw [he, integral_finsetSum _ (fun n _ => shell_count_integrable ρ n K hK.measurableSet)]
   simp_rw [expected_shell_count ρ _ K hK.measurableSet]
   rw [← Finset.mul_sum, ← compact_volume_partition K hK N hN]
 

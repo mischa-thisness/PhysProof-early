@@ -57,7 +57,7 @@ theorem bounded_count_integrable (ρ : ℝ≥0) (A : Set Spacetime)
   obtain ⟨N, hN⟩ := bounded_cutoff A hb
   have he := funext (fun ω => sampleMeasure_real_bounded ω A hA N hN)
   rw [he]
-  exact integrable_finset_sum _ (fun n _ => shell_count_integrable ρ n A hA)
+  exact integrable_finsetSum _ (fun n _ => shell_count_integrable ρ n A hA)
 
 theorem bounded_volume_partition (A : Set Spacetime) (hA : MeasurableSet A)
     (hb : Bornology.IsBounded A) (N : ℕ) (hN : ∀ x ∈ A, ‖x‖ < N) :
@@ -91,7 +91,7 @@ omit [Fintype ι] in
 theorem shell_vector_measurable (n : ℕ) (A : ι → Set Spacetime)
     (hA : ∀ i, MeasurableSet (A i)) :
     Measurable (fun s : ShellSample n => fun i => countIn (Subtype.val ⁻¹' A i) s) :=
-  measurable_pi_lambda _ (fun i => countIn_measurable _ (measurable_subtype_coe (hA i)))
+  Measurable.of_eval (fun i => countIn_measurable _ (measurable_subtype_coe (hA i)))
 
 theorem shell_vector_charFun [DecidableEq ι] (ρ : ℝ≥0) (n : ℕ)
     (A : ι → Set Spacetime) (hA : ∀ i, MeasurableSet (A i))
@@ -126,7 +126,7 @@ theorem bounded_family_charFun [DecidableEq ι] (ρ : ℝ≥0)
       fun ω => ∑ n ∈ Finset.range N, V n (ω n) := by
     funext ω i
     simpa only [Finset.sum_apply] using sampleMeasure_real_bounded ω (A i) (hA i) N (hcut i)
-  have hsum := (hi.restrict (Finset.range N)).charFunDual_map_fun_finset_sum_eq_prod
+  have hsum := (hi.restrict (Finset.range N)).charFunDual_map_fun_finsetSum_eq_prod
     (fun n _ => ((hm n).comp (measurable_pi_apply n)).aemeasurable)
   simp only [Function.comp_def] at hsum
   rw [he, hsum]
@@ -154,10 +154,6 @@ theorem bounded_count_family_law (ρ : ℝ≥0) (A : ι → Set Spacetime)
       Measure.pi (fun i => (poissonMeasure (ρ * (volume (A i)).toNNReal)).map
         (fun n : ℕ => (n : ℝ))) := by
   classical
-  haveI : IsProbabilityMeasure ((samplingLaw ρ).map
-      (fun ω i => (sampleMeasure ω).real (A i))) :=
-    Measure.isProbabilityMeasure_map
-      (measurable_pi_lambda _ (fun i => bounded_count_measurable _ (hA i))).aemeasurable
   apply Measure.ext_of_charFunDual
   funext L
   rw [bounded_family_charFun ρ A hA hb hd L, Complex.exp_sum, charFunDual_pi]
@@ -174,13 +170,10 @@ theorem bounded_count_marginal [Finite ι] (ρ : ℝ≥0) (A : ι → Set Spacet
     (samplingLaw ρ).map (fun ω => (sampleMeasure ω).real (A i)) =
       (poissonMeasure (ρ * (volume (A i)).toNNReal)).map (fun n : ℕ => (n : ℝ)) := by
   classical
-  letI := Fintype.ofFinite ι
-  haveI : ∀ i : ι, IsProbabilityMeasure ((poissonMeasure
-      (ρ * (volume (A i)).toNNReal)).map (fun n : ℕ => (n : ℝ))) :=
-    fun _ => Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+  let _ := Fintype.ofFinite ι
   have h := congrArg (Measure.map (Function.eval i)) (bounded_count_family_law ρ A hA hb hd)
   rw [Measure.map_map (measurable_pi_apply i)
-    (measurable_pi_lambda _ (fun i => bounded_count_measurable _ (hA i))),
+    (Measurable.of_eval (fun i => bounded_count_measurable _ (hA i))),
     (measurePreserving_eval _ i).map_eq] at h
   exact h
 
@@ -191,7 +184,7 @@ theorem bounded_counts_iIndepFun [Finite ι] (ρ : ℝ≥0) (A : ι → Set Spac
     (hd : Pairwise (fun i j => Disjoint (A i) (A j))) :
     iIndepFun (fun i ω => (sampleMeasure ω).real (A i)) (samplingLaw ρ) := by
   classical
-  letI := Fintype.ofFinite ι
+  let _ := Fintype.ofFinite ι
   apply (iIndepFun_iff_map_fun_eq_pi_map
     (fun i => (bounded_count_measurable _ (hA i)).aemeasurable)).2
   simp_rw [bounded_count_marginal ρ A hA hb hd]
@@ -206,7 +199,7 @@ theorem countingMeasureLaw_bounded_family (ρ : ℝ≥0) (A : ι → Set Spaceti
       Measure.pi (fun i => (poissonMeasure (ρ * (volume (A i)).toNNReal)).map
         (fun n : ℕ => (n : ℝ))) := by
   have hm : Measurable (fun ν : Measure Spacetime => fun i => ν.real (A i)) :=
-    measurable_pi_lambda _ (fun i => (Measure.measurable_coe (hA i)).ennreal_toReal)
+    Measurable.of_eval (fun i => (Measure.measurable_coe (hA i)).ennreal_toReal)
   rw [PoissonMinkowskiLocallyFinite.countingMeasureLaw,
     Measure.map_map hm sampleMeasure_measurable]
   exact bounded_count_family_law ρ A hA hb hd
@@ -227,7 +220,7 @@ theorem expected_bounded_count (ρ : ℝ≥0) (A : Set Spacetime)
     (∫ ω, (sampleMeasure ω).real A ∂samplingLaw ρ) = (ρ : ℝ) * volume.real A := by
   obtain ⟨N, hN⟩ := bounded_cutoff A hb
   rw [funext (fun ω => sampleMeasure_real_bounded ω A hA N hN),
-    integral_finset_sum _ (fun n _ => shell_count_integrable ρ n A hA)]
+    integral_finsetSum _ (fun n _ => shell_count_integrable ρ n A hA)]
   simp_rw [expected_shell_count ρ _ A hA]
   rw [← Finset.mul_sum, ← bounded_volume_partition A hA hb N hN]
 
