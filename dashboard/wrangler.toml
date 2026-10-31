@@ -3,10 +3,12 @@ main = "dist/index.js"
 compatibility_date = "2025-12-01"
 workers_dev = false
 
-# Production: deployed to the thisness.us zone account via `make deploy`
-# The wrangler OAuth token does NOT have access to this account.
-# Use `make deploy` (calls Cloudflare API with global key from 1Password).
-# `npx wrangler dev` still works for local development.
+# Production: deployed to the thisness.us zone account by `make deploy`
+# (scripts/deploy-dashboard.sh, named integrator only), which uploads
+# dist/index.js through the Cloudflare API with a scoped CF_API_TOKEN; see its
+# credential layers. The wrangler OAuth token has no access to this account,
+# so never `wrangler deploy`. For local development run `npm run dev`, which
+# builds dist/ first; always pass --config ./wrangler.toml to wrangler.
 account_id = "0e9177e2217d7e43ef702b28ef906314"
 
 [[kv_namespaces]]

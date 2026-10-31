@@ -1,11 +1,15 @@
 # Atlas binary encoding and compression
 
-The PATL v2 writer groups the bytes of five numeric sections into byte planes
-before gzip compression: `EOFF`, `SOFF`, `STRO`, `NAME`, and `POLR`. A row has
-`dtype size × columns` bytes. For `n` rows of width `w`, encoded byte `j*n+i`
-is the original byte `i*w+j`. Thus `POLR` has four planes: radius low/high,
-then angle low/high. This permutation preserves every section byte; it adds
-no quantization and removes no nodes, edges, strings or coordinates.
+The PATL v2 writer groups the bytes of the multi-byte numeric sections listed
+in `ROW_BYTE_PLANE_SECTIONS` into byte planes before gzip compression; the
+other sections stay raw. The list lives in
+`dashboard/src/atlas/data/format.js` and, identically, in
+`scripts/atlas_format.py`; `node tests/atlas-format-roundtrip.mjs` checks that
+the two agree. A row has `dtype size × columns` bytes. For `n` rows of width
+`w`, encoded byte `j*n+i` is the original byte `i*w+j`. Thus `POLR` has four
+planes: radius low/high, then angle low/high. This permutation preserves every
+section byte; it adds no quantization and removes no nodes, edges, strings or
+coordinates.
 
 V2 uses the directory row's formerly reserved u16 as an encoding code: `0`
 means raw and `1` means row byte planes. Counts, offsets and lengths retain
@@ -50,10 +54,13 @@ fails closed and can be retried by the integrator.
 The v2 blobs are uploaded first, and the v2 manifest is published only after
 all blob uploads succeed. The Worker switch is blocked until that manifest PUT
 succeeds, so the new client is not intentionally exposed before its first v2
-manifest exists. The existing v1 Worker continues to use its retained v1 data
-during this preparation. A failed Worker upload leaves the complete v2 data
-ready for a retry. Deployment probes and
-`check-atlas-publication.py` use the explicit reference manifest's version.
+manifest exists. The deploy's second live-revision ordering check runs only
+after the manifest PUT, just before the Worker upload, so a refusal there
+leaves the new v2 manifest published under the older live Worker. The existing
+v1 Worker continues to use its retained v1 data during this preparation. A
+failed Worker upload leaves the complete v2 data ready for a retry. Deployment
+probes and `check-atlas-publication.py` use the explicit reference manifest's
+version.
 Worker propagation, live source freshness, and public readback remain separate
 checks. An old cached HTML page requesting a superseded client script can
 still require a reload under the existing script-serving policy; this change
@@ -62,9 +69,13 @@ does not promise availability of every historical JavaScript bundle.
 ## Gzip transport
 
 The complete Proof Atlas must fit the existing 768 KiB gzip transport budget.
-The builder first tries its existing zlib and 7-Zip candidates. If those exceed
-the budget, an optional isolated Zopfli installation can try a more expensive
-lossless encoding. No graph nodes, edges, or metadata are removed.
+The budget is written in three places (`GZ_BUDGET` in
+`scripts/build-proof-atlas.py`, `scripts/graph-audit.py` and the deploy's
+Layer 4 probe); `node tests/atlas-budget-agreement.mjs` fails when they
+disagree. The builder first tries its existing zlib and 7-Zip candidates. If
+those exceed the budget, an optional isolated Zopfli installation can try a
+more expensive lossless encoding. No graph nodes, edges, or metadata are
+removed.
 
 Install it explicitly from the repository root:
 

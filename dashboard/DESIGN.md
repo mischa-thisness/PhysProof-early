@@ -12,9 +12,17 @@ teal interaction, and an editorial reading hierarchy.
   preload. Source Sans 3 is licensed in LICENSES/SourceSans3-OFL.txt.
 - src/styles/design-system.js: shared foundations and the app, Atlas, and
   satellite presentation contracts.
-- src/styles/responsive.js: layout and scroll ownership at each breakpoint.
-- src/html/shell.js: installs the app contract after legacy component rules.
-  Dynamically installed Progress and Roadmap CSS goes before that contract.
+- src/styles/responsive.js: the phone/tablet/desktop tiers and scroll
+  containers. The design-system sheet also sets rules at these breakpoints
+  and, loading later, wins ties.
+- src/html/shell.js: assembles the SPA stylesheets in cascade order, so a later
+  sheet wins at equal specificity: theme, base, animations, graph, components,
+  paper, Lean refs; then responsive; then the session-continuity,
+  surface-refresh, physics-metrics and analytics sheets; then the
+  #pp-design-system contract (foundation, app design, paper feature).
+  Progress and Roadmap insert their CSS at run time just before that contract.
+  Two styles come later still: the annotation panel's style in the page body
+  and the glossary popup's style, installed at run time.
 - src/lib/satellite-chrome.js: applies the same fonts, palette, masthead,
   controls, and reading profile to registered standalone pages.
 
@@ -79,11 +87,11 @@ after fonts load. Keep those invalidation rules explicit when adding effects.
 
 The header has an identity/navigation row and a full-width evidence strip.
 Desktop keeps the complete metric set in four labeled groups: Proof & evidence,
-Physics, Integrity, and Research record. Phone and tablet use an explicit
-“more” disclosure; its expanded metrics scroll within a bounded panel. Phone
-keeps the five navigation destinations. The compact Progress
-summary still states when a review is stale or a refresh failed; its accessible
-name retains the full account.
+Structure & resources, Integrity, and Research record. Phone and tablet use an
+explicit “more” disclosure; its expanded metrics scroll within a bounded panel.
+Phone keeps the five navigation destinations. The compact Progress summary
+still states when a review is stale or a refresh failed; its accessible name
+retains the full account.
 
 At 599px and below, bottom navigation and a single-column reading layout
 apply. At 600–1023px, tablet navigation and the Live segmented control apply.
@@ -116,9 +124,10 @@ adopting the common tokens and font assets.
 
 ## Verification
 
-Build and validate the emitted JavaScript, then run the existing smoke,
-header-metric, Progress, Roadmap, and Live continuity checks. Inspect actual
-screenshots; a successful build does not establish a usable layout.
+Run `node scripts/validate-dashboard-js.js` (the source gate; no build
+needed), build, then run the existing smoke, header-metric, Progress, Roadmap,
+and Live continuity checks. Inspect actual screenshots; a successful build
+does not establish a usable layout.
 
     node tests/design-system-browser.mjs --url URL --all
 
