@@ -138,6 +138,7 @@ class AtlasCompressionTests(unittest.TestCase):
     def test_transport_budget_is_one_mib(self):
         # Raised from 768 KiB on 2026-10-31; see docs/ATLAS-COMPRESSION.md.
         self.assertEqual(atlas.GZ_BUDGET, 1024 * 1024)
+        self.assertEqual(atlas.ZOPFLI_ABOVE, 768 * 1024)
 
     def test_optional_tool_absent_never_runs_a_subprocess(self):
         with patch.object(atlas.os.path, "isfile", return_value=False), \

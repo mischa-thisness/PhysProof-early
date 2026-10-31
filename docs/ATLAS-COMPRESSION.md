@@ -69,24 +69,27 @@ does not promise availability of every historical JavaScript bundle.
 ## Gzip transport
 
 The complete Proof Atlas must fit the 1 MiB (1,048,576 B) gzip transport budget.
-The budget is written in three places (`GZ_BUDGET` in
+The budget is enforced in three places (`GZ_BUDGET` in
 `scripts/build-proof-atlas.py`, `scripts/graph-audit.py` and the deploy's
 Layer 4 probe); `node tests/atlas-budget-agreement.mjs` fails when they
-disagree. The builder first tries its existing zlib and 7-Zip candidates. If
-those exceed the budget, an optional isolated Zopfli installation can try a
+disagree, and `scripts/tests/test_atlas_compression.py` pins the value. The
+builder first tries its existing zlib and 7-Zip candidates. If those exceed
+768 KiB (`ZOPFLI_ABOVE`), an optional isolated Zopfli installation can try a
 more expensive lossless encoding. No graph nodes, edges, or metadata are
 removed.
 
 **Budget history.** The budget was 600 KiB until the session-967 close-out
 (d40ed2f99), then 768 KiB. On 2026-10-23 a deploy stopped in preflight at
-789,960 B, 3,528 B over 768 KiB, with no lossless lever left; on 2026-10-31
-the dashboard audit measured the live bin at 783,598 B, 2,834 B under it.
-Mischa approved raising it to 1 MiB on 2026-10-31 ("do what is best for all
-threads waiting on me", on the dashboard audit's recommendation), and the
-2026-10-31 integration round applied it to all three copies. The raise buys
-growth room only: the atlas packs and serves exactly as before, and the
-Worker's per-value KV limit (25 MiB) is far above it. A further raise is
-again Mischa's decision.
+789,960 B, 3,528 B over 768 KiB; the optional Zopfli pass (9e9ad872b) and
+lossless byte planes (c7120abe8) brought it back under the same evening. On
+2026-10-31 the dashboard audit measured the live bin at 783,598 B, 2,834 B
+under the limit, and the RC2 deploy later that day served 770,304 B.
+Mischa approved raising the budget to 1 MiB on 2026-10-31 ("do what is best
+for all threads waiting on me", on the dashboard audit's recommendation), and
+the 2026-10-31 integration round applied it to all three copies. The raise
+buys growth room only: Zopfli keeps its 768 KiB trigger, so the atlas packs
+as before, and the Worker's per-value KV limit (25 MiB) is far above it. A
+further raise is again Mischa's decision.
 
 Install it explicitly from the repository root:
 
