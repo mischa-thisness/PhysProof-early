@@ -2044,7 +2044,7 @@
         "exit_code": 1,
         "checkers": {
           "Lean paranoid": "ACCEPT",
-          "lean4lean": "ACCEPT (36,527 declarations)",
+          "lean4lean": "ACCEPT (33,274 declarations)",
           "nanoda": "REJECT / PANIC (exit 101: missing sorryAx/nonstandard declaration in stripped export)",
           "con-leche": "DECLINE (skipped 6 declarations that use sorryAx; declines non-standard project axioms)",
           "con-ron": "DECLINE (skipped 6 declarations that use sorryAx; declines non-standard project axioms)",
@@ -2129,9 +2129,11 @@
           "PhysProof.Physics.QFT.Constructive.LatticeLimit",
           "PhysProof.Targets.GridAreaLaw"
         ],
-        "log_filename_note": "Historical filename sorry_7_paranoid.log retained; actual cohort size is 6 declarations across 5 modules."
+        "log_filename_note": "Historical filename sorry_7_paranoid.log retained; actual cohort size is 6 declarations across 5 modules.",
+        "exported_transitive_declarations": 33274
       },
-      "binding_receipt": "META/gemini-rc2-integration-2026-10-31/export-binding-receipt.json"
+      "binding_receipt": "META/gemini-rc2-integration-2026-10-31/export-binding-receipt.json",
+      "provenance_qualification": "Retrospective command/log inventory with unverified exact-source-to-export binding: the three /tmp/capstone_kernel_replay_rc2/*.export files generated during the af1fdd970 run were removed after log capture, and lake check --from-export passes the generic input name 'solution' to each checker. Compiled .olean hashes below reflect the retained post-prep compatibility worktree (/home/mischa/projects/PhysProof/.worktrees/gemini-lean436-post-prep-compat-2026-10-30 at f3f5a99fc4a8668c28effdeffdadf22759811178), not an independently captured pre-deletion export binding receipt."
     }
   },
   "stale_claims_released": [
