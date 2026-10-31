@@ -33,7 +33,7 @@ Later outcomes append attributed records rather than rewriting history.
 
 ### lakefile.toml
 
-The exact Lean version is pinned in `lean-toolchain`; Mathlib and the [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) fork are pinned in `lakefile.toml` and resolved in `lake-manifest.json`. Keep these files aligned when upgrading. The package uses `autoImplicit = false` and `relaxedAutoImplicit = false`.
+The exact Lean version is pinned in `lean-toolchain`; Mathlib and the [Lean-QuantumInfo](https://git.sr.ht/~thisness-us/Lean-QuantumInfo) fork (upstream: [Timeroot/Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)) are pinned in `lakefile.toml` and resolved in `lake-manifest.json`. Keep these files aligned when upgrading. The package uses `autoImplicit = false` and `relaxedAutoImplicit = false`.
 
 ```bash
 lake update

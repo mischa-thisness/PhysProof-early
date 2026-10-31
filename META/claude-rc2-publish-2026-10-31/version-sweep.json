@@ -1,0 +1,735 @@
+{
+ "schema": "claude-rc2-version-sweep/1",
+ "commit": "f3f5a99fc4a8668c28effdeffdadf22759811178",
+ "method": "Workflow wf_c23179fc-9fc: two independent finders (literal-content grep; concept read of setup/reproducibility docs), deduplicated by file:line; every CURRENT_WRONG/UNSURE candidate checked by two skeptics (classification lens; replacement-truth lens). Read-only agents.",
+ "unique_hits": 89,
+ "candidates": [
+  {
+   "file": "README.md",
+   "line": 202,
+   "text": "| Lean / Mathlib | v4.36.0-rc1 |",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "README.md",
+   "line": 516,
+   "text": "# Lean 4.36.0-rc1 and both Mathlib and QuantumInfo revisions are pinned in this checkout.",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "META/claude-project/PROJECT-INSTRUCTIONS.md",
+   "line": 9,
+   "text": "- Toolchain: Lean 4.30.0-rc1 / Mathlib v4.30.0-rc1. The `quantumInfo` dependency is pinned to a Forgejo fork that only resolves on the LAN; publishing that fork is Mischa's call.",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "NOTICE.md",
+   "line": 20,
+   "text": "| Lean-QuantumInfo | `../Lean-QuantumInfo` (lakefile path dependency) | MIT — Copyright (c) 2024 Alex Meiburg | Sibling checkout; see its `LICENSE`. |",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "NOTICE.md",
+   "line": 12,
+   "text": "| Mathlib PR #37297 backport (Schur product theorem, by TJHeeringa) | `PhysProof/Mathlib/SchurHadamard.lean` | ... | Verbatim backport; PhysProof is pinned to a Mathlib release predating the PR. Temporary: delete when the Mathlib pin passes PR #37297. |",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "docs/SESSION-PROTOCOL.md",
+   "line": 36,
+   "text": "The exact Lean version is pinned in `lean-toolchain`; Mathlib and the [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) fork are pinned in `lakefile.toml` and resolved in `lake-manifest.json`.",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "README.md",
+   "line": 191,
+   "text": "| External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "UNSURE"
+   ],
+   "skeptics_refuting": 1,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "docs/MATHLIB-BLOCKERS-REPORT.md",
+   "line": 59,
+   "text": "against Mathlib v4.30.0-rc1 (active `lean-toolchain`).",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "docs/MATHLIB-BLOCKERS-REPORT.md",
+   "line": 150,
+   "text": "**Upstream state (Mathlib v4.30.0-rc1):**",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "docs/MATHLIB-BLOCKERS-REPORT.md",
+   "line": 300,
+   "text": "**Upstream state.** Mathlib v4.30 includes:",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+   "line": 11,
+   "text": "relevance: Rechecked 2026-10-07 at Lean4Lean commit 8223d223ed98661882e95d9d6a7126df7097cd76: upstream uses v4.33.0-rc2, ahead of PhysProof v4.30.0-rc1. The April 2026 toolchain observation below is historical.",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 1,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+   "line": 54,
+   "text": "in `lean-toolchain`. PhysProof remains on v4.30.0-rc1. This file is the",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+   "line": 121,
+   "text": "found upstream v4.33.0-rc2, ahead of this repository's v4.30.0-rc1. No compatible",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+   "line": 201,
+   "text": "When Lean4Lean publishes a v4.30 branch, replace this axiom with a",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+   "line": 228,
+   "text": "once the v4.30 Lean4Lean branch is importable. -/",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+   "line": 298,
+   "text": "  --   (i) no v4.30 Lean4Lean branch yet, (ii) VCtx adapter layer ready locally.",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+   "line": 299,
+   "text": "  -- DIFFICULTY: feasible once Lean4Lean ships v4.30 branch (see session 253)",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Mathlib/PermanentPosSemidef.lean",
+   "line": 96,
+   "text": "in the current Mathlib pin (Mathlib `v4.30.0-rc1`):",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Mathlib/PermanentPosSemidef.lean",
+   "line": 121,
+   "text": "PhysProof Mathlib pin (`v4.30.0-rc1`).",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+   "line": 87,
+   "text": "Mathlib**: at this pin (v4.30.0-rc1) Mathlib has `IsProjectiveMeasureFamily`",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+   "line": 279,
+   "text": "(v4.30 pin) carries no Hilbert-Schmidt theory at all — this result is in-house",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+   "line": 382,
+   "text": "`<decl>._native.native_decide.ax_N_M` on this toolchain (v4.30.0-rc1) — NOT",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Axioms/MathLibDebt.lean",
+   "line": 90,
+   "text": "  ## Current Mathlib Gaps (as of v4.30.0-rc1, April 2026)",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "UNSURE"
+   ],
+   "skeptics_refuting": 1,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "PhysProof/Analysis/Measure/MinlosProjection.lean",
+   "line": 7,
+   "text": "PhysProof's existing cylinder sigma-algebra and Lean/Mathlib v4.30.0-rc1;",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "PhysProof/Topology/PresentationVanKampen.lean",
+   "line": 5,
+   "text": "PhysProof changes: namespace, import paths and Lean 4.30 compatibility.",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+   "line": 5,
+   "text": "PhysProof changes: namespace and import paths; Lean 4.30 compatibility.",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "UNSURE"
+   ],
+   "skeptics_refuting": 1,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "dashboard/src/data/glossary-entries.json",
+   "line": 21393,
+   "text": "<p>In the project’s Lean 4.36.0-rc1 toolchain, native_decide compiles and evaluates a closed Boolean expression. When the result is true, Lean adds a generated axiom asserting that the expression equals true.</p>",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "Papers/theophyseval-claude/index.html",
+   "line": 529,
+   "text": "... doi:10.1145/3372885.3373824</a>. Mathlib v4.30.0-rc1 with Lean 4.30.0-rc1 in this repository.</p>",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "GENERATED_FROM_SOURCE"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "Papers/bootstrap/drafts/10-witness-depth-limits.tex",
+   "line": 74,
+   "text": "axioms pending the Lean4Lean v4.30 adapter.",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "Papers/bootstrap/drafts/11-conclusion.tex",
+   "line": 56,
+   "text": "Lean4Lean v4.30 adapter. The \\Lean{native\\_decide} reducer-trace",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "Papers/bootstrap/drafts/06-extensions.tex",
+   "line": 74,
+   "text": "v4.30 stabilises, those five axioms retire by replacement with imports",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "Papers/bootstrap/index.html",
+   "line": 925,
+   "text": "...PhysProof currently imports as named axioms pending the Lean4Lean v4.30 adapter.</p>",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "HISTORICAL_OK"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  },
+  {
+   "file": "Papers/awareness/figures/fig5-axiom-stratification.svg",
+   "line": 35,
+   "text": "Proved in Lean4Lean (Carneiro 2024); retires when v4.30 adapter lands.",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "dashboard/.planning/physproof-studio/docker/Dockerfile.lean4",
+   "line": 3,
+   "text": "ARG LEAN_VERSION=v4.30.0-rc1",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "UNSURE",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 1,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "dashboard/.planning/physproof-studio/docker-compose.yml",
+   "line": 43,
+   "text": "        LEAN_VERSION: ${LEAN_VERSION:-v4.30.0-rc1}",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "HISTORICAL_OK",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 1
+  },
+  {
+   "file": "docs/DISASTER-RECOVERY.md",
+   "line": 145,
+   "text": "6. **Lean-QuantumInfo sibling:** clone it next to PhysProof (`../Lean-QuantumInfo`) — the lakefile requires it by path (see audit finding on pinning).",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "docs/DISASTER-RECOVERY.md",
+   "line": 146,
+   "text": "7. **Daemons + worktree symlink:** `bash scripts/start-daemons.sh`; the worktree quantumInfo symlink is recreated by `setup-worktree.sh`.",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "PhysProof/Mathlib/SchurHadamard.lean",
+   "line": 68,
+   "text": "  \"The upstream PR this file backports verbatim\"",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 24,
+   "text": "9. **`norm_sub_le` for |1-x| <= 1+|x| (session 180):** There is no standalone Mathlib lemma for `|a - b| <= |a| + |b|` on reals. Use `norm_sub_le` (normed group) + `Real.norm_eq_abs` + `abs_one`.",
+   "finder_category": "CURRENT_WRONG",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 0,
+   "replacement_ok_votes": 2
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 28,
+   "text": "11. **`native_decide` build cost is per-file, not per-call (session 187).** Even ONE `native_decide` triggers Lean's full native pipeline (generate C for every declaration, compile to .so, dlopen, run) for the whole file; ...",
+   "finder_category": "UNSURE",
+   "skeptic_categories": [
+    "CURRENT_WRONG",
+    "CURRENT_WRONG"
+   ],
+   "skeptics_refuting": 2,
+   "replacement_ok_votes": 0
+  }
+ ],
+ "historical_or_generated": [
+  {
+   "file": "docs/MATHLIB-BLOCKERS-REPORT.md",
+   "line": 79,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 18,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 34,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 44,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+   "line": 48,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+   "line": 266,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+   "line": 97,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "dashboard/src/data/glossary-entries.json",
+   "line": 21405,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "dashboard/src/html/glossary.js",
+   "line": 2012,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "dashboard/src/lib/glossary-index.js",
+   "line": 2,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "docs/generated/dashboard-glossary.md",
+   "line": 4943,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "dashboard/src/assets/wheeler-essay.js",
+   "line": 5,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "dashboard/src/assets/theophyseval-claude-paper.js",
+   "line": 5,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "dashboard/src/assets/bootstrap-paper.js",
+   "line": 5,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "dashboard/src/assets/awareness-paper.js",
+   "line": 5,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "dashboard/src/assets/yang-mills-paper.js",
+   "line": 5,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "dashboard/src/argon/catalog-data.js",
+   "line": 2,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "Papers/modules/PhysProof_Foundations_Metatheory_Lean4LeanAdapter.html",
+   "line": 90,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "Papers/modules/PhysProof_Foundations_Metatheory_Soundness.html",
+   "line": 108,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "Papers/modules/PhysProof_Mathlib_PermanentPosSemidef.html",
+   "line": 110,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "Papers/modules/PhysProof_Mathlib_SchurHadamard.html",
+   "line": 90,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "Papers/modules/PhysProof_Foundations_Awareness_PhysProof.html",
+   "line": 118,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": ".papers-db",
+   "line": 1147,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": ".sorry-db",
+   "line": 48262,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": ".references-db",
+   "line": 12795,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": ".narratives-db",
+   "line": 609,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "Papers/awareness/index.html",
+   "line": 720,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "Papers/theophyseval-gpt6/main.tex",
+   "line": 105,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "Papers/compassionate-intelligence/main.tex",
+   "line": 2222,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "Papers/theophyseval-gemini-4-argon/paper.md",
+   "line": 30,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "Papers/riemann/drafts/06-stack.tex",
+   "line": 557,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "Papers/stochastic-superoptimization/claim-audit.json",
+   "line": 3054,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "META/claude-project/folder-analysis-2026-09-17.md",
+   "line": 7,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "META/claude-project/lean-4.35-verified-kernels-assessment-2026-10-21.md",
+   "line": 5,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "tests/lean436-envcheck-regression.py",
+   "line": 33,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "tests/test-verify-kernels.py",
+   "line": 97,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "tests/test-unified-build-receipts.py",
+   "line": 30,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "dashboard/.planning/physproof-studio/src/data/lake_project.rs",
+   "line": 411,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "dashboard/src/data/openai-math.json",
+   "line": 1,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": ".build-deploy-report.md",
+   "line": 11,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "Claude.Nature.md",
+   "line": 1213,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/ARC-289-299-RETROSPECTIVE.md",
+   "line": 13,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "dashboard/src/html/glossary.js",
+   "line": 2450,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": ".sorry-db",
+   "line": 53094,
+   "category": "GENERATED_FROM_SOURCE"
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 26,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 32,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 50,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/GOTCHAS.md",
+   "line": 60,
+   "category": "HISTORICAL_OK"
+  },
+  {
+   "file": "docs/EFFORT-PROTOCOL.md",
+   "line": 321,
+   "category": "HISTORICAL_OK"
+  }
+ ]
+}

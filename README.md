@@ -199,7 +199,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Development sessions | <!-- AUTO-STATE:session -->1025<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
 | Build status | Consult an exact-commit receipt; this table does not certify the current checkout |
-| Lean / Mathlib | v4.36.0-rc1 |
+| Lean / Mathlib | v4.36.0-rc2 |
 
 ## Conceptual architecture
 
@@ -513,7 +513,7 @@ This is the reproducibility path readers of the papers should use. The build pat
 
 ```bash
 git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
-# Lean 4.36.0-rc1 and both Mathlib and QuantumInfo revisions are pinned in this checkout.
+# Lean 4.36.0-rc2 and both Mathlib and QuantumInfo revisions are pinned in this checkout.
 # Lake fetches the public QuantumInfo compatibility fork; no sibling checkout is needed.
 lake exe cache get   # download available pre-built Mathlib artifacts
 LAKE_NO_EMIT=1 bash scripts/lake-build.sh   # build through the project wrapper
