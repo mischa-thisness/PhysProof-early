@@ -9,7 +9,7 @@ entry keeps its own license or copyright.
 
 | Material | Location | License | Notes |
 |----------|----------|---------|-------|
-| Mathlib PR #37297 backport (Schur product theorem, by TJHeeringa) | `PhysProof/Mathlib/SchurHadamard.lean` | Apache-2.0 — [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Verbatim backport; PhysProof is pinned to a Mathlib release predating the PR. Temporary: delete when the Mathlib pin passes PR #37297. |
+| Mathlib PR #37297 material (Schur product theorem, by TJHeeringa) | `PhysProof/Mathlib/SchurHadamard.lean` | Apache-2.0 — [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Partial backport retained: the current Mathlib pin (v4.36.0-rc2) supplies the positive-semidefinite and positive-definite Schur product theorem from PR #37297; the file keeps the original backport's two nonassociative Kronecker bilinear identities and their proofs under `PhysProof.SchurHadamard`. |
 | JetBrains Mono v21 (latin subset: regular, 600, 700) | `dashboard/src/fonts/*.woff2` | SIL OFL 1.1 — [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt) | Copyright 2020 The JetBrains Mono Project Authors. Bundled into the deployed dashboard worker and served at `/fonts/`. |
 
 ## Dependencies (linked, not redistributed here)
@@ -17,7 +17,7 @@ entry keeps its own license or copyright.
 | Material | Reference | License | Notes |
 |----------|-----------|---------|-------|
 | Mathlib | `.lake/packages/mathlib` (lake dependency, not committed) | Apache-2.0 | Build dependency. |
-| Lean-QuantumInfo | `../Lean-QuantumInfo` (lakefile path dependency) | MIT — Copyright (c) 2024 Alex Meiburg | Sibling checkout; see its `LICENSE`. |
+| Lean-QuantumInfo | `.lake/packages/quantumInfo` (Lake git dependency on the public fork https://git.sr.ht/~thisness-us/Lean-QuantumInfo at the exact rev pinned in `lakefile.toml` / `lake-manifest.json`; not committed) | MIT — Copyright (c) 2024 Alex Meiburg | Build dependency; upstream https://github.com/Timeroot/Lean-QuantumInfo; see the fork's `LICENSE`. |
 
 ## Loaded from CDN at runtime (not redistributed)
 
