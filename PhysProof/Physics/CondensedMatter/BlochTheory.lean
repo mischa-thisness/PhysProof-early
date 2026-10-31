@@ -114,14 +114,17 @@ PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mer
 -/
 
 /- NARRATIVE
-This file defines Bloch waves and electronic band structure (it does not state or prove Bloch's theorem), the foundational
+This file defines Bloch waves and electronic band structure (it does not state or prove Bloch's
+theorem), the foundational
 framework explaining why some materials conduct electricity and others do not. Following
 Ashcroft and Mermin's Solid State Physics (Chapters 8 and 12) and Bloch's original 1929
 paper, the formalization defines BlochWave as a structure pairing a crystal momentum
 vector k with a lattice-periodic function u_k, enforcing the periodicity condition u_k(r
 + R) = u_k(r) for all lattice vectors R. The BandStructure type then encodes the energy
-dispersion E_n(k) with a built-in ordering field (the structure hypothesis BandStructure.ordered, not a
-Lean axiom) requiring E_n(k) <= E_{n+1}(k) for all k. Two notions of band gap are distinguished: hasDirectBandGap
+dispersion E_n(k) with a built-in ordering field (the structure hypothesis BandStructure.ordered,
+not a
+Lean axiom) requiring E_n(k) <= E_{n+1}(k) for all k. Two notions of band gap are distinguished:
+hasDirectBandGap
 requires a gap at a single k-point (relevant for optical transitions in materials like
 GaAs used in LEDs), while hasIndirectBandGap demands that the minimum of band n+1 over
 all crystal momenta exceeds the maximum of band n by at least Delta, the condition that

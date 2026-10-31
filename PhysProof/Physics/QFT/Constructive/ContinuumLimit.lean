@@ -54,7 +54,8 @@ but did not complete the mass gap. This remains the frontier.
 * `RGFlow` -- renormalization group flow for the gauge coupling g(a)
 * `AsymptoticFreedom` -- g(a) -> 0 as a -> 0+
 * `ContinuumLimitExists` -- Schwinger functions converge as a -> 0
-* `ContinuumMassGap` -- some arbitrary positive gap function tends to Delta > 0 (equivalent to `0 < Delta`)
+* `ContinuumMassGap` -- some arbitrary positive gap function tends to Delta > 0 (equivalent to `0 <
+  Delta`)
 -/
 
 /- PLAIN
@@ -328,7 +329,8 @@ theorem yang_mills_continuum_limit
     (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G]
     -- Intended reading: `gap` is the family of lattice mass gaps and the
     -- hypotheses are what a completed constructive programme (Balaban's UV
-    -- stability plus infrared control no one has achieved) would supply. As stated, `gap` is an arbitrary function, so these
+    -- stability plus infrared control no one has achieved) would supply. As stated, `gap` is an
+    -- arbitrary function, so these
     -- hypotheses carry no Yang-Mills content.
     (Δ : ℝ) (hΔ : 0 < Δ)
     (gap : ℝ → ℝ)

@@ -59,7 +59,9 @@ We provide two encodings:
 * `PhysProof.encodeUnary` / `PhysProof.decodeUnary` -- unary encoding/decoding
 * `PhysProof.gapDetectorUnaryAST` / `PhysProof.gapDetectorUnaryStr` -- concrete BF program
 * `PhysProof.encodeBitmap` / `PhysProof.decodeBitmap` -- bitmap encoding/decoding
-* `PhysProof.gapDetectorBitmapAST` / `PhysProof.gapDetectorBitmapStr` -- concrete BF program (correctness for levels below 256: `gapDetectorBitmap_correct`, GapCorrectness.lean, compiler-trusted)
+* `PhysProof.gapDetectorBitmapAST` / `PhysProof.gapDetectorBitmapStr` -- concrete BF program
+  (correctness for levels below 256: `gapDetectorBitmap_correct`, GapCorrectness.lean,
+  compiler-trusted)
 
 ## Connection to Yang-Mills
 

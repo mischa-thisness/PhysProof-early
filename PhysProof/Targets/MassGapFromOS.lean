@@ -57,7 +57,9 @@ The [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Sch
 ## Key theorems
 
 * `PhysProof.ym_exponential_decay` -- exponential decay of S_2 (**key unsolved step**)
-* `PhysProof.ym_wightman_from_os` -- conditional form: the Wightman QFT, its nontriviality and its mass gap are hypotheses, passed through `os_reconstruction_with_mass_gap`; nothing is derived from the Yang-Mills OS theory
+* `PhysProof.ym_wightman_from_os` -- conditional form: the Wightman QFT, its nontriviality and its
+  mass gap are hypotheses, passed through `os_reconstruction_with_mass_gap`; nothing is derived from
+  the Yang-Mills OS theory
 
 ## Connection to Yang-Mills
 

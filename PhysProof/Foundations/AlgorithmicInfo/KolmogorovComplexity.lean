@@ -36,8 +36,11 @@ foundation of algorithmic information theory.
 ## Main definitions
 
 * `kolmogorovComplexity` — K_U(x) relative to a universal interpreter U
-* `K_hasGap_bounded` — the gap detector AST has ≤ 95 top-level nodes (29; the flat program is 102 instructions; no `kolmogorovComplexity` in the statement)
-* `K_not_computable` — K is not a function of string length alone; there is no computability notion in its type (a `Computable` form under a simulation hypothesis is `K_not_computable_of_simulates` in `KolmogorovUncomputable.lean`; see the theorem's docstring)
+* `K_hasGap_bounded` — the gap detector AST has ≤ 95 top-level nodes (29; the flat program is 102
+  instructions; no `kolmogorovComplexity` in the statement)
+* `K_not_computable` — K is not a function of string length alone; there is no computability notion
+  in its type (a `Computable` form under a simulation hypothesis is `K_not_computable_of_simulates`
+  in `KolmogorovUncomputable.lean`; see the theorem's docstring)
 * `invariance_theorem` — K is machine-independent up to a constant
 
 ## Connection to "It from Bit"

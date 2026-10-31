@@ -97,7 +97,8 @@ is non-perturbative and remains unproven.
 ## Partial results
 
 * `PhysProof.yang_mills_lattice_mass_gap` -- arithmetic interface stub (genuine lattice result: `lattice_massGap_pos`, MassGapFromLattice.lean)
-* `PhysProof.yang_mills_3d_mass_gap` -- named for the 3D mass gap (known, not formalized); conditional form whose Lean statement is over 4D, the same proposition as `lattice_to_wightman`
+* `PhysProof.yang_mills_3d_mass_gap` -- named for the 3D mass gap (known, not formalized);
+  conditional form whose Lean statement is over 4D, the same proposition as `lattice_to_wightman`
 * `PhysProof.free_scalar_has_mass_gap` -- free field mass gap (sanity check)
 * `PhysProof.yang_mills_it_from_bit` -- Wheeler's "It from Bit" for Yang-Mills
 
@@ -160,7 +161,8 @@ than the weaker Osterwalder-Schrader reconstruction. Alongside the main 4D theor
 file states two partial results: an interface stub for the finite-lattice mass gap (the
 physical statement, provable via Perron-Frobenius for the compact transfer matrix, lives
 in MassGapFromLattice.lean) and a statement named for the 3D Yang-Mills mass gap
-(established by Magnen, Rivasseau, and Seneor in 1993 but never formalized), whose Lean statement is over 4D. The mass gap
+(established by Magnen, Rivasseau, and Seneor in 1993 but never formalized), whose Lean statement is
+over 4D. The mass gap
 is the mechanism behind quark confinement: it explains why the strong force has finite
 range, why isolated quarks are never observed, and ultimately why protons and neutrons --
 and thus all ordinary matter -- have mass. The file now contains zero open sorrys, and
@@ -168,7 +170,8 @@ that closure is honest only when read precisely: the main 4D theorem and the the
 survive as conditional forms (their premises axiomatize the unconstructed QFT), while
 their _unconditional companions discharge against the explicit Mathlib-debt axiom
 constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom with the
-trivial vacuum (3D-named companion) -- the axioms, not the proofs, carry the unsolved millennium content.
+trivial vacuum (3D-named companion) -- the axioms, not the proofs, carry the unsolved millennium
+content.
 The finite-lattice statement is an elementary-arithmetic interface stub with no spectral
 content (the genuine lattice result lives in MassGapFromLattice.lean), and the "It from
 Bit" bridge theorem -- stated since s648 against the theory's own Hamiltonian, the time
@@ -776,7 +779,8 @@ theorem yang_mills_3d_mass_gap
       qft.isNontrivial ∧
       ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ :=
   ⟨H_space, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩
-  -- SORRY STATUS: conditional form — premises stand in for the 3D MRS construction but are stated over 4D (see the dimension disclosure).
+  -- SORRY STATUS: conditional form — premises stand in for the 3D MRS construction but are stated
+  -- over 4D (see the dimension disclosure).
   -- REFERENCE: Magnen, Rivasseau & Seneor (1993)
 
 /-- **UNCONDITIONAL companion of `yang_mills_3d_mass_gap` — axiom-discharged, stated over 4D (the 3D formalization is OPEN).**

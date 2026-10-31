@@ -17,7 +17,8 @@ links:
 -/
 /- NARRATIVE
 This is the capstone of PhysProof's pregeometry phase: Wheeler's full "It from Bit" thesis
-named by a single typed declaration (an opaque placeholder). It imports all eleven pregeometry modules (causal
+named by a single typed declaration (an opaque placeholder). It imports all eleven pregeometry
+modules (causal
 sets, faithful embedding, Regge calculus, tensor networks, dimensional emergence,
 Benincasa-Dowker action, classical sequential growth, sprinkling, CDT, spin networks,
 spinfoams) plus LCQFT, Jacobson's derivation, Wheeler-DeWitt, holographic entropy, and

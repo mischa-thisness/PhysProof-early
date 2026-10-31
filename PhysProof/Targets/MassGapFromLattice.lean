@@ -54,7 +54,8 @@ proceeds as follows:
 * `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs
 * `PhysProof.temporalPlaquetteHolonomy` -- V(x)·U'(x,i)·V(x+ê_i)⁻¹·U(x,i)⁻¹ (sorry-free)
 * `PhysProof.transferMatrix` -- Bochner integral kernel operator (temporalPlaquetteAction now sorry-free)
-* `PhysProof.latticeHamiltonian` -- intended H = -(1/a) log T; `operatorLogTransferMatrix` is at present a zero stub, so this is identically 0
+* `PhysProof.latticeHamiltonian` -- intended H = -(1/a) log T; `operatorLogTransferMatrix` is at
+  present a zero stub, so this is identically 0
 
 ## Key theorems
 
