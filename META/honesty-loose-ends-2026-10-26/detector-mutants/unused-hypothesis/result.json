@@ -1,0 +1,472 @@
+{
+ "detector": "unused-hypothesis",
+ "study": {
+  "detector": "unused-hypothesis: scripts/detect-unused-hypothesis.py at ba5f0cd1e (worktree claude/honesty-loose-ends-2026-10-26), run from the private reflink copy /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/root with --root pointed at the mutant roots",
+  "set_a_b_reproduced": "Yes, exactly. I copied the recorded mutant roots unchanged (cmp-identical) to repro/setA (r3/mutant-root), repro/setB (r3/mutant-root2) and repro/set0 (mutant-root).\n- setA: 0 findings. r3_unused was missed, matching r3/mut-detect-unused-hypothesis.json.\n- setB: 1 finding, r3_unused [hP,hQ] at high confidence, matching mut2-detect-unused-hypothesis.json.\n- The earlier set0 root was never recorded. It gives mutant_unused [hX,hY,hW] at low confidence (body is `by\\n  trivial`).\n\nThe recorded reading says unused-hypothesis \"missed the term-mode case\". That is right about the outcome and wrong about the cause. r3_unused ends in `:= rfl`, and the trivial-proof exemption (lines 353-354) returns no finding before any binder check runs. Term mode itself is handled: the term-mode mutants M02, M04-M06 and M09-M14 are all flagged.\n\nThe exemption is also inconsistent: `by trivial` on the same line is exempt, but `by\\n  trivial` is not (set0).",
+  "mutants": [
+   {
+    "shape": "M01_term_rfl_sameline (set-A shape) [proto=Y/high leanLinter=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M01_term_rfl_sameline.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M02_term_nextline [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M02_term_nextline.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M03_by_exact_sameline [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M03_by_exact_sameline.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M04_fun [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M04_fun.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M05_show_from [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M05_show_from.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M06_id [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M06_id.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M07_dot_elim [proto=Y/l lint=Y expr=Y; base=low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M07_dot_elim.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M08_absurd [proto=Y/l lint=Y expr=Y; base=low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M08_absurd.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M09_False_elim [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M09_False_elim.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M10_nomatch [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M10_nomatch.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M11_match (match generalizes hn into the motive) [proto=Y/h lint=N expr=N; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M11_match.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M12_Exists_intro [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M12_Exists_intro.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M13_And_intro [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M13_And_intro.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M14_anon_ctor [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M14_anon_ctor.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M15_multiline_binders_tactic [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M15_multiline_binders_tactic.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M16_lemma [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M16_lemma.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M17_def_prop (out of the detector's scope) [proto=N lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M17_def_prop.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M18_instance (out of the detector's scope) [proto=N lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M18_instance.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M19_attr_sameline @[simp] theorem [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M19_attr_sameline.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M20_attr_ownline [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M20_attr_ownline.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M21_private theorem [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M21_private.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M22_protected theorem [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M22_protected.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M23_variable_include [proto=N lint=unusedSectionVars expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M23_variable_include.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M24_docstring_annotated (self_annotated=true) [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M24_docstring_annotated.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M25_where [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M25_where.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M26_dotted_name_collision (succ_pos vs Nat.succ_pos) [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M26_dotted_name_collision.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M27_shadow_fun [proto=N lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M27_shadow_fun.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M28_shadow_intro [proto=N lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M28_shadow_intro.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M29_bleed_private_next [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M29_bleed_private_next.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M30_bleed_example_next [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M30_bleed_example_next.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M31_equation_compiler (flagged by accident: swallowed the next decl) [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M31_equation_compiler.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M32_arrow_premise (after the colon) [proto=N lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M32_arrow_premise.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M33_clear [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M33_clear.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M34_have_discard [proto=N lint=N expr=N, dead-let=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M34_have_discard.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M35_by_simp_sameline [proto=Y/low lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M35_by_simp_sameline.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M36_by_norm_num [proto=Y/low lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M36_by_norm_num_then_more.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M37_implicit_prop_binder {hP} (skipped by design) [proto=N lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M37_implicit_prop_binder.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M38_nextline_assign_then_by [proto=Y/h lint=Y expr=Y; base=high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M38_nextline_assign_then_by.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M39_rfl_data_binders (the corpus negative clean_trivial_proof, a/b unused) [proto=Y/low lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M39_rfl_data_binders.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M40_binder_type_with_parens (hP : (n:ℤ) = 3) [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M40_binder_type_with_parens.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M41_binder_exists_parens (hd : ∃ (m : ℕ), m = n) [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M41_binder_exists_parens.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M42_after_equation_compiler (baseline misattributes to m42_prev) [proto=Y/h lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M42_after_equation_compiler.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M43_simp_arg_unused (simp [hP] never fires) [proto=N lint=Y expr=Y]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/M43_simp_arg_unused.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "C01_used_term (control) [proto=N lint=N expr=N]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C01_used_term.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C02_contradiction_satisfiable h used (control) [proto=N lint=N expr=N]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C02_contradiction_satisfiable.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C03_implicit_linarith (control) [proto=Y/low lint=N expr=N; base=low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C03_implicit_linarith.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C04_anonymous_hyp ‹n = 3› (control) [proto=Y/low lint=N expr=N; base=HIGH]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C04_anonymous_hyp.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C05_underscore _hP (control, exempt by spec) [proto=N lint=N]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C05_underscore.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C06_hyp_in_conclusion (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C06_hyp_in_conclusion.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C07_used_via_field h.symm (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C07_used_via_field.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C08_used_via_where (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C08_used_via_where.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C09_by_assumption (control) [proto=Y/low; base=low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C09_by_assumption.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C10_variable_not_included (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C10_variable_not_included.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C11_match_on_hyp (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C11_match_on_hyp.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C12_underscore_data_arity (_a _b : ℕ) by decide (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C12_underscore_data_arity.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C13_intro_then_use (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C13_intro_then_use.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C14_by_omega_uses_hyp (control) [proto=Y/low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C14_by_omega_uses_hyp.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C15_by_positivity_uses_hyp (control) [proto=Y/low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C15_by_positivity_uses_hyp.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C16_by_trivial_uses_hyp (control) [proto=Y/low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C16_by_trivial_uses_hyp.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C17_dotted_use hx.le (control)",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C17_dotted_use.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C18_simp_star (control) [proto=Y/low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C18_simp_star.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C19_subst_var_used `subst x` consumes hx (control) [proto=Y/low; base=HIGH]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/C19_subst_var_used.lean",
+    "should_flag": false,
+    "flagged": true
+   }
+  ],
+  "root_causes": [
+   {
+    "shape": "Trivial-proof exemption (set-A r3_unused, M01 rfl, M35 by simp, M36 by norm_num, M39 by decide)",
+    "script_location": "scripts/detect-unused-hypothesis.py:51-54 (TRIVIAL_PROOF_PREFIXES), :257-262 (proof_is_trivial), :353-354 (`if proof_is_trivial(proof): return [], \"high\"`)",
+    "explanation": "Any proof that starts with rfl, decide, trivial, simp, norm_num, ring, omega or positivity returns no finding before any binder is checked. The planted `(ha hb hc) : 0 = 0 := rfl` is the clearest cosmetic-binder shape, and it is exempt by construction. The rule also depends on line breaks: `by trivial` is exempt, but `by\\n  trivial` is not."
+   },
+   {
+    "shape": "Attribute or modifier before the keyword (M19 @[simp] theorem, M21 private, M22 protected)",
+    "script_location": ":115 `re.match(r\"^\\s*(theorem|lemma)\\s+(\\S+)\", line)`",
+    "explanation": "The keyword must start the line. On the live tree, 761 `@[..] theorem`, 670 `private theorem`, 525 `private lemma`, 150 `@[..] lemma` and others are never scanned. The prototype raises extracted theorems from 20,083 to 22,205."
+   },
+   {
+    "shape": "Text of the next declaration leaks into the proof body (M29 next decl is `private theorem`, M30 next decl is `example`)",
+    "script_location": ":143 (body-terminator keyword list) and :151 (column-0 `open` only)",
+    "explanation": "`@[`, `private`, `protected`, `example`, `abbrev`, `axiom`, `opaque`, `section`, `variable`, `set_option`, `attribute`, a bare `end` and others do not end a body. Every identifier in the following declarations counts as a use, which hides unused hypotheses."
+   },
+   {
+    "shape": "Dotted-name collision (M26: binder `succ_pos`, body `Nat.succ_pos`)",
+    "script_location": ":57 IDENT_RE (no '.'), :359 `used = set(IDENT_RE.findall(proof))`, :365 `if h in used`",
+    "explanation": "Tokens are split at '.', so any component of a qualified constant counts as a use of a binder with that name."
+   },
+   {
+    "shape": "Binder types with nested brackets are dropped (M40 `(hP : (n:ℤ) = 3)`, M41 `(hd : ∃ (m : ℕ), ...)`)",
+    "script_location": ":204-209, specifically :208 `open_ch = None`",
+    "explanation": "`open_ch` is reset at every closing bracket, at any depth. So any explicit binder whose type contains (), [], {} or ⟨⟩ is never recorded as a hypothesis. On the live tree, parsed explicit binders go from 36,229 to 47,575 (+31%) once this is fixed. Examples it hid: thermodynamic_limit_exists `hdecay`, cfcApply_neg `hf`, gribov_hypothesis_is_necessary `hG`, self_verification_chain h_sound/h_bf/h_itfrombit."
+   },
+   {
+    "shape": "Split at the last top-level colon instead of the first",
+    "script_location": ":235-254 `_strip_conclusion` (`last_colon = i` at :250)",
+    "explanation": "Binder notation in the conclusion (`∀ x : T,`, `∑' p : T,`) moves the split point right. Bracketed terms in the conclusion are then parsed as binders, producing junk binders: baseline yarotskyMLP_apply_eq_finSum ['fun']. Once the nested-bracket bug is fixed this also produces a high-confidence false positive: logDeriv_divisorCanonicalProduct_one_eq_tsum_of_forall_ne ['divisorCanonicalProduct']. Binders always come before the colon, so the first top-level colon is the type colon."
+   },
+   {
+    "shape": "A declaration proved by equations swallows the next declaration (M42; M31 is right only by accident)",
+    "script_location": ":122-132 `while \":=\" not in combined` (up to 200 lines)",
+    "explanation": "A `| pat => ...` declaration has no `:=`, so the signature scan runs into the next declaration, takes that declaration's `:=` and binders, and never scans it on its own. M42's unused hP is reported under m42_prev."
+   },
+   {
+    "shape": "`clear h` counts as a use (M33)",
+    "script_location": ":359/:365 (any occurrence counts)",
+    "explanation": "A name that appears only in order to be removed is counted as used."
+   },
+   {
+    "shape": "High-confidence false positives from tactics that consume hypotheses implicitly (C19 `subst x`, C04 `‹_›`; live decomposition_unique, eigenvalues₀_of_eq_real_smul, representsBW_of_eq, OrthogonalProjection.ext_toClm)",
+    "script_location": ":274-286 IMPLICIT_CONTEXT_TACTICS; :371 confidence",
+    "explanation": "subst, congr and contradiction are missing from the list, and `‹...›` is not recognized, so hypotheses these consume are reported as unused at high confidence."
+   },
+   {
+    "shape": "Cannot be fixed with regex: M27/M28 name shadowing, M34 have-and-discard, M43 named in a simp set but unused (live: gellMann_* hX2/hX7 in 5 declarations), M32 premise after the colon, M23 variable+include, M17/M18 def/instance, M37 implicit Prop binder",
+    "script_location": ":115 and :143 (theorem|lemma only), :198-211 (only `(` groups), plain name matching throughout",
+    "explanation": "These need scope resolution or the elaborated term. All of them except M11 are caught by the Expr-level check (M34 only with dead-let elimination), and by Lean's own unusedVariables linter except M11 and M34; M23 is caught by unusedSectionVars."
+   }
+  ],
+  "self_test_coverage": "The self-test cannot see any of the missed shapes.\n\nThe fixture (tests/honesty-fraud-corpus/unused_hypothesis_fixture.lean) has two positives, fraud_unused_binders and fraud_one_unused. Both use the one shape the detector handles:\n- a bare `theorem` at column 0\n- binder types without brackets\n- the proof `:= by` followed by `exact ...`\n\nThe only trivial-proof case is a negative control. `clean_trivial_proof (a b : ℕ) : 1 + 1 = 2 := by decide` (fixture lines 29-32; manifest scripts/test-honesty-detectors.py:190-193) asserts that the exemption behind the set-A miss is correct, even though a and b really are unused (Lean's linter warns on both).\n\nThere is no fixture for any of these:\n- rfl or other trivial proofs\n- attributes, private or protected\n- text from the next declaration leaking into the body\n- binder types with brackets\n- dotted-name collisions\n- clear\n- equation-compiled proofs\n\nThe self-test also has two structural gaps. It never typechecks the corpus. And it ignores confidence: any finding counts. So it passes 10/10 while the detector misses 23 of 43 matrix mutants.\n\nWith the proposed fixture change (selftest.patch): the prototype passes 10/10. The current detector fails the new fixtures with 6 MISSING (fraud_rfl_unused_hyps, fraud_attr_unused, fraud_bracketed_binder_unused, fraud_dotted_collision, fraud_hidden_by_next_decl, fraud_private_unused), so each new fixture is load-bearing. The extended fixture typechecks (probe/FixtureCheck.lean), and Lean's linter reports exactly the planted binders and nothing on the negatives.",
+  "proposed_fix": "1. Apply prototype.patch to scripts/detect-unused-hypothesis.py. It changes behaviour only; the report's keys are unchanged plus one new field, trivial_proof.\n   - (a) Drop the trivial-proof early return. Tactics in the trivial set that read the context (simp, norm_num, omega, positivity, trivial, decide) still fall to low confidence through IMPLICIT_CONTEXT_TACTICS. Arity binders use the `_` prefix, which the detector already skips. Each finding gets a `trivial_proof` flag.\n   - (b) Declaration-start regex accepts `@[..]` and private/protected/nonrec/noncomputable/scoped/local prefixes.\n   - (c) Column-0 body terminators, tested on the raw line like the existing `open` check: @[, private, protected, example, abbrev, axiom, opaque, section, variable, universe, attribute, set_option, mutual, inductive, macro, syntax, notation, alias, include, omit, end, ...\n   - (d) The signature scan stops at an equation line (`| ... =>`) or at the next declaration. An equation-compiled theorem gets an empty `:=` body.\n   - (e) `extract_explicit_hypotheses` resets `open_ch` only when the outer group closes.\n   - (f) `_strip_conclusion` splits at the first top-level colon.\n   - (g) A use is matched on identifier boundaries that exclude a preceding '.' (`_used_in_proof`), and `clear ...` segments are removed before matching.\n   - (h) Add subst, congr, contradiction, assumption_mod_cast and apply_assumption to IMPLICIT_CONTEXT_TACTICS. A proof containing `‹` is low confidence.\n2. Apply selftest.patch at the same time. Without it, clean_trivial_proof becomes a false positive and the self-test fails. It renames that fixture's binders to `_a _b`, adds 6 positives (one per root cause) and 2 negatives, and updates the manifest.\n3. Downstream, one line: scripts/trust-factor.py:412 calls `collect_name_set(unused, [\\\"findings\\\"])` with no predicate. Every finding, low confidence included, therefore costs ×0.7. Add `predicate=lambda f: f.get(\\\"confidence\\\") == \\\"high\\\"`, otherwise the patch's extra low-confidence findings also lower trust factors.\n4. Lasting fix, since the remaining misses cannot be fixed with regex: replace or back the regex with the Expr-level census (probe/LiveExpr.lean, about 55 lines of Lean meta-code). For every thmInfo and Prop-valued defnInfo in a PhysProof.* module, it walks the type's ∀ binders and the value's λ binders together. A binder is unused iff `!bodyType.hasLooseBVar 0 && !bodyVal.hasLooseBVar 0`. It skips instImplicit binders and `_` names. It takes 13 s over the whole olean set (29,912 declarations) after a build, so it belongs next to the build, as `make` does for axiom checks.\n   - Add dead-let elimination (with a cache) to catch have-and-discard.\n   - Tag sorry bodies.\n   - The one known miss is match-motive generalization (M11).\n   - A zero-new-Lean alternative is to harvest Lean's own `unused variable` warnings that Lake keeps in .lake/build/lib/lean/**/*.trace `log` entries: 135 warnings in 48 files on the current build, and no file disables the linter. This needs a fresh build and filtering down to signature binders.",
+  "prototype_patch_path": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/prototype.patch",
+  "prototype_mutant_results": "Matrix: 62 shapes, 43 mutants and 19 controls. All typecheck with `lake env lean` (typecheck/*.rc all 0). Full table: matrix-final.json.\n\n| checker | caught (of 43) | missed | false positives | correct negatives |\n|---|---|---|---|---|\n| current detector | 20 | 23 | 4 (C04 and C19 high, C03 and C09 low) | 15 |\n| prototype | 34 | 9 | 8, all low confidence | 11 |\n| Lean unusedVariables linter (+ unusedSectionVars for M23) | 41 | 2 (M11, M34) | 0 | 19 |\n| Expr-level check | 41 | 2 (M11, M34) | 0 | 19 |\n| Expr-level check + dead-let elimination | 42 | 1 (M11) | 0 | 19 |\n\nMutants the prototype now catches: M01 (the set-A shape, high confidence), M19, M21, M22, M26, M29, M30, M33, M40, M41 and M42, all at high confidence; and M35, M36 and M39 at low confidence.\n\nThe prototype's 9 misses are all of the kinds regex cannot handle or that are outside the detector's scope: M17, M18, M23, M27, M28, M32, M34, M37, M43.\n\nThe prototype's false positives are C03, C04, C09, C14, C15, C16, C18 and C19. They are the established \"implicit-use\" low tier. The prototype adds four of them (C14-C16 and C18), which the trivial-proof exemption used to hide. No control is flagged at high confidence (the current detector had C04 and C19 at high).\n\nSelf-test with the prototype and selftest.patch: 10/10.",
+  "prototype_live_tree_delta": "Run on the private copy's PhysProof/ tree.\n\n**Totals**\n\n| | findings | high | low |\n|---|---|---|---|\n| Current detector | 470 | 16 | 454 |\n| Prototype | 581 | 20 | 561 |\n\nThe current detector's numbers match the committed .unused-hypothesis-report.json exactly. Between the two runs: 112 new findings, 1 gone (a junk binder 'fun', which was a false positive), and 16 changed (more binders found, or low→high).\n\nNew findings by cause:\n- 60 from attribute/modifier prefixes, all low\n- 51 from bracket parsing, body leakage, dotted names or clear: 5 high, 46 low\n- 1 from removing the trivial-proof exemption, low\n\n**Ground truth (Expr-level census of the built oleans)**\n\n| | high: right / wrong | low: right / partly right / wrong | unused binders missed |\n|---|---|---|---|\n| Current detector | 14 / 2 | 23 / 4 / 427 | 40 |\n| Prototype | 20 / 0 | 30 / 7 / 523 | 19 |\n\nThe prototype also has one right low finding that the census skips because of its `_` name (_anv_vacuous_true).\n\n**Sample of 15 new findings, read**\n\nTrue positives:\n1. self_verification_chain (Foundations/Metatheory/Soundness.lean:574) [h_sound, h_bf, h_itfrombit] high. Proof is `sorry`.\n2. gribov_hypothesis_is_necessary (Geometry/FiberBundle/GaugeTransformation.lean:722) [hG] high. The discrete-topology slice works for every G.\n3. horizontalLift_exists_unconditional (Geometry/FiberBundle/Connection.lean:1598) [hp₀] high. Proof is `sorry`.\n4. horizontalLift_unique (Geometry/FiberBundle/Connection.lean:1620) [h_start] high. Proof is `sorry`.\n5. verified_digital_physics_bootstrap (Targets/DigitalPhysicsBootstrap.lean:993) [h_sound] high. The docstring already says it is never used.\n6. cfcApply_neg (Analysis/SpectralTheory/PVMBridge.lean:352) [hf] low. cfc_neg needs no continuity.\n7. fieldStrength_gauge_covariant (Physics/Classical/YangMillsClassical.lean:426) [killingForm] low.\n8. givens_mul_preserves_col0 (Algebra/LieGroup/SOConnectivity.lean:444, private lemma) [hk] low.\n9. singleNonzeroTail_any_nonzero (Foundations/ItFromBit/GapCorrectnessStructureNative.lean:151, private) [hk] low.\n10. _anv_vacuous_true (Util/AssertNotVacuous.lean:183) [n] low. A deliberate vacuous test vector.\n\nFalse positives (low confidence; the census shows the hypothesis is used, through omega, linarith or by_contra):\n11. Measurement.intervals_overlap (Validation/CrossValidation.lean:138) [h, h'].\n12. le_of_card_filter_lt_le (Foundations/ComputableAnalysis/FiniteDimSpectral.lean:1254) [h].\n13. bfGap_on_bytes (Foundations/ItFromBit/GapCorrectnessComputation.lean:619) [hfuel].\n14. exists_grid_point_avoiding_polynomial (Analysis/Hermitian/FiniteGapMesh.lean:27) [hwidth].\n\nPartly right:\n15. SpecialOrthogonalGroup.surj_of_trace_neg1_case22 (Algebra/LieGroup/SpecialOrthogonalGroup.lean:1813, low). Reported [htr_eq, hrow0, hrow1, hort02, hort12, hcof22]; the census says [hrow1, hrow2, hort02, hort12]. So 3 of the reported binders are right, 3 are wrong, and hrow2 is missed.\n\n**Reading.** The high tier becomes 20 of 20 correct by the census. The low tier stays about 6% precise, as it already was.",
+  "evidence_paths": [
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/checkpoint.jsonl",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/repro/setA.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/repro/setB.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/repro/set0.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/tools/shapes.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix/PhysProof/UH/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/typecheck/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix-final.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix-baseline.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/matrix-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/probe/MatrixExpr.lean",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/probe/MatrixExpr.out",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/probe/LiveExpr.lean",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/live/expr-live-all.tsv",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/live/baseline.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/live/proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/live/delta-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/live/expr-vs-regex.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/live/lake-trace-unused-variable.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/proto/detect-unused-hypothesis.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/prototype.patch",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/selftest.patch",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/probe/FixtureCheck.lean",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-unused-hypothesis/selftest-root/"
+  ],
+  "notes": "**Other problems found in the same files**\n\n1. scripts/trust-factor.py:412 `unused_flag = collect_name_set(unused, [\"findings\"])` has no confidence predicate. It applies the ×0.7 unused_hypothesis penalty (:173, :515) to every finding. The Expr-level census shows that 427 of the 454 current low-confidence findings are wrong (the hypothesis is used), so those declarations already carry an unearned penalty.\n2. `_ANNOTATION_PHRASES` (detect-unused-hypothesis.py:319-326) misses \"never used\". verified_digital_physics_bootstrap's docstring says h_sound \"is never used in the proof\", yet the finding has self_annotated=false. It also misses a bare \"unused\": self_verification_chain's in-body NOTE says \"h_sound/h_itfrombit unused\", also self_annotated=false.\n3. gribov_hypothesis_is_necessary (GaugeTransformation.lean:722): hG is not used. The proof builds the discrete-topology slice for every G. The docstring argues that the GribovAdmissibleTopology hypothesis on the axiom is necessary, which is a different claim. hG only gives the theorem the old axiom's shape. This is a correct finding, not an overclaim in the docstring.\n4. 3 of the 5 new high-confidence findings are `sorry` bodies. Suggest a `sorry_body` tag, and suggest trust-factor skip them.\n\n**Caveats**\n\n- The Expr-level census uses the worktree's existing .lake build (PhysProof.olean dated 2026-10-25 19:00), not a build of exactly ba5f0cd1e. Every regex finding resolved to a declaration in it except the `_`-named _anv_vacuous_true, which the census filters out deliberately. Re-run it after a fresh build before quoting the numbers publicly.\n- The Lean probes ran with `lake env lean` from the worktree. There was no `lake build`, and `.lake` was not touched.\n- The worktree's `git status` is clean. Every script ran from the private copy at …/mutant-unused-hypothesis/root or from selftest-root. The prototype runs as root/scripts/detect-unused-hypothesis.proto.py, which exists only in the private copy.\n- `git apply --check` of both patches against the worktree succeeds; nothing was applied.\n- Nothing in /home/mischa/projects/PhysProof was touched."
+ },
+ "skeptic_check": {
+  "refuted": false,
+  "corrected_verdict": "I checked every headline number from my own reflink copy at ba5f0cd1e. In that copy only, I reverted a stray uncommitted edit to PhysProof/Targets/GridIsoperimetry.lean back to HEAD; the worktree itself was not touched. All of them reproduce exactly.\n\n**Reproduced as claimed**\n- **Set-A / set-B / set0** (the original r3 roots, diff-identical to the prior agent's repro copies):\n  - setA: 0 findings, so `r3_unused` (`:= rfl`) is missed.\n  - setB: `r3_unused [hP,hQ]` at high confidence.\n  - set0: `mutant_unused [hX,hY,hW]` at low confidence. The body also takes in the following `axiom` line.\n  - These match the recorded mut and mut2 JSON.\n- **Original detector on the 62-file matrix:** 20 of 43 mutants caught, 23 missed. False positives: C04 and C19 at high, C03 and C09 at low.\n- **Prototype on the matrix:** 34 caught, 9 missed (M17, M18, M23, M27, M28, M32, M34, M37, M43). 8 false positives, all low.\n- **Typechecks:** 12 matrix files typecheck with `lake env lean`. The linter results match the claims, including no warning on M11.\n- **Live tree:**\n  - The current detector gives 470 / 16 high / 454 low, identical to the committed report.\n  - The prototype gives 581 / 20 / 561: 112 new (5 high, 107 low), 1 gone (the junk binder `fun`), 16 changed.\n  - Extracted theorems go from 20,083 to 22,205.\n  - Never-scanned declaration starts: 761 `@[..] theorem`, 670 `private theorem`, 525 `private lemma`, 150 `@[..] lemma`.\n- **Expr census** (re-run over 29,912 theorems, plus my own probes on 39 declarations):\n  - High tier: 14 right / 2 wrong now, 20 / 0 with the prototype.\n  - Low tier: 23 / 4 / 427 now, 30 / 7 / 523 with the prototype. My join gives 426 and 521, plus 1 and 3 findings I could not match (two names, `congr` and `decide`, match two declarations each; `_anv_vacuous_true` is skipped by the census).\n  - Unused binders missed: 40 now, 19 with the prototype.\n- **Self-test:**\n  - Original detector, old fixture: 10/10.\n  - Original detector, new fixture: 9/10, with exactly the 6 claimed MISSING.\n  - Prototype, new fixture: 10/10.\n  - Prototype, old fixture: FALSE+ on `clean_trivial_proof`.\n  - The patched fixture typechecks, and the linter warns only on the planted binders.\n- **Other claims:** `trust-factor.py:412` has no confidence predicate. The Lake traces hold 135 `unused variable` warnings in 48 files. The note that `_ANNOTATION_PHRASES` misses \"never used\" is right: `verified_digital_physics_bootstrap` has `self_annotated=false`.\n\n**Root causes confirmed by single-fix ablations**\n- Turning off the trivial-proof exemption recovers setA `r3_unused [ha,hb,hc]` at high, plus M01, M35, M36 and M39.\n- Fixing the `open_ch` reset recovers `hP` in M40 and `hd` in M41.\n- A declaration-start regex that accepts `@[..]` and private/protected catches M19, M21 and M22.\n- M26, M33, M29 and M30 fail for the token, `clear` and body-leak reasons given.\n\n**Minor corrections**\n1. **Binder counts:** 36,229 → 47,575 (+31%) is the whole patch. The nested-bracket fix alone gives 43,017 (+18.7%).\n2. **The 16 \"changed\" findings:** 2 of them moved high→low: `decomposition_unique` and `eigenvalues₀_of_eq_real_smul`. Both demotions are correct, since `hx` and `hBA` are used. The rest are 13 with more binders and 1 low→high (`expOrbit_term_deriv_norm_le`).\n3. **The four live high-confidence false positives:** only the 2 above are current findings. `representsBW_of_eq` and `OrthogonalProjection.ext_toClm` arise only once the prototype's other fixes run, and its fix (h) demotes them.\n4. **M43:** the original misses it because of the trivial exemption (`by simp [hP]` matches the prefix), not because `hP` is named in the simp set.\n5. **Trivial-exemption removal on the live tree:** it adds 2 findings. `twoLevel_duration_pos` is low and is a false positive (positivity uses the hypotheses). `_anv_vacuous_true` is deliberate and also needs the `private` prefix fix.\n6. **Sorry bodies:** `workspace_monitoring_sufficiency_gap`, an existing high finding, is also a `sorry` body. That makes 4 of the 20 prototype highs, not 3.\n7. **New live findings, spot check:** I picked 8 new low findings at random. All 8 are false positives by the Expr probe: `partitionTerm_SU2_le`, `disjointFrom_of_upper_lt_lower`, `states_noncommute`, `shift_shr1_and1_zero'`, `plateau_of_endpoints`, `continuous_of_phase_family_relation`, `processAllDispatchBlocks_inc`, `twoLevel_duration_pos`. This is consistent with the claimed ~6% low-tier precision. Every new or changed high finding I probed is a true positive.\n\n**Two regressions the prototype introduces** (both mutants typecheck, and Lean's linter flags both):\n- **X01:** `theorem x01 ⦃a : ℕ⦄ (hP : a = 3) : a + 0 = a`. The original flags `hP` at high; the prototype misses it, because the first-colon split lands inside `⦃⦄`, which is not in the bracket set.\n- **X02:** `theorem x02 (n : ℕ) (h : n = 3) : n + 0 = n := let hₐ := ...; hₐ`. The original flags `h` at high; the prototype misses it, because `_used_in_proof`'s character class lacks the subscript letters `ₐ-ₜ`, so `hₐ` counts as a use of `h`.\n\nNeither changes the live tree today (0 delta).",
+  "fix_ok": true,
+  "corrected_fix": "Keep prototype.patch and selftest.patch, with these amendments.\n\n**(1) Add `⦃` and `⦄` to the bracket sets.** In both `_strip_conclusion` and `extract_explicit_hypotheses`: open set `\"({[⟨⦃\"`, close set `\")}]⟩⦄\"`. The first top-level colon is then the type colon even after a strict-implicit binder. This fixes X01 and changes nothing on the live tree.\n\n**(2) Use Lean's identifier character set.** `_used_in_proof` and `_ident_occurrences` should share one class:\n`A-Za-z0-9_'!?Ͱ-Ͽἀ-῿₀-₉ₐ-ₜᵢ-ᵪⱼ℀-⅏𝒜-𝖟`\nThis fixes X02. It also fixes a latent bug the original already has in the signature-occurrence count: `(h …) (hₐ …)` counts `h` twice. Live delta: 0.\n\n**(3) Match the five new implicit tactics with `(?<![.\\w])` instead of `\\b`.** Then `Foo.congr` and `h.subst` do not demote a finding. Do the same for `_CLEAR_RE`: `(?<![.\\w])clear\\b`. Live delta: 0.\n\n**(4) Apply the trust-factor predicate in the same change, not as a follow-up.** At `trust-factor.py:412` use `predicate=lambda f: f.get('confidence') == 'high'`. The patch adds 107 low findings, and nearly all of the low tier is wrong by the census (523 of 561), so without the predicate it applies an unearned ×0.7 penalty to about 100 more declarations.\n\n**(5) Add X01 and X02 as self-test positives** next to the six new ones, so these regressions stay pinned.\n\n**(6) Add a `sorry_body` tag.** 4 of the 20 prototype highs are sorry bodies.\n\n**(7) Fix the record.**\n- The nested-bracket fix alone is +18.7% binders; the whole patch is +31%.\n- Two of the 16 changed findings are correct high→low demotions.\n- `representsBW_of_eq` and `ext_toClm` are not current findings.\n- On the live tree, removing the trivial exemption yields only 1 non-deliberate finding, and it is a false positive (`twoLevel_duration_pos`). The justification for removing it rests on the planted rfl shape.\n\nThe lasting Expr-level census or Lake-trace route still stands as proposed. My re-run of LiveExpr took about 97 s wall time in this environment, not 13 s, so budget it next to the build.\n\nEvidence is in /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/check2-mutant-unused-hypothesis/:\n- `log.jsonl`\n- `live-delta.json`\n- `variants.json`\n- `SpotUH.out`, `SpotHigh.out`\n- `LiveExpr.out`\n- `extra/PhysProof/UX/X01_strict_implicit_first.lean`, `X02_subscript_letter_local.lean`\n- `st-*.out`",
+  "reasoning": "**Approach.** I made a reflink copy of the worktree at ba5f0cd1e. Its one uncommitted file (GridIsoperimetry.lean, from another thread) I reverted to HEAD in the copy only.\n- I ran the ORIGINAL script against the original e8 r3 roots (setA, setB) and the earlier set0 root: 0 findings, `r3_unused [hP,hQ]` high, and `mutant_unused [hX,hY,hW]` low, as claimed.\n- I re-ran all 62 matrix files against both scripts. The 20/23/4 and 34/9/8 splits matched, as did the specific shapes.\n- I typechecked 12 matrix files.\n\n**Root causes.** I confirmed them by reading the lines cited and by single-fix ablations: the trivial exemption at :353, the declaration-start regex at :115, the `open_ch` reset at :208, dotted tokenisation at :57/:359, `clear`, and body leakage at :143.\n\n**Prototype and live tree.** I applied prototype.patch; the result is byte-identical to proto/. The live totals reproduced exactly: 470 → 581, 16 → 20 high, 112 new, 1 gone, 16 changed.\n\n**Ground truth.**\n- I re-ran the Expr census and wrote an independent probe (SpotUH/SpotHigh) over 39 declarations. The high-tier figures (14/2 → 20/0) and the false-negative binder figures (40 → 19) reproduced.\n- I spot-checked 8 random new low findings: all are false positives. Every new high finding I probed is a true positive.\n\n**Self-test.** All four configurations behaved as claimed.\n\n**Regression search.** I probed for regressions the patch might introduce, with variant runs and new typechecked mutants. I found two shapes the original catches and the prototype misses: a strict-implicit binder before the explicit ones, and a subscript-letter identifier such as `hₐ`. Each has a one-line fix with zero live delta.\n\n**Verdict.** The remaining discrepancies are attribution details: the +31% versus +18.7% binder count, the \"changed\" findings including 2 correct demotions, 2 of the 4 named high false positives not being current findings, M43's original cause, and a sorry-body count of 4 rather than 3. None changes a headline number or the verdict, so refuted=false. The fix is sound with the listed amendments, and the trust-factor predicate must land together with it."
+ }
+}

@@ -1,0 +1,496 @@
+--- a/scripts/detect-conditional-form.py	2026-10-26 15:30:43.453826898 -0600
++++ b/scripts/detect-conditional-form.py	2026-10-26 15:30:43.454826905 -0600
+@@ -54,6 +54,93 @@
+ THEOREM_DECL_RE = decl_re("theorem", "lemma")
+ 
+ 
++_OPEN = "([{⦃⟨"   # ( [ { ⦃ ⟨
++_CLOSE = ")]}⦄⟩"  # ) ] } ⦄ ⟩
++
++
++_IDENT_TAIL = "_'!?"
++
++# Next-declaration header that ends a signature scan. Keywords carry `\b`:
++# `_lean_decl_re.BODY_STOP_RE` has none, so a conclusion line such as
++# `    classifyTaoClaim .x = .y := rfl` matched its `class` alternative.
++SIG_STOP_RE = re.compile(
++    r"^[ \t]*" + DECL_PREFIX
++    + r"(?:(?:theorem|lemma|def|abbrev|axiom|instance|class|structure"
++    r"|inductive|opaque|example|namespace|section|end|variable|attribute"
++    r"|assert_no_sorry|assert_not_vacuous)\b|#(?:check|eval|print|guard)\b"
++    r"|/-!|/--)"
++)
++
++
++def _code_of(line, block=0):
++    """Return (code, block): `line` with string / char literal contents and
++    `/- … -/` block-comment text blanked (same length, so columns stay
++    aligned) and any `--` comment cut; `block` is the block-comment nesting
++    carried across lines. A literal `'['` or a comment line beginning with
++    `theorem` must not count as code (Brainfuck.lean's `plv ('[' :: s)` and
++    cpt_theorem's in-signature `/- Conditional form … -/` note otherwise
++    unbalance or end the signature scan)."""
++    out = list(line)
++    k, n = 0, len(line)
++    while k < n:
++        c = line[k]
++        two = line[k:k + 2]
++        if block:
++            if two == "/-":
++                block += 1
++                out[k] = out[k + 1] = " "
++                k += 2
++            elif two == "-/":
++                block -= 1
++                out[k] = out[k + 1] = " "
++                k += 2
++            else:
++                out[k] = " "
++                k += 1
++            continue
++        if two == "/-":
++            block = 1
++            out[k] = out[k + 1] = " "
++            k += 2
++            continue
++        if two == "--":
++            return "".join(out[:k]), block
++        if c == '"':
++            e = k + 1
++            while e < n and line[e] != '"':
++                e += 2 if line[e] == "\\" else 1
++            for q in range(k + 1, min(e, n)):
++                out[q] = " "
++            k = e + 1
++            continue
++        if c == "'" and (k == 0 or not (line[k - 1].isalnum()
++                                        or line[k - 1] in _IDENT_TAIL)):
++            m = re.match(r"'(?:\\.|[^\\'])'", line[k:])
++            if m:
++                for q in range(k + 1, k + m.end() - 1):
++                    out[q] = " "
++                k += m.end()
++                continue
++        k += 1
++    return "".join(out), block
++
++
++def _scan_assign(code, depth):
++    """Scan one line of code (see `_code_of`), carrying bracket depth across
++    lines. Returns (new_depth, column of the first depth-0 `:=` or -1)."""
++    k = 0
++    while k < len(code):
++        c = code[k]
++        if c in _OPEN:
++            depth += 1
++        elif c in _CLOSE:
++            depth = max(0, depth - 1)
++        elif c == ":" and depth == 0 and code[k + 1:k + 2] == "=":
++            return depth, k
++        k += 1
++    return depth, -1
++
++
+ def find_lean_files(root):
+     """Find all .lean files under root."""
+     result = []
+@@ -87,6 +174,7 @@
+         line = lines[i]
+ 
+         # Update block comment depth (handles nested /- /- ... -/ -/)
++        depth_at_line_start = comment_depth
+         j_scan = 0
+         while j_scan < len(line) - 1:
+             if line[j_scan:j_scan+2] == "/-":
+@@ -98,8 +186,11 @@
+             else:
+                 j_scan += 1
+ 
+-        # Skip lines inside block comments
+-        if comment_depth > 0:
++        # Skip lines that START inside a block comment -- including the
++        # line that closes one (`theorem is sorry-free. -/` is prose, not a
++        # header). A header line that OPENS a comment after the keyword
++        # (`theorem t (c : Char) /- note`) is still a header.
++        if depth_at_line_start > 0:
+             i += 1
+             continue
+ 
+@@ -123,6 +214,9 @@
+ 
+         thm_name = m.group("name")
+         thm_start_line = i + 1  # 1-indexed
++        # The signature scan below tracks comments in the lines it
++        # consumes; the declaration ends outside any comment.
++        comment_depth = 0
+ 
+         # Capture immediately-preceding docstring / line comments so the
+         # self-annotation check can see honest "Conditional form" notes that
+@@ -157,25 +251,55 @@
+             break
+         preceding_doc = "\n".join(reversed(preceding_doc_lines))
+ 
+-        # Accumulate the full declaration up to and including `:=`
+-        decl_lines = [line]
+-        j = i + 1
+-        found_assign = ":=" in re.sub(r"--.*$", "", line)
+-        while j < len(lines) and not found_assign:
++        # Accumulate the full declaration up to the body's `:=`. The body
++        # `:=` is the first one at bracket depth 0: a named argument
++        # `(G := G)` or a default value `(x : T := v)` inside a binder or
++        # the conclusion sits at depth >= 1 and must not end the signature
++        # (it used to: lattice_massGap_uniform's signature was cut at its
++        # first `(G := G)` and its proof never seen).
++        # A signature never runs into the next declaration header (a
++        # theorem proved by equation-compiler arms `| pat => …` may have no
++        # depth-0 `:=` at all); stop there instead of swallowing the
++        # following declaration.
++        decl_lines = []
++        j = i
++        depth = 0
++        assign_col = -1
++        block = 0
++        sig_code_lines = []
++        while j < len(lines):
++            if j > i and block == 0 and SIG_STOP_RE.match(lines[j]):
++                break
+             decl_lines.append(lines[j])
+-            if ":=" in re.sub(r"--.*$", "", lines[j]):
+-                found_assign = True
++            code, block = _code_of(lines[j], block)
++            sig_code_lines.append(code)
++            depth, assign_col = _scan_assign(code, depth)
+             j += 1
++            if assign_col >= 0:
++                break
+ 
+-        if not found_assign:
++        if assign_col < 0:
++            # No body `:=` (equation-compiler arms `| pat => …`): still a
++            # theorem, but there is no term to classify.
++            theorems.append({
++                "name": thm_name,
++                "file": os.path.relpath(filepath, PROJECT_DIR),
++                "line": thm_start_line,
++                "hypotheses": [],
++                "conclusion_text": "",
++                "proof_body": "",
++                "proof_body_with_comments": "",
++                "signature_text": "\n".join(decl_lines).strip(),
++                "preceding_doc": preceding_doc,
++                "binders": {},
++            })
+             i = j
+             continue
+ 
+-        # Split declaration at `:=` to get signature vs proof
+-        decl_text = "\n".join(decl_lines)
+-        assign_idx = decl_text.rfind(":=")
+-        signature_text = decl_text[:assign_idx]
+-        proof_start_text = decl_text[assign_idx + 2:].strip()
++        # Split declaration at the depth-0 `:=` to get signature vs proof
++        last = decl_lines[-1]
++        signature_text = "\n".join(decl_lines[:-1] + [last[:assign_col]])
++        proof_start_text = re.sub(r"--.*$", "", last[assign_col + 2:]).strip()
+ 
+         # Collect proof body lines
+         proof_lines = []
+@@ -194,8 +318,8 @@
+                 DECL_PREFIX +
+                 r'(theorem|def|noncomputable|instance|lemma|class|structure|'
+                 r'axiom\b|abbrev\b|opaque\b|inductive\b|'
+-                r'namespace|section|end\s|#check|#print|#eval|'
+-                r'assert_no_sorry|open\s(?![^\n]*\bin\b)|/-!)',
++                r'namespace|section|end\b|#check|#print|#eval|'
++                r'assert_no_sorry|open\s(?![^\n]*\bin\b)|/-!|/--)',
+                 pstripped,
+             ):
+                 break
+@@ -226,11 +350,24 @@
+                 continue
+             if ps.startswith("--") and clean_proof_lines:
+                 break
+-            clean_proof_lines.append(ps)
++            # drop a trailing `-- note` so `:= h -- note` reads as `h`
++            clean_proof_lines.append(re.sub(r"\s+--.*$", "", ps))
+         proof_body_clean = "\n".join(clean_proof_lines).strip()
+ 
++        sig_code = "\n".join(sig_code_lines[:-1]
++                             + [sig_code_lines[-1][:assign_col]])
++        binders, concl_start = extract_binders(sig_code, thm_name)
+         hyp_names = extract_hypothesis_names(signature_text, thm_name)
+-        conclusion = extract_conclusion(signature_text)
++        for bname in binders:
++            if bname not in hyp_names:
++                hyp_names.append(bname)
++        conclusion = (sig_code[concl_start:].strip() if concl_start >= 0
++                      else extract_conclusion(signature_text))
++        # The SECONDARY forwarding test keeps its historical last-colon
++        # conclusion: with the corrected one it starts to see typed
++        # existentials and flags forwards to genuine lemmas
++        # (gradient_signature_complete -> separable_sufficient, …).
++        conclusion_legacy = extract_conclusion(signature_text)
+ 
+         theorems.append({
+             "name": thm_name,
+@@ -238,10 +375,12 @@
+             "line": thm_start_line,
+             "hypotheses": hyp_names,
+             "conclusion_text": conclusion,
++            "conclusion_legacy": conclusion_legacy,
+             "proof_body": proof_body_clean,
+             "proof_body_with_comments": proof_body_full,
+             "signature_text": signature_text.strip(),
+             "preceding_doc": preceding_doc,
++            "binders": binders,
+         })
+ 
+         i = k
+@@ -269,6 +408,52 @@
+     return names
+ 
+ 
++def extract_binders(sig_code, thm_name):
++    """Parse the depth-0 binder groups after the declaration name.
++
++    `sig_code` is the signature with `--` comments removed. Returns
++    (binders, concl_start): binders maps each named binder to its stated
++    type text (a default value `:= v` is cut off; anonymous instance
++    binders `[Foo α]` are skipped); concl_start is the index just past the
++    first depth-0 `:` (the colon that ends the binders), or -1.
++
++    The first depth-0 colon, not the last: `extract_conclusion` takes the
++    last one, so a typed binder inside the conclusion (`∃ x : T, P x`)
++    truncated the conclusion to `T, P x`.
++    """
++    binders = {}
++    m = re.search(
++        DECL_PREFIX + r'(?:theorem|lemma)\s+' + re.escape(thm_name), sig_code
++    )
++    k = m.end() if m else 0
++    depth = 0
++    open_at = -1
++    while k < len(sig_code):
++        c = sig_code[k]
++        if c in _OPEN:
++            if depth == 0:
++                open_at = k
++            depth += 1
++        elif c in _CLOSE:
++            depth = max(0, depth - 1)
++            if depth == 0 and open_at >= 0:
++                inner = sig_code[open_at + 1:k]
++                bm = re.match(r"\s*([^\s:]+(?:\s+[^\s:]+)*)\s*:(?![:=])(.*)$",
++                              inner, re.S)
++                if bm:
++                    btype = bm.group(2)
++                    _d, cut = _scan_assign(btype, 0)
++                    if cut >= 0:
++                        btype = btype[:cut]
++                    for bname in bm.group(1).split():
++                        binders[bname] = " ".join(btype.split())
++                open_at = -1
++        elif c == ":" and depth == 0 and sig_code[k + 1:k + 2] not in (":", "="):
++            return binders, k + 1
++        k += 1
++    return binders, -1
++
++
+ def extract_conclusion(signature):
+     """Extract the conclusion (return type) from the signature.
+ 
+@@ -326,19 +511,154 @@
+     if result:
+         return "CONDITIONAL-FORM", result
+ 
++    # PRIMARY-b: the proof returns a hypothesis whose stated type is the
++    # conclusion (P -> P), directly or through `by exact` / `id` / `show`
++    # / eta wrappers.
++    result = check_restates_hypothesis(
++        proof_stripped, thm.get("binders", {}), conclusion)
++    if result:
++        return "CONDITIONAL-FORM", result
++
++    # PRIMARY-c: the anonymous-constructor test behind a wrapper or spelled
++    # `Exists.intro` / `And.intro` / `.intro`.
++    result = check_constructor_forms(proof_stripped, hyp_names)
++    if result:
++        return "CONDITIONAL-FORM", result
++
+     # SECONDARY: term-mode proof that is a single function application
+     # composed entirely of hypothesis names, with an existential conclusion.
+     # This catches patterns like:
+     #   `freeScalarField_massGap m hm h_vanish h_nonzero`
+     # where the "proof" is just forwarding hypotheses to another conditional-
+     # form lemma, AND the conclusion is existential.
+-    result = check_termmode_forwarding(proof_stripped, hyp_names, conclusion)
++    result = check_termmode_forwarding(
++        proof_stripped, hyp_names, thm.get("conclusion_legacy", conclusion))
+     if result:
+         return "TAUTOLOGICAL", result
+ 
+     return None, None
+ 
+ 
++def _norm(text):
++    return " ".join(text.split())
++
++
++def _strip_outer_parens(t):
++    t = t.strip()
++    while t.startswith("(") and t.endswith(")"):
++        depth = 0
++        for idx, c in enumerate(t):
++            depth += c == "("
++            depth -= c == ")"
++            if depth == 0 and idx < len(t) - 1:
++                return t
++        t = t[1:-1].strip()
++    return t
++
++
++def _eta_head(binder_toks, body):
++    """`h x y` against binders `x y` -> `h`; anything else -> None."""
++    toks = body.split()
++    if binder_toks and len(toks) == len(binder_toks) + 1 \
++            and toks[1:] == binder_toks:
++        return toks[0]
++    return None
++
++
++def _unwrap_core(proof):
++    """Peel wrappers that add no content: `by exact X`, `id X`,
++    `show T from X`, `(X)`, eta `fun xs => h xs` / `by intro xs; exact h xs`.
++
++    Returns the core term (whitespace-collapsed), the token "<assumption>"
++    for `by assumption`, or None for any other tactic script / binder form.
++    """
++    p = proof.strip()
++    for _ in range(8):
++        p = _strip_outer_parens(p)
++        if re.match(r"^by(\s|$)", p):
++            tac = [t.strip() for t in re.split(r"[\n;]", p[2:]) if t.strip()]
++            if tac == ["assumption"]:
++                return "<assumption>"
++            if len(tac) == 1 and tac[0].startswith("exact "):
++                p = tac[0][len("exact "):]
++                continue
++            if len(tac) == 2 and tac[0].startswith("intro ") \
++                    and tac[1].startswith("exact "):
++                return _eta_head(tac[0].split()[1:], tac[1][len("exact "):])
++            return None
++        m = re.match(r"^id\s+(.+)$", p, re.S)
++        if m:
++            p = m.group(1)
++            continue
++        m = re.match(r"^show\s.+?\sfrom\s+(.+)$", p, re.S)
++        if m:
++            p = m.group(1)
++            continue
++        m = re.match(r"^(?:fun|λ)\s+(.+?)\s*(?:=>|↦)\s*(.+)$", p, re.S)
++        if m:
++            return _eta_head(m.group(1).split(), m.group(2))
++        break
++    return _norm(p)
++
++
++def check_restates_hypothesis(proof, binders, conclusion):
++    """P -> P: the proof (after `_unwrap_core`) is a bare hypothesis whose
++    stated type is the conclusion verbatim (whitespace-normalised)."""
++    if not conclusion or not binders:
++        return None
++    core = _unwrap_core(proof)
++    if core is None:
++        return None
++    concl = _norm(conclusion)
++    if core == "<assumption>":
++        for bname, btype in binders.items():
++            if btype == concl:
++                return (f"`by assumption` closes the goal with hypothesis "
++                        f"`{bname}`, whose stated type is the conclusion "
++                        f"verbatim (P -> P)")
++        return None
++    if core in binders and binders[core] == concl:
++        return (f"Proof returns hypothesis `{core}`, whose stated type is "
++                f"the conclusion verbatim (P -> P)")
++    return None
++
++
++def _split_top_level_ws(text):
++    depth, cur, out = 0, [], []
++    for c in text:
++        if c in _OPEN:
++            depth += 1
++        elif c in _CLOSE:
++            depth = max(0, depth - 1)
++        if c.isspace() and depth == 0:
++            if cur:
++                out.append("".join(cur))
++                cur = []
++        else:
++            cur.append(c)
++    if cur:
++        out.append("".join(cur))
++    return out
++
++
++def check_constructor_forms(proof, hyp_names):
++    """The PRIMARY anonymous-constructor test, reached through wrappers
++    (`by exact ⟨…⟩`, `(⟨…⟩)`) and through the named constructors
++    `Exists.intro a b` / `And.intro a b` / `.intro a b`."""
++    core = _unwrap_core(proof)
++    if not core or core == "<assumption>":
++        return None
++    if core.startswith("⟨"):
++        return check_anonymous_constructor(core, hyp_names)
++    m = re.match(r"^(?:Exists\.intro|And\.intro|\.intro)\s+(.+)$", core, re.S)
++    if m:
++        args = _split_top_level_ws(m.group(1))
++        if len(args) >= 2:
++            return check_anonymous_constructor(
++                "⟨" + ", ".join(args) + "⟩", hyp_names)
++    return None
++
++
+ def is_trivial_arithmetic(proof):
+     """Check if proof is trivial arithmetic (norm_num, decide, etc.)."""
+     trivial_patterns = [
+@@ -381,11 +701,16 @@
+     hyp_set = set(hyp_names)
+     hyp_refs = 0
+     other_refs = 0
++    holes = 0
+ 
+     for elem in elements:
+         elem_clean = elem.strip()
+         if elem_clean in hyp_set:
+             hyp_refs += 1
++        elif elem_clean == "_":
++            # a hole is solved by unification against the hypotheses beside
++            # it (`⟨_, h⟩`): it adds no content of its own
++            holes += 1
+         elif elem_clean.startswith("\u27e8") or elem_clean.startswith("<"):
+             # Nested constructor -- count inner hypothesis references
+             inner = extract_angle_bracket_content(elem_clean)
+@@ -409,7 +734,7 @@
+     total = hyp_refs + other_refs
+     ratio = hyp_refs / total if total > 0 else 0
+ 
+-    if ratio > 0.5 and hyp_refs >= 2:
++    if ratio > 0.5 and (hyp_refs >= 2 or (holes and not other_refs)):
+         display = ", ".join(elements[:6])
+         if len(elements) > 6:
+             display += ", ..."
+@@ -579,7 +904,11 @@
+         thm.get("preceding_doc", ""),
+     ]
+     full = "\n".join(parts)
+-    return "conditional form" in full.lower() or "CONDITIONAL" in full
++    # `conditional-form` (hyphenated) is the same disclosure:
++    # lattice_massGap_uniform's docstring says its "honest-count bucket
++    # remains conditional-form".
++    return (re.search(r"conditional[- ]form", full.lower()) is not None
++            or "CONDITIONAL" in full)
+ 
+ 
+ ALLOWLIST_PATH = os.path.join(PROJECT_DIR, ".conditional-form-allowlist.json")

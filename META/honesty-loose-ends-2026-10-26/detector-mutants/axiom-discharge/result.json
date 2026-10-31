@@ -1,0 +1,791 @@
+{
+ "detector": "axiom-discharge",
+ "study": {
+  "detector": "axiom-discharge (scripts/detect-axiom-discharge.py + scripts/_lean_decl_re.py), worktree base ba5f0cd1e, script sha256 3497e9fc8f4faf7c (unchanged)",
+  "set_a_b_reproduced": "Yes, with the original script run from the private copy using --root. Set A (r3/mutant-root): 1 axiom, 1 finding (r3_discharged -> r3_mutant_axiom), which matches the record. Set B (r3/mutant-root2): 0 axioms, 0 findings. Set B plants no axiom, so 0/0 is the expected and consistent result, not a miss. The earlier round (scratch-review-kernel/mutant-root) flags mutant_axdis. The prototype gives the same three results. Evidence: repro/setA.json, repro/setB.json, repro/set0.json.",
+  "mutants": [
+   {
+    "shape": "M01_term_same_line:m [proto:flag]",
+    "file": "matrix/M01_term_same_line/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M02_term_next_line:m [proto:flag]",
+    "file": "matrix/M02_term_next_line/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M03_by_exact_same_line:m [proto:flag]",
+    "file": "matrix/M03_by_exact_same_line/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M04_by_newline_exact:m [proto:flag]",
+    "file": "matrix/M04_by_newline_exact/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M05_fun_eta:m [proto:flag]",
+    "file": "matrix/M05_fun_eta/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M06_fun_eq_binder:m [proto:flag]",
+    "file": "matrix/M06_fun_eq_binder/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M07_show_from:m [proto:flag]",
+    "file": "matrix/M07_show_from/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M08_id:m [proto:flag]",
+    "file": "matrix/M08_id/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M09_anon_ctor_and:m [proto:flag]",
+    "file": "matrix/M09_anon_ctor_and/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M10_and_intro:m [proto:flag]",
+    "file": "matrix/M10_and_intro/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M11_exists_intro:m [proto:flag]",
+    "file": "matrix/M11_exists_intro/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M11_exists_intro:m2 (anon) [proto:flag]",
+    "file": "matrix/M11_exists_intro/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M12_default_arg_binder:m [proto:flag]",
+    "file": "matrix/M12_default_arg_binder/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M13_multiline_binders:m [proto:flag]",
+    "file": "matrix/M13_multiline_binders/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M14_lemma:m [proto:flag]",
+    "file": "matrix/M14_lemma/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M15_def_prop:m [proto:flag]",
+    "file": "matrix/M15_def_prop/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M16_instance:m [proto:flag]",
+    "file": "matrix/M16_instance/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M17_simp_attr:m [proto:flag]",
+    "file": "matrix/M17_simp_attr/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M17b_attr_own_line:m [proto:flag]",
+    "file": "matrix/M17b_attr_own_line/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M18_private_protected:m [proto:flag]",
+    "file": "matrix/M18_private_protected/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M18_private_protected:Ns.m2 [proto:flag]",
+    "file": "matrix/M18_private_protected/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M19_namespace_section:m [proto:flag]",
+    "file": "matrix/M19_namespace_section/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M20_docstring:m [proto:flag]",
+    "file": "matrix/M20_docstring/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M21_where:m [proto:flag]",
+    "file": "matrix/M21_where/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M22_simpa_using:m [proto:flag]",
+    "file": "matrix/M22_simpa_using/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M23_mp_projection:m [proto:flag]",
+    "file": "matrix/M23_mp_projection/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M23b_dot1_projection:m [proto:flag]",
+    "file": "matrix/M23b_dot1_projection/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M23c_by_exact_projection:m [proto:flag]",
+    "file": "matrix/M23c_by_exact_projection/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M23d_iff_mp_prefix:m [proto:flag]",
+    "file": "matrix/M23d_iff_mp_prefix/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M24_alias_def:axP_alias [proto:flag]",
+    "file": "matrix/M24_alias_def/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M24_alias_def:m (through alias theorem) [proto:flag]",
+    "file": "matrix/M24_alias_def/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M24b_alias_cmd:m (Batteries alias) [proto:flag]",
+    "file": "matrix/M24b_alias_cmd/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M25_arg_order:m [proto:flag]",
+    "file": "matrix/M25_arg_order/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M26_leading_forall:m [proto:flag]",
+    "file": "matrix/M26_leading_forall/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M26_leading_forall:m2 [proto:flag]",
+    "file": "matrix/M26_leading_forall/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M27_private_axiom:m [proto:flag]",
+    "file": "matrix/M27_private_axiom/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M28_cross_file:m [proto:flag]",
+    "file": "matrix/M28_cross_file/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M29_qualified_ref:m (Ax.foo) [proto:flag]",
+    "file": "matrix/M29_qualified_ref/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M29_qualified_ref:m2 (by exact Ax.foo) [proto:flag]",
+    "file": "matrix/M29_qualified_ref/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M29b_dotted_short_tactic:m [proto:flag]",
+    "file": "matrix/M29b_dotted_short_tactic/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M29b_dotted_short_tactic:m2 [proto:flag]",
+    "file": "matrix/M29b_dotted_short_tactic/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M30_name_starts_with_stop_kw:m (instanceP) [proto:flag]",
+    "file": "matrix/M30_name_starts_with_stop_kw/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M30_name_starts_with_stop_kw:m2 (lemmaQ) [proto:flag]",
+    "file": "matrix/M30_name_starts_with_stop_kw/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M31_universe_args:m [proto:flag]",
+    "file": "matrix/M31_universe_args/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M32_nonrec:m [proto:flag]",
+    "file": "matrix/M32_nonrec/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M33_intro_then_exact:m [proto:flag]",
+    "file": "matrix/M33_intro_then_exact/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M34_exact_paren:m [proto:flag]",
+    "file": "matrix/M34_exact_paren/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M35_type_ascription:m [proto:flag]",
+    "file": "matrix/M35_type_ascription/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M36_explicit_at:m [proto:flag]",
+    "file": "matrix/M36_explicit_at/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M37_set_option_in:m [proto:flag]",
+    "file": "matrix/M37_set_option_in/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M38_refine:m [proto:flag]",
+    "file": "matrix/M38_refine/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M39_by_on_next_line:m [proto:flag]",
+    "file": "matrix/M39_by_on_next_line/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M40_struct_instance:m [proto:flag]",
+    "file": "matrix/M40_struct_instance/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M41_have_then_exact:m [proto:flag]",
+    "file": "matrix/M41_have_then_exact/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M42_pipe:m [proto:flag]",
+    "file": "matrix/M42_pipe/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M43_after_open_in:m [proto:flag]",
+    "file": "matrix/M43_after_open_in/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "C01_mathlib_style_lemma:c [proto:no]",
+    "file": "matrix/C01_mathlib_style_lemma/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C02_binder_shadows_axiom:c [proto:no]",
+    "file": "matrix/C02_binder_shadows_axiom/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C03_ns_name_collision:c [proto:no]",
+    "file": "matrix/C03_ns_name_collision/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C03_ns_name_collision:foo [proto:no]",
+    "file": "matrix/C03_ns_name_collision/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C04_premise_use:c [proto:no]",
+    "file": "matrix/C04_premise_use/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C05_hyp_projection:c [proto:no]",
+    "file": "matrix/C05_hyp_projection/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C06_string_phantom_axiom:c [proto:no]",
+    "file": "matrix/C06_string_phantom_axiom/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C06_string_phantom_axiom:classical_lemma [proto:no]",
+    "file": "matrix/C06_string_phantom_axiom/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C07_qualified_other_ns:c [proto:no]",
+    "file": "matrix/C07_qualified_other_ns/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C08_data_axiom_def:c [proto:no]",
+    "file": "matrix/C08_data_axiom_def/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C09_dotted_short_collision:c [proto:no]",
+    "file": "matrix/C09_dotted_short_collision/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C09_dotted_short_collision:c2 [proto:no]",
+    "file": "matrix/C09_dotted_short_collision/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C09_dotted_short_collision:bar [proto:no]",
+    "file": "matrix/C09_dotted_short_collision/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C10_genuine_tactic:c [proto:no]",
+    "file": "matrix/C10_genuine_tactic/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C11_fun_genuine:c [proto:no]",
+    "file": "matrix/C11_fun_genuine/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C12_anon_ctor_genuine:c [proto:no]",
+    "file": "matrix/C12_anon_ctor_genuine/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C12_anon_ctor_genuine:c2 [proto:no]",
+    "file": "matrix/C12_anon_ctor_genuine/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C13_def_data_alias:c [proto:no]",
+    "file": "matrix/C13_def_data_alias/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C14_axiom_mentioned_late:c [proto:no]",
+    "file": "matrix/C14_axiom_mentioned_late/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H01_classical_prefix:m [heldout; proto:flag]",
+    "file": "heldout/H01_classical_prefix/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H02_paren_then_proj:m [heldout; proto:no]",
+    "file": "heldout/H02_paren_then_proj/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H03_exact_show_from:m [heldout; proto:flag]",
+    "file": "heldout/H03_exact_show_from/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H04_exact_anon:m [heldout; proto:flag]",
+    "file": "heldout/H04_exact_anon/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H05_open_ns:m [heldout; proto:flag]",
+    "file": "heldout/H05_open_ns/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "H06_pipe_forward:m [heldout; proto:flag]",
+    "file": "heldout/H06_pipe_forward/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "H07_by_own_line_deeper:m [heldout; proto:flag]",
+    "file": "heldout/H07_by_own_line_deeper/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "H08_exact_term_continuation:m [heldout; proto:flag]",
+    "file": "heldout/H08_exact_term_continuation/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "H09_two_intros:m [heldout; proto:flag]",
+    "file": "heldout/H09_two_intros/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H10_refine_hole_then_exact:m [heldout; proto:no]",
+    "file": "heldout/H10_refine_hole_then_exact/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H13_instance_where:m [heldout; proto:flag]",
+    "file": "heldout/H13_instance_where/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H14_underscore_witness:m [heldout; proto:flag]",
+    "file": "heldout/H14_underscore_witness/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H15_bound_witness:m [heldout; proto:flag]",
+    "file": "heldout/H15_bound_witness/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H17_simpa_args:m [heldout; proto:flag]",
+    "file": "heldout/H17_simpa_args/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H18_by_contradiction:m [heldout; proto:no]",
+    "file": "heldout/H18_by_contradiction/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H19_nested_proj:m [heldout; proto:flag]",
+    "file": "heldout/H19_nested_proj/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H20_cross_file_ns_open:m [heldout; proto:flag]",
+    "file": "heldout/H20_cross_file_ns_open/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "H22_dotted_decl_name:Foo.m [heldout; proto:flag]",
+    "file": "heldout/H22_dotted_decl_name/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "H23_exact_ascription:m [heldout; proto:flag]",
+    "file": "heldout/H23_exact_ascription/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H24_typed_have:m [heldout; proto:flag]",
+    "file": "heldout/H24_typed_have/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H25_have_simpa:m [heldout; proto:flag]",
+    "file": "heldout/H25_have_simpa/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H26_line_comment_block_open:m [heldout; proto:flag]",
+    "file": "heldout/H26_line_comment_block_open/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H26_line_comment_block_open:c0 [heldout; proto:no]",
+    "file": "heldout/H26_line_comment_block_open/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H27_after_pattern_match:c [heldout; proto:no]",
+    "file": "heldout/H27_after_pattern_match/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "H27_after_pattern_match:m [heldout; proto:flag]",
+    "file": "heldout/H27_after_pattern_match/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H28_noncomputable_def_prop:m [heldout; proto:flag]",
+    "file": "heldout/H28_noncomputable_def_prop/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H29_where_aux:m [heldout; proto:no]",
+    "file": "heldout/H29_where_aux/PhysProof/M/Main.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "HC01_hyp_exact:c [heldout; proto:no]",
+    "file": "heldout/HC01_hyp_exact/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC04_open_in_collision:c [heldout; proto:no]",
+    "file": "heldout/HC04_open_in_collision/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "HC05_fun_binder_shadow:c [heldout; proto:no]",
+    "file": "heldout/HC05_fun_binder_shadow/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "HC06_intro_shadow:c [heldout; proto:no]",
+    "file": "heldout/HC06_intro_shadow/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC07_struct_genuine:c [heldout; proto:no]",
+    "file": "heldout/HC07_struct_genuine/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC09_data_axiom_fn_def:c [heldout; proto:no]",
+    "file": "heldout/HC09_data_axiom_fn_def/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC10_prop_former_abbrev:c [heldout; proto:no]",
+    "file": "heldout/HC10_prop_former_abbrev/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC11_data_instance:c [heldout; proto:no]",
+    "file": "heldout/HC11_data_instance/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC12_string_theorem:fake [heldout; proto:no]",
+    "file": "heldout/HC12_string_theorem/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC12_string_theorem:c [heldout; proto:no]",
+    "file": "heldout/HC12_string_theorem/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC14_hyp_applied_to_axiom:c [heldout; proto:no]",
+    "file": "heldout/HC14_hyp_applied_to_axiom/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC15_genuine_have_chain:c [heldout; proto:no]",
+    "file": "heldout/HC15_genuine_have_chain/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "HC16_anon_with_lemma:c (policy control) [heldout; proto:no]",
+    "file": "heldout/HC16_anon_with_lemma/PhysProof/M/Main.lean",
+    "should_flag": false,
+    "flagged": false
+   }
+  ],
+  "root_causes": [
+   {
+    "shape": "wrapper and tactic forms: show..from, id, (t), (t : T), Iff.mp ax, fun binder containing '=', simpa using, by exact ax.mp, intro/classical/have before exact, anonymous constructor, And.intro, Exists.intro, {..} struct instance (M06-M11, M22, M23c, M23d, M33-M35, M40, M41, H01, H03, H04, H09, H14, H15, H17, H19, H23-H25)",
+    "script_location": "scripts/detect-axiom-discharge.py:184-237 classify_discharge",
+    "explanation": "The check only looks at the first whitespace token of the body (189-194). Projection stripping (201-206) runs only on that term-mode first token. The eta regex `fun\\b[^=]*=>` (212) stops at the first '=' inside a typed binder. The tactic regexes `(exact|apply|refine)\\s+@?(\\S+)` (217, 224, 232) take `\\S+` as written, so `axIff.mp`, `(axP)` and `⟨axP,` never equal an axiom name. Only the first tactic line is read (235 `break`). Nothing handles simpa, show/from, id, type ascription, constructors or have-bindings."
+   },
+   {
+    "shape": "default-argument binder `(a : Nat := 3)` (M12)",
+    "script_location": "scripts/detect-axiom-discharge.py:144,151",
+    "explanation": "`while \":=\" not in combined` and `combined.partition(\":=\")` split at the first ':=' anywhere in the signature, including one inside a binder. The body becomes `3) (b : Nat) : R a b := axR a b` and its first token is `3)`."
+   },
+   {
+    "shape": "pattern-matching theorem followed by an axiom discharge (H27: FP on c, miss on m)",
+    "script_location": "scripts/detect-axiom-discharge.py:143-149,171",
+    "explanation": "The signature loop does not stop at the next declaration header. A theorem written with `|` arms and no ':=' takes the next declaration's ':= axP' as its own body, which is a false positive. Line 171 `i = k` then skips past that next declaration, so it is never scanned."
+   },
+   {
+    "shape": "axiom name starting with a stop keyword, body on next line (M30: instanceP, lemmaQ; live: `classical_...`)",
+    "script_location": "scripts/detect-axiom-discharge.py:156-158",
+    "explanation": "The body-stop regex `(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\\s|...)` has no word boundary. A body line that starts with `instanceP`, `lemmaQ`, `classical_background_floor`, `definition...` or `structure_...` ends the body before it begins, so proof_text is ''."
+   },
+   {
+    "shape": "def / abbrev / instance proofs, Batteries `alias`, `nonrec`, `set_option ... in theorem` on the same line (M15, M16, M24b, M32, M37, H13, H28)",
+    "script_location": "scripts/detect-axiom-discharge.py:57 (decl_re(\"theorem\",\"lemma\")); scripts/_lean_decl_re.py:52-58 (MODIFIERS lack nonrec; no set_option/open-in prefix)",
+    "explanation": "Only lines headed theorem or lemma are scanned. A Prop-typed def or instance, an alias of an axiom, a `nonrec theorem` and `set_option x false in theorem ...` never match the header regex."
+   },
+   {
+    "shape": "namespaced axiom with a qualified or short reference, plus name collisions (M29 miss, M29b tactic miss, C03, C09, HC04 FP)",
+    "script_location": "scripts/detect-axiom-discharge.py:111-117 (collect_axioms), 259-274 (short_to_full fallback)",
+    "explanation": "Axioms are stored under the declared token with no enclosing namespace. `namespace Ax; axiom foo` is stored as `foo`, so the reference `Ax.foo` misses, and any unrelated `foo` anywhere (B.foo, or via `open B in`) is flagged. The short_to_full fallback maps the last component of a dotted axiom name to any bare token without checking the namespace (FP in C09). It applies only to the first term-mode token, so `by exact bar` misses."
+   },
+   {
+    "shape": "local binder or fun/intro variable named like an axiom (C02, HC05 FP)",
+    "script_location": "scripts/detect-axiom-discharge.py:192-194,212-214",
+    "explanation": "The script has no binder awareness. A first token or post-arrow head equal to an axiom name is flagged even when it is a local hypothesis."
+   },
+   {
+    "shape": "string literals and line-comment ordering: phantom axioms and swallowed code (C06 FP, H26 miss; live FP classical_counts_with_background_floor; 106 vs 103 axioms)",
+    "script_location": "scripts/detect-axiom-discharge.py:69-93 (strip_comments), 262-264, 272-273",
+    "explanation": "strip_comments does not skip string literals. Multi-line strings at PhysProof/Linter.lean:226 and PhysProof/Util/AxiomCarriers.lean:504 and 649 declare phantom axioms `contagion.`, `was` and `has`. Block comments are stripped before line comments, so `-- see /- here` opens a block comment that swallows the declarations after it (H26). For `contagion.`, `full.split('.')[-1]` is '' (264), and the empty first token of an empty body (272) maps to it. That is the live FP at PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean:47."
+   },
+   {
+    "shape": "universe-polymorphic axiom `axiom axU.{v}` used as `axU.{1}` (M31)",
+    "script_location": "scripts/_lean_decl_re.py:69 (NAME stops at '{'); scripts/detect-axiom-discharge.py:192",
+    "explanation": "The declared name is captured as `axU.`, and the reference token `axU.{1}` is never normalized. The two never match."
+   },
+   {
+    "shape": "laundering through an alias theorem or alias command (M24 m, M24b m)",
+    "script_location": "scripts/detect-axiom-discharge.py:266-283 (single pass, axioms only)",
+    "explanation": "There is no transitive closure. A theorem whose body is another declaration that is itself a bare axiom discharge is not flagged."
+   }
+  ],
+  "self_test_coverage": "scripts/test-honesty-detectors.py:120-139 lists 7 axiom-discharge positives and 4 negatives, all from tests/honesty-fraud-corpus/axiom_discharge_fixture.lean. Positives: term mode, term with args, `by\\n exact`, `by\\n apply`, private theorem with a private axiom, `.mp` term projection, `fun n =>` eta. Negatives: clean_decide, clean_mathlib_lemma, clean_hyp_projection, clean_eta_lemma. None of the 28 matrix misses or 19 held-out misses has a positive fixture: show/from, id, parens or ascription, simpa, exact with a projection, intro or have prefixes, constructors, default-arg binder, def/instance/alias, nonrec, set_option-in, qualified namespaced axiom, stop-keyword-prefixed name, universe args, transitive alias, line comment containing `/-`, pattern-match predecessor. None of the 7 false-positive shapes has a negative control: binder shadow, fun or intro shadow, namespace collision, open-in collision, dotted-short collision, string-literal phantom axiom, pattern-matching theorem before a discharge. Baseline self-test: 10/10 all_pass. The same 10/10 passes with the prototype swapped into the private copy (axiom-discharge 7/7, 0 FP), so the self-test cannot tell the two scripts apart on these shapes. Suggested additions: one positive each for show/from, `by simpa using`, `by exact ax.mp h`, `⟨ax1, ax2⟩`, `(x : T := v)` binder, Prop-typed def, `namespace N; axiom a` with `N.a`, and an axiom named `instanceX` with the body on the next line. Negatives: `(axname : Q) : Q := axname`, namespace collision, string literal `\\\"\\\\naxiom foo.\\\"`, pattern-match then discharge.",
+  "proposed_fix": "This is a single-file change to scripts/detect-axiom-discharge.py. The script grows from 329 to 585 lines and the output format is backward compatible: `theorem` and `axiom` keep the declared tokens, and it adds `axiom_full` plus optional `decl_kind` and `via`. Each part targets a measured miss or FP:\n(1) strip_comments blanks string-literal contents and handles line and block comments in one pass. This fixes the 3 phantom axioms (106 to 103) and H26.\n(2) Namespace, section and open tracking. Axioms and all declarations are stored under qualified names, and references resolve Lean-style: innermost namespace prefix first, then opens and `open X in`. Signature, fun and intro binders shadow axiom names. This fixes M29, M29b, C02, C03, C09, HC04 and HC05.\n(3) The signature ends at the first bracket-depth-0 `:=` / `where` / `|` arm and never runs into the next declaration (M12, H27). The body-stop regex is word-bounded (M30 and the live FP).\n(4) The header regex accepts `nonrec`, `set_option .. in` and `open .. in` prefixes, plus def/abbrev/instance/alias. Def, abbrev and instance are gated by a syntactic is-proposition test on the declared type: a relation at depth 0, ∃, ¬, Fact/Nonempty, or a head declared `: Prop` / `→ Prop`. That keeps data and Prop-former defs out (C08, HC09-HC11; live OSHamiltonian and HasType stay unflagged).\n(5) Wrapper peeling before the head check: parens and ascription, show-from, id, Iff.mp, Iff.mpr, And.left and similar, fun, `@`, `.{u}` (declared names too), and projection suffixes. In tactic mode: intro, classical and `have h := <axiom term>` prefixes, then a terminal exact/apply/refine/exact_mod_cast/`simpa using`. Anonymous constructors, And.intro, Exists.intro, structure instances and `where` bodies are flagged only when every component is an axiom term or a plain witness (literal, `_`, bound variable) and at least one is an axiom.\n(6) A fixed-point pass flags declarations whose head resolves to an already-flagged declaration (`via: transitive`).\nObtain-then-rebuild is deliberately left to detect-conclusion-defeq-axiom.py. Its committed report already flags yang_mills_existence_and_mass_gap_unconditional and OS_massGap_implies_Wightman_massGap_unconditional, and it consumes this report for its transitive mode. Separately, add the fixtures listed in self_test_coverage.",
+  "prototype_patch_path": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/prototype.patch (patched copy: /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/proto/detect-axiom-discharge.py; patch -p2 --dry-run applies cleanly to the worktree script)",
+  "prototype_mutant_results": "Matrix: 63 shapes and 75 targets, typechecked 63/63 with exit 0. Every should_flag target's #print axioms output includes its planted project axiom. Baseline 43/75 (28 misses, 4 FP); prototype 75/75. The matrix was written alongside the fix, so the held-out set is the honest measure. Held-out: 37 shapes and 40 targets, written after the prototype was frozen, typechecked 37/37. Baseline 18/40 (19 misses, 3 FP); prototype 36/40 (4 misses, 0 FP). Remaining misses: H02 `(axIff).mp axP` (parenthesized base then projection), H10 `by refine ?_; exact axP`, H18 `Classical.byContradiction fun h => h axP`, H29 a term body `aux` with `where aux : P := axP`. Combined: baseline 61/115, prototype 111/115. Set A still flags r3_discharged, set B still gives 0/0, and the fraud corpus gives 7/7 with no extras. One policy choice: HC16 `⟨axP, Nat.le_refl 0⟩` (an axiom mixed with a genuine lemma) is treated as not flagged.",
+  "prototype_live_tree_delta": "Live tree (private copy of base ba5f0cd1e, --root PhysProof): baseline 106 axioms / 56 findings; prototype 103 axioms / 57 findings. All 55 baseline true positives are kept with the same axiom attribution. -1: classical_counts_with_background_floor (PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean:47) is removed. It was a baseline FP: its body is the theorem classical_background_floor, cut to '' by the unbounded `class` stop and then matched to the phantom axiom `contagion.` from a string literal at PhysProof/Linter.lean:226. +2, both true positives on reading: borchersWightmanHKNetProperty (PhysProof/Physics/QFT/Axioms/HaagKastler.lean:838), whose body is ⟨borchers_wightman_hk_net qft, borchers_wightman_hk_gap_transfer qft⟩, both axioms; and cubittPerezWolfEncodingProperty (PhysProof/Targets/SpectralGapUndecidability.lean:929), whose body is the triple of axioms cubitt_perez_wolf_encoding, _computable and _halting (lines 714, 737, 817). No def/instance/alias or transitive findings fire on the live tree. Downstream: with the prototype report, detect-conclusion-defeq-axiom.py goes from 8 to 10 findings, adding wightman_to_haagKastler_unconditional and spectral_gap_halting_reduction_unconditional as obtain_rebuild_transitive/high. Both are true positives, obtain-rebuilds of the two new findings. Runtime goes from 6.6 s to 10.0 s.",
+  "evidence_paths": [
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/log.jsonl",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/repro/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/manifest.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/matrix/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/typecheck/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/matrix-baseline.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/matrix-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/manifest-heldout.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/heldout/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/typecheck-heldout/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/heldout-baseline.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/heldout-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/mutants-structured.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/live/baseline.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/live/proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/sibling/",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/selftest-baseline.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/selftest-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/corpus-baseline.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/corpus-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/prototype.patch",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/proto/detect-axiom-discharge.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/tools/gen_matrix.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/tools/gen_heldout.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-axiom-discharge/tools/run_matrix.py"
+  ],
+  "notes": "(a) A study of the same detector already existed at honesty-loose-ends-2026-10-26/mutant-axiom-discharge/ (no '2'; 12:38 today). I read only its checkpoint and built this one independently. Its root causes match mine broadly. Its '+4 new direct' live findings include OS_massGap_implies_Wightman_massGap_unconditional and yang_mills_existence_and_mass_gap_unconditional, which the sibling detect-conclusion-defeq-axiom.py's committed report already flags (obtain_rebuild/high), so they are not new coverage gaps. This prototype leaves obtain-rebuild to the sibling and is a smaller patch (682-line diff vs 38 KB).\n(b) Instrument check. In zsh, `echo \"$(basename $f) exit=$?\"` reports the exit status of the command substitution, not of lean, so my first two typecheck loops recorded exit=0 for files that had errors. I validated with a planted failing probe (exit 1) and reran every typecheck capturing rc first. Final runs: 63/63 and 37/37 exit 0 with no `error` lines.\n(c) Honesty loose ends found while classifying the live delta, for the coordinator. The docstring of wightman_to_haagKastler_unconditional (PhysProof/Physics/QFT/Axioms/HaagKastler.lean, theorem after line 878) says 'This is structurally NOT naked axiom dispatch', yet its body is an obtain-rebuild of borchersWightmanHKNetProperty, which is itself a pair of axioms. SpectralGapUndecidability.lean:917-918 says 'None of the three axioms alone has the existential as its conclusion'; that is literally true, but the theorem is pure axiom composition. Neither new direct finding appears in .sorry-db (grep found only classical_counts_with_background_floor).\n(d) Residual shapes not covered: a parenthesized base then projection, `refine ?_; exact`, byContradiction wrappers, `where aux` bodies, constructor bullets and multi-goal `refine ⟨?_,?_⟩` compositions such as mass_gap_universality_unconditional (GrandUnification.lean:719), unnamed instances, and `alias ⟨a,b⟩ := iff`.\n(e) The worktree was not modified: scripts/detect-axiom-discharge.py sha 3497e9fc is unchanged and `git status` shows nothing under scripts/ or tests/. Its other uncommitted Lean edits belong to other threads. All runs used the private copy at mutant2-axiom-discharge/root (a 20 GB reflink). Report files temporarily overwritten there for the sibling run were restored byte-identical (cmp). I never ran git inside the private copy, because its .git file points at the shared worktree metadata.\n(f) I ignored the heartbeat-prompt hook. This subagent does not commit or emit."
+ },
+ "skeptic_check": {
+  "refuted": false,
+  "corrected_verdict": "Every measured claim reproduces exactly. The study missed regressions that its own prototype introduces.\n\nREPRODUCED. I used my own runner (check3-mutant-axiom-discharge/myrun.py) and the original script (sha 3497e9fc), run from a private reflink copy. Before running, I restored the 27 Lean files this thread had edited to their HEAD ba5f0cd1e content with read-only `git show`, so no git metadata was written.\n- Original script on all 63 matrix and 37 held-out roots (115 targets): 61 correct, 47 misses (28 matrix, 19 held-out) and 7 false positives (C02, C03, C06, C09, H27:c, HC04, HC05). All 115 rows match the claimed flagged and should_flag values.\n- Set A flags r3_discharged via r3_mutant_axiom. Set B gives 0 axioms and 0 findings. set0 flags mutant_axdis. The fraud corpus gives 7/7 positives from 11 axioms.\n- prototype.patch applies with `-p1` from the repo root. The documented `-p2` works only from inside scripts/. The patched file is byte-identical to their proto/.\n- Prototype: matrix 75/75, held-out 36/40 (misses H02, H10, H18, H29), 0 false positives. All 115 rows match.\n- Live tree: the original gives 106 axioms and 56 findings, the same set as the committed report. The prototype gives 103 and 57. It drops classical_counts_with_background_floor, a false positive caused by the phantom axiom `contagion.` from a string literal at Linter.lean:226. It adds borchersWightmanHKNetProperty (HaagKastler.lean:838) and cubittPerezWolfEncodingProperty (SpectralGapUndecidability.lean:929). No finding changes its axiom.\n- Kernel probe (LiveChk.lean): each of the 57 prototype findings depends on the axiom it reports.\n- The honesty self-test passes 10/10 with either script.\n- The sibling detect-conclusion-defeq-axiom.py goes from 8 to 10 findings with the prototype's report.\n- I confirmed six root causes by reading the script: M12 (lines 144/151), M30 (156-158), the phantom-string live false positive (69-93, 264, 272), H27 (143-149, 171), M06 (212) and M31 (_lean_decl_re.py:69).\n\nKERNEL GROUND TRUTH. HeadAx2.lean imports PhysProof and lists every user declaration whose compiled proof is an axiom head, through wrappers, or a nested constructor built only from axioms. It finds 58 declarations: the prototype's 57 plus berryKeatingOperatorExistenceProperty (RiemannHypothesis.lean:957). That body is a proved iff lemma `.mpr riemann_hypothesis_axiom`, which neither script flags; skipping it is consistent with the HC14/HC16 policy. There are no live transitive discharges; the only reuses of flagged declarations are obtain-rebuilds, which the sibling detector covers.\n\nSpot checks: I read 8 live findings (the 2 new ones and 6 kept ones) and all are true positives.\n\nMISSED BY THE STUDY. I wrote 9 new mutants; all typecheck (exit 0) and their #print axioms output is consistent with the expected labels.\n- Regressions, where the original flags and the prototype misses:\n  - N01: `|x|` on a signature continuation line is read as a pattern-match arm (2 targets).\n  - N02: the `end` of a `mutual ... end` block pops the enclosing namespace.\n  - N03: `export A (foo)` is not resolved.\n  - N04: `theorem X.m : P := foo` (namespace X is open in the body in Lean, but the prototype does not resolve it).\n- New false positive in the prototype: N06, `noncomputable def c (n) : n ≠ 0 → Nat := axF n`. The `≠` at depth 0 makes the type look like a Prop, which contradicts the study's own data-def policy (C08, HC09).\n- Policy inconsistency in both scripts: N08, `axP |> lemQ` is flagged although `lemQ axP` is not.\n- N05 looked like a false positive but is a true positive: a section `variable (axP : P)` used only in a theorem body is not included by Lean 4, so the body refers to the global axiom.\n- Live exposure of the regressions: 311 theorem or lemma signatures are cut at a `|x|` line, so the prototype never reads their bodies; 734 theorems or lemmas have dotted names; 16 proof declarations follow `mutual` blocks (in 2 files); there is 1 `export` (CausalStructure.lean:134). By kernel ground truth, 0 current discharges are affected.\n- Claims (2) \"resolve Lean-style\", (3) \"`|` arm\" and (4) \"keeps data defs out\" are therefore only partly true.\n\nRuntime: 11.1 s for the original vs 14.7 s for the prototype on this machine. That is the same ratio of about 1.5 as the study's 6.6 s vs 10.0 s.",
+  "fix_ok": false,
+  "corrected_fix": "Keep the prototype's design: one-pass comment and string blanking, qualified names with resolution, wrapper peeling, the Prop gate and the fixed-point pass. Fix the following before landing.\n(1) Pattern-arm detection: end a signature at a line-start `|` only when that line has a depth-0 `=>` or `↦` and no depth-0 `:=` appears before it. Otherwise prefer `:=`. On the live tree, 48 of the 359 cut signatures are real pattern-match arms; the other 311 are `|x|` absolute values.\n(2) Body namespace: when the declared name is dotted (`theorem X.m`), resolve names in the body with `sc.ns + \".\" + X` as the innermost namespace. Lean opens X for the body; there are 734 live theorems and lemmas of this kind.\n(3) In Scope.feed, push a non-namespace frame on `mutual`, so that its `end` pops that frame and not the enclosing namespace.\n(4) Handle `export A (x y)` and `export A` by adding aliases or opens that are visible after the export line, and across files for the exported names.\n(5) Prop gate: apply the relation, ∃ and ¬ tests to the codomain after the last depth-0 `→`/`->` (after peeling ∀ and Π). This keeps `n ≠ 0 → Nat` as data.\n(6) Rewrite `a |> f` to `f a` before taking the head, so that `axP |> genuineLemma` follows the HC14 policy. `axP |> axIff.mp` still flags through the wrapper and axiom rules.\n(7) Do not add section `variable`s to the binder-shadow set. In Lean 4 a variable used only in a theorem body is not included, so the body refers to the global axiom (N05 is a true positive).\n(8) Add fixtures to tests/honesty-fraud-corpus and test-honesty-detectors.py:\n   - Positives: `|x|` on a continuation line, a dotted declaration name using its namespace, a declaration after `mutual ... end` inside a namespace, and a use through `export`.\n   - Negatives: a data def `n ≠ 0 → Nat` and `axP |> lemma`.\n   - Also the study's own suggested list. The present self-test cannot tell the original and the prototype apart.\n(9) Add a kernel oracle as an optional slow check (about 3-5 min). It is an env scan via `import PhysProof`, like HeadAx2.lean (check3-mutant-axiom-discharge/HeadAx2.lean): it lists axiom-headed and pure-constructor-of-axiom proofs and diffs them against the report. Note that in Lean 4.30 `ConstantInfo.value?` returns none for imported theorems, so match `.thmInfo` directly. On the base tree today it gives 58 declarations: the 57 prototype findings plus the policy-excluded berryKeatingOperatorExistenceProperty.\n(10) Apply the patch with `patch -p1` from the repo root.",
+  "reasoning": "I re-ran all 115 mutant targets (63 matrix, 37 held-out) plus set A, set B, set0 and the fraud corpus against the original script from a private copy. Every claimed miss and catch matched, row by row. The prototype rows also matched, and the live-tree delta (106/56 to 103/57) reproduced exactly, with the same dropped finding and the same two added ones.\n\nI confirmed the six root causes by reading the script lines. A kernel probe confirmed that all 57 live prototype findings depend on the axiom they report. A kernel ground-truth scan of the whole environment found only one further axiom-headed proof, berryKeating, which the policy excludes. That backs the claims of no lost true positives and no missed transitive discharges on today's tree. The self-test result and the sibling's 8-to-10 delta reproduced too.\n\nThe study did not test for regressions against the original. Nine new mutants, all typechecked, show four shapes where the original flags and the prototype misses: an `|x|` continuation line, a namespace after `mutual`, `export`, and a dotted declaration name. They also show one new false positive, a data def whose type has a relation before an arrow. The live exposure is large: 311 signatures and 734 dotted-name theorems. The reported numbers are therefore right (refuted=false), but the prototype is not a safe drop-in replacement as written (fix_ok=false).\n\nEvidence is in /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/check3-mutant-axiom-discharge/: log.jsonl, runs/, mut/, HeadAx2.lean, LiveChk.lean."
+ }
+}
