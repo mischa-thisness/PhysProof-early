@@ -3,8 +3,8 @@
 // PhysProof Dashboard Smoke Test
 //
 // Launches wrangler dev, opens the dashboard in headless Puppeteer,
-// takes screenshots, and runs DOM assertions for both the main page
-// and the /data two-column card view (CARD-01 through CARD-06).
+// takes screenshots, and runs DOM assertions on the main page and the
+// standalone /atlas page.
 //
 // Usage:
 //   node dashboard-smoke.js                  # start wrangler dev, test, stop
@@ -55,7 +55,6 @@ const screenshotPath = path.join(__dirname, 'dashboard-screenshot.png');
 const narrativeScreenshotPath = path.join(__dirname, 'narrative-screenshot.png');
 const narrativeD3ScreenshotPath = path.join(__dirname, 'narrative-d3-screenshot.png');
 const contradictionScreenshotPath = path.join(__dirname, 'dashboard-contradiction-screenshot.png');
-const timelineScreenshotPath = path.join(__dirname, 'timeline-screenshot.png');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -78,8 +77,8 @@ async function waitForServer(url, timeoutMs = 30000) {
 }
 
 /**
- * Set up request interception to make the 764KB HTML page loadable in
- * headless Chrome. Without this, CDN scripts (Scrollama, KaTeX, DOMPurify)
+ * Set up request interception to make the multi-megabyte HTML page loadable
+ * in headless Chrome. Without this, CDN scripts (D3, DOMPurify, KaTeX)
  * and API calls stall navigation past 60s. Strategy:
  *  - Allow same-origin requests through
  *  - Return empty JS/CSS for CDN scripts/stylesheets (resolves defer)
@@ -283,9 +282,6 @@ function setupRequestInterception(page) {
     // ------------------------------------------------------------------
     // 7. General UI quality tests (on main graph page)
     // ------------------------------------------------------------------
-    // NOTE: /data page tests (CARD-01 through CARD-06) removed — /data route was removed.
-    // Data-related functionality (claims, pipeline, validation) is now integrated into
-    // the node inspect detail panel, not a separate page.
 
     // (NAR-06 / D-07) Reduced motion: check CSS rules exist for prefers-reduced-motion
     let hasReducedMotionCSS = false;
@@ -306,12 +302,12 @@ function setupRequestInterception(page) {
     results.push({
       name: 'NAR-06/D-07: Reduced motion CSS media query exists (soft)',
       pass: hasReducedMotionCSS,
-      soft: true, // Soft: reduced motion CSS not yet implemented
+      soft: true, // Soft: reports that the inline CSS keeps its reduced-motion rules
       detail: `@media (prefers-reduced-motion) found: ${hasReducedMotionCSS}`,
     });
 
     // ------------------------------------------------------------------
-    // 7b. D3 visualization assertions (VIZ-01, VIZ-02, VIZ-03)
+    // 7b. D3 degradation and page errors (VIZ-D3-01, VIZ-D3-03, PAGE-ERR)
     // ------------------------------------------------------------------
     // NOTE: pageErrors is collected from a listener registered right after
     // browser.newPage() (section 2), so load-time exceptions are captured.
@@ -327,29 +323,6 @@ function setupRequestInterception(page) {
       detail: `script[src*="d3@7"] found: ${hasD3Script}`,
     });
 
-    // (VIZ-D3-02) With D3 CDN blocked, narrative graphic panels show fallback content
-    // (not empty). This is a soft assertion since the CDN is blocked by request interception.
-    let fallbackContentOk = false;
-    try {
-      const graphicContentInfo = await page.$$eval('.narrative-graphic-content', els =>
-        els.map(el => ({
-          hasText: el.textContent.trim().length > 0,
-          hasChildren: el.children.length > 0,
-        }))
-      );
-      // At least some panels should have content (text or children)
-      fallbackContentOk = graphicContentInfo.length > 0 &&
-        graphicContentInfo.some(info => info.hasText || info.hasChildren);
-    } catch {
-      // Non-blocking
-    }
-    results.push({
-      name: 'VIZ-D3-02: Fallback content renders when D3 blocked (soft)',
-      pass: fallbackContentOk,
-      soft: true, // Soft: warn-only, panels may be absent on this route
-      detail: `graphic panels have content: ${fallbackContentOk}`,
-    });
-
     // (VIZ-D3-03) No 'd3 is not defined' errors in console -- validates graceful degradation
     // Wait a moment to let any deferred errors surface
     await new Promise(r => setTimeout(r, 1000));
@@ -362,14 +335,15 @@ function setupRequestInterception(page) {
         : `${d3Errors.length} d3 errors: ${d3Errors[0].substring(0, 80)}`,
     });
 
-    // (PAGE-ERR) Report ALL uncaught page errors since load (soft: the CDN
-    // blocking in setupRequestInterception can legitimately produce guarded
-    // degradation paths; this surfaces anything unguarded without flaking
-    // the deploy gate).
+    // (PAGE-ERR) Any uncaught page error since load fails. The client degrades
+    // without throwing when setupRequestInterception stubs the CDN and /api/*
+    // (no recorded run, local or production, has shown one), so an error here
+    // is an unguarded path. Evaluated before the overlay steps, which run with
+    // D3 stubbed and are not checked for page errors; /atlas has its own
+    // check (ATLAS-03).
     results.push({
-      name: 'PAGE-ERR: No uncaught page errors since load (soft)',
+      name: 'PAGE-ERR: No uncaught page errors since load',
       pass: pageErrors.length === 0,
-      soft: true,
       detail: pageErrors.length === 0
         ? 'no uncaught page errors'
         : `${pageErrors.length} errors: ${pageErrors[0].substring(0, 80)}`,
@@ -395,10 +369,8 @@ function setupRequestInterception(page) {
     }
 
     // ------------------------------------------------------------------
-    // 7c. Contradiction detector assertions (CTR-01, CTR-02, CTR-03)
+    // 7c. Contradiction detector assertions (CTR-02, CTR-03)
     // ------------------------------------------------------------------
-
-    // NOTE: CTR-01 (claim card links) removed — /data page was removed.
 
     // (CTR-02) Clicking the button creates the overlay (soft -- D3 CDN blocked)
     let overlayCreated = false;
@@ -464,16 +436,7 @@ function setupRequestInterception(page) {
     }
 
     // ------------------------------------------------------------------
-    // 7d. Historical timeline assertions (TIME-01, TIME-02, TIME-03)
-    // ------------------------------------------------------------------
-
-    // NOTE: Timeline tests (TIME-01 through TIME-03) removed — /data page was removed.
-
-    // NOTE: Pipeline tests (VIZ-04-a through VIZ-04-d) removed — /data page was removed.
-    // Pipeline data is now shown in node inspect detail panel.
-
-    // ------------------------------------------------------------------
-    // 7e. Proof Atlas (/atlas) — standalone GPU page (ATLAS-01..06)
+    // 7d. Proof Atlas (/atlas) — standalone GPU page (ATLAS-01..06)
     // ------------------------------------------------------------------
     // /atlas is a separate Worker route (dashboard/src/atlas/serve.js), not an
     // SPA view. setupRequestInterception short-circuits /api/atlas/* to {}, so
