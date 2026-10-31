@@ -32,6 +32,37 @@ class CoordinationError(Exception):
 INTEGRATOR_PATHS = ("PhysProof.lean", ".sorry-db", ".proof-claims.json",
                     ".proposals.json", ".retrospective.json", "heartbeats.md")
 
+# Seat branch prefixes and the owner words that name each seat
+# (docs/COORDINATION.md, Seats). Checked only when a claim or handoff is
+# written, so registry rows recorded before this rule stay readable.
+SEATS = {"claude": ("claude",), "codex": ("codex",), "gemini": ("gemini", "antigravity")}
+HANDOFF_PREFIXES = ("handoff/",) + tuple(f"{seat}/handoff/" for seat in SEATS)
+
+
+def branch_seat(branch):
+    """The seat a branch belongs to: its prefix, or <seat> in handoff/<seat>/<task>."""
+    parts = branch.split("/")
+    seat = parts[1] if parts[0] == "handoff" and len(parts) > 2 else parts[0]
+    return seat if len(parts) > 1 and seat in SEATS else None
+
+
+def owner_seat(owner):
+    """The seat the owner text names first; owner text starts with its own seat."""
+    text = owner.lower()
+    hits = [(text.find(w), seat) for seat, words in SEATS.items() for w in words if w in text]
+    return min(hits)[1] if hits else None
+
+
+def seat_conflict(owner, branch, recipient=False):
+    """Refuse an owner whose seat differs from the seat of the branch it writes under."""
+    seat, named = branch_seat(branch), owner_seat(owner)
+    if seat and named and seat != named:
+        fix = (f"create the handoff branch with the recipient seat's prefix ({named}/handoff/... "
+               f"or handoff/{named}/...) or correct --owner" if recipient
+               else "use your own seat's branch prefix")
+        raise CoordinationError(f"Branch {branch} belongs to the {seat} seat, but owner {owner!r} "
+                                f"names the {named} seat first; {fix}")
+
 
 def git_bytes(cwd, *args):
     # An inherited hook/parent Git environment must not redirect --root to a
@@ -385,6 +416,10 @@ class Registry:
         if not task.strip() or not owner.strip() or ttl < 1:
             raise CoordinationError("Task, owner and positive ttl are required")
         paths = sorted(set(scope(s) for s in scopes))
+        # A comma-joined list is one literal path that fences none of its
+        # files. Refused here, not in validate(), so older rows still load.
+        if any("," in p for p in paths):
+            raise CoordinationError("Scope contains a comma; pass one --scope per path")
         if any(overlaps(p, reserved) for p in paths for reserved in INTEGRATOR_PATHS):
             raise CoordinationError("Integrator-owned path: request this edit in the handoff")
         # Resolve symlink aliases before admitting ownership; out-of-tree paths
@@ -393,6 +428,8 @@ class Registry:
         revision = git(self.root, "rev-parse", "--verify", f"{base}^{{commit}}")
         if revision != git(self.root, "rev-parse", "HEAD"):
             raise CoordinationError("Claim base must identify the current checkout HEAD")
+        branch = branch_identity(self.root)
+        seat_conflict(owner, branch)
         with self.transaction() as db:
             if task in db["tasks"]:
                 raise CoordinationError("Task id already exists; renew it or use a new id")
@@ -403,7 +440,7 @@ class Registry:
                 if row["state"] != "released" and any(overlaps(a, b) for a in paths for b in row["scopes"]):
                     raise CoordinationError(f"Scope reserved by {row['task']} ({row['owner']}); stale claims also block")
             row = dict(task=task, owner=owner, worktree=str(self.root), base=revision,
-                       branch=branch_identity(self.root),
+                       branch=branch,
                        scopes=paths, dependencies=list(dependencies), session_id=session,
                        token=str(uuid.uuid4()), state="active", created_at=timestamp(),
                        heartbeat_at=timestamp(), expires_at=time.time() + ttl, history=[], evidence=[])
@@ -434,8 +471,9 @@ class Registry:
                 if not branches:
                     raise CoordinationError("Push the owner tip to origin before handoff")
                 dest_branch = git(dest, "symbolic-ref", "--short", "HEAD")
-                if not dest_branch.startswith(("handoff/", "codex/handoff/", "claude/handoff/")):
+                if not dest_branch.startswith(HANDOFF_PREFIXES):
                     raise CoordinationError("Use a named handoff/<seat>/<task> branch (vendor prefix optional)")
+                seat_conflict(owner, dest_branch, recipient=True)
                 if git(dest, "rev-parse", "HEAD") != old_head:
                     raise CoordinationError("Handoff destination must start at the owner's exact committed HEAD")
                 canonical_paths(dest, row["scopes"])
