@@ -1,0 +1,626 @@
+{
+  "schema_version": 1,
+  "task": "gemini-rc2-integration-2026-10-31",
+  "canonical_source_commit": "f3f5a99fc4a8668c28effdeffdadf22759811178",
+  "canonical_source_tree": "edbf8f09eed90f5ca2444a98a590c32ec609d624",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-rc2-integration-2026-10-31",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "executables": {
+    "lean": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "bytes": 9024
+    },
+    "lake": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lake",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lake",
+      "sha256": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "bytes": 13416
+    },
+    "leanexport": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/leanexport",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/leanexport",
+      "sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "bytes": 658144
+    },
+    "leanchecker-paranoid": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/leanchecker-paranoid",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/leanchecker-paranoid",
+      "sha256": "4508d26d3e22463a9566a6155d7a1600c7bfc42b6cd2548be73e3d19d159d6c5",
+      "bytes": 9727784
+    },
+    "lean4lean": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean4lean",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean4lean",
+      "sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "bytes": 36897680
+    },
+    "nanoda_bin": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/nanoda_bin",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+      "bytes": 1299760
+    },
+    "con-leche": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/con-leche",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/con-leche",
+      "sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193",
+      "bytes": 18506216
+    },
+    "con-ron": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/con-ron",
+      "resolved_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/con-ron",
+      "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "bytes": 3649920
+    }
+  },
+  "module_artifacts": {
+    "PhysProof.Algebra.LieGroup.SU2Irreps": {
+      "source_path": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "source_sha256": "485a44cfd7a175eccf78a57d2c096fde139d13ddf6a787e7400d89968f05ee9a",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SU2Irreps.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure": {
+      "source_path": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "source_sha256": "77dfc8d3465d27156b7bba43090449377f01d279f95ebdeb558df39bc3c28bf3",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit": {
+      "source_path": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "source_sha256": "5262dbe0caef8be7eb7ae268f85547ab83c3862426b843813cec282f072226fa",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Analysis.UnboundedOperator.StonesTheorem": {
+      "source_path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "source_sha256": "888266ed13f762706d52a17d0a942cd120095397b1696d7600663c45805dc47b",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/StonesTheorem.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability": {
+      "source_path": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "source_sha256": "7794d55d93331e929f751c0d45c3e7f0e24b0d0960311db52aad2a9eb6630a52",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.Awareness.FixedPoint": {
+      "source_path": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+      "source_sha256": "bcf7ec02ecbb98ef9313ea956576f4691f91d87459c61b5db770d177ce5df5f5",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/Awareness/FixedPoint.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.Awareness.PhysProof": {
+      "source_path": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "source_sha256": "fccc89c460203caf952069a00a9a8ace7e27bbf72691bbe9c48bc96011885fa0",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/Awareness/PhysProof.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.Awareness.Rich": {
+      "source_path": "PhysProof/Foundations/Awareness/Rich.lean",
+      "source_sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/Awareness/Rich.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral": {
+      "source_path": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "source_sha256": "9fbb49fd210c0355d0fc8cbd8bc0f88b7fff25a5a741ef01542327f8477aa4ed",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation": {
+      "source_path": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "source_sha256": "478ac72fb158455bc8cd6c59eb080421629f319068a86a9724b3398dc92e7d9d",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection": {
+      "source_path": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "source_sha256": "0be9eec574217babc4e95df2de1f58ef1de0336ec63d270f89b36ab5090cd94b",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.ItFromBit.ItFromBit": {
+      "source_path": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "source_sha256": "04e82b1519ea7bfaa1aa295f14093e31c9a8d25fa24c052ebd31af4148938dca",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/ItFromBit/ItFromBit.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge": {
+      "source_path": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "source_sha256": "8e98923683bdbd42e011dfa4cda3a6d952eeafcfc024adbcd676e3ddcf6d8019",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.Metatheory.SheafOfSorries": {
+      "source_path": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "source_sha256": "cc9b22b2448e5a72789886393bdad20b6968e78d3e6cea77615c6cded7854760",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/Metatheory/SheafOfSorries.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.Metatheory.TaoICM": {
+      "source_path": "PhysProof/Foundations/Metatheory/TaoICM.lean",
+      "source_sha256": "6a73886ab455d6c5f2d93bdfecbe51fba87155f99753779122ce27dd935d0bcf",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/Metatheory/TaoICM.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Foundations.ProofEconomy.Goodhart": {
+      "source_path": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "source_sha256": "6d9f9b0d9c23ce6139403678ab63e52ca6913f49dc3d47ae5590714918dcebde",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Foundations/ProofEconomy/Goodhart.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Geometry.FiberBundle.Connection": {
+      "source_path": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "source_sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/Connection.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Geometry.FiberBundle.UnitaryBundleLift": {
+      "source_path": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "source_sha256": "253bf67ba7d27377a9afb5905a42dd90b26a9e3006f906b82ab513af289c33c1",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/UnitaryBundleLift.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Axioms.CPTTheorem": {
+      "source_path": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "source_sha256": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Axioms/CPTTheorem.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Axioms.HaagKastler": {
+      "source_path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "source_sha256": "b2091a79b95f2e3fadb906d3afde84bacdec86bf91c36afd76532b702dd3bd67",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Axioms/HaagKastler.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Axioms.LCQFT": {
+      "source_path": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "source_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Axioms/LCQFT.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Axioms.Reconstruction": {
+      "source_path": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "source_sha256": "ab3168766b650668dd0d1f85ce702c471002b82dace87f9b4680cd13d71392ca",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Axioms/Reconstruction.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Constructive.ContinuumLimit": {
+      "source_path": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "source_sha256": "a943d5eb345b995bcce444deaf1a3b44813149a49b09c535310629e293a2a407",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/ContinuumLimit.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Constructive.LatticeLimit": {
+      "source_path": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "source_sha256": "15fc7a8c421cf426ea5c8981def47f9dc70ce1ec6dc503688fd45962ff8d8675",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/LatticeLimit.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit": {
+      "source_path": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "source_sha256": "87127063c6a6fd95261305083538edac17df51866179ae53c7c33c658bb131f4",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Constructive.TransferMatrix": {
+      "source_path": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "source_sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/TransferMatrix.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction": {
+      "source_path": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+      "source_sha256": "14d53fe973eadcb0de576e7b9709257215bd2b333947ad49359e8168217eb0d5",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": {
+      "source_path": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "source_sha256": "6d7d31bb8c11a7f4edda0643b9caec7b1a1580b1ec31c3c0e53c8c53f0743a40",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.Quantum.HydrogenForm": {
+      "source_path": "PhysProof/Physics/Quantum/HydrogenForm.lean",
+      "source_sha256": "a459b1afd90cdf1622def51f4a954bdaf3f9a25907c1b1cc86b736956331795e",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/Quantum/HydrogenForm.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Physics.Quantum.SchrodingerEquation": {
+      "source_path": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "source_sha256": "336fa8dbd6196acb766fdca9d91b8d23bc7b99214b61c3660c4176acdb8d5bc8",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Physics/Quantum/SchrodingerEquation.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.DigitalPhysicsBootstrap": {
+      "source_path": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "source_sha256": "7c94ee4c441f074f4bd2e30d0f1084ce6fd5d4eca8cb118a16e37108278de540",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/DigitalPhysicsBootstrap.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.GrandUnification": {
+      "source_path": "PhysProof/Targets/GrandUnification.lean",
+      "source_sha256": "ee65a817e127042c62919712bd8cb15d8effc35c8a0332cc1203f22e790a157f",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/GrandUnification.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.GridAreaLaw": {
+      "source_path": "PhysProof/Targets/GridAreaLaw.lean",
+      "source_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/GridAreaLaw.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.HolographicEntropy": {
+      "source_path": "PhysProof/Targets/HolographicEntropy.lean",
+      "source_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/HolographicEntropy.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.ItFromBitBridge": {
+      "source_path": "PhysProof/Targets/ItFromBitBridge.lean",
+      "source_sha256": "8cb87891064382a4f786956a3a1dc6fa0143a378f69cd6c9eecbda1557a62598",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/ItFromBitBridge.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.ItFromBitUAT": {
+      "source_path": "PhysProof/Targets/ItFromBitUAT.lean",
+      "source_sha256": "134de796c34f85b11ca613cf426a88e70feac26c1fbefd4e5f141eda56dcf4b2",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/ItFromBitUAT.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.MassGapFromLattice": {
+      "source_path": "PhysProof/Targets/MassGapFromLattice.lean",
+      "source_sha256": "238c0a53f33951a2135be2a8a4f29fa317a0a1e3b81e0036f83bb507aa57d116",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/MassGapFromLattice.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.MassGapFromOS": {
+      "source_path": "PhysProof/Targets/MassGapFromOS.lean",
+      "source_sha256": "2910e6a9b0bb2fb5cca7b30e764b7a5c6400f6c087b16784038964523b82fde1",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/MassGapFromOS.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.NeuralVerification": {
+      "source_path": "PhysProof/Targets/NeuralVerification.lean",
+      "source_sha256": "0a4b135ac74e26dc433131f8a3d9a91a1bead2ebf6a11de26c2ed54097b010b3",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/NeuralVerification.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.PregeometryTarget": {
+      "source_path": "PhysProof/Targets/PregeometryTarget.lean",
+      "source_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/PregeometryTarget.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.RiemannHypothesis": {
+      "source_path": "PhysProof/Targets/RiemannHypothesis.lean",
+      "source_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/RiemannHypothesis.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.SpectralGapHierarchy": {
+      "source_path": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "source_sha256": "5252356ae2c27a5e41f7246e90f7393a6b3c5ee081118c2ae1bff9f2ad1a8a45",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/SpectralGapHierarchy.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.SpectralGapUndecidability": {
+      "source_path": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "source_sha256": "47b589eb8beef89688e159e04d19ca31ecbc5757bfad256d7dfca11b8d703852",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/SpectralGapUndecidability.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    },
+    "PhysProof.Targets.YangMillsMassGap": {
+      "source_path": "PhysProof/Targets/YangMillsMassGap.lean",
+      "source_sha256": "095e4fdaadfbc9b17af350fd79bb95b3307e3120dd916c6d6c8d5a92d243615b",
+      "olean_relpath": ".lake/build/lib/lean/PhysProof/Targets/YangMillsMassGap.olean",
+      "olean_sha256": null,
+      "olean_bytes": null
+    }
+  },
+  "cohorts": {
+    "pure_kernel_group": {
+      "declaration_count": 98,
+      "module_count": 36,
+      "modules": [
+        "PhysProof.Algebra.LieGroup.SU2Irreps",
+        "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+        "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+        "PhysProof.Foundations.Awareness.FixedPoint",
+        "PhysProof.Foundations.Awareness.PhysProof",
+        "PhysProof.Foundations.Awareness.Rich",
+        "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+        "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+        "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+        "PhysProof.Foundations.ItFromBit.ItFromBit",
+        "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+        "PhysProof.Foundations.Metatheory.SheafOfSorries",
+        "PhysProof.Foundations.Metatheory.TaoICM",
+        "PhysProof.Foundations.ProofEconomy.Goodhart",
+        "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+        "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+        "PhysProof.Physics.QFT.Axioms.HaagKastler",
+        "PhysProof.Physics.QFT.Axioms.Reconstruction",
+        "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+        "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+        "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+        "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+        "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+        "PhysProof.Physics.Quantum.HydrogenForm",
+        "PhysProof.Physics.Quantum.SchrodingerEquation",
+        "PhysProof.Targets.DigitalPhysicsBootstrap",
+        "PhysProof.Targets.HolographicEntropy",
+        "PhysProof.Targets.ItFromBitBridge",
+        "PhysProof.Targets.ItFromBitUAT",
+        "PhysProof.Targets.NeuralVerification",
+        "PhysProof.Targets.PregeometryTarget",
+        "PhysProof.Targets.RiemannHypothesis",
+        "PhysProof.Targets.SpectralGapHierarchy",
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ],
+      "declarations": [
+        "PhysProof.continuous_gapExtended_unconditional",
+        "PhysProof.HolographicEntropy.bousso_covariant_entropy_bound_unconditional",
+        "PhysProof.spectralGenerator_restriction_borel_unconditional",
+        "PhysProof.cpt_theorem",
+        "PhysProof.ProofEconomy.common_optimum_of_faithfulProxy",
+        "PhysProof.neural_extends_bf_gap_detection",
+        "PhysProof.Awareness.physproof_isAwareRich",
+        "PhysProof.PregeometryTarget.the_bootstrap_unconditional",
+        "PhysProof.bit_implies_it_unconditional",
+        "PhysProof.HolographicEntropy.casini_bekenstein_from_relative_entropy_unconditional",
+        "PhysProof.hasGap_iff_finiteSpectrumHasGap",
+        "PhysProof.continuous_gapExtendedScalar_unconditional",
+        "PhysProof.Metatheory.TaoICM.indigestion_unconditional",
+        "PhysProof.PregeometryTarget.gravity_to_matter_unconditional_strong",
+        "PhysProof.SU2Irreps.clebschGordanDecomp",
+        "PhysProof.spectralGenerator_extends_borel",
+        "PhysProof.GaussianCharFunctionHolds.placeholder",
+        "PhysProof.spectrum_avoids_gap",
+        "PhysProof.HolographicEntropy.holographic_principle_unconditional",
+        "PhysProof.hydrogen_hamiltonian_selfadjoint",
+        "PhysProof.OS_reconstruction",
+        "PhysProof.PregeometryTarget.pregeometry_thesis_unconditional",
+        "PhysProof.every_continuous_observable_is_digital",
+        "PhysProof.it_from_bit_bridge",
+        "PhysProof.Constructive.yang_mills_continuum_limit",
+        "PhysProof.it_from_bit_bridge_unconditional",
+        "PhysProof.spectralGapMatrix_n4_continuous_unconditional",
+        "PhysProof.spectrum_avoids_gapB_unconditional",
+        "PhysProof.spectral_gap_hierarchy",
+        "PhysProof.it_from_bit_not_LHV",
+        "PhysProof.OS_massGap_implies_Wightman_massGap",
+        "PhysProof.it_from_bit_uat",
+        "PhysProof.KraftInequalityHolds.placeholder",
+        "PhysProof.Constructive.transferMatrix_positive",
+        "PhysProof.PregeometryTarget.geometry_to_gravity_unconditional",
+        "PhysProof.Awareness.physproof_alphabetizer_has_kleene_fixed_point_unconditional",
+        "PhysProof.cpt_implies_equal_masses",
+        "PhysProof.stones_theorem_forward_borel_unconditional",
+        "PhysProof.Awareness.physproof_isAware",
+        "PhysProof.universal_approximation_certified_unconditional",
+        "PhysProof.distribution_extension_exists_unconditional",
+        "PhysProof.atoms_form_crystals",
+        "PhysProof.PregeometryTarget.geometry_to_gravity_unconditional_strong",
+        "PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3_unconditional",
+        "PhysProof.truncation_eigenvalue_upper_bound",
+        "PhysProof.PregeometryTarget.bits_to_geometry_unconditional_strong",
+        "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+        "PhysProof.UnitaryBundleLift.isTransport_endpoint",
+        "PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3",
+        "PhysProof.spectral_gap_hierarchy_unconditional",
+        "PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional",
+        "PhysProof.PregeometryTarget.universe_bit_count_bound_unconditional",
+        "PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional",
+        "PhysProof.UAT_certified_unconditional_n1",
+        "PhysProof.spectrum_avoids_gap_unconditional",
+        "PhysProof.spectralGenerator_extends_borel_unconditional",
+        "PhysProof.timeOrderedProduct_causal_factorization_unconditional",
+        "PhysProof.GaussianCharFunctionHolds.placeholder_unconditional",
+        "PhysProof.it_from_bit_bridgeB_unconditional",
+        "PhysProof.Constructive.thermodynamic_limit_preserves_gap",
+        "PhysProof.Constructive.thermodynamic_limit_preserves_OS",
+        "PhysProof.distribution_extension_exists",
+        "PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin",
+        "PhysProof.Awareness.physproof_alphabetizer_has_kleene_fixed_point",
+        "PhysProof.Awareness.physproof_isAware_unconditional",
+        "PhysProof.it_from_bit_bridgeB",
+        "PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_unconditional",
+        "PhysProof.Constructive.thermodynamic_limit_exists",
+        "PhysProof.wightman_to_haagKastler",
+        "PhysProof.HolographicEntropy.entanglement_is_geometry_unconditional",
+        "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
+        "PhysProof.RiemannHypothesis.riemannHypothesis_conditional",
+        "PhysProof.Metatheory.SheafOfSorries.H0_global_sections_unconditional",
+        "PhysProof.truncation_eigenvalue_upper_bound_unconditional",
+        "PhysProof.universal_approximation_certified",
+        "PhysProof.it_from_bit",
+        "PhysProof.it_from_bit_uat_continuous",
+        "PhysProof.Awareness.physproof_isAwareRich_to_declared",
+        "PhysProof.universal_approximation_scalar_unconditional",
+        "PhysProof.spectralGapMatrix_continuous_unconditional",
+        "PhysProof.it_from_bit_not_LHV_unconditional",
+        "PhysProof.spectralGenerator_restriction_borel",
+        "PhysProof.spectral_gap_halting_reduction",
+        "PhysProof.atoms_form_crystals_unconditional",
+        "PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_unconditional",
+        "PhysProof.stones_theorem_forward_borel",
+        "PhysProof.PregeometryTarget.gravity_to_matter_unconditional",
+        "PhysProof.PregeometryTarget.bits_to_geometry_unconditional",
+        "PhysProof.spectralGapMatrix_n2_continuous_unconditional",
+        "PhysProof.latticeGapSurvivesContinuumLimit",
+        "PhysProof.spectralGapMatrix_n3_continuous_unconditional",
+        "PhysProof.stones_theorem",
+        "PhysProof.spectrum_avoids_gapB",
+        "PhysProof.KraftInequalityHolds.placeholder_unconditional",
+        "PhysProof.PregeometryTarget.pregeometry_thesis_unconditional_strong",
+        "PhysProof.OSReconstructionWithMassGapProperty.exists_pos_gap",
+        "PhysProof.stones_theorem_unconditional",
+        "PhysProof.neural_extends_bf_gap_detection_unconditional"
+      ],
+      "export_command": "lake env leanexport PhysProof.Algebra.LieGroup.SU2Irreps PhysProof.Analysis.FunctionalIntegral.GaussianMeasure PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit PhysProof.Analysis.UnboundedOperator.StonesTheorem PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability PhysProof.Foundations.Awareness.FixedPoint PhysProof.Foundations.Awareness.PhysProof PhysProof.Foundations.Awareness.Rich PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral PhysProof.Foundations.ComputableAnalysis.NeuralApproximation PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection PhysProof.Foundations.ItFromBit.ItFromBit PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge PhysProof.Foundations.Metatheory.SheafOfSorries PhysProof.Foundations.Metatheory.TaoICM PhysProof.Foundations.ProofEconomy.Goodhart PhysProof.Geometry.FiberBundle.UnitaryBundleLift PhysProof.Physics.QFT.Axioms.CPTTheorem PhysProof.Physics.QFT.Axioms.HaagKastler PhysProof.Physics.QFT.Axioms.Reconstruction PhysProof.Physics.QFT.Constructive.ContinuumLimit PhysProof.Physics.QFT.Constructive.LatticeLimit PhysProof.Physics.QFT.Constructive.ThermodynamicLimit PhysProof.Physics.QFT.Constructive.TransferMatrix PhysProof.Physics.QFT.Renormalization.EpsteinGlaser PhysProof.Physics.Quantum.HydrogenForm PhysProof.Physics.Quantum.SchrodingerEquation PhysProof.Targets.DigitalPhysicsBootstrap PhysProof.Targets.HolographicEntropy PhysProof.Targets.ItFromBitBridge PhysProof.Targets.ItFromBitUAT PhysProof.Targets.NeuralVerification PhysProof.Targets.PregeometryTarget PhysProof.Targets.RiemannHypothesis PhysProof.Targets.SpectralGapHierarchy PhysProof.Targets.SpectralGapUndecidability -- PhysProof.continuous_gapExtended_unconditional PhysProof.HolographicEntropy.bousso_covariant_entropy_bound_unconditional PhysProof.spectralGenerator_restriction_borel_unconditional PhysProof.cpt_theorem PhysProof.ProofEconomy.common_optimum_of_faithfulProxy PhysProof.neural_extends_bf_gap_detection PhysProof.Awareness.physproof_isAwareRich PhysProof.PregeometryTarget.the_bootstrap_unconditional PhysProof.bit_implies_it_unconditional PhysProof.HolographicEntropy.casini_bekenstein_from_relative_entropy_unconditional PhysProof.hasGap_iff_finiteSpectrumHasGap PhysProof.continuous_gapExtendedScalar_unconditional PhysProof.Metatheory.TaoICM.indigestion_unconditional PhysProof.PregeometryTarget.gravity_to_matter_unconditional_strong PhysProof.SU2Irreps.clebschGordanDecomp PhysProof.spectralGenerator_extends_borel PhysProof.GaussianCharFunctionHolds.placeholder PhysProof.spectrum_avoids_gap PhysProof.HolographicEntropy.holographic_principle_unconditional PhysProof.hydrogen_hamiltonian_selfadjoint PhysProof.OS_reconstruction PhysProof.PregeometryTarget.pregeometry_thesis_unconditional PhysProof.every_continuous_observable_is_digital PhysProof.it_from_bit_bridge PhysProof.Constructive.yang_mills_continuum_limit PhysProof.it_from_bit_bridge_unconditional PhysProof.spectralGapMatrix_n4_continuous_unconditional PhysProof.spectrum_avoids_gapB_unconditional PhysProof.spectral_gap_hierarchy PhysProof.it_from_bit_not_LHV PhysProof.OS_massGap_implies_Wightman_massGap PhysProof.it_from_bit_uat PhysProof.KraftInequalityHolds.placeholder PhysProof.Constructive.transferMatrix_positive PhysProof.PregeometryTarget.geometry_to_gravity_unconditional PhysProof.Awareness.physproof_alphabetizer_has_kleene_fixed_point_unconditional PhysProof.cpt_implies_equal_masses PhysProof.stones_theorem_forward_borel_unconditional PhysProof.Awareness.physproof_isAware PhysProof.universal_approximation_certified_unconditional PhysProof.distribution_extension_exists_unconditional PhysProof.atoms_form_crystals PhysProof.PregeometryTarget.geometry_to_gravity_unconditional_strong PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3_unconditional PhysProof.truncation_eigenvalue_upper_bound PhysProof.PregeometryTarget.bits_to_geometry_unconditional_strong PhysProof.RiemannHypothesis.berryKeatingConjecture PhysProof.UnitaryBundleLift.isTransport_endpoint PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3 PhysProof.spectral_gap_hierarchy_unconditional PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional PhysProof.PregeometryTarget.universe_bit_count_bound_unconditional PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional PhysProof.UAT_certified_unconditional_n1 PhysProof.spectrum_avoids_gap_unconditional PhysProof.spectralGenerator_extends_borel_unconditional PhysProof.timeOrderedProduct_causal_factorization_unconditional PhysProof.GaussianCharFunctionHolds.placeholder_unconditional PhysProof.it_from_bit_bridgeB_unconditional PhysProof.Constructive.thermodynamic_limit_preserves_gap PhysProof.Constructive.thermodynamic_limit_preserves_OS PhysProof.distribution_extension_exists PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin PhysProof.Awareness.physproof_alphabetizer_has_kleene_fixed_point PhysProof.Awareness.physproof_isAware_unconditional PhysProof.it_from_bit_bridgeB PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_unconditional PhysProof.Constructive.thermodynamic_limit_exists PhysProof.wightman_to_haagKastler PhysProof.HolographicEntropy.entanglement_is_geometry_unconditional PhysProof.Constructive.yang_mills_continuum_limit_unconditional PhysProof.RiemannHypothesis.riemannHypothesis_conditional PhysProof.Metatheory.SheafOfSorries.H0_global_sections_unconditional PhysProof.truncation_eigenvalue_upper_bound_unconditional PhysProof.universal_approximation_certified PhysProof.it_from_bit PhysProof.it_from_bit_uat_continuous PhysProof.Awareness.physproof_isAwareRich_to_declared PhysProof.universal_approximation_scalar_unconditional PhysProof.spectralGapMatrix_continuous_unconditional PhysProof.it_from_bit_not_LHV_unconditional PhysProof.spectralGenerator_restriction_borel PhysProof.spectral_gap_halting_reduction PhysProof.atoms_form_crystals_unconditional PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_unconditional PhysProof.stones_theorem_forward_borel PhysProof.PregeometryTarget.gravity_to_matter_unconditional PhysProof.PregeometryTarget.bits_to_geometry_unconditional PhysProof.spectralGapMatrix_n2_continuous_unconditional PhysProof.latticeGapSurvivesContinuumLimit PhysProof.spectralGapMatrix_n3_continuous_unconditional PhysProof.stones_theorem PhysProof.spectrum_avoids_gapB PhysProof.KraftInequalityHolds.placeholder_unconditional PhysProof.PregeometryTarget.pregeometry_thesis_unconditional_strong PhysProof.OSReconstructionWithMassGapProperty.exists_pos_gap PhysProof.stones_theorem_unconditional PhysProof.neural_extends_bf_gap_detection_unconditional > /tmp/capstone_kernel_replay_rc2/pure_98.export",
+      "check_command": "lake check --paranoid --from-export=/tmp/capstone_kernel_replay_rc2/pure_98.export",
+      "export_bytes": 650368022,
+      "export_sha256": "b0037ec28c000b0555b18df4cc71414023106f6d60391c3f4f23e808ded005fe",
+      "log_path": "META/gemini-rc2-integration-2026-10-31/pure_98_paranoid.log",
+      "log_sha256": "c0b7cad3d7ae28d2775ef4e1dbcc579a15b7d630edbeee7228a6b030cf1168a6",
+      "exit_code": 0,
+      "six_checker_verdict": "ALL 6 CHECKERS ACCEPT (Lean paranoid, lean4lean [77,205 decls], nanoda, con-leche [77,204 file records + 59 in-process inductive records], con-ron [77,204 file records + 59 in-process inductive records], Lean default)"
+    },
+    "project_axiom_bearing_group": {
+      "declaration_count": 45,
+      "module_count": 16,
+      "modules": [
+        "PhysProof.Algebra.LieGroup.SU2Irreps",
+        "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+        "PhysProof.Physics.QFT.Axioms.HaagKastler",
+        "PhysProof.Physics.QFT.Axioms.LCQFT",
+        "PhysProof.Physics.QFT.Axioms.Reconstruction",
+        "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+        "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+        "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+        "PhysProof.Physics.Quantum.SchrodingerEquation",
+        "PhysProof.Targets.GrandUnification",
+        "PhysProof.Targets.HolographicEntropy",
+        "PhysProof.Targets.MassGapFromLattice",
+        "PhysProof.Targets.MassGapFromOS",
+        "PhysProof.Targets.PregeometryTarget",
+        "PhysProof.Targets.SpectralGapUndecidability",
+        "PhysProof.Targets.YangMillsMassGap"
+      ],
+      "declarations": [
+        "PhysProof.mass_gap_universality",
+        "PhysProof.PregeometryTarget.gravity_to_matter",
+        "PhysProof.LCQFT.minkowski_recovers_poincare",
+        "PhysProof.PregeometryTarget.geometry_to_gravity",
+        "PhysProof.lattice_to_wightman_unconditional_strong",
+        "PhysProof.HolographicEntropy.entanglement_is_geometry",
+        "PhysProof.yang_mills_existence_and_mass_gap",
+        "PhysProof.PregeometryTarget.pregeometry_thesis",
+        "PhysProof.os_reconstruction_with_mass_gap_unconditional",
+        "PhysProof.grand_unified_bootstrap_unconditional",
+        "PhysProof.PregeometryTarget.the_bootstrap",
+        "PhysProof.freeScalarField_massGap_unconditional",
+        "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
+        "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+        "PhysProof.lattice_to_wightman_unconditional",
+        "PhysProof.grand_unified_proof_su5",
+        "PhysProof.LCQFT.minkowski_recovers_poincare_unconditional",
+        "PhysProof.OS_reconstruction_unconditional",
+        "PhysProof.spectral_gap_halting_reduction_unconditional",
+        "PhysProof.cpt_implies_equal_masses_unconditional",
+        "PhysProof.Constructive.transferMatrix_positive_unconditional",
+        "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+        "PhysProof.HolographicEntropy.casini_bekenstein_from_relative_entropy",
+        "PhysProof.cpt_theorem_unconditional",
+        "PhysProof.SU2Irreps.clebschGordanDecomp_unconditional",
+        "PhysProof.wightman_to_haagKastler_unconditional",
+        "PhysProof.PregeometryTarget.bits_to_geometry",
+        "PhysProof.LCQFT.relative_cauchy_evolution",
+        "PhysProof.grand_unified_proof_spin10_unconditional",
+        "PhysProof.PregeometryTarget.universe_bit_count_bound",
+        "PhysProof.mass_gap_universality_unconditional",
+        "PhysProof.grand_unified_proof_spin10",
+        "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+        "PhysProof.lattice_to_wightman",
+        "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski",
+        "PhysProof.grand_unified_bootstrap",
+        "PhysProof.OS_massGap_implies_Wightman_massGap_unconditional",
+        "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
+        "PhysProof.yang_mills_3d_mass_gap_unconditional",
+        "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional",
+        "PhysProof.HolographicEntropy.bousso_covariant_entropy_bound",
+        "PhysProof.os_reconstruction_with_mass_gap",
+        "PhysProof.HolographicEntropy.holographic_principle",
+        "PhysProof.grand_unified_proof_su5_unconditional",
+        "PhysProof.yang_mills_3d_mass_gap"
+      ],
+      "export_command": "lake env leanexport PhysProof.Algebra.LieGroup.SU2Irreps PhysProof.Physics.QFT.Axioms.CPTTheorem PhysProof.Physics.QFT.Axioms.HaagKastler PhysProof.Physics.QFT.Axioms.LCQFT PhysProof.Physics.QFT.Axioms.Reconstruction PhysProof.Physics.QFT.Constructive.ThermodynamicLimit PhysProof.Physics.QFT.Constructive.TransferMatrix PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction PhysProof.Physics.Quantum.SchrodingerEquation PhysProof.Targets.GrandUnification PhysProof.Targets.HolographicEntropy PhysProof.Targets.MassGapFromLattice PhysProof.Targets.MassGapFromOS PhysProof.Targets.PregeometryTarget PhysProof.Targets.SpectralGapUndecidability PhysProof.Targets.YangMillsMassGap -- PhysProof.mass_gap_universality PhysProof.PregeometryTarget.gravity_to_matter PhysProof.LCQFT.minkowski_recovers_poincare PhysProof.PregeometryTarget.geometry_to_gravity PhysProof.lattice_to_wightman_unconditional_strong PhysProof.HolographicEntropy.entanglement_is_geometry PhysProof.yang_mills_existence_and_mass_gap PhysProof.PregeometryTarget.pregeometry_thesis PhysProof.os_reconstruction_with_mass_gap_unconditional PhysProof.grand_unified_bootstrap_unconditional PhysProof.PregeometryTarget.the_bootstrap PhysProof.freeScalarField_massGap_unconditional PhysProof.LCQFT.relative_cauchy_evolution_unconditional PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional PhysProof.lattice_to_wightman_unconditional PhysProof.grand_unified_proof_su5 PhysProof.LCQFT.minkowski_recovers_poincare_unconditional PhysProof.OS_reconstruction_unconditional PhysProof.spectral_gap_halting_reduction_unconditional PhysProof.cpt_implies_equal_masses_unconditional PhysProof.Constructive.transferMatrix_positive_unconditional PhysProof.yang_mills_existence_and_mass_gap_unconditional PhysProof.HolographicEntropy.casini_bekenstein_from_relative_entropy PhysProof.cpt_theorem_unconditional PhysProof.SU2Irreps.clebschGordanDecomp_unconditional PhysProof.wightman_to_haagKastler_unconditional PhysProof.PregeometryTarget.bits_to_geometry PhysProof.LCQFT.relative_cauchy_evolution PhysProof.grand_unified_proof_spin10_unconditional PhysProof.PregeometryTarget.universe_bit_count_bound PhysProof.mass_gap_universality_unconditional PhysProof.grand_unified_proof_spin10 PhysProof.Constructive.thermodynamic_limit_exists_unconditional PhysProof.lattice_to_wightman PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski PhysProof.grand_unified_bootstrap PhysProof.OS_massGap_implies_Wightman_massGap_unconditional PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional PhysProof.yang_mills_3d_mass_gap_unconditional PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional PhysProof.HolographicEntropy.bousso_covariant_entropy_bound PhysProof.os_reconstruction_with_mass_gap PhysProof.HolographicEntropy.holographic_principle PhysProof.grand_unified_proof_su5_unconditional PhysProof.yang_mills_3d_mass_gap > /tmp/capstone_kernel_replay_rc2/axiom_44.export",
+      "check_command": "lake check --paranoid --from-export=/tmp/capstone_kernel_replay_rc2/axiom_44.export",
+      "export_bytes": 763552400,
+      "export_sha256": "9ba39155d0afb3a7f02d1e405fbf09a1faf2f0712fc03e73aad1051043c88d51",
+      "log_path": "META/gemini-rc2-integration-2026-10-31/axiom_44_paranoid.log",
+      "log_filename_note": "Historical filename axiom_44_paranoid.log retained; actual cohort size is 45 declarations across 16 modules.",
+      "log_sha256": "73edb3c5ccb8dab6db558176449860fdcb10640984f84ad3dbbde82337ab3b23",
+      "exit_code": 1,
+      "checker_verdict": "Lean paranoid, lean4lean (80,382 decls), and Lean default ACCEPT; nanoda rejects and panics (exit 101) on missing nonstandard axiom declarations; con-leche and con-ron reject/decline nonstandard axioms."
+    },
+    "sorryAx_bearing_group": {
+      "declaration_count": 6,
+      "module_count": 5,
+      "modules": [
+        "PhysProof.Foundations.Metatheory.SheafOfSorries",
+        "PhysProof.Geometry.FiberBundle.Connection",
+        "PhysProof.Physics.QFT.Axioms.LCQFT",
+        "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+        "PhysProof.Targets.GridAreaLaw"
+      ],
+      "declarations": [
+        "PhysProof.latticeGapSurvivesContinuumLimit_unconditional",
+        "PhysProof.GridAreaLaw.uniform_area_law_unconditional",
+        "PhysProof.horizontalLift_exists_unconditional",
+        "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+        "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
+        "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional"
+      ],
+      "export_command": "lake env leanexport PhysProof.Foundations.Metatheory.SheafOfSorries PhysProof.Geometry.FiberBundle.Connection PhysProof.Physics.QFT.Axioms.LCQFT PhysProof.Physics.QFT.Constructive.LatticeLimit PhysProof.Targets.GridAreaLaw -- PhysProof.latticeGapSurvivesContinuumLimit_unconditional PhysProof.GridAreaLaw.uniform_area_law_unconditional PhysProof.horizontalLift_exists_unconditional PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional > /tmp/capstone_kernel_replay_rc2/sorry_7.export",
+      "check_command": "lake check --paranoid --from-export=/tmp/capstone_kernel_replay_rc2/sorry_7.export",
+      "export_bytes": 198179955,
+      "export_sha256": "540c3920b47ebf36aaeb58396d4d519693af75b34043a240c8f9227fad16b7dc",
+      "log_path": "META/gemini-rc2-integration-2026-10-31/sorry_7_paranoid.log",
+      "log_filename_note": "Historical filename sorry_7_paranoid.log retained; actual cohort size is 6 declarations across 5 modules.",
+      "log_sha256": "89593a07bab77e716364011a24b57089c417e7838890ee79c0e0610eb16d2fc7",
+      "exit_code": 1,
+      "checker_verdict": "Lean paranoid, lean4lean (36,527 decls), and Lean default ACCEPT; nanoda rejects and panics (exit 101) on missing sorryAx/project declarations; con-leche and con-ron decline nonstandard axioms and skip 6 sorryAx declarations."
+    }
+  }
+}

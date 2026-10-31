@@ -1155,3 +1155,12 @@ All six stale active claims from sessions `983` and `1011` (`s983-val-cognition-
 ## 5. Status of the Three `4.30.0-rc1` Documentation Files
 
 Skipped per directive (`"Update the three docs that still say 4.30.0-rc1 only if Claude's publish thread has not already claimed them in the registry; otherwise skip and say so"`): Claude's publish thread already claimed `docs/MATHLIB-BLOCKERS-REPORT.md` and `META/claude-project/PROJECT-INSTRUCTIONS.md` under task `claude-rc2-version-docs-2026-10-31` and submitted commit `748a0482368e4d812e940b153dc99f8c0ab3decd` updating `README.md`, `docs/GOTCHAS.md`, `docs/MATHLIB-BLOCKERS-REPORT.md`, and `META/claude-project/PROJECT-INSTRUCTIONS.md`.
+
+### Source-to-Export Binding Receipt & Peer Review Refinements (`export-binding-receipt.json`)
+
+Following Codex's peer review (`META/codex-rc2-audit-2026-10-31/quantuminfo/peer-kernel-review/report.md`), `export-binding-receipt.json` records:
+- Exact cohort declaration & module counts: **98 pure-kernel declarations across 36 modules**, **45 project-axiom-bearing declarations across 16 modules** (logged in `axiom_44_paranoid.log`), and **6 `sorryAx`-bearing declarations across 5 modules** (logged in `sorry_7_paranoid.log`), totaling **149 distinct declarations across 44 modules**.
+- Checker count note on the pure-kernel export: `lean4lean` reports `77,205` declarations; `con-leche` and `con-ron` report `77,204` file records plus 2 inductive blocks (`Lean.Syntax` and `PhysProof.BFInstruction`, 59 generated records) modeled in-process and checked by the fold.
+- Exact `nanoda`, `con-leche`, and `con-ron` outcomes on the two non-pure cohorts (`nanoda` exits 101 when encountering stripped non-standard axioms or `sorryAx`; `con-leche` and `con-ron` decline non-standard axioms and skip `sorryAx` declarations; none of those outcomes discharges the project axioms or `sorryAx`).
+- Exact Git `%P` parent arrays in `integration-record.json` (`merge_order[].parents`) alongside `logical_predecessors`.
+- Source SHA-256, compiled `.olean` SHA-256 and byte sizes for all 44 modules, checker executable SHA-256 digests, and exact `leanexport` / `lake check --paranoid --from-export` command lines binding the 3 exports to their committed logs.
