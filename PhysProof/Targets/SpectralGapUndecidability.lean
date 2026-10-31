@@ -32,7 +32,8 @@ links:
 
 **What it is:** A breakthrough theorem from quantum information theory which proves that determining if an arbitrary 2D quantum lattice spin model has a spectral gap (or is gapless) is Turing-undecidable.
 
-**Role in PhysProof:** Lives in `PhysProof/Targets/`. It marks the theoretical limit of automated physics proving.
+**Role in PhysProof:** Lives in `PhysProof/Targets/`. It marks the theoretical limit of automated
+physics proving.
 
 This file states the theorem that determining whether an arbitrary
 lattice Hamiltonian has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))
@@ -186,7 +187,8 @@ PAPER: Standard linear algebra; effectivity of algebraic number arithmetic
 
 /- NARRATIVE
 This file formalizes, in conditional form, the remarkable 2015 result of Cubitt,
-Perez-Garcia, and Wolf showing that no algorithm can determine whether an arbitrary quantum material has a spectral gap
+Perez-Garcia, and Wolf showing that no algorithm can determine whether an arbitrary quantum material
+has a spectral gap
 -- the energy difference between ground and first excited states that governs whether a
 material is a conductor or insulator. The formalization follows the Nature 528 paper and
 its 146-page arXiv companion (1502.04573), structuring the problem around a concrete

@@ -851,7 +851,8 @@ The Lean statement does not encode this. `ClebschGordanEquivariantIso j1 j2`
 is an opaque `Type` with no stated relation to SU(2) or its
 representations, and the body applies the named Mathlib-debt axiom
 `clebschGordan_equivariant_iso_inhabited_axiom`, so the Lean statement
-(inhabitation of that opaque type) holds only because that axiom asserts it. "Unconditional" means only that there are no hypotheses.
+(inhabitation of that opaque type) holds only because that axiom asserts it. "Unconditional" means
+only that there are no hypotheses.
 The `clebschGordanVecLinearEquiv` below is a choice-based basis reindexing
 and does not discharge this statement.
 

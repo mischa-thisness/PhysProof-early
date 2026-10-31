@@ -169,7 +169,8 @@ of a QFT must produce a structure satisfying these axioms.
 - `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs
 - `smearedWightmanFunction` : the smeared n-point function (fully defined)
 - `applyFieldOps`           : iterate field operators on a domain vector
-- `fourthHaarMoment_SUN`    : the constant 2, recorded as the literature value of <|tr U|^4>_Haar for SU(N), N >= 2 (no Haar integral is formalized)
+- `fourthHaarMoment_SUN`    : the constant 2, recorded as the literature value of <|tr U|^4>_Haar
+  for SU(N), N >= 2 (no Haar integral is formalized)
 
 ## Sorry status
 
@@ -182,7 +183,9 @@ The `schwingerDysonCondition` is a genuine Prop since s799: the smeared field
 equation W₂(D f, g) = -i ∫ f·g with the D-applied test function pinned pointwise
 (the pre-s799 form was universally true via a junk witness — 2026-08-06 audit P0 §1).
 The `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition`.
-The `isNonGaussian_implies_isNontrivial` statement was FALSE (counterexample: 1D Hilbert space with scalar field) and was removed in session 193; the correct version is `isNonGaussian_implies_field_nonzero` (proved).
+The `isNonGaussian_implies_isNontrivial` statement was FALSE (counterexample: 1D Hilbert space with
+scalar field) and was removed in session 193; the correct version is
+`isNonGaussian_implies_field_nonzero` (proved).
 The remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,
 `smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.
 -/

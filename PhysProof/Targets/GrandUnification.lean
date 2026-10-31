@@ -47,7 +47,8 @@ information-theoretic self-reference form a coherent mathematical framework.
 
 * `grand_unified_proof_su5` — SU(5) Georgi-Glashow capstone
 * `grand_unified_proof_spin10` — Spin(10) capstone
-* `mass_gap_universality` — a mass gap for every compact simple G gives the QCD, SU(5) and Spin(10) mass gaps
+* `mass_gap_universality` — a mass gap for every compact simple G gives the QCD, SU(5) and Spin(10)
+  mass gaps
 * `grand_unified_bootstrap` — the self-referential closure
 
 ## Status
@@ -130,9 +131,10 @@ namespace PhysProof
 /-!
 ### Bridge: SpecialUnitaryGroup n ≃* ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)
 
-PhysProof's `SpecialUnitaryGroup n` (defined in MatrixLieGroup.lean) carries the
-proved `CompactSimpleLieGroup` instance `instCompactSimpleLieGroupSU` from
-SOConnectivity.lean. The GUT files use
+PhysProof proves `CompactSimpleLieGroup (SpecialUnitaryGroup n)` for `2 ≤ n` as
+`instCompactSimpleLieGroupSU n hn` in SOConnectivity.lean (`SpecialUnitaryGroup n`
+is defined in MatrixLieGroup.lean); it is a `def` taking `hn : 2 ≤ n` explicitly,
+not a registered instance. The GUT files use
 Mathlib's `Matrix.specialUnitaryGroup (Fin n) ℂ`. These are subtypes of the same
 matrix type with propositionally equivalent predicates:
 
@@ -194,7 +196,8 @@ theorem suEquiv_one (n : ℕ) :
     multiplication and of conjugate transpose). `compact`, `connected` and `t2`
     are carried over from `SpecialUnitaryGroup n` through `suHomeomorph`/`suEquiv`.
     `non_abelian`, `simple` and `noSmallSubgroups` are transferred from the
-    in-house instance `instCompactSimpleLieGroupSU` (SOConnectivity.lean).
+    in-house definition `instCompactSimpleLieGroupSU n hn` (SOConnectivity.lean;
+    a `def` with the bound `hn` explicit, not a registered instance).
     No field uses `sorry`. `#print axioms` lists only `propext`,
     `Classical.choice` and `Quot.sound`. -/
 -- Keep the dimension bound explicit; the concrete SU3 and SU5 instances below

@@ -437,7 +437,9 @@ open Matrix in
       `Matrix.PosSemidef`, using a lifted-vector argument.
     * `gaussianMeasureOnH b m S := (multivariateGaussian m S).map b.repr.symm`
       produces the measure on `H` itself; its `IsProbabilityMeasure`
-      instance follows from `Measure.isProbabilityMeasure_map`.
+      instance `gaussianMeasureOnH_isProbabilityMeasure` is proved by
+      unfolding and `infer_instance`, which finds Mathlib's
+      `MeasureTheory.instIsProbabilityMeasureMap`.
     * The `charFun` identity follows from `integral_map` plus the
       isometry inner-product flip (`LinearIsometryEquiv.inner_map_eq_flip`,
       `…inner_map_map`) plus

@@ -145,7 +145,8 @@ PAPER: Reed & Simon Vol I, Theorem VIII.5(d)
 /- NARRATIVE
 This file holds supporting infrastructure for the spectral theorem for unbounded
 self-adjoint operators on Hilbert space (the theorem itself, proved, is
-`BoundedTransformLift.spectral_theoremB` in SpectralUniqueness.lean), the result that decomposes every quantum observable into its measurable spectrum
+`BoundedTransformLift.spectral_theoremB` in SpectralUniqueness.lean), the result that decomposes
+every quantum observable into its measurable spectrum
 and without which the Yang-Mills mass gap cannot even be stated. The proved route follows
 Reed and Simon (Vol. I, Thm VIII.4-6) via the bounded transform: given an unbounded
 self-adjoint T, one forms B = T(I + T^2)^{-1/2}, builds the Borel-grade spectral measure
@@ -155,7 +156,8 @@ along t -> t/sqrt(1 - t^2), the (-1,1) -> R leg (`fwdBoundedTransformFun`), to g
 spectral PVM of T (`BoundedTransformLift.spectralBorelPVMUnbounded`). This file's former
 `constructSpectralPVM` pushed forward along the inverse map
 psi(lambda) = lambda/sqrt(1 + lambda^2) instead, which puts all of the mass in (-1,1);
-that is the structural finding recorded below. The deleted uniqueness route in this file proceeded by a resolvent argument — two PVMs representing the same
+that is the structural finding recorded below. The deleted uniqueness route in this file proceeded
+by a resolvent argument — two PVMs representing the same
 operator must yield identical resolvent integrals for all z with nonzero imaginary part —
 combined with a Pythagorean orthogonality trick that extracts Cauchy sequences from
 monotone bounded norm-squared sums. In physics, this theorem underpins every spectral
@@ -163,7 +165,8 @@ decomposition: it lets one rigorously ask whether the Hamiltonian's spectrum has
 {0} union [Delta, infinity) for positive Delta, and it defines the time evolution
 e^{-iHt} and partition function e^{-beta H} required by constructive QFT. The module
 contains no `sorry` and declares no axiom. The theorem-level results that earlier versions of
-this paragraph counted as proved are no longer in the file: `spectral_theorem` was deleted s797 (its proved successor is
+this paragraph counted as proved are no longer in the file: `spectral_theorem` was deleted s797 (its
+proved successor is
 `BoundedTransformLift.spectral_theoremB`, SpectralUniqueness.lean), `spectralMeasure_unique`
 was deleted s839 with the warrant-empty legacy chain, and `cauchySeq_tfc` and
 `functionalCalculus_polynomial` were deleted s905 (road-001 steps B and A; the pure-kernel
@@ -1197,7 +1200,8 @@ private theorem one_plus_z_resolvent_bdd {z : ℂ} (hz : z.im ≠ 0) :
   and rz(k) · k = k/(k-z) = 1 + z/(k-z) = 1 + z · rz(k).
 
   This identity was the key algebraic fact for the former
-  ib_resolvent_left_inverse (no longer in the tree): it shows that the step approximations of rz·tfc(id,n) agree with those of
+  ib_resolvent_left_inverse (no longer in the tree): it shows that the step approximations of
+  rz·tfc(id,n) agree with those of
   h(t) = 1 + z·rz(t) at all integer points |k| ≤ n. -/
 private theorem resolventFun_mul_tfc_eq_at_real {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
     (t : ℝ) (ht : ‖(t : ℂ)‖ ≤ (n : ℝ)) :

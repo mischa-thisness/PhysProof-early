@@ -1437,7 +1437,8 @@ this helper assembles an `InfiniteVolumeLimitData`:
 - Schwinger functions of the limit theory are `schwinger_limit ...`.
 - The five transferable OS axioms come from `SchwingerLimitTransfer`.
 - Cluster decomposition and temperedness come from the two axioms above.
-- Mass-gap kernel comes from the theorem `limit_kernel_weak_star` (s803: formerly the axiom `mathlib_debt_limit_kernel_weak_star`).
+- Mass-gap kernel comes from the theorem `limit_kernel_weak_star` (s803: formerly the axiom
+  `mathlib_debt_limit_kernel_weak_star`).
 
 Each of the three `_unconditional` companion theorems is a 2-line call
 to this helper. -/

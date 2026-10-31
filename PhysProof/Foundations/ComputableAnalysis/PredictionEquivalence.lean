@@ -29,7 +29,8 @@ to arbitrary precision without Classical.choice.
 - `physical_predictions_are_computable` : the main theorem
 - `digital_physics_prediction_bootstrap` : self-referential closure
 - `bekenstein_limits_prediction_precision` : information bound
-- `computable_physics_complete_bridge` : structural Layer 2 → Layer 1 bridge (diagonal-entry placeholder spectrum; no Layer 3 agreement yet)
+- `computable_physics_complete_bridge` : structural Layer 2 → Layer 1 bridge (diagonal-entry
+  placeholder spectrum; no Layer 3 agreement yet)
 
 ## The argument
 

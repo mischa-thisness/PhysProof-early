@@ -40,7 +40,8 @@ in the Kolmogorov complexity sense.
 * `MLTest` — a Martin-Löf test with nesting and measure bound
 * `MLRandom` — a sequence is Martin-Löf random
 * `mlrandom_implies_incompressible` — ML-random → incompressible (vacuously true)
-* `incompressible_implies_effective_random` — incompressible → effectively ML-random (modelled on Schnorr ←, but its conclusion holds for every sequence at a universal interpreter)
+* `incompressible_implies_effective_random` — incompressible → effectively ML-random (modelled on
+  Schnorr ←, but its conclusion holds for every sequence at a universal interpreter)
 
 ## Connection to "It from Bit"
 
@@ -628,7 +629,8 @@ the Kolmogorov complexity of elements in the singleton prefix sets.
 In the standard theory, an ML test has computably enumerable levels. The
 field `codeBound_spec` instead demands one constant `codeBound` with
 `K_bits U w ≤ codeBound` for every `m` and every `w ∈ prefixesAt (T.level m) m`.
-(That set has at most one element, by `test_singleton_prefix`.) It is not a formalization of computable enumerability. Because `K_bits` is
+(That set has at most one element, by `test_singleton_prefix`.) It is not a formalization of
+computable enumerability. Because `K_bits` is
 injective at a universal interpreter and the levels are nested, a test
 satisfying this field there has non-empty level `m` only for `m ≤ codeBound`,
 so every sequence passes every such test (see the note at `mlrandom_false`).

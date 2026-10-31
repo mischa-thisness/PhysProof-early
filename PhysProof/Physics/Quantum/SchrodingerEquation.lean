@@ -38,7 +38,8 @@ where H is the Hamiltonian operator (self-adjoint, possibly unbounded).
 
 - `SchrodingerSolution` : the path t ↦ e^{-iTt} psi_0 for a bounded self-adjoint `Observable` T
 - `isStationaryState`   : the eigenvalue equation T phi = E phi
-- `schrodingerWavefunction` : the position-space equation i hbar d psi/dt = -(hbar^2/2m) Delta psi + V psi on R^3, as a Prop
+- `schrodingerWavefunction` : the position-space equation i hbar d psi/dt = -(hbar^2/2m) Delta psi +
+  V psi on R^3, as a Prop
 
 ## Sorry status
 
@@ -47,7 +48,8 @@ The file contains no `sorry`. `schrodinger_equation`, `schrodinger_unitarity` an
 `schrodingerWavefunction` is a definition using Mathlib's Laplacian.
 `born_rule_preserved` is sorry-free but assumes its physics: the hypotheses `hDiff`
 and `hDerivZero` say `t ↦ ∫ ‖ψ t x‖²` is differentiable with derivative 0 at every
-`t`, and the proof only uses that such a function is constant. The Schrodinger hypothesis `_hschrod` is
+`t`, and the proof only uses that such a function is constant. The Schrodinger hypothesis `_hschrod`
+is
 unused, and the integration-by-parts step is not proved. `hydrogen_hamiltonian_selfadjoint`
 is sorry-free and vacuous: it returns its hypotheses (an arbitrary self-adjoint
 operator on an arbitrary Hilbert space) and says nothing about hydrogen. Its companion

@@ -91,7 +91,8 @@ real coefficients follow by continuity. This file proves the first step
 the result for a decoherence model's amplitudes (via the hypothesis hsd); the EnvarianceAxiom
 is passed along but not used in its proof, so it records Zurek's chain (einselection,
 decoherence, envariance) as a specification rather than deriving it. This file blocks
-born_rule_from_bits, strengthening the "probability from computation" story at the heart of "It from Bit."
+born_rule_from_bits, strengthening the "probability from computation" story at the heart of "It from
+Bit."
 -/
 
 /- PLAIN

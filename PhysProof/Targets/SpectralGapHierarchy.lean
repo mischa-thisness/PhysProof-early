@@ -44,10 +44,16 @@ is the unifying concept, and its
 
 ## Main results
 
-* `PhysProof.confinement_implies_stable_hadrons` -- extracts `0 < Δ_qcd` from `HasMassGap` (`hgap.1`); nothing about bound states is stated (no sorry)
-* `PhysProof.atoms_form_crystals` -- named for the hadrons -> nuclei -> atoms -> crystals -> band gap step, but proves only `∃ Δ_band, 0 < Δ_band` from `0 < Δ_qcd` (witness `Δ_qcd`); no crystal Hamiltonian (no sorry)
-* `PhysProof.spectral_gap_hierarchy` -- conditional form: both gaps are hypotheses and the proof returns them as a conjunction; the QCD-to-band-gap chain is not proved (no sorry)
-* `PhysProof.hierarchy_meets_undecidability` -- first conjunct `∃ c, …` follows from the hypothesis `h_halting` at `Nat.Partrec.Code.zero`; second is undecidability of `hasSpectralGap` from the supplied `encode`/`h_comp`/`h_halting` (no sorry)
+* `PhysProof.confinement_implies_stable_hadrons` -- extracts `0 < Δ_qcd` from `HasMassGap`
+  (`hgap.1`); nothing about bound states is stated (no sorry)
+* `PhysProof.atoms_form_crystals` -- named for the hadrons -> nuclei -> atoms -> crystals -> band
+  gap step, but proves only `∃ Δ_band, 0 < Δ_band` from `0 < Δ_qcd` (witness `Δ_qcd`); no crystal
+  Hamiltonian (no sorry)
+* `PhysProof.spectral_gap_hierarchy` -- conditional form: both gaps are hypotheses and the proof
+  returns them as a conjunction; the QCD-to-band-gap chain is not proved (no sorry)
+* `PhysProof.hierarchy_meets_undecidability` -- first conjunct `∃ c, …` follows from the hypothesis
+  `h_halting` at `Nat.Partrec.Code.zero`; second is undecidability of `hasSpectralGap` from the
+  supplied `encode`/`h_comp`/`h_halting` (no sorry)
 
 ## The nested self-reference
 
