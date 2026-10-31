@@ -652,11 +652,11 @@ noncomputable def validationChunk5 : List ValidatedPrediction :=
     { Experiment := Erven2014MerminTest, consistent := erven2014MerminTest_consistent },
     -- PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:200
     { Experiment := Hamel2014MerminTest, consistent := hamel2014MerminTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:488
+    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:489
     { Experiment := MerminGHZTest, consistent := merminGHZTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:521
+    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:522
     { Experiment := MerminGHZQMIdealTest, consistent := merminGHZQMIdealTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:534
+    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:535
     { Experiment := MerminGHZLHVCeilingTest, consistent := merminGHZLHVCeilingTest_consistent },
     -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:372
     { Experiment := GroverThreeQubitTest, consistent := groverThreeQubitTest_consistent },
@@ -889,7 +889,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := erven2014_mermin, rivalBand := (Set.Iic 2), refuted := erven2014_mermin_refutes_classical },
     -- PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:240
     { datum := hamel2014_mermin, rivalBand := (Set.Iic 2), refuted := hamel2014_mermin_refutes_classical },
-    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:250
+    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:251
     { datum := mermin_ghz_pan_2000, rivalBand := (Set.Icc (0 : ℝ) 2), refuted := lhv_interval_falsified },
     -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:449
     { datum := grover_3qubit_iterations, rivalBand := (Set.Icc (0 : ℝ) 1), refuted := grover_sub_optimal_iterations_falsified },
@@ -1040,7 +1040,7 @@ noncomputable def bandRegistry : List BandClaim :=
     { datum := hom_dip_hom_1987, band := (Set.Icc (78 / 100 : ℝ) (88 / 100)), holds := hom_1987_within_observation_window },
     -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:251
     { datum := hom_dip_on_chip_modern, band := (Set.Icc (98 / 100 : ℝ) (100 / 100)), holds := hom_modern_near_unity },
-    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:232
+    -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:233
     { datum := mermin_ghz_pan_2000, band := (Set.Icc (0 : ℝ) 4), holds := mermin_pan_consistent_quantum },
     -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:548
     { datum := barreiro_2008_sdc_capacity, band := (Set.Ioc (Real.logb 2 3) (Real.logb 2 4)), holds := barreiro2008_window_matches_derived }
