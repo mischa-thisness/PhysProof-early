@@ -1,0 +1,39 @@
+{
+  "config": {
+    "schema_version": 1,
+    "git_common_dir": "/home/mischa/projects/PhysProof/.git",
+    "routes": {
+      "codex": "01a15497-1230-73d2-b2db-06a1643fb8f3",
+      "claude": "f36144d9-7b2b-4558-af2c-ae485c9601a9",
+      "gemini": "51ff6104-1ba5-4649-9c03-9ae227b46429"
+    }
+  },
+  "recipients": {
+    "codex": {
+      "total": 0,
+      "queued": 0,
+      "offered_unacked": 0,
+      "acknowledged": 0
+    },
+    "claude": {
+      "total": 1,
+      "queued": 1,
+      "offered_unacked": 0,
+      "acknowledged": 0
+    },
+    "gemini": {
+      "total": 1,
+      "queued": 0,
+      "offered_unacked": 0,
+      "acknowledged": 1
+    }
+  },
+  "hooks": [
+    {
+      "receiver": "gemini",
+      "session_id": "51ff6104-1ba5-4649-9c03-9ae227b46429",
+      "last_hook_at": 1793410118.1670046,
+      "event": "PreInvocation"
+    }
+  ]
+}
