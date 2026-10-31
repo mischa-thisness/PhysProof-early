@@ -54,15 +54,40 @@ unsafe def envcheckAction : IO Unit := do
       (System.FilePath.mk trustedLib / (name.replace "." "/" ++ ".olean"))
     unless actual == expected do
       throw <| IO.userError s!"shadowed checker library: {name}: {actual}"
-  for arg in args do
-    match action with
-    | "headers" =>
+  -- Pre-warm `Lean.oleanRootCacheRef` with heap-allocated root `Name`s for every
+  -- top-level entry in `searchPathRef`. Without this, `importModulesCore` calls
+  -- `findOLean` with `Import.module` names backed by a `CompactedRegion`, and
+  -- `replayFromImports` freeing that region leaves a dangling `Name` pointer in
+  -- `oleanRootCacheRef` that segfaults `lean_name_eq` on subsequent modules.
+  for dir in (← searchPathRef.get) do
+    if (← dir.isDir) then
+      for entry in (← dir.readDir) do
+        let stem := (entry.fileName.dropSuffix ".olean").toString
+        if !stem.isEmpty then
+          try discard <| findOLean (Name.mkSimple stem) catch _ => pure ()
+  match action with
+  | "headers" =>
+    for arg in args do
       let regions ← printHeader arg.toName
       regions.reverse.forM CompactedRegion.free
-    | "replay" =>
-      replayFromImports arg.toName
+  | "replay" =>
+    let arr := args.toArray
+    let numWorkers := 6
+    let mut workers : Array (Task (Except IO.Error Unit)) := #[]
+    for w in [0:numWorkers] do
+      let t ← IO.asTask do
+        let mut idx := w
+        while h : idx < arr.size do
+          replayFromImports arr[idx].toName
+          idx := idx + numWorkers
+      workers := workers.push t
+    for w in workers do
+      match w.get with
+      | .ok () => pure ()
+      | .error e => throw e
+    for arg in arr do
       IO.println <| Json.compress <| Json.mkObj [("replayed", toJson arg)]
-    | _ => throw <| IO.userError s!"unsupported envcheck action: {action}"
+  | _ => throw <| IO.userError s!"unsupported envcheck action: {action}"
 
 -- LeanChecker already defines `main`. A #eval entrypoint lets us reuse its
 -- shipped implementation without redefining that constant or copying it.

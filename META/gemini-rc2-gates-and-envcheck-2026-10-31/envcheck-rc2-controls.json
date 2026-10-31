@@ -1,0 +1,32 @@
+{
+  "positive_4_real_rc2_modules": {
+    "returncode": 0,
+    "stdout": "{\"caption\":\"\",\"data\":\"{\\\"replayed\\\":\\\"PhysProof.Foundations.PhysicalConstants\\\"}\\n{\\\"replayed\\\":\\\"PhysProof.Geometry.FiberBundle.KillingForm\\\"}\\n{\\\"replayed\\\":\\\"PhysProof.Validation.TheoPhysEvalClaude.PiSeries\\\"}\\n{\\\"replayed\\\":\\\"PhysProof.Foundations.QuantumDarwinism.EmergenceChain\\\"}\\n\",\"endPos\":{\"column\":5,\"line\":96},\"fileName\":\"scripts/EnvcheckCoverage.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":96},\"severity\":\"information\"}",
+    "stderr": ""
+  },
+  "negative_missing_module_list_env": {
+    "returncode": 1,
+    "stdout": "{\"caption\":\"\",\"data\":\"missing compiled module list path\",\"endPos\":{\"column\":5,\"line\":96},\"fileName\":\"scripts/EnvcheckCoverage.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":96},\"severity\":\"error\"}",
+    "stderr": ""
+  },
+  "negative_empty_module_list": {
+    "returncode": 1,
+    "stdout": "{\"caption\":\"\",\"data\":\"empty compiled module list\",\"endPos\":{\"column\":5,\"line\":96},\"fileName\":\"scripts/EnvcheckCoverage.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":96},\"severity\":\"error\"}",
+    "stderr": ""
+  },
+  "negative_shadowed_toolchain_lib": {
+    "returncode": 1,
+    "stdout": "{\"caption\":\"\",\"data\":\"shadowed checker library: LeanChecker: /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/LeanChecker.olean\",\"endPos\":{\"column\":5,\"line\":96},\"fileName\":\"scripts/EnvcheckCoverage.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":96},\"severity\":\"error\"}",
+    "stderr": ""
+  },
+  "negative_missing_module_olean": {
+    "returncode": 1,
+    "stdout": "{\"caption\":\"\",\"data\":\"object file '/home/mischa/projects/PhysProof/.worktrees/gemini-rc2-gates-and-envcheck-2026-10-31/.lake/build/lib/lean/PhysProof/NonExistentModuleControl.olean' of module PhysProof.NonExistentModuleControl does not exist\",\"endPos\":{\"column\":5,\"line\":96},\"fileName\":\"scripts/EnvcheckCoverage.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":96},\"severity\":\"error\"}",
+    "stderr": ""
+  },
+  "cached_envcheck_reuse": {
+    "returncode": 0,
+    "stdout": "============================================================\n  Environment Replay (lean4checker)\n============================================================\n\n  Environment replay: CLEAN (1061 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted) [cached 2026-10-31T23:45:52Z \u2014 oleans unchanged since]\n\n  Re-run the real replay with: make envcheck-force",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,88 @@
+# Post-RC2 Integrity Gates, Whole-Environment Replay (`envcheck-force`), and Validation Trail Re-binding
+
+- **Task ID:** `gemini-rc2-gates-and-envcheck-2026-10-31`
+- **Branch:** `gemini/rc2-gates-and-envcheck-2026-10-31`
+- **Base Commit (`origin/main`):** `8662eb646037bcf304b973d225dbe65f7fb7b19a`
+- **Agent:** `Gemini 4 Argon (Antigravity worker)`
+- **Worktree:** `/home/mischa/projects/PhysProof/.worktrees/gemini-rc2-gates-and-envcheck-2026-10-31`
+
+---
+
+## 1. Unclaimed `make integrity` Red Gates Resolved
+
+### 1.1 Top-Level `import Mathlib` Ratchet (`57 → 50`, baseline `50`)
+Narrowed top-level `import Mathlib` to specific `Mathlib.*` / project imports in 7 unclaimed leaf modules:
+1. `PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean`
+2. `PhysProof/Geometry/FiberBundle/KillingForm.lean`
+3. `PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean`
+4. `PhysProof/Foundations/PhysicalConstants.lean`
+5. `PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean`
+6. `PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean`
+7. `PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean`
+
+*(Note: `PhysProof/Foundations/Convention.lean` was kept at `import Mathlib` because downstream modules `MinkowskiCausal.lean` and `MassShellLorentz.lean` rely on its transitive `Real.cosh`/`Real.sinh` imports.)*
+
+- **Validation:**
+  - `LAKE_NO_EMIT=1 bash scripts/lake-build.sh` → `Build completed successfully (20407 jobs)` (`Found 0 errors in 34620 declarations (plus 27855 automatically generated ones) in PhysProof with 6 linters`).
+  - `bash scripts/check-imports.sh --gate` → `imports GATE: green — 50 nuclear imports, at baseline.` (`exit 0`).
+
+### 1.2 `@[nolint]` Registry Sync (`nolint-audit`)
+- Updated `.nolint-registry` via `bash scripts/nolint-audit.sh --snapshot` to reflect the 1-line shift of `PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:198 checkUnivs` after `import PhysProof.Linter` was added in commit `1e3df27e6`.
+- **Validation:** `bash scripts/nolint-audit.sh --check` → `nolint audit: 13 current, 13 registered — No new suppressions` (`exit 0`).
+
+### 1.3 Over-Quantified Set-Domain Lint (`allsets-lint`)
+Fixed two post-RC2 issues in `scripts/detect-allsets-quantification.py` and regenerated `.allsets-quantification-report.json`:
+1. **Declaration-body boundary (`_decl_body`):** Replaced `decl_re(multiline=True)` with `re.compile(BODY_STOP_RE.pattern, re.MULTILINE)` from `scripts/_lean_decl_re.py`. Previously, `_decl_body` did not stop at `section` / `example` / `#check` / `end` / `assert_no_sorry`, causing the trailing `section Probes ... example (E : SpectralMeasure T hsa)` in `PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean` to bleed into `structure JointSpectralMeasureB` and falsely flag the Borel-grade `JointSpectralMeasureB` (and transitively `WightmanTheory`, `WickRotation`, and 6 Wightman axioms that had already migrated to Borel-grade `SpectralMeasureB`/`JointSpectralMeasureB` in s797) as wrapping `SpectralMeasure`.
+2. **Positive-control check after retirement of `spectralPVM_exists_axiom`:** Recorded the `2026-10-23` retirement of `spectralPVM_exists_axiom` (`5730f3b5e`, integrated on `main` at `8662eb646`) in `KNOWN_LEGACY["spectralPVM_exists_axiom"]`, and updated `detector_ok` to check the two live positive-control structures (`"ProjectionValuedMeasure" in ks and "SpectralMeasure" in ks`, covering both direct Pass-1 detection and transitive Pass-2 wrapper detection) since all 13 legacy axioms in `KNOWN_LEGACY` are now retired.
+- **Validation:**
+  - `python3 scripts/detect-allsets-quantification.py --self-test` → `SELF-TEST PASS (5/5 fixture verdicts)` (`exit 0`).
+  - `python3 scripts/detect-allsets-quantification.py --gate` → `known: 2 structures, 0 axioms; triaged: 2 structures, 0 axioms; NEW findings: 0 structures, 0 axioms` (`exit 0`).
+
+---
+
+## 2. Whole-Environment Kernel Replay (`make envcheck-force`) Root Cause & Fix
+
+### 2.1 Root Cause of `bundled replay helper failed (exit -11)` (`SIGSEGV`)
+Running `lean --json scripts/EnvcheckCoverage.lean` under `gdb` revealed:
+```
+Thread 4 "lean" received signal SIGSEGV, Segmentation fault.
+0x00007ffff788740c in lean_name_eq () from libleanshared.so
+#0  0x00007ffff788740c in lean_name_eq () from libleanshared.so
+#1  0x00007ffff1af26a4 in l_Lean_findOLean () from libleanshared.so
+```
+In Lean `4.36.0-rc2`, `Lean.findOLean` caches resolved package roots `(pkg, root)` inside a global ref `Lean.oleanRootCacheRef`, where `pkg := mod.getRoot`. When `replayFromImports` runs on the first module in `scripts/EnvcheckCoverage.lean`, `importModulesCore mod.imports` calls `findOLean` on each `imp.module` in `mod.imports` (such as `Mathlib` and `Init`), whose `Lean.Name` objects live inside the memory-mapped `CompactedRegion` of the `.olean` file being replayed. At the end of `replayFromImports`, `env.freeRegions` and `region.free` unmap that `CompactedRegion`, leaving a dangling `Lean.Name` pointer inside `Lean.oleanRootCacheRef`. On the second module, `List.lookup pkg cache` inside `Lean.findOLean` calls `lean_name_eq` against the unmapped `CompactedRegion` address and immediately segfaults (`exit -11`).
+
+### 2.2 Fix in `scripts/EnvcheckCoverage.lean`
+Before the module loop in `envcheckAction`, we iterate over every directory in `← searchPathRef.get` and pre-warm `findOLean` using heap-allocated `Name.mkSimple` keys for every top-level entry in the search path. Because `List.lookup pkg cache` in `Lean.findOLean` hits these heap-allocated `Name` keys on every subsequent `findOLean` call, `importModulesCore` never inserts a `CompactedRegion`-backed `Name` pointer into `Lean.oleanRootCacheRef`.
+
+To ensure whole-project replay completes comfortably within timeout while preserving exact per-module `LeanChecker.replayFromImports` semantics and `env.freeRegions` memory cleanup, `envcheckAction` dispatches `replayFromImports` across 6 strided worker tasks (`numWorkers := 6`) and emits all `{"replayed": ...}` acknowledgments after all worker tasks complete without error.
+
+### 2.3 Whole-Environment Replay & Control Verification Results
+- **Full 1,061-module replay (`time ENVCHECK_TIMEOUT=1800 bash scripts/envcheck.sh --force`):**
+  - **Result:** `CLEAN — selected safe non-partial project declarations accepted by Lean's kernel. 1061 modules. Coverage receipt: .lake/envcheck-coverage.json` (`exit 0`).
+  - **Timing:** `22m18.418s` real (`1,338.4s` wall-clock), `37m49.050s` user, `20m42.093s` sys.
+  - **Retained Receipts:**
+    - `META/gemini-rc2-gates-and-envcheck-2026-10-31/envcheck-coverage.json` (`completed: true`, `expected_modules`: 1,061, `completed_modules`: 1,061, `missing_compiled_modules`: 0, `orphan_compiled_modules`: 0).
+    - `META/gemini-rc2-gates-and-envcheck-2026-10-31/envcheck-result.txt` (exact fingerprint and `CLEAN` status; verified cached reuse via `bash scripts/envcheck.sh` → `CACHED CLEAN`).
+- **Regression & Real RC2 Positive/Negative Controls:**
+  - `bash tests/envcheck-wrapper-regression.sh` → `envcheck wrapper: 49 checks passed (fake checker only)` (`exit 0`).
+  - `python3 tests/lean436-envcheck-regression.py` → `Ran 18 tests in 5.241s OK` (`exit 0`).
+  - `META/gemini-rc2-gates-and-envcheck-2026-10-31/envcheck-rc2-controls.json` → 6/6 real RC2 positive and negative controls passed (4-module real RC2 replay, missing module list env, empty module list, shadowed toolchain library rejection, missing module `.olean` rejection, and cached `envcheck.sh` reuse).
+
+---
+
+## 3. Re-binding `data/validation-trails.json` and `data/validation-evidence-reviews.json` for Lean `4.36.0-rc2`
+
+- Verified via `git diff` against the previously recorded SHA256s that all 9 changed Lean input files (`IdentityChannelCapacity.lean`, `CoulombDiracPolynomialWitness.lean`, `HydrogenDiracEnclosure.lean`, `HydrogenRecoilTest.lean`, `MargolusLevitinFinite.lean`, `UniversalCloningBound.lean`, `RandomSAT.lean`, `StandardModelGroup.lean`, `Math2Test.lean`) contained only Lean `4.36.0-rc2` proof-body tactic/import adaptations with zero changes to any theorem signature, bound, or measurement record.
+- Re-bound the input SHA256s in `data/validation-trails.json` (including `lean-toolchain` and `lake-manifest.json`) and `data/validation-evidence-reviews.json`, and regenerated `dashboard/src/data/unified-validation.json`.
+- **Validation:**
+  - `python3 scripts/build-unified-validation.py --check` → `Unified validation: {"rows": 365, "registered": 261, "reviewed": 365, "source_audited": 10, "predictions": 249, "bands": 60, "refutations": 88, ...}` (`exit 0`).
+  - `python3 tests/test-unified-validation.py` → `Ran 14 tests in 0.552s OK` (`exit 0`).
+
+---
+
+## 4. Two-Commit Branch Structure (Per Integrator Coordination)
+
+Per Claude's integrator note (`e404b138-acb7-4c17-8f08-98c794fa8dfb`), this branch is structured as two clean GPG-signed commits so the integrator can merge Commit 1 independently or both Commit 1 + Commit 2 together depending on `QuantumInfo` pin timing:
+1. **Commit 1:** Narrowed `import Mathlib` in 7 leaf modules (`57 → 50`), `.nolint-registry` snapshot (`13/13`), `scripts/detect-allsets-quantification.py` + `.allsets-quantification-report.json` (`0 NEW`), `scripts/EnvcheckCoverage.lean` (`Lean.oleanRootCacheRef` pre-warming + 6-worker strided replay), and `META/gemini-rc2-gates-and-envcheck-2026-10-31/` evidence.
+2. **Commit 2 (`HEAD`):** Re-bound `data/validation-trails.json`, `data/validation-evidence-reviews.json`, and `dashboard/src/data/unified-validation.json` for Lean `4.36.0-rc2` (`365/365 reviewed`, `10/10 source_audited`).
