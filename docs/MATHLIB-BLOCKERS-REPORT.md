@@ -1,5 +1,10 @@
 # Mathlib Blockers — Historical Reference / Now the In-House Build Queue
 
+> **2026-10-31 note.** The active toolchain is now Lean v4.36.0-rc2 with Mathlib v4.36.0-rc2
+> (manifest rev 9d581dfff2e4, landed on main at f3f5a99fc). Every Mathlib v4.30 upstream-state
+> statement in the body is the session-234 audit baseline and has not been re-checked against
+> v4.36.0-rc2.
+>
 > **Session 919 note (2026-10-06).** The body below is a session-234 snapshot.
 > s919 changed five of its items. The body is otherwise left as written.
 >
@@ -56,7 +61,7 @@
 **Generated:** 2026-04-19 (session 234 end-state) — kept for historical
 reference with session-273 banner above.
 **Scope:** All 26 open sorrys in PhysProof at session 234, cross-referenced
-against Mathlib v4.30.0-rc1 (active `lean-toolchain`).
+against Mathlib v4.30.0-rc1 (the `lean-toolchain` pin at session 234).
 **Purpose:** Identify which sorrys are *genuinely* blocked by missing
 Mathlib infrastructure, classify by upstream gap, and propose the
 cheapest viable path for each.
