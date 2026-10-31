@@ -101,6 +101,9 @@ function withSecurityHeaders(headers) {
   return { ...headers, ...securityHeaders };
 }
 
+// ETag for the Argon client bundle, computed once per isolate on first request.
+let argonJsEtag = null;
+
 // Same-origin variant: lets the dashboard iframe its own pages (e.g. /glossary)
 // while still blocking cross-origin clickjacking. Used by routes that the
 // shell intentionally embeds via <iframe>.
@@ -238,11 +241,18 @@ export default {
 
     try {
       if (path === '/argon.js') {
+        // 575 KB on an unhashed URL: validate with an ETag so revisits are a
+        // 304, mirroring the glossary-tooltips handler below (memoised per isolate).
+        if (!argonJsEtag) {
+          argonJsEtag = '"' + ARGON_JS.length.toString(16) + '-' + fnv1aHex(ARGON_JS) + '"';
+        }
         const headers = withSecurityHeaders({
           'Content-Type': 'application/javascript; charset=utf-8',
-          'Cache-Control': 'public, max-age=60, must-revalidate',
+          'Cache-Control': 'public, max-age=300, must-revalidate',
+          'ETag': argonJsEtag,
         });
-        return new Response(ARGON_JS, { headers });
+        return etagMatches(request.headers.get('If-None-Match'), argonJsEtag)
+          ? new Response(null, { status: 304, headers }) : new Response(ARGON_JS, { headers });
       }
       const isArgonHost = url.hostname.toLowerCase().startsWith('physproof-argon.');
       if (path === '/argon' || path === '/argon/' || (isArgonHost && (path === '/' || path === '/index.html') && !url.searchParams.has('classic'))) {
