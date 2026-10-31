@@ -1,0 +1,753 @@
+--- a/scripts/detect-exfalso-vacuous.py
++++ b/scripts/detect-exfalso-vacuous.py
+@@ -17,17 +17,35 @@
+ 
+ Detection strategy
+ ------------------
+-1. Scan theorem proofs for an `exfalso` tactic early in the proof body
+-   (first non-trivial line).
+-2. If the proof then extracts a contradiction by pattern-matching on a
+-   hypothesis, flag the theorem as potentially exfalso-vacuous.
+-3. Secondary signal: comments or docstrings admitting the pattern
++1. Strip `--` and nested `/- -/` comments (docstrings included) from the
++   structure text, keeping line numbers; prose is read only for severity.
++2. Split each theorem / lemma / def / abbrev / instance / example at its
++   body `:=`, found at bracket depth 0 (binder defaults `(k : ℕ := 3)`,
++   autoParams and `let x := v;` in the statement are skipped).
++3. Walk the ROOT of the proof: term wrappers (`by exact|refine|apply`,
++   `fun _ =>`, `id`, `show _ from`, `⟨…⟩`, `Exists.intro`/`And.intro`,
++   `<|`, single-arm `match`, `where` aux without own binders) and the
++   top-level tactic sequence, passing over non-branching tactics (`intro`,
++   `have`, `obtain ⟨x, hx⟩`, `rw … at`, …). Flag when the root closes the
++   goal with an eliminator of an empty type: `exfalso`, `absurd`,
++   `False.elim`, a no-argument `.elim`, `nomatch`/`nofun`,
++   `*.noConfusion`, `contradiction`, or a final `cases h` /
++   `obtain ⟨⟩ := h` / `simp|norm_num at h` that closes the goal. Stop at
++   the first branching tactic (`cases … with`, `·`, `split`, `by_cases`,
++   `by_contra`, `induction`, `match` with several arms, …): an eliminator
++   inside a branch refutes only that branch.
++4. Do not flag when the conclusion is literally `False` (the theorem
++   states the inconsistency), or when it is a negation / `→ False` and the
++   eliminator comes after the proof introduced the refuted hypothesis.
++5. Secondary signal: comments or docstrings admitting the pattern
+    (phrases like "proof is by exfalso", "structural mismatch",
+-   "contradiction from hypothesis").
++   "contradiction from hypothesis") raise severity to high. Only the
++   declaration's own docstring and body are read (not the next one's).
+ 
+-This produces false positives for legitimate contradiction proofs
+-(e.g., classical negation, case analysis) but every finding warrants
+-a human review — that is the point.
++A root-level eliminator in a compiled, axiom-clean proof means the
++binders are jointly unsatisfiable. Closers with no syntactic signal
++(`omega`, `linarith`, `decide`, `simp_all` deriving False from the
++hypotheses) are NOT detected; that needs a kernel-level check.
+ 
+ Output: `.exfalso-vacuous-report.json`
+ 
+@@ -53,7 +71,18 @@
+ 
+ # Proof-bearing declaration headers — canonical regex from _lean_decl_re
+ # (covers private/protected/… modifiers and same-line @[…] attributes).
+-THEOREM_DECL_RE = decl_re("theorem", "lemma")
++THEOREM_DECL_RE = decl_re("theorem", "lemma", "def", "abbrev", "instance")
++# End of a proof body: the next command.  The keyword needs a word
++# boundary (`_lean_decl_re.BODY_STOP_RE` and the old local list stop at
++# the tactic `classical` and at identifiers such as `theorem_foo`).
++BODY_STOP_RE = re.compile(
++    r"^[ \t]*" + DECL_PREFIX
++    + r"(?:(?:theorem|lemma|def|abbrev|axiom|instance|class|structure|inductive"
++    r"|opaque|example|namespace|end|section|attribute|variable|universe|include"
++    r"|omit|mutual|assert_no_sorry|assert_not_vacuous|assert_pure_kernel)(?![\w'.])"
++    r"|open\s(?![^\n]*\bin\b)|#check|#eval|#print|#guard|/-!)")
++# Unnamed `instance : C := …` / `example : P := …`.
++ANON_DECL_RE = re.compile(r"^(?P<indent>[ \t]*)" + DECL_PREFIX + r"(?P<kind>instance|example)\b")
+ 
+ # Phrases in comments that self-indict an exfalso-vacuous proof.
+ SELF_INDICT_PATTERNS = [
+@@ -73,67 +102,605 @@
+     return sorted(out)
+ 
+ 
++OPEN_BR = "([{⟨⦃‹"
++CLOSE_BR = ")]}⟩⦄›"
++
++
++def strip_comments(text):
++    """Blank out `--` comments, nested `/- -/` comments and string-literal
++    contents, keeping every newline (line numbers stay exact)."""
++    out = []
++    i, n, depth, in_str = 0, len(text), 0, False
++    while i < n:
++        c = text[i]
++        if depth:
++            if text.startswith("/-", i):
++                depth += 1
++                out.append("  ")
++                i += 2
++            elif text.startswith("-/", i):
++                depth -= 1
++                out.append("  ")
++                i += 2
++            else:
++                out.append("\n" if c == "\n" else " ")
++                i += 1
++        elif in_str:
++            if c == "\\" and i + 1 < n:
++                out.append("  ")
++                i += 2
++            elif c == '"':
++                in_str = False
++                out.append(c)
++                i += 1
++            else:
++                out.append("\n" if c == "\n" else " ")
++                i += 1
++        elif text.startswith("/-", i):
++            depth = 1
++            out.append("  ")
++            i += 2
++        elif text.startswith("--", i):
++            j = text.find("\n", i)
++            j = n if j < 0 else j
++            out.append(" " * (j - i))
++            i = j
++        elif c == '"':
++            in_str = True
++            out.append(c)
++            i += 1
++        else:
++            out.append(c)
++            i += 1
++    return "".join(out)
++
++
++def _is_word(ch):
++    return ch.isalnum() or ch in "_'.!?" or ord(ch) > 127 and ch not in OPEN_BR + CLOSE_BR + "→←↔∀∃¬∧∨≠≤≥⟹↦λ·•"
++
++
++def find_depth0(text, tok, start=0, word=False):
++    """Index of the first `tok` at bracket depth 0 at or after `start`."""
++    depth = 0
++    i = start
++    while i < len(text):
++        c = text[i]
++        if c in OPEN_BR:
++            depth += 1
++        elif c in CLOSE_BR:
++            depth = max(0, depth - 1)
++        elif depth == 0 and text.startswith(tok, i):
++            if not word or (
++                (i == 0 or not _is_word(text[i - 1]))
++                and (i + len(tok) >= len(text) or not _is_word(text[i + len(tok)]))
++            ):
++                return i
++        i += 1
++    return -1
++
++
++def split_depth0(text, sep):
++    parts, depth, cur = [], 0, []
++    i = 0
++    while i < len(text):
++        c = text[i]
++        if c in OPEN_BR:
++            depth += 1
++        elif c in CLOSE_BR:
++            depth = max(0, depth - 1)
++        if depth == 0 and text.startswith(sep, i):
++            parts.append("".join(cur))
++            cur = []
++            i += len(sep)
++            continue
++        cur.append(c)
++        i += 1
++    parts.append("".join(cur))
++    return parts
++
++
++def tokens_depth0(text):
++    """Whitespace-separated application spine at depth 0."""
++    toks, depth, cur = [], 0, []
++    for c in text:
++        if c in OPEN_BR:
++            depth += 1
++        elif c in CLOSE_BR:
++            depth = max(0, depth - 1)
++        if depth == 0 and c.isspace():
++            if cur:
++                toks.append("".join(cur))
++                cur = []
++            continue
++        cur.append(c)
++    if cur:
++        toks.append("".join(cur))
++    return toks
++
++
++def encloses(t, op, cl):
++    """True when `t` is one bracket group `op … cl` (the first opener
++    closes at the last character)."""
++    if not (t.startswith(op) and t.endswith(cl)):
++        return False
++    depth = 0
++    for k, c in enumerate(t):
++        if c in OPEN_BR:
++            depth += 1
++        elif c in CLOSE_BR:
++            depth -= 1
++            if depth == 0:
++                return k == len(t) - 1
++    return False
++
++
++def strip_parens(t):
++    t = t.strip()
++    while encloses(t, "(", ")"):
++        t = t[1:-1].strip()
++    return t
++
++
++def depth0_text(t):
++    """`t` with every bracketed group removed."""
++    out, depth = [], 0
++    for c in t:
++        if c in OPEN_BR:
++            depth += 1
++        elif c in CLOSE_BR:
++            depth = max(0, depth - 1)
++        elif depth == 0:
++            out.append(c)
++    return "".join(out)
++
++
++def body_split(sig_text):
++    """Index of the body `:=` in `sig_text` (depth 0, not a `let`/`have`
++    binding inside the statement), or -1."""
++    depth = 0
++    pending_let = 0
++    i = 0
++    while i < len(sig_text):
++        c = sig_text[i]
++        if c in OPEN_BR:
++            depth += 1
++        elif c in CLOSE_BR:
++            depth = max(0, depth - 1)
++        elif depth == 0:
++            for kw in ("let", "have"):
++                if sig_text.startswith(kw, i) and (i == 0 or not _is_word(sig_text[i - 1])) \
++                        and i + len(kw) < len(sig_text) and sig_text[i + len(kw)].isspace():
++                    pending_let += 1
++            if sig_text.startswith(":=", i):
++                if pending_let:
++                    pending_let -= 1
++                    i += 2
++                    continue
++                return i
++        i += 1
++    return -1
++
++
++BINDER_PRED = ("∈", "∉", ">", "<", "≥", "≤", "⊆", "⊂", "≠")
++
++
++def _binder_count(b):
++    n = 0
++    for tok in tokens_depth0(b):
++        if tok[0] in OPEN_BR:
++            inner = tok[1:-1]
++            k = find_depth0(inner, ":")
++            n += max(1, len((inner[:k] if k >= 0 else inner).split()))
++        elif tok == ":" or tok.startswith(":"):
++            break
++        elif tok in BINDER_PRED:
++            n += 1
++            break
++        else:
++            n += 1
++    return n
++
++
++def explicit_arity(ty):
++    """Number of hypotheses an `intro` can take from the STATED conclusion
++    (depth-0 `∀` binders and `→` antecedents)."""
++    n, t = 0, ty.strip()
++    for _ in range(64):
++        if t.startswith(("∀ᶠ", "∀ᵐ")):
++            break
++        if t.startswith("∀"):
++            k = find_depth0(t, ",")
++            if k < 0:
++                break
++            n += _binder_count(t[1:k])
++            t = t[k + 1:].strip()
++            continue
++        parts = split_depth0(t, "→")
++        if len(parts) > 1:
++            n += len(parts) - 1
++            t = parts[-1].strip()
++            continue
++        break
++    return n
++
++
++def conclusion_kind(sig_text):
++    """(kind, arity).  kind: 'false' (conclusion is literally False: it
++    states the inconsistency); 'neg' (¬ … / … → False / ≠ / ∉: an intro'd
++    hypothesis is the refuted one); 'other'.  arity: hypotheses the stated
++    conclusion offers to `intro`; an intro beyond it unfolds a definition
++    (a hidden negation such as `IsImpossible`), so eliminators after it
++    are not flagged."""
++    depth = 0
++    for i, c in enumerate(sig_text):
++        if c in OPEN_BR:
++            depth += 1
++        elif c in CLOSE_BR:
++            depth = max(0, depth - 1)
++        elif depth == 0 and c == ":" and not sig_text.startswith(":=", i):
++            ty = " ".join(sig_text[i + 1:].split())
++            if ty == "False":
++                return ("false", 0)
++            d0 = depth0_text(ty)
++            if ty.startswith("¬") or re.search(r"→\s*False$", ty) \
++                    or re.match(r"∀[^,]*,\s*¬", ty) or "≠" in d0 or "∉" in d0:
++                return ("neg", explicit_arity(ty))
++            return ("other", explicit_arity(ty))
++    return ("other", 0)
++
++
++ELIM_HEADS = {
++    "absurd", "False.elim", "False.rec", "False.casesOn", "Empty.elim",
++    "Empty.rec", "Empty.casesOn", "PEmpty.elim", "Not.elim", "nomatch",
++    "nofun", "Bool.noConfusion",
++}
++BY_CONTRA_HEADS = {"Classical.byContradiction", "Decidable.byContradiction",
++                   "by_contra", "Classical.by_contradiction", "by_contradiction"}
++# Tactics that can use an intro'd hypothesis without naming it.
++CONTEXT_SEARCH = re.compile(
++    r"\b(assumption|contradiction|simp_all|omega|linarith|nlinarith|positivity|"
++    r"tauto|aesop|grind|itauto|cc|solve_by_elim|simpa|trivial|polyrith|bound|"
++    r"exact\?|apply\?|subst_vars)\b|‹|\*")
++IDENT = re.compile(r"[^\W\d][\w'₀-₉]*")
++
++
++def _binder_names(tok):
++    """Names bound by one intro / fun binder token (None = unknown)."""
++    tok = tok.strip()
++    if tok in ("_", ""):
++        return []
++    if tok[0] in "([{⦃":
++        inner = tok[1:-1]
++        k = find_depth0(inner, ":")
++        return [n for n in (inner[:k] if k >= 0 else inner).split() if n != "_"]
++    return [n for n in IDENT.findall(tok) if n != "_"]
++
++
++def _verdict(reason, ctx, binders, rest):
++    """Flag `reason` unless the eliminator may be refuting a hypothesis
++    the proof itself introduced (goal-side), in which case flag only when
++    every such hypothesis is unused in `rest`."""
++    kind, arity = ctx
++    if kind == "false":
++        return None
++    guards = [b for i, b in enumerate(binders)
++              if b[1] or kind == "neg" or i >= arity]
++    if not guards:
++        return reason
++    if any(b[0] is None for b in guards) or CONTEXT_SEARCH.search(rest):
++        return None
++    for b in guards:
++        for nm in b[0]:
++            if re.search(r"(?<![\w.'])" + re.escape(nm) + r"(?![\w'])", rest):
++                return None
++    return reason + " (goal-side hypotheses unused)"
++
++
++def analyze_term(t, ctx, binders=(), depth=0, outer=""):
++    """Return a reason string when the ROOT of term `t` is an eliminator
++    of an empty type (vacuous), else None.  `binders` lists the
++    hypotheses introduced along the root path as (names, forced_guard);
++    `outer` is enclosing tactic text that may use them."""
++    binders = list(binders)
++    if depth > 40:
++        return None
++    t = t.strip()
++    while encloses(t, "(", ")"):
++        t = t[1:-1].strip()
++        k = find_depth0(t, ":")
++        if k >= 0 and not t.startswith(":=", k) and not re.match(
++                r"(fun|λ|show|match|if|by|let|have|∀|∃)\b", t):
++            t = t[:k].strip()  # `(e : T)` ascription
++    if not t:
++        return None
++    # `where` auxiliaries: main term plus binder-less aux definitions.
++    w = re.search(r"(?m)^[ \t]*where\b", t)
++    if w:
++        main, aux = t[:w.start()], t[w.end():]
++        r = analyze_term(main, ctx, binders, depth + 1, outer)
++        if r:
++            return r
++        for m in re.finditer(r"(?m)^[ \t]*(?P<n>[^\s:({\[⟨]+)\s*:(?!=)", aux):
++            seg = aux[m.end():]
++            nxt = re.search(r"(?m)^[ \t]*[^\s:({\[⟨]+\s*[:(\[{]", seg)
++            seg = seg[: nxt.start()] if nxt else seg
++            k = body_split(seg)
++            if k >= 0:
++                r = analyze_term(seg[k + 2:], ("other", 0), (), depth + 1, outer)
++                if r:
++                    return "where-aux " + r
++        return None
++    if re.match(r"by(\s|$)", t):
++        return analyze_tactics(t[2:], ctx, binders, depth + 1)
++    m = re.match(r"(fun|λ)\b", t)
++    if m:
++        k = find_depth0(t, "=>")
++        k2 = find_depth0(t, "↦")
++        k = min(x for x in (k, k2) if x >= 0) if max(k, k2) >= 0 else -1
++        if k < 0:
++            return None
++        toks = tokens_depth0(t[m.end():k])
++        colon = next((ix for ix, b in enumerate(toks) if b.startswith(":")), len(toks))
++        new = [(_binder_names(x), False) for x in toks[:colon]] or [([], False)]
++        return analyze_term(t[k + (2 if t.startswith("=>", k) else 1):], ctx,
++                            binders + new, depth + 1)
++    if re.match(r"id\b", t):
++        return analyze_term(t[2:], ctx, binders, depth + 1, outer)
++    if re.match(r"show\b", t):
++        k = find_depth0(t, "from", word=True)
++        if k >= 0:
++            return analyze_term(t[k + 4:], ctx, binders, depth + 1, outer)
++        k = find_depth0(t, "by", word=True)
++        if k >= 0:
++            return analyze_term(t[k:], ctx, binders, depth + 1, outer)
++        return None
++    if re.match(r"if\b", t):
++        k1 = find_depth0(t, "then", word=True)
++        k2 = find_depth0(t, "else", word=True)
++        if 0 <= k1 < k2:
++            r1 = analyze_term(t[k1 + 4:k2], ctx, binders, depth + 1, outer)
++            r2 = analyze_term(t[k2 + 4:], ctx, binders, depth + 1, outer)
++            return ("if (both branches) " + r1) if (r1 and r2) else None
++        return None
++    if re.match(r"match\b", t):
++        k = find_depth0(t, "with", word=True)
++        arms = [a for a in re.split(r"(?m)^[ \t]*\|", t[k + 4:])] if k >= 0 else []
++        arms = [a for a in arms if a.strip()]
++        if not arms:
++            return None
++        rs = []
++        for a in arms:
++            j = find_depth0(a, "=>")
++            rs.append(analyze_term(a[j + 2:], ctx, binders, depth + 1, outer) if j >= 0 else None)
++        return "match (all arms) " + rs[0] if all(rs) else None
++    if encloses(t, "⟨", "⟩"):
++        for comp in split_depth0(t[1:-1], ","):
++            r = analyze_term(comp, ctx, binders, depth + 1, outer)
++            if r:
++                return "constructor arg " + r
++        return None
++    pipe = find_depth0(t, "<|")
++    if pipe < 0:
++        pipe = find_depth0(t, "$")
++    left = t[:pipe] if pipe >= 0 else t
++    toks = tokens_depth0(left)
++    if not toks:
++        return None
++    head = toks[0]
++    if head in BY_CONTRA_HEADS:
++        rest = t[len(head):].strip()
++        if pipe >= 0 and len(toks) == 1:
++            rest = t[pipe + 2:].strip()
++        rest = strip_parens(rest)
++        fm = re.match(r"(fun|λ)\s+(\S+)\s*(=>|↦)", rest)
++        if fm:
++            return analyze_term(rest[fm.end():], ("neg", 0) if ctx[0] == "neg" else ctx,
++                                binders + [(_binder_names(fm.group(2)), True)], depth + 1)
++        return None
++    if pipe >= 0:
++        if head in ELIM_HEADS:
++            return _verdict(head, ctx, binders, outer + "\n" + t)
++        if head == "id" or head in ("Exists.intro", "And.intro"):
++            return analyze_term(t[pipe + 2:], ctx, binders, depth + 1, outer)
++        return None
++    if head in ("Exists.intro", "And.intro", "Or.inl", "Or.inr", "Iff.intro",
++                "Subtype.mk", "Fact.mk", "PSigma.mk", "Sigma.mk"):
++        for arg in toks[1:]:
++            r = analyze_term(arg, ctx, binders, depth + 1, outer)
++            if r:
++                return head + " arg " + r
++        return None
++    if head in ELIM_HEADS or head.endswith(".noConfusion") or head.endswith(".absurd"):
++        if len(toks) == 1 and head != "nomatch":
++            # A bare eliminator (`False.elim`, `nofun`) is eta-reduced
++            # `fun h => …`: it eliminates a hypothesis it introduces.
++            return _verdict(head, ctx, binders + [(None, False)], outer + "\n" + t)
++        return _verdict(head, ctx, binders, outer + "\n" + t)
++    if len(toks) == 1 and re.search(r"\.(elim|rec|casesOn)$", head) and \
++            not head.startswith("."):
++        # A no-argument `.elim`/`.rec` is False.elim / Empty.elim (Or/And/
++        # Exists .elim always take their case functions).
++        return _verdict("no-arg ." + head.rsplit(".", 1)[1], ctx, binders, outer + "\n" + t)
++    return None
++
++
++TRANSPARENT_TAC = re.compile(
++    r"(have|haveI|let|letI|set|replace|specialize|clear|unfold|delta|subst|"
++    r"subst_vars|classical|show|change|lift|generalize|set_option)\b")
++TRANSPARENT_AT = re.compile(
++    r"(rw|rewrite|erw|simp|simp only|dsimp|dsimp only|norm_num|field_simp|ring_nf|"
++    r"push_cast|push_neg|norm_cast|change|unfold|exact_mod_cast)\b.*\bat\b")
++BRANCH_TAC = re.compile(
++    r"(·|\.|\||next\b|case\b|cases\b|rcases\b|obtain\b|induction\b|split\b|by_cases\b|"
++    r"match\b|constructor\b|refine\b|use\b|exists\b|"
++    r"interval_cases\b|fin_cases\b|any_goals\b|all_goals\b|first\b|try\b|repeat\b|"
++    r"left\b|right\b|ext\b|funext\b|congr\b|calc\b|conv\b|split_ifs\b|rcases\b)")
++
++
++def _tactic_items(text):
++    """Top-level tactic items of a `by` block (first-line items split on
++    depth-0 `;`; later lines at the base column; deeper lines continue the
++    previous item)."""
++    lines = text.split("\n")
++    first = lines[0].strip()
++    items = [x.strip() for x in split_depth0(first, ";") if x.strip()] if first else []
++    rest = [ln for ln in lines[1:] if ln.strip()]
++    if not rest:
++        return items
++    base = min(len(ln) - len(ln.lstrip()) for ln in rest) if first else \
++        len(rest[0]) - len(rest[0].lstrip())
++    for ln in rest:
++        ind = len(ln) - len(ln.lstrip())
++        if ind <= base:
++            items.extend(x.strip() for x in split_depth0(ln.strip(), ";") if x.strip())
++        elif items:
++            items[-1] = items[-1] + "\n" + ln
++        else:
++            items.append(ln.strip())
++    return items
++
++
++def analyze_tactics(text, ctx, binders=(), depth=0):
++    binders = list(binders)
++    items = _tactic_items(text)
++    intro_items = set()
++    rest_from = 0
++
++    def rest():
++        return "\n".join(x for k, x in enumerate(items) if k >= rest_from and k not in intro_items)
++
++    for idx, it in enumerate(items):
++        last = idx == len(items) - 1
++        one = " ".join(it.split())
++        if find_depth0(one, "<;>") >= 0:
++            return None
++        if re.match(r"(exfalso|contradiction|nomatch|nofun|absurd)\b", one):
++            return _verdict(one.split()[0], ctx, binders, rest())
++        m = re.match(r"(exact|refine'?|apply)\s+(.*)$", it.strip(), re.S)
++        if m:
++            arg = " ".join(m.group(2).split())
++            if m.group(1) == "apply" and (arg in ELIM_HEADS or arg.endswith(".noConfusion")):
++                return _verdict("apply " + arg, ctx, binders, rest())
++            r = analyze_term(m.group(2), ctx, binders, depth + 1, rest())
++            return ("exact " + r) if r else None
++        if re.match(r"(obtain\s+⟨\s*⟩\s*:=|rcases\s+\S+\s+with\s+⟨\s*⟩\s*$)", one):
++            return _verdict("empty-pattern obtain/rcases", ctx, binders, rest())
++        if last and re.fullmatch(r"cases\s+[^\s|]+", one):
++            return _verdict("closing cases", ctx, binders, rest())
++        if last and re.match(r"(simp|simp only|norm_num|simp_arith)\b[^⊢*]*\bat\b[^⊢*]*$", one):
++            return _verdict("closing simp at hypothesis", ctx, binders, rest())
++        im = re.match(r"(intros|intro|rintro)\b(.*)$", one)
++        if im and not (im.group(1) == "rintro" and "|" in one):
++            if not binders and not intro_items:
++                rest_from = idx + 1
++            intro_items.add(idx)
++            toks = tokens_depth0(im.group(2))
++            if im.group(1) == "intros" or not toks:
++                binders.append((None, False))
++                if im.group(1) == "intros":
++                    binders.extend([(None, False)] * 99)
++            else:
++                binders.extend((_binder_names(x), False) for x in toks)
++            continue
++        bm = re.match(r"by_contra!?\s*(\S*)", one)
++        if bm:
++            intro_items.add(idx)
++            if not binders and len(intro_items) == 1:
++                rest_from = idx + 1
++            binders.append(([bm.group(1)] if bm.group(1) else ["this"], True))
++            continue
++        if re.match(r"(obtain|rcases)\b", one) and "|" not in one and "⟨" in one:
++            continue
++        if BRANCH_TAC.match(one):
++            # A case split on hypotheses/values (goal unchanged) whose every
++            # `·` branch refutes the context refutes the context.  Goal
++            # splits (`constructor`, `refine ⟨?_, ?_⟩`, …) and `induction`
++            # (its IH is goal-side) are not followed.
++            bullets = [x for x in items[idx + 1:]]
++            if re.match(r"(cases|rcases|obtain|by_cases|split|split_ifs|interval_cases|fin_cases)\b", one) \
++                    and len(bullets) >= 2 and all(x.startswith("·") for x in bullets):
++                rs = [analyze_tactics(x[1:], ctx, binders, depth + 1) for x in bullets]
++                if all(rs):
++                    return "all case branches " + rs[0]
++            return None
++        if TRANSPARENT_TAC.match(one) or TRANSPARENT_AT.match(one):
++            continue
++        return None
++    return None
++
++
+ def extract_theorems_with_context(filepath):
+-    """Yield {name, line, proof_raw, proof_clean, preceding_comment}."""
++    """Yield {name, line, proof_raw, proof_clean, preceding_comment,
++    concl_kind}."""
+     try:
+         with open(filepath, "r", encoding="utf-8") as fh:
+             content = fh.read()
+     except (OSError, UnicodeDecodeError):
+         return
+     lines = content.split("\n")
++    clean_lines = strip_comments(content).split("\n")
+ 
+     i = 0
+-    while i < len(lines):
+-        m = THEOREM_DECL_RE.match(lines[i])
+-        if not m:
++    while i < len(clean_lines):
++        m = THEOREM_DECL_RE.match(clean_lines[i])
++        anon = None if m else ANON_DECL_RE.match(clean_lines[i])
++        if not m and not anon:
+             i += 1
+             continue
+-        name = m.group("name")
++        if m:
++            name, sig_start = m.group("name"), m.end()
++        else:
++            name, sig_start = f"<{anon.group('kind')}@L{i + 1}>", anon.end()
+         thm_line = i + 1
+         # Capture preceding docstring / comments
+         preceding = []
+         k = i - 1
+         while k >= 0 and k > i - 30:
+             ls = lines[k].strip()
+-            if ls.startswith("--") or ls.startswith("/-") or ls.endswith("-/") or ls.startswith("*") or ls == "":
++            if ls.startswith("--") or ls.startswith("/-") or ls.endswith("-/") or ls.startswith("*") or ls.startswith("@[") or ls == "" or not clean_lines[k].strip():
+                 preceding.append(lines[k])
+                 k -= 1
+             else:
+                 break
+         preceding_text = "\n".join(reversed(preceding))
+ 
+-        # Capture proof body (same logic as other scanners)
+-        sig_parts = [lines[i]]
++        # Signature up to the depth-0 body `:=`.
++        sig = clean_lines[i][sig_start:]
+         j = i + 1
+-        combined = lines[i]
+-        while ":=" not in combined and j < len(lines) and j < i + 200:
+-            sig_parts.append(lines[j])
+-            combined = "\n".join(sig_parts)
+-            j += 1
+-        if ":=" not in combined:
++        pos = body_split(sig)
++        w = find_depth0(sig, "where", word=True)
++        if w >= 0 and (pos < 0 or w < pos):
++            pos = -1
++            j = i + 1
+             i = j
+             continue
+-        _, _, body_start = combined.partition(":=")
++        while pos < 0 and j < len(clean_lines) and j < i + 200:
++            nxt = clean_lines[j]
++            if BODY_STOP_RE.match(nxt) or re.match(r"^\s*(\||where\b)", nxt):
++                break
++            sig = sig + "\n" + nxt
++            j += 1
++            pos = body_split(sig)
++            w = find_depth0(sig, "where", word=True)
++            if w >= 0 and (pos < 0 or w < pos):
++                pos = -1
++                break
++        if pos < 0:
++            i = j if j > i else i + 1
++            continue
++        body_start = sig[pos + 2:]
++        sig_text = sig[:pos]
+         body_parts = [body_start]
+         k2 = j
+-        while k2 < len(lines) and k2 < j + 500:
+-            stripped = lines[k2].strip()
+-            if re.match(
+-                DECL_PREFIX +
+-                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s(?![^\n]*\bin\b)|assert_no_sorry|#check|#eval|#print|axiom\b)",
+-                stripped,
+-            ):
++        while k2 < len(clean_lines) and k2 < j + 500:
++            raw_ls = lines[k2].lstrip()
++            if BODY_STOP_RE.match(clean_lines[k2]) or raw_ls.startswith(("/--", "/-!", "@[")):
+                 break
+-            body_parts.append(lines[k2])
++            body_parts.append(clean_lines[k2])
+             k2 += 1
+-        proof_raw = "\n".join(body_parts)
+-        # Proof without comments for tactic detection
+-        proof_clean_lines = []
+-        for ln in proof_raw.split("\n"):
+-            stripped_ln = re.sub(r"--.*$", "", ln).rstrip()
+-            if stripped_ln:
+-                proof_clean_lines.append(stripped_ln)
+-        proof_clean = "\n".join(proof_clean_lines)
++        proof_clean = "\n".join(body_parts)
++        proof_raw = "\n".join([lines[j - 1][len(lines[j - 1]) - len(body_start):] if body_start else ""]
++                              + lines[j:k2])
+         yield {
+             "name": name,
+             "file": os.path.relpath(filepath, PROJECT_DIR),
+@@ -141,24 +708,15 @@
+             "proof_raw": proof_raw.strip(),
+             "proof_clean": proof_clean.strip(),
+             "preceding_comment": preceding_text,
++            "concl_kind": conclusion_kind(sig_text),
+         }
+         i = k2 if k2 > i else i + 1
+ 
+ 
+-def is_exfalso_proof(proof_clean):
+-    """True if `exfalso` appears as one of the first tactic calls.
+-
+-    Looks at the first 4 non-empty lines inside a `by` block.
+-    """
+-    p = proof_clean.strip()
+-    if not p.startswith("by"):
+-        return False
+-    inner = p[2:].lstrip(" \n")
+-    lines = [ln.strip() for ln in inner.split("\n") if ln.strip()]
+-    for ln in lines[:4]:
+-        if re.match(r"exfalso\b|absurd\b", ln):
+-            return True
+-    return False
++def is_exfalso_proof(proof_clean, concl_kind=("other", 0)):
++    """Reason string when the proof's ROOT closes the goal from an empty
++    type (see module docstring), else None."""
++    return analyze_term(proof_clean, concl_kind)
+ 
+ 
+ def has_self_indict(text):
+@@ -189,8 +747,8 @@
+     findings = []
+     for fp in lean_files:
+         for thm in extract_theorems_with_context(fp):
+-            proof = thm["proof_clean"]
+-            if is_exfalso_proof(proof):
++            reason = is_exfalso_proof(thm["proof_clean"], thm["concl_kind"])
++            if reason:
+                 severity = "high" if has_self_indict(thm["proof_raw"] + "\n" + thm["preceding_comment"]) else "low"
+                 findings.append({
+                     "name": thm["name"],
+@@ -198,6 +756,7 @@
+                     "line": thm["line"],
+                     "severity": severity,
+                     "self_indicted": severity == "high",
++                    "reason": reason,
+                     "proof_preview": thm["proof_raw"][:200].replace("\n", " | "),
+                 })
+ 

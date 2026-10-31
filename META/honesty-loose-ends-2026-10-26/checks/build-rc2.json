@@ -1,0 +1,46 @@
+{
+  "builds": [
+    {
+      "description": "branch merged with f3f5a99fc; re-elaborates all 50 edited modules and their dependents",
+      "head": "34c1849cf6c4059632870275f4265062486f9144",
+      "tracked_files_dirty": [],
+      "command": "bash scripts/lake-build.sh",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "env": {
+        "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+        "PHYSPROOF_INVESTIGATION_ID": "claude-honesty-loose-ends-2026-10-26",
+        "LAKE_NO_EMIT": "1",
+        "PHYSPROOF_SESSION_ID": "(unset)"
+      },
+      "start": "2026-10-31T22:02:08Z",
+      "end": "2026-10-31T23:31:39Z",
+      "exit_code": 0,
+      "jobs": 20407,
+      "modules_built": 280,
+      "log": "checks/build-rc2-full.log.gz",
+      "log_sha256": "44c21bda0b5088c654ae5e76314123dfe6747b389b84bdbbb026cbf07bca7280",
+      "cache": "private reflink copy of the main checkout .lake, built for origin/main f3f5a99fc (Lean 4.36.0-rc2)"
+    },
+    {
+      "description": "head after merging origin/main 8662eb646; the submitted head adds only META files on top",
+      "head": "61acd4d6fd7f4d9a56529f7a40f91e4eec495c68",
+      "tracked_files_dirty": [],
+      "command": "bash scripts/lake-build.sh",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "env": {
+        "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+        "PHYSPROOF_INVESTIGATION_ID": "claude-honesty-loose-ends-2026-10-26",
+        "LAKE_NO_EMIT": "1",
+        "PHYSPROOF_SESSION_ID": "(unset)"
+      },
+      "start": "2026-10-31T23:32:31Z",
+      "end": "2026-10-31T23:33:51Z",
+      "exit_code": 0,
+      "jobs": 20407,
+      "modules_built": 14,
+      "log": "checks/build-rc2-final.log.gz",
+      "log_sha256": "f2d0f2c9974b21cba5ec47cb77ba79eae10ef0e4f141c882dc5113fa4a138fbd",
+      "cache": "private reflink copy of the main checkout .lake, built for origin/main f3f5a99fc (Lean 4.36.0-rc2)"
+    }
+  ]
+}
