@@ -159,6 +159,13 @@ heartbeats.json
 tests/mobile-audit/
 tests/**/*.png
 
+# One-off probes and their output are not tests. Whole-tree commits swept
+# eleven of them into tests/ (removed 2026-10-31); keep the next ones out.
+tests/*.tmp.js
+tests/_tmp_*
+tests/.*.mjs
+tests/mobile-audit-papers/
+
 # Lock/sidecar files from audit-2026-06-10 hardening (flock serialization + exit-code sidecars)
 .sorry-db.lock
 *.sorry-db.tmp

@@ -1,0 +1,317 @@
+{
+ "workflow": "integration-review-2026-10-31 (run wf_4ddf706f-5c7)",
+ "reviewed_head": "934963af8",
+ "lenses": [
+  "merge-fidelity",
+  "dashboard-x-oct25",
+  "deploy-path",
+  "atlas-budget",
+  "gemini-seat-registry",
+  "docs-truth",
+  "honesty"
+ ],
+ "agents": 89,
+ "findings_total": 27,
+ "rule": "a finding survives when at least 2 of 3 independent skeptics fail to refute it",
+ "survivors": [
+  {
+   "lens": "merge-fidelity",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "docs/DASHBOARD-GUIDE.md",
+   "line": 433,
+   "title": "Deploy guide omits the two production upload stages the Oct-25 branch added to make deploy",
+   "failure_scenario": "An operator follows the guide, the doc the audit calls code-derived, to run or debug make deploy. They are not told that the deploy also overwrites the production Worker physproof-argon, or that it writes search-index-part-* and search-index-meta keys to production KV. They would misread a warning or failure from either stage, or not expect a second Worker to change."
+  },
+  {
+   "lens": "dashboard-x-oct25",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "docs/DASHBOARD-GUIDE.md",
+   "line": 420,
+   "title": "Rewritten dashboard docs leave out the Oct-25 deploy steps: the second Worker upload, the search-index rebuild and sharded search",
+   "failure_scenario": "The integrator runs `make deploy`. The script overwrites the separate physproof-argon Worker service, which another seat created outside this script, with the main bundle. It then rewrites the search-index KV keys. The guide is billed as 'the full reference' and is synced live through /api/doc?name=DASHBOARD-GUIDE, yet it says neither thing happens. The only off switch (PHYSPROOF_EXTRA_WORKERS=\"\" in .env) is written down only in META. An operator who follows the guide cannot know the deploy touches a second production Worker. After the second sharded build, the guide's description of where search reads its data is also wrong."
+  },
+  {
+   "lens": "dashboard-x-oct25",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "NOTICE.md",
+   "line": 33,
+   "title": "NOTICE.md still says Scrollama is loaded at runtime and still lists the JetBrains Mono 600/700 files, both removed by the dashboard branch",
+   "failure_scenario": "After this integration is pushed, the published third-party notice says the dashboard loads Scrollama 3.2.0 from jsDelivr at runtime and redistributes three JetBrains Mono files. The served page loads no Scrollama, and the repository holds one font file. This is a small but false record in a licence document."
+  },
+  {
+   "lens": "dashboard-x-oct25",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "Makefile",
+   "line": 626,
+   "title": "The Oct-25 sharded-search tests are not wired into make test or the new make test-dashboard",
+   "failure_scenario": "A later edit breaks the /api/search-index-shard commit logic in routes.js, the meta fallback, or build-search-index.py's shard_chunks. `make test-dashboard` and `make test` both stay green. At `make deploy` the index rebuild failure only prints a warning ('does not flip PROD_OK'), so live search quietly stays on a stale index. Modules landed since then stay unsearchable, which is the exact problem the Oct-25 task set out to fix."
+  },
+  {
+   "lens": "dashboard-x-oct25",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "tests/dashboard-mobile-audit.js",
+   "line": 850,
+   "title": "The mobile audit adds /classic as a default route but leaves it out of the local-shell SPA_PATHS set",
+   "failure_scenario": "`make mobile-audit` (including --gate) scores /classic against the deployed page while the run reports itself as a working-tree audit. A header or responsive regression in the working tree, such as one from the dashboard branch's header and touch-target CSS changes, goes unmeasured on /classic. A defect that exists only in production gets blamed on the working tree."
+  },
+  {
+   "lens": "deploy-path",
+   "severity_votes": [
+    "low",
+    "low"
+   ],
+   "file": "scripts/build-search-index.py",
+   "line": 219,
+   "title": "First sharded search-index upload sends a 21 MB shard, larger than any upload recorded as succeeding, to a handler that holds about four copies of it",
+   "failure_scenario": "make deploy uploads the new Worker, then build-search-index.py POSTs shard 0 (21 MB). The isolate exceeds its memory limit and returns a 5xx. finish() exits 1 with 'live index unchanged', and deploy-dashboard.sh:871 prints a warning that does not affect PROD_OK. The live index stays stale, which is the problem the Oct-25 branch was merged to fix. If the upload does succeed, every isolate that answers /api/search keeps about 50 MB resident. That leaves much less headroom for the large /api/state responses served by the same isolate."
+  },
+  {
+   "lens": "deploy-path",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "scripts/deploy-dashboard.sh",
+   "line": 870,
+   "title": "Final verdict says 'verified and live' and exits 0 when the physproof-argon upload, the Argon host probe or the search-index rebuild failed",
+   "failure_scenario": "The PUT to physproof-argon fails (curl 56/92 on a reset link, or a token without access to that script). Or it succeeds but the hostname still routes to a stale bundle, so the probe at 1089 prints a warning. Or the shard upload fails as described in the first finding. In every case the run ends with '✅ Dashboard verified and live' and exit 0. superend and the loop record success and never retry, the unsanitized Argon host stays live, and the only signal is one warning line in the middle of a very long log."
+  },
+  {
+   "lens": "atlas-budget",
+   "severity_votes": [
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "file": "docs/ATLAS-COMPRESSION.md",
+   "line": 82,
+   "title": "Budget history says the 2026-10-23 block had 'no lossless lever left', but two lossless fixes cleared it the same evening",
+   "failure_scenario": "A future integrator or Mischa reads the history to judge a further raise ('a further raise is again Mischa's decision'). They conclude that lossless compression was exhausted in October and that raising is the only option. In fact the October block was cleared losslessly with 86 KB to spare, and the audit names another ~37.5 KB of lossless saving. The project's permanent record of why the budget moved is false."
+  },
+  {
+   "lens": "atlas-budget",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "scripts/build-proof-atlas.py",
+   "line": 268,
+   "title": "Raising GZ_BUDGET also switches off the Zopfli pass between 768 KiB and 1 MiB, so the atlas does not 'pack exactly as before' in the new growth room",
+   "failure_scenario": "After about 16 KB more gzip growth, the ordinary candidate passes 786,432 B. The old pipeline would have run Zopfli and published about 0.9% fewer bytes. The new pipeline publishes the ordinary candidate, so every /atlas visitor downloads more than they would have before the raise. The doc says packing is unchanged, so nobody looks."
+  },
+  {
+   "lens": "atlas-budget",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "docs/ATLAS-COMPRESSION.md",
+   "line": 72,
+   "title": "Docs say the budget is in three places; a fourth copy pinned in test_atlas_compression.py must also change",
+   "failure_scenario": "The next budget change follows the docs and edits only the three named copies. atlas-budget-agreement passes, then make test / make test-dashboard fails at test_transport_budget_is_one_mib. The failure is loud and blocks nothing in production, but the integrator loses a cycle."
+  },
+  {
+   "lens": "gemini-seat-registry",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "META/claude-project/gemini-seat-2026-10-26.md",
+   "line": 204,
+   "title": "Gemini-seat card and report still ask to recover six claims that were already recovered today",
+   "failure_scenario": "An integrator following report.md's 'Requests for the integrator' runs recover on these tasks and gets 'Task has already been released (recovered)'. This is harmless. More likely, Mischa pastes the card after this landing as the card instructs. Gemini's step 3 is then told that status shows six active claims and to ask the integrator to recover them. Its committed gemini-ack.md would record a recovery request based on a premise that is already false, unless Gemini acts on the card's 're-measure' line."
+  },
+  {
+   "lens": "docs-truth",
+   "severity_votes": [
+    "low",
+    "medium",
+    "medium"
+   ],
+   "file": "docs/DASHBOARD-GUIDE.md",
+   "line": 422,
+   "title": "Deploy docs skip the two production writes the Oct-25 merge added: the physproof-argon Worker upload and the search-index rebuild",
+   "failure_scenario": "The integrator, or a later reader of the guide, runs `make deploy` expecting one Worker upload and a KV sync. The deploy also overwrites a second production Worker service (physproof-argon) and rewrites the search-index KV keys, including deleting the legacy `search-index` key once a sharded generation has served as the fallback. The docs never mention the PHYSPROOF_EXTRA_WORKERS opt-out (set it to an empty string), and neither step changes the verdict when it fails. A failed extra-Worker or index upload prints only a warning, and no doc says where to look for it."
+  },
+  {
+   "lens": "docs-truth",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "docs/DASHBOARD-GUIDE.md",
+   "line": 632,
+   "title": "Guide says /api/search reads KV `search-index`, but it now reads search-index-meta and its shard keys first",
+   "failure_scenario": "Someone debugging empty search results after the second sharded deploy inspects the KV `search-index` key as the guide says, finds it deleted, and concludes the index was lost, when it actually lives under search-index-part-* keys."
+  },
+  {
+   "lens": "docs-truth",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "NOTICE.md",
+   "line": 33,
+   "title": "NOTICE.md still lists scrollama as loaded from CDN at runtime, though a merged commit removed that script",
+   "failure_scenario": "The third-party notice published with the repository and mirror names a runtime dependency the deployed site no longer loads."
+  },
+  {
+   "lens": "honesty",
+   "severity_votes": [
+    "low",
+    "low",
+    "low"
+   ],
+   "file": "tests/test-unified-validation.py",
+   "line": 350,
+   "title": "Rewritten unified-validation ratchet drops the universal 'external inputs' check and keeps only an exact-string pin plus a floor of 22 on 365 reviewed rows",
+   "failure_scenario": "A new trail with inputs_note 'Values from the cited paper.' names no external input and is not the exact boilerplate; it passes. Deleting up to 343 reviews also passes. Once the graphene trail goes stale (as it is at HEAD), no_law becomes [] and the test asks someone to 'shrink the pin', recording a repair that never happened."
+  }
+ ],
+ "rejected": [
+  {
+   "lens": "merge-fidelity",
+   "title": "RC2 made all 91 validation trails stale; make deploy will publish 0 reviewed rows instead of 365, and the Oct-25 binding renewal fixes only one input",
+   "skeptic_reasons": [
+    "REFUTE: I reproduced the core of the claim, but it predates these merges and they do not change it. It is also already live, so the failure scenario does not happen at this deploy.\n\nWhat I reproduced. HEAD has moved to 0b3834b76; the two extra commits touch only the Omnibus and the detector reports.\n- lake-manifest.json and lean-toolchain now hash to 13efc4c7 and 11c697ae. All 91 trails in data/validation-trails.json still bind 3a8460f4 and 1098ca83, the hashes at 9b36184b0 and 52e2b9550.\n- Re-hashing every input gives 91 of 91 trails stale. 80 are stale only on the manifest and toolchain. The",
+    "REFUTE: The facts in the finding check out, but the defect is pre-existing. It was already on origin/main at the base commit f3f5a99, and none of these merges changes its outcome.\n\nWhat I reproduced at the worktree head (0b3834b76; the two commits after 934963af8 touch only Omnibus and the detector reports):\n- All 91 trails in data/validation-trails.json bind lake-manifest.json 3a8460f4e3f3 and lean-toolchain 1098ca8368e0. At HEAD those files hash to 13efc4c7b4dd and 11c697aebe5b.\n- All 91 trails are stale. 80 are stale only on the manifest and toolchain. The other 11 are also stale on the nin",
+    "REFUTE: The facts in the finding are correct, but the problem predates these merges and they do not change it. The high-severity failure scenario has also already played out.\n\n**What reproduces.** I re-hashed every input at HEAD (0b3834b76; the two commits after 934963af8 touch only the Omnibus file and the honesty reports).\n- All 91 trails are stale. 80 are stale only because lake-manifest.json and lean-toolchain changed: the old hashes 3a8460f4e3f3 / 1098ca8368e0 are the v4.30 files at 52e2b9550, and the RC2 files at f3f5a99fc / HEAD hash to 13efc4c7b4dd / 11c697aebe5b.\n- The other 11 also b"
+   ]
+  },
+  {
+   "lens": "gemini-seat-registry",
+   "title": "Integrator-role text says a Claude thread holds the role while the loop is stopped, but also says any conversation Mischa names does; only Gemini gets concrete pre-checks",
+   "skeptic_reasons": [
+    "UPHOLD: Partly reproduced: the text conflict is real and came in with this merge. The failure scenario and the \"no checks for Claude\" part are overstated or false.\n\nReproduced at HEAD:\n- AGENTS.md:69-72 and docs/COORDINATION.md:28-33 still say that while the loop is stopped, \"one Claude thread assigned in the project thread is the integrator.\"\n- Merge 3a0ab41bb added AGENTS.md:73-76 and COORDINATION.md:35-43, which give the role to \"the one Mischa names[d]\" in any seat. It also changed COORDINATION.md:25 to \"Any seat can be integrator.\" It added GEMINI.md:48-56, which lets a Gemini conversatio",
+    "REFUTE: I checked the diff from base f3f5a99 to HEAD and the three files.\n\n1. The two-holder ambiguity was already there before these merges. At base f3f5a99, docs/COORDINATION.md \"Roles and scope\" already put the 2026-10-11 sentence (\"one Claude thread, assigned in the project thread, is the integrator\") next to \"another seat takes it only through explicit assignment/handoff\" and \"Either model can be integrator\". So a non-Claude conversation could already be named integrator while the Claude-thread sentence stood. Per project memory, the Gemini loop and Gemini chats had in fact held the role ",
+    "REFUTE: I checked the three files at HEAD and at the base, f3f5a99. The finding does not hold up.\n\n1. **The tension is older than these merges.** At f3f5a99, docs/COORDINATION.md already said \"another seat takes it only through explicit assignment/handoff ... Either model can be integrator\". The same base text also said \"While the loop is stopped, one Claude thread, assigned in the project thread, is the integrator\". AGENTS.md rule 3 already had the Claude-thread sentence at that base. So \"a Claude thread\" versus \"any assigned seat\" was already unclear before 3a0ab41bb. The Gemini-seat merge o"
+   ]
+  },
+  {
+   "lens": "gemini-seat-registry",
+   "title": "Oct-25 worker branch wrote files outside every claimed scope, one of them a generated canonical report",
+   "skeptic_reasons": [
+    "REFUTE: I checked both halves of the finding. Neither one is a defect these merges introduce.\n\n1. Scope facts: accurate, but they describe history and fail nothing at HEAD. In the live registry (/home/mischa/projects/PhysProof/.git/physproof-coordination/registry.json), the scopes of all five submitted claude-*-2026-10-25 tasks leave out both tests/search-index-upload.py and dashboard/src/data/unified-validation.json. One detail in the finding is wrong: the test file was not added in a61aab641. It already existed at base 9b36184b0 (it was added in 0fd0d47fc), and a61aab641 only modified it. Th",
+    "REFUTE: I checked the scope half and the staleness half separately. The scope facts are correct, but the concrete failure the finding names cannot happen, and the staleness it describes was already on base main before these merges.\n\n1. Scope (correct, but historical and harmless). In /home/mischa/projects/PhysProof/.git/physproof-coordination/registry.json, the five claude-*-2026-10-25 claims list these paths:\n- deploy-index-argon: META, scripts/backup-offsite.sh, scripts/build-search-index.py, scripts/deploy-dashboard.sh.\n- validation-reviews: META, MandelstamTammConstant.lean, data/validatio",
+    "REFUTE: I checked the registry and the files. The scope observation is true but has no effect at HEAD. The failure scenario does not happen through this deploy, and the staleness it describes predates these merges.\n\n1. Registry scopes (confirmed, with one correction). The registry is `<git-common-dir>/physproof-coordination/registry.json`. Neither path is in the `scopes` of the five claude-*-2026-10-25 tasks. Correction: tests/search-index-upload.py was not added in a61aab641. It already existed at the base 9b36184b0; it was created in 0fd0d47fc on 2026-10-13, and a61aab641 only modified it. B"
+   ]
+  },
+  {
+   "lens": "docs-truth",
+   "title": "Deploy will publish a glossary entry calling the toolchain Lean 4.36.0-rc1; the pin is rc2",
+   "skeptic_reasons": [
+    "REFUTE: The text is real, but it was already on origin/main before any of these merges, and no merge on this branch touches it. What I checked:\n(1) At HEAD, lean-toolchain is leanprover/lean4:v4.36.0-rc2. The phrase \"In the project's Lean 4.36.0-rc1 toolchain\" is in dashboard/src/data/glossary-entries.json line 21393 (tactic-decide entry) and in dashboard/src/html/glossary.js line 2450. The finding cites glossary.js line 2012; the rc1 mention there is actually line 2013, and it is a dated review stamp (\"renewed against installed Lean 4.36.0-rc1 source\"), not a claim about the current toolchain",
+    "REFUTE: The stale text is real, but it was already in the base and none of these merges touched it. At HEAD, lean-toolchain pins v4.36.0-rc2. The `tactic-decide` glossary entry still says \"Lean 4.36.0-rc1\". That string appears in dashboard/src/data/glossary-entries.json at line 21393 and again in the review stamp at line 21405. It also appears in dashboard/src/html/glossary.js at lines 2013 and 2450.\n\nBase f3f5a99fc4 shows the same thing. Its lean-toolchain already pins leanprover/lean4:v4.36.0-rc2, and the rc1 counts match HEAD exactly: 6 in glossary-entries.json and 3 in glossary.js. `git di",
+    "REFUTE: The text is really there, but it was already on the base and these merges do not touch it. At HEAD, dashboard/src/data/glossary-entries.json:21393 does say \"In the project's Lean 4.36.0-rc1 toolchain\", and line 21405 says \"renewed against installed Lean 4.36.0-rc1 source\". dashboard/src/html/glossary.js has the same text at lines 2013 (the finding says 2012) and 2450. lean-toolchain is v4.36.0-rc2. However, `git diff --quiet f3f5a99fc HEAD -- dashboard/src/data/glossary-entries.json dashboard/src/html/glossary.js` finds no difference: both files are byte-identical to the base origin/ma"
+   ]
+  },
+  {
+   "lens": "docs-truth",
+   "title": "README's public-clone build steps include `npm run build`, which cannot succeed from a public clone",
+   "skeptic_reasons": [
+    "REFUTE: The facts in the finding are correct, but none of the five merges caused them. They were already on origin/main.\n\nWhat I checked:\n1) README.md: `git show f3f5a99fc:README.md` already has `cd dashboard && npm install && npm run build` at line 524. The only change to README between the base and HEAD is the version string: line 202 and line 516 change from 4.36.0-rc1 to 4.36.0-rc2. That edit is accurate and has nothing to do with the dashboard build step. Per git log -S, the npm line dates back to commit a49f9469f (session 143, April 2026).\n2) There is no npm `prebuild` script. `dashboard",
+    "REFUTE: The technical claim checks out, but the defect is older than these merges and none of them changes it. Checked at HEAD 934963af8:\n\n(1) What reproduces. dashboard/esbuild.config.mjs line 19 runs Papers/materials-technology/build.py on every build unless SKIP_PREBUILD=1. That script calls `git show <reviewed_revision>:<file>` at line 102. Review revisions 18a794490eda (lines 29 and 39) and c546e311 (the Landauer review) are both unreachable: `git merge-base --is-ancestor` is false against HEAD and against base f3f5a99fc, and `git branch -a --contains` and `git tag --contains` print nothi",
+    "REFUTE: The core claim holds in the repo today, but the defect is pre-existing and none of the five merges changed it.\n\nWhat I reproduced:\n- Commit 18a794490eda0eaf22e79b0e0bd2f4451cb1a88f exists in the local object store. `git merge-base --is-ancestor` says it is not an ancestor of HEAD or of the base f3f5a99fc. `git for-each-ref --contains` lists no ref.\n- Papers/materials-technology/build.py (around line 102) runs `git show <revision>:<file>` with that revision for QuantumSpeedLimitTest.lean and CHSHPrediction.lean.\n- dashboard/esbuild.config.mjs line 19 runs that script during `npm run bui"
+   ]
+  },
+  {
+   "lens": "docs-truth",
+   "title": "README states a 30 req/min write rate limit; the Worker allows 120 per minute",
+   "skeptic_reasons": [
+    "REFUTE: The mismatch is real, but it is older than this branch, and the review rules count a finding as refuted when it predates these merges and they did not change it. What I found: README.md:457 at HEAD says \"Write endpoints enforce rate limiting (30 req/min)\". The Worker's checkRateLimit in dashboard/src/api/routes.js:286-298 returns 429 when `bucket.length >= 120` inside a 60 s window, and docs/DASHBOARD-GUIDE.md lines 294 and 649 both say 120 req/min. However, `git show f3f5a99fc:README.md` (the base, origin/main) has the same line 457 word for word, and `git show f3f5a99fc:dashboard/src",
+    "REFUTE: The mismatch is real, but it was already on main before these merges and none of them changed it. README.md:457 says \"Write endpoints enforce rate limiting (30 req/min)\". The Worker's checkRateLimit in dashboard/src/api/routes.js:286-298 returns 429 once `bucket.length >= 120` within a 60000 ms window, applied per endpoint. The only other limiter, data.js checkRateLimit, allows 1 refresh per dataset per minute, so nothing in the code enforces 30/min. DASHBOARD-GUIDE.md lines 294 and 649 correctly say 120 req/min.\n\nBase f3f5a99fc already has the same README text at line 457, and its rou",
+    "REFUTE: The mismatch is real, but it was already on main before any of these merges, and they leave it unchanged. At HEAD, README.md line 457 says \"Write endpoints enforce rate limiting (30 req/min)\", and dashboard/src/api/routes.js line 293 returns 429 when `bucket.length >= 120` inside a 60 s window. So the README is wrong. However, the base origin/main f3f5a99fc has the same README line, also at line 457, and the same `bucket.length >= 120` check at routes.js line 293. `git log -S\"30 req/min\" -- README.md` traces the text back to session 143 (a49f9469f) and the later restore 6acd5d8e8, both"
+   ]
+  },
+  {
+   "lens": "docs-truth",
+   "title": "README names a `make ots-start` target and a CLAUDE.md OTS section; neither exists",
+   "skeptic_reasons": [
+    "REFUTE: The facts are correct, but the defect predates this branch and none of the merges touched it, so under the review rules it is refuted as pre-existing. What I checked:\n(1) README.md:459 does say \"`make ots-start` spawns a fresh headless Claude ... (see the OTS section in CLAUDE.md)\".\n(2) `grep ots-start Makefile` finds nothing.\n(3) CLAUDE.md has no OTS section. `grep -i OTS` on CLAUDE.md and AGENTS.md matches only \"snapshots\" (AGENTS.md:165).\n(4) `git log -S'ots-start:' -- Makefile` shows 5f10157ad (2026-05-29, \"Uninstall OTS ... de-wire all references\") removing the target. 5f10157ad i",
+    "REFUTE: The claim is true, but the problem is pre-existing. At HEAD, README.md line 459 still says \"`make ots-start` spawns a fresh headless Claude each iteration ... (see the OTS section in CLAUDE.md)\". The Makefile has no ots-start target (grep finds nothing), and CLAUDE.md has no OTS mention. `git log -S'ots-start' -- Makefile` shows the target was removed in 5f10157ad (2026-05-29, \"Uninstall OTS ... de-wire all references\"). That commit is an ancestor of base f3f5a99fc. The identical sentence is already at line 459 of README.md in base f3f5a99fc, and base CLAUDE.md has 0 OTS matches. `git ",
+    "REFUTE: The facts in the claim are correct, but the defect is pre-existing and none of these merges touched it. The Makefile at HEAD has no ots-start target; the only lines matching \"ots\" are two comment words, at 766 and 791. `git log -S'ots-start:' -- Makefile` points to 5f10157ad, \"Uninstall OTS ... de-wire all references\". CLAUDE.md has no OTS section, and `git diff --stat f3f5a99fc..HEAD` does not list CLAUDE.md at all. However, README.md line 459 is byte-identical at base f3f5a99fc and at HEAD: `git show f3f5a99fc:README.md | grep -n ots-start` returns the same line 459 with the same tex"
+   ]
+  },
+  {
+   "lens": "docs-truth",
+   "title": "SESSION-PROTOCOL tells readers to run tests by building PhysProof.Test, a module that has never existed",
+   "skeptic_reasons": [
+    "REFUTE: The defect is real, but it was already in the base and none of the merges touched it, so it is pre-existing. What I checked: docs/SESSION-PROTOCOL.md:60 at HEAD reads `bash scripts/lake-build.sh PhysProof.Test`. PhysProof/Test.lean does not exist, and `git log --all -- PhysProof/Test.lean` is empty, so the command would fail. However, `git show f3f5a99:docs/SESSION-PROTOCOL.md` has the identical line at line 60. `git diff f3f5a99 HEAD -- docs/SESSION-PROTOCOL.md` shows one changed hunk only: line 36, the Lean-QuantumInfo fork link from the RC2 branch. The line was last edited in 6369a3",
+    "REFUTE: I refuted this as pre-existing. The facts in the finding are correct. docs/SESSION-PROTOCOL.md:60 at HEAD reads `bash scripts/lake-build.sh PhysProof.Test`. PhysProof/Test.lean and PhysProof/Test/ do not exist, and `git log --all -- PhysProof/Test.lean` is empty. The line has been wrong since 6369a3114 (2026-10-11). That commit changed only the build wrapper; the older line it replaced was `lake build PhysProof.Test`, the same dead target. But the base commit f3f5a99 already has the identical line 60, so it was not introduced by this integration. `git diff f3f5a99..HEAD -- docs/SESSION",
+    "REFUTE: The core claim is accurate. docs/SESSION-PROTOCOL.md:60 at HEAD reads `bash scripts/lake-build.sh PhysProof.Test`. PhysProof/Test.lean does not exist, `git log --all -- PhysProof/Test.lean` returns nothing, lakefile.toml has no test target, and no PhysProof/ entry is named like a test module. So the command would fail. However, the defect is pre-existing. `git blame` attributes the line to 6369a3114 (2026-10-11), which is an ancestor of the base f3f5a99fc. `git show f3f5a99fc:docs/SESSION-PROTOCOL.md` already has the identical line at line 60. The whole branch diff for this file (`git "
+   ]
+  },
+  {
+   "lens": "honesty",
+   "title": "Validation-trail renewal and test ratchet were checked before RC2 and do not hold at the merge: all 91 trail bindings are stale at HEAD, while the committed catalogue still shows 365 reviewed rows",
+   "skeptic_reasons": [
+    "REFUTE: The facts are correct, but the defect is pre-existing. It is the same on origin/main f3f5a99fc, before any of these merges.\n\n1. Trail staleness. I hashed every recorded input in data/validation-trails.json against the git blobs at five commits.\n   - At HEAD (now 0b3834b76) and at 934963af8: 91 of 92 reviews stale, 198 stale inputs. 91 come from lake-manifest.json, 91 from lean-toolchain, 6 from IdentityChannelCapacity, 3 from UniversalCloningBound, and 1 each from MargolusLevitinFinite, CoulombDiracPolynomialWitness, HydrogenDiracEnclosure, HydrogenRecoilTest, RandomSAT, StandardModelG",
+    "REFUTE: The facts in the finding are right, but every failure it describes already exists at the base, origin/main f3f5a99fc (RC2, already landed). None of the five merges caused any of it.\n\nWhat I checked, read-only, with git show blobs and copies of the base trees exported to the scratchpad:\n\n1. Stale trail bindings. I ran the same hash comparison at f3f5a99fc against its own tree. It gives 91/91 stale trails and 198 stale inputs, 80 of them stale only through lake-manifest.json/lean-toolchain. The per-file breakdown is identical to HEAD (0b3834b76) and to 934963af8: IdentityChannelCapacity ",
+    "REFUTE: The measurements in the finding are correct, but none of the defect comes from these merges. It is already on origin/main at f3f5a99, from the RC2 landing.\n\n1) Stale trails. I recomputed every trail input hash against git blobs at each commit. At 9b36184b0 and 0b4056043, 0 of 91 trails were stale. At the base f3f5a99, 91 of 91 trails and 198 inputs were stale. At 934963af8 and the current HEAD 0b3834b76, the result is the same: 91 of 91 trails, 198 inputs, and the same files (lake-manifest.json and lean-toolchain ×91, IdentityChannelCapacity ×6, UniversalCloningBound ×3, MargolusLeviti"
+   ]
+  },
+  {
+   "lens": "honesty",
+   "title": "MandelstamTammConstant.lean still calls the Margolus-Levitin bound an asserted axiom in its @dashboard header",
+   "skeptic_reasons": [
+    "REFUTE: I could reproduce the stale text, but the defect is pre-existing. These merges did not introduce it.\n\nWhat checks out: line 10 of PhysProof/Physics/Quantum/MandelstamTammConstant.lean, the 'relevance:' field inside the `/- @dashboard` block, still says 'The energy-MEAN Margolus-Levitin form remains the asserted axiom margolus_levitin_action_lower_bound_axiom.' That name is now a `theorem` (PhysProof/Axioms/MathLibDebt.lean:2001, assert_pure_kernel at :2042). scripts/audit-scan.sh:80 parses @dashboard blocks, and dashboard/src/argon/app.js:800-801 shows nd.relevance, so the stale claim ",
+    "REFUTE: The stale text is real, but it predates these merges and they do not touch it. At HEAD, line 10 of PhysProof/Physics/Quantum/MandelstamTammConstant.lean (the `relevance:` field of the `/- @dashboard` block) still says \"The energy-MEAN Margolus-Levitin form remains the asserted axiom margolus_levitin_action_lower_bound_axiom.\" That is false: MathLibDebt.lean:2001 declares that name as a `theorem`, and :2042 has `assert_pure_kernel`. The relevance field does reach the dashboard (argon app.js:800-801 reads nd.relevance).\n\nIt is pre-existing, though:\n- `git log -S` traces the sentence to 9",
+    "REFUTE: The text the finding quotes is real, but the defect is pre-existing. Nothing in this integration put it there or changed it.\n\nChecked at HEAD:\n- Line 10 of PhysProof/Physics/Quantum/MandelstamTammConstant.lean, inside the `/- @dashboard` block in the `relevance:` field, still says: \"The energy-MEAN Margolus-Levitin form remains the asserted axiom margolus_levitin_action_lower_bound_axiom.\"\n- In MathLibDebt.lean that name is a theorem with `assert_pure_kernel` (around lines 2001 and 2042). So the line is stale and false.\n- scripts/audit-scan.sh:80 (DASHBOARD_RE) parses the block, and da"
+   ]
+  },
+  {
+   "lens": "honesty",
+   "title": "Argon page publishes wrong honesty buckets (sorry, axiom, headline); not fixed by this integration and republished by the deploy, now also to physproof-argon",
+   "skeptic_reasons": [
+    "REFUTE: The code defect is real, but it predates every merge on this branch and no merge touches it. It is also already recorded, axiom and headline lines included.\n\n1. The enums match the finding. At HEAD, dashboard/src/argon/app.js:660-663 reads `isSorry = status >= 4 || ...`, `isAxiom = kind === 3 || ...` and `isHeadline = ... || status === 3`. format.js gives SORRY_* = 1..3, KIND.abbrev = 3 and KIND.axiom = 7. So the mismatches are as described.\n\n2. It predates the merges. The same three lines are at f3f5a99fc:dashboard/src/argon/app.js:623/624/626, which is the base already on origin/main",
+    "REFUTE: The code facts hold, but the defect is older than this integration and none of the five merges touch it. At HEAD, dashboard/src/argon/app.js:660-663 reads `isSorry = status >= 4 || ...`, `isAxiom = kind === 3 || ...` and `isHeadline = ... || status === 3`. The enums in atlas/data/format.js:108-118 and scripts/atlas_format.py:76-85 confirm the mismatch: KIND.abbrev=3, KIND.axiom=7, STATUS 4..17 runs VACUOUS..UNCENSUSED, and STATUS 3 is SORRY_TAINTED.\n\nThe same three lines already exist at base f3f5a99fc, as lines 623/624/626 of `git show f3f5a99fc:dashboard/src/argon/app.js`. `git log -",
+    "REFUTE: The code bug is real, but it is pre-existing and already on record, so it is not a defect of this integration.\n\nWhat I confirmed:\n- Lines 660, 661 and 663 of dashboard/src/argon/app.js read exactly as the finding quotes them. Measured against the enums in dashboard/src/atlas/data/format.js and scripts/atlas_format.py, they are wrong.\n- I decoded the local atlas binary (/home/mischa/projects/PhysProof/.proof-atlas/atlas-6666f6655a03.bin) offline with atlas_format.parse_atlas_bin. isSorry is true for 31,368 of 31,469 nodes (99.68%), against 50 real SORRY_* statuses.\n- The atlas has 350 a"
+   ]
+  },
+  {
+   "lens": "honesty",
+   "title": "Conflict resolution kept a catalogue source_fingerprint that matches neither base nor HEAD",
+   "skeptic_reasons": [
+    "REFUTE: The numbers are right, but the problem was already on main before these merges, and the merges left it as it was.\n\nWhat I reproduced: I recomputed build-unified-validation.py's fingerprint() from git blobs, using the same file set (PhysProof/**/*.lean plus PhysProof.lean, lakefile, lake-manifest.json and lean-toolchain), the same sorted-path order and the same sha256 format.\n- Base f3f5a99fc gives 87e970e8e79c, merges 62bf12582 and 934963af8 give fa4609f941cf, and 15a7d5b4b and HEAD 0b3834b76 give f3e84be76489.\n- The method is valid. It gives 504d49e64bd6 at the branch tip 0b4056043, m",
+    "REFUTE: This is pre-existing. The merges did not cause it.\n\nI reproduced the finding's arithmetic. I reimplemented fingerprint() from scripts/build-unified-validation.py (lines 44-54) over git blobs in /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-angry-moser-82aa72/7745e4c2-e2f9-4520-9eab-723c9a036666/scratchpad/fp.py and got:\n- 0b4056043: 504d49e64…, which matches its committed value, so the method is the same calculation.\n- f3f5a99fc (base): 87e970e8…\n- 62bf12582 and 934963af8: fa4609f9…\n- 15a7d5b4b and 0b3834b76: f3e84be7…\n\nThe committed line at HEAD, 25cb70c2b…, does ",
+    "REFUTE: The numbers in the finding are correct, but the defect is pre-existing. These merges did not introduce it and did not change it.\n\nWhat I reproduced: I recomputed build-unified-validation.py's fingerprint() from git trees. It gives 504d49e64bd6 at 0b4056043, which matches the value committed there, so the method is the same calculation. It also gives 87e970e8e79c at base f3f5a99fc, fa4609f941cf at 934963af8 and f3e84be76489 at HEAD 0b3834b76. The committed value 25cb70c2b1cd matches none of these. It equals the fingerprint of the 52e2b9550 tree (Oct 27, Lean 4.30.0-rc1), which is the la"
+   ]
+  }
+ ],
+ "critic": [
+  {
+   "severity": "medium",
+   "file": "tests/test-unified-validation.py",
+   "line": 120,
+   "title": "Under RC2 every validation review is stale: the committed catalogue claims 365 reviewed, its own builder gives 0, and make test fails, but none of the planned pre-push gates runs that test",
+   "claim": "All 91 trails in data/validation-trails.json pin the hashes of lean-toolchain and lake-manifest.json as review inputs, and the RC2 upgrade on the base changed both files. As a result, review_current() is false for every trail. scripts/build-unified-validation.py run at the integration head yields reviewed=0, with all 365 rows stale_review. The committed dashboard/src/data/unified-validation.json, the file the integrator conflict-resolved by taking main's side, still records reviewed=365 at line 41. tests/test-unified-validation.py, wired into `make test` at Makefile:582, fails 17 assertions on this tree. The integrator's stated gates (make test-dashboard, make integrity, honesty detectors) do not run this test, so main gets pushed with a red `make test` and a committed catalogue that its own producer contradicts. The Oct-25 branch's 'binding renewal' updates only the MandelstamTammConstant.lean hash. The renewed trail (QuantumSpeedLimitTest.lean, margolus_levitin/mandelstam_tamm/lloyd rows) stays stale anyway: MargolusLevitinFinite.lean changed in RC2 commit eb9a18d5c, and the toolchain files changed too.",
+   "failure_scenario": "The integrator runs the planned sequence. The Lean build, make integrity and make test-dashboard all pass, so main is pushed and deployed. During the deploy, esbuild regenerates the catalogue, so /validation and the Atlas keep showing 0 of 365 rows reviewed, all marked stale review, though the repository's committed catalogue and its tests assume 365. The next seat that runs `make test` (the full umbrella) or the lifecycle stops at tests/test-unified-validation.py. The Oct-25 renewal note is now published in that row's limits text, saying the input hash was re-bound so the reviewed derivation is unchanged, beside a row that shows stale_review. The effect is bounded: live is already at 0, so this deploy is not a new regression, but landing the branch neither fixes nor records it."
+  }
+ ]
+}

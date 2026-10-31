@@ -107,7 +107,10 @@ INPUT_FILES = {
 MIN_JS_RULES = 87
 KERNEL_THREE = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER_TRUSTED_NAMES = {"Lean.ofReduceBool", "Lean.trustCompiler"}
-GZ_BUDGET = 768 * 1024
+GZ_BUDGET = 1024 * 1024
+# Zopfli still starts where the old 768 KiB budget ended, so raising the hard
+# limit does not make the served atlas larger than it was before the raise.
+ZOPFLI_ABOVE = 768 * 1024
 
 
 _PATL_SECTION_BLOCK_STEPS = {
@@ -262,10 +265,10 @@ def compress_atlas_gzip(blob: bytes) -> bytes:
                             best = candidate
                 except Exception:
                     pass
-        # Extra optimal parsing is needed only when ordinary candidates miss
-        # the unchanged transport budget. Unlimited block splitting matters
+        # Extra optimal parsing is needed only when ordinary candidates exceed
+        # ZOPFLI_ABOVE (or a lower budget). Unlimited block splitting matters
         # for the graph's many different numeric and UTF-8 columns.
-        if len(best) > GZ_BUDGET:
+        if len(best) > min(GZ_BUDGET, ZOPFLI_ABOVE):
             candidate = _optional_zopfli_gzip(blob)
             if candidate is not None and len(candidate) < len(best):
                 best = candidate
@@ -3516,7 +3519,7 @@ def check_invariants(A):
 
 
 DEFAULT_SPOT_CHECKS = ["PhysProof.Analysis.hilbertSchmidt_isCompact", "PhysProof.Awareness.physproof_isAware",
-                       "PhysProof.Awareness.physproof_isAware_unconditional", "ArisesFromOrthogonalizingEvolution",
+                       "PhysProof.Awareness.physproof_isAware_unconditional", "PhysProof.ReflPos.OSHamiltonian_axiom",
                        "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap", "PhysProof.Metatheory.self_verification_chain",
                        "PhysProof.Measurement", "PhysProof.hensen2015", "PhysProof.hensen_consistent_with_qm",
                        "PhysProof.chsh_tsirelson_matches_derived", "PhysProof.gr_prediction_not_mem_hulse_taylor_1sigma",

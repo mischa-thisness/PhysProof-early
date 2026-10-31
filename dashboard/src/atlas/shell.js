@@ -641,12 +641,15 @@ export function buildAtlasHtml(opts) {
   // discovered inside it. The script and manifest URLs are static; the
   // content-addressed bin URL is known only to a caller that has read the
   // KV manifest (index.js passes binHash from a memoised KV read; the
-  // offline harness passes its fixture hash). NO crossorigin attribute on
-  // the fetch preloads: these are same-origin fetch() reuses, and a
-  // credentials-mode mismatch makes the browser silently fetch twice.
+  // offline harness passes its fixture hash). The fetch preloads NEED a bare
+  // crossorigin (anonymous): the loader's plain fetch() runs in cors mode
+  // with credentials same-origin, a preload without the attribute runs
+  // no-cors with credentials include, and Chrome refuses to reuse a preload
+  // whose credentials mode differs, so it requests the URL a second time.
+  // The script preload stays without it to match its <script defer src>.
   const preloads = '<link rel="preload" href="' + scriptSrc + '" as="script">\n'
-    + '<link rel="preload" href="' + ROUTES.manifest + '" as="fetch">\n'
-    + (opts.binHash ? '<link rel="preload" href="/api/atlas/bin/' + opts.binHash + '" as="fetch">\n' : '');
+    + '<link rel="preload" href="' + ROUTES.manifest + '" as="fetch" crossorigin>\n'
+    + (opts.binHash ? '<link rel="preload" href="/api/atlas/bin/' + opts.binHash + '" as="fetch" crossorigin>\n' : '');
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
     + '<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'

@@ -42,14 +42,17 @@ procedure in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 ## Concurrent seats
 
-The shared contract for Codex, Claude Code and the autonomous loop is
-[docs/COORDINATION.md](docs/COORDINATION.md). Read it before parallel work,
-handoff or integration. It supersedes the operational recommendations in the
+The shared contract for Claude Code, Codex, Gemini (Antigravity or the Gemini
+CLI) and the autonomous loop is [docs/COORDINATION.md](docs/COORDINATION.md).
+Read it before parallel work, handoff or integration. Its Seats table gives each
+seat's entry file (CLAUDE.md, this file, GEMINI.md), branch prefix, worktree
+home and registry names. It supersedes the operational recommendations in the
 [original proposal](META/claude-project/claude-codex-coordination-2026-10-11.md),
 which remains an immutable historical record.
 
-1. **One writing task, one worktree and branch.** Fresh unrelated work starts
-   from fetched `origin/main`. A reviewed dependency or handoff may use an
+1. **One writing task, one worktree and branch.** Create the worktree before
+   your first write. Fresh unrelated work starts from fetched `origin/main`.
+   A reviewed dependency or handoff may use an
    explicitly identified predecessor commit; record its exact SHA and reason.
    Pass the worker's directory to every command and subagent. No worktrees in
    `/tmp`, and no editing another seat's checkout.
@@ -67,10 +70,20 @@ which remains an immutable historical record.
    the loop is stopped, one Claude thread assigned in the project thread is the
    integrator: it merges only fixed SHAs submitted through the registry and
    closes each with `coordination.py integrate` (Mischa, 2026-10-11).
+   The role belongs to one conversation: the one running the loop in the main
+   checkout, or the one Mischa named. Every other conversation of every seat,
+   including a second Gemini or Codex chat, is a worker; a named conversation
+   checks that no other is integrating before its first integrator write.
 4. **Use explicit identity.** Set `PHYSPROOF_AGENT` and an investigation ID.
    Set `PHYSPROOF_SESSION_ID` only to the coordinator-assigned session; an
    unassigned investigation must not borrow `.session-number` as authorization
    or invoke emitter fallback; use local receipts and `LAKE_NO_EMIT=1` builds.
+   Sign as your own seat: the work-branch prefix (`claude/`, `codex/`,
+   `gemini/`), registry `--owner`, `PHYSPROOF_AGENT`, commit trailer and record
+   bylines all name the seat that did the work. Work only under your own
+   prefix, worktree home and name; a handoff branch carries the recipient's
+   prefix. `coordination.py claim` and `handoff` refuse an owner whose text
+   names a different seat first than the branch's seat.
 5. **Hand off a reproducible result.** Record exact commit, owned paths,
    preserved statements, validation commands and evidence, remaining work and
    dependencies. Submission, review, integration and publication are distinct.

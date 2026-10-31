@@ -540,7 +540,7 @@
       "date": "2026-10-13",
       "claim": "Every normalized finite complex state with nonnegative fixed spectral energies, positive hbar, nonnegative time and an evolved state orthogonal to its initial state obeys pi*hbar/2 <= mean(E)*t. A balanced two-level state attains equality, and its exact pi/2 coefficient lies in the stored rounding interval.",
       "inputs_note": "The finite spectral evolution, normalization and energy assumptions specify the mathematical model. The recorded coefficient and rounding interval are external inputs to the comparison: this row is a theoretical reference, not an apparatus observation.",
-      "limits": "Correction 2026-10-23: the general-carrier Margolus-Levitin bound is now a theorem (margolus_levitin_action_lower_bound_axiom, historical name retained, proved 2026-10-22 from a spectral probability measure in PhysProof/Analysis/MargolusLevitinBound.lean); this finite-state result remains a separate finite-spectrum derivation and retires nothing by itself. It does not cover general driven, open or infinite-spectrum dynamics. Exact membership in the stored interval is an arithmetic comparison, not a new observation or independent experimental validation.",
+      "limits": "Correction 2026-10-23: the general-carrier Margolus-Levitin bound is now a theorem (margolus_levitin_action_lower_bound_axiom, historical name retained, proved 2026-10-22 from a spectral probability measure in PhysProof/Analysis/MargolusLevitinBound.lean); this finite-state result remains a separate finite-spectrum derivation and retires nothing by itself. It does not cover general driven, open or infinite-spectrum dynamics. Exact membership in the stored interval is an arithmetic comparison, not a new observation or independent experimental validation. Binding renewal 2026-10-25 (Claude worker, task claude-validation-reviews-2026-10-25): PhysProof/Physics/Quantum/MandelstamTammConstant.lean changed only in a module docstring (the sentence calling the Margolus-Levitin bound an asserted axiom; it is a theorem since 2026-10-22); no declaration, statement or proof differs, so the reviewed derivation is unchanged and the input hash is re-bound from 9522e7ed1293 to 74d3f7442f43.",
       "steps": [
         {
           "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
@@ -574,7 +574,7 @@
         }
       ],
       "inputs": {
-        "PhysProof/Physics/Quantum/MandelstamTammConstant.lean": "9522e7ed12934a456d5d31b68961ba4ed137087a7c6a8b4166b13d2eee908a99",
+        "PhysProof/Physics/Quantum/MandelstamTammConstant.lean": "74d3f7442f43523699441c6ade68cc4a01121bc37edff2a7501bd4916766baeb",
         "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean": "c1fffe78f34b58c6e7f7a2c4f1a8ba0507159b66759ce1eaa004ad75159b9c4f",
         "PhysProof/Validation/Measurement.lean": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66",
         "PhysProof/Validation/QuantumSpeedLimitTest.lean": "42a2f154ed6482624b75624e00a76c9bfef4c9bce350ceb6d78ff4dcc9d9df42",
