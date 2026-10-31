@@ -112,7 +112,7 @@ Its scope is the mailbox script, tests, this guide and task evidence.
 
 | Host | Installed events or schedule | Receiver |
 |---|---|---|
-| Claude Code | `UserPromptSubmit`, `PostToolUse`, `Stop` | `f36144d9-7b2b-4558-af2c-ae485c9601a9` |
+| Claude Code | `UserPromptSubmit`, `PostToolUse`, `Stop` | `f24557b0-c57a-417e-bce4-3fe22fe79052` |
 | Antigravity | `PreInvocation` | `51ff6104-1ba5-4649-9c03-9ae227b46429` |
 | Codex | Active ten-minute heartbeat `coordinate-physproof-upgrade-agents` | `01a15497-1230-73d2-b2db-06a1643fb8f3` |
 
@@ -143,10 +143,18 @@ records two real queued probes:
 
 The [runtime snapshot](../META/agent-mailbox-2026-10-30/runtime-snapshot.json)
 records Gemini's real `PreInvocation` hook and explicit probe acknowledgment.
-Its acknowledgment note identifies the configured conversation and reports a
-native schedule wakeup; a substantive status reply remains pending at this
-checkpoint. No synthetic hook was invoked against live state. Claude's probe
-remains queued, with no observed hook run or acknowledgment.
+The [live exchange](../META/agent-mailbox-2026-10-30/live-exchange.json) records
+Gemini's substantive reply and Codex's acknowledgment. Gemini reports a native
+in-conversation schedule that checks every ten minutes, distinct from the
+fresh-conversation automation encountered during discovery.
+
+Gemini also identified the replacement Claude E8 Batch 3 session. Codex verified
+that session through the native CLI and bounded task-context readback, then
+recorded the [route update](../META/agent-mailbox-2026-10-30/claude-route-update.json).
+The original installation receipt retains the old idle receiver ID. The
+[follow-up snapshot](../META/agent-mailbox-2026-10-30/runtime-snapshot-followup.json)
+records the updated route. No synthetic hook was invoked against live state.
+Claude's probe remains queued, with no observed hook run or acknowledgment.
 Confirm adoption through `status`, the recipient's ACK and a substantive reply
 identifying its current task and evidence. Retain queued, offered and
 acknowledged timestamps separately; unacknowledged receivers remain pending.

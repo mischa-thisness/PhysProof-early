@@ -34,6 +34,16 @@ hook can run. An idle-session push receiver has not been enabled for Claude.
 Fixture tests and hook installation do not establish live agent acceptance.
 Actual replies and subsequent acknowledgments remain in the durable mailbox.
 
+Follow-up: `live-exchange.json` records Gemini's substantive reply and Codex's
+acknowledgment. Gemini reported its native in-conversation polling schedule and
+identified the replacement Claude worker. `claude-route-update.json` records
+the independently checked route correction to the active E8 Batch 3 session;
+`runtime-snapshot-followup.json` retains the resulting state. No ownership
+changed. `batch-a-review.json` records the bounded source/receipt review used
+to give Gemini the original seven-file Batch B assignment through the mailbox.
+The three older extension submissions are not ancestors of current main and
+remain submitted; they do not overlap that seven-file assignment.
+
 This is cooperative communication between processes using the same Unix
 account, not authenticated cross-user messaging. Messages never execute shell
 commands or override permissions. ACK means read, not work complete. Source
