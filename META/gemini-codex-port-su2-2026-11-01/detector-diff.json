@@ -1,0 +1,116 @@
+{
+ "base_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/base-su2",
+ "candidate_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/cand-su2",
+ "detectors": {
+  "conditional-form": {
+   "base_count": 28,
+   "candidate_count": 28,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "unused-hyp": {
+   "base_count": 479,
+   "candidate_count": 483,
+   "added": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|component_choose_pos|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 415,
+     "name": "component_choose_pos",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|encode_cast|high",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 617,
+     "name": "encode_cast",
+     "cls": "high"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|highestProjection_image|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 504,
+     "name": "highestProjection_image",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|rawPolynomialMap_mem|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 327,
+     "name": "rawPolynomialMap_mem",
+     "cls": "low"
+    }
+   ],
+   "removed": [],
+   "added_in_batch_files": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|component_choose_pos|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 415,
+     "name": "component_choose_pos",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|encode_cast|high",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 617,
+     "name": "encode_cast",
+     "cls": "high"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|highestProjection_image|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 504,
+     "name": "highestProjection_image",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean|rawPolynomialMap_mem|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "line": 327,
+     "name": "rawPolynomialMap_mem",
+     "cls": "low"
+    }
+   ],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "axiom-discharge": {
+   "base_count": 56,
+   "candidate_count": 56,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "exfalso": {
+   "base_count": 1,
+   "candidate_count": 1,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  }
+ }
+}
