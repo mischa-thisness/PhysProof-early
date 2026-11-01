@@ -128,7 +128,6 @@ theorem traceDistance_projected_le (ρ σ : MState d) (P : HermitianMat d ℂ)
   have hrrq : (r * r) * q = 1 := by rw [mul_assoc,hrq]; exact inv_mul_cancel₀ hs0
   have ht : (P.mat * ρ.m).trace.re = q := by
     have h := congrArg (fun M : Matrix d d ℂ => M.trace.re) hbranch
-    dsimp only at h
     rw [Matrix.trace_smul,Complex.smul_re,smul_eq_mul,σ.tr',Complex.one_re,mul_one] at h
     rw [Matrix.trace_mul_cycle,hP] at h
     exact h.symm
