@@ -1,15 +1,57 @@
 // PhysProof-Argon — Unified 3D WebGL2 + WebAssembly Live Experience Client
-// Integrates the 21,747-node Proof Atlas (.ilean PATL v1), 580-node Milestone Dependency Graph (.sorry-db),
-// Live Cognitive Activity Emitter (/api/events), Live Lean 4 Source Inspector (/api/file),
-// 11 Interactive Header Stat Lenses, 631-Term Glossary Constellation, and 28 Companion/Pillar Papers.
+// Integrates the Proof Atlas (PATL v2 binary, the same artefact /atlas reads), the
+// sorry-db Milestone Dependency Graph (/api/state), Live Cognitive Activity Emitter
+// (/api/events), Live Lean 4 Source Inspector (/api/file), 11 Interactive Header Stat
+// Lenses, 631-Term Glossary Constellation, and 28 Companion/Pillar Papers. Counts come
+// from the data at load time. ./decode.js reads every atlas section against the
+// binary contract (../atlas/data/format.js) and builds each body record, count,
+// colour and position; this file draws what decode.js returns.
 
 import { load as loadAtlas } from '../atlas/data/loader.js';
 import {
-  KIND_NAMES,
-  STATUS_NAMES,
-  FLAG as FLAG_BITS,
-  NONE_U8
-} from '../atlas/data/format.js';
+  classifyAll,
+  atlasTotals,
+  headerCounts,
+  hudMetrics,
+  headerPills,
+  sessionTag,
+  fmtNum,
+  empiricalRows,
+  trustLabel,
+  TRUST_ORDER,
+  BUCKETS,
+  BUCKET_INFO,
+  bucketLabel,
+  STAT_LENS,
+  LENS_FILTER,
+  bucketFilter,
+  trustFilter,
+  regionFilter,
+  phaseFilter,
+  litSummary,
+  litText,
+  drawerLists,
+  phaseCounts,
+  graphNodesOf,
+  lensColor,
+  lensVisible,
+  sessionMax,
+  badgeClass,
+  bucketBadgeCss,
+  dockBadgeText,
+  regionSectors,
+  labelWorld,
+  planBodies,
+  moduleIndex,
+  atlasBody,
+  graphNodeBody,
+  starBody,
+  bodyStyle,
+  edgeTint,
+  linkedBodies,
+  bodyTarget,
+  inspectorMetrics
+} from './decode.js';
 import { createArgonPhysicsKernel, MAX_BODIES } from './wasm-kernel.js';
 import { createArgonGL3D } from './gl3d.js';
 import {
@@ -31,49 +73,8 @@ const DEFAULT_REGION_NAMES = [
   'Empirical Validation'
 ];
 
-const TRUST_NAMES = [
-  'kernel-pure',
-  'mathlib-debt',
-  'physics-standard',
-  'physics-extended',
-  'placeholder',
-  'compiler-trusted',
-  'open-sorry',
-  'unstratified'
-];
-
-const REGION_PALETTE = [
-  [0.96, 0.72, 0.25], // 0: Yang-Mills & QFT (Gold)
-  [0.22, 0.84, 0.96], // 1: Information & Bridges (Cyan)
-  [0.20, 0.85, 0.58], // 2: Standard Model & GUT (Emerald)
-  [0.52, 0.56, 0.98], // 3: Gravity & Cosmology (Indigo)
-  [0.75, 0.48, 0.98], // 4: Quantum Foundations (Violet)
-  [0.98, 0.52, 0.38], // 5: Condensed Matter & Astro (Coral)
-  [0.96, 0.42, 0.62], // 6: Thermodynamics & Emergence (Rose)
-  [0.38, 0.72, 0.98], // 7: Mathematics & Foundations (Sky)
-  [0.98, 0.84, 0.22]  // 8: Empirical Validation (Amber)
-];
-
-const HONESTY_PALETTE = {
-  substantive: [0.20, 0.84, 0.60], // Emerald
-  example:     [0.18, 0.83, 0.75], // Teal
-  structural:  [0.36, 0.58, 0.88], // Slate Blue
-  empirical:   [0.98, 0.78, 0.18], // Gold
-  conditional: [0.22, 0.74, 0.97], // Cyan
-  axiom:       [0.75, 0.52, 0.98], // Violet
-  sorry:       [0.98, 0.34, 0.48]  // Crimson/Rose
-};
-
-const TRUST_PALETTE = [
-  [0.22, 0.78, 0.98], // L0: Kernel Pure
-  [0.38, 0.62, 0.96], // L1: Mathlib Debt
-  [0.20, 0.85, 0.60], // L2: Physics Standard
-  [0.98, 0.76, 0.22], // L3: Physics Extended
-  [0.76, 0.50, 0.98], // L4: Placeholder
-  [0.45, 0.82, 0.92], // L5: Compiler Trusted
-  [0.98, 0.32, 0.46], // L6: Open Sorry
-  [0.55, 0.62, 0.75]  // L7: Unstratified
-];
+// Bucket, trust and region colours, body records, layout and header counts live
+// in ./decode.js, where tests/argon-decode.mjs pins what they do.
 
 const EVENT_COLORS = {
   proved:      [0.20, 0.92, 0.62],
@@ -155,11 +156,6 @@ function sanitizeSvg(svg) {
     .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2'));
 }
 
-function fmtNum(n) {
-  if (n == null || Number.isNaN(Number(n))) return '—';
-  return Number(n).toLocaleString('en-US');
-}
-
 function highlightLeanCode(code, declMapForFile, activeLine) {
   const lines = String(code || '').split('\n');
   const kwRe = /\b(theorem|lemma|def|axiom|structure|class|instance|inductive|where|by|have|show|from|let|in|fun|match|with|if|then|else|open|namespace|end|section|variable|noncomputable|private|protected|scoped|macro|syntax|elab|deriving|return|do|for|try|catch|sorry)\b/g;
@@ -183,13 +179,7 @@ function highlightLeanCode(code, declMapForFile, activeLine) {
 
     let badgeHtml = '';
     if (decl) {
-      const bCls = decl.isSorry
-        ? 'ln-badge-sorry'
-        : (decl.isEmp ? 'ln-badge-emp' : (decl.isAxiom ? 'ln-badge-ax' : 'ln-badge-ok'));
-      const bTxt = decl.isSorry
-        ? 'OPEN SORRY'
-        : (decl.isEmp ? 'EMPIRICAL' : (decl.isAxiom ? 'AXIOM L' + decl.trust : 'PROVED · FO:' + decl.fanOut));
-      badgeHtml = `<button class="ln-decl-badge ${bCls}" data-body-idx="${decl.bodyIdx}" title="Fly to ${esc(decl.name)} in 3D Cosmos">${bTxt}</button>`;
+      badgeHtml = `<button class="ln-decl-badge ${badgeClass(decl.honestyBucket)}" data-body-idx="${decl.bodyIdx}" title="Fly to ${esc(decl.name)} in 3D Cosmos">${esc(dockBadgeText(decl))}</button>`;
     }
 
     out.push(
@@ -209,6 +199,13 @@ export async function bootPhysProofArgon() {
     if (statusEl) statusEl.textContent = msg;
   };
 
+  if (!document.getElementById('argon-bucket-css')) {
+    const bucketCss = document.createElement('style');
+    bucketCss.id = 'argon-bucket-css';
+    bucketCss.textContent = bucketBadgeCss();
+    document.head.appendChild(bucketCss);
+  }
+
   setBootStatus('Compiling embedded WebAssembly 3D physics & raycast kernel…');
   const physicsKernel = await createArgonPhysicsKernel();
 
@@ -217,7 +214,12 @@ export async function bootPhysProofArgon() {
 
   const appState = {
     atlas: null,
+    atlasTotals: null,
+    drawnDecl: 0,
+    atlasToBody: null,
+    starCount: 0,
     regionNames: DEFAULT_REGION_NAMES.slice(),
+    sectors: [],
     stateData: null,
     intelData: null,
     events: [],
@@ -225,14 +227,15 @@ export async function bootPhysProofArgon() {
     moduleToAtlasIdxs: new Map(),
     nameToBodyIdx: new Map(),
     milestoneBodies: [],
+    graphLoaded: false,
     backboneEdges: [],
     geometry: 'cosmos',
     lens: 'honesty',
     filterPredicate: null,
     filterLabel: '',
     searchQuery: '',
-    timelapseSession: 1001,
-    maxSession: 1001,
+    timelapseSession: 1,
+    maxSession: null,
     timelapsePlaying: false,
     hoveredIdx: -1,
     selectedIdx: -1,
@@ -524,6 +527,8 @@ export async function bootPhysProofArgon() {
     appState.events = appState.stateData.events || appState.stateData.recentEvents || [];
   }
 
+  // Continent sectors in the atlas's own angles (RANG), or even ones without it.
+  appState.sectors = regionSectors(appState.atlas, appState.regionNames.length);
   buildUnifiedCosmos();
   computeGeometryTargets(appState.geometry, true);
   applyShaderLens(appState.lens);
@@ -563,7 +568,7 @@ export async function bootPhysProofArgon() {
 
     if (appState.lens === 'timelapse' && appState.timelapsePlaying) {
       appState.timelapseSession += dt * 45;
-      if (appState.timelapseSession > appState.maxSession) {
+      if (appState.timelapseSession > (appState.maxSession || 1)) {
         appState.timelapseSession = 1;
       }
       const slider = document.getElementById('argon-timelapse-slider');
@@ -624,188 +629,64 @@ export async function bootPhysProofArgon() {
     const atlas = appState.atlas;
     const nestedState = (appState.stateData && appState.stateData.state) || appState.stateData || {};
     const sorryDb = nestedState.sorry_db || {};
-    let maxSess = sorryDb.session || (appState.stateData && appState.stateData.sessionCount) || 1001;
+    // No node list in the payload: the graph is unknown (its counts print a
+    // dash), not empty.
+    const graphNodes = graphNodesOf(appState.stateData);
+    appState.graphLoaded = graphNodes !== null;
+    const rawNodes = graphNodes || [];
+    const hasAtlas = !!(atlas && atlas.nDecl);
 
-    // 1. Add all Proof Atlas (.ilean) declarations (indices 0 .. nDecl - 1)
-    if (atlas && atlas.S && atlas.nDecl) {
-      const S = atlas.S;
-      const nDecl = Math.min(atlas.nDecl, MAX_BODIES - 2500);
-      const R_MAX = (atlas.world && atlas.world.R_MAX) || 1.0;
+    // Every declaration is classified once; the pills and the drawer count all
+    // of them, whether or not the body budget lets each one be drawn.
+    const classified = hasAtlas ? classifyAll(atlas) : [];
+    appState.atlasTotals = hasAtlas ? atlasTotals(classified, atlas.hasEmpirical) : null;
+    const plan = planBodies(classified.length, rawNodes.length, hasAtlas ? atlas.nStar : 0, MAX_BODIES);
+    appState.drawnDecl = plan.decl;
+    // Atlas node index (declarations, stars, plates) to body index; -1 = not drawn.
+    const atlasToBody = new Int32Array(hasAtlas ? atlas.N : 0).fill(-1);
+    appState.atlasToBody = atlasToBody;
+    // A graph node takes the continent and angle of its file's atlas module.
+    const modules = hasAtlas ? moduleIndex(atlas) : null;
 
-      for (let i = 0; i < nDecl; i++) {
-        const modIdx = S.MODL ? S.MODL[i] : 0;
-        const modFile = atlas.moduleFile ? atlas.moduleFile(modIdx) : '';
-        const modPath = modFile
-          ? (modFile.startsWith('PhysProof') ? modFile : 'PhysProof/' + modFile.replace(/\.lean$/, '') + '.lean')
-          : 'PhysProof.lean';
-        const name = atlas.name ? atlas.name(i) : ('decl_' + i);
-        const kind = S.KIND ? S.KIND[i] : 0;
-        const status = S.STAT ? S.STAT[i] : 0;
-        const trust = S.TRST ? S.TRST[i] : 0;
-        const flags = S.FLAG ? S.FLAG[i] : 0;
-        const rawReg = S.REGN ? S.REGN[i] : 0;
-        const reg = rawReg === NONE_U8 ? 7 : (rawReg % Math.max(1, appState.regionNames.length));
-        const depth = S.DPTH ? S.DPTH[i] : 0;
-        const height = S.HGHT ? S.HGHT[i] : 0;
-        const fanIn = S.FANI ? S.FANI[i] : 0;
-        const fanOut = S.FANO ? S.FANO[i] : 0;
-        const birth = S.BRTH ? S.BRTH[i] : 1;
-        const proven = S.PROV && S.PROV[i] > 0 ? S.PROV[i] : birth;
-        if (proven > maxSess && proven < 50000) maxSess = proven;
-        const line = S.LINE ? S.LINE[i] : 1;
+    // decode.js builds every record and its look; this only fills the GPU arrays.
+    const addBody = (rec) => {
+      const bodyIdx = bodies.length;
+      rec.bodyIdx = bodyIdx;
+      bodies.push(rec);
+      const look = bodyStyle(rec);
+      radius[bodyIdx] = look.radius;
+      visible[bodyIdx] = look.visible;
+      energy[bodyIdx] = look.energy;
+      bodyTypeArr[bodyIdx] = look.typeCode;
+      highlightArr[bodyIdx] = 0;
+      layerTagArr[bodyIdx] = look.layer;
+      return bodyIdx;
+    };
 
-        const [pr, ptheta] = atlas.polar ? atlas.polar(i) : [0.5, 0];
-        const normR = pr / Math.max(0.001, R_MAX);
+    // 1. Proof Atlas declarations (bodies 0 .. plan.decl - 1)
+    for (let i = 0; i < plan.decl; i++) {
+      const rec = atlasBody(atlas, i, classified[i]);
+      const bodyIdx = addBody(rec);
+      atlasToBody[i] = bodyIdx;
 
-        const isSorry = status >= 4 || trust === 6 || (flags & FLAG_BITS.HAS_SORRY_RECORD) !== 0;
-        const isAxiom = kind === 3 || (flags & FLAG_BITS.AXIOM_DISCHARGED) !== 0;
-        const isEmp = !!(S.EMPR && S.EMPR[i] !== 0 && S.EMPR[i] !== NONE_U8);
-        const isHeadline = (flags & FLAG_BITS.MILESTONE_FILE) !== 0 || status === 3;
-        const isConditional = (flags & FLAG_BITS.CONDITIONAL_FORM) !== 0;
-
-        let honestyBucket = 'substantive';
-        if (isSorry) honestyBucket = 'sorry';
-        else if (isAxiom) honestyBucket = 'axiom';
-        else if (isEmp) honestyBucket = 'empirical';
-        else if (isConditional) honestyBucket = 'conditional';
-        else if (kind === 5) honestyBucket = 'example';
-        else if (kind === 1 || kind === 2 || kind === 4) honestyBucket = 'structural';
-
-        let empQty = null, empPred = null, empExp = null;
-        if (isEmp && atlas.str) {
-          if (S.EMPQ && S.EMPQ[i]) empQty = atlas.str(S.EMPQ[i]);
-          if (S.EMPP && S.EMPP[i]) empPred = atlas.str(S.EMPP[i]);
-          if (S.EMPX && S.EMPX[i]) empExp = atlas.str(S.EMPX[i]);
-        }
-
-        const bodyIdx = bodies.length;
-        const rec = {
-          bodyIdx,
-          type: 'atlas',
-          atlasIdx: i,
-          id: name,
-          name,
-          modulePath: modPath,
-          modIdx,
-          line,
-          region: reg,
-          rawRegion: rawReg,
-          regionName: atlas.regionName ? atlas.regionName(rawReg) : (appState.regionNames[reg] || 'Physics'),
-          kind,
-          kindName: KIND_NAMES[kind] || 'theorem',
-          status,
-          statusName: STATUS_NAMES[status] || 'proved',
-          trust: trust === 255 ? 7 : Math.min(7, trust),
-          trustName: TRUST_NAMES[trust === 255 ? 7 : Math.min(7, trust)] || 'kernel-pure',
-          flags,
-          depth,
-          height,
-          fanIn,
-          fanOut,
-          birth,
-          proven,
-          isSorry,
-          isAxiom,
-          isEmp,
-          isHeadline,
-          honestyBucket,
-          polarR: normR,
-          polarTheta: ptheta,
-          empQty,
-          empPred,
-          empExp
-        };
-        bodies.push(rec);
-
-        const baseR = 0.0040 + Math.min(0.011, Math.log2(1 + fanOut) * 0.0015) + (isHeadline ? 0.0032 : 0) + (isSorry ? 0.004 : 0);
-        radius[bodyIdx] = baseR;
-        visible[bodyIdx] = 1.0;
-        energy[bodyIdx] = 0.0;
-        bodyTypeArr[bodyIdx] = 0;
-        highlightArr[bodyIdx] = 0;
-        layerTagArr[bodyIdx] = reg % 9;
-
-        if (!appState.moduleToAtlasIdxs.has(modPath)) {
-          appState.moduleToAtlasIdxs.set(modPath, []);
-        }
-        appState.moduleToAtlasIdxs.get(modPath).push(bodyIdx);
-        appState.nameToBodyIdx.set(name, bodyIdx);
-        const shortName = name.split('.').pop();
-        if (shortName && !appState.nameToBodyIdx.has(shortName)) {
-          appState.nameToBodyIdx.set(shortName, bodyIdx);
-        }
+      if (!appState.moduleToAtlasIdxs.has(rec.modulePath)) {
+        appState.moduleToAtlasIdxs.set(rec.modulePath, []);
+      }
+      appState.moduleToAtlasIdxs.get(rec.modulePath).push(bodyIdx);
+      appState.nameToBodyIdx.set(rec.name, bodyIdx);
+      const shortName = rec.name.split('.').pop();
+      if (shortName && !appState.nameToBodyIdx.has(shortName)) {
+        appState.nameToBodyIdx.set(shortName, bodyIdx);
       }
     }
 
-    // 2. Add the 580 Node Dependency Graph nodes (state.sorry_db.nodes)
-    const rawNodes = Array.isArray(sorryDb.nodes)
-      ? sorryDb.nodes
-      : ((appState.stateData && appState.stateData.nodes) || []);
+    // 2. The sorry-db dependency graph nodes (state.sorry_db.nodes). A node
+    // carries no proof kind, trust level or empirical role, so it claims none.
     const milestoneMap = new Map();
-    for (let m = 0; m < rawNodes.length; m++) {
-      if (bodies.length >= MAX_BODIES - 1100) break;
-      const nd = rawNodes[m];
-      const bodyIdx = bodies.length;
-      const file = nd.file || 'PhysProof.lean';
-      const phase = typeof nd.phase === 'number' ? nd.phase : 5;
-      const isSorry = (nd.sorry_count && nd.sorry_count > 0) || (nd.status && nd.status !== 'done' && nd.status !== 'proved');
-      const isEmp = nd.track === 'V' || /Validation/i.test(file);
-
-      let reg = 0;
-      if (/Information|Computation|Awareness|Complexity|Wheeler|ItFromBit|Metatheory/i.test(file)) reg = 1;
-      else if (/GUT|StandardModel/i.test(file)) reg = 2;
-      else if (/Gravity|Cosmology|Pregeometry/i.test(file)) reg = 3;
-      else if (/Quantum/i.test(file)) reg = 4;
-      else if (/CondensedMatter|Astrophysics/i.test(file)) reg = 5;
-      else if (/Thermodynamics|Fluid/i.test(file)) reg = 6;
-      else if (/Algebra|Analysis|Measure|Category|Topology|Combinatorics/i.test(file)) reg = 7;
-      else if (isEmp) reg = 8;
-
-      const linkedAtlas = appState.moduleToAtlasIdxs.get(file) || [];
-      const deps = nd.blockedBy || nd.deps || [];
-      const blocks = nd.blocks || [];
-      const rec = {
-        bodyIdx,
-        type: 'milestone',
-        milestoneIdx: m,
-        id: nd.id || nd.name || ('milestone_' + m),
-        name: nd.label || nd.name || nd.id || ('milestone_' + m),
-        modulePath: file,
-        line: nd.line || 1,
-        region: reg,
-        regionName: appState.regionNames[reg] || DEFAULT_REGION_NAMES[reg] || 'Physics',
-        phase,
-        pillar: nd.pillar || 'yang_mills',
-        track: nd.track || 'A',
-        statusName: isSorry ? (nd.status || 'open') : 'proved',
-        kindName: 'dependency-node',
-        trust: isSorry ? 6 : (nd.axiom_count > 0 ? 2 : 0),
-        trustName: isSorry ? 'open-sorry' : (nd.axiom_count > 0 ? 'physics-standard' : 'kernel-pure'),
-        depth: phase * 3,
-        height: (11 - phase) * 3,
-        fanIn: deps.length,
-        fanOut: blocks.length || linkedAtlas.length || 1,
-        birth: nd.session || (phase * 70 + 10),
-        proven: nd.session || (phase * 80 + 50),
-        isSorry,
-        isAxiom: (nd.axiom_count || 0) > 0,
-        isEmp,
-        isHeadline: true,
-        honestyBucket: isSorry ? 'sorry' : (isEmp ? 'empirical' : 'substantive'),
-        deps,
-        blocks,
-        dependents: [],
-        linkedAtlasIdxs: linkedAtlas,
-        priorityScore: nd.contagion ? Number(nd.contagion) : 0,
-        notes: nd.desc || nd.relevance || nd.notes || '',
-        relevance: nd.relevance || '',
-        bodyMd: nd.body || '',
-        extLinks: nd.links || [],
-        axiomCount: nd.axiom_count || 0,
-        sorryCount: nd.sorry_count || 0
-      };
-
-      bodies.push(rec);
+    for (let m = 0; m < plan.milestones; m++) {
+      const rec = graphNodeBody(rawNodes[m], m, modules, appState.regionNames);
+      rec.linkedAtlasIdxs = appState.moduleToAtlasIdxs.get(rec.modulePath) || [];
+      const bodyIdx = addBody(rec);
       appState.milestoneBodies.push(rec);
       milestoneMap.set(rec.id, rec);
       milestoneMap.set(rec.name, rec);
@@ -815,13 +696,6 @@ export async function bootPhysProofArgon() {
       if (!appState.nameToBodyIdx.has(rec.name)) {
         appState.nameToBodyIdx.set(rec.name, bodyIdx);
       }
-
-      radius[bodyIdx] = isSorry ? 0.019 : 0.0145;
-      visible[bodyIdx] = 1.0;
-      energy[bodyIdx] = isSorry ? 0.25 : 0.0;
-      bodyTypeArr[bodyIdx] = 1;
-      highlightArr[bodyIdx] = 0;
-      layerTagArr[bodyIdx] = reg % 9;
     }
 
     // Wire Node Dependency Graph edges
@@ -840,9 +714,7 @@ export async function bootPhysProofArgon() {
               u: target.bodyIdx,
               v: rec.bodyIdx,
               lift: 0.08,
-              r: rec.isSorry ? 0.96 : 0.24,
-              g: rec.isSorry ? 0.42 : 0.72,
-              b: rec.isSorry ? 0.55 : 0.96,
+              ...edgeTint(rec),
               a: 0.28
             });
           }
@@ -859,9 +731,7 @@ export async function bootPhysProofArgon() {
               u: rec.bodyIdx,
               v: blk.bodyIdx,
               lift: 0.08,
-              r: blk.isSorry ? 0.96 : 0.24,
-              g: blk.isSorry ? 0.42 : 0.72,
-              b: blk.isSorry ? 0.55 : 0.96,
+              ...edgeTint(blk),
               a: 0.28
             });
           }
@@ -870,51 +740,18 @@ export async function bootPhysProofArgon() {
     }
     appState.backboneEdges = backbone;
 
-    // 3. Add 1,024 Mathlib & Kernel Bedrock Stars at the inner core
-    const starStart = atlas && atlas.nDecl ? atlas.nDecl : 0;
-    const starCount = atlas && atlas.nStar ? Math.min(atlas.nStar, 1024) : 512;
-    for (let s = 0; s < starCount; s++) {
-      if (bodies.length >= MAX_BODIES) break;
-      const bodyIdx = bodies.length;
-      const rawIdx = starStart + s;
-      const starName = (atlas && atlas.name && rawIdx < atlas.N) ? atlas.name(rawIdx) : ('Mathlib.Bedrock.' + s);
-      bodies.push({
-        bodyIdx,
-        type: 'star',
-        starIdx: s,
-        atlasIdx: rawIdx,
-        id: starName,
-        name: starName,
-        modulePath: 'Mathlib/Core',
-        line: 1,
-        region: s % 9,
-        regionName: 'Mathematical Bedrock (Mathlib & Kernel)',
-        kindName: 'bedrock-star',
-        statusName: 'proved',
-        trust: 0,
-        trustName: 'kernel-pure',
-        depth: 0,
-        height: 0,
-        fanIn: 0,
-        fanOut: (atlas && atlas.citers && rawIdx < atlas.N) ? atlas.citers(rawIdx) : 25,
-        birth: 1,
-        proven: 1,
-        isSorry: false,
-        isAxiom: false,
-        isEmp: false,
-        honestyBucket: 'substantive'
-      });
-      radius[bodyIdx] = 0.0034;
-      visible[bodyIdx] = 0.85;
-      energy[bodyIdx] = 0.0;
-      bodyTypeArr[bodyIdx] = 2;
-      highlightArr[bodyIdx] = 0;
-      layerTagArr[bodyIdx] = 7;
+    // 3. The atlas's bedrock stars (Mathlib & Lean core) at the inner core. They
+    // belong to no continent and carry no project trust level.
+    for (let s = 0; s < plan.stars; s++) {
+      const rec = starBody(atlas, s);
+      atlasToBody[rec.atlasIdx] = addBody(rec);
     }
 
+    appState.starCount = plan.stars;
     appState.bodies = bodies;
-    appState.maxSession = maxSess;
-    appState.timelapseSession = maxSess;
+    // The newest session on record (sorry closed, file origin, sorry-db), or null.
+    appState.maxSession = sessionMax(bodies, sorryDb.session);
+    appState.timelapseSession = appState.maxSession || 1;
     glEngine.setBodyCount(bodies.length);
   }
 
@@ -923,116 +760,20 @@ export async function bootPhysProofArgon() {
     const { posX, posY, posZ, targetX, targetY, targetZ, velX, velY, velZ } = physicsKernel.views;
     const bodies = appState.bodies;
     const atlas = appState.atlas;
-    const R_MAX = (atlas && atlas.world && atlas.world.R_MAX) || 1.0;
+    // decode.js bodyTarget: angles in the atlas's own frame (RANG sectors, module
+    // angles), altitude scaled by the atlas's deepest ring (atlas.maxDepth)
+    const ctx = {
+      sectors: appState.sectors,
+      nStars: appState.starCount,
+      maxDepth: atlas ? atlas.maxDepth : 0,
+      R_MAX: (atlas && atlas.world && atlas.world.R_MAX) || 1.0,
+      modulePolar: atlas ? atlas.modulePolar : null,
+      nMilestones: appState.milestoneBodies.length,
+      targetOf: (k) => [targetX[k], targetY[k], targetZ[k]]
+    };
 
     for (let i = 0; i < bodies.length; i++) {
-      const b = bodies[i];
-      let tx = 0, ty = 0, tz = 0;
-
-      if (geomMode === 'cosmos') {
-        if (b.type === 'star') {
-          const idx = b.starIdx || i;
-          const phi = Math.acos(1 - 2 * ((idx + 0.5) / 1024));
-          const theta = Math.PI * (1 + Math.sqrt(5)) * idx;
-          const r = 0.06 + (idx % 7) * 0.022;
-          tx = r * Math.sin(phi) * Math.cos(theta);
-          ty = r * Math.cos(phi) * 0.85;
-          tz = r * Math.sin(phi) * Math.sin(theta);
-        } else if (b.type === 'atlas') {
-          const r = 0.25 + (b.polarR || 0.5) * 0.82;
-          const theta = b.polarTheta || ((b.region / 9) * Math.PI * 2);
-          const depthNorm = Math.min(1.0, (b.depth || 0) / 36);
-          const wave = Math.sin(theta * 3 + r * 6) * 0.04;
-          tx = Math.cos(theta) * r;
-          tz = Math.sin(theta) * r;
-          ty = (depthNorm - 0.35) * 0.55 + wave + (b.isSorry ? 0.14 : 0);
-        } else if (b.type === 'milestone') {
-          const phaseFrac = (b.phase || 0) / 11;
-          const r = 0.34 + phaseFrac * 0.72;
-          const sectorBase = ((b.region || 0) / 9) * Math.PI * 2;
-          const jitter = ((b.milestoneIdx * 0.6180339) % 1 - 0.5) * 0.58;
-          const theta = sectorBase + jitter;
-          tx = Math.cos(theta) * r;
-          tz = Math.sin(theta) * r;
-          ty = 0.24 + phaseFrac * 0.34 + (b.isSorry ? 0.08 : 0);
-        }
-      } else if (geomMode === 'strata') {
-        if (b.type === 'star') {
-          const ang = (b.starIdx / 1024) * Math.PI * 2 * 5;
-          const r = 0.08 + (b.starIdx / 1024) * 0.65;
-          tx = Math.cos(ang) * r;
-          tz = Math.sin(ang) * r;
-          ty = -0.52;
-        } else {
-          const sectorAngle = ((b.region || 0) / 9) * Math.PI * 2;
-          const cx = Math.cos(sectorAngle) * 0.62;
-          const cz = Math.sin(sectorAngle) * 0.62;
-          const localHash = (i * 2654435761) >>> 0;
-          const localAng = ((localHash & 0xfff) / 4096) * Math.PI * 2;
-          const localRad = (((localHash >>> 12) & 0xfff) / 4096) * 0.22;
-          tx = cx + Math.cos(localAng) * localRad;
-          tz = cz + Math.sin(localAng) * localRad;
-          const trustLevel = Math.min(6, b.trust || 0);
-          const depthOffset = Math.min(0.22, (b.depth || 0) * 0.006);
-          ty = -0.38 + trustLevel * 0.14 + depthOffset + (b.type === 'milestone' ? 0.08 : 0);
-        }
-      } else if (geomMode === 'nebula') {
-        if (b.type === 'star') {
-          const phi = Math.acos(1 - 2 * ((b.starIdx + 0.5) / 1024));
-          const theta = Math.PI * (1 + Math.sqrt(5)) * b.starIdx;
-          tx = 0.14 * Math.sin(phi) * Math.cos(theta);
-          ty = 0.14 * Math.cos(phi);
-          tz = 0.14 * Math.sin(phi) * Math.sin(theta);
-        } else if (b.type === 'atlas' && atlas && atlas.modulePolar) {
-          const m = b.modIdx || 0;
-          const [mRadRaw, mt] = atlas.modulePolar(m);
-          const mr = 0.28 + (mRadRaw / Math.max(0.001, R_MAX)) * 0.85;
-          const mcx = Math.cos(mt) * mr;
-          const mcz = Math.sin(mt) * mr;
-          const mcy = ((m % 17) / 17 - 0.5) * 0.55;
-          const h = (i * 1597334677) >>> 0;
-          const oTheta = ((h & 0xfff) / 4096) * Math.PI * 2;
-          const oPhi = (((h >>> 12) & 0xfff) / 4096 - 0.5) * Math.PI;
-          const oR = 0.015 + (((h >>> 24) & 0xff) / 255) * 0.055;
-          tx = mcx + Math.cos(oPhi) * Math.cos(oTheta) * oR;
-          ty = mcy + Math.sin(oPhi) * oR;
-          tz = mcz + Math.cos(oPhi) * Math.sin(oTheta) * oR;
-        } else {
-          const linked = b.linkedAtlasIdxs && b.linkedAtlasIdxs[0];
-          if (linked !== undefined) {
-            tx = targetX[linked];
-            ty = targetY[linked] + 0.09;
-            tz = targetZ[linked];
-          } else {
-            const ang = (b.milestoneIdx / Math.max(1, appState.milestoneBodies.length)) * Math.PI * 2;
-            tx = Math.cos(ang) * 0.65;
-            tz = Math.sin(ang) * 0.65;
-            ty = ((b.phase || 5) / 11 - 0.5) * 0.6;
-          }
-        }
-      } else if (geomMode === 'bridge') {
-        if (b.type === 'star') {
-          const ang = (b.starIdx / 1024) * Math.PI * 2;
-          const r = 0.05 + (b.starIdx % 16) * 0.011;
-          tx = Math.cos(ang) * r;
-          tz = Math.sin(ang) * r;
-          ty = -0.38;
-        } else if (b.type === 'atlas') {
-          const r = 0.22 + (b.polarR || 0.5) * 0.88;
-          const theta = b.polarTheta || 0;
-          tx = Math.cos(theta) * r;
-          tz = Math.sin(theta) * r;
-          ty = -0.36 + Math.min(0.12, (b.depth || 0) * 0.003);
-        } else if (b.type === 'milestone') {
-          const phaseFrac = (b.phase || 0) / 11;
-          const r = 0.22 + phaseFrac * 0.82;
-          const theta = ((b.region || 0) / 9) * Math.PI * 2 + ((b.milestoneIdx * 0.381966) % 1 - 0.5) * 0.55;
-          tx = Math.cos(theta) * r;
-          tz = Math.sin(theta) * r;
-          ty = 0.34 + (b.isSorry ? 0.08 : 0);
-        }
-      }
-
+      const [tx, ty, tz] = bodyTarget(geomMode, bodies[i], i, ctx);
       targetX[i] = tx;
       targetY[i] = ty;
       targetZ[i] = tz;
@@ -1060,48 +801,16 @@ export async function bootPhysProofArgon() {
     const q = appState.searchQuery.trim().toLowerCase();
     const pred = appState.filterPredicate;
 
+    const ctx = { nRegions: appState.regionNames.length, session: appState.timelapseSession };
+
     for (let i = 0; i < bodies.length; i++) {
       const b = bodies[i];
-      let rgb = [0.35, 0.65, 0.95];
-
-      if (b.type === 'star') {
-        rgb = [0.42, 0.58, 0.82];
-      } else if (lensMode === 'honesty') {
-        rgb = HONESTY_PALETTE[b.honestyBucket] || HONESTY_PALETTE.substantive;
-      } else if (lensMode === 'trust') {
-        rgb = TRUST_PALETTE[Math.min(7, b.trust || 0)] || TRUST_PALETTE[0];
-      } else if (lensMode === 'empirical') {
-        rgb = b.isEmp ? [0.98, 0.82, 0.20] : (b.isSorry ? [0.92, 0.32, 0.46] : [0.18, 0.30, 0.48]);
-      } else if (lensMode === 'frontier') {
-        if (b.isSorry) {
-          rgb = b.statusName === 'ready' ? [0.18, 0.96, 0.58] : [0.98, 0.32, 0.45];
-        } else if (b.fanOut >= 15) {
-          rgb = [0.98, 0.78, 0.22];
-        } else {
-          rgb = [0.18, 0.38, 0.58];
-        }
-      } else if (lensMode === 'pillars') {
-        rgb = REGION_PALETTE[b.region % 9] || REGION_PALETTE[0];
-      } else if (lensMode === 'timelapse') {
-        const bornYet = (b.proven || b.birth || 1) <= appState.timelapseSession;
-        const justBorn = Math.abs((b.proven || 1) - appState.timelapseSession) <= 18;
-        if (justBorn) {
-          rgb = [1.0, 0.92, 0.38];
-        } else if (bornYet) {
-          rgb = REGION_PALETTE[b.region % 9];
-        } else {
-          rgb = [0.12, 0.16, 0.26];
-        }
-      }
-
+      const rgb = lensColor(lensMode, b, ctx);
       colorR[i] = rgb[0];
       colorG[i] = rgb[1];
       colorB[i] = rgb[2];
 
-      let pass = true;
-      if (lensMode === 'timelapse' && b.type !== 'star') {
-        pass = (b.proven || b.birth || 1) <= appState.timelapseSession;
-      }
+      let pass = lensVisible(lensMode, b, ctx);
       if (pass && pred) {
         pass = pred(b);
       }
@@ -1172,38 +881,25 @@ export async function bootPhysProofArgon() {
       const b = appState.bodies[appState.selectedIdx];
       highlightArr[b.bodyIdx] = 2.0;
 
-      if (b.type === 'atlas' && atlas && atlas.S && atlas.S.EOFF && atlas.S.ETGT) {
-        const aIdx = b.atlasIdx;
-        const s = atlas.S.EOFF[aIdx];
-        const e = atlas.S.EOFF[aIdx + 1];
-        for (let k = s; k < Math.min(e, s + 40); k++) {
-          const tgtAtlas = atlas.S.ETGT[k];
-          if (tgtAtlas >= 0 && tgtAtlas < appState.bodies.length) {
-            highlightArr[tgtAtlas] = 3.0;
-            filaments.push({
-              u: b.bodyIdx,
-              v: tgtAtlas,
-              lift: 0.09,
-              r: 0.22, g: 0.88, b: 0.98, a: 0.85
-            });
-          }
+      if (b.type === 'atlas' && atlas) {
+        for (const tgtBody of linkedBodies(atlas, appState.atlasToBody, b.atlasIdx, 'up', 40)) {
+          highlightArr[tgtBody] = 3.0;
+          filaments.push({
+            u: b.bodyIdx,
+            v: tgtBody,
+            lift: 0.09,
+            r: 0.22, g: 0.88, b: 0.98, a: 0.85
+          });
         }
         // Reverse CSR dependents (gold)
-        if (atlas.rev && atlas.rev.off && atlas.rev.tgt) {
-          const rs = atlas.rev.off[aIdx];
-          const re = atlas.rev.off[aIdx + 1];
-          for (let k = rs; k < Math.min(re, rs + 32); k++) {
-            const depAtlas = atlas.rev.tgt[k];
-            if (depAtlas >= 0 && depAtlas < appState.bodies.length) {
-              highlightArr[depAtlas] = 3.0;
-              filaments.push({
-                u: b.bodyIdx,
-                v: depAtlas,
-                lift: 0.11,
-                r: 0.98, g: 0.78, b: 0.22, a: 0.85
-              });
-            }
-          }
+        for (const depBody of linkedBodies(atlas, appState.atlasToBody, b.atlasIdx, 'down', 32)) {
+          highlightArr[depBody] = 3.0;
+          filaments.push({
+            u: b.bodyIdx,
+            v: depBody,
+            lift: 0.11,
+            r: 0.98, g: 0.78, b: 0.22, a: 0.85
+          });
         }
         const parentMs = appState.milestoneBodies.find((m) => m.modulePath === b.modulePath);
         if (parentMs) {
@@ -1364,13 +1060,9 @@ export async function bootPhysProofArgon() {
       for (const u of frontier) {
         const bu = appState.bodies[u];
         if (!bu) continue;
-        if (bu.type === 'atlas' && atlas && atlas.rev && atlas.rev.off) {
-          const aIdx = bu.atlasIdx;
-          const s = atlas.rev.off[aIdx];
-          const e = atlas.rev.off[aIdx + 1];
-          for (let k = s; k < Math.min(e, s + 24); k++) {
-            const v = atlas.rev.tgt[k];
-            if (v >= 0 && v < appState.bodies.length && !visited.has(v)) {
+        if (bu.type === 'atlas' && atlas) {
+          for (const v of linkedBodies(atlas, appState.atlasToBody, bu.atlasIdx, 'down', 24)) {
+            if (!visited.has(v)) {
               visited.add(v);
               energy[v] = 1.25;
               next.push(v);
@@ -1460,7 +1152,7 @@ export async function bootPhysProofArgon() {
       bannerEl.innerHTML =
         `<div class="argon-banner-top">` +
           `<span class="argon-ev-pill argon-ev-${esc(ev.type || 'insight')}">${esc((ev.type || 'event').toUpperCase())}</span>` +
-          `<span class="argon-banner-sess">s${esc(ev.session_id || ev.session || appState.maxSession)}</span>` +
+          `<span class="argon-banner-sess">${esc(sessionTag(ev.session_id || ev.session))}</span>` +
           `<button class="argon-banner-target" data-body-idx="${targetIdx}">${esc(b.name)}</button>` +
           `<span class="argon-banner-mod">${esc(b.modulePath)}</span>` +
         `</div>` +
@@ -1549,65 +1241,24 @@ export async function bootPhysProofArgon() {
   function getHeaderMetrics() {
     const s = appState.stateData || {};
     const nested = s.state || s;
-    const sdb = nested.sorry_db || {};
-    const stats = sdb.stats || {};
-    const um = s.universeMetrics || {};
-    const intel = appState.intelData || {};
-    const atlasCount = appState.atlas ? appState.atlas.nDecl : 21747;
-    const msCount = appState.milestoneBodies.length || 580;
-    const openSorrys = stats.open != null ? stats.open : appState.bodies.filter((b) => b.type === 'atlas' && b.isSorry).length;
-    const permSorrys = stats.permanent != null ? stats.permanent : 32;
-    const empCount = appState.bodies.filter((b) => b.isEmp).length || 365;
-    const derivedBoundsObj = sdb.derived_bounds || {};
-    const derivedCount = Object.keys(derivedBoundsObj).length || 1549;
-    const axiomCount = appState.bodies.filter((b) => b.type === 'atlas' && b.kind === 3).length || 15;
-    const sessionNo = sdb.session || s.sessionCount || appState.maxSession || 1001;
-
-    const lambda2Val = (um.spectral && (um.spectral.lambda2 || um.spectral.algebraic_connectivity)) || '0.418';
-    const compRatio = (um.kolmogorov && um.kolmogorov.overall_ratio)
-      ? ((1 / um.kolmogorov.overall_ratio).toFixed(2) + 'x')
-      : '3.77x';
-    const ctxPct = (s.contextUsage && (s.contextUsage.percent || s.contextUsage.pct)) || 34;
-
+    const totals = appState.atlasTotals;
     return {
-      sessionNo,
-      atlasCount,
-      msCount,
-      provedSubstantive: stats.done || (atlasCount - openSorrys),
-      openSorrys,
-      readyCount: stats.ready != null ? stats.ready : permSorrys,
-      axiomCount,
-      empCount,
-      derivedCount,
-      honestyScore: `${stats.done || 652} / ${(stats.done || 652) + (stats.vacuous || 0)}`,
-      rigorDetectors: (intel.rigorLadder && intel.rigorLadder.activeDetectors) || '9/9',
-      lambda2: typeof lambda2Val === 'number' ? lambda2Val.toFixed(3) : String(lambda2Val),
-      effModes: compRatio,
-      contextPct: ctxPct
+      counts: headerCounts(totals, nested.sorry_db || {}),
+      hud: hudMetrics(appState.stateData, appState.intelData),
+      atlasCount: totals ? totals.nDecl : null,
+      drawnDecl: appState.drawnDecl,
+      msCount: appState.graphLoaded ? appState.milestoneBodies.length : null
     };
   }
 
   function renderHeaderStats() {
-    const m = getHeaderMetrics();
     const bar = document.getElementById('argon-header-stats');
     if (!bar) return;
 
-    const pills = [
-      { id: 'atlas',     label: 'ATLAS + GRAPH', val: `${fmtNum(m.atlasCount)} + ${m.msCount}`, sub: 'WebGL2 + WASM', cls: 'st-cyan' },
-      { id: 'proved',    label: 'PROVED',        val: fmtNum(m.provedSubstantive), sub: '7-Bucket Ledger', cls: 'st-emerald' },
-      { id: 'frontier',  label: 'FRONTIER',      val: `${m.openSorrys} open`, sub: `${m.readyCount} ready/perm`, cls: 'st-rose' },
-      { id: 'axioms',    label: 'AXIOMS',        val: `${m.axiomCount} L0–L6`, sub: 'Trust Ladder', cls: 'st-violet' },
-      { id: 'empirical', label: 'EMPIRICAL',     val: `${fmtNum(m.empCount)}`, sub: 'World-Coupled', cls: 'st-gold' },
-      { id: 'derived',   label: 'DERIVED',       val: fmtNum(m.derivedCount), sub: '0-Param Bounds', cls: 'st-teal' },
-      { id: 'honesty',   label: 'HONESTY',       val: String(m.honestyScore), sub: '2×2 Matrix', cls: 'st-emerald' },
-      { id: 'rigor',     label: 'RIGOR',         val: String(m.rigorDetectors), sub: 'Detector Ladder', cls: 'st-sky' },
-      { id: 'structure', label: 'STRUCTURE',     val: `λ₂ ${m.lambda2}`, sub: `Gzip ${m.effModes}`, cls: 'st-indigo' },
-      { id: 'resources', label: 'TELEMETRY',     val: `s${m.sessionNo}`, sub: `Ctx ${m.contextPct}%`, cls: 'st-amber' },
-      { id: 'roadmap',   label: 'ROADMAP',       val: 'Phases 0–11', sub: 'Millennium Arc', cls: 'st-cyan' }
-    ];
-
+    // decode.js headerPills: every value with the unit it counts, and its source as the title
+    const pills = headerPills(getHeaderMetrics());
     bar.innerHTML = pills.map((p) =>
-      `<button class="argon-stat-pill ${p.cls}${appState.activeStatModal === p.id && appState.activeRightTab === 'stats' ? ' active' : ''}" data-stat-id="${p.id}" title="Filter 3D Cosmos & inspect ${esc(p.label)}">` +
+      `<button class="argon-stat-pill ${p.cls}${appState.activeStatModal === p.id && appState.activeRightTab === 'stats' ? ' active' : ''}" data-stat-id="${p.id}" title="${esc(p.title)}">` +
         `<span class="asp-label">${esc(p.label)}</span>` +
         `<span class="asp-val">${esc(p.val)}</span>` +
         `<span class="asp-sub">${esc(p.sub)}</span>` +
@@ -1620,46 +1271,11 @@ export async function bootPhysProofArgon() {
     appState.activePaper = null;
     appState.activeGlossary = null;
 
-    if (statId === 'atlas') {
-      appState.filterPredicate = null;
-      appState.filterLabel = '';
-      setLens('pillars');
-    } else if (statId === 'proved') {
-      appState.filterPredicate = (b) => !b.isSorry;
-      appState.filterLabel = 'Proved Declarations (7-Bucket Honest Count)';
-      setLens('honesty');
-    } else if (statId === 'frontier') {
-      appState.filterPredicate = (b) => b.isSorry;
-      appState.filterLabel = 'Open Frontier & Permanent Admissions';
-      setLens('frontier');
-    } else if (statId === 'axioms') {
-      appState.filterPredicate = (b) => b.trust >= 2 || b.isAxiom;
-      appState.filterLabel = 'Physical & Constructive Axiom Cone (L2–L6)';
-      setLens('trust');
-    } else if (statId === 'empirical') {
-      appState.filterPredicate = (b) => b.isEmp;
-      appState.filterLabel = 'Empirical World-Coupled Benchmarks';
-      setLens('empirical');
-    } else if (statId === 'derived') {
-      appState.filterPredicate = (b) => b.region === 0 || b.region === 2 || b.region === 8;
-      appState.filterLabel = 'Derived Physical Predictions & Gauge Bounds';
-      setLens('pillars');
-    } else if (statId === 'honesty' || statId === 'rigor') {
-      appState.filterPredicate = null;
-      appState.filterLabel = '';
-      setLens('honesty');
-    } else if (statId === 'structure') {
-      appState.filterPredicate = (b) => (b.fanOut || 0) >= 8 || b.type === 'milestone';
-      appState.filterLabel = 'High-Leverage Structural Hubs (Fan-Out ≥ 8)';
-      setLens('frontier');
-    } else if (statId === 'roadmap') {
-      appState.filterPredicate = (b) => b.type === 'milestone' || b.isHeadline;
-      appState.filterLabel = 'Phases 0–11 Node Dependency Graph';
-      setGeometry('bridge');
-    } else {
-      appState.filterPredicate = null;
-      appState.filterLabel = '';
-    }
+    const sl = STAT_LENS[statId];
+    appState.filterPredicate = sl ? sl.filter : null;
+    appState.filterLabel = sl ? sl.label : '';
+    if (sl && sl.lens) setLens(sl.lens);
+    if (sl && sl.geometry) setGeometry(sl.geometry);
 
     applyShaderLens(appState.lens);
     updateActiveFilterChip();
@@ -1700,7 +1316,7 @@ export async function bootPhysProofArgon() {
         `<article class="argon-ev-card${idx === appState.activeEventIdx ? ' active' : ''}" data-ev-idx="${idx}" data-body-idx="${targetIdx}">` +
           `<div class="argon-ev-head">` +
             `<span class="argon-ev-pill argon-ev-${esc(type)}">${esc(type.toUpperCase())}</span>` +
-            `<span class="argon-ev-sess">s${esc(ev.session_id || ev.session || appState.maxSession)}</span>` +
+            `<span class="argon-ev-sess">${esc(sessionTag(ev.session_id || ev.session))}</span>` +
             (b ? `<span class="argon-ev-node">${esc(b.name.split('.').slice(-2).join('.'))}</span>` : '') +
           `</div>` +
           svgHtml +
@@ -1738,29 +1354,14 @@ export async function bootPhysProofArgon() {
     const pane = document.getElementById('argon-pane-inspector');
     if (!pane || !b) return;
 
-    const statusBadge = b.isSorry
-      ? `<span class="argon-badge badge-sorry">OPEN SORRY</span>`
-      : (b.isEmp ? `<span class="argon-badge badge-emp">EMPIRICAL</span>` : `<span class="argon-badge badge-ok">PROVED</span>`);
+    const statusBadge = `<span class="argon-badge ${badgeClass(b.honestyBucket)}">${esc(b.badge)}</span>`;
 
     const premises = [];
     const dependents = [];
     const atlas = appState.atlas;
-    if (b.type === 'atlas' && atlas && atlas.S && atlas.S.EOFF) {
-      const aIdx = b.atlasIdx;
-      const s = atlas.S.EOFF[aIdx];
-      const e = atlas.S.EOFF[aIdx + 1];
-      for (let k = s; k < Math.min(e, s + 20); k++) {
-        const tgt = atlas.S.ETGT[k];
-        if (appState.bodies[tgt]) premises.push(appState.bodies[tgt]);
-      }
-      if (atlas.rev && atlas.rev.off) {
-        const rs = atlas.rev.off[aIdx];
-        const re = atlas.rev.off[aIdx + 1];
-        for (let k = rs; k < Math.min(re, rs + 20); k++) {
-          const dep = atlas.rev.tgt[k];
-          if (appState.bodies[dep]) dependents.push(appState.bodies[dep]);
-        }
-      }
+    if (b.type === 'atlas' && atlas) {
+      for (const k of linkedBodies(atlas, appState.atlasToBody, b.atlasIdx, 'up', 20)) premises.push(appState.bodies[k]);
+      for (const k of linkedBodies(atlas, appState.atlasToBody, b.atlasIdx, 'down', 20)) dependents.push(appState.bodies[k]);
     } else if (b.type === 'milestone') {
       for (const dName of (b.deps || [])) {
         const idx = appState.nameToBodyIdx.get(dName);
@@ -1771,12 +1372,14 @@ export async function bootPhysProofArgon() {
       }
     }
 
-    const empSection = b.empQty
+    // Bits from the bin (b.emp), text from the detail shard once it arrives.
+    const empRows = empiricalRows(b.emp, b.neighborhood && b.neighborhood.emp);
+    const empSection = empRows.length
       ? `<div class="argon-insp-card argon-insp-emp">` +
           `<div class="argon-sec-title">EMPIRICAL WORLD-COUPLING</div>` +
-          `<div class="argon-kv"><span>Quantity</span><strong>${esc(b.empQty)}</strong></div>` +
-          (b.empPred != null ? `<div class="argon-kv"><span>Formal Bound / Pred</span><code>${esc(b.empPred)}</code></div>` : '') +
-          (b.empExp != null ? `<div class="argon-kv"><span>Experimental Value</span><code>${esc(b.empExp)}</code></div>` : '') +
+          empRows.map(([label, value, isCode]) =>
+            `<div class="argon-kv"><span>${esc(label)}</span>${isCode ? `<code>${esc(value)}</code>` : `<strong>${esc(value)}</strong>`}</div>`
+          ).join('') +
         `</div>`
       : '';
 
@@ -1798,7 +1401,7 @@ export async function bootPhysProofArgon() {
         `<div class="argon-insp-badges">` +
           `<span class="argon-badge badge-type">${esc(b.type.toUpperCase())}</span>` +
           statusBadge +
-          `<span class="argon-badge badge-trust">L${esc(b.trust || 0)} · ${esc(b.trustName)}</span>` +
+          `<span class="argon-badge hb-trust">${esc(b.trustName)}</span>` +
         `</div>` +
         `<h3 class="argon-insp-title">${esc(b.name)}</h3>` +
         `<div class="argon-insp-mod">` +
@@ -1812,12 +1415,9 @@ export async function bootPhysProofArgon() {
         `<button class="argon-btn-secondary" data-action="fly-body" data-body-idx="${b.bodyIdx}">🎯 Center 3D Camera</button>` +
       `</div>` +
       `<div class="argon-insp-grid">` +
-        `<div class="argon-metric-box"><span>Continent</span><strong>${esc(b.regionName)}</strong></div>` +
-        `<div class="argon-metric-box"><span>Kind</span><strong>${esc(b.kindName)}</strong></div>` +
-        `<div class="argon-metric-box"><span>Depth / Height</span><strong>D:${esc(b.depth)} · H:${esc(b.height)}</strong></div>` +
-        `<div class="argon-metric-box"><span>Fan-In / Fan-Out</span><strong>${esc(b.fanIn)} → ${esc(b.fanOut)}</strong></div>` +
-        `<div class="argon-metric-box"><span>Proven Session</span><strong>s${esc(b.proven || b.birth || 1)}</strong></div>` +
-        `<div class="argon-metric-box"><span>Honest Bucket</span><strong>${esc(b.honestyBucket)}</strong></div>` +
+        inspectorMetrics(b).map(([label, value]) =>
+          `<div class="argon-metric-box"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`
+        ).join('') +
       `</div>` +
       empSection +
       (premises.length
@@ -2079,71 +1679,55 @@ export async function bootPhysProofArgon() {
     const pane = document.getElementById('argon-pane-stats');
     if (!pane) return;
 
-    const counts = {
-      substantive: 0,
-      example: 0,
-      structural: 0,
-      empirical: 0,
-      conditional: 0,
-      axiom: 0,
-      sorry: 0
-    };
-    const trustCounts = [0, 0, 0, 0, 0, 0, 0, 0];
-    const phaseCounts = new Array(12).fill(0);
+    // Atlas-wide counts (every declaration, drawn or not); clicks light the drawn
+    // ones. With no atlas, or no graph, there is nothing to count: a note or a
+    // dash, never a row of zeros.
+    const totals = appState.atlasTotals;
+    const phases = phaseCounts(appState.graphLoaded ? appState.milestoneBodies : null);
+    const drawnNote = totals && appState.drawnDecl < totals.nDecl
+      ? ` · ${fmtNum(appState.drawnDecl)} DRAWN`
+      : '';
 
-    for (const b of appState.bodies) {
-      if (b.type === 'atlas') {
-        counts[b.honestyBucket] = (counts[b.honestyBucket] || 0) + 1;
-        trustCounts[Math.min(7, b.trust || 0)]++;
-      } else if (b.type === 'milestone') {
-        phaseCounts[Math.min(11, Math.max(0, b.phase || 0))]++;
-      }
-    }
-
-    const openNodes = appState.bodies.filter((b) => b.isSorry).slice(0, 32);
-    const empNodes = appState.bodies.filter((b) => b.isEmp).slice(0, 32);
+    const lists = drawerLists(appState.bodies, 32);
+    const openNodes = lists.open;
+    const empNodes = lists.empirical;
 
     pane.innerHTML =
       `<div class="argon-stats-drawer">` +
-        `<div class="argon-sec-title">HONEST-COUNT 7-BUCKET LEDGER (CLICK TO SOLO IN 3D)</div>` +
-        `<div class="argon-bucket-grid">` +
-          [
-            ['substantive', 'Substantive Theorems', counts.substantive, 'badge-ok'],
-            ['example', 'Substantive Examples', counts.example, 'badge-emp'],
-            ['structural', 'Definitions & Structural', counts.structural, 'badge-type'],
-            ['empirical', 'Empirical World-Coupled', counts.empirical, 'badge-emp'],
-            ['conditional', 'Conditional Specs', counts.conditional, 'badge-type'],
-            ['axiom', 'Physical & Mathlib Axioms', counts.axiom, 'badge-trust'],
-            ['sorry', 'Open Frontier Sorrys', counts.sorry, 'badge-sorry']
-          ].map(([key, lbl, cnt, cls]) =>
-            `<button class="argon-bucket-btn" data-bucket-filter="${key}">` +
-              `<span class="argon-badge ${cls}">${esc(key.toUpperCase())}</span>` +
-              `<strong>${fmtNum(cnt)}</strong>` +
-              `<span>${esc(lbl)}</span>` +
-            `</button>`
-          ).join('') +
-        `</div>` +
+        (totals
+          ? `<div class="argon-sec-title">DECLARATION CLASSES · ALL ${fmtNum(totals.nDecl)} DECLARATIONS${drawnNote} (CLICK TO SOLO IN 3D)</div>` +
+            `<div class="argon-bucket-grid">` +
+              BUCKETS.filter((key) => key !== 'unknown' || totals.buckets[key] > 0).map((key) =>
+                `<button class="argon-bucket-btn" data-bucket-filter="${key}">` +
+                  `<span class="argon-badge ${badgeClass(key)}">${esc(BUCKET_INFO[key].tag)}</span>` +
+                  `<strong>${fmtNum(totals.buckets[key])}</strong>` +
+                  `<span>${esc(BUCKET_INFO[key].label)}</span>` +
+                `</button>`
+              ).join('') +
+            `</div>` +
 
-        `<div class="argon-sec-title">AXIOM TRUST STRATIFICATION L0–L6 (CLICK TO ISOLATE STRATUM)</div>` +
-        `<div class="argon-bucket-grid">` +
-          TRUST_NAMES.slice(0, 7).map((tName, lvl) =>
-            `<button class="argon-bucket-btn" data-trust-filter="${lvl}">` +
-              `<strong>L${lvl}: ${fmtNum(trustCounts[lvl])}</strong>` +
-              `<span>${esc(tName)}</span>` +
-            `</button>`
-          ).join('') +
-        `</div>` +
+            `<div class="argon-sec-title">AXIOM TRUST STRATIFICATION (CLICK TO ISOLATE STRATUM)</div>` +
+            `<div class="argon-bucket-grid">` +
+              TRUST_ORDER.map((lvl) =>
+                `<button class="argon-bucket-btn" data-trust-filter="${lvl}">` +
+                  `<strong>${fmtNum(totals.trust[lvl] || 0)}</strong>` +
+                  `<span>${esc(trustLabel(lvl))}</span>` +
+                `</button>`
+              ).join('') +
+            `</div>`
+          : `<div class="argon-sec-title">DECLARATION CLASSES · NO ATLAS LOADED</div>` +
+            `<div class="argon-empty-note">The Proof Atlas did not load, so no declaration class or trust stratum is counted here.</div>`) +
 
         `<div class="argon-sec-title">PHASES 0–11 NODE DEPENDENCY GRAPH (CLICK PHASE TO ISOLATE)</div>` +
         `<div class="argon-phase-strip">` +
-          phaseCounts.map((cnt, ph) =>
+          phases.map((cnt, ph) =>
             `<button class="argon-phase-btn" data-phase-filter="${ph}">` +
-              `<span>P${ph}</span><strong>${cnt}</strong>` +
+              `<span>P${ph}</span><strong>${fmtNum(cnt)}</strong>` +
             `</button>`
           ).join('') +
         `</div>` +
 
-        `<div class="argon-sec-title">OPEN FRONTIER TARGETS & PERMANENT ADMISSIONS (${openNodes.length} SHOWN)</div>` +
+        `<div class="argon-sec-title">OPEN GRAPH NODES & SORRY DECLARATIONS (${fmtNum(openNodes.length)} OF ${fmtNum(lists.openTotal)} SHOWN)</div>` +
         `<div class="argon-chip-list">` +
           openNodes.map((b) =>
             `<button class="argon-node-chip chip-sorry" data-body-idx="${b.bodyIdx}">🎯 ${esc(b.name.split('.').slice(-2).join('.'))}</button>`
@@ -2151,10 +1735,10 @@ export async function bootPhysProofArgon() {
         `</div>` +
 
         (empNodes.length
-          ? `<div class="argon-sec-title">EMPIRICAL BENCHMARK ANCHORS (${empNodes.length} SHOWN)</div>` +
+          ? `<div class="argon-sec-title">EMPIRICAL BENCHMARK ANCHORS (${fmtNum(empNodes.length)} OF ${fmtNum(lists.empiricalTotal)} SHOWN)</div>` +
             `<div class="argon-chip-list">` +
               empNodes.map((b) =>
-                `<button class="argon-node-chip chip-gold" data-body-idx="${b.bodyIdx}">🔬 ${esc(b.empQty || b.name.split('.').pop())}</button>`
+                `<button class="argon-node-chip chip-gold" data-body-idx="${b.bodyIdx}">🔬 ${esc(b.name.split('.').pop())}</button>`
               ).join('') +
             `</div>`
           : '') +
@@ -2245,11 +1829,13 @@ export async function bootPhysProofArgon() {
       if (btn.textContent !== rNames[r]) {
         btn.textContent = rNames[r];
       }
-      const ang = (r / Math.max(1, rNames.length)) * Math.PI * 2 + 0.32;
-      const wx = Math.cos(ang) * 1.12;
-      const wz = Math.sin(ang) * 1.12;
-      const wy = appState.geometry === 'bridge' ? -0.34 : 0.02;
-      const scr = glEngine.projectToScreen(wx, wy, wz);
+      // decode.js labelWorld: the sector middle, in the frame the bodies use
+      const w = labelWorld(appState.sectors, r, appState.geometry);
+      if (w === null) {
+        btn.hidden = true;
+        continue;
+      }
+      const scr = glEngine.projectToScreen(w[0], w[1], w[2]);
       if (
         scr &&
         scr.w > 0.4 &&
@@ -2271,7 +1857,8 @@ export async function bootPhysProofArgon() {
     if (!chip) return;
     if (appState.filterLabel) {
       chip.hidden = false;
-      chip.innerHTML = `<span>Filter: <strong>${esc(appState.filterLabel)}</strong></span><button id="argon-clear-filter-btn">✕ Reset</button>`;
+      const lit = litText(litSummary(appState.bodies, appState.filterPredicate));
+      chip.innerHTML = `<span>Filter: <strong>${esc(appState.filterLabel)}</strong> · ${esc(lit)}</span><button id="argon-clear-filter-btn">✕ Reset</button>`;
       const btn = document.getElementById('argon-clear-filter-btn');
       if (btn) {
         btn.onclick = () => {
@@ -2474,7 +2061,7 @@ export async function bootPhysProofArgon() {
           appState.autoEmit = !appState.autoEmit;
           actEl.classList.toggle('active', appState.autoEmit);
         } else if (act === 'simulate-global-cascade') {
-          const openList = appState.milestoneBodies.filter((m) => m.isSorry);
+          const openList = appState.milestoneBodies.filter(LENS_FILTER.frontier);
           const pick = openList.length ? openList[Math.floor(Math.random() * openList.length)] : appState.bodies[0];
           if (pick) {
             selectBody(pick.bodyIdx, { fly: true, loadSource: true });
@@ -2501,8 +2088,8 @@ export async function bootPhysProofArgon() {
       const bucketBtn = e.target.closest('[data-bucket-filter]');
       if (bucketBtn) {
         const bk = bucketBtn.getAttribute('data-bucket-filter');
-        appState.filterPredicate = (b) => b.honestyBucket === bk;
-        appState.filterLabel = `Honest-Count Bucket: ${bk.toUpperCase()}`;
+        appState.filterPredicate = bucketFilter(bk);
+        appState.filterLabel = `Honest-Count Bucket: ${bucketLabel(bk)}`;
         setLens('honesty');
         updateActiveFilterChip();
         return;
@@ -2511,8 +2098,8 @@ export async function bootPhysProofArgon() {
       const trustBtn = e.target.closest('[data-trust-filter]');
       if (trustBtn) {
         const lvl = Number(trustBtn.getAttribute('data-trust-filter'));
-        appState.filterPredicate = (b) => (b.trust || 0) === lvl;
-        appState.filterLabel = `Axiom Trust Level L${lvl} (${TRUST_NAMES[lvl]})`;
+        appState.filterPredicate = trustFilter(lvl);
+        appState.filterLabel = `Axiom Trust: ${trustLabel(lvl)}`;
         setLens('trust');
         updateActiveFilterChip();
         return;
@@ -2521,7 +2108,7 @@ export async function bootPhysProofArgon() {
       const phaseBtn = e.target.closest('[data-phase-filter]');
       if (phaseBtn) {
         const ph = Number(phaseBtn.getAttribute('data-phase-filter'));
-        appState.filterPredicate = (b) => b.type === 'milestone' && b.phase === ph;
+        appState.filterPredicate = phaseFilter(ph);
         appState.filterLabel = `Phase ${ph} Milestones`;
         updateActiveFilterChip();
         applyShaderLens(appState.lens);
@@ -2531,7 +2118,7 @@ export async function bootPhysProofArgon() {
       const regBtn = e.target.closest('[data-region-filter]');
       if (regBtn) {
         const rg = Number(regBtn.getAttribute('data-region-filter'));
-        appState.filterPredicate = (b) => b.region === rg;
+        appState.filterPredicate = regionFilter(rg);
         appState.filterLabel = `Continent: ${appState.regionNames[rg] || DEFAULT_REGION_NAMES[rg]}`;
         updateActiveFilterChip();
         applyShaderLens(appState.lens);
@@ -2596,8 +2183,10 @@ export async function bootPhysProofArgon() {
     const tlSlider = document.getElementById('argon-timelapse-slider');
     const tlPlay = document.getElementById('argon-timelapse-play');
     if (tlSlider) {
-      tlSlider.max = String(appState.maxSession);
-      tlSlider.value = String(appState.maxSession);
+      tlSlider.max = String(appState.maxSession || 1);
+      tlSlider.value = String(appState.maxSession || 1);
+      const lbl0 = document.getElementById('argon-timelapse-label');
+      if (lbl0) lbl0.textContent = sessionTag(appState.maxSession);
       tlSlider.addEventListener('input', (e) => {
         appState.timelapsePlaying = false;
         appState.timelapseSession = Number(e.target.value);

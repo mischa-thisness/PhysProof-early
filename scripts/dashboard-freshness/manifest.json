@@ -204,8 +204,7 @@
     {"stat": "Roadmap page", "pill_labels": ["Roadmap"],
      "fields": [
        {"name": "markdown_sha256", "live": "roadmap:markdown", "fresh": {"file": "ROADMAP.md"}, "transform": "sha256"},
-       {"name": "decisions", "live": "continuity:decisions", "fresh": {"store": ".session-continuity.json", "path": "decisions"}, "transform": "decision_status"},
-       {"name": "tally", "live": {"roadmap": "roadmap:", "continuity": "continuity:"}, "fresh": {"derive": "roadmap_inputs"}, "transform": "roadmap_tally"}
+       {"name": "decisions", "live": "continuity:decisions", "fresh": {"store": ".session-continuity.json", "path": "decisions"}, "transform": "decision_status"}
      ],
      "contracts": [{"name": "roadmap_summary_static"}],
      "inputs": {"sources": ["ROADMAP.md", "JOURNAL/continuity/*.json", "PhysProof/**/*.lean", "heartbeats.md", "scripts/update-doc-state.py", "scripts/build-session-continuity.py", "data/*.json"], "sorry_db_statuses": true, "head": true}}

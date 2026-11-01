@@ -848,7 +848,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 #footer .wheeler-text, #footer .fierce-text { font-size:12px; }
 .wheeler-fierce-row .wheeler-text { font-style:italic; cursor:pointer; }
 .wheeler-fierce-row .fierce-text { font-style:italic; letter-spacing:0.03em; flex-wrap:wrap; margin-left:auto; padding-right:60px; }
-.hyper-flag { display:none; }
 
 /* === TABLET TIER (600-1023px) — also applies to phone === */
 @media (max-width: 1023px) {

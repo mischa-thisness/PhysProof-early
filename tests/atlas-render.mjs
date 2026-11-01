@@ -13,8 +13,9 @@
 // Modelled on tests/render-lean-viewer.mjs: bundle the client with esbuild
 // into a temp dir, build the HTML with buildAtlasHtml({scriptSrc}), launch
 // puppeteer on a fake origin (https://physproof.test) and serve everything
-// from disk through request interception — /atlas, the script,
-// /api/atlas/manifest/v2, /api/atlas/bin/<h> (raw .bin, no encoding),
+// from disk through request interception — /atlas, the script, the shared
+// glossary reader (/glossary-tooltips.js), /api/atlas/manifest/v2,
+// /api/atlas/bin/<h> (raw .bin, no encoding),
 // /api/atlas/detail/<h>/<k>, /api/decl-index, /api/file. Two GL flag sets are
 // tried and the one that yields a webgl2 context is reported. Then the page is
 // relaunched with WebGL disabled to assert the DOM fallback.
@@ -28,6 +29,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
+import { GLOSSARY_POPUPS } from '../dashboard/src/lib/glossary-index.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -54,11 +56,13 @@ const manifestPath = path.join(DATA, 'manifest.json');
 const hasData = fs.existsSync(manifestPath);
 const manifest = hasData ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { published: false };
 
-// 1. bundle the client + emit the HTML
+// 1. bundle the client and the shared glossary reader + emit the HTML
 const t0 = Date.now();
-execFileSync('node', [path.join(ROOT, 'scripts/atlas-gloss-gen.mjs')], { stdio: 'inherit' });
 execFileSync('npx', ['esbuild', path.join(ROOT, 'dashboard/src/atlas/main.js'), '--bundle', '--format=iife', '--minify',
   '--charset=ascii', '--target=es2022', '--outfile=' + path.join(OUT, 'atlas.dev.js')],
+  { cwd: path.join(ROOT, 'dashboard'), stdio: 'inherit' });
+execFileSync('npx', ['esbuild', path.join(ROOT, 'dashboard/src/glossary/main.js'), '--bundle', '--format=iife', '--minify',
+  '--charset=ascii', '--target=es2022', '--outfile=' + path.join(OUT, 'glossary-tooltips.js')],
   { cwd: path.join(ROOT, 'dashboard'), stdio: 'inherit' });
 const entry = path.join(OUT, '_entry.mjs');
 fs.writeFileSync(entry, `
@@ -68,17 +72,21 @@ fs.writeFileSync(${JSON.stringify(path.join(OUT, 'atlas.html'))}, buildAtlasHtml
 `);
 execFileSync('npx', ['esbuild', entry, '--bundle', '--platform=node', '--outfile=' + path.join(OUT, '_emit.cjs')], { cwd: path.join(ROOT, 'dashboard'), stdio: 'inherit' });
 execFileSync('node', [path.join(OUT, '_emit.cjs')], { stdio: 'inherit' });
-// The shared source-reference overlay is injected by the Worker (withLeanRefs); mirror it here.
+// The Worker injects the shared source-reference overlay (withLeanRefs) and
+// the shared glossary reader's loader (index.js, the /atlas route); mirror both here.
+// tests/glossary-tooltips-pages.mjs checks the Worker's own /atlas page.
 fs.writeFileSync(path.join(OUT, '_emit2.mjs'), `
 import { injectLeanRefs } from ${JSON.stringify(path.join(ROOT, 'dashboard/src/lib/lean-refs.js'))};
+import { GLOSSARY_TOOLTIP_LOADER } from ${JSON.stringify(path.join(ROOT, 'dashboard/src/lib/glossary-tooltips.js'))};
 import fs from 'node:fs';
 const p = ${JSON.stringify(path.join(OUT, 'atlas.html'))};
-fs.writeFileSync(p, injectLeanRefs(fs.readFileSync(p, 'utf8')));
+fs.writeFileSync(p, injectLeanRefs(fs.readFileSync(p, 'utf8').replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>')));
 `);
 execFileSync('npx', ['esbuild', path.join(OUT, '_emit2.mjs'), '--bundle', '--platform=node', '--outfile=' + path.join(OUT, '_emit2.cjs')], { cwd: path.join(ROOT, 'dashboard'), stdio: 'inherit' });
 execFileSync('node', [path.join(OUT, '_emit2.cjs')], { stdio: 'inherit' });
 const html = fs.readFileSync(path.join(OUT, 'atlas.html'), 'utf8');
 const js = fs.readFileSync(path.join(OUT, 'atlas.dev.js'), 'utf8');
+const glossaryJs = fs.readFileSync(path.join(OUT, 'glossary-tooltips.js'), 'utf8');
 console.log(`bundled in ${Date.now() - t0} ms: ${js.length} chars js, ${html.length} chars html`);
 check('html has doctype + script tag', html.startsWith('<!DOCTYPE html>') && html.includes('src="/atlas/atlas.dev.js"'));
 check('html preloads the boot chain (script + manifest' + (hasData ? ' + bin' : '') + ')',
@@ -101,6 +109,7 @@ function intercept(page) {
       const p = url.pathname;
       if (p === '/atlas' || p === '/atlas/') return req.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
       if (p === '/atlas/atlas.dev.js') return req.respond({ status: 200, contentType: 'application/javascript; charset=utf-8', body: js });
+      if (p === '/glossary-tooltips.js') return req.respond({ status: 200, contentType: 'application/javascript; charset=utf-8', body: glossaryJs });
       if (p === '/api/atlas/manifest/v2') return req.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(manifest) });
       let m = p.match(/^\/api\/atlas\/bin\/([0-9a-f]{12})$/);
       if (m) {
@@ -299,7 +308,7 @@ console.log('using flag set: ' + chosen.name);
     await warmLabels(page, 10);
 
     // ---- glyphs in the details, rollovers, kind lens, load marks ---------
-    const gx = await page.evaluate(async () => {
+    const gx = await page.evaluate(async (readerIds) => {
       const a = window.__atlas;
       const S = a.atlas.S;
       const findStat = (want) => { for (let i = 0; i < a.atlas.nDecl; i++) if (S.STAT[i] === want) return i; return -1; };
@@ -317,14 +326,21 @@ console.log('using flag set: ' + chosen.name);
       a.debug.clear();
       // load marks: the boot waterfall must be attributed, in order
       const lt = a.debug.loadTimings ? a.debug.loadTimings() : null;
-      // rollover: focus a glossable term → the shared popover narrates
-      const term = document.querySelector('[data-gloss]');
+      // rollover: focus a visible glossable term → the shared glossary
+      // reader's popup shows that entry; the Atlas has no popover of its own
+      for (let k = 0; k < 100 && !(window.PPGlossary && window.PPGlossary.pending === 0); k++) await new Promise((r) => setTimeout(r, 50));
+      const marked = Array.from(document.querySelectorAll('[data-gloss]'));
+      const known = new Set(readerIds);
+      const unresolved = marked.map((n) => n.dataset.gloss).filter((id) => !known.has(id));
+      const term = marked.find((n) => n.getClientRects().length);
       let glossed = null;
       if (term) {
         term.focus();
         await new Promise((r) => setTimeout(r, 80));
-        const pop = document.getElementById('atlas-glosspop');
-        glossed = { open: !!pop && !pop.hidden, chars: pop ? (pop.textContent || '').length : 0, id: term.dataset.gloss };
+        const pop = document.getElementById('pp-glossary-popup');
+        const text = (id) => (document.getElementById(id) || {}).textContent || '';
+        glossed = { id: term.dataset.gloss, open: !!pop && !pop.hidden, title: text('pp-glossary-title'), definition: text('pp-glossary-definition'),
+          expanded: term.getAttribute('aria-expanded'), legacy: !!document.getElementById('atlas-glosspop') };
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         await new Promise((r) => setTimeout(r, 30));
         glossed.closed = !!pop && pop.hidden;
@@ -337,8 +353,8 @@ console.log('using flag set: ' + chosen.name);
       const kindRows = leg ? leg.querySelectorAll('.a-leg-row').length : 0;
       a.state.set({ lens: 'purity' });
       await new Promise((r) => setTimeout(r, 60));
-      return { gPerm, gAx, lt, glossed, firstGroup, kindRows, terms: document.querySelectorAll('[data-gloss]').length };
-    });
+      return { gPerm, gAx, lt, glossed, unresolved, firstGroup, kindRows, terms: marked.length };
+    }, GLOSSARY_POPUPS.map((e) => e.id));
     // soft when the data carries no permanent gap at all (the 2-module fixture); a real atlas always does
     check('inspect header carries the node\u2019s map glyph (hollow ring for a permanent gap)',
       !!gx.gPerm && gx.gPerm.ink > 40 && /hollow ring/.test(gx.gPerm.word), JSON.stringify(gx.gPerm), gx.gPerm === null);
@@ -347,9 +363,13 @@ console.log('using flag set: ' + chosen.name);
     check('load waterfall is attributed by performance marks',
       !!gx.lt && gx.lt.manifestMs !== null && gx.lt.binMs !== null && gx.lt.parseMs !== null && gx.lt.gpuBuildMs !== null && gx.lt.firstFrameAt > 0,
       JSON.stringify(gx.lt));
-    check('a glossable term opens the PLAIN popover on focus and Esc closes it',
-      !!gx.glossed && gx.glossed.open && gx.glossed.chars > 60 && gx.glossed.closed,
-      JSON.stringify(gx.glossed) + ' of ' + gx.terms + ' terms');
+    const glossEntry = gx.glossed && GLOSSARY_POPUPS.find((e) => e.id === gx.glossed.id);
+    check('every glossable term resolves in the shared glossary reader',
+      gx.terms > 0 && gx.unresolved.length === 0, gx.terms + ' terms; unresolved ' + JSON.stringify(gx.unresolved));
+    check('a glossable term opens the shared popup with its entry\u2019s definition on focus, Esc closes it, and the Atlas has no popover of its own',
+      !!glossEntry && gx.glossed.open && gx.glossed.title === glossEntry.title && gx.glossed.definition === glossEntry.popup_definition
+      && gx.glossed.expanded === 'true' && gx.glossed.closed && !gx.glossed.legacy,
+      JSON.stringify(gx.glossed && { ...gx.glossed, definition: gx.glossed.definition.length + ' chars' }) + ' of ' + gx.terms + ' terms');
     check('kind lens swaps the legend to the shapes group',
       /shape/i.test(gx.firstGroup) && gx.kindRows >= 5, JSON.stringify({ firstGroup: gx.firstGroup, rows: gx.kindRows }));
 

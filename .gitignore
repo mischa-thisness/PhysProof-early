@@ -273,6 +273,10 @@ docs/papers/*.pdf
 # atomic-write temporaries of the records above (name.<pid>.tmp)
 .dashboard-*.tmp
 META/s920-header-freshness/scratch/
+# A universe-metrics snapshot that session 958 committed by accident. Nothing
+# reads it: refresh-dashboard-metrics.sh writes the snapshot to whatever path
+# its caller passes, and both callers pass a mktemp file.
+/dashboard/src/data/universe.json
 
 # Expiring host telemetry reports (not research records)
 .agent-status/

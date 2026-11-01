@@ -92,8 +92,20 @@ fi
 
 PAYLOAD_BYTES="$(wc -c < "$HB_FILE" | tr -d ' ')"
 
+# The Worker refuses a POST body over 16 MiB with HTTP 413
+# (dashboard/src/api/routes.js, POST /api/heartbeats; the two caps are a
+# matched pair, checked by tests/heartbeats-post-cap.mjs). It counts UTF-16
+# units and this counts bytes, which are never fewer, so the warning below
+# comes early rather than late. Past 85% it says so on every sync, so the
+# next ceiling is announced weeks before a 413, not discovered by one.
+HB_CAP_BYTES=$((16 * 1024 * 1024))
+if [ "$((PAYLOAD_BYTES * 100))" -gt "$((HB_CAP_BYTES * 85))" ]; then
+    log_result "WARN near-cap bytes=$PAYLOAD_BYTES cap=$HB_CAP_BYTES"
+    echo "  warning: heartbeats.json is $PAYLOAD_BYTES bytes, over 85% of the $HB_CAP_BYTES-byte POST cap; raise the cap in routes.js and here, or page the feed" >&2
+fi
+
 # POST the heartbeats.json body verbatim; the worker stores it under KV
-# "heartbeats". Stream from file to sidestep argv limits on the ~1.2 MB payload.
+# "heartbeats". Stream from file to sidestep argv limits on the multi-MB payload.
 HTTP_CODE="$(curl -sS -X POST "${DASH_URL}/api/heartbeats" \
     -H "Content-Type: application/json" \
     -H @"$HDR_FILE" \

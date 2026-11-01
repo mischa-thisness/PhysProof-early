@@ -9,6 +9,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import os from 'node:os';
 import puppeteer from 'puppeteer';
 import { withGlossaryTooltips } from '../dashboard/src/lib/glossary-tooltips.js';
+import { GLOSSARY_POPUPS } from '../dashboard/src/lib/glossary-index.js';
 import { SITE_PAGES } from '../dashboard/src/lib/site-registry.js';
 import { ROUTES as ATLAS_ROUTES } from '../dashboard/src/atlas/data/format.js';
 const root = new URL('..', import.meta.url).pathname;
@@ -163,11 +164,13 @@ try {
   assert.equal(await page.$$eval('[data-gloss] [data-pp-glossary]', nodes => nodes.length), 0);
   await page.evaluate(() => Array.from(document.querySelectorAll('[data-gloss]')).find(node => node.getClientRects().length).focus());
   await page.waitForSelector('#pp-glossary-popup:not([hidden])');
-  assert.ok(await page.$eval('#atlas-glosspop', node => node.hidden), 'legacy Atlas tooltip yields to shared reader');
+  const atlasTerm = await page.evaluate(() => ({ id: document.activeElement.dataset.gloss, definition: document.querySelector('#pp-glossary-definition').textContent }));
+  assert.equal(atlasTerm.definition, GLOSSARY_POPUPS.find(entry => entry.id === atlasTerm.id)?.popup_definition, 'Atlas curated term opens its complete shared definition');
+  assert.equal(await page.$('#atlas-glosspop'), null, 'the Atlas has no glossary popover of its own');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'pp-glossary-close');
   await page.keyboard.press('Escape');
-  console.log('PASS: actual papers annotate; Atlas curated terms use shared accessible popup without duplicate legacy tooltip.');
+  console.log('PASS: actual papers annotate; Atlas curated terms open their complete definitions in the shared accessible popup, and the Atlas has none of its own.');
 
   await page.goto(base + '/live', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.sc-journal-reader [data-pp-glossary]');

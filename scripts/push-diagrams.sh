@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # push-diagrams.sh — Upload SVG diagrams to Cloudflare KV for dashboard /learn view
+#
+# Exit status: 0 when every batch is accepted or there is no diagrams
+# directory; 1 when SYNC_KEY is missing or any batch is refused; curl's own
+# exit code when a request cannot complete (7 refused, 28 timed out).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -47,19 +51,24 @@ echo "Uploading diagrams to $DASHBOARD_URL..."
 BATCH="[]"
 COUNT=0
 TOTAL=0
+FAILED=0
 
 upload_batch() {
   if [ "$BATCH" = "[]" ]; then return; fi
   local STATUS
-  STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+  # The sync key goes via stdin (`-H @-`), never as a literal -H argument: a
+  # CLI arg is readable in /proc/*/cmdline (push-dashboard.sh).
+  STATUS=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -o /dev/null -w "%{http_code}" \
+    --connect-timeout 10 --max-time 60 \
     -X POST "$DASHBOARD_URL/api/diagrams" \
     -H "Content-Type: application/json" \
-    -H "X-Sync-Key: $SYNC_KEY" \
+    -H @- \
     --data-raw "{\"diagrams\":$BATCH}")
   if [ "$STATUS" = "200" ]; then
     echo "  batch ok ($COUNT files)"
   else
     echo "  batch FAILED (status $STATUS)"
+    FAILED=$((FAILED + COUNT))
   fi
   BATCH="[]"
   COUNT=0
@@ -98,4 +107,8 @@ if [ "$COUNT" -gt 0 ]; then
   upload_batch
 fi
 
+if [ "$FAILED" -gt 0 ]; then
+  echo "✗ $FAILED of $TOTAL diagrams were not uploaded to $DASHBOARD_URL/learn"
+  exit 1
+fi
 echo "✓ Uploaded $TOTAL diagrams to $DASHBOARD_URL/learn"

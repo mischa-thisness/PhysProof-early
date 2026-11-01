@@ -898,10 +898,36 @@ class Checker:
         lmm = census.get("lean_max_mtime")
         ok_lean = isinstance(lmm, (int, float)) and newest_lean is not None and abs(lmm - newest_lean) < 1e-3
         ok_olean = gen is not None and (newest_olean is None or gen >= newest_olean)
+        strict_ok = True
+        strict_status = None
+        strict_reasons = []
+        if (isinstance(census, dict) and (
+                census.get("query_scope") == "declaring-module-v2-all-constants"
+                or "binding" in census or "binding_sha256" in census
+                or (self.root / ".axiom-closure-pure.json").exists())):
+            census_script = self.root / "scripts" / "axiom-closure-census.py"
+            if not census_script.exists():
+                census_script = HERE / "axiom-closure-census.py"
+            if census_script.exists():
+                try:
+                    import importlib.util
+                    spec = importlib.util.spec_from_file_location("_freshness_census_status", census_script)
+                    mod = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(mod)
+                    if hasattr(mod, "census_status"):
+                        st = mod.census_status(census, root=self.root)
+                        strict_ok = bool(st.get("current"))
+                        strict_status = st.get("status")
+                        strict_reasons = list(st.get("reasons") or [])
+                except Exception as exc:
+                    strict_ok = False
+                    strict_status = "unverified"
+                    strict_reasons = [str(exc)]
         self._derive_cache["_census_detail"] = {
             "lean_max_mtime": lmm, "newest_lean_mtime": newest_lean, "generated": census.get("generated"),
-            "newest_olean_mtime": newest_olean, "lean_ok": ok_lean, "olean_ok": ok_olean}
-        return bool(ok_lean and ok_olean)
+            "newest_olean_mtime": newest_olean, "lean_ok": ok_lean, "olean_ok": ok_olean,
+            "strict_ok": strict_ok, "strict_status": strict_status, "strict_reasons": strict_reasons}
+        return bool(ok_lean and ok_olean and strict_ok)
 
     def derive_build_status(self):
         path = self.root / "scripts" / "_build_status.py"
@@ -969,14 +995,6 @@ class Checker:
                 vals.append(p["confidence"])
         return {"mean": (sum(vals) / len(vals)) if vals else None, "n": len(vals)}
 
-    def derive_roadmap_inputs(self):
-        if not self.fresh:
-            raise Instrument("roadmap_inputs needs the fresh sandbox")
-        md = self.fresh.text("ROADMAP.md")
-        return {"roadmap": {"schema_version": 1, "source": "sync", "markdown": md, "revision": self.head,
-                            "uncommitted": None, "synced_at": None},
-                "continuity": self.fresh.store(".session-continuity.json")}
-
     # ── transforms ──
     def transform(self, name, value):
         if value is MISSING or name in (None, "identity"):
@@ -1023,11 +1041,6 @@ class Checker:
             if not isinstance(value, dict):
                 return MISSING
             return self.render_progress(value)
-        if name == "roadmap_tally":
-            if not isinstance(value, dict) or any(v is MISSING for v in value.values()):
-                return MISSING
-            r = self.render_roadmap(value["roadmap"], value["continuity"])
-            return {"tally": r["tally"], "badges": r["badges"]}
         raise Instrument(f"manifest names unknown transform '{name}'")
 
     def render_progress(self, report):

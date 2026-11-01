@@ -187,6 +187,10 @@ export const APP_DESIGN_CSS = String.raw`
 .event { padding:16px; border-bottom:1px solid var(--border); }
 .event-header { align-items:center; gap:8px; margin-bottom:8px; }
 .event-type { font:600 11px/1.3 var(--font-ui); letter-spacing:.06em; }
+/* A label is 11px text and needs 4.5:1. These event hues fall short as text in
+   one theme (3.1-4.5:1), so the label takes a darker (light) or lighter (dark)
+   value of the same hue; icons and row borders keep the theme.js value. */
+.event-type { --warning-text:light-dark(#8a6408,#f59e0b); --ev-pattern:light-dark(#0b6f66,#14b8a6); --ev-pivot:light-dark(#b24f0f,#e86710); --ev-deadend:light-dark(#73675c,#a8998a); --ev-counterexample:light-dark(#b52020,#e55b5b); --ev-axiom-alarm:light-dark(#cc3333,#f05050); }
 .event-target { font:500 13px/1.45 var(--font-mono); overflow-wrap:anywhere; }
 .event-message { font:15px/1.65 var(--font-ui); color:var(--text); }
 .event-code,.detail-goal-state-code,.lean-source,.lean-line,.inverter-widget { font-family:var(--font-mono); }
