@@ -267,6 +267,19 @@ console.log('using flag set: ' + chosen.name);
       title: document.title,
     }));
     check('workspace starts with the region index and a clear overview title', workspace.regions === manifest.counts.regions && workspace.heading.length > 10 && workspace.technical === 'none', JSON.stringify(workspace));
+    const graphLinks = await page.evaluate(() => {
+      const a = window.__atlas;
+      const href = () => document.querySelector('#atlas-inspect a[href^="/#node:"]')?.getAttribute('href');
+      a.inspect.render({ kind: 'd', idx: 0 });
+      const decl = href(), declFile = a.atlas.moduleFile(a.atlas.S.MODL[0]);
+      a.inspect.render({ kind: 'm', idx: 0 });
+      const module = href(), moduleFile = a.atlas.moduleFile(0);
+      a.inspect.close();
+      return { decl, declFile, module, moduleFile };
+    });
+    check('declaration and module Graph actions preserve full file identity',
+      graphLinks.decl === '/#node:' + encodeURIComponent(graphLinks.declFile)
+      && graphLinks.module === '/#node:' + encodeURIComponent(graphLinks.moduleFile), JSON.stringify(graphLinks));
     const workspacePerf = await page.evaluate(async () => {
       const a = window.__atlas, wait = (ms) => new Promise((r) => setTimeout(r, ms));
       a.camera.stop(); a.camera.setView(0, 0, 4.5); await a.debug.frame();
@@ -403,7 +416,7 @@ console.log('using flag set: ' + chosen.name);
       `dwg=${JSON.stringify(bp.dwg)} scale=${JSON.stringify(bp.scale)} rev=${JSON.stringify(bp.rev)} rows=${bp.rowsNonEmpty}`);
     check('technical drawing keeps its legend on the sheet', bp.legendVisible && bp.legendText > 200, `visible=${bp.legendVisible} chars=${bp.legendText}`);
     check('general notes are on the sheet', bp.notesVisible && bp.notesText > 200, `visible=${bp.notesVisible} chars=${bp.notesText}`);
-    check('frontier count > 0', bp.frontier > 0, `${bp.frontier} statements closable today`, manifest.counts.decls < 100);
+    check('frontier count > 0', bp.frontier > 0, `${bp.frontier} dependency-review candidates`, manifest.counts.decls < 100);
     check('at least one dimension figure drawn', (bp.kinds.dim || 0) >= 1, JSON.stringify(bp.kinds));
     check('zone grid names the bedrock core', bp.zoneOfOrigin === 'BEDROCK/0', String(bp.zoneOfOrigin));
     if (Array.isArray(manifest.callouts) && manifest.callouts.length) {

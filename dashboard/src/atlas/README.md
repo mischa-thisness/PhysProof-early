@@ -70,7 +70,7 @@ renderer.pick(x, y) -> Promise<idx|-1>  // ≤ 1 readPixels per frame
 renderer.requestFrame(); renderer.stats -> {fps, p50, p95, draws}
 renderer.sampleLit() -> number          // FBO 256² render + count (debug)
 renderer.sampleLit({detail:true})       // -> {lit, corner:[r,g,b]} — corner = the ground the GPU painted
-renderer.frontier -> Uint8Array(N)      // 1 = every prerequisite is already proved
+renderer.frontier -> Uint8Array(N)      // 1 = candidate with known kernel-pure recorded dependencies
 renderer.frame                          // gl/frame.js instance: {sectors, bands, dimensions, cutMarks, F}
 ```
 Pass order per frame: grid backdrop (blueprint only) → hulls (density) → frame
@@ -154,8 +154,11 @@ The atlas annotates itself rather than answering questions on demand:
   is the census/statement record (none / faint / dashed = uncensused / broken =
   conditional-form or vacuous / heavy pale = bedrock). Time-lapse nodes that do
   not exist yet are drawn as dashed hidden-line ghosts rather than dropped.
-* `graph/traverse.computeFrontier` — leanblueprint's `can_prove`: not yet proved
-  from the bedrock, but every prerequisite already is.
+* `graph/traverse.computeFrontier` — a planning filter for selected unfinished
+  or assumption-carrying statuses. Every recorded direct dependency must have
+  an eligible status and a known kernel-pure axiom closure, including definitions
+  and structures. Missing or unknown evidence fails closed. Compiler reference
+  edges do not establish complete logical prerequisites or proof feasibility.
 * **The empirical layer (s888)** — a THIRD channel: how each statement touches
   the world. Four optional PATL node sections (`EMPR` role, `EMPQ` klass|bits,
   `EMPP` bead position, `EMPX` honesty bits) ride in a fourth node texture
@@ -199,7 +202,9 @@ colours only; region hues use `--atlas-region-0..12`.
 * Open source: `window.PPLeanRefs.open(file, line)` (injected by
   `../lib/lean-refs.js` `injectLeanRefs`; standalone pages get its overlay);
   full viewer link `/?file=<path>#L<line>`.
-* Open in Graph view: `/#node:<file basename without .lean>`.
+* Open in Graph view: `/#node:<URL-encoded full repository-relative file path>`.
+  The reader must resolve the exact file, or show missing/ambiguous state; a
+  shared basename never authorizes selecting a different module.
 * Glossary links: `/glossary#<slug>` — every slug used must exist in
   `../html/glossary.js` (coverage gate). That file is generated: edit
   `../data/glossary-entries.json` and run `scripts/build-glossary.py`.

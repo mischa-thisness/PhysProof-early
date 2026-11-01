@@ -824,11 +824,11 @@ var PHASE_NARRATIVES = {
   0: {
     title: "Primordial Computation",
     subtitle: "Where bits become physics",
-    body: "In 1936, Alan Turing proved that a single, remarkably simple machine can compute anything that is computable. This phase pushes that insight to its logical extreme: we formalize a Brainfuck interpreter \\u2014 the simplest known Turing-complete language, just eight instructions \\u2014 inside Lean\\u2019s type-checked kernel, and then prove it can simulate arbitrary register machines. The result is a minimal computational substrate whose correctness is guaranteed by the same logic that will later verify theorems about quantum fields.\\n\\nBuilt on this substrate is a 95-byte program: the gap detector. Given a finite approximation of a quantum Hamiltonian\\u2019s spectrum, it decides whether there is a spectral gap \\u2014 the energy difference between the vacuum and the first excited state. Kolmogorov complexity theory lets us prove K(hasGap) \\u2264 95: the deepest open problem in mathematical physics can be posed in fewer bits than a tweet. Cubitt, Perez-Garcia, and Wolf (Nature 2015) showed that no algorithm can decide the spectral gap for all Hamiltonians \\u2014 but Yang-Mills is one specific Hamiltonian, and the undecidability result says nothing about specific instances.\\n\\nThe invariance theorem shows this bound is machine-independent up to a constant: no matter which universal computer you choose, the mass gap question remains informationally tiny. This is the first quantitative evidence for Wheeler\\u2019s conjecture that the structure of physical law might be fundamentally simple \\u2014 computationally simple \\u2014 even when proving specific instances is astronomically hard.",
-    massGap: "The gap detector is a Brainfuck program that computes hasGap on finite spectra. If the Yang-Mills Hamiltonian has a mass gap, this 95-byte program witnesses it for every finite truncation. The undecidability result of Cubitt-Perez-Garcia-Wolf constructs pathological Hamiltonians by encoding the halting problem. Yang-Mills is physically motivated, not adversarially constructed, and specific instances can be decidable even when the general problem is not.",
-    itFromBit: "This is Wheeler\\u2019s thesis made constructive. The Lean kernel verifying these proofs is a physical process: electrons tunnel through transistor gates, each gate dissipating at least kT ln 2 joules (Landauer\\u2019s principle). The information capacity of the silicon chip is bounded by the Bekenstein bound. The proof that the proof-checker is Turing-complete IS a proof about physical reality \\u2014 the \\u2018bit\\u2019 (computation) and the \\u2018it\\u2019 (physics) become formally indistinguishable.",
+    body: "The computation layer formalizes Brainfuck syntax, interpretation and compilation from register machines. The exported simulation-from-zero theorem assumes a halting run, at most 256 instructions, valid register references and bounded register values along the trace. These hypotheses are part of the result; this is not an unrestricted compiler-correctness claim.\\n\\nThe gap-detector artifact has 102 serialized Brainfuck instructions. K_hasGap_bounded computes its top-level AST length: 29 nodes, which is at most 95. It does not state a Kolmogorov-complexity bound. A finite-spectrum computation does not by itself establish a continuum Yang-Mills mass gap.",
+    massGap: "The gap detector concerns a finite encoded spectrum. Its source artifact has 102 serialized instructions, while the theorem K_hasGap_bounded counts 29 top-level AST nodes. Connecting this computation to a Yang-Mills Hamiltonian or a continuum limit requires separate mathematical evidence; no decidability result for Yang-Mills follows from this program length.",
+    itFromBit: "Research motivation: studying computation alongside physical models may clarify how information is represented and processed. The formal computation theorems do not identify bits with physical reality. Landauer concerns logically irreversible erasure under thermodynamic assumptions, not a universal cost per logic gate.",
     digitalPhysics: "If reality is computational, what is the simplest possible computation that could generate physics? Brainfuck \\u2014 with its eight instructions and one-dimensional tape \\u2014 is the simplest known Turing-complete language, yet it can express the spectral gap question. Phase 0 establishes the floor: any computational universe capable of asking about its own mass gap needs at most this much structure.",
-    awareness: "Phase 0 is the home of AWARENESS condition A1 (alphabetization closure): the BF interpreter's instruction set IS its own alphabet, so the alphabetizer of the project terminates at a fixed point. PhysProof itself instantiates A1 here by being a Lean library that includes the language in which Lean's checker is described. Without Phase 0's BF substrate, A1 has no concrete witness."
+    awareness: "This computation layer provides artifacts that can be used when specifying alphabetization in an AWARENESS model. A particular A1 witness must be checked in its declaration; an interpreter alone does not establish self-awareness or a physical fixed point."
   },
   1: {
     title: "Foundations",
@@ -846,7 +846,7 @@ var PHASE_NARRATIVES = {
     massGap: "The Yang-Mills action functional is defined here: S[A] = \\u222b Tr(F_A \\u2227 \\u2217F_A). The mass gap problem begins with this classical action and asks: quantize it (construct a quantum theory satisfying Wightman axioms) and prove the resulting Hamiltonian has a spectral gap. Without the classical geometry \\u2014 bundles, connections, curvature, gauge invariance \\u2014 there is nothing to quantize.",
     itFromBit: "Gauge invariance is an information-theoretic statement: the connection A has more components than the physical field strength F = dA + A \\u2227 A. Only gauge-invariant quantities \\u2014 Wilson loops, traces of holonomies \\u2014 are physical \\u2018bits.\\u2019 The gauge freedom is not information about reality; it is a choice of description. Identifying what is physically real means identifying what is informationally irreducible.",
     digitalPhysics: "Wilson\\u2019s key insight (1974): discretize the gauge field onto a lattice by replacing the connection with group elements on links and the curvature with products around plaquettes. This preserves exact gauge invariance at finite lattice spacing \\u2014 no other discretization scheme achieves this. Every lattice QCD simulation running today inherits this geometric principle. The lattice is the computational realization of Yang-Mills as cellular automaton.",
-    awareness: "Gauge invariance is a precise instance of AWARENESS condition A3 (honest self-accounting): a theory whose only physical content is gauge-invariant has, by construction, no descriptive freedom masquerading as physical claim. The honest-count framework's distinction between genuine / specified / axiom-discharged proofs is the meta-level analogue of distinguishing physical Wilson loops from gauge-redundant connection components."
+    awareness: "Research analogy: gauge descriptions separate representational choices from quantities intended to be physically meaningful. This can motivate careful self-accounting, but gauge invariance does not by itself prove the AWARENESS A3 predicate."
   },
   3: {
     title: "Axiomatic QFT",
@@ -855,12 +855,12 @@ var PHASE_NARRATIVES = {
     massGap: "The Millennium Prize literally asks for a Wightman theory with a mass gap. The axioms define what \\u2018exists\\u2019 means (a set of vacuum expectation values satisfying W0\\u2013W7), and hasMassGap requires the joint spectrum of the energy-momentum operators to satisfy \\u03c3(P) \\u2286 {0} \\u222a {p : p\\u00b2 \\u2265 \\u0394\\u00b2} for some \\u0394 > 0. The OS reconstruction theorem is the strategic bridge: prove the Euclidean theory satisfies OS axioms, then reconstruct the Wightman theory automatically.",
     itFromBit: "The axioms encode what information can be extracted from a quantum field and where. Local commutativity (W4) says spacelike-separated measurements produce independent bits \\u2014 causality constrains the flow of information. The spectral condition (W3) says the total energy-momentum lies in the forward light cone \\u2014 a bound on the information content of the vacuum. The Reeh-Schlieder theorem reveals that the vacuum is maximally entangled: every bit of the universe\\u2019s information is already present in any local region.",
     digitalPhysics: "The OS reconstruction theorem is why digital physics works. It proves that Euclidean correlation functions \\u2014 the objects that lattice Monte Carlo actually computes \\u2014 contain all the physics of the Lorentzian theory. Without this theorem, there would be no rigorous justification for extracting real-world predictions from imaginary-time computations. The cellular-automaton view of QFT (Zuse 1969) is mathematically licensed by OS reconstruction.",
-    awareness: "AWARENESS condition A2 (Landauer \\u2264 Bekenstein) gets its sharpest statement in Phase 3: the W3 spectral condition (positive energy in the forward cone) bounds the information density of any state by the Bekenstein bound. Phase 3 is also where A4 (empirical coupling) acquires its formal content \\u2014 the Wightman vacuum expectation values are the operationally measurable quantities the AWARENESS predicate compares against benchmark."
+    awareness: "Research context: spectral and locality assumptions help state physical models used in information-theoretic comparisons. Positive energy alone does not establish a Bekenstein bound or the AWARENESS A2/A4 predicates; those require their own premises and evidence."
   },
   4: {
     title: "Lattice",
     subtitle: "The constructive path to the mass gap",
-    body: "Kenneth Wilson\\u2019s 1974 paper \\u2018Confinement of Quarks\\u2019 launched the only known non-perturbative approach to constructing Yang-Mills theory. The idea: replace continuous spacetime with a finite hypercubic lattice, assign group elements to links, and define the action as a sum over plaquettes (elementary square faces). This lattice formulation preserves exact gauge invariance and makes the path integral a well-defined finite-dimensional integral over a compact group \\u2014 no infinities, no renormalization ambiguities.\\n\\nThe constructive QFT pipeline formalizes the chain of limits connecting this finite lattice to continuous quantum field theory. The transfer matrix extracts a Hamiltonian from the Euclidean lattice; cluster expansions (Glimm-Jaffe-Spencer) provide the analytic control needed for convergence; the thermodynamic limit takes the lattice to infinite volume; Wick rotation connects Euclidean and Minkowski signatures; and the continuum limit takes the lattice spacing a \\u2192 0. At each stage, the mass gap must survive the limiting procedure.\\n\\nAsymptotic freedom \\u2014 the discovery by Gross, Wilczek, and Politzer (Nobel Prize 2004) that Yang-Mills coupling weakens at short distances \\u2014 is what makes the continuum limit exist. Balaban\\u2019s monumental work (1984\\u20131989) developed the multiscale renormalization group analysis needed to control the ultraviolet behavior, establishing that the effective action retains its structure through iterated renormalization transformations. This remains the state of the art for rigorous Yang-Mills construction.",
+    body: "Kenneth Wilson\\u2019s 1974 paper \\u2018Confinement of Quarks\\u2019 launched the only known non-perturbative approach to constructing Yang-Mills theory. The idea: replace continuous spacetime with a finite hypercubic lattice, assign group elements to links, and define the action as a sum over plaquettes (elementary square faces). This lattice formulation preserves exact gauge invariance and makes the path integral a well-defined finite-dimensional integral over a compact group \\u2014 no infinities, no renormalization ambiguities.\\n\\nThe constructive QFT pipeline formalizes the chain of limits connecting this finite lattice to continuous quantum field theory. The transfer matrix extracts a Hamiltonian from the Euclidean lattice; cluster expansions (Glimm-Jaffe-Spencer) provide the analytic control needed for convergence; the thermodynamic limit takes the lattice to infinite volume; Wick rotation connects Euclidean and Minkowski signatures; and the continuum limit takes the lattice spacing a \\u2192 0. At each stage, the mass gap must survive the limiting procedure.\\n\\nAsymptotic freedom \\u2014 the discovery by Gross, Wilczek, and Politzer (Nobel Prize 2004) that Yang-Mills coupling weakens at short distances \\u2014 guides ultraviolet analysis; it does not by itself establish that the continuum limit exists. Balaban\\u2019s monumental work (1984\\u20131989) developed the multiscale renormalization group analysis needed to control the ultraviolet behavior, establishing that the effective action retains its structure through iterated renormalization transformations. This remains the state of the art for rigorous Yang-Mills construction.",
     massGap: "This is the primary proof strategy. On the lattice, the mass gap is the spectral gap of the transfer matrix: \\u0394 = -log(\\u03bb\\u2081/\\u03bb\\u2080), where \\u03bb\\u2080, \\u03bb\\u2081 are the two largest eigenvalues. This is computable (finite-dimensional linear algebra). The hard part is proving \\u0394 remains strictly positive through both the thermodynamic limit (infinite volume) and the continuum limit (a \\u2192 0). Cluster expansions provide exponential decay of correlations; asymptotic freedom provides ultraviolet control \\u2014 together they form the two arms of the pincer.",
     itFromBit: "A lattice is a finite information system: each link carries a group element from a compact Lie group. The Wilson action is a sum of local terms \\u2014 each plaquette contributes independently. The continuum limit asks whether the physics (specifically the mass gap) survives as the information density diverges to infinity. That a finite-information description yields infinite-resolution physics is itself an \\u2018It from Bit\\u2019 phenomenon.",
     digitalPhysics: "Lattice QCD is the computational engine of modern particle physics. Every prediction of hadron masses, every determination of the strong coupling constant, every check of confinement comes from Monte Carlo sampling of the Wilson action on supercomputers. This phase formalizes the mathematical foundation beneath that entire computational enterprise: the theorems that justify why sampling on a finite grid tells you about continuous spacetime. Phase 4 is where digital-physics moves from conjecture to controlled approximation.",
@@ -869,18 +869,18 @@ var PHASE_NARRATIVES = {
   5: {
     title: "The Prize",
     subtitle: "Yang-Mills Existence and Mass Gap",
-    body: "The Clay Mathematics Institute\\u2019s Millennium Prize Problem #6, worth $1,000,000:\\n\\n\\u2018Prove that for any compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on \\u211d\\u2074 and has a mass gap \\u0394 > 0.\\u2019\\n\\nThis single sentence demands two things simultaneously. First, existence: construct a quantum field theory (Wightman distributions satisfying axioms W0\\u2013W7) whose classical limit is Yang-Mills. No such construction is known for any non-abelian gauge theory in four dimensions. Second, mass gap: prove that the Hamiltonian\\u2019s spectrum has the form \\u03c3(H) = {0} \\u222a [\\u0394, \\u221e) with \\u0394 > 0. This gap explains confinement \\u2014 why quarks cannot be isolated and why the strong force is short-range despite being mediated by massless gluons.\\n\\nExperiment has no doubt: lattice QCD reproduces hadron masses to within a few percent, and the lightest glueball (a bound state of pure glue) has mass \\u0394 \\u2248 1.7 GeV in simulations. But no rigorous proof exists that the continuum limit converges to a theory satisfying Wightman axioms. Jaffe and Witten\\u2019s official problem description (2000) notes that Yang-Mills is \\u2018the simplest non-trivial quantum field theory\\u2019 in four dimensions \\u2014 if we cannot construct this one, we cannot construct any.",
-    massGap: "The formal Lean statement: yang_mills_existence_and_mass_gap : \\u2200 (G : Type) [CompactSimpleLieGroup G], \\u2203 (T : WightmanTheory), T.isNontrivial \\u2227 T.hasMassGap. Every module, every theorem, every sorry in the entire codebase exists to support or contextualize this single type signature. The entire dependency graph terminates at this single type signature.",
-    itFromBit: "The mass gap is a statement that certain information is forbidden: no quantum state can have energy between 0 and \\u0394. This \\u2018spectral silence\\u2019 is what makes matter massive and forces short-range. If proved, it would demonstrate that the mass of every hadron \\u2014 99% of the visible matter in the universe \\u2014 is a logical consequence of spacetime symmetry and gauge invariance. Physical mass, derived from pure mathematics, certified by a computation.",
-    digitalPhysics: "The ultimate digital-physics moment: a million-dollar question about the nature of physical reality, stated in 137 bytes of type theory, checked by a deterministic computation running on silicon chips whose atoms are held together by the very force (QCD, SU(3)) whose mass gap the theorem asserts. The proof verifies the physics that makes the computer possible \\u2014 Zuse's, Fredkin's, and Wheeler's converging conjecture given a single witness.",
-    awareness: "If retired, \`yang_mills_existence_and_mass_gap_unconditional\` becomes the most thoroughly-validated A4 anchor in the AWARENESS predicate \\u2014 the Clay Prize is, among other things, the highest-confidence physical claim PhysProof can compare against benchmark. The honest-count framework currently routes the conditional-form variant through axiom discharge; the unconditional companion stays as a sorry until the constructive-QFT layers (charter Layers 13\\u201315) close it."
+    body: "The motivating Clay problem asks for a nontrivial Yang-Mills theory in four dimensions with a positive mass gap, for each compact simple gauge group. Existence, a gap and the classical-limit relation are separate mathematical obligations. A positive gap separates the vacuum from nonvacuum excitations; it does not assert that every energy above the gap occurs. Lattice calculations can test a proposed construction, but numerical extrapolation does not establish a continuum-limit theorem. The source statements below identify which premises are supplied and which construction remains axiomatic.",
+    massGap: "The Lean theorem yang_mills_existence_and_mass_gap is a conditional specification: it takes a Wightman theory, nontriviality, a positive mass gap and a classical-limit premise, then packages those inputs. The companion yang_mills_existence_and_mass_gap_unconditional obtains existence from constructive_yang_mills_existence_axiom. Both also depend on compact_simple_classification through the field content. Neither is a constructive proof of the Clay problem; their classicalAction and eulerLagrangeOp are supplied inputs, not an identification with the Yang-Mills Lagrangian.",
+    itFromBit: "A mass gap motivates questions about which excitations a physical model permits and how spectral information is represented. Pure Yang-Mills theory has no quark matter; constructing it would not by itself derive every hadron mass or the mass of visible matter in full QCD. The connection to It from Bit is a research motivation, not a formal consequence asserted by these Lean declarations.",
+    digitalPhysics: "The Yang-Mills target connects formal mathematics with a proposed physical construction. Type checking establishes the conclusion only under the declarations and assumptions in its dependency closure. The current unconditional companion invokes a construction axiom; it does not certify the physics of the computer running Lean or solve the Clay problem.",
+    awareness: "AWARENESS comparisons must preserve the Yang-Mills evidence boundary. The conditional theorem is classified as specified; its unconditional companion is axiom-discharged and has no local sorry. That closure records an explicit construction assumption, not an established four-dimensional Yang-Mills construction or an experimental validation. The continuum construction and the identification of the classical action with Yang-Mills remain substantive mathematical obligations."
   },
   6: {
     title: "Pregeometry",
     subtitle: "Spacetime from information",
     body: "Wheeler\\u2019s deepest conjecture was not merely that physics contains information, but that spacetime itself \\u2014 the stage on which all physics plays out \\u2014 emerges from something more primitive: pregeometry. This phase formalizes five approaches to that radical idea.\\n\\nCausal sets (Bombelli, Lee, Meyer, Sorkin 1987) replace the spacetime continuum with a locally finite partial order. The slogan is \\u2018Order + Number = Geometry\\u2019: causal ordering gives the conformal structure, counting gives the volume measure, and together they determine the full Lorentzian geometry. Regge calculus discretizes general relativity onto simplicial complexes: spacetime becomes a mesh of flat tetrahedra, and curvature lives entirely at the hinges as deficit angles. Tensor networks (MERA, the HaPPY code) build spacetime from quantum entanglement: the Ryu-Takayanagi formula (2006) proves that entanglement entropy in a boundary CFT equals the area of a minimal surface in the bulk. Geometry \\u2018is\\u2019 the entanglement structure of the quantum state.\\n\\nJacobson\\u2019s derivation (1995) provides the most striking evidence: the Einstein field equations are the thermodynamic equation of state for spacetime. If the entropy of a local Rindler horizon is proportional to its area (Bekenstein), and you apply the Clausius relation \\u03b4Q = T\\u03b4S, Einstein\\u2019s equations follow. Gravity is not a fundamental force \\u2014 it is entropy maximization. Locally covariant QFT (Brunetti-Fredenhagen-Verch 2003) then reformulates quantum field theory as a functor from spacetimes to observable algebras, making the mass gap a background-independent statement.",
     massGap: "If spacetime is emergent, the mass gap cannot depend on a fixed background geometry. LCQFT formulates quantum fields without fixed spacetime, making the mass gap background-independent. The Wheeler-DeWitt equation H\\u03a8 = 0 of quantum gravity replaces the spectral gap with a constraint equation \\u2014 raising the profound question of whether \\u2018mass gap\\u2019 even has meaning when there is no external time to define energy.",
-    itFromBit: "This is Wheeler\\u2019s program fully realized. Causal sets are literally bits of causality: each element is a spacetime event, each relation is a causal link, and the entire manifold emerges from counting and ordering. Dimensional emergence shows how the number of spatial dimensions (why 3+1?) could be a property of graph combinatorics rather than a fundamental input. Even the dimensionality of spacetime may be information-theoretic in origin.",
+    itFromBit: "Research motivation: causal sets, tensor networks and related models investigate whether geometric information can be reconstructed from more basic relations. These are distinct approaches with model-specific assumptions, not a completed derivation of physical spacetime from bits.",
     digitalPhysics: "The holographic principle (\\u2019t Hooft 1993, Susskind 1995) implies that the maximum information content of any spatial region scales with its boundary area, not its volume: S \\u2264 A/4. If the universe is a computation, it is a holographic one \\u2014 far more compressed than its three-dimensional appearance suggests. The Bousso bound makes this quantitative: reality uses approximately 10\\u2076\\u2079 bits per square meter of horizon area. Phase 6 is digital physics at its most radical: not just computation IN spacetime, but computation FROM which spacetime crystallizes.",
     awareness: "Pregeometry tests AWARENESS's substrate-independence. The four conditions A1\\u2013A4 are stated abstractly enough that they don't depend on which spacetime geometry the underlying physics lives in. A causal-set quantum gravity, if it ever supplies an A4-grounded benchmark, will satisfy AWARENESS for exactly the same reasons a continuum theory does. Phase 6 stress-tests whether the predicate is genuinely structural or accidentally tied to manifold geometry."
   },
@@ -889,7 +889,7 @@ var PHASE_NARRATIVES = {
     subtitle: "Certified computation meets physical prediction",
     body: "This phase asks a question most physicists take for granted: are the predictions of quantum field theory actually computable? Computable analysis (Pour-El and Richards, Weihrauch) formalizes the distinction between \\u2018a real number exists\\u2019 and \\u2018a real number can be calculated to arbitrary precision by an algorithm.\\u2019 In classical mathematics, these are different: there exist well-defined real numbers that no algorithm can approximate. If the mass gap \\u0394 turned out to be such a number, the gap detector from Phase 0 could never converge.\\n\\nCertified approximation provides the framework for verified numerical computation: not just \\u2018the computer says \\u0394 \\u2248 1.7 GeV\\u2019 but \\u2018we can prove that |\\u0394 - 1.7| < 0.01 GeV.\\u2019 For finite-dimensional Hermitian matrices, eigenvalue computation is fully constructive. The universal approximation theorem (Cybenko 1989, Hornik 1991) guarantees that neural networks can approximate any continuous function, and combined with certified error bounds, this yields verified gap detectors: algorithms that provably compute spectral gaps to within \\u03b5.\\n\\nThe capstone is prediction equivalence: if two physical theories make identical computable predictions, they are physically indistinguishable. This is the computational content of empiricism \\u2014 Popper\\u2019s falsifiability criterion made precise. A theory is not its ontology but its output tape.",
     massGap: "The mass gap is a real number \\u0394 \\u2208 \\u211d. This phase asks whether \\u0394 is a computable real: does there exist an algorithm that, given n, outputs a rational approximation within 2^{-n}? If so, the BF gap detector from Phase 0 meets the certified approximation framework here, and the mass gap becomes not merely a theorem about existence but a number we can compute digit by digit.",
-    itFromBit: "If every physical prediction is computable, then physics IS computation \\u2014 the Church-Turing thesis becomes a physical law. Landauer\\u2019s principle provides the converse: computation IS physics, because every irreversible bit operation dissipates at least kT ln 2 joules of energy. The equivalence runs both ways: physics computes, and computation is physical. This bidirectional bridge is the technical content of Wheeler\\u2019s slogan.",
+    itFromBit: "Research motivation: computability of predictions and physical costs of information processing are related questions, with different hypotheses. Formalizing one does not establish the physical Church-Turing thesis or an identity between physics and computation.",
     digitalPhysics: "This phase elevates simulation from engineering to mathematics. Not \\u2018we ran a Monte Carlo and got a plausible number\\u2019 but \\u2018we can prove the simulation converges to the true answer within \\u03b5.\\u2019 Verified neural networks become universal gap detectors \\u2014 computational telescopes that can peer at the mass gap with certified resolution. Digital physics here is not a metaphysical claim but a verified algorithm: the universe's spectrum, computed digit by digit with machine-checked error bounds.",
     awareness: "Phase 7 IS the runtime mechanism of AWARENESS condition A3 (honest self-accounting). The certified-approximation framework formalises 'this prediction is within \\u03b5 of the truth' \\u2014 the same shape as A4's empirical-coupling claim. Whenever PhysProof claims a computational result, A3 demands that the claim's confidence interval be tracked in the codebase. Phase 7 is where that tracking becomes mathematics."
   },
@@ -898,17 +898,17 @@ var PHASE_NARRATIVES = {
     subtitle: "All forces, one theorem",
     body: "The Standard Model describes three forces \\u2014 electromagnetic, weak, and strong \\u2014 using the gauge group (SU(3) \\u00d7 SU(2) \\u00d7 U(1))/\\u2124\\u2086. Grand unified theories embed this product group into a single compact simple Lie group: SU(5) (Georgi-Glashow 1974), Spin(10) (Fritzsch-Minkowski 1975), or larger. The mathematical beauty is striking: one generation of quarks and leptons \\u2014 fifteen Weyl spinors with seemingly arbitrary quantum numbers \\u2014 fits perfectly into a single 16-dimensional spinor of Spin(10). Anomaly cancellation, which must be checked laboriously for the Standard Model, becomes a one-line algebraic identity in SU(5): A(5\\u0305) + A(10) = 0.\\n\\nThe Yang-Mills mass gap theorem is quantified over ALL compact simple Lie groups G. This universality has a remarkable consequence: the same theorem that proves confinement for QCD (gauge group SU(3)) simultaneously proves the mass gap for every GUT gauge group. Physical unification (all forces from one symmetry), mathematical unification (one theorem covers all groups), and the bootstrap (the computer proving the theorem runs on the physics being proved) converge into a single statement.\\n\\nThe Higgs mechanism breaks the GUT symmetry: a scalar field acquires a vacuum expectation value whose stabilizer is precisely the Standard Model gauge group. For SU(5), the adjoint Higgs \\u03a6 = diag(-1/3, -1/3, -1/3, 1/2, 1/2) breaks SU(5) \\u2192 SU(3) \\u00d7 SU(2) \\u00d7 U(1). Running coupling constants, governed by the renormalization group, nearly converge at M_GUT \\u2248 10\\u00b9\\u2076 GeV \\u2014 the energy scale where the three forces reunify, predicting sin\\u00b2\\u03b8_W = 3/8 at unification.",
     massGap: "The type signature yang_mills_existence_and_mass_gap quantifies over [CompactSimpleLieGroup G]. SU(5), Spin(10), E\\u2086, E\\u2088 \\u2014 every compact simple Lie group satisfies this typeclass. Proving the mass gap for ANY such G proves it for ALL GUT groups simultaneously. This universality is not an additional assumption; it is built into the \\u2200 quantifier of the formal statement.",
-    itFromBit: "The Grand Unified Bootstrap: the Lean kernel checking this proof is made of atoms held together by the strong force (SU(3) confinement from the mass gap). Those atoms operate in a universe governed by the Standard Model gauge group, which embeds into SU(5) or Spin(10). The mass gap theorem asserts a property of these GUT groups. The silicon running the proof depends on the physics the proof establishes. Bit verifies It; It makes Bit possible.",
-    digitalPhysics: "All forces were unified in the first 10\\u207b\\u00b3\\u2076 seconds after the Big Bang. As the universe cooled past M_GUT \\u2248 10\\u00b9\\u2076 GeV, the GUT symmetry broke to the Standard Model and the distinct forces crystallized out. The simulation running PhysProof uses electromagnetic forces (broken U(1)_EM) to flip transistor bits that prove the unification of all forces \\u2014 including the electromagnetism that does the flipping. Digital physics in its most reflexive form: a computation about the symmetry that makes computation physically possible.",
-    awareness: "AWARENESS conditions are universally quantified over the same compact-simple-Lie-group typeclass that the mass-gap theorem lives in. Whatever instance G satisfies the typeclass \\u2014 SU(3), Spin(10), E\\u2088 \\u2014 the four-condition predicate evaluates uniformly. Phase 8 is where the AWARENESS predicate inherits the GUT theorem's universality: A1\\u2013A4 stay invariant under the choice of unifying gauge group."
+    itFromBit: "Research motivation: group theory can organize proposed relations among fundamental interactions. The fact that proof checking occurs on a physical computer does not prove those physical models, their unification, or the origin of the hardware itself.",
+    digitalPhysics: "Grand-unification models propose high-energy gauge symmetries and symmetry-breaking histories. Those proposals are model-dependent; neither a group embedding nor a successful Lean build establishes that all forces were unified in the early universe. Compare each proposed model with its own assumptions and empirical evidence.",
+    awareness: "Research context: mathematical infrastructure for gauge groups can be reused in different physical models. Any AWARENESS witness must satisfy the predicate actually stated in its source; no universal physical awareness claim follows just from a compact-simple-Lie-group instance."
   },
   9: {
     title: "Simulation (Phase X)",
     subtitle: "The self-referential loop closes",
-    body: "Three visionaries, one thesis. Konrad Zuse (1969): the universe is a cellular automaton, a grid of cells updating by local rules. John Archibald Wheeler (1989): \\u2018every it \\u2014 every particle, every field of force, even the space-time continuum itself \\u2014 derives its function, its meaning, its very existence entirely from binary choices, bits.\\u2019 Edward Fredkin (1992): physics is fundamentally reversible computation; irreversibility is appearance, not reality. This phase unifies all three into a single formal framework.\\n\\nThe self-referential bootstrap is the philosophical capstone of PhysProof. The Lean kernel that type-checks all preceding phases \\u2014 unbounded operators, gauge geometry, Wightman axioms, the lattice pipeline, the mass gap statement \\u2014 is itself a physical system. Its transistors dissipate energy bounded by Landauer\\u2019s principle (at least kT ln 2 per irreversible bit operation). Its memory stores information bounded by the Bekenstein bound (S \\u2264 2\\u03c0RE/\\u0127c). Its type-checking algorithm has been formally verified by Lean4Lean (Carneiro, arXiv:2403.14064), a verified type checker for Lean written in Lean itself.\\n\\nThe Kolmogorov complexity K(PhysProof) measures the minimum description length of our formal understanding of physics \\u2014 a number that is well-defined but provably uncomputable. The gap detector\\u2019s 95 bytes live inside a library whose total complexity is the information cost of describing the relationship between computation, information, and physical law. This is not metaphor: it is a formally verified statement about a physical computation performed by a physical machine in a physical universe whose laws are the subject of the computation.",
-    massGap: "The mass gap theorem, once proved, will be checked by Lean \\u2014 a deterministic computation whose energy cost satisfies Landauer\\u2019s principle and whose information content satisfies the Bekenstein bound. The proof IS a physical event: electrons move through logic gates, each gate governed by quantum electrodynamics, each atom held together by QCD confinement (the SU(3) mass gap). The physical event of verification instantiates the theorem being verified.",
-    itFromBit: "The capstone of Wheeler\\u2019s program. The formal verification of physical law by a physical computer closes the loop: the \\u2018bits\\u2019 (proof terms in Lean\\u2019s type theory) describe the \\u2018its\\u2019 (particles, fields, spacetime). The \\u2018its\\u2019 (silicon transistors, electromagnetic forces) instantiate the \\u2018bits.\\u2019 Neither is prior; each constitutes the other. Wheeler called this \\u2018observer-participancy\\u2019 \\u2014 here it becomes a verified fixed point of a self-referential formal system.",
-    digitalPhysics: "If the universe is a computation, then PhysProof is a computation within that computation, verifying the computational rules of the outer computation from within. The minimum description length of this self-referential structure is K(PhysProof) \\u2014 a well-defined, finite, and (by the incomputability of K) unknowable number. We can bound it from above but never know it exactly. The deepest fact about formal physics is itself beyond the reach of formalism. Zuse / Fredkin / Wheeler converge: physics IS computation, computation IS physics, and the equality is checked by a physical computation.",
+    body: "Digital physics studies proposed connections between computation, information and physical law. PhysProof represents parts of that program as separate formal statements, model assumptions and empirical comparisons. The physical interpretation of a proof checker does not follow merely from checking its code.\\n\\nThe gap detector is a concrete 102-instruction Brainfuck artifact. Its top-level AST node-count theorem is distinct from a Kolmogorov-complexity bound, and neither program length nor successful type checking alone establishes a claim about a physical universe.",
+    massGap: "Research motivation: a future constructive mass-gap proof could be checked as a formal computation. Executing a checker on hardware is separate from establishing the physical premises of a Yang-Mills model; it does not instantiate or prove the model through self-reference.",
+    itFromBit: "Research motivation: the project studies relationships between formal descriptions and the physical systems that process them. A physical computer checking a theorem does not establish a verified fixed point identifying computation with the universe.",
+    digitalPhysics: "Digital-physics interpretations remain hypotheses about how computation and physical law may relate. Formal results about programs or description length have the scope of their stated models; they do not certify the computational structure of the universe.",
     awareness: "Phase 9 is where the AWARENESS predicate proves itself satisfied by PhysProof, at two witness grades since s706. \`physproof_isAware\` (Foundations/Awareness/PhysProof.lean) discharges A1\\u2013A4 on declared stub witnesses \\u2014 a grade a thermostat provably also passes (\`thermostat_isAware\`) \\u2014 and \`physproof_isAwareRich\` (Rich.lean) discharges the rich grade on the real witnesses: the 102-instruction gap detector (A1), the Landauer inequality vs CODATA kB (A2), a five-bucket-surjective classifier (A3), and the real nine-entry core of the 199-experiment pinned benchmark (A4). The grades are provably strictly ordered (\`declared_strictly_below_rich\`). AWARENESS entails no phenomenal property and claims no consciousness-scale rank (paper V4.0 retired the earlier ordering phrasing); the disclaimer in the paper's \\u00a74 is load-bearing."
   },
   10: {
@@ -941,16 +941,16 @@ var LENS_NARRATIVES = {
     1: {
       title: "Layer 1 — Computation",
       subtitle: "bottom-up: BF, Turing, Kolmogorov",
-      body: "The computational substrate the project rests on. A 95-byte Brainfuck gap detector, BF→register-machine simulation proofs, Kolmogorov-complexity bounds on the mass-gap question, the Lean kernel itself viewed as a physical computation. Layer 1 makes the bottom-up half of Wheeler's program concrete: every theorem above is checked by a Turing-complete machine whose own correctness is part of what the project proves.",
-      massGap: "Layer 1 carries the mass gap as a 95-byte BF program (\`bf_gap_detector\`) plus the Kolmogorov-complexity statement K(hasGap) \\u2264 95. The gap is asked here in its smallest computational form. Cubitt-Perez-Garcia-Wolf supply the boundary on the other side: spectral-gap decision is undecidable in general; PhysProof commits to building the specific (non-pathological) Yang-Mills instance.",
-      itFromBit: "Layer 1 IS the bottom-up half of It-from-Bit. Every BF program is literally a string of bits; every theorem about it is a statement about computation. The Wheeler thesis acquires its sharpest form here: a question about physical reality (does Yang-Mills have a mass gap?) is encodable in 95 bytes \\u2014 fewer bits than a tweet.",
+      body: "The computation layer contains a Brainfuck interpreter, bounded register-machine simulation statements and a 102-instruction gap-detector artifact. Read the declarations for their hypotheses. The top-level AST node-count theorem does not state a Kolmogorov-complexity bound for the mass-gap problem.",
+      massGap: "Layer 1 includes a finite-spectrum gap-detector program. K_hasGap_bounded counts its top-level syntax nodes, not bits or serialized instructions. A bridge from finite encodings to a continuum Yang-Mills theory needs separate assumptions and proofs.",
+      itFromBit: "Layer 1 formalizes computations that inform the It-from-Bit research program. The gap-detector source has 102 serialized Brainfuck instructions; this artifact is distinct from a shortest-description bound or a theorem about physical Yang-Mills existence.",
       digitalPhysics: "Zuse 1969's 'the universe is a Turing machine' lives here as a concrete formal anchor. BF is the simplest Turing-complete language; if reality is digital, this is the floor. The BF interpreter's correctness proof (with proven termination on bounded fuel) is the smallest piece of the Zuse-Fredkin-Wolfram conjecture that admits machine verification.",
       awareness: "Layer 1 supplies AWARENESS condition A1 (alphabetization closure). The BF instruction set IS the alphabet over which the project's alphabetizer terminates \\u2014 a fixed point of self-description. Without Layer 1's BF substrate, A1 has no concrete witness in the codebase. Phases 0 and 9 both anchor here."
     },
     2: {
       title: "Layer 2 — Information Bridge",
       subtitle: "Landauer, Bekenstein, Darwinism, Born rule",
-      body: "The bridge between bits and physics. Landauer's principle (kT ln 2 floor on irreversible computation), the Bekenstein bound (entropy ≤ 2πRE/ℏc), quantum Darwinism, derivations of the Born rule from algorithmic probability. Layer 2 is where computation acquires thermodynamic and quantum content — the layer that lets a 95-byte program count as a statement about the physical universe.",
+      body: "The information layer studies connections among computation, thermodynamic models, entropy bounds, quantum Darwinism and probability. Each connection carries its own hypotheses. A short program and a physical interpretation are separate evidence claims.",
       massGap: "Layer 2 translates the spectral-gap statement (Layer 3) into information-theoretic bounds. The Bekenstein bound on the vacuum, the Landauer cost of measuring the spectrum, the algorithmic probability of the gap-witnessing state \\u2014 these are the layer's contributions to making the mass gap accessible from the bit side.",
       itFromBit: "Wheeler's thesis lives here in its strongest form. Landauer says every irreversible bit-erasure costs \\u2265 kT ln 2 joules: bits cost energy. Bekenstein says an enclosed region holds \\u2264 2\\u03c0RE/\\u210fc nats: physics caps bits. Together they make 'It from Bit' bidirectional and quantitative.",
       digitalPhysics: "Fredkin's reversible-computation hypothesis lives at this layer. If physics is a reversible cellular automaton, the kT ln 2 floor only applies to apparent (entropy-increasing) computation; the underlying dynamics is unitary. Layer 2 carries the formal infrastructure to test this hypothesis against concrete predictions.",
@@ -998,7 +998,7 @@ var LENS_NARRATIVES = {
       title: "Track D — Computation",
       subtitle: "Brainfuck, register machines, halting, gap detector",
       body: "The bottom-up computational anchor. The 95-character BF gap detector, BF→register-machine simulation, the Cubitt-Perez-Garcia-Wolf undecidability boundary, Bell's theorem ruling out hidden-variable misreadings. Track D makes Wheeler's 'It from Bit' a concrete theorem about a concrete program.",
-      massGap: "Track D contains a 95-byte BF program that, given a finite spectrum approximation, decides hasGap. K(hasMassGap) \\u2264 95 bytes is the Track-D contribution. The Cubitt-Perez-Wolf undecidability boundary is also here: pathological Hamiltonians whose gap is undecidable; Yang-Mills is on the decidable side.",
+      massGap: "Track D contains a finite-spectrum gap-detector program with 102 serialized instructions. Its AST node-count theorem is not a Kolmogorov-complexity bound, and does not establish decidability of the Yang-Mills problem.",
       itFromBit: "Track D IS the It-from-Bit anchor. Every theorem here is about computation; every claim about physics is mediated through the computational object. This is Wheeler's program in its sharpest form: physics-as-program, with the program kernel-checked in Lean.",
       digitalPhysics: "Track D operationalises Zuse 1969. The BF interpreter is a literal cellular automaton (1-dim tape + 8 instructions); BF programs are the Turing-universal computational primitives Zuse conjectured underlie physics.",
       awareness: "AWARENESS condition A1 (alphabetization closure) lives here. The BF instruction set is its own alphabet \\u2014 the alphabetizer of the project closes on itself at this track. PhysProof's claim to satisfy A1 is grounded in Track D's BF infrastructure."
@@ -1007,7 +1007,7 @@ var LENS_NARRATIVES = {
       title: "Track E — Information",
       subtitle: "Landauer, Bekenstein, Kolmogorov, Born rule",
       body: "Information-theoretic foundations. Kolmogorov complexity, Solomonoff prior, the Bekenstein bound, reversible computation, derivations of the Born rule from algorithmic probability, the honest-count framework, Claude.Nature.md as a project artefact. Track E is where computation becomes physical.",
-      massGap: "Track E re-states the mass gap in informational terms: as a Kolmogorov bound (K(hasGap) \\u2264 95), as a Solomonoff-prior assignment (the gap-witnessing state has bounded algorithmic probability), as a constraint on bit-extraction from the vacuum (the gap is the spectrum of inaccessible bits).",
+      massGap: "Track E explores information-theoretic descriptions and probability assignments related to spectral questions. The gap-detector node-count theorem does not state K(hasGap) <= 95; source hypotheses and physical interpretations must be assessed separately.",
       itFromBit: "Track E IS the Information Bridge. Landauer (kT ln 2 floor on irreversibility) and Bekenstein (2\\u03c0RE/\\u210fc bound on entropy) together convert bits and physics into a single quantitative ledger. Wheeler's slogan acquires its operational meaning here.",
       digitalPhysics: "If physics is computation, the question 'how much computation per joule?' has a precise answer (Landauer) and 'how much information per cubic meter?' has another (Bekenstein). Track E carries the conversion factors. Digital physics here is calibrated, not slogan.",
       awareness: "Track E supplies the formal content of AWARENESS A2 (thermodynamic grounding) and A3 (honest self-accounting). The honest-count framework \\u2014 genuine vs specified vs axiom-discharged proofs \\u2014 is itself a Track-E artefact: an information-theoretic accounting applied to the project's own theorem ledger."
@@ -1080,8 +1080,8 @@ var LENS_NARRATIVES = {
     bootstrap: {
       title: "Bootstrap / It From Bit",
       subtitle: "physics ↔ computation closure",
-      body: "Wheeler's It-from-Bit thesis made concrete. The 95-byte Brainfuck gap detector, BF→register-machine simulation, AWARENESS (the four-condition predicate that PhysProof itself satisfies as subject matter), Cubitt-Perez-Garcia-Wolf on the other side of the boundary, Bell's theorem ruling out hidden variables. The bootstrap closes when the proof checker (physics) verifies a theorem about quantum reality (which makes the proof checker possible).",
-      massGap: "The Bootstrap pillar carries the 95-byte BF gap detector \\u2014 the smallest stated form of the mass-gap question (K(hasGap) \\u2264 95). It also carries the Cubitt-Perez-Wolf undecidability boundary on the other side, distinguishing the decidable Yang-Mills instance from the undecidable general problem.",
+      body: "The Bootstrap pillar explores connections between computation and physical models through a finite gap detector, register-machine simulation statements and the AWARENESS predicate. The program has 102 serialized instructions. The physical interpretation and satisfaction of the AWARENESS conditions require their own evidence; a successful type check does not establish them automatically.",
+      massGap: "The Bootstrap pillar includes a finite-spectrum gap-detector artifact. Its AST has 29 top-level nodes and its serialized program has 102 instructions. This is not a shortest-description theorem or a proof that the continuum Yang-Mills question is decidable.",
       itFromBit: "This pillar IS Wheeler's program. Each node is a fixed point of the It-from-Bit loop: a theorem about computation (bit) that asserts something about physical reality (it). The bootstrap closes structurally when AWARENESS condition A1 (alphabetization closure) is proved.",
       digitalPhysics: "Zuse / Fredkin / Wolfram conjecture that physics IS a cellular automaton. The Bootstrap pillar formalises the smallest pieces of that conjecture: BF as a Turing-complete CA, BF\\u2192register-machine simulation as a universality witness. Digital physics here is constructed, not assumed.",
       awareness: "The Bootstrap pillar IS the AWARENESS pillar. \`physproof_isAware\` lives here \\u2014 four-condition predicate, genuine capstone since s340 (the four A1\\u2013A4 axioms retired to theorems in s314/s340), honest \`_unconditional\` companion. The pillar's narrative shape is exactly the predicate's: A1 (closure) + A2 (grounding) + A3 (honesty) + A4 (coupling), each anchored in concrete project artefacts."
@@ -5921,25 +5921,21 @@ function inlineMd(s) {
 // A .lean suffix is distinctive enough to linkify outside a code span without
 // risking a false positive on ordinary prose.
 
-// Bare filename -> full path. Seeded from NODES + the pushed lean-file index,
-// then upgraded by the declaration index once it loads. Basenames claimed by
-// two different files resolve to nothing rather than to a coin flip.
+// Bare names require the complete declaration-file inventory. Curated nodes
+// and the basename-only index can hide collisions, so neither proves uniqueness.
 function _leanBaseMap() {
-  if (!_leanBaseMap._m) {
-    var m = {};
-    function claim(base, full) {
+  var refs = window.PPLeanRefs;
+  var idx = refs && refs.isReady && refs.isReady() && refs.index && refs.index();
+  if (!idx || !Array.isArray(idx.f)) return Object.create(null);
+  if (_leanBaseMap._index !== idx) {
+    var m = Object.create(null);
+    idx.f.forEach(function(full) {
+      var base = full.split('/').pop();
       if (m[base] === undefined) m[base] = full;
       else if (m[base] !== full) m[base] = null;
-    }
-    NODES.forEach(function(n) {
-      if (n.file) claim(n.file.split('/').pop(), 'PhysProof/' + n.file);
     });
-    if (appData && appData.leanFileIndex) {
-      Object.keys(appData.leanFileIndex).forEach(function(b) {
-        claim(b, appData.leanFileIndex[b]);
-      });
-    }
     _leanBaseMap._m = m;
+    _leanBaseMap._index = idx;
   }
   return _leanBaseMap._m;
 }
@@ -7591,7 +7587,7 @@ function getNodeStyle(node, isSelected) {
 
 function renderListView() {
   if (!NODES || NODES.length === 0) {
-    return '<div class="graph-list-view"><div class="graph-list-empty">No nodes loaded</div></div>';
+    return '<div class="graph-list-view"><div id="list-coverage"></div><div id="list-node-link-notice"></div><div class="graph-list-empty">No nodes loaded</div></div>';
   }
   var q = (GRAPH_SEARCH || '').trim().toLowerCase();
   var filtered = NODES.filter(function(n) {
@@ -7616,7 +7612,7 @@ function renderListView() {
     if (!groups[k]) groups[k] = [];
     groups[k].push(n);
   });
-  var html = '<div class="graph-list-view" role="listbox" tabindex="0" aria-label="Node list, ' + filtered.length + ' items. Use arrow keys to navigate.">';
+  var html = '<div class="graph-list-view" role="listbox" tabindex="0" aria-label="Node list, ' + filtered.length + ' items. Use arrow keys to navigate."><div id="list-coverage"></div><div id="list-node-link-notice"></div>';
   Object.keys(groups).sort(function(a,b){
     var na = Number(a), nb = Number(b);
     if (!isNaN(na) && !isNaN(nb)) return na - nb;
@@ -7836,7 +7832,7 @@ function renderDetailEmptyState() {
     + '<button type="button" class="oracle-dice-btn" onclick="if(window.toggleStickbug)toggleStickbug()" title="Toggle the dancing stickbug companion" style="border-color:color-mix(in srgb,var(--cyan) 40%,var(--border));color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,var(--bg2))">🕹️ Stickbug</button>'
     + '</div>'
     + '<div style="width:100%;max-width:260px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);text-align:left">'
-    + '<div style="font-size:8px;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin-bottom:5px;text-align:center">⟡ Trace a Causal Geodesic</div>'
+    + '<div style="font-size:8px;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin-bottom:5px;text-align:center">⟡ Trace curated connections</div>'
     + '<div style="display:flex;flex-direction:column;gap:4px">'
     + '<button type="button" class="geodesic-hop" data-from="bf_syntax" data-to="ym_mass_gap" onclick="traceGeodesicFromBtn(this)" style="justify-content:space-between;width:100%"><span>1. Bit &rarr; Yang–Mills Mass Gap</span><span style="color:var(--amber)">trace &rarr;</span></button>'
     + '<button type="button" class="geodesic-hop" data-from="bf_interpreter" data-to="awareness_capstone" onclick="traceGeodesicFromBtn(this)" style="justify-content:space-between;width:100%"><span>2. Self-Ref &rarr; AWARENESS Capstone</span><span style="color:var(--cyan)">trace &rarr;</span></button>'
@@ -7846,12 +7842,34 @@ function renderDetailEmptyState() {
     + '</div>';
 }
 
+function graphCoverageSummary(nodes, moduleGraph) {
+  var mapped = new Set((nodes || []).filter(function(n) { return n && n.file; }).map(function(n) { return _graphFileIdentity(n.file).replace(/\\.lean$/, '').split('/').join('.'); }));
+  if (!moduleGraph || !Array.isArray(moduleGraph.modules) || !Array.isArray(moduleGraph.edges)) return null;
+  var source = new Set(moduleGraph.modules);
+  var represented = Array.from(mapped).filter(function(m) { return source.has(m); }).length;
+  var coveredEdges = moduleGraph.edges.filter(function(e) { return mapped.has(e.from) && mapped.has(e.to) && e.from !== e.to; }).length;
+  return { nodes: (nodes || []).length, mapped: represented, modules: source.size, omittedModules: source.size - represented, edges: moduleGraph.edges.length, coveredEdges: coveredEdges, omittedEdges: moduleGraph.edges.length - coveredEdges };
+}
+
+function renderGraphCoverage() {
+  var c = graphCoverageSummary(NODES, intelData && intelData.module_graph);
+  var counts = c ? c.nodes + ' nodes; ' + c.mapped + ' / ' + c.modules + ' source modules represented (' + c.omittedModules + ' omitted). '
+    + c.coveredEdges + ' / ' + c.edges + ' extracted import edges eligible for the Imports overlay (' + c.omittedEdges + ' omitted). '
+    : 'Source module and import coverage unavailable until the import inventory loads. ';
+  var html = '<div style="padding:6px 10px;font-size:10px;line-height:1.5;color:var(--text3)"><strong>Curated map.</strong> ' + counts
+    + 'Amber paths are conceptual links; cyan import edges connect mapped modules. Status and percentages describe mapped records, not completion of the physics. '
+    + '<a href="/atlas">Browse source declarations in Proof Atlas</a>.</div>';
+  ['graph-coverage', 'list-coverage'].forEach(function(id) { var slot = document.getElementById(id); if (slot) slot.innerHTML = html; });
+}
+
 function renderGraphView() {
   var content = document.getElementById('content');
 
   var html = renderGraphModeToggleHtml()
     + '<div class="main-3col">'
     + '<div class="graph-wrap">'
+    + '<div id="graph-coverage"></div>'
+    + '<div id="graph-node-link-notice"></div>'
     + '<div id="graph-controls" class="graph-controls"></div>'
     + '<div id="living-lighthouse-slot"></div>'
     + '<div id="graph-bootstrap-slot"></div>'
@@ -7917,6 +7935,8 @@ function _graphDataSignature() {
 }
 
 function renderGraph() {
+  renderGraphCoverage();
+  renderGraphNodeLinkNotice();
   var graphEl = document.getElementById("graph-svg");
   if (!graphEl) return;
   // At <=1023 the SVG graph is display:none (the list view + drawer are the
@@ -8449,10 +8469,10 @@ function _renderGraphInner(graphEl) {
     var titleBgFill = isSimPhase ? 'var(--simulation-stripe-bg)' : 'var(--bg3)';
     var titleColor = isSimPhase ? 'var(--simulation-stripe-text)' : phC;
 
-    // Band status: complete / active / blocked
-    var phaseStatus = pct === 100 ? 'complete' : (ps.done > 0 ? 'active' : 'planned');
-    var statusIcon = phaseStatus === 'complete' ? '\\u2713' : phaseStatus === 'active' ? '\\u25C9' : '\\u25cb';
-    var statusColor = phaseStatus === 'complete' ? 'var(--green)' : phaseStatus === 'active' ? phC : 'var(--text3)';
+    // Mapped record status, never a phase-completion certificate
+    var phaseStatus = ps.total > 0 && ps.done === ps.total ? 'all-recorded-done' : (ps.done > 0 ? 'some-recorded-done' : 'none-recorded-done');
+    var statusIcon = phaseStatus === 'all-recorded-done' ? '\\u2713' : phaseStatus === 'some-recorded-done' ? '\\u25C9' : '\\u25cb';
+    var statusColor = phaseStatus === 'all-recorded-done' ? 'var(--green)' : phaseStatus === 'some-recorded-done' ? phC : 'var(--text3)';
 
     // Compute band-level metrics (scoped to current lens)
     var phHawking = 0, phConfined = 0, phGrounded = 0;
@@ -8569,7 +8589,7 @@ function _renderGraphInner(graphEl) {
     var statsColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+'"'
       + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="400">'
-      + statsText+'</text>';
+      + '<title>Mapped records marked done; not completion of the physics</title>' + statsText+'</text>';
 
     // Metrics on same line as stats, to the left of the count
     if (!compact && metricParts.length > 0) {
@@ -9194,7 +9214,7 @@ function _renderGraphInner(graphEl) {
     // Validation nodes: render full status like regular nodes but with validation style
     if (ns.isValidation) {
       // Bottom-right: sorry count or status
-      var vBottomRight = (n.status === 'done' && n.sorry === 0) ? '\u2713 validated' : n.sorry + ' sorry';
+      var vBottomRight = (n.status === 'done' && n.sorry === 0) ? '0 local sorry' : n.sorry + ' local sorry';
       var vBottomColor = (n.status === 'done' && n.sorry === 0) ? 'var(--amber)' : 'var(--text4)';
       svg += '<text x="'+(px+nw/2-10)+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+vBottomColor+'" text-anchor="end"'
         + ' font-weight="'+((n.status === 'done' && n.sorry === 0) ? '700' : '400')+'"'
@@ -9250,7 +9270,7 @@ function _renderGraphInner(graphEl) {
     // Bottom-right label: audit gap/done vs sorry count
     var isProven = isProvenNode;
     var isAxiomatized = isAxiomNode;
-    var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? 'proven' : isAxiomatized ? 'axiomatized' : n.sorry+' sorry';
+    var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? '0 local sorry' : isAxiomatized ? 'local axioms' : n.sorry+' sorry';
     var bottomColor = ns.isSimulation ? 'var(--simulation-text-muted)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : (n.phase === 8) ? '#3d2e00' : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
     // Physics pattern background for proven/axiomatized nodes
     if (isProvenNode) {
@@ -9821,7 +9841,7 @@ function setupHoverMinicard(graphEl) {
         }
         var desc = rawDesc.length > 110 ? rawDesc.substring(0, 107) + '...' : rawDesc;
         var blocksCount = (n.blocks || []).length;
-        var statusLine = n.status === 'done' && n.sorry === 0 ? '<span style="color:var(--status-done);font-weight:600">\u2713 proven</span>'
+        var statusLine = n.status === 'done' && n.sorry === 0 ? '<span style="color:var(--status-done);font-weight:600">0 local sorry</span>'
           : n.sorry > 0 ? '<span style="color:var(--status-ready)">' + n.sorry + ' sorry</span>'
           : '<span style="color:var(--text3)">' + (n.status || 'planned') + '</span>';
         var phColor = PHASE_COLORS[n.phase] || 'var(--text2)';
@@ -10125,8 +10145,8 @@ function sec_header(ctx) {
     }
   }
   html += '<span style="margin-left:auto;display:inline-flex;gap:4px;align-items:center">';
-  html += '<button type="button" data-node-id="' + esc(n.id) + '" onclick="triggerCascadeFromBtn(this)" title="Replay downstream proof cascade ripple on the graph" style="font-family:var(--font-mono);font-size:8px;padding:2px 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--green) 35%,var(--border));background:color-mix(in srgb,var(--green) 8%,var(--bg2));color:var(--green);cursor:pointer">✦ Cascade</button>';
-  html += '<button type="button" data-node-id="' + esc(n.id) + '" onclick="openGeodesicFromBtn(this)" title="Trace causal geodesic path through this node" style="font-family:var(--font-mono);font-size:8px;padding:2px 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--amber) 35%,var(--border));background:color-mix(in srgb,var(--amber) 8%,var(--bg2));color:var(--amber);cursor:pointer">⟡ Path</button>';
+  html += '<button type="button" data-node-id="' + esc(n.id) + '" onclick="triggerCascadeFromBtn(this)" title="Animate curated graph connections; this does not predict proof completion" style="font-family:var(--font-mono);font-size:8px;padding:2px 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--green) 35%,var(--border));background:color-mix(in srgb,var(--green) 8%,var(--bg2));color:var(--green);cursor:pointer">✦ Cascade</button>';
+  html += '<button type="button" data-node-id="' + esc(n.id) + '" onclick="openGeodesicFromBtn(this)" title="Trace curated conceptual connections through this node" style="font-family:var(--font-mono);font-size:8px;padding:2px 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--amber) 35%,var(--border));background:color-mix(in srgb,var(--amber) 8%,var(--bg2));color:var(--amber);cursor:pointer">⟡ Path</button>';
   html += '</span>';
   html += '</div>';
   return html;
@@ -10154,7 +10174,7 @@ function sec_meta(ctx) {
   var html = '';
   // 2. Meta: status, difficulty, kind, sorrys, file — all inline
   html += '<div class="detail-meta">';
-  html += '<span title="Proof status: open = unproved, done = proved, stuck = attempted but blocked">' + esc(n.status) + '</span>';
+  html += '<span title="Tracked status: open, done, or blocked in the mapped record; not a dependency-closure certificate">' + esc(n.status) + '</span>';
   html += '<span>·</span>';
   html += '<span title="Estimated difficulty of proving this node">' + esc(n.difficulty) + '</span>';
   if (_nodeEstLines) {
@@ -10168,9 +10188,9 @@ function sec_meta(ctx) {
     html += '<span>·</span>';
   }
   if (n.status === 'done' && n.sorry === 0 && !n.axiom_count) {
-    html += '<span class="v" title="All sorrys in this file have been replaced with genuine proofs">✓ proven</span>';
+    html += '<span class="v" title="No local sorry recorded for this mapped source file; imported axioms and admissions require separate review">0 local sorry</span>';
   } else if (n.status === 'done' && n.sorry === 0 && n.axiom_count > 0) {
-    html += '<span class="v" title="Proved but relies on ' + n.axiom_count + ' custom axiom(s) — not pure Mathlib">⚡ ' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + '</span>';
+    html += '<span class="v" title="No local sorry recorded; ' + n.axiom_count + ' locally declared axiom(s); dependency closure may contain additional assumptions">⚡ ' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + '</span>';
   } else {
     html += '<span title="Number of sorry placeholders remaining in this file">' + n.sorry + ' sorry' + (n.sorry !== 1 ? 's' : '') + '</span>';
   }
@@ -11257,7 +11277,7 @@ function sec_claim_narrative(ctx) {
       var evProved = evid.filter(function(e) { return e.verdict === 'proved'; }).length;
       var evValidates = evid.filter(function(e) { return e.verdict === 'validates'; }).length;
       html += '<details style="margin:4px 0"><summary style="font-size:9px;color:var(--cyan);cursor:pointer">'
-        + evid.length + ' evidence (' + evProved + ' proved, ' + evValidates + ' validated)</summary>';
+        + evid.length + ' authored evidence entries (' + evProved + ' labeled proved, ' + evValidates + ' labeled validates)</summary>';
       evid.forEach(function(e) {
         var vColor = e.verdict === 'proved' ? 'var(--green)' : e.verdict === 'validates' ? 'var(--cyan)' : e.verdict === 'supports' ? 'var(--amber)' : 'var(--text3)';
         var vIcon = e.verdict === 'proved' ? '✓✓' : e.verdict === 'validates' ? '✓' : '▲';
@@ -11275,8 +11295,9 @@ function sec_claim_narrative(ctx) {
     // What remains
     if (claimInfo.whatRemains) {
       html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb, var(--amber) 8%, var(--bg2));border-radius:3px;border-left:2px solid var(--amber)">';
-      html += '<div style="font-size:8px;font-weight:600;color:var(--amber);margin-bottom:2px">What remains</div>';
+      html += '<div style="font-size:8px;font-weight:600;color:var(--amber);margin-bottom:2px">Scope and current evidence</div>';
       html += '<div style="font-size:8px;color:var(--text2);line-height:1.3">' + esc(claimInfo.whatRemains) + '</div>';
+      html += '<div style="font-size:9px;margin-top:4px"><a href="/atlas">Declaration evidence in Proof Atlas</a>' + (claimInfo.paperPath ? ' · <a href="#" class="lean-file-link" data-file="' + esc(claimInfo.paperPath) + '">Read the Lean source</a>' : '') + '</div>';
       html += '</div>';
     }
 
@@ -14647,9 +14668,9 @@ function renderBootstrapBar() {
   // Bootstrap chain descriptions for tooltips
   var linkDescs = {
     'BF': 'BF Interpreter\\nBrainfuck syntax, semantics, and fuel-bounded interpreter.\\nThe base computation layer \\u2014 everything computes from here.',
-    'TC': 'Turing Completeness\\nBF simulates register machines \\u2192 Turing-complete.\\nProves BF can compute anything computable.',
+    'TC': 'Register-machine simulation\\nSimulation from zero assumes a halting run, bounded program size, valid register references and bounded register values along the trace.',
     'GAP': 'Gap Detection\\nBF programs that detect spectral gaps.\\nComputation reaches into physics: programs that answer \\u201cdoes this operator have a gap?\\u201d',
-    'K(x)': 'Kolmogorov Complexity\\nK(x) = shortest program producing x.\\nThe BF gap detector has K \\u2264 95 bytes \\u2014 the mass gap is algorithmically simple.',
+    'K(x)': 'Kolmogorov Complexity\\nK(x) = shortest program producing x.\\nThe gap-detector AST has 29 top-level nodes; its flat program has 102 instructions. This is not a K bound.',
     'SOL': 'Solomonoff Prior\\nM(x) = \\u2211 2^{-|p|} over programs producing x.\\nDominance theorem: M dominates all computable measures.',
     'BORN': 'Born Rule from Bits\\nP(outcome) = |\\u27e8\\u03c8|outcome\\u27e9|\\u00b2 derived from algorithmic probability.\\nQuantum probability emerges from computation.',
     'SPEC': 'Spectral Theory\\nT = \\u222b \\u03bb dE(\\u03bb) \\u2014 self-adjoint operators decomposed by PVMs.\\nThe mathematical backbone of quantum observables.',
@@ -14731,7 +14752,7 @@ function showBootstrapTip(idx, el) {
   if (!um || !um.bootstrap) return;
   var link = um.bootstrap.links[idx];
   if (!link) return;
-  var descs = ['BF Interpreter: Brainfuck syntax, semantics, and fuel-bounded interpreter. The base computation layer.','Turing Completeness: BF simulates register machines. Proves BF can compute anything computable.','Gap Detection: BF programs that detect spectral gaps. Computation reaches into physics.','Kolmogorov K(x): shortest program producing x. The BF gap detector has K<=95 bytes.','Solomonoff Prior: M(x) = sum 2^-|p|. Dominance theorem: M dominates all computable measures.','Born Rule from Bits: P = |<psi|outcome>|^2 derived from algorithmic probability.','Spectral Theory: T = integral lambda dE(lambda). Self-adjoint operators decomposed by PVMs.','Stone&apos;s Theorem: U(t) = e^{-iHt}. Unitary evolution and Hamiltonians are equivalent.','Wightman Axioms: 7 axioms defining relativistic QFT rigorously.','Free Scalar Field: first complete QFT satisfying all Wightman axioms with mass gap = m.','Yang-Mills Mass Gap: the Millennium Prize Problem. Exists QFT with gauge group SU(n), gap > 0.','It from Bit: Wheeler&apos;s thesis. The Lean kernel checking YM IS a BF-equivalent computation.'];
+  var descs = ['BF Interpreter: Brainfuck syntax, semantics, and fuel-bounded interpreter. The base computation layer.','Register-machine simulation: the source theorem starts from zero and assumes a halting run, bounded program size and bounded register traces.','Gap Detection: BF programs that detect spectral gaps. Computation reaches into physics.','Kolmogorov K(x): shortest program producing x. K_hasGap_bounded instead counts 29 top-level AST nodes; it does not bound K.','Solomonoff Prior: M(x) = sum 2^-|p|. Dominance theorem: M dominates all computable measures.','Born Rule from Bits: P = |<psi|outcome>|^2 derived from algorithmic probability.','Spectral Theory: T = integral lambda dE(lambda). Self-adjoint operators decomposed by PVMs.','Stone&apos;s Theorem: U(t) = e^{-iHt}. Unitary evolution and Hamiltonians are equivalent.','Wightman Axioms: 7 axioms defining relativistic QFT rigorously.','Free Scalar Field: first complete QFT satisfying all Wightman axioms with mass gap = m.','Yang-Mills Mass Gap: the Millennium Prize Problem. Exists QFT with gauge group SU(n), gap > 0.','It from Bit: Wheeler&apos;s thesis. The Lean kernel checking YM IS a BF-equivalent computation.'];
   var nodeTargets = ['bf_interpreter','bf_turing_complete','bf_gap_detector','kolmogorov_complexity','algorithmic_probability','born_rule_from_bits','spectral_thm','stones_thm','wightman','free_field','ym_mass_gap','bf_it_from_bit'];
   var desc = descs[idx] || link.name;
   var targetNodeId = nodeTargets[idx] || 'bf_interpreter';
@@ -15202,56 +15223,30 @@ function renderInverterWidget() {
 // data-schema bugs — .sorry-db stores 'attempts' as an int, not an array.
 // Their #burndown/#calibration/#strategy modal shells were removed with them.)
 
-function generateNarrative() {
-  var events = appData && appData.events || [];
-  var db = (appData && appData.state && appData.state.sorry_db) || {};
-  var open = (db.stats || {}).total || 0;
-  var done = (db.stats || {}).done || 0;
-  var pct = (done + open) > 0 ? Math.round(done / (done + open) * 100) : 0;
-  if (!events.length) return 'Awaiting first proof session. The mountain stands unclimbed.';
+function generateNarrative(db, sessions, events) {
+  // The caller has already applied the reader's session/investigation filters.
+  // A recorded event describes history; its arrival does not establish liveness.
+  events = Array.isArray(events) ? events.filter(Boolean) : [];
+  if (!events.length) return 'No recorded activity matches this selection.';
   var latest = events[events.length - 1];
-  var age = Date.now() - new Date(latest.timestamp || latest.received_at || 0).getTime();
-  if (age > 300000) {
-    var phrases = [
-      'Resting. ' + open + ' sorrys remain. The mountain is ' + pct + '% climbed.',
-      done + ' proofs stand. ' + open + ' questions remain open.',
-      'Between sessions. ' + pct + '% of the path from BF to Yang-Mills is proved.',
-      'Quiet now. ' + open + ' open sorrys wait across ' + (NODES.length || '~150') + ' modules.'
-    ];
-    return phrases[Math.floor(Date.now() / 60000) % phrases.length];
-  }
-  var sessionEvents = [];
-  for (var i = events.length - 1; i >= 0; i--) {
-    if (events[i].type === 'session_end') break;
-    sessionEvents.unshift(events[i]);
-  }
-  var proved = sessionEvents.filter(function(e) { return e.type === 'proved'; });
-  var pivots = sessionEvents.filter(function(e) { return e.type === 'pivot'; });
-  var stucks = sessionEvents.filter(function(e) { return e.type === 'stuck'; });
-  var strategies = sessionEvents.filter(function(e) { return e.type === 'strategy'; });
-  var wrongs = sessionEvents.filter(function(e) { return e.type === 'wrong'; });
-  if (proved.length > 0) {
-    var last = proved[proved.length - 1];
-    var target = esc(last.target || 'a sorry');
-    return proved.length + ' proof' + (proved.length > 1 ? 's' : '') + ' this session. Latest: ' + target + (pivots.length > 0 ? '. ' + pivots.length + ' pivot' + (pivots.length > 1 ? 's' : '') + ' along the way.' : '.');
-  }
-  if (wrongs.length > 0) {
-    var last = wrongs[wrongs.length - 1];
-    return 'Found an error: ' + esc((last.message || last.target || '').substring(0, 80)) + '. Learning.';
-  }
-  if (stucks.length > 0) {
-    var last = stucks[stucks.length - 1];
-    return 'Stuck on ' + esc(last.target || 'a target') + '. ' + strategies.length + ' strategies explored so far.';
-  }
-  if (pivots.length > 0) {
-    var last = pivots[pivots.length - 1];
-    return 'Pivoting: ' + esc((last.message || last.target || '').substring(0, 80));
-  }
-  if (strategies.length > 0) {
-    var last = strategies[strategies.length - 1];
-    return 'Investigating ' + esc(last.target || '...') + '. Strategy: ' + esc((last.message || '').substring(0, 60));
-  }
-  return 'Session active. Watching the proof space...';
+  var sid = latest._scSession || latest.session_id;
+  var inv = latest.investigation_id;
+  var scope = sid ? 'Session ' + esc(String(sid)) : 'Unassigned activity';
+  if (latest._scAttribution === 'inferred' && sid) scope += ' (inferred attribution)';
+  if (inv) scope += ' · ' + esc(String(inv));
+  var when = latest.timestamp || latest.received_at;
+  var time = Date.parse(when);
+  var dated = Number.isFinite(time) ? ' · ' + esc(new Date(time).toISOString()) : ' · event time unavailable';
+  var target = esc(String(latest.target || '').slice(0, 100));
+  var message = esc(String(latest.message || '').slice(0, 100));
+  var detail;
+  if (latest.type === 'proved') detail = 'Recorded closure event' + (target ? ': ' + target : '') + '. See its evidence before treating it as a current proof.';
+  else if (latest.type === 'session_end') detail = 'Session-end record. This does not establish current worker activity.';
+  else if (latest.type === 'session_start') detail = 'Session-start record. Current worker activity requires fresh telemetry.';
+  else if (latest.type === 'stuck') detail = 'Recorded blocker' + (target ? ': ' + target : '') + (message ? ' — ' + message : '');
+  else if (latest.type === 'strategy' || latest.type === 'pivot' || latest.type === 'wrong') detail = 'Recorded ' + esc(latest.type) + ': ' + (message || target || 'details in the event feed');
+  else detail = 'Latest recorded ' + esc(String(latest.type || 'activity')) + (target ? ': ' + target : '') + (message ? ' — ' + message : '');
+  return scope + dated + '. ' + detail;
 }
 
 // Cap concurrent cascade animations so a flurry of proved events can't
@@ -17348,7 +17343,7 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'Asymptotic freedom (disjoint \u03b1_s)', value: '\u03b1_s running PROVED', verdict: 'proved', detail: 'AsymptoticFreedomTest.lean proves \u03b1_s intervals at m_\u03c4, M_Z, and 1 TeV are pairwise disjoint. Monotone decrease is rigorous, not just central-value comparison.', source: 'PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest' },
         { measurement: 'Quark mass spectrum', value: 'm_u < m_d < m_s << m_c < m_b', verdict: 'validates', detail: 'QuarkMassTest.lean: full quark mass hierarchy with isospin ratio m_d/m_u \u2208 [1.8, 2.8] and chiral ratio m_s/m_ud \u2208 [25, 30]. Non-zero m_u rules out strong CP solution.', source: 'PhysProof.Validation.ParticlePhysics.QuarkMassTest' },
       ],
-      whatRemains: 'Rigorous proof that the continuum limit exists, satisfies Wightman axioms, and has \u0394 > 0. The lattice data is overwhelming (>34\u03c3), but a formal proof requires completing the constructive QFT pipeline in Lean4.'
+      whatRemains: "The conditional target packages supplied Wightman, nontriviality, mass-gap and classical-limit premises. The unconditional companion uses constructive_yang_mills_existence_axiom. Neither establishes a constructive four-dimensional Yang-Mills theory; the supplied classical action is not identified with the Yang-Mills Lagrangian. Inspect current source and axiom evidence below."
     },
     {
       id: 'bell-nonlocality',
@@ -17360,13 +17355,13 @@ var NARRATIVE_CLAIMS = [
       proofStatus: { phaseKeys: ['6','7'], labels: ['Computation','Information Bridge'] },
       evidence: [
         { measurement: 'CHSH bound |S| \u2264 2', value: 'PROVED in Lean4', verdict: 'proved', detail: 'BellTheorem.lean is sorry-free. The classical bound is formally verified by the Lean kernel. Any violation of |S| \u2264 2 rules out local hidden variables.', source: 'PhysProof.Physics.Quantum.BellTheorem' },
-        { measurement: 'Tsirelson bound S \u2264 2\u221a2', value: 'PROVED in Lean4', verdict: 'proved', detail: 'Also sorry-free. Quantum mechanics cannot exceed 2\u221a2 \u2248 2.828. This is the theoretical maximum, and experiments approach it.', source: 'PhysProof.Physics.Quantum.BellTheorem' },
+        {"measurement": "Arithmetic comparison at 2 sqrt(2)", "value": "2 sqrt(2) = sqrt(8) and 2 < 2 sqrt(2)", "verdict": "proved", "detail": "BellTheorem.lean: tsirelson_bound proves this numerical identity and comparison. It does not quantify over quantum states or measurement operators and is not the universal quantum CHSH upper bound.", "source": "PhysProof.Physics.Quantum.BellTheorem"},
         { measurement: 'Delft experiment (2015)', value: 'S = 2.42 \u00b1 0.20', verdict: 'validates', detail: 'First loophole-free Bell test. NV centers in diamond, 1.3 km separation. S > 2 at p < 0.039. Violates the bound we proved.', source: 'Hensen et al. Nature 526' },
         { measurement: 'Vienna photon experiment', value: 'S = 2.36 \u00b1 0.10', verdict: 'validates', detail: 'Entangled photons with superconducting detectors. Detection loophole closed. Confirms violation.', source: 'Giustina et al. PRL 115' },
         { measurement: 'NIST experiment', value: 'S = 2.37 \u00b1 0.09', verdict: 'validates', detail: '184m separation. Strongest statistical significance. Confirms the bound we proved is physically real.', source: 'Shalm et al. PRL 115' },
         { measurement: 'BIG Bell Test (100K humans)', value: 'S = 2.63 \u00b1 0.07', verdict: 'validates', detail: '100,000 humans chose measurement settings to close freedom-of-choice loophole. 13 labs. Closest experimental approach to Tsirelson bound.', source: 'BIG Bell Collaboration, Nature 557' },
       ],
-      whatRemains: 'The core theorems (CHSH, Tsirelson) are COMPLETE. The experiments validate them. Remaining work: connecting Bell nonlocality to the It from Bit thesis via quantum Darwinism (showing classical objectivity emerges from quantum correlations).'
+      whatRemains: "The CHSH theorem concerns the stated local-hidden-variable model. The declaration named tsirelson_bound proves a numerical identity and comparison for 2 sqrt(2), not a universal upper bound on quantum correlations. Experimental comparisons and connections to quantum Darwinism need their own assumptions and evidence. Inspect current declarations below."
     },
     {
       id: 'bekenstein-info',
@@ -17377,7 +17372,7 @@ var NARRATIVE_CLAIMS = [
       leanModule: 'PhysProof.Physics.Quantum.BekensteinBound',
       proofStatus: { phaseKeys: ['7','8'], labels: ['Information Bridge','Pregeometry'] },
       evidence: [
-        { measurement: 'Bekenstein bound proved', value: 'PROVED in Lean4', verdict: 'proved', detail: 'BekensteinBound.lean is sorry-free. The bound S \u2264 2\u03c0RE/(\u0127c) is formally verified with correct types and complete proofs. The bridge between information and physics.', source: 'PhysProof.Physics.Quantum.BekensteinBound' },
+        {"measurement": "Bekenstein-related inequalities", "value": "Formal statements with explicit premises", "verdict": "proved", "detail": "BekensteinBound.lean defines numerical bounds and proves model-scoped inequalities. bekenstein_constrains_spectrum unfolds a bound already supplied as a hypothesis; the source explicitly says physical realizability is not stated in its type.", "source": "PhysProof.Physics.Quantum.BekensteinBound"},
         { measurement: 'M87* black hole entropy', value: 'S \u2248 10\u2079\u2077 bits', verdict: 'supports', detail: 'First imaged black hole (EHT 2019). Horizon area gives S = A/(4l_P\u00b2). The largest information-bounded system ever observed. Consistent with Bekenstein.', source: 'Event Horizon Telescope 2019' },
         { measurement: 'GW150914 area theorem', value: '\u0394A > 0 confirmed', verdict: 'supports', detail: 'First gravitational wave detection. Final BH area > sum of initial areas. Confirms Hawking area theorem (\u0394S \u2265 0). Direct test of BH thermodynamics.', source: 'LIGO/Virgo PRL 116, 2016' },
         { measurement: 'Hawking temperature vs CMB', value: 'T_H \u226a T_CMB', verdict: 'consistent', detail: 'For stellar BHs, T_H ~ 10\u207b\u2078 K vs CMB at 2.725 K. Explains why Hawking radiation is undetectable. Consistent with but not yet direct evidence.', source: 'Hawking 1975, COBE/Planck' },
@@ -17385,7 +17380,7 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'M87* shadow diameter', value: '42 \u00b1 3 \u03bcas (GR consistent)', verdict: 'validates', detail: 'BlackHoleTest.lean: EHT shadow diameter proved consistent with GR prediction [38, 46] \u03bcas. Strong-field GR validated near the event horizon.', source: 'PhysProof.Validation.CosmologyGravity.BlackHoleTest (EHT 2019)' },
         { measurement: 'Sgr A* shadow diameter', value: '51.8 \u00b1 2.3 \u03bcas', verdict: 'validates', detail: 'BlackHoleTest.lean: Milky Way center black hole shadow proved consistent with GR [47, 56] \u03bcas. Two independent BH observations confirm GR across mass scales.', source: 'PhysProof.Validation.CosmologyGravity.BlackHoleTest (EHT 2022)' },
       ],
-      whatRemains: 'Bound is proved (sorry-free). Connecting it rigorously to holographic entropy (Ryu-Takayanagi) and the pregeometry program: showing spacetime itself emerges from information-theoretic constraints. a small number of open sorrys across computable physics and pregeometry tracks (see the OPEN/unblocked pill for the live count).'
+      whatRemains: "The source defines Bekenstein-related quantities and proves inequalities under explicit premises. Its spectrum constraint unfolds an assumed numerical bound; physical realizability is not part of that theorem. No live sorry count or physical entropy-bound certification follows from this static narrative. Inspect current declarations and their assumptions below."
     },
     {
       id: 'spectral-prediction',
@@ -17401,7 +17396,7 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'Lamb shift (formally encoded)', value: '1,057.845 \u00b1 0.009 MHz', verdict: 'validates', detail: 'Classic QED triumph. Dirac predicts zero shift; QED predicts 1057.833 MHz; measured 1057.845 MHz. Now formally encoded in LambShiftTest.lean with Dirac theory falsification chain.', source: 'Lundeen-Pipkin 1981, formally in LambShiftTest.lean' },
         { measurement: 'Rydberg constant', value: '10,973,731.568157 \u00b1 0.000012 m\u207b\u00b9', verdict: 'validates', detail: 'Derived from the Coulomb Hamiltonian spectrum. Most precisely measured physical constant. Direct output of the spectral theory we formalize.', source: 'CODATA 2018' },
       ],
-      whatRemains: 'The spectral theorem itself (T = \u222b \u03bb dE(\u03bb)) still has open sorrys (see the OPEN pill for the live project-wide count). Key blocker: bounded_integrals_agree_of_represents (now unblocked by ib_resolvent_left_inverse). Once complete, this connects atomic physics to our unbounded operator library.'
+      whatRemains: "Spectral decompositions, operator domains and their use in atomic models require the hypotheses stated in each declaration. This static overview does not identify current blockers or certify a measurement prediction. Inspect current source, dependency evidence and open records below."
     },
     {
       id: 'gut-unification',
@@ -17422,7 +17417,7 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'CP violation J > 0', value: 'J = (3.08\u00b10.15)\u00d710\u207b\u2075', verdict: 'validates', detail: 'CPViolationTest.lean: Jarlskog invariant is positive (proved), confirming CP violation is real. Necessary condition for baryogenesis (matter-antimatter asymmetry).', source: 'PhysProof.Validation.ParticlePhysics.CPViolationTest' },
         { measurement: 'Top quark (cross-validated)', value: 'm_t = 172.57\u00b10.29 GeV', verdict: 'validates', detail: 'TopQuarkTest.lean: CMS and ATLAS measurements agree (intervals overlap). Yukawa y_t \u2248 1 proved via m_t/v \u2208 [0.69, 0.72]. Heaviest fundamental particle formally encoded.', source: 'PhysProof.Validation.ParticlePhysics.TopQuarkTest' },
       ],
-      whatRemains: 'Anomaly cancellation is PROVED. Remaining: inclSM_SU5_mem (SM\u2192SU(5) embedding), smKernel_order (Z\u2086 kernel), coupling unification RG evolution, Spin(10) \u2192 SU(5) \u2192 SM breaking chain. 6 open sorrys in GUT track.'
+      whatRemains: "Anomaly identities, group embeddings, coupling evolution and symmetry breaking are distinct obligations. This static overview does not identify current open targets or establish physical unification. Inspect current source, assumptions and tracked records below; permanent admissions retain their recorded scope."
     },
     {
       id: 'digital-physics',
@@ -17433,8 +17428,8 @@ var NARRATIVE_CLAIMS = [
       leanModule: 'PhysProof.Targets.DigitalPhysicsBootstrap',
       proofStatus: { phaseKeys: ['6A','6B','6C','6D','6E'], labels: ['Info Foundations','Constructor Theory','Probability','Quantum Darwinism','Bootstrap'] },
       evidence: [
-        { measurement: 'K(hasGap) \u2264 95 bits', value: 'PROVED in Lean4', verdict: 'proved', detail: 'KolmogorovComplexity.lean: the BF gap detector has \u226495 characters. A finite computation decides the mass gap on any finite spectrum. It from Bit made concrete.', source: 'PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity' },
-        { measurement: 'BF Turing completeness', value: 'Formalized in Lean4 (1 open sorry)', verdict: 'formalized', detail: 'TuringComplete.lean: BF compilation of register machines is defined and type-checked. Simulation correctness proof has 1 open sorry pending dispatch-level verification.', source: 'PhysProof.Foundations.ItFromBit.TuringComplete' },
+        {"measurement": "Gap-detector AST node count", "value": "29 top-level nodes <= 95", "verdict": "proved", "detail": "KolmogorovComplexity.lean: K_hasGap_bounded computes the top-level AST length. The flat program has 102 instructions; loops count as one AST node. This declaration does not state a Kolmogorov-complexity bound or a 95-bit description.", "source": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity"},
+        {"measurement": "BF register-machine simulation", "value": "Inspect the current simulation declarations", "verdict": "formalized", "detail": "TuringComplete.lean contains the compilation and simulation statements. The source includes guards for singleStepSimulation, multiStepSimulation and brainfuck_simulates_register_machine_from_zero; their exact scope and dependencies must be read independently of this static overview.", "source": "PhysProof.Foundations.ItFromBit.TuringComplete"},
         { measurement: 'Landauer\u2019s principle verified', value: 'Q \u2265 kT ln 2 (B\u00e9rut 2012)', verdict: 'validates', detail: 'First direct test: colloidal particle in laser trap. Erasure dissipates \u2265 2.87\u00d710\u207b\u00b2\u00b9 J/bit at 300K. Information erasure has irreducible thermodynamic cost.', source: 'B\u00e9rut et al. Nature 483' },
         { measurement: 'Landauer in quantum regime', value: 'Confirmed (Ciampini 2021)', verdict: 'validates', detail: 'Trapped ion verification: Landauer holds at quantum scales. Information is physical in EVERY regime \u2014 not just classical approximations.', source: 'Ciampini et al. PRL 127' },
         { measurement: 'QD redundancy plateau', value: 'R\u03b4 \u2248 3.2 fragments', verdict: 'validates', detail: 'Unden et al. (2019): NV center in diamond shows quantum Darwinism. Classical reality EMERGES from quantum via redundant encoding \u2014 Wheeler\u2019s bit becomes objective.', source: 'Unden et al. PRL 123' },
@@ -17444,7 +17439,7 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'BCS gap ratio universal', value: '2\u0394/kT_c = 3.53 \u00b1 0.02', verdict: 'validates', detail: 'SuperconductorTest.lean: BCS universal prediction 3.528 proved consistent with measurement. Quantum coherence at macroscopic scales. High-T_c YBCO at 92K falsifies simple BCS limits.', source: 'PhysProof.Validation.CondensedMatter.SuperconductorTest' },
         { measurement: 'Muon g-2 anomaly (disjoint)', value: 'Fermilab vs SM PROVED disjoint', verdict: 'proved', detail: 'MuonGMinus2Test.lean: measurement and SM prediction intervals are disjoint (5\u03c3). Possible new physics beyond the Standard Model, formally documented.', source: 'PhysProof.Validation.ParticlePhysics.MuonGMinus2Test' },
       ],
-      whatRemains: 'It from Bit core chain is SORRY-FREE (BF \u2192 gap detector \u2192 It from Bit). BF Turing completeness (register machine simulation) has 1 open sorry. Remaining: constructor theory composition, Born rule from algorithmic probability. 1 open sorry in information track.'
+      whatRemains: "Finite program computations, register-machine simulation and the physical interpretation are separate claims. This overview supplies no current sorry count and no certificate for the full information-to-physics program. Inspect current source and dependency evidence below; permanent admissions remain explicit."
     }
   ];
 
@@ -17760,7 +17755,7 @@ function renderCascade(containerEl, cascadeData, maxVisibleDepth) {
     tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
       + parentInfo + '<br>'
       + 'Status: ' + esc(d.status) + '<br>'
-      + (d.sorry > 0 ? 'Sorrys: ' + d.sorry : 'Fully proved');
+      + (typeof d.sorry !== 'number' ? 'Local sorry count unavailable' : d.sorry > 0 ? 'Local sorrys: ' + d.sorry : 'No local sorry recorded; closure not certified');
     tip.style.left = (event.clientX + 12) + 'px';
     tip.style.top = (event.clientY - 10) + 'px';
     tip.style.opacity = '1';
@@ -17965,31 +17960,64 @@ window.addEventListener('hashchange', function() {
   _tryOpenNodeFromHash();
 });
 
-// Permalink support (session 253 redesign) — #node:DECL_NAME opens inspect panel on load.
-function _tryOpenNodeFromHash() {
-  try {
-    var h = location.hash || '';
-    var m = h.match(/^#node:([\\w.]+)/);
-    if (!m) return;
-    var target = m[1];
-    var found = NODE_MAP[target] || NODES.find(function(n) {
-      if (!n) return false;
-      if (n.label && n.label.replace(/\\s+/g,'_').toLowerCase() === target.toLowerCase()) return true;
-      if (n.file && n.file.replace(/\\.lean$/,'').split('/').pop().toLowerCase() === target.toLowerCase()) return true;
-      return false;
+// Exact source identities survive duplicate basenames and omitted map modules.
+function _graphFileIdentity(value) {
+  value = String(value || '').replace(/\\\\/g, '/').replace(/^\\.\\//, '');
+  if (!value) return '';
+  if (/^PhysProof\\./.test(value) && !/\\.lean$/.test(value)) value = value.split('.').join('/') + '.lean';
+  if (value.indexOf('PhysProof/') !== 0) value = 'PhysProof/' + value;
+  return value;
+}
+
+function resolveGraphNodeReference(target, nodes) {
+  target = String(target || '');
+  nodes = (nodes || []).filter(Boolean);
+  var exactIds = nodes.filter(function(n) { return n.id === target; });
+  var matches = exactIds.length ? exactIds : nodes.filter(function(n) { return n.file && _graphFileIdentity(n.file) === _graphFileIdentity(target); });
+  // Legacy short links are safe only when their basename/label is unique.
+  if (!matches.length && !/[\\/\\\\]/.test(target) && !/^PhysProof\\./.test(target)) {
+    var short = target.replace(/\\.lean$/, '').toLowerCase();
+    matches = nodes.filter(function(n) {
+      return (n.file && n.file.replace(/\\.lean$/, '').split('/').pop().toLowerCase() === short)
+        || (n.label && n.label.replace(/\\s+/g, '_').toLowerCase() === short);
     });
-    if (found) {
-      // Store the node OBJECT (matching focusNode) — renderDetail()
-      // dereferences n.status/n.file/n.label directly, and renderGraph()
-      // reads selectedNode.id; an id string here broke the permalink panel.
-      selectedNode = found;
-      if (currentView !== 'graph') {
-        try { navigateTo('graph'); } catch (_) {}
-      }
-      renderDetail();
-      renderGraph();
-    }
-  } catch (_e) {}
+  }
+  return { status: matches.length === 1 ? 'found' : matches.length ? 'ambiguous' : 'missing', target: target, node: matches.length === 1 ? matches[0] : null, candidates: matches };
+}
+
+var _graphNodeLinkResolution = null;
+function renderGraphNodeLinkNotice() {
+  var r = _graphNodeLinkResolution;
+  var html = '';
+  if (r && r.status !== 'found') {
+    var message = r.status === 'ambiguous' ? 'This link matches several curated nodes. Choose one:' : 'This source identity is not represented in the curated map.';
+    html = '<div role="status" style="padding:10px;color:var(--amber)"><strong>' + message + '</strong> <code>' + esc(r.target) + '</code>'
+      + r.candidates.map(function(n) { return ' <a href="#node:' + encodeURIComponent(n.id) + '">' + esc(n.label || n.id) + ' (' + esc(n.file || n.id) + ')</a>'; }).join('')
+      + ' <a href="/atlas">Browse source declarations in Proof Atlas</a>.</div>';
+  }
+  ['graph-node-link-notice', 'list-node-link-notice'].forEach(function(id) { var slot = document.getElementById(id); if (slot) slot.innerHTML = html; });
+}
+
+function _tryOpenNodeFromHash() {
+  var h = location.hash || '';
+  if (h.indexOf('#node:') !== 0) return;
+  var target = h.slice(6);
+  try { target = decodeURIComponent(target); } catch (_) {}
+  var resolution = resolveGraphNodeReference(target, NODES);
+  _graphNodeLinkResolution = resolution;
+  selectedNode = resolution.node;
+  if (currentView !== 'graph') navigateTo('graph');
+  renderDetail();
+  renderGraph();
+  renderGraphNodeLinkNotice();
+  if (resolution.node) {
+    if (typeof renderDetailInDrawer === 'function') renderDetailInDrawer(true);
+    if (typeof openDrawer === 'function') openDrawer();
+  } else {
+    if (typeof closeDrawer === 'function') closeDrawer();
+    var drawerContent = document.getElementById('detail-drawer-content');
+    if (drawerContent) drawerContent.innerHTML = '<div class="detail-empty">No unique curated node selected</div>';
+  }
 }
 
 // =====================================================// Data fetching & initialization
@@ -19253,25 +19281,26 @@ window.renderLighthouse = function() {
 
   var headlineHtml = '';
   if (latestProved) {
-    headlineHtml = '<strong>Session s' + bestSess + ' Breakthrough:</strong> Proved <code>' + esc(latestProved.sorry.name) + '</code> in <span style="color:var(--cyan)">' + esc(featTitle) + '</span>'
-      + (doneCount ? ' &middot; <span style="color:var(--green)">' + doneCount + ' proved</span> / ' + openCount + ' open' : '');
+    headlineHtml = '<strong>Recorded closure history · session s' + bestSess + ':</strong> <code>' + esc(latestProved.sorry.name) + '</code> in <span style="color:var(--cyan)">' + esc(latestProved.sorry.file || 'file unavailable') + '</span>'
+      + ' <span style="color:var(--text3)">(historical success record; current proof status requires evidence)</span>'
+      + (doneCount ? ' &middot; <span style="color:var(--green)">' + doneCount + ' tracked closures</span> / ' + openCount + ' open' : '');
   } else {
     headlineHtml = '<strong>Autonomous Proof Observatory</strong>'
       + (sessNum ? ' &middot; Session s' + sessNum : '')
-      + (doneCount ? ' &middot; <span style="color:var(--green)">' + doneCount + ' theorems proved</span>' : '')
-      + ' &middot; Explore causal chains from <em>It from Bit</em> to <em>Yang&ndash;Mills</em> &amp; <em>AWARENESS</em>';
+      + (doneCount ? ' &middot; <span style="color:var(--green)">' + doneCount + ' tracked closures</span>' : '')
+      + ' &middot; Explore curated connections from <em>It from Bit</em> to <em>Yang&ndash;Mills</em> &amp; <em>AWARENESS</em>';
   }
 
   var collapsedCls = window._lighthouseCollapsed ? ' is-collapsed' : '';
   var html = '<div class="living-lighthouse' + collapsedCls + '" role="region" aria-label="Living Proof Lighthouse">'
     + '<span class="lh-beacon" aria-hidden="true"></span>'
     + '<div class="lh-body">'
-    + '<span class="lh-kicker">Living Proof</span>'
+    + '<span class="lh-kicker">Recorded research activity</span>'
     + '<div class="lh-headline" id="lh-headline-text">' + headlineHtml + '</div>'
     + '<div class="lh-actions">'
-    + '<button type="button" class="lh-btn lh-btn-amber" data-from="bf_syntax" data-to="ym_mass_gap" onclick="traceGeodesicFromBtn(this)" title="Trace the shortest formal dependency path from Information Theory (Bit) to the Yang-Mills Mass Gap">⟡ Bit &rarr; Mass Gap</button>'
-    + '<button type="button" class="lh-btn" data-from="bf_interpreter" data-to="awareness_capstone" onclick="traceGeodesicFromBtn(this)" title="Trace the self-referential path from BF Interpreter to the AWARENESS theorem">⟡ Self-Ref &rarr; AWARENESS</button>'
-    + '<button type="button" class="lh-btn lh-btn-green" data-node-id="' + esc(featId) + '" onclick="triggerCascadeFromBtn(this)" title="Simulate how proving ' + esc(featTitle) + ' ripples downstream across the dependency graph">✦ Cascade Ripple</button>'
+    + '<button type="button" class="lh-btn lh-btn-amber" data-from="bf_syntax" data-to="ym_mass_gap" onclick="traceGeodesicFromBtn(this)" title="Find a route through curated conceptual links from Bit to Mass Gap; traversal direction is shown with the route">⟡ Bit &rarr; Mass Gap</button>'
+    + '<button type="button" class="lh-btn" data-from="bf_interpreter" data-to="awareness_capstone" onclick="traceGeodesicFromBtn(this)" title="Find curated conceptual connections from BF Interpreter to AWARENESS; these are not extracted Lean imports">⟡ Self-Ref &rarr; AWARENESS</button>'
+    + '<button type="button" class="lh-btn lh-btn-green" data-node-id="' + esc(featId) + '" onclick="triggerCascadeFromBtn(this)" title="Animate curated connections from ' + esc(featTitle) + ' through the conceptual map; this animation does not predict proof completion">✦ Cascade Ripple</button>'
     + '<button type="button" class="lh-btn" onclick="rollProofOracle()" title="Jump to a high-drama theorem node with rich cognitive strategy history">🎲 Surprise Me</button>'
     + '<button type="button" class="lh-btn" onclick="openSessionArtGallery()" title="Open the full-screen gallery of AI-authored session &amp; heartbeat SVG artwork">✦ Art Gallery</button>'
     + '</div>'
@@ -19323,11 +19352,11 @@ var _GEODESIC_ALIASES = {
   bell_chsh: 'bell_test'
 };
 
-function _computeGeodesicBFS(fromId, toId) {
+function _computeGeodesicBFS(fromId, toId, mode) {
   if (!fromId || !toId || typeof EDGES === 'undefined') return null;
   if (fromId === toId) return [fromId];
 
-  // Try directed forward path first, then directed reverse, then undirected
+  // Each traversal is explicit. The caller reports which direction found a route.
   function runBfs(mode) {
     var adj = {};
     for (var i = 0; i < EDGES.length; i++) {
@@ -19373,7 +19402,8 @@ function _computeGeodesicBFS(fromId, toId) {
     return null;
   }
 
-  return runBfs('forward') || runBfs('reverse') || runBfs('undirected');
+  if (mode && ['forward', 'reverse', 'undirected'].indexOf(mode) < 0) return null;
+  return runBfs(mode || 'forward');
 }
 
 window.toggleGeodesicBar = function() {
@@ -19400,13 +19430,16 @@ window.traceGeodesicPath = function(fromId, toId) {
   }
   if (_GEODESIC_ALIASES[fromId]) fromId = _GEODESIC_ALIASES[fromId];
   if (_GEODESIC_ALIASES[toId]) toId = _GEODESIC_ALIASES[toId];
-  // Fallback if node IDs don't exist in NODE_MAP
-  if (typeof NODE_MAP !== 'undefined') {
-    if (!NODE_MAP[fromId] && NODES.length) fromId = NODES[0].id;
-    if (!NODE_MAP[toId] && NODES.length > 1) toId = NODES[NODES.length - 1].id;
+  var available = typeof NODE_MAP !== 'undefined' && NODE_MAP[fromId] && NODE_MAP[toId];
+  var path = null, direction = null;
+  if (available) {
+    ['forward', 'reverse', 'undirected'].some(function(mode) {
+      path = _computeGeodesicBFS(fromId, toId, mode);
+      if (path) { direction = mode; return true; }
+      return false;
+    });
   }
-  var path = _computeGeodesicBFS(fromId, toId);
-  window._activeGeodesic = { fromId: fromId, toId: toId, path: path || [fromId, toId] };
+  window._activeGeodesic = { fromId: fromId, toId: toId, path: path || [], direction: direction, status: !available ? 'missing' : path ? 'found' : 'disconnected' };
   _renderGeodesicStrip();
   _applyGeodesicHighlight();
 };
@@ -19449,8 +19482,8 @@ function _renderGeodesicStrip() {
   var g = window._activeGeodesic;
   var path = g.path || [];
 
-  var optsFrom = '';
-  var optsTo = '';
+  var optsFrom = NODE_MAP[g.fromId] ? '' : '<option selected value="' + esc(g.fromId) + '">Unavailable: ' + esc(g.fromId) + '</option>';
+  var optsTo = NODE_MAP[g.toId] ? '' : '<option selected value="' + esc(g.toId) + '">Unavailable: ' + esc(g.toId) + '</option>';
   var sortedNodes = (typeof NODES !== 'undefined' ? NODES.slice() : []).sort(function(a, b) {
     return (a.phase - b.phase) || String(a.title || a.label || a.id).localeCompare(String(b.title || b.label || b.id));
   });
@@ -19469,15 +19502,22 @@ function _renderGeodesicStrip() {
     var hTitle = String(hn.title || hn.label || hid).replace(/\\n/g, ' ');
     var stCol = hn.status === 'done' ? 'var(--green)' : (hn.status === 'stuck' ? 'var(--red)' : 'var(--amber)');
     var isSel = selectedNode && selectedNode.id === hid;
-    if (h > 0) hopsHtml += '<span class="geodesic-arrow" aria-hidden="true">&rarr;</span>';
+    if (h > 0) {
+      var previous = path[h - 1];
+      var forward = EDGES.some(function(e) { return !(e.simulation && g.fromId !== 'digital_physics' && g.toId !== 'digital_physics') && (e.from || e[0]) === previous && (e.to || e[1]) === hid; });
+      hopsHtml += '<span class="geodesic-arrow" title="Curated edge points ' + (forward ? 'forward' : 'backward') + '">' + (forward ? '&rarr;' : '&larr;') + '</span>';
+    }
     hopsHtml += '<button type="button" class="geodesic-hop' + (isSel ? ' is-endpoint' : '') + '" data-node-id="' + esc(hid) + '" onclick="selectGeodesicHop(this)" title="Inspect ' + esc(hTitle) + ' (Phase ' + esc(String(hn.phase)) + ', ' + esc(hn.status) + ')">'
       + '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:' + stCol + '"></span>'
       + '<span>' + (h + 1) + '. ' + esc(hTitle) + '</span>'
       + '</button>';
   }
 
-  strip.innerHTML = '<div class="geodesic-strip" role="region" aria-label="Causal Geodesic Pathfinder">'
-    + '<span class="geodesic-title">⟡ Geodesic (' + Math.max(0, path.length - 1) + ' hops)</span>'
+  var directionText = { forward: 'following arrows', reverse: 'against arrows', undirected: 'direction ignored' };
+  var summary = g.status === 'missing' ? 'Endpoint unavailable in the curated map.' : !path.length ? 'No route found in the curated map. This does not rule out a source-level relationship.' : 'Curated conceptual route · ' + (path.length - 1) + ' hops · ' + directionText[g.direction] + '. Not extracted Lean imports.';
+  if (path.length && (g.fromId === 'digital_physics' || g.toId === 'digital_physics')) summary += ' Simulation links are eligible.';
+  strip.innerHTML = '<div class="geodesic-strip" role="region" aria-label="Curated connection pathfinder">'
+    + '<span class="geodesic-title" role="status" style="text-transform:none;white-space:normal">⟡ ' + summary + '</span>'
     + '<select id="geodesic-select-from" onchange="onGeodesicSelectChange()" aria-label="Start node" style="background:var(--bg2);color:var(--text-bright);border:1px solid var(--border);border-radius:4px;font-size:10px;padding:2px 5px;max-width:165px;font-family:var(--mono)">' + optsFrom + '</select>'
     + '<span class="geodesic-arrow">&rarr;</span>'
     + '<select id="geodesic-select-to" onchange="onGeodesicSelectChange()" aria-label="Target node" style="background:var(--bg2);color:var(--text-bright);border:1px solid var(--border);border-radius:4px;font-size:10px;padding:2px 5px;max-width:165px;font-family:var(--mono)">' + optsTo + '</select>'
@@ -19487,11 +19527,17 @@ function _renderGeodesicStrip() {
 }
 
 function _applyGeodesicHighlight() {
-  if (!window._activeGeodesic || !window._activeGeodesic.path) return;
+  if (!window._activeGeodesic) return;
   var svg = document.querySelector('#graph-svg svg');
   if (!svg) return;
+  try { _applyGraphFilterOpacity(); } catch (_) {}
+  svg.querySelectorAll('.geodesic-active-node').forEach(function(el) {
+    el.classList.remove('geodesic-active-node');
+    el.style.filter = '';
+  });
   var pathSet = {};
-  var path = window._activeGeodesic.path;
+  var path = window._activeGeodesic.path || [];
+  if (!path.length) return;
   for (var i = 0; i < path.length; i++) pathSet[path[i]] = true;
 
   var groups = svg.querySelectorAll('g.node-group, g[data-id]');
@@ -19530,7 +19576,7 @@ window.triggerCascadeRipple = function(startNodeId) {
     rev[v].push(u);
   }
   var useAdj = (fwd[nid] && fwd[nid].length > 0) ? fwd : rev;
-  var directionLabel = (useAdj === fwd) ? 'downstream' : 'upstream prerequisite';
+  var directionLabel = (useAdj === fwd) ? 'forward-linked' : 'reverse-linked';
 
   var depthMap = {};
   depthMap[nid] = 0;
@@ -19589,7 +19635,7 @@ window.triggerCascadeRipple = function(startNodeId) {
   var hl = document.getElementById('lh-headline-text');
   if (hl && typeof NODE_MAP !== 'undefined' && NODE_MAP[nid]) {
     var stTitle = String(NODE_MAP[nid].title || NODE_MAP[nid].label || nid).replace(/\\n/g, ' ');
-    hl.innerHTML = '✦ <strong>Cascade Ripple from ' + esc(stTitle) + ':</strong> illuminated <span style="color:var(--cyan);font-weight:700">' + totalReached + ' ' + directionLabel + ' modules</span> across ' + (maxD + 1) + ' causal wave hops.';
+    hl.innerHTML = '✦ <strong>Cascade Ripple from ' + esc(stTitle) + ':</strong> illuminated <span style="color:var(--cyan);font-weight:700">' + totalReached + ' ' + directionLabel + ' curated nodes</span> across ' + maxD + ' connection hops. Animation only; no proof completion is inferred.';
   }
 };
 

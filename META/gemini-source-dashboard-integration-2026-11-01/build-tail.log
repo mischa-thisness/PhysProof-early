@@ -1,0 +1,81 @@
+Local full-build log excerpt; the receipt records the full log hash.
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean:604:0: 'PhysProof.FreeScalarKleinGordonRegularization.regularizedCoefficient_eq_zero_on_cylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean:605:0: 'PhysProof.FreeScalarKleinGordonRegularization.coefficientFourier_eq_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean:606:0: 'PhysProof.FreeScalarKleinGordonRegularization.regularizedCoefficient_kleinGordon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean:607:0: 'PhysProof.FreeScalarKleinGordonRegularization.shell_moment_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean:608:0: 'PhysProof.FreeScalarKleinGordonRegularization.contDiff_coefficientFourier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [20514/20519] Ran PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization:irArts
+⚠ [20515/20519] Built PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization (4.7s)
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean -o /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.olean -i /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.ilean -c /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.c --setup /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.setup.json --json
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:431:0: PhysProof.FreeScalarGaussianTimeLocalization.gaussianFourier_eq_damped (m : ℝ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε)
+  (v : OneParticleSpace m hm) (f : SchwartzSpace4) (z : ClassicalParameter) :
+  gaussianFourier m hm ε hε v f z = coefficientFourier m hm (dampedVector m hm ⟨ε, ⋯⟩ v) f z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:432:0: PhysProof.FreeScalarGaussianTimeLocalization.gaussianCoefficient_kleinGordon (m : ℝ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε)
+  (v : OneParticleSpace m hm) (f : SchwartzSpace4) (t : ℝ) (x : Momentum) :
+  deriv (deriv fun s ↦ gaussianCoefficient m hm ε hε v f (s, x)) t -
+        Δ (fun y ↦ gaussianCoefficient m hm ε hε v f (t, y)) x +
+      (2 * Real.pi * m) ^ 2 * gaussianCoefficient m hm ε hε v f (t, x) =
+    0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:433:0: PhysProof.FreeScalarGaussianTimeLocalization.gaussian_cylinder_leakage_scaled (m : ℝ) (hm : 0 < m) (η τ : ℝ)
+  (hη : 0 < η) (hτ : 0 < τ) (v : OneParticleSpace m hm) {T r δ : ℝ} (hδ : 0 < δ)
+  (hvan :
+    ∀ (g : SchwartzSpace4),
+      Function.support ⇑g ⊆ WithLp.ofLp ⁻¹' FreeScalarFiniteTubeGeometry.tube T → (realFunctional m hm v) g = 0)
+  (f : SchwartzSpace4) (hf : tsupport ⇑f ⊆ Metric.closedBall 0 r) (t : ℝ) (x : Momentum) (ht : |t| ≤ T - r - δ)
+  (hx : |x.ofLp 0 - (T + 16)| < 1 / 4 - r ∧ |x.ofLp 1| < 1 / 4 - r ∧ |x.ofLp 2| < 1 / 4 - r) :
+  |gaussianCoefficient m hm (η / (2 * τ)) ⋯ v f (t, x)| ≤
+    ‖v‖ * ‖massShellRestriction m hm f‖ * (√2 * Real.exp (-δ ^ 2 * τ / (4 * η)))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:434:0: PhysProof.FreeScalarGaussianTimeLocalization.positive_mode_survives (m : ℝ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε) :
+  HasCompactSupport ⇑(modeTest m hm) ∧ 0 < gaussianCoefficient m hm ε hε (modeVector m hm) (modeTest m hm) 0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:468:0: 'PhysProof.FreeScalarGaussianTimeLocalization.positive_mode_survives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:469:0: 'PhysProof.FreeScalarGaussianTimeLocalization.gaussian_cylinder_leakage_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:470:0: 'PhysProof.FreeScalarGaussianTimeLocalization.dampedVector_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:471:0: 'PhysProof.FreeScalarGaussianTimeLocalization.gaussianCoefficient_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:472:0: 'PhysProof.FreeScalarGaussianTimeLocalization.gaussianCoefficient_kleinGordon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:473:0: 'PhysProof.FreeScalarGaussianTimeLocalization.gaussianFourier_eq_damped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:474:0: 'PhysProof.FreeScalarGaussianTimeLocalization.dampedVector_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [20516/20519] Ran PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization:irArts
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [20517/20519] Built PhysProof (55s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/PhysProof.lean -o /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/lib/lean/PhysProof.olean -i /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/lib/lean/PhysProof.ilean -c /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/ir/PhysProof.c --setup /home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01/.lake/build/ir/PhysProof.setup.json --json
+warning: PhysProof.lean:1578:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1682:0: -- Found 0 errors in 36713 declarations (plus 29032 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+✔ [20518/20519] Ran PhysProof:irArts
+✔ [20519/20519] Ran PhysProof/PhysProof:default
+Build completed successfully (20519 jobs).

@@ -1,15 +1,15 @@
 {
-  "generated": "2026-10-26T01:15:52.247517+00:00",
+  "generated": "2026-11-01T23:24:08.988065+00:00",
   "census_current": true,
-  "census_generated": "2026-10-26T01:15:31.236715+00:00",
+  "census_generated": "2026-11-01T23:23:01.243458+00:00",
   "raw_headline_done": 650,
-  "trust_weighted_done": 600.7,
-  "trust_ratio": 0.9242,
+  "trust_weighted_done": 601.9,
+  "trust_ratio": 0.926,
   "per_bucket": {
     "genuine": {
-      "count": 565,
+      "count": 567,
       "weight": 1.0,
-      "contribution": 565.0
+      "contribution": 567.0
     },
     "specified": {
       "count": 21,
@@ -32,7 +32,7 @@
       "contribution": 0.0
     },
     "axiom_discharged": {
-      "count": 64,
+      "count": 62,
       "by_level": {
         "-1": {
           "count": 4,
@@ -47,9 +47,9 @@
           "level_name": "Mathlib Debt"
         },
         "4": {
-          "count": 50,
+          "count": 48,
           "weight": 0.4,
-          "contribution": 20.0,
+          "contribution": 19.2,
           "level_name": "Physics Extended"
         },
         "5": {
@@ -59,9 +59,9 @@
           "level_name": "Placeholder"
         }
       },
-      "total_contribution": 29.4,
-      "discharge_findings_total": 63,
-      "weighted_members": 64
+      "total_contribution": 28.6,
+      "discharge_findings_total": 61,
+      "weighted_members": 62
     }
   },
   "weights_used": {
@@ -85,21 +85,21 @@
     {
       "theorem": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1334,
+      "line": 1345,
       "axiom": "",
       "reason": "no exact detector finding"
     },
     {
       "theorem": "cpt_theorem_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1629,
+      "line": 1640,
       "axiom": "jost_cpt_theorem",
       "reason": "unresolved discharge reference"
     },
     {
       "theorem": "cpt_implies_equal_masses_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1748,
+      "line": 1766,
       "axiom": "jost_cpt_theorem",
       "reason": "unresolved discharge reference"
     },

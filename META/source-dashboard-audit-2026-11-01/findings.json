@@ -1,0 +1,96 @@
+{
+  "source_revision": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "scope": "source-to-dashboard presentation audit; no independent full Lean replay",
+  "findings": [
+    {
+      "id": "A01",
+      "priority": "P1",
+      "finding": "Atlas `computeFrontier` treated DEF/STRUCTURE/INSTANCE/OPAQUE/OTHER as pure even when prerequisite `TRST` was non-pure. 51 of 116 advertised candidates have such a direct internal prerequisite.",
+      "repair": "Require known kernel-pure closure for recorded direct internal dependencies and fail closed on missing/malformed evidence. At this snapshot, candidate count becomes 65. This does not enumerate all mathematical prerequisites or promise feasibility."
+    },
+    {
+      "id": "A02",
+      "priority": "P1",
+      "finding": "Graph \u201cproven\u201d meant only done + zero local sorry + zero local axioms. Sixteen such mapped modules have nonstandard transitive closure (9 project-axiom and 7 compiler/native categories).",
+      "repair": "Display local-source facts explicitly. Imported assumptions require separate evidence. Preserve underlying record statuses."
+    },
+    {
+      "id": "A03",
+      "priority": "P1",
+      "finding": "Phase bars called mapped records \u201ccomplete\u201d; THE PRIZE displayed 10/10. Live Pulse calculated 99% of the path from Brainfuck to Yang\u2013Mills from 650 closures and a registry total of 9.",
+      "repair": "Label phase bars as mapped-record accounting. Remove scientific completion percentages from Pulse."
+    },
+    {
+      "id": "A04",
+      "priority": "P1",
+      "finding": "The pathfinder fabricated `[from,to]` when BFS returned no route and replaced missing endpoints with arbitrary first/last nodes. It tried reverse/undirected links while describing a formal dependency route.",
+      "repair": "Preserve missing/disconnected results. State curated conceptual edge type and traversal direction; show actual edge arrows."
+    },
+    {
+      "id": "A05",
+      "priority": "P1",
+      "finding": "Static Tsirelson narrative claimed the universal quantum bound `S \u2264 2\u221a2` was proved. `BellTheorem.lean:381` proves a numerical identity and comparison, without quantifying over states/operators.",
+      "repair": "Replace with the actual arithmetic theorem scope."
+    },
+    {
+      "id": "A06",
+      "priority": "P1",
+      "finding": "Static Bekenstein narrative claimed the physical entropy bound was fully proved. `bekenstein_constrains_spectrum` unfolds an assumed bound; the source explicitly says physical realizability is absent from its type.",
+      "repair": "Describe conditional/model inequalities and their explicit premises."
+    },
+    {
+      "id": "A07",
+      "priority": "P1",
+      "finding": "Static Kolmogorov narrative reported `K(hasGap) \u2264 95 bits/characters`. `K_hasGap_bounded` counts 29 top-level AST nodes \u226495; the flat program has 102 instructions.",
+      "repair": "Use AST-node units and state that this declaration is not a Kolmogorov-complexity bound."
+    },
+    {
+      "id": "A08",
+      "priority": "P1",
+      "finding": "Yang\u2013Mills phase prose gave a stronger simplified type and said the unconditional companion remained sorry. Current source packages premises in the conditional theorem and invokes an explicit construction axiom in its companion.",
+      "repair": "Explain specification versus axiom discharge; retain the unproved construction/action-identification obligations."
+    },
+    {
+      "id": "A09",
+      "priority": "P2",
+      "finding": "Live Pulse ignored its already-filtered arguments and read the global event ring. A two-investigation fixture produced \u201c2 proofs this session\u201d for a one-event selection. A session-end event could yield \u201cSession active.\u201d",
+      "repair": "Use filtered events, show attribution/date, and describe recorded events without inferring liveness."
+    },
+    {
+      "id": "A10",
+      "priority": "P2",
+      "finding": "Lighthouse selected the latest historical success and said \u201cProved\u201d an opaque `BoseFockSpace`; the source record itself says it was already sorry-free and not a sorry closure.",
+      "repair": "Present historical success records as dated research history, with file identity and evidence caveat."
+    },
+    {
+      "id": "A11",
+      "priority": "P2",
+      "finding": "Atlas linked to graph by basename. Across 1,116 modules, 497 links had no target and five resolved to the wrong file. Examples: Wheeler/Basic \u2192 UnboundedOperator/Basic; CyclicUniverse/Spectrum \u2192 UnboundedOperator/Spectrum.",
+      "repair": "Encode the full file path. Resolver uses exact IDs/file paths; legacy short names resolve only when unique, otherwise show choice/missing state."
+    },
+    {
+      "id": "A12",
+      "priority": "P2",
+      "finding": "Curated graph represents 617 of 1,116 source modules (499 omitted); only 1,501 of 2,322 import edges have mapped endpoints (821 omitted). Coverage was implicit.",
+      "repair": "Add dynamic module/import coverage and an Atlas link. \u201cEligible for overlay\u201d does not claim every edge is visible under every filter."
+    },
+    {
+      "id": "A13",
+      "priority": "P2",
+      "finding": "Named declaration scanner truncated 149 Unicode names and 4 question-mark suffixes, mishandled two universe-suffix dots, omitted 15 declarations, and misqualified scopes after `mutual`/noncomputable sections.",
+      "repair": "Pinned-grammar lexical repair. Final delta: 155 spelling corrections, 442 namespace-prefix corrections, 587 distinct changed rows, 15 additions, zero removals. Corpus diff and fixtures retained by scanner worker."
+    },
+    {
+      "id": "A14",
+      "priority": "P2",
+      "finding": "Static \u201cwhat remains\u201d text referenced six GUT holes, one BF hole, one information hole, and old named spectral blockers.",
+      "repair": "Remove unmaintained live-count assertions; describe scientific scope and link current declarations/evidence."
+    },
+    {
+      "id": "A15",
+      "priority": "P2",
+      "finding": "Prose source links seeded uniqueness from an incomplete basename map. Before the full declaration index loaded, ambiguous `PortChecks.lean`, `Model.lean`, `HydrogenDiracEnclosure.lean`, and `PhysProof.lean` could choose one of several source files.",
+      "repair": "Resolve bare names only against the complete declaration file inventory, cache by index identity, and preserve explicit-path links. Test delayed readiness, duplicate basenames, and index refresh."
+    }
+  ]
+}

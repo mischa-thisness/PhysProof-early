@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "task": "source-dashboard-audit-2026-11-01",
+  "author": "Codex source-dashboard auditor",
+  "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "branch": "codex/source-dashboard-audit-2026-11-01",
+  "scope": "META/source-dashboard-audit-2026-11-01",
+  "report": "META/source-dashboard-audit-2026-11-01/report.md",
+  "validation": "META/source-dashboard-audit-2026-11-01/validation.json",
+  "findings": "META/source-dashboard-audit-2026-11-01/findings.json",
+  "repair_submissions": [
+    {
+      "tasks": ["decl-index-unicode-2026-11-01"],
+      "branch": "codex/decl-index-unicode-2026-11-01",
+      "commit": "a217bdb0b343ac4f4cbed016e720096808629af4",
+      "report": "META/decl-index-unicode-2026-11-01/report.md",
+      "evidence": "META/decl-index-unicode-2026-11-01/source-audit.json",
+      "status": "signed, pushed, registry submitted; bounded peer review completed",
+      "checks": ["10 scanner regressions pass", "9 source-audit command receipts exit 0", "587 distinct corpus rows corrected, 15 additions, zero removals", "normal hooks passed"],
+      "integration_requirement": "Regenerate the declaration index from landed source; lexical extraction remains distinct from compiler census."
+    },
+    {
+      "tasks": ["atlas-frontier-truthfulness-2026-11-01", "atlas-frontier-glossary-2026-11-01"],
+      "branch": "codex/atlas-frontier-truthfulness-2026-11-01",
+      "commit": "888e99b28bd166effae7c560c191aa72d476dfa8",
+      "report": "META/atlas-frontier-truthfulness-2026-11-01/report.md",
+      "evidence": "META/atlas-frontier-truthfulness-2026-11-01/validation.json",
+      "status": "signed, pushed, both registry tasks submitted; bounded peer review completed",
+      "checks": ["99 frontier cases pass", "6 exact navigation cases pass", "27/27 public-payload workspace browser checks pass", "62 fixture render checks pass, 2 soft omissions", "final local structural smoke passes", "normal hooks and JS validation pass", "glossary generation and semantic links pass"],
+      "limitations": ["Full public-payload render incomplete: Puppeteer Promise was collected during book/camera synchronization", "Inherited glossary coverage failure unchanged: 249 hard and 346 advisory findings"],
+      "integration_requirement": "Publish with the sibling live/graph full-path receiver. Renew source review hashes only from verified integrated content."
+    },
+    {
+      "tasks": ["live-graph-truthfulness-2026-11-01"],
+      "branch": "codex/live-graph-truthfulness-2026-11-01",
+      "commit": "507760a23ec56f8270b92c9e068c6d8857aab645",
+      "source_commit": "84f16847550d5d129b619f3238c9400cf06a433b",
+      "report": "META/live-graph-truthfulness-2026-11-01/report.md",
+      "evidence": "META/live-graph-truthfulness-2026-11-01/validation.json",
+      "status": "signed, pushed, registry submitted; bounded peer review completed",
+      "checks": ["18 truthfulness regressions pass", "desktop and phone browser checks pass", "23 graph interactions pass", "16 smoke assertions pass", "20 source-viewer checks pass", "source-reference resolution, continuity, vitals and SPA suites pass", "normal hook prebuild/bundle passed"],
+      "limitations": ["Local test smoke bundle used SKIP_PREBUILD=1; that fixture is not a deployable publication", "No combined three-branch release gate or public readback of the repairs"],
+      "integration_requirement": "Land with Atlas full-path sender; verify complete-file-index readiness, exact links, ambiguous/missing links and phone drawer behavior in the assembled app."
+    }
+  ],
+  "parent_verification": {
+    "remote_branch_tips": "All three exact remote tips verified with git ls-remote",
+    "signatures": "All three submitted tip signatures report G",
+    "lean_changes": "No .lean path differs from the fixed base in any repair submission",
+    "live_receipt_binding": "Both client-app.js and targeted test SHA-256 values match the exact submitted tree",
+    "public_source": "Two complete reads each matched all 1117 files; last completed 2026-11-01T23:05:59.145568+00:00",
+    "baseline_dashboard_suite": "make test-dashboard passed",
+    "full_freshness": "exit 2: 21 OK, 5 inconclusive, 1 instrument row; 3 instrument failures; incomplete private compiled/publish evidence"
+  },
+  "publication_group": ["888e99b28bd166effae7c560c191aa72d476dfa8", "507760a23ec56f8270b92c9e068c6d8857aab645"],
+  "remaining_release_steps": [
+    "Named integrator reviews and lands the fixed submitted SHAs, recording each registry integration; do not cherry-pick an obsolete intermediate scanner commit alone.",
+    "Regenerate the declaration index and canonical derived stores using the integrated source and complete source-bound build evidence.",
+    "Run the combined dashboard suite, targeted regressions, Atlas sender/receiver browser checks and final build/smoke. Preserve the independent exact-source Lean acceptance task's separate receipt.",
+    "Resolve or explicitly disposition the incomplete full Atlas render and inherited glossary review gate; do not claim every gate passed.",
+    "Deploy code and publish data through the named integrator, then verify public source revision, index spellings/namespace identities, Atlas frontier, graph links/coverage, Live attribution and scientific prose.",
+    "Run full live/shipped/fresh validation from the publishing checkout with its compiled artifacts and ship receipts before declaring the release current."
+  ],
+  "preservation": {
+    "lean_statements": "unchanged",
+    "axioms_and_permanent_admissions": "unchanged",
+    "work_accounting_taxonomy": "unchanged",
+    "main_checkout": "not edited by this audit",
+    "integration_or_publication": "not performed by this audit",
+    "independent_lean_replay": "not performed by this audit"
+  }
+}

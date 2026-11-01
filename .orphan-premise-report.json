@@ -1,11 +1,11 @@
 {
-  "generated": "2026-10-25T23:46:47.240807+00:00",
+  "generated": "2026-11-01T23:24:33.935750+00:00",
   "root": "PhysProof",
   "findings": [
     {
       "name": "PhysProof.Analysis.hilbertSchmidt_isCompact",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 284,
+      "line": 285,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -25,7 +25,7 @@
           "binder": "hhs : IsHilbertSchmidt T",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/HilbertSchmidt.lean:173",
+          "defined_at": "PhysProof/Analysis/HilbertSchmidt.lean:174",
           "defined_kind": "def"
         }
       ],
@@ -34,7 +34,7 @@
     {
       "name": "PhysProof.hardware_preserves_gap_detection",
       "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
-      "line": 127,
+      "line": 134,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -54,7 +54,7 @@
           "binder": "hspec : HardwareSpec execute",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:120",
+          "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:127",
           "defined_kind": "def"
         }
       ],
@@ -150,7 +150,7 @@
     {
       "name": "PhysProof.born_rule_preserved",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 326,
+      "line": 346,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -170,7 +170,7 @@
           "binder": "_hschrod : schrodingerWavefunction m hm V \u03c8",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:296",
+          "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:312",
           "defined_kind": "def"
         }
       ],
@@ -382,7 +382,7 @@
     {
       "name": "Seminorm.innerProd_add_left",
       "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
-      "line": 635,
+      "line": 636,
       "kind": "lemma",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -411,7 +411,7 @@
     {
       "name": "Seminorm.innerProd_sum_left",
       "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
-      "line": 651,
+      "line": 652,
       "kind": "lemma",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -440,7 +440,7 @@
     {
       "name": "Seminorm.innerProd_smul_left",
       "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
-      "line": 684,
+      "line": 685,
       "kind": "lemma",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -469,7 +469,7 @@
     {
       "name": "Seminorm.sq_add_of_innerProd_eq_zero",
       "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
-      "line": 703,
+      "line": 704,
       "kind": "lemma",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -730,7 +730,7 @@
     {
       "name": "PhysProof.clustering_squared_bound",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1197,
+      "line": 1646,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -750,7 +750,7 @@
           "binder": "hclust : ExponentialClustering m \u03b7",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1081",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1530",
           "defined_kind": "def"
         }
       ],
@@ -759,7 +759,7 @@
     {
       "name": "PhysProof.massGap_implies_clustering_implies_recovery",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1258,
+      "line": 1707,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -779,7 +779,7 @@
           "binder": "hclust : ExponentialClustering m \u03b7",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1081",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1530",
           "defined_kind": "def"
         }
       ],
@@ -788,7 +788,7 @@
     {
       "name": "PhysProof.WilsonEvenTorusLinkReflection.crossingPlaqEven_not_positive",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
-      "line": 691,
+      "line": 695,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -808,7 +808,7 @@
           "binder": "hp : CrossingPlaqEven m \u03bd p",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean:665",
+          "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean:669",
           "defined_kind": "def"
         }
       ],
@@ -817,7 +817,7 @@
     {
       "name": "PhysProof.WilsonEvenTorusReflection.boundaryPlaqEven_support",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
-      "line": 344,
+      "line": 350,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -837,7 +837,7 @@
           "binder": "hp : BoundaryPlaqEven m \u03bd p",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean:317",
+          "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean:323",
           "defined_kind": "def"
         }
       ],
@@ -871,6 +871,180 @@
         }
       ],
       "signature_preview": "(\u03bd : Fin 4) (p : TorusPlaq 4 4) (hp : BoundaryPlaq \u03bd p) (i : Fin 4) : Boundary \u03bd (plaqTuple p i).1 := by rcases hp with \u27e8hd, hx\u27e9 have hd1 : p.2.1.1 \u2260 \u03bd := fun h => hd (Or.inl h) have hd2 : p.2.1.2 \u2260 \u03bd := fun h => hd (Or."
+    },
+    {
+      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.uniform_covariance_of_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 164,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : regionAlgebra m hm O) (B : regionAlgebra m hm V) (hlocal : V \u2286 causalComplement O) (d : \u211d) (hd :"
+    },
+    {
+      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.public_uniform_covariance_of_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 195,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : (theory m hm).net.algebra O) (B : (theory m hm).net.algebra V) (hlocal : V \u2286 causalComplement O)"
+    },
+    {
+      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.hasMassGap_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 214,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (h\u0394 : 0 < \u0394) (hC : 0 < C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : (theory m hm).hasMassGap \u0394 := by refine \u27e8h\u0394, 16 * C, mul_pos (by norm_num) hC, ?_\u27e9 exact fun O V A B hlocal d hd "
+    },
+    {
+      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.causallyComplete_uniform_covariance_of_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 242,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
+          "base": "CausallyCompleteBoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : regionAlgebra m hm O) (B : regionAlgebra m hm V) (hlocal : V \u2286 causalComplement "
+    },
+    {
+      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.public_causallyComplete_uniform_covariance_of_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 275,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
+          "base": "CausallyCompleteBoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : (theory m hm).net.algebra O) (B : (theory m hm).net.algebra V) (hlocal : V \u2286 cau"
+    },
+    {
+      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.hasCausallyCompleteMassGap_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 296,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
+          "base": "CausallyCompleteBoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (h\u0394 : 0 < \u0394) (hC : 0 < C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C) : (theory m hm).hasCausallyCompleteMassGap \u0394 := by refine \u27e8h\u0394, 16 * C, mul_pos (by norm_num) hC, ?_"
     },
     {
       "name": "PhysProof.CoulombDirac.finiteLaguerre_equation",
@@ -928,12 +1102,12 @@
           "defined_kind": "def"
         }
       ],
-      "signature_preview": "{N : \u2115} (hN : SupportedRadialDegree N) (g l : \u211d) : (finiteLaguerre N g l).natDegree \u2264 N := by rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;> compute_degree!"
+      "signature_preview": "{N : \u2115} (hN : SupportedRadialDegree N) (g l : \u211d) : (finiteLaguerre N g l).natDegree \u2264 N := by rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;> simp only [\u2190 map_mul, \u2190 map_add, \u2190 map_ofNat] <;> com"
     },
     {
       "name": "PhysProof.CoulombDirac.finiteLaguerre_top",
       "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
-      "line": 123,
+      "line": 124,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -962,7 +1136,7 @@
     {
       "name": "PhysProof.CoulombDirac.finiteLaguerre_constant_ne_zero",
       "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
-      "line": 129,
+      "line": 130,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -991,7 +1165,7 @@
     {
       "name": "PhysProof.CoulombDirac.finitePolynomialLevel_degree",
       "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
-      "line": 250,
+      "line": 251,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -1123,7 +1297,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1212,7 +1386,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1271,7 +1445,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1311,7 +1485,7 @@
     {
       "name": "PhysProof.invariance_theorem",
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 406,
+      "line": 429,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1331,7 +1505,7 @@
           "binder": "U\u2081 U\u2082 : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -1341,7 +1515,7 @@
           "binder": "hsim\u2081\u2082 : CanSimulate U\u2081 U\u2082 c\u2081\u2082",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:344",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:366",
           "defined_kind": "def"
         }
       ],
@@ -1438,7 +1612,7 @@
     {
       "name": "PhysProof.ComputableReal.toReal_pos_of_eventually_positive",
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 514,
+      "line": 515,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1468,7 +1642,7 @@
           "binder": "h : x.isEventuallyPositive",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean:510",
+          "defined_at": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean:511",
           "defined_kind": "def"
         }
       ],
@@ -1477,7 +1651,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1074,
+      "line": 1078,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1497,7 +1671,7 @@
           "binder": "sd : SchmidtDecomposition d H_S H_E",
           "state": "supplied",
           "producer_count": 4,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:194",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:199",
           "defined_kind": "structure"
         },
         {
@@ -1507,7 +1681,7 @@
           "binder": "henv_axiom : EnvarianceAxiom d prob sd",
           "state": "supplied",
           "producer_count": 1,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:975",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:980",
           "defined_kind": "def"
         },
         {
@@ -1517,7 +1691,7 @@
           "binder": "hfine : FineGrainingAxiom d prob sd",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1045",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1050",
           "defined_kind": "def"
         }
       ],
@@ -1526,7 +1700,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.quantum_darwinism_implies_born_rule",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1117,
+      "line": 1124,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1556,7 +1730,7 @@
           "binder": "sd : SchmidtDecomposition d H_S H_E",
           "state": "supplied",
           "producer_count": 4,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:194",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:199",
           "defined_kind": "structure"
         },
         {
@@ -1566,7 +1740,7 @@
           "binder": "henv_axiom : EnvarianceAxiom d prob sd",
           "state": "supplied",
           "producer_count": 1,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:975",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:980",
           "defined_kind": "def"
         },
         {
@@ -1576,7 +1750,7 @@
           "binder": "hfine : FineGrainingAxiom d prob sd",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1045",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1050",
           "defined_kind": "def"
         }
       ],
@@ -1722,7 +1896,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1801,7 +1975,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -1841,7 +2015,7 @@
     {
       "name": "PhysProof.yang_mills_it_from_bit",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 875,
+      "line": 909,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1860,7 +2034,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 20,
+          "producer_count": 21,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -1871,7 +2045,7 @@
           "binder": "qft : WightmanTheory (yangMillsFieldContent G) H_space",
           "state": "supplied",
           "producer_count": 3,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:461",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:466",
           "defined_kind": "structure"
         },
         {
@@ -1881,7 +2055,7 @@
           "binder": "hgap : qft.hasMassGap \u0394",
           "state": "supplied",
           "producer_count": 52,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:447",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:811",
           "defined_kind": "def"
         },
         {
@@ -2108,7 +2282,7 @@
     {
       "name": "Seminorm.sq_sum_orthonormal",
       "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
-      "line": 717,
+      "line": 718,
       "kind": "lemma",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2145,9 +2319,9 @@
       "signature_preview": "(R : Seminorm \u211d E) (hR : R.IsHilbertian) {N : \u2115} (v : Fin N \u2192 E) (hv : R.IsOrthonormalSeq v) (a : Fin N \u2192 \u211d) : R (\u2211 j, a j \u2022 v j) ^ 2 = \u2211 j, a j ^ 2 := by induction N with | zero => simp | succ n ih => rw [Fin.sum_univ_c"
     },
     {
-      "name": "<example@808>",
+      "name": "<example@809>",
       "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
-      "line": 808,
+      "line": 809,
       "kind": "example",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2586,7 +2760,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -2655,7 +2829,7 @@
     {
       "name": "PhysProof.kolmogorov_simulate_le",
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 355,
+      "line": 377,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2675,7 +2849,7 @@
           "binder": "U V : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -2685,7 +2859,7 @@
           "binder": "hsim : CanSimulate U V c",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:344",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:366",
           "defined_kind": "def"
         }
       ],
@@ -2772,7 +2946,7 @@
     {
       "name": "PhysProof.K_bits_injective_of_universal",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 378,
+      "line": 390,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2792,7 +2966,7 @@
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -2802,7 +2976,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:382",
           "defined_kind": "def"
         }
       ],
@@ -2811,7 +2985,7 @@
     {
       "name": "PhysProof.compressible_at_length_bounded",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 399,
+      "line": 411,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2831,7 +3005,7 @@
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -2841,7 +3015,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:382",
           "defined_kind": "def"
         }
       ],
@@ -2850,7 +3024,7 @@
     {
       "name": "PhysProof.compressible_at_length_bounded_pow",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 414,
+      "line": 426,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2870,7 +3044,7 @@
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -2880,7 +3054,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:382",
           "defined_kind": "def"
         }
       ],
@@ -2889,7 +3063,7 @@
     {
       "name": "PhysProof.kraft_counting_restricted",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 457,
+      "line": 469,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2909,7 +3083,7 @@
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -2919,7 +3093,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:382",
           "defined_kind": "def"
         }
       ],
@@ -2928,7 +3102,7 @@
     {
       "name": "PhysProof.mlrandom_implies_incompressible",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 586,
+      "line": 605,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2948,7 +3122,7 @@
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -2967,7 +3141,7 @@
     {
       "name": "PhysProof.MLRandom_implies_EffectiveMLRandom",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 640,
+      "line": 661,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -2987,7 +3161,7 @@
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
           "producer_count": 5,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:165",
           "defined_kind": "structure"
         },
         {
@@ -3828,7 +4002,7 @@
           "bracket": "(",
           "binder": "hsa : H_crystal.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -3878,7 +4052,7 @@
     {
       "name": "PhysProof.WightmanTheory.isNonGaussian_implies_field_nonzero",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1268,
+      "line": 1276,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -3898,7 +4072,7 @@
           "binder": "qft : WightmanTheory FI H",
           "state": "supplied",
           "producer_count": 3,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:461",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:466",
           "defined_kind": "structure"
         },
         {
@@ -3908,7 +4082,7 @@
           "binder": "hng : qft.isNonGaussian",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1172",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1180",
           "defined_kind": "def"
         }
       ],
@@ -3917,7 +4091,7 @@
     {
       "name": "PhysProof.stationary_states_orthogonal",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 265,
+      "line": 281,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -3947,7 +4121,7 @@
           "binder": "h\u2081 : isStationaryState T \u03c6\u2081 E\u2081",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:260",
+          "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:276",
           "defined_kind": "def"
         }
       ],
@@ -3985,7 +4159,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -4064,7 +4238,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -4133,7 +4307,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -4202,7 +4376,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 103,
+          "producer_count": 104,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:325",
           "defined_kind": "def"
         },
@@ -4232,7 +4406,7 @@
     {
       "name": "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 905,
+      "line": 939,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -4251,7 +4425,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 20,
+          "producer_count": 21,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -4262,7 +4436,7 @@
           "binder": "qft : WightmanTheory (yangMillsFieldContent G) H_space",
           "state": "supplied",
           "producer_count": 3,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:461",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:466",
           "defined_kind": "structure"
         },
         {
@@ -4272,7 +4446,7 @@
           "binder": "hgap : qft.hasMassGap \u0394",
           "state": "supplied",
           "producer_count": 52,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:447",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:811",
           "defined_kind": "def"
         },
         {
@@ -4974,7 +5148,7 @@
           "defined_kind": "class"
         }
       ],
-      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] : IsProbabilityMeasure (\u03bd.map (measurableProjection (E := E))) := Measure.isProbabilityMeasure_map measurable_measurable"
+      "signature_preview": "[SeparableSpace E] [IsHilbertNuclear E] [Nonempty E] (\u03bd : Measure (E \u2192 \u211d)) [IsProbabilityMeasure \u03bd] : IsProbabilityMeasure (\u03bd.map (measurableProjection (E := E))) := inferInstance"
     },
     {
       "name": "PhysProof.charFunctional_map_projection",
@@ -5092,8 +5266,28 @@
       "base": "IsUniversal",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
+      "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:382",
       "consumer_count": 4,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+      "base": "BoundedCovarianceEstimate",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+      "consumer_count": 3,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
+      "base": "CausallyCompleteBoundedCovarianceEstimate",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
+      "consumer_count": 3,
       "producer_count": 0,
       "is_opaque_prop": false
     },
@@ -5112,7 +5306,7 @@
       "base": "CanSimulate",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:344",
+      "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:366",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5132,7 +5326,7 @@
       "base": "ExponentialClustering",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1081",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1530",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5182,7 +5376,7 @@
       "base": "FineGrainingAxiom",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1045",
+      "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1050",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5212,7 +5406,7 @@
       "base": "IsHilbertSchmidt",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Analysis/HilbertSchmidt.lean:173",
+      "defined_at": "PhysProof/Analysis/HilbertSchmidt.lean:174",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5292,7 +5486,7 @@
       "base": "isEventuallyPositive",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean:510",
+      "defined_at": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean:511",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5322,7 +5516,7 @@
       "base": "HardwareSpec",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:120",
+      "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:127",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5402,7 +5596,7 @@
       "base": "isNonGaussian",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1172",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1180",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5412,7 +5606,7 @@
       "base": "CrossingPlaqEven",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean:665",
+      "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean:669",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5422,7 +5616,7 @@
       "base": "BoundaryPlaqEven",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean:317",
+      "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean:323",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5442,7 +5636,7 @@
       "base": "isStationaryState",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:260",
+      "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:276",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -5452,60 +5646,64 @@
       "base": "schrodingerWavefunction",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:296",
+      "defined_at": "PhysProof/Physics/Quantum/SchrodingerEquation.lean:312",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 327,
-    "total_occurrences": 14515,
+    "distinct_symbols": 335,
+    "total_occurrences": 15784,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1286
-      ],
-      [
-        "Finset",
-        864
-      ],
-      [
-        "List",
-        850
+        1526
       ],
       [
         "Set",
-        826
+        984
+      ],
+      [
+        "Finset",
+        877
+      ],
+      [
+        "List",
+        866
       ],
       [
         "Measurable",
-        564
-      ],
-      [
-        "h",
-        426
-      ],
-      [
-        "Fintype",
-        412
+        582
       ],
       [
         "Matrix",
-        407
+        550
+      ],
+      [
+        "MState",
+        494
+      ],
+      [
+        "h",
+        432
       ],
       [
         "MeasurableSet",
-        395
+        429
+      ],
+      [
+        "Fintype",
+        426
       ],
       [
         "NormedAddCommGroup",
-        374
+        377
       ],
       [
         "EuclideanSpace",
-        351
+        357
       ],
       [
         "Nat",
@@ -5513,55 +5711,51 @@
       ],
       [
         "InnerProductSpace",
-        338
+        339
       ],
       [
         "Measure",
-        316
-      ],
-      [
-        "MState",
-        268
+        328
       ],
       [
         "TopologicalSpace",
-        255
+        259
       ],
       [
         "CompleteSpace",
-        238
+        239
       ],
       [
         "DecidableEq",
-        229
+        238
       ],
       [
         "\u03b9",
-        188
+        224
+      ],
+      [
+        "ProbDistribution",
+        209
+      ],
+      [
+        "Continuous",
+        197
       ],
       [
         "NeZero",
         187
       ],
       [
-        "Continuous",
-        184
-      ],
-      [
         "Bool",
-        134
+        186
       ],
       [
-        "Group",
-        129
-      ],
-      [
-        "ProbDistribution",
-        127
+        "POVM",
+        152
       ],
       [
         "\u03b1",
-        123
+        124
       ],
       [
         "Option",
@@ -5569,7 +5763,7 @@
       ],
       [
         "IsProbabilityMeasure",
-        120
+        121
       ],
       [
         "P",
@@ -5577,7 +5771,7 @@
       ],
       [
         "Integrable",
-        107
+        109
       ],
       [
         "UInt8",
@@ -5586,21 +5780,21 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 213,
-    "total_occurrences": 6839,
+    "distinct_symbols": 259,
+    "total_occurrences": 8292,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1208
+        1225
       ],
       [
         "E",
-        516
+        523
       ],
       [
         "L",
-        357
+        374
       ],
       [
         "State",
@@ -5608,39 +5802,55 @@
       ],
       [
         "Site",
-        249
+        252
       ],
       [
         "ConfigSpace",
-        220
+        222
       ],
       [
         "BoseFockSpace",
-        179
+        198
       ],
       [
         "SchwartzSpace4",
-        138
+        196
       ],
       [
-        "K",
-        136
+        "MinkowskiSpace",
+        174
+      ],
+      [
+        "regionAlgebra",
+        148
+      ],
+      [
+        "Space",
+        146
+      ],
+      [
+        "Group",
+        141
       ],
       [
         "Momentum",
-        124
+        141
+      ],
+      [
+        "K",
+        140
       ],
       [
         "F",
-        103
+        104
+      ],
+      [
+        "C",
+        98
       ],
       [
         "SpinLabel",
         94
-      ],
-      [
-        "Space",
-        90
       ],
       [
         "Stmt",
@@ -5651,8 +5861,16 @@
         90
       ],
       [
+        "PoincareCover",
+        89
+      ],
+      [
         "GaugeGroup",
-        82
+        84
+      ],
+      [
+        "Vec",
+        81
       ],
       [
         "Configuration",
@@ -5667,12 +5885,16 @@
         78
       ],
       [
-        "PoincareCover",
-        74
+        "Spacetime",
+        75
       ],
       [
-        "Spacetime",
-        74
+        "unitaryGroup",
+        72
+      ],
+      [
+        "OneParticleSpace",
+        68
       ],
       [
         "SpecialUnitaryGroup",
@@ -5681,39 +5903,11 @@
       [
         "S2",
         64
-      ],
-      [
-        "QuaternionSphere",
-        58
-      ],
-      [
-        "unitary",
-        57
-      ],
-      [
-        "A",
-        54
-      ],
-      [
-        "domain",
-        54
-      ],
-      [
-        "Spin",
-        52
-      ],
-      [
-        "Aut",
-        52
-      ],
-      [
-        "G",
-        51
       ]
     ]
   },
   "placeholder_only_symbols": {
-    "count": 51,
+    "count": 50,
     "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
     "symbols": [
       "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite",
@@ -5742,7 +5936,6 @@
       "PhysProof.Pregeometry.LawWithoutLawHolds",
       "PhysProof.Pregeometry.MalamentTheoremHolds",
       "PhysProof.Pregeometry.MeraEntanglementAreaLawHolds",
-      "PhysProof.Pregeometry.MyrheimMeyer2dHolds",
       "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds",
       "PhysProof.Pregeometry.ReggeParallelsWilsonHolds",
       "PhysProof.Pregeometry.RideoutSorkinClassificationHolds",
@@ -5770,29 +5963,29 @@
     ]
   },
   "stats": {
-    "files_scanned": 1033,
-    "declarations_parsed": 32049,
-    "prop_valued_defs": 137,
-    "prop_def_unfoldings": 157,
-    "definition_sites": 6725,
-    "producer_symbols": 1890,
-    "theorems_with_premises": 12509,
+    "files_scanned": 1116,
+    "declarations_parsed": 35336,
+    "prop_valued_defs": 152,
+    "prop_def_unfoldings": 182,
+    "definition_sites": 7320,
+    "producer_symbols": 1995,
+    "theorems_with_premises": 14044,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 6839,
-    "placeholder_only_symbols": 51,
+    "data_alias_premises_skipped": 8292,
+    "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
-    "findings_total": 124,
+    "findings_total": 130,
     "by_tier": {
-      "unreachable_theorem": 35,
+      "unreachable_theorem": 41,
       "premise_currently_unsuppliable": 67,
       "instance_premise_no_instance": 22
     },
     "by_severity": {
-      "high": 35,
+      "high": 41,
       "medium": 67,
       "low": 22
     },
-    "closed_unreachable": 35,
+    "closed_unreachable": 41,
     "done_and_unreachable": 6
   }
 }
