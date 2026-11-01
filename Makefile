@@ -584,7 +584,6 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-unified-build-receipts.py
 	@python3 tests/validation-axiom-evidence.py
 	@python3 tests/test-deploy-ordering-guard.py
-	@python3 tests/test-unified-validation.py
 	@python3 tests/test-gitleaks-config.py
 	@python3 tests/test-prune-worktrees-safety.py
 	@python3 tests/test-seats.py
@@ -618,8 +617,11 @@ test: test-bound-widening honesty-self-test
 	@node tests/session-continuity-rendering.js
 	@node tests/session-continuity-browser.js
 	@node tests/dashboard-worker-memos.mjs
+	@node tests/search-index-shards.mjs
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
+	@# Red on main (dashboard audit, 2026-10-31): last, so it cannot hide the checks above.
+	@python3 tests/test-unified-validation.py
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"
 
@@ -664,7 +666,6 @@ test-dashboard:
 	@python3 tests/physics-metrics.py
 	@node tests/dashboard-surfaces.mjs
 	@node tests/validation-as-proof-test.js
-	@node tests/search-index-shards.mjs
 	@python3 tests/search-index-upload.py
 	@echo "Dashboard tests green"
 
