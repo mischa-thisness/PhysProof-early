@@ -1,0 +1,37 @@
+{
+  "author": "Codex finite Page-Wootters worker",
+  "session": null,
+  "task": "page-wootters-finite-hamiltonian-2026-10-26",
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "source_sha256": "b55a2a230bb496da6e30bc42ff23e0e443565f4b574118805ca17cc192d65418",
+  "result": "Generic genuinely rectangular finite Page-Wootters dynamics from the actual Hamiltonian constraint: joint stationarity, bra-conditioned evolution/real Schrodinger derivative, earned Born bound and positive-mass normalization; concrete entangled dynamics, null events, product/global-phase and observable constraint countercontrols.",
+  "controls": [
+    "Fin3 clock/Fin2 system actual normalized entangled state and nonzero total generator",
+    "actual constant Born mass1/2 and cos\u00b2/sin\u00b2 readouts",
+    "unused normalized clock level probability0",
+    "same-generator product with only global phase and static readout",
+    "zero-clock vector derivative countercontrol is only phase-sensitive",
+    "separate product-superposition readout countercontrol probability1 versus proposed0",
+    "zero-Hamiltonian static boundary"
+  ],
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "next_boundary": "Original opaque WheelerDeWitt interface unchanged. Finite theorem is not an ideal continuous clock, time POVM, cosmological solution, interacting or infinite-dimensional theorem.",
+  "failed_attempts": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+  ],
+  "baseline_counts": {
+    "all_tracked_baseline": 2660,
+    "tracked_lean": 2656,
+    "lean_under_PhysProof": 1060,
+    "historical_META_lean": 1543,
+    "configs": 4
+  }
+}
