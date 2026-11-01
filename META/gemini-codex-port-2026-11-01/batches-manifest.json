@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "task": "gemini-codex-port-2026-11-01",
+  "agent": "Gemini 4 Argon (Antigravity worker)",
+  "umbrella_predecessor_sha": "52f8e4c45900786d27dbfc3494133e50305eb0c2",
+  "merged_50_codex_heads_sha": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+  "origin_main_base": "6e341a1436d059a9c86ec545f910422becbad5ae",
+  "batches": [
+    {
+      "batch": "e8",
+      "branch": "gemini/codex-port-cand-e8-2026-11-01",
+      "head_sha": "bf3665c39ee6e7e8412288254587c12eb2d171cc",
+      "predecessor_branch": "claude/codex-port-cand-e8",
+      "predecessor_sha": "c8cbea686ddcc7fdeb23b8d5b82ed6237d36dda4",
+      "merge_commit": "541ade6464c30328852915dc8ca9c097bdbe18dd",
+      "codex_tips": [
+        "e7c14ea7913ad66459f065d3ad9e413395700ee7"
+      ],
+      "tasks": [
+        "e8-geck-compact-manifold-2026-10-26",
+        "e8-geck-compact-tangent-2026-10-26",
+        "e8-geck-compact-cartan-2026-10-26",
+        "e8-geck-compact-torus-2026-10-26",
+        "e8-geck-compact-maximal-torus-2026-10-26",
+        "e8-geck-compact-torus-centralizer-2026-10-26"
+      ],
+      "files": [
+        "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactMaximalTorus.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-e8-2026-11-01"
+    },
+    {
+      "batch": "spin10",
+      "branch": "gemini/codex-port-cand-spin10-2026-11-01",
+      "head_sha": "f58c4a9ea62c4a0beb1ae45fd8d0f8ba75f94c48",
+      "predecessor_branch": "claude/codex-port-cand-spin10",
+      "predecessor_sha": "cc0743f7c462d54c05d339701d563a75a58cee8e",
+      "merge_commit": "33bb038c6ac2094715585a295cc0e8aa23b978fb",
+      "codex_tips": [
+        "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529"
+      ],
+      "tasks": [
+        "euclidean-spin10-bivector-trace-2026-10-26",
+        "euclidean-spin10-irreducible-2026-10-26",
+        "euclidean-spin10-lie-action-2026-10-26"
+      ],
+      "files": [
+        "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+        "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+        "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+        "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-spin10-2026-11-01"
+    },
+    {
+      "batch": "spin10-anomaly-refinement",
+      "branch": "gemini/codex-port-cand-spin10-anomaly-refinement-2026-11-01",
+      "head_sha": "a4b3fb22ea5f036151c4aa6457921008e72a73ef",
+      "predecessor_branch": "claude/codex-port-cand-spin10-anomaly-refinement",
+      "predecessor_sha": "66b8b8166401b0e28f177a7373f217355ac281a9",
+      "merge_commit": "66b8b8166401b0e28f177a7373f217355ac281a9",
+      "codex_tips": [
+        "5d38401dad318ffdfc1a2da3126c04ea4414cf2e"
+      ],
+      "tasks": [
+        "spin10-anomaly-concrete-refinement-2026-10-26"
+      ],
+      "files": [
+        "PhysProof/Physics/GUT/AnomalyCancellation.lean"
+      ],
+      "patched_files": [],
+      "evidence_dir": "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01"
+    },
+    {
+      "batch": "su2",
+      "branch": "gemini/codex-port-cand-su2-2026-11-01",
+      "head_sha": "8a4f64803c6100393ade881e7ef891befed44032",
+      "predecessor_branch": "claude/codex-port-cand-su2",
+      "predecessor_sha": "a27a377f9459558835dba77ba466f3130f2e6246",
+      "merge_commit": "ac029488e587bfee3da5637d3d8b78c18ef586b3",
+      "codex_tips": [
+        "d4cb795a585601d868be0a717bf5893d8746fb1f"
+      ],
+      "tasks": [
+        "su2-polynomial-representation-2026-10-27",
+        "su2-polynomial-irreducibility-2026-10-27",
+        "su2-polynomial-unitarity-2026-10-27",
+        "su2-polynomial-tensor-intertwiners-2026-10-27",
+        "su2-polynomial-clebsch-gordan-2026-10-27",
+        "su2-polynomial-unitary-clebsch-gordan-2026-10-27"
+      ],
+      "files": [
+        "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+        "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-su2-2026-11-01"
+    },
+    {
+      "batch": "myrheim-meyer",
+      "branch": "gemini/codex-port-cand-myrheim-meyer-2026-11-01",
+      "head_sha": "a38edf3e9d711762c81a73f5d258b82812cd33f1",
+      "predecessor_branch": "claude/codex-port-cand-myrheim-meyer",
+      "predecessor_sha": "ccf9c9ffd177f7d7ef9ac04a8bb0901b600bfbc8",
+      "merge_commit": "216878f2b17736c6e1484be6c692f5d32de745ea",
+      "codex_tips": [
+        "b164394073aa0fa94a60be0092a6fd45cf95042c",
+        "1499aeaf4e9c0b9be36c92d15877eb07b0c7f8a4"
+      ],
+      "tasks": [
+        "myrheim-meyer-two-dimensional-2026-10-26",
+        "myrheim-meyer-diamond-transport-2026-10-26",
+        "myrheim-meyer-poisson-2026-10-27",
+        "myrheim-meyer-concentration-2026-10-27",
+        "myrheim-meyer-strong-law-2026-10-27",
+        "myrheim-meyer-poisson-consistency-2026-10-27",
+        "myrheim-meyer-gamma-ratio-2026-10-27",
+        "myrheim-meyer-dimension-consistency-2026-10-27"
+      ],
+      "files": [
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoissonConsistency.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoissonConsistency.lean",
+        "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-myrheim-meyer-2026-11-01"
+    },
+    {
+      "batch": "sprinkling-2d-refinement",
+      "branch": "gemini/codex-port-cand-sprinkling-2d-refinement-2026-11-01",
+      "head_sha": "14439d8a5e9badd5a67184edc8c4fb6fafc38127",
+      "predecessor_branch": "claude/codex-port-cand-sprinkling-2d-refinement",
+      "predecessor_sha": "9859c463f8f4ee4d206a77d09e909a2602709270",
+      "merge_commit": "9859c463f8f4ee4d206a77d09e909a2602709270",
+      "codex_tips": [
+        "dc418fc7a7a2aa864b22a9db525b025b1923e6ad"
+      ],
+      "tasks": [
+        "myrheim-meyer-2d-refinement-review-2026-10-27"
+      ],
+      "files": [
+        "PhysProof/Foundations/Pregeometry/Sprinkling.lean"
+      ],
+      "patched_files": [],
+      "evidence_dir": "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01"
+    },
+    {
+      "batch": "poisson-sprinkling",
+      "branch": "gemini/codex-port-cand-poisson-sprinkling-2026-11-01",
+      "head_sha": "7dd2d549086e5b4692b0bc94d380bed04cad1101",
+      "predecessor_branch": "claude/codex-port-cand-poisson-sprinkling",
+      "predecessor_sha": "699f843ce8da983cc4b71c5884d1c03a974248b5",
+      "merge_commit": "d6401ee299f8c36d4a94a127d6b988ee5f15c2c0",
+      "codex_tips": [
+        "c97ce39ca73da1225e3bff536ae28e934b511050",
+        "d9510e76f4ae13d302b3873e98a0214055760032"
+      ],
+      "tasks": [
+        "poisson-minkowski-first-moment-2026-10-27",
+        "poisson-minkowski-finite-volume-law-2026-10-27",
+        "poisson-minkowski-infinite-region-2026-10-27",
+        "sprinkling-expected-count-boundary-2026-10-27"
+      ],
+      "files": [
+        "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-poisson-sprinkling-2026-11-01"
+    },
+    {
+      "batch": "perfect-tensors",
+      "branch": "gemini/codex-port-cand-perfect-tensors-2026-11-01",
+      "head_sha": "d67f2077136f105339972c9f548fd624b280bcda",
+      "predecessor_branch": "claude/codex-port-cand-perfect-tensors",
+      "predecessor_sha": "0b2ce6eef8a4be28176253a566868800667fcb40",
+      "merge_commit": "3415a61480f24d6b583a5f53c8169c005491973c",
+      "codex_tips": [
+        "65247ee19bc37b0862f29c9f5e9d21319902f321",
+        "361155af44fc170191b1bfa3388b14209fa85a79",
+        "886ef098338d2ee36dfbb707336f553a7e28cf78"
+      ],
+      "tasks": [
+        "four-qutrit-perfect-tensor-2026-10-27",
+        "two-perfect-tensor-contraction-2026-10-27",
+        "three-qutrit-erasure-code-2026-10-27",
+        "three-qutrit-bulk-entropy-2026-10-27",
+        "three-qutrit-operator-reconstruction-2026-10-27"
+      ],
+      "files": [
+        "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+        "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+        "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+        "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+        "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+        "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+        "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-perfect-tensors-2026-11-01"
+    },
+    {
+      "batch": "quantum-darwinism",
+      "branch": "gemini/codex-port-cand-quantum-darwinism-2026-11-01",
+      "head_sha": "408ed0d454b6804cfed44921cf1c12043e5eaf7b",
+      "predecessor_branch": "claude/codex-port-cand-quantum-darwinism",
+      "predecessor_sha": "e5e7b18f5a132a1537f52c56e7bf0731787ba535",
+      "merge_commit": "ab37800a84a4189fd39a15bc15f597f5937d116d",
+      "codex_tips": [
+        "eee01ecf1e79fa211f039cb9c70f5bb63882c2e3"
+      ],
+      "tasks": [
+        "finite-quantum-povm-orthogonalization-2026-10-26",
+        "spectrum-broadcast-isometric-approximation-2026-10-26",
+        "spectrum-broadcast-general-state-approximation-2026-10-26"
+      ],
+      "files": [
+        "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-quantum-darwinism-2026-11-01"
+    },
+    {
+      "batch": "singletons",
+      "branch": "gemini/codex-port-cand-singletons-2026-11-01",
+      "head_sha": "bf18dfc2af7206a33b96647595b667a9e184ff82",
+      "predecessor_branch": "claude/codex-port-cand-singletons",
+      "predecessor_sha": "8af1866445147226b07e8e92eb5f43f9741cdb0b",
+      "merge_commit": "6808b02e6768ba6b57f0aaadd944eb8cc9ff07c8",
+      "codex_tips": [
+        "bf6c021dd14de71fdeee775505fb11263f5a3c7c",
+        "f1746134dca2283ec8248ad49f6fa678ac219d52"
+      ],
+      "tasks": [
+        "page-wootters-finite-hamiltonian-2026-10-26",
+        "wilson-gauge-averaging-2026-10-26"
+      ],
+      "files": [
+        "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean",
+        "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean",
+        "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-singletons-2026-11-01"
+    },
+    {
+      "batch": "free-scalar-locality",
+      "branch": "gemini/codex-port-cand-free-scalar-locality-2026-11-01",
+      "head_sha": "5f27c438198de44168b97290c242b788879c7566",
+      "predecessor_branch": "claude/codex-port-cand-free-scalar-locality",
+      "predecessor_sha": "2e2a0f1aa3a7e4dfad97c0af0720a89508ec4242",
+      "merge_commit": "dd1397fecce63ba7176c91e5c102e715f2894793",
+      "codex_tips": [
+        "d0b9d7d88fc28ab558130d6efda26f6616be8e73"
+      ],
+      "tasks": [
+        "free-scalar-locality-fourier-extension-2026-10-26",
+        "free-scalar-locality-ambient-extension-2026-10-26",
+        "free-scalar-locality-domain-extension-2026-10-26"
+      ],
+      "files": [
+        "PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean",
+        "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean",
+        "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-free-scalar-locality-2026-11-01"
+    },
+    {
+      "batch": "free-scalar-smearing",
+      "branch": "gemini/codex-port-cand-free-scalar-smearing-2026-11-01",
+      "head_sha": "1ce29e9ba093a0234434d53dbc8dd09682c6909f",
+      "predecessor_branch": "claude/codex-port-cand-free-scalar-smearing",
+      "predecessor_sha": "f78a07eaa5a38dbc84621e663f2b323ec9825664",
+      "merge_commit": "40dc504120b66872a4aa9a135937f34182436985",
+      "codex_tips": [
+        "b8c1b14ee1abb2152f3eb0c38e301094a94a32f3"
+      ],
+      "tasks": [
+        "free-scalar-compact-smearing-approximation-2026-10-26",
+        "free-scalar-norm-controlled-approximation-2026-10-27",
+        "free-scalar-uniform-covariance-transfer-2026-10-27"
+      ],
+      "files": [
+        "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+        "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+        "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+        "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+        "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+        "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+        "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-free-scalar-smearing-2026-11-01"
+    },
+    {
+      "batch": "free-scalar-covariance",
+      "branch": "gemini/codex-port-cand-free-scalar-covariance-2026-11-01",
+      "head_sha": "cafc669774c51bcc52820d0a5fac3bd80b669cc6",
+      "predecessor_branch": "claude/codex-port-cand-free-scalar-covariance",
+      "predecessor_sha": "060bacbf0639673ef13a0072190e7079f2b2eb32",
+      "merge_commit": "d58e540459ce454ca12584c7ebcea7a74c62c53d",
+      "codex_tips": [
+        "511728dc593258b3c258528ecc7c7493ab350df4"
+      ],
+      "tasks": [
+        "free-scalar-separated-covariance-nonzero-2026-10-27",
+        "free-scalar-finite-tube-covariance-reduction-2026-10-27",
+        "free-scalar-local-real-klein-gordon-2026-10-27",
+        "free-scalar-klein-gordon-regularization-2026-10-27",
+        "free-scalar-gaussian-time-localization-2026-10-27"
+      ],
+      "files": [
+        "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean"
+      ],
+      "patched_files": [
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean"
+      ],
+      "evidence_dir": "META/gemini-codex-port-free-scalar-covariance-2026-11-01"
+    }
+  ]
+}
