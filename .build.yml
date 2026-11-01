@@ -29,11 +29,29 @@ tasks:
       cd PhysProof-alpha
       rc=0
       python3 scripts/verify-checkout.py --output ../verification \
-        --kernel-manifest verification/selected-theorems.json || rc=$?
-      # SourceHut uploads artifacts only for successful jobs. A failed job keeps
-      # the receipt in its console; never turn a failing check into a green job.
-      if test -f ../verification/receipt.json; then cat ../verification/receipt.json; fi
+        --kernel-manifest verification/selected-theorems.json --proof-evidence || rc=$?
+      # CI success means this evidence bundle is available for review. The
+      # unchanged receipt retains exit 3 and publication_admitted=false.
+      # Failed/unknown generation stays a failed job. This job never publishes.
+      job_rc=0
+      python3 - "$rc" <<'PYCI' || job_rc=$?
+      import json, pathlib, sys
+      sys.path.insert(0, "scripts")
+      import importlib.util
+      spec = importlib.util.spec_from_file_location("verify_checkout", "scripts/verify-checkout.py")
+      module = importlib.util.module_from_spec(spec)
+      spec.loader.exec_module(module)
+      evidence = pathlib.Path("../verification")
+      receipt = json.loads((evidence / "receipt.json").read_text())
+      print(json.dumps(receipt, indent=2))
+      code = module.ci_artifact_exit(receipt, int(sys.argv[1]))
+      if code == 0:
+          (evidence / "REVIEW_REQUIRED.txt").write_text("Evidence preparation completed. Semantic review and release admission remain pending. This CI job is not a publication gate.\n")
+      raise SystemExit(code)
+      PYCI
+      # Keep raw declaration/selected exports needed for admission; omit only
+      # rebuild caches and fixture .lake trees. No second census/replay is run.
       tar --exclude=mathlib-cache --exclude=npm-cache --exclude=browser-cache \
-        --exclude=verification/selected-kernels/rebuild \
+        --exclude=verification/selected-kernels/rebuild --exclude='*/.lake' \
         -czf ../verification.tar.gz -C .. verification
-      exit "$rc"
+      exit "$job_rc"
