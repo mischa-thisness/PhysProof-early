@@ -273,8 +273,8 @@ this host, so Mischa does not have to relay them. It has been a standing
 channel since 2026-10-31: asked whether it should stay or last only for the
 Lean RC2 upgrade, Mischa answered "do what is best for all threads waiting
 on me", and the project coordinator chose standing. Codex built and owns it
-(tasks `agent-mailbox-2026-10-30` and `agent-mailbox-test-wiring-2026-10-31`;
-[AGENT-MAILBOX.md](AGENT-MAILBOX.md) is the full guide once they land). Its
+(task `agent-mailbox-sanitized-2026-10-31`, which superseded `agent-mailbox-2026-10-30` and
+`agent-mailbox-test-wiring-2026-10-31`; [AGENT-MAILBOX.md](AGENT-MAILBOX.md) is the full guide). Its
 state lives in the Git common directory and its command is installed outside
 every checkout:
 
