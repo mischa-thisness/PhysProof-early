@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-11-01T23:01:24.937151+00:00",
+  "source_revision": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "source_receipt_local_hashes_rechecked": 1117,
+  "reproduction_script_syntax": "pass",
+  "reproduction_script_path_population": "same 1117 paths as original receipt",
+  "json_receipts": "parse successfully",
+  "dashboard_baseline": {
+    "command": "make test-dashboard",
+    "exit": 0,
+    "log": "dashboard-tests-baseline.log"
+  },
+  "full_freshness": {
+    "exit": 2,
+    "row_verdicts": {
+      "OK": 21,
+      "INCONCLUSIVE": 5,
+      "INSTRUMENT": 1
+    },
+    "instrument_failures": 3,
+    "log": "freshness.log",
+    "receipt": "freshness.json",
+    "log_normalization": {
+      "operation": "Removed trailing horizontal table padding only for Git whitespace hygiene",
+      "original_log_sha256": "1ac5569648e7a2f56d8a4abd90f349715fc3e3007d763ad34c12a57c6443f3d1",
+      "stored_log_sha256": "79ffbcbaf170374bf6cfbe17b480219f4e50f784f21d671732f23e568668ae3e"
+    }
+  },
+  "proposal": {
+    "fragment_path": "/home/mischa/.codex/visualizations/2026/11/01/01a19944-8f93-7772-8223-1c96494dcf4f/physproof-reader-directions.html",
+    "sha256": "a79d476c9bb32f9ca3c04e739b9ebba145ff716d1a5ab9ee9c91b0d16ff49e93",
+    "browser_observations": [
+      "desktop layout",
+      "360px content width",
+      "evidence inspector updates",
+      "carousel changes variants",
+      "question selection and Claim/Evidence/Next check tabs update",
+      "no error or warning console logs observed"
+    ],
+    "limits": [
+      "not a full accessibility certification",
+      "not deployed product code"
+    ]
+  },
+  "lean_compilation": "not performed by this audit",
+  "kernel_replay": "not performed by this audit",
+  "source_reproduction_run": {
+    "command": "python3 META/source-dashboard-audit-2026-11-01/readback-source.py --output META/source-dashboard-audit-2026-11-01/source-public-readback-rerun.json",
+    "exit": 0,
+    "summary": {
+      "files": 1117,
+      "matches": 1117,
+      "mismatches": 0
+    },
+    "completed_at": "2026-11-01T23:05:59.145568+00:00",
+    "receipt": "source-public-readback-rerun.json"
+  }
+}

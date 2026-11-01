@@ -1,0 +1,171 @@
+{
+  "source_revision": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "captured_at": "2026-11-01T22:41:52Z",
+  "state_revision": "a45df3cc1",
+  "last_sync": "2026-11-01T20:00:40.597Z",
+  "publish": {
+    "nonce": "e0fff7853b8d42a8a37fb02602a1c80e",
+    "git_hash_full": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+    "physproof_tree": "7cfb312b38391b49f55c499b29f77935e3f9806a",
+    "physproof_root": "73dcedfc01d7dd6f0062a48614ba6c44c12d6168",
+    "tree_dirty": false,
+    "source_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-11-01T19:54:11.107595+00:00",
+    "refresh_finished_at": "2026-11-01T20:00:06.702849+00:00"
+  },
+  "proof_kind": {
+    "counts": {
+      "genuine": 567,
+      "specified": 21,
+      "axiom_discharged": 62,
+      "vacuous": 3,
+      "warrant_empty": 0,
+      "inhabitation_only": 7,
+      "sorry_transitive": 7,
+      "stale": 158,
+      "stuck": 0,
+      "ready": 0,
+      "blocked": 0,
+      "open": 8,
+      "other": 32
+    },
+    "proof_form_counts": {
+      "genuine": 567,
+      "specified": 21,
+      "axiom_discharged": 62,
+      "vacuous": 3,
+      "warrant_empty": 0,
+      "inhabitation_only": 7,
+      "sorry_transitive": 7,
+      "stale": 158,
+      "stuck": 0,
+      "ready": 0,
+      "blocked": 0,
+      "open": 8,
+      "other": 32
+    },
+    "proof_form_headline_done": 650,
+    "honest_genuine_count": 567,
+    "headline_done": 650,
+    "confirmed_headline_done": null,
+    "confirmed_genuine_count": null,
+    "evidence_status": "partially-unverified",
+    "counts_complete": false,
+    "census_current": true,
+    "census_generated": "2026-11-01T19:55:10.216934+00:00",
+    "census_reasons": [],
+    "unverified_done_count": 5,
+    "incomplete_done_count": 0,
+    "census_impure_genuine_count": 62,
+    "headline_done_scope": "Legacy raw proof-form work tracking: genuine + specified + axiom_discharged; not compiled evidence or certification.",
+    "confirmed_headline_done_scope": "Current-census admission-free subset; permits disclosed nonstandard axioms except sorryAx. Not selected-kernel or scientific certification.",
+    "honest_genuine_count_scope": "Legacy raw source-form genuine residual; not an axiom-free or kernel-verified claim.",
+    "confirmed_genuine_count_scope": "Source-form genuine with only standard axioms in the current compiled census; not independent replay.",
+    "kernel_certification": "not-assessed-by-classifier",
+    "source_to_artifact_correspondence": "not-established-by-census",
+    "total_declarations": 865,
+    "methodology": {
+      "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
+      "axiom_discharged": "proof body is a direct invocation of a project axiom",
+      "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+      "warrant_empty": "transitive axiom closure contains a currently-declared kernel-refuted axiom (.refuted-axioms.json \u00d7 .axiom-closure-census.json; refutation artifacts excluded) \u2014 the proof form may be genuine, the warrant is void; excluded from the headline (s888, D3a)",
+      "inhabitation_only": "curated .inhabitation-only.json registry (s858 Bucket-C triage): constant witness AND statement admits no failing input \u2014 closes by inhabiting the type, not by establishing the content; excluded from the headline (s888, D3b / prop-2026-08-20-002)",
+      "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) \u2014 excluded from the headline",
+      "genuine": "raw source proof-form residual, not a proof certificate; current census and independent release evidence are separate requirements"
+    }
+  },
+  "axiom_stats": {
+    "total_axioms": 101,
+    "by_level": {
+      "2": 23,
+      "3": 12,
+      "4": 65,
+      "5": 1
+    },
+    "avg_trust_level": 1.64,
+    "avg_node_trust_level": 1.64,
+    "avg_axiom_level": 3.44,
+    "nodes_total": 627,
+    "nodes_at_level_0_1": 511,
+    "nodes_at_level_3_plus": 93,
+    "degenerate_statement_count": 9,
+    "degenerate_statement_unmatched": []
+  },
+  "progress_evidence": {
+    "source": {
+      "status": "dirty",
+      "revision": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "recorded_at": null,
+      "detail": "Working tree differs from this commit.",
+      "lean_source_unchanged": true,
+      "fingerprint": "34ff7f3e2e1001ff0f262f0c72ae73b75e3ffb7b1bca7035ccc5692aa9238c18"
+    },
+    "replay": {
+      "status": "unavailable",
+      "revision": null,
+      "recorded_at": null,
+      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
+    },
+    "publication": {
+      "status": "stale",
+      "revision": "631aefbb923840a360d3ee9c0c7ffa8d7587349e",
+      "recorded_at": "2026-10-04T23:26:12.688924+00:00",
+      "reference": {
+        "file": "META/session-continuity-2026-10-04/publication-receipt.json",
+        "line": 1,
+        "name": "Publication receipt"
+      },
+      "detail": "Last separately recorded live verification; generating this payload does not verify its publication."
+    },
+    "build": {
+      "status": "partial",
+      "revision": null,
+      "recorded_at": "2026-11-01T19:54:11.062453+00:00",
+      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+    }
+  },
+  "latest_authored_account": {
+    "id": "53ec0912-dcd5-4d46-873c-860f7e099f79",
+    "session_id": "1025",
+    "title": "A projection has only two choices",
+    "outcome": "Twelve fixed reviewed submissions integrated and pushed at c6521ec9 with a 9364-job canonical full build and hard dashboard smoke. Actual compact E8 simplicity, compact automorphisms and inner derivations, actual common-pointer information, geometric clustering, massive joint support and actual GUT diagrams are earned. All103 original axioms remain unchanged.",
+    "author": "Codex axiom loop integrator",
+    "recorded_at": "2026-10-26T01:08:30.686818Z",
+    "record_path": "JOURNAL/continuity/53ec0912-dcd5-4d46-873c-860f7e099f79.json",
+    "investigation_id": "axiom-loop-2026-10-23",
+    "evidence_valid": true,
+    "conflict": false
+  },
+  "continuity": {
+    "sessions": 113,
+    "investigations": 7,
+    "followups": 176,
+    "decisions": 86,
+    "events": 3104,
+    "warnings": 22
+  },
+  "continuity_events_omitted": 1668,
+  "atlas": {
+    "hash": "645686e6d597",
+    "generated": "2026-11-01T19:30:38.586012+00:00",
+    "counts": {
+      "clusters": 88,
+      "decls": 33317,
+      "edges": 138027,
+      "maxDepth": 85,
+      "moduleEdges": 4576,
+      "modules": 1116,
+      "nodes": 33534,
+      "plates": 25,
+      "regions": 13,
+      "starEdges": 200185,
+      "stars": 192
+    }
+  },
+  "freshness_row_verdicts": {
+    "INCONCLUSIVE": 5,
+    "OK": 21,
+    "INSTRUMENT": 1
+  }
+}

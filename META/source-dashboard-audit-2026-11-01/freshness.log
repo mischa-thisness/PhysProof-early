@@ -1,0 +1,41 @@
+Dashboard freshness (full tier) against https://physproof.thisness.us — shipped unavailable: no ship record (.dashboard-last-sync.json, .dashboard-last-payload.json.gz): no push from this checkout has recorded what it sent
+stat                      live                                shipped                             fresh                               verdict
+closed (trust-weighted)   raw=650 weighted=601.9 ratio=0.92…  unavailable                         raw=650 weighted=601.9 ratio=0.92…  INCONCLUSIVE
+      INCONCLUSIVE: census_current: live True ≠ fresh False, but the tree moved since the ship (1151 input(s) changed after the refresh began: .axiom-closure-census.json, PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean …)
+closed (tracked)          done=650 open=8 total=9             unavailable                         done=650 open=8 total=9             OK
+the work                  attackable=1 open=8 red=0 yellow=0  unavailable                         attackable=1 open=8 red=0 yellow=0  OK
+blocked / in progress     blocked=0 in_progress=0             unavailable                         blocked=0 in_progress=0             OK
+pillars                   [6]#4e082ea4                        unavailable                         [6]#4e082ea4                        OK
+empirical                 total=365 pass=358 fail=6 domains…  unavailable                         total=365 pass=358 fail=6 domains…  OK
+derived                   count=2389 files_with=139 files_t…  unavailable                         count=2389 files_with=139 files_t…  OK
+axioms                    [2]#0b0fc0e4                        unavailable                         [2]#0b0fc0e4                        OK
+connections               components=46 isolated=39 cuts=12…  unavailable                         components=46 isolated=39 cuts=12…  OK
+spectral spread           effective_modes=332.56 entropy=8.…  unavailable                         effective_modes=332.56 entropy=8.…  OK
+dependents                five_plus=40 nodes=627 histogram=…  unavailable                         five_plus=40 nodes=627 histogram=…  OK
+compression               raw_bytes=33575210 gzip_bytes=861…  unavailable                         raw_bytes=33575210 gzip_bytes=861…  OK
+energy scenario           measurement=unmetered assumed_pow…  unavailable                         measurement=unmetered assumed_pow…  OK
+honesty                   passed=10 total=10 all_pass=True    unavailable                         passed=10 total=10 all_pass=True    OK
+rigor                     actionable=140 detectors=9 total_…  unavailable                         actionable=140 detectors=9 total_…  INCONCLUSIVE
+      INCONCLUSIVE: input: oldest detector report 2026-11-01T19:26:30.789976+00:00 predates the newest .lean (2026-11-01T22:41:08.080201+00:00), but the tree moved since the ship (1152 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean, PhysProof/Algebra/LieGroup/E8FiniteRoots.lean …)
+build                     clean                               unavailable                         unknown                             INCONCLUSIVE
+      INCONCLUSIVE: status: live clean ≠ fresh unknown, but the tree moved since the ship (1120 input(s) changed after the refresh began: PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean …)
+revision                  git_hash=a45df3cc1 history_tail=a…  unavailable                                                             OK
+⧖ sync                    synced_at=2026-11-01T20… last_syn…  unavailable                                                             OK
+sources                   distinct=471 citations=716          unavailable                         distinct=471 citations=716          OK
+heartbeats                count=836 svg_count=204 latest_la…  unavailable                         count=836 svg_count=204 latest_la…  OK
+plain-lang                mean=82.979518 n=830                unavailable                         mean=82.979518 n=830                OK
+latest session            session=1025 pill=1026 trend_tail…  unavailable                         session=1025 pill=1025 trend_tail…  INCONCLUSIVE
+      INCONCLUSIVE: pill: live 1026 is ahead of fresh 1025 (the pill names a session this tree's .session-number has not reached: another seat's session_start, or a ghost id within the client's +2 cap)
+emission tooltip          max_session=1025 sessions_analyze…  unavailable                         max_session=1025 sessions_analyze…  OK
+Progress line             rendered=Progress· Lat… source_re…  unavailable                         rendered=Progress· Lat… build_evi…  INCONCLUSIVE
+      INCONCLUSIVE: build_evidence: live [4]#3db10ae1 ≠ fresh [4]#fa3a2060, but the tree moved since the ship (1586 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …)
+Roadmap page              markdown_sha256=65718d88d22c9… de…  unavailable                         decisions=[3]#15279cc7              INSTRUMENT
+      INSTRUMENT: markdown_sha256: fresh value missing (producer failed: roadmap (an input producer failed: matrix))
+      roadmap link static: 'Roadmap· open items and their decisions'
+header coverage                                               unavailable                                                             OK
+regeneration funnel                                           unavailable                                                             OK
+INSTRUMENT: fresh producer matrix: exit 1 (allowed [0]): vidence unavailable: build active or stale; stale={stale[:3]}, missing={missing[:3]}')
+RuntimeError: validation axiom evidence unavailable: build active or stale; stale=[], missing=['PhysProof.lean', 'PhysProof/Algebra/LieGroup/CompactSimple.lean', 'PhysProof/Algebra/LieGroup/E8CartanGeometry.lean']
+INSTRUMENT: fresh producer roadmap: an input producer failed: matrix
+note: census contract: pure sibling unreadable ([Errno 2] No such file or directory: '/home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/.axiom-closure-pure.json')
+exit 2 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 5 INCONCLUSIVE, 3 instrument failure(s)
