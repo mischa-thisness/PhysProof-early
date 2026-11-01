@@ -4,15 +4,16 @@
 It fails the same way with `ulimit -s unlimited`. The clean-clone verification of f3f5a99fc stopped at
 `omnibus-check` before it reached envcheck, so the 2026-10-31 integration round made the first replay attempt on RC2.
 
-**Cause.** In Lean 4.36.0-rc2, `LeanChecker.replayFromImports` crashes when a process calls it a second time. Every
-module replays cleanly on its own. Any two modules in one process crash, including the same module twice. The toolchain's
-own `leanchecker` binary reproduces it: `lake env leanchecker A B` exits 139, `lake env leanchecker A` exits 0.
+**Cause.** In Lean 4.36.0-rc2, `LeanChecker.replayFromImports` crashes when one process runs it for more than one
+module. Every module replays cleanly on its own. Any two modules in one process crash, including the same module twice,
+whether the calls are sequential (our adapter) or concurrent tasks (the toolchain's own `leanchecker` binary, which runs
+each module with `IO.asTask`): `lake env leanchecker A B` exits 139, `lake env leanchecker A` exits 0.
 `scripts/EnvcheckCoverage.lean` passes all 1,061 project modules to `replayFromImports` in one `lean` process, so it
 dies on the second one. The crash is in the toolchain, not in our adapter or in any PhysProof module.
 
-The trigger is the function's final `env.freeRegions`. `freeregions-variant.lean.txt` is a verbatim copy of the
-function with a switch. Two modules crash in `upstream` mode (the toolchain function) and in `free` mode (the copy),
-and pass in `nofree` mode (the same copy without the last line). `Environment.freeRegions` requires that no live
+The trigger is the function's final `env.freeRegions`. `freeregions-variant.lean.txt` is a copy of the
+function (without its file-existence check) with a switch. Two modules crash in `upstream` mode (the toolchain function) and in `free` mode (the copy),
+and pass in `nofree` mode (the same copy without the final `env.freeRegions`). `Environment.freeRegions` requires that no live
 reference to imported objects remain. Something that survives the first replay still points into the freed regions
 when the second import runs. The likely origin is upstream PR #14391, which made `replay` return a kernel environment
 and moved the `freeRegions` call onto the original `env`. That is unconfirmed: I did not bisect toolchains.
