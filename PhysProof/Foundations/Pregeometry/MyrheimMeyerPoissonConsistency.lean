@@ -37,8 +37,8 @@ theorem lower_tail_tendsto_zero (K : ℕ) :
     intro k _
     have h := ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero k).comp
       (NNReal.tendsto_coe_atTop.mpr tendsto_id)).div_const (k.factorial:ℝ)
-    simpa only [Function.comp_def,mul_comm,zero_div] using h
-  simpa only [Finset.sum_const_zero] using tendsto_finset_sum _ h
+    simpa only [Function.comp_def,mul_comm,zero_div] using! h
+  simpa only [Finset.sum_const_zero] using tendsto_finsetSum _ h
 
 /-- Deviation observable on the genuine Poisson-size/placement product space. -/
 def deviationEvent (ε : ℝ) : Set (ℕ × (ℕ → Event)) :=
@@ -82,7 +82,7 @@ theorem deviation_probability_mixture (D : Diamond) (r : ℝ≥0) (ε : ℝ) :
   have hs : MeasurableSet {ω : ℕ → Event | ε ≤ |prefixFraction n ω-1/2|} := by
     apply measurableSet_le measurable_const
     simpa only [Real.norm_eq_abs] using ((measurable_prefixFraction n).sub_const (1/2)).norm
-  simpa only [smul_eq_mul,mul_one] using
+  simpa only [smul_eq_mul,mul_one] using!
     integral_indicator_const (μ := Pregeometry.PoissonSpatial.placementLaw D.law) (1:ℝ) hs
 
 /-- A cutoff separates the rare small samples from the concentrated large samples. -/
@@ -142,7 +142,7 @@ theorem intensity_tendsto (D : Diamond) : Tendsto (intensity D) atTop atTop := b
     ENNReal.toNNReal_pos D.region_volume_ne_zero D.region_volume_ne_top
   have h := (NNReal.tendsto_coe_atTop.mpr
     (tendsto_id : Tendsto (id : ℝ≥0 → ℝ≥0) atTop atTop)).const_mul_atTop hv
-  simpa only [intensity,NNReal.coe_mul,mul_comm] using h
+  simpa only [intensity,NNReal.coe_mul,mul_comm] using! h
 
 /-- Density consistency concerns the same finite-volume geometric Poisson construction. -/
 theorem density_deviation_probability_tendsto (D : Diamond) (ε : ℝ) (hε : 0 < ε) :

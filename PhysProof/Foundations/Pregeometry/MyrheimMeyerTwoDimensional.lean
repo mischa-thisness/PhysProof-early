@@ -97,8 +97,8 @@ theorem range_event : Set.range event = diamond := by
 /-- The law of an actual event, obtained from independent uniform null coordinates. -/
 def diamondLaw : Measure Event := Measure.map event volume
 
-instance : IsProbabilityMeasure diamondLaw :=
-  Measure.isProbabilityMeasure_map measurable_event.aemeasurable
+instance : IsProbabilityMeasure diamondLaw := by
+  unfold diamondLaw; infer_instance
 
 /-- The real linear null-coordinate change on the complete ambient plane. -/
 def nullEquiv : Event ≃ₗ[ℝ] Event where
@@ -142,7 +142,7 @@ theorem diamondLaw_uniform :
       (volume : Measure Event).restrict (Set.Icc (0:ℝ) 1 ×ˢ Set.Icc (0:ℝ) 1) := by
     have h := (unitInterval.measurePreserving_coe.prod
       unitInterval.measurePreserving_coe).map_eq
-    simpa only [Measure.prod_restrict] using h
+    simpa only [Measure.prod_restrict] using! h
   have he : event = nullEquiv ∘ (fun p : NullPoint => ((p.1 : ℝ),(p.2 : ℝ))) := rfl
   have law : diamondLaw = k • (volume : Measure Event).restrict diamond := by
     rw [diamondLaw,he,← Measure.map_map measurable_nullEquiv (by fun_prop),hc,
@@ -326,7 +326,7 @@ theorem sample_pair_preserving {n : ℕ} (i j : Fin n) (hij : i ≠ j) :
   simpa only [(measurePreserving_eval (fun _ : Fin n =>
     (volume : Measure NullPoint)) i).map_eq,
     (measurePreserving_eval (fun _ : Fin n =>
-    (volume : Measure NullPoint)) j).map_eq] using hp
+    (volume : Measure NullPoint)) j).map_eq] using! hp
 
 /-- Indicator of an actual chronological relation, prior to any expectation. -/
 def pairIndicator {n : ℕ} (i j : Fin n) (ω : Sample n) : ℝ :=
@@ -352,7 +352,7 @@ def relatedPairs {n : ℕ} (ω : Sample n) : ℝ :=
   ∑ ij ∈ (Finset.univ : Finset (Fin n)).offDiag, pairIndicator ij.1 ij.2 ω
 
 theorem relatedPairs_integrable (n : ℕ) : Integrable relatedPairs (sampleLaw n) := by
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro ij _
   exact pairIndicator_integrable ij.1 ij.2
 
@@ -375,7 +375,7 @@ theorem relatedPairs_eq_card {n : ℕ} (ω : Sample n) :
 theorem expected_relatedPairs (n : ℕ) :
     (∫ ω : Sample n, relatedPairs ω ∂sampleLaw n) = (n : ℝ)*((n : ℝ)-1)/4 := by
   unfold relatedPairs
-  rw [integral_finset_sum _ (fun ij _ => pairIndicator_integrable ij.1 ij.2)]
+  rw [integral_finsetSum _ (fun ij _ => pairIndicator_integrable ij.1 ij.2)]
   have hh : ∀ ij ∈ (Finset.univ : Finset (Fin n)).offDiag,
       (∫ ω, pairIndicator ij.1 ij.2 ω ∂sampleLaw n) = (1:ℝ)/4 := by
     intro ij hij
@@ -432,7 +432,7 @@ theorem incomparable_probability :
     change MeasurableSet ({p : NullPoint × NullPoint |
       Precedes (event p.1) (event p.2)} ∪
       {p : NullPoint × NullPoint | Precedes (event p.2) (event p.1)})
-    simp only [event_precedes_iff]
+    simp only [event_precedes_iff, Set.ofPred_and]
     apply MeasurableSet.union <;> apply MeasurableSet.inter <;>
       exact measurableSet_le (by fun_prop) (by fun_prop)
   rw [measure_compl hm (measure_ne_top _ _),measure_univ,comparable_probability]

@@ -129,7 +129,7 @@ theorem causalCount_memLp (D : Diamond) (n : ℕ) :
   classical
   change MemLp (fun ω => ∑ ij ∈ (Finset.univ : Finset (Fin n)).offDiag,
     pairScore ij ω) 2 (D.iidLaw n)
-  exact memLp_finset_sum _ (fun ij _ => pairScore_memLp D ij)
+  exact memLp_finsetSum _ (fun ij _ => pairScore_memLp D ij)
 
 /-- At most a cubic number of pair-pair terms can have nonzero covariance. -/
 theorem causalCount_variance_bound (D : Diamond) (n : ℕ) :
