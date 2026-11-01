@@ -34,8 +34,9 @@ rebuild of Mathlib, a hermetic environment, or independent kernel replay.
 reuse. Never present it as a fresh public bootstrap.
 
 The script requires a clean checkout, runs the locked full build, both statement
-regression modules, refreshes and classifies the source sorry catalogue, then runs `make integrity`,
-maintenance self-tests, dashboard compilation,
+regression modules, refreshes the source sorry catalogue, measures the compiled
+census, and classifies the catalogue. It then runs `make integrity`, maintenance
+and proof-evidence self-tests, dashboard compilation,
 syntax checks and strict browser smoke. It keeps all command exits and logs;
 one failure makes the run fail. Existing integrity targets include advisory
 checks, so a successful `make integrity` is not a claim of zero scientific findings.
@@ -169,7 +170,9 @@ revision for the matching source repository. Inspect the receipt's commit and
 selected manifest before accepting a job. Successful bundles are downloadable for
 90 days under [SourceHut's artifact policy](https://man.sr.ht/builds.sr.ht/manifest.md).
 Failed jobs print the receipt in the log; the service does not upload their
-artifacts. Archive release evidence before provider expiry. A local receipt does
+artifacts. The proof-evidence preparation job described below may succeed for
+artifact transport while its retained receipt still requires semantic review;
+that job's success is not release admission. Archive release evidence before provider expiry. A local receipt does
 not establish that a remote CI job ran or that the public dashboard was deployed.
 
 ## Hosting status at introduction
@@ -179,3 +182,46 @@ submission with “A paid account is required to use this feature.” The manife
 is installed; no hosted CI success is claimed. The same runner can be executed
 locally from an anonymous public clone. Enabling the paid service is an owner
 account decision, separate from this repository change.
+
+## Prepare complete proof evidence without admitting a release
+
+In a clean disposable clone containing the reviewed census, contracts, release
+validator and compatible envcheck fingerprint API, run:
+
+```sh
+python3 -B scripts/verify-checkout.py --output ../proof-evidence-COMMIT \
+  --kernel-manifest verification/selected-theorems.json --proof-evidence
+```
+
+This requires the committed selected manifest and matching claim contracts.
+The ordinary replay wrapper must support `--fingerprint-json` and record its
+fingerprint algorithm, actual worker count and timeout. A missing interface
+fails preparation; a synthetic test wrapper cannot satisfy release acceptance.
+
+The preparation phase exports all project declarations, runs the compiled guard
+controls, measures one census and runs one forced ordinary replay. It copies the
+measured census into the disposable clone for downstream catalogue readers.
+The subsequent integrity replay may reuse its fingerprint-matching cache; it is
+not a second forced replay. The six-checker selected export remains separate.
+All offline proof-evidence tests are invoked directly by the checkout runner;
+its execution does not depend on the Makefile test target being adopted first.
+Nested make execution discards inherited MAKEFLAGS, MFLAGS, GNUMAKEFLAGS,
+MAKELEVEL and MAKEFILES, recording their prior values as runtime diagnostics.
+
+Exit **1** means a build, tooling or evidence-generation failure. Exit **3** means
+the requested evidence was prepared and still requires explicit semantic review
+and release admission. The declaration producer's original exit 3 remains in
+`proof_evidence.steps`; it is not changed to a passing scientific verdict.
+The checkout receipt's `passed` field describes build/tooling and generation
+only. `overall_status=review_required` and `publication_admitted=false` remain
+explicit. The runner never manufactures a review attestation.
+
+SourceHut maps only this complete, explicitly recorded exit-3 state to job
+success for artifact upload and adds `REVIEW_REQUIRED.txt`. Failures, unknown
+states and malformed receipts stay failed jobs. The archive retains raw
+selected/declaration exports and logs needed for admission, while omitting
+private rebuild caches and compiled-control `.lake` directories. Before
+publication, the named integrator must supply the exact-source review and
+public-clone provenance and run `validate-proof-release.py --claim release`.
+This CI job does not publish, approve scientific scope, or establish off-LAN
+access. Keep failed and prepared attempts as distinct immutable bundles.
