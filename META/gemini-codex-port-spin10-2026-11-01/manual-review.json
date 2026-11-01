@@ -1,0 +1,257 @@
+{
+ "batch": "spin10",
+ "cause": "LieRing.ofAssociativeRing demoted from instance to def (Mathlib/Algebra/Lie/OfAssociative.lean:47); local instance restores 4.30 resolution",
+ "reviewer": "Claude Code worker (Opus 5.5), Codex RC2 port thread",
+ "modules": {
+  "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction": {
+   "verdict": "statements preserved after manual review",
+   "pp_types_identical_to_v430": true,
+   "headers_identical": true,
+   "guards_byte_identical": true,
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "declarations": [
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.bracket_mul",
+     "v430_type": "∀ (A B C : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, B * C⁆ = ⁅A, B⁆ * C + B * ⁅A, C⁆",
+     "rc2_original_type": "∀ (A B C : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, B * C⁆ = ⁅A, B⁆ * C + B * ⁅A, C⁆",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (A B C : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, B * C⁆ = ⁅A, B⁆ * C + B * ⁅A, C⁆"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.chiralLieHom",
+     "v430_type": "(b : Bool) → ↥PhysProof.EuclideanSpin10LieAction.So10 →ₗ⁅ℝ⁆ Module.End ℂ ↥(PhysProof.EuclideanSpin10Spinor.chiral b)",
+     "rc2_original_type": "Bool → sorry",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "(b : Bool) → ↥PhysProof.EuclideanSpin10LieAction.So10 →ₗ⁅ℝ⁆ Module.End ℂ ↥(PhysProof.EuclideanSpin10Spinor.chiral b)"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.chiralLieHom_coe",
+     "v430_type": "∀ (b : Bool) (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (v : ↥(PhysProof.EuclideanSpin10Spinor.chiral b)), ↑(((PhysProof.EuclideanSpin10LieAction.chiralLieHom b) A) v) = (PhysProof.EuclideanSpin10LieAction.diracAction A) ↑v",
+     "rc2_original_type": "∀ (b : Bool) (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (v : ↥(PhysProof.EuclideanSpin10Spinor.chiral b)), sorry = (PhysProof.EuclideanSpin10LieAction.diracAction A) ↑v",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (b : Bool) (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (v : ↥(PhysProof.EuclideanSpin10Spinor.chiral b)), ↑(((PhysProof.EuclideanSpin10LieAction.chiralLieHom b) A) v) = (PhysProof.EuclideanSpin10LieAction.diracAction A) ↑v"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction",
+     "v430_type": "(b : Bool) → ↥PhysProof.EuclideanSpin10LieAction.So10 → Matrix (PhysProof.EuclideanSpin10SpinorUnitary.ChiralIndex b) (PhysProof.EuclideanSpin10SpinorUnitary.ChiralIndex b) ℂ",
+     "rc2_original_type": "(b : Bool) → ↥PhysProof.EuclideanSpin10LieAction.So10 → Matrix (PhysProof.EuclideanSpin10SpinorUnitary.ChiralIndex b) (PhysProof.EuclideanSpin10SpinorUnitary.ChiralIndex b) ℂ",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "(b : Bool) → ↥PhysProof.EuclideanSpin10LieAction.So10 → Matrix (PhysProof.EuclideanSpin10SpinorUnitary.ChiralIndex b) (PhysProof.EuclideanSpin10SpinorUnitary.ChiralIndex b) ℂ"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.chiral_end_bracket",
+     "v430_type": "∀ (b : Bool) (F G : Module.End ℂ ↥(PhysProof.EuclideanSpin10Spinor.chiral b)), ⁅F, G⁆ = F * G - G * F",
+     "rc2_original_type": "∀ (b : Bool) (F G : Module.End ℂ ↥(PhysProof.EuclideanSpin10Spinor.chiral b)), ⁅F, G⁆ = F * G - G * F",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (b : Bool) (F G : Module.End ℂ ↥(PhysProof.EuclideanSpin10Spinor.chiral b)), ⁅F, G⁆ = F * G - G * F"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.chiral_rotation_derivative",
+     "v430_type": "∀ (b : Bool) (i j : Fin 10) (hij : i ≠ j), HasDerivAt (fun t => (PhysProof.EuclideanSpin10SpinorUnitary.chiralMatrix b) (PhysProof.EuclideanSpin10BivectorTrace.rotationSpin i j hij (t / 2))) (PhysProof.EuclideanSpin10LieAction.chiralMatrixAction b (PhysProof.EuclideanSpin10LieAction.coordinateSkew i j)) 0",
+     "rc2_original_type": "∀ (b : Bool) (i j : Fin 10) (hij : i ≠ j), HasDerivAt (fun t => (PhysProof.EuclideanSpin10SpinorUnitary.chiralMatrix b) (PhysProof.EuclideanSpin10BivectorTrace.rotationSpin i j hij (t / 2))) (PhysProof.EuclideanSpin10LieAction.chiralMatrixAction b (PhysProof.EuclideanSpin10LieAction.coordinateSkew i j)) 0",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (b : Bool) (i j : Fin 10) (hij : i ≠ j), HasDerivAt (fun t => (PhysProof.EuclideanSpin10SpinorUnitary.chiralMatrix b) (PhysProof.EuclideanSpin10BivectorTrace.rotationSpin i j hij (t / 2))) (PhysProof.EuclideanSpin10LieAction.chiralMatrixAction b (PhysProof.EuclideanSpin10LieAction.coordinateSkew i j)) 0"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.coordinateSkew_action",
+     "v430_type": "∀ (i j : Fin 10), i ≠ j → PhysProof.EuclideanSpin10LieAction.diracAction (PhysProof.EuclideanSpin10LieAction.coordinateSkew i j) = (1 / 2) • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j)",
+     "rc2_original_type": "∀ (i j : Fin 10), i ≠ j → PhysProof.EuclideanSpin10LieAction.diracAction (PhysProof.EuclideanSpin10LieAction.coordinateSkew i j) = (1 / 2) • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j)",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (i j : Fin 10), i ≠ j → PhysProof.EuclideanSpin10LieAction.diracAction (PhysProof.EuclideanSpin10LieAction.coordinateSkew i j) = (1 / 2) • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j)"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.diracAction",
+     "v430_type": "↥PhysProof.EuclideanSpin10LieAction.So10 →ₗ[ℝ] Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace",
+     "rc2_original_type": "↥PhysProof.EuclideanSpin10LieAction.So10 →ₗ[ℝ] Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "↥PhysProof.EuclideanSpin10LieAction.So10 →ₗ[ℝ] Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.diracAction_apply",
+     "v430_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10), PhysProof.EuclideanSpin10LieAction.diracAction A = (1 / 4) • ∑ i, ∑ j, ↑A i j • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j)",
+     "rc2_original_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10), PhysProof.EuclideanSpin10LieAction.diracAction A = (1 / 4) • ∑ i, ∑ j, ↑A i j • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j)",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10), PhysProof.EuclideanSpin10LieAction.diracAction A = (1 / 4) • ∑ i, ∑ j, ↑A i j • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j)"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.diracAction_gamma",
+     "v430_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (k : Fin 10), ⁅PhysProof.EuclideanSpin10LieAction.diracAction A, PhysProof.EuclideanSpin10Spinor.gamma k⁆ = ∑ i, ↑A i k • PhysProof.EuclideanSpin10Spinor.gamma i",
+     "rc2_original_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (k : Fin 10), ⁅PhysProof.EuclideanSpin10LieAction.diracAction A, PhysProof.EuclideanSpin10Spinor.gamma k⁆ = ∑ i, ↑A i k • PhysProof.EuclideanSpin10Spinor.gamma i",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (k : Fin 10), ⁅PhysProof.EuclideanSpin10LieAction.diracAction A, PhysProof.EuclideanSpin10Spinor.gamma k⁆ = ∑ i, ↑A i k • PhysProof.EuclideanSpin10Spinor.gamma i"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.diracAction_lie",
+     "v430_type": "∀ (A B : ↥PhysProof.EuclideanSpin10LieAction.So10), PhysProof.EuclideanSpin10LieAction.diracAction ⁅A, B⁆ = ⁅PhysProof.EuclideanSpin10LieAction.diracAction A, PhysProof.EuclideanSpin10LieAction.diracAction B⁆",
+     "rc2_original_type": "∀ (A B : ↥PhysProof.EuclideanSpin10LieAction.So10), PhysProof.EuclideanSpin10LieAction.diracAction ⁅A, B⁆ = ⁅PhysProof.EuclideanSpin10LieAction.diracAction A, PhysProof.EuclideanSpin10LieAction.diracAction B⁆",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (A B : ↥PhysProof.EuclideanSpin10LieAction.So10), PhysProof.EuclideanSpin10LieAction.diracAction ⁅A, B⁆ = ⁅PhysProof.EuclideanSpin10LieAction.diracAction A, PhysProof.EuclideanSpin10LieAction.diracAction B⁆"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.diracAction_preserves",
+     "v430_type": "∀ (b : Bool) (A : ↥PhysProof.EuclideanSpin10LieAction.So10), ∀ v ∈ PhysProof.EuclideanSpin10Spinor.chiral b, (PhysProof.EuclideanSpin10LieAction.diracAction A) v ∈ PhysProof.EuclideanSpin10Spinor.chiral b",
+     "rc2_original_type": "∀ (b : Bool) (A : ↥PhysProof.EuclideanSpin10LieAction.So10), ∀ v ∈ PhysProof.EuclideanSpin10Spinor.chiral b, (PhysProof.EuclideanSpin10LieAction.diracAction A) v ∈ PhysProof.EuclideanSpin10Spinor.chiral b",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (b : Bool) (A : ↥PhysProof.EuclideanSpin10LieAction.So10), ∀ v ∈ PhysProof.EuclideanSpin10Spinor.chiral b, (PhysProof.EuclideanSpin10LieAction.diracAction A) v ∈ PhysProof.EuclideanSpin10Spinor.chiral b"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.diracLieHom",
+     "v430_type": "↥PhysProof.EuclideanSpin10LieAction.So10 →ₗ⁅ℝ⁆ Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace",
+     "rc2_original_type": "sorry",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "↥PhysProof.EuclideanSpin10LieAction.So10 →ₗ⁅ℝ⁆ Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.diracLieHom_injective",
+     "v430_type": "Function.Injective ⇑PhysProof.EuclideanSpin10LieAction.diracLieHom",
+     "rc2_original_type": null,
+     "rc2_original_type_has_sorry": null,
+     "rc2_original_value_has_sorry": null,
+     "ported_type": "Function.Injective ⇑PhysProof.EuclideanSpin10LieAction.diracLieHom"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.end_bracket",
+     "v430_type": "∀ (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, B⁆ = A * B - B * A",
+     "rc2_original_type": "∀ (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, B⁆ = A * B - B * A",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, B⁆ = A * B - B * A"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.end_lie_smul",
+     "v430_type": "∀ (r : ℝ) (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, r • B⁆ = r • ⁅A, B⁆",
+     "rc2_original_type": "∀ (r : ℝ) (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, r • B⁆ = r • ⁅A, B⁆",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (r : ℝ) (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅A, r • B⁆ = r • ⁅A, B⁆"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.end_lie_sum",
+     "v430_type": "∀ {α : Type u_1} (s : Finset α) (A : α → Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace) (B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅B, ∑ i ∈ s, A i⁆ = ∑ i ∈ s, ⁅B, A i⁆",
+     "rc2_original_type": "∀ {α : Type u_1} (s : Finset α) (A : α → Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace) (B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅B, ∑ i ∈ s, A i⁆ = ∑ i ∈ s, ⁅B, A i⁆",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ {α : Type u_1} (s : Finset α) (A : α → Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace) (B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅B, ∑ i ∈ s, A i⁆ = ∑ i ∈ s, ⁅B, A i⁆"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.end_smul_lie",
+     "v430_type": "∀ (r : ℝ) (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅r • A, B⁆ = r • ⁅A, B⁆",
+     "rc2_original_type": "∀ (r : ℝ) (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅r • A, B⁆ = r • ⁅A, B⁆",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (r : ℝ) (A B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅r • A, B⁆ = r • ⁅A, B⁆"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.end_sum_lie",
+     "v430_type": "∀ {α : Type u_1} (s : Finset α) (A : α → Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace) (B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅∑ i ∈ s, A i, B⁆ = ∑ i ∈ s, ⁅A i, B⁆",
+     "rc2_original_type": "∀ {α : Type u_1} (s : Finset α) (A : α → Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace) (B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅∑ i ∈ s, A i, B⁆ = ∑ i ∈ s, ⁅A i, B⁆",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ {α : Type u_1} (s : Finset α) (A : α → Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace) (B : Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace), ⁅∑ i ∈ s, A i, B⁆ = ∑ i ∈ s, ⁅A i, B⁆"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.gamma_anticommutator",
+     "v430_type": "∀ (i j : Fin 10), PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j + PhysProof.EuclideanSpin10Spinor.gamma j * PhysProof.EuclideanSpin10Spinor.gamma i = if i = j then 2 • 1 else 0",
+     "rc2_original_type": "∀ (i j : Fin 10), PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j + PhysProof.EuclideanSpin10Spinor.gamma j * PhysProof.EuclideanSpin10Spinor.gamma i = if i = j then 2 • 1 else 0",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (i j : Fin 10), PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j + PhysProof.EuclideanSpin10Spinor.gamma j * PhysProof.EuclideanSpin10Spinor.gamma i = if i = j then 2 • 1 else 0"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.gamma_pair_bracket",
+     "v430_type": "∀ (i j k : Fin 10), ⁅PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j, PhysProof.EuclideanSpin10Spinor.gamma k⁆ = (if j = k then 2 • PhysProof.EuclideanSpin10Spinor.gamma i else 0) - if i = k then 2 • PhysProof.EuclideanSpin10Spinor.gamma j else 0",
+     "rc2_original_type": "∀ (i j k : Fin 10), ⁅PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j, PhysProof.EuclideanSpin10Spinor.gamma k⁆ = (if j = k then 2 • PhysProof.EuclideanSpin10Spinor.gamma i else 0) - if i = k then 2 • PhysProof.EuclideanSpin10Spinor.gamma j else 0",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (i j k : Fin 10), ⁅PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j, PhysProof.EuclideanSpin10Spinor.gamma k⁆ = (if j = k then 2 • PhysProof.EuclideanSpin10Spinor.gamma i else 0) - if i = k then 2 • PhysProof.EuclideanSpin10Spinor.gamma j else 0"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.gamma_pair_bracket_right",
+     "v430_type": "∀ (i j : Fin 10), i ≠ j → ⁅PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j, PhysProof.EuclideanSpin10Spinor.gamma j⁆ = 2 • PhysProof.EuclideanSpin10Spinor.gamma i",
+     "rc2_original_type": "∀ (i j : Fin 10), i ≠ j → ⁅PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j, PhysProof.EuclideanSpin10Spinor.gamma j⁆ = 2 • PhysProof.EuclideanSpin10Spinor.gamma i",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (i j : Fin 10), i ≠ j → ⁅PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma j, PhysProof.EuclideanSpin10Spinor.gamma j⁆ = 2 • PhysProof.EuclideanSpin10Spinor.gamma i"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.gamma_sum_zero",
+     "v430_type": "∀ (c : Fin 10 → ℝ), ∑ i, c i • PhysProof.EuclideanSpin10Spinor.gamma i = 0 → ∀ (k : Fin 10), c k = 0",
+     "rc2_original_type": "∀ (c : Fin 10 → ℝ), ∑ i, c i • PhysProof.EuclideanSpin10Spinor.gamma i = 0 → ∀ (k : Fin 10), c k = 0",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (c : Fin 10 → ℝ), ∑ i, c i • PhysProof.EuclideanSpin10Spinor.gamma i = 0 → ∀ (k : Fin 10), c k = 0"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.quadratic_left",
+     "v430_type": "∀ (A B : Matrix (Fin 10) (Fin 10) ℝ), ∑ j, ∑ k, B j k • ((∑ i, A i j • PhysProof.EuclideanSpin10Spinor.gamma i) * PhysProof.EuclideanSpin10Spinor.gamma k) = ∑ i, ∑ k, (A * B) i k • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma k)",
+     "rc2_original_type": "∀ (A B : Matrix (Fin 10) (Fin 10) ℝ), ∑ j, ∑ k, B j k • ((∑ i, A i j • PhysProof.EuclideanSpin10Spinor.gamma i) * PhysProof.EuclideanSpin10Spinor.gamma k) = ∑ i, ∑ k, (A * B) i k • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma k)",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (A B : Matrix (Fin 10) (Fin 10) ℝ), ∑ j, ∑ k, B j k • ((∑ i, A i j • PhysProof.EuclideanSpin10Spinor.gamma i) * PhysProof.EuclideanSpin10Spinor.gamma k) = ∑ i, ∑ k, (A * B) i k • (PhysProof.EuclideanSpin10Spinor.gamma i * PhysProof.EuclideanSpin10Spinor.gamma k)"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.quadratic_right",
+     "v430_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (B : Matrix (Fin 10) (Fin 10) ℝ), ∑ j, ∑ k, B j k • (PhysProof.EuclideanSpin10Spinor.gamma j * ∑ i, ↑A i k • PhysProof.EuclideanSpin10Spinor.gamma i) = -∑ j, ∑ i, (B * ↑A) j i • (PhysProof.EuclideanSpin10Spinor.gamma j * PhysProof.EuclideanSpin10Spinor.gamma i)",
+     "rc2_original_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (B : Matrix (Fin 10) (Fin 10) ℝ), ∑ j, ∑ k, B j k • (PhysProof.EuclideanSpin10Spinor.gamma j * ∑ i, ↑A i k • PhysProof.EuclideanSpin10Spinor.gamma i) = -∑ j, ∑ i, (B * ↑A) j i • (PhysProof.EuclideanSpin10Spinor.gamma j * PhysProof.EuclideanSpin10Spinor.gamma i)",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (A : ↥PhysProof.EuclideanSpin10LieAction.So10) (B : Matrix (Fin 10) (Fin 10) ℝ), ∑ j, ∑ k, B j k • (PhysProof.EuclideanSpin10Spinor.gamma j * ∑ i, ↑A i k • PhysProof.EuclideanSpin10Spinor.gamma i) = -∑ j, ∑ i, (B * ↑A) j i • (PhysProof.EuclideanSpin10Spinor.gamma j * PhysProof.EuclideanSpin10Spinor.gamma i)"
+    },
+    {
+     "name": "PhysProof.EuclideanSpin10LieAction.rawAction",
+     "v430_type": "Matrix (Fin 10) (Fin 10) ℝ →ₗ[ℝ] Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace",
+     "rc2_original_type": "Matrix (Fin 10) (Fin 10) ℝ →ₗ[ℝ] Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "Matrix (Fin 10) (Fin 10) ℝ →ₗ[ℝ] Module.End ℂ PhysProof.EuclideanSpin10Spinor.DiracSpace"
+    }
+   ]
+  }
+ }
+}

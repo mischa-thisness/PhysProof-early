@@ -1,0 +1,67 @@
+{
+ "read_at_utc": "2026-11-01T03:33:07Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "euclidean-spin10-bivector-trace-2026-10-26",
+   "owner": "Codex Spin10 bivector trace worker",
+   "state": "submitted",
+   "branch": "codex/euclidean-spin10-bivector-trace-2026-10-26",
+   "base": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+   "head": "bd28ac96e03c79daf4a31f8c5b4850435474d715",
+   "tree": "9896db0a91f0605256988bd3a308c31460c8c858",
+   "scopes": [
+    "META/euclidean-spin10-bivector-trace-2026-10-26",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26",
+   "evidence_paths": [
+    "META/euclidean-spin10-bivector-trace-2026-10-26/validation.json",
+    "META/euclidean-spin10-bivector-trace-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "euclidean-spin10-irreducible-2026-10-26",
+   "owner": "Codex Spin10 irreducibility worker",
+   "state": "submitted",
+   "branch": "codex/euclidean-spin10-irreducible-2026-10-26",
+   "base": "bd28ac96e03c79daf4a31f8c5b4850435474d715",
+   "head": "737fad631309eb663ba3c1f320db8711c89b381e",
+   "tree": "40e606cb0eef0d91358ade1d013949c3f5f1a2d3",
+   "scopes": [
+    "META/euclidean-spin10-irreducible-2026-10-26",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean"
+   ],
+   "dependencies": [
+    "euclidean-spin10-bivector-trace-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26",
+   "evidence_paths": [
+    "META/euclidean-spin10-irreducible-2026-10-26/validation.json",
+    "META/euclidean-spin10-irreducible-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "euclidean-spin10-lie-action-2026-10-26",
+   "owner": "Codex Spin10 Lie action worker",
+   "state": "submitted",
+   "branch": "codex/euclidean-spin10-lie-action-2026-10-26",
+   "base": "737fad631309eb663ba3c1f320db8711c89b381e",
+   "head": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+   "tree": "e7ebdac8840bdf4a7b8ba355398482729452a8d3",
+   "scopes": [
+    "META/euclidean-spin10-lie-action-2026-10-26",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ],
+   "dependencies": [
+    "euclidean-spin10-irreducible-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-lie-action-2026-10-26",
+   "evidence_paths": [
+    "META/euclidean-spin10-lie-action-2026-10-26/validation.json",
+    "META/euclidean-spin10-lie-action-2026-10-26/peer-review.json"
+   ]
+  }
+ ]
+}
