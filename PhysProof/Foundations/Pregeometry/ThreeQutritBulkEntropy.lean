@@ -82,7 +82,7 @@ theorem entropy_pair (k : Fin 3) (ρ : MState Qutrit) :
     Sᵥₙ ((encode ρ).relabel (split k)).traceRight = Sᵥₙ ρ + Real.log 3 := by
   have h := congrArg Sᵥₙ (decoded_eq_prod k ρ)
   simpa only [decoded, Sᵥₙ_relabel, entropy_product, uniform_entropy,
-    Fintype.card_fin, ZMod.card] using h
+    Fintype.card_fin, ZMod.card] using! h
 
 /-- Each individual share has its earned state-independent entropy. -/
 theorem entropy_single (k : Fin 3) (ρ : MState Qutrit) :
