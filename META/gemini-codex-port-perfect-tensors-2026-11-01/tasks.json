@@ -1,0 +1,116 @@
+{
+ "read_at_utc": "2026-11-01T03:33:10Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "four-qutrit-perfect-tensor-2026-10-27",
+   "owner": "Codex four qutrit perfect tensor worker",
+   "state": "submitted",
+   "branch": "codex/four-qutrit-perfect-tensor-2026-10-27",
+   "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+   "head": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+   "tree": "62fbb6af66e22d74fad7f4f8ff0b3fe0c9317d3f",
+   "scopes": [
+    "META/four-qutrit-perfect-tensor-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27",
+   "evidence_paths": [
+    "META/four-qutrit-perfect-tensor-2026-10-27/validation.json",
+    "META/four-qutrit-perfect-tensor-2026-10-27/report.md",
+    "META/four-qutrit-perfect-tensor-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "two-perfect-tensor-contraction-2026-10-27",
+   "owner": "Codex two perfect tensor contraction worker",
+   "state": "submitted",
+   "branch": "codex/two-perfect-tensor-contraction-2026-10-27",
+   "base": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+   "head": "65247ee19bc37b0862f29c9f5e9d21319902f321",
+   "tree": "71d88dde0d6fd5f0f5e605205486019dcaf4a12c",
+   "scopes": [
+    "META/two-perfect-tensor-contraction-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean"
+   ],
+   "dependencies": [
+    "four-qutrit-perfect-tensor-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/two-perfect-tensor-contraction-2026-10-27",
+   "evidence_paths": [
+    "META/two-perfect-tensor-contraction-2026-10-27/validation.json",
+    "META/two-perfect-tensor-contraction-2026-10-27/report.md",
+    "META/two-perfect-tensor-contraction-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "three-qutrit-erasure-code-2026-10-27",
+   "owner": "Codex three qutrit erasure code worker",
+   "state": "submitted",
+   "branch": "codex/three-qutrit-erasure-code-2026-10-27",
+   "base": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+   "head": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+   "tree": "4b96428363756cd210a987b2d056d0e4224ed5f8",
+   "scopes": [
+    "META/three-qutrit-erasure-code-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean"
+   ],
+   "dependencies": [
+    "four-qutrit-perfect-tensor-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27",
+   "evidence_paths": [
+    "META/three-qutrit-erasure-code-2026-10-27/validation.json",
+    "META/three-qutrit-erasure-code-2026-10-27/report.md",
+    "META/three-qutrit-erasure-code-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "three-qutrit-bulk-entropy-2026-10-27",
+   "owner": "Codex triage_other bulk entropy worker",
+   "state": "submitted",
+   "branch": "codex/three-qutrit-bulk-entropy-2026-10-27",
+   "base": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+   "head": "361155af44fc170191b1bfa3388b14209fa85a79",
+   "tree": "14db2390b8dc5846f7ef37c2e1b0be6246916b8d",
+   "scopes": [
+    "META/three-qutrit-bulk-entropy-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean"
+   ],
+   "dependencies": [
+    "three-qutrit-erasure-code-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-bulk-entropy-2026-10-27",
+   "evidence_paths": [
+    "META/three-qutrit-bulk-entropy-2026-10-27/validation.json",
+    "META/three-qutrit-bulk-entropy-2026-10-27/report.md",
+    "META/three-qutrit-bulk-entropy-2026-10-27/outcome.json",
+    "META/three-qutrit-bulk-entropy-2026-10-27/peer-review.json",
+    "META/three-qutrit-bulk-entropy-2026-10-27/retention-manifest.json"
+   ]
+  },
+  {
+   "task": "three-qutrit-operator-reconstruction-2026-10-27",
+   "owner": "Codex three qutrit operator reconstruction worker",
+   "state": "submitted",
+   "branch": "codex/three-qutrit-operator-reconstruction-2026-10-27",
+   "base": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+   "head": "886ef098338d2ee36dfbb707336f553a7e28cf78",
+   "tree": "6701376b6ffd342e8f1142f07d5cbec37ce3debe",
+   "scopes": [
+    "META/three-qutrit-operator-reconstruction-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean"
+   ],
+   "dependencies": [
+    "three-qutrit-erasure-code-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-operator-reconstruction-2026-10-27",
+   "evidence_paths": [
+    "META/three-qutrit-operator-reconstruction-2026-10-27/validation.json",
+    "META/three-qutrit-operator-reconstruction-2026-10-27/report.md",
+    "META/three-qutrit-operator-reconstruction-2026-10-27/peer-review.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+diff --git a/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean b/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean
+index 91c057d95..84c14dde1 100644
+--- a/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean
++++ b/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean
+@@ -82,7 +82,7 @@ theorem entropy_pair (k : Fin 3) (ρ : MState Qutrit) :
+     Sᵥₙ ((encode ρ).relabel (split k)).traceRight = Sᵥₙ ρ + Real.log 3 := by
+   have h := congrArg Sᵥₙ (decoded_eq_prod k ρ)
+   simpa only [decoded, Sᵥₙ_relabel, entropy_product, uniform_entropy,
+-    Fintype.card_fin, ZMod.card] using h
++    Fintype.card_fin, ZMod.card] using! h
+ 
+ /-- Each individual share has its earned state-independent entropy. -/
+ theorem entropy_single (k : Fin 3) (ρ : MState Qutrit) :
+diff --git a/PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean b/PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean
+index 75603e62a..c6f8705b0 100644
+--- a/PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean
++++ b/PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean
+@@ -112,7 +112,7 @@ theorem decoder_constraint (k : Fin 3) (i : Pair) (s : Qutrit) :
+ 
+ theorem decoder_logical (k : Fin 3) (i : Pair) :
+     (split k (decoder k i, i.2)).2.1 - (split k (decoder k i, i.2)).1 = i.1 := by
+-  fin_cases k <;> dsimp [split, decoder] <;> ring
++  fin_cases k <;> simp [split, decoder] <;> ring
+ 
+ theorem decoded_matrix (k : Fin 3) (ρ : MState Qutrit) (i j : Pair) :
+     (decoded k ρ).m i j = if i.2 = j.2 then ρ.m i.1 j.1 / 3 else 0 := by
+diff --git a/PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean b/PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean
+index 07fbca8a5..853be8082 100644
+--- a/PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean
++++ b/PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean
+@@ -221,7 +221,7 @@ def edges : Finset (Fin 8 × Fin 8) :=
+ 
+ def network : SimpleGraph (Fin 8) where
+   Adj u v := (u, v) ∈ edges ∨ (v, u) ∈ edges
+-  symm := by intro u v h; exact h.symm
++  symm := ⟨by intro u v h; exact h.symm⟩
+   loopless := ⟨by decide⟩
+ 
+ instance networkDecidable : DecidableRel network.Adj :=

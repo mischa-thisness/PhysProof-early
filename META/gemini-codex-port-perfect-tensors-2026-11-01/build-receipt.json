@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode PhysProof.Foundations.Pregeometry.ThreeQutritOperatorReconstruction PhysProof.Foundations.Pregeometry.TwoPerfectTensorContraction",
+ "head": "0b2ce6eef8a4be28176253a566868800667fcb40",
+ "tree": "6cab9204a11ffa238a07f8c6073646aa2cbc6f75",
+ "exit": 0,
+ "elapsed_seconds": 6.4,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20416/20417] Ran PhysProof:irArts",
+  "\u2714 [20417/20417] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20417 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148846,
+ "full_log_sha256": "23def265a43a55bde3128b03e6668cdfa7b83c04f17a976245b00bc558933cf0",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
