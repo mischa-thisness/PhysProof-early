@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "command": [
+    "make",
+    "test-proof-evidence"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/release-acceptance-2026-11-01/PhysProof",
+  "started_at": "2026-11-01T17:10:19.345518+00:00",
+  "finished_at": "2026-11-01T17:10:26.903824+00:00",
+  "exit_code": 0,
+  "source_hashes_before": {
+    "Makefile": "42690c52a77494fe93b7d6d166fbdcc31a2acc4cfda570b65916c8294ed0015e",
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "scripts/verify-checkout.py": "d2c1d166751267428f798a2bd6f345b5495a801c68f46c6b09c797e38fac18fe",
+    "scripts/_honesty_binding.py": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+    "scripts/axiom-closure-census.py": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3",
+    "scripts/proof-declaration-audit.py": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+    "tests/test-honesty-evidence.py": "0f7f4589477ed53fb09897b07449295c4675df40750a0f47f07f5a23e4d8374c",
+    "tests/test-axiom-census-cache.py": "bf206664052ccff2ca8b4e34ec52d2ed21865a201b1fc14d711207523a550fd1",
+    "tests/test-census-contract-root-module.py": "cb729f92053e8af0f98d24e83b31c1f78b8c401579821cd621e03cdcfe17611a",
+    "tests/test-proof-declaration-audit.py": "654caa27fe4261336f0397244153d9af512889574e3c25a90ae17f1f603cf47e",
+    "tests/test-compiled-honesty.py": "32f897b193b37b3ae4da32d46f67c769dc13fd7c8409cf95b8cb7c8d53b4cd01",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5",
+    "tests/test-proof-evidence-wiring.py": "e8d3017f05fe819cfdcce27ffadbe987b9a2f27cb0b2ebb6f4d9296378f65dd5"
+  },
+  "source_hashes_after": {
+    "Makefile": "42690c52a77494fe93b7d6d166fbdcc31a2acc4cfda570b65916c8294ed0015e",
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "scripts/verify-checkout.py": "d2c1d166751267428f798a2bd6f345b5495a801c68f46c6b09c797e38fac18fe",
+    "scripts/_honesty_binding.py": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+    "scripts/axiom-closure-census.py": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3",
+    "scripts/proof-declaration-audit.py": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+    "tests/test-honesty-evidence.py": "0f7f4589477ed53fb09897b07449295c4675df40750a0f47f07f5a23e4d8374c",
+    "tests/test-axiom-census-cache.py": "bf206664052ccff2ca8b4e34ec52d2ed21865a201b1fc14d711207523a550fd1",
+    "tests/test-census-contract-root-module.py": "cb729f92053e8af0f98d24e83b31c1f78b8c401579821cd621e03cdcfe17611a",
+    "tests/test-proof-declaration-audit.py": "654caa27fe4261336f0397244153d9af512889574e3c25a90ae17f1f603cf47e",
+    "tests/test-compiled-honesty.py": "32f897b193b37b3ae4da32d46f67c769dc13fd7c8409cf95b8cb7c8d53b4cd01",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5",
+    "tests/test-proof-evidence-wiring.py": "e8d3017f05fe819cfdcce27ffadbe987b9a2f27cb0b2ebb6f4d9296378f65dd5"
+  },
+  "output_sha256": "4cd311da27de27ed9ca313f5f4daf43dc6df6abedaa42436c89e0ae2aa0eda6b",
+  "scope": "Offline evidence fixtures only; sparse source worktree, no Lean build, replay or release admission."
+}

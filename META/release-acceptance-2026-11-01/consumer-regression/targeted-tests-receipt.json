@@ -1,0 +1,40 @@
+{
+  "base_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "time": "2026-11-01T17:21:16.118652+00:00",
+  "sources": {
+    "scripts/build-progress-observatory.py": "a94314767d971adf86b2343a737781ad568821f5603d361d7f84bdb8eb46f560",
+    "scripts/check-dashboard-freshness.py": "f39f038c6dcdfdc81d6c954be967908b03e7d05920e157b773fa694a9e3bf3d3",
+    "tests/test-progress-observatory.py": "1e1888a95f7e92f8cdfb71e5ae9a124a27bf00be530543159227a0f0d426d2b3",
+    "tests/test-dashboard-freshness.py": "dc970f21d847980fbec5ef2253e54da2305bbcd9cdc70c50b4cb13c053c08165",
+    "tests/test-census-contract-root-module.py": "80ee62fed746706fca4edb757d4ab1dd46b8eed327e7c983ebf60e1ecd27dc62"
+  },
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "tests/test-progress-observatory.py"
+      ],
+      "exit_code": 0,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/final-test-progress-observatory.py.log",
+      "log_sha256": "4f7bbb884f4fc1226ffba51a0439dabe213ef9d7e6e1b9ab8dd7dacc29329e33"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-dashboard-freshness.py"
+      ],
+      "exit_code": 0,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/final-test-dashboard-freshness.py.log",
+      "log_sha256": "c8a000abe5b7ad0f8416bd287943d761558d23eea147d61053f24b9f870de0a8"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-census-contract-root-module.py"
+      ],
+      "exit_code": 0,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/final-test-census-contract-root-module.py.log",
+      "log_sha256": "c97072e3b8713c47fc1add727db2345a2f834752a75eb4281733e7575b0f3bef"
+    }
+  ]
+}

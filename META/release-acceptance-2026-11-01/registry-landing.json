@@ -1,0 +1,1416 @@
+{
+  "source_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "observed_at": "2026-11-01T17:14:49.577789+00:00",
+  "command": [
+    "python3",
+    "scripts/coordination.py",
+    "status"
+  ],
+  "port_task_list_sha256": "82e275c792997ea0d5109ad80b8e404a659620c26be1062a90ffd5cf56423e56",
+  "tasks_count": 56,
+  "all_released": true,
+  "all_ancestor": true,
+  "rows": [
+    {
+      "task": "gemini-rc2-gates-and-envcheck-2026-10-31",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:03.614205+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "eec1b41d584939991471d2bfcc40d119d7af1134",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Gemini 4 Argon (Antigravity worker)",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "814ef0e9ec1f7048d41f661242c116119af406c3",
+          "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-rc2-gates-and-envcheck-2026-10-31"
+        }
+      ]
+    },
+    {
+      "task": "gemini-envcheck-portfolio-and-scheduler-2026-10-31",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:04.303827+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "eec1b41d584939991471d2bfcc40d119d7af1134",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Gemini 4 Argon (Antigravity worker)",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "814ef0e9ec1f7048d41f661242c116119af406c3",
+          "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-rc2-gates-and-envcheck-2026-10-31"
+        }
+      ]
+    },
+    {
+      "task": "honesty-evidence-2026-10-31",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "b13db2168dae2fd1f9dfebac738ba91e87a58b8d",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:04.530858+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "b13db2168dae2fd1f9dfebac738ba91e87a58b8d",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex proof-evidence worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "9ed817fb68cb46c628f8ac3e580a935945c8eef5",
+          "worktree": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof"
+        }
+      ]
+    },
+    {
+      "task": "gemini-release-lane-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "2cdbf1f0d5fddbcc78b9c9353d8c407091753d5b",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:04.785731+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "2cdbf1f0d5fddbcc78b9c9353d8c407091753d5b",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Gemini 4 Argon (Antigravity worker)",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "cb9dbaefa16bbd2430537e47b3b4cb64b0b0ca39",
+          "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-release-lane-2026-11-01"
+        }
+      ]
+    },
+    {
+      "task": "gemini-dashboard-round2-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "9ea0508cc17ea5f330d95e1b529104e26ce713e9",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:05.035327+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "9ea0508cc17ea5f330d95e1b529104e26ce713e9",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Gemini 4 Argon (Antigravity worker)",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "04908ed6c43d823a22c4270530bf5c5e9fb0266e",
+          "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-dashboard-round2-2026-11-01"
+        }
+      ]
+    },
+    {
+      "task": "gemini-codex-port-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "937361ff978d234e619ee4be3fc275c91b61f22f",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:05.240546+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "937361ff978d234e619ee4be3fc275c91b61f22f",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Gemini 4 Argon (Antigravity worker)",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "a6feac9e796aaf4d297d1dab66e1898ea21c44b0",
+          "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-codex-port-2026-11-01"
+        }
+      ]
+    },
+    {
+      "task": "e8-geck-compact-manifold-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "12ebe6c994830afd9d7ba4067c1d5cad1c9c210d",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:31.399586+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "12ebe6c994830afd9d7ba4067c1d5cad1c9c210d",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex E8 compact manifold worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "b44e32692990d6909fdfcc6c0754c921b3af29c8",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-manifold-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "e8-geck-compact-tangent-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "5ce562d42418f0e817ce682fcc797ce1ec5a3551",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:31.675091+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "5ce562d42418f0e817ce682fcc797ce1ec5a3551",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex E8 compact tangent worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "3363add2b9c8ddbb43bed83a853a172da6974fd0",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-tangent-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "e8-geck-compact-cartan-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "d36f9d4bb1683d8f39f4bc2f630d64ce0c408270",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:32.097642+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "d36f9d4bb1683d8f39f4bc2f630d64ce0c408270",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex E8 compact Cartan worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "8091ede689057d017c83ccf6fed5ae6831eefa13",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-cartan-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "e8-geck-compact-torus-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "7843294c1fa03ec0fb89d6cfbf0c963820fd38f6",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:32.498545+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "7843294c1fa03ec0fb89d6cfbf0c963820fd38f6",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex E8 compact torus worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "01beabe87c1fedad1194e2f2daca279501644547",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-torus-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "e8-geck-compact-torus-centralizer-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "e7c14ea7913ad66459f065d3ad9e413395700ee7",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:33.093163+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "e7c14ea7913ad66459f065d3ad9e413395700ee7",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex E8 compact torus centralizer worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "5c359d9aa9c66486371cd559d0cab2c90dfb7689",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-torus-centralizer-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "euclidean-spin10-bivector-trace-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "bd28ac96e03c79daf4a31f8c5b4850435474d715",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:33.315132+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "bd28ac96e03c79daf4a31f8c5b4850435474d715",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Spin10 bivector trace worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "9896db0a91f0605256988bd3a308c31460c8c858",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "euclidean-spin10-lie-action-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:34.666961+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Spin10 Lie action worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "e7ebdac8840bdf4a7b8ba355398482729452a8d3",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-lie-action-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "su2-polynomial-representation-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "0350c5614ccb1576d91478b5dc0647094970de5a",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:35.732650+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "0350c5614ccb1576d91478b5dc0647094970de5a",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex su4_kernel proof worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "a973abce089a4d6a890385676bea7108d9b4d96c",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-representation-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "su2-polynomial-unitarity-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "2ee9992f22d56ad25c74cf3b80da4f5a2a9facf7",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:36.192865+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "2ee9992f22d56ad25c74cf3b80da4f5a2a9facf7",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex su4_kernel proof worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "0632d7490a7ae553a8b1a1c22ab42f680951d10e",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-unitarity-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "su2-polynomial-tensor-intertwiners-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "5b250bf99ec174b7f67a89da62ff8891fbca707d",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:36.403062+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "5b250bf99ec174b7f67a89da62ff8891fbca707d",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex su4_kernel proof worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "b2a2ab2f052a78ec4cf356df7c41d1df9321208d",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-tensor-intertwiners-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "su2-polynomial-clebsch-gordan-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "b4eeb89d03969d0ff0336bbeb76fdd5afb7b633f",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:36.612895+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "b4eeb89d03969d0ff0336bbeb76fdd5afb7b633f",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex su4_kernel proof worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "0a533650a8076d6dc97b00425833444290a355b7",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "d4cb795a585601d868be0a717bf5893d8746fb1f",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:36.820882+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "d4cb795a585601d868be0a717bf5893d8746fb1f",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex su4_kernel proof worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "5e22bb857efd216e908a990dae1a5d206ef2e104",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-unitary-clebsch-gordan-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-two-dimensional-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "ef1151e2d8830a76e917aa617138094c1119b738",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:37.030090+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "ef1151e2d8830a76e917aa617138094c1119b738",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "58bf8c814b3f18b44a3d4d67677c6c704e17be48",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-two-dimensional-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-diamond-transport-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "c2957e27a75ab5ff6da64efeaa2194f577f9a64a",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:37.779188+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "c2957e27a75ab5ff6da64efeaa2194f577f9a64a",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "2bd9dd2646e50f4eeb65fc16d9f091d7294d13be",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-diamond-transport-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-poisson-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "15f3a1d754edf76c27396a677452cc8468f95677",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:38.006211+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "15f3a1d754edf76c27396a677452cc8468f95677",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "0e27222ee251f07fe6de047118fc9eda8bfb9f6e",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-concentration-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:38.240379+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer concentration worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "72100e98ce2d9617a582f743476dfb389b816487",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-concentration-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-poisson-consistency-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "b164394073aa0fa94a60be0092a6fd45cf95042c",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:38.671795+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "b164394073aa0fa94a60be0092a6fd45cf95042c",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer Poisson consistency worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "c386c9e3feba0939ecacb7f43982e07edf6ff3c8",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-consistency-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-gamma-ratio-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "3003cee6a71d61263cceb4c4a0d394dc0a2f468f",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:38.883560+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "3003cee6a71d61263cceb4c4a0d394dc0a2f468f",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer Gamma ratio worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "32cbe0c3254504b75e373e5b8545569f41af3e7e",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-gamma-ratio-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "poisson-minkowski-first-moment-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "28873e059a170036214b2546e565e0f22f4cd9d5",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:39.996501+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "28873e059a170036214b2546e565e0f22f4cd9d5",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Poisson first-moment worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "bdb5c32d1266d2ae6ae74ca96c3f9216374a0211",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "poisson-minkowski-finite-volume-law-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "eda0094852531ee2584e694ca8f1abbf609933aa",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:40.229987+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "eda0094852531ee2584e694ca8f1abbf609933aa",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Poisson finite-volume law worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "1e9f7fc90f14b9449603c9ba2213038d61e63f11",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "poisson-minkowski-infinite-region-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "c97ce39ca73da1225e3bff536ae28e934b511050",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:40.461873+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "c97ce39ca73da1225e3bff536ae28e934b511050",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Poisson infinite-region worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "41607a3080a7d8c8c4357b68c523eb911cbcea62",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "two-perfect-tensor-contraction-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "65247ee19bc37b0862f29c9f5e9d21319902f321",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:41.962491+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "65247ee19bc37b0862f29c9f5e9d21319902f321",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex two perfect tensor contraction worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "71d88dde0d6fd5f0f5e605205486019dcaf4a12c",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/two-perfect-tensor-contraction-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "three-qutrit-erasure-code-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:42.227456+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex three qutrit erasure code worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "4b96428363756cd210a987b2d056d0e4224ed5f8",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "three-qutrit-bulk-entropy-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "361155af44fc170191b1bfa3388b14209fa85a79",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:42.481791+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "361155af44fc170191b1bfa3388b14209fa85a79",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex triage_other bulk entropy worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "14db2390b8dc5846f7ef37c2e1b0be6246916b8d",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-bulk-entropy-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "finite-quantum-povm-orthogonalization-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:43.791644+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex finite POVM orthogonalization worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "09b88497319ff490c08c539fcf547fedb2d1c5da",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "spectrum-broadcast-isometric-approximation-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:44.029582+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex isometric SBS worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "3efee1d879ec6ea5115543a3e991e48ba7fed6ab",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "spectrum-broadcast-general-state-approximation-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "eee01ecf1e79fa211f039cb9c70f5bb63882c2e3",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:44.367987+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "eee01ecf1e79fa211f039cb9c70f5bb63882c2e3",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex general-state SBS worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "621339b42e741483f6a73df4147f8ecf8e7996bf",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "page-wootters-finite-hamiltonian-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "bf6c021dd14de71fdeee775505fb11263f5a3c7c",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:44.736472+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "bf6c021dd14de71fdeee775505fb11263f5a3c7c",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex finite Page-Wootters worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "240079d6ac98245af41675bd35de9d96fdd80bb0",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "wilson-gauge-averaging-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "f1746134dca2283ec8248ad49f6fa678ac219d52",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:53.273025+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "f1746134dca2283ec8248ad49f6fa678ac219d52",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Wilson gauge averaging worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "8bf90bb1cd8a7e41528abdd8f0a923d8b4cd880e",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/wilson-gauge-averaging-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-locality-fourier-extension-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "9b03a64ccf068c7ea678cc55c307642fc176bba1",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:59.749433+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "9b03a64ccf068c7ea678cc55c307642fc176bba1",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "73eece13ea80ae86a01e32f3e9ad6f1df5c0a1f2",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-fourier-extension-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-locality-ambient-extension-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "1ed9aa52a44878bc06a4d87be3be7c64da2f9e02",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:00.118021+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "1ed9aa52a44878bc06a4d87be3be7c64da2f9e02",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "4e38a4b1c923209b44ab63271cd33d9e50066ffa",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-ambient-extension-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-locality-domain-extension-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "d0b9d7d88fc28ab558130d6efda26f6616be8e73",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:00.563767+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "d0b9d7d88fc28ab558130d6efda26f6616be8e73",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "d9d041939b8e3fd4f0932d4962c48f7561ff9a76",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-domain-extension-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-compact-smearing-approximation-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "157081aa296fa19d3d654db3c9cf0a337a7c08fa",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:00.865660+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "157081aa296fa19d3d654db3c9cf0a337a7c08fa",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "5b19cba0157e9772c60d29d25379ab31f4d7a88c",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-compact-smearing-approximation-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-norm-controlled-approximation-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "00363bf7dd8a9fdbd14a736a9854d5cda8b35f15",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:01.749969+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "00363bf7dd8a9fdbd14a736a9854d5cda8b35f15",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "d23c0c4cacc7dcb2db7764cd681ff5fa856571c8",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-norm-controlled-approximation-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-uniform-covariance-transfer-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "b8c1b14ee1abb2152f3eb0c38e301094a94a32f3",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:02.004109+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "b8c1b14ee1abb2152f3eb0c38e301094a94a32f3",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "c3855b5c30643214c6cb9e2bce5d0e7ab989ccb6",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-separated-covariance-nonzero-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "905678ceb06765283c3905d650cee1d524c24b5c",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:02.436724+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "905678ceb06765283c3905d650cee1d524c24b5c",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "a5c48ff887ee6e4e40934d51e43c4d6972f954e4",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-separated-covariance-nonzero-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-finite-tube-covariance-reduction-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "d94ef86eca0565f7b3fbabf2a032e09e4c9b3b2d",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:02.667785+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "d94ef86eca0565f7b3fbabf2a032e09e4c9b3b2d",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "54a75d181de1c3075554dba6fe5619d8592d9411",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-finite-tube-covariance-reduction-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-local-real-klein-gordon-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "2132e69709b4f78715a55224b62e5290e3800f7f",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:02.895234+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "2132e69709b4f78715a55224b62e5290e3800f7f",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "e4e58574a2b576b51afadfdddd3e42d353f44954",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-local-real-klein-gordon-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-klein-gordon-regularization-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "7269247a1630a342ce28c62d43066f39283b11d9",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:03.136861+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "7269247a1630a342ce28c62d43066f39283b11d9",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "67dbe949f7ccce0eb95d31de08616e544c789419",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-klein-gordon-regularization-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "free-scalar-gaussian-time-localization-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "511728dc593258b3c258528ecc7c7493ab350df4",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T17:00:03.372228+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "511728dc593258b3c258528ecc7c7493ab350df4",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex physics analytic worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "e244ddab30939c7f51499a4b3a14794ca28bd0b9",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-gaussian-time-localization-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "e8-geck-compact-maximal-torus-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "8627810620c4379b396ebfad3edaf0c58eb216a4",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:32.797523+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "8627810620c4379b396ebfad3edaf0c58eb216a4",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex E8 compact maximal torus worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "df3abd7b0a00bd2d8ae226e7eb2d090db5752b4f",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-maximal-torus-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "euclidean-spin10-irreducible-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "737fad631309eb663ba3c1f320db8711c89b381e",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:33.550871+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "737fad631309eb663ba3c1f320db8711c89b381e",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Spin10 irreducibility worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "40e606cb0eef0d91358ade1d013949c3f5f1a2d3",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "5d38401dad318ffdfc1a2da3126c04ea4414cf2e",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:34.911437+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "5d38401dad318ffdfc1a2da3126c04ea4414cf2e",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Spin10 anomaly refinement worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "7ab296a75bba35313604ae9d1dd09f7656502ec1",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spin10-anomaly-concrete-refinement-2026-10-26"
+        }
+      ]
+    },
+    {
+      "task": "su2-polynomial-irreducibility-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "3c8e92d23b1086ac40640cdba9a2beb16812dd49",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:35.957686+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "3c8e92d23b1086ac40640cdba9a2beb16812dd49",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex su4_kernel proof worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "df0ed03dd79da3bfc98769cd9e95b47e9b5518e8",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-irreducibility-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-strong-law-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "3656a7786020c69f3e13bb7e3d48f218e6e70ec4",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:38.461210+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "3656a7786020c69f3e13bb7e3d48f218e6e70ec4",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer strong law worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "cdadcfcdd94bf0f7a13668d8ae2750e24547fb38",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-strong-law-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-dimension-consistency-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "1499aeaf4e9c0b9be36c92d15877eb07b0c7f8a4",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:39.107052+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "1499aeaf4e9c0b9be36c92d15877eb07b0c7f8a4",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer dimension consistency worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "d785ceafe49669be5b3dbeec367d9543947df0d7",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-dimension-consistency-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "myrheim-meyer-2d-refinement-review-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "dc418fc7a7a2aa864b22a9db525b025b1923e6ad",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:39.750526+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "dc418fc7a7a2aa864b22a9db525b025b1923e6ad",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Myrheim Meyer review worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "3706133a2081a65626aa43bee138cf0cfed30d95",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-2d-refinement-review-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "sprinkling-expected-count-boundary-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "d9510e76f4ae13d302b3873e98a0214055760032",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:40.690724+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "d9510e76f4ae13d302b3873e98a0214055760032",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex Sprinkling expected-count boundary worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "1adde06c9b8f54b028a298a9058e54d3fac9aee5",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "four-qutrit-perfect-tensor-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:40.937049+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex four qutrit perfect tensor worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "62fbb6af66e22d74fad7f4f8ff0b3fe0c9317d3f",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27"
+        }
+      ]
+    },
+    {
+      "task": "three-qutrit-operator-reconstruction-2026-10-27",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "886ef098338d2ee36dfbb707336f553a7e28cf78",
+      "ancestor_of_audited_main": true,
+      "integration_event": [
+        {
+          "action": "release",
+          "actor": "Gemini 4 Argon (Antigravity integrator)",
+          "actor_branch": "gemini/integrate-2026-11-01",
+          "actor_worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-integrate-2026-11-01",
+          "at": "2026-11-01T16:59:42.789602+00:00",
+          "authorization": "Mischa (2026-11-01T09:33:09-07:00): 'Yes, take the lead and finish Claude's work'; integrated into origin/main and sourcehut/main at 4f5c5ada31397ffb2759011d7d7f790deed67be8 after 20519/20519 Lake targets, 190 proof-evidence tests, and make test-dashboard passed.",
+          "disposition": "integrated",
+          "head": "886ef098338d2ee36dfbb707336f553a7e28cf78",
+          "origin_main": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+          "owner": "Codex three qutrit operator reconstruction worker",
+          "previous_state": "submitted",
+          "role": "integrator",
+          "tree": "6701376b6ffd342e8f1142f07d5cbec37ce3debe",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-operator-reconstruction-2026-10-27"
+        }
+      ]
+    }
+  ],
+  "all_dispositions_integrated": true
+}
