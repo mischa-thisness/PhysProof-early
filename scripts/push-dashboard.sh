@@ -905,9 +905,38 @@ if os.path.isfile('.axiom-stratification.json'):
         try:
             with open('.axiom-closure-census.json') as f:
                 census = json.load(f)
-            carriers = census.get('carriers', {})
+            _census_current = True
+            _census_status = 'current'
+            _census_reasons = []
+            try:
+                import importlib.util
+                _cs_spec = importlib.util.spec_from_file_location(
+                    '_push_census_status', os.path.join('scripts', 'axiom-closure-census.py'))
+                _cs_mod = importlib.util.module_from_spec(_cs_spec)
+                _cs_spec.loader.exec_module(_cs_mod)
+                if hasattr(_cs_mod, 'census_status') and (
+                        census.get('query_scope') == 'declaring-module-v2-all-constants'
+                        or 'binding' in census or 'binding_sha256' in census):
+                    _cs_res = _cs_mod.census_status(census, root='.')
+                    _census_current = bool(_cs_res.get('current'))
+                    _census_status = _cs_res.get('status') or ('current' if _census_current else 'unverified')
+                    _census_reasons = list(_cs_res.get('reasons') or [])
+                elif hasattr(_cs_mod, 'cache_usable'):
+                    _census_current = bool(_cs_mod.cache_usable(census, _cs_mod.lean_max_mtime()))
+                    _census_status = 'current' if _census_current else 'unverified'
+                    if not _census_current:
+                        _census_reasons = ['census mtime is stale relative to current source/olean tree']
+            except Exception as _cs_err:
+                _census_current = False
+                _census_status = 'unverified'
+                _census_reasons = [str(_cs_err)]
+            carriers = census.get('carriers', {}) if _census_current else {}
             attached = 0
             for a in intelligence['axioms']:
+                a['dependents_census_current'] = _census_current
+                a['dependents_census_status'] = _census_status
+                if not _census_current:
+                    continue
                 nm = a.get('name', '')
                 # full stratification name as a dot-bounded suffix of the
                 # census key (names like `Foo.placeholder` need both parts)
@@ -959,7 +988,15 @@ if os.path.isfile('.axiom-stratification.json'):
             intelligence['axiom_carriers_meta'] = {
                 'generated': census.get('generated'),
                 'scanned': census.get('scanned'),
+                'query_scope': census.get('query_scope'),
+                'scanned_scope': ('all compiled module constants including private and generated internal constants'
+                                  if census.get('query_scope') == 'declaring-module-v2-all-constants'
+                                  else 'authored module constants'),
                 'impure_count': census.get('impure_count'),
+                'census_current': _census_current,
+                'census_status': _census_status,
+                'census_reasons': _census_reasons,
+                'source_to_artifact_correspondence': 'not-established-by-census',
                 'attached': attached,
             }
         except (OSError, json.JSONDecodeError, KeyError):
@@ -1046,9 +1083,27 @@ if os.path.isfile('.proof-kind-summary.json'):
         pkind = json.load(f)
     intelligence['proof_kind'] = {
         'counts': pkind.get('counts', {}),
+        'proof_form_counts': pkind.get('proof_form_counts', pkind.get('counts', {})),
+        'proof_form_headline_done': pkind.get('proof_form_headline_done', pkind.get('headline_done')),
         'silent_findings': pkind.get('silent_findings', {}),
         'honest_genuine_count': pkind.get('honest_genuine_count'),
         'headline_done': pkind.get('headline_done'),
+        'confirmed_headline_done': pkind.get('confirmed_headline_done'),
+        'confirmed_genuine_count': pkind.get('confirmed_genuine_count'),
+        'evidence_status': pkind.get('evidence_status'),
+        'counts_complete': pkind.get('counts_complete'),
+        'census_current': pkind.get('census_current'),
+        'census_generated': pkind.get('census_generated'),
+        'census_reasons': pkind.get('census_reasons', []),
+        'unverified_done_count': pkind.get('unverified_done_count'),
+        'incomplete_done_count': pkind.get('incomplete_done_count'),
+        'census_impure_genuine_count': pkind.get('census_impure_genuine_count'),
+        'headline_done_scope': pkind.get('headline_done_scope'),
+        'confirmed_headline_done_scope': pkind.get('confirmed_headline_done_scope'),
+        'honest_genuine_count_scope': pkind.get('honest_genuine_count_scope'),
+        'confirmed_genuine_count_scope': pkind.get('confirmed_genuine_count_scope'),
+        'kernel_certification': pkind.get('kernel_certification'),
+        'source_to_artifact_correspondence': pkind.get('source_to_artifact_correspondence'),
         'total_declarations': pkind.get('total_declarations'),
         'methodology': pkind.get('methodology', {}),
     }
@@ -1167,6 +1222,11 @@ if os.path.isfile('.trust-weighted.json'):
         # means the producer predates R2, never "current".
         'census_current': tw.get('census_current'),
         'census_generated': tw.get('census_generated'),
+        'census_reasons': tw.get('census_reasons', (intelligence.get('proof_kind') or {}).get('census_reasons', [])),
+        'evidence_status': tw.get('evidence_status', (intelligence.get('proof_kind') or {}).get('evidence_status')),
+        'counts_complete': tw.get('counts_complete', (intelligence.get('proof_kind') or {}).get('counts_complete')),
+        'confirmed_headline_done': tw.get('confirmed_headline_done', (intelligence.get('proof_kind') or {}).get('confirmed_headline_done')),
+        'confirmed_genuine_count': tw.get('confirmed_genuine_count', (intelligence.get('proof_kind') or {}).get('confirmed_genuine_count')),
     }
 
 # Effort summary — per-target investment verdicts (session 248)

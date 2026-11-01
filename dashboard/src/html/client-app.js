@@ -4402,7 +4402,17 @@ function showStatTip(which) {
         color: twAccent
       });
     }
-    pkGlance.push({ valueHtml: pkGen, label: 'Genuine', sub: 'real proof, real work', color: 'var(--green)' });
+    pkGlance.push({ valueHtml: pkGen, label: 'Genuine (raw)', sub: 'source proof-form', color: 'var(--green)' });
+    if (pkData.evidence_status != null || pkData.confirmed_genuine_count !== undefined) {
+      var pkConfGen = (pkData.confirmed_genuine_count != null && pkData.counts_complete) ? String(pkData.confirmed_genuine_count) : 'unknown';
+      var pkEvStatus = pkData.evidence_status || (pkData.census_current ? 'current-census' : 'unverified');
+      pkGlance.push({
+        valueHtml: pkConfGen,
+        label: 'Confirmed pure',
+        sub: esc(pkEvStatus),
+        color: pkConfGen === 'unknown' ? 'var(--amber)' : 'var(--green)'
+      });
+    }
     pkGlance.push({ valueHtml: pkSpec, label: 'Specified', sub: 'conditional-form', color: 'var(--cyan)' });
     pkGlance.push({ valueHtml: pkAxd, label: 'Axiom-disch.', sub: 'one-line invocation', color: 'var(--purple)' });
     pkGlance.push({ valueHtml: pkVac, label: 'Vacuous', sub: 'False&rarr;anything', color: 'var(--red)' });
@@ -4503,6 +4513,15 @@ function showStatTip(which) {
     var pkStaleN = pkCounts.stale || 0;
     if (pkHist813 && pkCensus && pkHist813 > pkHead) {
       defHtml += '<p style="margin-top:11px"><strong>Why the headline is ' + pkHead + ' and not ' + pkHist813 + '.</strong> A provenance recount (introduced 2026-06-16, re-run at close-out) checks every historical &ldquo;done&rdquo; entry against the current tree: <strong>' + (pkCensus.vanished || 0) + '</strong> declarations had vanished, <strong>' + (pkCensus.missing || 0) + '</strong> lived in files that no longer exist, and <strong>' + (pkCensus.axiomatized || 0) + '</strong> had since become axioms. Those ' + (pkStaleN || (pkHist813 - pkHead)) + ' stale entries are excluded from the headline rather than quietly kept. Cutting our own headline by ' + (pkHist813 - pkHead) + ' when nobody asked is the framework doing its job.</p>';
+    }
+    if (pkData.evidence_status != null || pkData.confirmed_headline_done !== undefined || pkData.census_current === false) {
+      var pkConfHeadTxt = (pkData.confirmed_headline_done != null && pkData.counts_complete) ? String(pkData.confirmed_headline_done) : 'unknown';
+      var pkConfGenTxt = (pkData.confirmed_genuine_count != null && pkData.counts_complete) ? String(pkData.confirmed_genuine_count) : 'unknown';
+      var pkStatusTxt = pkData.evidence_status || (pkData.census_current ? 'current-census' : 'unverified');
+      defHtml += '<p style="margin-top:9px;font-size:11px;color:var(--text2)"><strong>Raw proof-form vs. compiled-census evidence (' + esc(pkStatusTxt) + ').</strong> '
+        + 'The headline (<strong>' + pkHead + '</strong>) and genuine bucket (<strong>' + pkGen + '</strong>) above are raw source proof-form classifications. '
+        + 'Confirmed compiled-census headline: <strong>' + esc(pkConfHeadTxt) + '</strong>; confirmed standard-axiom genuine: <strong>' + esc(pkConfGenTxt) + '</strong>'
+        + (pkData.unverified_done_count != null ? ' (unverified done entries: ' + pkData.unverified_done_count + ')' : '') + '.</p>';
     }
     // ── Formula: trust-weight schedule ──
     var pkFormula = null;
