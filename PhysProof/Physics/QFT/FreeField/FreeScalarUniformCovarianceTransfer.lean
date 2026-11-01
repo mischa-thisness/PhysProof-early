@@ -216,7 +216,8 @@ theorem hasMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
     (theory m hm).hasMassGap Δ := by
   refine ⟨hΔ, 16 * C, mul_pos (by norm_num) hC, ?_⟩
   exact fun O V A B hlocal d hd hsep =>
-    public_uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd hsep
+    public_uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd
+      (fun x hx y hy => hsep x (subset_causalCompletion O hx) y (subset_causalCompletion V hy))
 
 /-- Zero operands have exactly zero actual truncated covariance.
 This is a tautology of construction from the vector-state formula, serving only as a zero control;
