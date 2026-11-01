@@ -1,0 +1,42 @@
+test_cache_hit_content_change_refuses_without_writes (__main__.CachePairTests.test_cache_hit_content_change_refuses_without_writes) ... ok
+test_census_status_is_the_publish_predicate (__main__.CachePairTests.test_census_status_is_the_publish_predicate) ... ok
+test_corrupt_census_schema_or_counts_rebuild (__main__.CachePairTests.test_corrupt_census_schema_or_counts_rebuild) ... ok
+test_current_consistent_pair_is_reused_without_writes (__main__.CachePairTests.test_current_consistent_pair_is_reused_without_writes) ... ok
+test_duplicate_or_impure_names_rebuild (__main__.CachePairTests.test_duplicate_or_impure_names_rebuild) ... ok
+test_emitted_lean_query_selects_declaring_modules (__main__.CachePairTests.test_emitted_lean_query_selects_declaring_modules) ... ok
+test_failed_census_write_keeps_the_old_census_and_leaves_no_temp (__main__.CachePairTests.test_failed_census_write_keeps_the_old_census_and_leaves_no_temp) ... ok
+test_failed_query_preserves_prior_cache_files (__main__.CachePairTests.test_failed_query_preserves_prior_cache_files) ... ok
+test_fresh_pair_keeps_inventory_only_in_untracked_sibling (__main__.CachePairTests.test_fresh_pair_keeps_inventory_only_in_untracked_sibling) ... ok
+test_fresh_query_omitting_bound_module_refuses_and_preserves_files (__main__.CachePairTests.test_fresh_query_omitting_bound_module_refuses_and_preserves_files) ... ok
+test_fresh_write_replaces_each_file_whole_and_keeps_its_mode (__main__.CachePairTests.test_fresh_write_replaces_each_file_whole_and_keeps_its_mode) ... ok
+test_held_build_lock_refuses_both_a_miss_and_a_hit (__main__.CachePairTests.test_held_build_lock_refuses_both_a_miss_and_a_hit) ... ok
+test_hermetic_fixtures_pass (__main__.CachePairTests.test_hermetic_fixtures_pass) ... ok
+test_invalid_pure_schema_rebuilds (__main__.CachePairTests.test_invalid_pure_schema_rebuilds) ... ok
+test_malformed_json_rebuilds (__main__.CachePairTests.test_malformed_json_rebuilds) ... ok
+test_missing_pure_file_rebuilds_instead_of_reusing_census (__main__.CachePairTests.test_missing_pure_file_rebuilds_instead_of_reusing_census) ... ok
+test_mtime_only_artifact_change_does_not_invalidate_content_pair (__main__.CachePairTests.test_mtime_only_artifact_change_does_not_invalidate_content_pair) ... ok
+test_namespace_scoped_cache_rebuilds (__main__.CachePairTests.test_namespace_scoped_cache_rebuilds) ... ok
+test_older_olean_mtime_alone_keeps_identical_content_pair (__main__.CachePairTests.test_older_olean_mtime_alone_keeps_identical_content_pair) ... ok
+test_publish_mode_cached_census_of_an_unbuilt_tree_is_not_current (__main__.CachePairTests.test_publish_mode_cached_census_of_an_unbuilt_tree_is_not_current) ... ok
+test_publish_mode_current_cache_exits_0_without_writes (__main__.CachePairTests.test_publish_mode_current_cache_exits_0_without_writes) ... ok
+test_publish_mode_query_failure_exits_4_and_keeps_cache (__main__.CachePairTests.test_publish_mode_query_failure_exits_4_and_keeps_cache) ... ok
+test_publish_mode_refusals_exit_4 (__main__.CachePairTests.test_publish_mode_refusals_exit_4) ... ok
+test_query_content_change_refuses_without_writes (__main__.CachePairTests.test_query_content_change_refuses_without_writes) ... ok
+test_query_timeout_is_a_failure_not_a_crash (__main__.CachePairTests.test_query_timeout_is_a_failure_not_a_crash) ... ok
+test_short_pure_file_rebuilds (__main__.CachePairTests.test_short_pure_file_rebuilds) ... ok
+test_stale_or_missing_ilean_refuses_without_query (__main__.CachePairTests.test_stale_or_missing_ilean_refuses_without_query) ... ok
+test_stale_pure_file_rebuilds (__main__.CachePairTests.test_stale_pure_file_rebuilds) ... ok
+test_tree_moving_during_the_query_is_refused (__main__.CachePairTests.test_tree_moving_during_the_query_is_refused) ... ok
+test_written_census_records_the_olean_key (__main__.CachePairTests.test_written_census_records_the_olean_key) ... ok
+test_disclosure_is_never_optimistic (__main__.CensusCurrentLabelTests.test_disclosure_is_never_optimistic) ... ok
+test_disclosure_is_the_census_scripts_own_predicate (__main__.CensusCurrentLabelTests.test_disclosure_is_the_census_scripts_own_predicate) ... ok
+test_trust_weighted_carries_only_an_explicit_true (__main__.CensusCurrentLabelTests.test_trust_weighted_carries_only_an_explicit_true) ... ok
+test_build_lock_probe (__main__.FilesystemProbeTests.test_build_lock_probe) ... ok
+test_ilean_freshness_finds_stale_and_missing (__main__.FilesystemProbeTests.test_ilean_freshness_finds_stale_and_missing) ... ok
+test_olean_max_mtime_covers_root_and_tree (__main__.FilesystemProbeTests.test_olean_max_mtime_covers_root_and_tree) ... ok
+test_root_only_source_edit_invalidates_census_key (__main__.FilesystemProbeTests.test_root_only_source_edit_invalidates_census_key) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 6.122s
+
+OK

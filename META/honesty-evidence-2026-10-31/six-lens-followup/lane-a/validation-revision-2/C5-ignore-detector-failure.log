@@ -1,0 +1,15 @@
+test_detector_failures_withhold_entry_and_count_evidence (__main__.ConsumerUnknownTests.test_detector_failures_withhold_entry_and_count_evidence) ... FAIL
+
+======================================================================
+FAIL: test_detector_failures_withhold_entry_and_count_evidence (__main__.ConsumerUnknownTests.test_detector_failures_withhold_entry_and_count_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-3nakdfma/tests/test-honesty-evidence.py", line 520, in test_detector_failures_withhold_entry_and_count_evidence
+    self.assertEqual(summary["unverified_done_count"], 4)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 4
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

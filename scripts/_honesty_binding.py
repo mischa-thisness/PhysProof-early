@@ -6,6 +6,7 @@ must additionally require an independently checked private rebuild receipt.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -13,7 +14,7 @@ import re
 from pathlib import Path
 import subprocess
 
-BINDING_SCHEMA = "physproof-honesty-inputs-v1"
+BINDING_SCHEMA = "physproof-honesty-inputs-v2"
 PROOF_SUFFIXES = (".olean", ".olean.private", ".olean.server", ".ilean")
 PIN_NAMES = ("lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json")
 
@@ -37,9 +38,9 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def _command(root, *args):
+def _command(root, *args, command_env=None):
     result = subprocess.run(args, cwd=root, capture_output=True, text=True,
-                            timeout=30, check=False)
+                            timeout=30, check=False, env=command_env)
     if result.returncode:
         # Do not expose process output: Git hooks/config may contain secrets.
         raise ValueError(f"read-only command failed ({args[0]}, exit {result.returncode})")
@@ -76,11 +77,17 @@ def _dependency_files(base):
     return _files(base, paths)
 
 
-def toolchain_inventory(root):
+def toolchain_inventory(root, *, toolchain_prefix=None, command_env=None):
     """Resolve elan's effective toolchain without invoking Lake/build/configure."""
-    lean = Path(_command(root, "elan", "which", "lean")).resolve(strict=True)
-    prefix = lean.parent.parent
-    version = _command(root, str(lean), "--version")
+    if toolchain_prefix is None:
+        lean = Path(_command(root, "elan", "which", "lean", command_env=command_env)).resolve(strict=True)
+        prefix = lean.parent.parent
+    else:
+        prefix = Path(toolchain_prefix).resolve(strict=True)
+        lean = (prefix / "bin/lean").resolve(strict=True)
+        if not lean.is_relative_to(prefix):
+            raise ValueError("Lean executable escapes explicit toolchain prefix")
+    version = _command(root, str(lean), "--version", command_env=command_env)
     pin = (root / "lean-toolchain").read_text().strip()
     identity = re.fullmatch(r"Lean \(version ([^,]+), [^,]+, commit ([0-9a-f]{40}), [^)]+\)", version)
     if (not identity or not pin.startswith("leanprover/lean4:")
@@ -103,7 +110,7 @@ def toolchain_inventory(root):
                                     or ".so." in p.name)])}
 
 
-def head_matches_files(root, files_sha256, commit=None):
+def head_matches_files(root, files_sha256, commit=None, *, command_env=None):
     """Compare inventoried production-source/pin bytes with one Git commit.
 
     Shared contract with proof-declaration-audit.input_binding: exact path set,
@@ -111,12 +118,12 @@ def head_matches_files(root, files_sha256, commit=None):
     index stat caches nor assume-unchanged flags establish this correspondence.
     """
     root = Path(root)
-    commit = commit or _command(root, "git", "rev-parse", "HEAD")
-    algorithm = _command(root, "git", "rev-parse", "--show-object-format")
+    commit = commit or _command(root, "git", "rev-parse", "HEAD", command_env=command_env)
+    algorithm = _command(root, "git", "rev-parse", "--show-object-format", command_env=command_env)
     if algorithm not in ("sha1", "sha256"):
         raise ValueError("unsupported Git object hash format")
     expected = {}
-    records = _command(root, "git", "ls-tree", "-rz", commit, "--", "PhysProof", "PhysProof.lean", *PIN_NAMES)
+    records = _command(root, "git", "ls-tree", "-rz", commit, "--", "PhysProof", "PhysProof.lean", *PIN_NAMES, command_env=command_env)
     for record in records.split("\0"):
         if not record:
             continue
@@ -140,7 +147,7 @@ def head_matches_files(root, files_sha256, commit=None):
     return True
 
 
-def capture_binding(root):
+def capture_binding(root, *, toolchain_prefix=None, command_env=None):
     """A deterministic content snapshot, or an explicit incomplete snapshot.
 
     No status, install, fetch, build or generation commands run here. Complete
@@ -151,16 +158,16 @@ def capture_binding(root):
     binding = {"schema": BINDING_SCHEMA, "root": str(root),
                "source_to_artifact_correspondence": "not-established-by-census"}
     try:
-        commit = _command(root, "git", "rev-parse", "HEAD")
+        commit = _command(root, "git", "rev-parse", "HEAD", command_env=command_env)
         binding["source"] = {
             "commit": commit,
-            "tree": _command(root, "git", "rev-parse", commit + "^{tree}"),
+            "tree": _command(root, "git", "rev-parse", commit + "^{tree}", command_env=command_env),
             "files": _files(root, source_paths(root))}
         if "PhysProof.lean" not in binding["source"]["files"]:
             errors.append("missing root source PhysProof.lean")
         binding["pins"] = _files(root, [root / p for p in PIN_NAMES if (root / p).is_file()])
         binding["source"]["worktree_matches_head"] = head_matches_files(
-            root, {**binding["source"]["files"], **binding["pins"]}, commit=commit)
+            root, {**binding["source"]["files"], **binding["pins"]}, commit=commit, command_env=command_env)
         if not all(p in binding["pins"] for p in ("lean-toolchain", "lake-manifest.json")):
             errors.append("missing toolchain or manifest pin")
         if not any(p in binding["pins"] for p in ("lakefile.toml", "lakefile.lean")):
@@ -178,7 +185,7 @@ def capture_binding(root):
             if package.get("type") != "git":
                 raise ValueError(f"unsupported unpinned dependency: {name}")
             base = package_root / name
-            revision = _command(base, "git", "rev-parse", "HEAD")
+            revision = _command(base, "git", "rev-parse", "HEAD", command_env=command_env)
             if revision != package.get("rev"):
                 errors.append(f"dependency revision differs from pin: {name}")
             files = _dependency_files(base)
@@ -203,18 +210,41 @@ def capture_binding(root):
                 expected = source[:-5] + extension
                 if expected not in binding["artifacts"]:
                     errors.append(f"missing project artifact: {expected}")
-        binding["toolchain"] = toolchain_inventory(root)
+        binding["toolchain"] = toolchain_inventory(root, toolchain_prefix=toolchain_prefix, command_env=command_env)
         binding["instrument"] = _files(root, [root / "scripts" / name for name in (
             "axiom-closure-census.py", "_honesty_binding.py")])
         # An ambient search-path override can resolve artifacts outside the
         # pinned package roots. Unknown is safer than silently ignoring it.
-        if os.environ.get("LEAN_PATH"):
+        if (os.environ if command_env is None else command_env).get("LEAN_PATH"):
             errors.append("ambient LEAN_PATH override is not supported by the binding")
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
         errors.append(f"input inventory failed: {exc}")
     binding["complete"] = not errors
     binding["errors"] = errors
     return binding
+
+
+def binding_content(binding):
+    """Portable content identity; local paths and Git metadata are diagnostics.
+
+    Identical source/artifact bytes can carry the same *observation* to another
+    checkout. Neither portability nor content identity proves compiler provenance.
+    Unknown fields remain included so future evidence is not silently discarded.
+    """
+    value = copy.deepcopy(binding)
+    value.pop("root", None)
+    source = value.get("source", {})
+    for key in ("commit", "tree", "worktree_matches_head"):
+        source.pop(key, None)
+    toolchain = value.get("toolchain", {})
+    toolchain.pop("prefix", None)
+    for executable in toolchain.get("executables", {}).values():
+        executable.pop("path", None)
+    return value
+
+
+def binding_digest(binding):
+    return digest_json(binding_content(binding))
 
 
 def expected_modules(binding):
@@ -244,3 +274,78 @@ def declaration_evidence(census, pure, full_name):
                 "extra_axioms": [], "axiom_policy": "standard-only"}
     return {"status": "unknown", "module": None, "axioms": None,
             "extra_axioms": None, "axiom_policy": "unknown"}
+
+
+def resolve_entry(entry, census, pure, *, root):
+    """Resolve a tracked entry without borrowing another module's constant.
+
+    Prefer an explicit compiled name, then a unique module/name match. For
+    ambiguous or scanner-generated instance names, a content-bound .ilean
+    declaration range may disambiguate. Historical line numbers that no longer
+    select the correct declaration remain unknown; there is no nearest-line or
+    fuzzy-name fallback. Ranges are Lean's zero-based LSP positions.
+    """
+    unknown = {"status": "unknown", "name": None, "extra_axioms": None,
+               "resolution": "missing-or-ambiguous-declaration"}
+    file = entry.get("file", "")
+    if not isinstance(file, str) or not file.endswith(".lean"):
+        return unknown
+    relative = Path(file)
+    if relative.is_absolute() or ".." in relative.parts:
+        return unknown
+    module = file[:-5].replace("/", ".")
+    rows = {name: [] for name, mod in pure.get("pure_modules", {}).items() if mod == module}
+    rows.update({name: rec["axioms"] for name, rec in census.get("impure", {}).items()
+                 if rec["module"] == module})
+    raw = entry.get("decl_name") or entry.get("name", "")
+    short = raw.split()[-1] if raw else ""
+    explicit = entry.get("compiled_name")
+    if explicit and (not isinstance(explicit, str) or not short
+                     or not (explicit == short or explicit.endswith("." + short))):
+        return unknown
+    hits = ([explicit] if isinstance(explicit, str) and explicit in rows else []) if explicit else [
+        name for name in rows if name == short or name.endswith("." + short)]
+    method = "exact-compiled-name" if explicit else "unique-module-name"
+    if len(hits) != 1 and not explicit:
+        recorded = pure.get("binding", census.get("binding", {}))
+        artifact = file[:-5] + ".ilean"
+        try:
+            source = (Path(root) / file).read_bytes()
+            raw_ilean = (Path(root) / ".lake/build/lib/lean" / artifact).read_bytes()
+            if (hashlib.sha256(source).hexdigest() != recorded["source"]["files"][file]
+                    or hashlib.sha256(raw_ilean).hexdigest() != recorded["artifacts"][artifact]):
+                return unknown
+            data = json.loads(raw_ilean)
+            if data.get("version") != 5 or data.get("module") != module:
+                return unknown
+            line = entry.get("line")
+            if type(line) is not int or line <= 0:
+                return unknown
+            synthetic = short.startswith("inst_") and (
+                entry.get("kind") == "instance" or entry.get("name", "").startswith("instance "))
+            candidates = []
+            for name, span in data["decls"].items():
+                if (name not in rows or not isinstance(span, list) or len(span) != 8
+                        or any(type(x) is not int or x < 0 for x in span)
+                        or not span[0] <= line - 1 <= span[2]):
+                    continue
+                if name not in hits:
+                    if not synthetic:
+                        continue
+                    # A generated scanner name is not a Lean declaration name.
+                    # Require the declaration's name range to sit on an instance
+                    # command; a historical line landing on a theorem is no match.
+                    from _lean_comments import strip_comments_and_strings
+                    header = strip_comments_and_strings(source.decode()).splitlines()[span[4]][:span[5]]
+                    if not re.match(r"^\s*(?:(?:noncomputable|private|protected)\s+)*instance(?:\s|$)", header):
+                        continue
+                candidates.append(name)
+            hits = candidates
+            method = "bound-ilean-declaration-range"
+        except (OSError, ValueError, KeyError, TypeError, IndexError, UnicodeError):
+            return unknown
+    if len(hits) != 1:
+        return unknown
+    name = hits[0]
+    return {"status": "impure" if rows[name] else "pure", "name": name,
+            "extra_axioms": rows[name], "resolution": method}

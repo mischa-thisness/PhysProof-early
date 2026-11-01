@@ -1,0 +1,44 @@
+test_axiom_violation_cannot_be_overridden_by_matching_baseline (tests_P3.DeclarationTests.test_axiom_violation_cannot_be_overridden_by_matching_baseline) ... ok
+test_binder_universe_and_bound_variables_preserved (tests_P3.DeclarationTests.test_binder_universe_and_bound_variables_preserved) ... ok
+test_cli_partial_snapshot_writes_unknown_and_exits_two (tests_P3.DeclarationTests.test_cli_partial_snapshot_writes_unknown_and_exits_two) ... ok
+test_commit_match_uses_bytes_not_index_status (tests_P3.DeclarationTests.test_commit_match_uses_bytes_not_index_status) ... ERROR
+test_companion_only_when_explicitly_required (tests_P3.DeclarationTests.test_companion_only_when_explicitly_required) ... ok
+test_constructor_change_seeds_parent_structure (tests_P3.DeclarationTests.test_constructor_change_seeds_parent_structure) ... ok
+test_definition_closure_hash_changes_without_type_change (tests_P3.DeclarationTests.test_definition_closure_hash_changes_without_type_change) ... ok
+test_definition_semantics_with_unchanged_theorem_type (tests_P3.DeclarationTests.test_definition_semantics_with_unchanged_theorem_type) ... ok
+test_dirty_production_source_cannot_pass (tests_P3.DeclarationTests.test_dirty_production_source_cannot_pass) ... ok
+test_duplicate_incomplete_and_missing_binding_rejected (tests_P3.DeclarationTests.test_duplicate_incomplete_and_missing_binding_rejected) ... ok
+test_full_and_selected_scopes_cannot_be_confused (tests_P3.DeclarationTests.test_full_and_selected_scopes_cannot_be_confused) ... ok
+test_initial_requires_review_then_identical_snapshot_passes (tests_P3.DeclarationTests.test_initial_requires_review_then_identical_snapshot_passes) ... ok
+test_malformed_dag_fields_and_bool_indices_rejected (tests_P3.DeclarationTests.test_malformed_dag_fields_and_bool_indices_rejected) ... ok
+test_outside_contract_public_change_still_requires_review (tests_P3.DeclarationTests.test_outside_contract_public_change_still_requires_review) ... ok
+test_partial_export_missing_footer_is_unknown (tests_P3.DeclarationTests.test_partial_export_missing_footer_is_unknown) ... ok
+test_private_generated_names_and_removed_rows_conserved (tests_P3.DeclarationTests.test_private_generated_names_and_removed_rows_conserved) ... ok
+test_raw_type_delta_never_dropped (tests_P3.DeclarationTests.test_raw_type_delta_never_dropped) ... ok
+test_upstream_pin_change_needs_review (tests_P3.DeclarationTests.test_upstream_pin_change_needs_review) ... ok
+
+======================================================================
+ERROR: test_commit_match_uses_bytes_not_index_status (tests_P3.DeclarationTests.test_commit_match_uses_bytes_not_index_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/tests/test-proof-declaration-audit.py", line 172, in test_commit_match_uses_bytes_not_index_status
+    old = {n: row(n) for n in ('_private.PhysProof.Fixture.0.helper', 'PhysProof.Fixture.root')}
+                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/proof-declaration-audit.py", line 169, in input_binding
+    source_clean = head_matches_files(root, files, commit=commit)
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/_honesty_binding.py", line 122, in head_matches_files
+    algorithm = _command(root, "git", "rev-parse", "--show-object-format", command_env=command_env)
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+TypeError: DeclarationTests.test_commit_match_uses_bytes_not_index_status.<locals>.<lambda>() got an unexpected keyword argument 'command_env'
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.052s
+
+FAILED (errors=1)

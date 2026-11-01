@@ -1,0 +1,15 @@
+test_current_census_qualified_counts_are_separate_from_legacy_arithmetic (__main__.ConsumerUnknownTests.test_current_census_qualified_counts_are_separate_from_legacy_arithmetic) ... FAIL
+
+======================================================================
+FAIL: test_current_census_qualified_counts_are_separate_from_legacy_arithmetic (__main__.ConsumerUnknownTests.test_current_census_qualified_counts_are_separate_from_legacy_arithmetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-umh6r5g2/tests/test-honesty-evidence.py", line 491, in test_current_census_qualified_counts_are_separate_from_legacy_arithmetic
+    self.assertEqual(summary["confirmed_headline_done"], 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4 != 3
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)

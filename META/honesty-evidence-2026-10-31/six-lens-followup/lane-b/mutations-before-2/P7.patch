@@ -1,0 +1,11 @@
+--- a/scripts/proof-declaration-audit.py
++++ b/scripts/proof-declaration-audit.py
+@@ -382,7 +382,7 @@
+         row = new.get(name)
+         problems = []
+         if row is None:
+-            problems.append('required declaration missing')
++            pass  # mutation P7: missing contract declaration not a failure
+         elif row['kind'] != 'theorem' or row['module'] != contract['module']:
+             problems.append('required theorem kind/owning module changed')
+         else:

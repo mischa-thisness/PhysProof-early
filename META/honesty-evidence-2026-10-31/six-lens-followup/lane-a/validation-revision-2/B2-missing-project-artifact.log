@@ -1,0 +1,15 @@
+test_missing_artifact_remains_invalid_even_with_new_binding (__main__.ContentEvidenceTests.test_missing_artifact_remains_invalid_even_with_new_binding) ... FAIL
+
+======================================================================
+FAIL: test_missing_artifact_remains_invalid_even_with_new_binding (__main__.ContentEvidenceTests.test_missing_artifact_remains_invalid_even_with_new_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-6vskfj5y/tests/test-honesty-evidence.py", line 310, in test_missing_artifact_remains_invalid_even_with_new_binding
+    self.assertFalse(now["complete"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (failures=1)

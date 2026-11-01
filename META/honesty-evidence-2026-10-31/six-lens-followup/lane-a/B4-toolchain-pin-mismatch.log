@@ -1,0 +1,15 @@
+test_effective_toolchain_pin_mismatch_rejected (__main__.ToolchainDiscoveryTests.test_effective_toolchain_pin_mismatch_rejected) ... FAIL
+
+======================================================================
+FAIL: test_effective_toolchain_pin_mismatch_rejected (__main__.ToolchainDiscoveryTests.test_effective_toolchain_pin_mismatch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-fwjx3oub/tests/test-honesty-evidence.py", line 409, in test_effective_toolchain_pin_mismatch_rejected
+    with self.assertRaisesRegex(ValueError, "does not match"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

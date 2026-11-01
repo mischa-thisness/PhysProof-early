@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "kind": "six-lens-finding-dispositions",
+  "review_sha256": "d0a92fab9c481fbca7f4c7ca20443fb2500529f920031a327d8da34157f62fe3",
+  "reviewed_source_commit": "3948091ab23d92c6d33cce3e7c3efbfefcbae8da",
+  "followup_base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "findings": [
+    {
+      "finding": 1,
+      "lens": "public-counts",
+      "title": "Unverified census publishes headline_done=0, genuine=0 and .sorry-db stats.done=0, which then blocks every dashboard push",
+      "reported_severity": "high",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 2,
+      "lens": "public-counts",
+      "title": "With a current census the published headline still drops 650->638 and genuine 565->491, and consumers render false arithmetic with no disclosure",
+      "reported_severity": "high",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 3,
+      "lens": "public-counts",
+      "title": "confirmed_headline_done/confirmed_genuine_count can never be non-null for the current .sorry-db",
+      "reported_severity": "medium",
+      "status": "partially-addressed-explicit-unknown",
+      "evidence": "lane-a/real-corpus-results.json",
+      "remaining": "Seven namespace ambiguities resolve. Five obsolete synthetic-instance records require integrator reconciliation; they stay unknown and do not alter raw arithmetic."
+    },
+    {
+      "finding": 4,
+      "lens": "public-counts",
+      "title": "Census binding embeds HEAD commit and checkout root, so the committed census store is never current after any commit",
+      "reported_severity": "medium",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 5,
+      "lens": "public-counts",
+      "title": "Doc-freshness checker now expects honest_genuine_count while the AUTO-STATE generator writes counts.genuine: an unhealable close-out block",
+      "reported_severity": "medium",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 6,
+      "lens": "public-counts",
+      "title": "QUERY_SCOPE bump to v2 silently disables census data in the progress observatory",
+      "reported_severity": "medium",
+      "status": "pending-consumer-owner",
+      "remaining": "Gemini confirmed consumer migration in mailbox 43f59501; no fixed submitted consumer SHA verified yet."
+    },
+    {
+      "finding": 7,
+      "lens": "census-deploy",
+      "title": "Unverified census publishes Done = 0 (numeric headline_done/honest_genuine_count collapse to zero and overwrite .sorry-db stats.done)",
+      "reported_severity": "high",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 8,
+      "lens": "census-deploy",
+      "title": "Twelve live done entries can never resolve, so a current census still cuts the public headline from 650 to 638 and leaves confirmed_* null for good",
+      "reported_severity": "high",
+      "status": "partially-addressed-explicit-unknown",
+      "evidence": "lane-a/real-corpus-results.json",
+      "remaining": "Seven namespace ambiguities resolve. Five obsolete synthetic-instance records require integrator reconciliation; they stay unknown and do not alter raw arithmetic."
+    },
+    {
+      "finding": 9,
+      "lens": "census-deploy",
+      "title": "make deploy's Layer 5 freshness gate fails on every deploy: the sandbox can never reproduce a current census because the binding records the absolute checkout path",
+      "reported_severity": "high",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 10,
+      "lens": "census-deploy",
+      "title": "Public surfaces outside the census script still use the old mtime-only census verdict and disagree with the strict status",
+      "reported_severity": "medium",
+      "status": "pending-consumer-owner",
+      "remaining": "Gemini confirmed consumer migration in mailbox 43f59501; no fixed submitted consumer SHA verified yet."
+    },
+    {
+      "finding": 11,
+      "lens": "census-deploy",
+      "title": "Bumping the query scope to v2 silently disables the progress observatory's census panels",
+      "reported_severity": "medium",
+      "status": "pending-consumer-owner",
+      "remaining": "Gemini confirmed consumer migration in mailbox 43f59501; no fixed submitted consumer SHA verified yet."
+    },
+    {
+      "finding": 12,
+      "lens": "census-deploy",
+      "title": "Binding keys on HEAD and is embedded in the tracked census, so every commit invalidates it, forces a full re-query, and commits a ~7.8 MB file containing local paths",
+      "reported_severity": "medium",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 13,
+      "lens": "census-deploy",
+      "title": "Proposed CI wiring makes every passing run fail, so verification artifacts are never uploaded",
+      "reported_severity": "medium",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 14,
+      "lens": "census-deploy",
+      "title": "A corrupt or half-written pure sibling crashes the classifier and aborts the refresh",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 15,
+      "lens": "validator",
+      "title": "Release admission can never pass on the real repo: the envcheck --fingerprint-json API and two required receipt fields do not exist",
+      "reported_severity": "medium",
+      "status": "dependency-reviewed-awaiting-integration",
+      "evidence": "lane-c/validation-revision-2/envcheck-integration.json",
+      "dependency": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "remaining": "Combined candidate must contain exact supported envcheck fingerprint/worker/timeout API; old API is rejected."
+    },
+    {
+      "finding": 16,
+      "lens": "validator",
+      "title": "The selected manifest does not have to be committed: an ignored, untracked file is accepted",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-c/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 17,
+      "lens": "validator",
+      "title": "The contract export command record and its log are not bound to the reviewed evidence and can be edited after review",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-c/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 18,
+      "lens": "validator",
+      "title": "The bundle-outside-checkout check only works in one direction: a bundle that contains the checkout is accepted",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-c/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 19,
+      "lens": "validator",
+      "title": "The validator runs PATH/elan-resolved programs and honours BASH_ENV/ELAN_*, contrary to its 'only external read roots' docstring",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-c/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 20,
+      "lens": "controls",
+      "title": "Unverified census now publishes Done = 0 (and partial census silently lowers it); the test pins the 0",
+      "reported_severity": "high",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 21,
+      "lens": "controls",
+      "title": "Classifier's current-census aggregation path has no killing test (C1-C5 survive)",
+      "reported_severity": "medium",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 22,
+      "lens": "controls",
+      "title": "'Copied-cache census stays unverified' rests on one untested binding field",
+      "reported_severity": "medium",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 23,
+      "lens": "controls",
+      "title": "read_export coverage guards used by release admission are untested (P1, P2, P3 survive both suites)",
+      "reported_severity": "medium",
+      "status": "addressed-in-worker",
+      "evidence": "lane-b/receipt.json"
+    },
+    {
+      "finding": 24,
+      "lens": "controls",
+      "title": "Semantic-review triggers in audit() have no killing test (P4, P7, P12 survive)",
+      "reported_severity": "medium",
+      "status": "addressed-in-worker",
+      "evidence": "lane-b/receipt.json"
+    },
+    {
+      "finding": 25,
+      "lens": "controls",
+      "title": "genuine-closure-check current-census resolver is untested (G1, G2 survive)",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 26,
+      "lens": "controls",
+      "title": "Census main()/census_status time-of-check guards are untested; K8 lets publish-mode exit 0 on an incomplete fresh census",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 27,
+      "lens": "controls",
+      "title": "toolchain_inventory and the LEAN_PATH guard are always stubbed (B3, B4, B8 survive)",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 28,
+      "lens": "controls",
+      "title": "Census-cache test name and comment contradict its assertion",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-a/validation-revision-2/validation-receipt.json"
+    },
+    {
+      "finding": 29,
+      "lens": "controls",
+      "title": "Compiled-tier verdict logic is only guarded by opt-in Lean runs; accept-path mutant survives",
+      "reported_severity": "low",
+      "status": "addressed-in-worker",
+      "evidence": "lane-b/receipt.json"
+    },
+    {
+      "finding": 30,
+      "lens": "wiring-patch",
+      "title": "With --proof-evidence the SourceHut job can never succeed: success exits 3, no artifacts upload, and real failures look the same",
+      "reported_severity": "high",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 31,
+      "lens": "wiring-patch",
+      "title": "verify-checkout depends on a Makefile target that only exists in the Makefile hunk, and that file is claimed by another worker",
+      "reported_severity": "medium",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 32,
+      "lens": "wiring-patch",
+      "title": "The wired pipeline's envcheck evidence cannot pass release admission until Gemini's unintegrated envcheck.sh lands",
+      "reported_severity": "medium",
+      "status": "dependency-reviewed-awaiting-integration",
+      "evidence": "lane-c/validation-revision-2/envcheck-integration.json",
+      "dependency": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "remaining": "Combined candidate must contain exact supported envcheck fingerprint/worker/timeout API; old API is rejected."
+    },
+    {
+      "finding": 33,
+      "lens": "wiring-patch",
+      "title": "MAKEFLAGS from the new make entry point reaches nested make steps; `make -i` turns failing integrity and tests into exit 0",
+      "reported_severity": "medium",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 34,
+      "lens": "wiring-patch",
+      "title": "The same heavy work runs twice (two forced census queries, two whole-project replays) and large outputs bloat the CI tarball",
+      "reported_severity": "low",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 35,
+      "lens": "wiring-patch",
+      "title": "The docs are not updated for the new census step, the new test step, exit code 3, or the success state CI can no longer reach",
+      "reported_severity": "low",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 36,
+      "lens": "wiring-patch",
+      "title": "New Makefile block separates the test-dashboard comment from its target; one test now runs twice",
+      "reported_severity": "low",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 37,
+      "lens": "wiring-patch",
+      "title": "The routing controls for the new wiring exist only as an unwired META script",
+      "reported_severity": "low",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "wiring/owner-wiring.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 38,
+      "lens": "evidence-hygiene",
+      "title": "Committed evidence fails the repo's own gitleaks policy; the commit relied on a GITLEAKS_CONFIG override that points at a config file the submitter controls",
+      "reported_severity": "medium",
+      "status": "tested-owner-proposal-awaiting-adoption",
+      "evidence": "owner-controls-attempt-1/receipt.json",
+      "proposal": "hygiene/owner-gitleaks.patch",
+      "remaining": "Only an extracted fixture was changed. Gemini must review/adopt into claimed integration files."
+    },
+    {
+      "finding": 39,
+      "lens": "evidence-hygiene",
+      "title": "Handoff commands apply the deploy-wiring patch and the scanner config from Codex's mutable worktree, not from the signed blobs, with no hash check",
+      "reported_severity": "medium",
+      "status": "addressed-in-handoff",
+      "evidence": "README.md",
+      "remaining": "Owner must extract fixed signed blobs and verify recorded hashes, not use mutable worker paths."
+    },
+    {
+      "finding": 40,
+      "lens": "evidence-hygiene",
+      "title": "The 'retained' kernel-export cross-check depends on inputs kept only in Gemini's private Antigravity scratch, and the commit publishes that private session path",
+      "reported_severity": "low",
+      "status": "addressed-by-additive-retention",
+      "evidence": "hygiene/historical-selected-export-retention.json",
+      "remaining": "Archive is retained locally, not uploaded. Old immutable path-bearing records are preserved; no new kernel run is claimed."
+    },
+    {
+      "finding": 41,
+      "lens": "evidence-hygiene",
+      "title": "README says code hashes are retained for the 18+4 declaration controls and the 10-detector run, but no receipt binds those test files",
+      "reported_severity": "low",
+      "status": "corrected-historical-claim-new-bound-run",
+      "evidence": "combined-controls-attempt-1/receipt.json",
+      "remaining": "Old unbound test-source claims are explicitly qualified, not retroactively authenticated."
+    },
+    {
+      "finding": 42,
+      "lens": "evidence-hygiene",
+      "title": "Superseded receipts with 'final' in their names still say passed:true and carry no superseded marker",
+      "reported_severity": "low",
+      "status": "addressed-by-additive-index",
+      "evidence": "evidence-index.json",
+      "remaining": "Prior attempt verdicts remain immutable; index names exact current/historical receipt by hash."
+    }
+  ],
+  "all_42_classified": true,
+  "canonical_integration": false,
+  "fresh_kernel_acceptance": false
+}

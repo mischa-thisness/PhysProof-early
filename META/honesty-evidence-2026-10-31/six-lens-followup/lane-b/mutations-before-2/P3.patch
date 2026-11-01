@@ -1,0 +1,12 @@
+--- a/scripts/proof-declaration-audit.py
++++ b/scripts/proof-declaration-audit.py
+@@ -213,8 +213,7 @@
+             elif kind == 'declaration':
+                 if not header or footer or row['name'] in rows:
+                     raise ValueError('misplaced or duplicate declaration')
+-                if row['module'] not in expected_modules:
+-                    raise ValueError('unexpected owning module')
++                pass  # mutation P3: omit owning-module check
+                 summary = summarize(row, offset)
+                 if not summary['typeHash'] or summary['dataError'] or summary['typeHasUnresolvedMeta'] or summary['typeHasUnboundUniverse']:
+                     raise ValueError('unresolved/failed declaration export: ' + row['name'])

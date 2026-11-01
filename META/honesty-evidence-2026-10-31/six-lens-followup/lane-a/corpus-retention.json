@@ -1,0 +1,23 @@
+{
+  "kind": "local-corpus-observation-retention",
+  "archive": "corpus-observations.tar.gz",
+  "archive_sha256": "fcb9adcad906ad367cdb61b64c29a62003cff67129417dfac0ca96625ca438fe",
+  "files": [
+    {
+      "path": "legacy-sorry-db.json",
+      "sha256": "dbf9e07e0a74bcc1821cfef305f974314148eeaedcd76d7d0971a684926db381",
+      "bytes": 3592747
+    },
+    {
+      "path": "submitted-sorry-db.json",
+      "sha256": "ab5a662414baaa31be6b9f701abf478616386200cae227585b72e9aac6687ef5",
+      "bytes": 3732479
+    },
+    {
+      "path": "fixed-sorry-db.json",
+      "sha256": "68f8af96326ae05b8e31ee0987941e8bd5f64bde17d47c5b4ff68c911c933a28",
+      "bytes": 3732513
+    }
+  ],
+  "scope": "Retained raw fixture outputs; observed arithmetic only, no source freshness or proof certificate. Archives remain local and are not part of pushed Git evidence."
+}

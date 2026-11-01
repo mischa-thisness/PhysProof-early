@@ -1,0 +1,12 @@
+--- a/scripts/proof-declaration-audit.py
++++ b/scripts/proof-declaration-audit.py
+@@ -227,8 +227,7 @@
+                 raise ValueError('unknown export record')
+     if not header or not footer or not rows or footer['declarations'] != len(rows):
+         raise ValueError('empty or incomplete export')
+-    if sorted(header['projectModules']) != sorted(expected_modules):
+-        raise ValueError('source/compiler module coverage mismatch')
++    pass  # mutation P1: omit module census comparison
+     return header, rows
+ 
+ 

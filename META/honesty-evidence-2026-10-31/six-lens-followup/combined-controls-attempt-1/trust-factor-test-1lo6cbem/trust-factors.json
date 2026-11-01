@@ -1,0 +1,208 @@
+{
+  "generated": "2026-11-01T15:52:35.173734+00:00",
+  "schema": 1,
+  "weights": {
+    "base_by_kind": {
+      "genuine": 100.0,
+      "specified": 30.0,
+      "vacuous": 0.0,
+      "warrant_empty": 0.0,
+      "inhabitation_only": 0.0,
+      "sorry_transitive": 0.0
+    },
+    "axiom_level_weights": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 0.85,
+      "3": 0.6,
+      "4": 0.4,
+      "5": 0.15
+    },
+    "axiom_level_weight_default": 0.4,
+    "closure_floor": 0.15,
+    "penalties": {
+      "contagion_poisoned": 0.5,
+      "native_decide": 0.6,
+      "unused_hypothesis": 0.7,
+      "degenerate_witness_mode_b": 0.2,
+      "refused_escape_violation": 0.0,
+      "name_claim_numeric_interval": 0.8,
+      "witness_depth_declared_grade": 0.9
+    },
+    "bonuses": {
+      "validation_anchored": 5.0,
+      "stable_20_sessions": 5.0
+    },
+    "stability_sessions": 20
+  },
+  "inputs_absent": [
+    ".conditional-form-report.json",
+    ".exfalso-vacuous-report.json",
+    ".witness-depth-report.json",
+    ".contagion-db",
+    ".unused-hypothesis-report.json",
+    ".degenerate-witness-report.json",
+    ".name-claim-report.json"
+  ],
+  "declarations": [
+    {
+      "name": "tf_genuine_anchored",
+      "file": "PhysProof/Validation/TrustFixture.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [
+        {
+          "name": "validation_anchored",
+          "value": 5.0
+        },
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "tf_l5_discharged",
+      "file": "PhysProof/Foundations/TrustFixture.lean",
+      "status": "done",
+      "proof_kind": "axiom_discharged",
+      "base": 15.0,
+      "base_reason": "axiom_discharged\u2192tf_placeholder_axiom@L5",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 15.0,
+      "dominant_factor": "base(axiom_discharged\u2192tf_placeholder_axiom@L5)",
+      "cross_reports": []
+    },
+    {
+      "name": "tf_genuine_native",
+      "file": "PhysProof/Foundations/TFNative.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        },
+        {
+          "name": "native_decide",
+          "value": 0.6,
+          "evidence": "native_decide at PhysProof/Foundations/TFNative.lean:11"
+        }
+      ],
+      "bonus": [],
+      "score": 60.0,
+      "dominant_factor": "native_decide",
+      "cross_reports": []
+    },
+    {
+      "name": "tf_refused_escape",
+      "file": "PhysProof/Foundations/TrustFixture.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        },
+        {
+          "name": "refused_escape_violation",
+          "value": 0.0,
+          "evidence": "refused-escape violation: synthetic fixture: declaration escaped a refused-escape guard"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "refused_escape_violation",
+      "cross_reports": []
+    },
+    {
+      "name": "tf_still_open",
+      "file": "PhysProof/Foundations/TrustFixture.lean",
+      "status": "open",
+      "proof_kind": null,
+      "base": 0.0,
+      "base_reason": "status=open",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=open)",
+      "cross_reports": []
+    }
+  ],
+  "stats": {
+    "count": 5,
+    "excluded_stale": 1,
+    "decile_histogram": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "decile_sparkline": "\u2588\u2584    \u2584  \u2584",
+    "mean": 35.0,
+    "median": 15.0,
+    "count_below_50": 3,
+    "done_count_below_50": 2,
+    "ten_lowest": [
+      {
+        "name": "tf_refused_escape",
+        "score": 0.0,
+        "dominant_factor": "refused_escape_violation"
+      },
+      {
+        "name": "tf_l5_discharged",
+        "score": 15.0,
+        "dominant_factor": "base(axiom_discharged\u2192tf_placeholder_axiom@L5)"
+      },
+      {
+        "name": "tf_genuine_native",
+        "score": 60.0,
+        "dominant_factor": "native_decide"
+      },
+      {
+        "name": "tf_genuine_anchored",
+        "score": 100.0,
+        "dominant_factor": "none"
+      }
+    ]
+  },
+  "delta_vs_prev": null,
+  "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
+}

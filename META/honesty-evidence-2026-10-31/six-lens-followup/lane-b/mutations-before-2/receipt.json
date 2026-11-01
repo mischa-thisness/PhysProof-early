@@ -1,0 +1,106 @@
+{
+  "phase": "before",
+  "expected_observations_met": true,
+  "results": [
+    {
+      "mutation": "pristine-declaration",
+      "instrument": "scripts/proof-declaration-audit.py",
+      "instrument_sha256": "9a686d09cc7a5db2b117aaffa0d94384447c317cd0e904a49e15609c6ad0700f",
+      "tests_sha256": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+      "tests_run": 18,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "d94f9754964c02c64af975c00535f3ec31fbf7ce59d7df497a5b306fabc774eb"
+    },
+    {
+      "mutation": "P1",
+      "instrument": "scripts/proof-declaration-audit.py",
+      "instrument_sha256": "28cac078b3c10bbad63f8a7bcec60787bdd65e7df6685241d246bfb614f2ff34",
+      "tests_sha256": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+      "tests_run": 18,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "53fe38e426286732f89db830e664dd44c1f7cf03f404a16abaf87d9381f1e8e4"
+    },
+    {
+      "mutation": "P2",
+      "instrument": "scripts/proof-declaration-audit.py",
+      "instrument_sha256": "759748b3742c9b00c35b9864225fbd04379cfec15735f7e6c73428e702a76d22",
+      "tests_sha256": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+      "tests_run": 18,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "361699164dab876dd9194b471f5fe38c2c551a9ded0141a821e7e482e3d78e1e"
+    },
+    {
+      "mutation": "P3",
+      "instrument": "scripts/proof-declaration-audit.py",
+      "instrument_sha256": "ca6de4a6e274381a21e348f48807fc013eae53bb77c51e54aaf02bb92abc55f3",
+      "tests_sha256": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+      "tests_run": 18,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "948d42f5d572b4612a12af2a8ce52803ddc9c52b1a7bb4eb217a64d7f321d017"
+    },
+    {
+      "mutation": "P4",
+      "instrument": "scripts/proof-declaration-audit.py",
+      "instrument_sha256": "7758f41430d81d222aadae4f5fe7bd317e26d566a9c73ccfdb9c789918e8046a",
+      "tests_sha256": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+      "tests_run": 18,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "39cf7051cee1ffcd694829ebe52744591573a2dda230de6c845965b393644b9f"
+    },
+    {
+      "mutation": "P7",
+      "instrument": "scripts/proof-declaration-audit.py",
+      "instrument_sha256": "008bcb24507c7b78f59fb05b7f5d0836d1eb991bcc589600effc942fa3d0354a",
+      "tests_sha256": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+      "tests_run": 18,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "eb4cd5dc5c045a1189217743f4b41fa1b06ad6c3a2c59b5d373a8d58233dddee"
+    },
+    {
+      "mutation": "P12",
+      "instrument": "scripts/proof-declaration-audit.py",
+      "instrument_sha256": "42e641efb32afc7529a89076f696f24bca37df1c834454a13da4fa91b7d93b7c",
+      "tests_sha256": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+      "tests_run": 18,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "413c0f412f80b5b54c00218c2ef36c5de1628cf9387c261cd28d1786e48ba52f"
+    },
+    {
+      "mutation": "pristine-compiled",
+      "instrument": "scripts/compiled-honesty-check.py",
+      "instrument_sha256": "20d1f694f745e3687f3016f14e572d1772555f468bee224dd808508672bcea00",
+      "tests_sha256": "9a88257d0c3e2845acc7d3dac36a5d0c21310280cd6ccff2399b57dd3d375712",
+      "tests_run": 4,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "daa9b6b7b467b3348fc91c82eed1e1136e2035072d222292365a7c3b58ebad48"
+    },
+    {
+      "mutation": "A1",
+      "instrument": "scripts/compiled-honesty-check.py",
+      "instrument_sha256": "d964a83e731bcdbc9ea70f87f254238a824ce706e42c837f683417abdb61e327",
+      "tests_sha256": "9a88257d0c3e2845acc7d3dac36a5d0c21310280cd6ccff2399b57dd3d375712",
+      "tests_run": 4,
+      "successful": true,
+      "failures": [],
+      "errors": [],
+      "log_sha256": "674318eae61d51e62aae8f01d9e71a5393254647fffe1653f9eaf56c62e49c8f"
+    }
+  ],
+  "scope": "Python fixtures and exact in-memory source mutations only. No Lean execution, production mutation, registry or external messages. Pristine before reflects retained f18d001 files; after reflects current lane-owned source/tests."
+}

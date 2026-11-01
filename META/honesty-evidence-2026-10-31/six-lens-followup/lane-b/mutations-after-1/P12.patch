@@ -1,0 +1,11 @@
+--- a/scripts/proof-declaration-audit.py
++++ b/scripts/proof-declaration-audit.py
+@@ -375,7 +375,7 @@
+     changed = {r['name'] for r in comparison['changes']} if comparison else set()
+     context_changed = baseline is not None and any(
+         baseline['source'].get(k) != snapshot['source'].get(k)
+-        for k in ('toolchain_sha256', 'manifest_sha256', 'dependency_source_sha256'))
++        for k in ('toolchain_sha256', 'manifest_sha256'))
+     results, violations = [], []
+     for contract in contracts:
+         name = contract['name']

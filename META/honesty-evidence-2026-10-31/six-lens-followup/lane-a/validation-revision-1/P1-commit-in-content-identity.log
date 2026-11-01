@@ -1,0 +1,18 @@
+test_metadata_only_commit_and_census_commit_preserve_content_observation (__main__.ContentEvidenceTests.test_metadata_only_commit_and_census_commit_preserve_content_observation) ... FAIL
+
+======================================================================
+FAIL: test_metadata_only_commit_and_census_commit_preserve_content_observation (__main__.ContentEvidenceTests.test_metadata_only_commit_and_census_commit_preserve_content_observation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-a9q__4bk/tests/test-honesty-evidence.py", line 273, in test_metadata_only_commit_and_census_commit_preserve_content_observation
+    self.assertEqual(binding.binding_digest(after), before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '76658890d860bd0dada2638d837ba4252051f8fc810e1abe561b5141204722d7' != '3ab5d916c12e3fb207508929174bf0e96658c888ce37d5c8349dcba592045531'
+- 76658890d860bd0dada2638d837ba4252051f8fc810e1abe561b5141204722d7
++ 3ab5d916c12e3fb207508929174bf0e96658c888ce37d5c8349dcba592045531
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+FAILED (failures=1)

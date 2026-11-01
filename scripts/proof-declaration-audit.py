@@ -488,8 +488,8 @@ def export_snapshot(root, output, contracts, timeout, all_modules=False):
         if not artifact_before.get('complete'):
             raise ValueError('incomplete source/artifact binding: ' + str(artifact_before.get('errors')))
         raw = output / 'declarations.raw.jsonl'
-        run_command(['lake', 'env', 'lean', '--run', 'scripts/ExportProofDeclarations.lean',
-                     str(raw), *imports], root, output, 'export', timeout)
+        exported = run_command(['lake', 'env', 'lean', '--run', 'scripts/ExportProofDeclarations.lean',
+                                str(raw), *imports], root, output, 'export', timeout)
         after = input_binding(root)
         artifact_after = capture_binding(root)
         write_json(output / 'source-artifact-binding.json', artifact_after)
@@ -510,7 +510,7 @@ def export_snapshot(root, output, contracts, timeout, all_modules=False):
             'coverage': coverage, 'lean_version': header['leanVersion'],
             'raw_export': {'path': str(raw), 'sha256': digest(raw)},
             'exporter_sha256': digest(root / 'scripts/ExportProofDeclarations.lean'),
-            'audit_script_sha256': digest(Path(__file__)), 'build': build,
+            'audit_script_sha256': digest(Path(__file__)), 'build': build, 'export': exported,
             'instrument_sha256': instruments,
             'phases': {'wrapper_build': {'passed': True, 'scope': imports},
                        'compiler_metadata_export': {'passed': True, 'rechecks_imported_proofs': False},

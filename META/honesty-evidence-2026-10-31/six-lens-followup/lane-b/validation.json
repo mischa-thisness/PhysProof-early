@@ -1,0 +1,49 @@
+{
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-I",
+        "tests/test-proof-declaration-audit.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fa92a9c7ff05d7f303a1392cd98bf1b22e804eb2d915be4a2f3840ebc782fa51"
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "tests/test-compiled-honesty.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.042,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4e2037f5492e78745570e4265628a7c09db36af08bbfdc327a703421e9b2dd23"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/proof-declaration-audit.py",
+        "scripts/compiled-honesty-check.py",
+        "tests/test-proof-declaration-audit.py",
+        "tests/test-compiled-honesty.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.009,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "passed": true,
+  "scope": "Python fixture tests and source whitespace checks only; no Lean process or heavy build executed."
+}

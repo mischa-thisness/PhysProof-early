@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "task": "honesty-evidence-2026-10-31",
+  "author": "Codex Lane A",
+  "review_source_sha256": "d0a92fab9c481fbca7f4c7ca20443fb2500529f920031a327d8da34157f62fe3",
+  "findings": [
+    {
+      "finding_number": 1,
+      "title": "Unverified census publishes headline_done=0, genuine=0 and .sorry-db stats.done=0, which then blocks every dashboard push",
+      "disposition": "fixed",
+      "details": "Restored legacy raw headline_done=genuine+specified+axiom_discharged, honest_genuine_count=counts.genuine, and stats.done semantics. Nullable confirmed_* and evidence_status are separate. Real corpus retains 650/565 and identical buckets; missing evidence fixture no longer writes zero.",
+      "evidence": [
+        "before-reproduction.json",
+        "real-corpus-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 2,
+      "title": "With a current census the published headline still drops 650->638 and genuine 565->491, and consumers render false arithmetic with no disclosure",
+      "disposition": "fixed",
+      "details": "Restored legacy raw headline_done=genuine+specified+axiom_discharged, honest_genuine_count=counts.genuine, and stats.done semantics. Nullable confirmed_* and evidence_status are separate. Real corpus retains 650/565 and identical buckets; missing evidence fixture no longer writes zero.",
+      "evidence": [
+        "before-reproduction.json",
+        "real-corpus-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 3,
+      "title": "confirmed_headline_done/confirmed_genuine_count can never be non-null for the current .sorry-db",
+      "disposition": "partly-fixed-with-explicit-unresolved-records",
+      "details": "All seven same-module namespace ambiguities resolve through exact bound compiler declaration ranges. Five obsolete scanner-generated instance records remain unknown because their historical line/name does not identify an actual declaration safely. No fuzzy, cross-module or nearest-line match; a corpus owner must repair those records. Positive exact anonymous-instance fixture passes.",
+      "evidence": [
+        "real-corpus-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 4,
+      "title": "Census binding embeds HEAD commit and checkout root, so the committed census store is never current after any commit",
+      "disposition": "fixed",
+      "details": "Portable binding content excludes root/HEAD/tree/compiled executable paths; all source/pin/dependency/toolchain/artifact bytes remain bound. Full portable inventory is in gitignored pure sibling, tracked census stores only its digest. Metadata-only commit and exact-copy fixtures remain current observations; changed artifacts fail. This does not establish source-to-artifact provenance.",
+      "evidence": [
+        "before-reproduction.json",
+        "final-honesty.log",
+        "final-cache.log"
+      ]
+    },
+    {
+      "finding_number": 5,
+      "title": "Doc-freshness checker now expects honest_genuine_count while the AUTO-STATE generator writes counts.genuine: an unhealable close-out block",
+      "disposition": "fixed",
+      "details": "Restored legacy raw headline_done=genuine+specified+axiom_discharged, honest_genuine_count=counts.genuine, and stats.done semantics. Nullable confirmed_* and evidence_status are separate. Real corpus retains 650/565 and identical buckets; missing evidence fixture no longer writes zero.",
+      "evidence": [
+        "before-reproduction.json",
+        "real-corpus-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 6,
+      "title": "QUERY_SCOPE bump to v2 silently disables census data in the progress observatory",
+      "disposition": "consumer-handoff-pending",
+      "details": "Consumer scripts are outside this lane and owned by Gemini via parent handoff. Strict census_status API and explicit v2 all-compiled-constants scope remain; do not claim these public consumers migrated from A tests.",
+      "evidence": [
+        "API.md"
+      ]
+    },
+    {
+      "finding_number": 7,
+      "title": "Unverified census publishes Done = 0 (numeric headline_done/honest_genuine_count collapse to zero and overwrite .sorry-db stats.done)",
+      "disposition": "fixed",
+      "details": "Restored legacy raw headline_done=genuine+specified+axiom_discharged, honest_genuine_count=counts.genuine, and stats.done semantics. Nullable confirmed_* and evidence_status are separate. Real corpus retains 650/565 and identical buckets; missing evidence fixture no longer writes zero.",
+      "evidence": [
+        "before-reproduction.json",
+        "real-corpus-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 8,
+      "title": "Twelve live done entries can never resolve, so a current census still cuts the public headline from 650 to 638 and leaves confirmed_* null for good",
+      "disposition": "partly-fixed-with-explicit-unresolved-records",
+      "details": "All seven same-module namespace ambiguities resolve through exact bound compiler declaration ranges. Five obsolete scanner-generated instance records remain unknown because their historical line/name does not identify an actual declaration safely. No fuzzy, cross-module or nearest-line match; a corpus owner must repair those records. Positive exact anonymous-instance fixture passes.",
+      "evidence": [
+        "real-corpus-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 9,
+      "title": "make deploy's Layer 5 freshness gate fails on every deploy: the sandbox can never reproduce a current census because the binding records the absolute checkout path",
+      "disposition": "fixed",
+      "details": "Portable binding content excludes root/HEAD/tree/compiled executable paths; all source/pin/dependency/toolchain/artifact bytes remain bound. Full portable inventory is in gitignored pure sibling, tracked census stores only its digest. Metadata-only commit and exact-copy fixtures remain current observations; changed artifacts fail. This does not establish source-to-artifact provenance.",
+      "evidence": [
+        "before-reproduction.json",
+        "final-honesty.log",
+        "final-cache.log"
+      ]
+    },
+    {
+      "finding_number": 10,
+      "title": "Public surfaces outside the census script still use the old mtime-only census verdict and disagree with the strict status",
+      "disposition": "consumer-handoff-pending",
+      "details": "Consumer scripts are outside this lane and owned by Gemini via parent handoff. Strict census_status API and explicit v2 all-compiled-constants scope remain; do not claim these public consumers migrated from A tests.",
+      "evidence": [
+        "API.md"
+      ]
+    },
+    {
+      "finding_number": 11,
+      "title": "Bumping the query scope to v2 silently disables the progress observatory's census panels",
+      "disposition": "consumer-handoff-pending",
+      "details": "Consumer scripts are outside this lane and owned by Gemini via parent handoff. Strict census_status API and explicit v2 all-compiled-constants scope remain; do not claim these public consumers migrated from A tests.",
+      "evidence": [
+        "API.md"
+      ]
+    },
+    {
+      "finding_number": 12,
+      "title": "Binding keys on HEAD and is embedded in the tracked census, so every commit invalidates it, forces a full re-query, and commits a ~7.8 MB file containing local paths",
+      "disposition": "fixed",
+      "details": "Portable binding content excludes root/HEAD/tree/compiled executable paths; all source/pin/dependency/toolchain/artifact bytes remain bound. Full portable inventory is in gitignored pure sibling, tracked census stores only its digest. Metadata-only commit and exact-copy fixtures remain current observations; changed artifacts fail. This does not establish source-to-artifact provenance.",
+      "evidence": [
+        "before-reproduction.json",
+        "final-honesty.log",
+        "final-cache.log"
+      ]
+    },
+    {
+      "finding_number": 14,
+      "title": "A corrupt or half-written pure sibling crashes the classifier and aborts the refresh",
+      "disposition": "fixed",
+      "details": "Both sibling reads occur inside failure-to-unknown handling; corrupt census also cannot crash legacy sorry/warrant refinement reads.",
+      "evidence": [
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 20,
+      "title": "Unverified census now publishes Done = 0 (and partial census silently lowers it); the test pins the 0",
+      "disposition": "fixed",
+      "details": "Restored legacy raw headline_done=genuine+specified+axiom_discharged, honest_genuine_count=counts.genuine, and stats.done semantics. Nullable confirmed_* and evidence_status are separate. Real corpus retains 650/565 and identical buckets; missing evidence fixture no longer writes zero.",
+      "evidence": [
+        "before-reproduction.json",
+        "real-corpus-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 21,
+      "title": "Classifier's current-census aggregation path has no killing test (C1-C5 survive)",
+      "disposition": "tested-and-fixed-count-contract",
+      "details": "Current-census main controls cover sorryAx exclusion, partial counts, impure genuine, stale populated census and detector failures. C1-C5 seeded mutations are each killed by an assertion.",
+      "evidence": [
+        "mutation-results.json",
+        "final-honesty.log"
+      ]
+    },
+    {
+      "finding_number": 22,
+      "title": "'Copied-cache census stays unverified' rests on one untested binding field",
+      "disposition": "guarantee-corrected-and-tested",
+      "details": "Absolute location is no longer an accidental provenance gate. A byte-identical copy may reuse the compiled observation, always with source_to_artifact_correspondence=not-established-by-census. Same-path or copied-path artifact changes are rejected. Release still requires independent rebuild evidence. Earlier copied-cache attempts remain immutable and unverified.",
+      "evidence": [
+        "final-honesty.log",
+        "API.md"
+      ]
+    },
+    {
+      "finding_number": 25,
+      "title": "genuine-closure-check current-census resolver is untested (G1, G2 survive)",
+      "disposition": "tested",
+      "details": "Genuine-checker current path rejects cross-module and ambiguous matches; shared bound range resolver has wrong-module, ambiguous-range, source/artifact mutation and misleading-comment controls. G1/G2 seeded mutations are killed.",
+      "evidence": [
+        "final-honesty.log",
+        "mutation-results.json"
+      ]
+    },
+    {
+      "finding_number": 26,
+      "title": "Census main()/census_status time-of-check guards are untested; K8 lets publish-mode exit 0 on an incomplete fresh census",
+      "disposition": "tested",
+      "details": "Fresh missing-module coverage, cache/query inventory races, held lock, and sibling mutation while reading all refuse. K8-K11 seeded regressions are killed; no canonical census generation.",
+      "evidence": [
+        "final-cache.log",
+        "final-honesty.log",
+        "mutation-results.json"
+      ]
+    },
+    {
+      "finding_number": 27,
+      "title": "toolchain_inventory and the LEAN_PATH guard are always stubbed (B3, B4, B8 survive)",
+      "disposition": "tested",
+      "details": "Fake executable elan/lean fixture actually exercises discovery, pin mismatch, missing proof library, and explicit-prefix bypass of elan. LEAN_PATH and missing project artifacts tested without masking capture_binding. B2/B3/B4/B8 mutants killed.",
+      "evidence": [
+        "final-honesty.log",
+        "mutation-results.json"
+      ]
+    },
+    {
+      "finding_number": 28,
+      "title": "Census-cache test name and comment contradict its assertion",
+      "disposition": "fixed",
+      "details": "Renamed older-olean-mtime test and corrected comment: mtime restoration alone does not alter byte identity.",
+      "evidence": [
+        "final-cache.log"
+      ]
+    }
+  ],
+  "limitations": [
+    "No heavy Lean build or fresh census export.",
+    "No source-to-artifact correspondence or independent kernel certification established by these fixtures.",
+    "No consumer scripts, main, registry, canonical generated stores, or foreign checkout edited.",
+    "Five historical synthetic-name entries require owner reconciliation; qualified complete totals remain null until resolved."
+  ]
+}
