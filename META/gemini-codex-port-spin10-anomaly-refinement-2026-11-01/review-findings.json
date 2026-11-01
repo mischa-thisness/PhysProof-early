@@ -1,0 +1,42 @@
+{
+ "port_edits": [],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Targets/GrandUnification.lean",
+   "line": 613,
+   "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+   "declaration": "grand_unified_proof_spin10 / grand_unified_proof_spin10_unconditional (docstrings, @audit line)",
+   "summary": "After the refinement, downstream prose in GrandUnification still says the Spin(10) anomaly conjunct is 'held by the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder'. Its @audit axiom-trace still lists the placeholder as an axiom. That is now false: the placeholder is a theorem with closure [propext, Classical.choice, Quot.sound].",
+   "evidence": "At 5bbe7080f the stale text sits at GrandUnification.lean lines 71 and 78 (module narrative), 415-417 (docstring item 3), 441-442 (conjunct comment), 613 (`@audit type:axiom-trace ... Spin10SpinorAnomalyFreeHolds.placeholder`) and 704-705. The final anomaly build log (META/spin10-anomaly-concrete-refinement-2026-10-26/attempts/build-04.log.gz) prints 'PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder' depends on axioms: [propext, Classical.choice, Quot.sound]. Codex disclosed this as an integrator followup in report.md: 'GrandUnification's old axiom-held prose is also unchanged here. The named integrator must reconcile those descriptions'. The octopus merge carries the change without that reconciliation. The generated .narratives-db, .references-db, .sorry-db and .axiom-* caches also still describe it as an axiom."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Axioms/MathLibDebt.lean",
+   "line": 1559,
+   "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+   "declaration": "frontierResearchItems",
+   "summary": "The frontier-research axiom ledger still lists \"Spin10SpinorAnomalyFreeHolds.placeholder\", which is now a theorem. frontierResearchCount and scripts/axiom-stratification.py's Level-4 classification therefore over-count by one retired axiom.",
+   "evidence": "MathLibDebt.lean:1559-1567 keeps the entry with the retirement plan 'in-house Spin(2n) representation theory ... Physics/GUT/AnomalyCancellation.lean'. scripts/axiom-stratification.py:161-186 loads this list as 'canonical frontier-research axiom names'. Codex's report discloses: 'MathLibDebt is currently owned by a concurrent Claude documentation task, and its frontier-list entry is preserved.' It also asks the integrator to append the root-level retirement guard, and no such guard exists at 5bbe7080f."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "line": 335,
+   "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+   "declaration": "Spin10SpinorAnomalyFreeHolds",
+   "summary": "The public Prop's meaning changed under an unchanged name. Its third conjunct is about a Lie-algebra action that the Prop itself never ties to the group representation in conjunct 2. Within the Prop, nothing excludes the zero-action model, where the cubic trace vanishes trivially. Consumers such as GrandUnification receive the Prop without the separate controls. The old docstring's stronger rationale, that so(10) has no symmetric cubic invariant and so every representation is anomaly-free, is not proved.",
+   "evidence": "The def at line 335 is `∀ b, finrank ℂ (chiral b) = 16 ∧ IsIrreducible (chiralRep b) ∧ ∀ A B C : So10, trace(L A*(L B*L C + L C*L B)) = 0`, with L = EuclideanSpin10LieAction.chiralMatrixAction b. Nonzero action and the group link are proved only outside the Prop: spin10_anomaly_quadratic_control (trace = -4) and spin10_anomaly_coordinate_derivative, and only for coordinate generators. Codex disclosed both points. statement-refinement.json says 'not a formal equivalence to the old inaccessible opaque meaning'. report.md says 'The conjunction scan marks independence of the three fixed-object properties unaudited'. The math is otherwise correct: tr(A{B,C}) is totally symmetric, and so(10) has no cubic Casimir. Nothing makes the Prop false or vacuous."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "line": 239,
+   "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+   "declaration": "anomaly_cancels_su5, anomaly_cancels_su5', gravitational_anomaly_cancels, gravitational_anomaly_cancels', three_gen_fermion_count",
+   "summary": "The file's other headline theorems have no assert_pure_kernel guard. Only the five Spin(10) declarations Codex changed or added are guarded, plus the pre-existing assert_no_sorry on anomaly_cancels_spin10_spinor. This gap already existed on main; Codex did not introduce it.",
+   "evidence": "The main version (6e341a143) has 0 assert_pure_kernel lines. Codex's version guards exactly Spin10SpinorAnomalyFreeHolds, anomaly_cancels_spin10_spinor, Spin10SpinorAnomalyFreeHolds.placeholder, spin10_anomaly_quadratic_control and spin10_anomaly_coordinate_derivative, at lines 398-402. The unguarded headlines are at lines 239, 250, 284, 295 and 415. The diff otherwise deletes no declaration, example or guard. The `example : anomaly_spin10_spinor16.value = 0 := rfl` is retained. The tail from three_gen_fermion_count, including assert_no_sorry, is byte-identical to main. The only removed declarations are the opaque Prop and its axiom, both replaced, as task evidence justifies."
+  }
+ ],
+ "port_verifier_findings": []
+}
