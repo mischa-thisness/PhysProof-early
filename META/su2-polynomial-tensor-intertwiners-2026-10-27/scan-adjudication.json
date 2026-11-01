@@ -1,0 +1,41 @@
+{
+  "source_sha256": "591a4322e75747951c1aacd4963e3a7811ff268205052996e5540f2123b67733",
+  "scope": "Full unchanged scan reports retained. These are lexical findings, not proof failures. No allowlist or scanner suppression was added.",
+  "findings": [
+    {
+      "name": "encode_cast",
+      "confidence": "high",
+      "finding": [
+        "h"
+      ],
+      "assessment": "The proof subst m consumes the equality h : n = m from the local context, then rfl proves the cast equality. The equality cannot be discarded from the dependent term."
+    },
+    {
+      "name": "rawPolynomialMap_mem",
+      "confidence": "low",
+      "finding": [
+        "hn",
+        "hm"
+      ],
+      "assessment": "The local h1 and h2 degree equalities are proved by omega using the bounds in the local context. Those equalities earn the target bidegree after determinant multiplication."
+    },
+    {
+      "name": "component_choose_pos",
+      "confidence": "low",
+      "finding": [
+        "hn",
+        "hm"
+      ],
+      "assessment": "After Nat.choose_pos and unfolding degree, omega establishes m-r <= n+m-2*r using local bounds. The allowed-component assumptions are meaningful; this lexical audit does not claim each bound is individually minimal for the standalone positivity helper."
+    },
+    {
+      "name": "highestProjection_image",
+      "confidence": "low",
+      "finding": [
+        "hm"
+      ],
+      "assessment": "hm : r <= m supplies the dependent Fin(m+1) index through by omega in the theorem statement. The proof then computes the actual polynomial and uses ring; the scanner ignores this type-level use."
+    }
+  ],
+  "other_scans": "Seven have zero findings. Four definitional closures were classified as interface/unfolding lemmas; the actual inverse laws, native equivariance and nonzero/injectivity are separately proved and guarded."
+}

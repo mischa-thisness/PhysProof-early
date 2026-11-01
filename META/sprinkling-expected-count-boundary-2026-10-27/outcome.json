@@ -1,0 +1,30 @@
+{
+  "author": "Codex Sprinkling expected-count boundary worker",
+  "session": null,
+  "task": "sprinkling-expected-count-boundary-2026-10-27",
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "source_sha256": "c60d465f5b88741c6ce27855b9461a6f0ad90b952783b6bc681da614a71992dc",
+  "result": "A nondegenerate two-point inhabitant of the legacy LorentzianManifold interface admits no positive-density probability law with all stated expected counts, despite normalized monotone nonnegative volume. General finite-carrier expectation additivity and subset capacity are earned; even additive counting volume fails above density1 on this atomic carrier.",
+  "controls": [
+    "Actual causal0<=1 with0!=1 and not1<=0",
+    "Nonadditive volumes1,1,1 with empty0 and monotonicity",
+    "Dirac-empty zero-density law",
+    "Fair singleton probability law with both outcomes probability1/2 and all-region mean half counting volume"
+  ],
+  "next_boundary": "The result identifies missing mathematical structure in the legacy interface. Original opaque Prop and actual atomless Minkowski construction remain unchanged.",
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "failed_attempts": [
+    1,
+    2,
+    3
+  ],
+  "interrupted_unknown_status_attempts": [],
+  "baseline_counts": {
+    "all_tracked_baseline": 2660,
+    "tracked_lean": 2656,
+    "lean_under_PhysProof": 1060,
+    "historical_META_lean": 1543,
+    "configs": 4
+  }
+}

@@ -1,0 +1,936 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-isometric-approximation-2026-10-26",
+  "author": "Codex isometric SBS worker",
+  "session": null,
+  "base_commit": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+  "dependency_tasks": [
+    "finite-quantum-povm-orthogonalization-2026-10-26"
+  ],
+  "branch": "codex/spectrum-broadcast-isometric-approximation-2026-10-26",
+  "validated_at": "2026-10-26T21:36:55.054473+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean",
+  "source_sha256": "d838d67c14fceb5cd84ace75e836fd24351b80a68a0b1d2acf0f36e3e3932dc5",
+  "source_git_blob": "4e6586e782eeeafb97abcf084c8008bd1d9ca9ba",
+  "source_lines": 770,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex isometric SBS worker",
+    "PHYSPROOF_INVESTIGATION_ID": "spectrum-broadcast-isometric-approximation-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "18,19 inherited before each wrapper; environment alone is not claimed to cap threads.",
+  "exit_code": 0,
+  "jobs": 8338,
+  "new_module_seconds": 33.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "embedState_cq",
+    "localEmbedding",
+    "localEmbedding_marginals",
+    "localEmbedding_correlation",
+    "localEmbedding_product",
+    "localEmbedding_conditionalCorrelation",
+    "tensor_projection",
+    "tensor_projected_branch",
+    "triple_failure_le",
+    "pointerProduct_gentle",
+    "pointerProduct_weighted_distance",
+    "threeSpaceDecidableEq",
+    "cqThreeSpaceDecidableEq",
+    "threeDilation",
+    "threeDilation_isometry",
+    "threeEmbedding",
+    "threeEmbedding_cq",
+    "threeEmbedding_correlation",
+    "threeReference",
+    "threeReference_sbs",
+    "threeReference_product_distance",
+    "threeReference_distance",
+    "measurementDeficit",
+    "isometricSBS_approximation",
+    "decodedEnsemble",
+    "decodedReference",
+    "decoded_approximation",
+    "decoded_zero_cost",
+    "threeSpace_dimension",
+    "noisyTriple",
+    "noisyTriple_correlation",
+    "noisyTriple_deficit",
+    "noisyTriple_control",
+    "noisyTriple_distance_tendsto",
+    "parity_measurement_deficit",
+    "parity_isometric_control",
+    "inactive_isometric_control",
+    "mixed_isometric_control",
+    "FiniteQuantumPOVMOrthogonalization.original_dimension_boundary",
+    "rectangularLift",
+    "rectangularLift_isometry",
+    "rectangular_control",
+    "zero_product_projection_control",
+    "tensor_isometry",
+    "tensor_observable_right",
+    "tensor_observable_left",
+    "trace_conj_pairing",
+    "matrix_traceRight_tensor",
+    "matrix_traceLeft_tensor",
+    "embedState_tensor_traceRight",
+    "embedState_tensor_traceLeft",
+    "embedState_tensor_prod",
+    "isometric_conj_mul",
+    "traceNorm_isometric_conj",
+    "traceDistance_embedState"
+  ],
+  "own_declarations": [
+    "isometric_conj_mul",
+    "traceNorm_isometric_conj",
+    "traceDistance_embedState",
+    "tensor_isometry",
+    "tensor_observable_right",
+    "tensor_observable_left",
+    "trace_conj_pairing",
+    "matrix_traceRight_tensor",
+    "matrix_traceLeft_tensor",
+    "embedState_tensor_traceRight",
+    "embedState_tensor_traceLeft",
+    "embedState_tensor_prod",
+    "embedState_cq",
+    "localEmbedding",
+    "localEmbedding_marginals",
+    "localEmbedding_correlation",
+    "localEmbedding_product",
+    "localEmbedding_conditionalCorrelation",
+    "tensor_projection",
+    "tensor_projected_branch",
+    "triple_failure_le",
+    "pointerProduct_gentle",
+    "pointerProduct_weighted_distance",
+    "threeSpaceDecidableEq",
+    "cqThreeSpaceDecidableEq",
+    "threeDilation",
+    "threeDilation_isometry",
+    "threeEmbedding",
+    "threeEmbedding_cq",
+    "threeEmbedding_correlation",
+    "threeReference",
+    "threeReference_sbs",
+    "threeReference_product_distance",
+    "threeReference_distance",
+    "measurementDeficit",
+    "isometricSBS_approximation",
+    "decodedEnsemble",
+    "decodedReference",
+    "decoded_approximation",
+    "decoded_zero_cost",
+    "threeSpace_dimension",
+    "noisyTriple",
+    "noisyTriple_correlation",
+    "noisyTriple_deficit",
+    "noisyTriple_control",
+    "noisyTriple_distance_tendsto",
+    "parity_measurement_deficit",
+    "parity_isometric_control",
+    "inactive_isometric_control",
+    "mixed_isometric_control",
+    "rectangularLift",
+    "rectangularLift_isometry",
+    "rectangular_control",
+    "zero_product_projection_control"
+  ],
+  "all_own_declarations_guarded": true,
+  "additional_guard": "Unchanged predecessor original_dimension_boundary",
+  "printed_axioms": {
+    "localEmbedding_correlation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pointerProduct_gentle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "isometricSBS_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "noisyTriple_distance_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_isometric_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_isometric_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mixed_isometric_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rectangular_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_product_projection_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceDistance_embedState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "recorded_at": "2026-10-26T21:10:38.171013+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 94.94812168204226,
+      "source_sha256": "e7cf8ea183bc59a0b474613188909bb0c4da154bfa5be9dcaaa0853b8ee44116",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-01.log",
+      "raw_sha256": "93de69ab3a11990cb5249876e06a6932078688d31f7239526fb84a041830a5f5",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-01.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-01.json",
+      "attempt_receipt_sha256": "f6dbe61b60e0368e8b1c8db52f7b05fae76c84712b8135370ba6b28750b3f84c",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:28:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.isometric_conj_mul`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:27:0: `isometric_conj_mul` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:35:0: `traceNorm_isometric_conj` does not use the following hypothesis in its type:"
+      ]
+    },
+    {
+      "attempt": 2,
+      "recorded_at": "2026-10-26T21:20:03.832437+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 486.0334588789847,
+      "source_sha256": "1fa55830db5e4fdd1b6d45cfb49127d37bc63e8a2e26cdca982f66e3976a09cb",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-02.log",
+      "raw_sha256": "161012bf9ad3d0330b73b27e4a27ff62785e728507fffdefe6749736f8d7f98f",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-02.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-02.json",
+      "attempt_receipt_sha256": "d9d580cfd01ef2bb51dcd34725b6026875929b5157268df30096aab3cd16c0b4",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:70:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.tensor_isometry`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:69:0: `tensor_isometry` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:69:0: `tensor_isometry` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:77:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.tensor_observable_right`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:76:0: `tensor_observable_right` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:76:0: `tensor_observable_right` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:85:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.tensor_observable_left`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:84:0: `tensor_observable_left` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:84:0: `tensor_observable_left` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:93:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.trace_conj_pairing`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:92:0: `trace_conj_pairing` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:100:0: `matrix_traceRight_tensor` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:100:0: `matrix_traceRight_tensor` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:110:0: `matrix_traceLeft_tensor` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:110:0: `matrix_traceLeft_tensor` does not use the following hypothesis in its type:"
+      ]
+    },
+    {
+      "attempt": 3,
+      "recorded_at": "2026-10-26T21:22:57.088494+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 136.80277947802097,
+      "source_sha256": "731e1ef35f2538af66bde75e280f356afbbd6250ff483019e39c0a81d34dca45",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-03.log",
+      "raw_sha256": "028fcc90b8b118cd3cb004bceea4d3a267e12c9055f22ccd3e9e32b55df87a28",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-03.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-03.json",
+      "attempt_receipt_sha256": "a719aef110bbae92d6183fb8e8ab0a93aaa968ea9c842151fb1bd479a3745b29",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:174:2: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:173:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:173:19: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:173:34: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:173:48: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:202:47: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:203:28: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:203:57: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:204:4: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:210:79: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:211:45: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:212:4: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:219:58: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:220:43: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:221:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:221:33: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:224:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.localEmbedding_conditionalCorrelation`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:223:0: `localEmbedding_conditionalCorrelation` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:231:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.embedState_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:233:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.localEmbedding_marginals' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:234:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.localEmbedding_correlation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:235:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.localEmbedding_product' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:236:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.localEmbedding_conditionalCorrelation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "recorded_at": "2026-10-26T21:25:12.186214+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 29.334191885893233,
+      "source_sha256": "027b0ec8a9d75afbc127fa7375af49b3947bd0b4225d709b878e05b1dcccf0aa",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-04.log",
+      "raw_sha256": "71e14657389cb16c1670bfc65fb8872cae80140abff171e3318d4e139533945e",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-04.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-04.json",
+      "attempt_receipt_sha256": "4556890442b48a841e064208cb9a61331b8a5bffdccbaa764d5e8ec199127123",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:251:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.tensor_projection`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:250:0: `tensor_projection` does not use the following hypotheses in its type:"
+      ]
+    },
+    {
+      "attempt": 5,
+      "recorded_at": "2026-10-26T21:25:46.056801+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 15.488533230032772,
+      "source_sha256": "7cb45418567f5fa0d5a8e330660571b3fe79ce65c829354c310436beee2c1340",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-05.log",
+      "raw_sha256": "972e443fa00515fa32500ff744e3736f7d92e7beee59de2a39c54c8eaeeea4b2",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-05.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-05.json",
+      "attempt_receipt_sha256": "f67d89d73ec635faad40848937693e26d9b9537f590182ed003ccbdc90f3339f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:363:4: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:373:50: don't know how to synthesize placeholder for argument `hW`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:373:48: don't know how to synthesize placeholder for argument `hV`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:373:46: don't know how to synthesize placeholder for argument `hU`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:399:4: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:434:4: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:443:9: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:466:9: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:465:6: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:482:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.threeEmbedding_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:483:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.threeEmbedding_correlation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:486:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.threeReference_product_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:487:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.threeReference_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:489:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.isometricSBS_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "recorded_at": "2026-10-26T21:27:23.947370+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 14.928099022014067,
+      "source_sha256": "d04da657485279cd59c274c605fd9eea5790fdb794f220eb7693485c653fe6c1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-06.log",
+      "raw_sha256": "741d078f058aadaa672cdbb03a7c6e768f8d946c8e292800e64fd7305a0736ee",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-06.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-06.json",
+      "attempt_receipt_sha256": "77342ebe3f235967f1645e25ab503ebdfc89ac573a62425c0909124fa553e467",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:366:6: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:402:4: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:439:4: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:448:9: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:474:8: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:492:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.threeReference_product_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:493:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.threeReference_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:495:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.isometricSBS_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 7,
+      "recorded_at": "2026-10-26T21:29:36.995619+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 20.552055425941944,
+      "source_sha256": "abaf7e8c0de7a1dcec821a011069a4fedd2687cb07d216ac99f7c48c3d6c0979",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-07.log",
+      "raw_sha256": "e21f302cae5d49eae07fb33e115aa7503fe88c05a051a4b83a31b55b46a9d25e",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-07.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-07.json",
+      "attempt_receipt_sha256": "a046eb3443bf2ef63de7052f9b9d47ac5863ec98c27f81836edd887fa696e744",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:345:89: unexpected token 'omit'; expected 'lemma'",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:485:2: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_left`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:502:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.isometricSBS_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 8,
+      "recorded_at": "2026-10-26T21:30:32.910271+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 17.16633607109543,
+      "source_sha256": "e9630eb84f43f2444d9ce107d34861fe244bd23a791138a6b9f77d14100ce3e3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-08.log",
+      "raw_sha256": "80071d1dafbf2ab7e32d744ff3bdc16c35af0d73650dd567a9059093158be759",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-08.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-08.json",
+      "attempt_receipt_sha256": "fe82e52707c682501d7b696bb0e8a90c478712fb4c68d103433c91582f172acf",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:469:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:480:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 9,
+      "recorded_at": "2026-10-26T21:31:45.703092+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 15.878799533005804,
+      "source_sha256": "bec5885d5096f5a763d3d30808c4cba6c76a567992221ef2ed767fe6b3b24ed7",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-09.log",
+      "raw_sha256": "81cfcda4e0587793119e6cafa1f7d5f66b5e5a610b9ce3846fa18e0a6975e9eb",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-09.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-09.json",
+      "attempt_receipt_sha256": "95d482eb669a7b2c8e209408e478ef753ddb4532318f754b6f022bf22295b8d5",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:557:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:572:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:575:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:601:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:613:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 10,
+      "recorded_at": "2026-10-26T21:33:08.075496+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 19.458449037047103,
+      "source_sha256": "c51658874b2e77d120b948baf3090aeb9b80f0cc79b78e3d3daca1b5f04e8878",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-10.log",
+      "raw_sha256": "c30bd57a272160b835549e37762cc7a3e0dce83db120f8f9c39de8843d8b3611",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-10.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-10.json",
+      "attempt_receipt_sha256": "2783521cf10fbabeb3957a9749bdb95209d8dbdd3cf57f018c519a01774c450d",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:557:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 11,
+      "recorded_at": "2026-10-26T21:34:24.373291+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 38.71090547798667,
+      "source_sha256": "d838d67c14fceb5cd84ace75e836fd24351b80a68a0b1d2acf0f36e3e3932dc5",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-11.log",
+      "raw_sha256": "3ddbcba72fb01300033643664d3c39fc6ab019f4bc3497edba0bfde094c3c7aa",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-11.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-11.json",
+      "attempt_receipt_sha256": "d0631efffb67eb4cc0e593702bdcdc376c5c578761b86a6f7be492b330ac3b4a",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.ilean",
+      "sha256": "5b800e8ca0a35de45747691d484b8915b85990cc03ab9f70d11d4bf7f068c113",
+      "bytes": 195733
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.ilean.hash",
+      "sha256": "66c3ec5864ab19505141e8191f78a2765326e52e85194e09ccc6d31d4f239d39",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.olean",
+      "sha256": "8722cfc8a5e1bef434f0ab924a4542f3aacc093504159eaa29aec3f6bc12540d",
+      "bytes": 1649120
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.olean.hash",
+      "sha256": "3bdf13ee986836a77e6202827949cde68c9d2eed3ce8997dab6b80c1f65df7cd",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.trace",
+      "sha256": "61a9c1864746685241f1eb0bf58614698293204454754dc85030d1ca4781b18e",
+      "bytes": 8342
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.c",
+      "sha256": "d70730960b049060930379a7b51ebecb6481b0fd2e8f8a93d19a4f471f091528",
+      "bytes": 30329
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.c.hash",
+      "sha256": "9fc71bd6beb354b5ec8193d87609a71dd5632eb119a475eb54f70b52615039e2",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.setup.json",
+      "sha256": "b35921aa41c09635e4532e91ea133d460532c8c20bb510bcf07e19265e4ed82c",
+      "bytes": 6815607
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "sha256": "5ec4f2c53a9447aa8e614a7c04addbe0ab72c9e316f18f7e78eb1d58cf376451",
+      "bytes": 23050
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "228872e7ef72880ba1d284bc5384ca9af6bdf8bc07ce55b0be13b5eed1a42fb1",
+      "bytes": 35497
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "sha256": "77ab95020de84e43bba8185c44b97f9e75c8d17e8499bce2b009b8493f4a01cb",
+      "bytes": 52552
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+      "bytes": 38921
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+      "bytes": 40377
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+      "bytes": 27261
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+      "bytes": 26625
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+      "bytes": 34821
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+      "bytes": 21043
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+      "bytes": 16173
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+      "bytes": 23935
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+      "bytes": 31900
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01",
+      "bytes": 28201
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "75c2d2ebcabd43b6a4e15595d1aa73091893fc1dba50bb5bb2d48dfaa6511c73",
+      "bytes": 64280
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/Matrix.lean",
+      "sha256": "61c7f012e7e80bb673b72d0a28bd7f97bb1aad4d01536c9555e5d4b4086fe173",
+      "bytes": 76341
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+      "sha256": "ff9c8ae4a1ad80c2938c425e1bd076d1d4a0f28e32baacc60d555c0ff05c456b",
+      "bytes": 27518
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean",
+      "sha256": "2c4b61199e841877205b66fb29bf32e75c45060925e8f10f59ed861f56331fa9",
+      "bytes": 8733
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Kronecker.lean",
+      "sha256": "21677bef1ed3ce63be1263e7d0e416bf28339b15a3108cc15dd93598f5717131",
+      "bytes": 26500
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "2dfa0f0caf069942164b713d331f2350f12fa3e1691ef2145726ff72d6c324bd",
+      "bytes": 46200
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "8053b04dc1c67b3a7d14262acc43b574e521940085e031726947f3c2241b7a73",
+      "bytes": 8734
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean",
+      "sha256": "15682610e2e9f2b9a7b8ea79116df0006312f68f3216b1bbb07bc7c4c401a672",
+      "bytes": 37244
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-11.log",
+    "sha256": "3ddbcba72fb01300033643664d3c39fc6ab019f4bc3497edba0bfde094c3c7aa"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/run-build.py",
+    "sha256": "ca5bba512447a694d6ec88c18a5a24fbda07e2ca7261890ece9c7fb1b2560faa"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2659,
+      "tracked_lean": 2655,
+      "lean_under_PhysProof": 1059,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/baseline.json",
+    "sha256": "574e8420b311a1047e32867f5f9b27464e0385964a6a32004ed0a445985c1641",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 9563,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9629,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9694,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9764,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9834,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-11.log",
+    "raw_sha256": "3ddbcba72fb01300033643664d3c39fc6ab019f4bc3497edba0bfde094c3c7aa",
+    "new_leaf_panic_count": 0,
+    "warning_count": 99,
+    "sorry_diagnostic_count": 19,
+    "clean_dependency_replay": false
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "cache-seed.json",
+      "sha256": "651ba4c0427bd17d92599878ec91098649c7e6d95c42cc23deb8c6000d602a45"
+    },
+    {
+      "path": "claim.json",
+      "sha256": "f4db1121e18f385c000e1672cd1e330581644241a53cd43aa555b8cf2ab84fe7"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "bb2b365981a6dac180483f3a4b626e89e3decb8b4bc3cb93e8933b4240f952f2"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "484c410fd43d7675b19bbf4141ac2a01a7e21bd647b50d57338195db955a1ee0"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "eed6693c55b7a2fe4fc0cf29915c2a42fed79b366f6af60155e20f0e31a54f62"
+    },
+    {
+      "path": "preserved-sources.json",
+      "sha256": "f175891786df6a6d1288fe5b54b35416db7e4dc39ac7a9cffe1b7e466eefad20"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "c0fc7723ea903c9b6ac623c5ce3d50913ca37f269b2e280863754d61ec901970"
+    },
+    {
+      "path": "proposal.json",
+      "sha256": "a7e9eb9e3fc28926a94cfa9f546397fa50e3bea42b21f2323e6ff631aec32e27"
+    },
+    {
+      "path": "report.md",
+      "sha256": "7c0add2056c28358dce87cbe29cad6ec5471eaf639374d0d49aab80ef177e3e0"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "74ada71f741b69d74ad17c1bc7667287d4d23b49fb1d673254ad5970367eea28"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "0929475285b17dc072ea7605370574da18e466df2dca4fced5f29a170c760bab"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "89dc898a4d25ca3d026b6788647a70dd4474dffc77fa7d1eca21938dab511aaa"
+    }
+  ],
+  "independent_review": "Pending frozen root full source/API/evidence review before signed submission.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper validation; no clean replay, external kernel verification, full-project validation, integration, deployment or public readback.",
+    "Five inherited CPTP native compiler PANIC replays,99 package warnings and19 admission diagnostics retained; zero own diagnostics.",
+    "All tracked prior Lean/config sources match observed baseline and exact base Git blobs; ten package tracked trees clean at pinned revisions.",
+    "Local MAP-derived POVMs depend on the prior and whole local ensemble; each resulting isometry is shared by every input label.",
+    "The product of embedded marginals is the actual intermediate; correlated postselection is never identified with a product.",
+    "Output dimensions are enlarged; reference need not lie in the isometry image. Original-dimensional obstruction remains unchanged.",
+    "Half trace norm and natural logs; nonsharp sqrt(C) rather than claimed sharp sqrt(C/2).",
+    "Zero Born branches remain actual normalized supported states; inactive labels remain unrestricted.",
+    "No admitted generic trace-norm triangle, rectangular CFC transport or generic quantum DPI is used; strict named closures supply dependency evidence.",
+    "No optimized measurement, common-pointer discovery, arbitrary-state coherence extension, original opaque-interface migration or axiom retirement.",
+    "Nine source heuristics have zero findings; explicit primary input list is not the complete transitive import graph."
+  ]
+}

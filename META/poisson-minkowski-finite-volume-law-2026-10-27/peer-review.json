@@ -1,0 +1,37 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-27T22:00:01.233165+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27",
+  "source_sha256": "47d9e9dd3fae630dcd6e45a4d6be68e725e166c5f8c3654ae43667406660a546",
+  "validation_sha256": "59d22026a38f9d0b11a93e4979115f649bdcc0248d561909768507001b230355",
+  "result": "PASS",
+  "source_review": "Read all441 lines and checked actual bounded characteristic law, measure-exhaustion, full first-moment, dominated-integration and characteristic-law determination APIs. Real evaluation convergence is used only at finite masses; geometric finite volume plus the proved full ENNReal first moment earns actual sample finiteness on one simultaneous family event. No independence between successive overlapping exhaustion windows is asserted. The genuine norm-one exponential integrands satisfy dominated convergence, and the bounded characteristic formula has its actual volume limit; uniqueness identifies the product Poisson law. Mutual independence is earned from this full law, not marginal laws alone. Distinct counts use both GoodSample noncollision and AE finite-region cardinality before natural-cardinality conversion; Giry transport uses measurable actual evaluation. All three disjoint shrinking-box windows have actual volume one, and every radius leaves a positive-volume box. Their count-one events have genuinely positive probability at every positive density, including each tail; this avoids the old null-tail limitation. Zero density and nonempty null-region boundaries are controlled. No infinite count follows merely from infinite mean, and no original opaque or generic-manifold assertion is reinterpreted.",
+  "verified": {
+    "configs": 4,
+    "artifacts": 8,
+    "primary_inputs": 23,
+    "manuals": 12,
+    "evidence": 16,
+    "exact_base_and_current_files": 2661,
+    "original_and_gzip_roundtrips": 18
+  },
+  "complete_attempts": 6,
+  "clean_dependency_pins": 10,
+  "strict_guards": 28,
+  "printed_standard_closures": 11,
+  "final_jobs": 8332,
+  "final_inherited_warnings": 700,
+  "own_diagnostics": 0,
+  "limitations": [
+    "Targeted incremental private-cache wrapper validation; no clean replay, external kernel verification, integration or publication.",
+    "All 2661 prior tracked Lean/configuration sources match current bytes and exact base blobs; ten tracked dependency trees clean at pinned revisions.",
+    "700 inherited warnings retained; no own/admission/PANIC diagnostic observed. Named closure purity is separate from all-import purity.",
+    "All six complete source/raw/terminal-receipt sets retained, including four failed attempts and the intermediate passing layer with one style warning.",
+    "Every toReal limit uses finite volume or earned simultaneous AE finite sample mass; dominated characteristic integrands have explicit genuine integrability.",
+    "Distinct-count law uses AE finiteness and GoodSample; Giry result uses actual measure evaluation, without a configuration-space measurability shortcut.",
+    "Every geometric control has positive tail volume beyond every radius, unlike a bounded cube with a null tail. Finite count AE still holds for each finite-volume window.",
+    "No independence between overlapping exhaustions, no infinite-count conclusion from infinite expectation alone, and no arbitrary infinite-volume rate passed through toNNReal.",
+    "No old opaque-interface refinement, generic Lorentzian-manifold theorem, original axiom retirement or foreign source edit."
+  ],
+  "method": "Independent read-only mathematical/API/evidence review with exact base and current hashes, original/retained attempted sources, raw logs and terminal receipt verification. No author changes/builds or clean external-kernel claim."
+}

@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-10-27T22:59:10.665159+00:00",
+  "results": {
+    "borchers_wightman_hk_gap_transfer": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "HKTheory.hasMassGap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "HKTheory.hasMassGap",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  def HKTheory.hasMassGap: no recorded attempts\n",
+      "stderr": ""
+    },
+    "exists_nonzero_covariance": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "exists_nonzero_covariance",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'exists_nonzero_covariance'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "separated_box_nonzero_control": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "separated_box_nonzero_control",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'separated_box_nonzero_control'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  },
+  "interpretation": "Missing catalogue entries do not mean absent historical work. Exact reviewed predecessor and current seven complete attempted source/raw/terminal sets supply explicit history."
+}

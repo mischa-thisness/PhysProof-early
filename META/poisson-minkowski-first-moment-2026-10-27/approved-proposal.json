@@ -1,0 +1,83 @@
+{
+  "recorded_at": "2026-10-27T21:23:21.707275+00:00",
+  "audit_base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "proposed_task": "poisson-minkowski-first-moment-2026-10-27",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+  "meta": "META/poisson-minkowski-first-moment-2026-10-27",
+  "next_base": "Fresh fetched origin/main after fixed Wilson submission, exact SHA to be recorded. No dependency on Wilson theorem; depends on already-landed actual Poisson chain.",
+  "original_statement": "PhysProof.Pregeometry.SprinklingExpectedCountHolds is nullary opaque, proved only through placeholder; local wrapper and MathLibDebt string only typed/source consumers found. No recorded sprinklingExpectedCount attempts.",
+  "legacy_boundary": "Sprinkling globally requires Fintype Points and density>0; LorentzianManifold.volume is only a nonnegative Set carrier\u2192Real function. Neither defines a sample law, measurable space, or countably additive volume. No identification or generic-manifold refinement inferred.",
+  "construction_gap": "Actual Minkowski expected_distinctCount currently requires bounded measurable A. Natural ncard returns0 on infinite sets and cannot express whole-space expectation.",
+  "proposed_definition": "extendedDistinctCount A \u03c9 : ENNReal := Measure.count (retainedLocations \u03c9 \u2229 A)",
+  "endpoints": [
+    "For GoodSample \u03c9 and every A, extendedDistinctCount A \u03c9 = sampleMeasure \u03c9 A, using finite bounded intersections and actual bounded measure exhaustion. Hence simultaneous AE equality for every A.",
+    "For measurable A, AEMeasurable (extendedDistinctCount A) under samplingLaw \u03c1.",
+    "For every measurable A and \u03c1:NNReal, \u222b\u207b\u03c9,extendedDistinctCount A \u03c9 \u2202samplingLaw \u03c1 = (\u03c1:ENNReal)*volume A. Includes infinite volume and zero density, preserving0*\u221e=0.",
+    "Same ENNReal first moment on actual countingMeasureLaw by measurable evaluation/map.",
+    "For measurable finite-volume A, actual retained intersection finite AE, and actual ncard real integrable with expectation (\u03c1:Real)*volume.real A, even when A is unbounded."
+  ],
+  "proof_route": [
+    "Convert proved bounded real first moment via ofReal_integral_eq_lintegral_ofReal and pointwise finite sample counts.",
+    "Use measure_eq_iSup_bounded with A\u2229closedBall0n, measurability of actual sample evaluation, lintegral_iSup and ENNReal.mul_iSup.",
+    "Transfer count through GoodSample; obtain AE finiteness from finite lintegral via ae_lt_top and Measure.count_apply_lt_top.",
+    "Obtain Bochner endpoint only after AE finiteness and integrable_toReal_of_lintegral_ne_top; preserve distinctCount ncard limitation outside finite sets."
+  ],
+  "controls": [
+    "Positive-density whole-space expected count infinity together with separately earned AE infinite count, not infinity inferred from expectation.",
+    "Zero-density whole-space expected count0 despite ambient volume infinity.",
+    "Countable unbounded time-lattice has volume0 and count0 AE.",
+    "Union of unit cube with that time-lattice is unbounded with volume1, finite count AE and mean\u03c1.",
+    "Existing duplicate-sample distinction retained: equality to distinct count requires GoodSample; no pointwise simplicity claim for every sample."
+  ],
+  "scope_limits": [
+    "Actual geometric4D Minkowski volume and actual existing constructed law only; no generic Lorentzian manifold or opaque predicate equivalence.",
+    "No foreign Myrheim-Meyer edits, legacy consumer migration or canonical lifecycle.",
+    "New leaf plus exact own META only; unassigned/noemit CPU18\u201319 private cache."
+  ],
+  "inputs": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+      "sha256": "dd41b80535fa0515555102576178bb5a93a68cca30da50516fc85dbf03e31f53"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+      "sha256": "9b120e6e9dfb8faca1bf8a6c8ce24bd1cb0623625f4ecb18feec0ac9ab1541f5"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Count.lean",
+      "sha256": "9b9b97cfd6742ebd22b25b46c9d9e9eb94bd6f19910d94ff7decddec03318012"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean",
+      "sha256": "f6647d0b5a78d0cf49a9c57f14714202f92bba810ccee39f98c0fc9363ac174a"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Markov.lean",
+      "sha256": "5b90c35c3e7e1cc79619cdf79c2cc9d3d9c441df1e6387941fa2892aed92900e"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "sha256": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean",
+      "sha256": "b9175c737ba9ee1a56ef9a7348533e4580e5f7ac1a68abff71312b004f8ad551"
+    }
+  ]
+}

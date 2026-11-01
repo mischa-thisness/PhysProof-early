@@ -1,0 +1,1019 @@
+{
+  "schema_version": 1,
+  "task": "page-wootters-finite-hamiltonian-2026-10-26",
+  "author": "Codex finite Page-Wootters worker",
+  "session": null,
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "dependency_tasks": [],
+  "branch": "codex/page-wootters-finite-hamiltonian-2026-10-26",
+  "validated_at": "2026-10-26T22:52:39.435075+00:00",
+  "source": "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+  "source_sha256": "b55a2a230bb496da6e30bc42ff23e0e443565f4b574118805ca17cc192d65418",
+  "source_git_blob": "ea7129f418905552a3cb9d244fc9dd3f743b728b",
+  "source_lines": 643,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex finite Page-Wootters worker",
+    "PHYSPROOF_INVESTIGATION_ID": "page-wootters-finite-hamiltonian-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "18,19 inherited before each wrapper; environment alone is not claimed to cap threads.",
+  "exit_code": 0,
+  "jobs": 3293,
+  "new_module_seconds": 13.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "conditioned",
+    "evolution",
+    "exp_intertwine",
+    "evolution_unitary",
+    "clock_intertwine",
+    "constraint_implies_stationary",
+    "conditioned_evolves",
+    "ketMass",
+    "clockMass",
+    "ketMass_nonneg",
+    "ketMass_cast",
+    "ketMass_mulVec",
+    "clockMass_constant",
+    "ketMass_eq_zero_iff",
+    "conditioned_zero_of_clockMass_zero",
+    "evolution_mulVec_hasDerivAt",
+    "conditioned_hasDerivAt",
+    "ketMass_smul",
+    "normalizedConditioned",
+    "normalizedConditioned_mass",
+    "normalizedConditioned_zero",
+    "normalizedConditioned_evolves",
+    "jointMass",
+    "clockMass_le",
+    "clockMass_probability",
+    "normalizedConditioned_hasDerivAt",
+    "exampleClockH",
+    "exampleSystemH",
+    "exampleState",
+    "exampleClock",
+    "plusKet",
+    "minusKet",
+    "example_hermitian",
+    "example_constraint",
+    "example_normalized",
+    "example_entangled",
+    "example_total_generator_nonzero",
+    "example_conditioned_zero",
+    "example_clockMass",
+    "example_system_evolution",
+    "example_conditioned",
+    "readoutProb",
+    "example_readout",
+    "example_changing_observable",
+    "example_null_event",
+    "zero_generators_static",
+    "productState",
+    "product_constraint",
+    "product_conditioned",
+    "product_static_readout",
+    "constraint_is_needed",
+    "unconstrainedState",
+    "constraint_needed_for_readout"
+  ],
+  "own_declarations": [
+    "conditioned",
+    "evolution",
+    "exp_intertwine",
+    "evolution_unitary",
+    "clock_intertwine",
+    "constraint_implies_stationary",
+    "conditioned_evolves",
+    "ketMass",
+    "clockMass",
+    "ketMass_nonneg",
+    "ketMass_cast",
+    "ketMass_mulVec",
+    "clockMass_constant",
+    "ketMass_eq_zero_iff",
+    "conditioned_zero_of_clockMass_zero",
+    "evolution_mulVec_hasDerivAt",
+    "conditioned_hasDerivAt",
+    "ketMass_smul",
+    "normalizedConditioned",
+    "normalizedConditioned_mass",
+    "normalizedConditioned_zero",
+    "normalizedConditioned_evolves",
+    "jointMass",
+    "clockMass_le",
+    "clockMass_probability",
+    "normalizedConditioned_hasDerivAt",
+    "exampleClockH",
+    "exampleSystemH",
+    "exampleState",
+    "exampleClock",
+    "plusKet",
+    "minusKet",
+    "example_hermitian",
+    "example_constraint",
+    "example_normalized",
+    "example_entangled",
+    "example_total_generator_nonzero",
+    "example_conditioned_zero",
+    "example_clockMass",
+    "example_system_evolution",
+    "example_conditioned",
+    "readoutProb",
+    "example_readout",
+    "example_changing_observable",
+    "example_null_event",
+    "zero_generators_static",
+    "productState",
+    "product_constraint",
+    "product_conditioned",
+    "product_static_readout",
+    "constraint_is_needed",
+    "unconstrainedState",
+    "constraint_needed_for_readout"
+  ],
+  "all_own_declarations_guarded": true,
+  "printed_axioms": {
+    "constraint_needed_for_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exp_intertwine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditioned_evolves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditioned_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedConditioned_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "clockMass_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "example_entangled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "example_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "product_static_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "constraint_is_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "example_null_event": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "clockMass_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditioned_zero_of_clockMass_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "recorded_at": "2026-10-26T22:32:08.002022+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 17.00574366899673,
+      "source_sha256": "c10a6bf8c5ade2c20b8a465f9b67ba3cf3cac026d469f76d96762dd78c837567",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-01.log",
+      "raw_sha256": "323ade533dcfbdebcad0b256c8db9847b92490dc0eec9e52ca0efa35a6d72edf",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-01.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-01.json",
+      "attempt_receipt_sha256": "5c5877d6c3baa1101ed0fd043a6d4edcc39da4cf7db380bdd5d6b228dcd75190",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:76:35: unexpected token '\u207b\u00b9'; expected term",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:76:32: Function expected at",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:88:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.exp_intertwine' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:10:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 2,
+      "recorded_at": "2026-10-26T22:34:35.205016+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 9.402859327965416,
+      "source_sha256": "05491eb58594a84bb4df7cef82ab5eb4c176352f55c0b826ce8d4bfab5e40392",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-02.log",
+      "raw_sha256": "dee9dfa045935ffee3d3c532009f8c1325a1d33ec64a94e2150bfd04f4ba0a42",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-02.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-02.json",
+      "attempt_receipt_sha256": "1279bf8cf9a4b77063cfb1c46ff63de84ca5d7cb745d70c638186e72177a33fe",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 3,
+      "recorded_at": "2026-10-26T22:36:37.124792+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 13.727438512956724,
+      "source_sha256": "1d0c8576c04f0c3e64caa6a24f379b8364094c279d2e061292225f0e8f3525f7",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-03.log",
+      "raw_sha256": "85554cd6cfedbee7d7198e3a2d9fbf3065e700ac9bafd79118d98e84d8686b5f",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-03.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-03.json",
+      "attempt_receipt_sha256": "2c8da481b8be2a13d940c80706e54f05bb117b170045a1bdf2a8fca4410717f4",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:88:74: unsolved goals",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:104:4: Type mismatch: After simplification, term",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:145:0: automatically included section variable(s) unused in theorem `PhysProof.Quantum.PageWoottersFiniteHamiltonian.ketMass_nonneg`:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:145:0: `ketMass_nonneg` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:148:0: automatically included section variable(s) unused in theorem `PhysProof.Quantum.PageWoottersFiniteHamiltonian.ketMass_cast`:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:148:0: `ketMass_cast` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:159:0: `clockMass_constant` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:169:0: automatically included section variable(s) unused in theorem `PhysProof.Quantum.PageWoottersFiniteHamiltonian.ketMass_eq_zero_iff`:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:168:0: `ketMass_eq_zero_iff` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:179:0: `conditioned_zero_of_clockMass_zero` does not use the following hypothesis in its type:",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:195:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.evolution_unitary' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:196:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.clock_intertwine' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:197:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_implies_stationary' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:198:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_evolves' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:204:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.clockMass_constant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:206:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_zero_of_clockMass_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "recorded_at": "2026-10-26T22:38:40.563767+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 19.411084190011024,
+      "source_sha256": "c00f0b2a9bf313c3c1550dd5374baa1fcea2e89c84f99bd6fb9ce5bfc3aa116d",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-04.log",
+      "raw_sha256": "b2689c78d347c8f5acc6acf3158f48221438c7771ec6e1196e933553924e3d33",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-04.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-04.json",
+      "attempt_receipt_sha256": "c7206e095913b1369efefb559de1a1c78e8481050dd7cdd808c8b0e6ebe80309",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:92:4: 'simp' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:163:77: unexpected token 'omit'; expected 'lemma'",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:174:68: unexpected token 'omit'; expected 'lemma'",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:187:70: unexpected token 'omit'; expected 'lemma'"
+      ]
+    },
+    {
+      "attempt": 5,
+      "recorded_at": "2026-10-26T22:42:56.894441+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 13.202561212936416,
+      "source_sha256": "3991e5ee36ab24cba87b430c73f94200ffcf2956d1a4d39b0ee3a956950084d5",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-05.log",
+      "raw_sha256": "1c798d2097dd23ef9d8539df3dae090aa933db1d154f1d20b805eb48e4a297e1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-05.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-05.json",
+      "attempt_receipt_sha256": "32c8b97f5bfd56cc28b7bbaff5f82055e389fa545ffe364e2d43aa6625b293d1",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:213:4: `ring_nf` made no progress on goal",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:217:5: Unknown constant `NormedSpace.hasDerivAt_exp_smul_const'`",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:207:56: unsolved goals",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:212:13: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:212:32: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:222:0: `conditioned_hasDerivAt` does not use the following hypothesis in its type:",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:242:74: unsolved goals",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:240:0: `normalizedConditioned_mass` does not use the following hypotheses in its type:",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:252:64: unsolved goals",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:250:0: `normalizedConditioned_zero` does not use the following hypotheses in its type:",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:310:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.evolution_mulVec_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:311:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:314:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.normalizedConditioned_mass' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:315:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.normalizedConditioned_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "recorded_at": "2026-10-26T22:43:45.315233+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 9.75032192398794,
+      "source_sha256": "6c63c26f4dcb385a6f2da61e6b51eb1cc8d15a2a266308b48e48f655ab71c810",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-06.log",
+      "raw_sha256": "ac43d56213449ae0eadd014cb97b6cf40106fea85f41e255ba056c5698d9db10",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-06.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-06.json",
+      "attempt_receipt_sha256": "8a5c847cc619e879d15ba767dfd8e53e6d470d622f20ea093850a66cd93f4a1e",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:216:4: Application type mismatch: The argument",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:317:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.evolution_mulVec_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:318:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 7,
+      "recorded_at": "2026-10-26T22:44:14.200258+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 9.779347172006965,
+      "source_sha256": "a6c224824dc122b1f011e0163280020825e58eb402c8f683f1dc1f64ec30adf1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-07.log",
+      "raw_sha256": "501f9bbeb18344c25a6bbb23f133f40bca333253bb4cdf0fc97e7505248f783f",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-07.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-07.json",
+      "attempt_receipt_sha256": "4cf07f6e99fc857bcfbbfb47ea69c9f854885746a1f27a2b9f75d9705053c350",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 8,
+      "recorded_at": "2026-10-26T22:45:26.037265+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 13.311463483958505,
+      "source_sha256": "b398e43b726798098cdf05c17bc6b7548dbc3a283564044135ca55c04450cc20",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-08.log",
+      "raw_sha256": "77c97f3937095cdaa57612fb286aa211b35cd799c9059570605576b45a9561c5",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-08.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-08.json",
+      "attempt_receipt_sha256": "8ce546593fa4dcc1fb11b09186660b4eda89055077ae355c81cf09d489372245",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:300:0: `normalizedConditioned_hasDerivAt` does not use the following hypothesis in its type:",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:334:82: unsolved goals",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:355:49: unsolved goals",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:365:63: unsolved goals",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:378:82: unsolved goals",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:418:49: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:428:49: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:442:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:461:0: automatically included section variable(s) unused in theorem `PhysProof.Quantum.PageWoottersFiniteHamiltonian.zero_generators_static`:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:460:0: `zero_generators_static` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:460:0: `zero_generators_static` does not use the following hypothesis in its type:",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:500:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_constraint' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:502:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_entangled' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:503:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_total_generator_nonzero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:505:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_clockMass' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:507:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_conditioned' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:509:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:510:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_changing_observable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:511:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_null_event' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 9,
+      "recorded_at": "2026-10-26T22:46:00.382137+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 11.385407180991024,
+      "source_sha256": "6d126f5e04840850fa2f6eb6a497d198018151c685690b667adff1f400fe5481",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-09.log",
+      "raw_sha256": "159e655a76a2a092ddbf71553bc0984f5a9fd2458b17e85cd83ef3eac637ccfd",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-09.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-09.json",
+      "attempt_receipt_sha256": "c3dca15ef4067d6b7bc676d31f8225fdfaaa13b8b64d3effbd01698dc4e2a26d",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:368:63: unsolved goals",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:509:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_total_generator_nonzero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 10,
+      "recorded_at": "2026-10-26T22:47:09.024215+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 13.983495002961718,
+      "source_sha256": "dd729b5ac4333ddc46e4188feb867c2f7d54b716d62f541f6621d71236916135",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-10.log",
+      "raw_sha256": "eb9bdb33a6ecbc14189b32c0bf5cdda7cd0e7bc1f24fc78bfd85375777bf6889",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-10.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-10.json",
+      "attempt_receipt_sha256": "cfa5885802573b8da0bb134b606f4332c824c4f139e0316586f85ab09e59dc45",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:498:86: unsolved goals",
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:506:76: This simp argument is unused:",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:514:84: unsolved goals",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:576:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.product_static_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:577:0: assert_pure_kernel failed: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_is_needed' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 11,
+      "recorded_at": "2026-10-26T22:47:44.560460+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 15.259614230017178,
+      "source_sha256": "8025bf129e7ab72451ecd2e7920ac19cb41264df5d91f46aa035463dc8ef33f8",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-11.log",
+      "raw_sha256": "3eaca641b106b6ea2ef2d78538f611b8db76d30461c43bb5381bf8a834e5cbfd",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-11.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-11.json",
+      "attempt_receipt_sha256": "6ccbc95f18047ec5cf910918b5318eda71d1bb4713186da006cb668cdff418cc",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 12,
+      "recorded_at": "2026-10-26T22:49:04.231695+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 18.21682067704387,
+      "source_sha256": "327878432101b2dad03bc5bdc86378d25974b2207f34ccd1efb9177aba42d09c",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-12.log",
+      "raw_sha256": "87c3fa593a8794fbaf05e36f66b7a7fcd27c96485845eb7c40e6ca8d7f483783",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-12.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-12.json",
+      "attempt_receipt_sha256": "0e8e44a37f673d4d2b90434816489cebe40d2831e509151d9b97243b3481c043",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 13,
+      "recorded_at": "2026-10-26T22:50:03.720718+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 13.695729175931774,
+      "source_sha256": "c4ad3226a6a2e040eb0b517ec86a96a4ed5c6f1f0fc3699616d2fbb09d02f525",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-13.log",
+      "raw_sha256": "ecf82048221130966fc4b7b6c172fe51ab87b6ff29b24a9c6b13e1cf814185c9",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-13.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-13.json",
+      "attempt_receipt_sha256": "cd8fa8c7f984f4d42ae18000d1e25512894de9809e162f0ceaccbc1dcb2303ab",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:571:6: This simp argument is unused:"
+      ]
+    },
+    {
+      "attempt": 14,
+      "recorded_at": "2026-10-26T22:51:20.443181+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 15.432052865973674,
+      "source_sha256": "b55a2a230bb496da6e30bc42ff23e0e443565f4b574118805ca17cc192d65418",
+      "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-14.log",
+      "raw_sha256": "3e6547fef47c76dcde85fbd56532a2587e05b6d96ef42be065d1b497fb4f4306",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-14.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-14.json",
+      "attempt_receipt_sha256": "4adffd0ad6728f18af89414c9aab7a1ebff9314013596368dacf017f3b22f325",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.ilean",
+      "sha256": "5cce7a733c68217d63b916e502af01d48421f0b29e059ac2231ebb19a9a56cf5",
+      "bytes": 124486
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.ilean.hash",
+      "sha256": "71affbe36b79d14f28db4272a5c94ef9b9a8f48e161038b941c692e2e7bcc360",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.olean",
+      "sha256": "a8d7e0460e22733a7e405d520a091d8de0a54e194024886a7f13d4543291fadd",
+      "bytes": 1490432
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.olean.hash",
+      "sha256": "4ea2a3e8448374526eb80116e0d09cfa1a041204852f7c490e3819d816b56904",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.trace",
+      "sha256": "2b04b5edc07228f842468b0a7bb3312170bb170828df0957b2353571bbe22260",
+      "bytes": 8478
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.c",
+      "sha256": "d1ab997b66c0a53b8a5149e6bf73364fdf1642addc74b9dc8d648f6f6e1ab19c",
+      "bytes": 32786
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.c.hash",
+      "sha256": "6c5477d5412830d3c7a8352dceab477481e83884b3d527caaea07ad684d6d8d5",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.setup.json",
+      "sha256": "304dc758c06b0e14220d2ece63842dd2994d322192fe9d7bfb07ef059be4ba0b",
+      "bytes": 2490125
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "bytes": 17097
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersConditioning.lean",
+      "sha256": "4d238002fb27688fdad9a1181802961dcbec4175a6b831632924af5494f0c211",
+      "bytes": 18103
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/Exponential.lean",
+      "sha256": "e38a114005b7d7538f9ed037ceae3010607ee882b17cb861f465b245b0297be5",
+      "bytes": 31279
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean",
+      "sha256": "a04d2feb5cf8e2d1a4a1cbdfecb3337b65ad3914330de4343966afa6952ab166",
+      "bytes": 7458
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean",
+      "sha256": "1b17427186e1b9f1e6ff3b162436561811e29856890f8e828c2bacae69a95f4b",
+      "bytes": 20252
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "sha256": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+      "bytes": 59848
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ToLin.lean",
+      "sha256": "a58c81046f02ed406daaf24bd50ab7a68c5e5b43f906b6c8180aea740c49ac2a",
+      "bytes": 52225
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Hermitian.lean",
+      "sha256": "40e15d6eeaf22ac4ec97a7acf02e362dc6f22ae538e6c49640d2005c03927ea7",
+      "bytes": 14850
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "2dfa0f0caf069942164b713d331f2350f12fa3e1691ef2145726ff72d6c324bd",
+      "bytes": 46200
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "5faa9a4693e11d03cfb8517bf5afcd781eac53223f0b872456f83bb2b24231ba",
+      "bytes": 15275
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Instances/Matrix.lean",
+      "sha256": "3c9eeb1fb486760a99aae00b506002fc201623840a299c4e2b52d479f31c6dbc",
+      "bytes": 20490
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Algebra/InfiniteSum/Basic.lean",
+      "sha256": "9183af4d1cebab0a9b675d4d1d608a1d21e3100b2ab5a42329de7b3d07174f72",
+      "bytes": 33266
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "sha256": "6f15a4daa4b1e414dcc252aaedb20c073ade8f5d259c097b1d348340b9fc0b7c",
+      "bytes": 33244
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+      "sha256": "3919610d44d9ce4f009723cc2ef4143af3cc34712930548bfccd311f74e3e1bb",
+      "bytes": 21866
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Trigonometric.lean",
+      "sha256": "9039ce3b960c884373fb3e6ce8ad2ccbcc636953d65fd8c65d930b14f5767fd0",
+      "bytes": 35412
+    }
+  ],
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-14.log",
+    "sha256": "3e6547fef47c76dcde85fbd56532a2587e05b6d96ef42be065d1b497fb4f4306"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/run-build.py",
+    "sha256": "37b57920521d315277cd1b15c361ee9845e8a2c648c9898ea84247e8d478a18e"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2660,
+      "tracked_lean": 2656,
+      "lean_under_PhysProof": 1060,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/baseline.json",
+    "sha256": "51ff610789cf5e14378ee842bed77f86ec0d922d410b4de2014d0eec528e285a",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 0,
+    "panics": [],
+    "raw_log": "/home/mischa/.codex/task-artifacts/page-wootters-finite-hamiltonian-2026-10-26/build-14.log",
+    "raw_sha256": "3e6547fef47c76dcde85fbd56532a2587e05b6d96ef42be065d1b497fb4f4306",
+    "new_leaf_panic_count": 0,
+    "warning_count": 0,
+    "sorry_diagnostic_count": 0,
+    "clean_dependency_replay": false,
+    "meaning": "No own or inherited warning/admission/PANIC diagnostics in this targeted incremental raw log; no claim that every dependency declaration is admission-free."
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "cache-seed.json",
+      "sha256": "dce2101f007689fba48432d683fbb9aec372b4e1930882d2ed578d1438c6471d"
+    },
+    {
+      "path": "claim.json",
+      "sha256": "c1b9d8870b0c892fd424bdb0ff3f38b1e43e99a9745f7c631af46585bdede834"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "38347caf8fb9c08f3960ff7dd15bec4a3afa6a6b1819bf1c17babc3d1d7a7a9f"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "990845d955d3f034eef93ac6669f3c1f949b9538b182535e0938ecbde34a0256"
+    },
+    {
+      "path": "manuals.json",
+      "sha256": "343ff13442ae8115051ad3e5dd402d663c4baa39fde65d5705b744883d82f760"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "3ff169ed31fba6bd84b0f40ce77285ff6c4bd78e55cf98af85bc521bf2aff3a3"
+    },
+    {
+      "path": "preserved-sources-format.json",
+      "sha256": "2d3908710061100d3b5d29b3b6c359444ce8b8e95123ca7d5435be64bea2caac"
+    },
+    {
+      "path": "preserved-sources.json.gz",
+      "sha256": "2958a73517a154806ac762441fcf08a552671e3e42a538ff99e124dd499407de"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "ae42bfab32c35e7fae61b2ca02a6559d99f9d86f450fcfbb354fe4199708448c"
+    },
+    {
+      "path": "proposal.json",
+      "sha256": "5d8191e1975ab1518689662e418a8956ec930ba6a82f804ece5c14e9ac8a1d1f"
+    },
+    {
+      "path": "report.md",
+      "sha256": "4a673a8d82aaad18fd847b4bdce32717831b07345a1b48b7a8c91bf218133b08"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "3366a87a54a7a59435ad631b4ded9b5cdbca279beaa600d73427ca4737b8a805"
+    },
+    {
+      "path": "scan-adjudication.json",
+      "sha256": "6f5517cf84f9a5f0ba43e5276c2bec0a592487148dfc3a371b5e36b1f4a897e6"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "fbb5a73d4276d44f0151cfecf8c5194b67f9f702df57e7befd4ed08af9ed1cfa"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "17d4446531f47096e3c0aa47b42c3c2c40a1171c0d46fbc67bdbf928b06464b7"
+    }
+  ],
+  "independent_review": "Pending frozen root full source/API/evidence review before signed submission.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper validation; no independent clean replay, external kernel verification, full-project validation, integration, deployment or public readback.",
+    "All prior tracked Lean/config sources match both observed baseline and exact base Git blobs; ten pinned package tracked trees clean.",
+    "Zero own and inherited warning/admission/PANIC diagnostics in the final targeted log does not prove every imported declaration admission-free; explicit53strict named closures are checked.",
+    "The actual finite clock orbit need not be orthogonal or a complete time POVM. No ideal continuous clock, cosmological WDW, interacting or infinite-dimensional result.",
+    "Positive Born mass is required for the mass-one normalized-state conclusion. Totalized zero-event formulas are separately proved zero.",
+    "The vector-ODE countercontrol with an energy eigenket is only phase-sensitive. Separate superposition control establishes actual readout discrepancy when the constraint is omitted.",
+    "Zero-generator check is explicitly definitional and is not presented as a nonzero dynamics proof; related control conjunctions have no independence claim.",
+    "Original PageWoottersMechanismHolds and all old sources preserved; zero axioms retired. Future content-bearing refinement is a separate reviewed specification decision.",
+    "Primary publisher full text unavailable HTTP401; original attribution is bibliographic, modern primary abstract consulted, no inaccessible full-text quotation or detailed attribution."
+  ]
+}

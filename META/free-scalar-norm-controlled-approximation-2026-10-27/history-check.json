@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-10-27T22:04:15.493595+00:00",
+  "results": {
+    "borchers_wightman_hk_gap_transfer": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "HKTheory.hasMassGap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "HKTheory.hasMassGap",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  def HKTheory.hasMassGap: no recorded attempts\n",
+      "stderr": ""
+    },
+    "exists_bounded_strongStar_approximation": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "exists_bounded_strongStar_approximation",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'exists_bounded_strongStar_approximation'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "bounded_operator_approximation": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "bounded_operator_approximation",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'bounded_operator_approximation'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  },
+  "interpretation": "The attempt database is a partial historical source. Missing entries do not assert no prior investigation. All current diagnostic attempts are separately retained; the exact reviewed compact-smearing predecessor and earlier Fourier/locality/massive-spectrum construction history remain present unchanged."
+}

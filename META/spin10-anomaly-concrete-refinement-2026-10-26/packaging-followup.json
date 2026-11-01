@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-26T22:32:26.020301+00:00",
+  "author": "Codex Spin10 anomaly refinement worker",
+  "kind": "Evidence serialization correction after normal secret-scan false positive",
+  "trigger": "The Discord-labelled source path adjacent to its SHA256 matched the discord-api-token heuristic twice in the full preservation manifest.",
+  "verified_match": "Both flagged values were independently confirmed to equal SHA256 of the exact-base Git source blob and the unchanged working file. No credential was present.",
+  "original_manifest_sha256": "cac63a6bbba6ce47c5a954595287ed264842f05ed1580b72351a43c2b9ef1067",
+  "gzip_manifest_sha256": "dc31428902f1c448774044d0427f77deec8dffad0cd2d40c3dab98e5f25f1249",
+  "roundtrip_exact": true,
+  "source_and_builds_unchanged": true,
+  "normal_hooks_preserved": true,
+  "historical_package_retained_at": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/pre-gitleaks-format-correction"
+}

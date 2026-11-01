@@ -1,0 +1,19 @@
+{
+  "preserved_original": "PhysProof.Pregeometry.SprinklingExpectedCountHolds remains nullary opaque; globally finite Sprinkling and nonnegative set-function LorentzianManifold.volume are unchanged.",
+  "earned_main_statement": "For any finite pairwise-disjoint family of measurable regions with finite actual four-volume, the actual sample mass vector has the exact product Poisson law of rates density*volume. No boundedness hypothesis.",
+  "earned_routes": [
+    "Simultaneous AE finiteness for all family coordinates is proved from actual ENNReal first moment.",
+    "Real evaluation convergence uses ENNReal.tendsto_toReal only at finite volume and AE finite sample mass.",
+    "Dominated convergence applies to genuinely measurable characteristic integrands bounded by integrable constant one; no independence of overlapping exhaustions.",
+    "Full finite-measure characteristic determination earns the joint law; mutual independence is then derived.",
+    "Distinct-count transfer uses actual GoodSample and AE finite retained intersections; Giry transport uses actual measurable evaluations."
+  ],
+  "positive_support_control": "Three disjoint unions of separated coordinate rectangles each have volume one. Every closed-ball complement in each has positive volume and positive probability of one counted point at positive density. This is genuinely unbounded probability support, not a bounded cube plus a null tail.",
+  "finite_realization_boundary": "Each finite-volume control window contains only finitely many actual retained points almost surely. Unbounded support of the probability law does not mean infinitely many realized points in one such window.",
+  "excluded": [
+    "No arbitrary Lorentzian-manifold law or old opaque proposition equivalence/refinement.",
+    "No assertion for a general infinite-volume region based on toNNReal/toReal; these would discard infinity.",
+    "No infinite-count inference from infinite expectation alone.",
+    "No original axiom retirement, foreign source edit, integration or publication."
+  ]
+}

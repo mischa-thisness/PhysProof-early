@@ -1,0 +1,63 @@
+{
+  "reviewer": "Codex /root/su4_kernel, independent of author /root",
+  "recorded_at": "2026-10-27T22:24:05.455925+00:00",
+  "result": "PASS",
+  "task": "myrheim-meyer-strong-law-2026-10-27",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-strong-law-2026-10-27",
+  "base": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+  "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+  "source_sha256": "3a8f7a1ef031ede31cd581ef488c398ee6f73bf104f6fd39505eff6d642cc4ee",
+  "source_lines": 285,
+  "authoritative_package_hashes": {
+    "validation.json": "3c9e28b3401e1f14eca4488280692df11a8f5631a375bf5732fd644742cb9269",
+    "report.md": "684773d0f509dcdda137bdeccb80bde5abbcf66eb6b29cb9c7f133126bf1935e",
+    "outcome.json": "d8f51d87f297862b32a18554493a7eb95dfcfa9737dcb10d271dcefa4171bc88"
+  },
+  "raw_sha256": "276ecce676b768c8d7ee5782dbb9f4515c2187f8f785811ae1182b959188fccf",
+  "review_scope": "Read all 285 source lines, all actual concentration predecessor source, primary Borel-Cantelli and monotone subsequence interpolation APIs, and actual causal-count, diamond law, infinite iid placement and finite-prefix pushforward definitions. Independent complete declared evidence verification; no build or author checkout writes.",
+  "mathematical_findings": [
+    "Actual infinite iid diamond placement is a probability law, so the deviation estimate is nonvacuous and real-measure conversion is valid. The finite-prefix law is earned by a measure-preserving restriction, not assumed independence of overlapping prefixes.",
+    "At quartic prefix (k+2)^4 and threshold 1/(k+2), the existing variance/Chebyshev result gives 64/(k+2)^2. Its sum is finite; the primary first Borel-Cantelli lemma needs no independence and yields a common almost-sure subsequence limit.",
+    "Raw count monotonicity is earned by an injective embedding of ordered distinct index pairs, preserving old indicator scores and adding nonnegative terms. The normalized fraction itself is never treated as monotone.",
+    "The exact denominator identity converts subsequence fraction convergence into sqrt(count)/n convergence. Consecutive quartic prefix ratios tend to one, meeting the actual Mathlib monotone interpolation premise for every a>1. Squaring and removing the eventual n>=2 denominator correction gives full-sequence fraction convergence.",
+    "The normalized count limit one quarter is a genuine consequence on the same common sample, with no fixed-n expectation substituted for a realized limit.",
+    "The constant stream fraction is exactly two for n>=2 because the underlying causal relation is reflexive and distinct indices can repeat one event. The source correctly limits this to an exceptional collision stream, proves failure of pointwise consistency and then nullity of all constant streams. It does not imply simple samples can have fraction two.",
+    "Scope is every fixed nondegenerate 1+1 diamond and almost every infinite iid sample under its actual normalized ordinary-volume law. No simultaneous all-diamond sample coupling, generic dimension estimator, Poisson-intensity limit, arbitrary manifold law or original opaque equivalence is claimed."
+  ],
+  "evidence_checks": {
+    "selected_input_hashes": 38,
+    "compiler_artifact_hashes": 32,
+    "evidence_documents": 10,
+    "manuals_current_and_exact_base": 12,
+    "baseline_lean_files": 2660,
+    "baseline_configs": 4,
+    "baseline_exact_base_current_and_original": 2664,
+    "clean_pinned_dependency_repos": 10,
+    "complete_attempts": 6,
+    "original_retained_gzip_roundtrips": 18,
+    "attempt_exit_codes": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "strict_named_guards": 17,
+    "complete_raw_standard_only_prints": 7,
+    "final_jobs": 3498,
+    "own_and_inherited_diagnostics": 0,
+    "honesty_scans_zero": 9,
+    "new_leaf_actually_built": true,
+    "runner_hash": "a1a1f5d0165bfe6d2d06f7153cafee02215b0f6282d4e4edf7a70e1ddbd64f64",
+    "resource_scope": "Recorded taskset16,17 and two-thread environment, unassigned noemit; incremental private cache, not a cache-free verification."
+  },
+  "blockers": [],
+  "requested_edits": [],
+  "limits": [
+    "Reviewer did not run a duplicate build, clean replay or external kernel.",
+    "The selected input/artifact inventory is not represented as a complete transitive environment closure.",
+    "Baseline count 2664 includes 2660 tracked Lean files and four configuration files.",
+    "Source review and targeted local build evidence are distinct from integration and publication."
+  ]
+}

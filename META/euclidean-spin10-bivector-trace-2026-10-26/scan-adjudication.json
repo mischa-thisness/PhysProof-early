@@ -1,0 +1,19 @@
+{
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+  "source_sha256": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+  "findings": [
+    {
+      "scanner": "construction-tautology",
+      "declaration": "rawPhase_flip_sign",
+      "disposition": "Retained, disclosed, nonblocking after mathematical review",
+      "reason": "transposeSign is +1 on even axes and -1 on odd axes. Ordinary kernel decide evaluates the actual Gaussian phase identity on all 10 times 32 cases. The source docstring explicitly discloses this finite computation; no axiom or native_decide shortcut is used."
+    },
+    {
+      "scanner": "conjunct-dependence",
+      "declaration": "unused_axis",
+      "disposition": "Retained, nonblocking after mathematical review",
+      "reason": "The conclusion avoids six supplied axis indices, which may repeat. A cardinality proof bounds the set of supplied indices by 6, strictly below 10. The six similar inequalities express exclusions and make no independence claim."
+    }
+  ],
+  "limits": "Scoped heuristics supplement mathematical and strict closure review. No finding is suppressed and no theorem statement was weakened."
+}

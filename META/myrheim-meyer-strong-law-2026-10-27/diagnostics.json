@@ -1,0 +1,96 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 1,
+    "raw_sha256": "7150c0ce57ef6fc79ecbc4dc31ef404d5b5aa8223cbaea47d6bcda62be76021c",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:81:8: 'ring' tactic does nothing",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:81:8: this tactic is never executed"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:29:2: linarith failed to find a contradiction",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:40:2: Type mismatch",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:58:41: Application type mismatch: The argument",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:63:6: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:108:73: Invalid field `atTop_add_const_right`: The environment does not contain `Function.atTop_add_const_right`, so it is not possible to project the field `atTop_add_const_right` from an expression",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:110:8: Unknown identifier `tendsto_of_tendsto_abs_sub_zero`",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:114:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerStrongLaw.prefixCount_monotone' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:115:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerStrongLaw.ae_subsequence_tendsto' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 2,
+    "exit_code": 1,
+    "raw_sha256": "4b57640d3274f691f419eb12a5161b017fa91e364fff6f61041bd33dff9652ce",
+    "warnings": [],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:112:6: Type mismatch: After simplification, term",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:121:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerStrongLaw.ae_subsequence_tendsto' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 3,
+    "exit_code": 1,
+    "raw_sha256": "077bf74ba71b5b1e6ef6b3c5d1f2c91c4491d1e4e0516143f3d26903ac68c77e",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:131:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:141:6: 'ring' tactic does nothing",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:141:6: this tactic is never executed",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:145:73: missing space in the source"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:184:23: Invalid argument name `f` for function `Tendsto.congr'`",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:186:2: No goals to be solved",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:205:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerStrongLaw.ae_prefixFraction_tendsto' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 4,
+    "exit_code": 1,
+    "raw_sha256": "5dccc94812f395dc3e2e84b786c8ab68ab887faea62c42c6763ab5d383e82db0",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:144:73: missing space in the source"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:184:40: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:232:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerStrongLaw.ae_prefixFraction_tendsto' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 5,
+    "exit_code": 0,
+    "raw_sha256": "bedab20acdc7effa3b1b4cfeac3c4ca9489ebb7a03f9361e663fb0da844b084a",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:194:6: 'ring' tactic does nothing",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean:194:6: this tactic is never executed"
+    ],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 6,
+    "exit_code": 0,
+    "raw_sha256": "276ecce676b768c8d7ee5782dbb9f4515c2187f8f785811ae1182b959188fccf",
+    "warnings": [],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  }
+]

@@ -1,0 +1,610 @@
+[
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "01",
+    "leaf": "PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition",
+    "started_at": "2026-10-27T21:43:08.760157+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 7.791681498000344,
+    "source_sha256": "9d41a51e980fdba86d3b60f705f4fcbe3f4b6de353f6ffc657f4415dd76a9d6b",
+    "log_sha256": "799de03e70cd31ca00b45bacaa4f3572e9d553f5d9b4e33f0c2794a307c961fa",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-01.json",
+    "terminal_receipt_sha256": "9492565e754b49f0edad2d0933d29a9d7af3667043aac64d779f49c14e7dcee8",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-01.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-01.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-01-FourExponentialDecomposition.lean": "9d41a51e980fdba86d3b60f705f4fcbe3f4b6de353f6ffc657f4415dd76a9d6b",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-01-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-01-StrongExponentialApproximation.lean": "35d6996c9d01dedabbd7979ee6c77db4cef5a73bf19554bd17a26856bb4daa78"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-01.json",
+    "tracked_terminal_receipt_sha256": "9492565e754b49f0edad2d0933d29a9d7af3667043aac64d779f49c14e7dcee8",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-01-FourExponentialDecomposition.lean": "9d41a51e980fdba86d3b60f705f4fcbe3f4b6de353f6ffc657f4415dd76a9d6b",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-01-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-01-StrongExponentialApproximation.lean": "35d6996c9d01dedabbd7979ee6c77db4cef5a73bf19554bd17a26856bb4daa78"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-01.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-01.log.gz",
+    "tracked_raw_gzip_sha256": "1a5c232fbbe086e9502b334a28f9813ecdc9aff0271d0471a04815cbe91f0b7b"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "02",
+    "leaf": "PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition",
+    "started_at": "2026-10-27T21:44:23.576368+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 5.173182357999849,
+    "source_sha256": "32d5389a51669e95daefcdbcc53e8a1942948a6f562118ad756c50fcb22ac41f",
+    "log_sha256": "e9b5ec848e2f40c45f61e7dc9298dc3dd8dfe45561999b88a606e48c83363268",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-02.json",
+    "terminal_receipt_sha256": "c26b9155bba78b23f189487f2c6540c803d43eaa28c18e400abbb394211b6156",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-02.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-02.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-02-FourExponentialDecomposition.lean": "32d5389a51669e95daefcdbcc53e8a1942948a6f562118ad756c50fcb22ac41f",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-02-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-02-StrongExponentialApproximation.lean": "f973d54aeb694c4cca7f5f737b59586c023f66a03c61747d1e6f674410cd6807"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-02.json",
+    "tracked_terminal_receipt_sha256": "c26b9155bba78b23f189487f2c6540c803d43eaa28c18e400abbb394211b6156",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-02-FourExponentialDecomposition.lean": "32d5389a51669e95daefcdbcc53e8a1942948a6f562118ad756c50fcb22ac41f",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-02-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-02-StrongExponentialApproximation.lean": "f973d54aeb694c4cca7f5f737b59586c023f66a03c61747d1e6f674410cd6807"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-02.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-02.log.gz",
+    "tracked_raw_gzip_sha256": "41b1a8c766c30843dd254dd39e20625ceb240c9de4093267cce2cb6e7e600cbc"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "03",
+    "leaf": "PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition",
+    "started_at": "2026-10-27T21:45:49.060846+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 3.707732094000221,
+    "source_sha256": "d574855a455cf02cae4ba88f311632d35963dd657d40ea04cef2fa6b8fb4c28f",
+    "log_sha256": "dfab14f82ae90a291a499ee7df5b8a3d8bc53a638b244008375db602fefea452",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-03.json",
+    "terminal_receipt_sha256": "38e8e5b929679fdc9322af4e35ff2d7912fe0d41d8de4ace17dcec8531c794e9",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-03.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-03.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-03-FourExponentialDecomposition.lean": "d574855a455cf02cae4ba88f311632d35963dd657d40ea04cef2fa6b8fb4c28f",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-03-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-03-StrongExponentialApproximation.lean": "f973d54aeb694c4cca7f5f737b59586c023f66a03c61747d1e6f674410cd6807"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-03.json",
+    "tracked_terminal_receipt_sha256": "38e8e5b929679fdc9322af4e35ff2d7912fe0d41d8de4ace17dcec8531c794e9",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-03-FourExponentialDecomposition.lean": "d574855a455cf02cae4ba88f311632d35963dd657d40ea04cef2fa6b8fb4c28f",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-03-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-03-StrongExponentialApproximation.lean": "f973d54aeb694c4cca7f5f737b59586c023f66a03c61747d1e6f674410cd6807"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-03.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-03.log.gz",
+    "tracked_raw_gzip_sha256": "0f2c6a776f6c76b984f1f03fccc34602f562ed8bd6c144bbbbaa5b87d2ba6ed4"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "04",
+    "leaf": "PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation",
+    "started_at": "2026-10-27T21:46:46.270598+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 2.542033489000005,
+    "source_sha256": "f973d54aeb694c4cca7f5f737b59586c023f66a03c61747d1e6f674410cd6807",
+    "log_sha256": "ac470b7d51660ae354d27d8355744b2d22ab565870eac41852f4773e298efbb6",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-04.json",
+    "terminal_receipt_sha256": "17cb8325c8c2932ce84666b3c50b7d9dcaf91910d2e5cc13e61503f34945e2fa",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-04.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-04.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-04-FourExponentialDecomposition.lean": "c9824c945e240026e9bcd5058b9b078270c9bff1197b5862bdcce98eb44abee6",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-04-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-04-StrongExponentialApproximation.lean": "f973d54aeb694c4cca7f5f737b59586c023f66a03c61747d1e6f674410cd6807"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-04.json",
+    "tracked_terminal_receipt_sha256": "17cb8325c8c2932ce84666b3c50b7d9dcaf91910d2e5cc13e61503f34945e2fa",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-04-FourExponentialDecomposition.lean": "c9824c945e240026e9bcd5058b9b078270c9bff1197b5862bdcce98eb44abee6",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-04-FreeScalarNormControlledApproximation.lean": "14488fb4af977a29cda0115a5baf1d5e01a84e54eba993b5faa1115e78eeb096",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-04-StrongExponentialApproximation.lean": "f973d54aeb694c4cca7f5f737b59586c023f66a03c61747d1e6f674410cd6807"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-04.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-04.log.gz",
+    "tracked_raw_gzip_sha256": "51da0d7c2601c30db4eede037615325eb87423771f06991d994551909b581b16"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "05",
+    "leaf": "PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition",
+    "started_at": "2026-10-27T21:47:52.629236+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 3.5696302860001197,
+    "source_sha256": "c9824c945e240026e9bcd5058b9b078270c9bff1197b5862bdcce98eb44abee6",
+    "log_sha256": "decc659fe0cd1fa73cb9cb5622d9f30ec723f3123499361c455c9f3dc7f6bd3e",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-05.json",
+    "terminal_receipt_sha256": "ffe85cab3b8e752d0f90f3ae9f9416190ed5dffae0f67c6d096d1ce71796c60b",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-05.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-05.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-05-FourExponentialDecomposition.lean": "c9824c945e240026e9bcd5058b9b078270c9bff1197b5862bdcce98eb44abee6",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-05-FreeScalarNormControlledApproximation.lean": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-05-StrongExponentialApproximation.lean": "de3d630946d0f65e9f58d7b82d79e2eb718c09e53ee650227dd61dccb41ed751"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-05.json",
+    "tracked_terminal_receipt_sha256": "ffe85cab3b8e752d0f90f3ae9f9416190ed5dffae0f67c6d096d1ce71796c60b",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-05-FourExponentialDecomposition.lean": "c9824c945e240026e9bcd5058b9b078270c9bff1197b5862bdcce98eb44abee6",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-05-FreeScalarNormControlledApproximation.lean": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-05-StrongExponentialApproximation.lean": "de3d630946d0f65e9f58d7b82d79e2eb718c09e53ee650227dd61dccb41ed751"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-05.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-05.log.gz",
+    "tracked_raw_gzip_sha256": "9826f077f3929a3cba2526a119ee53fc5ad598befa6b4cd7686dd38db0c704de"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "06",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:48:16.905125+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 6.562933832999988,
+    "source_sha256": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+    "log_sha256": "ebeb9b0cb51438dff45a2f0aa4bbf2b6356d1b738d13a75dce4e52f5f402a6dd",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-06.json",
+    "terminal_receipt_sha256": "042ee6f82b01a25f10b274a912164be08bc034f2947364b366423c746f826edc",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-06.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-06.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-06-FourExponentialDecomposition.lean": "86df3548c73c00b04d8ef62db2cd9de95b4a9d8df13b8474c54b03380f8845ca",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-06-FreeScalarNormControlledApproximation.lean": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-06-StrongExponentialApproximation.lean": "ea7aa60d9739c5ccc867665d450b92b82622e26d1697af805c69575d1dbbafe2"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-06.json",
+    "tracked_terminal_receipt_sha256": "042ee6f82b01a25f10b274a912164be08bc034f2947364b366423c746f826edc",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-06-FourExponentialDecomposition.lean": "86df3548c73c00b04d8ef62db2cd9de95b4a9d8df13b8474c54b03380f8845ca",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-06-FreeScalarNormControlledApproximation.lean": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-06-StrongExponentialApproximation.lean": "ea7aa60d9739c5ccc867665d450b92b82622e26d1697af805c69575d1dbbafe2"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-06.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-06.log.gz",
+    "tracked_raw_gzip_sha256": "629a70fa5db79285f1d3f112ac39a7b1cc1d0d0df87978ae9aaf4b3d52ce6a14"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "07",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:51:41.723033+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 17.124318202999802,
+    "source_sha256": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+    "log_sha256": "1cbe59cc8b6d3a387dc769904a48b27b9a02aa1df0aaa3889ef0537a237eebc6",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-07.json",
+    "terminal_receipt_sha256": "fc9b8343a09c33e1cb781447d5ddad2d74caabec59362e79045fadf85078defa",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-07.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-07.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-07-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-07-FreeScalarNormControlledApproximation.lean": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-07-StrongExponentialApproximation.lean": "1c394f5d04ce1facc791afb12579867f30448ce2e2cf61d2394374fd987b1b25"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-07.json",
+    "tracked_terminal_receipt_sha256": "fc9b8343a09c33e1cb781447d5ddad2d74caabec59362e79045fadf85078defa",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-07-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-07-FreeScalarNormControlledApproximation.lean": "d800040631378261d431d7f0ad9f770bb55e300eb992a612eb262f073261734d",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-07-StrongExponentialApproximation.lean": "1c394f5d04ce1facc791afb12579867f30448ce2e2cf61d2394374fd987b1b25"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-07.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-07.log.gz",
+    "tracked_raw_gzip_sha256": "70b85e2476224249afab07c184a577103dc876c7d9b2476cfb0139cea2ee08f7"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "08",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:53:07.052409+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 4.24581948299965,
+    "source_sha256": "02594504e973a47c07c333ae82703a6f704fd07684a3f6507296aadc1938a16b",
+    "log_sha256": "eb067b61f1585cf595cc950a40153dd8151d000e27d7634db7065e8f5ba9bb2a",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-08.json",
+    "terminal_receipt_sha256": "505b84b67b343d157e0dac6be4b84a516f28663addefa9413ba5c28addc42143",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-08.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-08.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-08-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-08-FreeScalarNormControlledApproximation.lean": "02594504e973a47c07c333ae82703a6f704fd07684a3f6507296aadc1938a16b",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-08-StrongExponentialApproximation.lean": "28228779abb04bc6cece6b2d038d5fe16ba0c64dd04d73537b33a3d632afadfa"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-08.json",
+    "tracked_terminal_receipt_sha256": "505b84b67b343d157e0dac6be4b84a516f28663addefa9413ba5c28addc42143",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-08-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-08-FreeScalarNormControlledApproximation.lean": "02594504e973a47c07c333ae82703a6f704fd07684a3f6507296aadc1938a16b",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-08-StrongExponentialApproximation.lean": "28228779abb04bc6cece6b2d038d5fe16ba0c64dd04d73537b33a3d632afadfa"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-08.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-08.log.gz",
+    "tracked_raw_gzip_sha256": "3be89d63c0c7217b1b20fd43019cd1eabdacc1e6eff6662321c90230c6c7b086"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "09",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:53:51.032552+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 4.717448569000226,
+    "source_sha256": "02594504e973a47c07c333ae82703a6f704fd07684a3f6507296aadc1938a16b",
+    "log_sha256": "2d8a8c13cd064996d26e2de9032f63125562e566e164fdcd7e3a3e448d9310dc",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-09.json",
+    "terminal_receipt_sha256": "689496afb7ce3acacf065e7a11a9d1800d6670679d996dbd742938ecc9f11d84",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-09.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-09.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-09-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-09-FreeScalarNormControlledApproximation.lean": "02594504e973a47c07c333ae82703a6f704fd07684a3f6507296aadc1938a16b",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-09-StrongExponentialApproximation.lean": "01a26541618b1a63910fb6dd95851febefa9a53e5efd916a20aca4772db355e0"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-09.json",
+    "tracked_terminal_receipt_sha256": "689496afb7ce3acacf065e7a11a9d1800d6670679d996dbd742938ecc9f11d84",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-09-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-09-FreeScalarNormControlledApproximation.lean": "02594504e973a47c07c333ae82703a6f704fd07684a3f6507296aadc1938a16b",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-09-StrongExponentialApproximation.lean": "01a26541618b1a63910fb6dd95851febefa9a53e5efd916a20aca4772db355e0"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-09.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-09.log.gz",
+    "tracked_raw_gzip_sha256": "f58eb10fe7424ba22ae6bc3326b0e7b8ffdb5c7df05d3f4c95449280d8d815c5"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "10",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:54:48.005086+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 4.748597163999875,
+    "source_sha256": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+    "log_sha256": "9563e8d3c80bf61b00aa39a39e0dcf7c4e839100eb19ea5bee0ba4e2c635a698",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-10.json",
+    "terminal_receipt_sha256": "5b0f3aa5b895efc3752537c8fbe08784370e7c939294709d51c9d087caa4efa1",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-10.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-10.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-10-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-10-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-10-StrongExponentialApproximation.lean": "eeada1f72ba2b0eb8abd2cff4b6836ac8ed396d67d825156a4d19f5bd9497d42"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-10.json",
+    "tracked_terminal_receipt_sha256": "5b0f3aa5b895efc3752537c8fbe08784370e7c939294709d51c9d087caa4efa1",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-10-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-10-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-10-StrongExponentialApproximation.lean": "eeada1f72ba2b0eb8abd2cff4b6836ac8ed396d67d825156a4d19f5bd9497d42"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-10.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-10.log.gz",
+    "tracked_raw_gzip_sha256": "b334a7fe3f253c242d71e9b7761c28e08c0d568edcfe0f9c58f41fbd395d649d"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "11",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:55:25.607264+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 5.046442748000118,
+    "source_sha256": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+    "log_sha256": "956c9954648083667c4d58c6145f48515401ca6fbfa643e592329b2731fa1383",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-11.json",
+    "terminal_receipt_sha256": "f57c60d006d6767a3573097de86ed7a2c90ca43519840467ce8b028253fc2792",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-11.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-11.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-11-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-11-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-11-StrongExponentialApproximation.lean": "75bde7d08d05b0dcf48b8e48c62bf96b67e8610c5b92c5594af54249d145f5ad"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-11.json",
+    "tracked_terminal_receipt_sha256": "f57c60d006d6767a3573097de86ed7a2c90ca43519840467ce8b028253fc2792",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-11-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-11-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-11-StrongExponentialApproximation.lean": "75bde7d08d05b0dcf48b8e48c62bf96b67e8610c5b92c5594af54249d145f5ad"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-11.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-11.log.gz",
+    "tracked_raw_gzip_sha256": "eafbce7b40d81eccf9b788906c61185dea0ace1be409775d5da46661c431e4b0"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "12",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:56:11.932684+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 5.088518036999631,
+    "source_sha256": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+    "log_sha256": "49e1c58c614cd6e57e51c08ccbcfac21c8c458aa9521d961359361e33916f51c",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-12.json",
+    "terminal_receipt_sha256": "ae5d321afd9f69fdd2d11df1533ed98e116cdbe82186ccac76e173349016b2ac",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-12.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-12.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-12-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-12-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-12-StrongExponentialApproximation.lean": "8255b9e279be24304290fddd46ca9a135d3f3045282b208eb8463ec2f3258bc3"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-12.json",
+    "tracked_terminal_receipt_sha256": "ae5d321afd9f69fdd2d11df1533ed98e116cdbe82186ccac76e173349016b2ac",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-12-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-12-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-12-StrongExponentialApproximation.lean": "8255b9e279be24304290fddd46ca9a135d3f3045282b208eb8463ec2f3258bc3"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-12.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-12.log.gz",
+    "tracked_raw_gzip_sha256": "b402eeaa512937f4e566bdfe43cf79b4b257a6b3e1a3b715502558bea322c70d"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "13",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:56:42.049862+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 5.4131454719999965,
+    "source_sha256": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+    "log_sha256": "21c80f71edafcb166711d93bcf891d3e0ee1076b4b7faf0acef737f3a9b89713",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-13.json",
+    "terminal_receipt_sha256": "b843612387c21440922f424793c9b6642fe0fe58e0bf67ad36d62aeaf78b59f6",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-13.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-13.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-13-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-13-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-13-StrongExponentialApproximation.lean": "8255b9e279be24304290fddd46ca9a135d3f3045282b208eb8463ec2f3258bc3"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-13.json",
+    "tracked_terminal_receipt_sha256": "b843612387c21440922f424793c9b6642fe0fe58e0bf67ad36d62aeaf78b59f6",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-13-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-13-FreeScalarNormControlledApproximation.lean": "87a68ec13337ae97c97ac033e4408fe037c731357a8eae114644bfeb8d225796",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-13-StrongExponentialApproximation.lean": "8255b9e279be24304290fddd46ca9a135d3f3045282b208eb8463ec2f3258bc3"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-13.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-13.log.gz",
+    "tracked_raw_gzip_sha256": "382c89bf799b53fba07d37cb95a8642b5c64f9e66bd0da0a2a9c7d8f3a23cb70"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "14",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:56:58.435887+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 15.313921894000032,
+    "source_sha256": "285056972683b6f3d31b6b2eb50565474111b3ba46263eca0115d5f36c5aba30",
+    "log_sha256": "d31c851dde39db6fea0549854865881731288f28ff305d01943208db1012e1fd",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-14.json",
+    "terminal_receipt_sha256": "5445f64cf587bc62a83eb7f6eabcd57a9105b11180ee22660deea2dbba38c253",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-14.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-14.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-14-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-14-FreeScalarNormControlledApproximation.lean": "285056972683b6f3d31b6b2eb50565474111b3ba46263eca0115d5f36c5aba30",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-14-StrongExponentialApproximation.lean": "21a21d486f9bb8f258b38d9abe7e161cd76d4349496ba019d2229244b2551c79"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-14.json",
+    "tracked_terminal_receipt_sha256": "5445f64cf587bc62a83eb7f6eabcd57a9105b11180ee22660deea2dbba38c253",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-14-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-14-FreeScalarNormControlledApproximation.lean": "285056972683b6f3d31b6b2eb50565474111b3ba46263eca0115d5f36c5aba30",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-14-StrongExponentialApproximation.lean": "21a21d486f9bb8f258b38d9abe7e161cd76d4349496ba019d2229244b2551c79"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-14.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-14.log.gz",
+    "tracked_raw_gzip_sha256": "4702055700ec16720fdd596666e34324955065dd3eed0b718ce9a94e5691f0cb"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "15",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:58:04.463322+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 5.508876174999841,
+    "source_sha256": "81f4b2c04c9a04411704981b6975021076b1e1438c67b911efb3fc91f2b992d7",
+    "log_sha256": "ff36187a92ba0912c1797c3a5a2e92fff9fd4d56837a59f8ee720dae3d3131e2",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-15.json",
+    "terminal_receipt_sha256": "70b4454f9d2b743913302bb179b6d1dc48a5eb7294176f357212fdeee221d786",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-15.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-15.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-15-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-15-FreeScalarNormControlledApproximation.lean": "81f4b2c04c9a04411704981b6975021076b1e1438c67b911efb3fc91f2b992d7",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-15-StrongExponentialApproximation.lean": "f87f75c21fd33960361774efda9c48da33d21953ea463f9f2c1912bc03c814ae"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-15.json",
+    "tracked_terminal_receipt_sha256": "70b4454f9d2b743913302bb179b6d1dc48a5eb7294176f357212fdeee221d786",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-15-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-15-FreeScalarNormControlledApproximation.lean": "81f4b2c04c9a04411704981b6975021076b1e1438c67b911efb3fc91f2b992d7",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-15-StrongExponentialApproximation.lean": "f87f75c21fd33960361774efda9c48da33d21953ea463f9f2c1912bc03c814ae"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-15.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-15.log.gz",
+    "tracked_raw_gzip_sha256": "0255b92c188380ea7c2c7e813a1825533b87a866239cde5b673d1da25580e75c"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "16",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:58:58.739132+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 16.859112501000254,
+    "source_sha256": "81f4b2c04c9a04411704981b6975021076b1e1438c67b911efb3fc91f2b992d7",
+    "log_sha256": "93a67ba6f8d01a4e918b29f4629d040cef93d81ee4e8eba3a7b9af5ebc33412b",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-16.json",
+    "terminal_receipt_sha256": "2334348c6fa8936322650e6dcd4b5b118f37058dae97fbb2e1619693aaa094e0",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-16.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-16.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-16-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-16-FreeScalarNormControlledApproximation.lean": "81f4b2c04c9a04411704981b6975021076b1e1438c67b911efb3fc91f2b992d7",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-16-StrongExponentialApproximation.lean": "f60684e998fd7023c27283251de989ae7f8e0d87720b3630ebb6d2a139cd1edf"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-16.json",
+    "tracked_terminal_receipt_sha256": "2334348c6fa8936322650e6dcd4b5b118f37058dae97fbb2e1619693aaa094e0",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-16-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-16-FreeScalarNormControlledApproximation.lean": "81f4b2c04c9a04411704981b6975021076b1e1438c67b911efb3fc91f2b992d7",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-16-StrongExponentialApproximation.lean": "f60684e998fd7023c27283251de989ae7f8e0d87720b3630ebb6d2a139cd1edf"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-16.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-16.log.gz",
+    "tracked_raw_gzip_sha256": "27c7d9beb9c58717e32b62f66ae5071851365ca3744a9593fa1edfc8ac84148b"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "17",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T21:59:51.416999+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 15.189657290000014,
+    "source_sha256": "5e6b8cb9471a8880e28c183f5a6f5260b78c153925d7d44a07c5f60ad9a39d40",
+    "log_sha256": "0dfa27034a9f3e94b90438f3ee4005852e6cc1dec96af3482f9ff5253c9b578b",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-17.json",
+    "terminal_receipt_sha256": "869e84f20dc5a8ff111cf9b164ada6f90f285ae06d6807d59949baaf58be3d8c",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-17.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-17.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-17-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-17-FreeScalarNormControlledApproximation.lean": "5e6b8cb9471a8880e28c183f5a6f5260b78c153925d7d44a07c5f60ad9a39d40",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-17-StrongExponentialApproximation.lean": "f60684e998fd7023c27283251de989ae7f8e0d87720b3630ebb6d2a139cd1edf"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-17.json",
+    "tracked_terminal_receipt_sha256": "869e84f20dc5a8ff111cf9b164ada6f90f285ae06d6807d59949baaf58be3d8c",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-17-FourExponentialDecomposition.lean": "40735205842d487777c7652b6bbcc4465b1316f66982f5b4ab1139f51d372ed0",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-17-FreeScalarNormControlledApproximation.lean": "5e6b8cb9471a8880e28c183f5a6f5260b78c153925d7d44a07c5f60ad9a39d40",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-17-StrongExponentialApproximation.lean": "f60684e998fd7023c27283251de989ae7f8e0d87720b3630ebb6d2a139cd1edf"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-17.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-17.log.gz",
+    "tracked_raw_gzip_sha256": "42291a794c9fd67529d3b34963db50fd20f1cf85199f68ac72092de5fa4c742c"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "18",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T22:01:16.357686+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 17.62376892600014,
+    "source_sha256": "91b91e774f2d54389d9ab45f379bab40d8c9aac509fd8c35923b0f30127987ba",
+    "log_sha256": "a75f1ca29c30e4e50b248bd72fc05455dcf63e2b98fe4f7a2a3e89660d69bfd4",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-18.json",
+    "terminal_receipt_sha256": "09bf9bd86b182dd7fd43c1e348cb45c433af675d5b0aab4bb36ed361ee37a014",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-18.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-18.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-18-FourExponentialDecomposition.lean": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-18-FreeScalarNormControlledApproximation.lean": "91b91e774f2d54389d9ab45f379bab40d8c9aac509fd8c35923b0f30127987ba",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-18-StrongExponentialApproximation.lean": "f60684e998fd7023c27283251de989ae7f8e0d87720b3630ebb6d2a139cd1edf"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-18.json",
+    "tracked_terminal_receipt_sha256": "09bf9bd86b182dd7fd43c1e348cb45c433af675d5b0aab4bb36ed361ee37a014",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-18-FourExponentialDecomposition.lean": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-18-FreeScalarNormControlledApproximation.lean": "91b91e774f2d54389d9ab45f379bab40d8c9aac509fd8c35923b0f30127987ba",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-18-StrongExponentialApproximation.lean": "f60684e998fd7023c27283251de989ae7f8e0d87720b3630ebb6d2a139cd1edf"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-18.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-18.log.gz",
+    "tracked_raw_gzip_sha256": "1ebb8740e3c10452c22941ebc08dfc9c90f9585bb508fa240cda972fefa33104"
+  },
+  {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "19",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "started_at": "2026-10-27T22:02:15.458117+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 22.581205708999732,
+    "source_sha256": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87",
+    "log_sha256": "d285cf428804c610050815f475c2a41cba56f59f01429ca35df0d818ed4ebe1b",
+    "terminal_receipt": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-19.json",
+    "terminal_receipt_sha256": "52249223e36b0bd31c4341c5c588298424760d78754dd0b72cb93b755b977af9",
+    "source_snapshot": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-19.lean",
+    "raw_log": "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-19.log",
+    "module_snapshots": {
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-19-FourExponentialDecomposition.lean": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-19-FreeScalarNormControlledApproximation.lean": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87",
+      "/home/mischa/.codex/free-scalar-norm-controlled-approximation-attempts/attempt-19-StrongExponentialApproximation.lean": "26fd71b544df215afa49cf516f58ea7bbd991d58e3fcaece9085084083d23fe6"
+    },
+    "tracked_terminal_receipt": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-19.json",
+    "tracked_terminal_receipt_sha256": "52249223e36b0bd31c4341c5c588298424760d78754dd0b72cb93b755b977af9",
+    "tracked_module_snapshots": {
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-19-FourExponentialDecomposition.lean": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-19-FreeScalarNormControlledApproximation.lean": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87",
+      "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-19-StrongExponentialApproximation.lean": "26fd71b544df215afa49cf516f58ea7bbd991d58e3fcaece9085084083d23fe6"
+    },
+    "tracked_source_snapshot": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-19.lean",
+    "tracked_raw_gzip": "META/free-scalar-norm-controlled-approximation-2026-10-27/attempts/attempt-19.log.gz",
+    "tracked_raw_gzip_sha256": "a4d8ff36ecc8f2a7f94f67dbdb83cbb2ad99630b18ce04f5229800be4d752371"
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex root, sole independent mathematical/source/API/evidence reviewer",
+  "reviewed_at": "2026-10-28T00:57:29.614455+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-gaussian-time-localization-2026-10-27",
+  "base": "7269247a1630a342ce28c62d43066f39283b11d9",
+  "sources": {
+    "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean": "563ef9342fcefd0d71646e9af884aee9c2cf414ceeddaa0ca7ec31ded6898162"
+  },
+  "validation_sha256": "1b1ddbbddd1f349c687a20bfcc82caef6ff42eec1aa526ec7853ec3fc708e0b2",
+  "report_sha256": "353d69ead5e025137278d64d5526699e2eaa65e27ab3dc3199544a09e9393121",
+  "outcome_sha256": "a782b0bb63045cd94933ec2f8722ddf4fb13bfac743231a6010c03b6a7f05202",
+  "raw_sha256": "f6ce047073dda7f69d7fce61e46562b0901ae5a2667878f4b06114890a9e6a79",
+  "method": {
+    "full_source_read": "All414generic and474actual application lines read, including every proof and strict guard. Primary API statements and definitions inspected as listed.",
+    "author_writes": 0,
+    "reviewer_builds": 0,
+    "evidence_audit": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gaussian-localization-evidence-review.json",
+    "evidence_audit_sha256": "cd482d13da011177eb8ba6ee8b8c0b90bf958b4396c3a33e27b3709a5ad8c480",
+    "verifier": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/review-gaussian-localization.py",
+    "verifier_sha256": "c852754202ab756248e1fe841851485fd6ec3296e612bf64a29d0edf94cb0554"
+  },
+  "mathematical_review": [
+    {
+      "topic": "Kernel and Fourier normalization",
+      "finding": "PASS",
+      "detail": "The kernel is the actual Gaussian density of variance2epsilon. Its positive normalization earns mass1. Exponent splitting uses the precise sqrt2 normalization at doubled variance. Positivity of delta and distance implies the squared-gap inequality; integrating the dominated doubled Gaussian gives the explicit sqrt2 exp(-delta^2/(8epsilon)) tail. Characteristic-function normalization yields exp(-epsilon*angularFrequency^2), hence the public exp(-4pi^2 epsilon xi^2)."
+    },
+    {
+      "topic": "Actual L2 estimate",
+      "finding": "PASS",
+      "detail": "Weighted Cauchy-Schwarz is derived in actual real L2 via square-root factors with MemLp/integrability earned. For arbitrary complex L2 g, the Gaussian-weighted |g|^2 is integrable on the product; normalization and translation invariance compute its total integral as ||g||^2. Almost-everywhere fiber integrability then earns the actual complex kernel integral and square estimate. Integrating earns output MemLp and its actual L2 norm bound. No assumed Young bound, formal operator, or totalized-integral fallback supplies the result."
+    },
+    {
+      "topic": "Separated cutoffs",
+      "finding": "PASS",
+      "detail": "The actual measurable cutoff kernel uses a(t)G(t-s)b(s). Zero-cutoff branches are legitimate, while nonzero branches invoke the genuine support separation. Absolute bounds<=1 and the doubled-Gaussian estimate reduce it to the earned generic L2 theorem. The pointwise cutoff convolution equals that integral by linearity. Cutoff theorem exports MemLp/norm; generic theorem separately exports ae integrability of its kernel action."
+    },
+    {
+      "topic": "Leakage control",
+      "finding": "PASS",
+      "detail": "The concrete ContDiffBump at2, with inner radius1/4 and outer radius1/2, vanishes for |s|<=1. The continuous compactly supported positive product with the Gaussian has strictly positive integral at the origin, witnessed at2. This establishes actual nonzero leakage at every positive width. The separate zero-cutoff computation is a genuine control."
+    },
+    {
+      "topic": "Actual shell multiplier",
+      "finding": "PASS",
+      "detail": "The one-particle space is the existing Lp space of the mass-shell measure. Multiplication by the positive real damping exp(-epsilon*(2pi*omega)^2)<=1 gives MemLp, the actual quotient vector, an ae representative formula and Hilbert contraction. The public positive time phase at t-s introduces the negative Fourier frequency; the exact Gaussian transform yields the stated damping. Shell amplitude L1 and Gaussian L1 earn product integrability before Fubini. The real multiplier passes correctly through conjugation in the first inner-product slot."
+    },
+    {
+      "topic": "Classical field equation",
+      "finding": "PASS",
+      "detail": "The actual complex time convolution is integrable at every point from the uniform coefficient bound. Real-part integration proves the real convolution equals the old regularizedCoefficient at the actual damped vector. Existing joint smoothness and normalized KG therefore apply with no new energy-moment hypothesis. The mass term remains(2pi*m)^2 and the spatial/time signs match the predecessor."
+    },
+    {
+      "topic": "Strong limit and uniform error",
+      "finding": "PASS",
+      "detail": "The squared Hilbert difference is the actual integral of |(damping-1)v|^2, with the ae quotient subtraction checked. The integrable bound |v|^2 is valid at all nonnegative widths; pointwise multiplier continuity and dominated convergence give strong convergence as NNReal width tends to0. Translation isometry then bounds every real-spacetime coefficient error by one vanishing Hilbert prefactor. This is not uniform operator-norm convergence."
+    },
+    {
+      "topic": "Cylinder and scaling",
+      "finding": "PASS",
+      "detail": "The original annihilation premise and tsupport(f) subset closedBall(0,r) genuinely earn the unsmoothed eroded-cylinder vanishing. The additional margin |t|<=T-r-delta ensures |t-s|<T-r for |s|<delta. The bounded-signal tail lemma therefore yields the actual exponential remainder. Substitution epsilon=eta/(2tau) with both positive gives exp(-delta^2*tau/(4eta)). No propagation or exact vanishing of the Gaussian average is inferred."
+    },
+    {
+      "topic": "Nonzero physical control",
+      "finding": "PASS",
+      "detail": "For the actual compact mode, the smoothed value at0 is the integral of the positive damping times |v|^2. Strict positivity is obtained from equality of supports and the previously earned nonzero Hilbert vector, not an unearned uniform lower bound on damping. The zero-vector convolution is also proved exactly."
+    }
+  ],
+  "primary_apis": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean": {
+      "sha256": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a",
+      "read_scope": "Actual translated-test real coefficient, Lp representative, shell moments, positive-phase Fourier integral, translation isometry bound, normalized classical KG, compact topological support and eroded-cylinder localization."
+    },
+    ".lake/packages/mathlib/Mathlib/Probability/Distributions/Gaussian/Real.lean": {
+      "sha256": "95306a668938bfc85e0435c20c752df5d094eb6878c98fd4a15db2f82422aae8",
+      "read_scope": "gaussianPDFReal normalization, actual density integral and characteristic function; variance is2epsilon and angular multiplier is exp(-epsilon*xi^2)."
+    },
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/L2Space.lean": {
+      "sha256": "e8b42a41614c048a74a5916a1f071ad129cdc4b35a3ac8721c8b30fab5464821",
+      "read_scope": "MemLp squared norm criterion, actual integral inner product and integrable_inner."
+    },
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean": {
+      "sha256": "2eda0159075c46ae2a6df002e95cf42ef89ddcefe2fb1fa3ba53c5b3ec57e5fc",
+      "read_scope": "MemLp.toLp quotient constructor and ae representative equality; norm comparison from ae pointwise domination."
+    },
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean": {
+      "sha256": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9",
+      "read_scope": "Strong measurability of parameter integrals, integrable product criteria, ae fiber integrability, integrated fibers and Fubini swap."
+    },
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean": {
+      "sha256": "967aff89500aeff8a1a94358c79bb3200c4e77bdfabe1e6481d2beeda67f6191",
+      "read_scope": "Filter dominated convergence for countably generated filters, with measurable integrands, integrable domination and pointwise ae limit."
+    },
+    "PhysProof/Util/AssertPureKernel.lean": {
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "read_scope": "Complete source reread; transitive collectAxioms walk throws unless all axioms are propext, Classical.choice or Quot.sound."
+    }
+  },
+  "evidence_counts": {
+    "lines": 888,
+    "guards": 55,
+    "closures": 14,
+    "inputs": 187,
+    "artifacts": 6,
+    "evidence": 14,
+    "manuals": 12,
+    "baseline": 3004,
+    "clean_pins": 10,
+    "attempts": 20,
+    "gzip_roundtrips": 20,
+    "inherited_warnings": 1067,
+    "own_diagnostics": 0,
+    "local_option_sites": {
+      "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean": 6,
+      "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean": 8
+    }
+  },
+  "evidence_findings": [
+    "All3004 initial tracked Lean/config paths independently enumerated from exact base and compared to both Git blobs and current bytes; tracked source diff is empty.",
+    "All187 selected source/config/manual inputs,6 compiler artifacts,14 evidence documents and reproduction helpers match frozen hashes. Ten dependency repositories are clean at the exact manifest revisions.",
+    "All20 complete attempted sources, original/tracked module snapshots, raw logs, terminal receipts and deterministic gzip log roundtrips verified. Generic final source built successfully in attempt17, while that overall attempt failed in the application; report correctly claims only generic compilation there. Final application20 succeeds with unchanged generic trace reuse.",
+    "55named guards exactly cover every explicit declaration in both leaves. Fourteen complete printed axiom closures parsed directly from raw and compared to frozen metadata are standard-only. No instances, new axiom, admission, native_decide or budget/trust option added.",
+    "Final raw reports8417jobs, no errors or own diagnostics/PANIC,1067inherited warnings including one Reconstruction:2068 admission. The inherited environment is not claimed pure."
+  ],
+  "scanner_review": "Seven scoped scanners zero; three low unused-hypothesis advisories have real contextual uses: hdelta/hs in nlinarith, ht in cylinder triangle-margin linarith, heta/htau in positivity and nonzero denominators. Original findings preserved. Scanners are bounded lexical checks, not the semantic verdict.",
+  "options_review": "Six generic and eight application declaration-local backward.isDefEq.respectTransparency=false scopes control elaborator matching only. No altered trust, resource budget, linter or kernel checks.",
+  "literature_review": {
+    "primary": "https://arxiv.org/pdf/2307.02155",
+    "read": "Lemma3.20 p34, Theorem3.4 p25 and Theorem3.24 p38 read from primary PDF.",
+    "assessment": "The cited separated-cutoff L2 mechanism is appropriate context. The source proves a one-time-variable actual L2 theorem with explicit constants; it does not claim the H1 half or general spacetime-cutoff form of Lemma3.20. Weighted Carleman coercivity, noncharacteristic local uniqueness and semiglobal propagation remain unformalized."
+  },
+  "limits": [
+    "Actual finite-width Gaussian estimates and concrete free scalar application only.",
+    "Pointwise support vs compact topological support remains explicit.",
+    "No weighted H1/coercivity, uniqueness, propagation, real finite-tube density, fixed-K operator approximation, original HK/OS axiom retirement or norm-closed/von-Neumann equality.",
+    "Private incremental local wrapper build; no reviewer rebuild, clean/full build or external-kernel replay.",
+    "No canonical integration or publication."
+  ],
+  "decision": "PASS with no changes. Author may perform normal signed owned-path branch submission of these exact frozen bytes, adding this immutable independent receipt; fixed submission verification remains separate."
+}

@@ -1,0 +1,6 @@
+{
+  "findings_retained": 2,
+  "scanner": "construction-tautology",
+  "assessment": "Both finite controls are earned kernel evaluations of actual crossing-edge counts and the minimum over all four interior placements. Region definitions list vertices, capacity counts the seven graph edges crossing a placement, and minCut is Finset.inf over every placement. Their statements list exact values. Added local docstrings explicitly disclose finite kernel computation. The scanner does not recognize this wording; findings remain visible. No entropy statement is defined from a min-cut and no graph result assumes an entropy equality.",
+  "source_sha256": "630dd283b299cb2168d9657ac0ded341b8edc4740d4febed5ca16ef8ce83a15c"
+}

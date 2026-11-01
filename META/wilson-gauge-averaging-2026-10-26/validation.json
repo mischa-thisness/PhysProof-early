@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "task": "wilson-gauge-averaging-2026-10-26",
+  "author": "Codex Wilson gauge averaging worker",
+  "session": null,
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "dependency_tasks": [],
+  "branch": "codex/wilson-gauge-averaging-2026-10-26",
+  "validated_at": "2026-10-27T21:19:26.475794+00:00",
+  "source": "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean",
+  "source_sha256": "37e2cbdf905ce8dabf51b35c24908f589a3f181a2dd4f2eda7334f6058b8cf16",
+  "source_git_blob": "26b189a1d6942291d11dd9ffa29c54374270507a",
+  "source_lines": 321,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Wilson gauge averaging worker",
+    "PHYSPROOF_INVESTIGATION_ID": "wilson-gauge-averaging-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "18,19 inherited before each wrapper; environment alone not claimed to cap compiler threads.",
+  "exit_code": 0,
+  "jobs": 3374,
+  "new_module_seconds": 2.6,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "continuous_siteGauge_joint",
+    "gaugeAverage",
+    "integrable_continuous",
+    "integrable_orbit",
+    "continuous_gaugeAverage",
+    "siteHaar_right_invariant",
+    "gaugeAverage_siteGauge",
+    "gaugeAverage_eq_self",
+    "gaugeAverage_idempotent",
+    "integrable_joint",
+    "integral_gaugeAverage",
+    "integral_fluctuation_zero",
+    "integral_zero_of_gaugeAverage_zero",
+    "gaugeAverage_add",
+    "gaugeAverage_const",
+    "gaugeAverage_smul",
+    "gaugeAverage_fixed_iff",
+    "gaugeAverage_fluctuation_zero",
+    "gaugeAverage_zero_of_negated",
+    "gaugeAverage_openPath",
+    "gaugeAverage_affine_openPath",
+    "gaugeAverage_closedPath",
+    "control_open_projection",
+    "control_affine_noninvariant",
+    "control_invariant_plaquette",
+    "control_empty_path"
+  ],
+  "own_declarations": [
+    "continuous_siteGauge_joint",
+    "gaugeAverage",
+    "integrable_continuous",
+    "integrable_orbit",
+    "continuous_gaugeAverage",
+    "siteHaar_right_invariant",
+    "gaugeAverage_siteGauge",
+    "gaugeAverage_eq_self",
+    "gaugeAverage_idempotent",
+    "integrable_joint",
+    "integral_gaugeAverage",
+    "integral_fluctuation_zero",
+    "integral_zero_of_gaugeAverage_zero",
+    "gaugeAverage_add",
+    "gaugeAverage_const",
+    "gaugeAverage_smul",
+    "gaugeAverage_fixed_iff",
+    "gaugeAverage_fluctuation_zero",
+    "gaugeAverage_zero_of_negated",
+    "gaugeAverage_openPath",
+    "gaugeAverage_affine_openPath",
+    "gaugeAverage_closedPath",
+    "control_open_projection",
+    "control_affine_noninvariant",
+    "control_invariant_plaquette",
+    "control_empty_path"
+  ],
+  "all_own_declarations_guarded": true,
+  "printed_axioms": {
+    "continuous_gaugeAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "integral_gaugeAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "integral_fluctuation_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "gaugeAverage_fluctuation_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "gaugeAverage_openPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "gaugeAverage_closedPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "control_open_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "control_affine_noninvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "control_invariant_plaquette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "control_empty_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "recorded_at": "2026-10-27T21:12:53.723233+00:00",
+      "status": "interrupted-observed-after-resume",
+      "exit_code": null,
+      "seconds": null,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "source_sha256": "5a10d3b11d05dbce976f3120abb43c2c492d6b85b6dc6c53ba6f84a72235f21e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-01.log",
+      "raw_sha256": "c02dc2c6e2c1b6e5f32f03255cec0368342e5b07a7058c125132343c9e6e46fe",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-01.lean",
+      "source_unchanged_at_resume": true,
+      "source_unchanged_during_build": null,
+      "reason": "User interrupted while wrapper running. No terminal receipt or exit status recovered; log stops after imported module replay. No current compiler observed by integrator. No success/failure status invented.",
+      "cache": "private source-matching worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-01.json",
+      "attempt_receipt_sha256": "37fc5d60092228c4a91816d6af33cd89e98749954152f115acc215bfba370287",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 2,
+      "recorded_at": "2026-10-27T21:13:41.859658+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 48.10796056000004,
+      "source_sha256": "5a10d3b11d05dbce976f3120abb43c2c492d6b85b6dc6c53ba6f84a72235f21e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-02.log",
+      "raw_sha256": "14d59d206935747301041e2bafae7a79e2159c9ce4a3e1527a4a7a5b80928da7",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-02.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-02.json",
+      "attempt_receipt_sha256": "569ad680f48e8a3b870d9e6ce87a0a336b27e5e6867a457756967693435bf5e7",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:34:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGaugeAveraging.continuous_siteGauge_joint`:",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:53:23: failed to synthesize instance of type class",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:53:9: Tactic `rcases` failed: `x\u271d : ?m.25` is not an inductive datatype",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:57:0: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:70:13: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:111:14: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:119:6: failed to synthesize instance of type class",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:117:55: unsolved goals",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:148:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integrable_continuous' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:150:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.continuous_gaugeAverage' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:155:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integrable_joint' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:156:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integral_gaugeAverage' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:157:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integral_fluctuation_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:158:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integral_zero_of_gaugeAverage_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 3,
+      "recorded_at": "2026-10-27T21:14:43.399335+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 37.801828156000056,
+      "source_sha256": "0118a35d82aac1f34e491d0ca98c341f509aa425122b90822237e62c4b70a0ed",
+      "raw_log": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-03.log",
+      "raw_sha256": "786a99a0ba40a4cd96795650b82b20680990a03eddab9bfe36b6921e1e1a418d",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-03.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-03.json",
+      "attempt_receipt_sha256": "1fb7bbd0ea7ed4664c57b9958d329ab4a80828f7fdc0b2529d4c7624bd913801",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:59:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:72:13: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:113:14: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:153:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.continuous_gaugeAverage' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:158:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integrable_joint' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:159:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integral_gaugeAverage' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:160:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integral_fluctuation_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:161:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.integral_zero_of_gaugeAverage_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "recorded_at": "2026-10-27T21:15:39.089129+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 3.4761685329999636,
+      "source_sha256": "903be8829e64d137516e094e843af9d95ddd72e27eb8147ef107c013c402bb94",
+      "raw_log": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-04.log",
+      "raw_sha256": "5b488b67c5132d3918e93c014fb53efdb6d61aedb48b718cf82b5fc5d0d03c55",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-04.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-04.json",
+      "attempt_receipt_sha256": "c1f818951d8310c0c0188e72a1103d0321a7c097eb8fd90457ccd0dbda9f5499",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 5,
+      "recorded_at": "2026-10-27T21:16:03.782855+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 3.4799687080000012,
+      "source_sha256": "3be3e3a24ec0abca68368af502cab2a335a68dd8501314e27e293d0e3532a748",
+      "raw_log": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-05.log",
+      "raw_sha256": "6b7392bf3bca5297687956e2c088e7748dafae4bb8a769455d4e1d0043017804",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-05.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-05.json",
+      "attempt_receipt_sha256": "0a951d750546ac8506c02ba7b35c9ca3c388ae13985cf0c2ea465db93a4c7685",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:220:2: Tactic `rfl` failed: The left-hand side",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:255:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:302:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.gaugeAverage_affine_openPath' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean:305:0: assert_pure_kernel failed: 'PhysProof.WilsonGaugeAveraging.control_affine_noninvariant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "recorded_at": "2026-10-27T21:16:42.091776+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 3.5316387169999643,
+      "source_sha256": "37e2cbdf905ce8dabf51b35c24908f589a3f181a2dd4f2eda7334f6058b8cf16",
+      "raw_log": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-06.log",
+      "raw_sha256": "e13abc29d1d0adaab4151519a6b5109647fc2fe111c7bd07d19d2719f97c5b25",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-06.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-06.json",
+      "attempt_receipt_sha256": "ca2c24962809f0c071161282763116449a407dd0c8396aa45b07be6f123f578f",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.ilean",
+      "sha256": "5db85c8ecfb8b7ee26e6dc2c14c9c43a8a4bfe95c280b5ffabc1a556e7eacc2d",
+      "bytes": 47129
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.ilean.hash",
+      "sha256": "01c338b6701d64270d254ee9b0a117c5dd42015e1d3134965974b9986aa4bc86",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.olean",
+      "sha256": "86684bc738594cef50f98f1784702de913fed56c0b6266314a1471c022eb63b7",
+      "bytes": 258072
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.olean.hash",
+      "sha256": "e344dc9a1b2b83b1b24ccb3d4ba788c5dbb86b620fa2a0c71c46487d8905f714",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.trace",
+      "sha256": "73ddfc793e90d5f88cf60e8d56446e1400fc1744ef6ae3ae4c58bf707300e4ae",
+      "bytes": 7848
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.c",
+      "sha256": "ebb724d4e92ee8a4f662d2d514b89036db62646436674dc04f252135b5195515",
+      "bytes": 2186
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.c.hash",
+      "sha256": "b3cf36a496f0406aaeb205295b636a78fbdca7fc1a8f8447b01bb703c6147c25",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.setup.json",
+      "sha256": "6d6dae50be1016ef21e328992d0909017bd5ee4b3b61f9cdd74c852fd4ac9634",
+      "bytes": 2410051
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75",
+      "bytes": 34575
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+      "sha256": "0f760c2394e1d0be8267b74fcdc7cb4b61cf4120d989c56d4275d638cd26280a",
+      "bytes": 7549
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "sha256": "5a76f92b26e039fc2627bab046d4ee87c79082930167778dbc048b8cb15016a2",
+      "bytes": 13090
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
+      "sha256": "f3dee22c29b091872097bf027ef84797457431672c4d3e9a474912996649ab85",
+      "bytes": 13171
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+      "sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f",
+      "bytes": 9832
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
+      "sha256": "8f410220032795bf866c818e2211f51d6b2caccb4bf02fc05dd501aa6e269388",
+      "bytes": 11099
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean",
+      "sha256": "5f65049411ff9c26178a610cde8b134ee27202eeff2abe9183a14b689e7734d1",
+      "bytes": 11192
+    },
+    {
+      "path": "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean",
+      "sha256": "81470d7b41ad5b83f35dbfe674673d20495d42020123cdacc485e60ec861bed6",
+      "bytes": 8946
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "sha256": "5912eb31d461b420242fb62e90c8576a587dd69a67fad25a3853738a99531719",
+      "bytes": 21171
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean",
+      "sha256": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9",
+      "bytes": 33754
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Set.lean",
+      "sha256": "6a52999baddf905bf669f754fcef9c037518cb0d7e79f3d7f9cf80a9e45c93b9",
+      "bytes": 60184
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Integral.lean",
+      "sha256": "8bac6b63be4cb30003383b0f96be5ccd55347b325076a47b7f3e1401ac5b6e8f",
+      "bytes": 7337
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean",
+      "sha256": "fc458dc8dcc870458fbd4f6146cc3b4494cf08fdb9db78b657584c3eba894a9e",
+      "bytes": 47482
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LocallyIntegrable.lean",
+      "sha256": "79a0cb823aaf7420935f450423d9b0f541e5f22e00525077f05758cc38fb9c94",
+      "bytes": 39102
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Haar/Unique.lean",
+      "sha256": "3b53646b6f040f00a22105f1d63cd3f6071286d1b685f287e28a76f35e03c436",
+      "bytes": 59122
+    }
+  ],
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-06.log",
+    "sha256": "e13abc29d1d0adaab4151519a6b5109647fc2fe111c7bd07d19d2719f97c5b25"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/run-build.py",
+    "sha256": "2fe31c70739048b08f0394d96414bd2ca72bd121119dec752cb5a38a0f331579"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2660,
+      "tracked_lean": 2656,
+      "lean_under_PhysProof": 1060,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/baseline.json",
+    "sha256": "51ff610789cf5e14378ee842bed77f86ec0d922d410b4de2014d0eec528e285a",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "raw_log": "/home/mischa/.codex/task-artifacts/wilson-gauge-averaging-2026-10-26/build-06.log",
+    "raw_sha256": "e13abc29d1d0adaab4151519a6b5109647fc2fe111c7bd07d19d2719f97c5b25",
+    "warning_count": 78,
+    "own_warning_count": 0,
+    "inherited_warning_files": {
+      "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean": 5,
+      "PhysProof/Mathlib/MatrixMeasurableSpace.lean": 3,
+      "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean": 3,
+      "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean": 10,
+      "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean": 21,
+      "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean": 5,
+      "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean": 4,
+      "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean": 8,
+      "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean": 4,
+      "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean": 4,
+      "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean": 5,
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean": 5,
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean": 1
+    },
+    "warnings": [
+      "warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:106:2: Try this: intro U hU k _ i _",
+      "warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:16:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:48:0: `matrixSecondCountable` does not use the following hypotheses in its type:",
+      "warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:16:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:63:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.exists_abs_le`:",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:16:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:81:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.continuous_plaqObservable`:",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:81:0: `continuous_plaqObservable` does not use the following hypothesis in its type:",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:91:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.abs_plaqObservable_le_one`:",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:87:0: `abs_plaqObservable_le_one` does not use the following hypothesis in its type:",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:106:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.plaqObservable_centerFlip_mul`:",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:115:22: This simp argument is unused:",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:120:24: This simp argument is unused:",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:133:10: This simp argument is unused:",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:101:0: `plaqObservable_centerFlip_mul` does not use the following hypothesis in its type:",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:136:0: `plaqExpectation_haar_zero` does not use the following hypothesis in its type:",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:16:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:50:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:301:4: This simp argument is unused:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:300:2: 'simp [edgeSrc, edgeTgt, shift, shiftBy,",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:415:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.plaquetteVariable_gauge_transform`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:508:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.plaquetteVariable_trivialConfig`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:533:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonLoop_nil`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:542:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonLoop_singleton`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:568:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonAction_scale`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:580:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonAction_zero_coupling`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:592:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonLoop_foldl_append`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:655:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.polyakovLoop_trivialConfig`:",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:64:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:66:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:67:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:81:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:93:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:94:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:118:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:119:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:141:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:163:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:167:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:16:100: This line exceeds the 100 character limit, please shorten it!"
+    ],
+    "error_count": 0,
+    "panic_count": 0,
+    "panics": [],
+    "sorry_diagnostic_count": 0,
+    "admissions": [],
+    "clean_dependency_replay": false,
+    "meaning": "78 inherited cached warnings; zero own diagnostics and no admission or PANIC diagnostics observed. Named guard closures are separate from the entire imported environment."
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "approved-proposal.json",
+      "sha256": "5efd2dfd61cb43c03462d2ac9a47a3b5308867be48748bdddafcae55155734f4"
+    },
+    {
+      "path": "cache-seed.json",
+      "sha256": "d7bf23d1ae23557d4e7183e0981d90f511ba8a2d5f8ce052888e91ca782f4038"
+    },
+    {
+      "path": "claim.json",
+      "sha256": "1b658bb8563d240db8b6cf6edaeda2d283a773663e14d7c5dc4faa54ee23f280"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "8d570f10f253ae71ceeae17793133a6ae9e14d8667490855961b17020073f989"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "1b4ef1f4b2f4cda480660a257ee7ddd85dde8b82495c370b9ab5691338712cb4"
+    },
+    {
+      "path": "manuals.json",
+      "sha256": "7a11ce44ffa3ece1117902c515530fd29775d03becc198f913e3f8bced370e5f"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "df652912c3616689069c2fd7f6b398c772115f8f94cc47fca4c96f6374473cbe"
+    },
+    {
+      "path": "preserved-sources-format.json",
+      "sha256": "bf46ef1c02316f18944f197be8c82a318d9e3c04fc1888cdd09623b027038a74"
+    },
+    {
+      "path": "preserved-sources.json.gz",
+      "sha256": "6139a0b3548ae6d8c7b077046d952cba7361bde038279ccbfe5c902e6c8c8a90"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "46a99996de7c1855910b490ddd335f8d41ae1bedba3d474984efb85345ec2927"
+    },
+    {
+      "path": "report.md",
+      "sha256": "0e713141c46d38ff295f4f270c4708d30fe927930cf6b92199782c09e7ed546f"
+    },
+    {
+      "path": "resume-followup.json",
+      "sha256": "8d5dcc8f16fc3e56c822cb335ada3e5b446ce99ae04b16837601b89f48894a2d"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "f90dcbdcd5af060604ee3aceb9dd469417366b4d65bb02b8caa4a4cbdf43cd63"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "1939eb54599bb4437ac49fad65eacecd8567bb1cdbb2c9245be08e980270c798"
+    },
+    {
+      "path": "statement-boundary.json",
+      "sha256": "6cd0bf62a708c28e0772290f0b71999dd3cb2e8d547955b43ac7435ac7117df6"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "c81d3fb27c63e57c143223bf0f42417a7401b79a2bddbc3d8f43dab96a7bdcf9"
+    }
+  ],
+  "independent_review": "Pending frozen root full source/API/evidence review before signed submission.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper validation; no independent clean replay, external kernel verification, full-project validation, integration or publication.",
+    "All2660 prior tracked Lean/configuration sources match current bytes and exact base Git blobs; ten package tracked trees clean at pinned revisions.",
+    "78 inherited cached warnings are preserved. Zero own warnings/admission/PANIC diagnostics in this log does not establish all imported declarations pure;26 explicit strict named closures checked.",
+    "Attempt01 interrupted: raw/source preserved, terminal exit status and elapsed time unknown; retrospective receipt does not assert success/failure. Attempts02-06 complete with unchanged source during each run.",
+    "Finite compact SU(N) site-gauge model with L nonzero, continuous real observables and arbitrary real Wilson coupling. No continuum or thermodynamic limit, matter fields, gauge fixing or FMS theorem.",
+    "Noninvariance alone is insufficient for zero expectation. P F=0 is sufficient, not equivalent to mean zero.",
+    "Algebraic identities can use totalized integrals outside the continuous class, but substantive expectation endpoints and controls have earned genuine integrability.",
+    "Original opaque ElitzurTheoremHolds, public theorem and every preexisting source unchanged; no formal equivalence, original axiom retirement or migration claimed."
+  ]
+}
