@@ -68,7 +68,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     + '[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="listbox"],[role="link"],'
     + '[role="checkbox"],[role="radio"],[role="switch"],[role="combobox"],[role="img"],'
     + '[tabindex]:not([tabindex^="-"]):not([role="region"]),[data-gloss],[data-glossary-skip],'
-    + '[data-pp-glossary],.glossary-entry-heading,#pp-glossary-popup,#atlas-glosspop';
+    + '[data-pp-glossary],.glossary-entry-heading,#pp-glossary-popup';
   // Like an encyclopaedia, link a term once per reading scope rather than at
   // every repeat. A scope is a self-contained article (journal, heartbeat,
   // glossary entry), an aside or named section read on its own (follow-up,

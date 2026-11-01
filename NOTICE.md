@@ -64,5 +64,3 @@ Per the audit `META/comprehensive-audit-2026-06-10.md`:
   header policy is a license decision and therefore user-only per
   `AUTONOMY.md`; until resolved, the repo-level grant (CC0 with the
   exceptions above) governs.
-- The footer image in `dashboard/src/html/shell.js` ("hyper-flag"
-  base64 JPEG) has no recorded provenance or license.

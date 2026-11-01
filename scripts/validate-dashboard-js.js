@@ -226,12 +226,14 @@ for (const target of SOURCE_TARGETS) {
   // blank page. Full-template bracket counting has false positives from regex
   // char classes like /[^\s]/. Instead, scope to known data structure regions
   // where this class of bug occurs.
-  const DATA_STRUCTURES = [
+  // Both live in client-app.js. A marker that is not found fails, because a
+  // renamed or removed structure would otherwise skip this check silently
+  // (the two TIMELINE_* markers were removed with their code in round two of
+  // the 2026-10-31 dashboard audit and had been skipping since).
+  const DATA_STRUCTURES = target.label === 'client-app.js' ? [
     'var FORMAL_BOUNDS = [',
     'var NARRATIVE_CLAIMS = [',
-    'var TIMELINE_EVENTS = [',
-    'var TIMELINE_SPANS = [',
-  ];
+  ] : [];
 
   for (const marker of DATA_STRUCTURES) {
     let bracketDepth = 0;
@@ -260,7 +262,11 @@ for (const target of SOURCE_TARGETS) {
       if (started && bracketDepth === 0) break;
     }
 
-    if (bracketDepth !== 0) {
+    if (!started) {
+      console.error(`FAIL [bracket-balance] ${target.label} has no '${marker}': update DATA_STRUCTURES if the structure was renamed or removed`);
+      errors++;
+      balanceOk = false;
+    } else if (bracketDepth !== 0) {
       const name = marker.match(/var (\w+)/)[1];
       console.error(`FAIL [bracket-balance] ${name} has ${bracketDepth > 0 ? bracketDepth + ' unclosed' : Math.abs(bracketDepth) + ' extra closing'} bracket(s)`);
       console.error(`  Starting at line ${startLine}. Check for entries placed outside array brackets.`);
