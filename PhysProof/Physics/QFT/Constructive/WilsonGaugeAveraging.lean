@@ -81,7 +81,7 @@ theorem continuous_gaugeAverage {F : ConfigSpace N (Edge d L) → ℝ}
       exact (((continuous_apply e.1).comp continuous_snd).mul
         ((continuous_apply e).comp continuous_fst)).mul
           (((continuous_apply (shift e.1 e.2)).comp continuous_snd).inv)
-  simpa only [gaugeAverage, Measure.restrict_univ] using
+  simpa only [gaugeAverage, Measure.restrict_univ] using!
     (continuous_parametric_integral_of_continuous
       (μ := configMeasure N (Site d L)) hc isCompact_univ)
 
