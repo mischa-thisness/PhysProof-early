@@ -1,0 +1,529 @@
+{
+  "conditional-form": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.291072+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 23,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "stderr": ""
+  },
+  "axiom-discharge": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.286892+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.283596+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.284074+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "stderr": ""
+  },
+  "construction-tautology": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.361481+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input",
+      "undisclosed": [
+        {
+          "name": "capacities_control",
+          "kind": "theorem",
+          "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input/TwoPerfectTensorContraction.lean",
+          "line": 260,
+          "closer": "decide",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 3,
+          "same_file_symbols": [
+            "capacity",
+            "leftRegion",
+            "mixedRegion"
+          ],
+          "same_dir_symbols": [],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 0,
+          "stipulation_span": 4,
+          "stipulation_symbol": "PhysProof.TwoPerfectTensorContraction.mixedRegion",
+          "disclosed": false,
+          "disclosure_scope": null,
+          "disclosure_terms": [],
+          "severity": "high",
+          "opaque_computation": false,
+          "note": null,
+          "statement_preview": "(capacity leftRegion (false, false), capacity leftRegion (false, true), capacity leftRegion (true, false), capacity leftRegion (true, true)) = (3, 7, 1, 3) \u2227 (capacity mi",
+          "proof_preview": "by decide",
+          "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.TwoPerfectTensorContraction.mixedRegion` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+        },
+        {
+          "name": "minCuts_control",
+          "kind": "theorem",
+          "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input/TwoPerfectTensorContraction.lean",
+          "line": 269,
+          "closer": "decide",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 3,
+          "same_file_symbols": [
+            "leftRegion",
+            "minCut",
+            "mixedRegion"
+          ],
+          "same_dir_symbols": [],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 0,
+          "stipulation_span": 13,
+          "stipulation_symbol": "PhysProof.TwoPerfectTensorContraction.mixedRegion",
+          "disclosed": false,
+          "disclosure_scope": null,
+          "disclosure_terms": [],
+          "severity": "high",
+          "opaque_computation": false,
+          "note": null,
+          "statement_preview": "minCut leftRegion = 1 \u2227 minCut mixedRegion = 3",
+          "proof_preview": "by decide",
+          "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.TwoPerfectTensorContraction.mixedRegion` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+        }
+      ],
+      "disclosed": [],
+      "stats": {
+        "files_scanned": 1,
+        "proof_decls_scanned": 25,
+        "definitional_closures": 4,
+        "excluded_unfolding_lemma": 1,
+        "excluded_interface_lemma": 1,
+        "excluded_numeric_or_nonlocal": 0,
+        "excluded_low_locality": 0,
+        "suppressed": 0,
+        "by_closer": {
+          "term-rfl": 1,
+          "decide": 3
+        },
+        "interface_lemma_examples": [
+          {
+            "name": "edges_control",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input/TwoPerfectTensorContraction.lean",
+            "line": 231,
+            "owner": "edges"
+          }
+        ],
+        "undisclosed_count": 2,
+        "disclosed_count": 0,
+        "total_findings": 2,
+        "disclosed_ratio": 0.0,
+        "undisclosed_high": 2,
+        "undisclosed_by_scope_module_disclosed": 0,
+        "top_files": [
+          "../../../.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input/TwoPerfectTensorContraction.lean"
+        ]
+      }
+    },
+    "stderr": ""
+  },
+  "phantom-enforcement": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.340542+00:00",
+      "root": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input",
+      "findings": [],
+      "decorative_type_formers": [],
+      "stats": {
+        "files_scanned": 1,
+        "type_formers_found": 0,
+        "decorative_type_formers": 0,
+        "enforcement_claims_found": 0,
+        "claims_corroborated_by_rigid_type": 0,
+        "claims_unresolvable": 0,
+        "parse_failures": 0,
+        "parse_failures_typelike": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "informational": 0
+      }
+    },
+    "stderr": ""
+  },
+  "orphan-premise": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.391378+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input",
+      "findings": [],
+      "orphan_symbols": [],
+      "skipped_external": {
+        "distinct_symbols": 8,
+        "total_occurrences": 12,
+        "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
+        "top": [
+          [
+            "Fintype",
+            2
+          ],
+          [
+            "DecidableEq",
+            2
+          ],
+          [
+            "Finset",
+            2
+          ],
+          [
+            "Bool",
+            2
+          ],
+          [
+            "MState",
+            1
+          ],
+          [
+            "Ket",
+            1
+          ],
+          [
+            "Pair",
+            1
+          ],
+          [
+            "Fin",
+            1
+          ]
+        ]
+      },
+      "data_alias_premises": {
+        "distinct_symbols": 2,
+        "total_occurrences": 6,
+        "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
+        "top": [
+          [
+            "Boundary",
+            3
+          ],
+          [
+            "Triple",
+            3
+          ]
+        ]
+      },
+      "placeholder_only_symbols": {
+        "count": 0,
+        "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
+        "symbols": []
+      },
+      "stats": {
+        "files_scanned": 1,
+        "declarations_parsed": 45,
+        "prop_valued_defs": 0,
+        "prop_def_unfoldings": 0,
+        "definition_sites": 18,
+        "producer_symbols": 9,
+        "theorems_with_premises": 10,
+        "suppressed_declarations": 0,
+        "data_alias_premises_skipped": 6,
+        "placeholder_only_symbols": 0,
+        "sorry_db_loaded": true,
+        "findings_total": 0,
+        "by_tier": {},
+        "by_severity": {},
+        "closed_unreachable": 0,
+        "done_and_unreachable": 0
+      }
+    },
+    "stderr": ""
+  },
+  "conjunct-dependence": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.380364+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input",
+      "reading_guide": {
+        "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
+        "absence_note": "A conjunct with no independence witness is UNAUDITED, not redundant. Absence of a countermodel is not evidence of dependence.",
+        "gate_policy": "Advisory only. --gate fails closed on an empty scan and never on findings."
+      },
+      "predicates": [
+        {
+          "name": "supportCondition",
+          "file": "TwoPerfectTensorContraction.lean",
+          "line": 28,
+          "kind": "prop-def",
+          "advertised_arity": 3,
+          "top_level_arity": 3,
+          "binders_stripped": 0,
+          "conjunct_heads": [
+            "x.1.2.2",
+            "x.2.2.1",
+            "x.2.2.2"
+          ],
+          "conjuncts": [
+            "x.1.2.2 = x.1.2.1 - x.1.1 + 2 * x.1.1",
+            "x.2.2.1 = x.1.2.1 - x.1.1 + x.2.1",
+            "x.2.2.2 = x.1.2.1 - x.1.1 + 2 * x.2.1"
+          ],
+          "independence_witnesses_found": [
+            {
+              "conjunct": 0,
+              "head": "x.1.2.2",
+              "grade": "none",
+              "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+              "witness": null
+            },
+            {
+              "conjunct": 1,
+              "head": "x.2.2.1",
+              "grade": "none",
+              "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+              "witness": null
+            },
+            {
+              "conjunct": 2,
+              "head": "x.2.2.2",
+              "grade": "none",
+              "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+              "witness": null
+            }
+          ],
+          "witness_score": {
+            "all_but_one": 0,
+            "any_negation": 0,
+            "searchable_conjuncts": 3,
+            "not_applicable": 0,
+            "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+          },
+          "suspicious_pairs": [],
+          "evidence_strength": "weak"
+        }
+      ],
+      "theorem_conjunctions": [],
+      "instance_duplicates": [],
+      "stats": {
+        "files_scanned": 1,
+        "declarations_scanned": 43,
+        "predicates_with_arity_ge_3": 1,
+        "arity_earned": 0,
+        "arity_partially_earned": 0,
+        "arity_unaudited": 1,
+        "predicates_with_suspicious_pairs": 0,
+        "theorem_conjunctions_seen": 2,
+        "theorem_conjunctions_flagged": 0,
+        "instance_duplicate_components": 0,
+        "total_findings": 0
+      }
+    },
+    "stderr": ""
+  },
+  "kernel-trust-extension": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-28T00:02:08.428035+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/two-perfect-tensor-contraction-2026-10-27/scan-input",
+      "escape_sites": [],
+      "findings": [],
+      "advisories": [],
+      "headline_blast_radius": [
+        {
+          "role": "AWARENESS capstone (declared grade)",
+          "module": "PhysProof.Foundations.Awareness.PhysProof",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "AWARENESS capstone (rich grade, s706)",
+          "module": "PhysProof.Foundations.Awareness.Rich",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "AWARENESS predicate core",
+          "module": "PhysProof.Foundations.Awareness.Core",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "ItFromBit capstone",
+          "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "Yang-Mills target",
+          "module": "PhysProof.Targets.YangMillsMassGap",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "Yang-Mills continuum limit",
+          "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "Triangle family \u2014 info-thermodynamic",
+          "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "Triangle family \u2014 holographic",
+          "module": "PhysProof.Foundations.Holography.BekensteinBousso",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "Triangle family \u2014 holographic (area theorem)",
+          "module": "PhysProof.Foundations.Holography.AreaTheorem",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "Triangle family \u2014 pregeometric",
+          "module": "PhysProof.Foundations.Pregeometry.Triangle",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 In-Verse Elephant \u00a75",
+          "module": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 In-Verse Elephant \u00a74",
+          "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 In-Verse Elephant \u00a75-\u00a76",
+          "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 In-Verse Elephant \u00a78",
+          "module": "PhysProof.Foundations.Metatheory.HonestGaps",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 Deepfake Medium (Chiang reply)",
+          "module": "PhysProof.Foundations.Metatheory.ChiangTest",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 Compression Is Intelligence",
+          "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 Proof Indigestion (Tao ICM 2026)",
+          "module": "PhysProof.Foundations.Metatheory.TaoICM",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 Proof Indigestion (exposition channel)",
+          "module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        },
+        {
+          "role": "paper anchor \u2014 The Aware Sun",
+          "module": "PhysProof.Foundations.Awareness.Sun",
+          "status": "anchor-missing",
+          "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+        }
+      ],
+      "module_tiers": {
+        "TwoPerfectTensorContraction": "kernel-pure"
+      },
+      "stats": {
+        "files_scanned": 1,
+        "modules": 1,
+        "import_edges": 1,
+        "escape_sites": 0,
+        "escape_sites_suppressed": 0,
+        "escapes_by_kind": {},
+        "disclosure_tiers": {},
+        "findings": 0,
+        "findings_by_severity": {},
+        "advisories": 0,
+        "module_tier_counts": {
+          "kernel-pure": 1,
+          "compiler-trusted-direct": 0,
+          "compiler-trusted-transitive": 0
+        },
+        "module_tier_pct": {
+          "kernel-pure": 100.0,
+          "compiler-trusted-direct": 0.0,
+          "compiler-trusted-transitive": 0.0
+        },
+        "headline_anchors": 19,
+        "headline_direct": 0,
+        "headline_transitive_possible": 0,
+        "headline_refuted_pure_kernel": 0,
+        "headline_clear": 0,
+        "headline_missing": 19
+      },
+      "methodology": {
+        "comment_and_string_stripping": true,
+        "attribution": "nearest preceding declaration header; `attribute [...] g` re-attributed to g",
+        "blast_radius_bound": "module-import closure is an OVER-approximation of proof dependency; `transitive-possible` means 'not ruled out by imports', never 'does depend'",
+        "not_covered": "sorry/sorryAx contagion (axiom-contagion.py), project-axiom stratification (axiom-stratification.py), `partial def` (kernel-opaque, deliberately excluded)",
+        "suppression": "compiler-trusted-by-design"
+      }
+    },
+    "stderr": ""
+  },
+  "vacuous": {
+    "exit_code": 0,
+    "result": {
+      "total": 0,
+      "by_severity": {},
+      "by_pattern": {},
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "conclusion-defeq-axiom": {
+    "findings": [],
+    "scanned": 23,
+    "axiom_count": 0
+  }
+}

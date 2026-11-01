@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex /root/triage_other",
+  "role": "sole independent read-only source/API/mathematics/evidence reviewer",
+  "created_utc": "2026-10-28T00:29:00.760204+00:00",
+  "task": "three-qutrit-erasure-code-2026-10-27",
+  "decision": "PASS",
+  "changes_requested": [],
+  "blocking_findings": [],
+  "author_worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27",
+  "exact_base": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+  "observed_head": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+  "frozen_bindings": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27/PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+      "sha256": "249e0ba7798903bc5ce003416b47919560c386fd9a94d960f44e149b193a30cd",
+      "lines": 362
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27/META/three-qutrit-erasure-code-2026-10-27/validation.json",
+      "sha256": "3f0594e37d48ce91f7d284c05f68714125415200219af1410f006a2fdee9aec2"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27/META/three-qutrit-erasure-code-2026-10-27/report.md",
+      "sha256": "3880f6b25f3f0c46cb5444a48ecddc47dd7061807bd3488adc04dfa4f33b575a"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27/META/three-qutrit-erasure-code-2026-10-27/outcome.json",
+      "sha256": "2704d38548c42a61bfaa242c0112dd72a397977e55ac2f2c62ba3f9b3e6d04ae"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27/META/three-qutrit-erasure-code-2026-10-27/retention-manifest.json",
+      "sha256": "6eebff8415e6db18b31973cba803039df9ddb9f2ed4b6eff65a8c6433ab04797"
+    },
+    {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/three-qutrit-erasure-code-2026-10-27/review-freeze.json",
+      "sha256": "8a6e03a9ac2ed6da2c3784e14962fe6ed586cf60ef90b6ccc6a52cd856ddbcb7"
+    },
+    {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/three-qutrit-erasure-code-2026-10-27/build-11.log",
+      "sha256": "e844268a35196a027bce3b026ae4313b7be89fdc84cfbdef33355c093a75bcc0"
+    }
+  ],
+  "mathematical_review": [
+    {
+      "topic": "Actual tensor origin, normalization and encoder",
+      "assessment": "PASS",
+      "reason": "Read all 362 source lines. The encoder is sqrt(3) times the actual one-to-three flattening of the predecessor normalized four-qutrit ket. The ancillary pair has amplitude 1/sqrt(3) on its three b values with z=0. Coordinates and inverse are genuine equivalences. Actual state construction by appending this pure ancilla and relabeling is identified with V rho V\u2020; V\u2020V=I is separately earned. No normalization, positivity or correctability conclusion is assumed."
+    },
+    {
+      "topic": "Three erasures and decoder direction",
+      "assessment": "PASS",
+      "reason": "The split maps really place each of B,C,E in the traced-out factor. Decoder equivalences send new logical/gauge labels to surviving physical labels, as required by MState.relabel. Their respective inverse formulas are (2c-e,e-c), (e-2b,e-b), (c-b,c+b). The gauge is the erased symbol. decoder_constraint and decoder_logical justify the actual finite partial-trace calculation, yielding rho[a,a2] delta(t,t2)/3."
+    },
+    {
+      "topic": "Ordinary exact recovery",
+      "assessment": "PASS",
+      "reason": "decoded_eq_prod is equality of actual density matrices to rho.prod uniform, including every off-diagonal matrix entry. recover is a state-independent map on the surviving pair. Its final partial trace recovers the arbitrary original mixed state."
+    },
+    {
+      "topic": "Arbitrary finite-reference recovery",
+      "assessment": "PASS",
+      "reason": "encodeReference, referenceSplit and referenceDecoder lift only physical coordinate maps, with explicit associativity equivalences. Reference indices remain unchanged in the matrix formula. decodedReference_eq_prod holds for every tau : MState (R \u00d7 Qutrit), without product, pure, full-rank or separability hypotheses; recoverReference_erasure therefore establishes exact joint-state preservation. This is an actual reference theorem, not an inference from unchanged one-party marginals."
+    },
+    {
+      "topic": "Single-share secrecy and two-erasure obstruction",
+      "assessment": "PASS",
+      "reason": "single_share_uniform computes the complementary partial trace of the same actual encode. A bijective decoder change of finite-sum coordinates reduces it to trace(rho) times I/3, using the actual state trace-one field. no_single_share_decoder assumes a universal decoder function only to contradict its outputs on pure basis-0 and basis-1 inputs with different (0,0) entries. The contradiction is genuine and inhabited. It rules out universal recovery from each single share, not recovery on a restricted one-state input class."
+    },
+    {
+      "topic": "Concrete joint-coherence controls",
+      "assessment": "PASS",
+      "reason": "The instantiated Ket.MES Qutrit is the actual normalized maximally entangled ket from the pinned Braket source. Recovered joint entry ((0,0),(1,1)) is 1/3 for all erasures; the same entry for independent uniform noise is zero. This distinguishes joint coherence from mere equality of individual marginals. The two inline examples instantiate recovery and the third-erasure Bell control."
+    },
+    {
+      "topic": "Scientific comparison and original scope",
+      "assessment": "PASS",
+      "reason": "The reported relation to Pastawski et al. Appendix A.2 is correct: negating the third output takes (b,a+b,a+2b) to (b,b+a,b+2a) over ZMod 3. The report explicitly calls this an independently checked coordinate comparison rather than a new exported Lean equivalence. Original opaque TensorNetwork declarations are unchanged. No arbitrary-network reconstruction, HaPPY tiling, all-region entropy theorem, arbitrary error correction or new-axiom retirement is claimed."
+    }
+  ],
+  "primary_api_review": [
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "reviewed": [
+        "MState structure and trace-one interpretation",
+        "pure and pure_apply actual outer product",
+        "prod actual Kronecker product with PSD and trace proofs",
+        "uniform actual classical diagonal state",
+        "traceLeft and traceRight actual partial traces",
+        "traceRight_prod_eq",
+        "relabel and relabel_m new-to-old convention",
+        "ext_m"
+      ],
+      "admission_boundary": "Adjacent proof_wanted/admitted declarations are not used by the new guarded exports; strict named closures confirm the actual dependency boundary."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "reviewed": [
+        "Ket normalization",
+        "Ket.basis",
+        "Ket.MES",
+        "Ket.MES_isEntangled"
+      ],
+      "admission_boundary": "No admitted entanglement or optimization result is needed for the recovery theorem or matrix-entry controls."
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+      "reviewed": [
+        "Qutrit/Pair/Quad",
+        "abCD actual finite-field permutation",
+        "permutationKet normalization",
+        "state_amplitude",
+        "uniform_matrix"
+      ],
+      "admission_boundary": "Exact independently reviewed predecessor source hash unchanged."
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "reviewed": [
+        "Lean.collectAxioms traversal",
+        "standard axiom allowlist",
+        "throwError on all nonstandard axioms"
+      ],
+      "admission_boundary": "The implementation is unchanged from the exact base. This is an elaboration-time declaration dependency check, not an independent external kernel run."
+    }
+  ],
+  "evidence_review": {
+    "counts": {
+      "config_sha256": 4,
+      "manual_sha256": 12,
+      "input_sha256": 23,
+      "compiler_artifact_sha256": 64,
+      "evidence": 10,
+      "baseline_exact_git_and_current": 2661,
+      "retained_roundtrips": 33,
+      "clean_pins": 10,
+      "terminal_attempts": 11,
+      "inherited_warnings": 86,
+      "inherited_admission_diagnostics": 19,
+      "inherited_cached_panic_lines": 5,
+      "guards": 34,
+      "printed_standard_closures": 10,
+      "scan_entries": 11
+    },
+    "all_frozen_metadata_bindings_checked": 44,
+    "baseline": "All 2661 listed initial tracked Lean/configuration files match current bytes and exact predecessor Git blobs, using git cat-file --batch; preservation manifest hash and retained baseline roundtrip verified.",
+    "selected_inputs_artifacts": "All 23 selected source inputs and 64 compiler artifacts match their hashes. This is the stated bounded input/artifact selection, not a full transitive-source audit.",
+    "configurations_manuals": "All four configuration/wrapper files and all 12 routed manual hashes match. Normal build wrapper source is unchanged.",
+    "dependencies": "All ten package Git HEADs agree with manifest and receipt pins, and all ten package working trees are clean.",
+    "attempts": "All eleven full source/raw/terminal receipt triplets are present, original hashes match, and all 33 deterministic gzip copies roundtrip byte-for-byte with zero gzip mtimes. Terminal receipt objects match the validation build entries. Final source snapshot equals the frozen source.",
+    "failed_attempts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "passing_attempts": [
+      7,
+      10,
+      11
+    ],
+    "failure_review": "Inspected preserved error diagnostics and source progression: normalization simplification, finite decoder constraints, matrix sum elaboration, and Bell/control elaboration failures remain recorded. Early strict-guard sorryAx errors are preserved as failed elaboration evidence and absent from final closures.",
+    "final_build": {
+      "attempt": 11,
+      "exit_code": 0,
+      "jobs": 8317,
+      "wrapper_seconds": 10.906978368759155,
+      "raw_leaf_seconds": 7.5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode"
+      ],
+      "source_sha256": "249e0ba7798903bc5ce003416b47919560c386fd9a94d960f44e149b193a30cd",
+      "raw_sha256": "e844268a35196a027bce3b026ae4313b7be89fdc84cfbdef33355c093a75bcc0",
+      "own_diagnostics": 0
+    },
+    "guards_closures": "Every one of the 34 named declarations has a strict assert_pure_kernel guard. All ten complete raw printed closures were parsed and exactly match the receipt; only propext, Classical.choice and Quot.sound occur.",
+    "scans": "All eleven scoped scan entries have zero findings. Scope snapshot byte-matches frozen source. The single ancilla_apply rfl is an excluded unfolding identity; no opaque conclusion restatement, trust/resource setting, new axiom or sorry was found. Scoped scanners are advisory evidence, not a whole-project audit.",
+    "cache": "Private .lake is not a symlink. Sampled predecessor and MState artifacts have distinct inodes from the disclosed donor. Final Built command uses this worker private cache; historical Replayed command paths are retained cache provenance, not new builds in canonical checkout.",
+    "diagnostics": "Final raw has 86 inherited warning lines, 19 inherited admission diagnostics and five cached QuantumInfo CPTP native PANIC-at lines. Counts and diagnostic lists match every attempt. The cached CPTP trace message containing these panics occurs literally in the final replay log. None is a new-leaf diagnostic; the actual new named closures are standard-only."
+  },
+  "supporting_reviewer_artifacts": [
+    {
+      "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/verify-three-qutrit-erasure.py",
+      "sha256": "ce8b26dd99d425cf106aea67743b3da87d34c41948ab9507e9cfa2c52923fc45"
+    },
+    {
+      "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/three-qutrit-erasure-evidence-verification.json",
+      "sha256": "78d2c39dbf45b63d36e0be5f754cc88105b2702a667323a00589f3294ca4193f"
+    },
+    {
+      "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/three-qutrit-erasure-code-scope-audit.json",
+      "sha256": "0ee39d24b2257951a5cffa2eb6190064bb278adf7aac6b745e075cf7c1b4339d",
+      "scope": "Earlier mutable-source audit; separately distinguished from this frozen review. Exact finite independent arithmetic covered all matrix units and coordinate maps."
+    }
+  ],
+  "literature": [
+    {
+      "url": "https://arxiv.org/html/1503.06237v2",
+      "authors": "Pastawski, Yoshida, Harlow and Preskill",
+      "location": "Appendix A.2",
+      "use": "Primary codeword comparison verified by explicit third-output negation; not a novelty claim."
+    }
+  ],
+  "limitations": [
+    "No author-worktree edits, builds, package reruns, lifecycle or publication were performed by reviewer.",
+    "This accepts the frozen source and bounded evidence package; signed commit, registry submission, canonical integration and publication remain separate steps.",
+    "The recorded compiler result is an incremental private-cache targeted wrapper build, not a full clean/native-code replay or independent external-kernel verification.",
+    "Imported admissions and cached native compiler panics remain present in the replayed dependency environment; no whole-import purity claim is made.",
+    "No bundled CPTP channel export is asserted: the formal endpoints use actual state operations and explicit arbitrary finite-reference density equality.",
+    "The current proof concerns one explicit code and known erasure location, not an arbitrary unknown error or network."
+  ]
+}

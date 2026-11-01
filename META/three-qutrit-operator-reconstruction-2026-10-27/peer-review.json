@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex triage_other; sole independent source/API/evidence reviewer",
+  "author": "Codex root operator-reconstruction worker",
+  "reviewed_at": "2026-10-28T00:52:19.039408+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-operator-reconstruction-2026-10-27",
+  "base_commit": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+  "source": "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+  "source_sha256": "3996730cc7d209af5ac5f974706954288475181eb8efb6f7db4d78b246cc6b4c",
+  "source_lines": 335,
+  "frozen_metadata": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-operator-reconstruction-2026-10-27/META/three-qutrit-operator-reconstruction-2026-10-27/validation.json",
+      "sha256": "678f48f7dca10284cfe971eff56c97d1e11ab24aa50040b06954e823e1b61515"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-operator-reconstruction-2026-10-27/META/three-qutrit-operator-reconstruction-2026-10-27/report.md",
+      "sha256": "1c709b9d036f7780168530f0bd956e14b5583b68474df6a89f040095baca0bd4"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-operator-reconstruction-2026-10-27/META/three-qutrit-operator-reconstruction-2026-10-27/outcome.json",
+      "sha256": "0fda3cea3911d2c52fcb60e75631d4ff2bdbf817f46658da33f49a323b21b098"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-operator-reconstruction-2026-10-27/META/three-qutrit-operator-reconstruction-2026-10-27/retention-manifest.json",
+      "sha256": "27d7f74de23c2415bdd120e3a0243418bac4e2cde27b02b07c8e971f5879417e"
+    }
+  ],
+  "author_freeze": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/three-qutrit-operator-reconstruction-2026-10-27/review-freeze.json",
+    "sha256": "2fefc32c4a71dcc2ec9234ec97a63c41582e52eca6fc45c8b57f90857cf0905e"
+  },
+  "final_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/three-qutrit-operator-reconstruction-2026-10-27/build-07.log",
+    "sha256": "e8713c99643d79d022c232beca9e8263b1986ec08c8809917a4d335097bd9757"
+  },
+  "mechanical_verification": {
+    "path": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/three-qutrit-operator-evidence-verification.json",
+    "sha256": "b75fcf2aa5ad7342016e3ad7c27797bff56f5f98f3356f2e033dcc47dbd77add",
+    "counts": {
+      "config_sha256": 4,
+      "manual_sha256": 14,
+      "input_sha256": 28,
+      "compiler_artifact_sha256": 72,
+      "evidence": 10,
+      "baseline_exact_git_and_current": 2662,
+      "retained_roundtrips": 21,
+      "clean_pins": 10,
+      "terminal_attempts": 7,
+      "inherited_warnings": 86,
+      "inherited_admission_diagnostics": 19,
+      "inherited_cached_panic_lines": 5,
+      "guards": 33,
+      "printed_standard_closures": 10,
+      "scan_entries": 11
+    },
+    "script": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/verify-three-qutrit-operator.py",
+    "script_sha256": "e2872bcfe3b6be288378f9ded1f673f77384047c53f9c3c3ecb21d5d5a0eade0"
+  },
+  "mathematical_review": [
+    "All335 source lines read, including every final added theorem and control. Reversible decoder and split directions were checked against the actual predecessor definitions: pairOperator uses decoder inverse to express A tensor I in physical coordinates; liftPair uses split inverse and identity on the genuinely erased factor.",
+    "encoder_joint follows the actual normalized tensor amplitude, yielding delta(logical,a)*delta(erased,aux)/sqrt3 in joint coordinates. reconstruct_encoder is an actual finite matrix-product sum, not a correctability or reconstruction premise. Compression uses the earned rectangular encoder isometry V\u2020V=I.",
+    "Products, adjoints, identity, addition and complex scaling are preserved on the full physical carrier by concrete Kronecker/submatrix identities. Hermitian reconstruction is a consequence of the adjoint identity. Full commutation with the complementary single site is justified by distinct tensor factors.",
+    "single_compression evaluates actual finite sums to tr(B)/3 times the logical identity for every complex single-site matrix. This is stronger than a diagonal/basis expectation check. single_reconstruction_scalar applies this earned formula to an assumed implementation; it is not circular.",
+    "LogicalX is the Hermitian0/1 transition and logicalZ=diag(1,-1,0). Their(0,1) commutator entry is nonzero; these are accurately called observables rather than qutrit Weyl unitaries. The pair_noncommuting_on_code theorem permits different pair choices and proves noncommutation after acting on V. No single-site matrix can implement X because scalar compression has zero off-diagonal entries.",
+    "The final left intertwiner follows by conjugate transposition and adjoint compatibility. Compressed commutators with every single site vanish by left/right intertwining and scalar compression. The source/report explicitly limit this to code-compressed matrix elements; they do not infer full-carrier commutation for arbitrary overlapping supports.",
+    "Every pair-representation difference annihilates V. The three Z representatives have0,-1,+1 diagonal entries on the same label(0,0,1), so the three actual physical matrices are pairwise distinct. off_code_encoder_zero proves every encoder entry in that row is zero, justifying the off-code interpretation. These are genuine positive and negative controls rather than definition-only physical claims."
+  ],
+  "primary_apis_read": [
+    "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean: coordinates, encoder_formula, encoder_logical, encoder_isometry, split, decoder, decoder_constraint and decoder_logical.",
+    "Mathlib/LinearAlgebra/Matrix/Kronecker.lean: mul_kronecker_mul, conjTranspose_kronecker and matrix sum/scalar identities.",
+    "Mathlib/Data/Matrix/Mul.lean: submatrix_mul_equiv; actual finite index equivalence reindexing.",
+    "Existing pure-guard implementation and frozen dependency/source identities were inspected through source/evidence bindings; no whole transitive semantic audit is claimed."
+  ],
+  "scientific_scope": {
+    "primary_sources": [
+      {
+        "url": "https://arxiv.org/html/1607.03901v2",
+        "location": "section2 and theorem3.1(2-3)",
+        "assessment": "Finite quantum-code reconstruction and scalar complementary compression are established mathematical context. No claim of a new code or proof of the general equivalence theorem."
+      },
+      {
+        "url": "https://arxiv.org/html/1503.06237v2",
+        "location": "section5.3",
+        "assessment": "Tensor-pushing isometry context supports the bounded local reconstruction interpretation; the leaf does not infer the general-network or continuum claim."
+      }
+    ],
+    "original_interfaces": "Unchanged original TensorNetwork/HaPPY opaque assertions; no retirement or specification migration.",
+    "interpretive_limits": "Finite actual three-qutrit code and its three partitions only. Physical representatives differ outside the code; compressed commutation is not global commutation."
+  },
+  "evidence_review": {
+    "baseline": "All2662 original tracked Lean/config files verified against current bytes and exact base Git blobs.",
+    "source_and_artifacts": "Four configs,14 manuals,28 selected source inputs,72 compiler artifacts and10 evidence files independently hashed. Selected artifact/source binding is not a complete transitive replay.",
+    "retention": "All seven complete source/raw/terminal attempt sets verified against originals and21 deterministic gzip roundtrips; mtime0 checked. Failed attempts1,2,3,4,6 remain retained, with successful checkpoint5 and final7.",
+    "closures": "All33 explicit named declarations have strict guards. Ten complete printed closures parsed from final raw and equal the receipt, containing only propext,Classical.choice,Quot.sound.",
+    "scans": "Eleven retained scoped scanners show no findings; the final scanner input byte-matches the frozen source. No source trust/resource options added.",
+    "diagnostics": "All per-attempt warning/error/admission/PANIC counts and lines checked against full raw. Final0own diagnostics,86 inherited warnings including19 unchanged admission diagnostics and5 cached CPTP PANIC-at lines. Cached trace message byte-matches final log; no clean native compiler replay claim.",
+    "build": "Final unchanged-wrapper attempt07 passed8318 jobs in8.807748556s, private cache and inherited18,19 affinity. No duplicate build performed by reviewer."
+  },
+  "review_boundaries": [
+    "Read-only author worktree; only external independent artifacts written.",
+    "No clean/full build or external kernel replay was performed by this review.",
+    "Signature, push, registry submission, canonical integration and publication occur after this frozen review and are not asserted here."
+  ]
+}

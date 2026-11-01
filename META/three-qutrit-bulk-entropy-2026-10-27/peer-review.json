@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex /root/su4_kernel, independent of author /root/triage_other",
+  "verdict": "PASS",
+  "changes_requested": [],
+  "reviewed_at": "2026-10-28T00:51:12.724175+00:00",
+  "task": "three-qutrit-bulk-entropy-2026-10-27",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-bulk-entropy-2026-10-27",
+  "exact_base_commit": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+  "source": {
+    "path": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+    "sha256": "06ff5ec2af29b2ed78773b94d476578445dc854253d59259484b505a5f44dfd0",
+    "lines": 247,
+    "entire_source_read": true
+  },
+  "frozen_bindings": {
+    "validation.json": "0a80ffde283d301d8134beac7fc7b46df6144e56ca11d82ffb9154c8cf8db1b6",
+    "report.md": "abd4172dcb7cac544890aacba0f9e13899859edc5a183a7372e7a05c9765b59f",
+    "outcome.json": "655b332e56f2eca0a92b799ed995f1ece585ecb8e5faaf2bdc9150c26a6b9a6c",
+    "retention-manifest.json": "c02e86b2456424f81d40077d52586e4050a1b9d91a47239ed9b9369587a9896a"
+  },
+  "raw_final": {
+    "path": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-04.log",
+    "sha256": "5f1ccdc173c25385eed84624090fee0d9184fa1c91f385e09a5cd6e503cc09e2"
+  },
+  "freeze_file": {
+    "path": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/review-freeze.json",
+    "sha256": "914f46407aa69283f49b8142322f827b27ffa3e42959905c3222afc1cd6d8cb1"
+  },
+  "review_method": {
+    "author_checkout_read_only": true,
+    "reviewer_lean_builds": 0,
+    "reviewer_source_edits": 0,
+    "reviewer_claim_or_registry_mutations": 0,
+    "scope": "Full semantic/mathematical source and primary API review, followed by an independent mechanical exact-byte baseline/input/artifact/attempt/raw audit. No reliance on scanner headline alone.",
+    "manuals": "Twelve routed manuals hash-rechecked against their previous full readings; no changed manual bytes. Foundations-to-Foundations import architecture checked."
+  },
+  "mathematical_findings": [
+    {
+      "topic": "All eight physical subsystems",
+      "result": "PASS",
+      "detail": "Region has empty, three singles, three complementary pairs and all. The kernel-proved bijection to all Finset(Fin 3) covers exactly all eight subsets. Dependent Unit/Qutrit/Pair/Triple carriers match actual partial traces. The empty branch retains Unit after a genuine relabeling of the full encoded state and traces its full physical factor; it is not a stipulated zero-entropy definition."
+    },
+    {
+      "topic": "Partial-trace orientation",
+      "result": "PASS",
+      "detail": "Native MState.traceLeft retains the right tensor factor, traceRight retains the left. The predecessor split k orders surviving Pair before erased Qutrit. Therefore single uses traceLeft and pairMissing uses traceRight with the claimed physical subsystem."
+    },
+    {
+      "topic": "Actual entropy identities",
+      "result": "PASS",
+      "detail": "The actual encoder appends a pure ancillary state and reindexes, so total entropy equals logical entropy. Actual erasure decoder identities turn each pair state into logical state times uniform qutrit up to a reversible relabeling, giving S(rho)+log 3. Actual single-share uniformity gives log 3. Unit-carrier full trace gives zero. Product entropy is obtained from the earned mutual-information/product criterion and native von Neumann entropy, not an admitted generic quantum relative-entropy equality."
+    },
+    {
+      "topic": "Independent finite graph",
+      "result": "PASS",
+      "detail": "Vertex is Option(Fin 3); starEdges is the image of the three explicit (bulk,boundary) edges. Membership fixes the selected boundary subset and a Boolean bulk side. Capacity is the cardinal of crossing edges and has no density-matrix or entropy input. Exhaustive kernel computations establish the capacities (0,3), (1,2), (2,1), (3,0). This is genuine finite combinatorics rather than defining quantum entropy by a cut cost."
+    },
+    {
+      "topic": "Generalized minimum",
+      "result": "PASS",
+      "detail": "Cost adds capacity times log 3 and logical entropy precisely on the bulk-inside side. Native qutrit entropy bounds 0 <= S(rho) <= log 3 justify each case of the minimum, including pure/singular states. The all-eight entropy theorem follows from independently earned density-matrix identities and graph counts."
+    },
+    {
+      "topic": "State-dependent controls and tie",
+      "result": "PASS",
+      "detail": "Actual pure logical input gives pair entropy log 3; uniform input gives 2 log 3. Since log 3 is positive, no input-independent pair-entropy constant exists. At uniform input the pair costs tie. These are explicit valid MState witnesses, not assumed premises. No unique minimizing geometry or phase transition is inferred."
+    },
+    {
+      "topic": "Scientific interpretation",
+      "result": "PASS",
+      "detail": "The source/report distinguish mixed subsystem von Neumann entropy from pure-state bipartite entanglement. This is a finite three-qutrit code/star result. No continuum or all-network RT, operator-algebra center theorem, opaque HaPPY migration, original-axiom retirement or general uniqueness claim is made."
+    }
+  ],
+  "load_bearing_apis_read": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+      "scope": "Full predecessor, including actual encoder matrix/isometry, pure ancillary tensor product, split permutations, pair decoder product identities, all single-share traces, arbitrary-reference recovery and controls."
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+      "scope": "Actual Qutrit/Pair carrier, normalized tensor, balanced marginal and uniform-state entropy APIs."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "scope": "entropy_product and its direct mutual-information argument."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "scope": "relative_inner_eq_mutualInfo, mutualInfo_nonneg and mutualInfo_zero_iff_product; actual logarithmic/support-kernel route."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "scope": "Positive Hermitian trace-one carrier, prod, relabel and relabel_m, traceLeft/traceRight definitions and retained-factor orientation."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Entropy/VonNeumann.lean",
+      "scope": "Native spectral Shannon entropy, nonnegativity, log-cardinality bound, pure/unit/uniform values and relabel invariance."
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "scope": "Full source; Lean.collectAxioms transitive walk permits exactly propext, Classical.choice and Quot.sound and throws on all others."
+    }
+  ],
+  "literature_context": {
+    "primary_source": "https://arxiv.org/html/1607.03901v2",
+    "pdf": "https://arxiv.org/pdf/1607.03901v2",
+    "assessment": "Primary Harlow text checked. Section 2 gives the specific three-qutrit example (equation 9); section 3.2 gives logical-plus-ancilla entropy identities (HTML equations 19/20). The cited finite-code interpretation is appropriate. Literature is explanatory context, not a proof dependency."
+  },
+  "evidence_audit": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/three-qutrit-bulk-entropy-independent-review-2026-10-27/evidence-review.json",
+    "sha256": "7d9624b3b9efc95ef5f0c8faae29130a736decbce02023fb66d132e6a65804fb",
+    "verifier_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/three-qutrit-bulk-entropy-independent-review-2026-10-27/verify.py",
+    "verifier_sha256": "e86a906755f18fc356eef146324065e30ecb6b15dcb180168617a9c8de932c0c",
+    "checks_passed": 8310,
+    "counts": {
+      "source_lines": 247,
+      "baseline_files": 2662,
+      "inputs": 18,
+      "artifacts": 8,
+      "evidence": 18,
+      "manuals": 12,
+      "packages": 10,
+      "attempts": 4,
+      "gzip_attempts": 12,
+      "guards": 26,
+      "closures": 8,
+      "inherited_warnings": 99,
+      "inherited_admissions": 19,
+      "cached_panic_headers": 5
+    },
+    "baseline": "All 2662 tracked prior Lean/config paths identified independently from exact base tree. Both present bytes and exact Git blobs match every retained hash. git diff of all tracked paths is empty; only author-owned leaf/META additions are present.",
+    "dependencies": "All ten actual package revisions equal the lake-manifest pins; full tracked/untracked porcelain status is empty in each package. Private .lake is not a symlink and sampled inherited trace inode differs from the declared donor.",
+    "attempts": "All four complete source/raw/terminal receipts independently verified; all twelve gzip archives decompress to exact original bytes. Attempt 01 failed elaboration, 02 passed mathematics, 03 passed with one comment-length warning, 04 rebuilt the final leaf and passed without own diagnostics. No retained interruption is omitted.",
+    "guards": "26 active named strict guards match all explicit new declarations; eight complete axiom lists parsed directly from final raw are exactly the three standard axioms. Final build has no error or guard failure and rebuilds the new leaf in 3.9 seconds.",
+    "scanners": "Ten scoped reports have zero findings. One low construction-computation advisory on an inline subset enumeration remains present and is correctly adjudicated by its explicit finite-kernel-computation disclosure. Four non-type-former phantom parser failures and isolated-root missing headline anchors limit scanner coverage."
+  },
+  "diagnostics": {
+    "wrapper_jobs": 8333,
+    "wrapper_seconds": 6.790341854095459,
+    "leaf_seconds": 3.9,
+    "own_warnings": 0,
+    "final_errors": 0,
+    "inherited_warnings": 99,
+    "inherited_admission_diagnostics": 19,
+    "cached_native_panic_headers": 5,
+    "cached_trace_sha256": "f7a34fbc28a5fdc4ff8b7a245baca4b1b624922a3872c3849a810d9b06ae279f",
+    "provenance": "The cached CPTP trace hash is verified and its complete PANIC-containing message byte-matches the final raw log. These are disclosed inherited native compiler/cache diagnostics. They do not justify a whole-environment clean replay claim; selected declaration closures are separately checked."
+  },
+  "limitations": [
+    "Actual subsystem von Neumann entropy; mixed-state entropy is not asserted to be pure-state entanglement.",
+    "Only this concrete finite code and star graph; no continuum/general RT/operator-algebra-center/HaPPY claim.",
+    "No opaque predicate migration/equivalence or axiom retirement; original sources unchanged.",
+    "Pair minimizers tie at maximal mixing; no unique geometry or minimizer transition.",
+    "Targeted incremental private-cache validation, not clean/full build or external kernel replay.",
+    "No canonical integration/publication.",
+    "Selected input bindings do not claim complete transitive artifact-source correspondence.",
+    "99 inherited warnings include19 admission diagnostics and five cached CPTP native compiler PANIC lines; zero own diagnostics.",
+    "Four complete attempts retained, including one failed elaboration candidate and one successful comment-only candidate with a warning.",
+    "One low inline-computation advisory explicitly adjudicated; ten other scoped scanners zero. Phantom scanner reports four non-type-former parse failures."
+  ],
+  "decision": "No source or frozen evidence changes requested. Author normal signed branch submission remains a separate root-coordinator authorization; this review neither submits nor integrates the package."
+}

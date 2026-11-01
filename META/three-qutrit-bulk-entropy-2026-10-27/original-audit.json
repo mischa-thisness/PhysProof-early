@@ -1,0 +1,41 @@
+{
+  "base": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+  "records": [
+    {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "entropy_product",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'entropy_product'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "IsPerfectHaPPY.placeholder",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'IsPerfectHaPPY.placeholder'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rg",
+        "-n",
+        "opaque IsPerfectHaPPY|axiom IsPerfectHaPPY|def HaPPYCode.holographicEntropy|theorem happy_ryu_takayanagi",
+        "PhysProof/Foundations/Pregeometry/TensorNetwork.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "204:opaque IsPerfectHaPPY (numBulk numBoundary bondDim : \u2115) : Prop\n208:axiom IsPerfectHaPPY.placeholder (numBulk numBoundary bondDim : \u2115) :\n242:noncomputable def HaPPYCode.holographicEntropy (code : HaPPYCode)\n313:theorem happy_ryu_takayanagi (code : HaPPYCode) (minCut : \u2115) :\n",
+      "stderr": ""
+    }
+  ],
+  "dependency": "Exact reviewed predecessor6274849c supplies actual tensor encoder, all three erasure decoder identities, single-share uniformity and reference-preserving recovery. This leaf adds actual entropy and independent star cuts without changing that source.",
+  "architecture": "Foundations.Pregeometry imports an existing Foundations.QuantumDarwinism entropy-product theorem. Both are in the Foundations information layer; no Physics upward dependency or cycle. The guarded entropy_product uses the earned pure mutualInfo_zero_iff_product route, not admitted generic qRelativeEnt identities.",
+  "original_boundary": "Legacy TensorNetwork IsPerfectHaPPY remains opaque and its placeholder unchanged. Its holographicEntropy is defined by a cut-cost expression; this new leaf uses actual MState partial traces and S\u1d65\u2099 before comparing to independently counted edges. No logical equivalence to the opaque specification or axiom retirement is claimed."
+}
