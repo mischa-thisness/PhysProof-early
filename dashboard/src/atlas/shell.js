@@ -476,20 +476,10 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 #atlas-app[data-stage="blueprint"] .a-bk-ch, #atlas-app[data-stage="blueprint"] .a-bk-route, #atlas-app[data-stage="blueprint"] .a-bk-sched th, #atlas-app[data-stage="blueprint"] .a-bk-sched td { border-color: var(--atlas-bp-line-3); }
 #atlas-app[data-stage="blueprint"] .a-bk-link { color: var(--atlas-bp-ink); }
 #atlas-app[data-stage="blueprint"] .a-bk-sig { background: var(--atlas-bp-ground-2); color: var(--atlas-bp-ink); }
-/* ---- glossary rollovers: dotted terms; one shared popover with the PLAIN
-   excerpt. The underline invites, the popover explains, the link commits. */
+/* ---- glossary rollovers: dotted terms; the shared glossary reader's popup
+   gives the definition. The underline invites, the popup explains, its link
+   commits. */
 .a-glossable { text-decoration: underline dotted 1px; text-underline-offset: 2px; cursor: help; }
-#atlas-glosspop { position: absolute; z-index: 40; max-width: 360px; max-height: min(65vh, 540px); overflow: auto; background: var(--a-mg-bg); border: 1px solid var(--a-mg-line); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--a-mg-fg); box-shadow: 0 6px 24px rgba(0,0,0,0.45); pointer-events: auto; }
-#atlas-glosspop[hidden] { display: none; }
-#atlas-glosspop strong { display: block; color: var(--a-mg-strong); margin-bottom: 2px; font-size: 12px; }
-#atlas-glosspop p { margin: 0 0 4px; }
-#atlas-glosspop a { color: var(--heading-color); font-size: 11px; }
-#atlas-app[data-stage="blueprint"] #atlas-glosspop { background: var(--atlas-bp-panel); border-color: var(--atlas-bp-line-3); color: var(--atlas-bp-ink-2); }
-#atlas-app[data-stage="blueprint"] #atlas-glosspop strong { color: var(--atlas-bp-ink); }
-@media (max-width: 1023px), (max-height: 500px) {
-  #atlas-glosspop { max-width: min(300px, calc(100vw - 24px)); }
-  #atlas-glosspop a { display: inline-block; min-height: 32px; }
-}
 
 /* ---- guided tours: the narrated walkthrough card. Bottom-centre, above the
    plate strip; the drawing stays the protagonist and the card is a caption. */

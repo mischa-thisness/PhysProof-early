@@ -42,7 +42,6 @@ import { createMargin } from './ui/margin.js';
 import { createCallouts } from './ui/callouts.js';
 import { createBook } from './ui/book.js';
 import { createValidationPanel } from './ui/validation.js';
-import { createGloss } from './ui/gloss.js';
 import { createTour } from './ui/tour.js';
 import { createTimeline } from './ui/timeline.js';
 import { createInspect } from './ui/inspect.js';
@@ -266,8 +265,6 @@ function boot() {
       },
     });
     const callouts = createCallouts(els.plates, atlas, { names: store.get().names, app: { focusNode: (i) => focusNode(i) } });
-    // glossary rollovers: one delegated popover for every [data-gloss] term
-    createGloss(els.stage);
     labels.setCallouts(callouts.items());
     if (callouts.count() && els.app) els.app.classList.add('has-plates');
     // ---- the Book (milestone B): the drawing's companion document.
