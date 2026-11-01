@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 import {GLOSSARY_INDEX, GLOSSARY_POPUPS} from '../dashboard/src/lib/glossary-index.js';
 import {GLOSSARY_HTML} from '../dashboard/src/html/glossary.js';
-import {GLOSS} from '../dashboard/src/atlas/data/gloss.gen.js';
+import {TERMS as ATLAS_TERMS} from '../dashboard/src/atlas/ui/gloss.js';
 
 const source = JSON.parse(fs.readFileSync(new URL('../dashboard/src/data/glossary-entries.json', import.meta.url)));
 assert.equal(GLOSSARY_INDEX.length, source.length);
@@ -48,12 +48,12 @@ assert.equal((GLOSSARY_HTML.match(/class="plain-svg"/g) || []).length,
   source.filter(e => /<svg\b/i.test(e.html)).length + Object.keys(sidePictographs).length,
   'every authored or side-map pictograph renders once');
 assert.match(GLOSSARY_INDEX.find(e => e.id === 'empirical-lens').popup_definition, /^The Atlas empirical lens/,
-  'the empirical-lens popup and Atlas fallback omit pictograph labels');
+  'the empirical-lens popup omits pictograph labels');
 assert.ok(GLOSSARY_INDEX.some(e => e.popup_definition.length > 350), 'long scope qualifications are not clipped');
-for (const [id, entry] of Object.entries(GLOSS)) {
-  const canonical = GLOSSARY_INDEX.find(e => e.id === id);
-  assert.equal(entry.p, canonical.popup_definition, id + ' Atlas definition preserves all scope limits');
-  assert.equal(entry.t, canonical.title);
+// The Atlas shows no definitions of its own; each term it marks opens in the
+// shared reader, so each must have a complete one in the reader's payload.
+for (const id of ATLAS_TERMS) {
+  assert.ok(GLOSSARY_POPUPS.find(e => e.id === id)?.popup_definition.trim(), id + ' Atlas term has a complete shared definition');
 }
 assert.ok(!GLOSSARY_HTML.includes('{{GLOSSARY_VERSION}}'));
 assert.match(GLOSSARY_HTML, /type:'glossary-version',version:'[0-9a-f]{16}'/);

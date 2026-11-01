@@ -1,0 +1,146 @@
+# --compare against main 6e341a143 (built in a scratch clone)
+  CHANGED /
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  (time-stamped) /api/atom.xml
+    before {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"54c52be356090270d25890f243c8d377c5ed05fdac90bd9a5382244a2f43bef6"}
+    after  {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"38408fc4ff488513e93e2acbf17182d5a7718708db13faf23bba2a6454380d44"}
+  CHANGED /api/data/
+    before {"status":404,"type":"application/json","cache":"no-cache, no-store","len":21,"sha256":"c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"}
+    after  undefined
+  CHANGED /api/narratives
+    before {"status":200,"type":"application/json","cache":"no-cache, no-store","len":12,"sha256":"aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577"}
+    after  {"status":200,"type":"application/json","cache":"no-cache","len":12,"sha256":"aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577"}
+  CHANGED /api/references
+    before {"status":200,"type":"application/json","cache":"no-cache, no-store","len":14,"sha256":"4e60a0deda7ee9d829904e581ebb31ee4b4a9ae1797281044a27ed0f698a9420"}
+    after  {"status":200,"type":"application/json","cache":"no-cache","len":14,"sha256":"4e60a0deda7ee9d829904e581ebb31ee4b4a9ae1797281044a27ed0f698a9420"}
+  CHANGED /api/session/
+    before {"status":404,"type":"text/plain;charset=UTF-8","cache":"no-cache, no-store","len":40,"sha256":"58bcc19c7275e14e211000ba86f407bc1b33040a13e07dd93cd471b7483ef725"}
+    after  {"status":404,"type":"application/json","cache":"no-cache, no-store","len":40,"sha256":"58bcc19c7275e14e211000ba86f407bc1b33040a13e07dd93cd471b7483ef725"}
+  CHANGED /argon
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42004,"sha256":"ade0e5ce600639c1700e55c54c4e0238b9a1be7dcd13d227a0d7bf1fdbd87023"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42071,"sha256":"59981f240a930d8326e459936048d8b742c4f183f5f20559c7ce8ee8e1fbbc6c"}
+  CHANGED /argon.js
+    before {"status":200,"type":"application/javascript; charset=utf-8","cache":"public, max-age=300, must-revalidate","len":576025,"sha256":"052ad7c24686259a7d78dc623901c3f3be2edafc6741f7957945545b89b45849"}
+    after  {"status":200,"type":"application/javascript; charset=utf-8","cache":"public, max-age=300, must-revalidate","len":590861,"sha256":"8fb99dec39fb66f2ebc79aa975e217c5d0d160cf0fd15724948e637c151b9bad"}
+  CHANGED /argon/
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42004,"sha256":"ade0e5ce600639c1700e55c54c4e0238b9a1be7dcd13d227a0d7bf1fdbd87023"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42071,"sha256":"59981f240a930d8326e459936048d8b742c4f183f5f20559c7ce8ee8e1fbbc6c"}
+  CHANGED /atlas
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":106961,"sha256":"592e1e04e4831233f114272dfa20b4a0b4f88c854abedb84344508dbc674c4c6"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":105935,"sha256":"b8817636fb036979062b48a5698d5c50fcc6d4af9f00749e990ffc068dc93277"}
+  CHANGED /atlas/
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":106961,"sha256":"592e1e04e4831233f114272dfa20b4a0b4f88c854abedb84344508dbc674c4c6"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":105935,"sha256":"b8817636fb036979062b48a5698d5c50fcc6d4af9f00749e990ffc068dc93277"}
+  (time-stamped) /atom.xml
+    before {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"ebe77d5a54dde15254be016e65cf54792cb3ca49e366f6522efd7a42cb33b758"}
+    after  {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"dbc335c586603dd5e49c69d5d6b224cd384ad73b098eabcdd99452ccc9ac9cfa"}
+  (time-stamped) /feed.xml
+    before {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":596,"sha256":"c0e4c81004c494b8572c5b0f904943a9523549d734bd8a701cb11c5f5dfb7153"}
+    after  {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":596,"sha256":"e4378e9739b291c3575fa3fc400aed531234a8b37646ccf562449aa2686da337"}
+  CHANGED /glossary
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":1856842,"sha256":"5ad0f10e729e05b79c461bf4a0f2a4bc1a8c3ea06dd9bd58fd1d50d4d78467c8"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":1856992,"sha256":"23a169c5d1c076b6227e7faa6fb48e70b852329160ec18d36ddfaf8c4b6b6386"}
+  (time-stamped) /heartbeats.xml
+    before {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":638,"sha256":"de4d791303568ade79367b21aef54bc46e91fd27475d9e0cbbe8023867d3c174"}
+    after  {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":638,"sha256":"08b9398acde1be7f7c5f8fd7e84ecc65c4579d9983716d93fd53d759572df8cc"}
+  CHANGED /index.html
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /live
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /papers
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /progress
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /roadmap
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /sorrys
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+190 routes, 17 changed, 4 time-stamped
+
+# --compare against the pre-round-two baseline 0b3834b76
+  CHANGED /
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  (time-stamped) /api/atom.xml
+    before {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"e9ba321bba12576874093df309a6d49e4e31561b6f3e933b851069b623d76f88"}
+    after  {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"38408fc4ff488513e93e2acbf17182d5a7718708db13faf23bba2a6454380d44"}
+  CHANGED /api/data/
+    before {"status":404,"type":"application/json","cache":"no-cache, no-store","len":21,"sha256":"c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"}
+    after  undefined
+  CHANGED /api/narratives
+    before {"status":200,"type":"application/json","cache":"no-cache, no-store","len":12,"sha256":"aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577"}
+    after  {"status":200,"type":"application/json","cache":"no-cache","len":12,"sha256":"aae5a71db7cd42382ef749f87ca847684d9d4a517cc8235f53ea31bd492c3577"}
+  CHANGED /api/references
+    before {"status":200,"type":"application/json","cache":"no-cache, no-store","len":14,"sha256":"4e60a0deda7ee9d829904e581ebb31ee4b4a9ae1797281044a27ed0f698a9420"}
+    after  {"status":200,"type":"application/json","cache":"no-cache","len":14,"sha256":"4e60a0deda7ee9d829904e581ebb31ee4b4a9ae1797281044a27ed0f698a9420"}
+  CHANGED /api/session/
+    before {"status":404,"type":"text/plain;charset=UTF-8","cache":"no-cache, no-store","len":40,"sha256":"58bcc19c7275e14e211000ba86f407bc1b33040a13e07dd93cd471b7483ef725"}
+    after  {"status":404,"type":"application/json","cache":"no-cache, no-store","len":40,"sha256":"58bcc19c7275e14e211000ba86f407bc1b33040a13e07dd93cd471b7483ef725"}
+  CHANGED /api/unified-validation
+    before {"status":200,"type":"application/json; charset=utf-8","cache":"public, max-age=60","len":2163758,"sha256":"8ea441f17c3c8c56df7a232c21c089e508ed9251e50ccee13fac55552dfc4231"}
+    after  {"status":200,"type":"application/json; charset=utf-8","cache":"public, max-age=60","len":2163758,"sha256":"b08f526fc547946c42c6ddba3aed62cf343c46296f96a43fb5cdcdce0db0b430"}
+  CHANGED /argon
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42004,"sha256":"ade0e5ce600639c1700e55c54c4e0238b9a1be7dcd13d227a0d7bf1fdbd87023"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42071,"sha256":"59981f240a930d8326e459936048d8b742c4f183f5f20559c7ce8ee8e1fbbc6c"}
+  CHANGED /argon.js
+    before {"status":200,"type":"application/javascript; charset=utf-8","cache":"public, max-age=300, must-revalidate","len":576025,"sha256":"052ad7c24686259a7d78dc623901c3f3be2edafc6741f7957945545b89b45849"}
+    after  {"status":200,"type":"application/javascript; charset=utf-8","cache":"public, max-age=300, must-revalidate","len":590861,"sha256":"8fb99dec39fb66f2ebc79aa975e217c5d0d160cf0fd15724948e637c151b9bad"}
+  CHANGED /argon/
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42004,"sha256":"ade0e5ce600639c1700e55c54c4e0238b9a1be7dcd13d227a0d7bf1fdbd87023"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, must-revalidate","len":42071,"sha256":"59981f240a930d8326e459936048d8b742c4f183f5f20559c7ce8ee8e1fbbc6c"}
+  CHANGED /atlas
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":106961,"sha256":"592e1e04e4831233f114272dfa20b4a0b4f88c854abedb84344508dbc674c4c6"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":105935,"sha256":"b8817636fb036979062b48a5698d5c50fcc6d4af9f00749e990ffc068dc93277"}
+  CHANGED /atlas/
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":106961,"sha256":"592e1e04e4831233f114272dfa20b4a0b4f88c854abedb84344508dbc674c4c6"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=60, stale-while-revalidate=3600","len":105935,"sha256":"b8817636fb036979062b48a5698d5c50fcc6d4af9f00749e990ffc068dc93277"}
+  (time-stamped) /atom.xml
+    before {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"47a4cfd530afd0c74b8de9813e117c2db9279411ee79198313a8029da126bdbb"}
+    after  {"status":200,"type":"application/atom+xml; charset=utf-8","cache":"public, max-age=300","len":440,"sha256":"dbc335c586603dd5e49c69d5d6b224cd384ad73b098eabcdd99452ccc9ac9cfa"}
+  (time-stamped) /feed.xml
+    before {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":596,"sha256":"a8dc58d3a572565036d3c0ee8c2f8bf4ee464c6f7c4141079b5ecd98d2efa768"}
+    after  {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":596,"sha256":"e4378e9739b291c3575fa3fc400aed531234a8b37646ccf562449aa2686da337"}
+  CHANGED /glossary
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":1857595,"sha256":"49a9cef56a7e401c0959c12b7d50eee7bf7ac35e2181db12b7a592a5f8bd2588"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":1856992,"sha256":"23a169c5d1c076b6227e7faa6fb48e70b852329160ec18d36ddfaf8c4b6b6386"}
+  (time-stamped) /heartbeats.xml
+    before {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":638,"sha256":"32bf71abbf8714a2c5fc05305ec50c8b40be5989cc04458c90a3b0ff693a0f33"}
+    after  {"status":200,"type":"application/rss+xml; charset=utf-8","cache":"public, max-age=300","len":638,"sha256":"08b9398acde1be7f7c5f8fd7e84ecc65c4579d9983716d93fd53d759572df8cc"}
+  CHANGED /index.html
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /live
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /materials-technology
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":92277,"sha256":"d99bcde3f71270b5db97f5a26a3b4676f0e425935115a21b26c2b3dce78bad50"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":92801,"sha256":"ba9fb245fdd71b7e7daa1f328f874364c81545e3174f79fba32e1d6fc4559fdf"}
+  CHANGED /materials-technology/
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":92277,"sha256":"d99bcde3f71270b5db97f5a26a3b4676f0e425935115a21b26c2b3dce78bad50"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300","len":92801,"sha256":"ba9fb245fdd71b7e7daa1f328f874364c81545e3174f79fba32e1d6fc4559fdf"}
+  CHANGED /materials-technology/claim-audit.json
+    before {"status":200,"type":"application/json; charset=utf-8","cache":"public, max-age=300","len":23686,"sha256":"f4f04e998f076a68dec5d9410cfa557df689b8b1eafe153067b8ef209b633817"}
+    after  {"status":200,"type":"application/json; charset=utf-8","cache":"public, max-age=300","len":25352,"sha256":"477c75353526f1c8a54a4b28c504d9d962f89a59fa55dcda196864a9401ff7ff"}
+  CHANGED /materials-technology/paper.md
+    before {"status":200,"type":"text/markdown; charset=utf-8","cache":"public, max-age=300","len":21557,"sha256":"ac7b9d4f0241a7dd775d34f831212d1ee8d1967bb1a0d6c054e12684c5691e29"}
+    after  {"status":200,"type":"text/markdown; charset=utf-8","cache":"public, max-age=300","len":22048,"sha256":"da175dabd1f3e0936ebdad64f6b942f0ca992428da0c28e097de7a53a5911558"}
+  CHANGED /papers
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /progress
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /roadmap
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+  CHANGED /sorrys
+    before {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":3119310,"sha256":"36c3df80f88067257727c2e4418b5dfd55bfb1a509dade7adaa366b749d7d295"}
+    after  {"status":200,"type":"text/html; charset=utf-8","cache":"public, max-age=300, stale-while-revalidate=3600","len":2280172,"sha256":"e103f7d6907daa97417a19869e4e0b91123c2c07535cc2aa017177dd29b55c3f"}
+190 routes, 22 changed, 4 time-stamped

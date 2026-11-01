@@ -11,11 +11,11 @@ Live at **https://physproof.thisness.us/**
 
 | Route | Nav button | Description |
 |-------|-----------|-------------|
-| `/` (also `/classic`) | **Graph** | Interactive dependency graph of every `.sorry-db` node (read the count from `.sorry-db`, not from this guide). Click to inspect. Above the graph sits the collapsible **Living Proof** banner (`window.renderLighthouse` in `client-app.js`): the latest recorded breakthrough plus five buttons, Bit → Mass Gap and Self-Ref → AWARENESS (geodesic traces), Cascade Ripple, Surprise Me and Art Gallery (full-screen session and heartbeat artwork; the Live journal and Heartbeats panels carry the same button). Its collapsed state is kept in `sessionStorage['pp_lighthouse_collapsed']`. |
+| `/` (also `/classic`) | **Graph** | Interactive dependency graph of every `.sorry-db` node (read the count from `.sorry-db`, not from this guide). Click to inspect. Above the graph sits the collapsible **Living Proof** banner (`window.renderLighthouse` in `client-app.js`): the latest recorded breakthrough plus five buttons, Bit → Mass Gap and Self-Ref → AWARENESS (geodesic traces), Cascade Ripple, Surprise Me and Art Gallery (full-screen session and heartbeat artwork in a keyboard-modal dialog that fetches `/api/heartbeats`, and a missing session's `/api/session/<n>`, itself; the Live journal and Heartbeats panels carry the same button). Its collapsed state is kept in `sessionStorage['pp_lighthouse_collapsed']`. |
 | `/live` | **Live** | Real-time session activity feed with event filtering, the Pulse line, session context, journals (with each session's SVG inline) and heartbeats. |
 | `/papers` | **Papers** (primary navigation / phone More) | Companion papers, pillar papers, first-person essays, proof stories and reading tools. |
 | `/validation` | **Unified Validation** (Explore menu / phone More / Cmd-K) | Registered benchmark comparisons, reviewed derivation trails, aggregate theorems and separately graded build evidence. |
-| `/sorrys` | **Sorrys** (Explore menu / phone More sheet) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + not poisoned + not vacuous, **excluding** any sorry whose sketch is below 30% complete. A sketch is not *required*: with `.sketch-db.json` empty every trivial/easy, non-poisoned, non-vacuous open sorry qualifies. Click navigates to graph and opens the detail panel. |
+| `/sorrys` | **Sorrys** (Explore menu / phone More sheet) | **Wall of Open Sorrys** (audit F2): a masonry grid of every open/stuck sorry with priority, cascade and triage badges, filtered by pillar, difficulty and status. The **Good-First-Sorrys** chip keeps trivial/easy, non-poisoned, non-vacuous sorrys, excluding any whose sketch is under 30% complete (a missing sketch does not exclude). A card opens the graph detail panel. |
 | `/glossary` | (Papers gallery / Cmd-K) | Deep-linkable glossary page generated from `dashboard/src/data/glossary-entries.json`; Cmd-K searchable. |
 | `/openai-math` | **OpenAI math sidequest** (Explore menu / phone More / Cmd-K / stick-bug hint) | Searchable family audit of OpenAI's math release, ranked integration actions, stale-claim dispositions and verification receipts, kept as separate evidence grades. The audit lives in `META/openai-math-review-2026-10-06/`; `scripts/build-openai-math-dashboard.py` generates the `/api/openai-math` data on every build. |
 | `/atlas` | **Atlas** (primary navigation / phone More / Cmd-K / Graph controls) | **Proof Atlas (s851).** Standalone WebGL2 page: every module and declaration of the Lean source on one polar map (radius = dependency depth above the Mathlib bedrock, angle = curated continent, colour = honest-count status). Not an SPA view; see **Proof Atlas** below. |
@@ -30,16 +30,16 @@ Live at **https://physproof.thisness.us/**
 | `/chsh`, `/darwinism`, `/growth`, `/paper-manifests`, `/explain/spectral-gap` | (`/chsh`, `/darwinism`, `/explain/spectral-gap`: Explore and the Papers gallery reading tools; `/growth`: Explore only; `/paper-manifests`: gallery only; all in Cmd-K) | Standalone explorers and reference pages with the shared satellite chrome: the CHSH and Quantum Darwinism explorers, the library time-lapse, per-paper honest-debt manifests and the four-level spectral-gap explainer. Registered in `dashboard/src/lib/site-registry.js`; menu entries come from `PP_MORE_ROUTES`. |
 | `/story/<key>` | (Papers gallery proof stories) | Milestone proof stories rendered from KV markdown. The key must be registered in `site-registry.js` (for example `/story/fun100`); `/story/wheeler` redirects to `/wheeler-universe`, and an unknown or unsynced key answers `404`. |
 | `/astra-nature` | (Papers gallery essays) | The GPT-6 Astra · Nature companion essay; see the end of this guide. |
-| `/argon` | (URL only) | **PhysProof-Argon**, a separate WebGL2 + WebAssembly 3D client (`dashboard/src/argon/`, bundled to `/argon.js` by the first esbuild stage). It alone is served with `'wasm-unsafe-eval'` added to `script-src` (`withArgonSecurityHeaders` in `index.js`). A `physproof-argon.*` hostname serves it at `/`, and `?classic` on that host returns the normal SPA. The pre-deploy smoke requires `/argon` and a non-trivial `/argon.js`. |
+| `/argon` | (URL only) | **PhysProof-Argon**, a separate WebGL2 + WebAssembly 3D client (`dashboard/src/argon/`, bundled to `/argon.js` by the first esbuild stage). It alone is served with `'wasm-unsafe-eval'` added to `script-src` (`withArgonSecurityHeaders` in `index.js`). Every reading of the Atlas contract (status, kind, trust, empirical bits, sectors, depth) lives in the pure helpers of `argon/decode.js`, tested by `tests/argon-decode.mjs`, which also pins how `app.js` hands them the atlas and the payloads. A `physproof-argon.*` hostname serves it at `/`, and `?classic` on that host returns the normal SPA. |
 | `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (Live journal / heartbeat RSS links, Cmd-K for `/feed.xml`, or URL) | RSS / Atom / heartbeats feeds of recent events. |
 
 Papers have their own routes, catalogued in the Papers gallery and `site-registry.js` rather than in this table. `/paradigm`, `/learn`, `/text` and `/table` have no handler and answer `404`.
 
-Curated critical-path (milestone storyline) edges render in the `--edge-critical` lavender/purple; the **blue/cyan** edges belong to the Imports overlay (the real Lean import DAG). Nodes with `status:"planned"` render with dashed borders.
+Nodes with `status:"planned"` render with dashed borders; edge colours are under **Graph Controls**.
 
 ### Cmd-K command palette (audit follow-up #26)
 
-Press `Cmd-K` (or `Ctrl-K` on Linux/Windows, or `/` anywhere outside a text input) to open a command palette. Searches routes, graph nodes, the first 200 open/stuck sorry entries, glossary entries and the RSS feed. Once the declaration index has loaded, queries of at least two characters also search source files and declarations. Arrow keys navigate, Enter selects, Esc closes. Implemented in `openCommandPalette()` / `renderCommandPaletteResults()` in `client-app.js`.
+Press `Cmd-K` (or `Ctrl-K` on Linux/Windows, or `/` anywhere outside a text input) to open a command palette. Searches routes, graph nodes, the first 200 open/stuck sorry entries, glossary entries and the RSS feed. Once the declaration index has loaded, queries of at least two characters also search source files and declarations. Arrow keys navigate, Enter selects, Esc closes the palette alone. The input is the ARIA combobox and names the selected row as its `aria-activedescendant` (`cmdkSelect()`). Implemented in `openCommandPalette()` / `renderCommandPaletteResults()` in `client-app.js`; its glossary rows come from `PALETTE_GLOSSARY`, the four fields of `GLOSSARY_INDEX` they use.
 
 The honest-count surface is the proof-kind modal documented under **Status Bar** (the proved-stat pill is clickable).
 
@@ -51,11 +51,13 @@ First-visit orientation card on the graph view. One paragraph of value prop and 
 
 `renderHeader()` defines the primary links **Graph / Live / Papers / Atlas** in `navLinks`, alongside Search and **Explore**. The phone bottom-tab bar has **Graph / Live / Journals / Heartbeats / More**; Journals and Heartbeats are subviews of `/live`.
 
-The desktop/tablet Explore popover (`#nav-more-btn`) and phone More sheet (`#tab-more-toggle`) use `renderMoreMenuHtml()` in `client-app.js`. Its Pages section supplies Papers, Atlas, Progress, Analytics and Privacy; the grouped entries come from `PP_MORE_ROUTES`, minus a fixed list in `renderMoreMenuHtml()` (`/paper-manifests`, `/glossary`, `/atlas`, `/progress`, `/roadmap`, `/feed.xml`), and the Docs section from `PP_DOCS`. `PP_READING_TOOL_HREFS` feeds only the Papers gallery's reading-tools section; Roadmap and RSS keep their Live links. Papers and proof stories are catalogued by `PP_PAPERS`, `PP_PILLARS`, `PP_FIRST_PERSON` and `PP_ESSAYS`, not copied into the menu. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo`. Phone, tablet and desktop share this one builder; do not hand-maintain a second menu list.
+The desktop/tablet Explore popover (`#nav-more-btn`) and phone More sheet (`#tab-more-toggle`) use `renderMoreMenuHtml()` in `client-app.js`. Its Pages section supplies Papers, Atlas, Progress, Analytics and Privacy; the grouped entries come from `PP_MORE_ROUTES`, minus a fixed list in `renderMoreMenuHtml()` (`/paper-manifests`, `/glossary`, `/atlas`, `/progress`, `/roadmap`, `/feed.xml`), and the Docs section from `PP_DOCS`. `PP_READING_TOOL_HREFS` feeds only the Papers gallery's reading-tools section; Roadmap and RSS keep their Live links. Papers and proof stories are catalogued by `PP_PAPERS`, `PP_PILLARS`, `PP_FIRST_PERSON` and `PP_ESSAYS`, not copied into the menu. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo`. Phone, tablet and desktop share this one builder; do not hand-maintain a second menu list. Both renderings are disclosures, not ARIA menus: each section is a `role="group"` named by its `.more-label` (label ids prefixed `nav-more` / `tab-more`).
+
+**Keyboard and focus** rules are under "Layout and interactions" in [dashboard/DESIGN.md](../dashboard/DESIGN.md). In `client-app.js`: `topOpenModal()` and `focusAfterModal()` (one Escape per layer, the palette included), `ppFocusKey()` / `ppRefocus()` (focus kept across `renderHeader()`, `renderStats()` and `renderFooter()`), and the bound-once document listeners.
 
 ### Responsive tiers (s851)
 
-Three tiers, defined in `dashboard/src/styles/responsive.js` (`RESPONSIVE_CSS`) and matched in JS by `_isCompact()` / `_isPhone()` in `client-app.js`. `RESPONSIVE_CSS` follows the legacy sheets (theme, base, animations, graph, components, paper, Lean refs), so it beats them at equal specificity. It is not last: the feature sheets, the `#pp-design-system` contract and run-time view CSS come after it and win ties, and the design-system sheet also sets rules at these breakpoints. The full order is under "Shared sources" in [dashboard/DESIGN.md](../dashboard/DESIGN.md).
+Three tiers, defined in `dashboard/src/styles/responsive.js` (`RESPONSIVE_CSS`) and matched in JS by `_isCompact()` / `_isPhone()` in `client-app.js`. `RESPONSIVE_CSS` follows the legacy sheets, so it beats them at equal specificity; the feature sheets, the `#pp-design-system` contract (which also sets rules at these breakpoints) and run-time view CSS follow it and win ties. The full order is under "Shared sources" in [dashboard/DESIGN.md](../dashboard/DESIGN.md).
 
 | Tier | Width | Navigation | Live view | Graph |
 |------|-------|-----------|-----------|-------|
@@ -67,16 +69,16 @@ Three tiers, defined in `dashboard/src/styles/responsive.js` (`RESPONSIVE_CSS`) 
 Load-bearing invariants:
 
 - **`#content` is the ONE scroll container at ≤1023.** Everything inside it flows; nothing else may clip. `renderCurrentView()` writes inline `overflow`/`padding` only on desktop.
-- **Live frames are grid cells, never banners (2026-10-05).** `/live` has a one-row toolbar (`#session-continuity-controls`: Session / Investigation / Reader focus / Refresh) and four frames that are direct children of `.main`, placed by `grid-area` in `styles/base.js`: `.journal-panel`, `.feed`, `.heartbeats-panel` and the session-continuity **Context** frame (`.sc-context`: target, latest finding, pending check, decision history). Context's row is `fit-content(50%)` at ≥ 1280 and `fit-content(35%)` in the quadrants and scrolls inside; its header button (`#sc-context-toggle`) collapses it, remembered per tier in `localStorage['physproof.live.context.{wide,compact}']` (open on desktop, collapsed on compact by default). A banner above the grid would grow with the records and squeeze the other frames. Reader focus keeps its context in a toolbar `<details>` capped at 45vh. `tests/session-continuity-browser.js` asserts the geometry at 1440×1000, 1280×720, 1920×1080 and 1100×800.
+- **Live frames are grid cells, never banners.** `/live` has a one-row toolbar (`#session-continuity-controls`: Session / Investigation / Reader focus / Refresh) and four frames that are direct children of `.main`, placed by `grid-area` in `styles/base.js`: `.journal-panel`, `.feed`, `.heartbeats-panel` and the session-continuity **Context** frame (`.sc-context`: target, latest finding, pending check, decision history). Context's row is `fit-content(50%)` at ≥ 1280 and `fit-content(35%)` in the quadrants and scrolls inside; its header button (`#sc-context-toggle`) collapses it, remembered per tier in `localStorage['physproof.live.context.{wide,compact}']` (open on desktop, collapsed on compact by default). A banner above the grid would grow and squeeze the frames. Reader focus keeps its context in a toolbar `<details>` capped at 45vh. `tests/session-continuity-browser.js` asserts the geometry at 1440×1000, 1280×720, 1920×1080 and 1100×800.
 - **Sub-views** are `body.mobile-view-{live,journals,heartbeats}`, set by `navigateTo` whenever `_isCompact()`. Two controls write the same state and `_syncSubviewControls()` keeps both marked.
 - **Graph mode** is `body.graph-svg-mode` + `localStorage['physproof.graph.mode']`. `renderGraph()` gates on `_svgGraphActive()`, so a phone that never opts in still builds no SVG, and switching back to List frees it.
 - **Type floors**: 11 px labels / 12 px prose at ≤1023, one step larger on phone, as two grouped blocks in `responsive.js`. Two documented exceptions stay small: micro-labels printed inside 14–16 px bars, and SVG text (artwork legibility is the portrait mobile twin — `docs/SVG-PROTOCOL.md`). The inline-size catch-all carries `:not(svg *)` for that reason: SVG text is sized by a font-size *attribute* in viewBox units, and forcing CSS px on it breaks the composed layout rather than enlarging anything.
 
-- **A flex child will not shrink below its content unless you say `min-height: 0`.** The default `min-height: auto` caused both overlap (tablet `/live` panels painting over each other) and clipping (an `overflow: auto` body in the `/atlas` guide card that never scrolled). Whenever an `overflow: auto` element lives inside a flex column with a bounded height, each ancestor on that flex chain needs `min-height: 0` (or `min-width: 0` in a row), or the scroll silently never engages.
+- **A flex child will not shrink below its content without `min-height: 0`.** The default `auto` caused overlap (tablet `/live` panels painting over each other) and clipping (an `/atlas` guide card that never scrolled). An `overflow: auto` element in a bounded flex column needs `min-height: 0` (or `min-width: 0` in a row) on every ancestor in that flex chain, or it silently never scrolls.
 - **A probe that measures absent chrome reports a passing number.** A standalone page such as `/atlas` has no `#header`, so the header-budget gate once read 0 px there and passed. Assert that the measured subject exists (or that the route declares it has none) before trusting the number.
 - **Landscape is a tier the width breakpoints cannot express.** A rotated phone matches the tablet width while its header can fill most of the screen. Height problems need `@media (max-width: 1023px) and (max-height: 500px)`; the CSS, the JS (`isCompactViewport()`) and the audit harness (`short` flag) share that 500 px threshold on purpose, so a disagreement between them is a real signal. On a short viewport give up **content** (subtitle, identity chips, expanded stats, all still in More → Docs), never **reach**: the 44 px tap target holds at every tier.
 
-**Verify with `make mobile-audit`** (working-tree shell + live production data, no deploy) and `make mobile-audit-prod` (what is actually live, `--gate`). `--widths` accepts `WxH` pairs as well as bare widths, and the default sweep ships three landscape phones (844x390, 740x360, 932x430) — a width-only sweep certifies only the axis it varies. A green build does not prove a stylesheet survived (s584: an even pair of backticks in a CSS comment evaluated the whole stylesheet to `0`). Check 9 of `validate-dashboard-js.js` now imports every `*_CSS` export and fails on that, but only a render proves the layout.
+**Verify with `make mobile-audit`** (working-tree shell + live production data, no deploy) and `make mobile-audit-prod` (what is actually live, `--gate`). `--widths` accepts `WxH` pairs as well as bare widths, and the default sweep ships three landscape phones (844x390, 740x360, 932x430) — a width-only sweep certifies only the axis it varies. A green build does not prove a stylesheet survived (the s584 incident below, now Check 9); only a render proves the layout.
 
 ### Status Bar
 
@@ -180,8 +182,7 @@ The idle count reads `stats.total`, which includes orphaned records, so it can b
 `/progress` complements the proof totals with six evidence-backed views: axiom
 retirement dividends, landmark assumption stacks, reviewed mathematical scope
 gains, compiler-observed reuse, recorded frontier movement, and verified dead
-ends. **Progress** is in Explore and phone More; the Live status row carries
-the latest-session summary and a Progress link.
+ends.
 
 `data/progress-evidence.json` holds reviewed annotations and historical revision
 references. `scripts/build-progress-observatory.py` joins them to source
@@ -209,7 +210,7 @@ tests; the existing smoke test mocks API responses and cannot verify live data.
 
 ### Proof Cascade Ripple
 
-`window.triggerCascadeRipple(nodeId)` runs a breadth-first walk from a graph node to depth 6 and draws an expanding `.cascade-ripple-ring` (`cascadeRippleExpand`) on each reached node, 190 ms per hop. It walks downstream edges, or upstream prerequisites when the node has none, and rewrites the banner headline (`#lh-headline-text`) with the reach. It is started by the banner's **Cascade Ripple** button and the inspect header's cascade button (`triggerCascadeFromBtn`), and by **Surprise Me** (`rollProofOracle`). Nothing triggers it automatically: the call on incoming `proved` events sits in the Live-only incremental path, where no graph is drawn. An older `function triggerCascadeRipple` (and an older `function renderLighthouse`) earlier in `client-app.js` is shadowed by the later `window.*` assignment and never runs.
+`window.triggerCascadeRipple(nodeId)` walks breadth-first from a graph node to depth 6 (downstream, or upstream prerequisites when there are none), draws an expanding `.cascade-ripple-ring` (`cascadeRippleExpand`) on each reached node, 190 ms per hop, and writes the reach into the banner headline (`#lh-headline-text`). The banner's **Cascade Ripple** button, the inspect header's cascade button (`triggerCascadeFromBtn`) and **Surprise Me** (`rollProofOracle`) start it. Nothing starts it automatically: the call on incoming `proved` events sits in the Live-only incremental path, which draws no graph. Older `function triggerCascadeRipple` and `function renderLighthouse` declarations earlier in `client-app.js` are shadowed by the `window.*` assignments and never run.
 
 ### Footer
 
@@ -234,7 +235,7 @@ The top strip of the graph view exposes four axes of rearrangement:
 
 To add a pillar for a new cluster of files: add a regex rule *before* the catch-all rule at the end of `SEMANTIC_PATH_RULES`, ordered most-specific-first. The UNASSIGNED band on the Pillar lens is the honest rendering of anything still matching the catch-all — if you see nodes there, the path table has a gap, not the pillar-lens code. `make graph-audit` warns whenever a subtree falls through to the catch-all.
 
-**Troubleshooting "the button lit up and did nothing":** every control writes state (`GRAPH_FILTERS`, `GRAPH_OVERLAYS` such as `GRAPH_OVERLAYS.sorryDeps`, `showTimeline`). The failure mode we've hit twice now is: state toggles, the button shows active, but no render-side code reads the state. If you change a toggle and the graph looks identical, grep `GRAPH_FILTERS` / `GRAPH_OVERLAYS.sorryDeps` / etc. inside `_renderGraphInner` and `getNodeStyle` — if the only hits are in the toggle function itself, the render path is missing the read.
+**Troubleshooting "the button lit up and did nothing":** every control writes state (`GRAPH_FILTERS`, `GRAPH_OVERLAYS` such as `.sorryDeps`, `showTimeline`), and twice a toggle showed active while no render code read its state. Grep the state name inside `_renderGraphInner` and `getNodeStyle`; if only the toggle function hits, the render path is missing the read.
 
 ### Node Inspect Panel
 
@@ -290,15 +291,15 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
 
 ### Code, deploy and data
 
-- **Code**: `dashboard/src/` Cloudflare Worker, bundled by `dashboard/esbuild.config.mjs` into `dashboard/dist/index.js`. `index.js` is the request router (routes, redirects, standalone pages, SPA shell); `api/routes.js` handles most of `/api/*`, `api/atlas.js` serves `/api/atlas/*`, and `index.js` itself answers `/api/openai-math` and `/api/unified-validation`. `html/shell.js` assembles the SPA shell; graph / live / inspect logic is the `CLIENT_APP_JS` template in `html/client-app.js`, with further runtime fragments and standalone pages in `html/*.js`. Shared helpers are in `lib/`, stylesheets in `styles/`, the Proof Atlas in `atlas/`, the Argon client in `argon/`, and bundled papers in `assets/`.
-- **Security:** All HTML template variables escaped via `escapeHtml()`. Write endpoints enforce 120 req/min rate limiting (`checkRateLimit` in `dashboard/src/api/routes.js`). Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
+- **Code**: `dashboard/src/` Cloudflare Worker, bundled by `dashboard/esbuild.config.mjs` into `dashboard/dist/index.js`. `index.js` is the request router (routes, redirects, standalone pages, SPA shell); `api/routes.js` handles most of `/api/*`, `api/atlas.js` serves `/api/atlas/*`, and `index.js` itself answers `/api/openai-math` and `/api/unified-validation`. `html/shell.js` assembles the SPA shell; graph / live / inspect logic is the `CLIENT_APP_JS` template in `html/client-app.js`, with further runtime fragments and standalone pages in `html/*.js`. Shared helpers are in `lib/` (`lib/http.js`: `etagMatches`, `fnv1aHex`, `escapeHtml`, `securityHeaders`), stylesheets in `styles/`, the Proof Atlas in `atlas/`, the Argon client in `argon/`, and bundled papers in `assets/`.
+- **Security:** All HTML template variables escaped via `escapeHtml()`; HTML routes, `/api/paper` included, carry `securityHeaders` (CSP, `frame-ancestors 'self'`). Write endpoints are rate limited (see **API Endpoints**). Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
 - **Deploy (named integrator only)**: `make deploy` runs `scripts/deploy-dashboard.sh`, which uploads `dashboard/dist/index.js` through the Cloudflare API directly (NOT `wrangler deploy`; see **Deploy Pipeline** below for its stages). Credentials are passed via temp file, never CLI args, so they never appear in `ps aux`.
   - **Credential resolution is four layers, and the first three are non-interactive** (s820), so an unattended deploy never blocks on a human:
     1. env var (`CF_API_TOKEN`, or the deprecated `CF_API_KEY`) from the shell or `.env`
     2. **credentials file** — `$PHYSPROOF_CRED_FILE`, default `~/.config/physproof/deploy.env`, mode 0600
     3. system keyring via `secret-tool`
     4. 1Password `op` CLI — **interactive**, last resort only
-  - Layer 2 is the one that makes unattended deploys reliable: the keyring needs a live keyring daemon on `DBUS_SESSION_BUS_ADDRESS` and an unlocked wallet, which cron runs, systemd units, detached loops and post-reboot deploys lack, while a plain 0600 file has no such dependency. Having the file is not publication authorization: under [AGENTS.md](../AGENTS.md), only the named integrator publishes landed code from the canonical checkout.
+  - Layer 2 makes unattended deploys reliable: the keyring needs a keyring daemon on `DBUS_SESSION_BUS_ADDRESS` and an unlocked wallet, which cron, systemd units, detached loops and post-reboot deploys lack; a 0600 file needs neither. Having the file is not publication authorization: under [AGENTS.md](../AGENTS.md), only the named integrator publishes landed code from the canonical checkout.
   - The file holds a **scoped** token only — Workers Scripts:Edit + Workers KV Storage:Edit on this account, nothing else. The Global API Key is deliberately never written to disk: it cannot be scoped and controls DNS, tunnels and billing. It stays in the keyring / 1Password as a manual fallback.
   - A successful layer-4 `op` fetch auto-caches into *both* the keyring and the file, so the interactive path heals itself into a permanent one. Every `op` call is `timeout`-bounded — on a locked vault `op` blocks indefinitely rather than failing.
   - Rotating or revoking: mint a replacement at <https://dash.cloudflare.com/profile/api-tokens>, write it to `~/.config/physproof/deploy.env` as `CF_API_TOKEN=…`, and `chmod 600`. Wipe caches with `rm -f ~/.config/physproof/deploy.env` and `secret-tool clear service physproof-deploy key cf_api_token`.
@@ -308,15 +309,15 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
   - references and narratives (parsed from Lean source), Mathlib imports, the Lean file index
   - the `intelligence` object served by `/api/intelligence`: priority, triage, sketches, strategies, axiom stratification, conditional form, proof kinds, honesty and rigor self-tests, the experiment benchmark, contagion heatmap, file confidence and more (read the `intelligence[...]` assignments in the script for the current list)
   - progress, session continuity, lessons, briefing, paper currentness and `ROADMAP.md`
-  - CLAUDE.md, Claude.Nature, README.md (first 50,000 characters), the milestone essays and the reference docs that `/api/doc` serves (first 100,000 characters each)
+  - CLAUDE.md (first 130,000 characters), Claude.Nature, README.md (first 100,000 characters) and the reference docs that `/api/doc` serves (first 150,000 each; `tests/push-dashboard-doc-cuts.py` fails when a tracked doc outgrows its cut), and the milestone essays
   - heartbeats
-  - then every `JOURNAL/session-*.md`, POSTed to `/api/session` in sequential chunks (the proved count comes from a `sorrys_proved` frontmatter field when present, else from sections such as `## Sorry status changes`)
+  - then the `JOURNAL/session-*.md` journals, POSTed to `/api/session` in sequential chunks (the proved count comes from a `sorrys_proved` frontmatter field when present, else from sections such as `## Sorry status changes`). Only changed sessions go, plus the newest: one is re-sent when its digest differs from this checkout's record for that dashboard (`git rev-parse --git-path physproof-journal-push.json`), or `/api/sessions` lacks it or shows another goal or count. No record (a fresh clone or worktree) or an unreadable index sends every journal. A failed chunk, or a newest journal the dashboard lacks, exits 1 (`tests/push-dashboard-journals.py`).
 - **Deploy-only data**: Lean source files (`lean-file:*`, served by `/api/file`), `.decl-index.json`, papers from `.papers-db` and the Proof Atlas are written to KV only by `make deploy`, so after a data-only sync they lag until the next deploy.
 - `emit.sh` pushes live events to `/api/event`.
 - **Diagnostics**: `lean-oracle.sh` for rich build feedback (`make check F=...`).
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration, propagates blockedBy, derives node status. Database writes validated with backup/restore.
 - **Claude.Nature.md auto-sync**: `scripts/sync-nature.sh` POSTs the payload built by `scripts/_nature_meta.py` to `/api/claude-nature` from a temp file (`--data-binary @<tmpfile>`). The post-commit hook runs it in the background when `Claude.Nature.md` changes, deduplicated by content hash (`.sync-nature.last-hash`). It is idempotent, so `bash scripts/sync-nature.sh` is also the manual fix; log in `.sync-nature.log`.
-- **Heartbeats auto-sync (s575)**: `heartbeats.md` is the single source of heartbeats. `scripts/extract-heartbeats.py` parses it into `heartbeats.json`; `scripts/sync-heartbeats.sh` POSTs that to `/api/heartbeats` (KV key `heartbeats`), and `push-dashboard.sh` also folds it into the `/api/sync` payload. The Live **Heartbeats** frame and the `Claude.Nature.md` modal render from `/api/heartbeats`, drawing inline `<svg>` via DOMPurify. The post-commit hook runs `sync-heartbeats.sh` when a commit touches `heartbeats.md` (deduplicated via `.sync-heartbeats.last-hash`).
+- **Heartbeats auto-sync (s575)**: `heartbeats.md` is the single source of heartbeats. `scripts/extract-heartbeats.py` parses it into `heartbeats.json`; `scripts/sync-heartbeats.sh` POSTs that to `/api/heartbeats` (KV key `heartbeats`), and `push-dashboard.sh` also folds it into the `/api/sync` payload. The Live **Heartbeats** frame and the `Claude.Nature.md` modal render from `/api/heartbeats`, drawing inline `<svg>` via DOMPurify. The post-commit hook runs `sync-heartbeats.sh` when a commit touches `heartbeats.md` (deduplicated via `.sync-heartbeats.last-hash`). The Worker answers 413 to a body over 16 MiB (UTF-16 units); past 85% of that cap the script warns on stderr and logs `WARN near-cap` without failing, and `tests/heartbeats-post-cap.mjs` keeps the two caps equal.
 - **Hypothesis annotations**: `make docs` fetches from Hypothesis via `fetch-hypothesis-docs.py`. Session start attempts to fetch but this is optional (fails silently if unavailable).
 
 ## Source Viewer & Reference Linking (s744)
@@ -363,10 +364,12 @@ enhancement, viewer render, outline, history, honesty marks and the palette. Scr
 
 ## Dashboard Smoke Test
 
-Run `node scripts/validate-dashboard-js.js` (about a second, no build) after every edit under `dashboard/src`, and `node tests/dashboard-smoke.js` before and after every dashboard edit. The smoke test is the browser gate: pass before commit. `make test-dashboard` runs the validator and the fast offline dashboard tests (no build, browser or network); `make test` includes it.
+Run `node scripts/validate-dashboard-js.js` (about a second, no build) after every edit under `dashboard/src`, and `node tests/dashboard-smoke.js` before and after every dashboard edit and before `make deploy`. The smoke test is the browser gate: pass before commit. `make test-dashboard` runs the validator and the fast offline dashboard tests (no build, browser or network); `make test` includes it.
+
+**Focused regressions (2026-10-31).** Offline: `tests/dashboard-etag-revalidation.mjs` (every 304 route, `/api/state` telemetry and settling), `tests/dashboard-write-guards.mjs` (missing `SYNC_KEY`, the `/api/sync` cap, the limiter, the retired `/api/data/*`), `tests/dashboard-api-headers.mjs`, `tests/heartbeats-post-cap.mjs`, `tests/spa-client-regressions.mjs`, `tests/atlas-gloss-terms.mjs`, `tests/deploy-smoke-teardown.py`, `tests/push-dashboard-journals.py`, `tests/push-dashboard-doc-cuts.py` and `tests/push-sync-key-stdin.py`. `tests/dashboard-worker-memos.mjs` needs a built `dist/index.js`. `tests/spa-header-browser.mjs` and `tests/spa-a11y-browser.mjs` drive Puppeteer on the SPA built from source, with no port or build.
 
 **Process** (Puppeteer):
-1. Start `wrangler dev` in `dashboard/` (it serves the existing `dist/index.js`, so build first)
+1. Start `wrangler dev --config ./wrangler.toml --port 8787 --var SYNC_KEY:<per-run token>` in `dashboard/` (it serves the existing `dist/index.js`, so build first). An authenticated `DELETE /api/session/<token>` must then answer 404 "Session not found", which only the server this run started can do (nothing is deleted); a wrangler that exits, or another server on 8787, fails the run
 2. Load `http://localhost:8787/`
 3. Wait 5 seconds for client-side JS rendering
 4. Screenshots to `tests/dashboard-screenshot.png` + narrative/D3/contradiction variants
@@ -401,21 +404,10 @@ The gate and browser-selection regressions run via
 `python3 tests/deploy-browser-gate.py` and
 `node tests/dashboard-browser-selection.js`, also included in `make test`.
 
-**Puppeteer launch args** (required for Chrome 131+):
-```javascript
-puppeteer.launch({
-  headless: true,
-  args: [
-    '--no-sandbox', '--disable-setuid-sandbox',
-    '--disable-dev-shm-usage', '--disable-gpu',
-    '--use-gl=swiftshader',  // REQUIRED: Vulkan/EGL fails, SwiftShader provides software GL
-  ],
-});
-```
+**Puppeteer launch args** (required for Chrome 131+): `headless: true` with `--no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu --use-gl=swiftshader`. SwiftShader is required: Vulkan/EGL fails, and it provides software GL.
 
 **Setup:** `cd tests && npm ci` (`tests/package.json` and its lockfile pin Puppeteer).
 
-**When to run:** Before any dashboard edit, after every edit, before `make deploy`.
 
 ## Deploy Pipeline
 
@@ -427,10 +419,10 @@ puppeteer.launch({
 4. **Optional glossary gate.** `check-glossary-publication.py` runs when `PHYSPROOF_GLOSSARY_STRATEGY_SHA256` is set.
 5. **Layer 1:** `scripts/validate-dashboard-js.js` (see **JavaScript / HTML Editing Rules**). Check 7 renders `buildSpaHtml` in-process and V8-parses every inline `<script>` the SPA serves.
 6. **Layer 1.5:** the narrative-overclaim gate, `narrative-audit.py --gate` (`SKIP_NARRATIVE_GATE=1` bypasses it).
-7. **Layer 2:** Worker startup smoke. `wrangler dev --config ./wrangler.toml` on `PHYSPROOF_SMOKE_PORT` (default 8788) must serve the SPA, the `/atlas` shell with its script tag, the `/argon` shell and a non-trivial `/argon.js`. `SKIP_PREDEPLOY_SMOKE=1` continues past a failure and relies on post-deploy verification.
-8. **Credentials** (the four layers above); `atlas_legacy_retention.py` then pins the frozen v1 Atlas bundle, and an authorized Workers API GET checks the credential.
-9. **Atlas publication.** The v2 blobs and finally `atlas:manifest:v2` are written; any failure, here or in the v1 retention, blocks the Worker upload.
-10. **Worker upload.** The ordering check runs again, then a `PUT` to the Workers scripts API uploads `dist/index.js`. That second check comes after step 9, so a refusal here leaves the new v2 manifest live.
+7. **Layer 2:** Worker startup smoke on `PHYSPROOF_SMOKE_PORT` (default 8788). The port must be free: any probe result but connection refused (curl exit 7) fails before wrangler starts. `wrangler dev --config ./wrangler.toml` must then serve the SPA, the `/atlas` shell with its script tag, the `/argon` shell and a non-trivial `/argon.js`; a wrangler that exits mid-test while something still answers fails. One EXIT trap stops wrangler and removes the credential and probe temp files. `SKIP_PREDEPLOY_SMOKE=1` continues past a failure and relies on post-deploy verification.
+8. **Credentials** (the four layers above); an authorized Workers API GET checks the credential.
+9. **Atlas publication.** The ordering check runs a second time, before the first KV write; then the v2 blobs and finally `atlas:manifest:v2` are written. Any failure blocks the Worker upload, and a `kv-manifest.txt` naming the retired v1 key `atlas:manifest` is refused.
+10. **Worker upload.** A third ordering check, then a `PUT` to the Workers scripts API uploads `dist/index.js`. A refusal here comes after step 9, so its message names the Atlas hash already live and asks for a redeploy of the live revision.
 11. **Extra Workers.** The same bundle and KV binding go to each Worker named in `PHYSPROOF_EXTRA_WORKERS` (default `physproof-argon`, which serves `physproof-argon.thisness.us`); set it empty to skip. A failure only warns.
 12. **Supporting KV data:** CLAUDE.md, changed `.lean` files (incremental via `.last-lean-sync`; `FORCE_FULL_LEAN_SYNC=1` re-sends all, `SKIP_LEAN_SYNC=1` skips them), the declaration index and papers.
 13. **Search index.** `build-search-index.py` rebuilds the live index from the deployed sources, sharding it through `POST /api/search-index-shard` once it outgrows one KV value. A failure only warns and leaves the old index live.
@@ -445,10 +437,10 @@ After the Cloudflare API upload, the deploy script runs five layers against prod
 | **Layer 1** | `curl` HTML structure | `app-shell`, `header`, `content` IDs present (informational only) |
 | **Layer 2** | Extract the largest inline `<script>` from the live page, run it through V8 `vm.Script` | No syntax errors |
 | **Layer 3** | Puppeteer smoke test against production (`--skip-server`) | Exit 0, no hard failure, one PASS for each core shell check, completion summary |
-| **Layer 4** | API probes after the data sync | `/api/state`, `/api/heartbeats`, `/heartbeats.xml`, `/api/atlas/manifest/v2`, `/api/intelligence`, `/api/progress`, `/api/roadmap`, `/api/session-continuity`, `/api/universe-metrics` and the newest `/api/session/<n>` answer 200 with the right shape; the v2 manifest hash equals the preflight hash; `/api/atlas/bin/<hash>` answers 200, `Content-Encoding: gzip`, within the gzip budget; `/argon` and each extra Worker's host are probed, warning only |
+| **Layer 4** | API probes after the data sync | `/api/state`, `/api/heartbeats`, `/heartbeats.xml`, `/api/atlas/manifest/v2`, `/api/intelligence`, `/api/progress`, `/api/roadmap`, `/api/session-continuity`, `/api/universe-metrics` and the newest `/api/session/<n>` answer 200 with the right shape; the v2 manifest hash equals the preflight hash; `/api/atlas/bin/<hash>` answers 200, `Content-Encoding: gzip`, within the gzip budget; `/argon` and each extra Worker's host are probed, warning only; `check-atlas-publication.py` reads back the manifest, binary and every detail shard and matches them to `.proof-atlas` (exit 3, an unreachable site, gets one retry after 3 s) |
 | **Layer 5** | Header freshness, `check-dashboard-freshness.py --tier full` | Every header stat live equals what was shipped and a fresh re-derivation |
 
-Layer 1 warnings are expected during edge propagation. A Layer 2 syntax error, any Layer 3–5 failure, a failed data sync or any failed KV write fails the verdict, and the script exits 2. The atlas gzip budget lives in three places that must agree: `GZ_BUDGET` in `build-proof-atlas.py`, `graph-audit.py` and this Layer 4 check; `tests/atlas-budget-agreement.mjs` compares them.
+Layer 1 warnings are expected during edge propagation. A failed extra Worker or search-index rebuild only warns, and the verdict line names it. A Layer 2 syntax error, any Layer 3–5 failure, a failed data sync or any failed KV write fails the verdict, and the script exits 2. The atlas gzip budget lives in three places that must agree: `GZ_BUDGET` in `build-proof-atlas.py`, `graph-audit.py` and this Layer 4 check; `tests/atlas-budget-agreement.mjs` compares them.
 
 ## Proof Atlas (`/atlas`, session 851)
 
@@ -456,17 +448,17 @@ The declaration-level graph. Everything is in `dashboard/src/atlas/` (ES modules
 
 **Data.** `make atlas` (or the deploy step) runs `scripts/build-proof-atlas.py`, which reads the `.ilean` files Lean writes on every build (`.lake/build/lib/lean/PhysProof/**/*.ilean` — each usage carries its enclosing declaration, so declaration→declaration edges come from the compiler, not from a scan), joins them to `.decl-index.json` by `(file, selection line + 1)` (ilean lines are 0-based), and folds in `.signature-registry` (statements), `.axiom-closure-census.json` (per-declaration axiom closure → status/trust), `.sorry-db` (proof kind, sorry status, attempt sessions), `.narratives-db` / in-source `PLAIN` blocks (plain-language glosses), docstrings from source, and git history (birth session per file). It writes `.proof-atlas/` (gitignored): `atlas-<hash>.bin(.gz)`, `manifest.json`, `detail-<hash>-d<k>.json` per continent, `report.json` (join rates, orphan targets, catch-all pressure, SCCs, histograms, coverage), `kv-manifest.txt`. Continents are curated in `scripts/atlas-regions.json`; the fine-grained clusters come from the same `SEMANTIC_PATH_RULES` the Graph view uses (read via `scripts/graph-audit.py`), and every cluster must map to exactly one continent (build + `make graph-audit` enforce it). Binary contract: `dashboard/src/atlas/data/format.js` ↔ `scripts/atlas_format.py`, mirrored and round-trip tested by `node tests/atlas-format-roundtrip.mjs [.proof-atlas]`.
 
-**Freshness (s911).** The atlas requires the paired `.axiom-closure-census.json` and `.axiom-closure-pure.json`: the same Lean source timestamp, consistent counts, and current Lean source. Missing or invalid pairs trigger a fresh kernel query, even on an otherwise cached atlas build; failed queries stop the build. The census selects declarations by their defining `PhysProof` module, including declarations outside the `PhysProof` namespace such as `bells_theorem`. Generated helpers belong to the census population; source declarations belong to the atlas population, so their totals need not match. The freshness check includes the root `PhysProof.lean` / `PhysProof.ilean` pair as well as modules under `PhysProof/`; the root controls which modules the census imports. Production preflight rejects stale or missing `.ilean` files before deploying code; the diagnostic `--allow-stale` option is never used by deployment.
+**Freshness (s911).** The atlas requires the paired `.axiom-closure-census.json` and `.axiom-closure-pure.json`: the same Lean source timestamp, consistent counts, and current Lean source. A missing or invalid pair triggers a fresh kernel query, even on an otherwise cached build; a failed query stops the build. The census selects declarations by defining `PhysProof` module, including ones outside the namespace such as `bells_theorem`; it counts generated helpers and the atlas counts source declarations, so totals need not match. The check covers the root `PhysProof.lean` / `PhysProof.ilean` pair, which controls what the census imports, as well as the modules under `PhysProof/`. Production preflight rejects stale or missing `.ilean` files before deploying code; the diagnostic `--allow-stale` option is never used by deployment.
 
 The shared `scripts/refresh-dashboard-metrics.sh` runs before both deployment's atlas construction and state synchronization. It scans source, runs the honesty detectors and classifier in order, refreshes imports, empirical rows, axiom levels, trust weights, references and signature excerpts, and rebuilds the declaration index after its inputs. Internal names excluded by the kernel census retain an explicit uncensused status; that label alone does not imply the source is newer than the census.
 
 The publication hash covers the binary and canonical, region-ordered detail shards, excluding each shard's self-referential hash field. A source-excerpt, docstring, gloss or provenance edit therefore gets a new immutable address even when every binary graph section stays identical. Source `PLAIN` blocks are read from the entire file. The inspector distinguishes estimated file-origin sessions from recorded last-commit dates and subjects.
 
-**Serving.** `esbuild.config.mjs` runs two stages: the atlas client bundles first (iife, minified) and is exposed to the Worker build as the virtual modules `atlas:client` / `atlas:hash`; `dashboard/src/atlas/shell.js` builds the HTML shell and `serve.js` exports it to the Worker. Routes in `dashboard/src/index.js`: `/atlas` (HTML, `max-age=60`, swr 1 h) and `/atlas/atlas.<hash>.js` (immutable); data routes in `dashboard/src/api/atlas.js`. The client reads `/api/atlas/manifest/v2` (KV `atlas:manifest:v2`), then `/api/atlas/bin/<hash>` (`atlas:bin:<hash>`) and `/api/atlas/detail/<hash>/d<k>` (`atlas:detail:<hash>:d<k>`); `format.js` `ROUTES` / `KV_KEYS` is the contract. `scripts/deploy-dashboard.sh` writes them after strict source preflight: hashed blobs with a 180-day TTL, the v2 manifest last. A failed blob upload keeps the previous complete atlas and blocks the Worker upload. The unversioned `/api/atlas/manifest` (KV `atlas:manifest`) is the frozen v1 snapshot kept for cached v1 clients; the deploy never rewrites it, and [ATLAS-COMPRESSION.md](ATLAS-COMPRESSION.md) covers that retention and the v2 encoding. The atlas bundle loads no CDN script, WASM or blob worker; the page is served with the site-wide CSP from `securityHeaders` in `index.js` (only `/argon` adds `'wasm-unsafe-eval'`).
+**Serving.** `esbuild.config.mjs` runs two stages: the atlas client bundles first (iife, minified) and is exposed to the Worker build as the virtual modules `atlas:client` / `atlas:hash`; `dashboard/src/atlas/shell.js` builds the HTML shell and `serve.js` exports it to the Worker. Routes in `dashboard/src/index.js`: `/atlas` (HTML, `max-age=60`, swr 1 h) and `/atlas/atlas.<hash>.js` (immutable); data routes in `dashboard/src/api/atlas.js`. The client reads `/api/atlas/manifest/v2` (KV `atlas:manifest:v2`), then `/api/atlas/bin/<hash>` (`atlas:bin:<hash>`) and `/api/atlas/detail/<hash>/d<k>` (`atlas:detail:<hash>:d<k>`); `format.js` `ROUTES` / `KV_KEYS` is the contract. `scripts/deploy-dashboard.sh` writes them after strict source preflight: hashed blobs with a 180-day TTL, the v2 manifest last. A failed blob upload keeps the previous complete atlas and blocks the Worker upload. The v1 route `/api/atlas/manifest` is retired and answers 404 without reading KV; its frozen keys stay in KV, unread ([ATLAS-COMPRESSION.md](ATLAS-COMPRESSION.md) covers this and the v2 encoding). The atlas bundle loads no CDN script, WASM or blob worker; the page is served with the site-wide CSP (`securityHeaders` in `lib/http.js`; only `/argon` adds `'wasm-unsafe-eval'`).
 
-**Verification.** `node tests/atlas-format-roundtrip.mjs .proof-atlas` (contract), `node tests/atlas-render.mjs [--data DIR] [--require-gl]` (offline headless render: no console errors, points lit, labels placed, inspect panel for a random sample of declarations, band screenshots, and the no-WebGL fallback), `node tests/dashboard-smoke.js` (ATLAS-01..06 section — names deliberately avoid the three tokens Layer 3 greps), `node tests/dashboard-mobile-audit.js --routes /atlas`, `make graph-audit` (`check_atlas_report`). Performance budget: 60 fps at the full graph on an integrated GPU, ≤ 1 pick readback per frame, payload ≤ 1 MiB gzipped.
+**Verification.** `node tests/atlas-format-roundtrip.mjs .proof-atlas` (contract), `node tests/atlas-render.mjs [--data DIR] [--require-gl]` (offline headless render: no console errors, points lit, labels placed, inspect panel for a random sample of declarations, band screenshots, and the no-WebGL fallback), `node tests/dashboard-smoke.js` (ATLAS-01..06 section — names deliberately avoid the three tokens Layer 3 greps), `node tests/dashboard-mobile-audit.js --routes /atlas`, `make graph-audit` (`check_atlas_report`), `node tests/atlas-verdict.mjs` (the hover, inspector, legend and GLSL verdicts all read `data/verdict.js`). Performance budget: 60 fps at the full graph on an integrated GPU, ≤ 1 pick readback per frame, payload ≤ 1 MiB gzipped.
 
-**Blueprint pass (s856).** The atlas annotates itself like an engineering drawing: a margin title block, general notes, an always-on legend, a revision table that clicks through to the time-lapse, depth rings, a citable zone grid (`?zone=QFT/4`), lettered callouts (`manifest.callouts`) and a two-channel node encoding (fill = honesty, ring = census/statement health). It adds the **frontier lens** (`?lens=frontier`: not yet proved, but every prerequisite is), the cyanotype **blueprint stage** (`?stage=blueprint`; galaxy is the default), **the Book** (`?book=1`, the Book button or `B`: one chapter per continent) and **guided tours** (`?tour=<id>&stop=<n>`). Every manifest field these read is optional, and the client hides a feature whose field is absent. `NAMED_PATHWAYS` is parsed out of `client-app.js` at build time; `make graph-audit` errors if the manifest's pathway list drifts from it. **Boot preloads**: the Worker adds script, manifest and bin preloads to `/atlas` at request time (`atlasHtmlWithBin` in `serve.js`, from a 60 s memoised KV read). Curated `data-gloss` terms show glossary excerpts baked at build time by `scripts/atlas-gloss-gen.mjs`. Module-level detail is in `dashboard/src/atlas/README.md`.
+**Blueprint pass (s856).** The atlas annotates itself like an engineering drawing: a margin title block, general notes, an always-on legend, a revision table that clicks through to the time-lapse, depth rings, a citable zone grid (`?zone=QFT/4`), lettered callouts (`manifest.callouts`) and a two-channel node encoding (fill = honesty, ring = census/statement health). It adds the **frontier lens** (`?lens=frontier`: not yet proved, but every prerequisite is), the cyanotype **blueprint stage** (`?stage=blueprint`; galaxy is the default), **the Book** (`?book=1`, the Book button or `B`: one chapter per continent) and **guided tours** (`?tour=<id>&stop=<n>`). Every manifest field these read is optional, and the client hides a feature whose field is absent. `NAMED_PATHWAYS` is parsed out of `client-app.js` at build time; `make graph-audit` errors if the manifest's pathway list drifts from it. **Boot preloads**: the Worker adds script, manifest and bin preloads to `/atlas` at request time (`atlasHtmlWithBin` in `serve.js`, from a 60 s memoised KV read). Curated `data-gloss` terms open in the shared glossary reader (`/glossary-tooltips.js`); `TERMS` in `atlas/ui/gloss.js` lists them, and the build fails on one with no shared definition. Module-level detail is in `dashboard/src/atlas/README.md`.
 
 **Empirical layer (s888).** The atlas's third channel: how each statement touches experiment. `scripts/build-proof-atlas.py` stage 7b joins benchmark rows, empirical-slack claims, `_matches_derived` theorems, proved negations and kernel axiom coverage to declarations, and writes four optional PATL node sections (`EMPR/EMPQ/EMPP/EMPX`) plus `manifest.validation`; without both the client turns the layer off (`atlas.hasEmpirical`). Honesty rules: no verdict colour without the exact fact behind it; the project's own miss (red) needs a proved negation corroborating the YAML `pass:false`; unscored claims earn no mark; planted mutants are rejected errors, not own misses; `report.json` carries `yamlDrift`, `unjoinedRows`, `unjoinedClaims` and `axiomCoverage`. Gates: `tests/atlas-format-roundtrip.mjs` (the `--empirical` fixture), `tests/atlas-render.mjs` (present/absent twins), `graph-audit.py` (join rates, staleness, drift). The surfaces it draws are listed in `dashboard/src/atlas/README.md`.
 
@@ -615,7 +607,7 @@ Example:
 
 ## API Endpoints
 
-Key endpoints. Most live in `handleApiRequest` in `dashboard/src/api/routes.js`; `/api/openai-math` and `/api/unified-validation` are answered in `dashboard/src/index.js`, and `/api/atlas/*` in `dashboard/src/api/atlas.js` (paths from `ROUTES` in `atlas/data/format.js`). Read those three files for the complete list, including the `startsWith` families (`/api/session/`, `/api/report/`, `/api/diagram/`, `/api/data/`, `/api/atlas/`).
+Key endpoints. Most live in `handleApiRequest` in `dashboard/src/api/routes.js`; `/api/openai-math` and `/api/unified-validation` are answered in `dashboard/src/index.js`, and `/api/atlas/*` in `dashboard/src/api/atlas.js` (paths from `ROUTES` in `atlas/data/format.js`). Read those three files for the complete list, including the `startsWith` families (`/api/session/`, `/api/report/`, `/api/diagram/`, `/api/atlas/`).
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
@@ -635,7 +627,7 @@ Key endpoints. Most live in `handleApiRequest` in `dashboard/src/api/routes.js`;
 | `/api/search-index-shard` | POST | One shard of a sharded search-index upload (`build-search-index.py`) |
 | `/api/doc?name=` | GET | One allowlisted reference doc (for example `DASHBOARD-GUIDE`), as synced |
 | `/api/atlas/manifest/v2` | GET | Current Proof Atlas manifest (payload hash, counts, enums, continents, shard URLs, sources); `{"published":false}` (200) when none has been synced |
-| `/api/atlas/manifest` | GET | Frozen v1 manifest, retained for cached v1 clients (see [ATLAS-COMPRESSION.md](ATLAS-COMPRESSION.md)) |
+| `/api/atlas/manifest` | GET | Retired v1 route: 404, no KV read (see [ATLAS-COMPRESSION.md](ATLAS-COMPRESSION.md)) |
 | `/api/atlas/bin/<hash>` | GET | Proof Atlas binary payload (`PATL` container, see `dashboard/src/atlas/data/format.js`); stored pre-gzipped in KV and served with `Content-Encoding: gzip`, immutable |
 | `/api/atlas/detail/<hash>/d<k>` | GET | Per-continent detail shard (statements, docstrings, closures, module PLAIN glosses), immutable |
 | `/api/progress` | GET | Progress observatory report (KV `progress-observatory`); 503 when none in a supported format |
@@ -644,12 +636,14 @@ Key endpoints. Most live in `handleApiRequest` in `dashboard/src/api/routes.js`;
 | `/api/intelligence` | GET | Honesty, rigor, proof-kind, axiom stratification, file confidence, and experiment benchmark payload |
 | `/api/session-continuity` | GET | Session continuity capsules, investigations, and decision status records |
 | `/api/openai-math` | GET | OpenAI math sidequest 372-family audit and verification receipts |
-| `/api/heartbeats` | GET / POST | Heartbeat reflection entries (`heartbeats.json` via `sync-heartbeats.sh`) |
+| `/api/heartbeats` | GET / POST | Heartbeat reflection entries (`heartbeats.json` via `sync-heartbeats.sh`; POST capped at 16 MiB) |
 | `/api/claude-nature` | GET / POST | `Claude.Nature.md` pointer-stub (`sync-nature.sh`) |
 | `/api/analytics` | GET | Cloudflare traffic analytics proxy for the Analytics view (`days`, `bots`, `view=reach\|experience\|service`); results reused for 5 minutes; 503 without the analytics secrets |
 | `/feed.xml` | GET | RSS feed of recent events |
 
-All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rate limiting.
+All write endpoints require the `X-Sync-Key` header (500 when the Worker has no `SYNC_KEY`). All but `POST /api/universe-metrics` count against `checkRateLimit`: 120 requests a minute per endpoint and isolate, a brake rather than a global quota (429). A body over its route's cap gets 413 `{"error":"Request too large"}` (the search-index routes give a text reason).
+
+**Revalidation.** `/api/state` (lite and full), `/api/heartbeats`, `/api/lessons`, `/api/references`, `/api/narratives`, `/api/decl-index` and the Atlas manifest answer 304 to a matching `If-None-Match`: weak (Cloudflare adds `W/` when it compresses), listed or `*` (`etagMatches`). The `/api/state` tag covers `last-sync`, `last-activity` (each written after the data it versions) and the telemetry text, so a 304 never hides newer telemetry; for 5 minutes after the newer stamp it carries a settling mark, so a body read mid-propagation cannot outlive that window. The SPA fetches heartbeats with `cache: 'no-cache'`.
 
 ## JavaScript / HTML Editing Rules
 
@@ -673,7 +667,7 @@ All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rat
 | 152 | `// ===` separator + function | Function commented out (recorded cause: esbuild stripped the newline; that does not reproduce with esbuild 0.25.12 and today's inlining) | Never join code onto a comment line | Check 1 in `validate-dashboard-js.js` (flags `// ===function` on one line) |
 | 163 | Evidence entries placed after `],` (outside array) | JS syntax error, blank page | Fix array structure | Check 5 (bracket balance) in `validate-dashboard-js.js` |
 | 163 | `minify: false` in esbuild.config.mjs | Build output format broken, blank page | Revert to `minify: true` | Check 6 in `validate-dashboard-js.js` |
-| 163 | `wrangler deploy` from `dashboard/` | Papers/ autodiscovered as static assets, SPA overridden | Use `make deploy` (Cloudflare API) | The root `wrangler.jsonc` was deleted; `npm run dev` and the deploy script's pre-deploy smoke pass `--config ./wrangler.toml` (bb727d445), and `dashboard/package.json` has no `deploy` script. `tests/dashboard-smoke.js` and `tests/data-pipeline-smoke.sh` still start `wrangler dev` without `--config`, and a hand-run `npx wrangler deploy` is unguarded. |
+| 163 | `wrangler deploy` from `dashboard/` | Papers/ autodiscovered as static assets, SPA overridden | Use `make deploy` (Cloudflare API) | The root `wrangler.jsonc` was deleted; `npm run dev` and the deploy script's pre-deploy smoke pass `--config ./wrangler.toml` (bb727d445), and `dashboard/package.json` has no `deploy` script. `tests/dashboard-smoke.js` passes it too; a hand-run `npx wrangler deploy` is unguarded. |
 | 469, 584 | Stray backtick pair in a plain-template module (`animations.js`, then a CSS comment in `responsive.js`) | Module threw at import, or the stylesheet evaluated to `0` and blanked, with the build green | Remove or escape the backticks; style modules now use `String.raw` | Check 9 in `validate-dashboard-js.js` |
 
 **Recovery procedure (Session 163):**
@@ -789,7 +783,7 @@ The startup script's ready banner precedes daemon startup. A complete
 
 ### Security
 
-- `emit.sh` passes sync key via stdin (`-H @-`) — not visible in `ps aux`
+- `emit.sh`, `push-dashboard.sh`, `push-reports.sh`, `push-annotations.sh` and `push-diagrams.sh` pass the sync key on stdin (`-H @-`), out of `ps aux`; `tests/push-sync-key-stdin.py` fails on a new argv key under `scripts/` (two known holdouts are listed in it)
 - `usage-stats.sh` passes cookie and Bearer token via stdin (`-H @-`)
 - All scripts reject non-HTTPS dashboard URLs
 - `.env` credentials are git-ignored
@@ -883,8 +877,8 @@ and external Markdown/PDF viewers cannot run this behavior.
 
 The generated `popup_definition` keeps every non-analogy definition paragraph
 and scope note; the shorter `definition` field is a search excerpt only.
-Atlas's offline fallback uses the same full text. The endpoint revalidates its
-content-derived ETag, so a deploy never leaves an older dictionary cached.
+The endpoint revalidates its content-derived ETag, so a deploy never leaves an
+older dictionary cached.
 Regressions: `tests/glossary-generation.mjs` and `tests/glossary-tooltips.mjs`;
 `tests/glossary-tooltips-pages.mjs` exercises the built Worker and accepts
 `--url https://physproof.thisness.us` for a live readback. Run
@@ -970,16 +964,14 @@ local state; an explicit retained checkpoint is create-only. These commands
 record local build evidence, separately from exact-commit replay and live
 publication. Only the integrator publishes, following [AGENTS.md](../AGENTS.md).
 
-### Temporary paper feature (2026-10-09)
+### The Heritable Whole
 
-The header promotion for *The Heritable Whole* has been disabled since
-October 10, 2026 (`enabled: false` in `dashboard/src/html/paper-feature.js`,
-which keeps its schedule, styles and lifecycle). The `/papers` catalogue,
-command palette, reading guide and standalone route do not depend on it.
-
-The Worker imports `Papers/heritable-whole/index.html` directly; `build.py` in
-that directory regenerates it from the manuscript on every dashboard build and
-fails the build if its inputs or dependency are missing. The Worker also serves
+Its header promotion, disabled since October 10, was removed on 2026-10-31;
+the `/papers` catalogue, command palette, reading guide and standalone route
+never depended on it. The Worker imports `Papers/heritable-whole/index.html`
+directly; `build.py` in that directory regenerates it from the manuscript on
+every dashboard build and fails the build if its inputs or dependency are
+missing. The Worker also serves
 `paper.md`, `paper.pdf`, `plain-language.md`, `bibliography.json` and
 `claim-audit.json` under `/heritable-whole/`.
 

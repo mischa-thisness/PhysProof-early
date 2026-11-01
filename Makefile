@@ -25,7 +25,7 @@ SHELL := /bin/bash
 # Validation bound-widening guard (validation-as-proof methodology)
 .PHONY: check-bounds
 # Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
-.PHONY: test test-dashboard test-bound-widening honesty-self-test install-hooks
+.PHONY: test test-dashboard test-bound-widening honesty-self-test install-hooks test-proof-evidence proof-evidence-prepare
 .PHONY: audit-session test-session
 # Audit 2026-06: recipe-only targets that were missing from .PHONY. A root
 # `research/` directory (hyperresearch tooling) made `make research` a silent
@@ -44,6 +44,8 @@ SHELL := /bin/bash
 .PHONY: conditional-form-gate
 
 help:
+	@echo "  test-proof-evidence  Offline evidence controls (no Lean builds)"
+	@echo "  proof-evidence-prepare PROOF_EVIDENCE_OUTPUT=/absolute/new/path"
 	@echo "PhysProof Commands"
 	@echo "════════════════════════════════════════════════════════════════"
 	@echo ""
@@ -532,7 +534,7 @@ test-bound-widening:
 # test-dashboard runs after the gate self-tests and before the end-session,
 # emission, build and browser steps; it needs no build or network (its
 # validator also scans dashboard/dist when one exists).
-test: test-bound-widening honesty-self-test
+test: test-bound-widening honesty-self-test test-proof-evidence
 	@python3 tests/test-session-daemons.py
 	@python3 tests/test-session-make-boundaries.py
 	@python3 tests/test-session-process-audit.py
@@ -560,13 +562,15 @@ test: test-bound-widening honesty-self-test
 	@bash tests/end-session-deploy-notice.sh
 	@bash tests/emission-compliance-record-guard.sh
 	@python3 tests/test-release-audit.py
-	@python3 tests/test-axiom-census-cache.py
 	@python3 tests/test-atlas-freshness.py
 	@python3 tests/test-atlas-bundle-identity.py
 	@bash tests/deploy-atlas-freshness.sh
 	@python3 tests/deploy-browser-gate.py
+	@python3 tests/deploy-smoke-teardown.py
 	@node tests/dashboard-browser-selection.js
 	@node tests/svg-style-isolation.js
+	@node tests/spa-header-browser.mjs
+	@node tests/spa-a11y-browser.mjs
 	@python3 tests/test-backup-offsite.py
 	@python3 tests/header-producers-regression.py
 	@python3 tests/session-vitals-regression.py
@@ -574,14 +578,14 @@ test: test-bound-widening honesty-self-test
 	@node tests/session-vitals-ui.mjs
 	@bash tests/envcheck-wrapper-regression.sh
 	@python3 tests/push-dashboard-prerequisites.py
+	@python3 tests/push-dashboard-journals.py
 	@python3 tests/dashboard-freshness-check.py
 	@python3 tests/test-census-contract-root-module.py
 	@python3 tests/test-root-module-lifecycle.py
 	@python3 tests/test-unified-build-receipts.py
 	@python3 tests/validation-axiom-evidence.py
-	@python3 tests/test-unified-validation.py
-	@python3 tests/test-gitleaks-config.py
 	@python3 tests/test-deploy-ordering-guard.py
+	@python3 tests/test-gitleaks-config.py
 	@python3 tests/test-prune-worktrees-safety.py
 	@python3 tests/test-seats.py
 	@python3 tests/test-end-session-commit-refusal.py
@@ -613,13 +617,37 @@ test: test-bound-widening honesty-self-test
 	@node tests/session-continuity-api.mjs
 	@node tests/session-continuity-rendering.js
 	@node tests/session-continuity-browser.js
+	@node tests/dashboard-worker-memos.mjs
+	@node tests/search-index-shards.mjs
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
+	@# Red on main (dashboard audit, 2026-10-31): last, so it cannot hide the checks above.
+	@python3 tests/test-unified-validation.py
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"
 
-# Fast offline dashboard regressions: Worker routes, the Atlas contract,
-# budget and publication, heartbeats, papers, validation and metrics views.
+# Fast offline proof-evidence controls. Compiled Lean mutation controls run
+# separately in the explicit disposable-checkout preparation pipeline below.
+test-proof-evidence:
+	@python3 -B tests/test-honesty-evidence.py
+	@python3 -B tests/test-axiom-census-cache.py
+	@python3 -B tests/test-census-contract-root-module.py
+	@python3 -B tests/test-proof-declaration-audit.py
+	@python3 -B tests/test-compiled-honesty.py
+	@python3 -B tests/test-validate-proof-release.py
+	@python3 -B tests/test-proof-evidence-wiring.py
+
+# Full verification in a clean disposable clone, with external retained outputs.
+# Exit 3 means evidence is available but explicit review/admission remains pending.
+proof-evidence-prepare:
+	@test -n "$(PROOF_EVIDENCE_OUTPUT)" || { echo "Set PROOF_EVIDENCE_OUTPUT to a new directory outside this clone" >&2; exit 2; }
+	@python3 -B scripts/verify-checkout.py --output "$(PROOF_EVIDENCE_OUTPUT)" \
+	  --kernel-manifest verification/selected-theorems.json --proof-evidence
+
+# Fast offline dashboard regressions: Worker routes, revalidation and write
+# guards, the Atlas contract and Argon's reading of it, budget and publication,
+# heartbeats, the SPA client, the push and deploy scripts, papers, validation
+# and metrics views.
 # Nothing here needs network (publication checks use loopback fixtures), a
 # browser, a build or dashboard/dist; the validator scans dist only if one
 # exists. The round-trip's per-check ok lines are dropped, its FAIL lines and
@@ -633,11 +661,21 @@ test-dashboard:
 	@node tests/atlas-camera.mjs
 	@node tests/atlas-spatial.mjs
 	@node tests/atlas-state.mjs
+	@node tests/atlas-gloss-terms.mjs
+	@node tests/argon-decode.mjs
+	@node tests/atlas-verdict.mjs
 	@python3 tests/test-atlas-publication.py
 	@python3 scripts/tests/test_atlas_compression.py
-	@python3 scripts/tests/test_atlas_legacy_retention.py
+	@node tests/dashboard-etag-revalidation.mjs
+	@node tests/dashboard-write-guards.mjs
+	@node tests/dashboard-api-headers.mjs
+	@node tests/heartbeats-post-cap.mjs
+	@python3 tests/push-dashboard-doc-cuts.py
+	@python3 tests/push-sync-key-stdin.py
+	@python3 tests/deploy-verdict.py
 	@node tests/heartbeats-summary.mjs
 	@node tests/heartbeat-loading.mjs
+	@node tests/spa-client-regressions.mjs
 	@node tests/lean-refs-resolution.mjs
 	@node tests/dashboard-reader-freshness.mjs
 	@node tests/paper-currentness.mjs
@@ -647,7 +685,6 @@ test-dashboard:
 	@python3 tests/physics-metrics.py
 	@node tests/dashboard-surfaces.mjs
 	@node tests/validation-as-proof-test.js
-	@node tests/search-index-shards.mjs
 	@python3 tests/search-index-upload.py
 	@echo "Dashboard tests green"
 

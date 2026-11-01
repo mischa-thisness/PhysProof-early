@@ -158,13 +158,11 @@ export const NONE_U8 = 255, NONE_U16 = 65535;
 // Serving contract.
 export const ROUTES = {
   manifest: '/api/atlas/manifest/v2',
-  legacyManifest: '/api/atlas/manifest',
   bin: (hash) => '/api/atlas/bin/' + hash,
   detail: (hash, k) => '/api/atlas/detail/' + hash + '/' + k,
 };
 export const KV_KEYS = {
   manifest: 'atlas:manifest:v2',
-  legacyManifest: 'atlas:manifest',
   bin: (hash) => 'atlas:bin:' + hash,
   detail: (hash, k) => 'atlas:detail:' + hash + ':' + k,
 };

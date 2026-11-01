@@ -32,11 +32,19 @@ if (process.env.SKIP_PREBUILD !== '1') {
   execFileSync('python3', [fileURLToPath(new URL('../scripts/build-openai-math-dashboard.py', import.meta.url))], { stdio: 'inherit' });
   execFileSync('python3', [fileURLToPath(new URL('../scripts/build-unified-validation.py', import.meta.url))], { stdio: 'inherit' });
 
-  // The atlas client imports data/gloss.gen.js (glossary rollover excerpts).
-  // Regenerate it from src/html/glossary.js before every build so the popovers
-  // can never lag a glossary edit; the generator exits 1 on a missing
-  // whitelisted id, which fails this build loudly (the fail-closed convention).
-  execFileSync('node', [fileURLToPath(new URL('../scripts/atlas-gloss-gen.mjs', import.meta.url))], { stdio: 'inherit' });
+  // Every term the atlas marks (src/atlas/ui/gloss.js TERMS) opens in the
+  // shared glossary reader, which knows only the entries in GLOSSARY_POPUPS.
+  // A renamed or emptied entry would leave a dotted term that opens nothing,
+  // so it fails this build loudly (the fail-closed convention). Imported only
+  // now, after build-glossary.py above has regenerated the registry.
+  const { GLOSSARY_POPUPS } = await import('./src/lib/glossary-index.js');
+  const { TERMS } = await import('./src/atlas/ui/gloss.js');
+  const defined = new Set(GLOSSARY_POPUPS.filter((e) => e.popup_definition && e.popup_definition.trim()).map((e) => e.id));
+  const unresolved = [...TERMS].filter((id) => !defined.has(id));
+  if (unresolved.length) {
+    console.error('[esbuild] atlas glossary terms with no shared definition: ' + unresolved.join(', '));
+    process.exit(1);
+  }
 }
 
 // ---------------------------------------------------------------------------

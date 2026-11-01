@@ -793,7 +793,8 @@ def generate_report_for_annotation(annotation, dry_run=False, no_push=False):
         if not no_push and os.path.exists(report_json_path):
             push_result = subprocess.run(
                 ["bash", PUSH_REPORTS, report_json_path],
-                capture_output=True, text=True, timeout=30,
+                # push-reports.sh gives curl --max-time 60; leave it room.
+                capture_output=True, text=True, timeout=90,
                 cwd=PROJECT_ROOT,
             )
             if push_result.returncode == 0:

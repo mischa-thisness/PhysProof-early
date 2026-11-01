@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 try:
     import numpy as _np  # optional; a pure-Python fallback follows
@@ -939,16 +940,22 @@ def push_to_dashboard(metrics):
         return False
 
     data = json.dumps(metrics, separators=(",", ":"))
+    payload_path = None
     try:
+        # The key goes in on stdin, so it never shows in ps; the body
+        # therefore travels in a private temp file.
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            f.write(data)
+            payload_path = f.name
         r = subprocess.run(
             ["curl", "-sf"] + [
                 "-X", "POST", f"{dash_url}/api/universe-metrics",
                 "-H", "Content-Type: application/json",
-                "-H", f"X-Sync-Key: {sync_key}",
-                "-d", "@-",
+                "-H", "@-",
+                "-d", f"@{payload_path}",
                 "--max-time", "10",
             ],
-            input=data, timeout=15, capture_output=True, text=True,
+            input=f"X-Sync-Key: {sync_key}\n", timeout=15, capture_output=True, text=True,
         )
         if r.returncode == 0:
             print(f"Pushed universe metrics to dashboard ({len(data)} bytes)", file=sys.stderr)
@@ -957,6 +964,12 @@ def push_to_dashboard(metrics):
             print(f"Push failed: {r.stderr}", file=sys.stderr)
     except Exception as e:
         print(f"Push error: {e}", file=sys.stderr)
+    finally:
+        if payload_path:
+            try:
+                os.unlink(payload_path)
+            except OSError:
+                pass
     return False
 
 

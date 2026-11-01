@@ -21,6 +21,19 @@
 #                                 after HTTP 200 and the publish record, write
 #                                 this push's nonce to <path>, so a caller can
 #                                 tell its own publish from a concurrent one.
+#   DASHBOARD_FAILURE_CAUSES_OUT=<path>
+#                                 emptied at start; then one word per line for
+#                                 each failure after the publish that makes
+#                                 this push exit 1: freshness (P7, "pushed but
+#                                 not live"), journal-upload (the journal
+#                                 upload did not complete), journal-not-served
+#                                 (the newest journal is not served after it).
+#                                 Callers branch on it instead of grepping.
+#   FULL_JOURNAL_PUSH=1           send every journal, not only the changed
+#                                 ones (deploy-09). make deploy sets it, so
+#                                 each deploy repairs a journal another
+#                                 checkout overwrote; make sync and make end
+#                                 stay incremental.
 #   DASHBOARD_ORDER_CHECK_ONLY=1  run only the P2 ordering guard against the
 #                                 live revision and exit 0 (ordered), 1
 #                                 (refused) or 3 (live revision unreadable).
@@ -30,7 +43,8 @@
 # Exit codes: 0 synced (or skipped by configuration, or ordered in
 # DASHBOARD_ORDER_CHECK_ONLY mode); 3 live revision unreadable in that mode;
 # 1 refused or failed,
-# including "pushed but not live" from the fidelity check (P7); 64
+# including "pushed but not live" from the fidelity check (P7), a journal
+# chunk that did not land, or a newest journal the dashboard does not serve; 64
 # PUBLISH_LOCK_WAIT is not a non-negative integer; 75 another publish held
 # .dashboard-publish.lock for PUBLISH_LOCK_WAIT seconds.
 
@@ -45,6 +59,17 @@ fi
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
+
+# DASHBOARD_FAILURE_CAUSES_OUT: emptied here, so a caller never reads a
+# previous run's causes; record_failure_cause appends one word per failure.
+if [ -n "${DASHBOARD_FAILURE_CAUSES_OUT:-}" ]; then
+    : > "$DASHBOARD_FAILURE_CAUSES_OUT" 2>/dev/null \
+        || echo "  ⚠ could not empty DASHBOARD_FAILURE_CAUSES_OUT=$DASHBOARD_FAILURE_CAUSES_OUT" >&2
+fi
+record_failure_cause() {
+    [ -z "${DASHBOARD_FAILURE_CAUSES_OUT:-}" ] || printf '%s\n' "$1" >> "$DASHBOARD_FAILURE_CAUSES_OUT" 2>/dev/null \
+        || echo "  ⚠ could not record failure cause '$1' in DASHBOARD_FAILURE_CAUSES_OUT=$DASHBOARD_FAILURE_CAUSES_OUT" >&2
+}
 
 # P8 (s920): payload-only mode. Builds what a sync would send and stops before
 # the credential checks, the ordering guard and the POST. The freshness
@@ -657,16 +682,22 @@ if _compute_nature_meta is not None and os.path.isfile('Claude.Nature.md'):
 
 readme = ''
 if os.path.isfile('README.md'):
+    # The reference docs' cut. At 50,000 the live README ended mid-table
+    # (README.md was 67,837 characters on 2026-10-31);
+    # tests/push-dashboard-doc-cuts.py checks every tracked doc against its cut.
     with open('README.md') as f:
-        readme = f.read()[:50000]
+        readme = f.read()[:100000]
 
-# Reference docs for modal popups on dashboard
+# Reference docs for modal popups on dashboard. DASHBOARD-GUIDE.md reached
+# 99,988 characters of the old 100,000 cut on 2026-10-31; the cut guards the
+# sync payload, not the docs' length, and the doc-cut test fails before any
+# doc outgrows it.
 docs_payload = {}
 for doc_name in ['ARCHITECTURE', 'SESSION-PROTOCOL', 'BRIEFING-SYSTEM', 'PARALLEL-SESSIONS', 'AUDIT-PROTOCOL', 'DASHBOARD-GUIDE', 'GOTCHAS', 'FRONTIER-RESEARCH']:
     doc_path = os.path.join('docs', doc_name + '.md')
     if os.path.isfile(doc_path):
         with open(doc_path) as f:
-            docs_payload[doc_name] = f.read()[:100000]
+            docs_payload[doc_name] = f.read()[:150000]
 
 def _read_milestone(name):
     """Read milestone essay. Prefer docs/milestones/ (current location);
@@ -874,9 +905,38 @@ if os.path.isfile('.axiom-stratification.json'):
         try:
             with open('.axiom-closure-census.json') as f:
                 census = json.load(f)
-            carriers = census.get('carriers', {})
+            _census_current = True
+            _census_status = 'current'
+            _census_reasons = []
+            try:
+                import importlib.util
+                _cs_spec = importlib.util.spec_from_file_location(
+                    '_push_census_status', os.path.join('scripts', 'axiom-closure-census.py'))
+                _cs_mod = importlib.util.module_from_spec(_cs_spec)
+                _cs_spec.loader.exec_module(_cs_mod)
+                if hasattr(_cs_mod, 'census_status') and (
+                        census.get('query_scope') == 'declaring-module-v2-all-constants'
+                        or 'binding' in census or 'binding_sha256' in census):
+                    _cs_res = _cs_mod.census_status(census, root='.')
+                    _census_current = bool(_cs_res.get('current'))
+                    _census_status = _cs_res.get('status') or ('current' if _census_current else 'unverified')
+                    _census_reasons = list(_cs_res.get('reasons') or [])
+                elif hasattr(_cs_mod, 'cache_usable'):
+                    _census_current = bool(_cs_mod.cache_usable(census, _cs_mod.lean_max_mtime()))
+                    _census_status = 'current' if _census_current else 'unverified'
+                    if not _census_current:
+                        _census_reasons = ['census mtime is stale relative to current source/olean tree']
+            except Exception as _cs_err:
+                _census_current = False
+                _census_status = 'unverified'
+                _census_reasons = [str(_cs_err)]
+            carriers = census.get('carriers', {}) if _census_current else {}
             attached = 0
             for a in intelligence['axioms']:
+                a['dependents_census_current'] = _census_current
+                a['dependents_census_status'] = _census_status
+                if not _census_current:
+                    continue
                 nm = a.get('name', '')
                 # full stratification name as a dot-bounded suffix of the
                 # census key (names like `Foo.placeholder` need both parts)
@@ -928,7 +988,15 @@ if os.path.isfile('.axiom-stratification.json'):
             intelligence['axiom_carriers_meta'] = {
                 'generated': census.get('generated'),
                 'scanned': census.get('scanned'),
+                'query_scope': census.get('query_scope'),
+                'scanned_scope': ('all compiled module constants including private and generated internal constants'
+                                  if census.get('query_scope') == 'declaring-module-v2-all-constants'
+                                  else 'authored module constants'),
                 'impure_count': census.get('impure_count'),
+                'census_current': _census_current,
+                'census_status': _census_status,
+                'census_reasons': _census_reasons,
+                'source_to_artifact_correspondence': 'not-established-by-census',
                 'attached': attached,
             }
         except (OSError, json.JSONDecodeError, KeyError):
@@ -1015,9 +1083,27 @@ if os.path.isfile('.proof-kind-summary.json'):
         pkind = json.load(f)
     intelligence['proof_kind'] = {
         'counts': pkind.get('counts', {}),
+        'proof_form_counts': pkind.get('proof_form_counts', pkind.get('counts', {})),
+        'proof_form_headline_done': pkind.get('proof_form_headline_done', pkind.get('headline_done')),
         'silent_findings': pkind.get('silent_findings', {}),
         'honest_genuine_count': pkind.get('honest_genuine_count'),
         'headline_done': pkind.get('headline_done'),
+        'confirmed_headline_done': pkind.get('confirmed_headline_done'),
+        'confirmed_genuine_count': pkind.get('confirmed_genuine_count'),
+        'evidence_status': pkind.get('evidence_status'),
+        'counts_complete': pkind.get('counts_complete'),
+        'census_current': pkind.get('census_current'),
+        'census_generated': pkind.get('census_generated'),
+        'census_reasons': pkind.get('census_reasons', []),
+        'unverified_done_count': pkind.get('unverified_done_count'),
+        'incomplete_done_count': pkind.get('incomplete_done_count'),
+        'census_impure_genuine_count': pkind.get('census_impure_genuine_count'),
+        'headline_done_scope': pkind.get('headline_done_scope'),
+        'confirmed_headline_done_scope': pkind.get('confirmed_headline_done_scope'),
+        'honest_genuine_count_scope': pkind.get('honest_genuine_count_scope'),
+        'confirmed_genuine_count_scope': pkind.get('confirmed_genuine_count_scope'),
+        'kernel_certification': pkind.get('kernel_certification'),
+        'source_to_artifact_correspondence': pkind.get('source_to_artifact_correspondence'),
         'total_declarations': pkind.get('total_declarations'),
         'methodology': pkind.get('methodology', {}),
     }
@@ -1136,6 +1222,11 @@ if os.path.isfile('.trust-weighted.json'):
         # means the producer predates R2, never "current".
         'census_current': tw.get('census_current'),
         'census_generated': tw.get('census_generated'),
+        'census_reasons': tw.get('census_reasons', (intelligence.get('proof_kind') or {}).get('census_reasons', [])),
+        'evidence_status': tw.get('evidence_status', (intelligence.get('proof_kind') or {}).get('evidence_status')),
+        'counts_complete': tw.get('counts_complete', (intelligence.get('proof_kind') or {}).get('counts_complete')),
+        'confirmed_headline_done': tw.get('confirmed_headline_done', (intelligence.get('proof_kind') or {}).get('confirmed_headline_done')),
+        'confirmed_genuine_count': tw.get('confirmed_genuine_count', (intelligence.get('proof_kind') or {}).get('confirmed_genuine_count')),
     }
 
 # Effort summary — per-target investment verdicts (session 248)
@@ -1662,6 +1753,15 @@ fi
 # body reached ~16.8 MB after 975 sessions; individual KV values remain well
 # below Cloudflare's 25 MB per-key ceiling.
 PAYLOAD_SIZE=$(stat -c%s "$PAYLOAD_FILE" 2>/dev/null || stat -f%z "$PAYLOAD_FILE" 2>/dev/null || echo 0)
+# Announce the envelope filling, without failing, past 85% of the Worker's cap
+# (the same 24 MiB, dashboard/src/api/routes.js). Heartbeats ride this body as
+# well as their own 16 MiB POST /api/heartbeats, so this envelope is the
+# ceiling that binds first: 18.4 MB was shipped on 2026-10-31, heartbeats 3.4
+# MB of it. The bytes are UTF-16 units too, since the payload is ASCII JSON.
+SYNC_ENVELOPE_CAP=25165824
+if [ $((PAYLOAD_SIZE * 100)) -gt $((SYNC_ENVELOPE_CAP * 85)) ]; then
+    echo "  ⚠ The /api/sync payload is ${PAYLOAD_SIZE} bytes, over 85% of the Worker's ${SYNC_ENVELOPE_CAP}-byte envelope cap. Heartbeats ride this body too, so it fills before their own 16 MiB cap: split a block out (heartbeats is the largest separable one) or raise both caps before a sync is refused." >&2
+fi
 if [ "$PAYLOAD_SIZE" -gt 25165824 ]; then
     echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 24MB, KV ceiling 25MB)."
     echo "     Do NOT delete live content to fit — split the payload into"
@@ -1803,7 +1903,8 @@ elif [ -f scripts/check-dashboard-freshness.py ]; then
     case "$FRESHNESS_RC" in
         0) echo "  ✅ Fidelity: the live header inputs are the ones just shipped." ;;
         1) echo "  ❌ PUSHED BUT NOT LIVE: the fidelity check found live values that differ from what was shipped (see the table above and .dashboard-freshness.json)." >&2
-           PUSH_RC=1 ;;
+           PUSH_RC=1
+           record_failure_cause freshness ;;
         2) echo "  ⚠⚠ Fidelity check could not measure (instrument failure, exit 2): this publication is NOT verified. See .dashboard-freshness.json." >&2 ;;
         3) echo "  ⚠⚠ Fidelity check inconclusive (exit 3): the tree moved or a build is running; this publication is NOT verified." >&2 ;;
         *) echo "  ⚠⚠ Fidelity check exited $FRESHNESS_RC (not a documented code): this publication is NOT verified." >&2 ;;
@@ -1817,7 +1918,10 @@ if [ -z "${SKIP_BRIDGE:-}" ]; then
     python3 scripts/bridge-journals.py 2>/dev/null 9>&- || true
 fi
 
-# Push ALL session journals with full markdown content (single bulk request)
+# Push the session journals whose content changed since this checkout last
+# uploaded them, plus the newest (deploy-09; the uploader below says how), or
+# every journal under FULL_JOURNAL_PUSH=1.
+# A chunk that does not land makes this push exit 1.
 # Skip if SKIP_JOURNALS is set (used by start-session.sh — journals haven't changed)
 if [ -n "${SKIP_JOURNALS:-}" ]; then
     echo "-> Skipping journal push (SKIP_JOURNALS set)"
@@ -1829,7 +1933,7 @@ echo "-> Pushing session journals..."
 PUSH_SCRIPT=$(umask 077 && mktemp /tmp/physproof-push-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $PUSH_SCRIPT"
 cat > "$PUSH_SCRIPT" << 'PUSH_PY'
-import json, glob, re, os, subprocess, sys
+import json, glob, hashlib, re, os, subprocess, sys
 
 files = sorted(glob.glob('JOURNAL/session-*.md'))
 if not files:
@@ -1967,6 +2071,110 @@ CURL_CAUSES = {
 def _curl_cause(rc):
     return CURL_CAUSES.get(rc, 'curl exit %d' % rc)
 
+# Incremental upload (deploy-09). Re-sending every journal cost ~22 MB and
+# ~1,000 KV writes on every deploy, `make sync` and `make end`. A session is
+# re-sent when its content differs from what this checkout last uploaded to
+# this dashboard, or when the live index does not show it as uploaded (a
+# cleared or different KV store, or another checkout's different goal or
+# count). The newest session always goes: its pushed_at is the client's
+# journal refresh signal, as it was when every push re-sent everything.
+#
+# The live index carries no content fingerprint, so another checkout's
+# body-only or svg-only upload with the same goal and count is invisible here.
+# FULL_JOURNAL_PUSH=1 (set by make deploy) sends every journal and so repairs
+# it; make sync and make end stay incremental.
+#
+# The record lives in the git directory (`git rev-parse --git-path`):
+# untracked by construction, one per worktree, and absent from a fresh clone
+# or worktree, which therefore uploads everything once. Without git there is
+# no record and every journal goes; deleting it forces a full upload.
+#
+# The unit is the session id, not the file: session-920.md and
+# session-920-openai-math.md both post as id 920 and the Worker folds them in
+# order (the last wins; an empty svg keeps the previous one), so a change to
+# either re-sends every file of that id, in the same order. One number spelled
+# two ways (session-007.md, session-7-notes.md) is one session too, and there
+# the Worker keeps the longest spelling, whatever the order.
+RECORD_NAME = 'physproof-journal-push.json'
+dash_key = dash_url.rstrip('/')
+
+
+def _group_key(sid):
+    # The Worker's numNorm: "079" and "79" are one session.
+    return str(int(sid)) if re.fullmatch(r'[0-9]+', sid) else sid
+
+
+def _js_slice(s, n):
+    # String.prototype.slice counts UTF-16 code units (the index's goal cut).
+    return s.encode('utf-16-le', 'surrogatepass')[:2 * n].decode('utf-16-le', 'surrogatepass')
+
+
+groups = {}
+for e in entries:
+    groups.setdefault(_group_key(e['session_id']), []).append(e)
+digests = {k: hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest() for k, g in groups.items()}
+newest = _group_key(entries[-1]['session_id'])
+
+try:
+    r = subprocess.run(['git', 'rev-parse', '--git-path', RECORD_NAME], capture_output=True, text=True, timeout=10)
+    record_path = r.stdout.strip() if r.returncode == 0 else ''
+except Exception:
+    record_path = ''
+record = {}
+if record_path and os.path.isfile(record_path):
+    try:
+        with open(record_path) as f:
+            record = json.load(f)
+    except (OSError, ValueError):
+        record = {}
+if not isinstance(record, dict) or record.get('version') != 1 or not isinstance(record.get('destinations'), dict):
+    record = {'version': 1, 'destinations': {}}
+uploaded = record['destinations'].get(dash_key)
+if not isinstance(uploaded, dict):
+    uploaded = {}
+
+
+def _live_index():
+    """(normalized id -> index row, None) from GET /api/sessions, or (None, why)."""
+    try:
+        r = subprocess.run(['curl', '-s', '--connect-timeout', '10', '--max-time', '60',
+                            '-w', '\n%{http_code}', dash_url + '/api/sessions'],
+                           capture_output=True, timeout=90, text=True)
+    except Exception as e:
+        return None, str(e)
+    body, _, code = r.stdout.rpartition('\n')
+    if code != '200':
+        return None, ('HTTP 000 — ' + _curl_cause(r.returncode)) if code == '000' else 'HTTP ' + code
+    try:
+        return {_group_key(str(s['id'])): s for s in json.loads(body)['sessions']}, None
+    except (ValueError, KeyError, TypeError) as e:
+        return None, 'unreadable: %s' % e
+
+
+if os.environ.get('FULL_JOURNAL_PUSH') == '1':
+    live = None                     # _unchanged() is then False for every session
+    print('  FULL_JOURNAL_PUSH=1: sending every journal (repairs one another checkout overwrote)')
+else:
+    live, live_error = _live_index()
+    if live is None:
+        print(f'  ⚠ Live journal index unreadable ({live_error}); sending every journal')
+    elif not uploaded:
+        print('  No journal upload record for this dashboard in this checkout; sending every journal')
+
+
+def _unchanged(key):
+    if live is None or key == newest or uploaded.get(key) != digests[key]:
+        return False
+    # The entry the Worker kept: the last file of the longest spelling.
+    row, last = live.get(key), sorted(groups[key], key=lambda e: len(e['session_id']))[-1]
+    return (isinstance(row, dict) and (row.get('sorrys_proved') or 0) == (last['sorrys_proved'] or 0)
+            and (row.get('goal') or '') in (last['goal'], _js_slice(last['goal'], 180)))
+
+
+send = {k for k in groups if not _unchanged(k)}
+selected = [e for e in entries if _group_key(e['session_id']) in send]
+skipped = len(entries) - len(selected)
+
 CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
 # PARALLEL_WORKERS MUST be 1 (s576). The /api/session handler does a
 # read-modify-write on ONE shared KV key ("sessions"): get -> merge -> put.
@@ -1979,7 +2187,7 @@ CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
 # payload prep is cheap, the POSTs are what must be serialized. ~34 sequential
 # chunks at session-end is acceptable (~20-35s).
 PARALLEL_WORKERS = 1  # MUST stay 1 — single shared-key write, see note above
-chunks = [entries[i:i+CHUNK_SIZE] for i in range(0, len(entries), CHUNK_SIZE)]
+chunks = [selected[i:i+CHUNK_SIZE] for i in range(0, len(selected), CHUNK_SIZE)]
 total_pushed = 0
 total_failed = 0
 
@@ -2023,6 +2231,7 @@ def _push_one_chunk(ci_chunk):
 
 # Submit all chunks; results land as they complete (order-independent).
 chunk_count = len(chunks)
+failed_keys = set()
 with ThreadPoolExecutor(max_workers=min(PARALLEL_WORKERS, chunk_count)) as ex:
     futures = [ex.submit(_push_one_chunk, (ci, chunk)) for ci, chunk in enumerate(chunks)]
     for fut in as_completed(futures):
@@ -2031,14 +2240,38 @@ with ThreadPoolExecutor(max_workers=min(PARALLEL_WORKERS, chunk_count)) as ex:
             total_pushed += n
         else:
             total_failed += n
+            failed_keys.update(_group_key(e['session_id']) for e in chunks[ci])
             print(f'  ⚠ Chunk {ci+1}/{chunk_count} failed ({err})')
 
+# Record what landed. A session with any file in a failed chunk loses its
+# entry (the Worker may hold part of it), so the next push re-sends it.
+if record_path:
+    for key in send:
+        if key in failed_keys:
+            uploaded.pop(key, None)
+        else:
+            uploaded[key] = digests[key]
+    record['destinations'][dash_key] = uploaded
+    tmp = '%s.%d.tmp' % (record_path, os.getpid())
+    try:
+        with open(tmp, 'w') as f:
+            json.dump(record, f, indent=0, sort_keys=True)
+        os.replace(tmp, record_path)
+    except OSError as e:
+        print(f'  ⚠ Could not write the journal upload record {record_path} ({e}); the next push re-sends these journals')
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+
+skip_note = f'; {skipped} unchanged since the last upload' if skipped else ''
 if total_failed == 0:
-    print(f'  ✅ Pushed {total_pushed} session journals ({chunk_count} chunks, {PARALLEL_WORKERS}-way parallel)')
+    print(f'  ✅ Pushed {total_pushed} session journals ({chunk_count} chunks, {PARALLEL_WORKERS}-way parallel{skip_note})')
 else:
-    print(f'  ⚠ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed)')
+    print(f'  ❌ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed{skip_note})')
+    sys.exit(1)
 PUSH_PY
-python3 "$PUSH_SCRIPT" 9>&- || echo "  Session journal push failed"
+python3 "$PUSH_SCRIPT" 9>&- || { echo "  ❌ Session journal push failed (exit $?)"; PUSH_RC=1; record_failure_cause journal-upload; }
 
 # Verify: check that the latest session journal made it to the dashboard
 # `grep -oP` is GNU-only: BSD grep rejects -P, so on macOS this returned
@@ -2046,7 +2279,10 @@ python3 "$PUSH_SCRIPT" 9>&- || echo "  Session journal push failed"
 # every satellite run, and the failed grep made the script exit non-zero —
 # which `deploy-dashboard.sh` reported as "(push-dashboard failed)" after the
 # sync had in fact succeeded (s904; docs/GOTCHAS.md PhysProof-6 family).
-LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 \
+# `|| true` inside the group: with no journal on disk ls exits 2, and pipefail
+# made that the exit of the whole push (2, an undocumented code) after the
+# payload had landed. deploy-dashboard.sh's lookup has the same guard.
+LATEST_SESSION=$({ ls -1 JOURNAL/session-*.md 2>/dev/null || true; } | sort -V | tail -1 \
     | sed -n 's/.*session-\([0-9][0-9]*\)\.md$/\1/p')
 if [ -n "$LATEST_SESSION" ]; then
     VERIFY=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" --connect-timeout 10 --max-time 20 "${DASH_URL}/api/session/${LATEST_SESSION}" \
@@ -2065,6 +2301,8 @@ if [ -n "$LATEST_SESSION" ]; then
             echo "  ✅ Verified on retry: session $LATEST_SESSION present on dashboard"
         else
             echo "  ❌ Session $LATEST_SESSION NOT on dashboard after retry (HTTP $VERIFY2_CODE)"
+            PUSH_RC=1
+            record_failure_cause journal-not-served
         fi
     fi
 fi
