@@ -1,0 +1,49 @@
+{
+  "reviewer": "Codex root independent reviewer",
+  "at": "2026-10-27T23:34:38.063148+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-local-real-klein-gordon-2026-10-27",
+  "base": "d94ef86eca0565f7b3fbabf2a032e09e4c9b3b2d",
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean": {
+      "sha256": "2272583ef6ba7ec933367b6b0bc33d3b75e9c381a62103b0ee138a8ae1575ce3",
+      "lines": 262
+    }
+  },
+  "validation_sha256": "eac52bf943d5b199c6df2b9f0174479fba682116eba71290948a087f3a06ee51",
+  "report_sha256": "3a8ab00110f59b6f4d1c89477f78f3361052978f127677c92d22ff4ba6ddca81",
+  "outcome_sha256": "d7f660001817883f7c16f01dfcb6ee14c51ca6ca3181c40eaa5867c0dee97413",
+  "raw_sha256": "06d0cd7e2c11bc67b5752382db8a834923832aac90b3de1c818f7da6b956a888",
+  "scope": "Full262-line source, actual KG/cutoff and primary Hilbert APIs, evidence review. No author-worktree edits or builds.",
+  "mathematical_review": [
+    "Named local realInner uses exact rclikeToReal complex Hilbert structure; original norm, topology and completeness are preserved. Exported real_inner_eq fixes Re of complex inner product definitionally.",
+    "restrictionRealCLM bundles the actual public mass-shell map using earned real additivity, homogeneity and Schwartz continuity. innerSL over the named realification gives a continuous real Schwartz functional, with exact Re-complex application. No identification with complex-test TemperedDistribution.",
+    "Actual pointwise KG shell annihilation with mass2pi*m is lifted to the actual L2 class by MemLp.toLp_congr. Functional KG annihilation follows from actual zero restriction, not a PDE hypothesis.",
+    "testsIn is genuinely a real submodule with function-support containment; localReal is its actual real-linear image with single-test witnesses. Orthogonality is over the explicit realification, using mem_orthogonal with the correct orientation.",
+    "Compact cutoff support is a subset of original support and full Schwartz convergence is earned in the predecessor. Functional continuity and uniqueness of limits prove compact-test equivalence for arbitrary regions. This uses Function.support containment as stated, without silently replacing it by a different support convention.",
+    "Orthogonal antitonicity and complete-real-Hilbert double-orthogonal closure prove both directions of the exact inclusion criterion. The finite-tube specialization is an iff only; no unique continuation or density is inferred.",
+    "The actual compact cosine bump supplies a nonzero mass-shell vector and positive self-functional value norm squared. Real orthogonality to I times that vector coexists with nonzero complex inner product. Empty region and zero functional are correct negative controls."
+  ],
+  "evidence_counts": {
+    "source_lines": 262,
+    "guards": 24,
+    "standard_printed_closures": 9,
+    "selected_inputs": 178,
+    "artifacts": 3,
+    "evidence_documents": 14,
+    "manuals": 12,
+    "baseline_exact_base_and_current": 2970,
+    "clean_manifest_pins": 10,
+    "complete_attempts": 3,
+    "raw_gzip_roundtrips": 3,
+    "scoped_zero_scanners": 8,
+    "inherited_warnings": 1067,
+    "own_diagnostics": 0
+  },
+  "boundaries": [
+    "Incremental targeted build of final source03, not independent compiler or external kernel replay.",
+    "One inherited Reconstruction admission remains in import diagnostics; named closures are standard-only.",
+    "Finite-tube compact-test unique continuation, real closure inclusion, envelope theorem and fixed-K operator approximation remain unproved. No unconditional HK refutation, axiom retirement, canonical integration or publication."
+  ]
+}

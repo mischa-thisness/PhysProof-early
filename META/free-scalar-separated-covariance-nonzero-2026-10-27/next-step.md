@@ -1,0 +1,7 @@
+# Remaining statement-audit obligations
+
+The exact authorized proposal is preserved in proposal.md. The new proof now supplies genuine nonzero covariance for fixed separated bounded boxes and a selected real translation within the prescribed open neighborhood. The open-neighborhood quantifier is essential; pointwise nonvanishing and quantitative lower bounds remain unclaimed.
+
+Before claiming a finite-tube contradiction to an actual uniform-region estimate, formalize the exact finite tubes U_T and their growing all-pairs Lorentz separation from the unit box. Earn the timelike envelope inclusion of the fixed remote box. Then identify the actual public free-scalar net with the required KG/CCR realization, keeping the repository Fourier phase and mass normalization explicit. Prove the required actual one-particle or norm-controlled strong/star density, including the distinction between norm-closed C*-algebras and von Neumann closures. Only then can a fixed genuinely nonzero covariance conflict with a vanishing uniform majorant. The general opaque Borchers constructor still needs its own identification; no actual-net statement automatically applies to it.
+
+A candidate smallest next additive checkpoint is the exact finite-tube Lorentz geometry and fixed-diamond inclusion, followed by a separately justified analytic unique-continuation/density bridge. This remains a read-only proposal requiring bounded assignment. No further source, claim, approximation assumption, or original-axiom edit is made here.
