@@ -112,7 +112,7 @@ theorem decoder_constraint (k : Fin 3) (i : Pair) (s : Qutrit) :
 
 theorem decoder_logical (k : Fin 3) (i : Pair) :
     (split k (decoder k i, i.2)).2.1 - (split k (decoder k i, i.2)).1 = i.1 := by
-  fin_cases k <;> dsimp [split, decoder] <;> ring
+  fin_cases k <;> simp [split, decoder] <;> ring
 
 theorem decoded_matrix (k : Fin 3) (ρ : MState Qutrit) (i j : Pair) :
     (decoded k ρ).m i j = if i.2 = j.2 then ρ.m i.1 j.1 / 3 else 0 := by

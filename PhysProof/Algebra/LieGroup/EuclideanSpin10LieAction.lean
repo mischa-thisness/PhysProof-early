@@ -19,6 +19,11 @@ noncomputable section
 namespace PhysProof.EuclideanSpin10LieAction
 open EuclideanSpin10Spinor EuclideanSpin10SpinorUnitary EuclideanSpin10BivectorTrace
 open scoped Matrix
+-- RC2: `LieRing.ofAssociativeRing` is an `@[instance_reducible] def`, no longer a global
+-- instance (Mathlib/Algebra/Lie/OfAssociative.lean:45-63); restore the 4.30 instance locally,
+-- at the priority 4.30 gave it. Needed for `LieRing (Module.End ℂ DiracSpace)` and
+-- `LieRing (Module.End ℂ (chiral b))` under `→ₗ⁅ℝ⁆` and for the commutator bracket.
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 abbrev So10 := LieAlgebra.Orthogonal.so (Fin 10) ℝ
 
@@ -70,7 +75,7 @@ theorem gamma_pair_bracket (i j k : Fin 10) :
     by_cases hik : i = k
     · subst i
       simp [gamma_square,end_bracket]
-    · simpa only [if_pos rfl,if_neg hik,sub_zero] using gamma_pair_bracket_right i k hik
+    · simpa only [if_pos rfl,if_neg hik,sub_zero] using! gamma_pair_bracket_right i k hik
   · by_cases hik : i = k
     · subst i
       rw [gamma_swap k j (Ne.symm hjk),neg_lie,gamma_pair_bracket_right j k hjk]
@@ -192,7 +197,7 @@ def diracLieHom : So10 →ₗ⁅ℝ⁆ Module.End ℂ DiracSpace where
 
 theorem dirac_pairSpin (i j : Fin 10) : diracRep (pairSpin i j) = gamma i * gamma j := by
   apply EuclideanSpin10SpinorUnitary.matrixOf.injective
-  simpa only [map_mul] using diracMatrix_pairSpin i j
+  simpa only [map_mul] using! diracMatrix_pairSpin i j
 
 theorem diracAction_preserves (b : Bool) (A : So10) (v : DiracSpace)
     (hv : v ∈ chiral b) : diracAction A v ∈ chiral b := by

@@ -113,7 +113,7 @@ theorem coefficientFourier_apply (m : ℝ) (hm : 0 < m)
   rw [integral_map (continuous_classicalShell m hm).aemeasurable]
   · apply integral_congr_ae
     filter_upwards with p
-    simp only [ContinuousLinearMap.toLinearMap₁₂_apply, classicalPairing_apply,
+    simp only [ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply, classicalPairing_apply,
       classicalShell, neg_neg, amplitude, Circle.smul_def, smul_eq_mul,
       Real.fourierChar_apply]
   · exact (((Real.continuous_fourierChar.comp
@@ -381,7 +381,8 @@ theorem regularizedCoefficient_kleinGordon (m : ℝ) (hm : 0 < m)
         (coordinateDeriv i.succ (coordinateDeriv i.succ f)) +
       (2 * Real.pi * m) ^ 2 • poincareActTestFn (spacetime (t, x), (1 : SL2C)) f := by
     ext y
-    simp only [poincareActTestFn_apply, kleinGordon, ContinuousLinearMap.add_apply,
+    simp only [poincareActTestFn_apply (spacetime (t, x), (1 : SL2C)), kleinGordon,
+      ContinuousLinearMap.add_apply,
       ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.sum_apply,
       ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, SchwartzMap.add_apply,
       SchwartzMap.sub_apply, SchwartzMap.sum_apply, SchwartzMap.smul_apply]

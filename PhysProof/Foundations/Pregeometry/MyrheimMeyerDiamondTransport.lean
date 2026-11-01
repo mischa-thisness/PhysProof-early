@@ -83,7 +83,10 @@ theorem place_chronological_iff (p q : Event) :
 
 theorem place_zero : D.place (0,0) = D.past := by simp [place,linearPart,scaling,nullEquiv]
 theorem place_one : D.place (1,1) = D.future := by
-  ext <;> dsimp [place,linearPart,scaling,nullEquiv,widthU,widthV] <;> ring
+  have hu := D.place_u (1,1)
+  have hv := D.place_v (1,1)
+  simp only [widthU,widthV,mul_one] at hu hv
+  ext <;> linarith
 
 theorem place_injective : Function.Injective D.place := by
   intro p q h
@@ -145,8 +148,8 @@ theorem range_event : Set.range D.event = D.region := by
 
 def law : Measure Event := Measure.map D.event volume
 
-instance : IsProbabilityMeasure D.law :=
-  Measure.isProbabilityMeasure_map D.measurable_event.aemeasurable
+instance : IsProbabilityMeasure D.law := by
+  unfold law; infer_instance
 
 /-- The affine Jacobian and total mass one earn the normalized ordinary-volume law. -/
 theorem law_uniform :
@@ -163,9 +166,10 @@ theorem law_uniform :
       D.linearPart.toContinuousLinearEquiv.continuous.measurable
     rw [← Measure.map_map (show Measurable (fun p : Event => D.past+p) by fun_prop) hlin,
       hl,Measure.map_smul,Measure.IsAddLeftInvariant.map_add_left_eq_self]
+    fun_prop
   have hc : Measure.map (fun p : NullPoint => ((p.1:ℝ),(p.2:ℝ))) volume =
       (volume : Measure Event).restrict (Set.Icc (0:ℝ) 1 ×ˢ Set.Icc (0:ℝ) 1) := by
-    simpa only [Measure.prod_restrict] using
+    simpa only [Measure.prod_restrict] using!
       (unitInterval.measurePreserving_coe.prod unitInterval.measurePreserving_coe).map_eq
   have he : D.event = D.place ∘ (fun p : NullPoint => ((p.1:ℝ),(p.2:ℝ))) := rfl
   have h : D.law = k • (volume : Measure Event).restrict D.region := by
