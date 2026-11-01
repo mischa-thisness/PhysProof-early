@@ -23,7 +23,13 @@ scripts/emit.sh (during sessions) ──►    POST /api/event  → live feed
 ```
 
 `dashboard/esbuild.config.mjs` bundles `src/` into `dist/index.js`
-(gitignored). `src/index.js` routes requests; `src/api/` serves `/api/*`.
+(gitignored). `src/index.js` routes requests; `src/api/` serves `/api/*`;
+`src/lib/http.js` holds the ETag, hashing, escaping and security-header
+helpers both share.
+
+The unbuilt Rust/Leptos studio prototype was removed on 2026-10-31; its last
+committed tree is listed by
+`git show 2d86159fa:dashboard/.planning/physproof-studio`.
 
 ## Deploying
 
@@ -60,7 +66,8 @@ analytics service view.
 ## Data
 
 - `push-dashboard.sh` sends sorry-db, audit, intelligence, references,
-  heartbeats, progress and docs to `/api/sync`, and the session journals to
+  heartbeats, progress and docs to `/api/sync`, and the session journals that
+  changed since this checkout last uploaded them (plus the newest) to
   `/api/session`.
 - `emit.sh` sends live activity events to `/api/event`.
 - `make deploy` also writes the Lean source files, the declaration index,
@@ -90,4 +97,5 @@ checks the source in about a second without a build.
 ## Security
 
 - Dashboard views are public.
-- Write endpoints require the `X-Sync-Key` header and are rate-limited.
+- Write endpoints require the `X-Sync-Key` header. All but
+  `POST /api/universe-metrics` are rate-limited, per Worker isolate.

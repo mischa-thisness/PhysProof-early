@@ -19,7 +19,7 @@ teal interaction, and an editorial reading hierarchy.
   sheet wins at equal specificity: theme, base, animations, graph, components,
   paper, Lean refs; then responsive; then the session-continuity,
   surface-refresh, physics-metrics and analytics sheets; then the
-  #pp-design-system contract (foundation, app design, paper feature).
+  #pp-design-system contract (foundation, app design).
   Progress and Roadmap insert their CSS at run time just before that contract.
   Two styles come later still: the annotation panel's style in the page body
   and the glossary popup's style, installed at run time.
@@ -53,6 +53,12 @@ Both themes use the same hierarchy: page ground, quiet surface, inset
 surface, and raised surface. Teal means interaction or selection. Green,
 amber, red, blue, and purple retain their evidence meanings and accompany
 words or marks; they are not interchangeable decorative accents.
+
+Text needs 4.5:1 contrast in both themes, the 11px feed event labels and
+the footer included. Where an evidence hue is too light as text in one theme,
+the label takes a darker (light theme) or lighter (dark theme) value of the
+same hue, set on .event-type in src/styles/design-system.js; icons and row
+borders keep the theme.js value.
 
 Use borders and spacing before shadows. Controls use the small radius,
 cards the medium radius, dialogs the large radius. Pills are for statuses,
@@ -104,7 +110,20 @@ Dialogs and drawers contain their own scrolling.
 
 The primary navigation has outlined controls. Search is one button opening the
 shared declaration/file/route palette, with trapped keyboard focus and return
-to its trigger on dismissal. The logo scales with the full identity text block.
+to its trigger on dismissal. The palette input is the combobox and names the
+selected result as its aria-activedescendant. Explore and the phone More sheet
+are disclosures, not menus: each section is a group named by its label. The
+logo scales with the full identity text block.
+
+One Escape closes one layer, the one opened last (the palette included),
+whatever the DOM order. Focus returns to the trigger, or into the dialog left
+open when the trigger lies outside it. Rebuilding the header, the evidence
+strip or the footer (data refreshes, back/forward navigation, tier changes)
+keeps keyboard focus where it was, and an open phone “more” panel stays open. The evidence strip is a labelled group, not a live region, so
+refreshes are not announced. The alffa mark, the Strachey “···” and the footer
+Wheeler quote are keyboard buttons with aria-expanded; Escape closes the
+Strachey quote. The artwork gallery is a modal dialog: focus moves in, Tab
+wraps inside it, and Escape returns focus to the control that opened it.
 
 Papers has collection shortcuts, companion and pillar papers, first-person
 essays, milestone proof stories, and reading tools. Counts and descriptions
@@ -115,7 +134,9 @@ Every selected graph lens/filter exposes aria-pressed; route links expose
 aria-current where appropriate. Keyboard focus uses a visible teal outline.
 Reduced-motion preferences shorten transitions and stop decorative animation.
 Touch controls use the existing 44px tier rules. Disabled, missing, stale,
-failed, and unknown evidence remain separate states.
+failed, and unknown evidence remain separate states. The document dialogs
+(CLAUDE.md, README, Claude.Nature) say when a load failed and retry when
+reopened.
 
 Paper readers use the shared screen typography and colors while keeping
 their print rules. Light-authored figures remain on light plates in dark
@@ -144,6 +165,15 @@ KaTeX, D3, WebGL rendering, all assistive technologies, or mathematical
 correctness. The separate smoke and Atlas suites retain those narrower
 integration checks. Use tests/dashboard-mobile-audit.js for detailed
 touch-target, content-vitality, scrolling, and short-viewport diagnostics.
+
+`node tests/spa-a11y-browser.mjs` checks the contrast rule in both themes and
+the Escape, focus, Tab-order and role rules above.
+`node tests/spa-header-browser.mjs` checks that header re-renders bind no extra
+listeners and that the artwork gallery works from the keyboard. Both build the
+SPA from source and serve it by request interception, so they need no build,
+Worker or port. The contrast check reads the default Cognition lens; under the
+All lens base.js still dims the figure label and raw build rows with opacity,
+below 4.5:1.
 
 For Atlas, run `node tests/atlas-render.mjs --require-gl` against the current
 generated atlas. `--workspace-only` checks navigation, responsiveness, idle
