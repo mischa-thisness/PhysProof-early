@@ -1,0 +1,234 @@
+{
+  "task": "myrheim-meyer-2d-refinement-review-2026-10-27",
+  "base": "15f3a1d754edf76c27396a677452cc8468f95677",
+  "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+  "source_sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3",
+  "source_lines": 404,
+  "status": "candidate only, awaiting explicit decision",
+  "configs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "manuals": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "head": "bf597c77bf9b8e66720d724928207f5911533113",
+      "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "inputs": {
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean": "bd8caa8ff330bd4bcfdf1a697350eecde7324966f6ee828945de86b5d0e7a9e1",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean": "ffb02bd9a0bc2ba657e874dadb7c52143b28f469de96663e02e80f711dbd3a44",
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean": "6561dec4f2fe9050ffeb44c07c2a74d92706959b275b18a24c8eb08d833d5c16",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Targets/PregeometryTarget.lean": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+    "PhysProof/Axioms/MathLibDebt.lean": "b6be1206fd54a9e988e65d2ea4df9d5b50e37bd6386b03e0949d15ce2e6564eb"
+  },
+  "artifacts": {
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/Sprinkling.trace": "858f59ad0dd5295ffde84952da268e59ee795e2f93d6f7118fe8fc8ed3f559c4",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/Sprinkling.olean": "7d22e31c916720200792ba0aacebbdcb216f0dec7b75ad61833f47a13d954663",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/Sprinkling.ilean": "9beefb49acd1ce6a980c9177d648f0afb72c2d124888aba72bf71a5182af602e",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/Sprinkling.olean.hash": "a4cb9b1e796422d33accb5dc672305b89bc4c8caf0f6e472f3c8acfbdf6871bf",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/Sprinkling.ilean.hash": "10cc0ce29d0c9e372db405881208ef4e116594bdd14a5dba6b2b0388f3521f75",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/Sprinkling.setup.json": "16af99f94896c5a8d66146e55863f458b164610649262b71e23017642e0e0e5d",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/Sprinkling.c": "a5835ccac9c3eb8661467c041f209d41875c74f4afd8be53d314b241fcf7d2f5",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/Sprinkling.c.hash": "8078aafe137ffa7fe1ac4d7076ad2e2f0874c30e3b90379ed990166727623da9",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.trace": "9cbd5824f30ce3d78c58d9134a0139bfce63e1a3b03cdd4e94a965562a29b32f",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.olean": "9daf784f932b0fd718a248aa8b05db47ef0029dfe3f9ca9c9f566091290b36c2",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.ilean": "ad44b8e335f7ba3383edd642300585aff7e6d4c41abda7df04adaff657e82949",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.olean.hash": "04c8f33ca45d18c3ff18bc5426fc56bb31136aec3abfac24783260ad12bad0dd",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.ilean.hash": "c83864900f976820cbfc672510b7f22fd77922b7aa3eb17ee28a24995dfb6e2b",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.setup.json": "d29c3d0d3b50297c8e3ba52a984b34e3e99866209ce1497e05aed05f8d49b71f",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.c": "131bad20d195229fddc8d8dd2c637cda7a62f26a6de29c40f244339327f9a202",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.c.hash": "3b6543148d523d5b8c43fb7389715080d478c86417815e0557a0d24231b93ffe",
+    ".lake/build/lib/lean/PhysProof/Targets/PregeometryTarget.trace": "26f38162ccd6ac2932a26bf5f692938cd146f35af4968d391a3fc67e79f746c8",
+    ".lake/build/lib/lean/PhysProof/Targets/PregeometryTarget.olean": "c3388e98dc9b728e78ce735cb879ec7f82fdb9f0fcd62d063faf2c9ede43fdc1",
+    ".lake/build/lib/lean/PhysProof/Targets/PregeometryTarget.ilean": "ec8634b2e1256c6e35d1a3e568cc774a05ceb9e832eedaebde22d37bbb66f0f6",
+    ".lake/build/lib/lean/PhysProof/Targets/PregeometryTarget.olean.hash": "6a0183ff736bcce79bd190af6176cd4bb3906242d0a0a602c4f5a99f67eb4d99",
+    ".lake/build/lib/lean/PhysProof/Targets/PregeometryTarget.ilean.hash": "f69b9732db92bb8f8d022848f52cf777d968d3cbcd6ff9e5320e966c184a7999",
+    ".lake/build/ir/PhysProof/Targets/PregeometryTarget.setup.json": "23321698c4abd4575c9c0a65d92895bef25ceae4d0960d363703e546d0072a23",
+    ".lake/build/ir/PhysProof/Targets/PregeometryTarget.c": "45e70503a01afd37e28239aa730b13f56daf38b1d5f8bd21a3e6204f7f13699d",
+    ".lake/build/ir/PhysProof/Targets/PregeometryTarget.c.hash": "407e6dd0399eb978b07ab36a414bd2eaac4a58435a00a7a9fc8cb6383bed1c38"
+  },
+  "baseline": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-2d-refinement-review-2026-10-27/baseline.json",
+    "sha256": "bc5de14c1d9e1e21925a0abbc37be1ac2f15c91d0f54fbacdadded9a47723d4a",
+    "files": 2663,
+    "unchanged_files": 2662,
+    "allowed_changed_file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "all_other_files_equal_exact_base": true,
+    "old_source_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.Sprinkling"
+      ],
+      "exit_code": 0,
+      "seconds": 9.44216275215149,
+      "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "source_sha256": "36c8e10b790b1e1a75819eb8606e3010fa270cfa10850199183105aff51793d3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-2d-refinement-review-2026-10-27/build-01.log",
+      "raw_sha256": "73fbecddd355082f6a1aa1767b97bc05f2dd3a901a64942c43201587fb430357",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch"
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.PregeometryTarget"
+      ],
+      "exit_code": 0,
+      "seconds": 11.74942922592163,
+      "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "source_sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-2d-refinement-review-2026-10-27/build-02.log",
+      "raw_sha256": "ceaff5ed7982898f3b1df8e9b220fd6ea736a465ee1119a4c7b2552fdd911927",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch"
+    }
+  ],
+  "new_strict_guards": 5,
+  "total_leaf_strict_guards": 6,
+  "printed_axioms": {
+    "MyrheimMeyer2dHolds.placeholder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "myrheimMeyer_2d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "myrheimMeyer_2d_finite_poisson_bias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "myrheimMeyer_2d_realized_controls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "build_jobs": 8416,
+  "final_warnings": 2209,
+  "unchanged_leaf_line_warnings": 3,
+  "new_own_diagnostics": 0,
+  "inherited_admission_warnings": 4,
+  "errors": 0,
+  "panics": 0,
+  "limits": [
+    "Incremental targeted leaf and direct-importer builds, not full build or external kernel replay.",
+    "Selected exports have standard-only closures; imported environment still contains four disclosed admission warnings.",
+    "No canonical integration, generated count updates or public publication."
+  ],
+  "evidence_sha256": {
+    "setup.json": "e60ee1030fc78080c496488dc6d01700ec64aa1a322c6ab0d8e3a6a519846d8c",
+    "baseline.json.gz": "316b08e995180b4f4aad905a73284f8340078e7b14e28429263a605fbe073d99",
+    "original-Sprinkling.lean.gz": "9b63408c5e7550d670ac174d32acd48121ee9a223ac4a398ae3e79d6dd4579e1",
+    "candidate.patch": "0c59a532f37dde014a0e6d3ec9e0b28346a387784d5be64341c5caed6cd46d4f",
+    "retention-manifest.json": "117dfcb0d0fc7b842aedfca6d5f6827c1913f84d7bc1ffe747a102f6c1940b43",
+    "honesty.json": "b2c4369e2016f12c337e48cf96534ac496f6f96832968664bf444f1a4fba84d1",
+    "diagnostics.json": "33867ff3d876d759db60fc72a050ac529fd13ff335c706854431e60d81809bb4",
+    "proposal.json": "c5a18b3784e3f2bddefbd88b7541f3b6b30f4c066ad22b026db32816174c8bbe",
+    "outcome.json": "3437d82ec62c23b3330fc88cc1667fffe79f636a74a064f48ce78824112cb9ec",
+    "report.md": "b1cafd6fcd981d6dab56e34120f705477c24aa166bdb21b6dc57dbdb43015729",
+    "scanner-adjudication.json": "45b834975bdad579091f34ef38eccc7ea697f271fc9e97888d3fd62462ac4841",
+    "peer-review.json": "da77184221c988664131c60aed65dc65c14b9478c6147b2974f97bc018fc3aa0",
+    "attempts/build-01.lean.gz": "19b57668a83e051dae774e754aca86c9a229b0e558d852acbfc12e6b7ede9f9c",
+    "attempts/build-01.json.gz": "1ee520e5072d8466b95bc25f781fa0e5dd5eda4af0f0d4ea25c7fce3d7cae003",
+    "attempts/build-01.log.gz": "24baa84f0f24e5f7b0e366596eab717dc5e6f7437e47fb4ff1701168665190db",
+    "attempts/build-02.lean.gz": "0ffbd4532e6fa299fdb924b551f3814b5149602d52742dd4b0d62440439ef454",
+    "attempts/build-02.json.gz": "c3e56d694901d4e93ca914e0effaaa041be1b76ab19dd83aaa7126cffba2ace7",
+    "attempts/build-02.log.gz": "a68239e61ff7ff426a6f6f4518737dbf461ee9a695c5e167e62fa0b39d4c2e69"
+  }
+}

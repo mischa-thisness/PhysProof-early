@@ -1,0 +1,25 @@
+{
+  "task": "myrheim-meyer-2d-refinement-review-2026-10-27",
+  "status": "tested review candidate awaiting explicit user decision",
+  "session": null,
+  "base": "15f3a1d754edf76c27396a677452cc8468f95677",
+  "source_sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3",
+  "level": 2,
+  "title": "Refine the opaque 2D Myrheim-Meyer interface to proved actual diamond statistics",
+  "requested_decision": "Approve replacing only MyrheimMeyer2dHolds with the explicit statistical predicate and its named axiom with a proved compatibility theorem. This is a semantic specification refinement, not proof of an unknown old opaque proposition.",
+  "concrete_content": [
+    "Every nondegenerate actual 1+1 Minkowski diamond has iid pair-comparability probability one half.",
+    "Every fixed iid sample size at least two has mean ordering fraction one half.",
+    "Actual Poisson pair-count mean is r squared over four; unconditional fraction mean is (1-exp(-r)*(1+r))/2.",
+    "Actual positive-intensity Poisson sampling conditional on at least two points has mean fraction one half.",
+    "Explicit realized fractions zero and one, and strict finite-intensity bias, prevent pointwise or unconditioned misreadings."
+  ],
+  "preserved": [
+    "Other two Sprinkling opaque predicates and named axioms",
+    "Finite Sprinkling deterministic structure and all its theorem signatures",
+    "MyrheimMeyer2dHolds.placeholder and myrheimMeyer_2d public names/types syntactically retained, but the predicate is now explicit",
+    "Generic-dimensional formula/convergence remains open"
+  ],
+  "authority_boundary": "DIRECTIVES.md lines152-155 still gates changes to Lean statements. Candidate prepared for review under user axiom-work request; approval has not been presumed. Canonical proposal queue is integrator-owned; this task-local proposal is for union/reconciliation there, not a claim that the canonical queue was changed.",
+  "integration": "Only fixed reviewed dependencies and this worker candidate may be submitted after explicit approval. Canonical integration/full build/dashboard smoke/final publication are separate."
+}
