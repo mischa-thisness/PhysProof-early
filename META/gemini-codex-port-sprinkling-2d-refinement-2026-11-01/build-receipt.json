@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.Sprinkling",
+ "head": "9859c463f8f4ee4d206a77d09e909a2602709270",
+ "tree": "a819c0aba74f8470a2f1c64c9cd62401b1d54800",
+ "exit": 0,
+ "elapsed_seconds": 69.1,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20412/20413] Ran PhysProof:irArts",
+  "\u2714 [20413/20413] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20413 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148867,
+ "full_log_sha256": "5b1c670d828d70bc52b5e50a878ab148cddbe0df0c098fdc762ab42838e38a8a",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}

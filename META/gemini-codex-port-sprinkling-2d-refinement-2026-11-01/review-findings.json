@@ -1,0 +1,33 @@
+{
+ "port_edits": [],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "task": "myrheim-meyer-2d-refinement-review-2026-10-27",
+   "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+   "line": 44,
+   "declaration": "PLAIN block (breaks field)",
+   "summary": "Codex wrapped the PLAIN `breaks:` field over three lines. The project parser reads only the first line, so the caveat is cut off mid-sentence and the rest spills into the analogy text.",
+   "evidence": "scripts/plg_lib.py:87 `_LEAN_BREAKS_RE = re.compile(r\"(?im)^\\s*breaks\\s*:\\s*(.+?)\\s*$\")` matches one line. Running parse_lean_plg (copied from 6e341a143 into scratch) on main's block gives the full caveat ending \"...are named axioms, not proved.\" On Codex's block it gives breaks = \"the 'marble rolls downhill' arrow flattens lightcone causality into a single slope. The\", and the analogy text now ends with \"proved 2D claim is statistical and uses an actual volume law; the finite Sprinkling skeleton\\nitself carries no probability measure.\" The old breaks text also said that the remaining headline claims are axioms. That disclosure now appears only in the body prose."
+  },
+  {
+   "severity": "minor",
+   "task": "myrheim-meyer-2d-refinement-review-2026-10-27",
+   "file": "PhysProof/Axioms/MathLibDebt.lean",
+   "line": 1497,
+   "declaration": "mathlibDebtItems entry \"MyrheimMeyer2dHolds.placeholder\"",
+   "summary": "Codex turned the axiom into a proved theorem but did not update the files that use it. The in-house build-queue registry still lists it as a live axiom. The companion paper and the generated ledgers still describe myrheimMeyer_2d as discharged by an opaque axiom.",
+   "evidence": "At 5bbe7080f, MathLibDebt.lean:1497-1499 still reads `\"MyrheimMeyer2dHolds.placeholder\", -- 2-dimensional case of the Myrheim-Meyer estimator. Direct specialization; closed form available.` That file comments out retired entries with a note (e.g. :221, :610, :664). The list is read by scripts/_ledger_lists.py, which feeds axiom-stratification. Papers/modules/PhysProof_Foundations_Pregeometry_Sprinkling.html:222 and .papers-db still say \"Both myrheimMeyerDimension and myrheimMeyer_2d are inhabitants of opaque propositions ... discharged by axioms\". The following still record it as an axiom or axiom-discharged: .sorry-db:17752 (\"placeholder axiom: MyrheimMeyer2dHolds.placeholder\"), .trust-factors.json:6043, .axiom-closure-census.json:1475, and .file-confidence-shards/B.md:305. Codex's diff touches only Sprinkling.lean (git diff 6e341a143 5bbe7080f shows PhysProof/Axioms unchanged). No typed Lean consumer exists, so nothing breaks."
+  },
+  {
+   "severity": "minor",
+   "task": "myrheim-meyer-2d-refinement-review-2026-10-27",
+   "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+   "line": 328,
+   "declaration": "MyrheimMeyer2dHolds (docstring)",
+   "summary": "The independent reviewer asked that the public docstring say r is the total Poisson mean, not the sprinkling density. That request was not applied.",
+   "evidence": "peer-review.json, finding 'nonblocking-clarification': \"The parameter r in r^2/4 and the exponential correction is total Poisson mean, not geometric density ... Calling r total Poisson intensity/mean in the new public docstring, or pointing to that bridge, would remove any density-versus-volume ambiguity\". The frozen docstring (lines 320-333) still says only \"For an actual Poisson sample, the mean pair count is `r²/4`\", in a file whose Sprinkling structure is indexed by `density`. The formula and proof are correct, and MyrheimMeyerPoisson.intensity / poissonLaw_eq_finiteVolume supply the bridge."
+  }
+ ],
+ "port_verifier_findings": []
+}
