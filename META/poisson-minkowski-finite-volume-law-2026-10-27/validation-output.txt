@@ -1,0 +1,42 @@
+[8332/8332] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw (4.7s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean -o /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.olean -i /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.ilean -c /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.c --setup /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.setup.json --json
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:398:0: @finiteVolume_count_family_law : ∀ {ι : Type u_1} [inst : Fintype ι] (ρ : ℝ≥0) (A : ι → Set Spacetime),
+  (∀ (i : ι), MeasurableSet (A i)) →
+    (∀ (i : ι), ℙ (A i) ≠ ∞) →
+      (Pairwise fun i j ↦ Disjoint (A i) (A j)) →
+        Measure.map (fun ω i ↦ (sampleMeasure ω).real (A i)) (samplingLaw ρ) =
+          Measure.pi fun i ↦ Measure.map (fun n ↦ ↑n) (poissonMeasure (ρ * (ℙ (A i)).toNNReal))
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:399:0: PhysProof.PoissonMinkowskiFiniteVolumeLaw.thinBox (i : Fin 3) (n : ℕ) : Set Spacetime
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:400:0: PhysProof.PoissonMinkowskiFiniteVolumeLaw.positiveTailWindow (i : Fin 3) : Set Spacetime
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:430:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.family_charFun_exhaustion_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:431:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.finiteVolume_count_family_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:432:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.finiteVolume_counts_iIndepFun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:433:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.finiteVolume_distinct_family_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:434:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.countingMeasureLaw_finiteVolume_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:435:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.thinBox_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:436:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.positiveTailWindow_tail_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:437:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.three_positiveTailWindows_one_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:438:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.positiveTailWindow_tail_one_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:439:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.zero_density_positiveTailWindows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean:440:0: 'PhysProof.PoissonMinkowskiFiniteVolumeLaw.nonempty_null_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8332 jobs).

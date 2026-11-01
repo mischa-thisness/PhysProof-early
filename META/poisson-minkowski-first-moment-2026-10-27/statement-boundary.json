@@ -1,0 +1,12 @@
+{
+  "original_predicate": "PhysProof.Pregeometry.SprinklingExpectedCountHolds",
+  "original_signature": "opaque SprinklingExpectedCountHolds : Prop; axiom SprinklingExpectedCountHolds.placeholder : SprinklingExpectedCountHolds; theorem sprinklingExpectedCount : SprinklingExpectedCountHolds",
+  "original_documented_content": "E[|S intersect region|] = density * volume(region)",
+  "original_carrier_gap": "Sprinkling M density requires globally Fintype Points and positive density; it contains no probability law. LorentzianManifold.volume is only a nonnegative set-to-Real function, not a measure with a measurable space.",
+  "earned_scope": "Actual existing infinite-volume Minkowski samplingLaw, retainedLocations, sampleMeasure and countingMeasureLaw; every measurable region, all nonnegative densities. Finite-volume real expectation follows from earned AE finiteness.",
+  "ncard_boundary": "Natural ncard returns zero on infinite sets. ExtendedDistinctCount uses Measure.count and agrees with actual mass simultaneously on all sets on GoodSample. No pointwise equality for duplicate samples.",
+  "ae_measurability_boundary": "Distinct retained-location count is proved AEMeasurable under samplingLaw, by the earned probability-one certificate and actual measurable sample mass. No new global configuration-space or Giry simplicity predicate is asserted.",
+  "unbounded_control_boundary": "The volume-one control is topologically unbounded but differs from the bounded unit cube by an unbounded countable null time-lattice. It tests removal of boundedness, not unbounded probability support. The main theorem covers all measurable finite-volume regions.",
+  "probability_boundary": "Positive-density AE infinite total is imported from the independently proved trial/Borel-Cantelli construction, not inferred from infinite first moment.",
+  "unchanged": "All prior Lean/configuration files and old opaque propositions preserved; no original axiom retirement, generic-manifold theorem, legacy carrier identification, or consumer migration."
+}
