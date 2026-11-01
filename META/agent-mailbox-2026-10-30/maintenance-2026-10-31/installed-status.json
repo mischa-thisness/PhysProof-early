@@ -1,0 +1,63 @@
+{
+  "recipients": {
+    "codex": {
+      "total": 19,
+      "queued": 0,
+      "offered_unacked": 0,
+      "acknowledged": 19,
+      "oldest_pending_at": null,
+      "last_ack_at": 1793483621.9964979,
+      "oldest_pending_age_seconds": null,
+      "current_route_last_hook_age_seconds": null
+    },
+    "claude": {
+      "total": 22,
+      "queued": 4,
+      "offered_unacked": 0,
+      "acknowledged": 18,
+      "oldest_pending_at": 1793483045.194988,
+      "last_ack_at": 1793481921.100487,
+      "oldest_pending_age_seconds": 4920.960336923599,
+      "current_route_last_hook_age_seconds": null
+    },
+    "gemini": {
+      "total": 25,
+      "queued": 2,
+      "offered_unacked": 0,
+      "acknowledged": 23,
+      "oldest_pending_at": 1793487407.003368,
+      "last_ack_at": 1793487360.089943,
+      "oldest_pending_age_seconds": 559.1519570350647,
+      "current_route_last_hook_age_seconds": 579.9499046802521
+    }
+  },
+  "hooks": [
+    {
+      "receiver": "claude",
+      "session_id": "f24557b0-c57a-417e-bce4-3fe22fe79052",
+      "last_hook_at": 1793417208.6187725,
+      "event": "Stop"
+    },
+    {
+      "receiver": "gemini",
+      "session_id": "51ff6104-1ba5-4649-9c03-9ae227b46429",
+      "last_hook_at": 1793487386.2054203,
+      "event": "PreInvocation"
+    }
+  ],
+  "observed_at": 1793487966.155325,
+  "runtime": {
+    "path": "/home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py",
+    "sha256": "a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55"
+  },
+  "config": {
+    "schema_version": 1,
+    "git_common_dir": "/home/mischa/projects/PhysProof/.git",
+    "routes": {
+      "codex": "01a15497-1230-73d2-b2db-06a1643fb8f3",
+      "claude": "7745e4c2-e2f9-4520-9eab-723c9a036666",
+      "gemini": "51ff6104-1ba5-4649-9c03-9ae227b46429"
+    }
+  },
+  "wake_attempts": []
+}

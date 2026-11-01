@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source_commit": "d2451b6017172a5fe938d4a8b348224b52cf58c1",
+  "message_schema": "id, sender, recipient, subject, UTF-8 body SHA-256, original timestamps and boolean acknowledgment only",
+  "route_schema": "route IDs, timestamp, actor, metadata hash, result status; no process observations or free-text reason",
+  "private_originals_retained": true,
+  "git_history_sanitized": false,
+  "files": [
+    {
+      "path": "META/agent-mailbox-2026-10-30/bootstrap-messages.json",
+      "original_sha256": "bc622719471f9ff4b90409d0e406ab1e3162943e417780ae8b7f7d5f9fcc6c87",
+      "projection_sha256": "a6395c0d11e89d05ae600aecccf774e0ce6487f9db40bc5f5ca96fbdcdc268ea"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/live-exchange.json",
+      "original_sha256": "384e26aa4e61dd24c526c3b5b68fd7e8e3dcbaa4f05f9f2e3d7fb9004019c92e",
+      "projection_sha256": "88eb241cdbd88513c6c345a1c6f3141601c984861a3782da10de481ab49b37c9"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/claude-route-update.json",
+      "original_sha256": "21cb29ddc29dafe8399dde86279ee8b3e273c8c602fd78b259373ef2a8504b04",
+      "projection_sha256": "715ab47715f6be72451871abd258a5bfeff2f0d93f5564140f5b140c039bb192"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/maintenance-2026-10-31/install/claude-route-update.json",
+      "original_sha256": "26a9d9b80d769260188c101e5cf55df0029b6f0c6c4c0ae1ecb3f077b30fa266",
+      "projection_sha256": "e1ced10b2f47851089527acd90e99c8f0f77e338eef06fc80b68cb8efa004aaf"
+    }
+  ]
+}
