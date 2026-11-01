@@ -25,7 +25,7 @@ SHELL := /bin/bash
 # Validation bound-widening guard (validation-as-proof methodology)
 .PHONY: check-bounds
 # Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
-.PHONY: test test-dashboard test-bound-widening honesty-self-test install-hooks
+.PHONY: test test-dashboard test-bound-widening honesty-self-test install-hooks test-proof-evidence proof-evidence-prepare
 .PHONY: audit-session test-session
 # Audit 2026-06: recipe-only targets that were missing from .PHONY. A root
 # `research/` directory (hyperresearch tooling) made `make research` a silent
@@ -44,6 +44,8 @@ SHELL := /bin/bash
 .PHONY: conditional-form-gate
 
 help:
+	@echo "  test-proof-evidence  Offline evidence controls (no Lean builds)"
+	@echo "  proof-evidence-prepare PROOF_EVIDENCE_OUTPUT=/absolute/new/path"
 	@echo "PhysProof Commands"
 	@echo "════════════════════════════════════════════════════════════════"
 	@echo ""
@@ -532,7 +534,7 @@ test-bound-widening:
 # test-dashboard runs after the gate self-tests and before the end-session,
 # emission, build and browser steps; it needs no build or network (its
 # validator also scans dashboard/dist when one exists).
-test: test-bound-widening honesty-self-test
+test: test-bound-widening honesty-self-test test-proof-evidence
 	@python3 tests/test-session-daemons.py
 	@python3 tests/test-session-make-boundaries.py
 	@python3 tests/test-session-process-audit.py
@@ -560,7 +562,6 @@ test: test-bound-widening honesty-self-test
 	@bash tests/end-session-deploy-notice.sh
 	@bash tests/emission-compliance-record-guard.sh
 	@python3 tests/test-release-audit.py
-	@python3 tests/test-axiom-census-cache.py
 	@python3 tests/test-atlas-freshness.py
 	@python3 tests/test-atlas-bundle-identity.py
 	@bash tests/deploy-atlas-freshness.sh
@@ -624,6 +625,24 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-unified-validation.py
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"
+
+# Fast offline proof-evidence controls. Compiled Lean mutation controls run
+# separately in the explicit disposable-checkout preparation pipeline below.
+test-proof-evidence:
+	@python3 -B tests/test-honesty-evidence.py
+	@python3 -B tests/test-axiom-census-cache.py
+	@python3 -B tests/test-census-contract-root-module.py
+	@python3 -B tests/test-proof-declaration-audit.py
+	@python3 -B tests/test-compiled-honesty.py
+	@python3 -B tests/test-validate-proof-release.py
+	@python3 -B tests/test-proof-evidence-wiring.py
+
+# Full verification in a clean disposable clone, with external retained outputs.
+# Exit 3 means evidence is available but explicit review/admission remains pending.
+proof-evidence-prepare:
+	@test -n "$(PROOF_EVIDENCE_OUTPUT)" || { echo "Set PROOF_EVIDENCE_OUTPUT to a new directory outside this clone" >&2; exit 2; }
+	@python3 -B scripts/verify-checkout.py --output "$(PROOF_EVIDENCE_OUTPUT)" \
+	  --kernel-manifest verification/selected-theorems.json --proof-evidence
 
 # Fast offline dashboard regressions: Worker routes, revalidation and write
 # guards, the Atlas contract and Argon's reading of it, budget and publication,
