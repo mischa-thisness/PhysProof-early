@@ -1,0 +1,31 @@
+# Three-fragment isometric SBS approximation
+
+Author: Codex isometric SBS worker. Investigation `spectrum-broadcast-isometric-approximation-2026-10-26`; session unassigned, emission disabled. Exact reviewed dependency: `47fc46550e38221e079a0cdcd2f56615daa62bbd` (`finite-quantum-povm-orthogonalization-2026-10-26`). The ordinary isolated worktree and exact two-path claim were established after live ownership and branch/path checks. No managed creation was issued for this task. The inherited canonical worktree and all foreign claims remain untouched.
+
+The actual input is a finite prior, arbitrary three-fragment quantum conditional density matrices, and one actual finite POVM on each fragment. The main theorem constructs a single MAP-derived rectangular isometry for each fragment, shared by every conditional label. Their tensor product acts on the original possibly correlated input. The explicit reference is a product of supported normalized conditional records, satisfies the existing `FixedPointerSBS3`, and obeys the full-state bound
+
+`T((I ⊗ VA ⊗ VB ⊗ VC) cq(p,τ) (I ⊗ VA ⊗ VB ⊗ VC)†, R) ≤ sqrt(C) + sqrt(ΔA + ΔB + ΔC)`.
+
+Here `T` is the existing half trace norm, logarithms are natural, `C` is the actual full quantum conditional total correlation, and each `Δ` is the prior entropy minus the information obtained from the specified actual finite measurement. No full-rank, conditional-product, orthogonality, small-error, or approximation conclusion is an input hypothesis. The nonsharp `sqrt(C)` coefficient is retained; no sharp quantum Pinsker claim is made.
+
+The load-bearing proof first earns rectangular trace-norm invariance. It constructs the positive square root of the conjugated Gram matrix explicitly and uses its uniqueness plus rectangular trace cyclicity. Actual tensor partial-trace identities then transport all three marginals; independently proved rectangular entropy invariance preserves the full correlation. Cq transport is a full matrix equality. The first distance leg passes from the embedded cq state to the product of its embedded marginals. Only this product intermediate is subjected to the combined local projection. The product branch equation, scalar union bound and one weighted square-root inequality give the second error term. Arbitrary correlated postselection is never asserted to factorize. At zero product Born probability, the reference remains an actual normalized supported product state, and the proof uses the universal distance-at-most-one bound without division.
+
+The control suite proves:
+
+- Three active mixed orthogonal records and actual saturating measurements give exact equality with the enlarged SBS reference.
+- The actual parity ensemble has zero local measured deficits, but positive full correlation `(log 2)/2` survives every local isometry. Its actual embedded cq state has strictly positive distance from the constructed SBS reference.
+- Noisy product records have zero full correlation, deficit sum `3 h(t)`, coincident original full supports for `0<t<1`, and the actual enlarged-state distance tends to zero as `t→0`. This uses a bound on the actual constructed states, with no assumed continuity of the MAP decision.
+- An inactive entangled conditional block has positive correlation and overlaps the active support while the weighted cq state still exactly equals its enlarged SBS reference. Inactive states are unrestricted.
+- A zero-Born product branch has a genuine normalized fallback at distance one.
+- A concrete two-to-three dimensional isometry preserves trace distance between rank-deficient states and preserves their zero entropy, while the third ambient coordinate is unused.
+- The predecessor's original-dimension `Fin 1` obstruction is explicitly checked with its unchanged strict closure.
+
+Each local output dimension is `card(pointer)^2` times its original fragment dimension; the joint environment dimension is `card(pointer)^6 * dim(A) * dim(B) * dim(C)`. The reference need not lie in the embedding image. This is an enlarged-space theorem, not a theorem of SBS approximation in the original fragment dimensions. There is no optimized-measurement claim, arbitrary-state pointer-coherence treatment, common-pointer discovery, original opaque StrongQD migration, or original axiom retirement. All original interfaces and prior Lean/config bytes remain unchanged.
+
+Validation uses the unchanged targeted wrapper, a private reflink cache seeded from the exact reviewed predecessor after matching all prior source/config bytes, and affinity CPUs 18–19 set before each wrapper launch. `LEAN_NUM_THREADS=2` alone is not represented as a compiler cap. All failed and successful source snapshots, complete raw logs and attempt receipts are retained as deterministic gzip under this META directory. Attempt 02 was delayed by observed foreign compiler memory pressure; one own compiler was maintained and no foreign process was changed. This is an incremental matching-cache result, not an independent clean replay or external-kernel acceptance.
+
+The final source has 54 named declarations, including two structural local equality instances for the enlarged product types; all are guarded. A 55th guard rechecks the unchanged original-dimension boundary. Ten complete printed closures are standard-only. Nine heuristic source scans report zero findings; they supplement mathematical and closure review and do not establish completeness. Exact source/config/dependency/artifact hashes and the final wrapper receipt are in `validation.json`.
+
+Inherited package diagnostics are retained separately from this leaf: 99 warnings, 19 admitted-declaration diagnostics and five native compiler PANIC headers replayed from `QuantumInfo.Finite.CPTPMap.CPTP`. The leaf itself has no warnings, errors, admissions or PANIC. Named standard-only closures are independent evidence about these exports; imported package replay is not represented as clean.
+
+The result is frozen for independent full source/API/evidence review before normal signed worker submission. Submission, canonical integration, full-project validation, independent replay and publication remain separate. No global lifecycle, main push or deployment was run by this worker.

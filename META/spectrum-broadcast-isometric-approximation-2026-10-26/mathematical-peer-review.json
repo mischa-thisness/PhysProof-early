@@ -1,0 +1,44 @@
+{
+  "author": "Codex E8 tangent worker, independent SBS mathematical reviewer",
+  "recorded_at": "2026-10-26T21:37:54.568765+00:00",
+  "review_scope": "Complete 770-line mathematical/source review with relevant dependency/API inspection. Root coordinator separately binds build, baseline and retained-attempt evidence.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean",
+  "source_sha256": "d838d67c14fceb5cd84ace75e836fd24351b80a68a0b1d2acf0f36e3e3932dc5",
+  "source_lines": 770,
+  "result": "PASS",
+  "changes_requested": [],
+  "mathematical_findings": {
+    "rectangular_isometry": "Trace norm is actual re(trace(sqrt(A\u2020A))). The proof identifies sqrt(VA\u2020AV\u2020) as V sqrt(A\u2020A) V\u2020 by positivity and square uniqueness, then cyclic trace uses V\u2020V=I. It never needs VV\u2020=I, full rank or positive eigenvalues. The 2-to-3 control has an unused zero coordinate and singular inputs.",
+    "tensor_transport": "Each POVM produces one isometry fixed for the complete ensemble. The joint map is the actual tensor U\u2297(V\u2297W), and the full cq matrix uses I_pointer\u2297joint. Both marginal transport and correlation invariance are earned from the actual rectangular maps.",
+    "product_intermediate": "The main triangle inequality explicitly passes through the product of embedded marginals. The product projection is applied only to that product input; no factorization of projected correlated states is used.",
+    "gentle_and_zero_cases": "The positive product Born-weight case uses the proved normalized branch equation and sharp sqrt(1-q) gentle estimate. q=0 separately uses normalized fallback records and distance \u22641. Union bound and weighted Cauchy-Schwarz yield one sqrt of the sum of local errors without discarding zero prior labels.",
+    "measurement_deficit": "MAP coarse-graining depends on prior and ensemble but gives one shared map per fragment, independent of the conditional label. The genuine decoding error is bounded by actual natural-log measured information deficit. The final bound is sqrt(full conditional total correlation)+sqrt(sum of three deficits).",
+    "reference": "FixedPointerSBS3 includes normalized factors, full cq matrix reconstruction and active orthogonal supports. The constructed pointer-sector references actually have orthogonal supports even across inactive labels. Enlarged dimension is explicit; no same-dimension inference.",
+    "controls": "Noisy full-support products have positive deficits and actual total distance tending to zero; three active mixed records give exact zero-cost SBS; parity has zero measured deficit but positive full correlation and positive distance; inactive entangled/overlapping blocks are unrestricted; 2-to-3 singular embedding preserves entropy and distance; zero product Born weight yields normalized reference at distance exactly one."
+  },
+  "source_checks": {
+    "named_declarations": 54,
+    "active_guard_commands": 55,
+    "guard_scope": "Every new named declaration, including two local equality instances; one extra imported original-dimension-boundary guard.",
+    "printed_axiom_commands": 10,
+    "sorry_native_decide_tokens": false,
+    "options": "Only autoImplicit false; no tactic budget or trust escape option."
+  },
+  "selected_dependency_hashes": {
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean": "5ec4f2c53a9447aa8e614a7c04addbe0ab72c9e316f18f7e78eb1d58cf376451",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean": "228872e7ef72880ba1d284bc5384ca9af6bdf8bc07ce55b0be13b5eed1a42fb1",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean": "77ab95020de84e43bba8185c44b97f9e75c8d17e8499bce2b009b8493f4a01cb",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean": "15682610e2e9f2b9a7b8ea79116df0006312f68f3216b1bbb07bc7c4c401a672",
+    ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean": "2c4b61199e841877205b66fb29bf32e75c45060925e8f10f59ed861f56331fa9"
+  },
+  "evidence_limits": [
+    "No build run and no foreign-checkout writes.",
+    "No independent full baseline, artifact or raw-attempt audit in this mathematical review; assigned separately to root.",
+    "No original opaque Darwinism axiom retirement, arbitrary non-cq input theorem, or original-dimension SBS claim."
+  ]
+}

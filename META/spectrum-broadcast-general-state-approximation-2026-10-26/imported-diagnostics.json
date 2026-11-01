@@ -1,0 +1,36 @@
+{
+  "panic_count": 5,
+  "panics": [
+    {
+      "line": 9563,
+      "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+      "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+    },
+    {
+      "line": 9629,
+      "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+      "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+    },
+    {
+      "line": 9694,
+      "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+      "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+    },
+    {
+      "line": 9764,
+      "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+      "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+    },
+    {
+      "line": 9834,
+      "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+      "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+    }
+  ],
+  "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-07.log",
+  "raw_sha256": "d89fe5884f5784686cf682378cd30dec2bb799049015f3b8fb8eb55c0268d339",
+  "new_leaf_panic_count": 0,
+  "warning_count": 99,
+  "sorry_diagnostic_count": 19,
+  "clean_dependency_replay": false
+}
