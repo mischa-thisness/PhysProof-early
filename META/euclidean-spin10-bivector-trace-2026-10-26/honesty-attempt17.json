@@ -1,0 +1,523 @@
+{
+  "conditional-form": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.373575+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 49,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "stderr": ""
+  },
+  "axiom-discharge": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.368962+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.361816+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.369948+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "stderr": ""
+  },
+  "construction-tautology": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.439958+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input",
+      "undisclosed": [
+        {
+          "name": "rawPhase_flip_sign",
+          "kind": "theorem",
+          "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input/EuclideanSpin10BivectorTrace.lean",
+          "line": 58,
+          "closer": "decide",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 1,
+          "same_file_symbols": [
+            "transposeSign"
+          ],
+          "same_dir_symbols": [],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 4,
+          "stipulation_span": 18,
+          "stipulation_symbol": "PhysProof.EuclideanSpin10BivectorTrace.transposeSign",
+          "disclosed": false,
+          "disclosure_scope": null,
+          "disclosure_terms": [],
+          "severity": "low",
+          "opaque_computation": false,
+          "note": "search is visible in the statement \u2014 the kernel (or the compiler, for native_decide) did real exhaustive work; flagged only because every symbol searched over is locally defined",
+          "statement_preview": "\u2200 (i : Fin 10) (s : BasisIndex), rawPhase i (EuclideanSpin10Spinor.flip i s) = transposeSign i * rawPhase i s",
+          "proof_preview": "by decide",
+          "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.EuclideanSpin10BivectorTrace.transposeSign` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+        }
+      ],
+      "disclosed": [],
+      "stats": {
+        "files_scanned": 1,
+        "proof_decls_scanned": 51,
+        "definitional_closures": 6,
+        "excluded_unfolding_lemma": 0,
+        "excluded_interface_lemma": 5,
+        "excluded_numeric_or_nonlocal": 0,
+        "excluded_low_locality": 0,
+        "suppressed": 0,
+        "by_closer": {
+          "simp-local": 1,
+          "decide": 5
+        },
+        "interface_lemma_examples": [
+          {
+            "name": "flipAll_square",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input/EuclideanSpin10BivectorTrace.lean",
+            "line": 42,
+            "owner": "flipAll"
+          },
+          {
+            "name": "flipAll_flip",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input/EuclideanSpin10BivectorTrace.lean",
+            "line": 46,
+            "owner": "flipAll"
+          },
+          {
+            "name": "rawCharge_square",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input/EuclideanSpin10BivectorTrace.lean",
+            "line": 50,
+            "owner": "PhysProof.EuclideanSpin10BivectorTrace.rawCharge"
+          },
+          {
+            "name": "rawCharge_gamma",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input/EuclideanSpin10BivectorTrace.lean",
+            "line": 53,
+            "owner": "PhysProof.EuclideanSpin10BivectorTrace.rawCharge"
+          },
+          {
+            "name": "bivectorIndex_card",
+            "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input/EuclideanSpin10BivectorTrace.lean",
+            "line": 358,
+            "owner": "BivectorIndex"
+          }
+        ],
+        "undisclosed_count": 1,
+        "disclosed_count": 0,
+        "total_findings": 1,
+        "disclosed_ratio": 0.0,
+        "undisclosed_high": 0,
+        "undisclosed_by_scope_module_disclosed": 0,
+        "top_files": [
+          "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input/EuclideanSpin10BivectorTrace.lean"
+        ]
+      }
+    },
+    "stderr": ""
+  },
+  "phantom-enforcement": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.428974+00:00",
+      "root": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input",
+      "findings": [],
+      "decorative_type_formers": [],
+      "stats": {
+        "files_scanned": 1,
+        "type_formers_found": 0,
+        "decorative_type_formers": 0,
+        "enforcement_claims_found": 0,
+        "claims_corroborated_by_rigid_type": 0,
+        "claims_unresolvable": 0,
+        "parse_failures": 0,
+        "parse_failures_typelike": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "informational": 0
+      }
+    },
+    "stderr": ""
+  },
+  "orphan-premise": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.471048+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input",
+      "findings": [],
+      "orphan_symbols": [],
+      "skipped_external": {
+        "distinct_symbols": 8,
+        "total_occurrences": 76,
+        "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
+        "top": [
+          [
+            "Fin",
+            25
+          ],
+          [
+            "Matrix",
+            20
+          ],
+          [
+            "Bool",
+            19
+          ],
+          [
+            "BasisIndex",
+            4
+          ],
+          [
+            "Commute",
+            3
+          ],
+          [
+            "Finset",
+            3
+          ],
+          [
+            "End",
+            1
+          ],
+          [
+            "Spin",
+            1
+          ]
+        ]
+      },
+      "data_alias_premises": {
+        "distinct_symbols": 0,
+        "total_occurrences": 0,
+        "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
+        "top": []
+      },
+      "placeholder_only_symbols": {
+        "count": 0,
+        "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
+        "symbols": []
+      },
+      "stats": {
+        "files_scanned": 1,
+        "declarations_parsed": 70,
+        "prop_valued_defs": 0,
+        "prop_def_unfoldings": 0,
+        "definition_sites": 16,
+        "producer_symbols": 9,
+        "theorems_with_premises": 42,
+        "suppressed_declarations": 0,
+        "data_alias_premises_skipped": 0,
+        "placeholder_only_symbols": 0,
+        "sorry_db_loaded": true,
+        "findings_total": 0,
+        "by_tier": {},
+        "by_severity": {},
+        "closed_unreachable": 0,
+        "done_and_unreachable": 0
+      }
+    },
+    "stderr": ""
+  },
+  "conjunct-dependence": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T20:50:51.441649+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/honesty-input",
+      "reading_guide": {
+        "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
+        "absence_note": "A conjunct with no independence witness is UNAUDITED, not redundant. Absence of a countermodel is not evidence of dependence.",
+        "gate_policy": "Advisory only. --gate fails closed on an empty scan and never on findings."
+      },
+      "predicates": [],
+      "theorem_conjunctions": [
+        {
+          "name": "unused_axis",
+          "file": "EuclideanSpin10BivectorTrace.lean",
+          "line": 247,
+          "kind": "theorem-conclusion",
+          "advertised_arity": 6,
+          "top_level_arity": 6,
+          "conjunct_heads": [
+            "u",
+            "u",
+            "u",
+            "u",
+            "u",
+            "u"
+          ],
+          "proof_components": 0,
+          "suspicious_pairs": [
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 1,
+              "text_i": "u \u2260 i",
+              "text_j": "u \u2260 j",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 2,
+              "text_i": "u \u2260 i",
+              "text_j": "u \u2260 k",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 1 and 3 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 3,
+              "text_i": "u \u2260 i",
+              "text_j": "u \u2260 l",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 1 and 4 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 4,
+              "text_i": "u \u2260 i",
+              "text_j": "u \u2260 m",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 1 and 5 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 5,
+              "text_i": "u \u2260 i",
+              "text_j": "u \u2260 n",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 1 and 6 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 1,
+              "conjunct_j": 2,
+              "text_i": "u \u2260 j",
+              "text_j": "u \u2260 k",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 2 and 3 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 1,
+              "conjunct_j": 3,
+              "text_i": "u \u2260 j",
+              "text_j": "u \u2260 l",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 2 and 4 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 1,
+              "conjunct_j": 4,
+              "text_i": "u \u2260 j",
+              "text_j": "u \u2260 m",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 2 and 5 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 1,
+              "conjunct_j": 5,
+              "text_i": "u \u2260 j",
+              "text_j": "u \u2260 n",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 2 and 6 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 2,
+              "conjunct_j": 3,
+              "text_i": "u \u2260 k",
+              "text_j": "u \u2260 l",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 3 and 4 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 2,
+              "conjunct_j": 4,
+              "text_i": "u \u2260 k",
+              "text_j": "u \u2260 m",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 3 and 5 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 2,
+              "conjunct_j": 5,
+              "text_i": "u \u2260 k",
+              "text_j": "u \u2260 n",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 3 and 6 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 3,
+              "conjunct_j": 4,
+              "text_i": "u \u2260 l",
+              "text_j": "u \u2260 m",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 4 and 5 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 3,
+              "conjunct_j": 5,
+              "text_i": "u \u2260 l",
+              "text_j": "u \u2260 n",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 4 and 6 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 4,
+              "conjunct_j": 5,
+              "text_i": "u \u2260 m",
+              "text_j": "u \u2260 n",
+              "evidence": [
+                {
+                  "kind": "alpha-variant",
+                  "detail": "conjuncts 5 and 6 coincide after canonicalising single-character identifiers"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            }
+          ],
+          "evidence_strength": "weak"
+        }
+      ],
+      "instance_duplicates": [],
+      "stats": {
+        "files_scanned": 1,
+        "declarations_scanned": 68,
+        "predicates_with_arity_ge_3": 0,
+        "arity_earned": 0,
+        "arity_partially_earned": 0,
+        "arity_unaudited": 0,
+        "predicates_with_suspicious_pairs": 0,
+        "theorem_conjunctions_seen": 1,
+        "theorem_conjunctions_flagged": 1,
+        "instance_duplicate_components": 0,
+        "total_findings": 1
+      }
+    },
+    "stderr": ""
+  },
+  "conclusion-defeq-axiom": {
+    "findings": [],
+    "scanned": 49,
+    "axiom_count": 0
+  },
+  "scope": {
+    "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+    "source_sha256": "435207da9718f05aad3bd4999716d4c11cc17b04f6639ca5d79cfd521262f904",
+    "one_file_scan": true,
+    "limitation": "Heuristic source-only scans; named strict guards separately inspect full declaration closures."
+  }
+}
