@@ -1,0 +1,152 @@
+{
+ "base_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/base-free-scalar-smearing",
+ "candidate_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/cand-free-scalar-smearing",
+ "detectors": {
+  "conditional-form": {
+   "base_count": 28,
+   "candidate_count": 28,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "unused-hyp": {
+   "base_count": 481,
+   "candidate_count": 487,
+   "added": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean|tendsto_apply_of_bound|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+     "line": 23,
+     "name": "tendsto_apply_of_bound",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean|bounded_operator_approximation|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+     "line": 144,
+     "name": "bounded_operator_approximation",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean|uniform_covariance_of_bounded|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+     "line": 164,
+     "name": "uniform_covariance_of_bounded",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean|series_bound|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+     "line": 110,
+     "name": "series_bound",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean|uniformRadius_le|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+     "line": 103,
+     "name": "uniformRadius_le",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean|uniformRadius_pos|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+     "line": 98,
+     "name": "uniformRadius_pos",
+     "cls": "low"
+    }
+   ],
+   "removed": [],
+   "added_in_batch_files": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean|tendsto_apply_of_bound|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+     "line": 23,
+     "name": "tendsto_apply_of_bound",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean|bounded_operator_approximation|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+     "line": 144,
+     "name": "bounded_operator_approximation",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean|uniform_covariance_of_bounded|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+     "line": 164,
+     "name": "uniform_covariance_of_bounded",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean|series_bound|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+     "line": 110,
+     "name": "series_bound",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean|uniformRadius_le|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+     "line": 103,
+     "name": "uniformRadius_le",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean|uniformRadius_pos|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+     "line": 98,
+     "name": "uniformRadius_pos",
+     "cls": "low"
+    }
+   ],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "axiom-discharge": {
+   "base_count": 56,
+   "candidate_count": 56,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "exfalso": {
+   "base_count": 1,
+   "candidate_count": 1,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  }
+ }
+}

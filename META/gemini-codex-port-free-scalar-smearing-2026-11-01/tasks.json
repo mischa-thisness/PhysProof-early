@@ -1,0 +1,79 @@
+{
+ "read_at_utc": "2026-11-01T03:33:12Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "free-scalar-compact-smearing-approximation-2026-10-26",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-compact-smearing-approximation-2026-10-26",
+   "base": "d0b9d7d88fc28ab558130d6efda26f6616be8e73",
+   "head": "157081aa296fa19d3d654db3c9cf0a337a7c08fa",
+   "tree": "5b19cba0157e9772c60d29d25379ab31f4d7a88c",
+   "scopes": [
+    "META/free-scalar-compact-smearing-approximation-2026-10-26",
+    "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean",
+    "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean"
+   ],
+   "dependencies": [
+    "free-scalar-locality-domain-extension-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-compact-smearing-approximation-2026-10-26",
+   "evidence_paths": [
+    "META/free-scalar-compact-smearing-approximation-2026-10-26/validation.json",
+    "META/free-scalar-compact-smearing-approximation-2026-10-26/report.md",
+    "META/free-scalar-compact-smearing-approximation-2026-10-26/peer-review.json",
+    "META/free-scalar-compact-smearing-approximation-2026-10-26/terminal-peer-review.json"
+   ]
+  },
+  {
+   "task": "free-scalar-norm-controlled-approximation-2026-10-27",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-norm-controlled-approximation-2026-10-27",
+   "base": "157081aa296fa19d3d654db3c9cf0a337a7c08fa",
+   "head": "00363bf7dd8a9fdbd14a736a9854d5cda8b35f15",
+   "tree": "d23c0c4cacc7dcb2db7764cd681ff5fa856571c8",
+   "scopes": [
+    "META/free-scalar-norm-controlled-approximation-2026-10-27",
+    "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+    "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean"
+   ],
+   "dependencies": [
+    "free-scalar-compact-smearing-approximation-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-norm-controlled-approximation-2026-10-27",
+   "evidence_paths": [
+    "META/free-scalar-norm-controlled-approximation-2026-10-27/validation.json",
+    "META/free-scalar-norm-controlled-approximation-2026-10-27/report.md",
+    "META/free-scalar-norm-controlled-approximation-2026-10-27/peer-review.json",
+    "META/free-scalar-norm-controlled-approximation-2026-10-27/submission-note.md"
+   ]
+  },
+  {
+   "task": "free-scalar-uniform-covariance-transfer-2026-10-27",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-uniform-covariance-transfer-2026-10-27",
+   "base": "00363bf7dd8a9fdbd14a736a9854d5cda8b35f15",
+   "head": "b8c1b14ee1abb2152f3eb0c38e301094a94a32f3",
+   "tree": "c3855b5c30643214c6cb9e2bce5d0e7ab989ccb6",
+   "scopes": [
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+   ],
+   "dependencies": [
+    "free-scalar-norm-controlled-approximation-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27",
+   "evidence_paths": [
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/validation.json",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/report.md",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/peer-review.json",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/submission-note.md"
+   ]
+  }
+ ]
+}

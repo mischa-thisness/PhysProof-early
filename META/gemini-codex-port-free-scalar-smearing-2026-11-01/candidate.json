@@ -1,0 +1,42 @@
+{
+ "batch": "free-scalar-smearing",
+ "tasks": [
+  "free-scalar-compact-smearing-approximation-2026-10-26",
+  "free-scalar-norm-controlled-approximation-2026-10-27",
+  "free-scalar-uniform-covariance-transfer-2026-10-27"
+ ],
+ "files": [
+  "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+  "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+  "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+  "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean"
+ ],
+ "tips": [
+  "b8c1b14ee1abb2152f3eb0c38e301094a94a32f3"
+ ],
+ "depends_on": [
+  "free-scalar-locality"
+ ],
+ "candidate_branch": "claude/codex-port-cand-free-scalar-smearing",
+ "base_commit": "2e2a0f1aa3a7e4dfad97c0af0720a89508ec4242",
+ "merge_commit": "40dc504120b66872a4aa9a135937f34182436985",
+ "merge_tree": "ca4333e547a89123523a549c63d7e03994be929f",
+ "patched_commit": "f78a07eaa5a38dbc84621e663f2b323ec9825664",
+ "patched_tree": "0d69826f116533264338ee00a413ecb9ad5ba8d5",
+ "port_commit": "52f8e4c45900786d27dbfc3494133e50305eb0c2",
+ "scratch_merge": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "origin_main": "6e341a1436d059a9c86ec545f910422becbad5ae",
+ "patch_sha256": "4ee7bdd0b2e4b01aa22891eb1e4e09c2a69a621523edf558b64e023d60f7803e",
+ "patch_files": [
+  "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+  "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+  "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+  "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean"
+ ]
+}
