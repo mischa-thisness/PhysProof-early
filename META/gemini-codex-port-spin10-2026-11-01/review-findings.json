@@ -1,0 +1,58 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace",
+   "declaration": "chiralTrace_split",
+   "edit": "`simpa only [Bool.not_eq_false] using h` -> `using! h`",
+   "cause": "Lean core simpa transparency (chiralTrace / Matrix.trace unfold only at default)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace",
+   "declaration": "diracMatrix_pairSpin",
+   "edit": "local `have he`: `simpa only [Pi.basisFun_apply] using vector_basis u` -> `using!`",
+   "cause": "Lean core simpa transparency (`Pi.single u 1` vs `EuclideanSpin.axis u`)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace",
+   "declaration": "diracMatrix_rotationSpin",
+   "edit": "local `have he`: `using` -> `using!`",
+   "cause": "Lean core simpa transparency (same as diracMatrix_pairSpin)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction",
+   "declaration": "module (new top-level line after `open scoped Matrix`)",
+   "edit": "added `attribute [local instance 100] LieRing.ofAssociativeRing` with a 4-line `-- RC2:` comment. No existing line changed",
+   "cause": "RC2 makes `LieRing.ofAssociativeRing` an `@[instance_reducible] def` instead of a global priority-100 instance (Mathlib/Algebra/Lie/OfAssociative.lean:44-52,63). Without it the headers of `diracLieHom` and `chiralLieHom` (`→ₗ⁅ℝ⁆ Module.End ℂ ...`) fail to synthesize `LieRing`, and `neg_lie` cannot match the bracket. The same fix is already on main in E8GeckCompactAutomorphism/Derivation/Dual/Construction (batch 2/3 precedent). A pp.explicit probe shows `end_bracket` now elaborates its bracket through `LieRingModule.toBracket … LieRing.ofAssociativeRing`, the 4.30 global-instance route, not `Ring.instBracket`",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction",
+   "declaration": "gamma_pair_bracket",
+   "edit": "`simpa only [if_pos rfl,if_neg hik,sub_zero] using gamma_pair_bracket_right i k hik` -> `using!`",
+   "cause": "Lean core simpa transparency. RC2 simp leaves `if True then 2 • gamma i else 0`, which reduces to `2 • gamma i` only at default",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction",
+   "declaration": "dirac_pairSpin",
+   "edit": "`simpa only [map_mul] using diracMatrix_pairSpin i j` -> `using!`",
+   "cause": "Lean core simpa transparency (diracMatrix vs matrixOf ∘ diracRep, bivector vs product)",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [],
+ "port_verifier_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+   "line": 26,
+   "declaration": "module-level (before abbrev So10)",
+   "task": "5d38401da (Spin10 chiral anomaly)",
+   "summary": "The port adds one top-level command that is not inside a proof: `attribute [local instance 100] LieRing.ofAssociativeRing`, with a 4-line `-- RC2:` comment. It changes how instances resolve in statements of this file (the headers of diracLieHom and chiralLieHom, and the bracket in end_bracket and chiral_end_bracket), so the porter's 'proof-only' claim is not literally true. The porter disclosed this line, and every check I ran says it restores the 4.30 meaning rather than changing it.",
+   "evidence": "(1) It is needed. A scratch copy with only this line removed (verify/LieActionNoAttr.lean, checked with check.sh) fails: synthInstanceFailed on the diracLieHom and chiralLieHom headers, rewrite/change failures, and about 15 assert_pure_kernel guards fail with sorryAx (exit=1). (2) It restores the 4.30 environment exactly. The 4.30 Mathlib (.lake/packages.v430-2026-10-31/mathlib/Mathlib/Algebra/Lie/OfAssociative.lean:47) has `instance (priority := 100) ofAssociativeRing`. RC2 makes it an `@[instance_reducible] def` (OfAssociative.lean:44-45), and RC2 Mathlib uses this same `attribute [local instance 100]` line in about 30 of its own files (e.g. Algebra/Lie/Classical.lean:87, which defines `so`). Main 6e341a143 already carries it in 6 PhysProof files (E8GeckCompactAutomorphism, Derivation, Dual, Construction, ContravariantForm, PositiveAdjointMatrixLieAlgebra). (3) The scope is `local` inside namespace PhysProof.EuclideanSpin10LieAction, so it does not leak to importers. AnomalyCancellation builds unchanged. (4) A pp.explicit probe (verify/PostProbe.lean) shows end_bracket's bracket is `LieRingModule.toBracket` via `LinearMap.instLieRingModule` over `LieRing.ofAssociativeRing`, which is mathematically the ring commutator. Residual gap: no 4.30 olean of Codex's file exists anywhere (I searched ~/.codex/worktrees and main .lake), so I could not compare the elaborated terms byte for byte with 4.30."
+  }
+ ]
+}

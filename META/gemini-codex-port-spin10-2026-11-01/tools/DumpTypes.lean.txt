@@ -1,0 +1,63 @@
+import Lean
+open Lean Meta
+
+/-! Statement-preservation probe: import modules and emit, for every non-internal constant
+declared in each named module, its kind, a structural hash of its type, whether the type is a
+Prop, a structural hash of the value for non-Prop definitions, and the pretty-printed type.
+Comparing two dumps (original vs ported, same toolchain + Mathlib) shows whether any statement
+or data definition changed. -/
+
+/-- Replace every proof subterm by a fixed constant, so data hashes ignore tactic repairs. -/
+def eraseProofs (e : Expr) : MetaM Expr :=
+  Meta.transform e (pre := fun x => do
+    let isPf ← (try Meta.isProof x catch _ => pure false)
+    if isPf then return .done (.const `PROOF_ERASED []) else return .continue)
+
+def kindOf : ConstantInfo → String
+  | .axiomInfo _ => "axiom" | .defnInfo _ => "def" | .thmInfo _ => "theorem"
+  | .opaqueInfo _ => "opaque" | .quotInfo _ => "quot" | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "ctor" | .recInfo _ => "rec"
+
+unsafe def mainImpl (args : List String) : IO UInt32 := do
+  match args with
+  | out :: mods =>
+    Lean.initSearchPath (← Lean.findSysroot)
+    enableInitializersExecution
+    let imports := mods.toArray.map fun m => ({ module := m.toName } : Import)
+    let env ← importModules imports {} (trustLevel := 1024) (loadExts := true)
+    let modIdxs := mods.filterMap fun m => env.getModuleIdx? m.toName
+    let ctx : Core.Context := { fileName := "<dump>", fileMap := default, maxHeartbeats := 0, options := {} }
+    let st : Core.State := { env }
+    let mut lines : Array String := #[]
+    let consts := env.constants.map₁.toList
+    for (n, ci) in consts do
+      let some idx := env.getModuleIdxFor? n | continue
+      unless modIdxs.contains idx do continue
+      let user := (privateToUserName? n).getD n
+      if user.isInternal then continue
+      let modName := env.header.moduleNames[idx.toNat]!
+      let r ← (MetaM.run' (do
+          let isP ← try isProp ci.type catch _ => pure false
+          let pp ← try (toString <$> ppExpr ci.type) catch _ => pure "<pp-failed>"
+          let vnp ← match ci with
+            | .defnInfo d => if isP then pure "" else
+                (try (do let v ← eraseProofs d.value; pure (toString v.hash)) catch _ => pure "<erase-failed>")
+            | _ => pure ""
+          return (isP, pp, vnp))).toIO ctx st
+      let ((isP, pp, vnp), _) := r
+      let valHash : String := match ci with
+        | .defnInfo d => if isP then "" else toString d.value.hash
+        | _ => ""
+      let j := Json.mkObj [("module", toJson modName.toString), ("name", toJson n.toString),
+        ("kind", toJson (kindOf ci)), ("typeHash", toJson (toString ci.type.hash)),
+        ("isProp", toJson isP), ("valueHash", toJson valHash),
+        ("hasSorryType", toJson ci.type.hasSorry),
+        ("valueHashNoProofs", toJson vnp),
+        ("valueHasSorry", toJson (match ci with | .defnInfo d => d.value.hasSorry | .thmInfo t => t.value.hasSorry | _ => false)), ("type", toJson pp)]
+      lines := lines.push j.compress
+    IO.FS.writeFile out (String.intercalate "\n" (lines.qsort (· < ·)).toList ++ "\n")
+    IO.eprintln s!"DUMP: {lines.size} constants from {modIdxs.length} modules -> {out}"
+    return 0
+  | _ => IO.eprintln "usage: out.jsonl Module..."; return 3
+
+def main (args : List String) : IO UInt32 := unsafe mainImpl args

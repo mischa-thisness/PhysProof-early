@@ -1,0 +1,305 @@
+{
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761",
+ "original_revision": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "ported_dump": "dump-rc2-ported.jsonl",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "modules": {
+  "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace": {
+   "source_sha256": "badbdcafa72edf8c53c22db7776fdf556be266e85269f2916cfcb5b433917247",
+   "original_sha256": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+   "source_identical": false,
+   "declarations": {
+    "ported": 75,
+    "rc2_original": 75,
+    "v430": 75,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_split",
+    "PhysProof.EuclideanSpin10BivectorTrace.diracMatrix_pairSpin",
+    "PhysProof.EuclideanSpin10BivectorTrace.diracMatrix_rotationSpin"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 67,
+   "header_diffs": [],
+   "guards": {
+    "original": 68,
+    "ported": 68,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 8,
+    "ported": 8,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction": {
+   "source_sha256": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446",
+   "original_sha256": "7f033720c75ad4a26ae3ae7ca21c5f4632384a763bd8301d4a32dbb2695ccdc4",
+   "source_identical": false,
+   "declarations": {
+    "ported": 39,
+    "rc2_original": 38,
+    "v430": 39,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.EuclideanSpin10LieAction.bracket_mul",
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom",
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom_coe",
+    "PhysProof.EuclideanSpin10LieAction.chiral_end_bracket",
+    "PhysProof.EuclideanSpin10LieAction.chiral_rotation_derivative",
+    "PhysProof.EuclideanSpin10LieAction.coordinateSkew_action",
+    "PhysProof.EuclideanSpin10LieAction.diracAction",
+    "PhysProof.EuclideanSpin10LieAction.diracAction_apply",
+    "PhysProof.EuclideanSpin10LieAction.diracAction_gamma",
+    "PhysProof.EuclideanSpin10LieAction.diracAction_lie",
+    "PhysProof.EuclideanSpin10LieAction.diracAction_preserves",
+    "PhysProof.EuclideanSpin10LieAction.diracLieHom",
+    "PhysProof.EuclideanSpin10LieAction.end_bracket",
+    "PhysProof.EuclideanSpin10LieAction.end_lie_smul",
+    "PhysProof.EuclideanSpin10LieAction.end_lie_sum",
+    "PhysProof.EuclideanSpin10LieAction.end_smul_lie",
+    "PhysProof.EuclideanSpin10LieAction.end_sum_lie",
+    "PhysProof.EuclideanSpin10LieAction.gamma_anticommutator",
+    "PhysProof.EuclideanSpin10LieAction.gamma_pair_bracket",
+    "PhysProof.EuclideanSpin10LieAction.gamma_pair_bracket_right",
+    "PhysProof.EuclideanSpin10LieAction.gamma_sum_zero",
+    "PhysProof.EuclideanSpin10LieAction.quadratic_left",
+    "PhysProof.EuclideanSpin10LieAction.quadratic_right",
+    "PhysProof.EuclideanSpin10LieAction.rawAction"
+   ],
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom",
+    "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction",
+    "PhysProof.EuclideanSpin10LieAction.diracAction",
+    "PhysProof.EuclideanSpin10LieAction.diracLieHom",
+    "PhysProof.EuclideanSpin10LieAction.rawAction"
+   ],
+   "data_changed_beyond_proofs": [
+    "PhysProof.EuclideanSpin10LieAction.diracAction",
+    "PhysProof.EuclideanSpin10LieAction.rawAction"
+   ],
+   "data_changed_where_rc2_original_value_had_sorry": [
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom",
+    "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction",
+    "PhysProof.EuclideanSpin10LieAction.diracLieHom"
+   ],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom",
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom_coe",
+    "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction",
+    "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction_apply",
+    "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction_coordinate",
+    "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction_lie",
+    "PhysProof.EuclideanSpin10LieAction.diracLieHom",
+    "PhysProof.EuclideanSpin10LieAction.dirac_pairSpin",
+    "PhysProof.EuclideanSpin10LieAction.gamma_pair_bracket"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom",
+    "PhysProof.EuclideanSpin10LieAction.chiralLieHom_coe",
+    "PhysProof.EuclideanSpin10LieAction.diracLieHom"
+   ],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [
+    "PhysProof.EuclideanSpin10LieAction.diracLieHom_injective"
+   ],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 42,
+   "header_diffs": [],
+   "guards": {
+    "original": 38,
+    "ported": 38,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": false
+  },
+  "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible": {
+   "source_sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+   "original_sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+   "source_identical": true,
+   "declarations": {
+    "ported": 20,
+    "rc2_original": 20,
+    "v430": 20,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 21,
+   "header_diffs": [],
+   "guards": {
+    "original": 19,
+    "ported": 19,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 4,
+    "ported": 4,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  }
+ },
+ "all_preserved": false
+}

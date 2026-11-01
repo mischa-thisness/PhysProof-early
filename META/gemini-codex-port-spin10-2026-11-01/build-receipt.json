@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible",
+ "head": "cc0743f7c462d54c05d339701d563a75a58cee8e",
+ "tree": "83cc78e913f2ae885ac9887e2edb8a71f5440f2b",
+ "exit": 0,
+ "elapsed_seconds": 9.3,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20412/20413] Ran PhysProof:irArts",
+  "\u2714 [20413/20413] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20413 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148843,
+ "full_log_sha256": "e1dea229fa0cdd00f38692df904ba222ee1bfb187ae9e2428d7a62bdc7c404c9",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
