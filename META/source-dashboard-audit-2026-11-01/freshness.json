@@ -1,0 +1,1057 @@
+{
+ "schema_version": 1,
+ "generated": "2026-11-01T22:42:52.932502+00:00",
+ "tier": "full",
+ "url": "https://physproof.thisness.us",
+ "root": "/home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof",
+ "rows": [
+  {
+   "stat": "closed (trust-weighted)",
+   "pill_labels": [
+    "closed (trust-weighted)"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: census_current: live True ≠ fresh False, but the tree moved since the ship (1151 input(s) changed after the refresh began: .axiom-closure-census.json, PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "raw",
+     "live": 650,
+     "shipped": null,
+     "fresh": 650
+    },
+    {
+     "name": "weighted",
+     "live": 601.9,
+     "shipped": null,
+     "fresh": 601.9
+    },
+    {
+     "name": "ratio",
+     "live": 0.926,
+     "shipped": null,
+     "fresh": 0.926
+    },
+    {
+     "name": "census_current",
+     "live": true,
+     "shipped": null,
+     "fresh": false
+    }
+   ],
+   "moved": [
+    "1151 input(s) changed after the refresh began: .axiom-closure-census.json, PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean …"
+   ]
+  },
+  {
+   "stat": "closed (tracked)",
+   "pill_labels": [
+    "closed (tracked)"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "done",
+     "live": 650,
+     "shipped": null,
+     "fresh": 650
+    },
+    {
+     "name": "open",
+     "live": 8,
+     "shipped": null,
+     "fresh": 8
+    },
+    {
+     "name": "total",
+     "live": 9,
+     "shipped": null,
+     "fresh": 9
+    }
+   ]
+  },
+  {
+   "stat": "the work",
+   "pill_labels": [
+    "the work"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "attackable",
+     "live": 1,
+     "shipped": null,
+     "fresh": 1
+    },
+    {
+     "name": "open",
+     "live": 8,
+     "shipped": null,
+     "fresh": 8
+    },
+    {
+     "name": "red",
+     "live": 0,
+     "shipped": null,
+     "fresh": 0
+    },
+    {
+     "name": "yellow",
+     "live": 0,
+     "shipped": null,
+     "fresh": 0
+    }
+   ]
+  },
+  {
+   "stat": "blocked / in progress",
+   "pill_labels": [
+    "blocked",
+    "in progress"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "blocked",
+     "live": 0,
+     "shipped": null,
+     "fresh": 0
+    },
+    {
+     "name": "in_progress",
+     "live": 0,
+     "shipped": null,
+     "fresh": 0
+    }
+   ]
+  },
+  {
+   "stat": "pillars",
+   "pill_labels": [
+    "pillars shaped"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "verdicts",
+     "live": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ],
+     "shipped": null,
+     "fresh": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "stat": "empirical",
+   "pill_labels": [
+    "empirical"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "total",
+     "live": 365,
+     "shipped": null,
+     "fresh": 365
+    },
+    {
+     "name": "pass",
+     "live": 358,
+     "shipped": null,
+     "fresh": 358
+    },
+    {
+     "name": "fail",
+     "live": 6,
+     "shipped": null,
+     "fresh": 6
+    },
+    {
+     "name": "domains",
+     "live": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 80,
+      "particle_physics": 89,
+      "quantum_gravity": 34,
+      "quantum_info": 45
+     },
+     "shipped": null,
+     "fresh": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 80,
+      "particle_physics": 89,
+      "quantum_gravity": 34,
+      "quantum_info": 45
+     }
+    },
+    {
+     "name": "rows",
+     "live": {
+      "sha256": "22bc3a363033058e7aad1c1c3ce9ef0bd3fbc5f127cb7bd3b8525aa1cc1a0c6d",
+      "json_bytes": 12421,
+      "len": 365
+     },
+     "shipped": null,
+     "fresh": {
+      "sha256": "22bc3a363033058e7aad1c1c3ce9ef0bd3fbc5f127cb7bd3b8525aa1cc1a0c6d",
+      "json_bytes": 12421,
+      "len": 365
+     }
+    }
+   ]
+  },
+  {
+   "stat": "derived",
+   "pill_labels": [
+    "derived"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "count",
+     "live": 2389,
+     "shipped": null,
+     "fresh": 2389
+    },
+    {
+     "name": "files_with",
+     "live": 139,
+     "shipped": null,
+     "fresh": 139
+    },
+    {
+     "name": "files_total",
+     "live": 142,
+     "shipped": null,
+     "fresh": 142
+    }
+   ]
+  },
+  {
+   "stat": "axioms",
+   "pill_labels": [
+    "axioms"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "levels",
+     "live": {
+      "count": 101,
+      "by_level": {
+       "2": 23,
+       "3": 12,
+       "4": 65,
+       "5": 1
+      }
+     },
+     "shipped": null,
+     "fresh": {
+      "count": 101,
+      "by_level": {
+       "2": 23,
+       "3": 12,
+       "4": 65,
+       "5": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "stat": "connections",
+   "pill_labels": [
+    "components"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "components",
+     "live": 46,
+     "shipped": null,
+     "fresh": 46
+    },
+    {
+     "name": "isolated",
+     "live": 39,
+     "shipped": null,
+     "fresh": 39
+    },
+    {
+     "name": "cuts",
+     "live": 121,
+     "shipped": null,
+     "fresh": 121
+    },
+    {
+     "name": "lambda2",
+     "live": 0,
+     "shipped": null,
+     "fresh": 0.0
+    }
+   ]
+  },
+  {
+   "stat": "spectral spread",
+   "pill_labels": [
+    "effective modes"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "effective_modes",
+     "live": 332.56,
+     "shipped": null,
+     "fresh": 332.56
+    },
+    {
+     "name": "entropy",
+     "live": 8.377,
+     "shipped": null,
+     "fresh": 8.377
+    },
+    {
+     "name": "rank",
+     "live": 581,
+     "shipped": null,
+     "fresh": 581
+    }
+   ]
+  },
+  {
+   "stat": "dependents",
+   "pill_labels": [
+    "with 5+ dependents"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "five_plus",
+     "live": 40,
+     "shipped": null,
+     "fresh": 40
+    },
+    {
+     "name": "nodes",
+     "live": 627,
+     "shipped": null,
+     "fresh": 627
+    },
+    {
+     "name": "histogram",
+     "live": {
+      "0": 240,
+      "1": 190,
+      "2": 101,
+      "3": 37,
+      "4": 19,
+      "5": 13,
+      "6": 7,
+      "7": 4,
+      "8": 2,
+      "9": 3,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "55": 1,
+      "85": 1
+     },
+     "shipped": null,
+     "fresh": {
+      "0": 240,
+      "1": 190,
+      "2": 101,
+      "3": 37,
+      "4": 19,
+      "5": 13,
+      "6": 7,
+      "7": 4,
+      "8": 2,
+      "9": 3,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "55": 1,
+      "85": 1
+     }
+    }
+   ]
+  },
+  {
+   "stat": "compression",
+   "pill_labels": [
+    "gzip compression"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "raw_bytes",
+     "live": 33575210,
+     "shipped": null,
+     "fresh": 33575210
+    },
+    {
+     "name": "gzip_bytes",
+     "live": 8612227,
+     "shipped": null,
+     "fresh": 8612227
+    },
+    {
+     "name": "module_mean",
+     "live": 454.1,
+     "shipped": null,
+     "fresh": 454.1
+    },
+    {
+     "name": "weighted_mean",
+     "live": 312.7,
+     "shipped": null,
+     "fresh": 312.7
+    }
+   ]
+  },
+  {
+   "stat": "energy scenario",
+   "pill_labels": [
+    "energy model"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "measurement",
+     "live": "unmetered",
+     "shipped": null,
+     "fresh": "unmetered"
+    },
+    {
+     "name": "assumed_power",
+     "live": 45,
+     "shipped": null,
+     "fresh": 45
+    },
+    {
+     "name": "assumed_duration",
+     "live": 3,
+     "shipped": null,
+     "fresh": 3
+    },
+    {
+     "name": "closures",
+     "live": 650,
+     "shipped": null,
+     "fresh": 650
+    },
+    {
+     "name": "session_index",
+     "live": 1025,
+     "shipped": null,
+     "fresh": 1025
+    }
+   ]
+  },
+  {
+   "stat": "honesty",
+   "pill_labels": [
+    "honesty"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "passed",
+     "live": 10,
+     "shipped": null,
+     "fresh": 10
+    },
+    {
+     "name": "total",
+     "live": 10,
+     "shipped": null,
+     "fresh": 10
+    },
+    {
+     "name": "all_pass",
+     "live": true,
+     "shipped": null,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "stat": "rigor",
+   "pill_labels": [
+    "rigor"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: input: oldest detector report 2026-11-01T19:26:30.789976+00:00 predates the newest .lean (2026-11-01T22:41:08.080201+00:00), but the tree moved since the ship (1152 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean, PhysProof/Algebra/LieGroup/E8FiniteRoots.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "actionable",
+     "live": 140,
+     "shipped": null,
+     "fresh": 140
+    },
+    {
+     "name": "detectors",
+     "live": 9,
+     "shipped": null,
+     "fresh": 9
+    },
+    {
+     "name": "total_findings",
+     "live": 1123,
+     "shipped": null,
+     "fresh": 1123
+    }
+   ]
+  },
+  {
+   "stat": "build",
+   "pill_labels": [
+    "build"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: status: live clean ≠ fresh unknown, but the tree moved since the ship (1120 input(s) changed after the refresh began: PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "status",
+     "live": "clean",
+     "shipped": null,
+     "fresh": "unknown"
+    }
+   ],
+   "moved": [
+    "1120 input(s) changed after the refresh began: PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean …"
+   ]
+  },
+  {
+   "stat": "revision",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "live a45df3cc1 is the HEAD revision"
+   ],
+   "fields": [
+    {
+     "name": "git_hash",
+     "live": "a45df3cc1",
+     "shipped": null,
+     "fresh": null
+    },
+    {
+     "name": "history_tail",
+     "live": "a45df3cc1",
+     "shipped": null,
+     "fresh": null
+    }
+   ]
+  },
+  {
+   "stat": "⧖ sync",
+   "pill_labels": [
+    "⧖"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "synced_at",
+     "live": "2026-11-01T20:00:40.597Z",
+     "shipped": null,
+     "fresh": null
+    },
+    {
+     "name": "last_sync",
+     "live": "2026-11-01T20:00:40.597Z",
+     "shipped": null,
+     "fresh": null
+    }
+   ]
+  },
+  {
+   "stat": "sources",
+   "pill_labels": [
+    "sources"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "distinct",
+     "live": 471,
+     "shipped": null,
+     "fresh": 471
+    },
+    {
+     "name": "citations",
+     "live": 716,
+     "shipped": null,
+     "fresh": 716
+    }
+   ]
+  },
+  {
+   "stat": "heartbeats",
+   "pill_labels": [
+    "heartbeats"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "count",
+     "live": 836,
+     "shipped": null,
+     "fresh": 836
+    },
+    {
+     "name": "svg_count",
+     "live": 204,
+     "shipped": null,
+     "fresh": 204
+    },
+    {
+     "name": "latest_label",
+     "live": "812",
+     "shipped": null,
+     "fresh": "812"
+    },
+    {
+     "name": "api_count",
+     "live": 836,
+     "shipped": null,
+     "fresh": 836
+    }
+   ]
+  },
+  {
+   "stat": "plain-lang",
+   "pill_labels": [
+    "plain-lang"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "mean",
+     "live": 82.97951807228915,
+     "shipped": null,
+     "fresh": 82.97951807228915
+    },
+    {
+     "name": "n",
+     "live": 830,
+     "shipped": null,
+     "fresh": 830
+    }
+   ]
+  },
+  {
+   "stat": "latest session",
+   "pill_labels": [
+    "latest session"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: pill: live 1026 is ahead of fresh 1025 (the pill names a session this tree's .session-number has not reached: another seat's session_start, or a ghost id within the client's +2 cap)"
+   ],
+   "fields": [
+    {
+     "name": "session",
+     "live": 1025,
+     "shipped": null,
+     "fresh": 1025
+    },
+    {
+     "name": "pill",
+     "live": 1026,
+     "shipped": null,
+     "fresh": 1025
+    },
+    {
+     "name": "trend_tail_session",
+     "live": 1025,
+     "shipped": null,
+     "fresh": 1025
+    },
+    {
+     "name": "trend_tail_raw",
+     "live": 650,
+     "shipped": null,
+     "fresh": 650
+    }
+   ],
+   "moved": [
+    "1117 input(s) changed after the refresh began: .session-number, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean …"
+   ]
+  },
+  {
+   "stat": "emission tooltip",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "max_session",
+     "live": 1025,
+     "shipped": null,
+     "fresh": 1025
+    },
+    {
+     "name": "sessions_analyzed",
+     "live": 956,
+     "shipped": null,
+     "fresh": 956
+    }
+   ]
+  },
+  {
+   "stat": "Progress line",
+   "pill_labels": [
+    "Progress"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: build_evidence: live [4]#3db10ae1 ≠ fresh [4]#fa3a2060, but the tree moved since the ship (1586 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …)"
+   ],
+   "fields": [
+    {
+     "name": "rendered",
+     "live": "Progress· Latest recorded: s1025 · A projection has only two choices · proof review needs updating· recorded s1025 · review pending",
+     "shipped": null,
+     "fresh": "Progress· Latest recorded: s1025 · A projection has only two choices · proof review needs updating· recorded s1025 · review pending"
+    },
+    {
+     "name": "source_revision",
+     "live": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+     "shipped": null,
+     "fresh": null
+    },
+    {
+     "name": "build_evidence",
+     "live": {
+      "status": "partial",
+      "revision": null,
+      "recorded_at": "2026-11-01T19:54:11.062453+00:00",
+      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+     },
+     "shipped": null,
+     "fresh": {
+      "status": "unavailable",
+      "revision": null,
+      "recorded_at": null,
+      "detail": "No matching successful local full-build receipt available."
+     }
+    }
+   ],
+   "moved": [
+    "1586 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …"
+   ]
+  },
+  {
+   "stat": "Roadmap page",
+   "pill_labels": [
+    "Roadmap"
+   ],
+   "verdict": "INSTRUMENT",
+   "reasons": [
+    "INSTRUMENT: markdown_sha256: fresh value missing (producer failed: roadmap (an input producer failed: matrix))",
+    "roadmap link static: 'Roadmap· open items and their decisions'"
+   ],
+   "fields": [
+    {
+     "name": "markdown_sha256",
+     "live": "65718d88d22c9eb09c262d8f607101b87811df53227dae918c99fcf16d2542ab",
+     "shipped": null,
+     "fresh": null
+    },
+    {
+     "name": "decisions",
+     "live": {
+      "sha256": "401b24b38df5286df2131d0c56e5380e253a15ddd2346c20b60e91cac228a04b",
+      "json_bytes": 3854,
+      "len": 86
+     },
+     "shipped": null,
+     "fresh": {
+      "sha256": "401b24b38df5286df2131d0c56e5380e253a15ddd2346c20b60e91cac228a04b",
+      "json_bytes": 3854,
+      "len": 86
+     }
+    }
+   ]
+  },
+  {
+   "stat": "header coverage",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "24 rendered labels, each with a manifest row, and every manifest pill rendered (variants: live, maximal, tracked)"
+   ],
+   "fields": []
+  },
+  {
+   "stat": "regeneration funnel",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "32 producers present in refresh-dashboard-metrics.sh, dependency order respected"
+   ],
+   "fields": []
+  }
+ ],
+ "instrument_failures": [
+  "fresh producer matrix: exit 1 (allowed [0]): vidence unavailable: build active or stale; stale={stale[:3]}, missing={missing[:3]}')\nRuntimeError: validation axiom evidence unavailable: build active or stale; stale=[], missing=['PhysProof.lean', 'PhysProof/Algebra/LieGroup/CompactSimple.lean', 'PhysProof/Algebra/LieGroup/E8CartanGeometry.lean']",
+  "fresh producer roadmap: an input producer failed: matrix"
+ ],
+ "notes": [
+  "census contract: pure sibling unreadable ([Errno 2] No such file or directory: '/home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/.axiom-closure-pure.json')"
+ ],
+ "shipped_available": false,
+ "checks": [
+  "coverage",
+  "fidelity",
+  "fresh",
+  "isolation",
+  "order"
+ ],
+ "head": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+ "shipped_unavailable_reason": "no ship record (.dashboard-last-sync.json, .dashboard-last-payload.json.gz): no push from this checkout has recorded what it sent",
+ "poll": null,
+ "coverage": {
+  "labels": [
+   "Progress",
+   "Roadmap",
+   "axioms",
+   "blocked",
+   "build",
+   "closed (tracked)",
+   "closed (trust-weighted)",
+   "components",
+   "derived",
+   "effective modes",
+   "empirical",
+   "energy model",
+   "gzip compression",
+   "heartbeats",
+   "honesty",
+   "in progress",
+   "latest session",
+   "pillars shaped",
+   "plain-lang",
+   "rigor",
+   "sources",
+   "the work",
+   "with 5+ dependents",
+   "⧖"
+  ],
+  "uncovered": [],
+  "unresolved_functions": [],
+  "rows_without_rendered_pill": [],
+  "variants": [
+   "live",
+   "maximal",
+   "tracked"
+  ],
+  "unlabeled_pills": [],
+  "variants_without_pills": [],
+  "summary_location_issues": [],
+  "live_values": {
+   "closed (trust-weighted)": "650 → 601.9",
+   "the work": "1/8",
+   "pillars shaped": "2/6",
+   "empirical": "365▲6",
+   "derived": "⊢ 2389",
+   "axioms": "101",
+   "components": "46",
+   "effective modes": "333",
+   "with 5+ dependents": "40",
+   "gzip compression": "3.9×",
+   "energy model": "Unmetered",
+   "honesty": "10/10 ✓",
+   "rigor": "140/9",
+   "build": "",
+   "⧖": "",
+   "sources": "471",
+   "heartbeats": "836 ♥",
+   "plain-lang": "83/100",
+   "latest session": "1026→"
+  }
+ },
+ "order": {
+  "helper": "/home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/scripts/refresh-dashboard-metrics.sh",
+  "calls": [
+   "sorry-scan.sh",
+   "axiom-closure-census.py",
+   "detect-conditional-form.py",
+   "detect-axiom-discharge.py",
+   "detect-exfalso-vacuous.py",
+   "detect-conclusion-defeq-axiom.py",
+   "classify-proof-kind.py",
+   "effort-check.py",
+   "export-module-import-graph.py",
+   "extract-experiment-benchmark.py",
+   "axiom-stratification.py",
+   "pillar-progress.py",
+   "compute-trust-weighted.py",
+   "scan-references.py",
+   "signature-registry.py",
+   "rigor-summary.py",
+   "test-honesty-detectors.py",
+   "extract-literature.py",
+   "compute-universe-metrics.py",
+   "build-decl-index.py",
+   "axiom-dependency-matrix.py",
+   "build-progress-observatory.py",
+   "build-session-continuity.py",
+   "extract-heartbeats.py",
+   "emission-analytics.py",
+   "update-doc-state.py"
+  ],
+  "problems": []
+ },
+ "isolation": {
+  "paths": 32,
+  "changed": [],
+  "sandbox_writes": 30,
+  "undeclared_sandbox_writes": [
+   ".universe-eig-cache.json"
+  ],
+  "real_counterparts_modified": []
+ },
+ "fresh": {
+  "sandbox": {
+   "dir": null,
+   "copy_mode": "reflink",
+   "confinement": "bwrap",
+   "entries": 746,
+   "readonly_links": [
+    ".lake"
+   ],
+   "build_s": 3.99,
+   "kept": false
+  },
+  "timings_s": {
+   "rigor-hygiene": 2.16,
+   "rigor-dimensional": 12.13,
+   "rigor-slack": 20.37,
+   "rigor-unfalsifiable": 11.97,
+   "rigor-tautology": 13.11,
+   "rigor-conjunct": 6.06,
+   "rigor-kernel-trust": 21.98,
+   "rigor-phantom": 9.87,
+   "sorry-scan": 26.08,
+   "census": 0.0,
+   "conditional-form": 7.38,
+   "axiom-discharge": 7.66,
+   "exfalso-vacuous": 0.89,
+   "conclusion-defeq": 16.85,
+   "classify": 0.23,
+   "rigor-orphan": 16.27,
+   "effort": 0.08,
+   "experiment-benchmark": 0.68,
+   "stratification": 8.86,
+   "pillars": 0.47,
+   "trust-weighted": 0.06,
+   "references": 0.14,
+   "rigor-summary": 0.09,
+   "honesty": 0.72,
+   "literature": 0.12,
+   "universe": 3.85,
+   "matrix": 0.14,
+   "progress": 14.22,
+   "continuity": 0.6,
+   "heartbeats": 0.2,
+   "emission": 2.89
+  },
+  "failed": {
+   "matrix": "exit 1 (allowed [0]): vidence unavailable: build active or stale; stale={stale[:3]}, missing={missing[:3]}')\nRuntimeError: validation axiom evidence unavailable: build active or stale; stale=[], missing=['PhysProof.lean', 'PhysProof/Algebra/LieGroup/CompactSimple.lean', 'PhysProof/Algebra/LieGroup/E8CartanGeometry.lean']",
+   "roadmap": "an input producer failed: matrix"
+  }
+ },
+ "counts": {
+  "INCONCLUSIVE": 5,
+  "OK": 21,
+  "INSTRUMENT": 1
+ },
+ "advisories": [],
+ "exit_code": 2,
+ "elapsed_s": 171.43,
+ "table": "stat                      live                                shipped                             fresh                               verdict      \nclosed (trust-weighted)   raw=650 weighted=601.9 ratio=0.92…  unavailable                         raw=650 weighted=601.9 ratio=0.92…  INCONCLUSIVE \n      INCONCLUSIVE: census_current: live True ≠ fresh False, but the tree moved since the ship (1151 input(s) changed after the refresh began: .axiom-closure-census.json, PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean …)\nclosed (tracked)          done=650 open=8 total=9             unavailable                         done=650 open=8 total=9             OK           \nthe work                  attackable=1 open=8 red=0 yellow=0  unavailable                         attackable=1 open=8 red=0 yellow=0  OK           \nblocked / in progress     blocked=0 in_progress=0             unavailable                         blocked=0 in_progress=0             OK           \npillars                   [6]#4e082ea4                        unavailable                         [6]#4e082ea4                        OK           \nempirical                 total=365 pass=358 fail=6 domains…  unavailable                         total=365 pass=358 fail=6 domains…  OK           \nderived                   count=2389 files_with=139 files_t…  unavailable                         count=2389 files_with=139 files_t…  OK           \naxioms                    [2]#0b0fc0e4                        unavailable                         [2]#0b0fc0e4                        OK           \nconnections               components=46 isolated=39 cuts=12…  unavailable                         components=46 isolated=39 cuts=12…  OK           \nspectral spread           effective_modes=332.56 entropy=8.…  unavailable                         effective_modes=332.56 entropy=8.…  OK           \ndependents                five_plus=40 nodes=627 histogram=…  unavailable                         five_plus=40 nodes=627 histogram=…  OK           \ncompression               raw_bytes=33575210 gzip_bytes=861…  unavailable                         raw_bytes=33575210 gzip_bytes=861…  OK           \nenergy scenario           measurement=unmetered assumed_pow…  unavailable                         measurement=unmetered assumed_pow…  OK           \nhonesty                   passed=10 total=10 all_pass=True    unavailable                         passed=10 total=10 all_pass=True    OK           \nrigor                     actionable=140 detectors=9 total_…  unavailable                         actionable=140 detectors=9 total_…  INCONCLUSIVE \n      INCONCLUSIVE: input: oldest detector report 2026-11-01T19:26:30.789976+00:00 predates the newest .lean (2026-11-01T22:41:08.080201+00:00), but the tree moved since the ship (1152 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean, PhysProof/Algebra/LieGroup/E8FiniteRoots.lean …)\nbuild                     clean                               unavailable                         unknown                             INCONCLUSIVE \n      INCONCLUSIVE: status: live clean ≠ fresh unknown, but the tree moved since the ship (1120 input(s) changed after the refresh began: PhysProof.lean, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/E8CartanGeometry.lean …)\nrevision                  git_hash=a45df3cc1 history_tail=a…  unavailable                                                             OK           \n⧖ sync                    synced_at=2026-11-01T20… last_syn…  unavailable                                                             OK           \nsources                   distinct=471 citations=716          unavailable                         distinct=471 citations=716          OK           \nheartbeats                count=836 svg_count=204 latest_la…  unavailable                         count=836 svg_count=204 latest_la…  OK           \nplain-lang                mean=82.979518 n=830                unavailable                         mean=82.979518 n=830                OK           \nlatest session            session=1025 pill=1026 trend_tail…  unavailable                         session=1025 pill=1025 trend_tail…  INCONCLUSIVE \n      INCONCLUSIVE: pill: live 1026 is ahead of fresh 1025 (the pill names a session this tree's .session-number has not reached: another seat's session_start, or a ghost id within the client's +2 cap)\nemission tooltip          max_session=1025 sessions_analyze…  unavailable                         max_session=1025 sessions_analyze…  OK           \nProgress line             rendered=Progress· Lat… source_re…  unavailable                         rendered=Progress· Lat… build_evi…  INCONCLUSIVE \n      INCONCLUSIVE: build_evidence: live [4]#3db10ae1 ≠ fresh [4]#fa3a2060, but the tree moved since the ship (1586 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …)\nRoadmap page              markdown_sha256=65718d88d22c9… de…  unavailable                         decisions=[3]#15279cc7              INSTRUMENT   \n      INSTRUMENT: markdown_sha256: fresh value missing (producer failed: roadmap (an input producer failed: matrix))\n      roadmap link static: 'Roadmap· open items and their decisions'\nheader coverage                                               unavailable                                                             OK           \nregeneration funnel                                           unavailable                                                             OK           \nINSTRUMENT: fresh producer matrix: exit 1 (allowed [0]): vidence unavailable: build active or stale; stale={stale[:3]}, missing={missing[:3]}')\nRuntimeError: validation axiom evidence unavailable: build active or stale; stale=[], missing=['PhysProof.lean', 'PhysProof/Algebra/LieGroup/CompactSimple.lean', 'PhysProof/Algebra/LieGroup/E8CartanGeometry.lean']\nINSTRUMENT: fresh producer roadmap: an input producer failed: matrix\nnote: census contract: pure sibling unreadable ([Errno 2] No such file or directory: '/home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/.axiom-closure-pure.json')\nexit 2 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 5 INCONCLUSIVE, 3 instrument failure(s)"
+}

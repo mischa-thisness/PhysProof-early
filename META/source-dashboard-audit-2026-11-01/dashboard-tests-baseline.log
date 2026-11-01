@@ -1,0 +1,299 @@
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  SPA inline scripts: V8 syntax OK (4 scripts, 1,964,787 chars)
+  Template exports: 21 stylesheets and 12 script fragments OK across 23 modules
+  ~ INCONCLUSIVE: bad-pattern scan of the built worker (dashboard/dist/index.js not found; build first to include it)
+  ✅ Pre-deploy validation passed (1 check(s) inconclusive, see above)
+  ok   scripts/build-proof-atlas.py: 1048576 bytes
+  ok   scripts/graph-audit.py: 1048576 bytes
+  ok   scripts/deploy-dashboard.sh: 1048576 bytes
+PASS: atlas gzip budget agrees in all 3 places (1048576 bytes = 1024 KiB)
+(node:3142250) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/atlas/data/format.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL OK
+(node:3142635) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/api/atlas.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL OK: retired v1 route 404s without a KV read, v2 manifest route, weak/list/* If-None-Match, missing/version/corruption handling, v2 + bin preloads match fetch()
+(node:3142644) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/lib/render-md.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ALL OK: renderMd escapes link hrefs, image srcs and alts once; blocked schemes stay text
+(node:3142652) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/atlas/camera.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: pointer displacement is exact during drag; inertia begins at release and respects reduced motion
+(node:3142660) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/atlas/graph/spatial.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: 240 viewport comparisons, layout morph fallback, boundaries, deduplication and candidate reduction
+(node:3142672) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/atlas/state.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: focus history, debounced camera, immediate fit persistence and silent Back/Forward restoration
+PASS: 26 Atlas glossary terms open complete shared definitions; 15 literal marks, 2 literal gloss() calls and 19 quoted glossary ids in 3 gloss() modules are listed; none is dead
+(node:3142717) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/atlas/ui/gloss.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3142724) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/atlas/data/format.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+WARN real atlas skipped (no /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/.proof-atlas/manifest.json)
+argon-decode: ok (920 checks)
+(node:3142752) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/atlas/data/format.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+WARN real atlas skipped (no /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/.proof-atlas/manifest.json)
+atlas-verdict: ok (38 checks)
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 3.268s
+
+OK
+s........[atlas] Optional Zopfli returned no valid gzip stream; retaining existing candidate
+[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate
+[atlas] Optional Zopfli unavailable (error); retaining existing candidate
+[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate
+[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate
+[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate
+[atlas] Optional Zopfli returned no valid gzip stream; retaining existing candidate
+.[atlas] Optional Zopfli unavailable (TimeoutExpired); retaining existing candidate
+.......
+----------------------------------------------------------------------
+Ran 17 tests in 0.373s
+
+OK (skipped=1)
+(node:3143356) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/lib/http.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS etagMatches: weak tags, lists and * match; near misses do not
+PASS heartbeats, lessons, references, narratives and decl-index revalidate weak tags to 304
+PASS references and narratives written by /api/sync are served byte-identical to the old re-serialized body
+PASS absent references, narratives and decl-index keep their fallbacks
+PASS /api/state answers its weak tag with a 304 that reads no body keys
+PASS /api/state: every telemetry key is in the ETag by content, so a 304 never hides new telemetry
+PASS /api/state: events, gauges, sysmetrics, sessions, universe-metrics and syncs all rotate the tag
+PASS last-sync and last-activity are written after the keys they version
+PASS /api/sync: a failed history append or data write still moves last-sync and rotates the tag, and answers 500
+PASS /api/state: tags minted while the stamps settle expire 5 minutes after the write; settled tags do not
+PASS dashboard ETag revalidation: 10 cases
+(node:3143477) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS every write route (12) answers 500 without SYNC_KEY and touches no KV
+PASS /api/sync refuses cap+1 units with 413 and no writes, accepts the cap, and matches push-dashboard.sh
+PASS the rate limiter allows 120 per endpoint per minute, then 429s without writing, and slides
+PASS /api/data/* answers the normal 404 and touches neither KV nor the network
+PASS dashboard write guards: 4 cases
+(node:3143624) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS oversized writes get one JSON 413 shape, with CORS, on every capped route
+PASS session 404s and the annotations 400 are application/json with CORS
+PASS /api/paper HTML carries the site security headers; its JSON 404 is unchanged
+PASS dashboard API headers: 3 cases
+(node:3143739) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS the Worker and sync-heartbeats.sh share one cap: 16777216 (16 MiB)
+PASS sync-heartbeats.sh warns on stderr past 85% of the cap, stays silent at or below it, never fails for it, and keeps it when the POST fails
+PASS heartbeats POST cap: 2 cases
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+OK
+  CLAUDE.md: 3,009 of 130,000 characters
+  README.md: 67,837 of 100,000 characters
+  docs/ARCHITECTURE.md: 47,489 of 150,000 characters
+  docs/SESSION-PROTOCOL.md: 34,788 of 150,000 characters
+  docs/BRIEFING-SYSTEM.md: 44,120 of 150,000 characters
+  docs/PARALLEL-SESSIONS.md: 10,789 of 150,000 characters
+  docs/AUDIT-PROTOCOL.md: 40,081 of 150,000 characters
+  docs/DASHBOARD-GUIDE.md: 100,443 of 150,000 characters
+  docs/GOTCHAS.md: 13,126 of 150,000 characters
+  docs/FRONTIER-RESEARCH.md: 18,266 of 150,000 characters
+  skip .session-briefing.md (not tracked: runtime output)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.285s
+
+OK
+test_a_clean_push_leaves_no_data_failure (__main__.DataPush.test_a_clean_push_leaves_no_data_failure) ... ok
+test_a_journal_only_failure_ends_on_the_data_verdict (__main__.DataPush.test_a_journal_only_failure_ends_on_the_data_verdict) ... ok
+test_each_cause_the_push_records_is_named (__main__.DataPush.test_each_cause_the_push_records_is_named) ... ok
+test_failed_kv_puts_are_a_data_failure (__main__.DataPush.test_failed_kv_puts_are_a_data_failure) ... ok
+test_it_reads_every_word_push_dashboard_writes (__main__.DataPush.test_it_reads_every_word_push_dashboard_writes) ... ok
+test_the_code_checks_before_the_push_are_kept_apart (__main__.DataPush.test_the_code_checks_before_the_push_are_kept_apart) ... ok
+test_the_deploy_push_sends_every_journal (__main__.DataPush.test_the_deploy_push_sends_every_journal) ... ok
+test_a_data_only_failure_is_named_without_rollback_advice (__main__.FinalVerdict.test_a_data_only_failure_is_named_without_rollback_advice) ... ok
+test_a_failed_code_check_keeps_the_rollback_advice_and_names_the_data_too (__main__.FinalVerdict.test_a_failed_code_check_keeps_the_rollback_advice_and_names_the_data_too) ... ok
+test_a_failed_verification_still_exits_2 (__main__.FinalVerdict.test_a_failed_verification_still_exits_2) ... ok
+test_all_warnings_are_listed_together (__main__.FinalVerdict.test_all_warnings_are_listed_together) ... ok
+test_clean_deploy_prints_the_plain_verdict (__main__.FinalVerdict.test_clean_deploy_prints_the_plain_verdict) ... ok
+test_each_warn_only_failure_is_named_and_the_exit_stays_zero (__main__.FinalVerdict.test_each_warn_only_failure_is_named_and_the_exit_stays_zero) ... ok
+test_unset_stage_variables_do_not_trip_set_u (__main__.FinalVerdict.test_unset_stage_variables_do_not_trip_set_u) ... ok
+test_a_missing_checker_is_not_ok (__main__.HeaderFreshnessFlag.test_a_missing_checker_is_not_ok) ... ok
+test_only_exit_0_keeps_layer5_ok (__main__.HeaderFreshnessFlag.test_only_exit_0_keeps_layer5_ok) ... ok
+test_a_newest_journal_not_served_is_a_data_failure (__main__.LatestJournalProbe.test_a_newest_journal_not_served_is_a_data_failure) ... ok
+test_a_served_journal_adds_nothing (__main__.LatestJournalProbe.test_a_served_journal_adds_nothing) ... ok
+test_another_layer4_failure_stays_a_route_failure (__main__.LatestJournalProbe.test_another_layer4_failure_stays_a_route_failure) ... ok
+test_the_push_reporting_it_first_is_not_repeated (__main__.LatestJournalProbe.test_the_push_reporting_it_first_is_not_repeated) ... ok
+test_no_journal_leaves_it_empty_instead_of_killing_the_deploy (__main__.NewestJournalLookup.test_no_journal_leaves_it_empty_instead_of_killing_the_deploy) ... ok
+test_picks_the_highest_number_not_the_last_name (__main__.NewestJournalLookup.test_picks_the_highest_number_not_the_last_name) ... ok
+test_a_checked_client_js_adds_no_warning (__main__.WarnOnlyRecording.test_a_checked_client_js_adds_no_warning) ... ok
+test_a_failed_search_index_rebuild_is_named (__main__.WarnOnlyRecording.test_a_failed_search_index_rebuild_is_named) ... ok
+test_a_layer2_that_could_not_extract_the_client_js_is_named (__main__.WarnOnlyRecording.test_a_layer2_that_could_not_extract_the_client_js_is_named) ... ok
+test_a_missing_primary_argon_shell_is_named (__main__.WarnOnlyRecording.test_a_missing_primary_argon_shell_is_named) ... ok
+test_a_worker_whose_upload_failed_is_named_once (__main__.WarnOnlyRecording.test_a_worker_whose_upload_failed_is_named_once) ... ok
+test_each_skipped_declaration_index_is_named (__main__.WarnOnlyRecording.test_each_skipped_declaration_index_is_named) ... ok
+test_one_and_two_failing_extra_hosts_reach_the_verdict (__main__.WarnOnlyRecording.test_one_and_two_failing_extra_hosts_reach_the_verdict) ... ok
+test_the_probe_list_starts_empty (__main__.WarnOnlyRecording.test_the_probe_list_starts_empty) ... ok
+test_the_upload_loop_records_each_refused_or_unreachable_worker (__main__.WarnOnlyRecording.test_the_upload_loop_records_each_refused_or_unreachable_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.649s
+
+OK
+(node:3144392) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS unauthenticated heartbeat POST is refused and writes nothing
+PASS POST /api/heartbeats writes heartbeats verbatim plus the {count, svg_count, latest_label, generated} summary
+PASS a body without count uses the entry count
+PASS an unparseable heartbeat body is stored verbatim and writes no summary
+PASS GET /api/intelligence overlays a newer heartbeats-summary without writing KV
+PASS the overlay is newer-wins, and fills a blob that has no summary
+PASS the overlay orders by count first and by the generated stamp only on a tie
+PASS an empty or missing intelligence blob is served as {} (the client then retries)
+PASS a malformed heartbeats-summary key is ignored
+PASS /api/sync writes heartbeats-summary from intelligence.heartbeats_summary, else from body.heartbeats
+PASS heartbeats summary (W2): 10 cases
+(node:3144400) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/html/client-app.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: production heartbeat initialization, concurrent subscribers, cache, failed refresh, timeout and retry
+(node:3144407) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  palette: 36 queries identical, 35 with glossary rows
+  state pairing: a full body whose stamps agree hydrates the client and polls go lite
+  state pairing: a full body whose state or history is behind lastSync is refetched once, ~65 s later, past the HTTP cache
+  state pairing: refetches are bounded per lastSync and the give-up is reported
+  state pairing: a new publication replaces a pending refetch with an immediate full fetch
+  state pairing: a full body under an unchanged lastSync is applied on the Live view, not swallowed by the incremental feed path
+  state pairing: end to end: a second visitor's read before a sync no longer pins the old state under the new stamp
+PASS spa client regressions (5 groups): artwork gallery data and sanitizer, heartbeat revalidation, palette glossary projection and active descendant, markdown modal loader, /api/state pairing across a sync
+(node:3144437) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/lib/lean-refs.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS fixtures: short prose, same-file/line/namespace/kind ambiguity, duplicate idempotence, qualified names, paths and prototype names.
+(node:3144457) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/html/client-app.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS late intelligence success cannot replace a newer publication
+PASS late intelligence failure cannot clear the current request or schedule a stale retry
+PASS a scheduled intelligence retry expires when a newer request starts
+PASS both lite and full publication changes invalidate auxiliary readers; idle polls do not
+PASS desktop selected detail refreshes when graph geometry is unchanged
+PASS rebuilding nodes rebinds selection to current metadata and clears removed nodes
+PASS published node references and narratives refresh without clearing last good data
+PASS older panel responses cannot overwrite a later refresh
+PASS failed panel refresh retains data and retries after backoff
+PASS declaration index refresh updates source locations and rejects late responses
+PASS declaration index recovers from first-load failure on publication refresh
+PASS malformed index keeps the old lookup maps; bounded retry repaints the waiting reader
+PASS declaration retry is bounded and an older retry cannot supersede a new publication
+PASS detail refresh preserves the outer phone drawer scroll and clears a removed selection
+(node:3144485) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS paper currentness: API manifests/sync races/exact archives/search filtering; source-first prose, dated generated fallback and analogy labels
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.121s
+
+OK
+(node:3144542) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/html/validation-report.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS precision, safe links/escaping, finite interval parsing, unknown verdicts, search/filter completeness, unsupported checks, missing-data guards, strict boundaries, equality tolerance, Bell upper edge
+PASS all 365 real records render without invalid geometry; shell labels scope and preserves the record count
+PASS actual bundled dataset: 12 pass, 4 fail, 6 unevaluated; all 22 retain source links
+PASS benchmark and bundled-check source handoffs dismiss the report before opening the source dialog
+PASS reopening the same cached Lean file reveals the dialog before jumping and preserves history
+PASS same-file jumps in an already open viewer preserve the existing focus trap
+PASS actual production rows omit optional citation/declaration; exact identity, numeric fields and recorded DOI remain required
+PASS shared-model goal, six scoped connections, source links, dynamic evidence counts and unavailable/stale-data boundaries
+PASS null HOM source lead hides safely; null before matching lead preserves model note
+PASS exact reviewed trails, stale status, snapshot mismatch, malformed rows, duplicate identities and escaped prose
+PASS fetch failure, malformed JSON, request deduplication, recovery and abort timeout
+PASS asynchronous focus preservation and stable review DOM
+(node:3144552) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/html/physics-metrics.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: physics report calculations, unknown states, literal labels, and source-link escaping
+test_adding_isolates_does_not_change_entropy_or_rank_bound (__main__.PhysicsMetrics.test_adding_isolates_does_not_change_entropy_or_rank_bound) ... ok
+test_complete_graph_attains_log_n_minus_one (__main__.PhysicsMetrics.test_complete_graph_attains_log_n_minus_one) ... ok
+test_compression_is_bytes_and_weighting_is_explicit (__main__.PhysicsMetrics.test_compression_is_bytes_and_weighting_is_explicit) ... ok
+test_dependents_are_distinct_and_cycles_never_count_the_origin (__main__.PhysicsMetrics.test_dependents_are_distinct_and_cycles_never_count_the_origin) ... ok
+test_edge_union_deduplicates_and_excludes_self_and_missing (__main__.PhysicsMetrics.test_edge_union_deduplicates_and_excludes_self_and_missing) ... ok
+test_empty_singleton_and_single_edge (__main__.PhysicsMetrics.test_empty_singleton_and_single_edge) ... ok
+test_energy_scenario_has_no_invented_erasure_floor (__main__.PhysicsMetrics.test_energy_scenario_has_no_invented_erasure_floor) ... ok
+test_pure_python_solver_on_bridged_triangles (__main__.PhysicsMetrics.test_pure_python_solver_on_bridged_triangles) ... ok
+test_star_and_ring_share_gap_but_not_single_vertex_fragility (__main__.PhysicsMetrics.test_star_and_ring_share_gap_but_not_single_vertex_fragility) ... ok
+test_two_triangles_keep_both_zero_modes (__main__.PhysicsMetrics.test_two_triangles_keep_both_zero_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.018s
+
+OK
+(node:3144584) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/api/analytics.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: telemetry freshness/null/zero/gaps, 30 complete UTC buckets, >10 countries, referrer separation, top-N denominators, missing upstream data, capability failure, zero baseline, glossary syntax and shared generation.
+PASS: unique ids, accessible references, fragments, script syntax, 8 interval boundary cases, 4 presets, all 4 mutation combinations, and static fallback
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.719s
+
+OK
+(node:3144609) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/source-dashboard-audit-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Glossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation verified
+Glossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation verified
+PASS: old and new intuition panels are omitted; nested panels, scope disclosures and mathematical scripts are handled separately.
+PASS: bare pictographs receive accessible wrappers; SVG labels are absent from popup and search text.
+PASS: 631 definitions retain scope, explicit match vocabulary, shared source, safe executable scripts, content version and deterministic generation.
+Dashboard tests green
