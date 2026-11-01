@@ -63,7 +63,8 @@ theorem restriction_kleinGordon (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
 theorem realFunctional_kleinGordon (m : ℝ) (hm : 0 < m)
     (v : OneParticleSpace m hm) (f : SchwartzSpace4) :
     realFunctional m hm v (PauliJordan.kleinGordon m f) = 0 := by
-  simp only [realFunctional_apply, restriction_kleinGordon, inner_zero_right, Complex.zero_re]
+  have h0 : inner ℂ v (0 : OneParticleSpace m hm) = 0 := inner_zero_right v
+  simp only [realFunctional_apply, restriction_kleinGordon, h0, Complex.zero_re]
 
 /-- Actual real tests supported in the original Minkowski region. -/
 def testsIn (O : Set MinkowskiSpace) : Submodule ℝ SchwartzSpace4 where
@@ -201,7 +202,8 @@ theorem real_complex_control (m : ℝ) (hm : 0 < m) :
     inner ℂ (modeVector m hm) (Complex.I • modeVector m hm) ≠ 0 := by
   constructor
   · exact real_inner_I_smul_self ℂ _
-  · rw [inner_smul_right]
+  · rw [show inner ℂ (modeVector m hm) (Complex.I • modeVector m hm) =
+        Complex.I * inner ℂ (modeVector m hm) (modeVector m hm) from inner_smul_right _ _ _]
     exact mul_ne_zero Complex.I_ne_zero (inner_self_ne_zero.mpr (modeVector_ne_zero m hm))
 
 /-- Empty-region tests and their actual real image are zero. -/

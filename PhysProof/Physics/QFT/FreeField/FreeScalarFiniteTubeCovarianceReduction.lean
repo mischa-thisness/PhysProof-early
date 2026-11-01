@@ -33,14 +33,17 @@ theorem covariance_error_le (A B D : Op m hm) :
     simpa only [norm_star, hΩ, mul_one] using (star A).le_opNorm Ω
   have he : vacuumCovariance m hm A B - vacuumCovariance m hm A D =
       inner ℂ (star A Ω) E - inner ℂ Ω (A Ω) * inner ℂ Ω E := by
-    simp only [vacuumCovariance_eq_inner_star, E, ContinuousLinearMap.sub_apply, inner_sub_right, Ω]
+    have hsub (x y z : ScalarFockSpace m hm) :
+        inner ℂ x (y - z) = inner ℂ x y - inner ℂ x z := inner_sub_right x y z
+    simp only [vacuumCovariance_eq_inner_star, E, ContinuousLinearMap.sub_apply, Ω]
+    rw [hsub, hsub (vacuum (OneParticleSpace m hm))]
     ring
   have hleft : ‖inner ℂ (star A Ω) E‖ ≤ ‖A‖ * ‖E‖ :=
     (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right hAs (norm_nonneg _))
   have hmean : ‖inner ℂ Ω (A Ω)‖ ≤ ‖A‖ := by
     exact (norm_inner_le_norm _ _).trans (by simpa only [hΩ, one_mul] using hA)
   have hright : ‖inner ℂ Ω E‖ ≤ ‖E‖ := by
-    simpa only [hΩ, one_mul] using norm_inner_le_norm Ω E
+    simpa only [hΩ, one_mul] using! norm_inner_le_norm Ω E
   rw [he]
   calc
     _ ≤ ‖inner ℂ (star A Ω) E‖ + ‖inner ℂ Ω (A Ω) * inner ℂ Ω E‖ := norm_sub_le _ _
@@ -104,6 +107,8 @@ theorem zero_approximation_control : TubeVacuumApproximation m hm 0 0 := by
   · change ‖(0 : Op m hm)‖ ≤ 0
     simp
   · change ‖((0 : Op m hm) - 0) (vacuum (OneParticleSpace m hm))‖ < ε
+    rw [sub_self]
+    change ‖(0 : ScalarFockSpace m hm)‖ < ε
     simpa using hε
 
 /-- Exact approximation of zero coexists with zero covariance, in contrast to
@@ -122,7 +127,7 @@ theorem actual_pair_incompatibility_control :
         ∀ Δ C : ℝ, 0 < Δ → 0 ≤ C → ¬ BoundedCovarianceEstimate m hm Δ C := by
   obtain ⟨C, _, _, _, x, hx, D, he, _, hne⟩ := separated_box_nonzero_control m hm
   have hn : vacuumCovariance m hm (star C) D ≠ 0 := by
-    simpa only [vacuumCovariance_eq_public, FreeScalarSubregionClustering.localCovariance] using hne
+    simpa only [vacuumCovariance_eq_public, FreeScalarSubregionClustering.localCovariance] using! hne
   exact ⟨star C, D, hn, fun K hK happ Δ C₀ hΔ hC =>
     no_bounded_estimate_of_tube_approximation m hm (star C) D hn K hK happ Δ C₀ hΔ hC⟩
 

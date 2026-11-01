@@ -172,7 +172,7 @@ theorem separation_tendsto : Tendsto separation atTop atTop :=
 theorem rate_tendsto_zero {Δ : ℝ} (hΔ : 0 < Δ) :
     Tendsto (fun n => Real.exp (-Δ * separation n)) atTop (𝓝 0) := by
   have ht := tendsto_neg_atTop_atBot.comp (separation_tendsto.const_mul_atTop hΔ)
-  exact Real.tendsto_exp_atBot.comp (by simpa only [neg_mul] using ht)
+  exact Real.tendsto_exp_atBot.comp (by simpa only [neg_mul] using! ht)
 
 #check tube
 #check separatedBox_in_diamond
