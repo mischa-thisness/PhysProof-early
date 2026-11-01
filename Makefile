@@ -586,6 +586,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-seats.py
 	@python3 tests/test-end-session-commit-refusal.py
 	@python3 tests/test-coordination.py
+	@python3 tests/test-agent-mailbox.py
 	@python3 tests/test-coordination-dispositions.py
 	@python3 tests/test-coordination-cleanup.py
 	@python3 tests/test-lake-build-concurrency.py

@@ -1,0 +1,44 @@
+{
+  "source": "/home/mischa/.codex/worktrees/agent-mailbox-sanitized-2026-10-31/PhysProof/scripts/agent-mailbox.py",
+  "source_sha256": "e820bccfdb99913375d1727815dec3a9d30d25bddaa8d73a52ddd199616e40e6",
+  "mode": "apply",
+  "changes": [
+    {
+      "path": "/home/mischa/.claude/settings.json",
+      "before_sha256": "5e8495a63151f1d33d53f4e7d8ca4a29be89a4f4804df29ad46f3cbb52202c3e",
+      "after_sha256": "5e8495a63151f1d33d53f4e7d8ca4a29be89a4f4804df29ad46f3cbb52202c3e",
+      "before_mode": "0o600",
+      "after_mode": "0o600",
+      "applied": true,
+      "backup": "/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox/install-backup-e820bccfdb999133/0.before"
+    },
+    {
+      "path": "/home/mischa/.gemini/config/hooks.json",
+      "before_sha256": "bd79e0e3c8c055cb9cbe5a9b4545a18aaa57a6d66d0a70e7ca83c169fb1a452d",
+      "after_sha256": "bd79e0e3c8c055cb9cbe5a9b4545a18aaa57a6d66d0a70e7ca83c169fb1a452d",
+      "before_mode": "0o600",
+      "after_mode": "0o600",
+      "applied": true,
+      "backup": "/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox/install-backup-e820bccfdb999133/1.before"
+    },
+    {
+      "path": "/home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py",
+      "before_sha256": "bd3e19dd8f11e1e43adf3373c2bdc7c1f9ef0c4cfd7ab74d4aa7d6774be57e4d",
+      "after_sha256": "e820bccfdb99913375d1727815dec3a9d30d25bddaa8d73a52ddd199616e40e6",
+      "before_mode": "0o700",
+      "after_mode": "0o700",
+      "applied": true,
+      "backup": "/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox/install-backup-e820bccfdb999133/2.before"
+    }
+  ],
+  "foreign_settings_preserved": true,
+  "private_backup_directory": "/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox/install-backup-e820bccfdb999133",
+  "runtime_and_hook_file_install_is_not_host_reload_evidence": true,
+  "phase": "complete",
+  "runtime_status_exit_code": 0,
+  "runtime_status_routes": {
+    "codex": "01a15497-1230-73d2-b2db-06a1643fb8f3",
+    "claude": "7745e4c2-e2f9-4520-9eab-723c9a036666",
+    "gemini": "51ff6104-1ba5-4649-9c03-9ae227b46429"
+  }
+}
