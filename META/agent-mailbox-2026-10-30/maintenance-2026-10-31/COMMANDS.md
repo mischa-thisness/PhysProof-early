@@ -35,9 +35,11 @@ python3 META/agent-mailbox-2026-10-30/maintenance-2026-10-31/install/install-run
 python3 META/agent-mailbox-2026-10-30/maintenance-2026-10-31/install/install-runtime.py --source scripts/agent-mailbox.py --expected-source-sha a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55 --receipt META/agent-mailbox-2026-10-30/maintenance-2026-10-31/install/receipt.json --apply
 ```
 
-`install/claude-route-update.json` retains the exact route command, expected and
-replacement UUIDs, reason, stable key, native session metadata and registry
-binding. `implementation/validation-receipt.json` retains the implementation commands.
+`install/claude-route-update.json` is the public projection of the route change: route
+sequence, recipient, expected and replacement UUIDs, actor, timestamps, exit code,
+acknowledgment and a hash of the native session metadata. The full command, reason,
+stable key, metadata and registry binding stay in private local evidence (integrator
+correction 2026-10-31; see `../publication-correction-2026-10-31/README.md`). `implementation/validation-receipt.json` retains the implementation commands.
 `install/test-install-runtime.py` retains the complete reproducible rollout
 fixture source; its preliminary inline probe is labeled separately.
 
