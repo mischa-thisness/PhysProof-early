@@ -220,7 +220,7 @@ theorem chiralTrace_split (M : Matrix BasisIndex BasisIndex ℂ) :
     chiralTrace false M + chiralTrace true M = Matrix.trace M := by
   have h := Fintype.sum_subtype_add_sum_subtype (fun s : BasisIndex => parity s = false)
     (fun s => M s s)
-  simpa only [Bool.not_eq_false] using h
+  simpa only [Bool.not_eq_false] using! h
 
 theorem chiralTrace_zero_of_commute (i : Fin 10) (b : Bool)
     (M : Matrix BasisIndex BasisIndex ℂ) (h : Commute (G i) M)
@@ -279,7 +279,7 @@ def pairSpin (i j : Fin 10) : EuclideanSpin.Spin 10 :=
 theorem diracMatrix_pairSpin (i j : Fin 10) :
     diracMatrix (pairSpin i j) = bivector i j := by
   have he (u : Fin 10) : vector (EuclideanSpin.axis u) = gamma u := by
-    simpa only [Pi.basisFun_apply] using vector_basis u
+    simpa only [Pi.basisFun_apply] using! vector_basis u
   change matrixOf (cliffordRep (CliffordAlgebra.ι (EuclideanSpin.quadraticForm 10)
     (EuclideanSpin.axis i) * CliffordAlgebra.ι (EuclideanSpin.quadraticForm 10)
       (EuclideanSpin.axis j))) = _
@@ -449,7 +449,7 @@ theorem diracMatrix_rotationSpin (i j : Fin 10) (hij : i ≠ j) (t : ℝ) :
     diracMatrix (rotationSpin i j hij t) =
       Real.cos t • (1 : Matrix BasisIndex BasisIndex ℂ) + Real.sin t • bivector i j := by
   have he (u : Fin 10) : vector (EuclideanSpin.axis u) = gamma u := by
-    simpa only [Pi.basisFun_apply] using vector_basis u
+    simpa only [Pi.basisFun_apply] using! vector_basis u
   change matrixOf (cliffordRep (CliffordAlgebra.ι (EuclideanSpin.quadraticForm 10)
     (EuclideanSpin.axis i) * CliffordAlgebra.ι (EuclideanSpin.quadraticForm 10)
       (rotationAxis i j t))) = _
