@@ -1,0 +1,1022 @@
+{
+  "total": 44,
+  "survivors": [
+    {
+      "lens": "public-counts",
+      "finding": {
+        "title": "Unverified census publishes headline_done=0, genuine=0 and .sorry-db stats.done=0, which then blocks every dashboard push",
+        "severity": "high",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 692,
+        "claim": "When census_status is not current, every entry is 'unverified', so qualified_headline and qualified_genuine stay 0. They are then written as the numeric compatibility fields headline_done (l.692) and honest_genuine_count (l.683), and into db['stats']['done'] (l.781). Every existing consumer reads these as a measured zero, not as unknown. That contradicts the submission's 'never a verified zero' claim. It also breaks the publish path, which tolerates an unmeasurable census on purpose.",
+        "evidence": "runB (new classifier, committed v1 census, which has no 'binding'): stdout 'done (headline) = 0; genuine = 0'. stderr 'REPAIRED: .sorry-db stats.done 650 -> 0'. The summary has headline_done 0, honest_genuine_count 0 and counts.genuine 565; runA has 650/565. The live main census (/home/mischa/projects/PhysProof/.axiom-closure-census.json) is v1 with no binding, so it is unverified under the new code until a full v2 Lean re-query succeeds. refresh-dashboard-metrics.sh:36-50 deliberately continues on census exit 4 ('make end never builds'), then runs classify-proof-kind.py --summary, which writes .sorry-db. push-dashboard.sh:372 then exits 1 on `not stats.done`. Applying that guard to runB's .sorry-db: REFUSES. Before the refusal, the same refresh rewrites the local stores. update-doc-state.py renders README/ROADMAP counts:headline as '0 = 565 genuine + 21 specified + 64 axiom-discharged (excl. ...)' and counts as '**0 done** (565 genuine ...)'. The doc-freshness pre-commit guard heals those markers and runs git add on them. compute-trust-weighted gives raw_headline_done 0, trust_weighted_done 599.8, trust_ratio 0.0. proof-delta.sh accepts 0 as a valid headline, so the superend commit message and recap show a delta of -650. update-claude-context.sh writes 'Done: 0 \u2014 565 genuine' into CLAUDE.md. tests/test-honesty-evidence.py:291-292 asserts headline_done == 0 in this state, so the zero is intended.",
+        "failure_scenario": "Merge, then run make deploy, make sync or make end on the live checkout while the tree is unbuilt, a build lock is held, or the v2 query fails. All of these are routine, and none is currently a deploy blocker. The census exits 4, the classifier writes stats.done=0, and push-dashboard.sh refuses to sync, so deploy-dashboard/superend report failure. Meanwhile README.md, ROADMAP.md and CLAUDE.md are healed to '0 done' / '0 = 565 genuine + ...' and committed by the close-out, then pushed to origin and SourceHut: a false public count, with no DIRECTIVES-gated approval.",
+        "suggested_fix": "While the census is unverified, keep headline_done and honest_genuine_count (and stats.done) at their prior proof-form values, labelled with census_current=false as today. Alternatively, make the unverified numeric fields absent or null and migrate push-dashboard.sh, update-doc-state.py, compute-trust-weighted.py, proof-delta.sh and update-claude-context.sh to render Unknown in the same landing. Never write 0 into stats.done."
+      },
+      "upheld": 3,
+      "sev": [
+        "high",
+        "high",
+        "high"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding. I extracted 3948091ab (new) and 8662eb646 (old) into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-0-0/{new,old}. I copied the live checkout's .sorry-db, census, pure file and detector reports into both trees with mtimes preserved, then ran `scripts/classify-proof-kind.py --summary` in each.\n\n**Old classifier:** stdout reads 'done (headline) = 650; genuine = 565'. stats.done stays 650. The push-dashboard.sh guard at l.371 lets it through.\n\n**New classifier:** stdout reads 'done (headline) = 0; genuine = 0'. stderr reads ",
+        "UPHOLD: I reproduced this in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-0-1. Setup: two scratch project dirs, runA with the parent 8662eb646 scripts and runB with the 3948091ab scripts. Each got read-only copies of the live main data: .sorry-db, the detector reports, the v1 census and pure files, and PhysProof.lean. The report mtimes were bumped so no detector re-ran.\n\n1. The behaviour change is real. Old code: headline_done = genuine+specified+axiom_discharged and honest_genuine_count = counts['genuine']. New code: both come from qualified_headline /",
+        "UPHOLD: I reproduced the finding. It is a behaviour change introduced by 3948091ab, not something already on main.\n\nSetup: I extracted 3948091ab (new) and 6e341a143 (main) into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-0-2/{new,main}. I copied the live data files into each tree with mtimes preserved, so no detector was re-run: .sorry-db, the four detector reports, .axiom-closure-census.json/.axiom-closure-pure.json, .refuted-axioms.json, .inhabitation-only.json and PhysProof.lean. I then ran `scripts/classify-proof-kind.py --summary` in each tree.\n\nR"
+      ]
+    },
+    {
+      "lens": "public-counts",
+      "finding": {
+        "title": "With a current census the published headline still drops 650->638 and genuine 565->491, and consumers render false arithmetic with no disclosure",
+        "severity": "high",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 683,
+        "claim": "headline_done is redefined to the subset whose short name resolves uniquely in the census. honest_genuine_count is redefined to genuine entries with a standard-only closure. Both are shipped under the old field names to consumers that pair them with the unchanged counts{} breakdown. census_current is True and evidence_status is never shipped, so the public sees a silent 12-point headline drop, a 74-point genuine drop, and sums that do not add up.",
+        "evidence": "runD (new classifier, Codex's own v2 census, census_status forced current): headline_done 638, honest_genuine_count 491, unverified_done_count 12, census_impure_genuine_count 62, evidence_status 'partially-unverified', counts{} unchanged (genuine 565). runE (old classifier, same v2 census): 650/565. update-doc-state.py in that state renders README/ROADMAP 'counts:headline' as '638 = 565 genuine + 21 specified + 64 axiom-discharged' (565+21+64 = 650). compute-trust-weighted: trust_ratio 0.9228 -> 0.9401, because the numerator still sums all 650 proof-form entries while raw_headline_done is 638. client-app.js:1953 templates '{{headline_done}} theorems done' = 638 next to a 565-genuine breakdown. The header pill 'closed (tracked)' (freshness manifest row, stats.done) shows 638. push-dashboard.sh:1295 appends raw=638 to .proof-kind-history.jsonl (the /honest-history series). push-dashboard.sh:1016-1023 drops evidence_status, counts_complete and confirmed_*. The 12-entry drop comes from name-resolution artifacts (see the next finding), not from missing kernel evidence. The submission's census README documents the redefinition but not this consumer arithmetic or the drop.",
+        "failure_scenario": "After merging, the first deploy with a successfully re-queried census publishes headline 638 (was 650), changes the trust ratio, records a -12 step in the honest-history chart, and writes '638 = 565 genuine + ...' into the README. All of this happens without the gated count-change approval and without any '(census stale)' or partial-evidence label.",
+        "suggested_fix": "Keep the published headline_done and honest_genuine_count semantics unchanged. Ship the qualified numbers under new names (they already exist as confirmed_* and proof_form_*). Add them to the push-dashboard intelligence whitelist only together with consumer UI that labels them. If the redefinition is wanted, land it as a separate, approved public-count change that updates update-doc-state, compute-trust-weighted, client-app and the history row consistently."
+      },
+      "upheld": 3,
+      "sev": [
+        "high",
+        "high",
+        "high"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this independently in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-1-0. I archived the trees at 3948091ab and 8662eb646 and used the tracked .sorry-db and reports. I added Codex's v2 census pair from ~/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/census/production-attempt-3. Its sha256 values (e58961e4..., 9f8f9fa4...) match receipt.json.\n\nResults:\n- runN1 (new classifier, census_status forced current): headline_done 638 and honest_genuine_count 491. counts.genuine stays 565 and proof_form_",
+        "UPHOLD: I reproduced this independently in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-1-1. I built two run trees from the 6e341a143 tree plus a read-only copy of the main checkout's untracked data (.sorry-db and the detector reports). runNew* overlays the scripts from 3948091ab; runOld* keeps the 6e341a143 scripts. Both use Codex's own v2 census pair from META/honesty-evidence-2026-10-31/census/production-attempt-3 (sha256 e58961e4 and 9f8f9fa4, identical to the original reviewer's v2 pair). The Lean diff between 8662eb646 and 6e341a143 changes only d",
+        "UPHOLD: I reproduced this independently in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-1-2. I extracted 3948091ab into runN and the parent 8662eb646 into runO, and the two trees have identical .sorry-db and .proof-kind-summary.json. Into both I copied Codex's own production census pair. Its sha256 values e58961e4... and 9f8f9fa4... match production-attempt-3/receipt.json. I then forced census status to current with force_current.py.\n\n1. Classifier, new (runN). The new classify-proof-kind.py sets \"honest_genuine_count\": qualified_genuine at line 683 and"
+      ]
+    },
+    {
+      "lens": "public-counts",
+      "finding": {
+        "title": "confirmed_headline_done/confirmed_genuine_count can never be non-null for the current .sorry-db",
+        "severity": "medium",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 268,
+        "claim": "_entry_closure resolves an entry only by short-name suffix within its module and ignores namespace and line. Five done entries carry scanner-synthesized anonymous-instance names that are not Lean constants. Seven more share a short name across namespaces in one module. So unknown_done is at least 12 against any census, counts_complete is always false, and the confirmed_* fields that INTEGRATION.md tells the dashboard owner to adopt are permanently null.",
+        "evidence": "runD unverified entries: inst_CompactSimpleLieGroup (CompactSimple.lean), inst_CompactSpace (MatrixLieGroup.lean), inst_SMKernel.Normal_L216 (StandardModelGroup.lean), inst_Primcodable_LatticeHamiltonianDesc_L162/_L180 (SpectralGapUndecidability.lean). None of these exist in the v1 or v2 census; the real constants are e.g. PhysProof.instCompactSimpleLieGroupSU. Also: FockSpace instNormedAddCommGroup (7 candidates), instCompleteSpace (4), vacuum/creation/annihilation (BoseFockSpace.* vs FermiFockSpace.*), and SpectralGapUndecidability spectral_gap_undecidable / gap_detector_correct_but_not_universal (PhysProof.* vs CubittPerezWolfEncodingProperty.*). The unit test at tests/test-honesty-evidence.py:301 uses a one-entry fixture only, and no test runs on the real .sorry-db.",
+        "failure_scenario": "The dashboard owner follows INTEGRATION.md and switches the displays to confirmed_* plus counts_complete. The site then shows 'Unknown' forever, even on a fully current, content-bound census, because no evidence the census can produce resolves these 12 entries.",
+        "suggested_fix": "Resolve on full declaration identity, e.g. carry the fully qualified Lean name (or a namespace plus line from the .ilean decl ranges) in .sorry-db and match exactly. Map scanner-synthesized anonymous instances to their elaborated names, or exclude them explicitly with disclosure. Add a regression run on the committed .sorry-db that asserts counts_complete can become true."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this. I extracted 3948091ab to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-2-0 and ran the submission's own scripts/classify-proof-kind.py main() against a census in the new format: the v2 pair from the public-counts lens, query_scope \"declaring-module-v2-all-constants\", 61,901 pure_modules entries and 574 impure. My harness is /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-2-0-tools/run.py. I patched only _load_census_evidence to return current=True. With that census, .proof-kind-summ",
+        "UPHOLD: I reproduced this against real build data. My scratch files are in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-2-1 and /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-2-1-data.\n\n1. The defect is new in 3948091ab. `_entry_closure` is at scripts/classify-proof-kind.py:268. Neither it nor counts_complete nor the confirmed_* fields exist in 8662eb646 or 6e341a143. scripts/sorry-scan.sh and .sorry-db are unchanged by the submission.\n\n2. The function takes `short = name.split()[-1]` and the module from th",
+        "UPHOLD: I reproduced the finding. Everything I ran was in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-2-2.\n\n1. **The resolver is new in 3948091ab.** `_entry_closure` (classify-proof-kind.py:268-284) and the `counts_complete` / `confirmed_*` fields (lines 636-674) do not exist at the parent 8662eb646. `.sorry-db` and `scripts/sorry-scan.sh` are unchanged between the two commits.\n\n2. **The run.** I pulled `_entry_closure` and `_module_of_file` out of the submitted script with ast, so nothing else in it executed. I applied them, with `current=True`, to th"
+      ]
+    },
+    {
+      "lens": "public-counts",
+      "finding": {
+        "title": "Census binding embeds HEAD commit and checkout root, so the committed census store is never current after any commit",
+        "severity": "medium",
+        "file": "scripts/_honesty_binding.py",
+        "line": 151,
+        "claim": "capture_binding records root (l.151) and source.commit/tree (l.156). content_pair_reasons requires recorded == binding exactly (axiom-closure-census.py:533). .axiom-closure-census.json is a tracked file that publication commits include. So committing it, or committing anything else such as a journal, moves HEAD and invalidates it. A sandbox or copy with a different root can never validate it. Every classifier run that is not immediately preceded by a successful full Lean re-query lands in the zero state described in the first finding.",
+        "evidence": "The v2 census binding has root '/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof' and source.commit 8662eb646. The census size is 7,771,675 bytes, versus 294,791 for the v1 store committed at 6e341a143; binding.dependencies alone is 5.56 MB of absolute-path sha256 inventory. git log shows .axiom-closure-census.json is committed by the 'Publish frozenNNNN' commits. superend-session.sh:587 runs classify-proof-kind.py --summary, which writes .sorry-db, outside the refresh helper. The dashboard-freshness full tier copies stores into a sandbox and re-runs classify there (manifest producers.classify; census contract has 'No Lean in the sandbox'), where root differs.",
+        "failure_scenario": "make end regenerates the census and commits it, moving HEAD. The next make proof-kind, make honest, the superend proof-kind step, or a freshness full-tier sandbox re-derive sees 'binding differs'. It writes or derives headline 0 and stats.done 0, and the freshness check reports the live 650/638 as not reproducible. Each publish also commits roughly 7.7 MB of machine-local path inventory to the public remotes.",
+        "suggested_fix": "Exclude volatile identity (commit, tree, root, absolute paths) from the equality check and bind on file-content hashes only. Alternatively, stop tracking the canonical census store in git and keep the bound pair outside the committed tree."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this at 3948091ab. It is new in this commit: the v1 census at 8662eb646 and 6e341a143 is keyed on file mtimes, and a commit does not change those.\n\nCode facts:\n- capture_binding stores the checkout path at _honesty_binding.py:151 and source.commit / source.tree (from git rev-parse HEAD) at lines 154-157.\n- content_pair_reasons (axiom-closure-census.py:533) treats any difference between the stored binding and the current one as a mismatch (`recorded != binding`, plus the digest). Nothing strips the commit, tree or path first.\n\nReproduction: I ran the submission's own ContentEvidenc",
+        "UPHOLD: I reproduced the finding in my scratch dir. The behaviour is new in 3948091ab. The old census_status keyed on mtimes and did not depend on the commit.\n\nWhat I checked:\n1. `capture_binding` (scripts/_honesty_binding.py:149-157) records `root` (str of the resolved checkout path), `source.commit` (git rev-parse HEAD) and `source.tree`. `toolchain_inventory` adds absolute `prefix` and executable `path` fields. `content_pair_reasons` (axiom-closure-census.py, new hunk) fails when `recorded != binding` on a whole-dict comparison. Nothing excludes the commit, tree or root fields.\n2. I extracted 39480",
+        "UPHOLD: I reproduced the core claim, and it is new in 3948091ab: scripts/_honesty_binding.py does not exist at 8662eb646 or 6e341a143, and the old census validity check used only mtimes, which a commit does not change.\n\nCode check:\n- capture_binding (scripts/_honesty_binding.py:151-158) records `root` (the resolved absolute path) plus `source.commit` (from `git rev-parse HEAD`) and `source.tree` (the whole repo tree).\n- content_pair_reasons (scripts/axiom-closure-census.py:533) requires `recorded == binding` exactly. census_status (axiom-closure-census.py:601) recaptures the binding at the time of the"
+      ]
+    },
+    {
+      "lens": "public-counts",
+      "finding": {
+        "title": "Doc-freshness checker now expects honest_genuine_count while the AUTO-STATE generator writes counts.genuine: an unhealable close-out block",
+        "severity": "medium",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 683,
+        "claim": "check-doc-freshness.py:161 validates '(N) genuine' literals against honest_genuine_count, falling back to counts.genuine only when the former is falsy. update-doc-state.py renders counts.genuine. After the redefinition, the two disagree whenever the census is current (491 vs 565). The doc-freshness pre-commit guard cannot heal the gap, because healing rewrites 565 again.",
+        "evidence": "runC (runB with the runD current-census summary values): after update-doc-state.py, check-doc-freshness.py exits 1 with new findings at CLAUDE.md:31 and README.md:193 and :410, each 'claimed 565, live 491 (-74)' (10 findings, versus 1 pre-existing RIGOR-DETECTORS 564-vs-565 drift in runA/runB). scripts/doc-freshness-guard.sh runs update-doc-state.py, then check-doc-freshness.py, and exits 1 ('COMMIT BLOCKED') from .githooks/pre-commit on journal-staged commits.",
+        "failure_scenario": "With a current census, every close-out commit that stages JOURNAL/session-NNN.md is blocked by the pre-commit guard. Regeneration cannot fix it, so seats must use SKIP_DOC_FRESHNESS=1, which disables the guard for real drift too.",
+        "suggested_fix": "Keep honest_genuine_count equal to counts.genuine, or change check-doc-freshness.py and update-doc-state.py together so both use the same field."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding. I extracted 8662eb646, 3948091ab and 6e341a143 under verify-public-counts-4-0/ and copied the live generated data files (.sorry-db, the census pair, the detector reports, .proof-kind-summary.json) from the main checkout, reading only. I did not copy .env. The live pure file has no pure_modules, so I rebuilt that field from the live .ilean decl maps. The script for that is tools/add_pure_modules.py.\n\n1) The cause is new in 3948091ab. At classify-proof-kind.py:683, `honest_genuine_count` changed from `counts[\"genuine\"]` to `qualified_genuine`. That number only counts ge",
+        "UPHOLD: I reproduced the finding independently in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-4-1.\n\n1. Cause. In the parent 8662eb646, classify-proof-kind.py wrote `\"honest_genuine_count\": counts[\"genuine\"]`, so the two fields always matched. 3948091ab changes line 683 to `\"honest_genuine_count\": qualified_genuine`. That value counts only genuine entries whose module-qualified census closure is pure-kernel. Three scripts are unchanged in 3948091ab, and none of them changed between 8662eb646 and main 6e341a143:\n   - check-doc-freshness.py:161 returns `h",
+        "UPHOLD: I reproduced this myself. Work is in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-public-counts-4-2.\n\n1. The defect is new in 3948091ab. scripts/classify-proof-kind.py:683 changes honest_genuine_count from counts[\"genuine\"] to qualified_genuine. That is the number of genuine entries whose module-qualified closure is in the census pure set. Three files are unchanged between 8662eb646, 3948091ab and 6e341a143:\n   - scripts/check-doc-freshness.py:161 still compares the '(N) genuine' and 'genuine = N' literals against `honest_genuine_count or counts.genuine`.\n   "
+      ]
+    },
+    {
+      "lens": "public-counts",
+      "finding": {
+        "title": "QUERY_SCOPE bump to v2 silently disables census data in the progress observatory",
+        "severity": "medium",
+        "file": "scripts/axiom-closure-census.py",
+        "line": 92,
+        "claim": "The scope string changes to 'declaring-module-v2-all-constants', and v2 now counts private and generated internal constants. build-progress-observatory.py:200 hard-codes query_scope == 'declaring-module-v1', so once the live census is regenerated, valid_census() is False on every refresh. The observatory ships census_status 'unavailable' and drops pure-name annotations. No consumer was migrated, and the integration patch does not touch it.",
+        "evidence": "v2 census: scanned 62,475, impure_count 574, versus v1 45,862 and 475. refresh-dashboard-metrics.sh:113 runs build-progress-observatory.py on every refresh. build-progress-observatory.py:519-545 gates all census use on valid_census(). push-dashboard.sh:930 also republishes axiom_carriers_meta.scanned, which jumps from 45,862 to 62,475 under the new definition.",
+        "failure_scenario": "After the first v2 census on the live checkout, /progress and the observatory panels lose their census-derived dividends and annotations with no error. The published 'scanned' count changes meaning (it now includes compiler-generated constants) without disclosure.",
+        "suggested_fix": "Migrate build-progress-observatory.py's valid_census, and any other v1-scope readers, to accept the v2 scope in the same landing. Document the scanned-count definition change, or keep publishing the user-facing (non-internal) count separately."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the core claim, but one sub-claim is wrong.\n\n1. In 3948091ab, scripts/axiom-closure-census.py:92 sets QUERY_SCOPE = \"declaring-module-v2-all-constants\". At 8662eb646 it was \"declaring-module-v1\" (line 96). The new query includes private and generated internal names: the userName.isInternal filter is removed. Codex's production-attempt-3 receipt records 62,475 declarations and 574 impure. The live v1 census has 45,862 and 475.\n\n2. scripts/build-progress-observatory.py:200 still checks `query_scope != \"declaring-module-v1\"`, both at 6e341a143 and inside 3948091ab. The commit does no",
+        "UPHOLD: I reproduced the core claim. At 3948091ab, scripts/axiom-closure-census.py:92 sets QUERY_SCOPE = \"declaring-module-v2-all-constants\". The new query drops the old privateToUserName?/isInternal filter, so it counts private and generated internal constants. scripts/build-progress-observatory.py is byte-identical at 8662eb646, 3948091ab and main 6e341a143 (git diff --stat is empty). Its line 200 still hard-codes `census.get(\"query_scope\") != \"declaring-module-v1\"`. The submission and its integration-wiring.patch touch only scripts/verify-checkout.py, Makefile and .build.yml. No other script compar",
+        "UPHOLD: I reproduced this, and 3948091ab introduces it. Commit 3948091ab changes QUERY_SCOPE at scripts/axiom-closure-census.py:92 from \"declaring-module-v1\" to \"declaring-module-v2-all-constants\". The query also no longer skips internal names, so it now counts generated internal constants as well as private ones; the old v1 code dropped `userName.isInternal`. The submission's own evidence README (census/README.md:112) gives 62,475 declarations. The tracked v1 census holds 45,752.\n\nThe observatory consumer was not migrated. scripts/build-progress-observatory.py:200 still rejects any census whose query"
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "Unverified census publishes Done = 0 (numeric headline_done/honest_genuine_count collapse to zero and overwrite .sorry-db stats.done)",
+        "severity": "high",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 692,
+        "claim": "When census_status is not current, the classifier writes headline_done = 0 and honest_genuine_count = 0, and writes .sorry-db stats.done = 0 (line 781). Unchanged consumers read only these fields: push-dashboard.sh:1019-1020 and :1295, the header's 'closed (tracked)' stat (state.sorry_db.stats.done), compute-trust-weighted raw_headline_done, update-doc-state ROADMAP AUTO-STATE, and .proof-kind-history.jsonl. None of them read confirmed_* or evidence_status. So the 'Unknown, never a verified zero' design reaches the public site as a literal 0.",
+        "evidence": "Line 692 sets \"headline_done\": qualified_headline; line 683 sets \"honest_genuine_count\": qualified_genuine. _entry_closure (line 268) returns 'unverified' for every entry when current is False, so both stay 0. tests/test-honesty-evidence.py:291-292 asserts these zeros. I ran the submitted classifier in a scratch replica with copies of the live .sorry-db, census and reports. Output: 'REPAIRED: .sorry-db stats.done 650 -> 0', then 'done (headline) = 0; genuine = 0; specified = 21; axiom_discharged = 64'. compute-trust-weighted then gave raw_done=0, trust_weighted=596.9, ratio=0.000. The integration-wiring.patch does not touch push-dashboard or any display consumer.",
+        "failure_scenario": "Several paths now leave the live checkout's census unverified while publishing continues. (1) refresh-dashboard-metrics.sh step 2 deliberately tolerates exit 4 (an unbuilt .lean edit at make end, or a query failure). (2) The build lock is held: the new code refuses even a valid cache (axiom-closure-census.py:753) and census_status adds 'build lock is held' (:605); the old code used the cache. (3) Any non-fatal detector failure, because line 639 passes census_current and not detector_failures. (4) end-session.sh:457 runs the census in default mode and ignores failure. In each case push-dashboard publishes 'closed (tracked)' = 0, raw_headline_done = 0 next to trust_weighted_done 596.9 (ratio 0.0), and a raw=0 trend row. That is a silent, ungated public count change from 650 to 0.",
+        "suggested_fix": "Leave headline_done and honest_genuine_count at their previous semantics, or null with display support, until every consumer migrates. Alternatively update push-dashboard, the header, trust-weighted and the freshness manifest to read confirmed_* and evidence_status before landing. Never write 0 into .sorry-db stats.done when evidence is unverified."
+      },
+      "upheld": 3,
+      "sev": [
+        "high",
+        "high",
+        "high"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the core defect. One step of the failure scenario is wrong, but the outcome is still high severity.\n\nHow I tested it: I built a scratch replica at /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-0-0/replica. It holds the 3948091ab scripts plus cp -p copies of the live checkout's .sorry-db, census, pure file and detector reports. I then ran `classify-proof-kind.py --summary`.\n\nWhat the submitted classifier did:\n- It printed \"REPAIRED: .sorry-db stats.done 650 -> 0\".\n- It reported headline_done=0, honest_genuine_count=0, proof_form_headl",
+        "UPHOLD: I reproduced the core claim. One downstream path works differently from how the finding describes it.\n\nReproduction: I built a scratch replica at /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-0-1/replica-new. It holds the PhysProof/ source from 6e341a143, scripts from 3948091ab, and cp -p copies of the live .sorry-db, the census pair and the detector reports. Running the submitted classify-proof-kind.py --summary printed \"REPAIRED: .sorry-db stats.done 650 -> 0\" and \"done (headline) = 0; genuine = 0\". It wrote headline_done=0, honest_genuine_coun",
+        "UPHOLD: Reproduced in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-0-2/replica, which holds the 3948091ab scripts plus copies of the live .sorry-db, census pair and detector reports.\n\nWhat happens:\n- The live census pair is still in the old format. It has no binding, census_id, coverage or pure_modules. Under the new census_status() it is therefore never current until a new-format re-measure succeeds.\n- The submitted classify-proof-kind.py printed \"REPAIRED: .sorry-db stats.done 650 -> 0\" and wrote headline_done=0 and honest_genuine_count=0. The confirm"
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "Twelve live done entries can never resolve, so a current census still cuts the public headline from 650 to 638 and leaves confirmed_* null for good",
+        "severity": "high",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 281,
+        "claim": "_entry_closure needs exactly one census hit by module plus short-name suffix. On the live .sorry-db, 5 done entries have synthetic anonymous-instance names that are never compiled constant names, and 7 are ambiguous inside their module. They are permanently 'unverified', so counts_complete is never true on this corpus. confirmed_headline_done and confirmed_genuine_count are always null, evidence_status is always 'partially-unverified', and headline_done drops by 12. honest_genuine_count is also redefined to exclude 62 genuine entries that carry nonstandard axioms.",
+        "evidence": "The 5 synthetic names are inst_CompactSimpleLieGroup, inst_CompactSpace, inst_SMKernel.Normal_L216 and inst_Primcodable_LatticeHamiltonianDesc_L162/L180. The 7 ambiguous ones are FockSpace instNormedAddCommGroup, instCompleteSpace, vacuum, creation and annihilation (Bose vs Fermi namespaces), plus spectral_gap_undecidable and gap_detector_correct_but_not_universal (two namespaces). I copied Codex's own production v2 census (~/.codex/worktrees/honesty-evidence-2026-10-31/.../production-attempt-3) into a scratch replica, forced census_status current, and ran the submitted classifier. Result: 'stats.done 650 -> 638', headline_done 638, honest_genuine_count 491 (was 565), confirmed_headline_done None, counts_complete False, unverified_done_count 12, census_impure_genuine_count 62.",
+        "failure_scenario": "The first make deploy after landing does everything right: it re-measures in place and the census is current. It still publishes 'closed (tracked)' 638 instead of 650, honest genuine 491 instead of 565, and a trust ratio from mismatched cohorts (weighted over 650 raw entries, divided by 638). The confirmed fields that docs/PROOF-EVIDENCE.md tells display consumers to use stay null forever. These are public count changes that DIRECTIVES gate, and they land with no decision.",
+        "suggested_fix": "Resolve these entries with the exact compiled declaration name (sorry-scan or the decl index already know the line, so they can know the constant), or accept a unique file-and-line match. Make the honest_genuine_count redefinition an explicit, gated decision rather than a side effect."
+      },
+      "upheld": 3,
+      "sev": [
+        "high",
+        "high",
+        "high"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding in scratch (/home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-1-0). The defect comes from 3948091ab and was not there before it. `_entry_closure` (classify-proof-kind.py around line 270-283) and the redefinitions `headline_done = qualified_headline` and `honest_genuine_count = qualified_genuine` are all new in that commit. The base 8662eb646 computed genuine+specified+axiom_discharged = 650.\n\nHow I checked:\n(1) I ran the submitted `_entry_closure` against Codex's production-attempt-3 census pair (61901 pure + 574 impure) for ",
+        "UPHOLD: I reproduced the finding independently. The scratch area was /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-1-1, built from git archive of 3948091ab and 8662eb646. The replica held the live .sorry-db and detector reports (read-only copies from the main checkout) plus Codex's production-attempt-3 v2 census pair. That census covers 62475 declarations, 574 impure. In the replica's copy of axiom-closure-census.py I forced census_status to return current, stubbed ensure_fresh_reports, and ran the submitted classify-proof-kind.py.\n\nOutput: \"REPAIRED: .s",
+        "UPHOLD: I reproduced the finding independently in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-1-2.\n\n1. **The change comes from 3948091ab.** `git diff 8662eb646 3948091ab -- scripts/classify-proof-kind.py` shows two redefinitions:\n   - `headline_done` was `counts[\"genuine\"]+counts[\"specified\"]+counts[\"axiom_discharged\"]` and is now `qualified_headline`.\n   - `honest_genuine_count` was `counts[\"genuine\"]` and is now `qualified_genuine`, which counts only entries resolved as `pure-kernel-census`.\n   - The submission also makes the classifier write `qualif"
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "make deploy's Layer 5 freshness gate fails on every deploy: the sandbox can never reproduce a current census because the binding records the absolute checkout path",
+        "severity": "high",
+        "file": "scripts/_honesty_binding.py",
+        "line": 151,
+        "claim": "capture_binding stores \"root\": str(root), and content_pair_reasons requires census.binding == capture_binding(root) (axiom-closure-census.py:533). The full-tier check re-runs classify-proof-kind in a sandbox copy at ~/.cache/physproof-freshness/sandbox-XXXX, a different root, so census_status is always unverified there. The fresh value is then headline_done = 0 and stats.done = 0, while the shipped value comes from the real checkout.",
+        "evidence": "check-dashboard-freshness.py runs the manifest producers in sbx.Sandbox (sandbox.py:150, mkdtemp under ~/.cache). Rows 'closed (tracked)' (fresh .sorry-db stats.done) and 'closed (trust-weighted)' (fresh raw_headline_done) compare shipped against fresh. A mismatch gives STALE, or INCONCLUSIVE if inputs moved (check-dashboard-freshness.py:1172-1190). deploy-dashboard.sh:1198-1209 sets PROD_OK=false for exit 1, 2 or 3 and then exits 2 with 'POST-DEPLOY VERIFICATION FAILED'. Codex's own v2 census binding root is '/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof', so the path really is inside the hashed binding.",
+        "failure_scenario": "After landing, make deploy re-measures the census on main, so it is current there. It ships stats.done 638. Layer 5 re-derives 0 in the sandbox, reports 'done: shipped 638 \u2260 fresh 0' as STALE, and make deploy exits 2 every time, even though the site was published correctly. If instead the live census is unverified, both sides show 0 and the census_current contract reports STALE. No state passes.",
+        "suggested_fix": "Keep the absolute root out of the compared binding (record it as diagnostics only), or have the sandbox's classify producer evaluate status against the real root. Add a freshness-drill fixture that runs the new classifier in the sandbox."
+      },
+      "upheld": 3,
+      "sev": [
+        "high",
+        "high",
+        "high"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this end to end in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-2-0.\n\nCode path, checked by reading:\n- In 3948091ab, scripts/_honesty_binding.py:151 sets binding = {..., \"root\": str(root)} after root = Path(root).resolve().\n- axiom-closure-census.py main() records capture_binding(Path(PROJECT_DIR)) as census[\"binding\"].\n- content_pair_reasons (axiom-closure-census.py:533) requires recorded == binding. census_status recomputes the binding from capture_binding(root).\n- classify-proof-kind.py:251 calls census_status(..., root=PROJECT_D",
+        "UPHOLD: I reproduced this finding. The fixture and script are in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-2-1/repro/repro.py.\n\nThe fixture is a small git project with the real elan v4.36.0-rc2 toolchain, placeholder olean/ilean files, and the submission's axiom-closure-census.py and _honesty_binding.py. In it I built a census pair with binding = capture_binding(root). At the real root, census_status returns current=True with no reasons. I then built the freshness sandbox with main's unchanged scripts/dashboard-freshness/sandbox.py, using the manifes",
+        "UPHOLD: I reproduced this. At 3948091ab, scripts/_honesty_binding.py:151 sets `\"root\": str(root)` on the resolved root. census_status() then calls content_pair_reasons(census, pure, capture_binding(root)), which requires `recorded != binding` to be false and the binding_sha256 values to match (axiom-closure-census.py:533-536). classify-proof-kind._load_census_evidence passes root=PROJECT_DIR, and PROJECT_DIR is the parent of the directory holding the script.\n\nMain 6e341a143 runs the freshness gate on every deploy. deploy-dashboard.sh runs Layer 5 as `check-dashboard-freshness.py --tier full`. The mani"
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "Public surfaces outside the census script still use the old mtime-only census verdict and disagree with the strict status",
+        "severity": "medium",
+        "file": "scripts/build-proof-atlas.py",
+        "line": 600,
+        "claim": "The submission makes census_status content-bound but leaves several consumers on the legacy predicate. build-proof-atlas stage1 accepts the census with cache_pair_usable(load_cache(), load_pure(), lean_max), which checks mtimes and schema only, not the binding. check-dashboard-freshness.py:877 derive_census_contract is mtime-only. detect-warrant-empty.py:269 keys on lean_max_mtime. push-dashboard.sh:873 ships carriers with no status check at all.",
+        "evidence": "build-proof-atlas.py:600 and :612 call cache_pair_usable with the filesystem lean_max_mtime. cache_usable defaults olean_mtime to a fresh olean_max_mtime(). None of these call census_status. Codex's census README itself calls the freshness contract 'a legacy display predicate pending its owned consumer migration'.",
+        "failure_scenario": "Dependency artifacts change while project .lean and .olean mtimes stay the same: for example, the reflinked .lake/packages is replaced or Mathlib is rebuilt. The v2 census binding then differs and the classifier publishes census_current=false with a zeroed headline. Meanwhile the atlas (stage1 at :600, stage6 at :1115) renders per-declaration kernel-pure and closure trust from the same census as if it were current. The freshness checker's fresh census_current comes from mtimes (True) and contradicts the shipped strict value (False). So the header says unknown while /atlas shows a verified closure.",
+        "suggested_fix": "Route build-proof-atlas stage1, derive_census_contract and detect-warrant-empty through census_status, or document and gate them explicitly. Have push-dashboard attach carriers only when the status is current."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this. 3948091ab leaves build-proof-atlas.py, check-dashboard-freshness.py, detect-warrant-empty.py and push-dashboard.sh unchanged; diff -q against parent 8662eb646 is empty for all four. It does replace census_status() in axiom-closure-census.py with a content-bound predicate, and classify-proof-kind.py now takes census_current from that predicate.\n\nBefore the change, the old census_status was ilean freshness plus cache_pair_usable keyed on lean_max_mtime and olean mtime. That is the same test atlas stage1 runs at build-proof-atlas.py:600 and :612. derive_census_contract (check-d",
+        "UPHOLD: I reproduced this. The disagreement between surfaces is new in 3948091ab, even though the consumer files themselves did not change.\n\n1) It is not pre-existing. At 8662eb646, census_status() was exactly ilean_freshness() plus cache_pair_usable(census, pure, lean_max_mtime()) with a fresh olean_max_mtime. build-proof-atlas.py stage 1 uses that same predicate: the stale-ilean exit 3 at about :572, then cache_pair_usable at :600 and :612. So before the submission, the classifier's census_current and the atlas always agreed.\n\n2) The submission changed census_status to a strict content-bound check (",
+        "UPHOLD: I reproduced this finding. 3948091ab does not change scripts/build-proof-atlas.py, check-dashboard-freshness.py, detect-warrant-empty.py, push-dashboard.sh, refresh-dashboard-metrics.sh or deploy-dashboard.sh (`git diff --quiet` is clean for all six). What the submission does change is census_status() in scripts/axiom-closure-census.py. It is now content-bound: content_pair_reasons plus capture_binding, which hashes the source commit/HEAD, pins, dependency sources and artifacts, the toolchain and the census instruments, and it also checks the build lock. cache_pair_usable/cache_usable stay leg"
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "Bumping the query scope to v2 silently disables the progress observatory's census panels",
+        "severity": "medium",
+        "file": "scripts/build-progress-observatory.py",
+        "line": 200,
+        "claim": "valid_census() accepts only query_scope == 'declaring-module-v1'. The submission changes QUERY_SCOPE to 'declaring-module-v2-all-constants' (axiom-closure-census.py:92) and does not update this consumer. After the first v2 census is written, the published .progress-observatory.json reports census_status 'unavailable'. Landmarks become status 'unknown' with kernel_pure null, and scope_gains, frontier and dead_ends panels become unavailable.",
+        "evidence": "build-progress-observatory.py:200 rejects anything but v1, so :525 never sets census_status 'available' and usable_census is {}. closure() returns None, so landmark status is 'unknown' (:589-590 equivalent block) and annotation_panel_status is 'unavailable' (:672). push-dashboard.sh:1533 ships the file (refresh step 22). tests/test-progress-observatory.py builds v1 fixtures (line 58), so its 31 tests still pass.",
+        "failure_scenario": "The first census run after landing writes a v2 census. The next refresh publishes a progress page whose kernel-pure landmark and frontier evidence has all turned 'unknown/unavailable'. Nothing reports an error.",
+        "suggested_fix": "Accept the v2 scope in valid_census and gate it on census_status, or migrate the observatory in the same landing. Add a v2 fixture."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this. Scratch tree: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-4-0/tree. Probe script: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-4-0/probe/repro.py.\n\nWhat I found at 3948091ab:\n\n1. **The census now writes v2.** scripts/axiom-closure-census.py:92 sets QUERY_SCOPE = \"declaring-module-v2-all-constants\". It was \"declaring-module-v1\" at 8662eb646:96. run_query/main write it into the same tracked file, .axiom-closure-census.json (CENSUS_PATH :86, written at about :803).\n\n2. **The obser",
+        "UPHOLD: I reproduced the core of the finding, but it overstates which panels are affected on the live checkout.\n\nWhat reproduced:\n- The submission (3948091ab) changes QUERY_SCOPE in scripts/axiom-closure-census.py:92 from \"declaring-module-v1\" to \"declaring-module-v2-all-constants\".\n- scripts/build-progress-observatory.py is byte-identical between main 6e341a143 and 3948091ab, and its valid_census() at line 200 still hard-requires \"declaring-module-v1\". Nothing in the submission touches or mentions the observatory: no hits in docs/PROOF-EVIDENCE.md, META/honesty-evidence-2026-10-31, or integration-wir",
+        "UPHOLD: I reproduced this finding in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-4-2, using an archive of 3948091ab.\n\nWhat changed and what did not:\n- 3948091ab changes QUERY_SCOPE in scripts/axiom-closure-census.py from \"declaring-module-v1\" (8662eb646:96) to \"declaring-module-v2-all-constants\" (3948091ab:92).\n- It still writes to the same path, .axiom-closure-census.json (line 86).\n- In the --publish-mode path, the census is written atomically after any successful query (lines 792-808).\n- 3948091ab does not touch scripts/build-progress-observatory.py"
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "Binding keys on HEAD and is embedded in the tracked census, so every commit invalidates it, forces a full re-query, and commits a ~7.8 MB file containing local paths",
+        "severity": "medium",
+        "file": "scripts/_honesty_binding.py",
+        "line": 156,
+        "claim": "source.commit and source.tree (lines 156-157) are part of the compared binding, and the whole ~60k-entry inventory is written into the tracked .axiom-closure-census.json (axiom-closure-census.py:789). Any commit, including docs-only and journal commits and the commit of the census itself, makes the census unverified. A committed census therefore always records its parent commit and is never current at the commit that contains it. Every make end, deploy and session start must re-run the Lean query and re-hash about 10 GB of artifacts. The tracked file grows about 26x and publishes local filesystem paths.",
+        "evidence": "Codex's production v2 census is 7,771,675 bytes, of which the binding is 7,094,293 bytes; the tracked v1 census is 296,263 bytes. The binding contains root /home/mischa/... and the elan toolchain prefix. In the main checkout I counted 60,166 binding entries: 6.2 GB of Mathlib artifacts plus 10,354 toolchain proof files. census_status hashes them twice per call, and the classifier, genuine-closure-check and the census itself each call it. The census is a tracked REPORTS/PUBLIC_DOT_FILES entry that git_add_tracked stages at close-out. The old cache survived docs-only commits because it was keyed on .lean and .olean mtimes.",
+        "failure_scenario": "Each close-out regenerates the census, which takes about 112 s per Codex's attempt-3 receipt plus repeated 10 GB hashing. It commits a new ~7.8 MB blob and pushes it to origin and SourceHut, after which the next deploy finds it stale and re-queries again. Because every deploy now depends on a fresh query, any lock, timeout or tooling hiccup lands on the refusal path, which then publishes 0 (see the first finding).",
+        "suggested_fix": "Bind to source, dependency and artifact content without HEAD/tree, or keep the commit as a diagnostic outside the equality. Store the inventory in a gitignored sibling or out-of-tree file and keep only its digest in the tracked census. Drop the absolute paths."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding. The cause is new code in 3948091ab: scripts/_honesty_binding.py does not exist at the parent 8662eb646 or at main 6e341a143.\n\n1. **HEAD is part of the compared binding.** `_honesty_binding.py:154-157` puts `source.commit` (from `git rev-parse HEAD`) and `source.tree` into the binding. `axiom-closure-census.py:533` (`content_pair_reasons`) then compares the recorded binding with a fresh one using whole-dict equality (`recorded != binding`, plus the digest).\n\n2. **Fixture reproduction.** I used Codex's own `ContentEvidenceTests` fixture from `tests/test-honesty-evidence",
+        "UPHOLD: I reproduced the finding. It is new in 3948091ab: scripts/_honesty_binding.py does not exist at 8662eb646 or 6e341a143, and the old census was keyed on mtimes.\n\nCode. capture_binding (_honesty_binding.py:154-158) records source.commit (git rev-parse HEAD) and source.tree in the binding. content_pair_reasons (axiom-closure-census.py:532-536) requires `recorded == binding` exactly. main() writes the whole binding into the census at axiom-closure-census.py:789.\n\nReproduction. I built a minimal git project under the scratch dir with the submission's two scripts and the real rc2 toolchain, then mad",
+        "UPHOLD: I reproduced this finding. It is new in 3948091ab and was not there before.\n\nCode: in scripts/_honesty_binding.py, capture_binding (lines 154-157) puts source.commit (git rev-parse HEAD) and source.tree into the binding. In scripts/axiom-closure-census.py, content_pair_reasons (lines 532-536) compares the whole dict with `recorded != binding` and also checks binding_sha256. Nothing removes commit or tree before that comparison. When the pair is not current, main() goes to run_query (about line 769) and then writes census[\"binding\"] = binding0 into the tracked .axiom-closure-census.json (lines "
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "Proposed CI wiring makes every passing run fail, so verification artifacts are never uploaded",
+        "severity": "medium",
+        "file": "META/honesty-evidence-2026-10-31/release/integration-wiring.patch",
+        "line": 198,
+        "claim": "With --proof-evidence, verify-checkout returns exit 3 whenever all steps pass (patch line 137: exit_code = 3 if args.proof_evidence). The patched .build.yml adds --proof-evidence and still ends with exit \"$rc\". The job therefore fails on every successful verification, and SourceHut uploads artifacts only for successful jobs, as the existing .build.yml comment states.",
+        "evidence": "Patch line 137 is receipt[\"exit_code\"] = 1 if not receipt[\"passed\"] else 3 if args.proof_evidence else 0. Patch lines 191-198 add --proof-evidence || rc=$?. The current .build.yml at 6e341a143 ends with exit \"$rc\" and says 'SourceHut uploads artifacts only for successful jobs'.",
+        "failure_scenario": "The integrator applies the patch. Every SourceHut build is red even when verification passes, and verification.tar.gz (receipt, census, declarations) is never retained. The 'named publisher' therefore has no evidence to consume, and a permanently red CI hides real failures.",
+        "suggested_fix": "Map exit 3 to job success in .build.yml, still printing the review_required status, or upload the evidence by another route. Keep 1 and 2 as failures."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding. Scratch dir: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-7-0.\n\nWhat I checked:\n- The patch at 3948091ab has sha256 714492ba368b...db0e, which matches the pinned hash.\n- I extracted scripts/verify-checkout.py, Makefile and .build.yml from 6e341a143. `git apply --check` passed and `git apply` succeeded.\n- In the patched verify-checkout.py, line 292 is `receipt[\"exit_code\"] = 1 if not receipt[\"passed\"] else 3 if args.proof_evidence else 0`, and `main()` returns it. With --proof-evidence the script can only exit 1 or 3. It",
+        "UPHOLD: I reproduced it. I extracted 6e341a143's scripts/verify-checkout.py, Makefile and .build.yml into the scratch dir verify-census-deploy-7-1/main. The patch (sha256 714492ba..., matches) applies cleanly there with patch -p1.\n\nIn the patched verify-checkout.py, line 292 is `receipt[\"exit_code\"] = 1 if not receipt[\"passed\"] else 3 if args.proof_evidence else 0` (patch line 137), and main returns that value through `raise SystemExit(main())`. prepare_proof_evidence never mints an approval (\"Never mint an approval or convert an initial review_required report to pass\"), so a fully passing --proof-evi",
+        "UPHOLD: Reproduced. The patch has the hash 714492ba..., and it applies cleanly with patch -p1 to an extracted copy of .build.yml, scripts/verify-checkout.py and Makefile at 6e341a143. I extracted those files to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-7-2/applied.\n\nIn the patched scripts/verify-checkout.py, line 292 reads `receipt[\"exit_code\"] = 1 if not receipt[\"passed\"] else 3 if args.proof_evidence else 0`, and main returns that value. With --proof-evidence, exit 0 cannot happen: a failure returns 1 and a full pass returns 3.\n\nThe patched .build."
+      ]
+    },
+    {
+      "lens": "census-deploy",
+      "finding": {
+        "title": "A corrupt or half-written pure sibling crashes the classifier and aborts the refresh",
+        "severity": "low",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 244,
+        "claim": "_load_census_evidence reads .axiom-closure-pure.json with load_json outside the try block. A JSONDecodeError therefore escapes, the classifier exits 1, and refresh-dashboard-metrics.sh stops the deploy or close-out push. The documented behavior is to treat corrupt evidence as unverified.",
+        "evidence": "Lines 243-244 call load_json for the census and the pure sibling before 'try:'. load_json does a bare json.load. The census read was already unguarded via _sorry_transitive_names, but the pure read is new in this submission.",
+        "failure_scenario": "The gitignored pure file is truncated (disk full, or a manual copy). make deploy aborts at step 7 with a traceback instead of publishing an 'unverified' disclosure.",
+        "suggested_fix": "Wrap both reads and fall back to None, so that census_status reports the evidence as unverified."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this end to end in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-8-0.\n\nWhat the code does at 3948091ab:\n- In scripts/classify-proof-kind.py, `_load_census_evidence` calls `load_json(... \".axiom-closure-pure.json\" ...)` at line 244, before its `try:`.\n- `load_json` (lines 73-77) only checks that the file exists and then calls `json.load` directly, with no error handling.\n- `main()` reaches this function at line 631, outside any handler.\n\nRepro: I extracted the full scripts/ tree at 3948091ab into full/ and at the parent 8662eb646 into",
+        "UPHOLD: I reproduced this end to end, and it is a regression introduced by 3948091ab, not an older bug.\n\n1. **The code.** In scripts/classify-proof-kind.py at 3948091ab, `_load_census_evidence` (lines 241-258) reads `.axiom-closure-census.json` and `.axiom-closure-pure.json` with `load_json` at lines 243-244. That is before the `try:` at line 246. `load_json` (lines 73-77) calls `json.load` with no error handling. In the parent commit 8662eb646, the classifier never read the pure sibling itself. `_census_disclosure` called `mod.census_status()` inside a try block, and that path loads the file through ",
+        "UPHOLD: I reproduced this in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-census-deploy-8-2.\n\n1. At 3948091ab, `_load_census_evidence` in scripts/classify-proof-kind.py loads `.axiom-closure-pure.json` with the bare `load_json` at line 244. That call sits before the `try:` that follows it.\n\n2. I built a fixture project at fakeproj/ with valid reports and census and a truncated pure file. Running `classify-proof-kind.py --summary --no-write` there ends with a JSONDecodeError traceback from line 631 -> 244 -> load_json, and exit code 1.\n\n3. I ran the parent classifier "
+      ]
+    },
+    {
+      "lens": "validator",
+      "finding": {
+        "title": "Release admission can never pass on the real repo: the envcheck --fingerprint-json API and two required receipt fields do not exist",
+        "severity": "medium",
+        "file": "scripts/validate-proof-release.py",
+        "line": 774,
+        "claim": "envcheck_fingerprint() runs `bash scripts/envcheck.sh --fingerprint-json`. It also requires the replay receipt to carry `fingerprint_algorithm` (line 839) and a positive `timeout_seconds` (lines 770-772). The shipped envcheck.sh supports none of these. It accepts only --summary/--async/--force/--fingerprint, prints a plain hex fingerprint, and exits 2 on any other argument (envcheck.sh lines 54-61). That is true at both 3948091ab and 6e341a143. Its coverage writer (envcheck.sh lines 524-535) emits no fingerprint_algorithm or timeout_seconds, and it hard-codes workers: 1. The release test passes only because the fixture replaces scripts/envcheck.sh with a stub that implements the missing API (tests/test-validate-proof-release.py lines 106-107). The release README is therefore wrong when it says the validator 'invokes the reviewed wrapper's read-only --fingerprint-json API'.",
+        "evidence": "Probe P3 (validator-probes/probe1.py): copied the real scripts/envcheck.sh into the fixture checkout, committed it, regenerated the evidence and ran fixture.release(). Result: passed=False, errors=['Invalid: Read-only envcheck fingerprint API failed']. `git show <rev>:scripts/envcheck.sh | grep fingerprint)` returns only `--fingerprint) FINGERPRINT_MODE=true ;;` at both revisions. integration-wiring.patch retains `.lake/envcheck-coverage.json` as the envcheck receipt, and that file lacks the two required fields.",
+        "failure_scenario": "An integrator follows the release README or the wiring patch: verify-checkout --proof-evidence, then validate-proof-release --claim release. Every run fails at the fingerprint step (exit 2 from envcheck.sh), and the replay receipt would also fail the fingerprint_algorithm and timeout_seconds checks. Release admission is unreachable. The test suite reports it as working because the stubbed wrapper hides the incompatibility. It fails closed, so no false pass.",
+        "suggested_fix": "Either add a real `--fingerprint-json` mode to envcheck.sh and make its coverage writer emit fingerprint_algorithm, timeout_seconds and the real workers value, or adapt the validator to the existing `--fingerprint` output and receipt schema. Build the release test fixture from the real envcheck.sh (or a byte-identical copy) instead of a stub."
+      },
+      "upheld": 2,
+      "sev": [
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding. scripts/validate-proof-release.py and its test file are both new in 3948091ab (+935 and +619 lines against parent 8662eb646). So this is not a pre-existing defect.\n\nStatic check:\n- At 3948091ab, envcheck_fingerprint() (lines ~764-801) runs `bash scripts/envcheck.sh --fingerprint-json`.\n- It also requires integer workers and a positive timeout_seconds in the replay receipt (lines ~770-772).\n- release_check requires env.fingerprint_algorithm == 'envcheck-fingerprint-v5-bundled-complete-parts' (line ~839).\n- scripts/envcheck.sh is the same at 3948091ab and 6e341a143, and",
+        "UPHOLD: I reproduced the finding. It is new in 3948091ab: scripts/validate-proof-release.py and tests/test-validate-proof-release.py are both added in that commit (status A against 8662eb646), neither file exists at 6e341a143, and the submission leaves scripts/envcheck.sh unchanged.\n\n1. **Missing flag.** Line 774 of the validator runs `bash scripts/envcheck.sh --fingerprint-json`. The real envcheck.sh accepts only --summary, --async, --force and --fingerprint (lines 55-61), the same at both revisions. Any other argument exits with code 2. Run directly in the extracted tree, `bash scripts/envcheck.sh -",
+        "REFUTE: The narrow facts check out, but the headline conclusion does not. I extracted 3948091ab and the envcheck.sh from 6e341a143 into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-validator-0-2. The two envcheck.sh files are byte-identical. Their argument loop accepts only --summary, --async, --force and --fingerprint, and any other argument exits 2. The coverage receipt they write hard-codes \"workers\": 1 and has no fingerprint_algorithm or timeout_seconds field. scripts/validate-proof-release.py:774 does call `--fingerprint-json`, line 839 requires fingerprint_algo"
+      ]
+    },
+    {
+      "lens": "validator",
+      "finding": {
+        "title": "The selected manifest does not have to be committed: an ignored, untracked file is accepted",
+        "severity": "low",
+        "file": "scripts/validate-proof-release.py",
+        "line": 726,
+        "claim": "The --manifest help says 'checked-in manifest, relative to --root' (line 909), and PROOF-EVIDENCE.md says the checker verifies 'exact source/commit/manifest identity'. In practice the manifest is resolved only with relative(root, args.manifest). Nothing requires it to appear in snapshot()['files']. git status ignores ignored paths, so an untracked manifest under an ignored directory passes the clean-checkout check.",
+        "evidence": "Probe P1: wrote the manifest to .lake/alt-manifest.json (ignored through .gitignore '.lake/') and pointed --manifest at it. After updating kernel.manifest_sha256 and the review, validate() returned passed=True with no errors, and the path is not in v.snapshot(root)['files'].",
+        "failure_scenario": "Admission reports the release commit/tree as the exact source, but the theorem selection it certified came from a local, uncommitted file that is not part of that commit. A reader of the admission report cannot recover the selection from the release tree. The impact is bounded because review.json binds the manifest's sha256.",
+        "suggested_fix": "After snapshot(), require `args.manifest in current['files']`, and require that the entry is a regular blob rather than a symlink."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding against 3948091ab, working in a scratch extraction under verify-validator-1-0/tree. The defect is new in this commit: scripts/validate-proof-release.py does not exist at the parent 8662eb646.\n\n**Code path.** `validate()` resolves the manifest only with `manifest_path = relative(root, args.manifest)` at line 726. `relative()` rejects symlinks, traversal and non-files, but it never checks that the path is a committed blob. `snapshot()` builds `files` from `git ls-tree HEAD`, and its cleanliness test runs `git status --porcelain --untracked-files=all`, which leaves out ig",
+        "UPHOLD: I reproduced the finding at 3948091ab. scripts/validate-proof-release.py is new in this commit (it does not exist at 8662eb646), so the problem is not pre-existing.\n\nCode path: line 726 resolves the manifest with `relative(root, args.manifest)`. That only checks that the path is normalized, contains no symlinks, stays inside the root and is a regular file. The code never requires `args.manifest in current['files']`. snapshot() (lines 112-141) has two guards, and neither covers this case. The first is `git status --porcelain --untracked-files=all`, which does not list ignored paths. The second ",
+        "UPHOLD: I reproduced this. scripts/validate-proof-release.py is new in 3948091ab (it does not exist at 8662eb646), so the defect is not pre-existing. At line 726 the manifest is resolved only with relative(root, args.manifest). That call rejects symlinks, path traversal and missing files, but it never requires that args.manifest is in snapshot()['files']. No other part of the file binds the manifest path to a tracked blob: kernel_check, contract_check and release_check bind only the manifest's content and sha256.\n\nsnapshot() uses `git status --porcelain --untracked-files=all`, which does not list igno"
+      ]
+    },
+    {
+      "lens": "validator",
+      "finding": {
+        "title": "The contract export command record and its log are not bound to the reviewed evidence and can be edited after review",
+        "severity": "low",
+        "file": "scripts/validate-proof-release.py",
+        "line": 660,
+        "claim": "For label 'build', the command JSON must equal snap['build'], which binds it through the report's snapshot hash. For label 'export', only the argv shape and exit_code are checked, and the log is compared only against the log_sha256 inside that same unbound JSON. The producer's snapshot has no 'export' entry, and neither the report nor review.evidence_sha256 binds export.command.json. The README nevertheless lists both files as required retained artifacts.",
+        "evidence": "Probe P2: after an accepted run, replaced contracts/export.log with different text and rewrote export.command.json with a new log_sha256, a different cwd and an extra field. validate() still returned passed=True with no errors.",
+        "failure_scenario": "Someone with write access to the retained bundle swaps in a different export log and command record (for example, hiding warnings from the original export run, or a different cwd) after the reviewer endorsed the bundle. Admission still passes and reports the reviewed evidence as unchanged.",
+        "suggested_fix": "Record the export command row in the producer snapshot and require `command == snap['export']`, as is already done for build. Alternatively, add export.command.json and export.log to the hashes that review.evidence_sha256 must endorse."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this finding on the extracted 3948091ab tree. Extracted tree: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-validator-2-0. Probe: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-validator-2-0-probe/probe_export_cmd.py, run with TMPDIR inside the scratch dir.\n\nCode facts:\n- scripts/validate-proof-release.py lines 660-670 treat the two labels differently. For 'build' the validator requires `command == snap.get(\"build\")`, and the snapshot is bound through report.snapshot.sha256, which review.contract_report_sha256 bind",
+        "UPHOLD: I reproduced this finding. scripts/validate-proof-release.py is a new file in 3948091ab: it does not exist at the parent 8662eb646, so the problem is neither pre-existing nor in an immutable record.\n\nWhat the code does at lines 660-670:\n- For \"build\" (line 667), it requires `command == snap.get(\"build\")`. The snapshot is bound through report.snapshot.sha256, the report is bound through review.contract_report_sha256, and build.log is bound through the log_sha256 inside that command record.\n- For \"export\" (lines 668-670), it checks only the argv shape, exit_code and timed_out. export.log is comp",
+        "UPHOLD: I reproduced this. scripts/validate-proof-release.py is a new file in 3948091ab (it does not exist in parent 8662eb646), so the gap is not pre-existing.\n\nWhat the code does, in contract_check, lines 660-670:\n- For label 'build', it requires `command == snap.get(\"build\")`. The snapshot is bound by the report's snapshot descriptor hash, and review.contract_report_sha256 binds the report, so the build record cannot be edited without detection.\n- For label 'export', it checks only exit_code == 0, timed_out, the argv shape, and that export.log matches the log_sha256 written inside export.command.js"
+      ]
+    },
+    {
+      "lens": "validator",
+      "finding": {
+        "title": "The bundle-outside-checkout check only works in one direction: a bundle that contains the checkout is accepted",
+        "severity": "low",
+        "file": "scripts/validate-proof-release.py",
+        "line": 722,
+        "claim": "`require(bundle != root and root not in bundle.parents, 'Evidence bundle must be outside the release checkout')` rejects a bundle inside the checkout. It does not reject a checkout inside the bundle. In that case bundle-relative evidence paths can point at the checkout's own ignored, mutable files, such as the census caches .axiom-closure-census.json/.axiom-closure-pure.json or files under .lake.",
+        "evidence": "Probe P4: ran validate() with --bundle set to the fixture base directory, which contains both checkout/ and bundle/, and prefixed every evidence path with bundle/. Result: passed=True, errors=[].",
+        "failure_scenario": "An operator passes a parent directory as --bundle, for example the scratch or worktree root, and points --census at the live checkout's regenerated cache files. The admission then treats mutable checkout-local state as 'immutable external evidence', which contradicts the documented boundary.",
+        "suggested_fix": "Also require `bundle not in root.parents` (the bundle is not an ancestor of the checkout). Optionally reject evidence paths that resolve under root."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this. The file is new in 3948091ab (935 added lines against 8662eb646), so the defect is not pre-existing. In scripts/validate-proof-release.py:722 the check is `require(bundle != root and root not in bundle.parents, ...)`, which rejects only a bundle that sits inside the checkout. `relative(bundle, value)` (lines 65-78) blocks only symlinks, `..` and paths that escape the bundle. Nothing rejects evidence paths that resolve under `root`.\n\nI extracted 3948091ab into the scratch dir verify-validator-3-0. A probe that subclasses the shipped AdmissionTests fixture ran with TMPDIR in s",
+        "UPHOLD: I reproduced this finding. scripts/validate-proof-release.py does not exist at the parent 8662eb646 or on main 6e341a143, so the code is new in 3948091ab and not pre-existing. Line 722 is `require(bundle != root and root not in bundle.parents, ...)`. That rejects only a bundle equal to or inside the checkout. It never tests `bundle not in root.parents`, and `relative(bundle, ...)` (line 65) only stops paths escaping the bundle. So when the bundle is an ancestor of the checkout, a path like `checkout/...` is accepted.\n\nProbe: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11",
+        "UPHOLD: I reproduced the finding at 3948091ab. scripts/validate-proof-release.py is a new file in this commit (it does not exist in parent 8662eb646), so the defect is neither pre-existing nor part of an immutable record.\n\nLine 722 is `require(bundle != root and root not in bundle.parents, ...)`. It only rejects a bundle that sits inside the checkout. It never tests `bundle in root.parents`. Every evidence path then goes through `relative(bundle, ...)`, which only requires the path to stay under the bundle. So once the bundle is an ancestor of the checkout, a path such as `checkout/...` passes.\n\nHow I"
+      ]
+    },
+    {
+      "lens": "validator",
+      "finding": {
+        "title": "The validator runs PATH/elan-resolved programs and honours BASH_ENV/ELAN_*, contrary to its 'only external read roots' docstring",
+        "severity": "low",
+        "file": "scripts/validate-proof-release.py",
+        "line": 774,
+        "claim": "The module docstring (lines 5-6) says the checkout, toolchain prefix and bwrap are the only external read roots. In practice: (a) census_check -> census_status -> capture_binding runs `elan which lean` and then the elan-resolved `lean --version`, with the full inherited environment, before line 738-739 checks that prefix against --toolchain-root; (b) envcheck_fingerprint receives `prefix` but never uses it, so the fingerprint covers whatever toolchain elan resolves; (c) its environment filter removes LD_PRELOAD/PYTHONPATH/LEAN_*/LAKE_*/GIT_* but keeps BASH_ENV, ELAN_TOOLCHAIN and ELAN_HOME, so `bash scripts/envcheck.sh` first sources the file named by BASH_ENV; (d) git and bash are looked up on PATH.",
+        "evidence": "Probe probe2.py: with BASH_ENV pointing at a hook script that touches a marker file, a release validate() run executed the hook (marker exists=True) and still passed. _honesty_binding.toolchain_inventory runs _command(root, 'elan', 'which', 'lean') and then str(lean) '--version' with no environment filtering.",
+        "failure_scenario": "An operator runs the validator with --toolchain-root pointing at the audited toolchain while ELAN_TOOLCHAIN or PATH selects another one. The validator then executes that other toolchain's `lean` binary, whose hash it never checked, before failing on the prefix mismatch, and the envcheck fingerprint is computed over a toolchain other than the one passed in. Any BASH_ENV hook in the operator's environment runs inside the admission. These programs come from the operator's environment, not the bundle, so the effect is bounded. The docstring's isolation claim is still false.",
+        "suggested_fix": "Give subprocesses an explicit minimal environment: PATH limited to prefix/bin:/usr/bin:/bin, no BASH_ENV/ENV/ELAN_*, and ELAN_TOOLCHAIN or an explicit lean path derived from --toolchain-root. Check the elan-resolved prefix before executing anything from it. Or correct the docstring to say what actually runs."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this at 3948091ab. The code is new in that commit: scripts/validate-proof-release.py and scripts/_honesty_binding.py do not exist in parent 8662eb646. I extracted scripts/ and tests/ into verify-validator-4-0 and wrote my own probe at /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-validator-4-0-probe/probe.py. It reuses the shipped fixture from tests/test-validate-proof-release.py, with TMPDIR set to the scratch directory, not /tmp.\n\nResults:\n- Baseline: the release fixture passes.\n- (c) BASH_ENV: with BASH_ENV pointing at a hook script, the releas",
+        "UPHOLD: I reproduced this finding on the extracted 3948091ab tree, in the verify-validator-4-1 scratch dir. Both scripts/validate-proof-release.py and scripts/_honesty_binding.py are new in 3948091ab: they do not exist in the parent 8662eb646, so this is not a pre-existing issue.\n\n(a) Confirmed. validate() calls census_check at line 736, which runs census_status, then capture_binding, then toolchain_inventory. That calls _command(root, 'elan', 'which', 'lean') and then the resolved `lean --version`. _command passes no env, so the child inherits the full environment, and both programs are looked up on ",
+        "UPHOLD: I reproduced this against 3948091ab, extracted to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-validator-4-2. The probe is probe/probe.py there, run with python3 -I against stub roots. The finding is not pre-existing: scripts/validate-proof-release.py and scripts/_honesty_binding.py are both new in this commit and absent at 8662eb646 and 6e341a143.\n\nEach part of the claim checks out:\n\n(a) census_check (line 553) calls axiom-closure-census.census_status, which calls capture_binding and then toolchain_inventory (_honesty_binding.py lines 81-83). That runs `elan"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "Unverified census now publishes Done = 0 (and partial census silently lowers it); the test pins the 0",
+        "severity": "high",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 692,
+        "claim": "headline_done and honest_genuine_count used to be the raw proof-form counts. They are now the census-qualified counts (qualified_headline, qualified_genuine; lines 683 and 692). These are 0 whenever census_status is not current, and they silently leave out unknown entries when evidence is partial. Line 781 also writes the value into .sorry-db stats.done. The README says confirmed display counts 'become null when incomplete'. But no consumer reads confirmed_headline_done or counts_complete. push-dashboard.sh:1020 publishes pkind['headline_done'], and compute-trust-weighted reads headline_done as raw_headline_done.",
+        "evidence": "Pristine demo (controls-tools/demo_classifier.py): stale census gives headline_done 0, honest_genuine_count 0, unverified_done_count 4. Partial evidence gives headline_done 2 while confirmed_headline_done is null and 1 entry is unknown. compute-trust-weighted fed what the classifier now writes ({counts:{genuine:565,specified:21}, headline_done:0}) outputs raw_headline_done 0, trust_weighted_done 571.3, trust_ratio 0.0. The test asserts this behaviour: tests/test-honesty-evidence.py:291-292 assertEqual(summary['headline_done'], 0). Mutant C6, which restores the raw headline, is killed by that assertion, so the control enforces the regression. On main, refresh-dashboard-metrics.sh step 2 accepts census exit 4 and then runs classify-proof-kind.py (step 7). The submission's own census/production-attempt-3/receipt.json shows the copied-cache case is unverified: strict_reasons ['1061 .lean newer than its .ilean'].",
+        "failure_scenario": "Integrate 3948091ab, then run make deploy, make sync or make end on the live checkout while the census can't be re-measured. Causes include an unbuilt edit at close-out, a held build lock, or a reflink-copied cache whose ileans are older than the sources. The census exits 4 and the helper continues. The classifier writes headline_done=0 and .sorry-db stats.done=0. physproof.thisness.us then shows Done 0 (down from ~650), with trust_weighted_done 571 > raw 0 and trust_ratio 0.0, and the history row 'raw' is 0. This is an ungated public count change. When the census is current but some done entries resolve ambiguously, the published Done silently drops by unverified_done_count.",
+        "suggested_fix": "Keep the published headline_done and honest_genuine_count on the raw proof-form values, or make them null and update every consumer (push-dashboard, compute-trust-weighted, header, proof-delta, end-session) to show 'unknown'. Never publish a numeric 0 for unknown evidence. Change the test to assert the chosen non-zero or null contract."
+      },
+      "upheld": 3,
+      "sev": [
+        "high",
+        "high",
+        "high"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding in my own scratch dir (verify-controls-0-0, using tools/repro.py). One part of the stated public outcome is wrong, and I correct it below.\n\n**Code (sub = 3948091ab)**\n- classify-proof-kind.py:683 sets `honest_genuine_count` to `qualified_genuine`.\n- :692 sets `headline_done` to `qualified_headline`.\n- :781 writes that value into .sorry-db `stats.done`.\n- The parent (8662eb646) used the raw values: `counts[\"genuine\"]` and `genuine+specified+axiom_discharged`.\n- A legacy census with no binding, or any `census_status` failure, makes every done entry `\"unverified\"`. That h",
+        "UPHOLD: I reproduced this independently in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-0-1. The core defect is real and comes from 3948091ab: the parent 8662eb646 used the raw proof-form sums. One detail of the failure scenario is wrong, though the corrected effect is still high severity.\n\n1. The code change is confirmed. In the 8662eb646..3948091ab diff, `headline_done` changes from `counts[genuine]+counts[specified]+counts[axiom_discharged]` to `qualified_headline`, and `honest_genuine_count` changes from `counts[\"genuine\"]` to `qualified_genuine` (script",
+        "UPHOLD: I reproduced the finding with the real submission code. The only patching was ensure_fresh_reports (stubbed to []) and, for case 2, the census-status result. The data were read-only copies of the live checkout's .sorry-db, detector reports and census, placed in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-0-2/proj. The driver script is /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-0-2/tools/run_cls.py.\n\nWhat the diff does: 8662eb646..3948091ab changes scripts/classify-proof-kind.py at lines 683 and 692. `hon"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "Classifier's current-census aggregation path has no killing test (C1-C5 survive)",
+        "severity": "medium",
+        "file": "scripts/classify-proof-kind.py",
+        "line": 657,
+        "claim": "The only main() test (test_classifier_keeps_raw_form_but_withholds_confirmed_headline) uses an unverified census with empty census and pure. The confirmed and published count logic for a current census is never exercised, and five semantics-changing mutants pass every suite. This includes the submission's headline claim that partial evidence is unknown.",
+        "evidence": "All five mutants pass test-honesty-evidence.py and test-axiom-census-cache.py. demo_mutants.py shows each one changes the output:\nC1, line 650 'elif \"sorryAx\" in axioms' \u2192 False: an axiom_discharged entry whose closure has sorryAx enters the headline (headline_done/confirmed 3 instead of 2).\nC2, line 657 drops 'and unknown_done == 0': with 1 unknown entry, counts_complete true, evidence_status 'current-census', confirmed_headline_done 2 (pristine: null, 'partially-unverified').\nC3, removing 'if not current' in _entry_closure (line 270): a stale census yields headline_done 2 (pristine 0).\nC4, line 655 'evidence == \"pure-kernel-census\"' \u2192 '!= \"unverified\"': honest_genuine_count 2 (pristine 1).\nC5, dropping 'and not detector_failures' at line 639 also survives.",
+        "failure_scenario": "A later edit to the published-count path, such as counting sorryAx carriers, treating partial evidence as complete, or counting impure genuine as honest, ships with every honesty test green. The next deploy then publishes a changed headline_done or honest_genuine_count.",
+        "suggested_fix": "Add main() tests with a current census covering: a specified/axiom_discharged entry with sorryAx (counts as incomplete_done); one unknown entry (counts_complete False, confirmed null); an impure genuine (not in honest_genuine_count); a stale-but-populated census (no per-entry evidence); and detector failures."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: Reproduced in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-1-0, an extract of 3948091ab with the scripts, tests and verification directories. The mutation harness and demo driver are in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-1-0-tools. TMPDIR pointed at the scratch tree.\n\nNot pre-existing. `git diff 8662eb646 3948091ab -- scripts/classify-proof-kind.py` shows that 3948091ab adds all of this: `_entry_closure`, the qualification loop at lines 636-657, `evidence_complete`, and the switch of `headline_don",
+        "UPHOLD: I reproduced this independently. I extracted 3948091ab into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-1-1/tree and set TMPDIR to the scratch dir, not /tmp.\n\nPristine baseline: tests/test-honesty-evidence.py ran 27 tests OK, and tests/test-axiom-census-cache.py ran 33 tests OK.\n\nCoverage: only tests/test-honesty-evidence.py touches the new aggregation in main(). Its single main() test, test_classifier_keeps_raw_form_but_withholds_confirmed_headline (around line 273), patches _load_census_evidence to ({}, {}, {current: False}). The other new test ca",
+        "UPHOLD: I reproduced this finding. I extracted 3948091ab (scripts, tests, verification) into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-1-2/sub. Both unmutated suites pass: tests/test-honesty-evidence.py (27 tests) and tests/test-axiom-census-cache.py (33 tests).\n\n**The code is new, not pre-existing.** `git diff 8662eb646 3948091ab -- scripts/classify-proof-kind.py` shows that 3948091ab adds all of it: `_load_census_evidence`, `_entry_closure` with `if not current` at line 270, the per-entry qualification loop at lines 638-656, `evidence_complete` at line "
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "'Copied-cache census stays unverified' rests on one untested binding field",
+        "severity": "medium",
+        "file": "scripts/_honesty_binding.py",
+        "line": 151,
+        "claim": "The only thing that makes a byte-identical copied checkout (sources, .lake and census copied) unverified is the absolute 'root' path in the binding. No test copies a checkout. Removing root from the binding (mutant B9) passes test-honesty-evidence, test-axiom-census-cache and test-validate-proof-release.",
+        "evidence": "demo_b9.py copies the test-honesty-evidence fixture with copytree, which preserves mtimes. Pristine census_status(root=copy) gives current False, reason 'content binding differs'. Under mutant B9 it gives current True with no reasons. The suites stay green.",
+        "failure_scenario": "A refactor that normalizes or drops the root field, for example to make bindings portable, silently makes the live checkout's reflink-copied cache 'current'. That contradicts the submission's stated guarantee, and no test notices.",
+        "suggested_fix": "Add a control that copies the fixture checkout to a second path and asserts census_status is unverified. If portability is intended, document the guarantee as dependent on root and test exactly that."
+      },
+      "upheld": 2,
+      "sev": [
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "REFUTE: I reproduced the narrow mechanics, but the finding's main claim is false. A fixture copied with copytree, which keeps mtimes, differs from its original in exactly one binding key: 'root'. Pristine census_status on the copy is unverified, with reason 'content binding differs'. I built mutant B9 by deleting the root entry at scripts/_honesty_binding.py:151, which is new in 3948091ab. Under B9 the copy becomes current. B9 also passes test-honesty-evidence (27), test-axiom-census-cache (33), test-validate-proof-release (49), test-census-contract-root-module, test-proof-declaration-audit and test-c",
+        "UPHOLD: I reproduced this independently in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-2-1, with trees extracted from 3948091ab. scripts/_honesty_binding.py is a new file in that commit, so the issue is not pre-existing.\n\nPristine behavior: I built the test-honesty-evidence fixture by calling ContentEvidenceTests.setUp, wrote the signed pair to the fixture root as .axiom-closure-census.json and .axiom-closure-pure.json, and checked it with census_status(root=root). It reports current=True. After shutil.copytree(symlinks=True), which preserves mtimes, census",
+        "UPHOLD: The mechanics reproduce, so I am not refuting it. But the impact is overstated, and I would rate it low rather than medium.\n\nWhat I reproduced, in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-2-2:\n- scripts/_honesty_binding.py is a new file in 3948091ab. It was absent in parent 8662eb646, so the finding is not about pre-existing code.\n- I built the test-honesty-evidence fixture, wrote the census pair to disk and copied the checkout with shutil.copytree, which keeps mtimes. The script is work/demo_copy.py.\n- On the pristine tree, the original is curre"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "read_export coverage guards used by release admission are untested (P1, P2, P3 survive both suites)",
+        "severity": "medium",
+        "file": "scripts/proof-declaration-audit.py",
+        "line": 230,
+        "claim": "read_export is the only place that checks three things: the compiler-reported project module set against the source import census (line 230), the footer declaration count against the rows read (line 228), and each row's owning module against the expected set (line 216). validate-proof-release.py:650 relies on read_export for the raw export, yet neither test-proof-declaration-audit nor test-validate-proof-release kills any of these mutants.",
+        "evidence": "demo_pda.py, pristine: a header missing PhysProof.Other is rejected ('source/compiler module coverage mismatch'); footer 2 with 1 row is rejected; a row owned by Mathlib.Foo is rejected. Mutants P1, P2 and P3 accept each case, and the P and V suites stay green.",
+        "failure_scenario": "A regression drops or weakens one of these checks. The admission checker then admits a release whose compiler export omitted a module, was truncated, or carried rows from a foreign module, and every test stays green.",
+        "suggested_fix": "Add read_export tests for header projectModules != expected, footer count != rows, and a foreign-module row. Add one validate-proof-release case that reaches each."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: Reproduced at 3948091ab, extracted to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-3-0. scripts/proof-declaration-audit.py, tests/test-proof-declaration-audit.py and tests/test-validate-proof-release.py are all new in this commit, so the gap is not pre-existing.\n\nWhere the three guards sit in read_export:\n- line 217: rejects a row whose owning module is outside the expected set ('unexpected owning module').\n- line 228-229: rejects an export whose footer declaration count differs from the rows read ('empty or incomplete export').\n- line 230-231: rejec",
+        "UPHOLD: Reproduced. I extracted 3948091ab into the scratch dir verify-controls-3-1. scripts/proof-declaration-audit.py is a new file in this commit (579 added lines), so the gap is new and not pre-existing. read_export() has three guards, and the line numbers in the finding are right:\n- line 216: `row['module'] not in expected_modules` raises 'unexpected owning module'\n- line 228: `footer['declarations'] != len(rows)` raises 'empty or incomplete export'\n- line 230: `sorted(header['projectModules']) != sorted(expected_modules)` raises 'source/compiler module coverage mismatch'\n\nvalidate-proof-release.p",
+        "UPHOLD: I reproduced this in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-3-2, extracted from 3948091ab. It is not pre-existing: scripts/proof-declaration-audit.py and both test files are new in 3948091ab (diff against 8662eb646).\n\nWhat the code does:\n- read_export (proof-declaration-audit.py lines 199-232) is the only code that checks three things:\n  - each row's owning module is in the expected set (L216-217)\n  - footer['declarations'] equals the number of rows read (L228)\n  - header['projectModules'] matches the source import census (L230-231)\n- validate-"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "Semantic-review triggers in audit() have no killing test (P4, P7, P12 survive)",
+        "severity": "medium",
+        "file": "scripts/proof-declaration-audit.py",
+        "line": 291,
+        "claim": "Three review triggers in audit() are unguarded: propagation through definition bodies in the reverse graph (lines 291-292), the 'required declaration missing' violation (lines 384-385), and review on a dependency_source_sha256 change (line 378). No test in test-proof-declaration-audit or test-validate-proof-release kills these mutants. The compiled changed_definition fixture only covers a direct type dependency.",
+        "evidence": "demo_pda.py. Theorem root : surface = surface, with def surface := private helper, and the helper's dataHash changed. Pristine gives review_required with definition_influence {root: [helper]}. P4 gives 'pass'. A contract theorem deleted with a baseline present: pristine gives 'fail' ('required declaration missing'); P7 gives an overall review_required and a contract status 'pass' with no violations. P12, where a dependency-source change triggers no review, also passes both suites.",
+        "failure_scenario": "A future edit stops propagating changes through definition bodies, stops failing on a missing contract theorem, or stops reviewing patched dependency sources. A changed private helper behind a public definition then passes contract review with exit 0, and a deleted contract theorem exits 3 instead of 1, all with green tests.",
+        "suggested_fix": "Add tests for a two-hop definition chain with a private leaf, for a contract name absent from the snapshot (expect fail), and for a dependency_source_sha256 change (expect review_required)."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "medium",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced all three surviving mutants. I extracted 3948091ab into the scratch dir verify-controls-4-0 and built the three mutants there.\n- P4 deletes the two lines (291-292) that add definition and opaque valueConstants to the reverse graph.\n- P7 replaces `problems.append('required declaration missing')` at line 385 with `pass`.\n- P12 drops 'dependency_source_sha256' from the context_changed tuple at line 378.\n\nThe suites pass unchanged on every mutant: test-proof-declaration-audit.py (18 OK), test-validate-proof-release.py (49 OK) and test-compiled-honesty.py (OK). The pristine tree passes",
+        "UPHOLD: I reproduced all three surviving mutants. I extracted 3948091ab (scripts, tests, verification) into the scratch directory verify-controls-4-1 and ran everything with TMPDIR pointed there, not /tmp.\n\nNot pre-existing: scripts/proof-declaration-audit.py does not exist in the parent 8662eb646. It is new in the submission.\n\nBaseline: on the unmutated tree, tests/test-proof-declaration-audit.py passes 18/18 and tests/test-validate-proof-release.py passes 49/49.\n\nMutants, each applied to its own copy of the tree with mutate.py:\n- P4 deletes lines 291-292, so definition valueConstants are no longer a",
+        "UPHOLD: I reproduced the finding. scripts/proof-declaration-audit.py does not exist at the parent commit 8662eb646, so the gap is new in 3948091ab and not pre-existing. I extracted the 3948091ab tree to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-4-2 and built three mutants under mut/:\n- P4 deletes lines 291-292, the definition/opaque valueConstants edges in the reverse graph.\n- P7 replaces line 385, `problems.append('required declaration missing')`, with `pass`.\n- P12 drops 'dependency_source_sha256' from the context_changed tuple at line 378.\n\nThe pristin"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "genuine-closure-check current-census resolver is untested (G1, G2 survive)",
+        "severity": "low",
+        "file": "scripts/genuine-closure-check.py",
+        "line": 139,
+        "claim": "The only test (test_missing_or_corrupt_census_reports_unknown_never_pure) covers the not-current path. The module-exact, unique-only resolver that replaced the cross-module and shortest-name fallbacks has no test.",
+        "evidence": "demo_gcc.py with census_status stubbed to current. Pristine gives pure 0, impure 0, unresolved 2. G1 (pure lookup ignores module) certifies 'good' as pure from PhysProof.B: pure 1. G2 (first of ambiguous) gives impure 1. Both pass all suites.",
+        "failure_scenario": "The cross-module fallback that the submission explicitly removed comes back, so a declaration is certified pure-kernel using another module's same-named constant, and no test fails.",
+        "suggested_fix": "Add current-census cases: same short name only in another module (unresolved), and an ambiguous same-module pair (unresolved)."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this at 3948091ab, working in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-5-0.\n\n1. **The change is new in this commit.** Running `git diff 8662eb646 3948091ab -- scripts/genuine-closure-check.py` shows the commit removed three things: the shortest-name pick, the any-module impure fallback and the cross-module shortest pure fallback. In their place, `resolve()` (lines 131-141) accepts a name only when exactly one constant with that short name sits in the same module. So this is not pre-existing behaviour.\n\n2. **No test reaches `resolve()",
+        "UPHOLD: I reproduced the finding. The commit 3948091ab rewrote resolve() in scripts/genuine-closure-check.py (lines 131-141). It dropped the shortest-name pick, the any-module impure fallback and the cross-module pure fallback, and replaced them with a same-module check that accepts only a unique match: pure_modules.get(f) == module and len(cands)+len(pc) == 1. So this is new code, not pre-existing code.\n\nThe only test that loads this script is tests/test-honesty-evidence.py::test_missing_or_corrupt_census_reports_unknown_never_pure. Its fixtures all yield a non-current census, so main() takes the `if",
+        "UPHOLD: I reproduced this finding in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-5-2.\n\n1. **The resolver is new in this submission.** 3948091ab rewrote `resolve()` in scripts/genuine-closure-check.py (lines 131-141). It removed the shortest-name pick, the any-module impure fallback and the module-blind pure fallback. In their place it uses a module-exact `pure_modules` lookup and the unique-only rule `len(cands)+len(pc)==1` at line 139. So the finding is not about pre-existing, unchanged code.\n\n2. **There is one test, and it never reaches the resolver.** Ou"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "Census main()/census_status time-of-check guards are untested; K8 lets publish-mode exit 0 on an incomplete fresh census",
+        "severity": "low",
+        "file": "scripts/axiom-closure-census.py",
+        "line": 797,
+        "claim": "Five guards have no killing test: the final content check before writing a fresh pair (lines 797-799), the binding recapture after the query (line 779), the recapture on a cache hit (line 757), the sibling-changed-while-read check (lines 618-620), and the build-lock check inside census_status (lines 604-605).",
+        "evidence": "Mutants K8, K9, K10, K11 and K5 pass all suites. demo_k8.py: the source inventory contains a module the query never reported. Pristine refuses with exit 2 and writes nothing. K8 writes the pair, prints '(fresh)' and exits 0.",
+        "failure_scenario": "If the final check regresses, --publish-mode exits 0 ('census describes this tree') on an incomplete fresh census. refresh-dashboard-metrics.sh then treats it as current. Downstream census_status still reports unverified, so the exit-code contract and the evidence disagree.",
+        "suggested_fix": "Add CachePairTests cases: a fresh query inconsistent with the binding (expect refusal), capture_binding changing between calls on both the cache and query paths, and a held lock in census_status."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this at 3948091ab, extracted to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-6-0.\n\n1. The line numbers are right: 604-605 (lock check in census_status), 618-620 (sibling-changed-while-read), 757 (recapture on a cache hit), 779 (binding recapture after the query) and 797-799 (final content_pair_reasons before the write). `git diff 8662eb646 3948091ab` shows all five guards were added in this submission, so the gap is not pre-existing.\n\n2. On the pristine tree these suites pass: test-axiom-census-cache, test-honesty-evidence, test-census-c",
+        "UPHOLD: I reproduced this finding. I extracted 3948091ab into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-6-1 and built five mutants of scripts/axiom-closure-census.py under .../verify-controls-6-1-work/mutants with .../verify-controls-6-1-work/mutate.py. Each mutant deletes exactly one guard:\n- K5: the build-lock check in census_status, L604-605.\n- K8: the final content_pair_reasons check before the fresh write, L797-799.\n- K9: the binding recapture after the query, L779-780.\n- K10: the recapture on a cache hit, L757-758.\n- K11: the sibling-changed-while-r",
+        "UPHOLD: I reproduced this finding. I extracted 3948091ab to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-6-2 and checked the parent 8662eb646. None of the five guards exist there: the old census_status took (census=None, pure=None), and main() had no final content check and no binding recapture. So the finding is about code new in this commit, not pre-existing code.\n\nLine numbers in scripts/axiom-closure-census.py match the claim:\n- 797-799: final content_pair_reasons check before the fresh write.\n- 779-780: binding recapture after the query.\n- 757-758: reca"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "toolchain_inventory and the LEAN_PATH guard are always stubbed (B3, B4, B8 survive)",
+        "severity": "low",
+        "file": "scripts/_honesty_binding.py",
+        "line": 79,
+        "claim": "Every suite patches toolchain_inventory or capture_binding, and test-honesty-evidence forces LEAN_PATH=''. Nothing executes the check that elan's effective lean matches lean-toolchain, the check for missing toolchain proof artifacts, or the ambient LEAN_PATH refusal.",
+        "evidence": "Mutants survive E, C and V: B4 (line 87 pin comparison \u2192 False), B8 (line 97 missing artifacts \u2192 pass) and B3 (line 211 LEAN_PATH \u2192 False). B2 (missing project artifact error, line 205) also survives, but the binding comparison mostly masks it.",
+        "failure_scenario": "The pin and effective-toolchain check or the LEAN_PATH refusal could be removed with green tests. A census measured under an overridden toolchain or an ambient search path would then be accepted as current whenever the status runs in the same environment.",
+        "suggested_fix": "Unit-test toolchain_inventory with a fake elan/lean on PATH (version mismatch \u2192 ValueError; empty lib/lean \u2192 ValueError) and add a capture_binding test with LEAN_PATH set."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this. scripts/_honesty_binding.py does not exist at parent 8662eb646, so 3948091ab introduces it and the gap is new in this commit. I extracted 3948091ab into the scratch dir with TMPDIR pointed at scratch and confirmed that all six suites pass unmodified: test-honesty-evidence 27, test-axiom-census-cache 33, test-validate-proof-release 49, test-proof-declaration-audit 18, test-census-contract-root-module 7, test-compiled-honesty 4. I then applied five mutants one at a time with a driver kept outside the tree and ran all six suites after each. Every suite stayed green (rc=0) under",
+        "UPHOLD: I reproduced the finding. scripts/_honesty_binding.py does not exist in the parent 8662eb646. 3948091ab adds it, along with tests/test-honesty-evidence.py, tests/test-validate-proof-release.py and scripts/validate-proof-release.py, so the gap is not pre-existing.\n\nI extracted the 3948091ab tree to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-7-1 and set TMPDIR to a scratch subdirectory. Six suites import the binding module directly or through its callers: test-honesty-evidence, test-axiom-census-cache, test-validate-proof-release, test-proof-declarat",
+        "UPHOLD: I reproduced this in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-7-2, which holds `git archive` of 3948091ab with TMPDIR set inside the scratch dir.\n\nThe submission adds scripts/_honesty_binding.py as a new file. It is not present in the parent 8662eb646 or in main 6e341a143, so the gap is not pre-existing.\n\nAt baseline every relevant suite passes. That is E = test-honesty-evidence (27 tests), C = test-axiom-census-cache (33) and V = test-validate-proof-release (49). It is also test-proof-declaration-audit, scripts/test-honesty-detectors.py (exit 0)"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "Census-cache test name and comment contradict its assertion",
+        "severity": "low",
+        "file": "tests/test-axiom-census-cache.py",
+        "line": 208,
+        "claim": "test_recorded_olean_key_must_match_the_build_on_disk has a comment saying a rebuild 'changes the key'. It now asserts the opposite: an olean mtime change still yields '(cached)'.",
+        "evidence": "Lines 215-220: the comment says the rebuild changes the key, then olean.return_value = OLEAN - 60 is followed by assertIn('(cached)', stdout).",
+        "failure_scenario": "Readers and auditors take the name as proof that the olean key is enforced. That misstates the new content-only contract.",
+        "suggested_fix": "Rename it (e.g. test_olean_mtime_change_alone_keeps_content_pair) and rewrite the comment."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this finding. At 3948091ab, tests/test-axiom-census-cache.py line 208 defines test_recorded_olean_key_must_match_the_build_on_disk. Lines 215-216 still carry the old comment: \"A rebuild, even one that leaves the newest olean OLDER than the census `generated` (restored mtimes), changes the key.\" But 3948091ab replaced the following `self.assert_rebuilt()` with a run that asserts result 0 and '(cached)' after `olean.return_value = OLEAN - 60`. The diff against 8662eb646 shows the name and comment were kept while the assertion was flipped, so this is new in the submission, not pre-ex",
+        "UPHOLD: I reproduced this finding. In 3948091ab, tests/test-axiom-census-cache.py lines 207-220 still carry the name test_recorded_olean_key_must_match_the_build_on_disk. The comment there is also unchanged: a rebuild that leaves the newest olean older than the census `generated` timestamp still \"changes the key\". `git diff 8662eb646 3948091ab` shows that 3948091ab replaced the final `self.assert_rebuilt()`, which matched that comment. The new code is `result, stdout, _ = self.run_main(query_ok=False); assertEqual(result, 0); assertIn('(cached)', stdout)`, which asserts the opposite: with olean.return",
+        "UPHOLD: I reproduced this at 3948091ab, in tests/test-axiom-census-cache.py.\n\nWhat the file says:\n- Line 208 defines test_recorded_olean_key_must_match_the_build_on_disk.\n- Lines 215-216 keep the comment \"A rebuild, even one that leaves the newest olean OLDER than the census `generated` (restored mtimes), changes the key.\"\n- Line 217 sets olean.return_value = OLEAN - 60.\n- Lines 218-220 now assert result 0 and that \"(cached)\" appears in stdout. The test expects a cache hit, not a rebuild.\n\nThe commit caused it. `git diff 8662eb646 3948091ab` shows this test previously ended in self.assert_rebuilt(). T"
+      ]
+    },
+    {
+      "lens": "controls",
+      "finding": {
+        "title": "Compiled-tier verdict logic is only guarded by opt-in Lean runs; accept-path mutant survives",
+        "severity": "low",
+        "file": "scripts/compiled-honesty-check.py",
+        "line": 53,
+        "claim": "tests/test-compiled-honesty.py covers only the rejection branch of assess_build and fixture_contract. The accept branch, and execute()'s expected statuses, inputs_unchanged and changed_definition typeHash conditions, have no non-Lean control. test-honesty-detectors.py --compiled trusts only the exit code.",
+        "evidence": "Mutant A1 (line 53 'return receipt[\"exit_code\"] == 0' \u2192 'return True') passes test-compiled-honesty. execute() lines 138-166 are untested without lake.",
+        "failure_scenario": "A regression in the accept path, or in the semantic expectations, goes unnoticed until someone runs the opt-in compiled tier. The effect is limited because a failed build also fails the export step.",
+        "suggested_fix": "Add assess_build accept-path cases (exit 1 or a timeout with forbidden=None \u2192 False). Factor the semantic-control expectations into a pure function tested with synthetic snapshots."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this at 3948091ab, extracted into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-0/full. It is not pre-existing: scripts/compiled-honesty-check.py and tests/test-compiled-honesty.py do not exist in parent 8662eb646, and the commit adds them.\n\n1. In tests/test-compiled-honesty.py, every assess_build call passes forbidden='sorryAx' (lines 17, 21-23, 27). Nothing calls it with forbidden=None, so line 53 (`return receipt['exit_code'] == 0`) is never run. No other non-META file calls assess_build or fixture_contract.\n\n2. I applied mutant A1 (",
+        "UPHOLD: I reproduced the finding. I extracted 3948091ab's scripts/ and tests/ to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-1. In that tree, `python3 -I tests/test-compiled-honesty.py` passes 4/4 tests. I then copied the tree to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-1-mutA1 and changed line 53 of scripts/compiled-honesty-check.py from `return receipt['exit_code'] == 0` to `return True`. All 4 tests still pass, so mutant A1 survives.\n\nEvery test calls `assess_build` with forbidden='sorryAx', so the acce",
+        "UPHOLD: I reproduced this in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-2, using a tree extracted with git archive from 3948091ab. scripts/compiled-honesty-check.py does not exist at the parent 8662eb646, so this code is new in the submission and the finding is not pre-existing.\n\nBaseline: tests/test-compiled-honesty.py passes all 4 tests. Every call it makes to assess_build passes forbidden='sorryAx', so the forbidden=None accept branch at line 53 is never called. The one fixture_contract test covers only the conditional_specification case.\n\nI applied e"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "With --proof-evidence the SourceHut job can never succeed: success exits 3, no artifacts upload, and real failures look the same",
+        "severity": "high",
+        "file": ".build.yml",
+        "line": 32,
+        "claim": "Adding --proof-evidence makes a fully successful verification exit 3. The task ends with `exit \"$rc\"`, so every SourceHut job fails, whether it is a real failure (1) or 'all passed, review pending' (3). Failed jobs do not upload verification.tar.gz. That includes the selected-kernel receipt bundle that is uploaded today on success. The new comment (lines 33-35) says the retained evidence is consumed by the named publisher, but on this path nothing is retained.",
+        "evidence": "The patched verify-checkout.py:292 sets `receipt[\"exit_code\"] = 1 if not passed else 3 if args.proof_evidence else 0`. The status is 3 even when the declaration report status is 'pass' (lines 170-191 never return 0 under --proof-evidence). .build.yml:36-37 (existing comment) and docs/REPRODUCIBILITY.md:168-171 both say SourceHut uploads artifacts only for successful jobs. The submission's release/README.md admits 'The SourceHut preparation job therefore remains non-green while review is pending'.",
+        "failure_scenario": "Once builds run on the paid account, every push shows a red job forever. A regression in the build, integrity or kernel steps (exit 1) gives the same job status as a clean run (exit 3), so the only off-LAN gate stops signalling regressions. The 90-day downloadable success bundle documented in REPRODUCIBILITY.md is never produced again, and the publisher cannot get the CI evidence that the comment promises.",
+        "suggested_fix": "Keep the default .build.yml job without --proof-evidence so its green/red keeps meaning build/tooling pass/fail. Run proof-evidence preparation as a separate manual or secondary job, or have the task exit 0 only when receipt.json shows exit_code==3, overall_status=='review_required' and publication_admitted==false, and write an explicit REVIEW_REQUIRED marker into the artifact. Either way, rewrite the lines 33-35 comment so it matches what is actually retained."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding. The patch (sha256 714492ba..., verified) is not dead history: it is a forward-looking proposal that the submission's release/README.md tells the owner to `git apply`. It applies cleanly with `patch -p1` to 6e341a143's scripts/verify-checkout.py, Makefile and .build.yml, extracted in scratch.\n\nWhat the patched files do:\n- **verify-checkout.py, line 292:** sets `receipt[\"exit_code\"] = 1 if not receipt[\"passed\"] else 3 if args.proof_evidence else 0`, and main returns that value. Under --proof-evidence no path returns 0.\n- **.build.yml, line 32:** adds --proof-evidence. T",
+        "UPHOLD: I reproduced the finding. The submission does not change .build.yml itself; 3948091ab:.build.yml is byte-identical to 6e341a143. The change comes from META/honesty-evidence-2026-10-31/release/integration-wiring.patch (sha256 714492ba..., verified), which is new in this commit and which the README asks the integrator to `git apply`. So this is a proposed change in the submission, neither a pre-existing defect nor an immutable record.\n\nWhat I did:\n- Applied the patch cleanly to an extracted 6e341a143 tree. The patched .build.yml line 32 adds `--proof-evidence || rc=$?`, lines 33-35 add the new c",
+        "UPHOLD: I reproduced the finding, but it rates medium, not high. Checked against 3948091ab:META/honesty-evidence-2026-10-31/release/integration-wiring.patch (sha256 714492ba..., matches) applied to an archive of 6e341a143. The patch applied cleanly. I extracted it under /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-0-2/main.\n\n(1) The patched scripts/verify-checkout.py:292 is `receipt[\"exit_code\"] = 1 if not receipt[\"passed\"] else 3 if args.proof_evidence else 0`, and :297 returns it. Under --proof-evidence there is no path that returns 0. I ran a mocked r"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "verify-checkout depends on a Makefile target that only exists in the Makefile hunk, and that file is claimed by another worker",
+        "severity": "medium",
+        "file": "scripts/verify-checkout.py",
+        "line": 124,
+        "claim": "The patch adds `(\"proof-evidence-tests\", [\"make\", \"test-proof-evidence\"])` to planned_steps for every run, not only with --proof-evidence. The target exists only via the Makefile hunk. Makefile is claimed by the active task claude-dashboard-test-wiring-2026-10-31, so the integrator can land only verify-checkout.py and .build.yml, and that split breaks every verification run.",
+        "evidence": "In a scratch 6e341a143 tree with the submission files, `git apply --exclude=Makefile integration-wiring.patch` applied cleanly. `make -n test-proof-evidence` then printed 'make: *** No rule to make target 'test-proof-evidence'. Stop.' (rc 2). planned_steps(False) then lists 'proof-evidence-tests'. The registry shows scopes ['Makefile','tests/js-source.mjs'] held by claude-dashboard-test-wiring-2026-10-31 (state active).",
+        "failure_scenario": "The integrator applies only the files it owns while the Makefile owner is still working. Every `python3 scripts/verify-checkout.py --output ...` run then fails at proof-evidence-tests with exit 2, so passed is false and the exit is 1. That covers the documented REPRODUCIBILITY.md:26 command, the existing .build.yml job and selected-kernel runs.",
+        "suggested_fix": "Make verify-checkout self-contained: run the six `python3 -B tests/test-*.py` commands directly as separate steps instead of `make test-proof-evidence`. Otherwise, gate integration of verify-checkout.py on the Makefile owner landing (or releasing) the Makefile hunk first, and record that ordering in the integration note."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this in the scratch tree, without network access and without touching any checkout.\n\n1. The patch file is the submitted one: its sha256 is 714492ba...db0e. Patched scripts/verify-checkout.py line 124 is `(\"proof-evidence-tests\", [\"make\", \"test-proof-evidence\"])`. It sits in the unconditional `return steps + [...]` list of planned_steps. Loading the module shows 'proof-evidence-tests' in planned_steps(False) and planned_steps(True), so every run gets it, not only runs with --proof-evidence.\n\n2. Main at 6e341a143 has no test-proof-evidence target in its Makefile (grep count 0). I ex",
+        "UPHOLD: I reproduced the finding in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-1-1, but I rate it low, not medium.\n\nWhat I did and saw:\n- **The patch.** I pulled META/honesty-evidence-2026-10-31/release/integration-wiring.patch from 3948091ab. Its sha256 is 714492ba..., which matches.\n- **The hunk.** It adds `(\"proof-evidence-tests\", [\"make\", \"test-proof-evidence\"])` to the shared return list in planned_steps (scripts/verify-checkout.py line 124 after patching). That line is not behind `--proof-evidence`. I loaded the patched module from the scratch tr",
+        "UPHOLD: I reproduced the mechanics in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-1-2.\n\n1. The patch at 3948091ab:META/honesty-evidence-2026-10-31/release/integration-wiring.patch matches the claimed sha256 (714492ba...). It adds `(\"proof-evidence-tests\", [\"make\", \"test-proof-evidence\"])` to the static list that `planned_steps()` returns, at line 124 of the patched scripts/verify-checkout.py. `planned_steps` takes no proof_evidence argument. Imported in scratch, it lists 'proof-evidence-tests' for both bootstrap=True (21 steps) and bootstrap=False (18 s"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "The wired pipeline's envcheck evidence cannot pass release admission until Gemini's unintegrated envcheck.sh lands",
+        "severity": "medium",
+        "file": "scripts/validate-proof-release.py",
+        "line": 839,
+        "claim": "prepare_proof_evidence copies .lake/envcheck-coverage.json and .envcheck-result into the bundle for `--claim release`. On 6e341a143, the validator rejects that evidence every time. It requires a receipt `fingerprint_algorithm`, an int `timeout_seconds`, and the wrapper flag `--fingerprint-json`. All three exist only in the submitted, not integrated, gemini-envcheck-portfolio-and-scheduler-2026-10-31 envcheck.sh (eec1b41d5). The wiring README names only this worker's census/contracts/validator files as prerequisites.",
+        "evidence": "In main, `bash scripts/envcheck.sh --fingerprint-json` prints 'ERROR: unknown envcheck argument: --fingerprint-json' (rc 2). The validator calls exactly that at lines 774-776 and requires rc 0. Main's receipt at envcheck.sh:525-538 has neither 'fingerprint_algorithm' nor 'timeout_seconds'. The validator requires the first at line 839 and the second at line 770-772 ('Replay receipt omits exact bounded resource configuration'). The Gemini head eec1b41d5 envcheck.sh:244,581,587 adds them.",
+        "failure_scenario": "After the submission and wiring patch are integrated without the Gemini envcheck branch, `make proof-evidence-prepare` runs for hours and exits 3 ('evidence available'). The publisher's documented `validate-proof-release.py --claim release ...` command then always refuses with 'Unknown replay receipt fingerprint algorithm' or 'Read-only envcheck fingerprint API failed'. The release path is unusable and the README does not say why. It fails closed, so the effect is bounded.",
+        "suggested_fix": "State the dependency on gemini-envcheck-portfolio-and-scheduler-2026-10-31 (envcheck.sh receipt fields and --fingerprint-json) in the wiring README and integration order. Alternatively, have prepare_proof_evidence check the copied receipt for those fields and fail generation early with a clear error."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "medium",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding.\n\n1. **Validator.** `scripts/validate-proof-release.py` is new in 3948091ab: it is absent at 8662eb646 and at 6e341a143. At 3948091ab:\n   - Line 839 requires the receipt field `fingerprint_algorithm == \"envcheck-fingerprint-v5-bundled-complete-parts\"`.\n   - Lines 770-772 require int `workers` and int `timeout_seconds` in the receipt.\n   - Lines 774-776 run `bash scripts/envcheck.sh --fingerprint-json` and require rc 0.\n\n2. **Main's `envcheck.sh`.** The submission does not touch `scripts/envcheck.sh`. At 6e341a143 it accepts only `--summary`, `--async`, `--force` and `-",
+        "UPHOLD: I reproduced the finding. I extracted 3948091ab and 6e341a143 into the verify-wiring-patch-2-1 scratch directory.\n\n(1) scripts/envcheck.sh is byte-identical in main 6e341a143 and the submission. Its argument loop (lines 54-61) accepts only --summary, --async, --force and --fingerprint. Running `bash main/scripts/envcheck.sh --fingerprint-json` prints 'ERROR: unknown envcheck argument: --fingerprint-json' and exits with rc=2.\n\n(2) Main's receipt dict (envcheck.sh ~524-536) hard-codes \"workers\": 1. It has no fingerprint_algorithm key and no timeout_seconds key.\n\n(3) The submission's validate-pro",
+        "UPHOLD: I reproduced the finding. All checks were read-only, run against the integrator worktree's git objects plus one extraction into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-2-2/main.\n\n(1) scripts/validate-proof-release.py does not exist at 8662eb646 or at 6e341a143, so it is new in 3948091ab and the finding is not pre-existing. In release_check, line 839 requires env[\"fingerprint_algorithm\"] == \"envcheck-fingerprint-v5-bundled-complete-parts\". Line 862 then calls envcheck_fingerprint. That function requires an int timeout_seconds at lines 770-772"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "MAKEFLAGS from the new make entry point reaches nested make steps; `make -i` turns failing integrity and tests into exit 0",
+        "severity": "medium",
+        "file": "scripts/verify-checkout.py",
+        "line": 231,
+        "claim": "The step environment is `os.environ.copy()` plus a few overrides, and MAKEFLAGS/MFLAGS/MAKELEVEL are not removed. The new proof-evidence-prepare target launches verify-checkout from inside make. Any parent flag such as -i therefore reaches the nested `make integrity`, the new `make test-proof-evidence` and `make glossary-test` steps. Those then ignore recipe failures and exit 0, and the receipt records them as passed.",
+        "evidence": "Two-level fixture in scratch: outer recipe runs python subprocess `make inner`, inner recipe is `false`. Plain `make outer` gave inner exit 2. `make -i outer` printed 'Error 1 (ignored)', then inner exit 0 with MAKEFLAGS=' i'. In the patch, env.update at lines 231-232 sets only LAKE_NO_EMIT, LAKE_QUIET, GIT_* and PYTHONDONTWRITEBYTECODE. runtime_controls (lines 221-223) does not record MAKEFLAGS.",
+        "failure_scenario": "An operator runs `make -i proof-evidence-prepare PROOF_EVIDENCE_OUTPUT=...`, or has MAKEFLAGS=i exported. A failing integrity gate or a failing new proof-evidence test is recorded with exit_code 0. The receipt then has passed:true, and validate-proof-release's checkout-receipt check accepts passed:true.",
+        "suggested_fix": "In env.update, remove MAKEFLAGS, MFLAGS, GNUMAKEFLAGS, MAKELEVEL and MAKEFILES (pop them or set them to empty), and add them to runtime_controls so a receipt shows when they were present."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "low",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this. I applied integration-wiring.patch (sha256 714492ba..., from 3948091ab) to scratch copies of the 6e341a143 files. The patch applies cleanly. In the patched scripts/verify-checkout.py, line 230 is `env = os.environ.copy()` and line 231 is the env.update. Neither removes MAKEFLAGS, MFLAGS or MAKELEVEL. runtime_controls (lines 221-223) records only LEAN_NUM_THREADS, ENVCHECK_WORKERS, ENVCHECK_TIMEOUT and the two PUPPETEER_* variables.\n\nTest setup: a fixture Makefile copying the real shapes. `integrity` runs `@$(MAKE) -j8 $(INTEGRITY_CHECKS)` and one of its checks fails. A faili",
+        "UPHOLD: I reproduced the finding. The patch has sha256 714492ba... and applies cleanly to 6e341a143 in scratch. In the patched scripts/verify-checkout.py, lines 230-232 build the step environment as `os.environ.copy()` plus LAKE_NO_EMIT, LAKE_QUIET, GIT_TERMINAL_PROMPT, GIT_CONFIG_* and the newly added PYTHONDONTWRITEBYTECODE. MAKEFLAGS, MFLAGS and MAKELEVEL are not removed, and runtime_controls (patched lines 221-223) does not record them.\n\nHow I tested it: a harness loaded the patched module, replaced only the git, inventory and dependency calls with stubs, and set planned_steps to `make integrity` ",
+        "UPHOLD: I reproduced this end to end with the real patched script and the patch's exact Makefile recipe.\n\nSetup:\n- Took scripts/verify-checkout.py, Makefile and .build.yml from 6e341a143.\n- Applied META/honesty-evidence-2026-10-31/release/integration-wiring.patch from 3948091ab. The sha256 matched 714492ba..., and the patch applied cleanly.\n- Built a self-contained git fixture in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-3-2/fixture. It contains the real patched verify-checkout.py, the real repo_state.py, and the patch's test-proof-evidence and proof-"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "The same heavy work runs twice (two forced census queries, two whole-project replays) and large outputs bloat the CI tarball",
+        "severity": "low",
+        "file": "scripts/verify-checkout.py",
+        "line": 159,
+        "claim": "compiled-census (line 115) and release-census (line 155) each run a forced full Lean census query, up to 1800 s each, on the same unchanged tree. ordinary-envcheck `--force` (line 159) repeats the whole-project replay that `make integrity` already ran (INTEGRITY_CHECKS includes envcheck). That replay is the project's heaviest step: envcheck.sh's own notes record 48 GB RSS in s803. The .build.yml tar (lines 39-41) also gains about 630 MB of raw export plus snapshot and the compiled-honesty fixture .lake trees, which are not excluded.",
+        "evidence": "In the planned steps and prepare_proof_evidence commands, the new timeouts are census 1800+1800, declaration export 7200, envcheck ENVCHECK_TIMEOUT=3600 (.build.yml) and 9 fixtures x 120 s. That is up to about 4.4 h of extra time on the CI job. large-development-evidence.json records the full-production declarations.raw.jsonl at 367,007,818 bytes and snapshot.json at 265,831,031 bytes.",
+        "failure_scenario": "On a hosted builder with ENVCHECK_WORKERS=1, the job roughly doubles its replay and census time and memory pressure. That raises the chance of hitting timeouts or OOM after all earlier steps have passed, and the large tarball is built even though it is never uploaded (finding 1).",
+        "suggested_fix": "Point the second census at the first one's outputs: run release-census as the only forced query with --output-dir, then copy the result or validate it with --status. Keep the integrity-run replay log for the bundle instead of forcing a second replay, or skip envcheck inside integrity when --proof-evidence is set. Exclude compiled-honesty/*/.lake and decide whether the raw export belongs in the CI archive."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding by applying META/honesty-evidence-2026-10-31/release/integration-wiring.patch to 6e341a143. The patch's sha256 714492ba... matches and it applies cleanly. The patched scripts/verify-checkout.py has these steps:\n(1) Line 115, `compiled-census`: `axiom-closure-census.py --force --publish-mode --timeout 1800`.\n(2) Line 155, `release-census`: `axiom-closure-census.py --force --output-dir <out>/census --timeout 1800`.\nIn axiom-closure-census.py at 3948091ab, `--force` makes main() skip both load_cache() and load_pure(), so every forced run calls run_query(), which runs a fu",
+        "UPHOLD: Reproduced. I applied META/honesty-evidence-2026-10-31/release/integration-wiring.patch (sha256 714492ba..., matches) to 6e341a143's scripts/verify-checkout.py, Makefile and .build.yml in the scratch dir. The finding's line numbers match the patched file exactly.\n\n(1) Duplicate census query. Line 115 adds `axiom-closure-census.py --force --publish-mode --timeout 1800` to planned_steps. Line 155 adds `axiom-closure-census.py --force --output-dir <out>/census --timeout 1800` in prepare_proof_evidence. In 3948091ab's census main(), `--force` sets census=None, and both paths fall into run_query().",
+        "UPHOLD: I reproduced this on the patch, not just from reading. I extracted integration-wiring.patch from 3948091ab and checked its sha256 (714492ba...). I extracted 6e341a143's scripts/verify-checkout.py, .build.yml and Makefile into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-4-2/patched and applied the patch there. It applies cleanly, and the line numbers match the finding: compiled-census at line 115, release-census at 155, ordinary-envcheck --force at 159, and the .build.yml tar at 39-41.\n\n1) Two forced census queries. Both steps pass --force. In th"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "The docs are not updated for the new census step, the new test step, exit code 3, or the success state CI can no longer reach",
+        "severity": "low",
+        "file": "docs/REPRODUCIBILITY.md",
+        "line": 168,
+        "claim": "docs/REPRODUCIBILITY.md:22-27 still lists verify-checkout's steps without the compiled census or proof-evidence-tests. It does not document exit 3 or the --proof-evidence flag. Lines 168-171 still promise downloadable successful bundles, which the patched .build.yml can no longer produce. docs/PROOF-EVIDENCE.md, shipped by the submission, does not mention verify-checkout, exit 3 or the CI behaviour either.",
+        "evidence": "`rg -n 'exit 3|verify-checkout|proof-evidence-prepare|build.yml|test-proof-evidence' docs/PROOF-EVIDENCE.md` returns nothing. The patch does not touch docs/REPRODUCIBILITY.md.",
+        "failure_scenario": "A reader or the publisher sees exit 3 or a permanently red SourceHut job and, following REPRODUCIBILITY.md, treats it as a failed verification. Or they expect an uploaded success bundle that will never exist.",
+        "suggested_fix": "Update REPRODUCIBILITY.md's step list, exit-code semantics and SourceHut artifact paragraph alongside the wiring, or within the release-lane claim."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding. I extracted 6e341a143 into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-6-0/main and applied META/honesty-evidence-2026-10-31/release/integration-wiring.patch (sha256 714492ba..., verified) there. It applies cleanly and changes only scripts/verify-checkout.py, Makefile and .build.yml. After applying it, `cmp` shows docs/REPRODUCIBILITY.md is byte-identical to before.\n\nWhat the patched code does:\n- verify-checkout.py:292 sets `exit_code = 1 if not passed else 3 if args.proof_evidence else 0` and returns that value.\n- The ",
+        "UPHOLD: I reproduced this against the shipped patch: META/honesty-evidence-2026-10-31/release/integration-wiring.patch at 3948091ab, sha256 714492ba368b...db0e. The patch is new in this submission and is meant to be integrated, so the finding is not about something that was already there before 3948091ab.\n\n1. The patch only touches scripts/verify-checkout.py, Makefile and .build.yml. docs/REPRODUCIBILITY.md is the same at the parent 8662eb646 and at 3948091ab, and its main version (6e341a143) does not mention any of the new behaviour.\n2. With the patch applied, every CI run would fail.\n   - verify-che",
+        "UPHOLD: I reproduced the finding. I extracted 6e341a143's .build.yml, Makefile, scripts/verify-checkout.py and docs/REPRODUCIBILITY.md to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-6-2/base6e3. The shipped integration-wiring.patch (sha256 714492ba368b...) applied cleanly with `patch -p1`.\n\nWhat I confirmed:\n1. The patch only touches scripts/verify-checkout.py, Makefile and .build.yml. It never touches docs/REPRODUCIBILITY.md, and the submission (8662eb646..3948091ab) does not change REPRODUCIBILITY.md either. The defect only appears once the proposed p"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "New Makefile block separates the test-dashboard comment from its target; one test now runs twice",
+        "severity": "low",
+        "file": "Makefile",
+        "line": 627,
+        "claim": "The test-proof-evidence/proof-evidence-prepare block is inserted between the 6-line test-dashboard doc comment (lines 621-626) and `test-dashboard:` (line 644), so that comment now reads as if it documents test-proof-evidence. tests/test-census-contract-root-module.py now runs twice per `make test`: once in the new prerequisite (line 632) and once in the existing recipe (line 578). Neither new target has a `make help` entry.",
+        "evidence": "Lines 618-645 of the patched Makefile show '# ... Browser, Worker and build tests stay in `test`.' immediately followed by '# Fast offline proof-evidence controls...' and the new targets, then `test-dashboard:`.",
+        "failure_scenario": "The comment misleads future editors, and the Makefile owner's branch rewrites exactly this comment (3ba36258b). Running a test twice is only wasted time.",
+        "suggested_fix": "Insert the block before the test-dashboard comment or after the test-dashboard recipe. Drop the duplicate line from either the recipe or the new target, and add help lines."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this. META/honesty-evidence-2026-10-31/release/integration-wiring.patch, as shipped in 3948091ab, has sha256 714492ba368b3462..., which matches the claim. I extracted Makefile, scripts/verify-checkout.py and .build.yml from 6e341a143 into the scratch dir and applied the patch with `patch -p1`. All hunks applied cleanly.\n\nWhat the patched Makefile shows:\n- **Orphaned comment.** Lines 621-626 are the 6-line test-dashboard doc comment, ending '# ... Browser, Worker and build tests stay in `test`.' (line 626). The new '# Fast offline proof-evidence controls' comment follows straight a",
+        "UPHOLD: I reproduced the finding. I extracted META/honesty-evidence-2026-10-31/release/integration-wiring.patch from 3948091ab; its sha256 is 714492ba368b..., which matches the claimed hash. I applied it cleanly with `patch -p1` to Makefile, scripts/verify-checkout.py and .build.yml taken from 6e341a143, working in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-7-1/patched.\n\n1. Comment placement is confirmed. In the patched Makefile, the 6-line test-dashboard comment (lines 621-626, ending \"Browser, Worker and build tests stay in `test`.\") is followed dire",
+        "UPHOLD: Reproduced. I took integration-wiring.patch from 3948091ab (its sha256 matches the stated 714492ba368b...) and applied only its Makefile hunks to `git show 6e341a143:Makefile` in the scratch dir.\n\n1. **Comment split from its target.** In the patched Makefile, the test-dashboard doc comment ends with \"Browser, Worker and build tests stay in `test`.\" The new \"# Fast offline proof-evidence controls...\" comment and the `test-proof-evidence` and `proof-evidence-prepare` targets (lines 627-642) follow it directly. `test-dashboard:` only comes after them, at line 644. The dashboard comment now sits o"
+      ]
+    },
+    {
+      "lens": "wiring-patch",
+      "finding": {
+        "title": "The routing controls for the new wiring exist only as an unwired META script",
+        "severity": "low",
+        "file": "META/honesty-evidence-2026-10-31/release/check-integration-wiring.py",
+        "line": 81,
+        "claim": "No in-repo test checks the patch's routing invariants: compiled-census before catalogue-classification, exit 3 vs 1 mapping, and refusal of malformed declaration reports. The 12 controls live in a META script that no make target runs. It also needs `git show 6e341a143:...` from a repo root, so it cannot guard later edits to verify-checkout.py.",
+        "evidence": "tests/test-repository-maintenance.py only asserts catalogue-scan < catalogue-classification < integrity and the replay-wrapper commands. It has no assertion for compiled-census, proof-evidence-tests or receipt exit_code/overall_status. test-proof-evidence runs six suites, none of which load verify-checkout.py.",
+        "failure_scenario": "A later edit could reorder compiled-census after the classifier, or map exit 3 back to 0 with passed:true. The classifier would then run on an unverified census, or a review-pending run would look green, and no test in `make test` or verify-checkout would catch it.",
+        "suggested_fix": "Move the routing assertions (planned_steps order, the prepare_proof_evidence refusal cases, the main() exit-code mapping with mocked run_step) into tests/test-repository-maintenance.py, or into a new tests file run by test-proof-evidence."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the finding in scratch dir /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-8-0.\n\n1. The facts check out. The patch (sha256 714492ba..., new in 3948091ab) touches only scripts/verify-checkout.py, Makefile and .build.yml. It adds no test file. The routing assertions exist only in META/honesty-evidence-2026-10-31/release/check-integration-wiring.py:\n   - line 81: compiled-census comes after selected-kernels and before catalogue-classification.\n   - lines 129-151: the eight malformed or failed generation cases, and the CLI exit-code mapping",
+        "UPHOLD: I reproduced this finding in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-wiring-patch-8-1.\n\nWhat 3948091ab ships:\n- integration-wiring.patch (sha256 714492ba...) changes only three files: scripts/verify-checkout.py, Makefile and .build.yml. It adds no test file.\n- In verify-checkout.py the patch adds three things: a compiled-census step between catalogue-scan and catalogue-classification, prepare_proof_evidence(), and the line receipt[\"exit_code\"] = 1 / 3 / 0.\n- The commit itself does not change tests/test-repository-maintenance.py, verify-checkout.py or the",
+        "UPHOLD: I reproduced the finding at 3948091ab using git show reads only. I ran no builds and wrote nothing outside the scratch dir.\n\n1) The proposed patch, META/honesty-evidence-2026-10-31/release/integration-wiring.patch (sha256 714492ba..., checked), touches only scripts/verify-checkout.py, Makefile and .build.yml. It adds no test file.\n\n2) The routing assertions exist only in META/honesty-evidence-2026-10-31/release/check-integration-wiring.py:\n- line 81: selected-kernels < compiled-census < catalogue-classification\n- lines 129-150: exit 3/1 mapping, overall_status, publication_admitted, and eight "
+      ]
+    },
+    {
+      "lens": "evidence-hygiene",
+      "finding": {
+        "title": "Committed evidence fails the repo's own gitleaks policy; the commit relied on a GITLEAKS_CONFIG override that points at a config file the submitter controls",
+        "severity": "medium",
+        "file": "META/honesty-evidence-2026-10-31/release/gitleaks-controls/README.md",
+        "line": 34,
+        "claim": "Three committed report lines trip main's unchanged .gitleaks.toml (discord-api-token). The commit got through only by exporting GITLEAKS_CONFIG to META/honesty-evidence-2026-10-31/gitleaks-proof-evidence.toml, using an absolute path into Codex's private worktree. The narrow allowlist is not proposed for .gitleaks.toml, and integration-wiring.patch does not include it either.",
+        "evidence": "I ran gitleaks detect --no-git with main 6e341a143's .gitleaks.toml (sha256 6d277d50..., the same as the 'original repository config' in controls.json) over the extracted META tree. It reports 3 leaks: declarations/selected-attempt-1/report.json:602, declarations/full-production-attempt-1/report.json:1956 and portfolio-18-audit/report.json:4952. Each is the line '\"PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean\": \"d2e0bf78...\"'. I confirmed d2e0bf78... is the public sha256 of that source at 8662eb646, so the hits are false positives, not secrets. git diff 8662eb646 3948091ab shows .gitleaks.toml and .githooks unchanged. The README's documented commit command (lines 28 and 34) is 'GITLEAKS_CONFIG=/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/.../gitleaks-proof-evidence.toml git commit -S ...'. .githooks has no pre-merge-commit hook, and main does not use GITLEAKS_CONFIG anywhere.",
+        "failure_scenario": "An integrator lands this branch by squash or cherry-pick, the method used for earlier Codex/Claude integrations such as squash 15aaff805. .githooks/pre-commit runs 'gitleaks protect --staged --redact' with the repo config, exits 1 on the three lines, and blocks the commit. The only documented ways past it are --no-verify, or pointing GITLEAKS_CONFIG at a scanner config that the reviewed submission itself supplies, so the party under review sets the secret policy. A plain git merge skips pre-commit entirely, which leaves main carrying 3 findings under its own policy.",
+        "suggested_fix": "Make the anchored three-path, one-line discord-api-token exception an owner-reviewed change to the root .gitleaks.toml, add a case to tests/test-gitleaks-config.py, and integrate with the normal hook. Do not commit with a submission-supplied GITLEAKS_CONFIG."
+      },
+      "upheld": 3,
+      "sev": [
+        "medium",
+        "low",
+        "medium"
+      ],
+      "reasons": [
+        "UPHOLD: Reproduced. I extracted 3948091ab's META/honesty-evidence-2026-10-31, .gitleaks.toml and .githooks into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-evidence-hygiene-0-0/sub.\n\n1. The root .gitleaks.toml is byte-identical at 8662eb646, 3948091ab and 6e341a143 (sha256 6d277d50...). The submission does not change .gitleaks.toml or .githooks.\n\n2. Running `gitleaks detect --no-git --config .gitleaks.toml` over the extracted META tree reports exactly 3 discord-api-token findings: declarations/selected-attempt-1/report.json:602, declarations/full-production-attempt-",
+        "UPHOLD: Reproduced the core finding. I extracted 3948091ab and ran gitleaks against main 6e341a143's .gitleaks.toml (sha256 6d277d50..., the same in both trees; .gitleaks.toml, .gitleaksignore and .githooks are all unchanged by 3948091ab). It reports exactly 3 discord-api-token hits: selected-attempt-1/report.json:602, full-production-attempt-1/report.json:1956 and portfolio-18-audit/report.json:4952. All three report files and gitleaks-proof-evidence.toml are added (A) in 3948091ab, so this is not pre-existing. The flagged value d2e0bf78... is the public sha256 of FiniteQuantumProjectiveDiscord.lean ",
+        "UPHOLD: I reproduced the finding in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-evidence-hygiene-0-2.\n\n(1) I ran `gitleaks detect --no-git` with main 6e341a143's .gitleaks.toml (sha256 6d277d50..., the same bytes as the branch's root config) over META/ extracted from 3948091ab. It reports exactly 3 discord-api-token hits: selected-attempt-1/report.json:602, full-production-attempt-1/report.json:1956 and portfolio-18-audit/report.json:4952.\n\n(2) I simulated the pre-commit hook in an isolated scratch git repo, staging the three report files under main's .gitleaks.toml"
+      ]
+    },
+    {
+      "lens": "evidence-hygiene",
+      "finding": {
+        "title": "Handoff commands apply the deploy-wiring patch and the scanner config from Codex's mutable worktree, not from the signed blobs, with no hash check",
+        "severity": "medium",
+        "file": "META/honesty-evidence-2026-10-31/release/README.md",
+        "line": 248,
+        "claim": "The owner apply commands run 'git apply --check' and then 'git apply' on /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/.../integration-wiring.patch. That patch rewrites Makefile, .build.yml and scripts/verify-checkout.py. The gitleaks README (lines 28 and 34) and COMMANDS.md (line 4) also point at that worktree. None of these commands checks the recorded sha256 714492ba....",
+        "evidence": "The worker worktree has already moved past the reviewed commit. Its HEAD is b1b5799df ('Provide tested owner patch for heavy-job exit-status race', 64 files, descendant of 3948091ab). It also has staged, uncommitted edits in the same evidence directory: 'M META/honesty-evidence-2026-10-31/README.md' and new gemini-review/fixed-eec1/*. The patch at that path still hashes 714492ba368b... today, which matches integration-wiring-controls-final.json, but the file can change at any time.",
+        "failure_scenario": "Codex amends integration-wiring.patch in its worktree, which it is actively doing in that directory. The integrator then follows release/README.md:248-249 verbatim and applies unsigned, unreviewed Makefile/.build.yml changes to the deploy and CI path. Those bytes differ from the reviewed 714492ba blob that the 12 routing controls covered.",
+        "suggested_fix": "Rewrite the commands to apply 'git show 3948091ab:META/honesty-evidence-2026-10-31/release/integration-wiring.patch' and to require sha256 == 714492ba368b3462a2a43c8a0545a0f48ac050225d4798d11545d4ef3c65db0e before applying. Replace other absolute paths into the worker worktree with repo-relative paths at the signed commit."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: Reproduced with read-only git and sha256sum. I extracted nothing and modified nothing.\n\n1. The commands are as described. In 3948091ab, META/honesty-evidence-2026-10-31/release/README.md:248-249 are the \"Owner apply/review commands, in the owner's claimed integration worktree\". They run `git apply --check` and then `git apply` on /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/release/integration-wiring.patch.\n\n2. Nothing checks the hash before applying. 714492ba appears only in the release/integration-wiring-*.json receipts (controls, contr",
+        "UPHOLD: Reproduced the core claim. At 3948091ab, META/honesty-evidence-2026-10-31/release/README.md lines 248-249 sit under the heading \"Owner apply/review commands, in the owner's claimed integration worktree\". They run `git apply --check` and then `git apply` on the absolute path /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/release/integration-wiring.patch. That file is in Codex's worktree, outside the repo. The section has no sha256 check, and the README never mentions 714492ba. The hash is recorded only in integration-wiring-inventory.json (l",
+        "UPHOLD: I reproduced the defect, but I rate it low, not medium.\n\nConfirmed at 3948091ab:\n- META/honesty-evidence-2026-10-31/release/README.md:248-249 is headed \"Owner apply/review commands, in the owner's claimed integration worktree\". It runs `git apply --check` and then `git apply` on the absolute path /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/release/integration-wiring.patch.\n- Nothing in the handoff section (lines 234-310) checks the patch's sha256. The hash 714492ba368b... appears only in the JSON records (integration-wiring-inventory.jso"
+      ]
+    },
+    {
+      "lens": "evidence-hygiene",
+      "finding": {
+        "title": "The 'retained' kernel-export cross-check depends on inputs kept only in Gemini's private Antigravity scratch, and the commit publishes that private session path",
+        "severity": "low",
+        "file": "META/honesty-evidence-2026-10-31/release/COMMANDS.md",
+        "line": 25,
+        "claim": "The README headline 'Real retained kernel-export cross-check: four root types and 28 project-cone declarations matched' (README.md:52) rests on inputs that exist only in another seat's private session directory. They are not in the commit, and they are not in the 16-file large-development-evidence archive manifest. The same commit publishes that directory's path and session UUID 16 times.",
+        "evidence": "retained-export-control-3.json:515-519 (also -1 at 514-518 and -2 at 515-519) hash /home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8/{receipt.json, selected.ndjson, rebuild.log, export.log, paranoid.log}. Those files exist there today (selected.ndjson is 278 MB, receipt.json 11.6 MB). large-development-evidence.json lists only census/ and declarations/ files. export.log is recorded as e3b0c442..., the hash of an empty file.",
+        "failure_scenario": "Once Gemini's brain scratch is pruned, nobody can re-run or audit check-retained-export.py, and the '4 types / 28 declarations' claim survives only as hashes. After the next SourceHut push, the public repo also exposes the location and session id of Gemini's private agent-state store.",
+        "suggested_fix": "Either retain the kernel bundle, or at least receipt.json, paranoid.log and the selected rows used, in the local archive manifest, or downgrade the README wording to 'hash-referenced, not retained'. Replace the absolute Gemini path with a neutral bundle identifier."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced the core of the finding from the 3948091ab tree, read through git only, and it holds up.\n\nWhat is true:\n\n- **COMMANDS.md:25** gives `--kernel-bundle /home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8`.\n- **The three control files** record the same location. retained-export-control-1/2/3.json each hash five files in that Gemini scratch directory (control-3 lines 515-519). The 16 occurrences come from 1 in COMMANDS.md plus 5 in each control file.\n- **The files exist today and match the recorded hashes.** I checked rece",
+        "UPHOLD: I could reproduce the retention gap. I could not reproduce the privacy leak as new exposure.\n\nReproduced at 3948091ab:\n- COMMANDS.md:25 passes `--kernel-bundle /home/mischa/.gemini/antigravity/brain/51ff6104-.../scratch/verify-kernels-rc2-f3f5a99fc4a8`.\n- retained-export-control-1.json:514-518, -2.json:515-519 and -3.json:515-519 each hash five files in that directory. With COMMANDS.md that makes 16 occurrences: 1 + 5x3.\n- None of those files is in the commit.\n- large-development-evidence.json lists exactly 16 entries, all under census/ or declarations/. None of them is the kernel bundle.\n- On",
+        "UPHOLD: I reproduced the retention half of the finding against 3948091ab, read-only. I did not need to extract anything.\n\nConfirmed:\n- COMMANDS.md:25 passes `--kernel-bundle /home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8`.\n- retained-export-control-1.json, -2.json and -3.json each hash five files under that directory. In -3 these are at lines 515-519. Running `git grep -o` over the commit finds the UUID exactly 16 times (1+5+5+5). The parent 8662eb646 has none.\n- large-development-evidence.json lists exactly 16 files, all under censu"
+      ]
+    },
+    {
+      "lens": "evidence-hygiene",
+      "finding": {
+        "title": "README says code hashes are retained for the 18+4 declaration controls and the 10-detector run, but no receipt binds those test files",
+        "severity": "low",
+        "file": "META/honesty-evidence-2026-10-31/README.md",
+        "line": 55,
+        "claim": "README lines 55-60 say exact commands, code hashes, exit codes and log hashes are in declarations/verified-controls-receipt.json. That receipt has commands, exit codes and log hashes, but no code hashes. Nothing anywhere in the evidence tree binds tests/test-proof-declaration-audit.py, tests/test-compiled-honesty.py or scripts/test-honesty-detectors.py.",
+        "evidence": "At 3948091ab the sha256s are tests/test-proof-declaration-audit.py 34aafebc..., tests/test-compiled-honesty.py 9a88257d... and scripts/test-honesty-detectors.py f04e60ae.... A grep over all 721 evidence files finds none of the three. Other receipts do bind code: validation-final.json, compiled-verified/receipt.json and python-controls-final-2-receipt.json, and all 68 of their hash/log bindings reconcile against the committed bytes. I re-ran the suites on the committed code in scratch (TMPDIR in scratch): 18 OK, 4 OK, 33+27+7 OK, 49 OK (138 total), and the fast detector corpus passed 10/10. The counts are true for these bytes; only the binding claim is false.",
+        "failure_scenario": "A reader trusts that the '18 + 4 controls pass' row is bound to the submitted test code. A later edit to those test files would leave the retained logs unchanged and undetectable. Their receipt cannot tell which test version produced 'Ran 18 tests ... OK'.",
+        "suggested_fix": "Add source_sha256 for the three files to verified-controls-receipt.json, or regenerate it. Alternatively, correct the README sentence."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this on a tree extracted from 3948091ab into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-evidence-hygiene-3-0.\n\n1. Line 55 of META/honesty-evidence-2026-10-31/README.md says: \"Exact commands, code hashes, exit codes and log hashes are retained in:\". The list that follows includes declarations/verified-controls-receipt.json. That receipt is the only record behind the \"18 + 4 controls pass\" row. It has three entries, and each one holds only command, exit_code, elapsed_seconds, log and log_sha256. There is no source_sha256 or test_sha256 field.\n\n2.",
+        "UPHOLD: I reproduced this at 3948091ab. It is not refuted: the README and the receipt are both new in this commit, and the README is an editable summary, not an immutable record.\n\nREADME.md lines 55-65 say \"Exact commands, code hashes, exit codes and log hashes are retained in:\" eight files, including declarations/verified-controls-receipt.json. That receipt is three entries, one per run of tests/test-proof-declaration-audit.py -v, tests/test-compiled-honesty.py -v and scripts/test-honesty-detectors.py --compiled. Each entry has command, exit_code, elapsed_seconds, log and log_sha256, but no code hash",
+        "UPHOLD: I reproduced this at 3948091ab, working in scratch at /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-evidence-hygiene-3-2.\n\n1. **The README is new in this commit.** META/honesty-evidence-2026-10-31/README.md does not exist at the parent 8662eb646. Lines 55-56 say \"Exact commands, code hashes, exit codes and log hashes are retained in:\" and then list declarations/verified-controls-receipt.json as the receipt for the 18 + 4 row and the detector run.\n\n2. **That receipt holds no code hashes.** It has three entries, for tests/test-proof-declaration-audit.py -v, test"
+      ]
+    },
+    {
+      "lens": "evidence-hygiene",
+      "finding": {
+        "title": "Superseded receipts with 'final' in their names still say passed:true and carry no superseded marker",
+        "severity": "low",
+        "file": "META/honesty-evidence-2026-10-31/declarations/compiled-final/receipt.json",
+        "line": 1,
+        "claim": "declarations/compiled-final/receipt.json, compiled-bound-final/receipt.json, compiled-harness-final.json and final-controls-receipt.json are earlier runs bound to older instruments, but each says passed:true. Only the top-level README prose identifies compiled-verified and verified-controls-receipt as the final runs.",
+        "evidence": "compiled-final, compiled-bound-v3 and compiled-bound-final bind scripts/compiled-honesty-check.py 94d50bb7..., and compiled-attempt-1 binds 31ea81e9.... The committed file is 20d1f694..., which only compiled-verified binds. final-controls-0.log (c7fffa79...) differs from verified-controls-0.log (92794b7f...). Codex's own first parent readback picked compiled-bound-final and failed (parent-review-attempt-1.json passed:false), as README:75-79 records.",
+        "failure_scenario": "An integrator script or reviewer looks for the 'final' compiled receipt and cites passed:true evidence for an instrument that was not committed. The same mistake has already happened once inside this submission.",
+        "suggested_fix": "Add 'superseded_by': 'compiled-verified' (or a SUPERSEDED file) to each earlier receipt directory, or add a top-level index that maps each claim to its single final receipt by sha256."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this from an archive of 3948091ab extracted to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-evidence-hygiene-4-0. The receipt files are all new in this commit, so the problem was not there before it.\n\nHash checks:\n- The committed scripts/compiled-honesty-check.py hashes to 20d1f694...\n- compiled-verified/receipt.json is the only receipt that binds 20d1f694.\n- compiled-final, compiled-bound-final and compiled-bound-v3 bind 94d50bb7...\n- compiled-attempt-1 binds 31ea81e9...\n- All five receipt.json files have top-level \"passed\": true.\n- compiled-har",
+        "UPHOLD: I reproduced the finding by reading 3948091ab with git show; I extracted nothing and ran no builds. The receipts are new in this submission: compiled-final/receipt.json does not exist at the parent 8662eb646, so the finding is not pre-existing.\n\nWhat reproduced:\n- The committed scripts/compiled-honesty-check.py hashes to 20d1f694f745... at 3948091ab.\n- In declarations/, compiled-final, compiled-bound-v3 and compiled-bound-final bind that script as 94d50bb7..., compiled-attempt-1 binds it as 31ea81e9..., and only compiled-verified binds 20d1f694....\n- All five compiled receipts have top-level \"",
+        "UPHOLD: I reproduced this from a git archive of 3948091ab extracted into the verify-evidence-hygiene-4-2 scratch dir. None of these files exist at the base commit 8662eb646, so the defect was introduced by this submission and is not pre-existing.\n\nWhat reproduced:\n- **The committed instrument matches only compiled-verified.** The committed scripts/compiled-honesty-check.py hashes to 20d1f694..., and only declarations/compiled-verified/receipt.json binds that hash. compiled-final, compiled-bound-v3 and compiled-bound-final all bind 94d50bb7..., and compiled-attempt-1 binds 31ea81e9....\n- **The supersed"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "lens": "census-deploy",
+      "title": "The claim that a copied-cache census stays unverified does not hold for the live checkout"
+    },
+    {
+      "lens": "wiring-patch",
+      "title": "proof-evidence-prepare can run against the live checkout with nothing but a clean-tree check"
+    }
+  ],
+  "critic": null
+}
