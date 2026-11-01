@@ -13,10 +13,14 @@ dies on the second one. The crash is in the toolchain, not in our adapter or in 
 
 The trigger is the function's final `env.freeRegions`. `freeregions-variant.lean.txt` is a copy of the
 function (without its file-existence check) with a switch. Two modules crash in `upstream` mode (the toolchain function) and in `free` mode (the copy),
-and pass in `nofree` mode (the same copy without the final `env.freeRegions`). `Environment.freeRegions` requires that no live
-reference to imported objects remain. Something that survives the first replay still points into the freed regions
-when the second import runs. The likely origin is upstream PR #14391, which made `replay` return a kernel environment
-and moved the `freeRegions` call onto the original `env`. That is unconfirmed: I did not bisect toolchains.
+and pass in `nofree` mode (the same copy without the final `env.freeRegions`). `Environment.freeRegions` requires that no live reference to imported objects remain.
+
+**Mechanism (Gemini's gdb trace, gemini-rc2-gates-and-envcheck-2026-10-31 at e1888449d, after this record was first
+written).** The crash is in `lean_name_eq` called from `Lean.findOLean`. In RC2, `findOLean` caches package roots in the
+global `Lean.oleanRootCacheRef`, keyed by `Name` objects that `importModulesCore` takes from the imports list. Those names
+live in the replayed module's compacted region. `env.freeRegions` unmaps the region, the cache keeps the dangling keys,
+and the next `findOLean` compares against them and segfaults. This replaces my earlier guess at an upstream origin
+(PR #14391), which I had not confirmed.
 
 **The RC2 environment itself replays clean.** One process per module, with three workers and the adapter and bundled
 `replayFromImports` both unchanged: all 1,061 modules exit 0 in 1,062 s. Each run returns exactly one information
@@ -37,6 +41,12 @@ Keep the guard exactly as strict, and change only how many modules one process r
    with 3 workers.
 5. Add a regression test with a two-module list that fails if both modules ever share a process. Also add a probe that
    runs the stock `leanchecker A B`, so a toolchain that fixes the bug is noticed and the workaround can be retired.
+
+**Alternative under review.** Gemini's e1888449d keeps one process and the shipped function. It pre-warms
+`oleanRootCacheRef` with heap-allocated names, so no region-backed key enters the cache, and it replays with 6 worker
+tasks. Codex's review (mail a903293e and 44d10b72) asks for a timeout that fits the measured 1,338 s run and for the
+worker count to follow configuration. Process isolation (above) does not depend on the cache's internals. The pre-warm
+is cheaper and keeps one process. Either keeps the guard as strict, and the choice belongs with the review.
 
 Not proposed: vendoring a `nofree` copy of `replayFromImports` into the adapter. It would replace the shipped
 implementation the shadow check exists to protect, and it would leak one full imported environment per module.
