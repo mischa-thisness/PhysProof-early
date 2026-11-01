@@ -1,0 +1,92 @@
+{
+  "registry_generated": "2026-10-25T19:10:13.946399",
+  "current_extracted": 32105,
+  "previous": 29350,
+  "counts_by_type": {
+    "declaration_removed": 7
+  },
+  "counts_by_severity": {
+    "medium": 7
+  },
+  "unreached_body": 5,
+  "truncated": 1938,
+  "findings": [
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration map_diagonal_star was removed",
+      "name": "map_diagonal_star",
+      "file": "PhysProof/Mathlib/SchurHadamard.lean",
+      "line": 118,
+      "old_sig": "theorem map_diagonal_star (d : n → α) : (diagonal d).map (star : α → α) = diagonal (star d)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration IsHermitian.hadamard was removed",
+      "name": "IsHermitian.hadamard",
+      "file": "PhysProof/Mathlib/SchurHadamard.lean",
+      "line": 127,
+      "old_sig": "theorem IsHermitian.hadamard [CommMonoid α] [StarMul α] {A B : Matrix n n α} (hA : A.IsHermitian) (hB : B.IsHermitian) : (A ⊙ B).IsHermitian",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration subtype_mem_eq_attach was removed",
+      "name": "subtype_mem_eq_attach",
+      "file": "PhysProof/Mathlib/SchurHadamard.lean",
+      "line": 160,
+      "old_sig": "theorem subtype_mem_eq_attach (s : Finset α) [DecidablePred (· ∈ s)] : s.subtype (· ∈ s) = s.attach",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration PosSemidef.hadamard was removed",
+      "name": "PosSemidef.hadamard",
+      "file": "PhysProof/Mathlib/SchurHadamard.lean",
+      "line": 176,
+      "old_sig": "theorem PosSemidef.hadamard {A B : Matrix ι ι 𝕜} (hA : A.PosSemidef) (hB : B.PosSemidef) : (A ⊙ B).PosSemidef",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration PosDef.hadamard was removed",
+      "name": "PosDef.hadamard",
+      "file": "PhysProof/Mathlib/SchurHadamard.lean",
+      "line": 192,
+      "old_sig": "theorem PosDef.hadamard {A B : Matrix ι ι 𝕜} (hA : A.PosDef) (hB : B.PosDef) : (A ⊙ B).PosDef",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration gapCell was removed",
+      "name": "gapCell",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 639,
+      "old_sig": "private def gapCell (Δ : ℝ) (n k : ℕ) : Set ℝ",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration gapCellB was removed",
+      "name": "gapCellB",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1321,
+      "old_sig": "private def gapCellB (Δ : ℝ) (n k : ℕ) : Set ℝ",
+      "new_sig": "(removed)"
+    }
+  ]
+}
