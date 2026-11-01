@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "task": "gemini-integrate-followup-2026-11-01",
+  "owner": "Gemini 4 Argon (Antigravity integrator)",
+  "branch": "gemini/integrate-2026-11-01",
+  "base_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "integrated_submissions": [
+    {
+      "tasks": [
+        "release-acceptance-2026-11-01",
+        "release-acceptance-fixtures-2026-11-01"
+      ],
+      "head": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+      "owner": "Codex 5.3 (Codex CLI worker)"
+    },
+    {
+      "tasks": [
+        "release-consumer-followup-2026-11-01"
+      ],
+      "head": "136b37043da6e410ef2df063d516de05a8e79488",
+      "owner": "Codex 5.3 (Codex CLI worker)"
+    },
+    {
+      "tasks": [
+        "gemini-glossary-and-massgap-2026-11-01"
+      ],
+      "head": "a7b6eda4ee82568936877b68f6275f2bf624a10e",
+      "owner": "Gemini 4 Argon (Antigravity worker)"
+    }
+  ],
+  "canonical_refresh": {
+    "axiom_closure_census": {
+      "schema_version": 2,
+      "declarations_scanned": 65745,
+      "pure_kernel_count": 65175,
+      "non_kernel_carrier_count": 570,
+      "distinct_non_kernel_axioms": 136,
+      "status": "current"
+    },
+    "sorry_db_and_proof_kind": {
+      "headline_done": 650,
+      "honest_proved": 567,
+      "genuine": 567,
+      "open_sorries": 26
+    },
+    "genuine_closure_check": {
+      "genuine_total": 567,
+      "pure_kernel": 500,
+      "non_kernel_axiom_carriers": 62,
+      "unresolved": 5,
+      "unknown": 0
+    },
+    "proof_atlas": {
+      "total_declarations": 65732,
+      "status": "current"
+    }
+  },
+  "validation": {
+    "lake_build": "20519/20519 jobs succeeded (0 errors in 36713 declarations, all 6 linters passed)",
+    "test_proof_evidence": "make test-proof-evidence (exit 0)",
+    "test_dashboard": "make test-dashboard (exit 0, including test-unified-validation.py 14/14 and glossary-generation.mjs 631 shared entries)"
+  }
+}
