@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-01T01:10:15.939972+00:00",
-  "total_axioms": 106,
-  "total_findings": 56,
+  "generated": "2026-11-01T16:50:52.216563+00:00",
+  "total_axioms": 104,
+  "total_findings": 54,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
@@ -198,26 +198,18 @@
     {
       "theorem": "sprinklingExpectedCount",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 242,
+      "line": 255,
       "axiom": "SprinklingExpectedCountHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:236",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:249",
       "proof_preview": "SprinklingExpectedCountHolds.placeholder"
     },
     {
       "theorem": "myrheimMeyerDimension",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 298,
+      "line": 311,
       "axiom": "MyrheimMeyerDimensionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:296",
-      "proof_preview": "MyrheimMeyerDimensionHolds.placeholder                                                               opaque MyrheimMeyer2dHolds : Prop"
-    },
-    {
-      "theorem": "myrheimMeyer_2d",
-      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 316,
-      "axiom": "MyrheimMeyer2dHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:306",
-      "proof_preview": "MyrheimMeyer2dHolds.placeholder"
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:309",
+      "proof_preview": "MyrheimMeyerDimensionHolds.placeholder"
     },
     {
       "theorem": "mera_entanglement_area_law",
@@ -242,14 +234,6 @@
       "axiom": "gribov_no_global_gauge_axiom",
       "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:695",
       "proof_preview": "gribov_no_global_gauge_axiom \u03c4 h\u03c4 hG"
-    },
-    {
-      "theorem": "anomaly_cancels_spin10_spinor",
-      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 369,
-      "axiom": "Spin10SpinorAnomalyFreeHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/GUT/AnomalyCancellation.lean:362",
-      "proof_preview": "Spin10SpinorAnomalyFreeHolds.placeholder"
     },
     {
       "theorem": "patiSalam_spin_isomorphism",

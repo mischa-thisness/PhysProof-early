@@ -1,12 +1,20 @@
 {
-  "generated": "2026-10-26T01:15:46.656831+00:00",
-  "census_current": true,
+  "generated": "2026-11-01T16:50:38.924560+00:00",
+  "census_current": false,
   "census_generated": "2026-10-26T01:15:31.236715+00:00",
-  "census_reasons": [],
+  "census_reasons": [
+    "incomplete input inventory",
+    "source/pins/dependencies/toolchain/artifact content binding differs or is absent",
+    "invalid or inconsistent census/pure payload",
+    "census sibling content ID mismatch",
+    "incomplete compiled declaration/module coverage",
+    "pure declarations lack exact declaring modules",
+    "954 .lean newer than its .ilean, 0 missing .ileans"
+  ],
   "counts": {
-    "genuine": 565,
+    "genuine": 567,
     "specified": 21,
-    "axiom_discharged": 64,
+    "axiom_discharged": 62,
     "vacuous": 3,
     "warrant_empty": 0,
     "inhabitation_only": 7,
@@ -18,8 +26,37 @@
     "open": 8,
     "other": 32
   },
+  "proof_form_counts": {
+    "genuine": 567,
+    "specified": 21,
+    "axiom_discharged": 62,
+    "vacuous": 3,
+    "warrant_empty": 0,
+    "inhabitation_only": 7,
+    "sorry_transitive": 7,
+    "stale": 159,
+    "stuck": 0,
+    "ready": 0,
+    "blocked": 0,
+    "open": 8,
+    "other": 32
+  },
+  "proof_form_headline_done": 650,
+  "evidence_status": "unverified",
+  "counts_complete": false,
+  "confirmed_headline_done": null,
+  "confirmed_genuine_count": null,
+  "headline_done_scope": "Legacy raw proof-form work tracking: genuine + specified + axiom_discharged; not compiled evidence or certification.",
+  "confirmed_headline_done_scope": "Current-census admission-free subset; permits disclosed nonstandard axioms except sorryAx. Not selected-kernel or scientific certification.",
+  "honest_genuine_count_scope": "Legacy raw source-form genuine residual; not an axiom-free or kernel-verified claim.",
+  "confirmed_genuine_count_scope": "Source-form genuine with only standard axioms in the current compiled census; not independent replay.",
+  "kernel_certification": "not-assessed-by-classifier",
+  "unverified_done_count": 650,
+  "incomplete_done_count": 0,
+  "census_impure_genuine_count": 0,
+  "source_to_artifact_correspondence": "not-established-by-census",
   "total_declarations": 866,
-  "honest_genuine_count": 565,
+  "honest_genuine_count": 567,
   "headline_done": 650,
   "warrant_empty_excluded": 0,
   "inhabitation_only_excluded": 7,
@@ -81,6 +118,6 @@
     "warrant_empty": "transitive axiom closure contains a currently-declared kernel-refuted axiom (.refuted-axioms.json \u00d7 .axiom-closure-census.json; refutation artifacts excluded) \u2014 the proof form may be genuine, the warrant is void; excluded from the headline (s888, D3a)",
     "inhabitation_only": "curated .inhabitation-only.json registry (s858 Bucket-C triage): constant witness AND statement admits no failing input \u2014 closes by inhabiting the type, not by establishing the content; excluded from the headline (s888, D3b / prop-2026-08-20-002)",
     "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) \u2014 excluded from the headline",
-    "genuine": "default: proof does actual work (or at least typechecks without the above red flags)"
+    "genuine": "raw source proof-form residual, not a proof certificate; current census and independent release evidence are separate requirements"
   }
 }
