@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "task": "claude-agent-mailbox-review-2026-10-31",
+  "reviewer": "Claude Code reviewer (Opus 5.5)",
+  "subject": {
+    "task": "agent-mailbox-2026-10-30",
+    "branch": "codex/agent-mailbox-2026-10-30",
+    "head": "5821903065c2d93f5ac8b84b09056e0384ac58e5",
+    "tree": "7a316c14808bd7445f8b5a269e964fad38fcd903",
+    "signature": "G",
+    "base": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+    "base_is_ancestor": true
+  },
+  "live_runtime": {
+    "path": "~/.local/share/physproof-agent-mailbox/agent-mailbox.py",
+    "sha256": "f325f632474cfebfa44ad26592499d1a069e63add931f38b4833d59909878337",
+    "committed_sha256": "f325f632474cfebfa44ad26592499d1a069e63add931f38b4833d59909878337",
+    "identical": true
+  },
+  "submitted_tests": {
+    "command": "python3 tests/test-agent-mailbox.py (scratch export of the head, Python 3.14.8)",
+    "ran": 23,
+    "result": "OK"
+  },
+  "method": {
+    "reviewers": 6,
+    "lenses": [
+      "correctness",
+      "trust",
+      "routing",
+      "host-side-effects",
+      "secrets-data",
+      "contract"
+    ],
+    "skeptics_per_finding": 3,
+    "survival_rule": "at least 2 of 3 skeptics could not refute",
+    "findings": 34,
+    "survived": 28,
+    "refuted": [
+      "contract/C9",
+      "correctness/F2",
+      "routing/R3",
+      "secrets-data/SD-4",
+      "trust/F3",
+      "trust/F5"
+    ],
+    "survived_ids": [
+      "contract/C1",
+      "contract/C2",
+      "contract/C3",
+      "contract/C4",
+      "contract/C5",
+      "contract/C6",
+      "contract/C7",
+      "contract/C8",
+      "correctness/F1",
+      "correctness/F3",
+      "correctness/F4",
+      "host-side-effects/HSE-1",
+      "host-side-effects/HSE-2",
+      "host-side-effects/HSE-3",
+      "host-side-effects/HSE-4",
+      "routing/R1",
+      "routing/R2",
+      "routing/R4",
+      "routing/R5",
+      "secrets-data/SD-1",
+      "secrets-data/SD-2",
+      "secrets-data/SD-3",
+      "secrets-data/SD-5",
+      "secrets-data/SD-6",
+      "trust/F1",
+      "trust/F2",
+      "trust/F4",
+      "trust/F6"
+    ]
+  },
+  "live_state_access": "read-only (sqlite mode=ro; no send, ack, init or hook against the live state directory)",
+  "claude_background_wake_test": {
+    "harness": "Claude Code thread in a claude.ai Project, Remote Control on legion-cachy",
+    "command": "sleep 780 run with the Bash tool run_in_background option; the thread ended its turn while it ran",
+    "started": "2026-10-31T03:03:14Z",
+    "exited": "2026-10-31T03:16:14Z",
+    "exit_code": 0,
+    "result": "the idle thread was resumed by the harness when the command exited (13 minutes, longer than the ~10-minute reaping noted in earlier memory)"
+  }
+}
