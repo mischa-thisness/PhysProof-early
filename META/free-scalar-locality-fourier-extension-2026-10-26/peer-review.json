@@ -1,0 +1,47 @@
+{
+  "reviewer": "Codex root independent reviewer",
+  "timestamp": "2026-10-26T21:34:38.468893+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-fourier-extension-2026-10-26",
+  "base": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "sources": {
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean": {
+      "sha256": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f",
+      "lines": 765
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": {
+      "sha256": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+      "lines": 385
+    }
+  },
+  "validation_sha256": "4a8937ab24599aa4e02792e09156ebd2c2a41380368076ce696fb712f8d9adb9",
+  "report_sha256": "90d72f626f21cb3830f43dee1e46751b8a26b816c7791cfb80361ea1c46aad86",
+  "result": "PASS",
+  "mathematical_review": "Read all765 generic and385 application lines; primary Fourier reconstruction, contour, derivative-series and identity-theorem APIs checked. Earned actual bounded-region slices, fixed sigma/8 joint domain, power trick removes prefactor without domain shrinkage. Actual covariance real boundary, exact norm product, complex sine chart derivative invertible through actual timelike-basis inverse. No ambient nonlinear chart inverse, open-tube matching, arbitrary-region HK or OS claim. Controls include actual positive-variance local pair, monomial, zero and full-product-strip counterexample.",
+  "verified": {
+    "input_sha256": 158,
+    "compiler_artifact_sha256": 6,
+    "base_and_current_files": 2658,
+    "attempts": 24
+  },
+  "evidence_documents": 13,
+  "guard_count": 93,
+  "printed_standard_closures": 18,
+  "anonymous_instances": "Three genuine normalized Haar local instances separately inventoried; usages closed in named exports.",
+  "dependency_pins_clean": 10,
+  "generic_prior_review": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/fourier-generic-source-review.json",
+    "sha256": "4e991bc1b4a91dd14c0740f7e510f3b4791baf6282cfc2a105b08264312b17f6"
+  },
+  "evidence_binding_stage": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/fourier-evidence-binding-stage.json",
+    "sha256": "503ecc6a543439bd2e0daf0a55aaff9b9b6552b85ef552127c952943c6546168"
+  },
+  "amendment": "Report now names Claude integrator; prior bytes retained externally. No Lean change or rebuild.",
+  "limits": [
+    "No old axiom or source modified; no signature weakened.",
+    "Generic Fourier construction earns contour/Fubini/sign/normalization, summability, real boundary, full joint complex Frechet differentiability and exact C via fixed-domain powers/uniqueness.",
+    "Actual bounded-region covariance is extended in a smaller sine-chart polystrip with exact operator-norm product, actual real translation boundary, and earned derivative invertibility. No separated cross coefficient claimed nonzero.",
+    "Ambient inverse construction, matching with original open future/past tubes, global quantitative propagation, arbitrary-region uniform HK and generic OS reconstruction remain open.",
+    "Incremental targeted private wrapper build, not cache-free clean replay. Root owns integration/full canonical validation/publication."
+  ]
+}

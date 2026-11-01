@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-10-26T22:01:28.639165+00:00",
+  "queries": {
+    "HKTheory.hasMassGap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "HKTheory.hasMassGap",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  def HKTheory.hasMassGap: no recorded attempts\n",
+      "stderr": ""
+    },
+    "borchers_wightman_hk_gap_transfer": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'os_reconstruction_with_mass_gap_and_nontriviality_axiom'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  },
+  "interpretation": "No recorded attempts and a missing sorry-database entry are distinct; neither implies absence of historical construction. Exact predecessor and its documented previous attempts remain the dependency evidence. Original HK arbitrary-region quantifier order and generic OS pause are unchanged."
+}
