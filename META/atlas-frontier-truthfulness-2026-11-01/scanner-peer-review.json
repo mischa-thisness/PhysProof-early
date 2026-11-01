@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex Atlas frontier truthfulness worker",
+  "reviewed_worktree": "/home/mischa/.codex/worktrees/decl-index-unicode-2026-11-01/PhysProof",
+  "source_sha256": "ce823c960e0d3c60622a3548fabacb754a308d75e61764e4a5cf18a914bebf63",
+  "review_kind": "Read-only working-tree adversarial review; no Lean build or compilation",
+  "findings": [
+    {
+      "case": "multiline escaped identifier contains a theorem-looking line",
+      "before": "Produced ghost theorem at line2",
+      "after": "Only following real theorem indexed at line4",
+      "resolution": "Whole multiline escaped token blanked while preserving newlines"
+    },
+    {
+      "case": "identifier ending in r adjacent to ordinary quoted string with escaped quote",
+      "before": "Read suffix r as raw-string prefix and omitted following real theorem",
+      "after": "Definition and following theorem both indexed",
+      "resolution": "Raw-prefix boundary checks preserve qualified/identifier suffix before ordinary string parsing"
+    }
+  ],
+  "validation": {
+    "tests": "PYTHONDONTWRITEBYTECODE=1 python3 tests/decl-index.py",
+    "result": "10 tests passed",
+    "diff_check": "git diff --check passed",
+    "pinned_parser": "leanprover/lean4:v4.36.0-rc2 Init/Meta/Defs.lean and Lean/Parser/Basic.lean inspected"
+  },
+  "remaining_limits": [
+    "Lexical source navigation does not model elaborated names, macro-generated declarations or all multiline command forms.",
+    "The pinned char parser uses exactly four hexadecimal digits after a unicode escape; current CHAR_RE brace escape mismatch was reported as a nonblocking lexical-fidelity detail without observed source population effect.",
+    "No further blocker in this bounded review; not an independent compiler/parser execution."
+  ]
+}

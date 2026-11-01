@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T23:46:41.639426+00:00",
+  "generated": "2026-11-01T23:24:24.312815+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -119,7 +119,7 @@
       "severity": "medium",
       "kind": "claim_without_resolvable_type",
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 109,
+      "line": 108,
       "claim_phrase": "at the type level",
       "claim_excerpt": "te \ud835\udd24-valued 2-form on `Fin 4`-indexed spacetime: a `Fin 4 \u00d7 Fin 4` family of Lie-algebra coordinate tuples, intended to be antisymmetric in its two spacetime indices (the antisymmetry is not enforced at the type level so that `dAt` and `Fcurv` may be defined first and have their antisymmetry derived). -/",
       "backing_type": null,
@@ -189,7 +189,7 @@
       "severity": "medium",
       "kind": "claim_without_resolvable_type",
       "file": "PhysProof/Linter.lean",
-      "line": 78,
+      "line": 80,
       "claim_phrase": "at compile time",
       "claim_excerpt": "/-! # PhysProof Compile-Time Linters Three linters for catching integrity issues at compile time: ## `vacuousDecl` (enabled by default) Catches declarations with vacuous conclusions: - Conclusion is literally `True` - Existential with `True` body: `\u2203 x, True` - Structure field typed as `True` Ma",
       "backing_type": null,
@@ -517,11 +517,11 @@
       "severity": "informational",
       "kind": "disclosed_placeholder_type",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 179,
+      "line": 181,
       "claim_phrase": null,
       "claim_excerpt": null,
       "backing_type": "YMConfigSpace",
-      "backing_type_site": "PhysProof/Targets/MassGapFromOS.lean:179",
+      "backing_type_site": "PhysProof/Targets/MassGapFromOS.lean:181",
       "backing_kind": "def",
       "backing_body": "GaugeField (EuclideanSpace \u211d (Fin 4))",
       "why": "parameter(s) G do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
@@ -688,7 +688,7 @@
       "name": "YMConfigSpace",
       "kind": "def",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 179,
+      "line": 181,
       "rigidity": "decorative",
       "phantom_params": [
         {
@@ -704,13 +704,13 @@
     }
   ],
   "stats": {
-    "files_scanned": 1033,
-    "type_formers_found": 745,
+    "files_scanned": 1116,
+    "type_formers_found": 750,
     "decorative_type_formers": 8,
     "enforcement_claims_found": 29,
     "claims_corroborated_by_rigid_type": 10,
     "claims_unresolvable": 19,
-    "parse_failures": 215,
+    "parse_failures": 222,
     "parse_failures_typelike": 8,
     "critical": 0,
     "high": 1,

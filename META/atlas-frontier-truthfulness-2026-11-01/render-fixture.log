@@ -1,0 +1,110 @@
+(node:3193652) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+data dir: /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/tests/fixtures/atlas
+out dir:  /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/src/atlas/main.js --bundle --format=iife --minify --charset=ascii --target=es2022 --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture/atlas.dev.js
+
+  ...las-frontier-truthfulness-2026-11-01/render-fixture/atlas.dev.js  245.3kb
+
+⚡ Done in 11ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/src/glossary/main.js --bundle --format=iife --minify --charset=ascii --target=es2022 --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture/glossary-tooltips.js
+
+  ...tier-truthfulness-2026-11-01/render-fixture/glossary-tooltips.js  465.6kb
+
+⚡ Done in 21ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture/_entry.mjs --bundle --platform=node --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture/_emit.cjs
+
+  .../atlas-frontier-truthfulness-2026-11-01/render-fixture/_emit.cjs  130.2kb
+
+⚡ Done in 4ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture/_emit2.mjs --bundle --platform=node --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture/_emit2.cjs
+
+  .../atlas-frontier-truthfulness-2026-11-01/render-fixture/_emit2.cjs  25.1kb
+
+⚡ Done in 3ms
+bundled in 928 ms: 251193 chars js, 105885 chars html
+  PASS  html has doctype + script tag
+  PASS  html preloads the boot chain (script + manifest + bin)  — 4 preload links
+manifest hash 58a9dfa82d7d: 11 nodes, 8 edges, 7 star edges, 2 regions
+scrubbed from the browser env: VK_LOADER_DRIVERS_SELECT=*nvidia*
+  GL tier under angle-swiftshader: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  GL tier under smoke-flags: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+using flag set: angle-swiftshader
+  PASS  window.__atlas.ready resolved  — TTI 518 ms
+  PASS  debug.gl === webgl2  — webgl2
+  status text: ""
+  PASS  sample().lit > 0  — lit=323
+  stats: {"fps":2,"p50":22.200000002980232,"p95":22.200000002980232,"draws":4,"band":0,"scale":0.28,"labels":3,"N":11,"E":8,"SE":7,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+  PASS  labels() >= 2 (band 0)  — 3 labels
+  PASS  workspace starts with the region index and a clear overview title  — {"regions":2,"heading":"The landscape of a proof","technical":"none","title":"Proof Atlas — PhysProof"}
+  PASS  stationary close-up renders no idle frames  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":4,"N":11}
+  PASS  hover reuses the pick buffer; camera movement rebuilds it  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":4,"N":11}
+  PASS  close-up skips invisible density hulls and narrows label candidates  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":4,"N":11}
+  SOFT  inspect header carries the node’s map glyph (hollow ring for a permanent gap)  — null
+  PASS  inspect glyph follows the shared shape table (star for an axiom)  — {"ink":324,"word":"Map glyph: four-pointed star"}
+  PASS  load waterfall is attributed by performance marks  — {"manifestMs":45,"binMs":0,"parseMs":1,"gpuBuildMs":41,"firstFrameAt":200}
+  PASS  every glossable term resolves in the shared glossary reader  — 16 terms; unresolved []
+  PASS  a glossable term opens the shared popup with its entry’s definition on focus, Esc closes it, and the Atlas has no popover of its own  — {"id":"bedrock","open":true,"title":"bedrock (Mathlib and Lean core)","definition":"559 chars","expanded":"true","legacy":false,"closed":true} of 16 terms
+  PASS  kind lens swaps the legend to the shapes group  — {"firstGroup":"What each shape means (kind)","rows":11}
+  PASS  title block: DWG + SCALE + REV are live, non-empty  — dwg="DWG PP-58a9dfa8" scale="1 STEP = 62 PX" rev="851" rows=8
+  PASS  technical drawing keeps its legend on the sheet  — visible=true chars=1522
+  PASS  general notes are on the sheet  — visible=true chars=494
+  SOFT  frontier count > 0  — 0 dependency-review candidates
+  PASS  at least one dimension figure drawn  — {"zone":1,"band":5,"cut":2,"dim":2}
+  PASS  zone grid names the bedrock core  — BEDROCK/0
+  PASS  no manifest callouts → plate strip stays hidden  — callouts=0 platesVisible=false
+  PASS  no manifest revisions → revision table stays hidden  — visible=false
+  label pass (band 0): last 0.30 ms  p50 0.30 ms  p95 0.60 ms over 11 passes
+  PASS  empirical layer is on exactly when the manifest carries validation  — {"on":false,"manifest":false}
+  PASS  no validation block: no marks group, 8 title rows, 6 notes, 2-line tooltip  — {"rows":0,"dts":8,"notes":6}
+  PASS  band 1 renders  — {"band":1,"labels":2,"lit":1497}
+  label pass (band 1): p50 0.20 ms  p95 0.20 ms
+  PASS  band 2 renders with a selection  — {"band":2,"labels":2,"lit":12296,"inspect":840}
+  label pass (band 2): p50 0.50 ms  p95 0.50 ms
+  PASS  selection draws a radial dimension to the bedrock  — {"sel":1,"seldim":1}
+  PASS  inspect(i) over 300 random decls never throws, non-empty  — ok=7 empty=0 threw=0 | statedefinitiona definitiondef×Atlas › Toy Physics › Q.lean › stateSource statement excerptloading…This source excerpt i
+  PASS  no validation block: the inspect panel carries no empirical section  — {"touches":false,"mark":false}
+  PASS  time-lapse + strata layouts render  — {"l1":12293,"l2":2325}
+  scripted pan: 57 rAF ticks in 1500 ms (~38.0 fps), renderer p50 0.7 ms p95 1.1 ms
+  PASS  no console errors / pageerrors
+  PASS  ?stage=blueprint boots on the blueprint stage  — {"stage":"blueprint","dataStage":"blueprint"}
+  PASS  blueprint title block says STAGE: BLUEPRINT  — Proof AtlasDWG PP-58a9dfa8SCALE1 STEP = 62 PXSHEETHONESTYBAND0 CONTINENTSSTAGEBLUEPRINTZON
+  PASS  blueprint stage paints a different ground than the galaxy  — blueprint rgb(23,54,84) vs galaxy rgb(13,13,13)
+  PASS  blueprint stage still renders the drawing  — {"lit":10539,"labels":3}
+  PASS  no console errors on the blueprint stage
+  PASS  ?book=1 opens the book as a real split view  — {"vis":true,"split":true,"stageW":1000}
+  PASS  the book has one chapter per continent  — 2 chapters vs 2 regions
+  PASS  no manifest pathways → no routes section  — 0
+  PASS  a chapter opens with its schedule table and module sections  — {"rows":1,"mods":1,"lms":4,"filled":4}
+  PASS  landmark statements arrive from the detail shard  — 4/4 filled
+  PASS  scrolling the book flies the camera without touching history  — {"moved":true,"scrollTop":415,"focusInURL":false}
+  PASS  selecting a continent on the map turns the book to its chapter  — {"before":0,"after":618,"open":true}
+  PASS  no validation block: no chapter carries a ledger  — {"on":false,"r":-1,"ledgers":0,"rows":0,"tightest":0,"fails":0,"quoted":0,"doms":0,"conf":false,"breaks":false}
+  PASS  no console errors with the book open
+  PASS  ?lens=empirical without the layer coerces to honesty and says so  — {"lens":"purity","gl":0,"status":"This atlas carries no experimental data — showing honesty instead."}
+  PASS  no console errors under the empirical lens
+  PASS  search arrows expose an active option to assistive technology  — {"expanded":"true","active":"atlas-hit-0"}
+  PASS  search selects a region and updates the visible and browser titles  — {"focus":"r:toy-analysis","title":"Toy Analysis — Proof Atlas · PhysProof","heading":"Toy Analysis"}
+  PASS  empty search is explained and Escape preserves the selection
+  PASS  Tab leaves search for the next native control  — atlas-btn-explore
+  PASS  reloading a fitted camera restores its view instead of chasing its zone  — -471.4,-39.3,0.280 -> -471.4,-39.3,0.280
+  PASS  ambient motion respects the reduced-motion preference
+  PASS  technical drawing is optional and reversible
+  PASS  phone colour menu stays inside the viewport  — {"left":72.65625,"right":362.65625,"bottom":385,"top":155,"width":390,"height":844}
+  PASS  phone View menu stays inside the viewport  — {"left":93.6875,"right":343.6875,"bottom":683,"top":159,"width":390,"height":844}
+  PASS  choosing a phone region closes the explorer and opens its inspector  — {"closed":true,"focus":"r:toy-analysis"}
+  PASS  phone selection is framed above the bottom inspector  — {"x":195,"y":164.7265625,"panelTop":261.453125,"width":390}
+  PASS  landscape View options remain reachable within the screen  — {"left":121.6875,"right":371.6875,"bottom":375,"top":105,"width":844,"height":390}
+  PASS  workspace controls produce no console errors
+  PASS  #atlas-fallback visible with > 200 chars when WebGL is disabled  — gl=none len=1389
+  PASS  no errors in fallback mode
+
+GL tiers: {"angle-swiftshader":"webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","smoke-flags":"webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+62/64 checks passed (2 soft)
+screenshots in /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-fixture

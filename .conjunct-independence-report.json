@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T23:46:26.478191+00:00",
+  "generated": "2026-11-01T23:24:20.092981+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -263,6 +263,78 @@
         "searchable_conjuncts": 4,
         "not_applicable": 0,
         "verdict": "independence NOT established \u2014 0/4 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "HasStripSlices",
+      "file": "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+      "line": 136,
+      "kind": "prop-def",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "binders_stripped": 2,
+      "conjunct_heads": [
+        "Function.Periodic",
+        "AnalyticOnNhd",
+        null,
+        "F"
+      ],
+      "conjuncts": [
+        "Function.Periodic F 1",
+        "AnalyticOnNhd \u2102 F (closedStrip \u03c3)",
+        "(\u2200 z \u2208 closedStrip \u03c3, \u2016F z\u2016 \u2264 C)",
+        "\u2200 t : \u211d, F t = g (i.insertNth (t : UnitAddCircle) \u03b8)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "Function.Periodic",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "AnalyticOnNhd",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "nonanalytic_control",
+            "file": "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean",
+            "line": 249,
+            "instance": "\u2102"
+          }
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "F",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "bellPair_not_classical",
+            "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+            "line": 584,
+            "instance": null
+          }
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 2,
+        "searchable_conjuncts": 3,
+        "not_applicable": 1,
+        "verdict": "independence NOT established \u2014 2/3 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak"
@@ -539,7 +611,7 @@
     {
       "name": "GaussianMeasure",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 558,
+      "line": 561,
       "kind": "structure-fields",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -596,7 +668,7 @@
     {
       "name": "ReflectionPositive",
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-      "line": 215,
+      "line": 229,
       "kind": "structure-fields",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -663,7 +735,7 @@
     {
       "name": "IsTraceClass",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 198,
+      "line": 199,
       "kind": "prop-def",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -761,9 +833,15 @@
         {
           "conjunct": 1,
           "head": "IsProbabilityMeasure",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 1,
+          "witness": {
+            "name": "no_counting_volume_law_above_one",
+            "file": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+            "line": 100,
+            "instance": "\u03bc"
+          }
         },
         {
           "conjunct": 2,
@@ -775,10 +853,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 2,
         "not_applicable": 1,
-        "verdict": "independence NOT established \u2014 0/2 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/2 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -967,9 +1045,15 @@
         {
           "conjunct": 0,
           "head": "IsProbabilityMeasure",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "no_counting_volume_law_above_one",
+            "file": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+            "line": 100,
+            "instance": "\u03bc"
+          }
         },
         {
           "conjunct": 1,
@@ -1008,10 +1092,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 1,
+        "any_negation": 2,
         "searchable_conjuncts": 3,
         "not_applicable": 2,
-        "verdict": "independence NOT established \u2014 1/3 conjuncts have a bare negation witness, none with the siblings established alongside"
+        "verdict": "independence NOT established \u2014 2/3 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak"
@@ -1217,9 +1301,15 @@
         {
           "conjunct": 0,
           "head": "MeasurableSet",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 3,
+          "witness": {
+            "name": "simultaneous_all_regions_false",
+            "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean",
+            "line": 261,
+            "instance": "A"
+          }
         },
         {
           "conjunct": 1,
@@ -1252,10 +1342,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 4,
         "not_applicable": 1,
-        "verdict": "independence NOT established \u2014 0/4 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/4 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -1494,9 +1584,15 @@
         {
           "conjunct": 0,
           "head": "MeasurableSet",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 3,
+          "witness": {
+            "name": "simultaneous_all_regions_false",
+            "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean",
+            "line": 261,
+            "instance": "A"
+          }
         },
         {
           "conjunct": 1,
@@ -1529,10 +1625,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 4,
         "not_applicable": 1,
-        "verdict": "independence NOT established \u2014 0/4 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/4 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -1599,7 +1695,7 @@
     {
       "name": "ProjectionValuedMeasure4",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5081,
+      "line": 5080,
       "kind": "structure-fields",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -1726,7 +1822,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2871,
+            "line": 2870,
             "instance": "ratProjection"
           }
         }
@@ -1863,7 +1959,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2871,
+            "line": 2870,
             "instance": "ratProjection"
           }
         }
@@ -2253,7 +2349,7 @@
           "witness": {
             "name": "inertSystem_not_A1Rich",
             "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
-            "line": 412,
+            "line": 416,
             "instance": "inertSystem"
           }
         },
@@ -3277,7 +3373,7 @@
     {
       "name": "InterlaceData",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2347,
+      "line": 2350,
       "kind": "prop-def",
       "advertised_arity": 5,
       "top_level_arity": 6,
@@ -3390,7 +3486,7 @@
           "witness": {
             "name": "nonHermitian_control",
             "file": "PhysProof/Foundations/ComputableAnalysis/EncodedGaussianMatrix.lean",
-            "line": 476,
+            "line": 480,
             "instance": null
           }
         },
@@ -4085,7 +4181,7 @@
     {
       "name": "LorentzianManifold",
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 112,
+      "line": 115,
       "kind": "structure-fields",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -4116,39 +4212,39 @@
           "conjunct": 1,
           "head": "causalOrder",
           "grade": "negation_only",
-          "siblings_established": 0,
+          "siblings_established": 2,
           "siblings_total": 3,
           "witness": {
-            "name": "spacelikePairSpacetime_has_spacelike_pair",
-            "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-            "line": 396,
-            "instance": "x"
+            "name": "twoPoint_control",
+            "file": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+            "line": 155,
+            "instance": null
           }
         },
         {
           "conjunct": 2,
           "head": "causalOrder",
           "grade": "negation_only",
-          "siblings_established": 0,
+          "siblings_established": 2,
           "siblings_total": 3,
           "witness": {
-            "name": "spacelikePairSpacetime_has_spacelike_pair",
-            "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-            "line": 396,
-            "instance": "x"
+            "name": "twoPoint_control",
+            "file": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+            "line": 155,
+            "instance": null
           }
         },
         {
           "conjunct": 3,
           "head": "causalOrder",
           "grade": "negation_only",
-          "siblings_established": 0,
+          "siblings_established": 2,
           "siblings_total": 3,
           "witness": {
-            "name": "spacelikePairSpacetime_has_spacelike_pair",
-            "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-            "line": 396,
-            "instance": "x"
+            "name": "twoPoint_control",
+            "file": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+            "line": 155,
+            "instance": null
           }
         },
         {
@@ -4233,6 +4329,126 @@
         "positive"
       ],
       "total_fields": 6
+    },
+    {
+      "name": "MyrheimMeyer2dHolds",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 335,
+      "kind": "prop-def",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "binders_stripped": 1,
+      "conjunct_heads": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conjuncts": [
+        "(D.law.prod D.law) {p | Precedes p.1 p.2 \u2228 Precedes p.2 p.1} = 1/2",
+        "(\u2200 n : \u2115, 2 \u2264 n \u2192 (\u222b \u03c9, Diamond.causalFraction \u03c9 \u2202D.iidLaw n) = 1/2)",
+        "(\u2200 r : \u211d\u22650, (\u222b \u03c9, MyrheimMeyerPoisson.pairCount \u03c9 \u2202MyrheimMeyerPoisson.poissonLaw D r) = (r:\u211d)^2/4)",
+        "(\u2200 r : \u211d\u22650, (\u222b \u03c9, MyrheimMeyerPoisson.fraction \u03c9 \u2202MyrheimMeyerPoisson.poissonLaw D r) = (1-Real.exp (-(r:\u211d))*(1+r))/2)",
+        "(\u2200 r : \u211d\u22650, 0 < r \u2192 (\u222b \u03c9, MyrheimMeyerPoisson.fraction \u03c9 \u2202ProbabilityTheory.cond (MyrheimMeyerPoisson.poissonLaw D r) (Set.Ici 2 \u00d7\u02e2 (Set.univ : Set (\u2115 \u2192 Event))"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 0,
+        "not_applicable": 5,
+        "verdict": "arity not auditable \u2014 no conjunct is a named predicate that could be negated elsewhere"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "supportCondition",
+      "file": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+      "line": 28,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "x.1.2.2",
+        "x.2.2.1",
+        "x.2.2.2"
+      ],
+      "conjuncts": [
+        "x.1.2.2 = x.1.2.1 - x.1.1 + 2 * x.1.1",
+        "x.2.2.1 = x.1.2.1 - x.1.1 + x.2.1",
+        "x.2.2.2 = x.1.2.1 - x.1.1 + 2 * x.2.1"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "x.1.2.2",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "x.2.2.1",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "x.2.2.2",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 3,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
     },
     {
       "name": "DensityOperator",
@@ -4402,7 +4618,7 @@
     {
       "name": "QDarwinismSetup",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 198,
+      "line": 199,
       "kind": "structure-fields",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -4469,7 +4685,7 @@
     {
       "name": "PureGlobalState",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 612,
+      "line": 613,
       "kind": "structure-fields",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -4581,9 +4797,111 @@
       "total_fields": 7
     },
     {
+      "name": "LocalPointerFixed",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "line": 155,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "pointerDephase",
+        "pointerDephase",
+        "pointerDephase"
+      ],
+      "conjuncts": [
+        "pointerDephase (firstFragment \u03c1) = firstFragment \u03c1",
+        "pointerDephase (secondFragment \u03c1) = secondFragment \u03c1",
+        "pointerDephase (thirdFragment \u03c1) = thirdFragment \u03c1"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "pointerDephase",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "pointerDephase",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "pointerDephase",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 3,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "OriginalLocalSaturation",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "line": 177,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "qMutualInfo",
+        "qMutualInfo",
+        "qMutualInfo"
+      ],
+      "conjuncts": [
+        "qMutualInfo (firstFragment \u03c1) = S\u1d65\u2099 \u03c1.traceRight",
+        "qMutualInfo (secondFragment \u03c1) = S\u1d65\u2099 \u03c1.traceRight",
+        "qMutualInfo (thirdFragment \u03c1) = S\u1d65\u2099 \u03c1.traceRight"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "qMutualInfo",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "qMutualInfo",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "qMutualInfo",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 3,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "ActiveOrthogonal",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
-      "line": 304,
+      "line": 306,
       "kind": "prop-def",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -4674,7 +4992,7 @@
           "witness": {
             "name": "identical_active_control",
             "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
-            "line": 579,
+            "line": 578,
             "instance": "fairWeights"
           }
         },
@@ -4687,7 +5005,7 @@
           "witness": {
             "name": "identical_active_control",
             "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
-            "line": 579,
+            "line": 578,
             "instance": "fairWeights"
           }
         },
@@ -5146,7 +5464,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2871,
+            "line": 2870,
             "instance": "ratProjection"
           }
         },
@@ -5445,9 +5763,15 @@
         {
           "conjunct": 0,
           "head": "IsOpen",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 1,
+          "witness": {
+            "name": "trivial_subgroup_not_open",
+            "file": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+            "line": 406,
+            "instance": null
+          }
         },
         {
           "conjunct": 1,
@@ -5466,10 +5790,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 2,
         "not_applicable": 1,
-        "verdict": "independence NOT established \u2014 0/2 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/2 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -5693,9 +6017,15 @@
         {
           "conjunct": 0,
           "head": "IsOpen",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "trivial_subgroup_not_open",
+            "file": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+            "line": 406,
+            "instance": null
+          }
         },
         {
           "conjunct": 1,
@@ -5759,10 +6089,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 4,
+        "any_negation": 5,
         "searchable_conjuncts": 6,
         "not_applicable": 0,
-        "verdict": "independence NOT established \u2014 4/6 conjuncts have a bare negation witness, none with the siblings established alongside"
+        "verdict": "independence NOT established \u2014 5/6 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -5919,7 +6249,7 @@
           "witness": {
             "name": "unconditional_affine_phase_fails",
             "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
-            "line": 271,
+            "line": 272,
             "instance": null
           }
         },
@@ -5932,7 +6262,7 @@
           "witness": {
             "name": "unconditional_affine_phase_fails",
             "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
-            "line": 271,
+            "line": 272,
             "instance": null
           }
         },
@@ -6021,7 +6351,7 @@
           "witness": {
             "name": "not_continuous_ratProjection",
             "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
-            "line": 2871,
+            "line": 2870,
             "instance": "ratProjection"
           }
         },
@@ -6204,7 +6534,7 @@
     {
       "name": "IsRestTransport",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 376,
+      "line": 377,
       "kind": "prop-def",
       "advertised_arity": 8,
       "top_level_arity": 8,
@@ -6267,7 +6597,7 @@
           "witness": {
             "name": "constI_not_restsAtEnds",
             "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-            "line": 863,
+            "line": 864,
             "instance": null
           }
         },
@@ -6306,7 +6636,7 @@
           "witness": {
             "name": "no_hasDerivWithinAt_of_seam_velocity_mismatch",
             "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-            "line": 830,
+            "line": 831,
             "instance": null
           }
         }
@@ -6339,7 +6669,7 @@
     {
       "name": "IsTransport",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 681,
+      "line": 682,
       "kind": "prop-def",
       "advertised_arity": 6,
       "top_level_arity": 6,
@@ -6417,7 +6747,7 @@
           "witness": {
             "name": "no_hasDerivWithinAt_of_seam_velocity_mismatch",
             "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-            "line": 830,
+            "line": 831,
             "instance": null
           }
         }
@@ -6435,7 +6765,7 @@
     {
       "name": "IsTransportOn",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1094,
+      "line": 1095,
       "kind": "prop-def",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -6504,7 +6834,7 @@
           "witness": {
             "name": "no_hasDerivWithinAt_of_seam_velocity_mismatch",
             "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-            "line": 830,
+            "line": 831,
             "instance": null
           }
         }
@@ -6522,7 +6852,7 @@
     {
       "name": "PlanarConnection",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1800,
+      "line": 1801,
       "kind": "structure-fields",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -6935,9 +7265,60 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "Spin10SpinorAnomalyFreeHolds",
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 335,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 1,
+      "conjunct_heads": [
+        "Module.finrank",
+        "Representation.IsIrreducible",
+        "Matrix.trace"
+      ],
+      "conjuncts": [
+        "Module.finrank \u2102 (EuclideanSpin10Spinor.chiral b) = 16",
+        "Representation.IsIrreducible (EuclideanSpin10Spinor.chiralRep b)",
+        "\u2200 A B C : EuclideanSpin10LieAction.So10, Matrix.trace (EuclideanSpin10LieAction.chiralMatrixAction b A * (EuclideanSpin10LieAction.chiralMatrixAction b B * Eucl"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "Module.finrank",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "Representation.IsIrreducible",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "Matrix.trace",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 3,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "CPTOperator",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 281,
+      "line": 283,
       "kind": "structure-fields",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -7051,7 +7432,7 @@
     {
       "name": "LocalAlgebraNet.",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 251,
+      "line": 609,
       "kind": "structure-fields",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -7108,7 +7489,7 @@
     {
       "name": "HKTheory.",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 311,
+      "line": 670,
       "kind": "structure-fields",
       "advertised_arity": 6,
       "top_level_arity": 6,
@@ -7195,7 +7576,7 @@
     {
       "name": "ExponentialClustering",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1081,
+      "line": 1530,
       "kind": "prop-def",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -7526,7 +7907,7 @@
     {
       "name": "PoincareRep",
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 868,
+      "line": 871,
       "kind": "structure-fields",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -7583,7 +7964,7 @@
     {
       "name": "OSReconstructionWithMassGapProperty",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1761,
+      "line": 1781,
       "kind": "prop-def",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -7634,7 +8015,7 @@
     {
       "name": "WightmanTheory",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 461,
+      "line": 466,
       "kind": "structure-fields",
       "advertised_arity": 13,
       "top_level_arity": 13,
@@ -7791,7 +8172,7 @@
     {
       "name": "WightmanTheory.hasClassicalLimit",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1042,
+      "line": 1047,
       "kind": "prop-def",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -8015,7 +8396,7 @@
     {
       "name": "LatticeSymmetryStatus",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 186,
+      "line": 195,
       "kind": "structure-fields",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -8088,7 +8469,7 @@
     {
       "name": "OSKernelDecomposition",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 978,
+      "line": 987,
       "kind": "structure-fields",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -8268,7 +8649,7 @@
     {
       "name": "PositivePlaqEven",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
-      "line": 669,
+      "line": 673,
       "kind": "prop-def",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -8312,6 +8693,154 @@
         "searchable_conjuncts": 1,
         "not_applicable": 2,
         "verdict": "independence NOT established \u2014 0/1 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "Patch",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean",
+      "line": 110,
+      "kind": "structure-fields",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        null,
+        null,
+        "gap",
+        null
+      ],
+      "conjuncts": [
+        "0 < gap",
+        "0 \u2264 size",
+        "\u2200 a \u2208 O, \u2200 b \u2208 shiftedRegion V center, gap ^ 2 \u2264 lorentzInner (a - b) (a - b)",
+        "\u2200 a \u2208 O, \u2200 b \u2208 shiftedRegion V center, \u2016b - a\u2016 \u2264 size"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "gap",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 1,
+        "not_applicable": 3,
+        "verdict": "independence NOT established \u2014 0/1 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak",
+      "field_names": [
+        "gap_pos",
+        "size_nonneg",
+        "separation",
+        "bound"
+      ],
+      "total_fields": 7
+    },
+    {
+      "name": "PolynomialApproximation",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+      "line": 24,
+      "kind": "prop-def",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "binders_stripped": 2,
+      "conjunct_heads": [
+        null,
+        "B",
+        null,
+        "Tendsto",
+        null
+      ],
+      "conjuncts": [
+        "0 \u2264 C",
+        "(\u2200 n, B n \u2208 FreeScalarLocalAlgebras.algebra m hm (boundedRegion O n))",
+        "(\u2200 n, \u2016B n\u2016 \u2264 C)",
+        "(\u2200 v, Tendsto (fun n => B n v) atTop (\ud835\udcdd (A v)))",
+        "(\u2200 v, Tendsto (fun n => star (B n) v) atTop (\ud835\udcdd (star A v))) set_option backward.isDefEq.respectTransparency false in"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "B",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 1,
+          "witness": {
+            "name": "even_hyperplane_block_counterexample",
+            "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalCenter.lean",
+            "line": 135,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "Tendsto",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 1,
+          "witness": {
+            "name": "offsetSample_dirac_zero_not_tendsto_sq",
+            "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+            "line": 540,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 4,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 2,
+        "searchable_conjuncts": 2,
+        "not_applicable": 3,
+        "verdict": "independence NOT established \u2014 2/2 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak"
@@ -8606,7 +9135,7 @@
           "witness": {
             "name": "block_odd_axes_not_commute",
             "file": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
-            "line": 267,
+            "line": 270,
             "instance": null
           }
         }
@@ -8896,7 +9425,7 @@
     {
       "name": "DirichletEigenmode",
       "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
-      "line": 243,
+      "line": 244,
       "kind": "structure-fields",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -10803,7 +11332,7 @@
           "witness": {
             "name": "unconditional_affine_phase_fails",
             "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
-            "line": 271,
+            "line": 272,
             "instance": null
           }
         },
@@ -10816,7 +11345,7 @@
           "witness": {
             "name": "unconditional_affine_phase_fails",
             "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
-            "line": 271,
+            "line": 272,
             "instance": null
           }
         },
@@ -10829,7 +11358,7 @@
           "witness": {
             "name": "unconditional_affine_phase_fails",
             "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
-            "line": 271,
+            "line": 272,
             "instance": null
           }
         }
@@ -10853,7 +11382,7 @@
     {
       "name": "reducedCurvatureEquations",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 416,
+      "line": 426,
       "kind": "prop-def",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -10913,7 +11442,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 49,
+      "line": 59,
       "kind": "prop-def",
       "advertised_arity": 6,
       "top_level_arity": 6,
@@ -11003,7 +11532,7 @@
     {
       "name": "TeleportationChannelCertificate",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 150,
+      "line": 160,
       "kind": "prop-def",
       "advertised_arity": 3,
       "top_level_arity": 2,
@@ -11072,7 +11601,7 @@
     {
       "name": "SuperdenseOperationalCertificate",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 167,
+      "line": 177,
       "kind": "prop-def",
       "advertised_arity": 4,
       "top_level_arity": 2,
@@ -11132,7 +11661,7 @@
     {
       "name": "HOMMeasurementCertificate",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 208,
+      "line": 218,
       "kind": "prop-def",
       "advertised_arity": 6,
       "top_level_arity": 4,
@@ -11206,13 +11735,1316 @@
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak"
+    },
+    {
+      "name": "UniversalCloningCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 326,
+      "kind": "prop-def",
+      "advertised_arity": 11,
+      "top_level_arity": 2,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "Quantum.UniversalCloning.sixStateFidelity",
+        "Quantum.UniversalCloning.sixStateFidelity",
+        null,
+        null,
+        null,
+        "Quantum.CloningOptimality.symProj.trace",
+        "Quantum.CloningOptimality.antiProj.trace",
+        "N",
+        "N",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 C : Quantum.UniversalCloning.Channel, Quantum.UniversalCloning.sixStateFidelity C \u2264 ((wernerUniversalFidelity 2 : \u211a) : \u211d))",
+        "Quantum.UniversalCloning.sixStateFidelity Quantum.UniversalCloning.bhChannel = ((wernerUniversalFidelity 2 : \u211a) : \u211d)",
+        "((wernerUniversalFidelity 2 : \u211a) : \u211d) \u2208 buzek_hillery_universal_1to2_ceiling.interval",
+        "((wernerUniversalFidelity 2 : \u211a) : \u211d) \u2208 cummins_nmr_cloning_fidelity.interval",
+        "(lamas_linares_photon_cloning_fidelity.value : \u211d) + lamas_linares_photon_cloning_fidelity.uncertainty < Quantum.UniversalCloning.sixStateFidelity Quantum.Univer",
+        "Quantum.CloningOptimality.symProj.trace = (qubitSymmetricSubspaceDim 2 : \u2102)",
+        "Quantum.CloningOptimality.antiProj.trace = 1",
+        "(\u2200 N : \u2115, N \u2260 0 \u2192 wernerUniversalFidelity N = 1 / 2 + (qubitSymmetricSubspaceDim N + 1) / (6 * N))",
+        "(\u2200 N k : \u2115, N \u2260 0 \u2192 wernerUniversalFidelity N - wernerUniversalFidelity (N + k) = (k : \u211a) / (3 * N * (N + k)) \u2227 phaseCovariantFidelityOdd N - phaseCovariantFide",
+        "TestablePrediction.isConsistent (alpha := BuzekHilleryCeilingTest)",
+        "TestablePrediction.isConsistent (alpha := CumminsNMRCloningTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "Quantum.UniversalCloning.sixStateFidelity",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "Quantum.UniversalCloning.sixStateFidelity",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "Quantum.CloningOptimality.symProj.trace",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": "Quantum.CloningOptimality.antiProj.trace",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "N",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 8,
+          "head": "N",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 9,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 10,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 8,
+        "not_applicable": 3,
+        "verdict": "independence NOT established \u2014 0/8 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "QuantumSpeedLimitCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 410,
+      "kind": "prop-def",
+      "advertised_arity": 13,
+      "top_level_arity": 2,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        null,
+        "inner",
+        "Quantum.MargolusLevitinFinite.meanEnergy",
+        "mtSaturationCoefficient",
+        "mtSaturationCoefficient",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "Real.cos",
+        null,
+        "mtSaturationCoefficient",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "\u2016Quantum.MargolusLevitinFinite.balancedState\u2016 = 1",
+        "inner \u2102 Quantum.MargolusLevitinFinite.balancedState (Quantum.MargolusLevitinFinite.evolve (fun i : Fin 2 => (i.val : \u211d)) 1 Real.pi Quantum.MargolusLevitinFinite",
+        "Quantum.MargolusLevitinFinite.meanEnergy (Quantum.MargolusLevitinFinite.populations Quantum.MargolusLevitinFinite.balancedState) (fun i : Fin 2 => (i.val : \u211d)) ",
+        "mtSaturationCoefficient \u2208 mandelstam_tamm_saturation_coefficient.interval",
+        "mtSaturationCoefficient \u2208 margolus_levitin_saturation_coefficient.interval",
+        "TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest)",
+        "TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest)",
+        "Real.cos mtSaturationCoefficient = 0",
+        "(\u2200 x : \u211d, 0 \u2264 x \u2192 x \u2264 mtSaturationCoefficient \u2192 Real.cos x \u2264 0 \u2192 x = mtSaturationCoefficient)",
+        "(\u2200 n : \u2115, mtSaturationCoefficient ^ n * lloydCeilingCoefficient ^ n = 1 \u2227 mtSaturationCoefficient ^ (n + 2) + lloydCeilingCoefficient ^ (n + 2) = (mtSaturationC",
+        "TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest)",
+        "TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest)",
+        "TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "inner",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "Quantum.MargolusLevitinFinite.meanEnergy",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "mtSaturationCoefficient",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "mtSaturationCoefficient",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "Real.cos",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 8,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 9,
+          "head": "mtSaturationCoefficient",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 10,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 11,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 12,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 11,
+        "not_applicable": 2,
+        "verdict": "independence NOT established \u2014 0/11 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 10,
+          "text_i": "TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest)",
+          "text_j": "TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest)",
+          "evidence": [
+            {
+              "kind": "identical-conjunct",
+              "detail": "conjuncts 6 and 11 are byte-identical modulo whitespace: `TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 6,
+          "conjunct_j": 11,
+          "text_i": "TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest)",
+          "text_j": "TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest)",
+          "evidence": [
+            {
+              "kind": "identical-conjunct",
+              "detail": "conjuncts 7 and 12 are byte-identical modulo whitespace: `TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "moderate"
+    },
+    {
+      "name": "ElectroweakHiggsCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 444,
+      "kind": "prop-def",
+      "advertised_arity": 11,
+      "top_level_arity": 11,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "electricChargeGen.mulVec",
+        null,
+        "rhoParameter",
+        "sinWeinberg",
+        "empiricalWeakCoupling_g",
+        "empiricalHyperchargeCoupling_g'",
+        "empiricalQuarticCoupling_lambda",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "electricChargeGen.mulVec (unitaryGaugeVEV (higgs_vev.value : \u211d)) = 0",
+        "(weinbergRotation empiricalWeakCoupling_g empiricalHyperchargeCoupling_g').transpose * gaugeMassSqMatrix empiricalWeakCoupling_g empiricalHyperchargeCoupling_g'",
+        "rhoParameter empiricalWeakCoupling_g empiricalHyperchargeCoupling_g' (higgs_vev.value : \u211d) = 1",
+        "sinWeinberg empiricalWeakCoupling_g empiricalHyperchargeCoupling_g' ^ 2 \u2208 Set.Icc (22337 / 100000 : \u211d) (22339 / 100000)",
+        "empiricalWeakCoupling_g \u2208 Set.Icc (652 / 1000 : \u211d) (653 / 1000)",
+        "empiricalHyperchargeCoupling_g' \u2208 Set.Icc (350 / 1000 : \u211d) (351 / 1000)",
+        "empiricalQuarticCoupling_lambda \u2208 Set.Icc (129 / 1000 : \u211d) (130 / 1000)",
+        "TestablePrediction.isConsistent (alpha := WBosonMassTest)",
+        "TestablePrediction.isConsistent (alpha := ZBosonMassTest)",
+        "TestablePrediction.isConsistent (alpha := HiggsMassTest)",
+        "TestablePrediction.isConsistent (alpha := HiggsVEVTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "electricChargeGen.mulVec",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "rhoParameter",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "sinWeinberg",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "empiricalWeakCoupling_g",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "empiricalHyperchargeCoupling_g'",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": "empiricalQuarticCoupling_lambda",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 8,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 9,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 10,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 10,
+        "not_applicable": 1,
+        "verdict": "independence NOT established \u2014 0/10 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "CasimirModeSumCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 558,
+      "kind": "prop-def",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        null,
+        null,
+        "d",
+        "Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta",
+        "d",
+        "d",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(riemannZeta (-3 : \u2102)).re = 1 / 120",
+        "(riemannZeta (-1 : \u2102)).re = -1 / 12",
+        "(\u2200 d : \u211d, d \u2260 0 \u2192 \u2200 n : \u2115, Physics.Quantum.CasimirModeSum.dirichletStandingWave d n d = 0 \u2227 Physics.Quantum.CasimirModeSum.dirichletModeWavenumber d (n + 1) - P",
+        "(\u2200 \u210f c d : \u211d, Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta \u210f c d = cas_qhe_w5_casimirEnergyPerAreaQFT \u210f c d \u2227 Physics.Quantum.CasimirModeSum.casi",
+        "(\u2200 \u210f c d : \u211d, d \u2260 0 \u2192 HasDerivAt (cas_qhe_w5_casimirEnergyPerAreaQFT \u210f c) (casimirPressureQFT \u210f c d) d)",
+        "(\u2200 \u210f c d k : \u211d, d \u2260 0 \u2192 k \u2260 0 \u2192 cas_qhe_w5_casimirEnergyPerAreaQFT \u210f c (k * d) = cas_qhe_w5_casimirEnergyPerAreaQFT \u210f c d / k ^ 3 \u2227 casimirPressureQFT \u210f c (k * ",
+        "TestablePrediction.isConsistent (alpha := CasimirEffectTest)",
+        "TestablePrediction.isConsistent (alpha := CasimirLamoreauxTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "d",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "zero_distance_negative_control",
+            "file": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+            "line": 106,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 3,
+          "head": "Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "d",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "zero_distance_negative_control",
+            "file": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+            "line": 106,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 5,
+          "head": "d",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "zero_distance_negative_control",
+            "file": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+            "line": 106,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 6,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 3,
+        "searchable_conjuncts": 6,
+        "not_applicable": 2,
+        "verdict": "independence NOT established \u2014 3/6 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "PhotonSphereShadowCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 653,
+      "kind": "prop-def",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "r",
+        null,
+        "Physics.Gravity.PhotonSphere.criticalImpactParameter",
+        "Physics.Gravity.PhotonSphere.criticalImpactParameter",
+        "\u03b2",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 M r : \u211d, r \u2260 0 \u2192 HasDerivAt (Physics.Gravity.PhotonSphere.schwarzschildNullPotential M) (Physics.Gravity.PhotonSphere.schwarzschildNullPotentialDeriv M r) r ",
+        "(\u2200 M r : \u211d, 0 < M \u2192 0 < r \u2192 Physics.Gravity.PhotonSphere.schwarzschildNullPotential M r \u2264 Physics.Gravity.PhotonSphere.schwarzschildNullPotential M (Physics.Gra",
+        "Physics.Gravity.PhotonSphere.criticalImpactParameter 1 = 3 * Real.sqrt 3",
+        "Physics.Gravity.PhotonSphere.criticalImpactParameter 1 \u2208 kerr_shadow_radius_coefficient.interval",
+        "(\u2200 M D \u03b1 \u03b2 : \u211d, \u03b2 \u2260 0 \u2192 Physics.Gravity.PhotonSphere.shadowAngularDiameter (\u03b1 * M) (\u03b2 * D) = (\u03b1 / \u03b2) * Physics.Gravity.PhotonSphere.shadowAngularDiameter M D)",
+        "TestablePrediction.isConsistent (alpha := EHTM872019Test)",
+        "TestablePrediction.isConsistent (alpha := EHTSgrA2022Test)",
+        "TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "r",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 6,
+          "witness": {
+            "name": "high_tc_cuprate_strong_coupling_falsified",
+            "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+            "line": 415,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "Physics.Gravity.PhotonSphere.criticalImpactParameter",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "Physics.Gravity.PhotonSphere.criticalImpactParameter",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "\u03b2",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 1,
+        "searchable_conjuncts": 7,
+        "not_applicable": 1,
+        "verdict": "independence NOT established \u2014 1/7 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "QCDAsymptoticFreedomCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 788,
+      "kind": "prop-def",
+      "advertised_arity": 10,
+      "top_level_arity": 10,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        null,
+        null,
+        "oneLoopAlphaInv",
+        null,
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 Nc Nf : \u211d, qcdOneLoopBeta0 Nc Nf = (11 * Nc - 2 * Nf) / 3 \u2227 (0 < qcdOneLoopBeta0 Nc Nf \u2194 2 * Nf < 11 * Nc))",
+        "(\u2200 N : \u2115, qcdOneLoopBeta0 (N : \u211d) 0 / (16 * Real.pi ^ 2) = Constructive.betaCoefficient_SUN N)",
+        "qcdOneLoopBeta0 3 0 = 11",
+        "qcdOneLoopBeta0 3 5 = 23 / 3",
+        "qcdOneLoopBeta0 3 6 = 7",
+        "(\u2200 \u03b10_inv Nc Nf \u03bc0 \u03bc : \u211d, 0 < \u03bc0 \u2192 0 < \u03bc \u2192 HasDerivAt (oneLoopAlphaInv \u03b10_inv Nc Nf \u03bc0) (qcdOneLoopBeta0 Nc Nf / (2 * Real.pi * \u03bc)) \u03bc)",
+        "(\u2200 \u03b10_inv Nc Nf \u03bc1 \u03bc2 \u03bc3 : \u211d, 0 < \u03bc1 \u2192 0 < \u03bc2 \u2192 0 < \u03bc3 \u2192 oneLoopAlphaInv (oneLoopAlphaInv \u03b10_inv Nc Nf \u03bc1 \u03bc2) Nc Nf \u03bc2 \u03bc3 = oneLoopAlphaInv \u03b10_inv Nc Nf \u03bc1 \u03bc3)",
+        "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+        "((alpha_s_1tev.value : \u211d)\u207b\u00b9 - (alpha_s_mz.value : \u211d)\u207b\u00b9) \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+        "TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "qcdOneLoopBeta0",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "qcdOneLoopBeta0",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "qcdOneLoopBeta0",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "qcdOneLoopBeta0",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "qcdOneLoopBeta0",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "oneLoopAlphaInv",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 8,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 9,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 7,
+        "not_applicable": 3,
+        "verdict": "independence NOT established \u2014 0/7 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 7,
+          "text_i": "(\u2200 Nc Nf : \u211d, qcdOneLoopBeta0 Nc Nf = (11 * Nc - 2 * Nf) / 3 \u2227 (0 < qcdOneLoopBeta0 Nc Nf \u2194 2 * Nf < 11 * Nc))",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 7,
+          "text_i": "(\u2200 N : \u2115, qcdOneLoopBeta0 (N : \u211d) 0 / (16 * Real.pi ^ 2) = Constructive.betaCoefficient_SUN N)",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 7,
+          "text_i": "qcdOneLoopBeta0 3 0 = 11",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 7,
+          "text_i": "qcdOneLoopBeta0 3 5 = 23 / 3",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 7,
+          "text_i": "qcdOneLoopBeta0 3 6 = 7",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "BlackHoleThermodynamicsCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 878,
+      "kind": "prop-def",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "HasDerivAt",
+        "M",
+        "bekensteinHawkingEntropy",
+        "Holography.hawk_rad_s987_minRemnantMass",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 M : \u211d, HasDerivAt bekensteinHawkingEntropy (8 * Real.pi * M) M \u2227 bekensteinHawkingEntropy M = schwarzschildHorizonArea M / 4)",
+        "(\u2200 M : \u211d, M \u2260 0 \u2192 8 * Real.pi * M = 1 / hawkingTemperature M \u2227 2 * hawkingTemperature M * bekensteinHawkingEntropy M = M)",
+        "(\u2200 k M : \u211d, bekensteinHawkingEntropy (k * M) = k ^ 2 * bekensteinHawkingEntropy M \u2227 schwarzschildHorizonArea (k * M) = k ^ 2 * schwarzschildHorizonArea M)",
+        "(\u2200 m\u2081 m\u2082 : \u211d, Holography.hawk_rad_s987_minRemnantMass m\u2081 m\u2082 + Holography.radiatedEnergyBound m\u2081 m\u2082 = m\u2081 + m\u2082 \u2227 schwarzschildHorizonArea (Holography.hawk_rad_s98",
+        "TestablePrediction.isConsistent (alpha := SgrABekensteinTest)",
+        "TestablePrediction.isConsistent (alpha := M87BekensteinTest)",
+        "TestablePrediction.isConsistent (alpha := Holography.HawkingRadiatedEnergyTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "HasDerivAt",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 6,
+          "witness": {
+            "name": "unconditional_affine_phase_fails",
+            "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+            "line": 272,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 1,
+          "head": "M",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "bekensteinHawkingEntropy",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "Holography.hawk_rad_s987_minRemnantMass",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 1,
+        "searchable_conjuncts": 7,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 1/7 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "LandauerThermodynamicsCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 1001,
+      "kind": "prop-def",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        null,
+        "binaryShannonEntropy",
+        "Real.log",
+        "kB",
+        "landauerCompatible",
+        "sub_landauer_mutant.consistentWith",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 p : \u211d, 0 < p \u2192 p < 1 \u2192 HasDerivAt binaryShannonEntropy (Real.log (1 - p) - Real.log p) p \u2227 binaryShannonEntropy p \u2264 Real.log 2)",
+        "binaryShannonEntropy (1 / 2) = Real.log 2",
+        "Real.log (1 - (1 / 2 : \u211d)) - Real.log (1 / 2 : \u211d) = 0",
+        "(\u2200 kB T c : \u211d, kB * T * binaryShannonEntropy (1 / 2) = landauer_w5_jouleFloor kB T \u2227 landauer_w5_jouleFloor kB (c * T) = c * landauer_w5_jouleFloor kB T)",
+        "landauerCompatible landauer_erasure_jun.value",
+        "\u00ac sub_landauer_mutant.consistentWith (TestablePrediction.theoreticalBound (alpha := LandauerTest))",
+        "TestablePrediction.isConsistent (alpha := LandauerTest)",
+        "TestablePrediction.isConsistent (alpha := LandauerBerutTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "binaryShannonEntropy",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "Real.log",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "kB",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "landauerCompatible",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "sub_landauer_mutant.consistentWith",
+          "grade": "all_but_one",
+          "siblings_established": 6,
+          "siblings_total": 6,
+          "witness": {
+            "name": "landauer_shannon_entropy_max_and_universal_scaling_matches_derived",
+            "file": "PhysProof/Validation/Unified.lean",
+            "line": 917,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 6,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 1,
+        "any_negation": 1,
+        "searchable_conjuncts": 7,
+        "not_applicable": 1,
+        "verdict": "arity PARTIALLY earned \u2014 1/7 conjuncts have an all-but-one countermodel"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "JosephsonMetrologyCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 1062,
+      "kind": "prop-def",
+      "advertised_arity": 10,
+      "top_level_arity": 10,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "Complex.exp",
+        "HasDerivAt",
+        "josephsonPhase",
+        "josephsonConstantGHzPerVolt",
+        "josephsonConstantGHzPerVolt",
+        "vonKlitzingConstantOhm",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 qOverHbar \u03a6 : \u211d, Complex.exp (Complex.I * ((qOverHbar * \u03a6 : \u211d) : \u2102)) = 1 \u2194 \u2203 n : \u2124, qOverHbar * \u03a6 = 2 * Real.pi * (n : \u211d))",
+        "(\u2200 \u03c6\u2080 twoEoverHbar V t : \u211d, HasDerivAt (josephsonPhase \u03c6\u2080 twoEoverHbar V) (twoEoverHbar * V) t)",
+        "(\u2200 \u03c6\u2080 twoEoverHbar V c t : \u211d, josephsonPhase \u03c6\u2080 twoEoverHbar (c * V) t - \u03c6\u2080 = c * (josephsonPhase \u03c6\u2080 twoEoverHbar V t - \u03c6\u2080))",
+        "josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6",
+        "josephsonConstantGHzPerVolt ^ 2 * vonKlitzingConstantOhm = 4 * 10 ^ 24 / 662607015",
+        "vonKlitzingConstantOhm = (4 * 10 ^ 24 / 662607015) / josephsonConstantGHzPerVolt ^ 2",
+        "TestablePrediction.isConsistent (alpha := JosephsonCgpmTest)",
+        "TestablePrediction.isConsistent (alpha := JosephsonSi2019Test)",
+        "TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest)",
+        "TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "Complex.exp",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "HasDerivAt",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 9,
+          "witness": {
+            "name": "unconditional_affine_phase_fails",
+            "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+            "line": 272,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 2,
+          "head": "josephsonPhase",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "josephsonConstantGHzPerVolt",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "josephsonConstantGHzPerVolt",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "vonKlitzingConstantOhm",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 8,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 9,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 1,
+        "searchable_conjuncts": 10,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 1/10 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "PageWoottersRelationalTimeCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 1145,
+      "kind": "prop-def",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "HasDerivAt",
+        null,
+        "moreva_2014_external_visibility.consistentWith",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 \u03b8_R \u03b8_C : \u211d, HasDerivAt (fun x : \u211d => pw_time_malusProb \u03b8_R x) (Real.sin (\u03b8_R - \u03b8_C) / 2) \u03b8_C \u2227 pw_time_malusProb \u03b8_C \u03b8_C - pw_time_malusProb (\u03b8_C + Real.pi)",
+        "(\u2200 \u03b8_R \u03b8_C : \u211d, (pw_time_malusProb \u03b8_R \u03b8_C + pw_time_malusProb \u03b8_R (\u03b8_C + Real.pi)) / 2 = 1 / 2 \u2227 HasDerivAt (fun x : \u211d => (pw_time_malusProb \u03b8_R x + pw_time_ma",
+        "\u00ac moreva_2014_external_visibility.consistentWith (Set.Iic (2 / 10 : \u211d))",
+        "TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest)",
+        "TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest)",
+        "TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "HasDerivAt",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 4,
+          "witness": {
+            "name": "unconditional_affine_phase_fails",
+            "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+            "line": 272,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "moreva_2014_external_visibility.consistentWith",
+          "grade": "all_but_one",
+          "siblings_established": 4,
+          "siblings_total": 4,
+          "witness": {
+            "name": "page_wootters_relational_time_calculus_and_stationarity_matches_derived",
+            "file": "PhysProof/Validation/Unified.lean",
+            "line": 1099,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 3,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 1,
+        "any_negation": 2,
+        "searchable_conjuncts": 5,
+        "not_applicable": 1,
+        "verdict": "arity PARTIALLY earned \u2014 1/5 conjuncts have an all-but-one countermodel"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "AharonovBohmGaugeHolonomyCertificate",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 1233,
+      "kind": "prop-def",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "HasDerivAt",
+        "e",
+        "e",
+        "aharonov_bohm_phase_ratio.consistentWith",
+        "TestablePrediction.isConsistent"
+      ],
+      "conjuncts": [
+        "(\u2200 e \u210f \u03a6 : \u211d, HasDerivAt (abInterferenceCosine e \u210f) (-Real.sin ((e / \u210f) * \u03a6) * (e / \u210f)) \u03a6)",
+        "(\u2200 (n : \u2124) (e \u210f : \u211d), e \u2260 0 \u2192 \u210f \u2260 0 \u2192 HasDerivAt (abInterferenceCosine e \u210f) 0 ((n : \u211d) * fluxQuantumNatural (2 * e) \u210f) \u2227 (Even n \u2192 abInterferenceCosine e \u210f ((n ",
+        "(\u2200 e \u210f : \u211d, e \u2260 0 \u2192 \u210f \u2260 0 \u2192 ((e / \u210f) * fluxQuantumNatural (2 * e) \u210f) / Real.pi = (aharonov_bohm_phase_ratio.value : \u211d))",
+        "\u00ac aharonov_bohm_phase_ratio.consistentWith (Set.Icc (0 : \u211d) (1 / 2))",
+        "TestablePrediction.isConsistent (alpha := AharonovBohmTest)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "HasDerivAt",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 4,
+          "witness": {
+            "name": "unconditional_affine_phase_fails",
+            "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+            "line": 272,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 1,
+          "head": "e",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "e",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "aharonov_bohm_phase_ratio.consistentWith",
+          "grade": "all_but_one",
+          "siblings_established": 4,
+          "siblings_total": 4,
+          "witness": {
+            "name": "aharonov_bohm_gauge_holonomy_and_fluxon_parity_matches_derived",
+            "file": "PhysProof/Validation/Unified.lean",
+            "line": 1184,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 4,
+          "head": "TestablePrediction.isConsistent",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 1,
+        "any_negation": 2,
+        "searchable_conjuncts": 5,
+        "not_applicable": 0,
+        "verdict": "arity PARTIALLY earned \u2014 1/5 conjuncts have an all-but-one countermodel"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
     }
   ],
   "theorem_conjunctions": [
     {
       "name": "two_family_control",
       "file": "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
-      "line": 150,
+      "line": 155,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -11232,6 +13064,236 @@
             {
               "kind": "same-lemma-discharge",
               "detail": "the same lemma `simple_real_mem` heads the proof components discharging conjuncts 1 and 2 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "unused_axis",
+      "file": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "line": 249,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "u",
+        "u",
+        "u",
+        "u",
+        "u",
+        "u"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "u \u2260 i",
+          "text_j": "u \u2260 j",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "u \u2260 i",
+          "text_j": "u \u2260 k",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 3 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "u \u2260 i",
+          "text_j": "u \u2260 l",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 4 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 4,
+          "text_i": "u \u2260 i",
+          "text_j": "u \u2260 m",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 5 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 5,
+          "text_i": "u \u2260 i",
+          "text_j": "u \u2260 n",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "u \u2260 j",
+          "text_j": "u \u2260 k",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 2 and 3 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "u \u2260 j",
+          "text_j": "u \u2260 l",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 2 and 4 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 4,
+          "text_i": "u \u2260 j",
+          "text_j": "u \u2260 m",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 2 and 5 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 5,
+          "text_i": "u \u2260 j",
+          "text_j": "u \u2260 n",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 2 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "u \u2260 k",
+          "text_j": "u \u2260 l",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 3 and 4 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "u \u2260 k",
+          "text_j": "u \u2260 m",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 3 and 5 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 5,
+          "text_i": "u \u2260 k",
+          "text_j": "u \u2260 n",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 3 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "u \u2260 l",
+          "text_j": "u \u2260 m",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 4 and 5 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 5,
+          "text_i": "u \u2260 l",
+          "text_j": "u \u2260 n",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 4 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "u \u2260 m",
+          "text_j": "u \u2260 n",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 5 and 6 coincide after canonicalising single-character identifiers"
             }
           ],
           "pair_strength": "weak",
@@ -11491,6 +13553,56 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "specification",
+      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "line": 323,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "Set.range",
+        "Function.Injective",
+        "D.law",
+        "volume",
+        "volume",
+        null,
+        null,
+        null
+      ],
+      "proof_components": 8,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "D.law = (volume D.region)\u207b\u00b9 \u2022 (volume : Measure Event).restrict D.region",
+          "text_j": "volume D.region \u2260 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`law` (conjunct 3) is defined in this file and its body mentions `volume` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "D.law = (volume D.region)\u207b\u00b9 \u2022 (volume : Measure Event).restrict D.region",
+          "text_j": "volume D.region \u2260 \u221e",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`law` (conjunct 3) is defined in this file and its body mentions `volume` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "trivialTwoComplex_card",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
       "line": 217,
@@ -11614,7 +13726,7 @@
     {
       "name": "three_mixed_saturation_control",
       "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
-      "line": 520,
+      "line": 519,
       "kind": "theorem-conclusion",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -11635,6 +13747,195 @@
             {
               "kind": "definitional-overlap",
               "detail": "`LocalInformationSaturation` (conjunct 3) is defined in this file and its body mentions `qMutualInfo` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "impossible_outcome_control",
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "line": 580,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        null,
+        "posterior",
+        "mapDecoder",
+        null,
+        "decodingError",
+        "H\u209b"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "posterior inactivePrior coordinateRecord coordinatePOVM 2 = inactivePrior",
+          "text_j": "mapDecoder inactivePrior coordinateRecord coordinatePOVM 2 \u2260 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`mapDecoder` (conjunct 3) is defined in this file and its body mentions `posterior` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "product_control",
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "line": 248,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        "projectiveInformation",
+        "projectiveClassicalCorrelation",
+        "projectiveDiscord"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 U, projectiveInformation (\u03c1.prod \u03c3) U = 0)",
+          "text_j": "projectiveClassicalCorrelation (\u03c1.prod \u03c3) = 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`projectiveClassicalCorrelation` (conjunct 2) is defined in this file and its body mentions `projectiveInformation` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "projectiveClassicalCorrelation (\u03c1.prod \u03c3) = 0",
+          "text_j": "projectiveDiscord (\u03c1.prod \u03c3) = 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`projectiveDiscord` (conjunct 3) is defined in this file and its body mentions `projectiveClassicalCorrelation` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "mixed_cq_control",
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "line": 271,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "projectiveClassicalCorrelation",
+        "projectiveDiscord",
+        null,
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "projectiveClassicalCorrelation (cqState (ProbDistribution.uniform : ProbDistribution (Fin 3)) mixedTriple) = Real.log 3",
+          "text_j": "projectiveDiscord (cqState (ProbDistribution.uniform : ProbDistribution (Fin 3)) mixedTriple) = 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`projectiveDiscord` (conjunct 2) is defined in this file and its body mentions `projectiveClassicalCorrelation` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "bell_all_bases_control",
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "line": 344,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "projectiveInformation",
+        "projectiveClassicalCorrelation",
+        "projectiveDiscord",
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 U, projectiveInformation bellDensity U = Real.log 2 \u2227 projectiveLoss bellDensity U = Real.log 2)",
+          "text_j": "projectiveClassicalCorrelation bellDensity = Real.log 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`projectiveClassicalCorrelation` (conjunct 2) is defined in this file and its body mentions `projectiveInformation` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "projectiveClassicalCorrelation bellDensity = Real.log 2",
+          "text_j": "projectiveDiscord bellDensity = Real.log 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`projectiveDiscord` (conjunct 3) is defined in this file and its body mentions `projectiveClassicalCorrelation` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "orientation_control",
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "line": 400,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "projectiveDiscord",
+        "qMutualInfo",
+        null,
+        "pointerDephase"
+      ],
+      "proof_components": 4,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "projectiveDiscord orientationState.SWAP = 0",
+          "text_j": "qMutualInfo orientationState = S\u1d65\u2099 orientationState.traceRight",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`projectiveDiscord` (conjunct 1) is defined in this file and its body mentions `qMutualInfo` (conjunct 2)"
             }
           ],
           "pair_strength": "weak",
@@ -11705,7 +14006,7 @@
     {
       "name": "local_conditions_miss_global_coherence",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
-      "line": 346,
+      "line": 345,
       "kind": "theorem-conclusion",
       "advertised_arity": 9,
       "top_level_arity": 9,
@@ -11854,7 +14155,7 @@
     {
       "name": "mixed_records_zero_loss_control",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
-      "line": 426,
+      "line": 425,
       "kind": "theorem-conclusion",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -11886,7 +14187,7 @@
     {
       "name": "inactive_zero_loss_control",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
-      "line": 444,
+      "line": 443,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -11950,7 +14251,7 @@
     {
       "name": "restTransportSubgroup_quaternion_noncommutative",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1596,
+      "line": 1597,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -11981,7 +14282,7 @@
     {
       "name": "exists_transport_of_coefficient",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1653,
+      "line": 1654,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -12012,7 +14313,7 @@
     {
       "name": "exists_rectangleHolonomy",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1876,
+      "line": 1877,
       "kind": "theorem-conclusion",
       "advertised_arity": 9,
       "top_level_arity": 5,
@@ -12123,7 +14424,7 @@
     {
       "name": "imbalance_counterexample",
       "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
-      "line": 259,
+      "line": 260,
       "kind": "theorem-conclusion",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -12186,7 +14487,7 @@
     {
       "name": "exists_weight_fiber_bound",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
-      "line": 238,
+      "line": 242,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 4,
@@ -12358,6 +14659,39 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "mode_positive_control",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+      "line": 184,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "HasCompactSupport",
+        "modeTest",
+        "modeVector",
+        "realFunctional",
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "modeTest m hm \u2208 testsIn FreeScalarCompactLocalMode.box",
+          "text_j": "modeVector m hm \u2208 localReal m hm FreeScalarCompactLocalMode.box",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`modeVector` (conjunct 3) is defined in this file and its body mentions `modeTest` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "freeScalarField_locality_compact_control",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean",
       "line": 48,
@@ -12395,7 +14729,7 @@
     {
       "name": "local_pair_control",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean",
-      "line": 197,
+      "line": 200,
       "kind": "theorem-conclusion",
       "advertised_arity": 8,
       "top_level_arity": 8,
@@ -12444,6 +14778,109 @@
         null,
         "action",
         null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "(\u2200 c : \u2102, (A : ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm) \u2260 c \u2022 ContinuousLinearMap.id \u2102 (ScalarFockSpace m hm))",
+          "text_j": "(\u2200 c : \u2102, (B : ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm) \u2260 c \u2022 ContinuousLinearMap.id \u2102 (ScalarFockSpace m hm))",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 5 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "local_pair_joint_control",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean",
+      "line": 301,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 9,
+      "top_level_arity": 10,
+      "conjunct_heads": [
+        "vacuumState",
+        "vacuumState",
+        null,
+        null,
+        null,
+        null,
+        "action",
+        "Function.Bijective",
+        "DifferentiableAt"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "vacuumState m hm (embed m hm _ A) = 0",
+          "text_j": "vacuumState m hm (embed m hm _ B) = 0",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "0 < (vacuumState m hm (star (embed m hm _ A) * embed m hm _ A)).re",
+          "text_j": "0 < (vacuumState m hm (star (embed m hm _ B) * embed m hm _ B)).re",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 3 and 4 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "(\u2200 c : \u2102, (A : ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm) \u2260 c \u2022 ContinuousLinearMap.id \u2102 (ScalarFockSpace m hm))",
+          "text_j": "(\u2200 c : \u2102, (B : ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm) \u2260 c \u2022 ContinuousLinearMap.id \u2102 (ScalarFockSpace m hm))",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 5 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "local_pair_neighborhood_control",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "line": 542,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 10,
+      "top_level_arity": 11,
+      "conjunct_heads": [
+        "vacuumState",
+        "vacuumState",
+        null,
+        null,
+        null,
+        null,
+        "action",
+        "closedBall",
+        null,
+        "AnalyticOnNhd"
       ],
       "proof_components": 0,
       "suspicious_pairs": [
@@ -12514,9 +14951,78 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "subregion_geometry",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
+      "line": 72,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "Bornology.IsBounded",
+        "Bornology.IsBounded",
+        "V",
+        null,
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "Bornology.IsBounded O",
+          "text_j": "Bornology.IsBounded V",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "local_pair_gluing_control",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean",
+      "line": 435,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "vacuumState",
+        "vacuumState",
+        null,
+        null,
+        null,
+        null,
+        "AnalyticOnNhd",
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "(\u2200 c : \u2102, (A : ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm) \u2260 c \u2022 ContinuousLinearMap.id \u2102 (ScalarFockSpace m hm))",
+          "text_j": "(\u2200 c : \u2102, (B : ScalarFockSpace m hm \u2192L[\u2102] ScalarFockSpace m hm) \u2260 c \u2022 ContinuousLinearMap.id \u2102 (ScalarFockSpace m hm))",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 5 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "freeScalarField_translations_generated_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2067,
+      "line": 2100,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -12547,7 +15053,7 @@
     {
       "name": "segalUnitaryGroup_orthogonal_control",
       "file": "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean",
-      "line": 243,
+      "line": 255,
       "kind": "theorem-conclusion",
       "advertised_arity": 7,
       "top_level_arity": 7,
@@ -12673,7 +15179,7 @@
     {
       "name": "fair_two_trial_control",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 271,
+      "line": 274,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -12725,6 +15231,114 @@
             {
               "kind": "definitional-overlap",
               "detail": "`conditionalProb` (conjunct 4) is defined in this file and its body mentions `clockMass` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "example_null_event",
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+      "line": 459,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        "ketMass",
+        "clockMass",
+        "normalizedConditioned"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "ketMass (![0, 0, 1] : Fin 3 \u2192 \u2102) = 1",
+          "text_j": "clockMass exampleState (evolution exampleClockH t *\u1d65 ![0, 0, 1]) = 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`clockMass` (conjunct 2) is defined in this file and its body mentions `ketMass` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "clockMass exampleState (evolution exampleClockH t *\u1d65 ![0, 0, 1]) = 0",
+          "text_j": "normalizedConditioned exampleState (evolution exampleClockH t *\u1d65 ![0, 0, 1]) = 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`normalizedConditioned` (conjunct 3) is defined in this file and its body mentions `clockMass` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "product_static_readout",
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+      "line": 500,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        "jointMass",
+        "clockMass",
+        "readoutProb"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "clockMass productState (evolution exampleClockH t *\u1d65 ![1, 0, 0]) = 1",
+          "text_j": "readoutProb productState (evolution exampleClockH t *\u1d65 ![1, 0, 0]) ![1, 0] = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`readoutProb` (conjunct 3) is defined in this file and its body mentions `clockMass` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "constraint_needed_for_readout",
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+      "line": 539,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "jointMass",
+        "clockMass",
+        "readoutProb",
+        "Complex.normSq"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "clockMass unconstrainedState (![1, 0, 0] : Fin 3 \u2192 \u2102) = 1",
+          "text_j": "readoutProb unconstrainedState (evolution (0 : Matrix (Fin 3) (Fin 3) \u2102) (Real.pi / 2) *\u1d65 ![1, 0, 0]) plusKet = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`readoutProb` (conjunct 3) is defined in this file and its body mentions `clockMass` (conjunct 2)"
             }
           ],
           "pair_strength": "weak",
@@ -12813,7 +15427,7 @@
     {
       "name": "casini_bekenstein_from_relative_entropy_unconditional",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 377,
+      "line": 383,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 4,
@@ -12844,7 +15458,7 @@
     {
       "name": "ym_exponential_decay",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 426,
+      "line": 428,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -12875,7 +15489,7 @@
     {
       "name": "universe_bit_count_bound_unconditional",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 482,
+      "line": 531,
       "kind": "theorem-conclusion",
       "advertised_arity": 4,
       "top_level_arity": 6,
@@ -20304,7 +22918,7 @@
     {
       "name": "ab_chan_w6_both_ports_dilation_agreement_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
-      "line": 257,
+      "line": 260,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -21362,7 +23976,7 @@
     {
       "name": "all_cut_ceiling_attained",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 122,
+      "line": 119,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -21393,7 +24007,7 @@
     {
       "name": "empty_cut_control",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 215,
+      "line": 212,
       "kind": "theorem-conclusion",
       "advertised_arity": 4,
       "top_level_arity": 4,
@@ -23390,7 +26004,7 @@
     {
       "name": "pi_series_first_term_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 97,
+      "line": 101,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -23421,7 +26035,7 @@
     {
       "name": "piser_w7_second_term_and_partial_sum_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 119,
+      "line": 123,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -23452,7 +26066,7 @@
     {
       "name": "piser_s989_third_term_and_partial_sum_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 140,
+      "line": 144,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -23483,7 +26097,7 @@
     {
       "name": "piser_s993_fourth_term_and_partial_sum_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 173,
+      "line": 177,
       "kind": "theorem-conclusion",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -23514,7 +26128,7 @@
     {
       "name": "piser_s993_step_differences_and_alternating_signs_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 184,
+      "line": 188,
       "kind": "theorem-conclusion",
       "advertised_arity": 7,
       "top_level_arity": 4,
@@ -23563,7 +26177,7 @@
     {
       "name": "piser_s997_fifth_term_and_partial_sum_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 209,
+      "line": 213,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -23596,7 +26210,7 @@
     {
       "name": "piser_s1001_parametric_zeroth_and_first_order_identities_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 258,
+      "line": 262,
       "kind": "theorem-conclusion",
       "advertised_arity": 7,
       "top_level_arity": 7,
@@ -23785,7 +26399,7 @@
     {
       "name": "piser_s1005_parametric_first_order_diff_and_integer_lambda_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 305,
+      "line": 309,
       "kind": "theorem-conclusion",
       "advertised_arity": 9,
       "top_level_arity": 9,
@@ -24060,7 +26674,7 @@
     {
       "name": "piser_s1009_lam_four_to_six_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
-      "line": 352,
+      "line": 356,
       "kind": "theorem-conclusion",
       "advertised_arity": 9,
       "top_level_arity": 9,
@@ -24394,7 +27008,7 @@
     {
       "name": "sllod_s993_witness_transverse_kinetic_and_shear_step1_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
-      "line": 517,
+      "line": 514,
       "kind": "theorem-conclusion",
       "advertised_arity": 6,
       "top_level_arity": 3,
@@ -24498,7 +27112,7 @@
     {
       "name": "sllod_s997_witness_step3_moments_and_z_ratio_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
-      "line": 571,
+      "line": 568,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -24531,7 +27145,7 @@
     {
       "name": "sllod_s1001_witness_step4_moments_and_shear_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
-      "line": 623,
+      "line": 620,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -24564,7 +27178,7 @@
     {
       "name": "sllod_s1005_witness_step5_moments_and_shear_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
-      "line": 673,
+      "line": 670,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -24597,7 +27211,7 @@
     {
       "name": "sllod_s1009_witness_step6_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
-      "line": 721,
+      "line": 718,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -24630,7 +27244,7 @@
     {
       "name": "a2d_saddle_certificate",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 691,
+      "line": 704,
       "kind": "theorem-conclusion",
       "advertised_arity": 5,
       "top_level_arity": 5,
@@ -24663,7 +27277,7 @@
     {
       "name": "tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 768,
+      "line": 781,
       "kind": "theorem-conclusion",
       "advertised_arity": 7,
       "top_level_arity": 7,
@@ -24880,7 +27494,7 @@
     {
       "name": "tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 816,
+      "line": 829,
       "kind": "theorem-conclusion",
       "advertised_arity": 7,
       "top_level_arity": 7,
@@ -24971,7 +27585,7 @@
     {
       "name": "tpe_gpt6_s997_a3a_four_and_five_step_and_scale_decay_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 875,
+      "line": 888,
       "kind": "theorem-conclusion",
       "advertised_arity": 11,
       "top_level_arity": 11,
@@ -25220,7 +27834,7 @@
     {
       "name": "tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 903,
+      "line": 916,
       "kind": "theorem-conclusion",
       "advertised_arity": 7,
       "top_level_arity": 7,
@@ -25297,7 +27911,7 @@
     {
       "name": "tpe_gpt6_s1001_a3a_six_and_seven_step_and_scale_decay_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 928,
+      "line": 941,
       "kind": "theorem-conclusion",
       "advertised_arity": 11,
       "top_level_arity": 11,
@@ -25546,7 +28160,7 @@
     {
       "name": "tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 956,
+      "line": 969,
       "kind": "theorem-conclusion",
       "advertised_arity": 8,
       "top_level_arity": 8,
@@ -25582,7 +28196,7 @@
     {
       "name": "tpe_gpt6_s1005_a3a_eight_and_nine_step_and_alpha7_bracket_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 983,
+      "line": 996,
       "kind": "theorem-conclusion",
       "advertised_arity": 12,
       "top_level_arity": 12,
@@ -25860,7 +28474,7 @@
     {
       "name": "tpe_gpt6_s1005_a11a_sum_of_squares_and_a2d_equal_first_two_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 1014,
+      "line": 1027,
       "kind": "theorem-conclusion",
       "advertised_arity": 8,
       "top_level_arity": 8,
@@ -25896,7 +28510,7 @@
     {
       "name": "tpe_gpt6_s1009_a3a_ten_step_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 1045,
+      "line": 1058,
       "kind": "theorem-conclusion",
       "advertised_arity": 9,
       "top_level_arity": 9,
@@ -26138,6 +28752,100 @@
         }
       ],
       "evidence_strength": "weak"
+    },
+    {
+      "name": "qcd_one_loop_rg_calculus_and_flavor_threshold_matches_derived",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 713,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 10,
+      "top_level_arity": 10,
+      "conjunct_heads": [
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        "qcdOneLoopBeta0",
+        null,
+        null,
+        "oneLoopAlphaInv",
+        null,
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 10,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 7,
+          "text_i": "(\u2200 Nc Nf : \u211d, qcdOneLoopBeta0 Nc Nf = (11 * Nc - 2 * Nf) / 3 \u2227 (0 < qcdOneLoopBeta0 Nc Nf \u2194 2 * Nf < 11 * Nc))",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 7,
+          "text_i": "(\u2200 N : \u2115, qcdOneLoopBeta0 (N : \u211d) 0 / (16 * Real.pi ^ 2) = Constructive.betaCoefficient_SUN N)",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 7,
+          "text_i": "qcdOneLoopBeta0 3 0 = 11",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 7,
+          "text_i": "qcdOneLoopBeta0 3 5 = 23 / 3",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 7,
+          "text_i": "qcdOneLoopBeta0 3 6 = 7",
+          "text_j": "oneLoopAlphaInv 0 3 5 9119 100000 \u2208 Set.Icc (27 / 10 : \u211d) (63 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`oneLoopAlphaInv` (conjunct 8) is defined in this file and its body mentions `qcdOneLoopBeta0` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
     }
   ],
   "instance_duplicates": [
@@ -26226,7 +28934,7 @@
     {
       "name": "computableInPolyTime",
       "file": "PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean",
-      "line": 376,
+      "line": 381,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26243,7 +28951,7 @@
     {
       "name": "computableInPolyTime",
       "file": "PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean",
-      "line": 266,
+      "line": 280,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26260,7 +28968,7 @@
     {
       "name": "stripHeaderComputable",
       "file": "PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean",
-      "line": 75,
+      "line": 78,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26319,7 +29027,7 @@
     {
       "name": "computableInPolyTime",
       "file": "PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean",
-      "line": 252,
+      "line": 259,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26421,7 +29129,7 @@
     {
       "name": "zeroComputable",
       "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean",
-      "line": 138,
+      "line": 141,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26455,7 +29163,7 @@
     {
       "name": "computableInPolyTime",
       "file": "PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean",
-      "line": 125,
+      "line": 128,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26562,7 +29270,7 @@
     {
       "name": "natWorkIdentity",
       "file": "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
-      "line": 374,
+      "line": 386,
       "assigned_fields": 5,
       "distinct_values": 3,
       "duplicates": [
@@ -26579,7 +29287,7 @@
     {
       "name": "natWorkIdentityComputable",
       "file": "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
-      "line": 388,
+      "line": 400,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26630,7 +29338,7 @@
     {
       "name": "constTrueComputable",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 481,
+      "line": 480,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -26681,7 +29389,7 @@
     {
       "name": "qmaCNOTPermutation",
       "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
-      "line": 137,
+      "line": 140,
       "assigned_fields": 4,
       "distinct_values": 2,
       "duplicates": [
@@ -26788,7 +29496,7 @@
     {
       "name": "infoThermoFamilyAbstract",
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 233,
+      "line": 229,
       "assigned_fields": 8,
       "distinct_values": 4,
       "duplicates": [
@@ -26806,7 +29514,7 @@
     {
       "name": "holographicFamilyAbstract",
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 275,
+      "line": 271,
       "assigned_fields": 8,
       "distinct_values": 4,
       "duplicates": [
@@ -26824,7 +29532,7 @@
     {
       "name": "pregeometricFamilyAbstractAtMin",
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 320,
+      "line": 316,
       "assigned_fields": 8,
       "distinct_values": 4,
       "duplicates": [
@@ -26928,7 +29636,7 @@
     {
       "name": "C1PathOn.const",
       "file": "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
-      "line": 504,
+      "line": 510,
       "assigned_fields": 8,
       "distinct_values": 6,
       "duplicates": [
@@ -26945,7 +29653,7 @@
     {
       "name": "zero",
       "file": "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
-      "line": 537,
+      "line": 543,
       "assigned_fields": 6,
       "distinct_values": 3,
       "duplicates": [
@@ -26962,7 +29670,7 @@
     {
       "name": "constPlanar",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1944,
+      "line": 1945,
       "assigned_fields": 9,
       "distinct_values": 8,
       "duplicates": [
@@ -26996,7 +29704,7 @@
     {
       "name": "spaceReflectLinearEquiv",
       "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
-      "line": 701,
+      "line": 702,
       "assigned_fields": 4,
       "distinct_values": 3,
       "duplicates": [
@@ -27030,7 +29738,7 @@
     {
       "name": "orientEquivEven",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
-      "line": 399,
+      "line": 401,
       "assigned_fields": 6,
       "distinct_values": 3,
       "duplicates": [
@@ -27061,7 +29769,7 @@
     {
       "name": "orientEquiv_even",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
-      "line": 472,
+      "line": 478,
       "assigned_fields": 6,
       "distinct_values": 3,
       "duplicates": [
@@ -27085,7 +29793,7 @@
     {
       "name": "orientEquiv",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean",
-      "line": 263,
+      "line": 265,
       "assigned_fields": 6,
       "distinct_values": 3,
       "duplicates": [
@@ -27171,7 +29879,7 @@
     {
       "name": "reflectConfigEquiv",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean",
-      "line": 140,
+      "line": 141,
       "assigned_fields": 6,
       "distinct_values": 3,
       "duplicates": [
@@ -27207,7 +29915,7 @@
       "distinct_values": 2,
       "duplicates": [
         {
-          "value": "measurable_pi_lambda _ fun e => measurable_pi_apply _",
+          "value": "Measurable.of_eval fun e => measurable_pi_apply _",
           "fields": [
             "measurable_toFun",
             "measurable_invFun"
@@ -27269,16 +29977,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 1033,
-    "declarations_scanned": 29601,
-    "predicates_with_arity_ge_3": 155,
+    "files_scanned": 1116,
+    "declarations_scanned": 32745,
+    "predicates_with_arity_ge_3": 174,
     "arity_earned": 2,
-    "arity_partially_earned": 0,
-    "arity_unaudited": 138,
-    "predicates_with_suspicious_pairs": 12,
-    "theorem_conjunctions_seen": 2855,
-    "theorem_conjunctions_flagged": 239,
+    "arity_partially_earned": 3,
+    "arity_unaudited": 153,
+    "predicates_with_suspicious_pairs": 14,
+    "theorem_conjunctions_seen": 2999,
+    "theorem_conjunctions_flagged": 255,
     "instance_duplicate_components": 58,
-    "total_findings": 309
+    "total_findings": 327
   }
 }

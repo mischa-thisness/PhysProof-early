@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T23:46:34.623590+00:00",
+  "generated": "2026-11-01T23:24:35.290394+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -9,7 +9,7 @@
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 146,
       "UNDEFINED_ZERO_WIDTH": 50,
-      "NEGATED_CLAIM": 121,
+      "NEGATED_CLAIM": 124,
       "HYPOTHESIS_POSITION": 39
     },
     "median_approach_margin_decades": 0.6728,
@@ -5334,7 +5334,7 @@
     {
       "name": "qd_bis_w15_rotated_branch_norm_and_ceiling_midpoint_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 392,
+      "line": 389,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityB",
       "bound_raw": "Set.Icc (699 / 1000 : \u211d) (707 / 1000)",
@@ -5374,27 +5374,27 @@
       "also_at": [
         {
           "name": "qd_bis_w18_heterogeneous_ensemble_bounds_and_center_offset_matches_derived",
-          "line": 448,
+          "line": 445,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_matches_derived",
-          "line": 514,
+          "line": 511,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_matches_derived",
-          "line": 619,
+          "line": 616,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w30_all_cut_product_unit_deficit_and_zero_product_endpoint_excesses_matches_derived",
-          "line": 684,
+          "line": 681,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w34_het_b_gaps_matches_derived",
-          "line": 714,
+          "line": 711,
           "site_kind": "consistentWith"
         }
       ]
@@ -5402,7 +5402,7 @@
     {
       "name": "qd_bis_w15_mixed_states_unit_and_pointer_coherence_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 418,
+      "line": 415,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicPointerCoherenceB",
       "bound_raw": "Set.Icc (14 / 1000 : \u211d) (26 / 1000)",
@@ -5442,7 +5442,7 @@
       "also_at": [
         {
           "name": "qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived",
-          "line": 548,
+          "line": 545,
           "site_kind": "consistentWith"
         }
       ]
@@ -5450,7 +5450,7 @@
     {
       "name": "qd_bis_w18_biseparable_ceiling_margin_and_setting_a_headroom_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 485,
+      "line": 482,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityA",
       "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
@@ -5490,17 +5490,17 @@
       "also_at": [
         {
           "name": "qd_bis_w26_mixed_state_unit_deficits_and_sum_matches_derived",
-          "line": 577,
+          "line": 574,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w30_heterogeneous_ensemble_vs_setting_a_and_midpoint_offsets_matches_derived",
-          "line": 650,
+          "line": 647,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w34_zero_excess_matches_derived",
-          "line": 749,
+          "line": 746,
           "site_kind": "consistentWith"
         }
       ]
@@ -5842,7 +5842,7 @@
     {
       "name": "qd_ro_w18_confused_endpoint_sum_and_boundary_heterogeneous_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
-      "line": 446,
+      "line": 445,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityB",
       "bound_raw": "Set.Icc (699 / 1000 : \u211d) (707 / 1000)",
@@ -5882,22 +5882,22 @@
       "also_at": [
         {
           "name": "qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matches_derived",
-          "line": 539,
+          "line": 538,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w26_boundary_vs_center_confused_readout_and_ideal_headroom_matches_derived",
-          "line": 634,
+          "line": 633,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w30_center_vs_heterogeneous_confused_readout_and_ideal_headroom_matches_derived",
-          "line": 758,
+          "line": 757,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w34_conf_sums_matches_derived",
-          "line": 837,
+          "line": 836,
           "site_kind": "consistentWith"
         }
       ]
@@ -5905,7 +5905,7 @@
     {
       "name": "qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
-      "line": 480,
+      "line": 479,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicPointerCoherenceB",
       "bound_raw": "Set.Icc (14 / 1000 : \u211d) (26 / 1000)",
@@ -5946,7 +5946,7 @@
     {
       "name": "qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
-      "line": 585,
+      "line": 584,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityA",
       "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
@@ -5986,17 +5986,17 @@
       "also_at": [
         {
           "name": "qd_ro_w26_center_lossy_outcomes_and_heterogeneous_retention_gap_matches_derived",
-          "line": 688,
+          "line": 687,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w30_ideal_and_flipped_biased_retentions_and_center_headroom_matches_derived",
-          "line": 790,
+          "line": 789,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w34_ret_sums_matches_derived",
-          "line": 873,
+          "line": 872,
           "site_kind": "consistentWith"
         }
       ]
@@ -11623,7 +11623,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 51,
+      "line": 61,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -11637,7 +11637,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 52,
+      "line": 62,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -11651,7 +11651,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 58,
+      "line": 68,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -11665,7 +11665,7 @@
     {
       "name": "\u00abanonymous-example-1\u00bb",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 72,
+      "line": 82,
       "site_kind": "consistentWith",
       "measurement": "ansmann2009_chsh",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -38660,7 +38660,7 @@
     {
       "name": "qd_bis_w15_rotated_branch_norm_and_ceiling_midpoint_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 392,
+      "line": 389,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityB",
       "bound_raw": "Set.Icc (699 / 1000 : \u211d) (707 / 1000)",
@@ -38700,27 +38700,27 @@
       "also_at": [
         {
           "name": "qd_bis_w18_heterogeneous_ensemble_bounds_and_center_offset_matches_derived",
-          "line": 448,
+          "line": 445,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_matches_derived",
-          "line": 514,
+          "line": 511,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_matches_derived",
-          "line": 619,
+          "line": 616,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w30_all_cut_product_unit_deficit_and_zero_product_endpoint_excesses_matches_derived",
-          "line": 684,
+          "line": 681,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w34_het_b_gaps_matches_derived",
-          "line": 714,
+          "line": 711,
           "site_kind": "consistentWith"
         }
       ]
@@ -38728,7 +38728,7 @@
     {
       "name": "qd_bis_w15_mixed_states_unit_and_pointer_coherence_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 418,
+      "line": 415,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicPointerCoherenceB",
       "bound_raw": "Set.Icc (14 / 1000 : \u211d) (26 / 1000)",
@@ -38768,7 +38768,7 @@
       "also_at": [
         {
           "name": "qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived",
-          "line": 548,
+          "line": 545,
           "site_kind": "consistentWith"
         }
       ]
@@ -38776,7 +38776,7 @@
     {
       "name": "qd_bis_w18_biseparable_ceiling_margin_and_setting_a_headroom_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
-      "line": 485,
+      "line": 482,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityA",
       "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
@@ -38816,17 +38816,17 @@
       "also_at": [
         {
           "name": "qd_bis_w26_mixed_state_unit_deficits_and_sum_matches_derived",
-          "line": 577,
+          "line": 574,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w30_heterogeneous_ensemble_vs_setting_a_and_midpoint_offsets_matches_derived",
-          "line": 650,
+          "line": 647,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_bis_w34_zero_excess_matches_derived",
-          "line": 749,
+          "line": 746,
           "site_kind": "consistentWith"
         }
       ]
@@ -39168,7 +39168,7 @@
     {
       "name": "qd_ro_w18_confused_endpoint_sum_and_boundary_heterogeneous_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
-      "line": 446,
+      "line": 445,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityB",
       "bound_raw": "Set.Icc (699 / 1000 : \u211d) (707 / 1000)",
@@ -39208,22 +39208,22 @@
       "also_at": [
         {
           "name": "qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matches_derived",
-          "line": 539,
+          "line": 538,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w26_boundary_vs_center_confused_readout_and_ideal_headroom_matches_derived",
-          "line": 634,
+          "line": 633,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w30_center_vs_heterogeneous_confused_readout_and_ideal_headroom_matches_derived",
-          "line": 758,
+          "line": 757,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w34_conf_sums_matches_derived",
-          "line": 837,
+          "line": 836,
           "site_kind": "consistentWith"
         }
       ]
@@ -39231,7 +39231,7 @@
     {
       "name": "qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
-      "line": 480,
+      "line": 479,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicPointerCoherenceB",
       "bound_raw": "Set.Icc (14 / 1000 : \u211d) (26 / 1000)",
@@ -39272,7 +39272,7 @@
     {
       "name": "qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
-      "line": 585,
+      "line": 584,
       "site_kind": "consistentWith",
       "measurement": "qdPhotonicBranchingFidelityA",
       "bound_raw": "Set.Icc (857 / 1000 : \u211d) (861 / 1000)",
@@ -39312,17 +39312,17 @@
       "also_at": [
         {
           "name": "qd_ro_w26_center_lossy_outcomes_and_heterogeneous_retention_gap_matches_derived",
-          "line": 688,
+          "line": 687,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w30_ideal_and_flipped_biased_retentions_and_center_headroom_matches_derived",
-          "line": 790,
+          "line": 789,
           "site_kind": "consistentWith"
         },
         {
           "name": "qd_ro_w34_ret_sums_matches_derived",
-          "line": 873,
+          "line": 872,
           "site_kind": "consistentWith"
         }
       ]
@@ -44382,7 +44382,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 51,
+      "line": 61,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -44396,7 +44396,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 52,
+      "line": 62,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -44410,7 +44410,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 58,
+      "line": 68,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -44424,7 +44424,7 @@
     {
       "name": "\u00abanonymous-example-1\u00bb",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 72,
+      "line": 82,
       "site_kind": "consistentWith",
       "measurement": "ansmann2009_chsh",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -44435,6 +44435,146 @@
       "measurement_file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:unsupported-token:\u2016"
+    },
+    {
+      "name": "landauer_shannon_entropy_max_and_universal_scaling_matches_derived",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 927,
+      "site_kind": "consistentWith",
+      "measurement": "sub_landauer_mutant",
+      "bound_raw": "Set.Icc (93/100) 2",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/LandauerTest.lean",
+      "measurement_value": "1/2",
+      "measurement_uncertainty": "1/20",
+      "measurement_interval": [
+        "9/20",
+        "11/20"
+      ],
+      "bound": [
+        "93/100",
+        "2"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "107/100",
+      "measurement_width": "1/10",
+      "dist_to_lo": "-12/25",
+      "dist_to_hi": "29/20",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.0294,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "LandauerThermodynamicsCertificate",
+          "line": 1011,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "page_wootters_relational_time_calculus_and_stationarity_matches_derived",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 1109,
+      "site_kind": "consistentWith",
+      "measurement": "moreva_2014_external_visibility",
+      "bound_raw": "Set.Iic (2 / 10 : \u211d)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "measurement_value": "17/20",
+      "measurement_uncertainty": "1/10",
+      "measurement_interval": [
+        "3/4",
+        "19/20"
+      ],
+      "bound": [
+        null,
+        "1/5"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": true,
+      "bound_unbounded_above": false,
+      "bound_width": null,
+      "measurement_width": "1/5",
+      "dist_to_lo": null,
+      "dist_to_hi": "-3/4",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "+inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "PageWoottersRelationalTimeCertificate",
+          "line": 1155,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "aharonov_bohm_gauge_holonomy_and_fluxon_parity_matches_derived",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 1198,
+      "site_kind": "consistentWith",
+      "measurement": "aharonov_bohm_phase_ratio",
+      "bound_raw": "Set.Icc (0 : \u211d) (1 / 2)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "measurement_value": "1",
+      "measurement_uncertainty": "3/100",
+      "measurement_interval": [
+        "97/100",
+        "103/100"
+      ],
+      "bound": [
+        "0",
+        "1/2"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/2",
+      "measurement_width": "3/50",
+      "dist_to_lo": "97/100",
+      "dist_to_hi": "-53/100",
+      "contained": false,
+      "positivity_floor_excluded": [
+        "lo"
+      ],
+      "data_set_edges": [],
+      "slack_decades": 0.9208,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false,
+      "also_at": [
+        {
+          "name": "AharonovBohmGaugeHolonomyCertificate",
+          "line": 1247,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "SpecFailureExperiment",
@@ -44483,12 +44623,12 @@
     }
   ],
   "stats": {
-    "files_scanned": 1033,
+    "files_scanned": 1116,
     "measurements_indexed": 404,
-    "claims_total": 787,
-    "claims_parsed": 656,
+    "claims_total": 790,
+    "claims_parsed": 659,
     "claims_unparsed": 131,
-    "coverage_pct": 83.35,
+    "coverage_pct": 83.42,
     "findings_count": 169,
     "suppressed_count": 6,
     "containment_violation_count": 0,
