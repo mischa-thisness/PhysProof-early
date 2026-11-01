@@ -152,7 +152,7 @@ theorem tendsto_expRealPart_apply (T : α → K →L[ℂ] K) (T₀ : K →L[ℂ]
     (Complex.I • (ℜ T₀ : K →L[ℂ] K))
     (fun w => (tendsto_realPart_apply T T₀ hT hstar w).const_smul Complex.I) hC
   · intro a
-    simpa only [norm_smul, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using
+    simpa only [norm_smul, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using!
       (realPart.norm_le (T a)).trans (hbound a)
 
 /-- The adjoints of those same unitary approximants also converge strongly. -/
@@ -167,7 +167,7 @@ theorem tendsto_star_expRealPart_apply (T : α → K →L[ℂ] K) (T₀ : K →L
     (-Complex.I • (ℜ T₀ : K →L[ℂ] K))
     (fun w => (tendsto_realPart_apply T T₀ hT hstar w).const_smul (-Complex.I)) hC
   · intro a
-    simpa only [norm_smul, norm_neg, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using
+    simpa only [norm_smul, norm_neg, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using!
       (realPart.norm_le (T a)).trans (hbound a)
 
 omit [CompleteSpace K] in
