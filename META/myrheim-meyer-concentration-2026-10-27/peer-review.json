@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "task": "myrheim-meyer-concentration-2026-10-27",
+  "reviewer": "Codex /root/triage_other, independent Poisson worker",
+  "recorded_at": "2026-10-27T22:03:39.942715+00:00",
+  "result": "PASS",
+  "requested_changes": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-concentration-2026-10-27",
+  "base_commit": "15f3a1d754edf76c27396a677452cc8468f95677",
+  "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean",
+  "source_sha256": "115f4467241a4dd54a6b0fb5f464cd13f93dc4fa009f07c95dfdff4a426dc9a0",
+  "source_lines_read": 279,
+  "frozen_files": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-concentration-2026-10-27/META/myrheim-meyer-concentration-2026-10-27/validation.json",
+      "sha256": "abaa5abb9eaec6bcfe904cbe0063defe84ccc3d6cbf2f63cbf6fca945542fd03"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-concentration-2026-10-27/META/myrheim-meyer-concentration-2026-10-27/report.md",
+      "sha256": "aeab13dc35382cab9a9041432365450a929c81fed7c557e5e4dc1c077c0d4c23"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-concentration-2026-10-27/META/myrheim-meyer-concentration-2026-10-27/outcome.json",
+      "sha256": "a3c990f4eb3a69d9fa05fc268391245019e839289e594caa2e9621bbf32307c9"
+    }
+  ],
+  "final_raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-concentration-2026-10-27/build-07.log",
+  "final_raw_sha256": "cd17de3bbf3bf9e7fd6f9a9360d81217fe3b05e6723e4c4bed1f3c03ee68845c",
+  "mathematical_review": [
+    "Read all 279 source lines. Actual pairScore is a directed Minkowski causal indicator, not a supplied correlation premise. Its bounds and square-integrability precede every covariance/variance application.",
+    "The four cross-coordinate inequalities are exactly those required by iIndepFun.indepFun_prodMk_prodMk. No independence of overlapping pairs, successive sample sizes, or overlapping prefixes is assumed.",
+    "The overlap majorant is nonnegative and dominates covariance even for repeated coordinates. Summing over all second pairs gives 4n; extending both off-diagonal sums uses nonnegativity. This earns count variance <= 4n^3.",
+    "The actual fraction is 2/(n(n-1)) times the directed count. For n>=2 the variance bound 64/n follows; the constant is loose but correct. Existing actual normalized-volume mean 1/2 is used only after n>=2.",
+    "Chebyshev uses earned MemLp and actual probability laws. ENNReal.toReal is applied to finite probability values, not infinite spatial volume. The prefix map is genuinely measure-preserving from the infinite iid placement law, so the final TendstoInMeasure assertion is on one fixed probability space.",
+    "Empty/singleton totalized zero controls and actual timelike/spacelike two-point controls are sound. Diamond has real chronological endpoints; its law is the prior actual normalized ambient-volume construction. No additional fixed-realization, inverse-dimension, almost-sure or Poisson-intensity asymptotic conclusion is inferred."
+  ],
+  "primary_apis_read": [
+    "MyrheimMeyerDiamondTransport.Diamond: actual Diamond/law, iidLaw, causalCount, causalFraction, expected_causalFraction, finite_sample_control",
+    "MyrheimMeyerPoisson.samplePrefix and samplePrefix_preserving",
+    "Mathlib Probability.Independence.Basic: iIndepFun.indepFun_prodMk_prodMk",
+    "Mathlib Probability.Moments.Variance: variance_fun_sum', meas_ge_le_variance_div_sq",
+    "Mathlib MeasureTheory.Function.ConvergenceInMeasure: tendstoInMeasure_iff_measureReal_norm and finite-measure justification",
+    "PhysProof.Util.AssertPureKernel command implementation"
+  ],
+  "evidence_checks": {
+    "config_sha256": 4,
+    "manual_sha256": 12,
+    "input_sha256": 32,
+    "compiler_artifact_sha256": 24,
+    "evidence_sha256": 10,
+    "baseline": 2663,
+    "retention_roundtrips": 21,
+    "attempts": 7,
+    "pins": [
+      {
+        "name": "quantumInfo",
+        "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "tracked_status": ""
+      },
+      {
+        "name": "mathlib",
+        "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "tracked_status": ""
+      },
+      {
+        "name": "plausible",
+        "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "tracked_status": ""
+      },
+      {
+        "name": "LeanSearchClient",
+        "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "tracked_status": ""
+      },
+      {
+        "name": "importGraph",
+        "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "tracked_status": ""
+      },
+      {
+        "name": "proofwidgets",
+        "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "tracked_status": ""
+      },
+      {
+        "name": "aesop",
+        "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "tracked_status": ""
+      },
+      {
+        "name": "Qq",
+        "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "tracked_status": ""
+      },
+      {
+        "name": "batteries",
+        "head": "bf597c77bf9b8e66720d724928207f5911533113",
+        "tracked_status": ""
+      },
+      {
+        "name": "Cli",
+        "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "tracked_status": ""
+      }
+    ],
+    "guards": 24,
+    "prints": {
+      "pairScore_independent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "pairScore_covariance_le_overlap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sum_overlapBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "causalCount_variance_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "causalFraction_variance_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "deviation_probability_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "deviation_probability_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "prefixFraction_tendstoInMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "realized_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "raw_diagnostics": 0,
+    "scans": 9
+  },
+  "evidence_check_artifact": {
+    "path": "/home/mischa/.codex/task-artifacts/poisson-minkowski-finite-volume-law-2026-10-27/concentration-evidence-check.json",
+    "sha256": "915c814eb58ac026483693cfef8fc1e7d53f44a5f56be366da257b426713460b",
+    "checker_schema_note": "Initial strict terminal-object equality flagged all seven records because validation appends the source_snapshot path to unchanged original terminal JSON. Independently verified every original terminal object equals its validation record with only source_snapshot omitted; all snapshot paths/bytes/hashes were separately verified. No package inconsistency."
+  },
+  "diagnostics": {
+    "final_build_jobs": 3493,
+    "final_wrapper_seconds": 3.6034908294677734,
+    "warnings": 0,
+    "errors": 0,
+    "admission_diagnostics": 0,
+    "panics": 0,
+    "strict_guards": 24,
+    "printed_standard_only_closures": 9,
+    "failed_attempts_retained": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "passing_attempts": [
+      4,
+      7
+    ]
+  },
+  "boundaries": [
+    "Read-only review of worker source and cached local build evidence; no new Lean compilation or writes in reviewed worktree.",
+    "Targeted incremental private-cache wrapper evidence is not a clean/full build or independent external-kernel replay. Replayed traces contain donor paths; the final new leaf compiler command points to this private worktree.",
+    "All 2663 baseline files were checked against current bytes and immutable exact-base Git blobs. Selected 32 inputs are not a complete transitive dependency source audit.",
+    "No original opaque interface/axiom edited or retired; no canonical integration, publication, or semantic migration approval is implied."
+  ],
+  "git_head_at_review": "15f3a1d754edf76c27396a677452cc8468f95677",
+  "git_status_at_review": "?? META/myrheim-meyer-concentration-2026-10-27/\n?? PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean\n"
+}
