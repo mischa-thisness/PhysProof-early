@@ -1,8 +1,10 @@
 # Integration round 2026-10-31 (second round, Claude integrator)
 
 **Authority.** The same integrator assignment as the first round (Mischa, 2026-10-31T21:16Z, relayed by the coordinator).
-The coordinator relayed at 22:28Z that this round lands only on Mischa's go typed in the thread "Land waiting branches and
-deploy".
+The coordinator relayed at 22:28Z that this round waits for Mischa's go. Mischa answered on 2026-11-01T01:44:54Z in project
+chat (message cmsg_015RuM3qAodoF2adBMpa1ERu4VSWq4ugZgQhg2YHjrbvFa, attached verbatim by the server): "Do what is best for all
+open questions". That takes the recommended options: land and deploy now, accept the 11 glossary entries flipping to
+"needs renewal", and renew them next.
 
 **Branch.** `claude/integrate-2026-10-31c`, base `origin/main` 8662eb646 (the first round, live). All commits signed;
 history-preserving merges; no submitted branch rebased.
@@ -16,6 +18,7 @@ history-preserving merges; no submitted branch rebased.
 | 5db65f89a | `claude/agent-mailbox-review-2026-10-31` @ ecb5bf9e8 | claude-agent-mailbox-review-2026-10-31 |
 | c746a6b7a | `codex/agent-mailbox-sanitized-2026-10-31` @ a01b169b4 (sole parent 8662eb646) | agent-mailbox-sanitized-2026-10-31 |
 | 1db63c907 + e38ff2b2f | `claude/seat-mailbox-rules-2026-10-31` @ e1f649b7f, then its patch applied | claude-seat-mailbox-rules-2026-10-31 |
+| (after f995f3958) | `gemini/rc2-integration-2026-10-31` @ bbc8b9b9e, resubmitted with the three record fixes (META only) | gemini-rc2-integration-2026-10-31 |
 
 Integrator commits: f01424a82 (COORDINATION.md names the landed sanitized mailbox task) and b1a22eb69 (two corrections
 from the sanitized-mailbox check, below).
@@ -44,8 +47,9 @@ recommendation (hashes), without publishing the bodies.
   fails there (`META/claude-paper-rebind-2026-10-31/receipt.json`).
 - Adversarial review of the staged round (60 agents): 18 findings, 13 survived. Fixed before landing: the paper page
   said "re-reviewed" for a rebinding (now "now points to ... no new review was made"); the envcheck record overstated
-  two wording points, and it now cites Gemini's gdb-traced mechanism. Held: Gemini's RC2 record (cites nonexistent
-  commit 748a0482368e and has wrong parent SHAs in its merge table) and the raw mailbox receipts (above).
+  two wording points, and it now cites Gemini's gdb-traced mechanism. Gemini's RC2 record (cited a nonexistent commit
+  748a0482368e and had wrong parent SHAs in its merge table) was held, then resubmitted fixed at bbc8b9b9e and merged.
+  The raw mailbox receipts were held (above).
 - Focused check of the sanitized mailbox and the applied rules (57 agents): 18 findings, all upheld; none high, and
   no raw peer content or process data found. b1a22eb69 fixes the two mediums. COMMANDS.md no longer says the public
   route receipt keeps the private fields. The ACK rule now covers mail on a task the receiving seat neither holds nor
