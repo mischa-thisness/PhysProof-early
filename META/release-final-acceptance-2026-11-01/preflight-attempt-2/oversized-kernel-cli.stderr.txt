@@ -1,0 +1,12 @@
+usage: prepare-public-attempt.py [-h] --commit COMMIT --branch BRANCH
+                                 [--public-url PUBLIC_URL]
+                                 --attempt-root ATTEMPT_ROOT
+                                 --toolchain-root TOOLCHAIN_ROOT
+                                 --heavy-lock-dir HEAVY_LOCK_DIR
+                                 [--chrome CHROME] --task TASK
+                                 [--workers WORKERS]
+                                 [--total-timeout TOTAL_TIMEOUT]
+                                 [--queue-timeout QUEUE_TIMEOUT]
+                                 [--envcheck-timeout ENVCHECK_TIMEOUT]
+                                 [--kernel-timeout KERNEL_TIMEOUT]
+prepare-public-attempt.py: error: argument --kernel-timeout: Timeout must be a positive finite integer number of seconds

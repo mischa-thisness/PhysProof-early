@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "attempt2-wrapper-preparation-seal",
+  "recorded_at": "2026-11-01T23:55:10.424841+00:00",
+  "task": "release-final-acceptance-2026-11-01",
+  "wrapper_sha256": "89098199d25da42df8ce502731af5ea488ff1a93c049745d46d5a2effddc0971",
+  "original_attempt1_sha256": "18ffc3baf753856c93b90b093563333678724fbc0929a29d70a6c1a8841a35a1",
+  "validation_receipt_sha256": "c97580b908c7c82546fad2ee452803d75d44befca3e453e5d29e31327c5d5b02",
+  "offline_controls": 67,
+  "inherited_scheduler_controls": 70,
+  "passed": true,
+  "launched": false,
+  "admitted": false,
+  "future_commit": null,
+  "future_branch": null,
+  "artifacts": {
+    "README.md": {
+      "sha256": "8eb7fa1e4f2f37ed22f6421705464a0f0e6674e8030c5e63592e137ee4daa7ba",
+      "bytes": 4593
+    },
+    "help.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "help.stdout.txt": {
+      "sha256": "e8c3529ba8d20fb297d2a5062fcc1e53459878ebf389d345ee73e1f415c943db",
+      "bytes": 2077
+    },
+    "oversized-kernel-cli.stderr.txt": {
+      "sha256": "26215cecfced3da6ab484ea85052e7e26a0d30e346a2be9bd2e3a630a1cf5578",
+      "bytes": 825
+    },
+    "oversized-kernel-cli.stdout.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "prepare-public-attempt.attempt-1.py": {
+      "sha256": "18ffc3baf753856c93b90b093563333678724fbc0929a29d70a6c1a8841a35a1",
+      "bytes": 17679
+    },
+    "prepare-public-attempt.before-scheduler-gate.py": {
+      "sha256": "c529e15867310c01b458ae64f94914fb478e6a0b367f9de93e19d7b4ee17a222",
+      "bytes": 14522
+    },
+    "prepare-public-attempt.py": {
+      "sha256": "89098199d25da42df8ce502731af5ea488ff1a93c049745d46d5a2effddc0971",
+      "bytes": 18768
+    },
+    "scheduler-gate-controls.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "scheduler-gate-controls.stdout.txt": {
+      "sha256": "9babcf2b9319778629f09eec410142d7ac971e57e34ebaa634f2f51e1ba43f14",
+      "bytes": 7549
+    },
+    "test-scheduler-gate.py": {
+      "sha256": "534048604ad2d61f2df8d2c116e20523921c11dbf5cba1abd1c653a7193d2095",
+      "bytes": 7454
+    },
+    "validate-attempt-2.py": {
+      "sha256": "62b1aa2dbf0a182dbec5b3fb43978e485b64efea36786066613b735630d7a831",
+      "bytes": 9096
+    },
+    "validation-receipt.json": {
+      "sha256": "c97580b908c7c82546fad2ee452803d75d44befca3e453e5d29e31327c5d5b02",
+      "bytes": 9150
+    },
+    "wrapper-attempt-2.diff": {
+      "sha256": "4ceb2d6dd0a7faae11aa86568eb43dd111efc0e06deeefa7fc629c1015637418",
+      "bytes": 4455
+    }
+  }
+}

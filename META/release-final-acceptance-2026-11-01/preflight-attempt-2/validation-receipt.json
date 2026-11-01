@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "kind": "attempt2-wrapper-offline-validation",
+  "passed": true,
+  "control_count": 67,
+  "inherited_scheduler_control_count": 70,
+  "controls": [
+    {
+      "name": "attempt1-original-immutable",
+      "passed": true
+    },
+    {
+      "name": "syntax-whitespace-prepare-public-attempt.py",
+      "passed": true
+    },
+    {
+      "name": "syntax-whitespace-test-scheduler-gate.py",
+      "passed": true
+    },
+    {
+      "name": "syntax-whitespace-prepare-public-attempt.before-scheduler-gate.py",
+      "passed": true
+    },
+    {
+      "name": "syntax-whitespace-prepare-public-attempt.attempt-1.py",
+      "passed": true
+    },
+    {
+      "name": "syntax-whitespace-validate-attempt-2.py",
+      "passed": true
+    },
+    {
+      "name": "all-existing-helper-asts-unchanged",
+      "passed": true
+    },
+    {
+      "name": "eligible-ast-unchanged",
+      "passed": true
+    },
+    {
+      "name": "env-ast-unchanged",
+      "passed": true
+    },
+    {
+      "name": "default-budgets-independent",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject-0",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject--1",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject-nan",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject-inf",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject--inf",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject-1.5",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject-1e9",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-reject-999999999999999999",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-accept-1",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-accept-21600",
+      "passed": true
+    },
+    {
+      "name": "--kernel-timeout-accept-43200",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject-0",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject--1",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject-nan",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject-inf",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject--inf",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject-1.5",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject-1e9",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-reject-999999999999999999",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-accept-1",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-accept-21600",
+      "passed": true
+    },
+    {
+      "name": "--total-timeout-accept-43200",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject-0",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject--1",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject-nan",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject-inf",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject--inf",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject-1.5",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject-1e9",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-reject-999999999999999999",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-accept-1",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-accept-21600",
+      "passed": true
+    },
+    {
+      "name": "--queue-timeout-accept-43200",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject-0",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject--1",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject-nan",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject-inf",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject--inf",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject-1.5",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject-1e9",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-reject-999999999999999999",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-accept-1",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-accept-21600",
+      "passed": true
+    },
+    {
+      "name": "--envcheck-timeout-accept-43200",
+      "passed": true
+    },
+    {
+      "name": "actual-producer-command-exact-custom-budget",
+      "passed": true
+    },
+    {
+      "name": "actual-guard-total-separate",
+      "passed": true
+    },
+    {
+      "name": "actual-scheduler-command-positive",
+      "passed": true
+    },
+    {
+      "name": "scheduler-command-refuses-missing",
+      "passed": true
+    },
+    {
+      "name": "scheduler-command-refuses-wrong",
+      "passed": true
+    },
+    {
+      "name": "scheduler-command-refuses-duplicate",
+      "passed": true
+    },
+    {
+      "name": "capture-records-four-actual-budgets",
+      "passed": true
+    },
+    {
+      "name": "help-exit",
+      "passed": true
+    },
+    {
+      "name": "scheduler-gate-controls-exit",
+      "passed": true
+    },
+    {
+      "name": "all70-prior-scheduler-controls-pass",
+      "passed": true
+    },
+    {
+      "name": "oversized-kernel-cli-exit",
+      "passed": true
+    },
+    {
+      "name": "oversized-parser-rejects-before-path-or-clone",
+      "passed": true
+    },
+    {
+      "name": "attempt1-still-immutable",
+      "passed": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "META/release-final-acceptance-2026-11-01/preflight-attempt-2/prepare-public-attempt.py",
+        "--help"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "started_at": "2026-11-01T23:54:07.948897+00:00",
+      "exit_code": 0,
+      "stdout": "help.stdout.txt",
+      "stdout_sha256": "e8c3529ba8d20fb297d2a5062fcc1e53459878ebf389d345ee73e1f415c943db",
+      "stderr": "help.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "META/release-final-acceptance-2026-11-01/preflight-attempt-2/test-scheduler-gate.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "started_at": "2026-11-01T23:54:07.988717+00:00",
+      "exit_code": 0,
+      "stdout": "scheduler-gate-controls.stdout.txt",
+      "stdout_sha256": "9babcf2b9319778629f09eec410142d7ac971e57e34ebaa634f2f51e1ba43f14",
+      "stderr": "scheduler-gate-controls.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "META/release-final-acceptance-2026-11-01/preflight-attempt-2/prepare-public-attempt.py",
+        "--commit",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "--branch",
+        "main",
+        "--attempt-root",
+        "/synthetic/new-attempt",
+        "--toolchain-root",
+        "/synthetic/toolchain",
+        "--heavy-lock-dir",
+        "/synthetic/lock",
+        "--task",
+        "synthetic-attempt2",
+        "--kernel-timeout",
+        "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "started_at": "2026-11-01T23:54:08.026758+00:00",
+      "exit_code": 2,
+      "stdout": "oversized-kernel-cli.stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "oversized-kernel-cli.stderr.txt",
+      "stderr_sha256": "26215cecfced3da6ab484ea85052e7e26a0d30e346a2be9bd2e3a630a1cf5578"
+    }
+  ],
+  "source_sha256": "89098199d25da42df8ce502731af5ea488ff1a93c049745d46d5a2effddc0971",
+  "attempt1_wrapper_sha256": "18ffc3baf753856c93b90b093563333678724fbc0929a29d70a6c1a8841a35a1",
+  "target_commit": null,
+  "target_branch": null,
+  "actual_attempt_launched": false,
+  "actual_release_admitted": false,
+  "boundaries": [
+    "Actual commit and branch remain CLI inputs; no future SHA is asserted.",
+    "Whole-second positive finite kernel budget is stricter than the producer positive-finite-float interface.",
+    "Guard total budget is independent; planned total 43200 must be supplied explicitly.",
+    "32/48 GiB external host resource envelope is parent-owned and not installed by this wrapper.",
+    "Only offline parser/AST/predicate/fixture controls and help ran; no clone, guard, producer, build or replay."
+  ]
+}

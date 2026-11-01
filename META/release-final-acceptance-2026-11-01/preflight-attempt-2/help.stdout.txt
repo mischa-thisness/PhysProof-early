@@ -1,0 +1,42 @@
+usage: prepare-public-attempt.py [-h] --commit COMMIT --branch BRANCH
+                                 [--public-url PUBLIC_URL]
+                                 --attempt-root ATTEMPT_ROOT
+                                 --toolchain-root TOOLCHAIN_ROOT
+                                 --heavy-lock-dir HEAVY_LOCK_DIR
+                                 [--chrome CHROME] --task TASK
+                                 [--workers WORKERS]
+                                 [--total-timeout TOTAL_TIMEOUT]
+                                 [--queue-timeout QUEUE_TIMEOUT]
+                                 [--envcheck-timeout ENVCHECK_TIMEOUT]
+                                 [--kernel-timeout KERNEL_TIMEOUT]
+
+PLANNED ONLY: one public-clone producer attempt, then stop for real review. No
+push, main mutation, deployment, cleanup, review approval or release
+admission. Parent must review this script and the final signed public source
+SHA first.
+
+options:
+  -h, --help            show this help message and exit
+  --commit COMMIT       final reviewed signed SHA, already on the selected
+                        public ref
+  --branch BRANCH       literal main or public codex/ worker branch, without
+                        refs/heads/
+  --public-url PUBLIC_URL
+  --attempt-root ATTEMPT_ROOT
+                        new absolute directory; never /tmp or inside a
+                        checkout
+  --toolchain-root TOOLCHAIN_ROOT
+  --heavy-lock-dir HEAVY_LOCK_DIR
+                        existing shared host coordination directory, not the
+                        fresh clone .git
+  --chrome CHROME
+  --task TASK           actual parent-approved acceptance task ID
+  --workers WORKERS
+  --total-timeout TOTAL_TIMEOUT
+                        independent whole-producer guard budget; select
+                        separately from kernel timeout
+  --queue-timeout QUEUE_TIMEOUT
+  --envcheck-timeout ENVCHECK_TIMEOUT
+  --kernel-timeout KERNEL_TIMEOUT
+                        selected-kernel subprocess budget in seconds; does not
+                        enlarge the total guard budget

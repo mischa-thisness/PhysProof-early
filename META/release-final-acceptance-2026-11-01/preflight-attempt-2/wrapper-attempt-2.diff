@@ -1,0 +1,70 @@
+--- preflight/prepare-public-attempt.py
++++ preflight-attempt-2/prepare-public-attempt.py
+@@ -8,6 +8,7 @@
+ import datetime as dt
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import re
+@@ -87,6 +88,17 @@
+     return 3 if record['prepared'] else 1
+ 
+ 
++def positive_finite_seconds(value):
++    """A whole-second duration that remains finite in subprocess deadline arithmetic."""
++    try:
++        seconds = int(value)
++        if seconds < 1 or not math.isfinite(float(seconds)):
++            raise ValueError
++    except (ValueError, OverflowError):
++        raise argparse.ArgumentTypeError('Timeout must be a positive finite integer number of seconds') from None
++    return seconds
++
++
+ def main():
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--commit', required=True, help='final reviewed signed SHA, already on the selected public ref')
+@@ -98,15 +110,18 @@
+     p.add_argument('--chrome', type=Path, default=Path('/usr/bin/google-chrome-stable'))
+     p.add_argument('--task', required=True, help='actual parent-approved acceptance task ID')
+     p.add_argument('--workers', type=int, default=2)
+-    p.add_argument('--total-timeout', type=int, default=28800)
+-    p.add_argument('--queue-timeout', type=int, default=1800)
+-    p.add_argument('--envcheck-timeout', type=int, default=7200)
++    p.add_argument('--total-timeout', type=positive_finite_seconds, default=28800,
++                   help='independent whole-producer guard budget; select separately from kernel timeout')
++    p.add_argument('--queue-timeout', type=positive_finite_seconds, default=1800)
++    p.add_argument('--envcheck-timeout', type=positive_finite_seconds, default=7200)
++    p.add_argument('--kernel-timeout', type=positive_finite_seconds, default=21600,
++                   help='selected-kernel subprocess budget in seconds; does not enlarge the total guard budget')
+     a = p.parse_args()
+     if not re.fullmatch('[0-9a-f]{40}', a.commit) or not (a.branch == 'main' or a.branch.startswith('codex/')):
+         p.error('An exact SHA and literal main or own codex/ worker ref are required')
+     if a.public_url != 'https://git.sr.ht/~thisness-us/PhysProof-alpha':
+         p.error('Only the currently approved anonymous HTTPS source is allowed')
+-    if not 1 <= a.workers <= 2 or min(a.total_timeout, a.queue_timeout, a.envcheck_timeout) < 1:
++    if not 1 <= a.workers <= 2 or min(a.total_timeout, a.queue_timeout, a.envcheck_timeout, a.kernel_timeout) < 1:
+         p.error('This bounded host plan permits 1–2 workers and positive finite timeouts')
+     attempt = a.attempt_root.parent.resolve() / a.attempt_root.name
+     if not a.attempt_root.is_absolute() or attempt.exists() or attempt.is_symlink():
+@@ -156,6 +171,8 @@
+     record = {'schema_version': 1, 'kind': 'public-attempt-capture', 'started_at': now(),
+               'requested_commit': a.commit, 'requested_branch': a.branch, 'public_url': a.public_url,
+               'capture_script_sha256': sha(Path(__file__)), 'environment_allowlist': env,
++              'timeout_budgets_seconds': {'kernel': a.kernel_timeout, 'total': a.total_timeout,
++                                          'queue': a.queue_timeout, 'envcheck': a.envcheck_timeout},
+               'resource_scope': 'LEAN_NUM_THREADS=2 is requested, not a measured Lake-job/RSS cap; shared guard is cooperative and envcheck has its own worker count.',
+               'commands': [], 'producer_raw_exit_code': None, 'prepared': False,
+               'admitted': False, 'errors': []}
+@@ -229,7 +246,8 @@
+                 '--new-session', '--', '/usr/bin/true'], attempt, attempt / 'namespace-probe.log', 15):
+             raise RuntimeError('Required sandbox namespaces are unavailable')
+         producer_command = ['python3', '-B', 'scripts/verify-checkout.py', '--output', str(bundle),
+-                            '--kernel-manifest', 'verification/selected-theorems.json', '--proof-evidence']
++                            '--kernel-manifest', 'verification/selected-theorems.json',
++                            '--kernel-timeout', str(a.kernel_timeout), '--proof-evidence']
+         command = ['bash', 'scripts/heavy-job-guard.sh', '--task', a.task, '--seat', 'codex',
+                    '--workers', str(a.workers), '--timeout', str(a.total_timeout),
+                    '--wait-timeout', str(a.queue_timeout), '--receipt', str(attempt / 'scheduler-receipt.json'),

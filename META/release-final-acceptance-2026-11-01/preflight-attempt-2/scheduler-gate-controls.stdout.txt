@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic direct predicate/capture controls; no child build or guard process executed.",
+  "actual_schema_source": "META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/direct-37-receipt.json",
+  "actual_schema_source_sha256": "b38388c19b147b2d675bdafb4472542f75473dc29e8ed0fac408e841c5cfa6e2",
+  "synthetic_schema1_exit3_fixture": {
+    "schema_version": 1,
+    "status": "failed",
+    "seat": "codex",
+    "agent": "Codex acceptance worker",
+    "task": "synthetic-scheduler-gate-control",
+    "worktree": "/synthetic/public-attempt/checkout",
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "command": [
+      "python3",
+      "-B",
+      "scripts/verify-checkout.py",
+      "--output",
+      "/synthetic/public-attempt/bundle",
+      "--kernel-manifest",
+      "verification/selected-theorems.json",
+      "--kernel-timeout",
+      "21600",
+      "--proof-evidence"
+    ],
+    "configured_workers": 2,
+    "workers_mode": "configured_advisory",
+    "actual_workers": null,
+    "timeout_seconds": 28800,
+    "wait_timeout_seconds": 1800,
+    "contended_at_entry": false,
+    "prior_holder": null,
+    "queued_at": "2026-11-01T02:54:44.196425+00:00",
+    "started_at": "2026-11-01T02:54:44.196544+00:00",
+    "finished_at": "2026-11-01T02:54:44.327770+00:00",
+    "queue_wait_seconds": 0.0,
+    "run_duration_seconds": 0.131,
+    "exit_code": 3,
+    "timed_out": false,
+    "signal": null,
+    "startup_error": null,
+    "subreaper_enabled": true,
+    "subreaper_error": null,
+    "cleanup_complete": true,
+    "residual_pids": [],
+    "proc_discovery_errors": 0
+  },
+  "previous_wrapper_sha256": "c529e15867310c01b458ae64f94914fb478e6a0b367f9de93e19d7b4ee17a222",
+  "current_wrapper_sha256": "89098199d25da42df8ce502731af5ea488ff1a93c049745d46d5a2effddc0971",
+  "control_count": 70,
+  "all_passed": true,
+  "controls": [
+    {
+      "control": "actual-schema-exit3-positive",
+      "passed": true
+    },
+    {
+      "control": "missing-task",
+      "passed": true
+    },
+    {
+      "control": "wrong-task",
+      "passed": true
+    },
+    {
+      "control": "missing-head",
+      "passed": true
+    },
+    {
+      "control": "wrong-head",
+      "passed": true
+    },
+    {
+      "control": "missing-worktree",
+      "passed": true
+    },
+    {
+      "control": "wrong-worktree",
+      "passed": true
+    },
+    {
+      "control": "missing-command",
+      "passed": true
+    },
+    {
+      "control": "wrong-command",
+      "passed": true
+    },
+    {
+      "control": "missing-seat",
+      "passed": true
+    },
+    {
+      "control": "wrong-seat",
+      "passed": true
+    },
+    {
+      "control": "missing-agent",
+      "passed": true
+    },
+    {
+      "control": "wrong-agent",
+      "passed": true
+    },
+    {
+      "control": "missing-configured_workers",
+      "passed": true
+    },
+    {
+      "control": "wrong-configured_workers",
+      "passed": true
+    },
+    {
+      "control": "missing-timeout_seconds",
+      "passed": true
+    },
+    {
+      "control": "wrong-timeout_seconds",
+      "passed": true
+    },
+    {
+      "control": "missing-wait_timeout_seconds",
+      "passed": true
+    },
+    {
+      "control": "wrong-wait_timeout_seconds",
+      "passed": true
+    },
+    {
+      "control": "missing-schema_version",
+      "passed": true
+    },
+    {
+      "control": "wrong-schema_version",
+      "passed": true
+    },
+    {
+      "control": "missing-status",
+      "passed": true
+    },
+    {
+      "control": "wrong-status",
+      "passed": true
+    },
+    {
+      "control": "missing-exit_code",
+      "passed": true
+    },
+    {
+      "control": "wrong-exit_code",
+      "passed": true
+    },
+    {
+      "control": "missing-cleanup_complete",
+      "passed": true
+    },
+    {
+      "control": "wrong-cleanup_complete",
+      "passed": true
+    },
+    {
+      "control": "missing-residual_pids",
+      "passed": true
+    },
+    {
+      "control": "wrong-residual_pids",
+      "passed": true
+    },
+    {
+      "control": "missing-timed_out",
+      "passed": true
+    },
+    {
+      "control": "wrong-timed_out",
+      "passed": true
+    },
+    {
+      "control": "missing-signal",
+      "passed": true
+    },
+    {
+      "control": "wrong-signal",
+      "passed": true
+    },
+    {
+      "control": "missing-startup_error",
+      "passed": true
+    },
+    {
+      "control": "wrong-startup_error",
+      "passed": true
+    },
+    {
+      "control": "missing-subreaper_enabled",
+      "passed": true
+    },
+    {
+      "control": "wrong-subreaper_enabled",
+      "passed": true
+    },
+    {
+      "control": "missing-subreaper_error",
+      "passed": true
+    },
+    {
+      "control": "wrong-subreaper_error",
+      "passed": true
+    },
+    {
+      "control": "missing-proc_discovery_errors",
+      "passed": true
+    },
+    {
+      "control": "wrong-proc_discovery_errors",
+      "passed": true
+    },
+    {
+      "control": "missing-workers_mode",
+      "passed": true
+    },
+    {
+      "control": "wrong-workers_mode",
+      "passed": true
+    },
+    {
+      "control": "missing-actual_workers",
+      "passed": true
+    },
+    {
+      "control": "wrong-actual_workers",
+      "passed": true
+    },
+    {
+      "control": "strict-schema_version-True",
+      "passed": true
+    },
+    {
+      "control": "strict-exit_code-True",
+      "passed": true
+    },
+    {
+      "control": "strict-cleanup_complete-1",
+      "passed": true
+    },
+    {
+      "control": "strict-residual_pids-[12345]",
+      "passed": true
+    },
+    {
+      "control": "strict-timed_out-True",
+      "passed": true
+    },
+    {
+      "control": "strict-signal-'SIGTERM'",
+      "passed": true
+    },
+    {
+      "control": "strict-startup_error-'OSError'",
+      "passed": true
+    },
+    {
+      "control": "strict-subreaper_enabled-False",
+      "passed": true
+    },
+    {
+      "control": "strict-proc_discovery_errors-False",
+      "passed": true
+    },
+    {
+      "control": "strict-proc_discovery_errors-1",
+      "passed": true
+    },
+    {
+      "control": "strict-status-'ok'",
+      "passed": true
+    },
+    {
+      "control": "strict-command-['python3', '-B', 'scripts/verify-checkout.py', '--output', '/synthetic/public-attempt/bundle', '--kernel-manifest', 'verification/selected-theorems.json', '--kernel-timeout', '21600', '--proof-evidence', '--skip-bootstrap']",
+      "passed": true
+    },
+    {
+      "control": "original-regression-cleanup_complete",
+      "passed": true,
+      "old_wrapper_prepared": true,
+      "corrected_scheduler_accepts": false,
+      "raw_producer_exit": 3
+    },
+    {
+      "control": "original-regression-residual_pids",
+      "passed": true,
+      "old_wrapper_prepared": true,
+      "corrected_scheduler_accepts": false,
+      "raw_producer_exit": 3
+    },
+    {
+      "control": "missing-file",
+      "passed": true
+    },
+    {
+      "control": "malformed",
+      "passed": true
+    },
+    {
+      "control": "nonobject",
+      "passed": true
+    },
+    {
+      "control": "null",
+      "passed": true
+    },
+    {
+      "control": "duplicate-key",
+      "passed": true
+    },
+    {
+      "control": "non-json-number",
+      "passed": true
+    },
+    {
+      "control": "parsed-positive-and-hash",
+      "passed": true
+    },
+    {
+      "control": "symlink-rejected",
+      "passed": true
+    },
+    {
+      "control": "capture-success",
+      "passed": true
+    },
+    {
+      "control": "ineligible-capture",
+      "passed": true
+    },
+    {
+      "control": "capture-failure-clears-prepared",
+      "passed": true
+    }
+  ]
+}
