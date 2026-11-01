@@ -216,8 +216,91 @@ theorem hasMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
     (theory m hm).hasMassGap Δ := by
   refine ⟨hΔ, 16 * C, mul_pos (by norm_num) hC, ?_⟩
   exact fun O V A B hlocal d hd hsep =>
-    public_uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd
-      (fun x hx y hy => hsep x (subset_causalCompletion O hx) y (subset_causalCompletion V hy))
+    public_uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd hsep
+
+/-- Completed-region bounded covariance estimate: the conditional bounded-region
+clustering premise where Lorentz separation is measured between the causal completions
+`causalCompletion O` and `causalCompletion V` rather than the uncompleted regions `O, V`.
+Unlike `BoundedCovarianceEstimate` (whose uncompleted separation premise is triggered by
+the thin finite tubes `tubeSequence n` in `FreeScalarFiniteTubeGeometry.lean`), this
+premise measures separation on `causalCompletion O` and `causalCompletion V` while
+remaining an explicit conditional assumption. -/
+def CausallyCompleteBoundedCovarianceEstimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ) : Prop :=
+  ∀ O V : Set MinkowskiSpace, Bornology.IsBounded O → Bornology.IsBounded V →
+    ∀ A : regionAlgebra m hm O, ∀ B : regionAlgebra m hm V,
+      V ⊆ causalComplement O → ∀ d : ℝ, 0 < d →
+      (∀ x ∈ causalCompletion O, ∀ y ∈ causalCompletion V,
+        lorentzInner (x - y) (x - y) ≥ d ^ 2) →
+      ‖vacuumCovariance m hm A B‖ ≤ C * ‖(A : Op m hm)‖ * ‖(B : Op m hm)‖ *
+        Real.exp (-Δ * d)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Restriction removal for `CausallyCompleteBoundedCovarianceEstimate`: monotonicity of
+`causalCompletion` (`On n ⊆ O → causalCompletion (On n) ⊆ causalCompletion O`) transfers
+completed-region separation from `O, V` to the bounded approximant subregions `On n, Vn n`
+with the same factor `16 * C`, distance `d`, and rate `Δ`. -/
+theorem causallyComplete_uniform_covariance_of_bounded (m : ℝ) (hm : 0 < m) (Δ C : ℝ) (hC : 0 ≤ C)
+    (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm Δ C)
+    (O V : Set MinkowskiSpace) (A : regionAlgebra m hm O) (B : regionAlgebra m hm V)
+    (hlocal : V ⊆ causalComplement O) (d : ℝ) (hd : 0 < d)
+    (hsep : ∀ x ∈ causalCompletion O, ∀ y ∈ causalCompletion V,
+      lorentzInner (x - y) (x - y) ≥ d ^ 2) :
+    ‖vacuumCovariance m hm A B‖ ≤ (16 * C) * ‖(A : Op m hm)‖ * ‖(B : Op m hm)‖ *
+      Real.exp (-Δ * d) := by
+  obtain ⟨On, An, hAn, ha, has⟩ := vacuum_approximation_sequence m hm O A A.property
+  obtain ⟨Vn, Bn, hBn, hb, _⟩ := vacuum_approximation_sequence m hm V B B.property
+  have hlimit := vacuumCovariance_tendsto m hm An Bn A B ha has hb
+  apply le_of_tendsto hlimit.norm
+  apply Eventually.of_forall
+  intro n
+  have hlocn : Vn n ⊆ causalComplement (On n) := by
+    intro y hy x hx
+    exact hlocal ((hBn n).2.1 hy) x ((hAn n).2.1 hx)
+  have hsepn : ∀ x ∈ causalCompletion (On n), ∀ y ∈ causalCompletion (Vn n),
+      lorentzInner (x - y) (x - y) ≥ d ^ 2 :=
+    fun x hx y hy =>
+      hsep x (causalCompletion_mono (hAn n).2.1 hx) y (causalCompletion_mono (hBn n).2.1 hy)
+  have hh := hbounded (On n) (Vn n) (hAn n).1 (hBn n).1
+    ⟨An n, (hAn n).2.2.1⟩ ⟨Bn n, (hBn n).2.2.1⟩ hlocn d hd hsepn
+  calc
+    _ ≤ C * ‖An n‖ * ‖Bn n‖ * Real.exp (-Δ * d) := hh
+    _ ≤ C * (4 * ‖(A : Op m hm)‖) * (4 * ‖(B : Op m hm)‖) *
+        Real.exp (-Δ * d) := by
+      gcongr
+      · exact (hAn n).2.2.2
+      · exact (hBn n).2.2.2
+    _ = _ := by ring
+
+/-- Completed-region restriction removal in the stored public theory's exact interfaces. -/
+theorem public_causallyComplete_uniform_covariance_of_bounded (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
+    (hC : 0 ≤ C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm Δ C)
+    (O V : Set MinkowskiSpace) (A : (theory m hm).net.algebra O)
+    (B : (theory m hm).net.algebra V) (hlocal : V ⊆ causalComplement O)
+    (d : ℝ) (hd : 0 < d)
+    (hsep : ∀ x ∈ causalCompletion O, ∀ y ∈ causalCompletion V,
+      lorentzInner (x - y) (x - y) ≥ d ^ 2) :
+    ‖(theory m hm).vacuum ((theory m hm).net.embed O A * (theory m hm).net.embed V B) -
+      (theory m hm).vacuum ((theory m hm).net.embed O A) *
+        (theory m hm).vacuum ((theory m hm).net.embed V B)‖ ≤
+      (16 * C) * ‖(theory m hm).net.embed O A‖ * ‖(theory m hm).net.embed V B‖ *
+        Real.exp (-Δ * d) := by
+  rw [theory_covariance, theory_embed_norm, theory_embed_norm]
+  exact causallyComplete_uniform_covariance_of_bounded m hm Δ C hC hbounded O V
+    ⟨theoryOperator m hm O A, theoryOperator_mem m hm O A⟩
+    ⟨theoryOperator m hm V B, theoryOperator_mem m hm V B⟩ hlocal d hd hsep
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Conditional interface reduction from `CausallyCompleteBoundedCovarianceEstimate` to
+`(theory m hm).hasCausallyCompleteMassGap Δ`. The completed-region bounded estimate
+remains an explicit conditional premise; no unconditional mass gap is claimed. -/
+theorem hasCausallyCompleteMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
+    (hΔ : 0 < Δ) (hC : 0 < C)
+    (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm Δ C) :
+    (theory m hm).hasCausallyCompleteMassGap Δ := by
+  refine ⟨hΔ, 16 * C, mul_pos (by norm_num) hC, ?_⟩
+  exact fun O V A B hlocal d hd hsep =>
+    public_causallyComplete_uniform_covariance_of_bounded m hm Δ C hC.le hbounded
+      O V A B hlocal d hd hsep
 
 /-- Zero operands have exactly zero actual truncated covariance.
 This is a tautology of construction from the vector-state formula, serving only as a zero control;
@@ -277,6 +360,8 @@ theorem positive_variance_limit_control (m : ℝ) (hm : 0 < m) :
 
 #check @uniform_covariance_of_bounded
 #check @hasMassGap_of_bounded_estimate
+#check @causallyComplete_uniform_covariance_of_bounded
+#check @hasCausallyCompleteMassGap_of_bounded_estimate
 assert_pure_kernel vacuumCovariance
 assert_pure_kernel vacuumCovariance_eq_public
 assert_pure_kernel theoryOperator
@@ -291,6 +376,10 @@ assert_pure_kernel BoundedCovarianceEstimate
 assert_pure_kernel uniform_covariance_of_bounded
 assert_pure_kernel public_uniform_covariance_of_bounded
 assert_pure_kernel hasMassGap_of_bounded_estimate
+assert_pure_kernel CausallyCompleteBoundedCovarianceEstimate
+assert_pure_kernel causallyComplete_uniform_covariance_of_bounded
+assert_pure_kernel public_causallyComplete_uniform_covariance_of_bounded
+assert_pure_kernel hasCausallyCompleteMassGap_of_bounded_estimate
 assert_pure_kernel zero_covariance_control
 assert_pure_kernel identity_covariance_control
 assert_pure_kernel positive_variance_limit_control
@@ -301,6 +390,9 @@ assert_pure_kernel positive_variance_limit_control
 #print axioms theory_embed_norm
 #print axioms public_uniform_covariance_of_bounded
 #print axioms hasMassGap_of_bounded_estimate
+#print axioms causallyComplete_uniform_covariance_of_bounded
+#print axioms public_causallyComplete_uniform_covariance_of_bounded
+#print axioms hasCausallyCompleteMassGap_of_bounded_estimate
 #print axioms positive_variance_limit_control
 
 end PhysProof.FreeScalarUniformCovarianceTransfer
