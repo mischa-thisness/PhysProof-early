@@ -1,127 +1,90 @@
 #!/usr/bin/env python3
-"""Regression: the freshness checker's census contract keys on the root module.
+"""Root module coverage and timestamp diagnostics under the strict census API.
 
-axiom-closure-census.py keys the census on PhysProof.lean as well as
-PhysProof/**/*.lean (and on PhysProof.olean as well as PhysProof/**/*.olean).
-check-dashboard-freshness.py's independent `census_contract` derivation used
-only the PhysProof/** globs, so a deploy whose newest source was the root module
-(an added import) reported a current census as STALE: hydrogen (2026-10-10)
-and Compassionate Decision (2026-10-11) both hit it.
-
-Each case is checked in both directions: a current census passes, and the same
-tree with the root module (or its olean) newer than the census fails. Mutation
-check (2026-10-11): the pre-fix checker (root ignored), a checker that ignores
-only the root olean, and one that uses the root instead of combining it with
-the submodules by max each fail at least one case.
+The old fixture accepted matching timestamps with no binding. That historical
+predicate is retained only as lean_ok/olean_ok diagnostics. Current acceptance
+uses the actual byte-bound fixture and rejects root/submodule edits even when
+mtime is preserved. Artifacts are synthetic; no compiler execution is claimed.
 """
-
 import importlib.util
-import json
 import os
-import tempfile
-import types
-import unittest
-from datetime import datetime, timezone
 from pathlib import Path
+import unittest
 
-ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location(
-    "check_dashboard_freshness", ROOT / "scripts" / "check-dashboard-freshness.py")
-cdf = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(cdf)
-
-
-def iso(t):
-    return datetime.fromtimestamp(t, timezone.utc).isoformat()
-
-
-def stamp(path: Path, t: float):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists():
-        path.write_text("-- fixture\n")
-    os.utime(path, (t, t))
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("root_census_fixtures", ROOT / "tests/test-dashboard-freshness.py")
+helpers = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helpers)
 
 
 class CensusContractRootModule(unittest.TestCase):
-    T0 = 1_790_000_000.0
-
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.root = Path(self.tmp.name)
-        self.lib = self.root / ".lake" / "build" / "lib" / "lean"
-        stamp(self.root / "PhysProof" / "A.lean", self.T0)
-        stamp(self.lib / "PhysProof" / "A.olean", self.T0 + 10)
+        self.fixture = helpers.content_fixture(self)
+        self.root = self.fixture.root
 
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def census(self, lean_max, generated):
-        (self.root / ".axiom-closure-census.json").write_text(json.dumps(
-            {"lean_max_mtime": lean_max, "generated": iso(generated)}))
-
-    def derive(self):
-        ck = types.SimpleNamespace(root=self.root, notes=[], _derive_cache={}, _glob_cache={})
-        ck.glob_mtimes = lambda pattern: cdf.Checker.glob_mtimes(ck, pattern)
-        return cdf.Checker.derive_census_contract(ck), ck._derive_cache["_census_detail"]
-
-    def test_control_submodules_only(self):
-        self.census(self.T0, self.T0 + 20)
-        ok, _ = self.derive()
-        self.assertTrue(ok)
-
-    def test_root_module_newest_and_census_current(self):
-        stamp(self.root / "PhysProof.lean", self.T0 + 5)
-        stamp(self.lib / "PhysProof.olean", self.T0 + 15)
-        self.census(self.T0 + 5, self.T0 + 20)
-        ok, detail = self.derive()
+    def test_current_complete_root_and_submodule_inventory(self):
+        ok, detail = helpers.derive(self.root)
         self.assertTrue(ok, detail)
+        self.assertTrue(detail["strict_ok"])
 
-    def test_root_module_edited_after_census(self):
-        self.census(self.T0, self.T0 + 20)
-        stamp(self.root / "PhysProof.lean", self.T0 + 30)
-        ok, detail = self.derive()
-        self.assertFalse(ok, detail)
-        self.assertFalse(detail["lean_ok"])
+    def test_root_module_edit_with_preserved_mtime_is_unknown(self):
+        self.fixture.same_mtime_edit(self.root / "PhysProof.lean")
+        self.assertFalse(helpers.derive(self.root)[0])
 
-    def test_root_older_than_submodules_is_combined_not_substituted(self):
-        # A checker that used the root alone when present would key on T0-10.
-        stamp(self.root / "PhysProof.lean", self.T0 - 10)
-        self.census(self.T0, self.T0 + 20)
-        ok, detail = self.derive()
+    def test_submodule_edit_with_preserved_mtime_is_unknown(self):
+        self.fixture.same_mtime_edit(self.root / "PhysProof/A.lean")
+        self.assertFalse(helpers.derive(self.root)[0])
+
+    def test_root_olean_edit_with_preserved_mtime_is_unknown(self):
+        self.fixture.same_mtime_edit(self.root / ".lake/build/lib/lean/PhysProof.olean")
+        self.assertFalse(helpers.derive(self.root)[0])
+
+    def test_submodule_olean_edit_with_preserved_mtime_is_unknown(self):
+        self.fixture.same_mtime_edit(self.root / ".lake/build/lib/lean/PhysProof/A.olean")
+        self.assertFalse(helpers.derive(self.root)[0])
+
+    def test_missing_root_module_is_unknown(self):
+        (self.root / "PhysProof.lean").unlink()
+        self.assertFalse(helpers.derive(self.root)[0])
+
+    def test_omitted_root_coverage_is_unknown(self):
+        self.fixture.c["coverage"]["modules"].remove("PhysProof")
+        self.fixture.resign()
+        helpers.write_pair(self.fixture)
+        self.assertFalse(helpers.derive(self.root)[0])
+
+    def test_timestamp_diagnostics_combine_root_and_submodules(self):
+        # Move only source times backwards to keep artifacts newer. Byte-bound
+        # current status does not depend on these timestamp-only changes.
+        times = [("PhysProof.lean", 100), ("PhysProof/A.lean", 200), ("PhysProof/Empty.lean", 50)]
+        for rel, stamp in times:
+            os.utime(self.root / rel, (stamp, stamp))
+        ok, detail = helpers.derive(self.root)
         self.assertTrue(ok, detail)
-        self.assertEqual(detail["newest_lean_mtime"], self.T0)
+        self.assertEqual(detail["newest_lean_mtime"], 200)
+        os.utime(self.root / "PhysProof.lean", (300, 300))
+        ok, detail = helpers.derive(self.root)
+        self.assertTrue(ok, detail)
+        self.assertEqual(detail["newest_lean_mtime"], 300)
 
-    def test_submodule_olean_rebuilt_after_census_with_root_present(self):
-        stamp(self.root / "PhysProof.lean", self.T0 + 5)
-        stamp(self.lib / "PhysProof.olean", self.T0 + 15)
-        self.census(self.T0 + 5, self.T0 + 20)
-        stamp(self.lib / "PhysProof" / "A.olean", self.T0 + 40)
-        ok, detail = self.derive()
-        self.assertFalse(ok, detail)
+    def test_legacy_mtime_success_is_no_longer_current(self):
+        sources = [self.root / "PhysProof.lean", *self.root.glob("PhysProof/**/*.lean")]
+        self.fixture.c = {"lean_max_mtime": max(p.stat().st_mtime for p in sources),
+                          "generated": "2099-01-01T00:00:00Z"}
+        self.fixture.p = {}
+        helpers.write_pair(self.fixture)
+        ok, detail = helpers.derive(self.root)
         self.assertTrue(detail["lean_ok"])
-        self.assertFalse(detail["olean_ok"])
-
-    def test_root_olean_rebuilt_after_census(self):
-        stamp(self.root / "PhysProof.lean", self.T0 + 5)
-        self.census(self.T0 + 5, self.T0 + 20)
-        stamp(self.lib / "PhysProof.olean", self.T0 + 40)
-        ok, detail = self.derive()
+        self.assertTrue(detail["olean_ok"])
         self.assertFalse(ok, detail)
-        self.assertFalse(detail["olean_ok"])
+        self.assertEqual(detail["strict_status"], "unverified")
 
-    def test_legacy_dashboard_mtime_success_is_not_a_strict_census_certificate(self):
-        # The dashboard owner still has to adopt census_status. Its legacy
-        # visual freshness predicate must never be mistaken for release evidence.
-        self.census(self.T0, self.T0 + 20)
-        self.assertTrue(self.derive()[0])
-        spec = importlib.util.spec_from_file_location(
-            "strict_census_contract", ROOT / "scripts/axiom-closure-census.py")
-        strict = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(strict)
-        status = strict.census_status(root=self.root)
-        self.assertFalse(status["current"])
-        self.assertEqual(status["status"], "unverified")
 
+def load_tests(loader, tests, pattern):
+    # This entrypoint is already run by make test-proof-evidence. Keep the
+    # shared strict-dashboard cases here without copying their implementation.
+    tests.addTests(loader.loadTestsFromTestCase(helpers.DashboardCensusTests))
+    return tests
 
 
 if __name__ == "__main__":

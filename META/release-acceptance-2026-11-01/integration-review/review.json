@@ -1,0 +1,2809 @@
+{
+  "schema_version": 1,
+  "kind": "bounded-independent-integration-evidence-review",
+  "source_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "observed_at": "2026-11-01T17:14:42.810915+00:00",
+  "scope": "Read-only Git-object, hash, ancestry, static-test-count and retained-receipt checks. No build, new proof-semantic review, signature/remote verification or release admission.",
+  "instrument_sha256": "1800b6507e9fceb96a2c1d88a1c7a51b8489776e55e9eda9979c4c6fb9c1f67d",
+  "integration_receipt": {
+    "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:META/gemini-integrate-2026-11-01/receipt.json",
+    "bytes": 2611,
+    "sha256": "025d374ba506cb16580a3b611c791a6f9579035cf7ae3ead52205a2fb125685e"
+  },
+  "integration_receipt_fields": [
+    "agent",
+    "authorization",
+    "merged_submissions",
+    "origin_main_base",
+    "recovered_claude_claims",
+    "schema_version",
+    "task",
+    "validation"
+  ],
+  "integration_receipt_validation_assertions": {
+    "lake_build_PhysProof": "Built PhysProof (20519/20519 targets, 1116 modules, 0 errors in 36677 declarations with 6 linters)",
+    "make_orphan_check": "modules under PhysProof/: 1116, reachable from root: 1116",
+    "make_test_proof_evidence": "OK (52 + 37 + 7 + 23 + 9 + 42 + 20 = 190 offline proof-evidence & wiring tests)",
+    "make_test_dashboard": "Dashboard tests green",
+    "validate_dashboard_js": "All pre-deploy validation checks passed",
+    "test_gitleaks_config": "Ran 11 tests OK",
+    "test_progress_observatory": "Ran 33 tests OK",
+    "test_atlas_freshness": "Ran 8 tests OK",
+    "detect_warrant_empty": "all fixtures pass",
+    "test_heavy_job_guard": "Ran 7 tests OK",
+    "lean436_envcheck_regression": "Ran 19 tests OK"
+  },
+  "final_commit_changed_paths": [
+    "M\t.conclusion-defeq-report.json",
+    "A\tMETA/gemini-integrate-2026-11-01/README.md",
+    "A\tMETA/gemini-integrate-2026-11-01/receipt.json"
+  ],
+  "ancestry_binding_commit_has_no_tree_delta": true,
+  "port_manifest": {
+    "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:META/gemini-codex-port-2026-11-01/batches-manifest.json",
+    "bytes": 19497,
+    "sha256": "aebae5a09859868675e24acd9e0122ff2d563dd802a197b33633acd1d7a20cfa"
+  },
+  "port_dispositions": {
+    "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:META/gemini-codex-port-2026-11-01/codex-50-port-dispositions.json",
+    "bytes": 12736,
+    "sha256": "82e275c792997ea0d5109ad80b8e404a659620c26be1062a90ffd5cf56423e56"
+  },
+  "named_submission_ancestry": [
+    {
+      "task": "gemini-rc2-gates-and-envcheck-2026-10-31",
+      "head": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "ancestor_of_candidate": true
+    },
+    {
+      "task": "gemini-envcheck-portfolio-and-scheduler-2026-10-31",
+      "head": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "ancestor_of_candidate": true
+    },
+    {
+      "task": "honesty-evidence-2026-10-31",
+      "head": "b13db2168dae2fd1f9dfebac738ba91e87a58b8d",
+      "ancestor_of_candidate": true
+    },
+    {
+      "task": "gemini-release-lane-2026-11-01",
+      "head": "2cdbf1f0d5fddbcc78b9c9353d8c407091753d5b",
+      "ancestor_of_candidate": true
+    },
+    {
+      "task": "gemini-dashboard-round2-2026-11-01",
+      "head": "9ea0508cc17ea5f330d95e1b529104e26ce713e9",
+      "ancestor_of_candidate": true
+    },
+    {
+      "task": "gemini-codex-port-2026-11-01",
+      "head": "937361ff978d234e619ee4be3fc275c91b61f22f",
+      "ancestor_of_candidate": true
+    }
+  ],
+  "original_task_ancestry": [
+    {
+      "batch": "e8",
+      "task": "e8-geck-compact-manifold-2026-10-26",
+      "head": "12ebe6c994830afd9d7ba4067c1d5cad1c9c210d",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "e8",
+      "task": "e8-geck-compact-tangent-2026-10-26",
+      "head": "5ce562d42418f0e817ce682fcc797ce1ec5a3551",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "e8",
+      "task": "e8-geck-compact-cartan-2026-10-26",
+      "head": "d36f9d4bb1683d8f39f4bc2f630d64ce0c408270",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "e8",
+      "task": "e8-geck-compact-torus-2026-10-26",
+      "head": "7843294c1fa03ec0fb89d6cfbf0c963820fd38f6",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "e8",
+      "task": "e8-geck-compact-torus-centralizer-2026-10-26",
+      "head": "e7c14ea7913ad66459f065d3ad9e413395700ee7",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "spin10",
+      "task": "euclidean-spin10-bivector-trace-2026-10-26",
+      "head": "bd28ac96e03c79daf4a31f8c5b4850435474d715",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "spin10",
+      "task": "euclidean-spin10-lie-action-2026-10-26",
+      "head": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "su2",
+      "task": "su2-polynomial-representation-2026-10-27",
+      "head": "0350c5614ccb1576d91478b5dc0647094970de5a",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "su2",
+      "task": "su2-polynomial-unitarity-2026-10-27",
+      "head": "2ee9992f22d56ad25c74cf3b80da4f5a2a9facf7",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "su2",
+      "task": "su2-polynomial-tensor-intertwiners-2026-10-27",
+      "head": "5b250bf99ec174b7f67a89da62ff8891fbca707d",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "su2",
+      "task": "su2-polynomial-clebsch-gordan-2026-10-27",
+      "head": "b4eeb89d03969d0ff0336bbeb76fdd5afb7b633f",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "su2",
+      "task": "su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+      "head": "d4cb795a585601d868be0a717bf5893d8746fb1f",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-two-dimensional-2026-10-26",
+      "head": "ef1151e2d8830a76e917aa617138094c1119b738",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-diamond-transport-2026-10-26",
+      "head": "c2957e27a75ab5ff6da64efeaa2194f577f9a64a",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-poisson-2026-10-27",
+      "head": "15f3a1d754edf76c27396a677452cc8468f95677",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-concentration-2026-10-27",
+      "head": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-poisson-consistency-2026-10-27",
+      "head": "b164394073aa0fa94a60be0092a6fd45cf95042c",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-gamma-ratio-2026-10-27",
+      "head": "3003cee6a71d61263cceb4c4a0d394dc0a2f468f",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "poisson-sprinkling",
+      "task": "poisson-minkowski-first-moment-2026-10-27",
+      "head": "28873e059a170036214b2546e565e0f22f4cd9d5",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "poisson-sprinkling",
+      "task": "poisson-minkowski-finite-volume-law-2026-10-27",
+      "head": "eda0094852531ee2584e694ca8f1abbf609933aa",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "poisson-sprinkling",
+      "task": "poisson-minkowski-infinite-region-2026-10-27",
+      "head": "c97ce39ca73da1225e3bff536ae28e934b511050",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "perfect-tensors",
+      "task": "two-perfect-tensor-contraction-2026-10-27",
+      "head": "65247ee19bc37b0862f29c9f5e9d21319902f321",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "perfect-tensors",
+      "task": "three-qutrit-erasure-code-2026-10-27",
+      "head": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "perfect-tensors",
+      "task": "three-qutrit-bulk-entropy-2026-10-27",
+      "head": "361155af44fc170191b1bfa3388b14209fa85a79",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "quantum-darwinism",
+      "task": "finite-quantum-povm-orthogonalization-2026-10-26",
+      "head": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "quantum-darwinism",
+      "task": "spectrum-broadcast-isometric-approximation-2026-10-26",
+      "head": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "quantum-darwinism",
+      "task": "spectrum-broadcast-general-state-approximation-2026-10-26",
+      "head": "eee01ecf1e79fa211f039cb9c70f5bb63882c2e3",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "singletons",
+      "task": "page-wootters-finite-hamiltonian-2026-10-26",
+      "head": "bf6c021dd14de71fdeee775505fb11263f5a3c7c",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "singletons",
+      "task": "wilson-gauge-averaging-2026-10-26",
+      "head": "f1746134dca2283ec8248ad49f6fa678ac219d52",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-locality",
+      "task": "free-scalar-locality-fourier-extension-2026-10-26",
+      "head": "9b03a64ccf068c7ea678cc55c307642fc176bba1",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-locality",
+      "task": "free-scalar-locality-ambient-extension-2026-10-26",
+      "head": "1ed9aa52a44878bc06a4d87be3be7c64da2f9e02",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-locality",
+      "task": "free-scalar-locality-domain-extension-2026-10-26",
+      "head": "d0b9d7d88fc28ab558130d6efda26f6616be8e73",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-smearing",
+      "task": "free-scalar-compact-smearing-approximation-2026-10-26",
+      "head": "157081aa296fa19d3d654db3c9cf0a337a7c08fa",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-smearing",
+      "task": "free-scalar-norm-controlled-approximation-2026-10-27",
+      "head": "00363bf7dd8a9fdbd14a736a9854d5cda8b35f15",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-smearing",
+      "task": "free-scalar-uniform-covariance-transfer-2026-10-27",
+      "head": "b8c1b14ee1abb2152f3eb0c38e301094a94a32f3",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-covariance",
+      "task": "free-scalar-separated-covariance-nonzero-2026-10-27",
+      "head": "905678ceb06765283c3905d650cee1d524c24b5c",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-covariance",
+      "task": "free-scalar-finite-tube-covariance-reduction-2026-10-27",
+      "head": "d94ef86eca0565f7b3fbabf2a032e09e4c9b3b2d",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-covariance",
+      "task": "free-scalar-local-real-klein-gordon-2026-10-27",
+      "head": "2132e69709b4f78715a55224b62e5290e3800f7f",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-covariance",
+      "task": "free-scalar-klein-gordon-regularization-2026-10-27",
+      "head": "7269247a1630a342ce28c62d43066f39283b11d9",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "free-scalar-covariance",
+      "task": "free-scalar-gaussian-time-localization-2026-10-27",
+      "head": "511728dc593258b3c258528ecc7c7493ab350df4",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "e8",
+      "task": "e8-geck-compact-maximal-torus-2026-10-26",
+      "head": "8627810620c4379b396ebfad3edaf0c58eb216a4",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "spin10",
+      "task": "euclidean-spin10-irreducible-2026-10-26",
+      "head": "737fad631309eb663ba3c1f320db8711c89b381e",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "spin10-anomaly-refinement",
+      "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+      "head": "5d38401dad318ffdfc1a2da3126c04ea4414cf2e",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "su2",
+      "task": "su2-polynomial-irreducibility-2026-10-27",
+      "head": "3c8e92d23b1086ac40640cdba9a2beb16812dd49",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-strong-law-2026-10-27",
+      "head": "3656a7786020c69f3e13bb7e3d48f218e6e70ec4",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "myrheim-meyer",
+      "task": "myrheim-meyer-dimension-consistency-2026-10-27",
+      "head": "1499aeaf4e9c0b9be36c92d15877eb07b0c7f8a4",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "sprinkling-2d-refinement",
+      "task": "myrheim-meyer-2d-refinement-review-2026-10-27",
+      "head": "dc418fc7a7a2aa864b22a9db525b025b1923e6ad",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "poisson-sprinkling",
+      "task": "sprinkling-expected-count-boundary-2026-10-27",
+      "head": "d9510e76f4ae13d302b3873e98a0214055760032",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "perfect-tensors",
+      "task": "four-qutrit-perfect-tensor-2026-10-27",
+      "head": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+      "ancestor_of_candidate": true
+    },
+    {
+      "batch": "perfect-tensors",
+      "task": "three-qutrit-operator-reconstruction-2026-10-27",
+      "head": "886ef098338d2ee36dfbb707336f553a7e28cf78",
+      "ancestor_of_candidate": true
+    }
+  ],
+  "static_tests": {
+    "suites": [
+      {
+        "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:tests/test-honesty-evidence.py",
+        "bytes": 33455,
+        "sha256": "0f7f4589477ed53fb09897b07449295c4675df40750a0f47f07f5a23e4d8374c",
+        "static_test_methods": 52,
+        "skip_decorators": [],
+        "custom_load_tests": false
+      },
+      {
+        "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:tests/test-axiom-census-cache.py",
+        "bytes": 27012,
+        "sha256": "bf206664052ccff2ca8b4e34ec52d2ed21865a201b1fc14d711207523a550fd1",
+        "static_test_methods": 37,
+        "skip_decorators": [],
+        "custom_load_tests": false
+      },
+      {
+        "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:tests/test-census-contract-root-module.py",
+        "bytes": 5142,
+        "sha256": "cb729f92053e8af0f98d24e83b31c1f78b8c401579821cd621e03cdcfe17611a",
+        "static_test_methods": 7,
+        "skip_decorators": [],
+        "custom_load_tests": false
+      },
+      {
+        "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:tests/test-proof-declaration-audit.py",
+        "bytes": 16102,
+        "sha256": "654caa27fe4261336f0397244153d9af512889574e3c25a90ae17f1f603cf47e",
+        "static_test_methods": 23,
+        "skip_decorators": [],
+        "custom_load_tests": false
+      },
+      {
+        "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:tests/test-compiled-honesty.py",
+        "bytes": 5880,
+        "sha256": "32f897b193b37b3ae4da32d46f67c769dc13fd7c8409cf95b8cb7c8d53b4cd01",
+        "static_test_methods": 9,
+        "skip_decorators": [],
+        "custom_load_tests": false
+      },
+      {
+        "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:tests/test-validate-proof-release.py",
+        "bytes": 48903,
+        "sha256": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5",
+        "static_test_methods": 62,
+        "skip_decorators": [],
+        "custom_load_tests": false
+      },
+      {
+        "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:tests/test-proof-evidence-wiring.py",
+        "bytes": 13834,
+        "sha256": "e8d3017f05fe819cfdcce27ffadbe987b9a2f27cb0b2ebb6f4d9296378f65dd5",
+        "static_test_methods": 20,
+        "skip_decorators": [],
+        "custom_load_tests": false
+      }
+    ],
+    "expected_total": 210,
+    "makefile": {
+      "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:Makefile",
+      "bytes": 96562,
+      "sha256": "42690c52a77494fe93b7d6d166fbdcc31a2acc4cfda570b65916c8294ed0015e"
+    },
+    "target": [
+      "test-proof-evidence:",
+      "\t@python3 -B tests/test-honesty-evidence.py",
+      "\t@python3 -B tests/test-axiom-census-cache.py",
+      "\t@python3 -B tests/test-census-contract-root-module.py",
+      "\t@python3 -B tests/test-proof-declaration-audit.py",
+      "\t@python3 -B tests/test-compiled-honesty.py",
+      "\t@python3 -B tests/test-validate-proof-release.py",
+      "\t@python3 -B tests/test-proof-evidence-wiring.py"
+    ],
+    "execution_performed_by_this_review": false
+  },
+  "batches": [
+    {
+      "batch": "e8",
+      "head": "bf3665c39ee6e7e8412288254587c12eb2d171cc",
+      "predecessor": "c8cbea686ddcc7fdeb23b8d5b82ed6237d36dda4",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-e8-2026-11-01/README.md",
+        "META/gemini-codex-port-e8-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-e8-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-e8-2026-11-01/candidate.json",
+        "META/gemini-codex-port-e8-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-e8-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-e8-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-e8-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-e8-2026-11-01/port.patch",
+        "META/gemini-codex-port-e8-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-e8-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-e8-2026-11-01/tasks.json",
+        "META/gemini-codex-port-e8-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-e8-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-e8-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-e8-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-e8-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-e8-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-e8-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-e8-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "bf3665c39ee6e7e8412288254587c12eb2d171cc:META/gemini-codex-port-e8-2026-11-01/preservation-receipt.json",
+        "bytes": 12545,
+        "sha256": "f4b55314eb2e7560abc604a99c18132423346e4006eba3ebe2bdb4b3ef9c8709"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "bf3665c39ee6e7e8412288254587c12eb2d171cc:META/gemini-codex-port-e8-2026-11-01/build-receipt.json",
+        "bytes": 1179,
+        "sha256": "7c1ca2be256519fb75fa5764e2a77f03b9f4f8d712678dbf9696a5708a77394d"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Algebra.LieGroup.E8GeckCompactCartan PhysProof.Algebra.LieGroup.E8GeckCompactManifold PhysProof.Algebra.LieGroup.E8GeckCompactMaximalTorus PhysProof.Algebra.LieGroup.E8GeckCompactTangent PhysProof.Algebra.LieGroup.E8GeckCompactTorus PhysProof.Algebra.LieGroup.E8GeckCompactTorusCentralizer",
+      "build_head": "c8cbea686ddcc7fdeb23b8d5b82ed6237d36dda4",
+      "build_tree": "aff80d47b575da0f222530459b74e1f226cd2456",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "bf3665c39ee6e7e8412288254587c12eb2d171cc:META/gemini-codex-port-e8-2026-11-01/build.log.gz",
+        "bytes": 183501,
+        "sha256": "8e8693c0cc3162f0c8cbef6dc880c966292bcc01515fc478079b5572d89f60c1",
+        "expanded_sha256": "710e7511b6193c618842ebfa8200a84e806f5bfb0add245bfb49ea43712691bb",
+        "expanded_lines": 20605,
+        "full_log_sha256_recorded": "17b08a005526cbab90ae28bc041d657c05268a3c00c33ceaf6097b1e95c29258",
+        "full_log_lines_recorded": 148950,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "bf3665c39ee6e7e8412288254587c12eb2d171cc:META/gemini-codex-port-e8-2026-11-01/review-findings.json",
+        "bytes": 16965,
+        "sha256": "e61bff6373e5eed7739ad584f57d66e6f6f6c2280753c310021a231a06a857e8"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+            "bytes": 23300,
+            "sha256": "f0496be79cf325bbe917c8c08e42879802863aa419c445ea0188a613e7ffc864"
+          },
+          "recorded_source_sha256": "f0496be79cf325bbe917c8c08e42879802863aa419c445ea0188a613e7ffc864",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 53,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 46,
+            "ported": 46,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean",
+            "bytes": 21831,
+            "sha256": "9558cddbf9bab987e910d16ba72f407f03ae883696b6c975f6ae0189518a4f8c"
+          },
+          "recorded_source_sha256": "9558cddbf9bab987e910d16ba72f407f03ae883696b6c975f6ae0189518a4f8c",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 53,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 49,
+            "ported": 49,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.E8GeckCompactMaximalTorus",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/E8GeckCompactMaximalTorus.lean",
+            "bytes": 11868,
+            "sha256": "2828661c00ada198d4892d363b89c3e90ef8ddf9b93b15c42321eba75711648f"
+          },
+          "recorded_source_sha256": "2828661c00ada198d4892d363b89c3e90ef8ddf9b93b15c42321eba75711648f",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 24,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 24,
+            "ported": 24,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean",
+            "bytes": 16125,
+            "sha256": "55c175b7f86aa90be7fbec8a17efefea32014860aed744b20123ced6958cf1aa"
+          },
+          "recorded_source_sha256": "55c175b7f86aa90be7fbec8a17efefea32014860aed744b20123ced6958cf1aa",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 33,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 25,
+            "ported": 25,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorus",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean",
+            "bytes": 25264,
+            "sha256": "7ea2af071768100174173f53da7f8189a7101acba7239468f4fa6089efb754f7"
+          },
+          "recorded_source_sha256": "7ea2af071768100174173f53da7f8189a7101acba7239468f4fa6089efb754f7",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 59,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 54,
+            "ported": 54,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorusCentralizer",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean",
+            "bytes": 19143,
+            "sha256": "3883d024c3e4f0c9b0b048fcaa5f71509b80cd333d640d6df8fc20bb361fe7be"
+          },
+          "recorded_source_sha256": "3883d024c3e4f0c9b0b048fcaa5f71509b80cd333d640d6df8fc20bb361fe7be",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 28,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 27,
+            "ported": 27,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "spin10",
+      "head": "f58c4a9ea62c4a0beb1ae45fd8d0f8ba75f94c48",
+      "predecessor": "cc0743f7c462d54c05d339701d563a75a58cee8e",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-spin10-2026-11-01/README.md",
+        "META/gemini-codex-port-spin10-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-spin10-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-spin10-2026-11-01/candidate.json",
+        "META/gemini-codex-port-spin10-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-spin10-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-spin10-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-spin10-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-spin10-2026-11-01/manual-review.json",
+        "META/gemini-codex-port-spin10-2026-11-01/port.patch",
+        "META/gemini-codex-port-spin10-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-spin10-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-spin10-2026-11-01/tasks.json",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-spin10-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "f58c4a9ea62c4a0beb1ae45fd8d0f8ba75f94c48:META/gemini-codex-port-spin10-2026-11-01/preservation-receipt.json",
+        "bytes": 8501,
+        "sha256": "e6f1daa830b594253724fad2aedfa82b86aa6fef77633564ffe3fe5a0c89cfbc"
+      },
+      "all_preserved_automatic": false,
+      "build": {
+        "git_object": "f58c4a9ea62c4a0beb1ae45fd8d0f8ba75f94c48:META/gemini-codex-port-spin10-2026-11-01/build-receipt.json",
+        "bytes": 1045,
+        "sha256": "997efe06175e55958e18c89880ca5c651f03c5a8a52dbbd14c24a7f689455eaf"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible",
+      "build_head": "cc0743f7c462d54c05d339701d563a75a58cee8e",
+      "build_tree": "83cc78e913f2ae885ac9887e2edb8a71f5440f2b",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "f58c4a9ea62c4a0beb1ae45fd8d0f8ba75f94c48:META/gemini-codex-port-spin10-2026-11-01/build.log.gz",
+        "bytes": 178696,
+        "sha256": "e748b2efbc9d0f2b4b874bc8679b7226c3fa967cd3c6d1a892efdb827e73e12e",
+        "expanded_sha256": "b625508e85b60742da6a7d11978955a3164380a2d28f016ce98306952f64eced",
+        "expanded_lines": 20498,
+        "full_log_sha256_recorded": "e1dea229fa0cdd00f38692df904ba222ee1bfb187ae9e2428d7a62bdc7c404c9",
+        "full_log_lines_recorded": 148843,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "f58c4a9ea62c4a0beb1ae45fd8d0f8ba75f94c48:META/gemini-codex-port-spin10-2026-11-01/review-findings.json",
+        "bytes": 4870,
+        "sha256": "d0b85ce7b3c7b580b74269327027e7d68f12467cbef5ac8de82341f9bf55c5f0"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+            "bytes": 26751,
+            "sha256": "badbdcafa72edf8c53c22db7776fdf556be266e85269f2916cfcb5b433917247"
+          },
+          "recorded_source_sha256": "badbdcafa72edf8c53c22db7776fdf556be266e85269f2916cfcb5b433917247",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 75,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 68,
+            "ported": 68,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+            "bytes": 20686,
+            "sha256": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446"
+          },
+          "recorded_source_sha256": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 39,
+          "automatic_preserved": false,
+          "guards": {
+            "original": 38,
+            "ported": 38,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+            "bytes": 9596,
+            "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66"
+          },
+          "recorded_source_sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 20,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 19,
+            "ported": 19,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "manual_exception": {
+        "git_object": "f58c4a9ea62c4a0beb1ae45fd8d0f8ba75f94c48:META/gemini-codex-port-spin10-2026-11-01/manual-review.json",
+        "bytes": 21303,
+        "sha256": "8bf6f46846f440499c13cc65c0fe7ae698aa1adfe270d0e0ca601b8acbc2e465",
+        "cause": "LieRing.ofAssociativeRing demoted from instance to def (Mathlib/Algebra/Lie/OfAssociative.lean:47); local instance restores 4.30 resolution",
+        "reviewer": "Claude Code worker (Opus 5.5), Codex RC2 port thread",
+        "module_verdicts": {
+          "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction": {
+            "verdict": "statements preserved after manual review",
+            "pp_types_identical_to_v430": true,
+            "headers_identical": true,
+            "guards_byte_identical": true,
+            "tokens": {
+              "sorry": [
+                0,
+                0
+              ],
+              "admit": [
+                0,
+                0
+              ],
+              "native_decide": [
+                0,
+                0
+              ],
+              "axiom": [
+                0,
+                0
+              ],
+              "opaque": [
+                0,
+                0
+              ],
+              "implemented_by": [
+                0,
+                0
+              ],
+              "skipKernelTC": [
+                0,
+                0
+              ],
+              "maxHeartbeats": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "spin10-anomaly-refinement",
+      "head": "a4b3fb22ea5f036151c4aa6457921008e72a73ef",
+      "predecessor": "66b8b8166401b0e28f177a7373f217355ac281a9",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/README.md",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/candidate.json",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/dump-main-6e341a14-existing.jsonl",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/port.patch",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tasks.json",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "a4b3fb22ea5f036151c4aa6457921008e72a73ef:META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/preservation-receipt.json",
+        "bytes": 2309,
+        "sha256": "bdef5bd19f63044ae5ceb2982ce3ae82320e3e67f231e5e7a003c1763630bcf1"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "a4b3fb22ea5f036151c4aa6457921008e72a73ef:META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/build-receipt.json",
+        "bytes": 920,
+        "sha256": "bac797dfd7df6b510008eeddf9d71016cd94f465fe21e11bb6d9f90b5eaade20"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Physics.GUT.AnomalyCancellation",
+      "build_head": "66b8b8166401b0e28f177a7373f217355ac281a9",
+      "build_tree": "77c0eb6b6201a2c9ef4e2dd731eb37ee69626265",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "a4b3fb22ea5f036151c4aa6457921008e72a73ef:META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/build.log.gz",
+        "bytes": 180195,
+        "sha256": "896d760cd8211d6ec73ff8b17f17f5bd4e2e86da7505bd979caf6f245d937cfc",
+        "expanded_sha256": "2722c4a0073bb53566e2b77f583110361fdf4d5a3d0b49362d3f575bc5260104",
+        "expanded_lines": 20552,
+        "full_log_sha256_recorded": "9f78c5b9f5afa5bfe798ecba27ca71a49d349705c584a367c6559ec31857389e",
+        "full_log_lines_recorded": 148845,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "a4b3fb22ea5f036151c4aa6457921008e72a73ef:META/gemini-codex-port-spin10-anomaly-refinement-2026-11-01/review-findings.json",
+        "bytes": 5414,
+        "sha256": "cfe5f0322f8f28e40ed71999e664f0a5abda23569b3eee48e74a5dbccaa62891"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Physics.GUT.AnomalyCancellation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/GUT/AnomalyCancellation.lean",
+            "bytes": 21153,
+            "sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820"
+          },
+          "recorded_source_sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 48,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 6,
+            "ported": 6,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "su2",
+      "head": "8a4f64803c6100393ade881e7ef891befed44032",
+      "predecessor": "a27a377f9459558835dba77ba466f3130f2e6246",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-su2-2026-11-01/README.md",
+        "META/gemini-codex-port-su2-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-su2-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-su2-2026-11-01/candidate.json",
+        "META/gemini-codex-port-su2-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-su2-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-su2-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-su2-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-su2-2026-11-01/manual-review.json",
+        "META/gemini-codex-port-su2-2026-11-01/port.patch",
+        "META/gemini-codex-port-su2-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-su2-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-su2-2026-11-01/tasks.json",
+        "META/gemini-codex-port-su2-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-su2-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-su2-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-su2-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-su2-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-su2-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-su2-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-su2-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "8a4f64803c6100393ade881e7ef891befed44032:META/gemini-codex-port-su2-2026-11-01/preservation-receipt.json",
+        "bytes": 22027,
+        "sha256": "2baca9def888c40f734756403f4c9185052a6f4beed7c152dafcb3963589fcae"
+      },
+      "all_preserved_automatic": false,
+      "build": {
+        "git_object": "8a4f64803c6100393ade881e7ef891befed44032:META/gemini-codex-port-su2-2026-11-01/build-receipt.json",
+        "bytes": 1212,
+        "sha256": "8bea223acfd5cfd4c74f9c236b880059973d418ae02af3bf771d7548b3b42556"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Algebra.LieGroup.SU2PolynomialClebschGordan PhysProof.Algebra.LieGroup.SU2PolynomialIrreducibility PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+      "build_head": "a27a377f9459558835dba77ba466f3130f2e6246",
+      "build_tree": "26406f823dfaf0d18f08c392ebc20bd99c5466d0",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "8a4f64803c6100393ade881e7ef891befed44032:META/gemini-codex-port-su2-2026-11-01/build.log.gz",
+        "bytes": 180362,
+        "sha256": "4bd92c7d46ef4f395c1141ef9ac6efed768d0a46341ab13f5b22095e76deba65",
+        "expanded_sha256": "13be6cf14ee14e231a930223cccea828196e4ce96cc2693e5021d9e464dec2f9",
+        "expanded_lines": 20879,
+        "full_log_sha256_recorded": "862d318631c470b51163e3338f95bbe5116b9ffda2872dd72e643e59f1780cd7",
+        "full_log_lines_recorded": 149224,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "8a4f64803c6100393ade881e7ef891befed44032:META/gemini-codex-port-su2-2026-11-01/review-findings.json",
+        "bytes": 29790,
+        "sha256": "ab9e0763d0517b6a3e8cb89c880bf6dbe35a8c01fb2d6bbeb68b0b6b5588fe31"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2PolynomialClebschGordan",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+            "bytes": 22260,
+            "sha256": "c31b64826e55dffd2a363c76abfbe2af88d59ee6482e766e3a30cf3aa17038e9"
+          },
+          "recorded_source_sha256": "c31b64826e55dffd2a363c76abfbe2af88d59ee6482e766e3a30cf3aa17038e9",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 49,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 48,
+            "ported": 48,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2PolynomialIrreducibility",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+            "bytes": 14021,
+            "sha256": "528bfa34ed1459e927c80428ae80a5b862a3588cd82008ed17ff2988d4b512cd"
+          },
+          "recorded_source_sha256": "528bfa34ed1459e927c80428ae80a5b862a3588cd82008ed17ff2988d4b512cd",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 40,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 35,
+            "ported": 35,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+            "bytes": 23896,
+            "sha256": "13a84a7582eab21900952e490afe3c3b654c5c712e0a74fb7d5c0dbee32f9e32"
+          },
+          "recorded_source_sha256": "13a84a7582eab21900952e490afe3c3b654c5c712e0a74fb7d5c0dbee32f9e32",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 95,
+          "automatic_preserved": false,
+          "guards": {
+            "original": 79,
+            "ported": 79,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+            "bytes": 43555,
+            "sha256": "9c9b41a745c1bd76a78d2c2cb0027522c9c409ae118537b3edf29071458d98f8"
+          },
+          "recorded_source_sha256": "9c9b41a745c1bd76a78d2c2cb0027522c9c409ae118537b3edf29071458d98f8",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 106,
+          "automatic_preserved": false,
+          "guards": {
+            "original": 88,
+            "ported": 88,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+            "bytes": 22936,
+            "sha256": "1085768d67beda92de2a545ecbf10f82e584a252f060016e21e754ed1007063e"
+          },
+          "recorded_source_sha256": "1085768d67beda92de2a545ecbf10f82e584a252f060016e21e754ed1007063e",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 64,
+          "automatic_preserved": false,
+          "guards": {
+            "original": 57,
+            "ported": 57,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+            "bytes": 35141,
+            "sha256": "12832099e70cdda1288fbc30316ba224937e448ab652ecd5b816a28daae4a7d8"
+          },
+          "recorded_source_sha256": "12832099e70cdda1288fbc30316ba224937e448ab652ecd5b816a28daae4a7d8",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 81,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 73,
+            "ported": 73,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "manual_exception": {
+        "git_object": "8a4f64803c6100393ade881e7ef891befed44032:META/gemini-codex-port-su2-2026-11-01/manual-review.json",
+        "bytes": 18576,
+        "sha256": "146ce4c665d8fd1625ebbe7b8aeaf46cc68a72d9fca9198f24a4d753334fac39",
+        "cause": "MvPolynomial coeff argument order (AddMonoidAlgebra.coeff, Mathlib/Algebra/MvPolynomial/Basic.lean:99-538)",
+        "reviewer": "Claude Code worker (Opus 5.5), Codex RC2 port thread",
+        "module_verdicts": {
+          "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation": {
+            "verdict": "statements preserved after manual review",
+            "pp_types_identical_to_v430": false,
+            "headers_identical": false,
+            "guards_byte_identical": true,
+            "tokens": {
+              "sorry": [
+                0,
+                0
+              ],
+              "admit": [
+                0,
+                0
+              ],
+              "native_decide": [
+                0,
+                0
+              ],
+              "axiom": [
+                0,
+                0
+              ],
+              "opaque": [
+                0,
+                0
+              ],
+              "implemented_by": [
+                0,
+                0
+              ],
+              "skipKernelTC": [
+                0,
+                0
+              ],
+              "maxHeartbeats": [
+                0,
+                0
+              ]
+            }
+          },
+          "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners": {
+            "verdict": "statements preserved after manual review",
+            "pp_types_identical_to_v430": false,
+            "headers_identical": false,
+            "guards_byte_identical": true,
+            "tokens": {
+              "sorry": [
+                0,
+                0
+              ],
+              "admit": [
+                0,
+                0
+              ],
+              "native_decide": [
+                0,
+                0
+              ],
+              "axiom": [
+                0,
+                0
+              ],
+              "opaque": [
+                0,
+                0
+              ],
+              "implemented_by": [
+                0,
+                0
+              ],
+              "skipKernelTC": [
+                0,
+                0
+              ],
+              "maxHeartbeats": [
+                0,
+                0
+              ]
+            }
+          },
+          "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity": {
+            "verdict": "statements preserved after manual review",
+            "pp_types_identical_to_v430": false,
+            "headers_identical": false,
+            "guards_byte_identical": true,
+            "tokens": {
+              "sorry": [
+                0,
+                0
+              ],
+              "admit": [
+                0,
+                0
+              ],
+              "native_decide": [
+                0,
+                0
+              ],
+              "axiom": [
+                0,
+                0
+              ],
+              "opaque": [
+                0,
+                0
+              ],
+              "implemented_by": [
+                0,
+                0
+              ],
+              "skipKernelTC": [
+                0,
+                0
+              ],
+              "maxHeartbeats": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "myrheim-meyer",
+      "head": "a38edf3e9d711762c81a73f5d258b82812cd33f1",
+      "predecessor": "ccf9c9ffd177f7d7ef9ac04a8bb0901b600bfbc8",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/README.md",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/candidate.json",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/manual-review.json",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/port.patch",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tasks.json",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-myrheim-meyer-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "a38edf3e9d711762c81a73f5d258b82812cd33f1:META/gemini-codex-port-myrheim-meyer-2026-11-01/preservation-receipt.json",
+        "bytes": 15848,
+        "sha256": "e8818dfe4f0d92c36101647f907a3d6aaab5751e01ad24f6ceffb4ac0780fd57"
+      },
+      "all_preserved_automatic": false,
+      "build": {
+        "git_object": "a38edf3e9d711762c81a73f5d258b82812cd33f1:META/gemini-codex-port-myrheim-meyer-2026-11-01/build-receipt.json",
+        "bytes": 1360,
+        "sha256": "c034e5b69eb75b7505e87690482fce2b889fe790b2bb552e0bf0cbbe38dde81c"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.MyrheimMeyerConcentration PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency PhysProof.Foundations.Pregeometry.MyrheimMeyerStrongLaw PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+      "build_head": "ccf9c9ffd177f7d7ef9ac04a8bb0901b600bfbc8",
+      "build_tree": "bc1d77baa220d2909c698cd2ff3d377bd6717f02",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "a38edf3e9d711762c81a73f5d258b82812cd33f1:META/gemini-codex-port-myrheim-meyer-2026-11-01/build.log.gz",
+        "bytes": 181982,
+        "sha256": "aa6a4361ae0d5268627dce435f5a519634b08c8de53d64556c6d974468594ee8",
+        "expanded_sha256": "cfd4bd6eff7c3bd926cf834257613cdd77d99e0a8f9d5371972a3d7249f31b67",
+        "expanded_lines": 20712,
+        "full_log_sha256_recorded": "2e640fb77a2691c75233ee70290ded418e976df77ca24b92d32ea75ab78dcfde",
+        "full_log_lines_recorded": 149057,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "a38edf3e9d711762c81a73f5d258b82812cd33f1:META/gemini-codex-port-myrheim-meyer-2026-11-01/review-findings.json",
+        "bytes": 13037,
+        "sha256": "0a7e708d61af7c1f64ee6f318cd18895c07db29ba20ece606e8c15cc0b5e5b84"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerConcentration",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean",
+            "bytes": 13291,
+            "sha256": "04f9006762dedc67aeed5dd3a5a4f1f096f033bcdc7a1fd141de784513065d35"
+          },
+          "recorded_source_sha256": "04f9006762dedc67aeed5dd3a5a4f1f096f033bcdc7a1fd141de784513065d35",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 26,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 24,
+            "ported": 24,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+            "bytes": 17909,
+            "sha256": "3b95074804e35a6af6fb86cd9f3231b2aee8f1ec0479bab27f37f95b93ba4f4d"
+          },
+          "recorded_source_sha256": "3b95074804e35a6af6fb86cd9f3231b2aee8f1ec0479bab27f37f95b93ba4f4d",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 81,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 56,
+            "ported": 56,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+            "bytes": 9052,
+            "sha256": "d3495a351f4190157e2199a9abaad0fc3658d84660abf0992b8ca808abb41e41"
+          },
+          "recorded_source_sha256": "d3495a351f4190157e2199a9abaad0fc3658d84660abf0992b8ca808abb41e41",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 21,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 19,
+            "ported": 19,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+            "bytes": 12603,
+            "sha256": "8ec6e332683d9991c8d90d2461cacc68e541782e0de80ff492e35b7a47934668"
+          },
+          "recorded_source_sha256": "8ec6e332683d9991c8d90d2461cacc68e541782e0de80ff492e35b7a47934668",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 27,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 26,
+            "ported": 26,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+            "bytes": 21269,
+            "sha256": "2b59593ab290266a8a930be116e2f57d6a0153684f9990d0ff7848a540c377e4"
+          },
+          "recorded_source_sha256": "2b59593ab290266a8a930be116e2f57d6a0153684f9990d0ff7848a540c377e4",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 52,
+          "automatic_preserved": false,
+          "guards": {
+            "original": 47,
+            "ported": 47,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerPoissonConsistency.lean",
+            "bytes": 12561,
+            "sha256": "503a22729f6a5f3e4ca204663152389eb6937cdd8511fd18492e6dc18086d358"
+          },
+          "recorded_source_sha256": "503a22729f6a5f3e4ca204663152389eb6937cdd8511fd18492e6dc18086d358",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 20,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 18,
+            "ported": 18,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerStrongLaw",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+            "bytes": 13534,
+            "sha256": "3a8f7a1ef031ede31cd581ef488c398ee6f73bf104f6fd39505eff6d642cc4ee"
+          },
+          "recorded_source_sha256": "3a8f7a1ef031ede31cd581ef488c398ee6f73bf104f6fd39505eff6d642cc4ee",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 20,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 17,
+            "ported": 17,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+            "bytes": 27809,
+            "sha256": "ea08795755b778552ff1504e7e49b3f3c822e99b4d6ca6242708d33f52982a5c"
+          },
+          "recorded_source_sha256": "ea08795755b778552ff1504e7e49b3f3c822e99b4d6ca6242708d33f52982a5c",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 83,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 66,
+            "ported": 66,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "manual_exception": {
+        "git_object": "a38edf3e9d711762c81a73f5d258b82812cd33f1:META/gemini-codex-port-myrheim-meyer-2026-11-01/manual-review.json",
+        "bytes": 1345,
+        "sha256": "d748174887d2ae08595e704bfa64d3b20acc1710636f4bad052c32ba0d709b7e",
+        "cause": "NoAtoms renamed NullSingletonClass (Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean:31,35)",
+        "reviewer": "Claude Code worker (Opus 5.5), Codex RC2 port thread",
+        "module_verdicts": {
+          "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson": {
+            "verdict": "statements preserved after manual review",
+            "pp_types_identical_to_v430": false,
+            "headers_identical": false,
+            "guards_byte_identical": true,
+            "tokens": {
+              "sorry": [
+                0,
+                0
+              ],
+              "admit": [
+                0,
+                0
+              ],
+              "native_decide": [
+                0,
+                0
+              ],
+              "axiom": [
+                0,
+                0
+              ],
+              "opaque": [
+                0,
+                0
+              ],
+              "implemented_by": [
+                0,
+                0
+              ],
+              "skipKernelTC": [
+                0,
+                0
+              ],
+              "maxHeartbeats": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "sprinkling-2d-refinement",
+      "head": "14439d8a5e9badd5a67184edc8c4fb6fafc38127",
+      "predecessor": "9859c463f8f4ee4d206a77d09e909a2602709270",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/README.md",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/candidate.json",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/dump-main-6e341a14-existing.jsonl",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/port.patch",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tasks.json",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "14439d8a5e9badd5a67184edc8c4fb6fafc38127:META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/preservation-receipt.json",
+        "bytes": 2344,
+        "sha256": "acf9aa51772b2d9ef871fa50be2aaf9a1bcad0d5302739ff70303248da8e9a99"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "14439d8a5e9badd5a67184edc8c4fb6fafc38127:META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/build-receipt.json",
+        "bytes": 923,
+        "sha256": "b76e3521b82b55f385190a166d34d84685809c5e02649fbb267cc9f508456d15"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.Sprinkling",
+      "build_head": "9859c463f8f4ee4d206a77d09e909a2602709270",
+      "build_tree": "a819c0aba74f8470a2f1c64c9cd62401b1d54800",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "14439d8a5e9badd5a67184edc8c4fb6fafc38127:META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/build.log.gz",
+        "bytes": 177730,
+        "sha256": "dfdaee843c6f88b2794d8d1fd8303af76cdd2d8e1699e8da6d7e39bde3512f0c",
+        "expanded_sha256": "5e343bdfc886e5bb71793c2104e4c70aee8ea94dc86fa636ccfcd268a759b4e2",
+        "expanded_lines": 20453,
+        "full_log_sha256_recorded": "5b1c670d828d70bc52b5e50a878ab148cddbe0df0c098fdc762ab42838e38a8a",
+        "full_log_lines_recorded": 148867,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "14439d8a5e9badd5a67184edc8c4fb6fafc38127:META/gemini-codex-port-sprinkling-2d-refinement-2026-11-01/review-findings.json",
+        "bytes": 3716,
+        "sha256": "2a031a3765908159cd57cc44ba7e11943460ed859b1a03aab34afb8e1089ac05"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Foundations.Pregeometry.Sprinkling",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+            "bytes": 20200,
+            "sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3"
+          },
+          "recorded_source_sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 37,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 10,
+            "ported": 10,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "poisson-sprinkling",
+      "head": "7dd2d549086e5b4692b0bc94d380bed04cad1101",
+      "predecessor": "699f843ce8da983cc4b71c5884d1c03a974248b5",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/README.md",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/candidate.json",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/port.patch",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tasks.json",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-poisson-sprinkling-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "7dd2d549086e5b4692b0bc94d380bed04cad1101:META/gemini-codex-port-poisson-sprinkling-2026-11-01/preservation-receipt.json",
+        "bytes": 7701,
+        "sha256": "c96bc677093db5c2f493e883c2874dde9cbaaeac6a8bdde3f8ae8a5df6ab0724"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "7dd2d549086e5b4692b0bc94d380bed04cad1101:META/gemini-codex-port-poisson-sprinkling-2026-11-01/build-receipt.json",
+        "bytes": 1131,
+        "sha256": "cda2e79820d00aba7c3f514824901792f8aab0c043b49a37f40b6d53808bf396"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",
+      "build_head": "699f843ce8da983cc4b71c5884d1c03a974248b5",
+      "build_tree": "f2e27521693ed19beb495ca734d2fc10923acce9",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "7dd2d549086e5b4692b0bc94d380bed04cad1101:META/gemini-codex-port-poisson-sprinkling-2026-11-01/build.log.gz",
+        "bytes": 179887,
+        "sha256": "31169eb06384e1eb5359ddbdb26b061dc76c67b1bfdf579fca80ac4c0d9fbfc5",
+        "expanded_sha256": "76562c7131c0de60d88b64b212c4854fd81254da19e5fe6cc1798731a281de68",
+        "expanded_lines": 20607,
+        "full_log_sha256_recorded": "0e2431fdb4df5b28e89485880c84a5c93746af3d736d3e0e8cdab616925ebe48",
+        "full_log_lines_recorded": 148952,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "7dd2d549086e5b4692b0bc94d380bed04cad1101:META/gemini-codex-port-poisson-sprinkling-2026-11-01/review-findings.json",
+        "bytes": 6991,
+        "sha256": "53224cb1d0d94646ce55c542549c45e519cfdb115ada2b3ec92bda0615d6cfcd"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+            "bytes": 11766,
+            "sha256": "c60d465f5b88741c6ce27855b9461a6f0ad90b952783b6bc681da614a71992dc"
+          },
+          "recorded_source_sha256": "c60d465f5b88741c6ce27855b9461a6f0ad90b952783b6bc681da614a71992dc",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 28,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 24,
+            "ported": 24,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+            "bytes": 22986,
+            "sha256": "1598692a9ab903e33d581f10d70e1d95978d50980ff0927d9d27ccad9cdc97eb"
+          },
+          "recorded_source_sha256": "1598692a9ab903e33d581f10d70e1d95978d50980ff0927d9d27ccad9cdc97eb",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 29,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 28,
+            "ported": 28,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+            "bytes": 15538,
+            "sha256": "6baeecf282a869964fdd7efc613d5c85bc01b0ab2535fca195a7731713626195"
+          },
+          "recorded_source_sha256": "6baeecf282a869964fdd7efc613d5c85bc01b0ab2535fca195a7731713626195",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 28,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 27,
+            "ported": 27,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean",
+            "bytes": 19292,
+            "sha256": "1e5794862bfdbc6beaa323c8d2f0181c497700249f51c67b7a1fea784af2cace"
+          },
+          "recorded_source_sha256": "1e5794862bfdbc6beaa323c8d2f0181c497700249f51c67b7a1fea784af2cace",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 30,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 28,
+            "ported": 28,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "perfect-tensors",
+      "head": "d67f2077136f105339972c9f548fd624b280bcda",
+      "predecessor": "0b2ce6eef8a4be28176253a566868800667fcb40",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/README.md",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/candidate.json",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/port.patch",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tasks.json",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-perfect-tensors-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "d67f2077136f105339972c9f548fd624b280bcda:META/gemini-codex-port-perfect-tensors-2026-11-01/preservation-receipt.json",
+        "bytes": 9251,
+        "sha256": "a3856e1a0ceb87afd3aaa6a94c3706c79d088fd7ceeba2859dfdc6b49fb1e1bf"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "d67f2077136f105339972c9f548fd624b280bcda:META/gemini-codex-port-perfect-tensors-2026-11-01/build-receipt.json",
+        "bytes": 1179,
+        "sha256": "b05b2b6f2f9778a2e6b43cbb8ba2ea329342129a7fd5009478f2677037b317fd"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode PhysProof.Foundations.Pregeometry.ThreeQutritOperatorReconstruction PhysProof.Foundations.Pregeometry.TwoPerfectTensorContraction",
+      "build_head": "0b2ce6eef8a4be28176253a566868800667fcb40",
+      "build_tree": "6cab9204a11ffa238a07f8c6073646aa2cbc6f75",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "d67f2077136f105339972c9f548fd624b280bcda:META/gemini-codex-port-perfect-tensors-2026-11-01/build.log.gz",
+        "bytes": 178481,
+        "sha256": "3d276cde33c6d33cb73065693d5051727eab205878373540d2c9288ecc0cb978",
+        "expanded_sha256": "88b218cb3deb641fd75c71de5d3b4a597ee597e9cb156c9e7b6b5d9f8f833ece",
+        "expanded_lines": 20501,
+        "full_log_sha256_recorded": "23def265a43a55bde3128b03e6668cdfa7b83c04f17a976245b00bc558933cf0",
+        "full_log_lines_recorded": 148846,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "d67f2077136f105339972c9f548fd624b280bcda:META/gemini-codex-port-perfect-tensors-2026-11-01/review-findings.json",
+        "bytes": 6491,
+        "sha256": "0bc9b7cc78c45abcf16ee469197166451fb716e3f7504f0e8971b416dc2ee922"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+            "bytes": 10588,
+            "sha256": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225"
+          },
+          "recorded_source_sha256": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 39,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 34,
+            "ported": 34,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+            "bytes": 10257,
+            "sha256": "08beebfba289d9d5bbdf2257d62b62f5a3b7339195e70775b5ce45316efa9a5f"
+          },
+          "recorded_source_sha256": "08beebfba289d9d5bbdf2257d62b62f5a3b7339195e70775b5ce45316efa9a5f",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 65,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 26,
+            "ported": 26,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+            "bytes": 15645,
+            "sha256": "2faa838b1b77bbe592487b694096de5c748c5aa1df951a2a0e267309a52dc2f5"
+          },
+          "recorded_source_sha256": "2faa838b1b77bbe592487b694096de5c748c5aa1df951a2a0e267309a52dc2f5",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 38,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 34,
+            "ported": 34,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.ThreeQutritOperatorReconstruction",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+            "bytes": 16457,
+            "sha256": "3996730cc7d209af5ac5f974706954288475181eb8efb6f7db4d78b246cc6b4c"
+          },
+          "recorded_source_sha256": "3996730cc7d209af5ac5f974706954288475181eb8efb6f7db4d78b246cc6b4c",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 40,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 33,
+            "ported": 33,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.Pregeometry.TwoPerfectTensorContraction",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+            "bytes": 14889,
+            "sha256": "fafe7d322bf6490fd613af0a9f8f8381ee88d99c9a34c01a67358da1c1a1b6fc"
+          },
+          "recorded_source_sha256": "fafe7d322bf6490fd613af0a9f8f8381ee88d99c9a34c01a67358da1c1a1b6fc",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 52,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 43,
+            "ported": 43,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "quantum-darwinism",
+      "head": "408ed0d454b6804cfed44921cf1c12043e5eaf7b",
+      "predecessor": "e5e7b18f5a132a1537f52c56e7bf0731787ba535",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/README.md",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/candidate.json",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/port.patch",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tasks.json",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-quantum-darwinism-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "408ed0d454b6804cfed44921cf1c12043e5eaf7b:META/gemini-codex-port-quantum-darwinism-2026-11-01/preservation-receipt.json",
+        "bytes": 5924,
+        "sha256": "05f229176f7c959a1d5b6dcc8620ea93b84ed8c055725b4c9f92651f846ea087"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "408ed0d454b6804cfed44921cf1c12043e5eaf7b:META/gemini-codex-port-quantum-darwinism-2026-11-01/build-receipt.json",
+        "bytes": 1447,
+        "sha256": "86bb536ddd113b189fdf24ea96871e6cdf7b5c48a1685ca22e38db67b25883bd"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation",
+      "build_head": "e5e7b18f5a132a1537f52c56e7bf0731787ba535",
+      "build_tree": "aa75a2f009f517ace11526778af63557cdc34677",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "408ed0d454b6804cfed44921cf1c12043e5eaf7b:META/gemini-codex-port-quantum-darwinism-2026-11-01/build.log.gz",
+        "bytes": 178588,
+        "sha256": "d0cdb95c3ee99225603a27086fc1d21e27c6088db5791d5e3491837eac0fb268",
+        "expanded_sha256": "0cc7064783a6d7686258a4b3063e4acb72b1057ca41dbb41787c9161faab7866",
+        "expanded_lines": 20558,
+        "full_log_sha256_recorded": "0f12257f06f6d7f8e1cf7c46baa1f068d4e6109792a608f7a35b4a99c76d85b0",
+        "full_log_lines_recorded": 148903,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "408ed0d454b6804cfed44921cf1c12043e5eaf7b:META/gemini-codex-port-quantum-darwinism-2026-11-01/review-findings.json",
+        "bytes": 3917,
+        "sha256": "bbfc6090c949c089a1ca5d7b733775f2ed011b727ce970acb1e4d4c95573bb14"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+            "bytes": 23030,
+            "sha256": "e7df43f88f6beb504b9d244a127bb24a490ea48a9e105a2efb18926fca38f00d"
+          },
+          "recorded_source_sha256": "e7df43f88f6beb504b9d244a127bb24a490ea48a9e105a2efb18926fca38f00d",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 33,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 28,
+            "ported": 28,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean",
+            "bytes": 26213,
+            "sha256": "dd256d8fe96a22df0e9cdd8c537dc281a399770318ac8ca1ac10007d185fdf6e"
+          },
+          "recorded_source_sha256": "dd256d8fe96a22df0e9cdd8c537dc281a399770318ac8ca1ac10007d185fdf6e",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 33,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 32,
+            "ported": 32,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean",
+            "bytes": 41404,
+            "sha256": "9318cd976e34be63cfa0301e2e5b7f98908e4d9a61d3a03575a1f6be68fa98a5"
+          },
+          "recorded_source_sha256": "9318cd976e34be63cfa0301e2e5b7f98908e4d9a61d3a03575a1f6be68fa98a5",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 63,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 55,
+            "ported": 55,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "singletons",
+      "head": "bf18dfc2af7206a33b96647595b667a9e184ff82",
+      "predecessor": "8af1866445147226b07e8e92eb5f43f9741cdb0b",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-singletons-2026-11-01/README.md",
+        "META/gemini-codex-port-singletons-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-singletons-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-singletons-2026-11-01/candidate.json",
+        "META/gemini-codex-port-singletons-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-singletons-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-singletons-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-singletons-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-singletons-2026-11-01/port.patch",
+        "META/gemini-codex-port-singletons-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-singletons-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-singletons-2026-11-01/tasks.json",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-singletons-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "bf18dfc2af7206a33b96647595b667a9e184ff82:META/gemini-codex-port-singletons-2026-11-01/preservation-receipt.json",
+        "bytes": 3953,
+        "sha256": "1503dda6be9fdb77d3fa343b0e968fd0ca9378e109ebdfb086b25f0eb6055f94"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "bf18dfc2af7206a33b96647595b667a9e184ff82:META/gemini-codex-port-singletons-2026-11-01/build-receipt.json",
+        "bytes": 989,
+        "sha256": "7642ead0fabbd4af233b9adea9c86314db3c913bdfd5bc9a5aa4a13313ae0ac8"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
+      "build_head": "8af1866445147226b07e8e92eb5f43f9741cdb0b",
+      "build_tree": "0f2174ebf3e1b706914e9f4bdbea5d339a66ed26",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "bf18dfc2af7206a33b96647595b667a9e184ff82:META/gemini-codex-port-singletons-2026-11-01/build.log.gz",
+        "bytes": 177890,
+        "sha256": "4291bb60162c79d2f70fa271f85b520711fcf07424344b0db2c66010bf90d2fc",
+        "expanded_sha256": "4af96fb45454836a0276fb40350cb245489f772f3e56d302e7542a052166b929",
+        "expanded_lines": 20502,
+        "full_log_sha256_recorded": "e52cc85a0fd3785b7961bcff4a71ada806e78e8422c553942018bcbc0e3462ac",
+        "full_log_lines_recorded": 148847,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "bf18dfc2af7206a33b96647595b667a9e184ff82:META/gemini-codex-port-singletons-2026-11-01/review-findings.json",
+        "bytes": 3885,
+        "sha256": "463ddf86595656a5cc372f43b3edc851b9f341fd5f8abcdfa7628efc7bd45fbd"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean",
+            "bytes": 14867,
+            "sha256": "85b2d35586f3fb545622ca01a3e551a9b4cbbcb08f590e6dab450ae32658695b"
+          },
+          "recorded_source_sha256": "85b2d35586f3fb545622ca01a3e551a9b4cbbcb08f590e6dab450ae32658695b",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 28,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 26,
+            "ported": 26,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+            "bytes": 32058,
+            "sha256": "f16c0f25d117e1c265bb5bf96417928b9fda7ec923645de994f63546738f7f16"
+          },
+          "recorded_source_sha256": "f16c0f25d117e1c265bb5bf96417928b9fda7ec923645de994f63546738f7f16",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 69,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 53,
+            "ported": 53,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "free-scalar-locality",
+      "head": "5f27c438198de44168b97290c242b788879c7566",
+      "predecessor": "2e2a0f1aa3a7e4dfad97c0af0720a89508ec4242",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/README.md",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/candidate.json",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/port.patch",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tasks.json",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-free-scalar-locality-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "5f27c438198de44168b97290c242b788879c7566:META/gemini-codex-port-free-scalar-locality-2026-11-01/preservation-receipt.json",
+        "bytes": 10146,
+        "sha256": "b368cf5310e6470d2cb15ad8f1ebcff6873963896f7280d96290309d135fcc9e"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "5f27c438198de44168b97290c242b788879c7566:META/gemini-codex-port-free-scalar-locality-2026-11-01/build-receipt.json",
+        "bytes": 1403,
+        "sha256": "5bc6f4b6b34388e42b33acb70f9fbf07893a02a245876b2c95411a7d6c191dff"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension PhysProof.Physics.QFT.FreeField.FreeScalarLocalityAmbientExtension PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+      "build_head": "2e2a0f1aa3a7e4dfad97c0af0720a89508ec4242",
+      "build_tree": "ca234f0c07331211da2b4e9e4971764558bfcd21",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "5f27c438198de44168b97290c242b788879c7566:META/gemini-codex-port-free-scalar-locality-2026-11-01/build.log.gz",
+        "bytes": 180045,
+        "sha256": "d3fb7ef068904108fb0d1df0a92140c21612618518dabddfaa2121b45fe249a5",
+        "expanded_sha256": "546cd170b19f3b767910b0485f61df0cddc460e12c6579265563c1847ec5b1de",
+        "expanded_lines": 20636,
+        "full_log_sha256_recorded": "9ef9f9da450d92c78bd73a856c35ab4d790727130d7c84a322ccd30aa133a71c",
+        "full_log_lines_recorded": 148981,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "5f27c438198de44168b97290c242b788879c7566:META/gemini-codex-port-free-scalar-locality-2026-11-01/review-findings.json",
+        "bytes": 9276,
+        "sha256": "74434ee2e81e914db24366969a4fcd187ad4aabf17c327cc0dd1d3972c1d5293"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean",
+            "bytes": 12271,
+            "sha256": "afb0d6d0d9f66eb65e05ba02007f389f24be5217d9310475c12e24e3c44ef3f0"
+          },
+          "recorded_source_sha256": "afb0d6d0d9f66eb65e05ba02007f389f24be5217d9310475c12e24e3c44ef3f0",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 24,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 19,
+            "ported": 19,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+            "bytes": 36902,
+            "sha256": "d696dcf2dfed2a7f0e85e15bd3a29a5efc22eeca9ef6054294e8a36b22cef1c6"
+          },
+          "recorded_source_sha256": "d696dcf2dfed2a7f0e85e15bd3a29a5efc22eeca9ef6054294e8a36b22cef1c6",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 71,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 59,
+            "ported": 59,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityAmbientExtension",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+            "bytes": 32169,
+            "sha256": "5e2780a5aaadf072342c46c9aaac6c2ef3aa55c40152b28d3396684e8866b73a"
+          },
+          "recorded_source_sha256": "5e2780a5aaadf072342c46c9aaac6c2ef3aa55c40152b28d3396684e8866b73a",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 64,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 54,
+            "ported": 54,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean",
+            "bytes": 43172,
+            "sha256": "118e49488fdeacbfe1af454d5222974cc4bca7da003f1c74edcd8af1d82a428f"
+          },
+          "recorded_source_sha256": "118e49488fdeacbfe1af454d5222974cc4bca7da003f1c74edcd8af1d82a428f",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 107,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 75,
+            "ported": 75,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean",
+            "bytes": 18561,
+            "sha256": "8ce8def12c85d0a213682df232603246f1bb00db8af6914198b411627b066dad"
+          },
+          "recorded_source_sha256": "8ce8def12c85d0a213682df232603246f1bb00db8af6914198b411627b066dad",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 41,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 34,
+            "ported": 34,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    },
+    {
+      "batch": "free-scalar-smearing",
+      "head": "1ce29e9ba093a0234434d53dbc8dd09682c6909f",
+      "predecessor": "f78a07eaa5a38dbc84621e663f2b323ec9825664",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/README.md",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/candidate.json",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/masgap-verify.json",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/port.patch",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tasks.json",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-free-scalar-smearing-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "1ce29e9ba093a0234434d53dbc8dd09682c6909f:META/gemini-codex-port-free-scalar-smearing-2026-11-01/preservation-receipt.json",
+        "bytes": 13514,
+        "sha256": "ce363e2044ee16b639697c2f0bbca90c2b50896950f106de2807cc92c73f53a8"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "1ce29e9ba093a0234434d53dbc8dd09682c6909f:META/gemini-codex-port-free-scalar-smearing-2026-11-01/build-receipt.json",
+        "bytes": 1332,
+        "sha256": "1f524538201e273cc027c4dfcac09aacfdb833f2b5ec1d04e8d7d585fdf32928"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation PhysProof.Analysis.Distribution.SchwartzCutoffApproximation PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer PhysProof.Physics.QFT.FreeField.SegalSmearingStrongContinuity",
+      "build_head": "f78a07eaa5a38dbc84621e663f2b323ec9825664",
+      "build_tree": "0d69826f116533264338ee00a413ecb9ad5ba8d5",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "1ce29e9ba093a0234434d53dbc8dd09682c6909f:META/gemini-codex-port-free-scalar-smearing-2026-11-01/build.log.gz",
+        "bytes": 181224,
+        "sha256": "d4670dc25d680bfc585558f1e9f27f93fabe335af799ab5563e8d745338c8a1f",
+        "expanded_sha256": "c0679cb00c124c6dee7b3dc4cf1c4ad4aec67a474206de1a76f9a88b495ea164",
+        "expanded_lines": 20729,
+        "full_log_sha256_recorded": "24b75140b1e2ad16589c249807abff584baffe5ea7b42c145596af66c0a3df5f",
+        "full_log_lines_recorded": 149074,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "1ce29e9ba093a0234434d53dbc8dd09682c6909f:META/gemini-codex-port-free-scalar-smearing-2026-11-01/review-findings.json",
+        "bytes": 17744,
+        "sha256": "d696dddafd59031a30ad6fb162dc265be60205279885390f19597d97b86f85df"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+            "bytes": 6065,
+            "sha256": "984b70563476557e35e0cb93646f33db7f18aa2a7d8439dd64299446ec2f5ec8"
+          },
+          "recorded_source_sha256": "984b70563476557e35e0cb93646f33db7f18aa2a7d8439dd64299446ec2f5ec8",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 6,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 6,
+            "ported": 6,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+            "bytes": 10041,
+            "sha256": "7f8fdb38fd49c0c6d12ce690f436c1d81cb8b91031e2472db5cb9308fd5d221b"
+          },
+          "recorded_source_sha256": "7f8fdb38fd49c0c6d12ce690f436c1d81cb8b91031e2472db5cb9308fd5d221b",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 15,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 15,
+            "ported": 15,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Analysis.Distribution.SchwartzCutoffApproximation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+            "bytes": 12432,
+            "sha256": "88c7a04dc97f70afe1025aefbf9d502530b4f8f8e12ff15078fb264082249d2c"
+          },
+          "recorded_source_sha256": "88c7a04dc97f70afe1025aefbf9d502530b4f8f8e12ff15078fb264082249d2c",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 37,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 31,
+            "ported": 31,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean",
+            "bytes": 19008,
+            "sha256": "9cd198a6f7e7e2eca2f2a36606b03597ce083c73304e60ddc48945730a606dba"
+          },
+          "recorded_source_sha256": "9cd198a6f7e7e2eca2f2a36606b03597ce083c73304e60ddc48945730a606dba",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 41,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 37,
+            "ported": 37,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+            "bytes": 15734,
+            "sha256": "d897927b30a74854db7fe6a7953202329c08a8bad5a7a21b472fc9eac484c58c"
+          },
+          "recorded_source_sha256": "d897927b30a74854db7fe6a7953202329c08a8bad5a7a21b472fc9eac484c58c",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 10,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 9,
+            "ported": 9,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+            "bytes": 17075,
+            "sha256": "e63279622c0b75b6a82ed070e5d32a1933305f80a7903b3ca4063289dfe09ecc"
+          },
+          "recorded_source_sha256": "e63279622c0b75b6a82ed070e5d32a1933305f80a7903b3ca4063289dfe09ecc",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 18,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 17,
+            "ported": 17,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.SegalSmearingStrongContinuity",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+            "bytes": 12639,
+            "sha256": "df8c3502dc531462e75017ef08be858eb208615a1ac77531a3d84010a844ee65"
+          },
+          "recorded_source_sha256": "df8c3502dc531462e75017ef08be858eb208615a1ac77531a3d84010a844ee65",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 19,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 19,
+            "ported": 19,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": [
+        {
+          "category": "codex_original_audit_findings",
+          "severity": "critical",
+          "task": "free-scalar-uniform-covariance-transfer-2026-10-27",
+          "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+          "line": 151,
+          "declaration": "BoundedCovarianceEstimate / hasMassGap_of_bounded_estimate (line 213) / uniform_covariance_of_bounded (line 163)",
+          "summary": "Suspected unsatisfiable premise. BoundedCovarianceEstimate m hm Δ C is very likely false for the free scalar net at every Δ>0 and every C. If so, hasMassGap_of_bounded_estimate is vacuous, uniform_covariance_of_bounded has no nontrivial instance (for Δ≤0 its conclusion is close to the trivial bound |cov| ≤ 2‖A‖‖B‖), and the report and next-step.md point at a false target when they name the 'geometry-independent bounded-region estimate' as the remaining obligation to prove.",
+          "evidence": "The premise copies the inherited HKTheory.hasMassGap geometry (HaagKastler.lean:447-478): bounded O and V, V ⊆ causalComplement O, and every pair x∈O, y∈V has lorentzInner(x-y)(x-y) ≥ d². Counterexample family (the same one Codex builds in its later sibling task META/free-scalar-finite-tube-covariance-reduction-2026-10-27/report.md). Let O be a thin bounded timelike tube {|t|<T, |x|<σ}. Let V be a small ball around (0,(T+δ)e1). The minimum pairwise interval then satisfies d² ≳ (δ-2ρ-2σ)(2T+δ), which goes to infinity as T grows. But V sits at a fixed small spacelike distance from the edge of the tube's causal completion, the double cone D_T. Take g supported near (0,(T-1/2)e1) inside D_T, with Re⟨[g],[h]⟩ ≠ 0. Its covariance with a Weyl operator in V is a nonzero constant c, independent of T, by translation invariance (Codex's FreeScalarSeparatedCovarianceNonzero supplies such a nonzero coefficient). Suppose [g] lies in the one-particle real closure of localizedOneParticle(tube). Then there are real f_n supported in the tube with [f_n] → [g]. A_n = W(f_n) are actual generators in the norm-closed algebra (generator_mem), with norm 1, so a uniform K=1 (or 2 after centering) holds automatically. By SegalSmearingStrongContinuity.continuous_smearing at t and -t, W(f_n)Ω and W(f_n)*Ω converge, so cov(A_n,B) → c ≠ 0, while the premise forces |cov| ≤ C·e^{-Δ√(2Tδ')} → 0. Contradiction. The one missing input is real one-particle density from a timelike tube into its causal completion: the classical timelike-tube/unique-continuation theorem for Klein–Gordon (Borchers 1961; Araki 1963; Holmgren–John unique continuation for real KG solutions, applied through the symplectic complement K'' = closure of K). Codex's sibling report leaves this density open with the objection that the timelike-tube theorem 'concerns von Neumann closures'. That objection does not apply here: only one-particle density and the norm-one Weyl generators are needed, not von Neumann closures. Not proved in Lean; confidence about 80%. The restriction-removal proof itself (factor 16, unchanged d and Δ) is a valid implication and compiles standard-only. The root cause is the inherited pointwise-Lorentz-interval notion of distance in HKTheory.hasMassGap, an existing main file outside this group. Fredenhagen-type cluster theorems measure separation between causal completions instead."
+        }
+      ]
+    },
+    {
+      "batch": "free-scalar-covariance",
+      "head": "cafc669774c51bcc52820d0a5fac3bd80b669cc6",
+      "predecessor": "060bacbf0639673ef13a0072190e7079f2b2eb32",
+      "head_is_ancestor": true,
+      "predecessor_is_ancestor": true,
+      "evidence_present_at_batch_head": [
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/README.md",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/build-receipt.json",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/build.log.gz",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/candidate.json",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/detector-diff.json",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/dump-rc2-original.jsonl",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/dump-rc2-ported.jsonl",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/dump-v430-original.jsonl",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/masgap-verify.json",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/port.patch",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/preservation-receipt.json",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/review-findings.json",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tasks.json",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/DumpTypes.lean.txt",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/ForceFrontend.lean.txt",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/assemble.py",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/build-ref.py",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/detector-diff.py",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/dump-v430.py",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/preserve-port.py",
+        "META/gemini-codex-port-free-scalar-covariance-2026-11-01/tools/record.py"
+      ],
+      "evidence_present_in_candidate_tree": [],
+      "preservation": {
+        "git_object": "cafc669774c51bcc52820d0a5fac3bd80b669cc6:META/gemini-codex-port-free-scalar-covariance-2026-11-01/preservation-receipt.json",
+        "bytes": 13537,
+        "sha256": "f31d04b5118db3645ad0abfb3ee28ae8d854c8ef58396ac883bfe4e8fbeba898"
+      },
+      "all_preserved_automatic": true,
+      "build": {
+        "git_object": "cafc669774c51bcc52820d0a5fac3bd80b669cc6:META/gemini-codex-port-free-scalar-covariance-2026-11-01/build-receipt.json",
+        "bytes": 1784,
+        "sha256": "d082c69db637620b8bd5ba0d1bdcf4804f0642fcf301da2cb3f572993caf7845"
+      },
+      "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Analysis.Measure.GaussianTimeLocalization PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
+      "build_head": "060bacbf0639673ef13a0072190e7079f2b2eb32",
+      "build_tree": "759fc2b85b323a8031227ec2d2b6d696e98aa4c7",
+      "build_exit_recorded": 0,
+      "build_head_equals_predecessor": true,
+      "build_tree_matches_git": true,
+      "log": {
+        "git_object": "cafc669774c51bcc52820d0a5fac3bd80b669cc6:META/gemini-codex-port-free-scalar-covariance-2026-11-01/build.log.gz",
+        "bytes": 181773,
+        "sha256": "81192b29c5e3d2de6f034e0364772189055f1fe67555081209202bda14022289",
+        "expanded_sha256": "9002c58e915b9dcb62a79524179b2cef46f0b84b985b1c33466f6ecd0459c0eb",
+        "expanded_lines": 20789,
+        "full_log_sha256_recorded": "40ddb1d2d35a8dba0c8134379603b63c0ce1807ca75f4ad1bf05b1a522f808f8",
+        "full_log_lines_recorded": 149729,
+        "expanded_hash_matches_full_log": false,
+        "committed_log_disclosure": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+      },
+      "review_findings": {
+        "git_object": "cafc669774c51bcc52820d0a5fac3bd80b669cc6:META/gemini-codex-port-free-scalar-covariance-2026-11-01/review-findings.json",
+        "bytes": 10750,
+        "sha256": "a9c0f3e4c4497ed0aa6e418789c2ba0b710e37b065dbe4b9b64297948c564e78"
+      },
+      "modules": [
+        {
+          "module": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+            "bytes": 20534,
+            "sha256": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+          },
+          "recorded_source_sha256": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 28,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 23,
+            "ported": 23,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+            "bytes": 8005,
+            "sha256": "55370ce4947ac65bc02638f5e5cb66232bafdd29b64c9da5e1134f8b56bb9925"
+          },
+          "recorded_source_sha256": "55370ce4947ac65bc02638f5e5cb66232bafdd29b64c9da5e1134f8b56bb9925",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 6,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 6,
+            "ported": 6,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+            "bytes": 8911,
+            "sha256": "2391a2ab33429035c5b8d110f4328172e9ba48cfc64d3edad86ad7f57e7299ab"
+          },
+          "recorded_source_sha256": "2391a2ab33429035c5b8d110f4328172e9ba48cfc64d3edad86ad7f57e7299ab",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 27,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 23,
+            "ported": 23,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+            "bytes": 25803,
+            "sha256": "04098d4dd4e89d642eaa27b91e4d062aa4c87e2cb5cde7d829fc38484f166031"
+          },
+          "recorded_source_sha256": "04098d4dd4e89d642eaa27b91e4d062aa4c87e2cb5cde7d829fc38484f166031",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 38,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 32,
+            "ported": 32,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+            "bytes": 31965,
+            "sha256": "35cc95667d8e195460b89c11acc3e3e71c15d7c35058b661484d076fa2f96bb0"
+          },
+          "recorded_source_sha256": "35cc95667d8e195460b89c11acc3e3e71c15d7c35058b661484d076fa2f96bb0",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 46,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 40,
+            "ported": 40,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+            "bytes": 12682,
+            "sha256": "bbe2305eaba301f0936d5f3da5dbf8c8dc58d613067aacaeacf1237df72ae17b"
+          },
+          "recorded_source_sha256": "bbe2305eaba301f0936d5f3da5dbf8c8dc58d613067aacaeacf1237df72ae17b",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 25,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 24,
+            "ported": 24,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
+          "source": {
+            "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean",
+            "bytes": 16868,
+            "sha256": "e61ba8d06ba7bc36927347ff6aea4719ce03c02d7fd4ec6aeb85b4cad864a0bd"
+          },
+          "recorded_source_sha256": "e61ba8d06ba7bc36927347ff6aea4719ce03c02d7fd4ec6aeb85b4cad864a0bd",
+          "source_matches_candidate": true,
+          "ported_declarations_recorded": 21,
+          "automatic_preserved": true,
+          "guards": {
+            "original": 19,
+            "ported": 19,
+            "same_set": true,
+            "lines_byte_identical": true
+          },
+          "ported_value_has_sorry": [],
+          "ported_type_has_sorry": []
+        }
+      ],
+      "critical_findings_recorded": []
+    }
+  ],
+  "port_summary": {
+    "task_count": 50,
+    "unique_tasks": 50,
+    "batch_count": 13,
+    "unique_modules": 58,
+    "ported_declarations_recorded": 2453,
+    "all_module_sources_match_candidate": true,
+    "automatic_preservation_false_batches": [
+      "spin10",
+      "su2",
+      "myrheim-meyer"
+    ]
+  },
+  "retained_semantic_concern": {
+    "git_object": "4f5c5ada31397ffb2759011d7d7f790deed67be8:META/gemini-codex-port-2026-11-01/masgap-verify.json",
+    "bytes": 33482,
+    "sha256": "34a98debd0bdafe80ecc08e8510ac3df1786ca7f84f8479436bfa2c5cc96b7ef",
+    "lens_verdicts": [
+      {
+        "lens": "geometry",
+        "refuted": false,
+        "verdict": "confirmed-modulo-density",
+        "broken_step": "None found. I could not break any step of the geometric chain. One step remains unproved: real one-particle density from the finite tube into the diamond of its axis segment. One small inaccuracy in the claim does not matter: main's HKTheory.hasMassGap (HaagKastler.lean:464-478) has no boundedness restriction. Its O₁, O₂ range over every Set MinkowskiSpace, and only BoundedCovarianceEstimate adds Bornology.IsBounded. hasMassGap is therefore strictly stronger, and the counterexample refutes it all the more."
+      },
+      {
+        "lens": "analysis",
+        "refuted": false,
+        "verdict": "confirmed-modulo-density",
+        "broken_step": "None of the claim's load-bearing steps fails. Two small inaccuracies in how the auditor sketched it, neither of which matters to the conclusion. (1) The sketch puts the tube in the first slot. That would also need W(f_n)*Ω to converge (true, since W(f)* = W(-f)). Codex instead puts the tube in the second slot: A is in box, the tube operator is in tubeSequence n. covariance_error_le then shows only the forward image DnΩ matters. (2) Codex proved 'fixed-K forward-vacuum approximation (TubeVacuumApproximation D K) implies no bounded estimate', not literally 'tube density implies no estimate'. The bridge 'one-particle density implies TubeVacuumApproximation D 2' is not formalized, but every Lean ingredient for it already exists (see the verified steps). Also, in Codex's geometry the minimum interval is at least T rather than about 2Tδ, so d_n = sqrt(n+8). Codex's report says a uniform operator bound must still be derived. It does not: a generator minus a scalar has norm at most 2 automatically. The only real gap is the one-particle density."
+      },
+      {
+        "lens": "literature: timelike tube theorem (Borchers 1961, Araki 1963, Strohmaier 2000, Strohmaier-Witten 2023, Witten 2023), Holmgren-John unique continuation, Araki's free-field lattice duality, and how Fredenhagen 1985 sets up the cluster theorem, checked against the Lean sources at 5bbe7080f and 6e341a143",
+        "refuted": false,
+        "verdict": "confirmed-modulo-density",
+        "broken_step": "None found. The one step the auditor flagged as open is real one-particle density from tube(T) into its timelike envelope, which is needed for TubeVacuumApproximation. It follows from classical theorems for the actual Lean objects, and the literature supports it (Borchers/Araki timelike tube theorem). It is only unformalized in Lean. The other steps in the chain are already kernel-checked in Lean."
+      }
+    ],
+    "scope": "Inherited reviewer concern, not independently re-proved or resolved by this evidence audit; not established as a port regression."
+  },
+  "subsequent_parent_offline_run": {
+    "receipt_path": "META/release-acceptance-2026-11-01/offline-controls-attempt-1/receipt.json",
+    "receipt_sha256": "d6fd4ced92bef565f7af1fc50bc3999e502b1d3f3f2f11f80fd025f0beac3ed1",
+    "log_path": "META/release-acceptance-2026-11-01/offline-controls-attempt-1/output.log",
+    "log_sha256": "4cd311da27de27ed9ca313f5f4daf43dc6df6abedaa42436c89e0ae2aa0eda6b",
+    "log_matches_receipt_hash": true,
+    "source_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+    "command": [
+      "make",
+      "test-proof-evidence"
+    ],
+    "exit_code": 0,
+    "reported_suite_counts_in_log": [
+      52,
+      37,
+      7,
+      23,
+      9,
+      62,
+      20
+    ],
+    "total_tests_reported_in_log": 210,
+    "before_after_source_hashes_match": true,
+    "source_hashes_match_candidate_git_objects": {
+      "Makefile": true,
+      "scripts/validate-proof-release.py": true,
+      "scripts/verify-checkout.py": true,
+      "scripts/_honesty_binding.py": true,
+      "scripts/axiom-closure-census.py": true,
+      "scripts/proof-declaration-audit.py": true,
+      "tests/test-honesty-evidence.py": true,
+      "tests/test-axiom-census-cache.py": true,
+      "tests/test-census-contract-root-module.py": true,
+      "tests/test-proof-declaration-audit.py": true,
+      "tests/test-compiled-honesty.py": true,
+      "tests/test-validate-proof-release.py": true,
+      "tests/test-proof-evidence-wiring.py": true
+    },
+    "scope": "Offline evidence fixtures only; sparse source worktree, no Lean build, replay or release admission.",
+    "distinction": "Parent executed this later run; this reviewer read and hash-checked its retained records, without rerunning tests. It does not retroactively repair the original integration receipt."
+  },
+  "command_log_sha256": "ac21a3d33bc54fbb1d75faaff417ab6bc824b18f4539b87c5e450e3df743aae5"
+}

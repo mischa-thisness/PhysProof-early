@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "kind": "landed-release-adoption-review",
+  "passed_source_checks": true,
+  "source_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "source_tree": "409100a7c2e007c823b9c37a929dee7820c0921b",
+  "worker_commit": "b13db2168dae2fd1f9dfebac738ba91e87a58b8d",
+  "worker_identities": {
+    "scripts/validate-proof-release.py": {
+      "sha256": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+      "same_worker_bytes": true
+    },
+    "tests/test-validate-proof-release.py": {
+      "sha256": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5",
+      "same_worker_bytes": true
+    },
+    "scripts/_honesty_binding.py": {
+      "sha256": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+      "same_worker_bytes": true
+    },
+    "scripts/axiom-closure-census.py": {
+      "sha256": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3",
+      "same_worker_bytes": true
+    },
+    "scripts/proof-declaration-audit.py": {
+      "sha256": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+      "same_worker_bytes": true
+    }
+  },
+  "owner_adoption": {
+    "scripts/verify-checkout.py": {
+      "sha256": "d2c1d166751267428f798a2bd6f345b5495a801c68f46c6b09c797e38fac18fe",
+      "same_owner_proposal_bytes": true
+    },
+    ".build.yml": {
+      "sha256": "f7710a391733dd09df122e87a6cb11201dbb0a6237c1b1aa66e78f9a4f120ab9",
+      "same_owner_proposal_bytes": true
+    },
+    "scripts/repo_state.py": {
+      "sha256": "3e7dd372ab82b300a265d059d97edef00c408efe1783c83bfe2e94cfca21d460",
+      "same_owner_proposal_bytes": true
+    },
+    "tests/test-proof-evidence-wiring.py": {
+      "sha256": "e8d3017f05fe819cfdcce27ffadbe987b9a2f27cb0b2ebb6f4d9296378f65dd5",
+      "same_owner_proposal_bytes": true
+    },
+    "docs/REPRODUCIBILITY.md": {
+      "sha256": "d409ccda31156d2eb2cad6668769ac4c5b138c92c112980f9618b985f99c810f",
+      "same_owner_proposal_bytes": true
+    },
+    "Makefile": {
+      "sha256": "42690c52a77494fe93b7d6d166fbdcc31a2acc4cfda570b65916c8294ed0015e",
+      "proof_evidence_recipes_match": true,
+      "whole_file_equal_not_claimed": true
+    }
+  },
+  "test_counts": {
+    "test-honesty-evidence.py": 52,
+    "test-axiom-census-cache.py": 37,
+    "test-census-contract-root-module.py": 7,
+    "test-proof-declaration-audit.py": 23,
+    "test-compiled-honesty.py": 9,
+    "test-validate-proof-release.py": 62,
+    "test-proof-evidence-wiring.py": 20
+  },
+  "test_total": 210,
+  "parent_execution": {
+    "receipt": "../offline-controls-attempt-1/receipt.json",
+    "receipt_sha256": "d6fd4ced92bef565f7af1fc50bc3999e502b1d3f3f2f11f80fd025f0beac3ed1",
+    "log": "../offline-controls-attempt-1/output.log",
+    "log_sha256": "4cd311da27de27ed9ca313f5f4daf43dc6df6abedaa42436c89e0ae2aa0eda6b",
+    "command": [
+      "make",
+      "test-proof-evidence"
+    ],
+    "exit_code": 0,
+    "source_hashes_verified_against_release": true,
+    "scope": "Offline evidence fixtures only; sparse source worktree, no Lean build, replay or release admission."
+  },
+  "selected_portfolio": {
+    "names": 18,
+    "contracts_match_in_order": true,
+    "manifest_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+    "contracts_sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff"
+  },
+  "future_cli": {
+    "argv": [
+      "--root",
+      "/RELEASE_ROOT",
+      "--bundle",
+      "/EVIDENCE_ROOT",
+      "--toolchain-root",
+      "/LEAN_PREFIX",
+      "--bubblewrap",
+      "/usr/bin/bwrap",
+      "--manifest",
+      "verification/selected-theorems.json",
+      "--kernel-receipt",
+      "selected-kernels/receipt.json",
+      "--census",
+      "census/.axiom-closure-census.json",
+      "--pure-census",
+      "census/.axiom-closure-pure.json",
+      "--contracts",
+      "declarations/report.json",
+      "--review",
+      "review.json",
+      "--claim",
+      "release",
+      "--checkout-receipt",
+      "receipt.json",
+      "--envcheck-receipt",
+      "envcheck/coverage.json",
+      "--envcheck-result",
+      "envcheck/result.txt",
+      "--envcheck-log",
+      "ordinary-envcheck.log",
+      "--public-provenance",
+      "public-clone-provenance.json",
+      "--public-url",
+      "https://git.sr.ht/~thisness-us/PhysProof-alpha",
+      "--output",
+      "/ADMISSION_JSON"
+    ],
+    "argparse_shape_checked": true,
+    "validator_executed": false
+  },
+  "findings": [
+    {
+      "id": "receipt-test-count",
+      "status": "confirmed-record-discrepancy",
+      "path": "META/gemini-integrate-2026-11-01/receipt.json",
+      "line": 53,
+      "reported": "42 validator tests; 190 total",
+      "observed_source_and_parent_run": "62 validator tests; 210 total",
+      "action": "Append a correction referencing the parent execution receipt; preserve the old receipt."
+    },
+    {
+      "id": "publication-consumer",
+      "status": "integration-condition-outstanding",
+      "observation": "Production wiring prepares review_required evidence; no production invocation of validate-proof-release.py is present in reviewed scripts/Makefile/.build.yml.",
+      "action": "Require a separate accepted exact-candidate admission result before publication; do not infer this from CI transport success."
+    },
+    {
+      "id": "dirty-report-handoff",
+      "status": "confirmed-interface-precondition",
+      "observation": "Preparation refreshes tracked reports, but admission snapshot requires a clean exact HEAD.",
+      "action": "Preserve external evidence, then perform owner-reviewed report-only restoration in the original disposable checkout before admission."
+    },
+    {
+      "id": "archive-not-self-sufficient",
+      "status": "confirmed-interface-precondition",
+      "observation": "CI archive omits .lake; census needs live artifacts and ordinary replay checks exact absolute module-part paths.",
+      "action": "Retain the original checkout/artifacts for admission, or implement a separately tested relocation protocol without altering old receipts."
+    }
+  ],
+  "limits": {
+    "reviewer_ran_tests": false,
+    "parent_offline_tests_verified": true,
+    "lean_build_executed": false,
+    "kernel_replay_executed": false,
+    "production_release_admitted": false,
+    "remote_main_verified_by_this_review": false,
+    "semantic_or_provenance_approval_created": false
+  }
+}

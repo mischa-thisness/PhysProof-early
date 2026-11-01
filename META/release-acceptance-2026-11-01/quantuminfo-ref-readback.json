@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-11-01T17:20:26.135192+00:00",
+  "argv": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "ls-remote",
+    "https://git.sr.ht/~thisness-us/Lean-QuantumInfo",
+    "refs/heads/physproof-lean-4.36"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "exit_code": 0,
+  "stdout": "9eed7dc0387f29f24f6f746163d4d9613de0c680\trefs/heads/physproof-lean-4.36\n",
+  "stderr": "",
+  "scope": "Anonymous HTTPS ref lookup from this workstation only; not an off-LAN fetch or a dependency build",
+  "expected_pin": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+  "ref_matches_pin": true,
+  "branch_changed": false
+}

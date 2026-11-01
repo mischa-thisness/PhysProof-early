@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-11-01T17:14:29.203128+00:00",
+  "source_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "query": "mcp__codex_apps__remote_desktop_commander_list_devices({})",
+  "result": {
+    "configured_devices": 1,
+    "device_name": "book",
+    "online": false,
+    "last_seen_reported": "811h ago",
+    "app_version": "0.2.51"
+  },
+  "conclusion": "No currently online remote execution host found through the available connected executor. Off-LAN anonymous exact-pin Git fetch remains unverified by this audit.",
+  "local_pins": {
+    "lean": "leanprover/lean4:v4.36.0-rc2",
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+  },
+  "stable_quantumInfo_branch_documented": "physproof-lean-4.36",
+  "branch_changed": false
+}
