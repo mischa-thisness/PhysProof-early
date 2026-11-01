@@ -124,9 +124,21 @@ def code_for_scan(text: str) -> str:
             # Quotes and comment markers are literal inside escaped names.
             close = text.find("»", end)
             end = len(text) if close < 0 else close + 1
-            out.append(text[start:end])
+            escaped = text[start:end]
+            # Multiline names are outside this line-oriented index. Hide the
+            # whole token so its interior cannot invent declarations/scopes.
+            out.append("".join("\n" if c == "\n" else " " for c in escaped)
+                       if "\n" in escaped else escaped)
             pos = end
             continue
+        if token.startswith("r") and start > 0 and (
+            ID_REST_RE.fullmatch(text[start - 1]) or text[start - 1] in ".»"
+        ):
+            # String.toUpper"a\\\"b" ends in r", but that r belongs to an
+            # identifier. Preserve the prefix and scan an ordinary string.
+            out.append(text[start:end - 1])
+            start = end - 1
+            token = '"'
         if token == "'":
             # A prime in foo' is part of its identifier, not a char literal.
             char = CHAR_RE.match(text, start) if start == 0 or not ID_REST_RE.fullmatch(text[start - 1]) else None

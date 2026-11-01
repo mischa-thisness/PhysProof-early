@@ -198,7 +198,15 @@ Fresh safe runs (full output and exit codes in `source-audit.json`):
   zero critical. Import reachability conservatively overapproximates theorem
   dependency closure. It must not label every theorem in an importing module
   compiler-trusted.
-- `tests/decl-index.py`: eight tests, including current source regressions.
+- `tests/decl-index.py`: ten tests, including current source regressions.
+
+Peer review found two additional lexer edge cases before integration: a
+declaration-looking line inside a multiline escaped name could become a phantom
+entry, and the `r` suffix in `String.toUpper"a\"b"` could be mistaken for a raw
+string prefix and hide following declarations. Both are fixed with regression
+controls. Unsupported multiline escaped tokens are now blanked as a whole while
+preserving newlines, and raw prefixes require an identifier boundary. The final
+corpus totals and all 587 changed rows remain the same after these repairs.
 
 `signature-scan.json` compares pure `extract_signatures`/`detect_drift` results
 against the October 25 registry without running its writing main entry point:

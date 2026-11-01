@@ -141,6 +141,21 @@ def outside := 0
         row, = [row for row in rows if row[2] == "parse_instrListToString"]
         self.assertEqual(row[3], "PhysProof")
 
+    def test_multiline_escaped_name_cannot_create_phantom_declarations(self):
+        source = '''def «long
+namespace Ghost
+theorem ghost : Nat := 1
+name» := 0
+theorem real : True := by trivial
+'''
+        self.assertEqual(scan(source), [[5, "t", "real", ""]])
+
+    def test_raw_string_marker_requires_identifier_boundary(self):
+        source = 'def text := String.toUpper"a\\"b"\ntheorem real : True := by trivial\n'
+        self.assertEqual(scan(source), [[1, "d", "text", ""], [2, "t", "real", ""]])
+        qualified = 'def text := String.r"a\\"b"\ntheorem real : True := by trivial\n'
+        self.assertEqual(scan(qualified), [[1, "d", "text", ""], [2, "t", "real", ""]])
+
 
 if __name__ == "__main__":
     unittest.main()
