@@ -848,7 +848,7 @@ const PAPER_FOLD_FN = (proseSel) => {
           // satellites — an honest split, but remember which one a finding is
           // about. Keep the set in sync with SPA_ROUTES in dashboard/src/index.js.
           const SPA_PATHS = new Set([
-            '/', '/index.html', '/live', '/sorrys', '/awareness/live',
+            '/', '/index.html', '/live', '/classic', '/sorrys', '/awareness/live',
             '/falsifiers', '/lessons', '/honest-history', '/axiom-simulator', '/papers',
             '/progress', '/roadmap',
           ]);

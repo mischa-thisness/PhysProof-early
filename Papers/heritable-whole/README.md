@@ -31,7 +31,6 @@ From the repository root, with Python 3 and the dependency in `requirements.txt`
 node Papers/heritable-whole/render-pdf.mjs
 python3 Papers/heritable-whole/build.py --check
 node tests/heritable-whole.mjs
-node tests/paper-feature.mjs
 ```
 
 The first command regenerates the HTML and creates `output/pdf/heritable-whole.pdf` and a source-hash
