@@ -69,8 +69,9 @@ theorem vacuumCovariance_eq_inner_star (m : ℝ) (hm : 0 < m) (A B : Op m hm) :
         (A (vacuum (OneParticleSpace m hm))) *
       @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
         (B (vacuum (OneParticleSpace m hm))) := by
-  rw [vacuumCovariance, ContinuousLinearMap.star_eq_adjoint,
-    ContinuousLinearMap.adjoint_inner_left]
+  rw [vacuumCovariance, ContinuousLinearMap.star_eq_adjoint]
+  congr 1
+  exact (ContinuousLinearMap.adjoint_inner_left A _ _).symm
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Bounded subregions in the public Minkowski coordinates, with the same operator bound. -/
@@ -222,14 +223,22 @@ This is a tautology of construction from the vector-state formula, serving only 
 the positive-variance limit control below supplies a genuine nonzero observable. -/
 theorem zero_covariance_control (m : ℝ) (hm : 0 < m) (A : Op m hm) :
     vacuumCovariance m hm 0 A = 0 ∧ vacuumCovariance m hm A 0 = 0 := by
-  simp [vacuumCovariance]
+  simp only [vacuumCovariance]
+  set v : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
+  simp
 
 /-- The normalized vacuum makes both identity-operand covariances exactly zero. -/
 theorem identity_covariance_control (m : ℝ) (hm : 0 < m) (A : Op m hm) :
     vacuumCovariance m hm 1 A = 0 ∧ vacuumCovariance m hm A 1 = 0 := by
   have hn : ‖(vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm)‖ = 1 := vacuum_norm _
-  simp only [vacuumCovariance, ContinuousLinearMap.one_apply, inner_self_eq_norm_sq_to_K]
-  erw [hn]
+  simp only [vacuumCovariance]
+  set v : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
+  have hvv : @inner ℂ (ScalarFockSpace m hm) _ v v = 1 := by
+    have h : @inner ℂ (ScalarFockSpace m hm) _ v v = ((‖v‖ : ℝ) : ℂ) ^ 2 :=
+      inner_self_eq_norm_sq_to_K v
+    rw [h, show ‖v‖ = 1 from hn]
+    simp
+  simp only [ContinuousLinearMap.one_apply, hvv]
   simp
 
 set_option backward.isDefEq.respectTransparency false in

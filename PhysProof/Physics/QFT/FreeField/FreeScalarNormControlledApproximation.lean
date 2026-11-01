@@ -158,7 +158,7 @@ theorem bounded_operator_approximation (m : ℝ) (hm : 0 < m)
   have hH (i : Fin 4) : H i ∈ FreeScalarLocalAlgebras.algebra m hm O := (h i : S).property
   have heq : A = ∑ i, c i • expRealPart (H i) := by
     have he := congrArg S.subtype hrep
-    simp only [map_sum, map_smul] at he
+    simp only [map_sum, StarSubalgebra.subtype_apply, SetLike.val_smul] at he
     change A = _ at he
     refine he.trans (Finset.sum_congr rfl (fun i _ => ?_))
     exact congrArg (fun x : Op m hm => c i • x) (expUnitary_subtype S (h i))

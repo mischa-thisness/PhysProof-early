@@ -66,7 +66,7 @@ def cutoffFamily (N : ℕ) : h →L[ℝ] (particleCutoff h N →L[ℂ] BoseFockS
        exact segalField_add_left f g (cutoff_finite N Ψ)
      map_smul' := fun r f => by
        ext Ψ
-       simpa only [RCLike.real_smul_eq_coe_smul (K := ℂ)] using
+       simpa only [RCLike.real_smul_eq_coe_smul (K := ℂ)] using!
          segalField_smul_real r f (cutoff_finite N Ψ) } :
     h →ₗ[ℝ] (particleCutoff h N →L[ℂ] BoseFockSpace h)).mkContinuous
       (2 * Real.sqrt ((N + 1 : ℕ) : ℝ)) (cutoffOperator_norm N)
@@ -149,7 +149,7 @@ theorem continuous_small_core {R : ℝ} (hR : 0 ≤ R) {t : ℝ}
   have hterm : ∀ n : ℕ, Continuous (fun f : Metric.closedBall (0 : h) R =>
       ((Complex.I * (t : ℂ)) ^ n / (n.factorial : ℂ)) •
         iteratedSegalField f.val Ψ n) := fun n =>
-    ((continuous_iterated ⟨N, hN⟩ n).comp continuous_subtype_val).const_smul _
+    ((continuous_iterated ⟨N, hN⟩ n).comp continuous_subtype_val).fun_const_smul _
   have hs : Summable (fun n : ℕ => ‖Ψ‖ * ((n + N).choose N : ℝ) * (1 / 2 : ℝ) ^ n) := by
     simpa only [mul_assoc] using
       (summable_choose_mul_geometric_of_norm_lt_one N

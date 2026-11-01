@@ -33,7 +33,7 @@ theorem norm_sub_one_lt_two (u : unitary A) (hu : ‖ℜ (u : A)‖ ≤ 1 / 2) :
       _ = 2 * ‖1 - (ℜ (u : A) : A)‖ := by rw [he, norm_smul]; norm_num
       _ ≤ 2 * (1 + ‖ℜ (u : A)‖) := by
         gcongr
-        simpa only [norm_one, AddSubgroupClass.coe_norm] using norm_sub_le (1 : A) (ℜ (u : A))
+        simpa only [norm_one, AddSubgroupClass.coe_norm] using! norm_sub_le (1 : A) (ℜ (u : A))
       _ ≤ 3 := by linarith
   nlinarith [norm_nonneg ((u : A) - 1)]
 
