@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean": [
+      {
+        "line": 75,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 96,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 159,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 210,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 235,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      }
+    ]
+  },
+  "description": "Theorem-local backward.isDefEq.respectTransparency false options only affect elaborator matching of subtype and concrete Fock structures. No trust, linter or resource-budget changes; default maxHeartbeats500000 unchanged. Historical attempts retain all prior diagnostics."
+}
