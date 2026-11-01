@@ -1,0 +1,44 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/kernel-timeout-control-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "7f9390f3b40a2f71faa0de4511241aca53d58e4b2cc45ba2b9b14605db7fe0c0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+      "--",
+      "scripts/verify-checkout.py",
+      "tests/test-repository-maintenance.py",
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/kernel-timeout-control-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "c451c5fe6f0273c4954786bf84f461a44485bc82b99cc658f30491f10f8b7401",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+      "--",
+      "scripts/verify-checkout.py",
+      "tests/test-repository-maintenance.py",
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/kernel-timeout-control-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

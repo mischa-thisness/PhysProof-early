@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import platform
 import shutil
@@ -95,7 +96,19 @@ def checker_identity(root=ROOT):
     return row
 
 
-def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None, proof_evidence=False):
+def kernel_timeout_seconds(kernel_manifest, requested=None):
+    """Resolve the per-subprocess kernel budget without starting verification."""
+    if requested is not None:
+        if type(requested) not in (int, float) or not math.isfinite(requested) or requested <= 0:
+            raise ValueError("--kernel-timeout must be positive finite seconds")
+        if kernel_manifest is None:
+            raise ValueError("--kernel-timeout requires --kernel-manifest")
+    return (7200 if requested is None else requested) if kernel_manifest is not None else None
+
+
+def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None, proof_evidence=False,
+                  kernel_timeout=None):
+    timeout = kernel_timeout_seconds(kernel_manifest, kernel_timeout)
     steps = []
     if bootstrap:
         steps += [("mathlib-cache", ["lake", "exe", "cache", "get"]),
@@ -106,7 +119,7 @@ def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None, proo
     if kernel_manifest is not None:
         if kernel_output is None:
             raise ValueError("Kernel verification requires a receipt output directory")
-        steps += [("selected-kernels", ["python3", "scripts/verify-kernels.py", "--manifest",
+        steps += [("selected-kernels", ["python3", "scripts/verify-kernels.py", "--timeout", str(timeout), "--manifest",
                                         str(kernel_manifest), "--output", str(kernel_output)])]
     return steps + [
         ("statement-regressions", ["python3", "scripts/statement-repairs.py", "--build"]),
@@ -257,9 +270,15 @@ def main():
     ap.add_argument("--output", type=Path, required=True, help="new directory, preferably outside the clone")
     ap.add_argument("--skip-bootstrap", action="store_true", help="local rerun only; receipt records reuse")
     ap.add_argument("--kernel-manifest", type=Path, help="also certify these selected theorem closures with all bundled kernels")
+    ap.add_argument("--kernel-timeout", type=float,
+                    help="positive finite seconds per selected-kernel subprocess (default: 7200; requires --kernel-manifest)")
     ap.add_argument("--proof-evidence", action="store_true",
                     help="prepare production census, declarations, compiled controls and ordinary replay; exits 3 pending explicit review")
     args = ap.parse_args()
+    try:
+        kernel_timeout = kernel_timeout_seconds(args.kernel_manifest, args.kernel_timeout)
+    except ValueError as exc:
+        ap.error(str(exc))
     if args.proof_evidence and args.kernel_manifest is None:
         ap.error("--proof-evidence requires --kernel-manifest; selected certification remains separate")
     out = args.output.resolve()
@@ -280,6 +299,8 @@ def main():
                "state_before": repo_state.inventory(),
                "claim": "Commands and exact source/dependency identity; not independent kernel replay. Integrity includes existing advisory checks."}
     receipt["selected_kernel_verification"] = {"requested": args.kernel_manifest is not None,
+        "requested_timeout_seconds": args.kernel_timeout,
+        "subprocess_timeout_seconds": kernel_timeout,
         "claim": "Separate optional receipt; acceptance covers only named theorem closures, never the whole project."}
     receipt["proof_evidence"] = {"requested": args.proof_evidence, "generation_passed": False,
                                  "semantic_review_status": "not_established", "release_admitted": False}
@@ -299,7 +320,8 @@ def main():
                                   ("python-version", ["python3", "--version"])] + planned_steps(
                                       not args.skip_bootstrap,
                                       args.kernel_manifest.resolve() if args.kernel_manifest else None,
-                                      out / "selected-kernels", args.proof_evidence):
+                                      out / "selected-kernels", args.proof_evidence,
+                                      kernel_timeout=args.kernel_timeout):
                 if name == "proof-evidence":
                     if not all(row["exit_code"] == 0 for row in receipt["steps"]):
                         receipt["errors"].append("Proof evidence was not prepared because an earlier verification phase failed.")

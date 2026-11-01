@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "independent-kernel-timeout-control-review",
+  "reviewed_at": "2026-11-01T23:53:25.089233+00:00",
+  "base": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+  "observed_head": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+  "source_sha256": {
+    "scripts/verify-checkout.py": "bf87abf8290561136d85ec6a4c7d0f0d3afebea0f4d21b12fe710e0f80f3de8b",
+    "tests/test-repository-maintenance.py": "c7c3ed9f77151ae7b5bb146820fbaadb31ff7d096e17fb00671726db755005ca",
+    "docs/REPRODUCIBILITY.md": "c187b42f4e3cd4a3c1cc474c5472e5b3e53145b72237f3826effce8fbfa8a0ac"
+  },
+  "findings": [],
+  "recommendation": "accept bounded timeout routing change",
+  "observations": [
+    "kernel_timeout_seconds rejects nonfinite, nonpositive, bool and nonnumeric direct-call values; CLI type=float rejects malformed numbers.",
+    "Explicit timeout without manifest is rejected. Main resolves validation before output resolution/mkdir, input inventories or subprocess verification.",
+    "With a manifest, omitted timeout is explicitly forwarded as 7200. Custom values reach verify-kernels.py --timeout, whose existing parser is float and whose stage wait uses that timeout.",
+    "Receipt records requested_timeout_seconds and effective subprocess_timeout_seconds; both null when no selected verification is requested.",
+    "Unchanged selected-verifier failure handling yields a failed receipt/nonzero child status. Checkout all-step exit checks and publication_admitted=false remain unchanged.",
+    "Documentation correctly bounds each selected-verifier subprocess, not the complete producer or enclosing host job.",
+    "Unchanged selected roots, contracts, verification checker set, sandbox/cache isolation and release consumer remain separate acceptance obligations."
+  ],
+  "validation": {
+    "python_ast": "passed",
+    "git_diff_check": "passed",
+    "implementation_suite_evidence_verified": [
+      {
+        "suite": "test-repository-maintenance",
+        "tests": 24,
+        "exit_code": 0,
+        "receipt": "META/kernel-timeout-control-2026-11-01/test-repository-maintenance.receipt.json",
+        "receipt_sha256": "e7d9c483ca783c8454d8995b9c37e83a99455618a2618ba1b99de9c05c8c2228",
+        "log": "META/kernel-timeout-control-2026-11-01/test-repository-maintenance.log",
+        "log_sha256": "ebd811dbc333299ed5de531ed6341f55d2ad2dd1733034caeb199a857bad9e37",
+        "source_hashes_match": true,
+        "reviewer_reran_suite": false
+      },
+      {
+        "suite": "test-verify-kernels",
+        "tests": 33,
+        "exit_code": 0,
+        "receipt": "META/kernel-timeout-control-2026-11-01/test-verify-kernels.receipt.json",
+        "receipt_sha256": "dbc715a9676fa9053da9f5f377b0f6b08cbeb996923c927d274e48cb4e4adaee",
+        "log": "META/kernel-timeout-control-2026-11-01/test-verify-kernels.log",
+        "log_sha256": "51cf008f680aaee9bdefb92f6c9217a8644d373a2d0caed1ec7dbf553b704ce0",
+        "source_hashes_match": true,
+        "reviewer_reran_suite": false
+      },
+      {
+        "suite": "test-proof-evidence-wiring",
+        "tests": 20,
+        "exit_code": 0,
+        "receipt": "META/kernel-timeout-control-2026-11-01/test-proof-evidence-wiring.receipt.json",
+        "receipt_sha256": "ed1390ee71e63fc3ed85c4e23349e4df801e33fa450a01497c7b20c35b4b0084",
+        "log": "META/kernel-timeout-control-2026-11-01/test-proof-evidence-wiring.log",
+        "log_sha256": "257f528696031d80fd39c2377bc13cae9151a7de2052301e0943ffa3bd237564",
+        "source_hashes_match": true,
+        "reviewer_reran_suite": false
+      }
+    ],
+    "total_owner_tests": 77,
+    "unchanged_gate_inputs": {
+      "scripts/verify-kernels.py": {
+        "sha256": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c",
+        "unchanged_from_base": true
+      },
+      "scripts/validate-proof-release.py": {
+        "sha256": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+        "unchanged_from_base": true
+      },
+      "scripts/heavy-job-guard.sh": {
+        "sha256": "bb084519749bc21cd49953c17e20363310bc497c34be5b066e4c09cf93a18d11",
+        "unchanged_from_base": true
+      },
+      "verification/selected-theorems.json": {
+        "sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+        "unchanged_from_base": true
+      },
+      "verification/proof-contracts.json": {
+        "sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff",
+        "unchanged_from_base": true
+      }
+    }
+  },
+  "limits": [
+    "Read-only source review plus retained owner test-receipt/log verification. No new Lean build, kernel replay, clone, scheduler process or release admission.",
+    "This change does not retrospectively validate the timed-out a45 attempt or establish that a larger budget will complete.",
+    "Enclosing host timeout and resource limits must independently allow the intended per-stage budget."
+  ]
+}

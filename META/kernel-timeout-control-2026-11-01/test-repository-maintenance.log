@@ -1,0 +1,30 @@
+test_audits_still_cover_all_docs (__main__.DocumentationTests.test_audits_still_cover_all_docs) ... ok
+test_environment_selection_shared_with_verifier (__main__.DocumentationTests.test_environment_selection_shared_with_verifier) ... ok
+test_missing_required_file_not_silently_removed (__main__.DocumentationTests.test_missing_required_file_not_silently_removed) ... ok
+test_small_core_and_additive_topics (__main__.DocumentationTests.test_small_core_and_additive_topics) ... ok
+test_unknown_topic_fails (__main__.DocumentationTests.test_unknown_topic_fails) ... ok
+test_absent_dependency_cannot_be_parent_repository (__main__.EvidenceTests.test_absent_dependency_cannot_be_parent_repository) ... ok
+test_checks_include_real_build_and_strict_smoke (__main__.EvidenceTests.test_checks_include_real_build_and_strict_smoke) ... ok
+test_command_failure_is_recorded_with_real_exit (__main__.EvidenceTests.test_command_failure_is_recorded_with_real_exit) ... negative-control: exit 7 (/tmp/tmpm04t4xyw/negative-control.log)
+ok
+test_input_hash_records_symlink_not_external_target (__main__.EvidenceTests.test_input_hash_records_symlink_not_external_target) ... ok
+test_mismatched_and_dirty_dependencies_fail (__main__.EvidenceTests.test_mismatched_and_dirty_dependencies_fail) ... ok
+test_offline_trust_regressions_run_in_every_checkout_plan (__main__.EvidenceTests.test_offline_trust_regressions_run_in_every_checkout_plan) ... ok
+test_no_import_file_does_not_hide_duplicate_report (__main__.ImportCheckerTests.test_no_import_file_does_not_hide_duplicate_report) ... ok
+test_default_and_custom_budget_are_explicit_in_kernel_command (__main__.KernelTimeoutTests.test_default_and_custom_budget_are_explicit_in_kernel_command) ... ok
+test_invalid_budget_does_not_inspect_checkout_or_launch_steps (__main__.KernelTimeoutTests.test_invalid_budget_does_not_inspect_checkout_or_launch_steps) ... ok
+test_invalid_cli_exits_before_output_creation (__main__.KernelTimeoutTests.test_invalid_cli_exits_before_output_creation) ... ok
+test_larger_budget_does_not_hide_kernel_failure (__main__.KernelTimeoutTests.test_larger_budget_does_not_hide_kernel_failure) ... ok
+test_main_records_requested_and_effective_budget (__main__.KernelTimeoutTests.test_main_records_requested_and_effective_budget) ... ok
+test_no_selected_verification_records_no_effective_budget (__main__.KernelTimeoutTests.test_no_selected_verification_records_no_effective_budget) ... ok
+test_plan_rejects_invalid_or_unused_budget (__main__.KernelTimeoutTests.test_plan_rejects_invalid_or_unused_budget) ... ok
+test_dispatch_excludes_defect_but_keeps_ordinary_work (__main__.RepairRoutingTests.test_dispatch_excludes_defect_but_keeps_ordinary_work) ... ok
+test_exact_target_and_file_match (__main__.RepairRoutingTests.test_exact_target_and_file_match) ... ok
+test_generated_catalogue_is_snapshotted_but_its_inputs_remain_source (__main__.StateTests.test_generated_catalogue_is_snapshotted_but_its_inputs_remain_source) ... ok
+test_research_never_classified_disposable_by_suffix (__main__.StateTests.test_research_never_classified_disposable_by_suffix) ... ok
+test_statement_regressions_stay_wired (__main__.StateTests.test_statement_regressions_stay_wired) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.461s
+
+OK
