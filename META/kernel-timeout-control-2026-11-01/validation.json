@@ -1,0 +1,26 @@
+{
+  "task": "kernel-timeout-control-2026-11-01",
+  "kind": "offline-python-validation",
+  "passed": true,
+  "base_commit": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+  "source_hashes": {
+    "scripts/verify-checkout.py": "bf87abf8290561136d85ec6a4c7d0f0d3afebea0f4d21b12fe710e0f80f3de8b",
+    "tests/test-repository-maintenance.py": "c7c3ed9f77151ae7b5bb146820fbaadb31ff7d096e17fb00671726db755005ca",
+    "docs/REPRODUCIBILITY.md": "c187b42f4e3cd4a3c1cc474c5472e5b3e53145b72237f3826effce8fbfa8a0ac"
+  },
+  "test_counts": {
+    "repository_maintenance": 24,
+    "verify_kernels": 33,
+    "proof_evidence_wiring": 20,
+    "total": 77
+  },
+  "final_receipt": {
+    "path": "META/kernel-timeout-control-2026-11-01/final-receipt.json",
+    "sha256": "bfd6d487ec02d54bc8d7456eaf53309cb3d67a471fde8fb20604df2fbd1efcc8"
+  },
+  "readme": {
+    "path": "META/kernel-timeout-control-2026-11-01/README.md",
+    "sha256": "cd4194449943ee1410dc5e45e4154d1cdea9872c9b815c3ee4ce4d54d74943c0"
+  },
+  "limits": "Python routing and failure controls only; no Lean build, longer kernel verification, release admission or publication is certified."
+}

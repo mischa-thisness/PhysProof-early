@@ -1,0 +1,58 @@
+test_bundle_identity_has_hash_and_no_legacy_requirement (__main__.CheckoutIntegrationTests.test_bundle_identity_has_hash_and_no_legacy_requirement) ... ok
+test_selected_replay_runs_before_report_mutation (__main__.CheckoutIntegrationTests.test_selected_replay_runs_before_report_mutation) ... ok
+test_empty_invalid_duplicate_and_unknown_keys_rejected (__main__.ManifestTests.test_empty_invalid_duplicate_and_unknown_keys_rejected) ... ok
+test_import_scope_and_environment_cannot_disable_sandbox (__main__.ManifestTests.test_import_scope_and_environment_cannot_disable_sandbox) ... ok
+test_requested_name_must_be_an_exported_theorem (__main__.ManifestTests.test_requested_name_must_be_an_exported_theorem) ... ok
+test_copy_only_recorded_source_never_artifacts_or_traces (__main__.PrivateRebuildTests.test_copy_only_recorded_source_never_artifacts_or_traces) ... ok
+test_copy_rejects_changed_source (__main__.PrivateRebuildTests.test_copy_rejects_changed_source) ... ok
+test_tracked_historical_compiled_artifacts_are_recorded_but_not_copied (__main__.PrivateRebuildTests.test_tracked_historical_compiled_artifacts_are_recorded_but_not_copied) ... ok
+test_lock_wait_is_bounded (__main__.ProcessTests.test_lock_wait_is_bounded) ... ok
+test_missing_executable_is_a_recorded_failure (__main__.ProcessTests.test_missing_executable_is_a_recorded_failure) ... absent: exit 127 (/tmp/tmp_s9ydcie/absent.log)
+ok
+test_timeout_is_recorded_and_process_stops (__main__.ProcessTests.test_timeout_is_recorded_and_process_stops) ... timeout: exit 124 (/tmp/tmpvmw35bd4/timeout.log)
+ok
+test_artifact_mutation_fails (__main__.ReceiptTests.test_artifact_mutation_fails) ... ok
+test_binary_mutation_fails (__main__.ReceiptTests.test_binary_mutation_fails) ... ok
+test_dependency_mutation_fails (__main__.ReceiptTests.test_dependency_mutation_fails) ... ok
+test_dirty_checkout_requires_explicit_working_tree_mode (__main__.ReceiptTests.test_dirty_checkout_requires_explicit_working_tree_mode) ... ok
+test_export_mutation_fails (__main__.ReceiptTests.test_export_mutation_fails) ... ok
+test_export_toolchain_metadata_must_match (__main__.ReceiptTests.test_export_toolchain_metadata_must_match) ... ok
+test_generated_sidecar_mutation_after_rebuild_fails (__main__.ReceiptTests.test_generated_sidecar_mutation_after_rebuild_fails) ... ok
+test_manifest_mutation_fails (__main__.ReceiptTests.test_manifest_mutation_fails) ... ok
+test_no_success_with_checker_failure (__main__.ReceiptTests.test_no_success_with_checker_failure) ... ok
+test_no_success_with_missing_name (__main__.ReceiptTests.test_no_success_with_missing_name) ... ok
+test_no_success_with_one_excluded_checker (__main__.ReceiptTests.test_no_success_with_one_excluded_checker) ... ok
+test_nonpositive_threads_fail_before_running (__main__.ReceiptTests.test_nonpositive_threads_fail_before_running) ... ok
+test_positive_threads_are_explicit_and_recorded (__main__.ReceiptTests.test_positive_threads_are_explicit_and_recorded) ... ok
+test_private_source_mutation_fails (__main__.ReceiptTests.test_private_source_mutation_fails) ... ok
+test_runtime_mutation_fails (__main__.ReceiptTests.test_runtime_mutation_fails) ... ok
+test_source_mutation_fails (__main__.ReceiptTests.test_source_mutation_fails) ... ok
+test_success_is_bound_to_names_source_export_and_every_checker (__main__.ReceiptTests.test_success_is_bound_to_names_source_export_and_every_checker) ... ok
+test_working_tree_mode_does_not_claim_commit_binding (__main__.ReceiptTests.test_working_tree_mode_does_not_claim_commit_binding) ... ok
+test_fresh_empty_hash_and_source_bindings (__main__.SourceHashSidecarTests.test_fresh_empty_hash_and_source_bindings) ... ok
+test_path_escape_symlinks_and_hardlinks_fail (__main__.SourceHashSidecarTests.test_path_escape_symlinks_and_hardlinks_fail) ... ok
+test_real_sandbox_allows_only_generated_hash_and_export_cannot_write (__main__.SourceHashSidecarTests.test_real_sandbox_allows_only_generated_hash_and_export_cannot_write) ... ok
+test_source_hash_collisions_unreviewed_pin_and_changed_source_fail (__main__.SourceHashSidecarTests.test_source_hash_collisions_unreviewed_pin_and_changed_source_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.144s
+
+OK
+{"passed": false, "errors": ["ValueError: Rebuilt proof artifacts changed during export/checking"], "receipt": "/tmp/tmpj4dbuntr/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Checker or toolchain binary changed during verification"], "receipt": "/tmp/tmpfpizla4r/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Dependency revisions changed during verification"], "receipt": "/tmp/tmpyqeytpji/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Checkout is dirty; commit first or use --allow-dirty for a working-tree receipt"], "receipt": "/tmp/tmp4kq8uir4/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Export changed while checking"], "receipt": "/tmp/tmp7ss69o6n/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Export metadata does not match the selected Lean version and commit"], "receipt": "/tmp/tmp89ls2se6/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Generated source hashes changed during export/checking"], "receipt": "/tmp/tmp8i4usz75/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Source, HEAD or theorem manifest changed during verification"], "receipt": "/tmp/tmpn26072ey/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: paranoid failed (exit 1); see paranoid.log"], "receipt": "/tmp/tmp8j2k_4t0/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Missing selected theorem records or metadata: ['Fixture.result']"], "receipt": "/tmp/tmp0v7zi4bk/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Missing acceptance from bundled checkers: ['con-ron']"], "receipt": "/tmp/tmp7q4a_7xo/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Threads must be a positive integer"], "receipt": "/tmp/tmpoxtpikgr/receipt/receipt.json"}
+{"passed": true, "errors": [], "receipt": "/tmp/tmpzpgd9ww7/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Private source changed during rebuild: ./Fixture.lean"], "receipt": "/tmp/tmpfeovb36o/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Trusted toolchain runtime or library changed during verification"], "receipt": "/tmp/tmp8gi1dk51/receipt/receipt.json"}
+{"passed": false, "errors": ["ValueError: Source, HEAD or theorem manifest changed during verification"], "receipt": "/tmp/tmp_8istjxt/receipt/receipt.json"}
+{"passed": true, "errors": [], "receipt": "/tmp/tmp_gu47enm/receipt/receipt.json"}
+{"passed": true, "errors": [], "receipt": "/tmp/tmpodf3i4r_/receipt/receipt.json"}
