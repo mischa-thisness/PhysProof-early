@@ -1,0 +1,170 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+   "declaration": "instance : IsProbabilityMeasure diamondLaw (Prop-valued instance, proof body only)",
+   "edit": "`Measure.isProbabilityMeasure_map measurable_event.aemeasurable` -> `by unfold diamondLaw; infer_instance`",
+   "cause": "Lemma removed: Mathlib now has an unconditional `instance {f} : IsProbabilityMeasure (map f μ)` (Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean:124); only `Measure.isProbabilityMeasure_map_iff` (line 139) remains",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+   "declaration": "diamondLaw_uniform",
+   "edit": "`simpa only [Measure.prod_restrict] using h` -> `using! h`",
+   "cause": "simpa now closes at reducible transparency (Lean src/lean/Lean/Elab/Tactic/Simpa.lean:54, useReducible; `using!` restores default)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+   "declaration": "sample_pair_preserving",
+   "edit": "final `simpa only [...] using hp` -> `using! hp`",
+   "cause": "simpa reducible-transparency close (Lean Simpa.lean:54)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+   "declaration": "relatedPairs_integrable",
+   "edit": "`integrable_finset_sum` -> `integrable_finsetSum`",
+   "cause": "Renamed with no alias left: Mathlib/MeasureTheory/Function/L1Space/Integrable.lean:443",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+   "declaration": "expected_relatedPairs",
+   "edit": "`integral_finset_sum` -> `integral_finsetSum`",
+   "cause": "Renamed with no alias left: Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:248",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+   "declaration": "incomparable_probability",
+   "edit": "`simp only [event_precedes_iff]` -> `simp only [event_precedes_iff, Set.ofPred_and]` so `apply MeasurableSet.inter` sees an explicit intersection",
+   "cause": "`Set` is now a structure (Mathlib/Data/Set/Defs.lean:48), so `{p | A ∧ B}` no longer unifies with `s₁ ∩ s₂` by defeq; rewrite with Mathlib/Data/Set/Basic.lean:251 `ofPred_and`",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport",
+   "declaration": "Diamond.place_one",
+   "edit": "`ext <;> dsimp [place,linearPart,scaling,nullEquiv,widthU,widthV] <;> ring` -> derive from the already-proved `D.place_u (1,1)` and `D.place_v (1,1)`: `simp only [widthU,widthV,mul_one] at hu hv; ext <;> linarith`",
+   "cause": "dsimp no longer reduces a coerced `LinearEquiv` structure literal (from `trans`/`where`) applied to `(1,1)`, so `ring` saw an opaque application; adding `LinearEquiv.coe_mk` to the dsimp set did not fix it",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport",
+   "declaration": "instance : IsProbabilityMeasure D.law (Prop-valued instance, proof body only)",
+   "edit": "`Measure.isProbabilityMeasure_map D.measurable_event.aemeasurable` -> `by unfold law; infer_instance`",
+   "cause": "Lemma removed; unconditional map instance at Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean:124",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport",
+   "declaration": "Diamond.law_uniform",
+   "edit": "added `fun_prop` after the `rw [..., Measure.map_smul, ...]` in `hm` to discharge the new side goal; `simpa only [Measure.prod_restrict] using` -> `using!` in `hc`",
+   "cause": "`Measure.map_smul` now takes `(hf : AEMeasurable f μ)` (Mathlib/MeasureTheory/Measure/Map.lean:142), so the rw leaves an AEMeasurable goal; simpa reducible close (Lean Simpa.lean:54)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson",
+   "declaration": "measurable_samplePrefix",
+   "edit": "`measurable_pi_lambda _ (fun i => ...)` -> `Measurable.of_eval (fun i => ...)`",
+   "cause": "`measurable_pi_lambda` is now a deprecated alias of `Measurable.of_eval` with the function implicit (Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean:596-600), so the old `_` argument fails",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson",
+   "declaration": "samplePrefix_preserving",
+   "edit": "`simpa only [...] using he` -> `using! he`",
+   "cause": "simpa reducible close (Lean Simpa.lean:54)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson",
+   "declaration": "diamondLaw_noAtoms",
+   "edit": "HEADER: `instance diamondLaw_noAtoms : NoAtoms D.law` -> `instance diamondLaw_noAtoms : NullSingletonClass D.law`; body `letI : NoAtoms ... := inferInstanceAs (NoAtoms ...)` -> `NullSingletonClass` likewise",
+   "cause": "`NoAtoms` is now a deprecated alias of the class `NullSingletonClass` (Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean:31-35). An alias is not a class, so the instance was rejected with 'should not be an instance as its return type is not a type class', and its users (`retained_injective_ae`, `PoissonSpatial.spatialLaw_ae_noCollisions`) failed to synthesize `NullSingletonClass D.law`. Same constant under its RC2 name, as in main's RC2 port of PoissonMinkowskiSimplicity (91c202987)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerConcentration",
+   "declaration": "causalCount_memLp",
+   "edit": "`memLp_finset_sum` -> `memLp_finsetSum`",
+   "cause": "Renamed: Mathlib/MeasureTheory/Function/LpSeminorm/TriangleInequality.lean:179",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency",
+   "declaration": "lower_tail_tendsto_zero",
+   "edit": "inner `simpa ... using h` -> `using! h`; `tendsto_finset_sum` -> `tendsto_finsetSum`",
+   "cause": "simpa reducible close (Lean Simpa.lean:54) with `id` left in `h`; finset_sum -> finsetSum rename (used e.g. at Mathlib/Analysis/Normed/Group/Tannery.lean:78)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency",
+   "declaration": "deviation_probability_mixture",
+   "edit": "final `simpa only [smul_eq_mul,mul_one] using` -> `using!`",
+   "cause": "simpa reducible close: `sliceProbability`/`deviationEvent` need delta unfolding (Lean Simpa.lean:54)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency",
+   "declaration": "intensity_tendsto",
+   "edit": "`simpa only [intensity,NNReal.coe_mul,mul_comm] using h` -> `using! h`",
+   "cause": "simpa reducible close with `id` in `h` (Lean Simpa.lean:54)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio",
+   "declaration": "logRatio_hasDeriv",
+   "edit": "`convert ... using 1` -> `convert! ... using 1`",
+   "cause": "convert now closes side goals at reducible transparency, so `logRatio = fun x => ...` (needs a delta unfold) stayed open; `convert!` uses default transparency (Mathlib/Tactic/Convert.lean:182)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio",
+   "declaration": "dimension_mul_ratio_antitone",
+   "edit": "`convert (hasDerivAt_id d).mul (ratio_hasDeriv hd) using 1` -> `convert! ...` inside `hderiv`",
+   "cause": "convert reducible side-goal close changed the goals left, so the next `simp only [id_eq,one_mul]` made no progress (Mathlib/Tactic/Convert.lean:182)",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "task": "myrheim-meyer-dimension-consistency-2026-10-27",
+   "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+   "line": 120,
+   "declaration": "ae_dimension_consistency",
+   "summary": "The only sampling consistency result sits at d=2, the clipped edge of the estimator's range. There it is one-sided: any data with liminf(count/n^2) >= 1/4 'converge to dimension 2', including totally ordered (1D) data. The two-sided inverse argument is never applied to actual sampling.",
+   "evidence": "`estimate` clips to min r (1/4), and every returned value is >= 2 (estimate_some_iff). estimate_overshoot (line 146) proves estimate (1/2) = some 2. Note ratio 1 = Γ(2)Γ(1/2)/(4Γ(3/2)) = 1/2, the 1D chain value (MyrheimMeyerHighDimTest.lean:123 notes the d=1 limit 1/2). In estimate_consistent, the case d-ε<2 always applies at d=2, so only the bound r > ratio(2+ε) is used. The constant stream from StrongLaw (count/n^2 -> 1) and a total chain (-> 1/2) both meet the conclusion. The clipping is disclosed in the report. The docstring \"produce existing estimates converging almost surely to dimension two\" is true, but it does not say the d=2 case cannot tell 2D data from 1D data. The statement is not vacuous: the strong law it relies on is genuine."
+  },
+  {
+   "severity": "minor",
+   "task": "myrheim-meyer-two-dimensional-2026-10-26",
+   "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+   "line": 297,
+   "declaration": "diamondLaw_comparable",
+   "summary": "The report says the pair probabilities (plural) are transported to the spacetime product law. This file transports only the 1/2 comparability probability. The 1/4 directed-chronology probability on spacetime first appears in the successor DiamondTransport.law_chronological.",
+   "evidence": "report.md: \"It earns probability one quarter for a directed chronological pair and one half for either chronological orientation ... These probabilities are transported to the actual spacetime product law.\" Only diamondLaw_comparable (line 297) is stated for diamondLaw.prod diamondLaw. forward_probability, timelike_probability and incomparable_probability (line 429) are stated on NullPoint × NullPoint volume. DiamondTransport.law_chronological covers the unit diamond as the special case past=(0,0), future=(1,0), where widthU = widthV = 1. The overstatement is in the report only, not in a Lean docstring."
+  }
+ ],
+ "port_verifier_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+   "line": 275,
+   "declaration": "diamondLaw_noAtoms",
+   "task": "myrheim-meyer-poisson-2026-10-27",
+   "summary": "The declaration header changed: `instance diamondLaw_noAtoms : NoAtoms D.law` became `: NullSingletonClass D.law`, and the matching `letI` line in the body changed too. The porter reported this (header_touched true). It is the same proposition under its RC2 name, and the change is needed.",
+   "evidence": "In Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean:31-35, `class NullSingletonClass {m0} (μ : Measure α) : Prop where measure_singleton : ∀ x, μ {x} = 0` is followed by `@[deprecated (since := \"2026-06-09\")] alias NoAtoms := NullSingletonClass`. So the old type unfolds by delta to the new one, and the class field is the standard NoAtoms field. I tested a mutant that restores `NoAtoms D.law` (verify/mut/PoissonMutNoAtoms.lean). It fails with `The declaration diamondLaw_noAtoms should not be an instance as its return type NoAtoms D.law is not a type class`. The downstream `assert_pure_kernel` guards on `retained_injective_ae` and `two_distinct_pos` then fail with sorryAx. The instance name is unchanged and its guard at line 411 is kept. This is a non-proof header edit, so the integrator must approve it explicitly as a rename exception."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+   "line": 100,
+   "declaration": "instance : IsProbabilityMeasure diamondLaw; also MyrheimMeyerDiamondTransport.lean:151 instance : IsProbabilityMeasure D.law",
+   "task": "myrheim-meyer-two-dimensional-2026-10-26 / myrheim-meyer-diamond-transport-2026-10-26",
+   "summary": "Two anonymous instance bodies changed. The term `Measure.isProbabilityMeasure_map ...aemeasurable` became `by unfold diamondLaw; infer_instance`, and `by unfold law; infer_instance` in the second file. Both instances are Prop-valued and their header text before `:=` is unchanged, so proof irrelevance makes the change inert. The porter reported both.",
+   "evidence": "Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean:64 has `class IsProbabilityMeasure (μ : Measure α) : Prop`. The new unconditional instance is at Probability.lean:124 (`instance {f : α → β} : IsProbabilityMeasure (map f μ)`), and the old lemma is gone; only `isProbabilityMeasure_map_iff` (line 139) remains. The instance name is generated from the unchanged type. I list these only because the lens asks to flag every instance body change."
+  }
+ ]
+}

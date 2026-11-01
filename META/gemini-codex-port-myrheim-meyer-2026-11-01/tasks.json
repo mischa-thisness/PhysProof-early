@@ -1,0 +1,180 @@
+{
+ "read_at_utc": "2026-11-01T03:33:08Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "myrheim-meyer-two-dimensional-2026-10-26",
+   "owner": "Codex Myrheim Meyer worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-two-dimensional-2026-10-26",
+   "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+   "head": "ef1151e2d8830a76e917aa617138094c1119b738",
+   "tree": "58bf8c814b3f18b44a3d4d67677c6c704e17be48",
+   "scopes": [
+    "META/myrheim-meyer-two-dimensional-2026-10-26",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-two-dimensional-2026-10-26",
+   "evidence_paths": [
+    "META/myrheim-meyer-two-dimensional-2026-10-26/validation.json",
+    "META/myrheim-meyer-two-dimensional-2026-10-26/report.md",
+    "META/myrheim-meyer-two-dimensional-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "myrheim-meyer-diamond-transport-2026-10-26",
+   "owner": "Codex Myrheim Meyer worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-diamond-transport-2026-10-26",
+   "base": "ef1151e2d8830a76e917aa617138094c1119b738",
+   "head": "c2957e27a75ab5ff6da64efeaa2194f577f9a64a",
+   "tree": "2bd9dd2646e50f4eeb65fc16d9f091d7294d13be",
+   "scopes": [
+    "META/myrheim-meyer-diamond-transport-2026-10-26",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean"
+   ],
+   "dependencies": [
+    "myrheim-meyer-two-dimensional-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-diamond-transport-2026-10-26",
+   "evidence_paths": [
+    "META/myrheim-meyer-diamond-transport-2026-10-26/validation.json",
+    "META/myrheim-meyer-diamond-transport-2026-10-26/report.md",
+    "META/myrheim-meyer-diamond-transport-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "myrheim-meyer-poisson-2026-10-27",
+   "owner": "Codex Myrheim Meyer worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-poisson-2026-10-27",
+   "base": "c2957e27a75ab5ff6da64efeaa2194f577f9a64a",
+   "head": "15f3a1d754edf76c27396a677452cc8468f95677",
+   "tree": "0e27222ee251f07fe6de047118fc9eda8bfb9f6e",
+   "scopes": [
+    "META/myrheim-meyer-poisson-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean"
+   ],
+   "dependencies": [
+    "myrheim-meyer-diamond-transport-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-2026-10-27",
+   "evidence_paths": [
+    "META/myrheim-meyer-poisson-2026-10-27/validation.json",
+    "META/myrheim-meyer-poisson-2026-10-27/report.md",
+    "META/myrheim-meyer-poisson-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "myrheim-meyer-concentration-2026-10-27",
+   "owner": "Codex Myrheim Meyer concentration worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-concentration-2026-10-27",
+   "base": "15f3a1d754edf76c27396a677452cc8468f95677",
+   "head": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+   "tree": "72100e98ce2d9617a582f743476dfb389b816487",
+   "scopes": [
+    "META/myrheim-meyer-concentration-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean"
+   ],
+   "dependencies": [
+    "myrheim-meyer-poisson-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-concentration-2026-10-27",
+   "evidence_paths": [
+    "META/myrheim-meyer-concentration-2026-10-27/validation.json",
+    "META/myrheim-meyer-concentration-2026-10-27/report.md",
+    "META/myrheim-meyer-concentration-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "myrheim-meyer-strong-law-2026-10-27",
+   "owner": "Codex Myrheim Meyer strong law worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-strong-law-2026-10-27",
+   "base": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+   "head": "3656a7786020c69f3e13bb7e3d48f218e6e70ec4",
+   "tree": "cdadcfcdd94bf0f7a13668d8ae2750e24547fb38",
+   "scopes": [
+    "META/myrheim-meyer-strong-law-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean"
+   ],
+   "dependencies": [
+    "myrheim-meyer-concentration-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-strong-law-2026-10-27",
+   "evidence_paths": [
+    "META/myrheim-meyer-strong-law-2026-10-27/validation.json",
+    "META/myrheim-meyer-strong-law-2026-10-27/report.md",
+    "META/myrheim-meyer-strong-law-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "myrheim-meyer-poisson-consistency-2026-10-27",
+   "owner": "Codex Myrheim Meyer Poisson consistency worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-poisson-consistency-2026-10-27",
+   "base": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+   "head": "b164394073aa0fa94a60be0092a6fd45cf95042c",
+   "tree": "c386c9e3feba0939ecacb7f43982e07edf6ff3c8",
+   "scopes": [
+    "META/myrheim-meyer-poisson-consistency-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoissonConsistency.lean"
+   ],
+   "dependencies": [
+    "myrheim-meyer-concentration-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-consistency-2026-10-27",
+   "evidence_paths": [
+    "META/myrheim-meyer-poisson-consistency-2026-10-27/validation.json",
+    "META/myrheim-meyer-poisson-consistency-2026-10-27/report.md",
+    "META/myrheim-meyer-poisson-consistency-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "myrheim-meyer-gamma-ratio-2026-10-27",
+   "owner": "Codex Myrheim Meyer Gamma ratio worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-gamma-ratio-2026-10-27",
+   "base": "3656a7786020c69f3e13bb7e3d48f218e6e70ec4",
+   "head": "3003cee6a71d61263cceb4c4a0d394dc0a2f468f",
+   "tree": "32cbe0c3254504b75e373e5b8545569f41af3e7e",
+   "scopes": [
+    "META/myrheim-meyer-gamma-ratio-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean"
+   ],
+   "dependencies": [
+    "myrheim-meyer-strong-law-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-gamma-ratio-2026-10-27",
+   "evidence_paths": [
+    "META/myrheim-meyer-gamma-ratio-2026-10-27/validation.json",
+    "META/myrheim-meyer-gamma-ratio-2026-10-27/report.md",
+    "META/myrheim-meyer-gamma-ratio-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "myrheim-meyer-dimension-consistency-2026-10-27",
+   "owner": "Codex Myrheim Meyer dimension consistency worker",
+   "state": "submitted",
+   "branch": "codex/myrheim-meyer-dimension-consistency-2026-10-27",
+   "base": "3003cee6a71d61263cceb4c4a0d394dc0a2f468f",
+   "head": "1499aeaf4e9c0b9be36c92d15877eb07b0c7f8a4",
+   "tree": "d785ceafe49669be5b3dbeec367d9543947df0d7",
+   "scopes": [
+    "META/myrheim-meyer-dimension-consistency-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean"
+   ],
+   "dependencies": [
+    "myrheim-meyer-gamma-ratio-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-dimension-consistency-2026-10-27",
+   "evidence_paths": [
+    "META/myrheim-meyer-dimension-consistency-2026-10-27/validation.json",
+    "META/myrheim-meyer-dimension-consistency-2026-10-27/report.md",
+    "META/myrheim-meyer-dimension-consistency-2026-10-27/peer-review.json"
+   ]
+  }
+ ]
+}
