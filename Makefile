@@ -621,7 +621,6 @@ test: test-bound-widening honesty-self-test test-proof-evidence
 	@node tests/search-index-shards.mjs
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
-	@# Red on main (dashboard audit, 2026-10-31): last, so it cannot hide the checks above.
 	@python3 tests/test-unified-validation.py
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"
@@ -686,6 +685,8 @@ test-dashboard:
 	@node tests/dashboard-surfaces.mjs
 	@node tests/validation-as-proof-test.js
 	@python3 tests/search-index-upload.py
+	@python3 tests/test-unified-validation.py
+	@node tests/glossary-generation.mjs
 	@echo "Dashboard tests green"
 
 # Safe audit entrypoints: neither reserves sessions nor runs production lifecycle.
