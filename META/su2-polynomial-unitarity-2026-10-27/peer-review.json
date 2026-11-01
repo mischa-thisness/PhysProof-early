@@ -1,0 +1,32 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-27T22:38:10.448603+00:00",
+  "result": "PASS",
+  "source_sha256": "2ede5b479ed10221fd5edeb307a92d27f2195d953dd8eff8124d9a859447e6e7",
+  "validation_sha256": "e63fe06a1c7a8543155dc6759056aeccb2e624a9a29fe13873c868d2fef534ed",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-unitarity-2026-10-27",
+  "source_review": "Read all518 source lines and the native action, iterated-polynomial coefficient extraction/conjugation, finite matrix unitary-group, standard complex Euclidean inner-product, actual coordinate transport and irreducibility APIs. The two variable blocks remain independent formal variables, and coefficient conjugation does not falsely identify them. The actual degree-one invariant kernel follows from native U U-adjoint=I; binomial expansion and two-block coefficient extraction earn M D M-adjoint=D. Every binomial weight is nonzero, and S-inverse M S is the correct normalized action, proved equal to the normalized coefficient matrix. Finite square-matrix inverse commutation supplies both unitary identities. The source earns the native group homomorphism and joint continuity; it explicitly uses the standard Euclidean inner product rather than the raw function-space norm. The invariant-subspace transfer through the true diagonal linear equivalence preserves nontrivial irreducibility, including degree zero. All circle weights, central parity and degree-zero/one/two identifications are earned. The raw rational mixer sends the actual standard basis unit vector to coefficients with squared norm913/625; the normalized action has squared norm1. No full Clebsch-Gordan decomposition, assumed Gram identity, averaged-inner-product premise, original opaque equivalence or axiom retirement is claimed.",
+  "verified": {
+    "input_sha256": 51,
+    "compiler_artifact_sha256": 20,
+    "document_sha256": 11,
+    "exact_base_current_files": 2662
+  },
+  "manuals": 12,
+  "dependency_pins": 10,
+  "complete_attempts": 9,
+  "gzip_roundtrips": 27,
+  "guards": 57,
+  "printed_closures": 9,
+  "build_jobs": 8296,
+  "inherited_warnings": 533,
+  "inherited_admission_warnings": 2,
+  "own_diagnostics": 0,
+  "scope_limits": [
+    "No general Clebsch-Gordan decomposition or coefficients.",
+    "No opaque representation equivalence, original axiom retirement, or change to foreign-owned SU2Irreps/Representations.",
+    "Actual native action with explicit positive binomial normalization and irreducibility; no Haar averaging, Lie differentiation, or assumed tensor orthogonality.",
+    "Private targeted incremental wrapper build and strict named declaration closures; no independent cache-free replay, external kernel, canonical integration or publication claim."
+  ],
+  "method": "Read-only independent mathematical/API and source-bound evidence review. No author-source edits, build rerun, external-kernel replay or canonical integration."
+}

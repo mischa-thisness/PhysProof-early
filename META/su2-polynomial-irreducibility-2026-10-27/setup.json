@@ -1,0 +1,45 @@
+{
+  "task": "su2-polynomial-irreducibility-2026-10-27",
+  "base": "0350c5614ccb1576d91478b5dc0647094970de5a",
+  "base_reason": "exact signed independently reviewed native polynomial representation predecessor",
+  "author": "Codex su4_kernel proof worker",
+  "session_id": null,
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-irreducibility-2026-10-27",
+  "branch": "codex/su2-polynomial-irreducibility-2026-10-27",
+  "owned_paths": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "META/su2-polynomial-irreducibility-2026-10-27"
+  ],
+  "created_at": "2026-10-27T21:57:28.311027+00:00",
+  "manual_sha256": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "prior_manual_reading": "all 12 identical to previously read predecessor manuals; no changed manuals",
+  "baseline_lean_count": 2657,
+  "config_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "cache_seed": "private reflink copy of submitted predecessor .lake, no shared cache writes",
+  "build_policy": {
+    "wrapper": "unchanged scripts/lake-build.sh",
+    "CPU": "20,21",
+    "threads": 2,
+    "LAKE_NO_EMIT": "1",
+    "session_id": null
+  },
+  "scope": "actual all-degree native SU2 irreducibility; Lagrange projectors, rational mixer, degree zero and proper diagonal-line controls; no original opaque edits, no full CG or normalization claim"
+}

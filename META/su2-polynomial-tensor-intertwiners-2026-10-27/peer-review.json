@@ -1,0 +1,100 @@
+{
+  "reviewer": "Codex triage_other sole independent reviewer",
+  "reviewed_at": "2026-10-27T23:21:44.214774+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-tensor-intertwiners-2026-10-27",
+  "base": "2ee9992f22d56ad25c74cf3b80da4f5a2a9facf7",
+  "review_scope": "All897 lines of the frozen leaf, load-bearing actual project and Mathlib APIs, mathematical and scientific boundaries, every retained attempt, and exact source/config/artifact/baseline/evidence binding. No edits or builds in author worktree.",
+  "frozen": {
+    "source_sha256": "591a4322e75747951c1aacd4963e3a7811ff268205052996e5540f2123b67733",
+    "validation_sha256": "ee6910740d1f1ce77b2e44803bf6e45d7f5b20c1fa617079b078a6f19c1857c0",
+    "report_sha256": "ce16f1fd068a3fe138d3f569b5120d5cdcdf6d110198cd2ad2a83c6e068cb1bc",
+    "outcome_sha256": "a7ee15a1a2abc003cab8042e6f313ab885ed0d7b6506bfa6ccc30ef1afe7549c",
+    "retention_sha256": "ea1c3b02f3ef70b8063dd2be7557bde073eb488a98de8aa666c06b50a12276b9",
+    "raw_sha256": "8414d55a1333f5bf6fe515a8f592ce5a0d580f5f7829b93e78c6cf6023cf1679"
+  },
+  "mathematical_review": [
+    "biHomogeneous imposes genuine independent outer degree m and inner coefficient degree n on the nested multivariate polynomial ring. Both coordinate inverse laws are proved by actual monomial coefficient extraction and degree support, including zero cases. No bidegree basis theorem is assumed.",
+    "TensorProduct.piScalarRight gives the actual algebraic tensor-to-rectangular-coordinate equivalence. The pure-tensor formula is proved as the product of the actual encoded polynomial factors. The action bridge follows for every tensor by induction from the genuine native simultaneous substitution. Index ordering is outer j from the second factor and inner i from the first, consistently used by all coefficient controls.",
+    "The alternating polynomial is X0Y1-X1Y0 and transforms by the actual determinant for arbitrary2x2 matrices. Its invariance is then restricted using the genuine SU2 determinant-one property. Polarization extracts the coefficient of an independent univariate parameter in f(X+tY); substitution-homomorphism naturality earns full equivariance.",
+    "weightedSeries carries both bidegree support and explicit vanishing above the total degree. Its multiplication proof treats convolution terms above their allowed degrees separately before natural subtraction arithmetic. This earns, rather than assumes, the degree of the determinant-polarization output for r<=n and r<=m.",
+    "For d=n+m-2r, the raw map is Delta^r times the t^(m-r) coefficient. The highest image has actual binomial coefficient choose(d,m-r), positive by the allowed-component inequalities. Evaluating X=(1,0), Y=(1,1) gives this same nonzero coefficient. The nonzero bundled native intertwiner is therefore established independently of injectivity.",
+    "The exact previously proved actual polynomial representation irreducibility is instantiated. Mathlib Representation.IsIrreducible.injective_or_eq_zero then gives raw injectivity from the earned nonzero map; no tensor decomposition, injectivity premise or opaque Clebsch-Gordan axiom is used.",
+    "The normalization direction is correct: (S_n tensor S_m)^(-1) after the raw map after S_d. It matches normalizedAction=S^(-1) action S. The tensor normalization intertwining equation, injectivity and final normalized equivariance are proved explicitly, not inferred from matrix dimensions.",
+    "The additional highestProjection coefficient calculation agrees with the nonzero evaluation and fixes an actual coordinate with outer exponent r. The zero-factor controls prove raw left and right scalar inclusions on every vector, and the normalized right scalar inclusion. Degree-zero nonzero input is explicitly exercised."
+  ],
+  "controls_review": [
+    "Fundamental singlet entries are +1 at(i,j)=(0,1), -1 at(1,0), and0 otherwise. Full triplet entries are2 at the extreme highest/lowest coordinates and sqrt2 at each mixed coordinate for the middle basis vector. These agree with the coefficient convention and source normalization.",
+    "The squared target coefficient norms2 and4 are linked explicitly to the standard complex Euclidean norm in product coordinates. They demonstrate that injective equivariance is insufficient for an isometry; no full rescaling or isometric decomposition is asserted.",
+    "The concrete diag(2,1) substitution scales Delta by2 and is formally distinguished from Delta by a nonzero evaluation. This verifies the determinant-one restriction rather than silently generalizing invariance.",
+    "All circle angles and all allowed source weights satisfy the actual tensor-action equation. Central parity and the nonzero degree-zero component provide further native representation controls; these are not a direct-sum completeness claim."
+  ],
+  "primary_api_review": [
+    "Read actual substitute, polynomialAction, action and representation definitions in SU2PolynomialRepresentation; they are the native matrix-column polynomial substitutions.",
+    "Read scale, normalization, normalizedAction, normalizedRepresentation, normalization_intertwines and the genuine Gram-to-unitary-matrix bridge in SU2PolynomialUnitarity. The normalization multiplies source coefficients by positive sqrt(binomial) and divides under its inverse.",
+    "Read the actual irreducibility route in SU2PolynomialIrreducibility: distinct circle weights, Lagrange coordinate filters and a rational nonzero-entry mixer earn invariant-subspace triviality. The final theorem is actual Mathlib Representation.IsIrreducible.",
+    "Checked Mathlib piScalarRight and its pure-tensor law; tprod as TensorProduct.map; the bundled IntertwiningMap equation; injective_or_eq_zero; polynomial coefficient composition/binomial formulas and the top coefficient of a bounded-degree product."
+  ],
+  "scan_adjudication": [
+    "Seven of eight scoped scanner reports have no findings. Four lexical unused-hypothesis findings are retained with their exact confidence levels.",
+    "encode_cast consumes the equality through subst. rawPolynomialMap_mem uses the bounds in omega degree arithmetic. component_choose_pos uses the local arithmetic context; neither this review nor the author claims each helper assumption is individually minimal. highestProjection_image uses hm in the dependent Fin bound in its statement.",
+    "The four detected local definitional closures are correctly classified as coordinate/interface unfolding lemmas. Genuine inverse laws, equivariance, nonzero image and injectivity are proved separately and guarded. No scanner suppression or weakened source was found."
+  ],
+  "evidence": {
+    "result": "PASS",
+    "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-tensor-intertwiners-2026-10-27",
+    "base": "2ee9992f22d56ad25c74cf3b80da4f5a2a9facf7",
+    "source_sha256": "591a4322e75747951c1aacd4963e3a7811ff268205052996e5540f2123b67733",
+    "validation_sha256": "ee6910740d1f1ce77b2e44803bf6e45d7f5b20c1fa617079b078a6f19c1857c0",
+    "counts": {
+      "input_sha256": 50,
+      "compiler_artifact_sha256": 24,
+      "document_sha256": 12,
+      "config_and_guard_bindings": 5,
+      "manuals": 12,
+      "baseline_exact_git_and_current": 2663,
+      "retained_roundtrips": 48,
+      "clean_pins": 10,
+      "terminal_attempts": 16,
+      "failed_attempts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "guards": 88,
+      "printed_standard_closures": 10,
+      "inherited_warnings": 533,
+      "inherited_admission_diagnostics": 2,
+      "scans": 8
+    },
+    "final_raw_sha256": "8414d55a1333f5bf6fe515a8f592ce5a0d580f5f7829b93e78c6cf6023cf1679",
+    "artifact_boundaries": "Read-only verification of existing exact artifacts and raw logs; no rebuild or external kernel replay."
+  },
+  "evidence_receipt": {
+    "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/su2-tensor-evidence-verification.json",
+    "sha256": "fa1f427cde6ab39c25458f0c1adc39a94453f5249934295d17d08cc2b06a98a5"
+  },
+  "diagnostic_review": [
+    "Final16 passes8297jobs20.369s with zero own warnings/errors/PANIC. All88 named declarations are guarded; ten complete printed closures contain only propext, Classical.choice and Quot.sound.",
+    "533 inherited warning lines include two unchanged Connection admission diagnostics. These are accurately disclosed and distinct from the named exported closure guarantees; no claim that the whole imported environment is admission-free.",
+    "All16 complete source/raw/terminal attempt sets and48 deterministic gzip roundtrips were verified. Thirteen failed elaboration attempts remain retained, including the attempt10 inherited heartbeat timeout. Attempts06,15,16 pass; final source/resource options contain no tactic-budget or trust increase.",
+    "2663 existing files (2659 Lean plus four configs) match initial baseline, exact base Git blobs and current bytes. Fifty input bindings,24 compiler artifacts,12 evidence documents,12 manuals, four configs plus guard-source hash, and ten clean pinned dependencies match."
+  ],
+  "limitations": [
+    "This is a full independent source/API/evidence review of an existing private incremental targeted build, not a clean compiler rerun or external-kernel replay.",
+    "No direct-sum range independence, surjectivity/completeness, all-degree isometric normalization or Clebsch-Gordan equivalence is proved in this leaf.",
+    "No original opaque interface change, axiom retirement, canonical integration, publication or public readback is asserted.",
+    "The Mathlib primary-source selection is bounded rather than a complete transitive source-to-artifact audit."
+  ]
+}
