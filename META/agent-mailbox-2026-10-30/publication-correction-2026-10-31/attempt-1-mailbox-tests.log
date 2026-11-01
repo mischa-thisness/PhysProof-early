@@ -1,0 +1,46 @@
+test_acknowledged_message_is_never_woken (__main__.Mailbox.test_acknowledged_message_is_never_woken) ... ok
+test_acknowledgment_is_idempotent_and_immutable (__main__.Mailbox.test_acknowledgment_is_idempotent_and_immutable) ... ok
+test_body_size_does_not_change_notification_batch (__main__.Mailbox.test_body_size_does_not_change_notification_batch) ... ok
+test_claude_subagent_does_not_consume_parent_session_messages (__main__.Mailbox.test_claude_subagent_does_not_consume_parent_session_messages) ... ok
+test_codex_handoff_does_not_wake_until_explicit_requested_retry (__main__.Mailbox.test_codex_handoff_does_not_wake_until_explicit_requested_retry) ... ok
+test_codex_send_wakes_once_with_only_a_fixed_pointer (__main__.Mailbox.test_codex_send_wakes_once_with_only_a_fixed_pointer) ... ok
+test_concurrent_conflicting_keys_have_one_winner (__main__.Mailbox.test_concurrent_conflicting_keys_have_one_winner) ... ok
+test_concurrent_distinct_sends_preserve_every_message (__main__.Mailbox.test_concurrent_distinct_sends_preserve_every_message) ... ok
+test_concurrent_hooks_offer_each_message_once (__main__.Mailbox.test_concurrent_hooks_offer_each_message_once) ... ok
+test_concurrent_idempotent_sends_create_one_message (__main__.Mailbox.test_concurrent_idempotent_sends_create_one_message) ... ok
+test_concurrent_initializers_publish_one_complete_configuration (__main__.Mailbox.test_concurrent_initializers_publish_one_complete_configuration) ... ok
+test_concurrent_route_cas_has_exactly_one_winner (__main__.Mailbox.test_concurrent_route_cas_has_exactly_one_winner) ... ok
+test_environment_cannot_redirect_repository_identity (__main__.Mailbox.test_environment_cannot_redirect_repository_identity) ... ok
+test_failed_queue_preserves_message_and_requires_explicit_retry (__main__.Mailbox.test_failed_queue_preserves_message_and_requires_explicit_retry) ... ok
+test_gemini_routing_and_ephemeral_offer (__main__.Mailbox.test_gemini_routing_and_ephemeral_offer) ... ok
+test_hook_argument_errors_fail_soft_but_other_commands_fail (__main__.Mailbox.test_hook_argument_errors_fail_soft_but_other_commands_fail) ... ok
+test_idempotency_key_cannot_replace_message_content (__main__.Mailbox.test_idempotency_key_cannot_replace_message_content) ... ok
+test_init_is_idempotent_but_cannot_silently_retarget (__main__.Mailbox.test_init_is_idempotent_but_cannot_silently_retarget) ... ok
+test_interrupted_started_attempt_is_not_guessed_or_retried (__main__.Mailbox.test_interrupted_started_attempt_is_not_guessed_or_retried) ... ok
+test_invalid_database_id_is_not_injected_or_offered (__main__.Mailbox.test_invalid_database_id_is_not_injected_or_offered) ... ok
+test_invalid_or_incomplete_hook_input_fails_open_without_ack (__main__.Mailbox.test_invalid_or_incomplete_hook_input_fails_open_without_ack) ... ok
+test_linked_worktree_can_receive_but_offering_is_not_acknowledgment (__main__.Mailbox.test_linked_worktree_can_receive_but_offering_is_not_acknowledgment) ... ok
+test_locked_mailbox_fails_open_and_retains_message_for_retry (__main__.Mailbox.test_locked_mailbox_fails_open_and_retains_message_for_retry) ... ok
+test_malformed_config_hook_is_harmless (__main__.Mailbox.test_malformed_config_hook_is_harmless) ... ok
+test_message_content_is_data_never_shell_code (__main__.Mailbox.test_message_content_is_data_never_shell_code) ... ok
+test_missing_queue_executable_is_recorded_without_losing_message (__main__.Mailbox.test_missing_queue_executable_is_recorded_without_losing_message) ... ok
+test_notification_contains_no_peer_controlled_fields (__main__.Mailbox.test_notification_contains_no_peer_controlled_fields) ... ok
+test_old_schema_database_migrates_without_changing_existing_messages (__main__.Mailbox.test_old_schema_database_migrates_without_changing_existing_messages) ... ok
+test_only_addressed_recipient_can_explicitly_acknowledge (__main__.Mailbox.test_only_addressed_recipient_can_explicitly_acknowledge) ... ok
+test_queue_timeout_retains_unknown_outcome_and_does_not_duplicate (__main__.Mailbox.test_queue_timeout_retains_unknown_outcome_and_does_not_duplicate) ... ok
+test_replaying_old_route_request_does_not_undo_later_handoff (__main__.Mailbox.test_replaying_old_route_request_does_not_undo_later_handoff) ... ok
+test_retry_after_expiry_preserves_unacknowledged_message (__main__.Mailbox.test_retry_after_expiry_preserves_unacknowledged_message) ... ok
+test_route_cas_is_audited_and_preserves_acks (__main__.Mailbox.test_route_cas_is_audited_and_preserves_acks) ... ok
+test_route_validation_and_idempotency_reject_conflicts (__main__.Mailbox.test_route_validation_and_idempotency_reject_conflicts) ... ok
+test_single_oversized_render_omits_body_without_losing_inbox_content (__main__.Mailbox.test_single_oversized_render_omits_body_without_losing_inbox_content) ... ok
+test_size_and_commit_validation_rejects_bad_messages (__main__.Mailbox.test_size_and_commit_validation_rejects_bad_messages) ... ok
+test_status_distinguishes_queue_offer_and_explicit_acknowledgment (__main__.Mailbox.test_status_distinguishes_queue_offer_and_explicit_acknowledgment) ... ok
+test_status_reports_ages_and_current_runtime (__main__.Mailbox.test_status_reports_ages_and_current_runtime) ... ok
+test_stop_never_offers_or_records_hook_state (__main__.Mailbox.test_stop_never_offers_or_records_hook_state) ... ok
+test_stop_preserves_prior_hook_observation_and_later_prompt_delivery (__main__.Mailbox.test_stop_preserves_prior_hook_observation_and_later_prompt_delivery) ... ok
+test_wrong_session_repository_and_missing_identity_do_not_receive (__main__.Mailbox.test_wrong_session_repository_and_missing_identity_do_not_receive) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 18.991s
+
+OK

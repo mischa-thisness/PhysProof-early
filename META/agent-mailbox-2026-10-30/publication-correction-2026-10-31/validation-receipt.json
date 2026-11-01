@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-01T00:30:49.838717+00:00",
+  "task": "agent-mailbox-sanitized-2026-10-31",
+  "author": "Codex communication worker",
+  "base": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "predecessor": "d2451b6017172a5fe938d4a8b348224b52cf58c1",
+  "mailbox_tests": 42,
+  "installation_tests": 5,
+  "source_sha256": "e820bccfdb99913375d1727815dec3a9d30d25bddaa8d73a52ddd199616e40e6",
+  "tests_sha256": "43f56f5f9955e640973304f80890a731174eb534c3625a4b4a71e6cc13aefe1d",
+  "guide_sha256": "27533e01babcdde8a9a1cf34f3dd52f1bbc657da8775e015e2061cd015f08b23",
+  "installed_runtime_sha256": "e820bccfdb99913375d1727815dec3a9d30d25bddaa8d73a52ddd199616e40e6",
+  "installed_matches_source": true,
+  "stop_scope": "No configuration/database read or mailbox mutation; Path.resolve still performs path-resolution filesystem lookups.",
+  "python_ast_parse": true,
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/check-doc-freshness.py",
+        "docs/AGENT-MAILBOX.md"
+      ],
+      "exit_code": 0,
+      "output": "docs/AGENT-MAILBOX.md: fresh\n\n{scanned: 1} of 1 listed doc files\nAll doc files pass numeric-freshness check\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "Makefile"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "Makefile",
+        "scripts/agent-mailbox.py",
+        "tests/test-agent-mailbox.py",
+        "docs/AGENT-MAILBOX.md"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 2,
+      "output": "META/agent-mailbox-2026-10-30/maintenance-2026-10-31/implementation/codex-queue-help.txt:20: trailing whitespace.\n+          \nMETA/agent-mailbox-2026-10-30/maintenance-2026-10-31/implementation/codex-queue-help.txt:45: trailing whitespace.\n+          \nMETA/agent-mailbox-2026-10-30/maintenance-2026-10-31/implementation/codex-queue-help.txt:76: trailing whitespace.\n+          \n"
+    }
+  ],
+  "pins_or_lean_changed": false,
+  "main_or_publication_writes": false,
+  "whole_repository_tests_run": false,
+  "superseded_claims": [
+    "agent-mailbox-2026-10-30",
+    "agent-mailbox-test-wiring-2026-10-31"
+  ],
+  "predecessor_claim_disposition": "Owner-released; not integrated",
+  "evidence": [
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/COMMANDS.md",
+      "sha256": "76c23d215b56bf77aeef932042471538dc06972bebc4c56e970efa3103f296f9"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/README.md",
+      "sha256": "4c0715403986aca9d2e1b39c7e63d845a1bf9823d25f94c4cb64a3b7d2b9e341"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/attempt-1-install-plan.json",
+      "sha256": "d3dbf7a82fa56dab2b0d27b51dbcc641e93119768d5b6fd514349ef1ff936b6d"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/attempt-1-install-receipt.json",
+      "sha256": "8fe1af8f7af8641fea6e5575d565213db8cd92efc4fa65b9f951020ef745f341"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/attempt-1-mailbox-tests-command.json",
+      "sha256": "bea2a965821765db858ccc6a1b62b88b832f582574236a0cda063f535e841175"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/attempt-1-mailbox-tests.log",
+      "sha256": "15f8f518bf142c4a41398183b7ab261965635510e4b0a846331de2c503add518"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/install-plan.json",
+      "sha256": "b94e69032d3f2bd1a4599968e3ceb60124451fa96702f948f094becfecdadbd2"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/install-receipt.json",
+      "sha256": "de4712d02a0f7e844d0d67839fae7ec3e3166698704af1f5ad3b67f54ecfbd24"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/installation-tests-command.json",
+      "sha256": "bfc9238d56bc7b2480d9ece858000bde5a32c40c229b2892d1315c5c5c2c8e7c"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/installation-tests.log",
+      "sha256": "dc24289707d786ef64bbc4ea7cd0e0dbc10f21d59085a3e2b065f80f3b2da4d1"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/mailbox-tests-command.json",
+      "sha256": "6f775c8061f73551253758bdad2657caf6a0765332bcd137e414c80eb48bb8f9"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/mailbox-tests.log",
+      "sha256": "4fd09ab785445fa8866ddde26610e6509efffd08bf9be8820f0c86967c6df46a"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/projection-receipt.json",
+      "sha256": "5710fe402c1e1bc1636b880aa93b100c16c4f4f52735c48e21ce124fde22b01c"
+    },
+    {
+      "path": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/test-wiring.json",
+      "sha256": "07458f2c37d6627e96e99f6bc6806aed2eaede622216088884d8131c4d49e844"
+    }
+  ],
+  "rollout_commands": [
+    [
+      "python3",
+      "META/agent-mailbox-2026-10-30/maintenance-2026-10-31/install/install-runtime.py",
+      "--source",
+      "scripts/agent-mailbox.py",
+      "--expected-source-sha",
+      "e820bccfdb99913375d1727815dec3a9d30d25bddaa8d73a52ddd199616e40e6",
+      "--receipt",
+      "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/install-plan.json"
+    ],
+    [
+      "python3",
+      "META/agent-mailbox-2026-10-30/maintenance-2026-10-31/install/install-runtime.py",
+      "--source",
+      "scripts/agent-mailbox.py",
+      "--expected-source-sha",
+      "e820bccfdb99913375d1727815dec3a9d30d25bddaa8d73a52ddd199616e40e6",
+      "--receipt",
+      "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/install-receipt.json",
+      "--apply"
+    ]
+  ],
+  "retained_whitespace_limit": "Only three whitespace-only lines in verbatim codex queue --help evidence, lines 20,45,76. Source/doc/Makefile diff check passes.",
+  "independent_publication_review": {
+    "sha256": "e6c99feab52ba009c39ad656c16d784b76c4678727ae562e202de77c23a81dfb",
+    "message_records": 7,
+    "unique_ids": 5,
+    "all_body_hashes_and_metadata_match_originals": true,
+    "raw_payloads_or_process_observations_found": false,
+    "boundary": "Review of sanitized working payload; later validation receipt and final Git object checks are separate."
+  }
+}
