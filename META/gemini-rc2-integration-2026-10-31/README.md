@@ -14,20 +14,20 @@
 
 ## 1. What Was Merged and in Which Order
 
-| Step | Task ID | Commit SHA | Parent SHA(s) | Scope / Role |
-|---|---|---|---|---|
-| 1 | `lean436-rc2-prep-2026-10-29` | `1e3df27e6fdc73faf0fde2af433aef6eec8e61ab` | `52e2b95502ea` | Codex RC2 preparation base (Lean v4.36.0-rc2 + Mathlib 9d581dfff2e41de989072ea63abf3daf69311520 + 86 Oct-23/24/29 migration tasks) |
-| 2 | `lean436-rc2-candidate-2026-10-30` | `1f5cd4b37190a7696ff7f14e2a3adc7d012343c5` | `1e3df27e6fdc` | Codex RC2 candidate assembly |
-| 3 | `lean436-poisson-spatial-2026-10-30` | `2a67d84f9874636626da22555a56b3fd0c66b6b8` | `1f5cd4b37190` | Gemini PoissonSpatial Batch 1 (4 modules: PoissonSpatialPointProcess, PoissonSpatialCylinder, PoissonSpatialCampbell, PoissonSpatialFactorialMoment) |
-| 4 | `lean436-poisson-spatial-batch2-2026-10-30` | `c668fe113b93ca5e9ce76af4242cb8f53d91c8b0` | `2a67d84f9874` | Gemini PoissonSpatial Batch 2 (3 modules: PoissonSpatialLaplace, PoissonSpatialNoncollision, PoissonSpatialRestriction) |
-| 5 | `lean436-poisson-minkowski-a-2026-10-30` | `0da505e79193dd3a693e5d454d2080204c23aebd` | `c668fe113b93` | Gemini PoissonMinkowski Batch A (2 modules: PoissonMinkowskiPointProcess, PoissonMinkowskiSprinkling) |
-| 6 | `lean436-poisson-minkowski-b-2026-10-30` | `91c202987c163c8a63edfa59a3cf72d857988dc8` | `0da505e79193` | Gemini PoissonMinkowski Batch B (7 modules: SprinklingExpectedCountBoundary, MyrheimMeyerTwoDimensional, MyrheimMeyerIntervalVolume, PoissonMinkowskiFirstMoment, PoissonMinkowskiInfiniteRegion, MyrheimMeyerPoissonConsistency, MyrheimMeyerStrongLaw) |
-| 7 | `claude-e8-rc2-batch1-2026-10-30` | `b8939d0e90247e1d63c2680bda0bcfbd3f516402` | `1f5cd4b37190` | Claude E8 Batch 1 (4 modules: E8CartanGeometry, E8SimpleRootGeometry, E8RootReflection, E8ChevalleyBasis) |
-| 8 | `claude-e8-rc2-batch2-2026-10-30` | `1ad5c77920b4a517bb95e94da48ddc45b6dca60f` | `b8939d0e9024` | Claude E8 Batch 2 (5 modules: E8GeckGenerators, E8GeckRelations, E8GeckSerre, E8GeckDerivation, E8GeckAdjoint) |
-| 9 | `claude-e8-rc2-batch3-2026-10-30` | `93fba10b48b90c2e6bb7287fd7e289402e92ee6e` | `1ad5c77920b4` | Claude E8 Batch 3 (7 modules: E8KillingForm, E8CompactForm, E8GeckCompactGroup, E8GeckCompactManifold, E8GeckCompactTorus, E8GeckCompactRootDecomposition, E8GeckCompactSimple) |
-| 10 | `lean436-rc2-combined-candidate-2026-10-30` | `5e7c67167a61727672769450a47ab2e5d3c5a7e9` | `91c202987c16`, `93fba10b48b9` | Gemini combined merge of Poisson/Minkowski chain (91c202987c16) and Claude E8 chain (93fba10b48b9); initial full build exposed the 13 failing post-prep modules |
-| 11 | `lean436-post-prep-compat-2026-10-30 / lean436-post-prep-compat-downstream-2026-10-30` | `55734a6fe9f9d16ed8d85b502b2a2d94324514bb` | `5e7c67167a61` | Gemini repair of the 13 failing modules from 5e7c67167a61 plus 57 unblocked downstream modules (70 .lean files total); full 20,407-job RC2 build passed with 0 errors |
-| 12 | `lean436-post-prep-compat-2026-10-30 (canonical landing commit)` | `f3f5a99fc4a8668c28effdeffdadf22759811178` | `55734a6fe9f9` | Gemini metadata follow-up recording authoritative dependency SHAs, Mathlib 9d581dfff2e4, and qualified RC2 compatibility scope; fast-forwarded onto main and origin/main |
+| Step | Task ID | Commit SHA | Git `%P` Parent(s) | Logical Predecessor(s) | Scope / Role |
+|---|---|---|---|---|---|
+| 1 | `lean436-rc2-prep-2026-10-29` | `1e3df27e6fdc73faf0fde2af433aef6eec8e61ab` | `c179f5b36eab` | `52e2b95502ea` | Codex RC2 preparation base (Lean v4.36.0-rc2 + Mathlib 9d581dfff2e41de989072ea63abf3daf69311520 + 86 Oct-23/24/29 migration tasks) |
+| 2 | `lean436-rc2-candidate-2026-10-30` | `1f5cd4b37190a7696ff7f14e2a3adc7d012343c5` | `52e2b95502ea`, `1e3df27e6fdc` | `1e3df27e6fdc` | Codex RC2 candidate assembly |
+| 3 | `lean436-poisson-spatial-2026-10-30` | `2a67d84f9874636626da22555a56b3fd0c66b6b8` | `1f5cd4b37190` | `1f5cd4b37190` | Gemini PoissonSpatial Batch 1 (4 modules: PoissonSpatialPointProcess, PoissonSpatialCylinder, PoissonSpatialCampbell, PoissonSpatialFactorialMoment) |
+| 4 | `lean436-poisson-spatial-batch2-2026-10-30` | `c668fe113b93ca5e9ce76af4242cb8f53d91c8b0` | `2a67d84f9874` | `2a67d84f9874` | Gemini PoissonSpatial Batch 2 (3 modules: PoissonSpatialLaplace, PoissonSpatialNoncollision, PoissonSpatialRestriction) |
+| 5 | `lean436-poisson-minkowski-a-2026-10-30` | `0da505e79193dd3a693e5d454d2080204c23aebd` | `c668fe113b93` | `c668fe113b93` | Gemini PoissonMinkowski Batch A (2 modules: PoissonMinkowskiPointProcess, PoissonMinkowskiSprinkling) |
+| 6 | `lean436-poisson-minkowski-b-2026-10-30` | `91c202987c163c8a63edfa59a3cf72d857988dc8` | `0da505e79193` | `0da505e79193` | Gemini PoissonMinkowski Batch B (7 modules: SprinklingExpectedCountBoundary, MyrheimMeyerTwoDimensional, MyrheimMeyerIntervalVolume, PoissonMinkowskiFirstMoment, PoissonMinkowskiInfiniteRegion, MyrheimMeyerPoissonConsistency, MyrheimMeyerStrongLaw) |
+| 7 | `claude-e8-rc2-batch1-2026-10-30` | `b8939d0e90247e1d63c2680bda0bcfbd3f516402` | `f22ea7c931b7` | `1f5cd4b37190` | Claude E8 Batch 1 (4 modules: E8CartanGeometry, E8SimpleRootGeometry, E8RootReflection, E8ChevalleyBasis) |
+| 8 | `claude-e8-rc2-batch2-2026-10-30` | `1ad5c77920b4a517bb95e94da48ddc45b6dca60f` | `39c818b937af` | `b8939d0e9024` | Claude E8 Batch 2 (5 modules: E8GeckGenerators, E8GeckRelations, E8GeckSerre, E8GeckDerivation, E8GeckAdjoint) |
+| 9 | `claude-e8-rc2-batch3-2026-10-30` | `93fba10b48b90c2e6bb7287fd7e289402e92ee6e` | `cb3714d1c6d0` | `1ad5c77920b4` | Claude E8 Batch 3 (7 modules: E8KillingForm, E8CompactForm, E8GeckCompactGroup, E8GeckCompactManifold, E8GeckCompactTorus, E8GeckCompactRootDecomposition, E8GeckCompactSimple) |
+| 10 | `lean436-rc2-combined-candidate-2026-10-30` | `5e7c67167a61727672769450a47ab2e5d3c5a7e9` | `91c202987c16`, `93fba10b48b9` | `91c202987c16`, `93fba10b48b9` | Gemini combined merge of Poisson/Minkowski chain (91c202987c16) and Claude E8 chain (93fba10b48b9); initial full build exposed the 13 failing post-prep modules |
+| 11 | `lean436-post-prep-compat-2026-10-30 / lean436-post-prep-compat-downstream-2026-10-30` | `55734a6fe9f9d16ed8d85b502b2a2d94324514bb` | `5e7c67167a61` | `5e7c67167a61` | Gemini repair of the 13 failing modules from 5e7c67167a61 plus 57 unblocked downstream modules (70 .lean files total); full 20,407-job RC2 build passed with 0 errors |
+| 12 | `lean436-post-prep-compat-2026-10-30 (canonical landing commit)` | `f3f5a99fc4a8668c28effdeffdadf22759811178` | `55734a6fe9f9` | `55734a6fe9f9` | Gemini metadata follow-up recording authoritative dependency SHAs, Mathlib 9d581dfff2e4, and qualified RC2 compatibility scope; fast-forwarded onto main and origin/main |
 
 ---
 
@@ -1154,11 +1154,11 @@ All six stale active claims from sessions `983` and `1011` (`s983-val-cognition-
 
 ## 5. Status of the Three `4.30.0-rc1` Documentation Files
 
-Skipped per directive (`"Update the three docs that still say 4.30.0-rc1 only if Claude's publish thread has not already claimed them in the registry; otherwise skip and say so"`): Claude's publish thread already claimed `docs/MATHLIB-BLOCKERS-REPORT.md` and `META/claude-project/PROJECT-INSTRUCTIONS.md` under task `claude-rc2-version-docs-2026-10-31` and submitted commit `748a0482368e4d812e940b153dc99f8c0ab3decd` updating `README.md`, `docs/GOTCHAS.md`, `docs/MATHLIB-BLOCKERS-REPORT.md`, and `META/claude-project/PROJECT-INSTRUCTIONS.md`.
+Skipped per directive (`"Update the three docs that still say 4.30.0-rc1 only if Claude's publish thread has not already claimed them in the registry; otherwise skip and say so"`): Claude's publish thread already claimed `docs/MATHLIB-BLOCKERS-REPORT.md` and `META/claude-project/PROJECT-INSTRUCTIONS.md` under task `claude-rc2-version-docs-2026-10-31` and submitted source commit `311f38b046a32c3ba26983744c166481d6526f92` (branch tip `2cb56d2135fd3d5f802948b2b7cb656dd1456d90`, now on `main` through `934963af8` / `8662eb646`) updating `README.md`, `docs/GOTCHAS.md`, `docs/MATHLIB-BLOCKERS-REPORT.md`, and `META/claude-project/PROJECT-INSTRUCTIONS.md`.
 
 ### Source-to-Export Binding Receipt & Peer Review Refinements (`export-binding-receipt.json`)
 
-Following Codex's peer review (`META/codex-rc2-audit-2026-10-31/quantuminfo/peer-kernel-review/report.md`), `export-binding-receipt.json` records:
+Following Codex's external peer review artifact (`/home/mischa/.codex/worktrees/rc2-adversarial-audit-2026-10-31/PhysProof/META/codex-rc2-audit-2026-10-31/quantuminfo/peer-kernel-review/report.md`, SHA-256 `879e7c0e935ee0f93f22ce2bcd24448663b05603efdb3f6ae6ae8b71ed8baaf4`), `export-binding-receipt.json` records:
 - Exact cohort declaration & module counts: **98 pure-kernel declarations across 36 modules**, **45 project-axiom-bearing declarations across 16 modules** (logged in `axiom_44_paranoid.log`), and **6 `sorryAx`-bearing declarations across 5 modules** (logged in `sorry_7_paranoid.log`), totaling **149 distinct declarations across 44 modules**.
 - Checker count note on the pure-kernel export: `lean4lean` reports `77,205` declarations; `con-leche` and `con-ron` report `77,204` file records plus 2 inductive blocks (`Lean.Syntax` and `PhysProof.BFInstruction`, 59 generated records) modeled in-process and checked by the fold.
 - Exact `nanoda`, `con-leche`, and `con-ron` outcomes on the two non-pure cohorts (`nanoda` exits 101 when encountering stripped non-standard axioms or `sorryAx`; `con-leche` and `con-ron` decline non-standard axioms and skip `sorryAx` declarations; none of those outcomes discharges the project axioms or `sorryAx`).
