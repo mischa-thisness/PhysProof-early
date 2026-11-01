@@ -1,0 +1,664 @@
+{
+ "detector": "exfalso-vacuous",
+ "study": {
+  "detector": "exfalso-vacuous (scripts/detect-exfalso-vacuous.py, worktree ba5f0cd1e; identical to the private copy, checked with cmp)",
+  "set_a_b_reproduced": "Yes, exactly. I copied the recorded mutant files into repro/setA, repro/setB and repro/round1 and ran the unmodified script from the private copy with --root. setA gives total_findings=0, so r3_vacuous (`:= absurd h (by decide)`) is missed, same as the recorded result. setB gives one finding, r3_ex, severity high, line 71, same as recorded. The round-1 mutant_exfalso (tactic exfalso), which was never recorded, gives one high finding. Outputs: repro/setA.json, setB.json, round1.json. With the prototype, setA flags r3_vacuous (low) and setB still flags r3_ex (high).",
+  "mutants": [
+   {
+    "shape": "setA r3_vacuous: term absurd h (by decide), := same line (recorded set A) [proto=1 low]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/repro/setA/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "setB r3_ex: tactic exfalso; exact h (recorded set B) [proto=1 high]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/repro/setB/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M01 term, := same line, absurd (set-A shape) [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M01.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M02 term, := then next line, absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M02.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M03 term, False.elim h [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M03.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M04 term, h.elim (False) [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M04.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M05 term next line, (h rfl).elim [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M05.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M06 term, nomatch on impossible Nat equality [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M06.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M07 term, fun intro of vacuous antecedent then absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M07.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M08 term, show ... from absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M08.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M09 term, id (absurd ...) [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M09.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M10 term, single-arm match then absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M10.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M11 term, Exists.intro with absurd witness proof [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M11.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M12 term next line, anonymous constructor of absurds [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M12.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M13 term, And.intro h.elim h.elim [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M13.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M39 term, False.elim <| absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M39.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M14 tactic same line, by exact absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M14.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M15 tactic next line, exact h.elim [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M15.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M16 tactic, contradiction on p / not p [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M16.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M17 tactic, simp at h closes goal (h becomes False) [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M17.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M18 tactic, omega closes from contradictory hyps (no syntactic signal) [proto=0 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M18.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M19 tactic, cases on False hypothesis [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M19.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M20 tactic, obtain ⟨⟩ := h [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M20.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M21 tactic, exfalso after four top-level haves [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M21.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M22 tactic, intro vacuous antecedent then exfalso sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M22.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M23 binder default value (:= inside binders) + exfalso [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M23.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M24 let := in statement + exfalso [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M24.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M36 tactic one line, by exfalso; exact h sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M36.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M37 tactic, Mathlib absurd tactic first sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M37.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M33 multi-line binders, := alone, by on own line, exfalso sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M33.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M25 lemma keyword, term absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M25.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M26 @[simp] same line, term absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M26.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M27 @[simp] own line + private, tactic exfalso sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M27.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M28 protected in namespace, term h.elim [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M28.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M29 section variable + include, tactic exfalso sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M29.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M30 def of Prop type, term absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M30.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M31 instance (Fact), anonymous constructor of absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M31.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M32 where clause carries the absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M32.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M34 tactic exfalso, plain docstring (no self-indict) -> severity sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M34.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M35 no docstring, term False.elim <| h [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M35.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M40 term, Nat.noConfusion h [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M40.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M41 exfalso proof with a plain docstring; the NEXT declaration's docstring says 'vacuously true' (severity bleed probe). Original: high via bleed; prototype: low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/M41.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "C01 genuine term proof using every hypothesis [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C01.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C02 genuine tactic proof using every hypothesis [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C02.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C03 negation proved by fun + absurd on the intro'd hypothesis [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C03.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C04 negation, intro then exfalso (no-op on goal False) sev=low [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C04.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C05 exfalso in an impossible case-split branch (own line, within first 4 lines) sev=low [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C05.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C06 absurd in an inline case-split arm [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C06.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C07 term match, absurd in one of two arms [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C07.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C08 genuine by_contra on satisfiable hypotheses [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C08.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C09 honest inconsistency lemma (conclusion is False) [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C09.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C10 Or.elim is case analysis, not exfalso [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C10.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C11 Exists.elim with a real witness [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C11.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C12 block comment line starting with the word exfalso sev=low [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C12.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C13 self-indict phrase in docstring, genuine proof [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C13.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C14 data def with absurd in an impossible match arm [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C14.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C16 genuine instance [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C16.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C18 negation proved by fun + nomatch [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C18.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C19 conclusion is a refutation (-> False); intro then exfalso is a no-op sev=low [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C19.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "C20 split with exfalso in an impossible branch within first 4 lines (live K_auxInterp_one shape) sev=low [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/PhysProof/Mutants/C20.lean",
+    "should_flag": false,
+    "flagged": true
+   },
+   {
+    "shape": "H01 revert + decide on vacuous implication (no syntactic signal) [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H01.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H02 term, parenthesised type ascription around absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H02.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H05 tactic exact Nat.noConfusion h [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H05.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H06 tactic refine absurd h ?_ [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H06.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H07 tactic apply False.elim (= exfalso) [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H07.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H08 tactic exact (h.elim : T) ascription [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H08.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H09 term h.rec on False [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H09.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H10 have False then exact this.elim [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H10.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H11 have False via simp at h, then contradiction [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H11.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H12 tactic exact absurd h <| by decide [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H12.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H13 omega on x<2, 3<x (case title says linarith; proof is omega; no syntactic signal) [proto=0 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H13.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H14 Classical.byContradiction ignoring the negated goal [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H14.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H15 closing cases on impossible literal equality [proto=1 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H15.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H16 exfalso then simp at h sev=low [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H16.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "H19 anonymous instance with absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H19.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H20 example from False [proto=1 kernel=0 (examples are not in env)]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H20.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H21 negation conclusion, root absurd on OUTER hypothesis (no intro) [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H21.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H22 negation conclusion, intro ignored, OUTER hypothesis eliminated [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H22.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H23 exact absurd h (Nat.not_lt_zero n) [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H23.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H24 classical + set_option ... in, then exfalso [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H24.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H25 closing norm_num at h [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H25.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H26 two-arm match, both arms absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H26.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H27 dite with absurd in both branches [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H27.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H34 stated vacuous antecedent, fun + absurd [proto=1 kernel=1]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H34.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "H28 negation, intro'd h0 refuted with outer h [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H28.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H29 genuine implication [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H29.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H30 double negation intro [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H30.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H31 Or.elim with False.elim branch [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H31.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H32 negated existential refuted via pattern-intro [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H32.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H33 hidden negation in a predicate (Disjoint-like) intro then absurd [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H33.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H35 Iff with False.elim reverse direction [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H35.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "H36 tactic: by_cases with absurd only in one branch [proto=0 kernel=0]",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/PhysProof/Holdout/H36.lean",
+    "should_flag": false,
+    "flagged": false
+   }
+  ],
+  "root_causes": [
+   {
+    "shape": "every term-mode proof (set-A r3_vacuous; M01-M13, M25, M26, M28, M30-M32, M35, M39, M40, H02, H09, H14, H21, H22, H26, H27, H34; live mlrandom_implies_incompressible)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:154",
+    "explanation": "`if not p.startswith(\"by\"): return False`. Any proof body that does not start with `by` is never examined. META/audit-2026-09-03/raw/findings/U21__audit.jsonl (U21__audit-023, status fix_needs_change) reported this exact line, with mlrandom_implies_incompressible as the instance. The script was last changed on 2026-10-22 (0be894b50, a regex-escape fix only) and this line is unchanged."
+   },
+   {
+    "shape": "tactic vocabulary: exact absurd (M14, H12, H23), exact h.elim (M15, H08, H10), contradiction (M16, H11), closing simp at h / norm_num at h (M17, H25), cases h (M19, H15), obtain ⟨⟩ := h (M20), refine absurd (H06), apply False.elim (H07), exact Nat.noConfusion (H05)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:159",
+    "explanation": "`re.match(r\"exfalso\\b|absurd\\b\", ln)` matches only lines that begin with the words exfalso or absurd. Every other way of closing the goal from an empty type is invisible."
+   },
+   {
+    "shape": "window and branch blindness: exfalso after 4 or more top-level lines is missed (M21); exfalso inside a case branch or on a goal that is already False is flagged (C04, C05, C19, C20; live K_auxInterp_one, the only live finding, is a false positive)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:157-160",
+    "explanation": "`lines[:4]` is a fixed window. The script has no notion of top-level versus branch tactics (cases, split, bullets, `| arm =>`). It also ignores the conclusion: `intro h; exfalso` while proving ¬P only refutes the hypothesis it introduced, and exfalso on a False goal does nothing."
+   },
+   {
+    "shape": "`:=` inside the signature (binder default `(k : ℕ := 3)` M23; `let x := 5;` in the statement M24; autoParam)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:109-116",
+    "explanation": "`while \":=\" not in combined` followed by `combined.partition(\":=\")` splits at the first textual `:=`. The body then starts inside the binders, so `p.startswith(\"by\")` is False and the proof is skipped."
+   },
+   {
+    "shape": "body truncated at the tactic `classical`, and at identifiers such as definition…/theorem_…/instance_… (H24). The next declaration's docstring flows into the body, inflating severity (M41 reported high)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:121-124",
+    "explanation": "The stop regex `(theorem|lemma|def|noncomputable|instance|class|structure|...)` has no word boundary, so `class` matches `classical`. Measured in live PhysProof: 420 indented lines start with `classical`. If `classical` is the first tactic, the body is just \"by\". The regex also has no `/--` or `/-!` stop, so the following declaration's docstring is appended to proof_raw, and its self-indict phrase raises this declaration's severity."
+   },
+   {
+    "shape": "a block-comment line that starts with 'exfalso' is matched (C12 false positive)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:131-135",
+    "explanation": "Only `--` line comments are stripped. Lines inside `/- … -/`, docstrings included, are kept and matched."
+   },
+   {
+    "shape": "declaration kinds: Prop-valued def (M30), instance (M31, H19), example (H20)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:56",
+    "explanation": "`THEOREM_DECL_RE = decl_re(\"theorem\", \"lemma\")` never scans def, abbrev, instance or example. Anonymous instances do not match the canonical name regex either."
+   },
+   {
+    "shape": "severity under-reported for self-disclosed cases (live mlrandom_implies_incompressible would be low even with term-mode support)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:96-102",
+    "explanation": "The preceding-comment loop walks upward only while a line starts with --, /- or *, ends with -/, or is empty. Interior docstring lines stop it, so only the closing line is read. For mlrandom it captured only 'Reference: Li & Vitanyi (2019), Theorem 2.3.1. -/' and has_self_indict returned False, even though the docstring's first line says 'vacuously true'."
+   },
+   {
+    "shape": "an unannotated vacuous proof is never gated or counted (M34 and every low finding)",
+    "script_location": "scripts/detect-exfalso-vacuous.py:194, :225; scripts/classify-proof-kind.py:354",
+    "explanation": "Severity is high only when a self-indict phrase is present. `--gate` and the `vacuous` bucket in classify-proof-kind read only `severity == \"high\"`. So the headline catches self-confessed cases only. In the original run, the only high true positive in the matrix (M41) got high through the docstring bleed."
+   },
+   {
+    "shape": "no syntactic signal: omega/linarith/decide derive the conclusion from contradictory hypotheses (M18, H13, H01)",
+    "script_location": "n/a (inherent to text scanning)",
+    "explanation": "`by omega` proving `n = 5` from `n < 0` looks like a genuine proof in text. Only term-level or semantic checks can see it. The kernel prototype catches the omega cases because omega's certificate is a `_proof_` auxiliary that never mentions the negated goal. decide on a vacuous implication (H01) remains undetected."
+   },
+   {
+    "shape": "self-test passes while the detector misses",
+    "script_location": "tests/honesty-fraud-corpus/exfalso_vacuous_fixture.lean; scripts/test-honesty-detectors.py:141-163",
+    "explanation": "The fixture has 4 positives, all tactic-mode with exfalso or absurd as the first tactic line, exactly the shape the regex was written for. Its 2 negatives are `rw` and `rfl`; the one named clean_late_exfalso contains no exfalso at all. There is no term-mode, .elim, nomatch, contradiction, binder-default, classical-first, def/instance, where, case-branch or negation fixture. The corpus is never compiled: running `lake env lean` on it (probe/FixtureCompile.out) gives errors for a double docstring (fixture L14-17), `theorem … : GapStructure` where GapStructure : Type is not a Prop (all 4 frauds), and `absurd h h'` tactic misuse. The harness compares only names and severities in the regex output (run_detector :268-296, evaluate_case :345-386)."
+   }
+  ],
+  "self_test_coverage": "Original self-test: exfalso-vacuous passes (4/4 positives, 0 false positives; the whole harness is 10/10 detectors pass in the private copy, selftest-orig.json). None of the shapes the detector misses has a fixture. Of the 64 should-flag cases in matrix plus holdout, the original catches 9. Every fixture is tactic-mode with exfalso or absurd on the first line, and the 4 fraud fixtures do not typecheck, so they are not real mutants. With the patched detector the harness still passes 10/10 (selftest-proto.json), with no severity mismatch. The patched detector also flags tests/honesty-fraud-corpus/degenerate_witness_fixture.lean:84 `clean_impossibility (h : Empty) : ¬ (1 = 2) := Empty.elim h` (low). That theorem really is exfalso-vacuous, because Empty has no inhabitants, even though it is labelled CORPUS-CLEAN for degenerate-witness. It does not affect the exfalso self-test, since it is not in that detector's expected_negative list. Fixtures to add: term-mode absurd (set-A shape), `exact h.elim`, `nomatch`, `contradiction`, a `classical`-first proof, a binder default, a Prop def/instance, a where clause, and negative controls for a negation proved by `fun h => absurd h _`, case-branch exfalso, conclusion = False, and a block comment. The corpus should also be compiled, or each fixture probed with lake env lean.",
+  "proposed_fix": "Nothing has been changed in the repo; these are proposals.\n\n1. Land prototype.patch, a replacement for scripts/detect-exfalso-vacuous.py: about 600 added lines, mostly new helpers, report schema unchanged except a new `reason` field. It does a root-path analysis instead of a 4-line regex:\n   - strip comments with nesting, keeping line numbers;\n   - find the body `:=` at bracket depth 0, skipping binder defaults and `let` in the statement;\n   - scan theorem, lemma, def, abbrev, instance and example, including unnamed instances and examples;\n   - stop the body at the next command using a word-boundary keyword list, `/--`, `/-!` or `@[`;\n   - walk the root through `by exact|refine|apply`, `fun`, `id`, `show…from`, `(e : T)`, `⟨…⟩`, Exists.intro/And.intro, `<|`, single-arm or all-arms match, both branches of `if`, all `·` branches of a cases/rcases/by_cases/split, and a `where` auxiliary with no binders of its own, passing over non-branching tactics (intro, have, obtain ⟨x,hx⟩, rw/simp … at, classical, set_option);\n   - flag exfalso, absurd, False.elim/rec, a no-argument `.elim`/`.rec`, nomatch/nofun, `*.noConfusion`, contradiction, `obtain ⟨⟩`, and a closing `cases h` or `simp|norm_num at h`;\n   - suppress the flag when the conclusion is literally False, or when the eliminator follows an intro of a hypothesis the goal supplied (a ¬ or ≠ goal, or more intros than the stated ∀/→ binders) and that hypothesis is used. byContradiction counts as such an intro;\n   - read the full own docstring for severity and exclude the next declaration's docstring.\n\n2. Leave severity semantics as they are for now. It is an owner decision whether structural root findings become high, with an allowlist for disclosed cases such as mlrandom_implies_incompressible. Today it changes nothing: the only live finding is already high, and it is not in the sorry-db.\n\n3. Add the fixtures listed under self-test coverage, and compile-check the corpus.\n\n4. Complement the regex with the kernel-term check in kernel/ExfalsoKernelCheck.lean.part (145 lines of Lean meta). It opens the stated binders of each Prop-valued constant without unfolding, then walks the proof term's root through id/Eq.mpr/let/beta, constructors, dite/Or.elim/matchers (all branches must be vacuous) and byContradiction. It flags an empty-type eliminator whose term arguments use no hidden intro, or any False-typed root subterm without hidden intros. It skips the conclusion False and auto-generated .inj/.injEq/match_/proof_ names. Running over the full built environment (1045 module imports) takes 3.5 minutes and could be a `make exfalso-kernel` target. Known misses: decide on a vacuous implication, deep Eq.casesOn/Nat.elimOffset chains (H15), and examples, which are not in the environment. The only general semantic fix is to try proving False from the stated hypotheses with omega/linarith/decide under a heartbeat budget, which is heavier and was not prototyped.\n\n5. Fix the same missing word boundary in scripts/_lean_decl_re.py:93-98 BODY_STOP_RE, which detect-degenerate-witness.py and detect-conjunct-dependence.py use. Its effect on those two detectors is not measured.\n\n6. Change the CORPUS-CLEAN comment on degenerate_witness_fixture.lean:84, or use a satisfiable hypothesis there.\n\nRejected alternative: the minimal 53-line change the 09-03 audit proposed (prototype-min.patch). On the live tree it gives 28 findings; in a 15-finding sample, 14 are false positives (negations proved by intro + absurd, case-branch eliminators, funext over Fin 0, hidden-predicate intros) and 1 is a true positive, and that one is reported low. The conclusion and branch logic is needed.",
+  "prototype_patch_path": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/prototype.patch (patched copy at /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/prototype/scripts/detect-exfalso-vacuous.py; applies with `patch -p2 --dry-run` against the worktree script; minimal-variant comparison at /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/prototype-min.patch)",
+  "prototype_mutant_results": "Counts are TP/FN/FP/TN.\n\nMatrix (58 cases, 40 should-flag, 18 controls; all 58 typecheck with lake env lean, 0 bytes of output):\n- original 8/32/5/13, and only 1 of the 8 true positives is high, through the docstring bleed;\n- prototype 39/1/0/18; the one miss is M18 (omega).\n\nHoldout (32 cases written after the first prototype pass; all typecheck after fixing H25, H29 and H32):\n- original 1/23/0/8;\n- prototype v1, before seeing the holdout: 14/10/0/8;\n- prototype v2, refit on the holdout: 22/2/0/8; misses H01 (decide) and H13 (omega).\nThe v2 holdout figure is therefore in-sample.\n\nCombined 90 cases:\n- original 9/55/5/21;\n- prototype 61/3/0/26;\n- kernel-term check 61/3/0/26, missing H01, H15 and H20;\n- prototype and kernel together miss only H01.\nThe minimal 53-line variant scores 30/10/7/11 on the matrix and 12/12/5/3 on the holdout.\n\nRecorded sets: set A r3_vacuous goes from missed to flagged (low); set B r3_ex stays flagged (high).",
+  "prototype_live_tree_delta": "Run on the private copy's PhysProof/ (1045 files) with --root. Runtime is about 17 s, against about 1 s for the original.\n\nThe original reports 1 finding: K_auxInterp_one (KolmogorovComplexity.lean:290). It is a false positive: the exfalso sits inside the impossible branch of a `split`, and the theorem has no hypotheses.\n\nThe prototype reports 1 finding, and it is new: mlrandom_implies_incompressible at PhysProof/Foundations/Probability/MartinLofRandomness.lean:586, severity high, body `absurd hrand (mlrandom_false s)`. This is a true positive. Its docstring admits the problem: \"Forward direction of Schnorr's theorem (vacuously true)\", because MLRandom s is false for all s. It is not in the .sorry-db, so the classify-proof-kind vacuous bucket does not change. K_auxInterp_one is no longer reported.\n\nCross-check: the kernel-term check over the whole built environment (oleans dated 2026-10-25 19:00) examined 35757 constants and flagged exactly 1, the same mlrandom_implies_incompressible. The first kernel run flagged 393 more, all auto-generated Ctor.inj lemmas, which are now skipped.\n\nI also hand-read 145 eliminator lines and a sample of 15 from the minimal variant. They were negation, ≠ or ∉ goals refuted through the hypothesis the proof introduced, case-branch eliminators, funext over an empty Fin, and hidden negation predicates (IsAntichain, IsEmpty, IsImpossible). All are correctly not flagged by the prototype.",
+  "evidence_paths": [
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/checkpoint.jsonl",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/repro/setA.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/repro/setB.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/repro/setA-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/gen_matrix.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/gen_holdout.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/eval_matrix.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix/manifest.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout/manifest.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/typecheck/status.txt",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/typecheck-holdout/status.txt",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix-orig-table.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix-proto-table.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout-orig-table.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout-proto-v1-table.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/holdout-proto-table.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/matrix-protomin-table.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/live-orig.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/live-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/live-protomin.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/selftest-orig.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/selftest-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/probe/FixtureCompile.out",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/prototype.patch",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/prototype-min.patch",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/kernel/ExfalsoKernelCheck.lean.part",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/kernel/KernelMutants.out",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/kernel/kernel-mutants-table.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/kernel/LiveKernel.out",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/kernel/LiveKernel-v2.out",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant-exfalso-vacuous/mutants-structured.json"
+  ],
+  "notes": "The worktree is untouched (git status is empty, HEAD ba5f0cd1e). All scripts ran from the private reflink copy or the scratch dir. I did not run lake build and did not touch .lake. Kernel probes used `lake env lean` from the worktree.\n\nJudgement calls on should_flag:\n- Theorems whose stated conclusion is vacuous (`n < 0 → n = 5`, M07, M22, H34) are counted as should-flag.\n- C09 (conclusion literally False) is counted as genuine, because it states the inconsistency outright.\n- The data def with an absurd arm (C14) is out of scope.\n\nNew findings outside this detector:\n1. The shared scripts/_lean_decl_re.py:93-98 BODY_STOP_RE has the same missing word boundary: `classical`, `definition…` and `theorem_…` at the start of a line end a body. detect-degenerate-witness.py and detect-conjunct-dependence.py use it; I did not measure them.\n2. tests/honesty-fraud-corpus/degenerate_witness_fixture.lean:82-85 says Empty.elim \"under a negated conclusion is the legitimate use of elim\", but `Empty.elim h` eliminates the outer hypothesis `h : Empty`, not the negation's intro. The theorem is vacuous.\n3. The exfalso fixture file is not valid Lean (see probe/FixtureCompile.out).\n4. The prior audit U21__audit-023 (META/audit-2026-09-03) already proposed the term-mode fix for this detector. It is still open, and its proposed fix alone would add about 27 false positives on the live tree (measured with prototype-min).\n\nCaveats:\n- The prototype's matrix and holdout results are partly in-sample, because I refit it against both. The independent evidence is the live run, where its output agrees exactly with the kernel-term check.\n- The kernel check ran on oleans built 2026-10-25 19:00, which may predate the newest sources at ba5f0cd1e.\n- The prototype slows the detector from about 1 s to about 17 s on the live tree.\n- The prototype keeps the existing severity semantics: high only when a self-indict phrase is present. Gate and headline coverage of unannotated cases is still a policy decision."
+ },
+ "skeptic_check": {
+  "refuted": false,
+  "corrected_verdict": "Every numeric claim reproduces exactly. I re-ran everything from my own reflink copy (worktree ba5f0cd1e; the original script is identical to the study's copy). On the recorded sets, the ORIGINAL gives: setA 0 findings (r3_vacuous missed); setB r3_ex high at L71; round1 mutant_exfalso high. On the matrix and holdout the ORIGINAL gives 8/32/5/13 (only 1 high true positive, mx41, which got high through the docstring bleed) and 1/23/0/8. That is 9 of 64 should-flag cases caught. prototype.patch applies cleanly. It needs `patch -p1` from the repo root, or `-p2` from scripts/; the study said only `-p2`. The patched file is byte-identical to the recorded prototype, +616/-57 lines. The prototype gives 39/1/0/18 (miss M18) and 22/2/0/8 (misses H01, H13). It flags setA r3_vacuous (low) and keeps setB r3_ex (high). The minimal variant gives 30/10/7/11 and 12/12/5/3.\n\nLive tree delta, confirmed:\n- Original: 1 finding, low, K_auxInterp_one. It is a false positive: the exfalso is in an impossible `split` branch and the theorem has no hypotheses.\n- Prototype: 1 finding, high, mlrandom_implies_incompressible. It is a true positive, and its docstring says 'vacuously true'.\n- Minimal variant: 28 findings.\n- Runtime: about 2 s for the original against about 13 s for the prototype (the study said 1 s and 17 s).\n\nmlrandom_implies_incompressible appears in .sorry-db only inside the text of nodes[214].body, never as an entry, so the classify-proof-kind vacuous bucket does not change. No caller uses `--gate`, so the new high finding breaks no pipeline. The honesty self-test passes 10/10 with both the original and the patched script. The patched script also flags clean_impossibility in degenerate_witness_fixture.lean:84 (low, Empty.elim), as the study said. I read the script lines behind all of the study's root causes and they are correct:\n- :154 skips every proof not starting with `by`.\n- :159 limits the vocabulary to exfalso/absurd.\n- :157-160 is a 4-line window.\n- :109-116 splits at the first `:=`. M23's body starts at '3) (h ...'.\n- :121-124 has no word boundary. H24's body becomes just 'by', and the live tree has 420 lines starting with `classical`. It also has no `/--` stop, so M41's proof_raw holds the next declaration's 'vacuously true' docstring.\n- :96-102 is the walk that collects the preceding comment.\n- :56 scans only theorem and lemma.\n\nI spot-checked 8 of the minimal variant's live findings: nonneg_window_impl_agreement_yields_false, physproof_falsifies_free_spec, pt_eq_zero, zero_mem_spectralEnergies, ideal_eq_top_of_nonzero, connected_disjoint_has_prescribed_path, pushforward_collapses_outside_bound and cpt_violation_theory_falsified. All 8 are false positives, and the prototype correctly leaves all 8 unflagged.\n\nSmall inaccuracies, none material:\n- The 'fix_needs_change' status is in META/audit-2026-09-03/raw/verdicts/U21__audit.jsonl, not in raw/findings.\n- The fixture's 'not a proposition' error appears for 3 of the 4 frauds. fraud_absurd_entry's error is hidden behind 'unknown tactic'. The fixture also has no Mathlib import, so ℕ becomes an auto-bound variable and even the clean control clean_direct_proof fails to compile.\n- For mlrandom, the comment walk reads the blank line as well as the closing line.\n\nWhat the study missed:\n1. The prototype's accuracy does not carry over to new shapes. I wrote a fresh holdout of 20 cases, 14 should-flag and 6 controls; all 20 typecheck with lake env lean.\n   - Original: 0/14/0/6.\n   - Prototype: 6/8/4/2. It misses tactic goal splits (constructor with bullets; `refine ⟨?_,?_⟩ <;> exact absurd`), by_contra followed by a direct False application, Fin.elim0, isEmptyElim, Or.elim with both arms vacuous, `... |>.elim`, and simp_all.\n   - Prototype false positives: a ℕ-valued data def with an `absurd` root (Y03). That is out of scope under the study's own C14 rule, and the cause is that the prototype scans def/abbrev with no Prop check. It also flags three honest lemmas of the form `∀ x ∈ S, P x` under a satisfiable emptiness hypothesis (Y01, Y02, Y06). Those are a judgement call: they count as should-flag under the study's M07 convention, but the matrix has no such control.\n   - Kernel check on the same 20: 11/3/3/3. It misses X04 (Fin.elim0), X05 (isEmptyElim) and X17 (obtain from an outer ∃), and flags Y01, Y02, Y06.\n   - Together, prototype and kernel still miss X04 and X05, so 'together they miss only H01' holds only on the study's own set. The live agreement between the two checks is also not independent evidence for these shared blind spots. I grep-checked 5 live Fin.elim0 roots: all are goal-side intros, so I found no live false negative.\n2. A root cause not listed: the original THEOREM_DECL_RE also matches docstring lines. VericodingTest.lean:1746, 'theorem is pinned to commit…', yields a declaration named 'is'. My mutant X19 reproduces it: the original reports 'is' instead of xx19. The prototype fixes this through strip_comments.\n3. Downstream effects:\n   - detect-docstring-kind-mismatch.py:119-121 reads e.get('theorem'), but exfalso findings carry the key 'name', so it never picks them up.\n   - Landing the patch moves the trust-factor.py:429/555 'exfalso-vacuous' cross tag from K_auxInterp_one to mlrandom_implies_incompressible.",
+  "fix_ok": true,
+  "corrected_fix": "The fix is sound to land as an improvement over the original. On every measured axis it does at least as well: self-test 10/10, the live false positive removed and the disclosed true positive added, and 0 to 6 true positives on the fresh holdout. It needs these amendments first:\n(a) Do not report a def/abbrev/instance unless its declared type is plausibly a Prop. Otherwise skip it, or leave it to the kernel check, which already restricts to Prop-valued constants. Y03, a data def with an `absurd` root, is a false positive under the study's own scope.\n(b) Add Fin.elim0, `.elim0`, isEmptyElim, IsEmpty.elim, IsEmpty.false and `|>.elim` / `|> False.elim` to the eliminator vocabulary. Add the same names to the kernel check's emptyElims; the kernel misses Fin.elim0 and isEmptyElim too.\n(c) Follow tactic goal splits (`constructor` with all bullets vacuous, `refine ⟨?_,…⟩ <;> tac`, a `<;>` whose right side is an eliminator) the same way the term-mode ⟨…⟩ path is already followed.\n(d) Treat `Or.elim h f g`, `h.elim f g` and `Or.rec` with every arm vacuous as a branch split.\n(e) Add a control for the satisfiable-emptiness lemma (`(hS : ∀ x, x ∉ S) : ∀ x ∈ S, P x`) and make an explicit owner decision on it. The stated-arity rule flags it, and so does the kernel check.\n(f) Fix the dict key in detect-docstring-kind-mismatch.py ('theorem' should be 'name'), and expect the trust-factor cross-tag move.\n(g) Add the study's proposed fixtures plus my holdout shapes (X01-X21, Y01-Y08) under /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/check2-mutant-exfalso-vacuous/m/x/. Also compile the corpus: the exfalso fixture needs a Mathlib import and Prop-typed conclusions.\n(h) Describe the prototype's accuracy as in-sample. On a fresh holdout its recall is about 43% (6 of 14), not 95%. Keep the kernel check as a complement, not as independent confirmation.\nSeparately, the study's other recommendations stand: fix the word boundary in _lean_decl_re BODY_STOP_RE, change the CORPUS-CLEAN label on degenerate_witness_fixture.lean:84, and leave severity and gate policy to the owner.",
+  "reasoning": "I reproduced the whole study from a private reflink copy at /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/check2-mutant-exfalso-vacuous/root. The original and patched scripts were run with --root on copies of every mutant set: setA, setB, round1, matrix (58) and holdout (32). eval_matrix gives exactly the claimed TP/FN/FP/TN for the original, the prototype and the minimal variant. The patch was applied with -p1 and cmp shows it identical to the recorded prototype. The live runs reproduce 1 finding to 1 finding (K_auxInterp_one false positive replaced by the mlrandom true positive), and the minimal variant gives 28.\n\nI read the original script and confirmed each cited line. I also ran its extractor directly: H24's body is 'by', M23's body starts inside the binders, M41's proof_raw carries the next docstring, and X19 is misnamed 'is'. The self-test passed 10/10 with the original and with the patched script, run in the private copy. lake env lean confirmed the fixture compile errors and that 14 sampled mutants typecheck cleanly.\n\nI spot-checked 8 of the minimal variant's live findings: all are false positives, and the prototype leaves them all unflagged. My fresh 20-case holdout and the kernel check on it (run with the study's own .lean.part, about 10 s) found generalisation gaps and one scope false positive. They do not contradict any number the study reported, and the study did disclose that its results were in-sample. So the study is not refuted. Its fix is sound but incomplete, and the amendments are listed above.\n\nOutputs are in /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/check2-mutant-exfalso-vacuous/out/ (x-root-table.json, x-proto-table.json, live-*.json, selftest-*.json) and probe/KernelX.lean. The log is at /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/check2-mutant-exfalso-vacuous/log.jsonl (11 lines). I made no worktree edits, commits or builds."
+ }
+}

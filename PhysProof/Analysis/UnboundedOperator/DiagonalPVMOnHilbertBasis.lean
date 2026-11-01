@@ -4,7 +4,8 @@ Copyright (c) 2026 PhysProof. Released under Apache 2.0.
 # The diagonal projection-valued measure on a Hilbert basis (s717)
 
 First rung of the spectral-theorem tie `E(S) = 1_S(T)` — the construction the
-CPT ladder (s711 → s714 → s716) and `spectral_theorem_axiom` both wait on —
+CPT ladder (s711 → s714 → s716) and the retirement of `spectral_theorem_axiom`
+(deleted s797) both waited on in s717 —
 built where the in-house arc is strongest: the diagonal model. Given a Hilbert
 basis `b : HilbertBasis ι ℂ H` and a real symbol `lam : ι → ℝ`, the map
 
@@ -30,10 +31,13 @@ genuine `ProjectionValuedMeasure`:
 The tie this delivers, honestly scoped: `diagPVM b lam` IS the spectral
 measure of the diagonal operator with symbol `lam` in the indicator sense —
 `(diagPVM b lam).proj S` is *by construction* `1_S(diag lam)` read
-coordinatewise. What remains on this road (named, not smuggled): the
-functional-calculus identity `integralBounded (diagPVM b lam) f = diagOnBasis
-b (f ∘ lam)` (next brick), and the general self-adjoint case beyond the
-diagonal model (the `spectral_theorem_axiom` retirement, multi-session).
+coordinatewise. The two follow-ups this file named in s717 have since landed
+in other modules, in these forms: the functional-calculus identity for bounded
+continuous `f`, `integralBoundedContinuous (diagPVM b lam) f = diagOnBasis b
+(f ∘ lam)` (`integralBoundedContinuous_diagPVM`, DiagonalFunctionalCalculus.lean,
+s718), and the general self-adjoint case at Borel grade
+(`BoundedTransformLift.spectral_theoremB`, SpectralUniqueness.lean, s781).
+`spectral_theorem_axiom` was deleted in s797.
 
 Charter Layer 1 — unbounded-operator spectral theory (the spectral-theorem
 stratum). No axiom, no sorry.
@@ -53,7 +57,7 @@ difficulty: medium
 blocks:
 blockedBy:
 desc: Constructs diagPVM b lam, the map S ↦ 1_S(diag lam) sending a Borel set to the diagonal indicator operator, and proves it is a genuine ProjectionValuedMeasure — orthogonal projections, the indicator set algebra, and σ-additivity as strong convergence of partial sums via a Parseval-tail ε-Finset argument (tendsto_mulLp_norm_zero).
-relevance: First fully-constructed instance in the repository of the spectral-theorem tie E(S) = 1_S(T): by construction diagPVM's projection of S keeps exactly the coordinates with lam i ∈ S, and diagPVM_singleton_repr shows E({r}) is the eigenprojection. Honestly scoped to the diagonal model — the functional-calculus identity with integralBounded and the general self-adjoint case (the spectral_theorem_axiom retirement) are named as remaining work, not claimed. Built in s717 as the rung the CPT ladder and the general-case spectral program stand on.
+relevance: First fully-constructed instance in the repository of the spectral-theorem tie E(S) = 1_S(T): by construction diagPVM's projection of S keeps exactly the coordinates with lam i ∈ S, and diagPVM_singleton_repr shows E({r}) is the eigenprojection. Scoped to the diagonal model. The two follow-ups it named in s717 have since landed elsewhere: the continuous functional-calculus identity (integralBoundedContinuous_diagPVM, DiagonalFunctionalCalculus.lean, s718) and the general self-adjoint case at Borel grade (BoundedTransformLift.spectral_theoremB, SpectralUniqueness.lean, s781). spectral_theorem_axiom was deleted in s797. Built in s717 as the rung the CPT ladder and the general-case spectral program stand on.
 ref: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean
 integrity: 100
 findings: 0
@@ -69,7 +73,12 @@ links:
 symbol — by construction `1_S` of the diagonal operator, read coordinatewise —
 and is proved to satisfy every PVM law, including σ-additivity by an ε-Finset
 argument against the Parseval mass. The spectral measure of the diagonal model,
-stated and proved there only; the general self-adjoint case remains open work.
+stated and proved there only. The general self-adjoint case is proved elsewhere
+at Borel grade: `BoundedTransformLift.spectral_theoremB`
+(PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean, s781) gives every
+self-adjoint `T` on a nontrivial complex Hilbert space exactly one `BorelPVM`
+`E` (projections on measurable sets only) with `RepresentsBW T hsa E`. It makes
+no claim at the all-sets `ProjectionValuedMeasure` grade that `diagPVM` uses.
 Built in s717; sorry-free, no axioms.
 -/
 /- PLAIN

@@ -532,3 +532,214 @@ script's severity walker would read a silent 0 from a report with no severity
 field. It is not in INTEGRITY_CHECKS, under the three-clean-runs rule. The
 first fresh run (s905): 11 carriers, 9 actionable, headline 4, one module
 (PVMIntegration, 9/221), 0 stale members, 0 unregistered candidates.
+
+---
+
+## 2026-10-26 addition — mutant controls on the four core honesty detectors
+
+No session reserved; a Claude worker thread ("honesty loose ends", Mischa's
+item 4), branch `claude/honesty-loose-ends-2026-10-26`. Evidence:
+`META/honesty-loose-ends-2026-10-26/detector-mutants/`. Nothing in `scripts/`
+was changed. Everything below is measurement and proposal.
+
+The four detectors are the ones AGENTS.md tells every author to run before
+calling a proof done: `make conditional-form`, `make axiom-discharge`,
+`make exfalso` and `make unused-hyp`. They are not among the nine rigor
+detectors above, but they share the same failure, and this file records
+calibration.
+
+### What happened
+
+While reviewing the E8 compact-simple leaf on 2026-10-26, a reviewer planted
+two small sets of known-bad proofs and ran the four detectors with `--root`
+(`META/e8-geck-compact-simple-2026-10-26/claude-validation.json`, branch
+`claude/e8-geck-compact-simple-2026-10-26`). Set A was written in term mode and
+set B in tactic or constructor form. In set A only axiom-discharge flagged its
+mutant. Conditional-form (`(hP : P) : P := hP`), exfalso-vacuous
+(`absurd h (by decide)`) and unused-hypothesis (`(ha hb hc) : 0 = 0 := rfl`)
+each missed theirs. In set B all three flagged their mutant. Re-measured here,
+two parts of that record need correcting:
+
+- **Unused-hypothesis did not miss because of term mode.** It missed because
+  of its trivial-proof exemption (`detect-unused-hypothesis.py:51-54`,
+  `:257-262`, `:353-354`). Any proof starting with `rfl`, `decide`, `trivial`,
+  `simp`, `norm_num`, `ring`, `omega` or `positivity` returns no finding before
+  any binder is checked. Term-mode mutants are otherwise handled.
+- **Set B planted no axiom.** Axiom-discharge's 0 findings on set B are
+  correct, not a miss. The set-A mutants for conditional-form also carried a
+  docstring saying "MUTANT conditional form", which counts as a disclosure,
+  so `--gate` could not have failed on them even if they had been flagged.
+
+The "three of four detectors miss" headline is therefore right in its count
+but not in which three. The broader measurement below shows that all four
+miss whole families of shapes.
+
+### Mutant matrices
+
+Each detector got a matrix of planted shapes plus clean controls, built by an
+independent agent. Every file typechecks with `lake env lean`, and every
+should-flag case was confirmed bad by `#print axioms` or by reading the proof
+term. A second agent then re-ran the files against the unmodified script and
+reproduced every number. "Prototype" is a patched copy kept outside the repo
+(`prototype.patch` in each evidence folder). Some prototype figures are
+in-sample: the exfalso holdout was refit, and the axiom-discharge matrix was
+written alongside its fix. The held-out and live-tree columns are the honest
+measures.
+
+| Detector | Planted shapes caught (current script) | False alarms on clean controls | Prototype | Live-tree change with prototype |
+|---|---|---|---|---|
+| conditional-form | 4 of 37 | 0 of 24 | 30 of 37, 0 false alarms | 4 new findings, 0 gone (1 true positive is done-counted) |
+| exfalso-vacuous | 9 of 64 (matrix + holdout) | 5 of 26 | 61 of 64, 0 false alarms (partly in-sample) | 1 false positive gone, 1 true positive new |
+| unused-hypothesis | 20 of 43 | 4 of 19 (2 at high confidence) | 34 of 43, 8 low-confidence false alarms | 470 → 581 findings (16 → 20 high) |
+| axiom-discharge | 34 of 81 | 7 of 34 | held-out 36 of 40, 0 false alarms | 56 → 57 findings (1 false positive gone, 2 true positives new) |
+
+### Why each one misses
+
+All four are line-and-regex scanners over source text. Their root causes are
+shared more than they differ:
+
+- **The body is found by splitting at the first textual `:=`.** A named
+  argument `(G := G)`, a binder default `(k : ℕ := 3)` or a `let` in the
+  statement cuts the signature short, and the scanner then reads the wrong
+  text as the proof. This is how conditional-form misses
+  `lattice_massGap_uniform` (`MassGapFromLattice.lean`). That theorem is
+  counted `genuine` in `.sorry-db`, but its body is `⟨Δ₀, hΔ₀, hbound⟩` and its
+  own docstring says its bucket "remains conditional-form".
+  Locations: `detect-conditional-form.py:160-178`,
+  `detect-exfalso-vacuous.py:109-116`, `detect-axiom-discharge.py:144,151`.
+- **Body-stop keywords have no word boundary.** The pattern
+  `(theorem|lemma|def|…|class|structure|instance…)` ends a body at
+  `classical`, `classifyTaoClaim…`, `instanceP` or `definition…`. There are
+  420 indented lines starting with `classical` alone, and 1,095 lines in 383
+  files match only through such a prefix. The shared
+  `scripts/_lean_decl_re.py` `BODY_STOP_RE` (`:93-99`) has the same defect,
+  and `detect-degenerate-witness.py` and `detect-conjunct-dependence.py` use
+  it. They were not measured here.
+- **Only a few textual shapes are recognised.**
+  - Conditional-form has no identity signal at all (`classify_theorem`,
+    `:304-339`), and its constructor test requires the proof text to start
+    with `⟨` (`:366-370`).
+  - Exfalso-vacuous returns early for any proof not starting with `by`
+    (`:154`); this was already reported as U21__audit-023 in
+    `META/audit-2026-09-03` and is still open. It then matches only
+    `exfalso`/`absurd` at the start of the first four tactic lines (`:157-160`).
+  - Axiom-discharge compares only the first whitespace token of the body
+    (`:184-237`), so `show … from`, `id`, `(ax)`, `simpa using`,
+    `exact ax.mp`, and constructors built from axioms are all invisible.
+- **Declaration headers are matched narrowly.** Unused-hypothesis requires
+  the keyword at the start of the line (`:115`), so it never scans 761
+  `@[…] theorem`, 670 `private theorem` and 525 `private lemma` declarations.
+  None of the four scans `def`, `instance` or `example`, and
+  conditional-form and exfalso-vacuous miss a proof carried by a `where`
+  auxiliary.
+- **Comments and strings are not lexed.** Axiom-discharge reads axiom
+  declarations out of string literals (`PhysProof/Linter.lean:226`,
+  `Util/AxiomCarriers.lean:504, :649`). It therefore reports 106 axioms where
+  the stratification counts 103, and one live false positive,
+  `classical_counts_with_background_floor`, comes from the phantom axiom
+  `contagion.`. Conditional-form reads 49 prose lines as theorem headers and
+  misses 43 real theorems. Exfalso-vacuous matches the word `exfalso` inside
+  block comments.
+- **Unused-hypothesis drops every binder whose type contains brackets**
+  (`:204-209`: `open_ch` is reset at any closing bracket). Fixing that alone
+  raises the parsed explicit binders by 31%.
+
+### Why the self-test stayed green
+
+`make honesty-self-test` passes 10/10 with every current script and with
+every prototype, so it cannot tell them apart. Each fixture was written in
+the one shape its regex was built for:
+
+- conditional-form's positives are all term-mode `⟨…⟩` with two or more
+  hypotheses;
+- exfalso's are all tactic-mode `exfalso` on the first line, and the exfalso
+  fixture file is not valid Lean;
+- unused-hypothesis's corpus asserts the trivial-proof exemption as a clean
+  control (`clean_trivial_proof (a b : ℕ) : 1 + 1 = 2 := by decide`, with
+  `a` and `b` unused);
+- axiom-discharge has no fixture for any of its 47 missed shapes.
+
+This is the s861 lesson again (`pexp-861-01`): a fixture validates a
+detector only for the shapes it plants.
+
+### What the live tree looked like
+
+On 2026-10-26 each committed report reproduced exactly from a fresh run at
+`ba5f0cd1e`, apart from timestamps:
+
+| Detector | Findings |
+|---|---|
+| conditional-form | 24 conditional-form + 4 tautological, 0 undisclosed |
+| axiom-discharge | 56 |
+| exfalso-vacuous | 1, a false positive (`K_auxInterp_one`) |
+| unused-hypothesis | 470 (16 high confidence) |
+
+The detectors are therefore not silently missing done-counted fraud on
+today's tree, with one exception. `lattice_massGap_uniform` is done-counted as
+genuine although it is conditional form.
+
+Two weaker-instrument effects do reach other numbers:
+
+- **Unused-hypothesis low-confidence findings.** An Expr-level census of the
+  built oleans shows that 427 of the 454 are wrong: the hypothesis is used.
+  Yet `scripts/trust-factor.py:412` applies the ×0.7 unused-hypothesis
+  penalty to every finding, whatever its confidence.
+- **Exfalso severity.** It is high only when the docstring self-indicts, and
+  the `--gate` and the `vacuous` bucket read only high findings. An
+  unannotated vacuous proof is never gated or counted.
+
+Separately, reading the flagged declarations during triage turned up 38
+places where the docstring still claimed more than the Lean, even when a
+trailing comment or a tag already counted as the disclosure. Examples: conditional-form theorems described as
+the theorem they specify, axiom-held placeholders described as proved, and
+unused hypotheses presented as conditions. Their docstring fixes are on this
+branch and on its parked sibling (see `META/honesty-loose-ends-2026-10-26/`).
+
+### Proposals (not implemented; owner decisions)
+
+1. **Make the kernel the instrument; keep the regex as a fast pre-filter.**
+   Each core question has an exact Expr-level answer after a build, and a
+   prototype exists for three of them:
+   - axiom discharge: a scan of every theorem whose compiled proof is an axiom
+     head, through wrappers, or a constructor built only from axioms. It found
+     the prototype's 57 findings plus one policy-excluded case.
+   - vacuous closure: a 145-line meta check that walks the proof term's root
+     to an empty-type eliminator. Over 35,757 constants it flags exactly
+     `mlrandom_implies_incompressible`, the one true positive, in 3.5 minutes.
+   - unused binders: a 55-line telescope check (`hasLooseBVar`) that takes
+     13 s over 29,912 declarations. It catches 41 of the 43 planted shapes with
+     0 false alarms; Lean's own `unusedVariables` linter catches the same 41.
+   - conditional form: the analogous check is whether the proof, under its
+     binder telescope, is a bound variable or a constructor applied only to
+     bound variables. It was not prototyped.
+
+   Wire them as `make *-kernel` targets next to `make axioms`, and diff each
+   against its regex report. A disagreement then measures the regex instead
+   of passing silently.
+2. **Short-term regex patches with the measured deltas.**
+   - conditional-form (+321/−22): moves `lattice_massGap_uniform` from
+     genuine to specified (565 → 564 genuine). Two adjustments before
+     landing: treat `_` binders as holes, and make the disclosure match
+     reject negations such as "not conditional-form", which appear at
+     `ItFromBitUAT.lean:233` and `PolyTime.lean:323`.
+   - exfalso-vacuous (+616/−57): the detector's runtime goes from 1 s to 17 s.
+   - unused-hypothesis: lands together with its fixture patch, and
+     `trust-factor.py:412` should count high-confidence findings only.
+   - axiom-discharge: not a safe drop-in as written. Its reviewer found four
+     regressions: `|x|` on a continuation line read as a pattern arm
+     (311 live signatures), dotted declaration names (734), `mutual … end`
+     inside a namespace, and `export`. It also found one new false alarm, a
+     data def `n ≠ 0 → Nat`. The corrections are listed in the evidence
+     README.
+3. **Fix `BODY_STOP_RE`** in `_lean_decl_re.py` and in each detector's inline
+   copy (add `\b`). Then re-measure the scanners that share it.
+4. **Fixtures must typecheck, and every new detector shape needs a planted
+   mutant.** Add the missed shapes listed in each evidence folder's README to
+   `tests/honesty-fraud-corpus/`. Compile the corpus as part of
+   `make honesty-self-test`.
+5. **Policy questions for Mischa:**
+   - Should exfalso findings count toward `vacuous` without a self-indicting
+     docstring?
+   - Should the four detectors gate on kernel results once those exist?
+   - Should `lattice_massGap_uniform` move to `specified` now, by a ledger
+     edit, before any detector change?

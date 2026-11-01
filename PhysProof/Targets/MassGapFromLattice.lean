@@ -7,7 +7,7 @@ blocks: ym_mass_gap
 blockedBy:
 desc: Lattice approach to proving the Yang-Mills mass gap via discrete approximation
 relevance: One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.
-diffRationale: Hard. 8 sorry locations (9 sorry tokens). transferMatrix_memLp has kernel norm bound proved (hkernel_le), needs AEStronglyMeasurable + integral bound connection. 4 spectral sorrys blocked on transferMatrix as ContinuousLinearMap (Schur test not in Mathlib). operatorLogTransferMatrix blocked on same. lattice_massGap_uniform + lattice_to_wightman are millennium-level.
+diffRationale: Hard. The file contains no sorry. lattice_massGap_pos takes its spectral facts (hspec2, hgap) as hypotheses. lattice_massGap_uniform and lattice_to_wightman are sorry-free conditional forms that return their own hypotheses (the uniform gap bound; the Wightman theory with its gap); lattice_to_wightman also depends on the axiom compact_simple_classification (through yangMillsFieldContent). The uniform-gap hypothesis is unsatisfiable for the present latticeMassGap (lattice_massGap_uniform_hbound_unsatisfiable, pure kernel), so lattice_massGap_uniform carries no content. The millennium-level content is not proved here. operatorLogTransferMatrix is a zero stub (fun _ => 0), so latticeHamiltonian is identically zero; latticeMassGap is defined from the transferMatrix eigenvalues and does not use it.
 integrity: 45
 findings: 0
 contagion: 0
@@ -54,13 +54,19 @@ proceeds as follows:
 * `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs
 * `PhysProof.temporalPlaquetteHolonomy` -- V(x)·U'(x,i)·V(x+ê_i)⁻¹·U(x,i)⁻¹ (sorry-free)
 * `PhysProof.transferMatrix` -- Bochner integral kernel operator (temporalPlaquetteAction now sorry-free)
-* `PhysProof.latticeHamiltonian` -- H = -(1/a) log T
+* `PhysProof.latticeHamiltonian` -- intended H = -(1/a) log T; `operatorLogTransferMatrix` is at
+  present a zero stub, so this is identically 0
 
 ## Key theorems
 
-* `PhysProof.lattice_massGap_pos` -- mass gap > 0 on any finite lattice
-* `PhysProof.lattice_massGap_uniform` -- **KEY OPEN PROBLEM**: gap survives continuum limit
-* `PhysProof.lattice_to_wightman` -- continuum limit gives Wightman theory
+* `PhysProof.lattice_massGap_pos` -- mass gap > 0 on a finite lattice, given the
+  spectral facts `hspec2` and `hgap` as hypotheses
+* `PhysProof.lattice_massGap_uniform` -- conditional form that returns its uniform-gap
+  hypothesis; that hypothesis is unsatisfiable for the present `latticeMassGap`
+  (`lattice_massGap_uniform_hbound_unsatisfiable`), so the key open problem (the gap
+  survives the continuum limit) is not posed here
+* `PhysProof.lattice_to_wightman` -- conditional form: the Wightman theory, its
+  nontriviality and its mass gap are hypotheses; no continuum limit is taken
 
 ## Connection to Yang-Mills
 
@@ -180,14 +186,14 @@ real-analysis reduction showing that 0 < lambda_1 < lambda_0 implies -(1/a)
 log(lambda_1/lambda_0) > 0. This mirrors how lattice QCD actually works in practice:
 Monte Carlo simulations on finite lattices with SU(3) gauge group routinely measure mass
 gaps consistent with the experimentally observed hadron spectrum, providing strong
-numerical evidence that the formal structure captured here is physically correct. Of 19
-declarations, 12 are proved -- including the Wilson action, temporal plaquette holonomy,
-all sSup helper lemmas, and the full mass-gap-from-eigenvalue-gap reduction -- while 7
-remain sorry'd: the spectral hypotheses are blocked on equipping TimesliceHilbert with
-InnerProductSpace from Haar measure, and the two deepest sorrys (lattice_massGap_uniform
-and lattice_to_wightman) represent the millennium-level question of whether the gap
-survives the continuum limit under asymptotic freedom, which no one has yet resolved even
-on paper.
+numerical evidence that the formal structure captured here is physically correct. The
+file contains no sorry. lattice_massGap_pos takes its spectral facts (hspec2, hgap) as
+hypotheses; lattice_massGap_uniform and lattice_to_wightman are sorry-free conditional
+forms that return their own hypotheses, and the uniform-gap hypothesis of
+lattice_massGap_uniform is unsatisfiable for the present latticeMassGap
+(lattice_massGap_uniform_hbound_unsatisfiable). Whether the gap survives the continuum
+limit under asymptotic freedom is not proved here and has not been resolved even on
+paper.
 -/
 
 import Mathlib
@@ -869,6 +875,9 @@ noncomputable def operatorLogTransferMatrix {G : Type*}
     **Construction:** We define H pointwise as H ψ = -(1/a) * (log T) ψ,
     where log T is the operator logarithm of the transfer matrix
     (defined via functional calculus / spectral decomposition).
+    At present `operatorLogTransferMatrix` is the zero stub `fun _ => 0`,
+    so this definition is identically 0; `latticeMassGap` is defined from
+    the transfer-matrix eigenvalues and does not use it.
 
     **Reference:** Kogut & Susskind (1975);
     Montvay & Munster, *Quantum Fields on a Lattice*, Ch. 4 -/
@@ -1583,10 +1592,13 @@ theorem lattice_massGap_uniform_hbound_unsatisfiable {G : Type*}
     nlinarith [abs_nonneg C]
   linarith
 
-/-- Taking the continuum limit gives a Wightman theory with mass
-    gap.
+/-- **Lattice to Wightman with mass gap — conditional form (specification,
+    not proof).** The Hilbert space, Wightman theory, nontriviality and mass
+    gap are hypotheses and the proof returns them; no continuum limit is
+    taken. The intended theorem is that taking the continuum limit gives a
+    Wightman theory with mass gap.
 
-    **Proof roadmap (not yet achieved by anyone):**
+    **Proof roadmap for the intended theorem (not yet achieved by anyone):**
 
     1. **Lattice Schwinger functions:** Define the lattice n-point
        functions S_n^{(a)}(x_1,...,x_n) as expectations of Wilson
@@ -1608,15 +1620,20 @@ theorem lattice_massGap_uniform_hbound_unsatisfiable {G : Type*}
     5. **Mass gap in the limit:** Use `lattice_massGap_uniform` to
        show the reconstructed Wightman theory has mass gap Delta > 0.
 
-    This theorem is millennium-adjacent: it follows from
-    `lattice_massGap_uniform` plus standard (but technically
-    demanding) OS reconstruction. -/
+    The intended theorem is millennium-level. The Lean statement here does
+    not follow from `lattice_massGap_uniform`, whose uniform-gap premise is
+    unsatisfiable for the present `latticeMassGap`
+    (`lattice_massGap_uniform_hbound_unsatisfiable`); step 5 needs a
+    restated `lattice_massGap_uniform`. -/
 theorem lattice_to_wightman {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
-    -- Conditional form (session 209): the full continuum-limit + OS
-    -- reconstruction output is axiomatized. Once `lattice_massGap_uniform`
-    -- composes with `OS_reconstruction` (both currently sorry'd), these
-    -- hypotheses can be discharged.
+    -- Conditional form (session 209): the continuum-limit + OS reconstruction
+    -- output is taken as hypotheses. `lattice_massGap_uniform` and
+    -- `OS_reconstruction` are both sorry-free conditional forms that return
+    -- their own premises, so composing them discharges nothing here
+    -- (`OS_reconstruction` yields a `WightmanTheory Unit _` with no mass-gap
+    -- conjunct, and `lattice_massGap_uniform_hbound_unsatisfiable` refutes
+    -- the premise of `lattice_massGap_uniform`).
     (H_space : Type)
     [hnag : NormedAddCommGroup H_space]
     [hips : InnerProductSpace ℂ H_space]
@@ -1636,13 +1653,15 @@ theorem lattice_to_wightman {G : Type*}
   -- SORRY STATUS: conditional form — composes continuum limit + OS reconstruction
   --   output as hypothesis tuple. REFERENCE: Osterwalder & Schrader (1973)
 
-/-- **UNCONDITIONAL lattice-to-Wightman (full YM mass-gap proof).**
+/-- **UNCONDITIONAL lattice-to-Wightman (axiom-discharged, not a YM mass-gap proof).**
 
-    For any compact simple gauge group, there exists a nontrivial Wightman
-    Yang-Mills QFT with a positive mass gap. This composes
-    `lattice_massGap_uniform` (finite lattice gap) with `OS_reconstruction`
-    (continuum → Wightman). No Hilbert space or Wightman theory supplied
-    on input.
+    The conclusion states that for any compact simple gauge group there
+    exists a nontrivial Wightman theory with Yang-Mills field content and a
+    positive mass gap. The proof uses neither `lattice_massGap_uniform` nor
+    `OS_reconstruction`: it feeds the trivial-vacuum `ymOSTheory` and
+    `ym_os_has_mass_gap` into the axiom
+    `os_reconstruction_with_mass_gap_and_nontriviality_axiom` (see the proof
+    strategy below). No Hilbert space or Wightman theory supplied on input.
 
     Companion to the conditional-form `lattice_to_wightman` (session 247),
     closed session 250.
@@ -1743,13 +1762,13 @@ theorem lattice_to_wightman_unconditional {G : Type*}
   --   Balaban (1984-1989) for the UV-stability piece of the lattice→continuum
   --   limit argument.
 
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification
 #print axioms lattice_to_wightman
 
 /-- **STRENGTHENED UNCONDITIONAL lattice_to_wightman — OPEN (s439).**
 
     The witness-depth strengthening of `lattice_to_wightman_unconditional`
-    above. The original companion is genuine-proved via the principled
+    above. The original companion is axiom-discharged via the principled
     Mathlib-debt axiom `os_reconstruction_with_mass_gap_and_nontriviality_axiom`,
     but its proof goes through the *trivial vacuum placeholder* `ymOSTheory`
     (Schwinger functions identically zero), which trivially satisfies the
@@ -1763,7 +1782,7 @@ theorem lattice_to_wightman_unconditional {G : Type*}
     zero. The full Clay-Millennium content lives in this strengthened
     statement; the original companion captures only the structural shape.
 
-    Companion to the genuine `lattice_to_wightman_unconditional` and the
+    Companion to the axiom-discharged `lattice_to_wightman_unconditional` and the
     conditional-form `lattice_to_wightman` above. Tagged
     `honest-unconditional` in `.sorry-db`.
 

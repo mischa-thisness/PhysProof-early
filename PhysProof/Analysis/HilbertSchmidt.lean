@@ -165,8 +165,9 @@ Tr(ρ²) < ∞, and to integral operators with square-integrable kernels.
 -- including genuine HS operators) satisfied it — the predicate encoded only
 -- finite-dimensionality of H. The Summable form below is the genuine
 -- Hilbert-Schmidt condition. Cost of the fix: `hilbertSchmidt_isCompact` no
--- longer follows from the finite-dimensionality shortcut and is reopened as an
--- honest sorry.
+-- longer followed from the finite-dimensionality shortcut and was reopened as
+-- a sorry; it was proved 2026-06-12 (session 649) by finite-rank approximation
+-- (see its docstring).
 
 Reference: Reed & Simon, Methods of Modern Math. Physics I, Def. VI.22;
 Simon, Trace Ideals, Def. 2.1. -/

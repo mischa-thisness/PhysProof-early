@@ -7,12 +7,15 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 The singular potential is controlled by the existing three-dimensional Hardy
 inequality. Directional derivatives of Schwartz functions remain Schwartz.
 This establishes an actual domain obligation for the fixed hydrogen operator
-construction; self-adjointness and the Schwartz core remain open.
+construction. Self-adjointness is not proved here: `coulombOperator_isSelfAdjoint`
+(CoulombResolvent) proves it for the full-domain operator, and
+`coulombSchwartz_graph_closure` (CoulombRealization) proves the Schwartz core
+as a graph-closure identity.
 
 PLAIN: The potential becomes singular at the nucleus. Hardy's inequality
 controls the total squared output using the wave function's squared gradient.
-This makes the operator's test inputs meaningful; it does not yet produce
-a self-adjoint time-evolution generator.
+This makes the operator's test inputs meaningful. The self-adjoint operator
+itself is constructed and certified in later files, not here.
 PLG confidence: 94 — the estimate is exact, but says nothing here about dynamics.
 -/
 noncomputable section

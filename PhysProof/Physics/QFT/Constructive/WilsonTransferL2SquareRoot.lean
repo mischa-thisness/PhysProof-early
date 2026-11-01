@@ -15,6 +15,15 @@ The order here is Mathlib's Loewner order on bounded Hilbert-space operators.
 The underlying kernel is the side-four Wilson weight under probability Haar,
 without partition-function normalization. This construction does not identify
 physical time evolution or assert a spectral gap or a continuum limit.
+
+About `transfer ν hβ` at a general coupling, the theorems here use only that it is positive
+(hence self-adjoint) and has norm at most one; every other fact they take from `WilsonTransferL2`
+concerns the β = 0 operator, the rank-one orthogonal projection onto the constant state
+`unitState ν`, or `unitState ν` itself. No theorem here assumes `0 < β`, and since both properties
+also hold at `β = 0`, none separates `β > 0` from `β = 0`. For no `β > 0` does this module or
+`WilsonTransferL2` show that `transfer ν hβ ≠ vacuumProj ν` or that `fluctuationTransfer ν hβ ≠ 0`,
+and neither file decides, for any `β > 0`, whether `transfer ν hβ` maps `unitState ν` into its own
+span (at `β = 0` it fixes `unitState ν`: `vacuumProj_unitState`).
 -/
 
 noncomputable section
@@ -610,8 +619,10 @@ The projections `vacuumProj` and `fluctuationProj` (and `fluctuationTransfer` be
 relative to `β = 0`: `vacuumProj ν := transfer ν (le_refl 0)` is the β = 0 rank-one orthogonal
 projection onto the constant Haar unit state `unitState ν`, and `fluctuationProj ν := 1 - vacuumProj ν`
 is the complementary orthogonal projection onto mean-zero states. At `β > 0`, `transfer ν hβ` is
-not normalized and is not shown to preserve `unitState ν`, so `fluctuationTransfer` is a compression
-to the β = 0 mean-zero subspace rather than a restriction to an invariant subspace. What earlier
+defined without partition-function normalization, and nothing here shows that it maps `unitState ν`
+into its own span, so `fluctuationTransfer` is taken as the compression to the β = 0 mean-zero
+subspace; whether that subspace is invariant under `transfer ν hβ` at `β > 0` (which would make the
+compression a restriction) is not decided here. What earlier
 notes called a "projection gap" or "strong-coupling mass gap" at `β = 0` is simply idempotence of
 the β = 0 rank-one projection (`T_0^(n+1) = vacuumProj ν` and `T_0^(n+1) (fluctuationProj ν f) = 0`).
 For general `β ≥ 0`, log-convexity of the reflection Gram operator propagates any `n`-th power
@@ -764,11 +775,12 @@ theorem sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le {β : ℝ} (hβ : 
 /-! ## Compression of the reflection Gram operator to the β = 0 mean-zero subspace
 
 Expressing the β = 0 projection `vacuumProj ν` as the rank-one projection onto `unitState ν`
-identifies `‖fluctuationProj ν f‖²` with the Haar variance `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. Because
-`vacuumProj` and `fluctuationProj` are defined relative to `β = 0` and `transfer ν hβ` does not
-preserve `unitState ν` at `β > 0`, the operator
-`fluctuationTransfer ν hβ := fluctuationProj ν * transfer ν hβ * fluctuationProj ν` is a compression
-of the reflection Gram operator at `β > 0` (not a restriction to an invariant subspace). It is a
+identifies `‖fluctuationProj ν f‖²` with the Haar variance `‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. The
+operator `fluctuationTransfer ν hβ := fluctuationProj ν * transfer ν hβ * fluctuationProj ν` is the
+compression of the reflection Gram operator to the β = 0 mean-zero subspace. `vacuumProj` and
+`fluctuationProj` are defined relative to `β = 0`, and nothing here shows that `transfer ν hβ` maps
+`unitState ν` into its own span at `β > 0`, so whether this compression is a restriction to an
+invariant subspace at `β > 0` is not decided here. It is a
 self-adjoint positive contraction that vanishes at `β = 0` by idempotence of the β = 0 rank-one
 projection, annihilates `unitState ν`, and satisfies
 `Re ⟪fluctuationProj ν f, T_β^n (fluctuationProj ν f)⟫ ≤ ‖f‖² - ‖⟪unitState ν, f⟫_ℂ‖²`. -/
@@ -831,8 +843,9 @@ theorem norm_fluctuationProj_le (f : State N ν) :
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h
 
 /-- Compression of the reflection Gram operator `transfer ν hβ` to the β = 0 mean-zero subspace
-`fluctuationProj ν`. Because `vacuumProj` and `fluctuationProj` are defined relative to `β = 0`,
-this is a compression at `β > 0` rather than a restriction to an invariant subspace. -/
+`fluctuationProj ν`. `vacuumProj` and `fluctuationProj` are defined relative to `β = 0`, and
+invariance of that subspace under `transfer ν hβ` at `β > 0` is not shown here, so this is not
+shown to be a restriction to an invariant subspace at `β > 0`. -/
 def fluctuationTransfer {β : ℝ} (hβ : 0 ≤ β) : State N ν →L[ℂ] State N ν :=
   fluctuationProj (N := N) ν * transfer (N := N) ν hβ * fluctuationProj (N := N) ν
 
@@ -1034,8 +1047,11 @@ theorem fluctuationTransfer_apply_eq_zero_iff_sqrtTransfer_fluctuationProj_eq_ze
 /-- **Nullspace equivalence of `fluctuationTransfer` with `transfer` on `fluctuationProj`:**
 compressing `transfer ν hβ (fluctuationProj ν f)` by `fluctuationProj ν` has the same kernel as
 `transfer ν hβ` on `fluctuationProj ν f` (`fluctuationTransfer ν hβ f = 0 ↔ transfer ν hβ (fluctuationProj ν f) = 0`).
-Note that `fluctuationTransfer` is a compression at `β > 0`, so `(fluctuationTransfer ν hβ)^n` is
-not `fluctuationProj ν * (transfer ν hβ)^n * fluctuationProj ν`. -/
+Since invariance of the mean-zero subspace under `transfer ν hβ` is not shown at `β > 0`, nothing
+here identifies `(fluctuationTransfer ν hβ)^n` with
+`fluctuationProj ν * (transfer ν hβ)^n * fluctuationProj ν` for `n ≥ 2` at `β > 0`. At `n = 1` the
+two agree by definition, and at `β = 0` both vanish for every `n ≥ 1` (`fluctuationTransfer_zero`,
+`transfer_zero_pow_succ_fluctuationProj`). -/
 theorem fluctuationTransfer_apply_eq_zero_iff_transfer_fluctuationProj_eq_zero
     {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
     fluctuationTransfer ν hβ f = 0 ↔
@@ -1157,7 +1173,12 @@ theorem norm_fluctuationTransfer_pow_apply_succ_le {β : ℝ} (hβ : 0 ≤ β)
 #check fluctuationTransfer_apply_eq_zero_iff_transfer_fluctuationProj_eq_zero
 #check re_inner_fluctuationTransfer_pow_two_mul_self_eq_norm_sq
 
--- Concrete SU(2) controls cover interacting coupling, normalization and uniqueness's premise.
+-- Concrete SU(2) instances. The β = 1 examples instantiate general-β theorems and do not
+-- separate β = 1 from β = 0. The β = 0 examples show that the bound `‖sqrtTransfer‖ ≤ 1` is
+-- attained, that `-transfer ν (le_refl 0)` is not positive (with `neg_transfer_zero_mul_self`,
+-- this shows the positivity premise of `sqrtTransfer_unique` is needed), that `T_0^(n+1)`
+-- annihilates mean-zero states, and that `fluctuationTransfer` vanishes at β = 0. One more
+-- example checks the split `‖f‖² = ‖vacuumProj ν f‖² + ‖fluctuationProj ν f‖²`.
 example : (sqrtTransfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num)).IsPositive :=
   sqrtTransfer_isPositive (0 : Fin 4) (by norm_num)
 

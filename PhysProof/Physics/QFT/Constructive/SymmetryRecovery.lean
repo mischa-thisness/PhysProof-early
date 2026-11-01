@@ -6,7 +6,7 @@ difficulty: hard
 blocks: continuum
 blockedBy: lattice, wilson
 desc: Lattice breaks rotation/translation but preserves gauge invariance exactly; continuum limit a→0 recovers full Poincaré covariance
-relevance: The formal answer to "digital physics can't handle continuous symmetries." The lattice is a computational tool, not an ontology. Gauge invariance is exact at every lattice spacing (proved in LatticeGaugeTheory.lean). Rotation and translation emerge as a→0. This is Wilson's (1974) fundamental insight.
+relevance: PhysProof's answer (documentary; summary is an axiom-asserted placeholder) to "digital physics can't handle continuous symmetries." The lattice is a computational tool, not an ontology. Gauge invariance is exact at every lattice spacing (proved in LatticeGaugeTheory.lean). Rotation and translation emerge as a→0. This is Wilson's (1974) fundamental insight.
 diffRationale: Hard. The gauge invariance part is already proved. The continuum recovery theorems require relating Wilson action to continuum YM action via Taylor expansion of plaquette variables. The Poincaré recovery is a type-signature-level statement about the continuum limit.
 integrity: 100
 findings: 0
@@ -33,8 +33,10 @@ recovered in the continuum limit a → 0 via Osterwalder-Schrader
 reconstruction, which promotes Euclidean covariance to full Poincaré
 covariance.
 
-This file is the formal answer to the criticism: "How does discrete
-physics reconcile with continuous symmetries?" It doesn't need to,
+This file records PhysProof's answer to the criticism (its summary is an
+axiom-asserted placeholder; gauge invariance and the OS1 vanishing rate are
+proved): "How does discrete physics reconcile with continuous
+symmetries?" It doesn't need to,
 because the lattice is a *regularization tool*, not an ontological
 claim about discrete spacetime.
 
@@ -45,9 +47,12 @@ claim about discrete spacetime.
 * `gauge_invariance_is_exact` — delegates to proved
   `wilsonAction_gauge_invariant`
 * `wilsonAction_classical_limit` — Wilson → continuum YM as a → 0
-  (True placeholder — needs continuum gauge field definition)
+  (opaque placeholder, assumed by axiom
+  `WilsonActionClassicalLimitHolds.placeholder` — needs continuum gauge
+  field definition)
 * `continuum_limit_implies_poincare` — continuum limit ⇒ Poincaré
-  covariance (True placeholder — needs OS reconstruction)
+  covariance (opaque placeholder, assumed by axiom
+  `ContinuumLimitImpliesPoincareHolds.placeholder` — needs OS reconstruction)
 * `it_from_bit_handles_continuous_symmetries` — summary defense
 
 ## Physics context
@@ -60,10 +65,10 @@ reconciling with several continuous symmetries." PhysProof's response:
    (`wilsonAction_gauge_invariant`, `plaquetteVariable_gauge_transform`)
 2. **Rotation/translation: BROKEN then RECOVERED** — the lattice breaks
    SO(d) to the hypercubic group and ℝ^d to ℤ^d, but the continuum
-   limit a → 0 restores both
-3. **The lattice is a tool, not an ontology** — this is the standard
-   approach endorsed by the Clay Mathematics Institute for the
-   Millennium Prize problem
+   limit a → 0 is expected to restore both (not proved here:
+   `continuum_limit_implies_poincare` is an axiom-asserted placeholder)
+3. **The lattice is a tool, not an ontology** — lattice regularisation
+   is a standard route in the literature (Wilson 1974; Jaffe & Witten 2000)
 
 ## References
 
@@ -145,8 +150,12 @@ Yang-Mills, a feature confirmed in lattice QCD simulations where rotational inva
 observed to restore at sub-percent levels for lattice spacings below 0.1 fm. The file
 contains no open sorry tokens: the quantitative convergence theorems (nonnegativity, the
 bound os1VanishingRate < 1, and the limit to zero) and gauge invariance are fully proved,
-but two results -- wilsonAction_classical_limit and continuum_limit_implies_poincare --
-carry True placeholders rather than their intended type signatures, awaiting a continuum
+but three results -- wilsonAction_classical_limit, continuum_limit_implies_poincare and
+it_from_bit_handles_continuous_symmetries -- are opaque placeholder propositions asserted by
+named axioms (WilsonActionClassicalLimitHolds.placeholder,
+ContinuumLimitImpliesPoincareHolds.placeholder,
+ItFromBitHandlesContinuousSymmetriesHolds.placeholder) rather than their intended type
+signatures, awaiting a continuum
 gauge field definition and the connection between ContinuumLimitExists and
 Osterwalder-Schrader reconstruction that would link lattice convergence to Poincare
 covariance of the reconstructed Wightman theory.
@@ -504,20 +513,27 @@ theorem os1VanishingRate_tendsto_zero :
 
 -- @audit severity=info category=true-placeholder
 -- Reason: summary theorem — real content is in gauge_invariance_is_exact
--- (proved!) and continuum_limit_implies_poincare (True placeholder).
-/-- **PhysProof's defense against the "continuous symmetry" criticism.**
+-- (proved) and continuum_limit_implies_poincare (opaque placeholder, axiom-discharged).
+/-- **Opaque placeholder: PhysProof's answer to the "continuous symmetry"
+criticism (documentary).**
 
 Digital physics critics argue: "discrete models can't handle continuous
 symmetries like rotation, translation, Lorentz invariance, and gauge
 invariance."
 
-PhysProof's response (formalized):
-1. Gauge invariance is EXACT on the lattice (`wilsonAction_gauge_invariant`)
-2. The lattice is a TOOL, not an ontology — we take a → 0
-3. The continuum limit recovers full Poincaré covariance (via OS reconstruction)
-4. This is the STANDARD approach endorsed by the Clay Institute
+Intended response, with its status here:
+1. Gauge invariance is exact on the lattice: proved
+   (`wilsonAction_gauge_invariant`, `gauge_invariance_is_exact`)
+2. The lattice is a tool, not an ontology; we take a → 0 (methodological,
+   not a theorem)
+3. The continuum limit recovers full Poincaré covariance via OS
+   reconstruction: not proved, because `continuum_limit_implies_poincare` is
+   itself an axiom-discharged opaque placeholder
+4. Lattice regularisation is a standard route in the literature
+   (Wilson 1974; Jaffe & Witten 2000): commentary
 
-The lattice is the microscope, not the specimen.
+This proposition states none of 1-4. It is asserted by the axiom
+`ItFromBitHandlesContinuousSymmetriesHolds.placeholder`.
 
 Reference: Wilson, Phys. Rev. D 10 (1974);
 Jaffe & Witten, Clay Millennium Problem Statement (2000).

@@ -47,15 +47,31 @@ information-theoretic self-reference form a coherent mathematical framework.
 
 * `grand_unified_proof_su5` — SU(5) Georgi-Glashow capstone
 * `grand_unified_proof_spin10` — Spin(10) capstone
-* `mass_gap_implies_gut_mass_gap` — mass gap for G implies mass gap for SM subgroup
+* `mass_gap_universality` — a mass gap for every compact simple G gives the QCD, SU(5) and Spin(10)
+  mass gaps
 * `grand_unified_bootstrap` — the self-referential closure
 
 ## Status
 
-This is the ultimate target of the PhysProof project. Most theorems
-here are sorry'd because they depend on unsolved problems (primarily
-the Millennium Prize Problem). But the TYPE SIGNATURES are precise —
-they formalize what "grand unified proof" means.
+This is the ultimate target of the PhysProof project. No theorem here
+uses `sorry`. The four capstones `grand_unified_proof_su5`,
+`grand_unified_proof_spin10`, `mass_gap_universality` and
+`grand_unified_bootstrap` are conditional form (specification, not
+proof): each takes the Yang-Mills mass gap (the Millennium Prize
+Problem) as a hypothesis. Their `_unconditional` companions discharge
+the mass-gap conjuncts through
+`yang_mills_existence_and_mass_gap_unconditional`, which rests on the
+axiom `constructive_yang_mills_existence_axiom`.
+`grand_unified_bootstrap_unconditional` also replaces the opaque
+`BekensteinVerificationBoundHolds` conjunct by a Bekenstein-shape
+inequality witnessed at the floor (see its VACUITY note), so it does not
+use that axiom. All eight also depend
+on the axiom `compact_simple_classification`; the two Spin(10) theorems also
+depend on `inclPS_Spin10`, `inclSU5_Spin10`, `baez_huerta_commutative_axiom`
+and `Spin10SpinorAnomalyFreeHolds.placeholder`. The file itself declares
+one axiom, `BekensteinVerificationBoundHolds.placeholder`, used in this
+file only by `grand_unified_bootstrap`. The TYPE
+SIGNATURES formalize what "grand unified proof" means.
 -/
 
 /- NARRATIVE
@@ -115,8 +131,10 @@ namespace PhysProof
 /-!
 ### Bridge: SpecialUnitaryGroup n ≃* ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)
 
-PhysProof's `SpecialUnitaryGroup n` (defined in MatrixLieGroup.lean) carries the
-proved `CompactSimpleLieGroup` instance from CompactSimple.lean. The GUT files use
+PhysProof proves `CompactSimpleLieGroup (SpecialUnitaryGroup n)` for `2 ≤ n` as
+`instCompactSimpleLieGroupSU n hn` in SOConnectivity.lean (`SpecialUnitaryGroup n`
+is defined in MatrixLieGroup.lean); it is a `def` taking `hn : 2 ≤ n` explicitly,
+not a registered instance. The GUT files use
 Mathlib's `Matrix.specialUnitaryGroup (Fin n) ℂ`. These are subtypes of the same
 matrix type with propositionally equivalent predicates:
 
@@ -174,9 +192,14 @@ theorem suEquiv_one (n : ℕ) :
 /-- Transfer `CompactSimpleLieGroup` from `SpecialUnitaryGroup n` to
     `Matrix.specialUnitaryGroup (Fin n) ℂ` via the `MulEquiv`/homeomorphism bridge.
 
-    All fields except `noSmallSubgroups` are fully proved in CompactSimple.lean.
-    The `noSmallSubgroups` field remains sorry'd there (topology mismatch blocker),
-    so it propagates here as 1 sorry per instance (vs. the previous 6 per instance). -/
+    `topGroup` is proved directly on the Mathlib subtype (continuity of matrix
+    multiplication and of conjugate transpose). `compact`, `connected` and `t2`
+    are carried over from `SpecialUnitaryGroup n` through `suHomeomorph`/`suEquiv`.
+    `non_abelian`, `simple` and `noSmallSubgroups` are transferred from the
+    in-house definition `instCompactSimpleLieGroupSU n hn` (SOConnectivity.lean;
+    a `def` with the bound `hn` explicit, not a registered instance).
+    No field uses `sorry`. `#print axioms` lists only `propext`,
+    `Classical.choice` and `Quot.sound`. -/
 -- Keep the dimension bound explicit; the concrete SU3 and SU5 instances below
 -- register their structures through this constructor.
 def instCompactSimpleLieGroupSU_mathlib (n : ℕ) (hn : 2 ≤ n) :
@@ -585,13 +608,13 @@ theorem grand_unified_bootstrap :
 ### Axiom audit trail
 -/
 
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification
 #print axioms grand_unified_proof_su5
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification,inclPS_Spin10,inclSU5_Spin10,baez_huerta_commutative_axiom,Spin10SpinorAnomalyFreeHolds.placeholder
 #print axioms grand_unified_proof_spin10
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification
 #print axioms mass_gap_universality
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,BekensteinVerificationBoundHolds.placeholder
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification,BekensteinVerificationBoundHolds.placeholder
 #print axioms grand_unified_bootstrap
 
 -- ============================================================

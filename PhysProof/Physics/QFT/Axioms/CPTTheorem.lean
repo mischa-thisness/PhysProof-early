@@ -122,7 +122,9 @@ regardless of the C, P, T labels on the fields.
 ## Main definitions
 
 - `CPTOperator` : antiunitary involution implementing CPT
-- `cpt_theorem` : existence of CPT operator for any Wightman theory
+- `cpt_theorem` : conditional form (specification, not proof): returns a
+  supplied CPT operator with vacuum invariance, domain preservation and
+  translation intertwining
 - `cpt_implies_equal_masses` : existence of a translation-intertwining CPT
   operator (conditional form). Note the name over-promises relative to the
   type: mass equality is the *physical reading* of this intertwining, argued
@@ -331,18 +333,26 @@ theorem CPTOperator.surjective {H : Type*} [NormedAddCommGroup H]
 
 /-! ### The CPT Theorem -/
 
-/-- **The CPT Theorem** (Jost 1957, Lüders 1954)
+/-- **The CPT theorem (Jost 1957, Lüders 1954) -- conditional form
+    (specification, not proof).**
 
-    For any Wightman theory, there exists an antiunitary involution Θ (the CPT
-    operator) such that:
+    The operator `Θ` and its three properties are hypotheses, and the proof
+    returns them (`⟨Θ, h_vac, h_dom, h_intertwine⟩`). The statement records
+    three properties of a `CPTOperator` (an antiunitary involution) for `qft`:
 
     1. **Vacuum invariance:** ΘΩ = Ω
     2. **Domain preservation:** Θ maps the common domain D to itself
-    3. **Field transformation:** Θ φ_α(f) Θ⁻¹ = ε_α φ̄_α(f_CPT)
-       where ε_α = (-1)^{2s_α} depends on the spin, φ̄ is the conjugate field,
-       and f_CPT(x) = f(-x) is the CPT-reflected test function
+    3. **Translation intertwining:** Θ U(a,1) = U(-a,1) Θ on D
 
-    ## Proof strategy (Jost 1957)
+    The field transformation law Θ φ_α(f) Θ⁻¹ = ε_α φ̄_α(f_CPT) (with
+    ε_α = (-1)^{2s_α}, φ̄_α the conjugate field, and f_CPT(x) = conj(f(-x)),
+    the conjugation coming from antilinearity) is NOT part of this statement.
+    The hypothesis-free `cpt_theorem_unconditional` obtains the conclusion
+    from `jost_cpt_theorem`, which rests on
+    `wightman_forward_tube_analyticity_axiom` and
+    `wightman_reconstruction_antiunitary_axiom`.
+
+    ## Proof strategy of the classical theorem (Jost 1957) -- not formalized here
 
     The proof proceeds in four steps:
 
@@ -1612,20 +1622,21 @@ theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq 
     Companion to the conditional-form `cpt_theorem` above (session 247).
 
     **Session 250 / 344 status.** The supporting `jost_cpt_theorem` is
-    now a **theorem** (session 344), derived from four sub-axioms
-    `wightman_forward_tube_analyticity_axiom`,
-    `bargmann_hall_wightman_extension_axiom`,
-    `jost_point_total_reflection_axiom`, and
+    now a **theorem** (session 344) chaining the Jost ingredients A-D; since
+    session 346, B (`bargmann_hall_wightman_extension_axiom`) and C
+    (`jost_point_total_reflection_axiom`) are theorems despite their names, so
+    its axioms are `wightman_forward_tube_analyticity_axiom` and
     `wightman_reconstruction_antiunitary_axiom`. The decomposition
     exposes one named retirement referent per Jost-proof ingredient
     while leaving this companion's proof shape unchanged: it still
-    invokes `jost_cpt_theorem` (now the theorem version) and adds
-    structural work via `CPTOperator.preserves_norm`. Closing this
-    companion directly via the four sub-axioms would still be honest,
+    invokes `jost_cpt_theorem` (now the theorem version) and derives an
+    unused `CPTOperator.preserves_norm` fact (decorative; see
+    CLASSIFICATION below). Closing this companion directly via the
+    ingredients A-D would still be honest,
     but was deliberately deferred to keep the session-344 commit
     minimal. The companion `cpt_implies_equal_masses_unconditional`
     below IS closed from `jost_cpt_theorem` via an honest existential
-    weakening (now indirectly through the four sub-axioms). -/
+    weakening (now indirectly through the two remaining axioms). -/
 theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FieldIndex H) :
@@ -1682,13 +1693,15 @@ theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [Dec
 
 /-! ### Consequences of CPT -/
 
-/-- **CPT implies equal masses for particle and antiparticle.**
+/-- **CPT translation intertwining -- conditional form (specification, not proof).**
 
-    If Θ is the CPT operator constructed by `cpt_theorem`, then Θ intertwines
-    translations: Θ U(a,1) v = U(-a,1) (Θ v). This is a direct extraction
-    from the third conjunct of `cpt_theorem`.
+    The operator `Θ` and its intertwining property are hypotheses, and the
+    proof returns them (`⟨Θ, h_intertwine⟩`); `cpt_theorem` is not used and
+    nothing about masses is stated. The conclusion is only that some CPT
+    operator satisfies Θ U(a,1) v = U(-a,1) (Θ v) on the common domain.
 
-    At the infinitesimal level, the intertwining gives Θ P_μ Θ⁻¹ = P_μ
+    Physical background (not formalized here): at the infinitesimal level,
+    the intertwining gives Θ P_μ Θ⁻¹ = P_μ
     (antiunitarity conjugates i, flipping the sign of the generator while
     also flipping the translation direction — net = identity). Therefore
     M² = P_μ P^μ commutes with Θ, and CPT-conjugate states live on the
@@ -1703,9 +1716,9 @@ theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [Dec
     **Note on circularity (session 151):** The intertwining property is NOT
     derivable from the abstract `CPTOperator` structure (antilinear + antiunitary
     + involution). It is an additional property of the *specific* Θ constructed
-    by Jost's method. Therefore this theorem extracts the intertwining from
-    `cpt_theorem`'s existential, rather than attempting to derive it from
-    the abstract structure.
+    by Jost's method. It is therefore taken as a hypothesis here;
+    `cpt_implies_equal_masses_unconditional` extracts it from
+    `jost_cpt_theorem` (axiom-backed).
 
     **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
 theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex]
@@ -1719,24 +1732,29 @@ theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex]
       qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v)) :
     ∃ (Θ : CPTOperator H),
       /- Θ intertwines translations: Θ U(a,1) = U(-a,1) Θ on D.
-         This implies [M², Θ] = 0, hence equal masses. -/
+         Physically this would give [M², Θ] = 0, hence equal masses;
+         neither is stated or proved here. -/
       ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
         Θ.toFun (qft.poincareRep (a, 1) v) =
         qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v) :=
   ⟨Θ, h_intertwine⟩
 
-/-- **UNCONDITIONAL CPT implies equal masses.**
+/-- **UNCONDITIONAL CPT translation intertwining (named for its equal-masses reading).**
 
     For any Wightman QFT, there exists a CPT operator intertwining translations
-    on the common domain. This directly entails equal masses for particle and
-    antiparticle by `[M², Θ] = 0`. No CPT operator supplied on input.
+    on the common domain. Physically this would give equal masses for particle
+    and antiparticle via `[M², Θ] = 0`; this theorem states neither `[M², Θ] = 0`
+    nor a mass equality (the related P₀ spectral-window statement is
+    `cpt_preserves_mass_gap`). No CPT
+    operator supplied on input.
 
     Companion to conditional-form `cpt_implies_equal_masses` (session 247),
     closed session 250.
 
-    **Proof.** Honest existential weakening from the Mathlib-debt axiom
-    `jost_cpt_theorem`. The axiom produces a CPT operator `Θ` with three
-    properties (vacuum invariance + domain preservation + translation
+    **Proof.** Existential weakening of `jost_cpt_theorem`, a theorem whose
+    closure rests on `wightman_forward_tube_analyticity_axiom` and
+    `wightman_reconstruction_antiunitary_axiom`. It produces a CPT operator
+    `Θ` with three properties (vacuum invariance + domain preservation + translation
     intertwining); we extract the intertwining alone and rebuild the weaker
     existential — the logical weakening `(∃ x, A x ∧ B x ∧ C x) → (∃ x, C x)`.
 

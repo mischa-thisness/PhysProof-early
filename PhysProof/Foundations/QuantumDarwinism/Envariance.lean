@@ -5,8 +5,8 @@ phase: 9
 difficulty: hard
 blocks: born_rule_from_bits
 blockedBy: qd_density_operator
-desc: Derives the Born rule p = |α|² not as a postulate but as a consequence of the symmetry structure of entangled states. If a system transformation can be "undone" by an environment transformation leaving the global state unchanged, it cannot change probabilities — and the UNIQUE probability rule consistent with this envariance is the Born rule. Completes the quantum Darwinism circle: einselection selects pointer states, decoherence orthogonalizes branches, envariance forces p = |α|².
-relevance: Formalizes Zurek's envariance argument (2005) via Schmidt decomposition (the quantum SVD), the EnvarianceAxiom (envariant transforms preserve probabilities), and three derivation steps: equal coefficients → equiprobable (permutation symmetry), rational coefficients → Born rule (fine-graining), real coefficients → Born rule (continuity). The capstone theorem quantum_darwinism_implies_born_rule bridges einselection + decoherence + envariance into a single chain. Blocks born_rule_from_bits, strengthening the "probability from computation" story.
+desc: Formalizes part of Zurek's envariance argument for the Born rule p = |α|². If a system transformation can be "undone" by an environment transformation leaving the global state unchanged, it cannot change probabilities (assumed, only for permutations of the Schmidt basis that preserve the coefficients, as EnvarianceAxiom; the IsEnvariant predicate is defined but not used to derive it); from this the file proves that equal Schmidt coefficients give equal probabilities 1/d. The unequal-coefficient step is not derived here — the proportionality prob ∝ α² is assumed as FineGrainingAxiom, and normalization then gives p = |α|². Zurek's intended picture: einselection selects pointer states, decoherence orthogonalizes branches, envariance forces p = |α|².
+relevance: Formalizes Zurek's envariance argument (2005) via Schmidt decomposition (the quantum SVD) and the EnvarianceAxiom (coefficient-preserving permutations of the Schmidt basis preserve probabilities). Equal coefficients → equiprobable (permutation symmetry, proved as born_rule_equal_coefficients); the unequal-coefficient step is assumed as FineGrainingAxiom (prob ∝ α²), not derived, and no rational or continuity extension is formalized. The capstone theorem quantum_darwinism_implies_born_rule links a decoherence model's amplitudes to the Schmidt coefficients (hypothesis hsd) and applies born_rule_from_envariance, whose proof does not use the EnvarianceAxiom. Blocks born_rule_from_bits, strengthening the "probability from computation" story.
 diffRationale: Hard. The equal-coefficient case is clean (permutation symmetry). The extension to unequal coefficients requires rational approximation and continuity arguments. The Schmidt decomposition needs Mathlib SVD.
 ref: Zurek (2003, 2005), Barnum (2003)
 url: https://en.wikipedia.org/wiki/Envariance
@@ -42,8 +42,9 @@ with envariance.
 * `SchmidtDecomposition` — |Ψ⟩ = Σ αᵢ |sᵢ⟩|eᵢ⟩ with orthonormal bases
 * `envariance_equal_coefficients` — if all permutations are envariant,
   then all |αᵢ| are equal
-* `born_rule_from_envariance` — p(i) = |αᵢ|² is the unique probability
-  consistent with envariance
+* `born_rule_from_envariance` — p(i) = |αᵢ|² from the assumed
+  proportionality `prob ∝ αᵢ²` (`FineGrainingAxiom`) plus normalization;
+  envariance is not used in its proof
 
 ## The Argument
 
@@ -53,7 +54,8 @@ with envariance.
 3. Envariant transformations cannot change probabilities (they leave
    the global state—and hence all statistics—unchanged)
 4. Therefore, states with equal |αᵢ| have equal probabilities = 1/d
-5. By rational then real extension: p(i) = |αᵢ|²
+5. By rational then real extension: p(i) = |αᵢ|² (not formalized here;
+   the file assumes `prob ∝ αᵢ²` as `FineGrainingAxiom`)
 
 ## Connection to Quantum Darwinism
 
@@ -74,24 +76,27 @@ Envariance is the algebraic core of quantum Darwinism:
 -/
 
 /- NARRATIVE
-This file formalizes Zurek's envariance (environment-assisted invariance) argument, deriving
+This file formalizes Zurek's envariance (environment-assisted invariance) argument, which derives
 the Born rule p = |alpha|^2 not as a postulate but as the unique probability assignment
 consistent with the symmetry structure of entangled quantum states. The derivation proceeds
 through the Schmidt decomposition (the quantum analogue of SVD), which writes any bipartite
 state as |Psi> = sum alpha_i |s_i>|e_i> with orthonormal bases. The IsEnvariant predicate
 captures the key symmetry: a state is envariant under a system transformation U_S if there
-exists an environment transformation U_E such that (U_S tensor U_E)|Psi> = |Psi>. The
+exists an environment transformation U_E such that (U_S tensor U_E)|Psi> = |Psi>. Zurek's
 derivation then proceeds in three steps -- equal coefficients imply equiprobability (by
 permutation symmetry), rational coefficients yield the Born rule (by fine-graining), and
-real coefficients follow by continuity. The capstone quantum_darwinism_implies_born_rule
-chains einselection (pointer state selection), decoherence (environment orthogonalization),
-and envariance (probability forcing) into a single derivation, completing the quantum
-Darwinism circle. This file blocks born_rule_from_bits, strengthening the "probability
-from computation" story at the heart of "It from Bit."
+real coefficients follow by continuity. This file proves the first step
+(born_rule_equal_coefficients) and assumes the outcome of the other two as FineGrainingAxiom
+(prob proportional to alpha_i^2). The capstone quantum_darwinism_implies_born_rule restates
+the result for a decoherence model's amplitudes (via the hypothesis hsd); the EnvarianceAxiom
+is passed along but not used in its proof, so it records Zurek's chain (einselection,
+decoherence, envariance) as a specification rather than deriving it. This file blocks
+born_rule_from_bits, strengthening the "probability from computation" story at the heart of "It from
+Bit."
 -/
 
 /- PLAIN
-Picture an entangled quantum pair as marbles, where each system-marble (top) is tied by a string to exactly one partner-marble in the environment (bottom), and every pairing carries a weight. This file proves you can always untangle any such state into these neat one-to-one pairs whose weights square-sum to one (the **Schmidt decomposition**). Then it shows that if you shuffle the system-marbles and perfectly cancel the shuffle by rearranging their partners — leaving nothing observable changed — the only consistent way to assign odds is the **square** of each weight: the **Born rule**.
+Picture an entangled quantum pair as marbles, where each system-marble (top) is tied by a string to exactly one partner-marble in the environment (bottom), and every pairing carries a weight. This file proves you can always untangle any such state into these neat one-to-one pairs whose weights square-sum to one (the **Schmidt decomposition**). Then it shows that if shuffling the system-marbles and perfectly cancelling the shuffle by rearranging their partners can change no odds, equal weights must get equal odds; and once odds are granted to grow in proportion to the squared weight, they must be exactly the **square** of each weight: the **Born rule**.
 confidence: 66
 breaks: The marbles show pairings, weights, and a cancellable swap, but hide that the Born rule only follows after granting Zurek's envariance + fine-graining as explicit hypotheses, and drop the complex amplitudes and the reduced-density-operator spectral machinery behind the untangling.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1053,22 +1058,21 @@ def FineGrainingAxiom (d : ℕ)
   --  summing to c·α² = prob(i). The grouping is additive.)
   (∃ c : ℝ, ∀ i : Fin d, prob i = c * sd.coefficients i ^ 2)
 
-/-- **The Born rule from envariance.**
+/-- **The Born rule from the fine-graining proportionality hypothesis.**
 
-Under the assumptions:
-1. Probabilities are non-negative and sum to 1
-2. The envariance axiom holds (envariant transforms preserve probabilities)
-3. The fine-graining axiom holds (prob is proportional to αᵢ²)
+What is proved: if `prob` sums to `1` (`hprob_sum`) and the second conjunct
+of `hfine` holds (`∃ c, ∀ i, prob i = c * αᵢ²`), then `prob i = αᵢ²` for
+every `i`: normalization `∑ αᵢ² = 1` (`sd.hcoeff_norm`) forces `c = 1`.
 
-The UNIQUE probability assignment is the Born rule: p(i) = αᵢ².
+The binders `hd`, `hprob_nonneg` and `henv_axiom` are not used and the first
+conjunct of `hfine` is discarded, so envariance plays no role in this proof:
+the proportionality `prob ∝ αᵢ²` is assumed in `FineGrainingAxiom`, and the
+proof only fixes the constant.
 
-**Step 1 (equal coefficients):** If all αᵢ are equal, envariance under
-all permutations implies all p(i) equal, hence p(i) = 1/d.
-(Proved in `born_rule_equal_coefficients`.)
-
-**Step 2 (fine-graining):** The fine-graining axiom gives prob(i) = c · αᵢ²
-for some constant c. Normalization Σ prob(i) = 1 and Σ αᵢ² = 1 force c = 1.
-Therefore prob(i) = αᵢ².
+Zurek's Step 1 (envariance makes equal coefficients equiprobable,
+p(i) = 1/d) is proved separately as `born_rule_equal_coefficients`; the
+fine-graining step that would carry it to unequal (rational, then real)
+coefficients is not formalized in this file.
 
 Reference: Zurek (2005), Theorems 1-3; Barnum (2003). -/
 theorem born_rule_from_envariance {d : ℕ} (hd : 0 < d)
@@ -1102,16 +1106,19 @@ theorem born_rule_from_envariance {d : ℕ} (hd : 0 < d)
 
 /-! ## Part V: Envariance Completes the Quantum Darwinism Circle -/
 
-/-- **Bridge: Einselection + Decoherence + Envariance → Born Rule.**
+/-- **Bridge: the Born rule for a decoherence model's amplitudes, given `FineGrainingAxiom`.**
 
-This connects the three pillars of quantum Darwinism:
+Intended picture (Zurek), connecting the three pillars of quantum Darwinism:
 1. Einselection selects the pointer basis {|sᵢ⟩}
 2. Decoherence orthogonalizes environment states, creating a Schmidt
    decomposition |Ψ⟩ = Σ αᵢ|sᵢ⟩|Eᵢ⟩
 3. Envariance on this state implies p(sᵢ) = |αᵢ|²
 
-Together: the Born rule is not a postulate but a CONSEQUENCE of
-einselection, decoherence, and the structure of entanglement.
+In this file the chain is: `hsd` identifies Schmidt coefficients with
+amplitude norms, and `born_rule_from_envariance` fixes the constant in the
+assumed proportionality `prob ∝ αᵢ²` (`FineGrainingAxiom`). The Born-rule
+shape is therefore an input (through `hfine`), not a consequence;
+`henv_axiom`, `hprob_nonneg` and `hd` are passed on but not used.
 
 Reference: Zurek (2009), §3; Zurek (2022), §4. -/
 theorem quantum_darwinism_implies_born_rule

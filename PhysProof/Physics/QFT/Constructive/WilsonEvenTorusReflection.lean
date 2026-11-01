@@ -56,9 +56,15 @@ corresponding to Stage C (`C0-even-torus-site-RP`) of `road-2026-10-13-001`:
      closed-half observable valid on any even torus `Edge d (2 * m)` (`[NeZero m]`),
      instantiated at `d = 4, m = 3` (`L = 6` torus).
 
-4. **Exact Compatibility with `L = 4` (`m = 2`) and Odd-$L$ (`L = 2 * m + 1`) Obstruction:**
-   - `boundaryEven_two_iff`, `positiveEven_two_iff`, `closedPositiveEven_two_eq`: exact
-     equivalence with the `L = 4` predicates in `WilsonReflectionPositivity.lean`.
+4. **Link-Predicate Compatibility at `d = 4, L = 4` and Odd-$L$ (`L = 2 * m + 1`) Obstruction:**
+   - `boundaryEven_two_iff`, `positiveEven_two_iff`, `closedPositiveEven_two_eq`: at
+     `d = 4, m = 2`, `BoundaryEven 2 ν`, `PositiveEven 2 ν` and `ClosedPositiveEven 2 ν` coincide
+     with the link predicates `Boundary ν`, `Positive ν` and `ClosedPositive ν` of
+     `WilsonReflectionPositivity.lean`. The plaquette predicates `BoundaryPlaq` and `PositivePlaq`
+     are not compared with `BoundaryPlaqEven 2` and `PositivePlaqEven 2`. The side-4 theorem
+     `WilsonReflectionPositivity.scalar_reflection_positive` keeps its own parallel proof; it is
+     not derived here, although it follows in one step from `scalar_reflection_positive_even` by
+     rewriting with `closedPositiveEven_two_eq`.
    - `reflectEdge_antipodalNormalEdgeOdd`, `reflectConfig_antipodalNormalEdgeOdd`, and
      `no_disjoint_normal_link_partition_odd`: on any odd torus `Edge d (2 * m + 1)`, the
      antipodal normal link at $x_\nu = m$ satisfies `-m - 1 = m \pmod{2m+1}`, so `reflectEdge ν`
@@ -737,7 +743,7 @@ theorem linkTraceEven_reflected_nonneg [NeZero m] (ν : Fin d) (β : ℝ) :
   exact scalar_reflection_positive_even ν β _ (continuous_linkTraceEven ν).measurable
     ⟨M, hM⟩ (linkTraceEven_dependsOn ν)
 
-/-! ## Section 6: Exact Compatibility with `L = 4` (`d = 4, m = 2`) -/
+/-! ## Section 6: Link-Predicate Compatibility with `L = 4` (`d = 4, m = 2`) -/
 
 /-- At `d = 4, m = 2` (`2 * 2 = 4`), `BoundaryEven 2` coincides with `Boundary`. -/
 theorem boundaryEven_two_iff (ν : Fin 4) (e : Edge 4 4) :

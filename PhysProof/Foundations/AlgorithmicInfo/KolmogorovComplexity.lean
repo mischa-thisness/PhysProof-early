@@ -5,9 +5,9 @@ phase: 9
 difficulty: medium
 blocks: algorithmic_probability, martin_lof_randomness
 blockedBy: bf_it_from_bit, bf_turing_complete
-desc: Kolmogorov complexity K(x) — the shortest description length, its non-dependence on string length (weak incomputability; full incomputability unformalized), and the invariance theorem
-relevance: The BF gap detector is 95 characters — a concrete upper bound on K(hasGap). Connects "It from Bit" to information theory: the spectral gap has low descriptive complexity.
-diffRationale: Medium. K(x) definition is clean. Full incomputability would need a halting reduction (not yet formalized); the in-file K_not_computable proves length-independence. Invariance theorem is a standard result. The K_hasGap_bounded theorem is concrete (the BF program IS the witness).
+desc: Kolmogorov complexity K(x) — the shortest description length, its non-dependence on string length (no computability notion; uncomputability under a simulation hypothesis is in KolmogorovUncomputable), and the invariance theorem
+relevance: The BF gap detector is a 102-instruction program, a short description of the gap predicate (not a stated bound on kolmogorovComplexity). Connects "It from Bit" to information theory: the spectral gap has low descriptive complexity.
+diffRationale: Medium. K(x) definition is clean. The in-file K_not_computable proves length-independence only; uncomputability for interpreters that computably simulate Nat.Partrec.Code is K_not_computable_of_simulates in KolmogorovUncomputable.lean. Invariance theorem is a standard result. K_hasGap_bounded is a decide computation of the gap detector AST's top-level node count (29 ≤ 95); it does not mention kolmogorovComplexity.
 ref: Kolmogorov (1965), Chaitin (1966), Li & Vitanyi (2019)
 url: https://en.wikipedia.org/wiki/Kolmogorov_complexity
 links:
@@ -36,25 +36,28 @@ foundation of algorithmic information theory.
 ## Main definitions
 
 * `kolmogorovComplexity` — K_U(x) relative to a universal interpreter U
-* `K_hasGap_bounded` — K(hasGap) ≤ 95 (the BF program is the witness)
-* `K_not_computable` — K is not a function of string length alone (full halting-reduction uncomputability not yet formalized; see Note above the theorem)
+* `K_hasGap_bounded` — the gap detector AST has ≤ 95 top-level nodes (29; the flat program is 102
+  instructions; no `kolmogorovComplexity` in the statement)
+* `K_not_computable` — K is not a function of string length alone; there is no computability notion
+  in its type (a `Computable` form under a simulation hypothesis is `K_not_computable_of_simulates`
+  in `KolmogorovUncomputable.lean`; see the theorem's docstring)
 * `invariance_theorem` — K is machine-independent up to a constant
 
 ## Connection to "It from Bit"
 
-The BF gap detector program in `GapDetector.lean` is 95 characters.
-This program IS a description of the spectral gap predicate — it
-witnesses that K(hasGap) ≤ 95. The spectral gap, a deep physical
+The BF gap detector program in `GapDetector.lean` has 102 instructions.
+This program is a description of the spectral gap predicate; no bound on
+`kolmogorovComplexity` is stated from it. The spectral gap, a deep physical
 property, has LOW descriptive complexity. This is Wheeler's insight
 quantified: the "it" (spectral gap) is compressible into very few "bits."
 
 ## Connection to Yang-Mills
 
 The Yang-Mills mass gap problem asks: does the Hamiltonian have a gap?
-If it does, its finite approximations have gaps detectable by our 95-char
-BF program. The Kolmogorov complexity of "Yang-Mills has a mass gap"
-is therefore bounded — the question itself is simple, even if the answer
-is hard.
+If it does, its finite approximations have gaps detectable by our
+102-instruction BF program. Informally, the Kolmogorov complexity of
+"Yang-Mills has a mass gap" is therefore bounded — the question itself is
+simple, even if the answer is hard. No such bound is stated in Lean.
 
 ## References
 
@@ -144,15 +147,19 @@ namespace PhysProof
 
 We define Kolmogorov complexity relative to a "universal interpreter" —
 a partial function from programs (natural numbers) to outputs (lists of UInt8).
-The BF interpreter is our concrete reference machine. -/
+A BF reference machine is intended; `bfInterpreter` below is a placeholder. -/
 
 /-- A universal interpreter: a partial function from program descriptions
 (encoded as natural numbers) to outputs (byte lists).
 
-In the standard theory, U is a universal Turing machine. Here we use
-a slightly more general formulation: any partial function from ℕ to
-`List UInt8` that is "universal" in the sense that it can simulate
-any other interpreter (up to a constant overhead in description length).
+In the standard theory, U is a universal Turing machine. Here the structure
+is only a partial function from ℕ to `List UInt8`. It has no universality
+field, so every such function is a `UniversalInterpreter` (including the
+placeholder `bfInterpreter` and `auxInterp` below). Universality is assumed
+as a hypothesis where it is needed: mutual `CanSimulate` in
+`invariance_theorem`, surjectivity (`UniversalInterpreter.IsUniversal`) in
+`MartinLofRandomness.lean`, and simulation of `Nat.Partrec.Code` in
+`KolmogorovUncomputable.K_not_computable_of_simulates`.
 
 Reference: Li & Vitanyi (2019), Definition 2.1.1. -/
 structure UniversalInterpreter where
@@ -181,16 +188,14 @@ noncomputable def kolmogorovComplexity (U : UniversalInterpreter)
 
 /-! ## Part II: BF as a Reference Machine
 
-The Brainfuck interpreter from `Interpreter.lean` gives us a concrete
-universal interpreter. We use it to state concrete complexity bounds. -/
+The slot for a Brainfuck reference machine. `bfInterpreter` is a placeholder
+that outputs nothing; no complexity bound in this file is stated at it. -/
 
-/-- The BF interpreter as a universal interpreter.
-
-Given a program number `p`, decode it as a BF instruction list and
-run it on empty input with fuel proportional to `p`.
-
-This is a concrete instantiation — not truly universal without the
-Turing completeness proof, but it suffices for stating bounds. -/
+/-- The slot for the BF interpreter, currently a placeholder: `eval` returns
+`none` for every program, so `kolmogorovComplexity bfInterpreter x = 0` for
+every `x`. The intended version would decode `p` as a BF instruction list and
+run it on empty input with fuel proportional to `p`; that is not implemented,
+and no theorem in the tree is stated at `bfInterpreter`. -/
 noncomputable def bfInterpreter : UniversalInterpreter where
   eval := fun p =>
     -- Decode p as a list of BF instructions (via encoding from ℕ)
@@ -211,7 +216,8 @@ def gapDetectorLength : ℕ := gapDetectorUnaryAST.length
 Construction-tautology disclosure + measurement correction (audit
 2026-07-29): `gapDetectorLength` is defined above as
 `gapDetectorUnaryAST.length`, our own exhibited constant, and
-`native_decide` computes it — a kernel-checked computation over the
+`decide` computes it (since s787; it was `native_decide` before, see the
+proof comment) — a kernel-checked computation over the
 file's own artifact, whose content is the exhibited program itself.
 
 The measure needs care, and the earlier version of this docstring got it
@@ -261,7 +267,9 @@ alone would need `f(1) = 0` and `f(1) = 1` simultaneously.
 computes K_U for a fixed universal U) requires a halting-problem
 reduction or Berry's paradox argument. This formulation captures the
 weaker but still important fact that K is not even a function of
-string length.
+string length. A version under a simulation hypothesis (interpreters that
+computably simulate `Nat.Partrec.Code`, stated on `ℕ` through an injective
+coding) is `K_not_computable_of_simulates` in `KolmogorovUncomputable.lean`.
 
 Reference: Li & Vitanyi (2019), Theorem 2.1.1. -/
 
@@ -309,10 +317,24 @@ The name is historical and kept stable: published surfaces (README,
 `Papers/compression-intelligence` §1/§5/Appendix A,
 `Metatheory/CompressionIntelligence.lean`) reference it by this name and —
 since the s646 audit — disclose this exact caveat wherever they cite it.
-The FULL classical uncomputability theorem (no computable function computes
-`K_U` for a fixed universal `U`, via a halting-problem reduction or
-Berry's-paradox argument) is NOT yet formalized and remains an open target;
-see the Theorem 6 section comment above.
+A statement with `Computable` in its type is proved downstream, in
+`Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean`:
+`KolmogorovUncomputable.K_not_computable_of_simulates` assumes a computable
+index map `s`, an injective coding `d : ℕ → List UInt8`, and that
+`U.eval (s e) = some (d x)` whenever the Mathlib `Nat.Partrec.Code` with
+index `e`, run on input `0`, outputs `x`. Under these hypotheses
+`x ↦ kolmogorovComplexity U (d x)` is not computable; the proof is the
+Berry / Kleene argument (`Nat.Partrec.Code.fixed_point₂`). The simulation is
+a hypothesis because `UniversalInterpreter` has no universality field:
+`general_interpreter_mutant_false` shows that the conclusion does not hold for
+every interpreter (`idInterp`, on the unary coding `dataOf`, is a
+counter-model), and the placeholder `bfInterpreter` above, whose `eval`
+returns `none` for every program, does not satisfy the hypothesis. The
+hypothesis is satisfiable: `codeInterp` with `d = dataOf` and `s = id` meets it
+(`kolmogorovComplexity_codeInterp_not_computable`).
+The statement goes through `d` on `ℕ` because the tree has no
+`Primcodable (List UInt8)` instance; uncomputability on byte strings for a
+fixed universal `U` is not stated in the tree.
 
 Reference: Li & Vitányi (2019), Theorem 2.1.1 (the weaker
 length-independence consequence). -/
@@ -393,8 +415,9 @@ overhead. Given two such universal machines, their complexities agree
 up to that constant.
 
 This is the foundational theorem of Kolmogorov complexity: the choice
-of programming language doesn't matter (up to a constant). It justifies
-using BF as our reference machine.
+of programming language doesn't matter (up to a constant). It would justify
+a BF reference machine once `bfInterpreter` is implemented and shown to
+simulate other interpreters; it is a placeholder now.
 
 **Proof sketch (Li & Vitanyi, Theorem 2.1.1):**
   1. `CanSimulate U₁ U₂ c₁₂` gives `K_{U₁}(x) ≤ K_{U₂}(x) + c₁₂`
@@ -427,21 +450,21 @@ theorem invariance_theorem (U₁ U₂ : UniversalInterpreter)
 
 /-! ## Part IV: Bridge to It from Bit -/
 
-/-- **Bridge 5: The K ≤ 95 witness IS the it_from_bit program.**
+/-- **Bridge 5: the program measured by `K_hasGap_bounded` is the it_from_bit program.**
 
-The program witnessing `K_hasGap_bounded` (K(hasGap) ≤ 95) is
+The program measured by `K_hasGap_bounded` (its AST has 29 ≤ 95 top-level
+nodes; no `kolmogorovComplexity` appears in that statement) is
 `gapDetectorUnaryAST` — the SAME program used in the `it_from_bit`
-meta-theorem. This is not a coincidence: the Kolmogorov complexity
-of a predicate is witnessed by the shortest program computing it,
-and our BF gap detector IS that witness.
+meta-theorem. The statement is the conjunction of those two facts. It does
+not show that this program is the shortest one deciding the gap predicate,
+and it states no bound on `kolmogorovComplexity`.
 
 This connects algorithmic information theory (this file) to the
-It from Bit theorem (ItFromBit.lean): the low complexity of the
-spectral gap question is witnessed by the very program that proves
-Wheeler's thesis. -/
+It from Bit theorem (ItFromBit.lean): the spectral gap question has a
+short description, and it is the program of the `it_from_bit` theorem. -/
 theorem K_hasGap_witnesses_it_from_bit (spec : FiniteSpectrum) (fuel : ℕ)
     (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel) :
-    -- The program whose length bounds K(hasGap) ≤ 95...
+    -- The program's AST has ≤ 95 top-level nodes (no K bound is stated)...
     gapDetectorLength ≤ 95 ∧
     -- ...is the SAME program that establishes the It from Bit equivalence
     ((∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
