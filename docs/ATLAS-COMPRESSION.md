@@ -22,49 +22,41 @@ identifies the binary encoding. The committed v1 fixture is byte-identical.
 
 ## Client compatibility and publication
 
-The v2 client requests `/api/atlas/manifest/v2`, backed by
-`atlas:manifest:v2`. The unversioned `/api/atlas/manifest` and
-`atlas:manifest` key remain v1: they retain the last published v1 snapshot,
-not the latest source graph. Both versions use the same content-addressed
-binary/detail routes. Each manifest endpoint refuses a payload with the wrong
-version. A new client can decode old v1 data, but an old v1-only client cannot
-decode v2; keeping the endpoints separate avoids relying on a cache timeout.
+The client requests `/api/atlas/manifest/v2`, backed by `atlas:manifest:v2`,
+and the content-addressed binary and detail routes it names. The endpoint
+refuses (503) a stored manifest whose version is not 2.
 
-Before uploading a Worker or publishing the v2 manifest, the integrator's
-deploy script runs `scripts/atlas_legacy_retention.py`. It reads the currently
-referenced v1 manifest, compressed binary and every shard, checks lengths,
-gzip completeness, decoded PATL CRCs and the full bundle hash, then re-puts
-the exact binary/shard bytes with no expiration and reads them back. After
-each PUT it also queries a bounded KV key-list page using the exact key as
-prefix, requires one matching name, and verifies that the expiration field
-is absent. A request to remove TTL is not itself the retention receipt. The
-manifest itself is never rewritten. Missing/corrupt assets, failed writes,
-readback mismatches or a changed v1 manifest block deployment. A missing v1
-manifest needs no preservation. Only that manifest's current bundle is pinned;
-older superseded hashes keep their existing retention policy.
+The unversioned v1 endpoint `/api/atlas/manifest` was retired on 2026-10-31,
+on the dashboard audit's recommendation (Mischa approved it: "Do what is
+needed and proceed"). It answers 404 without reading KV, and the deploy no
+longer re-uploads and pins the 16.3 MB v1 bundle on every run. The frozen v1
+keys stay in KV, unread and without expiration: `atlas:manifest`,
+`atlas:bin:2485de23e5ab` and `atlas:detail:2485de23e5ab:d0` to `d12`. Deleting
+them is Mischa's decision. The deploy refuses a `kv-manifest.txt` that names
+`atlas:manifest`. A page still running a v1-only client gets the 404 until it
+reloads into the current client (`/atlas` HTML carries `max-age=60`).
 
-The helper uses the existing private credential-header file, with bounded
-requests and no credential values on the command line. Cloudflare's PUT API
-replaces the previous expiration; omitting expiration parameters creates a
-non-expiring replacement. The [Cloudflare KV write API](https://developers.cloudflare.com/api/resources/kv/subresources/namespaces/subresources/values/methods/update/)
-defines replacement semantics; the [key-list API](https://developers.cloudflare.com/api/resources/kv/subresources/namespaces/subresources/keys/methods/list/)
-defines absent expiration as non-expiring. An unavailable or stale list response
-fails closed and can be retried by the integrator.
+The deploy asks its live-revision ordering check three times: before any work,
+again just before the first KV write (the Atlas blobs), and once more before
+the Worker upload. The v2 blobs are uploaded first, and the v2 manifest only
+after all blob uploads succeed; the Worker switch is blocked until that
+manifest PUT succeeds, so the new client is not exposed before its manifest
+exists. A refusal at the third check comes after the manifest PUT, so the new
+v2 manifest is live under the older Worker; its message names the Atlas hash
+and asks for a redeploy of the live revision. A failed Worker upload leaves the
+complete v2 data ready for a retry.
 
-The v2 blobs are uploaded first, and the v2 manifest is published only after
-all blob uploads succeed. The Worker switch is blocked until that manifest PUT
-succeeds, so the new client is not intentionally exposed before its first v2
-manifest exists. The deploy's second live-revision ordering check runs only
-after the manifest PUT, just before the Worker upload, so a refusal there
-leaves the new v2 manifest published under the older live Worker. The existing
-v1 Worker continues to use its retained v1 data during this preparation. A
-failed Worker upload leaves the complete v2 data ready for a retry. Deployment
-probes and `check-atlas-publication.py` use the explicit reference manifest's
-version.
-Worker propagation, live source freshness, and public readback remain separate
-checks. An old cached HTML page requesting a superseded client script can
-still require a reload under the existing script-serving policy; this change
-does not promise availability of every historical JavaScript bundle.
+Layer 4 then runs `scripts/check-atlas-publication.py` against the live site:
+it compares the live manifest, binary and every detail shard with the
+`.proof-atlas` files the deploy uploaded and recomputes the bundle hash. It
+takes its manifest route from `scripts/atlas_format.py` and rejects a version-1
+reference before any request. Exit 1 (missing or different content) and 2 (an
+invalid reference) fail Layer 4 at once; exit 3 (the site could not be read)
+gets one more attempt after 3 seconds, with its own receipt file. Worker
+propagation and live source freshness remain separate checks. An old cached
+HTML page requesting a superseded client script can still require a reload
+under the existing script-serving policy; this does not promise availability
+of every historical JavaScript bundle.
 
 ## Gzip transport
 
@@ -127,7 +119,6 @@ graph and reconstructs the original v1 container byte-for-byte. Compatibility
 and deployment failure tests are offline:
 
 ```sh
-python3 scripts/tests/test_atlas_legacy_retention.py
 node tests/atlas-api-compat.mjs
 bash tests/deploy-atlas-freshness.sh
 python3 tests/test-atlas-publication.py
