@@ -1,0 +1,48 @@
+{
+ "task": "claude-paper-rebind-2026-10-31",
+ "source_commit": "1d951c3bf",
+ "base": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+ "problem": "Papers/materials-technology/build.py runs `git show <revision>:<file>` for each reviewed source; revisions 18a794490eda0eaf22e79b0e0bd2f4451cb1a88f and c546e311e87a8e69e218155085d7ec43b42f6219 are reachable from no ref, so a public clone cannot build the dashboard (esbuild runs this script).",
+ "twin_commit": "5237f6af1082f681ca98496b706cb9910ca02af7",
+ "blob_identity": [
+  {
+   "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+   "old_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
+   "blob_at_old": "91c021b1122a2bcd76dc6fa43ab4e1d75ff59d65",
+   "blob_at_twin": "91c021b1122a2bcd76dc6fa43ab4e1d75ff59d65"
+  },
+  {
+   "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+   "old_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
+   "blob_at_old": "b25eb326745fd9faa70e4965a5c158b7e8e2e278",
+   "blob_at_twin": "b25eb326745fd9faa70e4965a5c158b7e8e2e278"
+  },
+  {
+   "file": "PhysProof/Validation/LandauerLadderTest.lean",
+   "old_revision": "c546e311e87a8e69e218155085d7ec43b42f6219",
+   "blob_at_old": "29eba3fcf5dc984185b1ffdbc8c5ac4f38da69ec",
+   "blob_at_twin": "29eba3fcf5dc984185b1ffdbc8c5ac4f38da69ec"
+  }
+ ],
+ "how_found": "git log --find-object=<blob> origin/main -- <file>; 5237f6af1 is an ancestor of origin/main 8662eb646",
+ "public_clone_test": {
+  "command": "git clone --no-local --single-branch --branch claude/paper-rebind-2026-10-31 /home/mischa/projects/PhysProof <scratch>",
+  "orphan_objects_present": {
+   "18a794490e": false,
+   "c546e311e": false
+  },
+  "fixed_build": {
+   "command": "python3 Papers/materials-technology/build.py",
+   "exit": 0,
+   "tracked_files_changed_after_build": 0
+  },
+  "negative_control": {
+   "command": "python3 <build.py from 8662eb646>",
+   "exit": 1,
+   "error": "git show 18a794490eda0eaf22e79b0e0bd2f4451cb1a88f:PhysProof/Validation/QuantumInfo/CHSHPrediction.lean returned exit status 128"
+  }
+ },
+ "output_change": "index.html and paper.md each gain three sentences saying the 2026-10-23 review of each file now points to 5237f6af1, which holds the same bytes, and that no new review was made; claim-audit.json gains three source_review_updates marked kind=rebind; nothing else changes",
+ "honesty": "No source file is re-reviewed. The original 2026-10-23 review records are kept; the appended records keep that review date and state the rebinding on 2026-10-31.",
+ "revision_2": "Integration review (2026-10-31, 3 of 3 skeptics) found the first rendering said each file 'was re-reviewed on 2026-10-23 at 5237f6af1', which reads as a review that never happened. Rebinding records now carry kind=rebind and render as rebindings."
+}
