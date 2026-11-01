@@ -1,0 +1,28 @@
+{
+ "read_at_utc": "2026-11-01T03:33:08Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+   "owner": "Codex Spin10 anomaly refinement worker",
+   "state": "submitted",
+   "branch": "codex/spin10-anomaly-concrete-refinement-2026-10-26",
+   "base": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+   "head": "5d38401dad318ffdfc1a2da3126c04ea4414cf2e",
+   "tree": "7ab296a75bba35313604ae9d1dd09f7656502ec1",
+   "scopes": [
+    "META/spin10-anomaly-concrete-refinement-2026-10-26",
+    "PhysProof/Physics/GUT/AnomalyCancellation.lean"
+   ],
+   "dependencies": [
+    "euclidean-spin10-lie-action-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/spin10-anomaly-concrete-refinement-2026-10-26",
+   "evidence_paths": [
+    "META/spin10-anomaly-concrete-refinement-2026-10-26/validation.json",
+    "META/spin10-anomaly-concrete-refinement-2026-10-26/peer-review.json",
+    "META/spin10-anomaly-concrete-refinement-2026-10-26/packaging-rebind-review.json"
+   ]
+  }
+ ]
+}

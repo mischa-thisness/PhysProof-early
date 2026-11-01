@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Physics.GUT.AnomalyCancellation",
+ "head": "66b8b8166401b0e28f177a7373f217355ac281a9",
+ "tree": "77c0eb6b6201a2c9ef4e2dd731eb37ee69626265",
+ "exit": 0,
+ "elapsed_seconds": 82.2,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20412/20413] Ran PhysProof:irArts",
+  "\u2714 [20413/20413] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20413 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148845,
+ "full_log_sha256": "9f78c5b9f5afa5bfe798ecba27ca71a49d349705c584a367c6559ec31857389e",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}

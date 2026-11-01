@@ -1,0 +1,95 @@
+{
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761",
+ "original_revision": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "ported_dump": "dump-rc2-ported.jsonl",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "modules": {
+  "PhysProof.Physics.GUT.AnomalyCancellation": {
+   "source_sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+   "original_sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+   "source_identical": true,
+   "declarations": {
+    "ported": 48,
+    "rc2_original": 48,
+    "v430": 55,
+    "main": 46
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [
+    "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder: axiom -> theorem",
+    "PhysProof.Spin10SpinorAnomalyFreeHolds: opaque -> def"
+   ],
+   "main_declarations_added": [
+    "PhysProof.spin10_anomaly_coordinate_derivative",
+    "PhysProof.spin10_anomaly_quadratic_control"
+   ],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 21,
+   "header_diffs": [],
+   "guards": {
+    "original": 6,
+    "ported": 6,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 3,
+    "ported": 3,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  }
+ },
+ "all_preserved": true
+}

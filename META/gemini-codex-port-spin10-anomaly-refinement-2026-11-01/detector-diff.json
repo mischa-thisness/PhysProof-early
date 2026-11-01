@@ -1,0 +1,52 @@
+{
+ "base_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/base-spin10-anomaly-refinement",
+ "candidate_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/cand-spin10-anomaly-refinement",
+ "detectors": {
+  "conditional-form": {
+   "base_count": 28,
+   "candidate_count": 28,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "unused-hyp": {
+   "base_count": 479,
+   "candidate_count": 479,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "axiom-discharge": {
+   "base_count": 56,
+   "candidate_count": 55,
+   "added": [],
+   "removed": [
+    {
+     "key": "axiom-discharge|findings|PhysProof/Physics/GUT/AnomalyCancellation.lean|anomaly_cancels_spin10_spinor|Spin10SpinorAnomalyFreeHolds.placeholder",
+     "detector": "axiom-discharge",
+     "category": "findings",
+     "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+     "line": 369,
+     "name": "anomaly_cancels_spin10_spinor",
+     "cls": "Spin10SpinorAnomalyFreeHolds.placeholder"
+    }
+   ],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "exfalso": {
+   "base_count": 1,
+   "candidate_count": 1,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  }
+ }
+}
