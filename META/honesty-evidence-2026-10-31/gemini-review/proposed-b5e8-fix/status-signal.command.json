@@ -1,0 +1,26 @@
+{
+  "label": "status-signal",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/scripts/heavy-job-guard.sh",
+    "--task",
+    "honesty-evidence-2026-10-31-signal",
+    "--workers",
+    "1",
+    "--timeout",
+    "1",
+    "--wait-timeout",
+    "2",
+    "--receipt",
+    "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/signal-receipt.json",
+    "--",
+    "/usr/bin/python3",
+    "-c",
+    "import os,signal; os.kill(os.getpid(),signal.SIGTERM)"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched",
+  "exit_code": 143,
+  "expected_exit_code": 143,
+  "passed": true,
+  "elapsed_seconds": 0.478
+}

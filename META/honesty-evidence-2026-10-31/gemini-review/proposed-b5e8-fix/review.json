@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "base_commit": "b5e8f4e233acba2e375b6e40d98f6714d1e9d1d9",
+  "status": "owner_review_ready",
+  "passed": true,
+  "production_applied": false,
+  "signed_or_submitted_by_this_lane": false,
+  "changed_proposed_paths": [
+    "scripts/heavy-job-guard.sh",
+    "tests/test-heavy-job-guard.py"
+  ],
+  "patch_sha256": "d4b9c59275eb884e6f8ce70621be39afcb34b99115c680e70cd8ba955840bd6d",
+  "design": "Popen is the sole owner of direct-child wait status. Generic waitpid(-1) begins only after Popen.poll has returned a terminal code. Monitor supplies proc so discovered exit status remains available on its next iteration.",
+  "behavior_tradeoff": "Adopted orphan zombies are not generically reaped while the direct child is alive; cleanup reaps them after the leader exits. This deliberate deferral avoids racing Popen for the direct child.",
+  "validation": {
+    "owner_suite_tests_passed": 6,
+    "existing_owner_tests_preserved": 5,
+    "deterministic_original_helper_with_proc": "Expected failure: actual child exits 37 between poll and generic reap; unchanged helper loses status and reports 0.",
+    "deterministic_proposed_helper_with_proc": "Pass: same actual-child interleaving preserves 37.",
+    "direct_status_controls": {
+      "success": {
+        "status": "ok",
+        "exit_code": 0,
+        "timed_out": false,
+        "signal": null
+      },
+      "nonzero": {
+        "status": "failed",
+        "exit_code": 37,
+        "timed_out": false,
+        "signal": null
+      },
+      "signal": {
+        "status": "interrupted",
+        "exit_code": 143,
+        "timed_out": false,
+        "signal": "SIGTERM"
+      },
+      "timeout": {
+        "status": "timeout",
+        "exit_code": 124,
+        "timed_out": true,
+        "signal": null
+      }
+    },
+    "original_delayed_marker_absent": true,
+    "escaped_term_ignoring_child_gone_before_queued_job": true,
+    "overlapping_child_events": 0,
+    "git_apply_check_whitespace_error_all": true,
+    "applied_source_git_diff_check": true,
+    "applied_bytes_match_tested_bytes": true
+  },
+  "unchanged_limitations": [
+    "The existing five-second cleanup deadline remains; no residual-process failure state or unbounded no-live-descendant guarantee is introduced.",
+    "Existing subreaper return-value/discovery-error handling is unchanged.",
+    "Controls use ordinary Linux process behavior and private fixture locks; no heavy verification/build jobs, shared locks, foreign checkouts or production sources were used."
+  ],
+  "artifacts_sha256": {
+    "heavy-job-guard.patch": "d4b9c59275eb884e6f8ce70621be39afcb34b99115c680e70cd8ba955840bd6d",
+    "extraction.json": "26c333d409c045474a4d3fc393de71c35e421e4105d745987b526afadfffb36f",
+    "controls-receipt.json": "b3e1a58c5064f47cac949fc43f2015058bf9cdf361ba5ce19c3cea6d5ac9d9d0",
+    "independent-controls.json": "cc26b1dc88b0c7c692ec0e64f7459564ac8803c4c8f2ee860251fba4b420d49c",
+    "run-review-controls.py": "aa14118700f3cd8f77119b30ef4420897e9866d10bb790f26a11785e075f9ed0",
+    "independent-controls.py": "9f70207be06d54ec7dbec571ba0d363868eb05a84008d144a56f5c475306da50",
+    "patched/scripts/heavy-job-guard.sh": "a4665c15d6b54982b3d7b0566bec7d61b9aa47dea923d1b7442af28e6f2980cf",
+    "patched/tests/test-heavy-job-guard.py": "3cb3a5fc99a7adf09e031a86b2bd2e7ffd011e72783d21e34937533db4da781e",
+    "old-interleaving-expected-failure.stderr": "b1a231632857771ccdb44ee2b593bfa1a67522debdcbdeb55854120e90153c84",
+    "patched-owner-suite.stderr": "488dcaff7e2da5c237bedaebdc53788766adcbe6d4488008b906afcd8e446915",
+    "patch-apply-check.command.json": "ed9b2ab8c3157b3322da2714982f1c9b48ad270d1fc215fd540f13ebc42840e7",
+    "patch-applied-diff-check.command.json": "3008d9df21a3b1c8d6ec50b25b2ac8a9cc1c48ccbab4a2e0b91b82f57a85af26"
+  }
+}

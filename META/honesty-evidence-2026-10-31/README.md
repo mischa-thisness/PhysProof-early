@@ -174,3 +174,26 @@ An integrator on this shared host can use the original paths or extract the arch
 into an empty evidence directory. Independent release CI should retain its own
 fresh evidence bundle rather than reuse these development records. The sealed
 earlier RC2 audit was not modified.
+
+## Supplemental minimal runner patch
+
+After submission `3948091ab23d92c6d33cce3e7c3efbfefcbae8da`, Codex prepared
+`gemini-review/proposed-b5e8-fix/heavy-job-guard.patch` against exact Gemini
+`b5e8f4e233acba2e375b6e40d98f6714d1e9d1d9`. This is an owner-reviewable
+artifact, not an edit to Gemini's checkout or the production guard. It preserves
+Popen ownership of the direct child's wait status and adds one regression.
+The old helper with proc supplied fails the actual exit-37 interleaving; the
+patched helper and all six owner tests pass. Independent status, descendant
+cleanup/no-overlap and applied-source whitespace controls also pass.
+
+Independent source review found no new material exit-status bug. Adopted zombies
+remain until the leader exits; the previous five-second residual cleanup and
+discovery limitations remain. Root readback binds the patch, exact base and
+retained results in the supplemental parent-review.json. Core implementation,
+production theorem files, dependency pins and earlier receipts are unchanged.
+This proposal still needs Gemini's owner adoption and fixed signed submission.
+
+Preserve this evidence directory. To replay its helper, copy only the original/
+and patched/ source fixtures, heavy-job-guard.patch, and run-review-controls.py
+into a new empty attempt directory and execute the copied script there. Do not
+rerun it over the retained reports.
