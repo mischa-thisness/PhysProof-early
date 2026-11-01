@@ -1,0 +1,59 @@
+{
+  "artifacts": {
+    "capture-source-evidence.py": {
+      "sha256": "e04473a0acdbc3961fad72a94e21be460bce2d9aa80ffde06222d44d2a3fc12d"
+    },
+    "report.md": {
+      "sha256": "ea6978e7f0967837aa7ec21fe265a870cdc559de2fdd15fda0d1661e0753f2db"
+    },
+    "source-diff.patch": {
+      "bytes": 31779,
+      "sha256": "c0646d4098e56cb69fec048261ff12c086ae99576831f23e012c4beb038ead20"
+    },
+    "source-evidence.json": {
+      "bytes": 31870,
+      "sha256": "ea91813a21b256ffa3db6158d336c205c8a2ff88f9ecdf369176f6f681b4067c"
+    }
+  },
+  "author": "Codex subagent /root/review_e8_b3_final_receipts",
+  "build_run": false,
+  "command": [
+    "python3",
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/semantic-review/capture-source-evidence.py"
+  ],
+  "compiled_evidence_reviewed": false,
+  "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+  "execution_approved": false,
+  "findings": {
+    "P1": "Resolved: original predicate and original transfer declaration/proof preserved; completed predicate is separately named.",
+    "P2": "Substantive overclaims corrected: timelike envelope distinguished; tube approximation remains conditional; no spectral converse/equality asserted.",
+    "nonblocking_prose": [
+      {
+        "issue": "Incorrect title for arXiv:2303.16380; correct title is The Timelike Tube Theorem in Curved Spacetime.",
+        "line": 283,
+        "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      },
+      {
+        "handoff": "Requested through parent; subagent did not send seat mailbox messages.",
+        "issue": "Qualify 'avoids' finite-tube growth as motivation until the actual tube-completion containment/separation bridge is retained.",
+        "line": 838,
+        "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      }
+    ],
+    "open_obligations": [
+      "Both bounded covariance estimates remain unproved hypotheses.",
+      "No unconditional mass gap, actual nonzero covariance witness for the new geometric controls, or spectral equivalence established.",
+      "No new compiled source correspondence, six-checker acceptance, or release review attestation established by this receipt.",
+      "The 18-root selected portfolio does not include these HK declarations; full-project comparison or separate reviewed scope is needed."
+    ]
+  },
+  "investigation_id": "release-final-acceptance-2026-11-01",
+  "kernel_replay_run": false,
+  "kind": "semantic-source-review-receipt",
+  "recorded_at": "2026-11-01T19:31:52.933728+00:00",
+  "release_admission": false,
+  "schema_version": 1,
+  "scientific_truth_established": false,
+  "source_checks_passed": true,
+  "source_review_disposition": "no source-level blocker to a separately recorded acceptance run"
+}

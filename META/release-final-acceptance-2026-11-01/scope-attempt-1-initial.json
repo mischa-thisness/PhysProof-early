@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-11-01T19:32:18.624383+00:00",
+  "argv": [
+    "systemctl",
+    "--user",
+    "show",
+    "physproof-acceptance-a45df3cc-20261101-1.scope",
+    "--property=ControlGroup",
+    "--property=MemoryAccounting",
+    "--property=MemoryCurrent",
+    "--property=MemoryPeak",
+    "--property=MemoryHigh",
+    "--property=MemoryMax",
+    "--property=Result",
+    "--property=ActiveState",
+    "--property=SubState"
+  ],
+  "exit_code": 0,
+  "stdout": "ActiveState=active\nSubState=running\nResult=success\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/physproof-acceptance-a45df3cc-20261101-1.scope\nMemoryCurrent=23322624\nMemoryPeak=23953408\nMemoryAccounting=yes\nMemoryHigh=25769803776\nMemoryMax=30064771072\n",
+  "stderr": "",
+  "kernel_values": {
+    "memory.high": "25769803776",
+    "memory.max": "30064771072",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "requested_limits_confirmed": true
+}

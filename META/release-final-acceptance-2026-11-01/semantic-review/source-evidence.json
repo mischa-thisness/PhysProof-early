@@ -1,0 +1,617 @@
+{
+  "added_admission_token_lines": [],
+  "added_guards": {
+    "assert_no_sorry": 33,
+    "assert_pure_kernel": 4
+  },
+  "base_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "2ad2aa4dcaea7eda9376d7dcea7bec7740f820bb9408b53e283e615bdcfffa01"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 72988,
+      "stdout_sha256": "54bb7710c63c6212210f9a32099b48a34f9feadbd8023942e10c5b62ffa8a73f"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "d59275ad781fd3dd66f08973d5c686235df9aa079ef087c6537a7a00456269c2"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a7b6eda4ee82568936877b68f6275f2bf624a10e:PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 94598,
+      "stdout_sha256": "0aa08f86ecec8a562bb634370c6b8b5223029a4b9f1e2d0030ec8bee19d19b20"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a7b6eda4ee82568936877b68f6275f2bf624a10e:PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "7ab842ba182404e6a1ef462d4a0fc2c29de5880ff87ee73ca5b20e78f7c69a5b"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 94598,
+      "stdout_sha256": "0aa08f86ecec8a562bb634370c6b8b5223029a4b9f1e2d0030ec8bee19d19b20"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "7ab842ba182404e6a1ef462d4a0fc2c29de5880ff87ee73ca5b20e78f7c69a5b"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 17075,
+      "stdout_sha256": "e63279622c0b75b6a82ed070e5d32a1933305f80a7903b3ca4063289dfe09ecc"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8:PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "81f1578c41d85d85de3c181cdca84269e91f839aea2d69df26a798800d992118"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a7b6eda4ee82568936877b68f6275f2bf624a10e:PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 22748,
+      "stdout_sha256": "7553198a0d432f30d96c6a476765ab5e5cf6b2b70c85256b6d0c9a1ede864aff"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a7b6eda4ee82568936877b68f6275f2bf624a10e:PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "42a59d5c3808caf88215a9395a17f9fc334695b2233a407ce4fe53665cd19bbe"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 22748,
+      "stdout_sha256": "7553198a0d432f30d96c6a476765ab5e5cf6b2b70c85256b6d0c9a1ede864aff"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "42a59d5c3808caf88215a9395a17f9fc334695b2233a407ce4fe53665cd19bbe"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:verification/selected-theorems.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2173,
+      "stdout_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:verification/proof-contracts.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 19370,
+      "stdout_sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8:verification/selected-theorems.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2173,
+      "stdout_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:verification/selected-theorems.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2173,
+      "stdout_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8:verification/proof-contracts.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 19370,
+      "stdout_sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:verification/proof-contracts.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 19370,
+      "stdout_sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-E",
+        "^(public |private |meta )?import ",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+        "--",
+        "PhysProof/**/*.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 621521,
+      "stdout_sha256": "5fcbe95ce19ba2bd326c8e4269c040500e9613152ea75b7a808de090f334ec80"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--unified=3",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+        "--",
+        "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 31779,
+      "stdout_sha256": "c0646d4098e56cb69fec048261ff12c086ae99576831f23e012c4beb038ead20"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd^{tree}"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "ab1a267badf4d4f3d230c19bd0a61091005a76c3b02d15b853798750856a39b2"
+    }
+  ],
+  "correction_commit": "a7b6eda4ee82568936877b68f6275f2bf624a10e",
+  "final_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "final_tree": "6fe396e1d6f4697a4e88696025889737a698510d",
+  "kind": "fixed-git-semantic-source-review-evidence",
+  "preserved_extractions": {
+    "HKTheory.hasMassGap": {
+      "bytes": 963,
+      "equal": true,
+      "final_sha256": "be103edb47de12c298e8e5562fb340fbf73f7e1aa10941c510f2c5c9c7483063",
+      "final_text": "def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=\n  0 < Δ ∧\n  -- Exponential decay of truncated correlations:\n  -- For all pairs of regions O₁, O₂ and all observables a₁ ∈ A(O₁),\n  -- a₂ ∈ A(O₂), the truncated two-point function decays as exp(-Δ d)\n  -- where d is the spacelike distance between the regions.\n  ∃ (C : ℝ), 0 < C ∧\n    ∀ (O₁ O₂ : Set MinkowskiSpace) (a₁ : hk.net.algebra O₁) (a₂ : hk.net.algebra O₂),\n      O₂ ⊆ causalComplement O₁ →\n      ∀ (d : ℝ), 0 < d →\n      -- When every point in O₁ is at spacelike distance ≥ d from every point in O₂:\n      (∀ x ∈ O₁, ∀ y ∈ O₂, lorentzInner (x - y) (x - y) ≥ d ^ 2) →\n      ‖hk.vacuum (hk.net.embed O₁ a₁ * hk.net.embed O₂ a₂)\n        - hk.vacuum (hk.net.embed O₁ a₁) * hk.vacuum (hk.net.embed O₂ a₂)‖\n        ≤ C * ‖hk.net.embed O₁ a₁‖ * ‖hk.net.embed O₂ a₂‖ * Real.exp (-Δ * d)",
+      "normalization": "Only trailing ASCII whitespace removed at extraction boundary; docstrings before declaration excluded.",
+      "original_sha256": "be103edb47de12c298e8e5562fb340fbf73f7e1aa10941c510f2c5c9c7483063",
+      "original_text": "def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=\n  0 < Δ ∧\n  -- Exponential decay of truncated correlations:\n  -- For all pairs of regions O₁, O₂ and all observables a₁ ∈ A(O₁),\n  -- a₂ ∈ A(O₂), the truncated two-point function decays as exp(-Δ d)\n  -- where d is the spacelike distance between the regions.\n  ∃ (C : ℝ), 0 < C ∧\n    ∀ (O₁ O₂ : Set MinkowskiSpace) (a₁ : hk.net.algebra O₁) (a₂ : hk.net.algebra O₂),\n      O₂ ⊆ causalComplement O₁ →\n      ∀ (d : ℝ), 0 < d →\n      -- When every point in O₁ is at spacelike distance ≥ d from every point in O₂:\n      (∀ x ∈ O₁, ∀ y ∈ O₂, lorentzInner (x - y) (x - y) ≥ d ^ 2) →\n      ‖hk.vacuum (hk.net.embed O₁ a₁ * hk.net.embed O₂ a₂)\n        - hk.vacuum (hk.net.embed O₁ a₁) * hk.vacuum (hk.net.embed O₂ a₂)‖\n        ≤ C * ‖hk.net.embed O₁ a₁‖ * ‖hk.net.embed O₂ a₂‖ * Real.exp (-Δ * d)"
+    },
+    "hasMassGap_of_bounded_estimate": {
+      "bytes": 383,
+      "equal": true,
+      "final_sha256": "cd02f1b64b7c87cd3cb823a0e32b2fd54430611390c5d38b7518fac3880c9a08",
+      "final_text": "theorem hasMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)\n    (hΔ : 0 < Δ) (hC : 0 < C) (hbounded : BoundedCovarianceEstimate m hm Δ C) :\n    (theory m hm).hasMassGap Δ := by\n  refine ⟨hΔ, 16 * C, mul_pos (by norm_num) hC, ?_⟩\n  exact fun O V A B hlocal d hd hsep =>\n    public_uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd hsep",
+      "normalization": "Only trailing ASCII whitespace removed at extraction boundary; docstrings before declaration excluded.",
+      "original_sha256": "cd02f1b64b7c87cd3cb823a0e32b2fd54430611390c5d38b7518fac3880c9a08",
+      "original_text": "theorem hasMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)\n    (hΔ : 0 < Δ) (hC : 0 < C) (hbounded : BoundedCovarianceEstimate m hm Δ C) :\n    (theory m hm).hasMassGap Δ := by\n  refine ⟨hΔ, 16 * C, mul_pos (by norm_num) hC, ?_⟩\n  exact fun O V A B hlocal d hd hsep =>\n    public_uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd hsep"
+    }
+  },
+  "schema_version": 1,
+  "selected_inputs": {
+    "verification/proof-contracts.json": {
+      "final_sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff",
+      "original_sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff",
+      "unchanged": true
+    },
+    "verification/selected-theorems.json": {
+      "final_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+      "original_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+      "unchanged": true
+    }
+  },
+  "selected_scope": {
+    "changed_module_excluded": {
+      "PhysProof.Physics.QFT.Axioms.HaagKastler": true,
+      "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer": true
+    },
+    "lexical_project_module_count": 179,
+    "lexical_project_modules": [
+      "PhysProof.Algebra.LieGroup.CompactSimple",
+      "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+      "PhysProof.Algebra.LieGroup.E8FiniteRoots",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactComplexification",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactDerivation",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactExponential",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity",
+      "PhysProof.Algebra.LieGroup.E8GeckConstruction",
+      "PhysProof.Algebra.LieGroup.E8GeckContravariantForm",
+      "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+      "PhysProof.Algebra.LieGroup.E8GeckRealStructure",
+      "PhysProof.Algebra.LieGroup.E8GeckRootIdentification",
+      "PhysProof.Algebra.LieGroup.E8GeckScalarCentroid",
+      "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
+      "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate",
+      "PhysProof.Algebra.LieGroup.E8RootSystem",
+      "PhysProof.Algebra.LieGroup.E8SimpleBase",
+      "PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate",
+      "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry",
+      "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+      "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
+      "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
+      "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+      "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra",
+      "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+      "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+      "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+      "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+      "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+      "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+      "PhysProof.Analysis.Distribution.SchwartzSpace",
+      "PhysProof.Analysis.Distribution.TemperedDistribution",
+      "PhysProof.Analysis.Matrix.UnitaryGroupCompact",
+      "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+      "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+      "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+      "PhysProof.Analysis.SpectralTheory.PVMBridge",
+      "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction",
+      "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+      "PhysProof.Analysis.UnboundedOperator.Adjoint",
+      "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+      "PhysProof.Analysis.UnboundedOperator.Basic",
+      "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+      "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+      "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
+      "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+      "PhysProof.Analysis.UnboundedOperator.Closure",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalOperator",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis",
+      "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
+      "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+      "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "PhysProof.Analysis.UnboundedOperator.Spectrum",
+      "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "PhysProof.Bridge.QuantumInfoBridge",
+      "PhysProof.Foundations.Convention",
+      "PhysProof.Foundations.ItFromBit.Brainfuck",
+      "PhysProof.Foundations.ItFromBit.GapCorrectness",
+      "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+      "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+      "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
+      "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
+      "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
+      "PhysProof.Foundations.ItFromBit.GapDetector",
+      "PhysProof.Foundations.ItFromBit.Interpreter",
+      "PhysProof.Foundations.ItFromBit.ItFromBit",
+      "PhysProof.Foundations.Pregeometry.CausalSet",
+      "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+      "PhysProof.Foundations.Pregeometry.PoissonCount",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatial",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction",
+      "PhysProof.Geometry.FiberBundle.Connection",
+      "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+      "PhysProof.Linter",
+      "PhysProof.Mathlib.MatrixMeasurableSpace",
+      "PhysProof.Physics.QFT.Axioms.CausalStructure",
+      "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
+      "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+      "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+      "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
+      "PhysProof.Physics.QFT.Constructive.GibbsDensityIntegral",
+      "PhysProof.Physics.QFT.Constructive.HaarMomentDerivative",
+      "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
+      "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+      "PhysProof.Physics.QFT.Constructive.LatticeRectangle",
+      "PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate",
+      "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation",
+      "PhysProof.Physics.QFT.Constructive.PlaquettePositivity",
+      "PhysProof.Physics.QFT.Constructive.RectangleExpectation",
+      "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint",
+      "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+      "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
+      "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
+      "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+      "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+      "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+      "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
+      "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+      "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
+      "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
+      "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
+      "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection",
+      "PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign",
+      "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
+      "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+      "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+      "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
+      "PhysProof.Physics.QFT.Constructive.WilsonLinkHaar",
+      "PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction",
+      "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
+      "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity",
+      "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel",
+      "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
+      "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+      "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+      "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
+      "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+      "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing",
+      "PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
+      "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
+      "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
+      "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate",
+      "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection",
+      "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+      "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+      "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+      "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
+      "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
+      "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw",
+      "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+      "PhysProof.Physics.Quantum.HilbertSpaceQM",
+      "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+      "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+      "PhysProof.Topology.PresentationVanKampen",
+      "PhysProof.Topology.SphereCover",
+      "PhysProof.Topology.TwoChartSimplyConnected",
+      "PhysProof.Util.AssertNotAxiom",
+      "PhysProof.Util.AssertPureKernel",
+      "PhysProof.Validation.TheoPhysEvalGPT6Test"
+    ],
+    "method_limit": "Leading import-line scan, not a Lean parser or compiled declaration/definition-cone census.",
+    "root_modules": [
+      "PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+      "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+      "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+      "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+      "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+      "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+      "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+      "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+      "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+      "PhysProof.Bridge.QuantumInfoBridge",
+      "PhysProof.Foundations.ItFromBit.ItFromBit"
+    ],
+    "theorems": [
+      "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+      "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+      "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+      "PhysProof.SpecialUnitarySphere.firstColumn_surjective",
+      "PhysProof.WilsonTransferL2.transfer_isPositive",
+      "PhysProof.WilsonTransferSquareRoot.doubledWeightEven_scalarPairing_eq_tsum_sq",
+      "PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos",
+      "PhysProof.Constructive.transferMatrix_kernel_real_pos",
+      "PhysProof.E8CartanGeometry.positive_definite",
+      "PhysProof.E8GeckKillingForm.isSemisimple",
+      "PhysProof.E8GeckSimplicity.isSimple",
+      "PhysProof.E8GeckCompactSimple.normal_control",
+      "PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_laplace",
+      "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple",
+      "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+      "PhysProof.Bridge.InformationMassGap.ofGap_correlationBound",
+      "PhysProof.it_from_bit"
+    ]
+  },
+  "sources": {
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": {
+      "correction": {
+        "bytes": 94598,
+        "commit": "a7b6eda4ee82568936877b68f6275f2bf624a10e",
+        "git_blob": "9f0e940f4139a7c6d7b7cb9aa30a831c21c84540",
+        "sha256": "0aa08f86ecec8a562bb634370c6b8b5223029a4b9f1e2d0030ec8bee19d19b20"
+      },
+      "correction_equals_final": true,
+      "final": {
+        "bytes": 94598,
+        "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+        "git_blob": "9f0e940f4139a7c6d7b7cb9aa30a831c21c84540",
+        "sha256": "0aa08f86ecec8a562bb634370c6b8b5223029a4b9f1e2d0030ec8bee19d19b20"
+      },
+      "original": {
+        "bytes": 72988,
+        "commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+        "git_blob": "270ad0a4de85384e5fe6468fc251e86d7d3ab7a9",
+        "sha256": "54bb7710c63c6212210f9a32099b48a34f9feadbd8023942e10c5b62ffa8a73f"
+      }
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean": {
+      "correction": {
+        "bytes": 22748,
+        "commit": "a7b6eda4ee82568936877b68f6275f2bf624a10e",
+        "git_blob": "05c7415bc36e1c6e37cfd6dfd7f887c09d5ba002",
+        "sha256": "7553198a0d432f30d96c6a476765ab5e5cf6b2b70c85256b6d0c9a1ede864aff"
+      },
+      "correction_equals_final": true,
+      "final": {
+        "bytes": 22748,
+        "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+        "git_blob": "05c7415bc36e1c6e37cfd6dfd7f887c09d5ba002",
+        "sha256": "7553198a0d432f30d96c6a476765ab5e5cf6b2b70c85256b6d0c9a1ede864aff"
+      },
+      "original": {
+        "bytes": 17075,
+        "commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+        "git_blob": "a72979372e0c0260575bf6dc7f8de497243e6b33",
+        "sha256": "e63279622c0b75b6a82ed070e5d32a1933305f80a7903b3ca4063289dfe09ecc"
+      }
+    }
+  },
+  "token_scan_limit": "Literal added-line scan plus manual source review; no fresh compiled axiom-closure claim."
+}

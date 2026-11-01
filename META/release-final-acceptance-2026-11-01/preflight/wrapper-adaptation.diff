@@ -1,0 +1,51 @@
+--- prepare-public-attempt.worker-only.py
++++ prepare-public-attempt.py
+@@ -2,7 +2,7 @@
+ """PLANNED ONLY: one public-clone producer attempt, then stop for real review.
+ 
+ No push, main mutation, deployment, cleanup, review approval or release admission.
+-Parent must review this script and the final signed public worker SHA first.
++Parent must review this script and the final signed public source SHA first.
+ """
+ import argparse
+ import datetime as dt
+@@ -89,8 +89,8 @@
+ 
+ def main():
+     p = argparse.ArgumentParser(description=__doc__)
+-    p.add_argument('--commit', required=True, help='final reviewed signed SHA, already on the public worker ref')
+-    p.add_argument('--branch', required=True, help='public codex/ worker branch, without refs/heads/')
++    p.add_argument('--commit', required=True, help='final reviewed signed SHA, already on the selected public ref')
++    p.add_argument('--branch', required=True, help='literal main or public codex/ worker branch, without refs/heads/')
+     p.add_argument('--public-url', default='https://git.sr.ht/~thisness-us/PhysProof-alpha')
+     p.add_argument('--attempt-root', type=Path, required=True, help='new absolute directory; never /tmp or inside a checkout')
+     p.add_argument('--toolchain-root', type=Path, required=True)
+@@ -102,8 +102,8 @@
+     p.add_argument('--queue-timeout', type=int, default=1800)
+     p.add_argument('--envcheck-timeout', type=int, default=7200)
+     a = p.parse_args()
+-    if not re.fullmatch('[0-9a-f]{40}', a.commit) or not a.branch.startswith('codex/'):
+-        p.error('An exact SHA and own codex/ worker ref are required')
++    if not re.fullmatch('[0-9a-f]{40}', a.commit) or not (a.branch == 'main' or a.branch.startswith('codex/')):
++        p.error('An exact SHA and literal main or own codex/ worker ref are required')
+     if a.public_url != 'https://git.sr.ht/~thisness-us/PhysProof-alpha':
+         p.error('Only the currently approved anonymous HTTPS source is allowed')
+     if not 1 <= a.workers <= 2 or min(a.total_timeout, a.queue_timeout, a.envcheck_timeout) < 1:
+@@ -143,7 +143,7 @@
+            'GIT_NO_REPLACE_OBJECTS': '1', 'GIT_CONFIG_COUNT': '1',
+            'GIT_CONFIG_KEY_0': 'credential.helper', 'GIT_CONFIG_VALUE_0': '',
+            'PYTHONNOUSERSITE': '1', 'PYTHONDONTWRITEBYTECODE': '1',
+-           'PHYSPROOF_AGENT': 'Codex acceptance worker', 'PHYSPROOF_SEAT': 'codex',
++           'PHYSPROOF_AGENT': 'Codex final acceptance worker', 'PHYSPROOF_SEAT': 'codex',
+            'PHYSPROOF_INVESTIGATION_ID': a.task, 'PHYSPROOF_COORDINATION_ROLE': 'worker',
+            'PHYSPROOF_HEAVY_LOCK_DIR': str(lock_dir), 'LAKE_NO_EMIT': '1',
+            'LEAN_NUM_THREADS': '2', 'ENVCHECK_WORKERS': str(a.workers),
+@@ -195,7 +195,7 @@
+                attempt, attempt / 'clone.log', 1800):
+             raise RuntimeError('Anonymous public clone failed')
+         if read_git('rev-parse', '--verify', f'refs/remotes/origin/{a.branch}') != a.commit:
+-            raise RuntimeError('Public worker ref does not equal the reviewed SHA')
++            raise RuntimeError('Selected public ref does not equal the reviewed SHA')
+         if run(['/usr/bin/git', 'checkout', '--detach', a.commit], checkout, attempt / 'clone.log', 60):
+             raise RuntimeError('Exact public checkout failed')
+         if read_git('rev-parse', 'HEAD') != a.commit or read_git('status', '--porcelain', '--untracked-files=all'):

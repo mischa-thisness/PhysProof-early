@@ -1,0 +1,2688 @@
+{
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "modules": [
+    {
+      "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+      "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+      "baseline_4f_sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+        "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+        "PhysProof.Geometry.FiberBundle.Connection",
+        "PhysProof.Linter",
+        "PhysProof.Util.AssertNotAxiom",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+      "path": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+      "sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914",
+      "baseline_4f_sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.Order.Star.Real",
+        "Mathlib.LinearAlgebra.Matrix.Block",
+        "Mathlib.LinearAlgebra.Matrix.Cartan.Basic",
+        "Mathlib.LinearAlgebra.Matrix.PosDef",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8FiniteRoots",
+      "path": "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+      "sha256": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3",
+      "baseline_4f_sha256": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+      "sha256": "d7fc8f2fc99e27f5accea6359621dbc691d2262dff8b072926351a6db5724118",
+      "baseline_4f_sha256": "d7fc8f2fc99e27f5accea6359621dbc691d2262dff8b072926351a6db5724118",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d7fc8f2fc99e27f5accea6359621dbc691d2262dff8b072926351a6db5724118",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity",
+        "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactComplexification",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean",
+      "sha256": "8a7df3486a1d26a98a157f6b726c63e36cc66c2c308941bc6a71b76d2008c1da",
+      "baseline_4f_sha256": "8a7df3486a1d26a98a157f6b726c63e36cc66c2c308941bc6a71b76d2008c1da",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8a7df3486a1d26a98a157f6b726c63e36cc66c2c308941bc6a71b76d2008c1da",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.Lie.BaseChange",
+        "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
+        "Mathlib.RingTheory.Flat.FaithfullyFlat.Basic",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
+        "PhysProof.Algebra.LieGroup.E8GeckRootIdentification"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactDerivation",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean",
+      "sha256": "a2b9c9536abbdb90f7be4e1fde28cd92a9425406d938d9c0a8052d7ad15bf293",
+      "baseline_4f_sha256": "a2b9c9536abbdb90f7be4e1fde28cd92a9425406d938d9c0a8052d7ad15bf293",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "a2b9c9536abbdb90f7be4e1fde28cd92a9425406d938d9c0a8052d7ad15bf293",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.Lie.Derivation.Killing",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "sha256": "797087b44b6f73c3871a10313152bfcaab78886c9e684c973e7a467e067898bb",
+      "baseline_4f_sha256": "797087b44b6f73c3871a10313152bfcaab78886c9e684c973e7a467e067898bb",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "797087b44b6f73c3871a10313152bfcaab78886c9e684c973e7a467e067898bb",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8GeckKillingForm"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactExponential",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+      "sha256": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf",
+      "baseline_4f_sha256": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.SpecialFunctions.Exponential",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactDerivation"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+      "sha256": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+      "baseline_4f_sha256": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.GroupTheory.Subgroup.Simple",
+        "Mathlib.Topology.Algebra.OpenSubgroup",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean",
+      "sha256": "546e64969b3debb75038e4cf93d875b146e3a5b6d2f48f5433d67ee02d873e65",
+      "baseline_4f_sha256": "546e64969b3debb75038e4cf93d875b146e3a5b6d2f48f5433d67ee02d873e65",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "546e64969b3debb75038e4cf93d875b146e3a5b6d2f48f5433d67ee02d873e65",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+        "Mathlib.LinearAlgebra.Projection",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactExponential"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+      "sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "baseline_4f_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+      "sha256": "90a4ab0931fff731f375a39a47ea52f017cf37b5a9997e62d1869786675be949",
+      "baseline_4f_sha256": "90a4ab0931fff731f375a39a47ea52f017cf37b5a9997e62d1869786675be949",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "90a4ab0931fff731f375a39a47ea52f017cf37b5a9997e62d1869786675be949",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.LinearAlgebra.Projection",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactComplexification",
+        "PhysProof.Algebra.LieGroup.E8GeckScalarCentroid"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckConstruction",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+      "sha256": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5",
+      "baseline_4f_sha256": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis",
+        "PhysProof.Algebra.LieGroup.E8SimpleBase"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckContravariantForm",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+      "sha256": "22a010d50fc9b77c0667c159cb5fc409db3f2672a0574ec8e803cc22f3c107df",
+      "baseline_4f_sha256": "22a010d50fc9b77c0667c159cb5fc409db3f2672a0574ec8e803cc22f3c107df",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "22a010d50fc9b77c0667c159cb5fc409db3f2672a0574ec8e803cc22f3c107df",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8GeckConstruction"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+      "sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+      "baseline_4f_sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8GeckRealStructure",
+        "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckRealStructure",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+      "baseline_4f_sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8GeckContravariantForm"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckRootIdentification",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+      "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a",
+      "baseline_4f_sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.DirectSum.Module",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "PhysProof.Algebra.LieGroup.E8GeckKillingForm"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckScalarCentroid",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+      "sha256": "a7545df98e7e23bc772c7019ec5d4f59f2a49ce5a633b65976c18162fae4b355",
+      "baseline_4f_sha256": "a7545df98e7e23bc772c7019ec5d4f59f2a49ce5a633b65976c18162fae4b355",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "a7545df98e7e23bc772c7019ec5d4f59f2a49ce5a633b65976c18162fae4b355",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8GeckSimplicity"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "sha256": "e1839b7f5ffa338155ff44966b34c6ef43282e3416697b079652728ef906f93c",
+      "baseline_4f_sha256": "e1839b7f5ffa338155ff44966b34c6ef43282e3416697b079652728ef906f93c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "e1839b7f5ffa338155ff44966b34c6ef43282e3416697b079652728ef906f93c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.Lie.Prod",
+        "Mathlib.Algebra.Lie.Weights.IsSimple",
+        "PhysProof.Algebra.LieGroup.E8GeckRootIdentification"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate",
+      "path": "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean",
+      "sha256": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "baseline_4f_sha256": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8FiniteRoots"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8RootSystem",
+      "path": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+      "sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f",
+      "baseline_4f_sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "Mathlib.LinearAlgebra.RootSystem.Defs",
+        "Mathlib.LinearAlgebra.RootSystem.Irreducible",
+        "Mathlib.LinearAlgebra.RootSystem.Reduced",
+        "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8SimpleBase",
+      "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+      "sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8",
+      "baseline_4f_sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.LinearAlgebra.RootSystem.BaseExists",
+        "Mathlib.LinearAlgebra.RootSystem.CartanMatrix",
+        "PhysProof.Algebra.LieGroup.E8RootSystem",
+        "PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate",
+      "path": "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean",
+      "sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "baseline_4f_sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry",
+      "path": "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+      "sha256": "96c0e0f51f2544d7c508383b057b15f00fd4ba622c832a08565ad0f3ea42dec5",
+      "baseline_4f_sha256": "96c0e0f51f2544d7c508383b057b15f00fd4ba622c832a08565ad0f3ea42dec5",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "96c0e0f51f2544d7c508383b057b15f00fd4ba622c832a08565ad0f3ea42dec5",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Reflection",
+        "PhysProof.Algebra.LieGroup.E8CartanGeometry"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+      "path": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "sha256": "2db23e52bcbd65e686050e71a77706b5d7d92224ffefabc4991137e55d904b07",
+      "baseline_4f_sha256": "2db23e52bcbd65e686050e71a77706b5d7d92224ffefabc4991137e55d904b07",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "2db23e52bcbd65e686050e71a77706b5d7d92224ffefabc4991137e55d904b07",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
+      "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+      "sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+      "baseline_4f_sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
+        "Mathlib.Analysis.Quaternion",
+        "Mathlib.Topology.Algebra.Group.Units",
+        "Mathlib.Topology.Algebra.Module.FiniteDimension",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
+      "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+      "sha256": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab",
+      "baseline_4f_sha256": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Exponential",
+        "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+      "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+      "sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+      "baseline_4f_sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "PhysProof.Algebra.LieGroup.OctonionAutomorphism"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra",
+      "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "sha256": "175ab1df4cc8a179be134e038eb3e1d6ed5dfad3322ee50d54a5fbf2738e3f97",
+      "baseline_4f_sha256": "175ab1df4cc8a179be134e038eb3e1d6ed5dfad3322ee50d54a5fbf2738e3f97",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "175ab1df4cc8a179be134e038eb3e1d6ed5dfad3322ee50d54a5fbf2738e3f97",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.Lie.Classical",
+        "Mathlib.Algebra.Lie.Killing",
+        "Mathlib.Analysis.InnerProductSpace.Trace",
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.LinearAlgebra.Matrix.Vec",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "sha256": "b5334413f0df00cef57330f0482dd844660e890e284080a5b2e93a1a2eb5224f",
+      "baseline_4f_sha256": "b5334413f0df00cef57330f0482dd844660e890e284080a5b2e93a1a2eb5224f",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b5334413f0df00cef57330f0482dd844660e890e284080a5b2e93a1a2eb5224f",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean",
+      "sha256": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "baseline_4f_sha256": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Topology.Instances.Matrix",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+      "sha256": "89b29df9c35fd49f7ef1a80b9b1cc0aa4dfa36eea389c9803efd4a6b23bb7739",
+      "baseline_4f_sha256": "89b29df9c35fd49f7ef1a80b9b1cc0aa4dfa36eea389c9803efd4a6b23bb7739",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "89b29df9c35fd49f7ef1a80b9b1cc0aa4dfa36eea389c9803efd4a6b23bb7739",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+        "PhysProof.Topology.SphereCover",
+        "PhysProof.Topology.TwoChartSimplyConnected"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean",
+      "sha256": "c29868b05dcaa87d8719b2c8d4329bc2a6dddb3bc19f6712e7e383598a057b92",
+      "baseline_4f_sha256": "c29868b05dcaa87d8719b2c8d4329bc2a6dddb3bc19f6712e7e383598a057b92",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c29868b05dcaa87d8719b2c8d4329bc2a6dddb3bc19f6712e7e383598a057b92",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Topology.Algebra.Group.Basic",
+        "Mathlib.Topology.ContinuousMap.Basic",
+        "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+        "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+      "path": "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean",
+      "sha256": "b9c3960a2313bfc54d68ae689c6951cb537f8a4010f7920425de47cd76e4c2aa",
+      "baseline_4f_sha256": "b9c3960a2313bfc54d68ae689c6951cb537f8a4010f7920425de47cd76e4c2aa",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b9c3960a2313bfc54d68ae689c6951cb537f8a4010f7920425de47cd76e4c2aa",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Group.BallSphere",
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Tactic",
+        "Mathlib.Topology.Instances.Matrix",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+      "path": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "sha256": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+      "baseline_4f_sha256": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.Distribution.TemperedDistribution",
+        "PhysProof.Analysis.UnboundedOperator.Basic",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.Distribution.SchwartzSpace",
+      "path": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
+      "sha256": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+      "baseline_4f_sha256": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.Distribution.TemperedDistribution",
+      "path": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+      "sha256": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+      "baseline_4f_sha256": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+        "Mathlib.Analysis.Distribution.TemperateGrowth",
+        "Mathlib.Analysis.Distribution.TemperedDistribution",
+        "Mathlib.Analysis.Normed.Module.Dual",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.Distribution.SchwartzSpace"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.Matrix.UnitaryGroupCompact",
+      "path": "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean",
+      "sha256": "81470d7b41ad5b83f35dbfe674673d20495d42020123cdacc485e60ec861bed6",
+      "baseline_4f_sha256": "81470d7b41ad5b83f35dbfe674673d20495d42020123cdacc485e60ec861bed6",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "81470d7b41ad5b83f35dbfe674673d20495d42020123cdacc485e60ec861bed6",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Analysis.RCLike.Basic",
+        "Mathlib.Data.Complex.BigOperators",
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Topology.Instances.Matrix",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+      "path": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean",
+      "sha256": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+      "baseline_4f_sha256": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.SpectralTheory.SpectralUniqueness"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+      "path": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
+      "sha256": "f9acc81dd8f912317721c65ea1731ce93483c1194ede258924bddc8bad8f9442",
+      "baseline_4f_sha256": "f9acc81dd8f912317721c65ea1731ce93483c1194ede258924bddc8bad8f9442",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f9acc81dd8f912317721c65ea1731ce93483c1194ede258924bddc8bad8f9442",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.BorelPVM"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+      "path": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "sha256": "1ed453db95329ed6056e2dfaf14970233cdd286d25fc04f91fda228628cee0e9",
+      "baseline_4f_sha256": "1ed453db95329ed6056e2dfaf14970233cdd286d25fc04f91fda228628cee0e9",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "1ed453db95329ed6056e2dfaf14970233cdd286d25fc04f91fda228628cee0e9",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction",
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+      "path": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "sha256": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+      "baseline_4f_sha256": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic",
+        "Mathlib.MeasureTheory.Measure.MeasureSpace",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        "PhysProof.Linter"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction",
+      "path": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "sha256": "2ec73dc1553dc10564b74b197f42dc75618f75337ee0e993c62e6f151cbb2bb2",
+      "baseline_4f_sha256": "2ec73dc1553dc10564b74b197f42dc75618f75337ee0e993c62e6f151cbb2bb2",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "2ec73dc1553dc10564b74b197f42dc75618f75337ee0e993c62e6f151cbb2bb2",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real",
+        "PhysProof.Analysis.SpectralTheory.PVMBridge",
+        "PhysProof.Analysis.UnboundedOperator.BorelPVM"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+      "path": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "sha256": "723ee47798303432412fdde395029d10fab6b05747a6ef4e25ff716b4430ae73",
+      "baseline_4f_sha256": "723ee47798303432412fdde395029d10fab6b05747a6ef4e25ff716b4430ae73",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "723ee47798303432412fdde395029d10fab6b05747a6ef4e25ff716b4430ae73",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Order",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+        "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.Adjoint",
+      "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "sha256": "c946719f3c8b0639deb1b3600d7c245c979f2d02c262f8cb086fe988c653cf27",
+      "baseline_4f_sha256": "c946719f3c8b0639deb1b3600d7c245c979f2d02c262f8cb086fe988c653cf27",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c946719f3c8b0639deb1b3600d7c245c979f2d02c262f8cb086fe988c653cf27",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.InnerProductSpace.ProdL2",
+        "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
+        "Mathlib.Analysis.Normed.Operator.Banach",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.Basic"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+      "path": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "sha256": "d6c77a90dc91f145fe40780dfc40362f5109a06cd5d29d32809d73c00098a4c6",
+      "baseline_4f_sha256": "d6c77a90dc91f145fe40780dfc40362f5109a06cd5d29d32809d73c00098a4c6",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d6c77a90dc91f145fe40780dfc40362f5109a06cd5d29d32809d73c00098a4c6",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Analysis.Normed.Operator.Extend",
+        "Mathlib.Analysis.SpecialFunctions.Exponential",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.LinearAlgebra.LinearPMap",
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.Adjoint",
+        "PhysProof.Analysis.UnboundedOperator.Closure",
+        "PhysProof.Analysis.UnboundedOperator.Spectrum"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.Basic",
+      "path": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "sha256": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+      "baseline_4f_sha256": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+      "path": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "sha256": "6ed8fe2831c2444f0d5602217dbf7e03572f73b85b7cb750a7212e1b0209c70e",
+      "baseline_4f_sha256": "6ed8fe2831c2444f0d5602217dbf7e03572f73b85b7cb750a7212e1b0209c70e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "6ed8fe2831c2444f0d5602217dbf7e03572f73b85b7cb750a7212e1b0209c70e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+        "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "path": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "sha256": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+      "baseline_4f_sha256": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+        "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+      "path": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "sha256": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+      "baseline_4f_sha256": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
+      "path": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "sha256": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+      "baseline_4f_sha256": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Normed.Lp.lpSpace",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Analysis.Normed.Operator.Basic",
+        "Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+      "path": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+      "sha256": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+      "baseline_4f_sha256": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.Closure",
+      "path": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "sha256": "46cf8325e2858118677406281fee072708bc7d8e73c804c97da84f06baf553d4",
+      "baseline_4f_sha256": "46cf8325e2858118677406281fee072708bc7d8e73c804c97da84f06baf553d4",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "46cf8325e2858118677406281fee072708bc7d8e73c804c97da84f06baf553d4",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.LinearPMap",
+        "Mathlib.LinearAlgebra.LinearPMap",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "PhysProof.Analysis.UnboundedOperator.Adjoint",
+        "PhysProof.Analysis.UnboundedOperator.Basic"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "sha256": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+      "baseline_4f_sha256": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+      "sha256": "ef68d3ebc368195f80d07da67b8d85006bc862a259cedba8acb7f1b02ce9be05",
+      "baseline_4f_sha256": "ef68d3ebc368195f80d07da67b8d85006bc862a259cedba8acb7f1b02ce9be05",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "ef68d3ebc368195f80d07da67b8d85006bc862a259cedba8acb7f1b02ce9be05",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegration"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean",
+      "sha256": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+      "baseline_4f_sha256": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.Adjoint",
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegration"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "sha256": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+      "baseline_4f_sha256": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperator",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "sha256": "8b19967da7447800bafc3a494fcacbbb185211882b590e9045cd46573d72bfa2",
+      "baseline_4f_sha256": "8b19967da7447800bafc3a494fcacbbb185211882b590e9045cd46573d72bfa2",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8b19967da7447800bafc3a494fcacbbb185211882b590e9045cd46573d72bfa2",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "PhysProof.Analysis.UnboundedOperator.AnalyticVector"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "sha256": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+      "baseline_4f_sha256": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Topology.Sequences",
+        "PhysProof.Analysis.UnboundedOperator.Closure",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalOperator"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
+      "sha256": "b422f25f5b42636e83f53d36a40123e4b69b6203c2b43aa1e616ff448c2159bd",
+      "baseline_4f_sha256": "b422f25f5b42636e83f53d36a40123e4b69b6203c2b43aa1e616ff448c2159bd",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f82237e1b51a1e5e0430cb5353a4ffa10efdcb27b15f98900d2f2b353b544f5a",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "2c9c2101bfffad96da31646f8b42a1bf1202c0f3e32389c4b87e38444314cace",
+      "current_comment_removed_sha256": "2c9c2101bfffad96da31646f8b42a1bf1202c0f3e32389c4b87e38444314cace"
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "sha256": "bdbe73e279e76c318e3a869a41408310ea5a924e0fbda9b1ded29068766fa9bf",
+      "baseline_4f_sha256": "bdbe73e279e76c318e3a869a41408310ea5a924e0fbda9b1ded29068766fa9bf",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "bdbe73e279e76c318e3a869a41408310ea5a924e0fbda9b1ded29068766fa9bf",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal",
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis",
+      "path": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "sha256": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+      "baseline_4f_sha256": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Normed.Algebra.Spectrum",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "path": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "sha256": "40c7040c6cd998e71b1bab9740082df48566f5e0913abf7b86bec1b441b97621",
+      "baseline_4f_sha256": "40c7040c6cd998e71b1bab9740082df48566f5e0913abf7b86bec1b441b97621",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "40c7040c6cd998e71b1bab9740082df48566f5e0913abf7b86bec1b441b97621",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Complex",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Metric",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Order",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        "PhysProof.Linter",
+        "PhysProof.Util.AssertNotAxiom",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
+      "path": "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
+      "sha256": "b73df5c505fb5adf857dbdcda30889c201b77c1f9e48bdab7b51bdf13f5f3454",
+      "baseline_4f_sha256": "b73df5c505fb5adf857dbdcda30889c201b77c1f9e48bdab7b51bdf13f5f3454",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b73df5c505fb5adf857dbdcda30889c201b77c1f9e48bdab7b51bdf13f5f3454",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Order",
+        "Mathlib.MeasureTheory.Function.L1Space.Integrable",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+      "path": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "sha256": "81309872e4f37a90ba08c4c92cf69df041cc6e1a1a27759930c3cb3ad9346035",
+      "baseline_4f_sha256": "81309872e4f37a90ba08c4c92cf69df041cc6e1a1a27759930c3cb3ad9346035",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "81309872e4f37a90ba08c4c92cf69df041cc6e1a1a27759930c3cb3ad9346035",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+        "Mathlib.MeasureTheory.Function.SimpleFuncDense",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.MeasureTheory.Measure.Complex",
+        "Mathlib.MeasureTheory.Measure.MeasureSpace",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Finite",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "path": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "sha256": "0761c6174b645bfaddfa43f30c19bad747df38fbf3db7690aa72d8e61a30552d",
+      "baseline_4f_sha256": "0761c6174b645bfaddfa43f30c19bad747df38fbf3db7690aa72d8e61a30552d",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "aea1468df86e8ebcc483a4968a682f977665a45ac0a00af4b9243ea973340e54",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib.Algebra.Polynomial.Eval.Defs",
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.MeasureTheory.Measure.HasOuterApproxClosed",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.SpectralTheory.PVMBridge",
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+        "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
+        "PhysProof.Util.AssertNotAxiom",
+        "PhysProof.Util.AssertPureKernel"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "170b3af7c0d1464a26a8712ec5580384c8bec62e1106e352ab4273fb1571d93b",
+      "current_comment_removed_sha256": "170b3af7c0d1464a26a8712ec5580384c8bec62e1106e352ab4273fb1571d93b"
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.Spectrum",
+      "path": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "sha256": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+      "baseline_4f_sha256": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.UnboundedOperator.Adjoint"
+      ]
+    },
+    {
+      "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "sha256": "7c7e2c5621062ce00e5a7744280e432d1f571d9c8d6e1de554d03a1fed0aabbd",
+      "baseline_4f_sha256": "7c7e2c5621062ce00e5a7744280e432d1f571d9c8d6e1de554d03a1fed0aabbd",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "888266ed13f762706d52a17d0a942cd120095397b1696d7600663c45805dc47b",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.MeasureTheory.Integral.ExpDecay",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+        "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "bb16fdde01f6cfdf677b0d9dda9f10c5e16d5d2fc72f8f071c5591cc9e9ea806",
+      "current_comment_removed_sha256": "bb16fdde01f6cfdf677b0d9dda9f10c5e16d5d2fc72f8f071c5591cc9e9ea806"
+    },
+    {
+      "module": "PhysProof.Bridge.QuantumInfoBridge",
+      "path": "PhysProof/Bridge/QuantumInfoBridge.lean",
+      "sha256": "62ae710d70379f958b78a7ccdcbfb4eb0428db96215cface69ae5c5980fe92d5",
+      "baseline_4f_sha256": "62ae710d70379f958b78a7ccdcbfb4eb0428db96215cface69ae5c5980fe92d5",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "62ae710d70379f958b78a7ccdcbfb4eb0428db96215cface69ae5c5980fe92d5",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Convention",
+      "path": "PhysProof/Foundations/Convention.lean",
+      "sha256": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+      "baseline_4f_sha256": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.Brainfuck",
+      "path": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+      "sha256": "50cdac2388f8a3aa404bdaadd5a4c52430e6b19309d2fb39b0b02c2e26298f9e",
+      "baseline_4f_sha256": "50cdac2388f8a3aa404bdaadd5a4c52430e6b19309d2fb39b0b02c2e26298f9e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "50cdac2388f8a3aa404bdaadd5a4c52430e6b19309d2fb39b0b02c2e26298f9e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "sha256": "4429367b92758eb1a6519a4fc4ec9f79691c774b475dd5c54b4234190e6370f7",
+      "baseline_4f_sha256": "4429367b92758eb1a6519a4fc4ec9f79691c774b475dd5c54b4234190e6370f7",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "4429367b92758eb1a6519a4fc4ec9f79691c774b475dd5c54b4234190e6370f7",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "sha256": "facb5300856b5e0a62286bb1f334c695d1386b56211b0c9ed351af32eea58a96",
+      "baseline_4f_sha256": "facb5300856b5e0a62286bb1f334c695d1386b56211b0c9ed351af32eea58a96",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "facb5300856b5e0a62286bb1f334c695d1386b56211b0c9ed351af32eea58a96",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.IntervalCases",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.ItFromBit.GapDetector"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+      "sha256": "9928f8269d7882f92a8038a10649a0f08582cdad1b6f53b342ce7ab7c2a53d8f",
+      "baseline_4f_sha256": "9928f8269d7882f92a8038a10649a0f08582cdad1b6f53b342ce7ab7c2a53d8f",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "9928f8269d7882f92a8038a10649a0f08582cdad1b6f53b342ce7ab7c2a53d8f",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "sha256": "5eec78dea06551218e269c8eaea182af130fd2cc4ed6d0258e9d1969f8b0f5a8",
+      "baseline_4f_sha256": "5eec78dea06551218e269c8eaea182af130fd2cc4ed6d0258e9d1969f8b0f5a8",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "5eec78dea06551218e269c8eaea182af130fd2cc4ed6d0258e9d1969f8b0f5a8",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+      "sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9",
+      "baseline_4f_sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+      "sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+      "baseline_4f_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.GapDetector",
+      "path": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "sha256": "f919ce72f56a7fca91fc4d0952db9a8496086b51cc7880158555fa0a796eca18",
+      "baseline_4f_sha256": "f919ce72f56a7fca91fc4d0952db9a8496086b51cc7880158555fa0a796eca18",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "4305c71fc7e1ebadec512bfdde142760eca590c0e9b57c490e30aff6a9fdb34d",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.ItFromBit.Brainfuck",
+        "PhysProof.Foundations.ItFromBit.Interpreter"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "811c14d5bf49953e764d5d4f82b6c3ef57fb0da21fc54a1d9a8ec06ad13cd3a4",
+      "current_comment_removed_sha256": "811c14d5bf49953e764d5d4f82b6c3ef57fb0da21fc54a1d9a8ec06ad13cd3a4"
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.Interpreter",
+      "path": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+      "sha256": "d4bbd044086dddb8aeb2c4104eb672938d23bc10f3836c700690ba8e0a10c300",
+      "baseline_4f_sha256": "d4bbd044086dddb8aeb2c4104eb672938d23bc10f3836c700690ba8e0a10c300",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d4bbd044086dddb8aeb2c4104eb672938d23bc10f3836c700690ba8e0a10c300",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Foundations.ItFromBit.Brainfuck",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+      "path": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "sha256": "04e82b1519ea7bfaa1aa295f14093e31c9a8d25fa24c052ebd31af4148938dca",
+      "baseline_4f_sha256": "04e82b1519ea7bfaa1aa295f14093e31c9a8d25fa24c052ebd31af4148938dca",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "04e82b1519ea7bfaa1aa295f14093e31c9a8d25fa24c052ebd31af4148938dca",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.ItFromBit.GapCorrectness",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.CausalSet",
+      "path": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "baseline_4f_sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Order.Hom.Basic",
+        "Mathlib.Order.Interval.Finset.Defs",
+        "Mathlib.Topology.Order.Basic",
+        "PhysProof.Linter"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+      "path": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "sha256": "b1399444357dafbffb77a95373092c0fe3679c019a1fd8a24b05a34e635164a3",
+      "baseline_4f_sha256": "b1399444357dafbffb77a95373092c0fe3679c019a1fd8a24b05a34e635164a3",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.Pregeometry.CausalSet",
+        "PhysProof.Linter",
+        "PhysProof.Util.AssertPureKernel"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "a4546b225cefb2a87ce7f1a59e4d405553e3ce365a60a3d5626b2f8b602c564e",
+      "current_comment_removed_sha256": "a4546b225cefb2a87ce7f1a59e4d405553e3ce365a60a3d5626b2f8b602c564e"
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonCount",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonCount.lean",
+      "sha256": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+      "baseline_4f_sha256": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Probability.Distributions.Poisson.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Linter",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatial",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+      "sha256": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5",
+      "baseline_4f_sha256": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.Probability.Independence.InfinitePi",
+        "Mathlib.Tactic.NormNum",
+        "PhysProof.Foundations.Pregeometry.PoissonCount",
+        "PhysProof.Linter"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean",
+      "sha256": "842b49adf074837ac74dac36c37daa8d064952b59452193a943e10c704980ca2",
+      "baseline_4f_sha256": "842b49adf074837ac74dac36c37daa8d064952b59452193a943e10c704980ca2",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "842b49adf074837ac74dac36c37daa8d064952b59452193a943e10c704980ca2",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Measure.FiniteMeasure",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+      "sha256": "2326a39598685c0cdefe0a8cfbd599c10c102f4d9c0d7b70244d24140123c962",
+      "baseline_4f_sha256": "2326a39598685c0cdefe0a8cfbd599c10c102f4d9c0d7b70244d24140123c962",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "2326a39598685c0cdefe0a8cfbd599c10c102f4d9c0d7b70244d24140123c962",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Probability.Distributions.Uniform",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean",
+      "sha256": "aad03e86891f5561466ea9ca02eaf785154d527b280d8dca181e1274e1db0634",
+      "baseline_4f_sha256": "aad03e86891f5561466ea9ca02eaf785154d527b280d8dca181e1274e1db0634",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "aad03e86891f5561466ea9ca02eaf785154d527b280d8dca181e1274e1db0634",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+      "sha256": "f35bbab68eb35cb6c95cdfbf2fc74534467df5605ffaaf26a6c6da72c6d40641",
+      "baseline_4f_sha256": "f35bbab68eb35cb6c95cdfbf2fc74534467df5605ffaaf26a6c6da72c6d40641",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f35bbab68eb35cb6c95cdfbf2fc74534467df5605ffaaf26a6c6da72c6d40641",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Probability.Independence.Integration",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+      "sha256": "0317e79a234fb43ca4c26a70d31c748bcee8dd9640c91a990e0998b41e1d5f3c",
+      "baseline_4f_sha256": "0317e79a234fb43ca4c26a70d31c748bcee8dd9640c91a990e0998b41e1d5f3c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "0317e79a234fb43ca4c26a70d31c748bcee8dd9640c91a990e0998b41e1d5f3c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exponential",
+        "Mathlib.Probability.Independence.CharacteristicFunction",
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatial"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+      "sha256": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484",
+      "baseline_4f_sha256": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Constructions.UnitInterval",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean",
+      "sha256": "349445e56d7a54b63963c90c7992988e5206af8e73f31cd390058f11aa16feae",
+      "baseline_4f_sha256": "349445e56d7a54b63963c90c7992988e5206af8e73f31cd390058f11aa16feae",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "349445e56d7a54b63963c90c7992988e5206af8e73f31cd390058f11aa16feae",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Probability.ConditionalProbability",
+        "Mathlib.Probability.Process.FiniteDimensionalLaws",
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace"
+      ]
+    },
+    {
+      "module": "PhysProof.Geometry.FiberBundle.Connection",
+      "path": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+      "baseline_4f_sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+        "PhysProof.Linter"
+      ]
+    },
+    {
+      "module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+      "path": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "sha256": "d56fa193a00cdbd83bde7b416f9de8f09b06f4868493278be269c0449590ca47",
+      "baseline_4f_sha256": "d56fa193a00cdbd83bde7b416f9de8f09b06f4868493278be269c0449590ca47",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d56fa193a00cdbd83bde7b416f9de8f09b06f4868493278be269c0449590ca47",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib",
+        "Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "module": "PhysProof.Linter",
+      "path": "PhysProof/Linter.lean",
+      "sha256": "51e99d580c749906555c4bf2cb3b5b6d1a41213832b0071df235ecef4d8e3093",
+      "baseline_4f_sha256": "51e99d580c749906555c4bf2cb3b5b6d1a41213832b0071df235ecef4d8e3093",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "51e99d580c749906555c4bf2cb3b5b6d1a41213832b0071df235ecef4d8e3093",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Lean.Util.CollectLevelParams",
+        "Lean.Util.ForEachExpr",
+        "Mathlib.Tactic.Linter.Lint"
+      ]
+    },
+    {
+      "module": "PhysProof.Mathlib.MatrixMeasurableSpace",
+      "path": "PhysProof/Mathlib/MatrixMeasurableSpace.lean",
+      "sha256": "e16086860b53db4b4a5289f6c8a664f9b2eca9dfd1bacca0c14578ea75ed50a3",
+      "baseline_4f_sha256": "e16086860b53db4b4a5289f6c8a664f9b2eca9dfd1bacca0c14578ea75ed50a3",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "e16086860b53db4b4a5289f6c8a664f9b2eca9dfd1bacca0c14578ea75ed50a3",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+        "Mathlib.Topology.Instances.Matrix"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Axioms.CausalStructure",
+      "path": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
+      "sha256": "956bb3f5fffc186a426398166cb2656abf42529fdc123f9309b1ba12dcb236f3",
+      "baseline_4f_sha256": "956bb3f5fffc186a426398166cb2656abf42529fdc123f9309b1ba12dcb236f3",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "956bb3f5fffc186a426398166cb2656abf42529fdc123f9309b1ba12dcb236f3",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Data.Set.Basic",
+        "Mathlib.Order.Defs.Unbundled",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
+      "path": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "sha256": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+      "baseline_4f_sha256": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.Convention",
+        "PhysProof.Physics.QFT.Axioms.CausalStructure",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+      "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1",
+      "baseline_4f_sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.FieldTheory.IsAlgClosed.Basic",
+        "Mathlib.GroupTheory.SemidirectProduct",
+        "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic",
+        "Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Foundations.Convention"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+      "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "sha256": "6b2844fa042de4f95ed04f9fcee1bcfc1d511cc90ab577a9ea5f55e300e33755",
+      "baseline_4f_sha256": "6b2844fa042de4f95ed04f9fcee1bcfc1d511cc90ab577a9ea5f55e300e33755",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib",
+        "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+        "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Foundations.Convention",
+        "PhysProof.Linter",
+        "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+        "PhysProof.Physics.Quantum.HilbertSpaceQM",
+        "PhysProof.Util.AssertPureKernel"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "b3b981d06ff4eb1422f4aad51f5f558685eae8a713a2ebb5a3d330a95ed92318",
+      "current_comment_removed_sha256": "b3b981d06ff4eb1422f4aad51f5f558685eae8a713a2ebb5a3d330a95ed92318"
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
+      "path": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "sha256": "d9ff6b72dd5347b2ffb832c17c7dc6bb2236a35517446c20bdf968c0449a599f",
+      "baseline_4f_sha256": "d9ff6b72dd5347b2ffb832c17c7dc6bb2236a35517446c20bdf968c0449a599f",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d9ff6b72dd5347b2ffb832c17c7dc6bb2236a35517446c20bdf968c0449a599f",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Tactic",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.GibbsDensityIntegral",
+      "path": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "sha256": "dad87b968e7fd4df24ab792308027cc7b0ebc1408be510974dc7147c2d2565bc",
+      "baseline_4f_sha256": "dad87b968e7fd4df24ab792308027cc7b0ebc1408be510974dc7147c2d2565bc",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "dad87b968e7fd4df24ab792308027cc7b0ebc1408be510974dc7147c2d2565bc",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.HaarMomentDerivative",
+      "path": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "sha256": "ab60002ce88d6d5af781aec4e9b8097c63eb3bde3c28dd858b13d325e38d58c5",
+      "baseline_4f_sha256": "ab60002ce88d6d5af781aec4e9b8097c63eb3bde3c28dd858b13d325e38d58c5",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "ab60002ce88d6d5af781aec4e9b8097c63eb3bde3c28dd858b13d325e38d58c5",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate",
+        "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
+      "path": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+      "sha256": "8d2d80e53fc84cb4b82aac3f204585de5b7edd1fe21f322fba197cb5036e2cfa",
+      "baseline_4f_sha256": "8d2d80e53fc84cb4b82aac3f204585de5b7edd1fe21f322fba197cb5036e2cfa",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8d2d80e53fc84cb4b82aac3f204585de5b7edd1fe21f322fba197cb5036e2cfa",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Group.Integral",
+        "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+      "path": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "sha256": "95c1b7cf01b7af17658f7999a383a4f57ff8233618fbfc07864de6e1ae45ec7a",
+      "baseline_4f_sha256": "95c1b7cf01b7af17658f7999a383a4f57ff8233618fbfc07864de6e1ae45ec7a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "95c1b7cf01b7af17658f7999a383a4f57ff8233618fbfc07864de6e1ae45ec7a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.Topology.Algebra.Group.Compact",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Linter",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.LatticeRectangle",
+      "path": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "sha256": "8899595abd7eacebe256a4ad42da9ecdea616c01033064772dd4ad6a161d1f44",
+      "baseline_4f_sha256": "8899595abd7eacebe256a4ad42da9ecdea616c01033064772dd4ad6a161d1f44",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8899595abd7eacebe256a4ad42da9ecdea616c01033064772dd4ad6a161d1f44",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate",
+      "path": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "sha256": "657c8cf9b9fed9e6edb5df7caefa36b23b19c6d33a98cbd8e58b241466901897",
+      "baseline_4f_sha256": "657c8cf9b9fed9e6edb5df7caefa36b23b19c6d33a98cbd8e58b241466901897",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "657c8cf9b9fed9e6edb5df7caefa36b23b19c6d33a98cbd8e58b241466901897",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.RectangleExpectation",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation",
+      "path": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
+      "sha256": "9a978bd507848e96e66f499a4db1e4a940553e2e7ee853bd674146ca0b92da5c",
+      "baseline_4f_sha256": "9a978bd507848e96e66f499a4db1e4a940553e2e7ee853bd674146ca0b92da5c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "9a978bd507848e96e66f499a4db1e4a940553e2e7ee853bd674146ca0b92da5c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.PlaquettePositivity",
+      "path": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "sha256": "1081bb71e9e600c5944d63a5ad850f87ddcd630ec2992de5006fbd0c55122a68",
+      "baseline_4f_sha256": "1081bb71e9e600c5944d63a5ad850f87ddcd630ec2992de5006fbd0c55122a68",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "1081bb71e9e600c5944d63a5ad850f87ddcd630ec2992de5006fbd0c55122a68",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.GibbsDensityIntegral",
+        "PhysProof.Physics.QFT.Constructive.HaarMomentDerivative",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.RectangleExpectation",
+      "path": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "sha256": "a606d0dbce517df2ce388671ca8c81ede633e4b5ce35b4528eebd92284598dfe",
+      "baseline_4f_sha256": "a606d0dbce517df2ce388671ca8c81ede633e4b5ce35b4528eebd92284598dfe",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "a606d0dbce517df2ce388671ca8c81ede633e4b5ce35b4528eebd92284598dfe",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+        "PhysProof.Physics.QFT.Constructive.LatticeRectangle",
+        "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint",
+      "path": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "sha256": "f85eedaa9bc70e2bed0affa6f3154dbe0b3ccd7ec572cb32fd578643cfd23c98",
+      "baseline_4f_sha256": "f85eedaa9bc70e2bed0affa6f3154dbe0b3ccd7ec572cb32fd578643cfd23c98",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f85eedaa9bc70e2bed0affa6f3154dbe0b3ccd7ec572cb32fd578643cfd23c98",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
+        "PhysProof.Physics.QFT.Constructive.RectangleExpectation",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+      "path": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "sha256": "600613f91dc0f4c52a7acaf69a04023bd50f812712a05024044713521114b848",
+      "baseline_4f_sha256": "600613f91dc0f4c52a7acaf69a04023bd50f812712a05024044713521114b848",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+        "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+        "PhysProof.Util.AssertPureKernel"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "f5e984b3e3e423aa2b63cfdce1a0102b52d841589f7cd9d4d4784d317db35fe3",
+      "current_comment_removed_sha256": "f5e984b3e3e423aa2b63cfdce1a0102b52d841589f7cd9d4d4784d317db35fe3"
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean",
+      "sha256": "8fdaceeb2a8193e15ad1f05da6b2b498c358ebc791d8800918c41dfae29fa570",
+      "baseline_4f_sha256": "8fdaceeb2a8193e15ad1f05da6b2b498c358ebc791d8800918c41dfae29fa570",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8fdaceeb2a8193e15ad1f05da6b2b498c358ebc791d8800918c41dfae29fa570",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Logic.Relation",
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
+        "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+      "sha256": "1a0e66e03dae92fca4ac08bcde41d36550151c32ee9ab763e3cfcde3322892d9",
+      "baseline_4f_sha256": "1a0e66e03dae92fca4ac08bcde41d36550151c32ee9ab763e3cfcde3322892d9",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "1a0e66e03dae92fca4ac08bcde41d36550151c32ee9ab763e3cfcde3322892d9",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
+      "sha256": "95039d6e40e326ac70ec4fff4efd1c7930e04625643e5c10c1fca2f780d76dde",
+      "baseline_4f_sha256": "95039d6e40e326ac70ec4fff4efd1c7930e04625643e5c10c1fca2f780d76dde",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "95039d6e40e326ac70ec4fff4efd1c7930e04625643e5c10c1fca2f780d76dde",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedSwap.lean",
+      "sha256": "f02791f64d45ad6f80c36e8452646edc1fee5872e3c098152242970294652114",
+      "baseline_4f_sha256": "f02791f64d45ad6f80c36e8452646edc1fee5872e3c098152242970294652114",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f02791f64d45ad6f80c36e8452646edc1fee5872e3c098152242970294652114",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+      "sha256": "97889463ce0bede256002d1ebe85c581fb7c72322accfa3f7a50f979b6460fb1",
+      "baseline_4f_sha256": "97889463ce0bede256002d1ebe85c581fb7c72322accfa3f7a50f979b6460fb1",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "97889463ce0bede256002d1ebe85c581fb7c72322accfa3f7a50f979b6460fb1",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+      "sha256": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e",
+      "baseline_4f_sha256": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+        "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean",
+      "sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+      "baseline_4f_sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Probability.Kernel.Composition.MeasureCompProd",
+        "Mathlib.Probability.Kernel.Composition.Prod",
+        "Mathlib.Probability.Kernel.Invariance",
+        "Mathlib.Probability.Kernel.WithDensity",
+        "PhysProof.Physics.QFT.Constructive.WilsonBlockL2"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "sha256": "0a779c060550d449d441adb23c103f88667f8117e34c8c57fc87292b1af33b4e",
+      "baseline_4f_sha256": "0a779c060550d449d441adb23c103f88667f8117e34c8c57fc87292b1af33b4e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "0a779c060550d449d441adb23c103f88667f8117e34c8c57fc87292b1af33b4e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+      "sha256": "3beeecd67a05a1bf066df882e3276cc0431944e1f32c9ee99f6437455376dbf9",
+      "baseline_4f_sha256": "3beeecd67a05a1bf066df882e3276cc0431944e1f32c9ee99f6437455376dbf9",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "3beeecd67a05a1bf066df882e3276cc0431944e1f32c9ee99f6437455376dbf9",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "PhysProof.Physics.QFT.Constructive.PlaquettePositivity",
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+        "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+      "baseline_4f_sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+      "sha256": "0f760c2394e1d0be8267b74fcdc7cb4b61cf4120d989c56d4275d638cd26280a",
+      "baseline_4f_sha256": "0f760c2394e1d0be8267b74fcdc7cb4b61cf4120d989c56d4275d638cd26280a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "0f760c2394e1d0be8267b74fcdc7cb4b61cf4120d989c56d4275d638cd26280a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.MeasureTheory.Measure.Haar.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Analysis.Matrix.UnitaryGroupCompact",
+        "PhysProof.Mathlib.MatrixMeasurableSpace",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+      "sha256": "c72de4d7661852ab181e188f328c57add74fb3f81bb6fd09119fa0cc0b59d8d4",
+      "baseline_4f_sha256": "c72de4d7661852ab181e188f328c57add74fb3f81bb6fd09119fa0cc0b59d8d4",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c72de4d7661852ab181e188f328c57add74fb3f81bb6fd09119fa0cc0b59d8d4",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection",
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
+        "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
+      "sha256": "ee36d9f1e6b74a2fcef18245026bd9beea227b8ba11c9235cb11d793266a7f16",
+      "baseline_4f_sha256": "ee36d9f1e6b74a2fcef18245026bd9beea227b8ba11c9235cb11d793266a7f16",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "35b096c985df97d6be96643f826ec82b6d3d2e68bc62ab03d08b6bb3e0aa4b12",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "Mathlib.Logic.Function.DependsOn",
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel",
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "dda3daa2cdf22f544d542b1aff287c0d8381ff5862a601c6893d155b397e6746",
+      "current_comment_removed_sha256": "dda3daa2cdf22f544d542b1aff287c0d8381ff5862a601c6893d155b397e6746"
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean",
+      "sha256": "35e6ff226d428e3b32d9ca5636cde022378c2c970c0fe4fb61283a0cf587730b",
+      "baseline_4f_sha256": "35e6ff226d428e3b32d9ca5636cde022378c2c970c0fe4fb61283a0cf587730b",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "35e6ff226d428e3b32d9ca5636cde022378c2c970c0fe4fb61283a0cf587730b",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+      "sha256": "5db2500151f248180fa4140941dfd129fbc228f28295dbc75d47dd914c3d10b3",
+      "baseline_4f_sha256": "5db2500151f248180fa4140941dfd129fbc228f28295dbc75d47dd914c3d10b3",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "5db2500151f248180fa4140941dfd129fbc228f28295dbc75d47dd914c3d10b3",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "sha256": "f0179f440d35ebf7a045bbc1599b65235f7b16ecf1802dcc673b2ebe3c6fb832",
+      "baseline_4f_sha256": "f0179f440d35ebf7a045bbc1599b65235f7b16ecf1802dcc673b2ebe3c6fb832",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f0179f440d35ebf7a045bbc1599b65235f7b16ecf1802dcc673b2ebe3c6fb832",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.MeasureTheory.Function.L1Space.Integrable",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+      "sha256": "c2978c4afa13bf16e1dad0a6481586f55f342470b47cd2a715c3937045b63f69",
+      "baseline_4f_sha256": "c2978c4afa13bf16e1dad0a6481586f55f342470b47cd2a715c3937045b63f69",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c2978c4afa13bf16e1dad0a6481586f55f342470b47cd2a715c3937045b63f69",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkAction.lean",
+      "sha256": "fe17f9f618f1445bee0ec9b1736f1eb75980db1d9c1efded8be024d7173ea978",
+      "baseline_4f_sha256": "fe17f9f618f1445bee0ec9b1736f1eb75980db1d9c1efded8be024d7173ea978",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "fe17f9f618f1445bee0ec9b1736f1eb75980db1d9c1efded8be024d7173ea978",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkHaar",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean",
+      "sha256": "04c65c03c825531022ced9fde8dca95bca3cf072abc93a15021094fd6014e171",
+      "baseline_4f_sha256": "04c65c03c825531022ced9fde8dca95bca3cf072abc93a15021094fd6014e171",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "04c65c03c825531022ced9fde8dca95bca3cf072abc93a15021094fd6014e171",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Group.Prod",
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean",
+      "sha256": "4bf94bfea6115c9030eb04556605be8327fa839e67d4c8df97dceffbc894c5c7",
+      "baseline_4f_sha256": "4bf94bfea6115c9030eb04556605be8327fa839e67d4c8df97dceffbc894c5c7",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "4bf94bfea6115c9030eb04556605be8327fa839e67d4c8df97dceffbc894c5c7",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkHaar"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean",
+      "sha256": "59f73dd965e2c7e660e85533964e5d2ace259cc67d034f69184ce48bfda4ba4a",
+      "baseline_4f_sha256": "59f73dd965e2c7e660e85533964e5d2ace259cc67d034f69184ce48bfda4ba4a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "59f73dd965e2c7e660e85533964e5d2ace259cc67d034f69184ce48bfda4ba4a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionPositivity.lean",
+      "sha256": "771ae21e6c3e7ae006f02342aa8850c2ea837b226dc4e718b1be894f31bc5e42",
+      "baseline_4f_sha256": "771ae21e6c3e7ae006f02342aa8850c2ea837b226dc4e718b1be894f31bc5e42",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "771ae21e6c3e7ae006f02342aa8850c2ea837b226dc4e718b1be894f31bc5e42",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction",
+        "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+      "sha256": "5cac6dfb38c67ef37a8fdef500a9dcd4fd8914fcfdcd205ac2db49d0ab69a633",
+      "baseline_4f_sha256": "5cac6dfb38c67ef37a8fdef500a9dcd4fd8914fcfdcd205ac2db49d0ab69a633",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "47e24851f960690473c58951181561fa4c021dccdfd55d86c53b47afb9035f3b",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+        "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
+        "PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign",
+        "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "f68300f928b6fc0a1d4ee34ee7cd975ca1fcd983b2591cff848ecef6bc3231f4",
+      "current_comment_removed_sha256": "f68300f928b6fc0a1d4ee34ee7cd975ca1fcd983b2591cff848ecef6bc3231f4"
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
+      "sha256": "8f410220032795bf866c818e2211f51d6b2caccb4bf02fc05dd501aa6e269388",
+      "baseline_4f_sha256": "8f410220032795bf866c818e2211f51d6b2caccb4bf02fc05dd501aa6e269388",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8f410220032795bf866c818e2211f51d6b2caccb4bf02fc05dd501aa6e269388",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "sha256": "08d8c7cfe9f310bd324c461d6979fa77aeb0a04b5b1764f49661d85fe772bc42",
+      "baseline_4f_sha256": "08d8c7cfe9f310bd324c461d6979fa77aeb0a04b5b1764f49661d85fe772bc42",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "08d8c7cfe9f310bd324c461d6979fa77aeb0a04b5b1764f49661d85fe772bc42",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
+        "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
+        "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "sha256": "b81391a0dfc75ece7a2ab5a76cdfed519710e68f50f8fa5318761d6323316dae",
+      "baseline_4f_sha256": "b81391a0dfc75ece7a2ab5a76cdfed519710e68f50f8fa5318761d6323316dae",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b81391a0dfc75ece7a2ab5a76cdfed519710e68f50f8fa5318761d6323316dae",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Combinatorics.SimpleGraph.Finite",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Order.Interval.Finset.Fin",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
+        "PhysProof.Physics.QFT.Constructive.LatticeRectangle",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "sha256": "133df564ddfc02eb1c3e00d37ff1639619246418438d2eb9ac011b7ac399ef8b",
+      "baseline_4f_sha256": "133df564ddfc02eb1c3e00d37ff1639619246418438d2eb9ac011b7ac399ef8b",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "133df564ddfc02eb1c3e00d37ff1639619246418438d2eb9ac011b7ac399ef8b",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Combinatorics.SimpleGraph.Walk.Counting",
+        "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "sha256": "eeee05da918f88ba4d5d74b1115009fd68f6333a553fff1ce2c06c204da40ab8",
+      "baseline_4f_sha256": "eeee05da918f88ba4d5d74b1115009fd68f6333a553fff1ce2c06c204da40ab8",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "eeee05da918f88ba4d5d74b1115009fd68f6333a553fff1ce2c06c204da40ab8",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Analysis.SpecialFunctions.Exponential",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+      "sha256": "a27e81c7778fc4101f42998ad5ac6cb6171bbf762f9ebaab165f121a640e8d39",
+      "baseline_4f_sha256": "a27e81c7778fc4101f42998ad5ac6cb6171bbf762f9ebaab165f121a640e8d39",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "a27e81c7778fc4101f42998ad5ac6cb6171bbf762f9ebaab165f121a640e8d39",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean",
+      "sha256": "af13580b676ba0d64406609b99e5f5791b5dfb8e340e66d2c64a4a0a14181ea9",
+      "baseline_4f_sha256": "af13580b676ba0d64406609b99e5f5791b5dfb8e340e66d2c64a4a0a14181ea9",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "af13580b676ba0d64406609b99e5f5791b5dfb8e340e66d2c64a4a0a14181ea9",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean",
+      "sha256": "d1758a2f4cdf11545e2e9f8136be3da3a8fca60c6eb2af20438d7ee33ec84afe",
+      "baseline_4f_sha256": "d1758a2f4cdf11545e2e9f8136be3da3a8fca60c6eb2af20438d7ee33ec84afe",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d1758a2f4cdf11545e2e9f8136be3da3a8fca60c6eb2af20438d7ee33ec84afe",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean",
+      "sha256": "e8d03e150f1cf254db15f265cefbdb1055db1c0d545747a8d6fcea941c7b887f",
+      "baseline_4f_sha256": "e8d03e150f1cf254db15f265cefbdb1055db1c0d545747a8d6fcea941c7b887f",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "e8d03e150f1cf254db15f265cefbdb1055db1c0d545747a8d6fcea941c7b887f",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle",
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean",
+      "sha256": "59cd4ff41ed9c8100afb7a1f03ee1da65f540d98a309aee9518c88bcc2a8ef71",
+      "baseline_4f_sha256": "59cd4ff41ed9c8100afb7a1f03ee1da65f540d98a309aee9518c88bcc2a8ef71",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "59cd4ff41ed9c8100afb7a1f03ee1da65f540d98a309aee9518c88bcc2a8ef71",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean",
+      "sha256": "ab8f081006baf3a5774e3b70db6865a548d12a22ae5434beda287f97f29b0123",
+      "baseline_4f_sha256": "ab8f081006baf3a5774e3b70db6865a548d12a22ae5434beda287f97f29b0123",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "ab8f081006baf3a5774e3b70db6865a548d12a22ae5434beda287f97f29b0123",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Algebra.QuadraticDiscriminant",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean",
+      "sha256": "75f51bdf809aa0250d68ff8a1e705d6f5bf2f6077986e06cdfab56eec176355b",
+      "baseline_4f_sha256": "75f51bdf809aa0250d68ff8a1e705d6f5bf2f6077986e06cdfab56eec176355b",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "75f51bdf809aa0250d68ff8a1e705d6f5bf2f6077986e06cdfab56eec176355b",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Logic.Function.DependsOn",
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+        "PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
+      "sha256": "c38a0b9b03587773bc904e25924938c48ff121dd6e7dbc0a2ab7459753561a35",
+      "baseline_4f_sha256": "c38a0b9b03587773bc904e25924938c48ff121dd6e7dbc0a2ab7459753561a35",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "c38a0b9b03587773bc904e25924938c48ff121dd6e7dbc0a2ab7459753561a35",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Logic.Function.DependsOn",
+        "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
+        "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
+        "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+      "sha256": "4c2fed31fae8ffa5de22992b4da7076c8a95d5b6f43be84771a77595e924ef6b",
+      "baseline_4f_sha256": "4c2fed31fae8ffa5de22992b4da7076c8a95d5b6f43be84771a77595e924ef6b",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "4c2fed31fae8ffa5de22992b4da7076c8a95d5b6f43be84771a77595e924ef6b",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Measure.Haar.Unique",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean",
+      "sha256": "fac4cb4c0def11af68911753e8d82af801a0d5aa36dfbc69457585af766d514f",
+      "baseline_4f_sha256": "fac4cb4c0def11af68911753e8d82af801a0d5aa36dfbc69457585af766d514f",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "fac4cb4c0def11af68911753e8d82af801a0d5aa36dfbc69457585af766d514f",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Probability.Moments.Variance",
+        "PhysProof.Physics.QFT.Constructive.GibbsDensityIntegral",
+        "PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean",
+      "sha256": "62d523e17821001b0ebdda1aba636b3117faa28152c6fc3db2a1ee6007e6e4e5",
+      "baseline_4f_sha256": "62d523e17821001b0ebdda1aba636b3117faa28152c6fc3db2a1ee6007e6e4e5",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "62d523e17821001b0ebdda1aba636b3117faa28152c6fc3db2a1ee6007e6e4e5",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+        "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+      "sha256": "5ad9cda8296913d89c8d8e07222e9b3f0887a08456b80b13bfe34636271b477d",
+      "baseline_4f_sha256": "5ad9cda8296913d89c8d8e07222e9b3f0887a08456b80b13bfe34636271b477d",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "5ad9cda8296913d89c8d8e07222e9b3f0887a08456b80b13bfe34636271b477d",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean",
+      "sha256": "8dc9a6dcc34dac04ed2ba07cc7bf1bc047d616596d4c83c3b599dc2dbec3ec07",
+      "baseline_4f_sha256": "8dc9a6dcc34dac04ed2ba07cc7bf1bc047d616596d4c83c3b599dc2dbec3ec07",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8dc9a6dcc34dac04ed2ba07cc7bf1bc047d616596d4c83c3b599dc2dbec3ec07",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.InnerProductSpace.Positive",
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Function.SimpleFuncDenseLp",
+        "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel",
+        "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+      "sha256": "fe118a2939204acd67c4faac4347d36d9f237bcfed4f481faae0ab98cfc9ef2b",
+      "baseline_4f_sha256": "fe118a2939204acd67c4faac4347d36d9f237bcfed4f481faae0ab98cfc9ef2b",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d0c784f1c1eac9ddaaae2a302052614914df50a75aa0d4c1e254d2c72f5707bb",
+      "equal_8662_bytes": false,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+        "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
+        "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
+        "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection",
+        "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+        "PhysProof.Util.AssertNotAxiom"
+      ],
+      "comment_removed_nonblank_lines_equal_8662": true,
+      "prior_8662_comment_removed_sha256": "62a4c51078174373f6c1c40cfc148c2321aaa16c421a48bec01f24d2cc3aa697",
+      "current_comment_removed_sha256": "62a4c51078174373f6c1c40cfc148c2321aaa16c421a48bec01f24d2cc3aa697"
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
+      "path": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "sha256": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50",
+      "baseline_4f_sha256": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.MeasureTheory.Function.Jacobian",
+        "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
+      "path": "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean",
+      "sha256": "942a93b29a2317becaefe87fcdda3b79c66e969aad58cd3f56473480c904637c",
+      "baseline_4f_sha256": "942a93b29a2317becaefe87fcdda3b79c66e969aad58cd3f56473480c904637c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "942a93b29a2317becaefe87fcdda3b79c66e969aad58cd3f56473480c904637c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
+      "path": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "sha256": "67fe04989c8de1c4feeae439001261d19db0121c43235ae72bc5bd48f9e6b8cc",
+      "baseline_4f_sha256": "67fe04989c8de1c4feeae439001261d19db0121c43235ae72bc5bd48f9e6b8cc",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "67fe04989c8de1c4feeae439001261d19db0121c43235ae72bc5bd48f9e6b8cc",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "PhysProof.Physics.QFT.FreeField.PoincareActionLaw"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "sha256": "adb29255254c0a0dc1be986649d1c6608002414a6ea22b9de3763fcf984787cb",
+      "baseline_4f_sha256": "adb29255254c0a0dc1be986649d1c6608002414a6ea22b9de3763fcf984787cb",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "adb29255254c0a0dc1be986649d1c6608002414a6ea22b9de3763fcf984787cb",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+      "sha256": "ecc26e4bd3cc080d6a487a2fb906058764254fd20d6e51be20452705d1d636f3",
+      "baseline_4f_sha256": "ecc26e4bd3cc080d6a487a2fb906058764254fd20d6e51be20452705d1d636f3",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "ecc26e4bd3cc080d6a487a2fb906058764254fd20d6e51be20452705d1d636f3",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Foundations.Pregeometry.CausalSet",
+        "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
+        "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+      "sha256": "dcba41d7963280652f3941a77b8b7384be0e9d3fb8c0603cf1acc6a4027ae6f8",
+      "baseline_4f_sha256": "dcba41d7963280652f3941a77b8b7384be0e9d3fb8c0603cf1acc6a4027ae6f8",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "dcba41d7963280652f3941a77b8b7384be0e9d3fb8c0603cf1acc6a4027ae6f8",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Probability.Moments.Variance",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+      "sha256": "b89b541a32e9b5f51212c75f3fb058a31b89feb9c1760d222c5cd6b82774497e",
+      "baseline_4f_sha256": "b89b541a32e9b5f51212c75f3fb058a31b89feb9c1760d222c5cd6b82774497e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "b89b541a32e9b5f51212c75f3fb058a31b89feb9c1760d222c5cd6b82774497e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction",
+        "PhysProof.Physics.QFT.FreeField.PoincareFourierAction"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+      "sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+      "baseline_4f_sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+      "sha256": "49b1f4169fa57a4592bb141d9c6a05aef3cf1503ce18574db356bae959876c7a",
+      "baseline_4f_sha256": "49b1f4169fa57a4592bb141d9c6a05aef3cf1503ce18574db356bae959876c7a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "49b1f4169fa57a4592bb141d9c6a05aef3cf1503ce18574db356bae959876c7a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+      "sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+      "baseline_4f_sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+      "sha256": "86590958117e214cefb0000f39d181f74ef66950c68d9da8d2c14e334fdd9f80",
+      "baseline_4f_sha256": "86590958117e214cefb0000f39d181f74ef66950c68d9da8d2c14e334fdd9f80",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "86590958117e214cefb0000f39d181f74ef66950c68d9da8d2c14e334fdd9f80",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Probability.BorelCantelli",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+      "baseline_4f_sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Normed.Module.RCLike.Real",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "sha256": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+      "baseline_4f_sha256": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+      "sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947",
+      "baseline_4f_sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+      "sha256": "7908d3871ea6cb61d29281551412e53465cc64c8be4604da240b04b3234912e6",
+      "baseline_4f_sha256": "7908d3871ea6cb61d29281551412e53465cc64c8be4604da240b04b3234912e6",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "7908d3871ea6cb61d29281551412e53465cc64c8be4604da240b04b3234912e6",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean",
+      "sha256": "f3e4083de644d4805081d640f7bf8ec6993ac44f031720744fb5716066bfaf31",
+      "baseline_4f_sha256": "f3e4083de644d4805081d640f7bf8ec6993ac44f031720744fb5716066bfaf31",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "f3e4083de644d4805081d640f7bf8ec6993ac44f031720744fb5716066bfaf31",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+      "path": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "sha256": "fc20c66fff0eb3fa995eae63a9ded478672cde4c7c8c34c69170c448add92ee4",
+      "baseline_4f_sha256": "fc20c66fff0eb3fa995eae63a9ded478672cde4c7c8c34c69170c448add92ee4",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "fc20c66fff0eb3fa995eae63a9ded478672cde4c7c8c34c69170c448add92ee4",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic",
+        "Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.Quantum.HilbertSpaceQM",
+      "path": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "sha256": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+      "baseline_4f_sha256": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib",
+        "Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+      "path": "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+      "sha256": "39cd670963a53c9798402ddfe3a63d15c70419cf91317de8330565dd38b3341c",
+      "baseline_4f_sha256": "39cd670963a53c9798402ddfe3a63d15c70419cf91317de8330565dd38b3341c",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "39cd670963a53c9798402ddfe3a63d15c70419cf91317de8330565dd38b3341c",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.Tactic",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+      "path": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+      "sha256": "153f0eea3a6647d97ebd74164330347db34ff68c68b8b8a67d78514705be5220",
+      "baseline_4f_sha256": "153f0eea3a6647d97ebd74164330347db34ff68c68b8b8a67d78514705be5220",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "153f0eea3a6647d97ebd74164330347db34ff68c68b8b8a67d78514705be5220",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Topology.PresentationVanKampen",
+      "path": "PhysProof/Topology/PresentationVanKampen.lean",
+      "sha256": "a1d32832e0331c76f14a65edb15ecfd3c456a976230b235f3c0a2b5109fe0a13",
+      "baseline_4f_sha256": "a1d32832e0331c76f14a65edb15ecfd3c456a976230b235f3c0a2b5109fe0a13",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "a1d32832e0331c76f14a65edb15ecfd3c456a976230b235f3c0a2b5109fe0a13",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup",
+        "Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected",
+        "Mathlib.Analysis.Convex.Contractible",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Data.Real.StarOrdered",
+        "Mathlib.Order.BourbakiWitt",
+        "Mathlib.Tactic",
+        "Mathlib.Topology.Algebra.Module.ModuleTopology"
+      ]
+    },
+    {
+      "module": "PhysProof.Topology.SphereCover",
+      "path": "PhysProof/Topology/SphereCover.lean",
+      "sha256": "95c6380f1e99bae12a46f4584d79e752d611b4fbb3578827af8d315bad3d5809",
+      "baseline_4f_sha256": "95c6380f1e99bae12a46f4584d79e752d611b4fbb3578827af8d315bad3d5809",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "95c6380f1e99bae12a46f4584d79e752d611b4fbb3578827af8d315bad3d5809",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup",
+        "Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected",
+        "Mathlib.Analysis.Normed.Module.Ball.RadialEquiv",
+        "Mathlib.Analysis.Normed.Module.Connected",
+        "Mathlib.Data.Real.StarOrdered",
+        "Mathlib.Geometry.Manifold.Instances.Sphere",
+        "Mathlib.Order.BourbakiWitt",
+        "Mathlib.Tactic",
+        "Mathlib.Topology.GDelta.MetrizableSpace",
+        "PhysProof.Topology.PresentationVanKampen",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Topology.TwoChartSimplyConnected",
+      "path": "PhysProof/Topology/TwoChartSimplyConnected.lean",
+      "sha256": "2ec3ce223dedd5d98d2c137a74c7f5b7f3009cab58216aecdd35ef10790f6415",
+      "baseline_4f_sha256": "2ec3ce223dedd5d98d2c137a74c7f5b7f3009cab58216aecdd35ef10790f6415",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "2ec3ce223dedd5d98d2c137a74c7f5b7f3009cab58216aecdd35ef10790f6415",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "PhysProof.Topology.PresentationVanKampen",
+        "PhysProof.Topology.SphereCover",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "module": "PhysProof.Util.AssertNotAxiom",
+      "path": "PhysProof/Util/AssertNotAxiom.lean",
+      "sha256": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+      "baseline_4f_sha256": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Lean.Elab.Command",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    {
+      "module": "PhysProof.Util.AssertPureKernel",
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "baseline_4f_sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Lean.Elab.Command",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    {
+      "module": "PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "sha256": "8fd8961ccd606a7a10ced4e00b1192306b0e5ad790347fa54c6877086c46c882",
+      "baseline_4f_sha256": "8fd8961ccd606a7a10ced4e00b1192306b0e5ad790347fa54c6877086c46c882",
+      "equal_4f_bytes": true,
+      "prior_8662_sha256": "8fd8961ccd606a7a10ced4e00b1192306b0e5ad790347fa54c6877086c46c882",
+      "equal_8662_bytes": true,
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.Deriv.Prod",
+        "Mathlib.Analysis.ODE.ExistUnique",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    }
+  ]
+}

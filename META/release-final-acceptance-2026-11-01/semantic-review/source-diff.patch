@@ -1,0 +1,619 @@
+diff --git a/PhysProof/Physics/QFT/Axioms/HaagKastler.lean b/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+index 270ad0a4d..9f0e940f4 100644
+--- a/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
++++ b/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+@@ -241,6 +241,350 @@ def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
+   -- x is spacelike-separated from every point in O: η(x-y, x-y) > 0
+   { x | ∀ y ∈ O, lorentzInner (x - y) (x - y) > 0 }
+ 
++/-- The Lorentzian inner product of a vector with itself in coordinates:
++`⟪x, x⟫_L = -x₀² + x₁² + x₂² + x₃²`. -/
++theorem lorentzInner_self_eq (x : MinkowskiSpace) :
++    lorentzInner x x = -(x 0) ^ 2 + (x 1) ^ 2 + (x 2) ^ 2 + (x 3) ^ 2 := by
++  simp [lorentzInner, minkowskiMetric, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
++  ring
++
++/-- The Lorentz interval `(x - y)^2` is symmetric in `x` and `y`. -/
++theorem lorentzInner_sub_self_comm (x y : MinkowskiSpace) :
++    lorentzInner (x - y) (x - y) = lorentzInner (y - x) (y - x) := by
++  unfold lorentzInner
++  rw [← neg_sub y x, Matrix.mulVec_neg, neg_dotProduct_neg]
++
++/-- The causal completion (causal closure) of a spacetime region `O`:
++`O'' = (O')'`, the double causal complement of `O`.
++
++In algebraic quantum field theory, `O ↦ O''` is the closure operator induced by
++the symmetric spacelike-separation relation (`subset_causalCompletion`,
++`causalCompletion_mono`, `causalCompletion_idempotent`). A region satisfying
++`causalCompletion O = O` is called *causally complete* (for example, Rindler
++wedges and causal complements of arbitrary sets; see `causalCompletion_rightWedge`
++and `causalCompletion_leftWedge` below).
++
++Note on mathematical scope: the Borchers–Araki / Strohmaier–Witten timelike-tube
++theorem identifies the local von Neumann algebra of an open region `U` (under weak
++additivity and the spectrum condition) with that of its *timelike envelope* `E(U)`;
++identifying `A(U)''` with the algebra of the double causal complement `U''` requires
++additional geometric and algebraic hypotheses (such as Haag duality or suitable
++causal convexity). In the free-scalar model, `FreeScalarFiniteTubeGeometry.lean`
++and `FreeScalarFiniteTubeCovarianceReduction.lean` show that a sequence of thin
++bounded tubes `tubeSequence n` has growing uncompleted Lorentz separation from a
++fixed box while a remote box sits inside the central endpoint diamond of every tube,
++making the uncompleted `BoundedCovarianceEstimate` incompatible with an explicit,
++unproved fixed-norm `TubeVacuumApproximation` premise (without claiming an
++unconditional Haag–Kastler refutation).
++
++Reference: Haag, *Local Quantum Physics*, Ch. III.1 & Ch. V;
++Borchers, *Nuovo Cimento* 19 (1961) 787;
++Araki, *Helv. Phys. Acta* 36 (1963) 132;
++Strohmaier & Witten, "Analyticity of relative entropy in relativistic QFT",
++arXiv:2303.16380 (2023), pp. 1–3. -/
++def causalCompletion (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
++  causalComplement (causalComplement O)
++
++/-- Every spacetime region is contained in its causal completion: `O ⊆ O''`. -/
++theorem subset_causalCompletion (O : Set MinkowskiSpace) :
++    O ⊆ causalCompletion O := by
++  intro x hx y hy
++  rw [lorentzInner_sub_self_comm]
++  exact hy x hx
++
++/-- Causal complement reverses set inclusion: `O₁ ⊆ O₂ → O₂' ⊆ O₁'`. -/
++theorem causalComplement_antitone {O₁ O₂ : Set MinkowskiSpace} (h : O₁ ⊆ O₂) :
++    causalComplement O₂ ⊆ causalComplement O₁ :=
++  fun _ hx y hy => hx y (h hy)
++
++/-- Causal completion is monotone: `O₁ ⊆ O₂ → O₁'' ⊆ O₂''`. -/
++theorem causalCompletion_mono {O₁ O₂ : Set MinkowskiSpace} (h : O₁ ⊆ O₂) :
++    causalCompletion O₁ ⊆ causalCompletion O₂ :=
++  causalComplement_antitone (causalComplement_antitone h)
++
++/-- The causal complement of a causal completion equals the causal complement:
++`(O'')' = O'`. -/
++theorem causalComplement_causalCompletion (O : Set MinkowskiSpace) :
++    causalComplement (causalCompletion O) = causalComplement O :=
++  Set.Subset.antisymm
++    (causalComplement_antitone (subset_causalCompletion O))
++    (subset_causalCompletion (causalComplement O))
++
++/-- Causal completion is idempotent: `(O'')'' = O''`. -/
++theorem causalCompletion_idempotent (O : Set MinkowskiSpace) :
++    causalCompletion (causalCompletion O) = causalCompletion O :=
++  congrArg causalComplement (causalComplement_causalCompletion O)
++
++/-- On causally complete regions (`causalCompletion O₁ = O₁` and
++`causalCompletion O₂ = O₂`), Lorentz separation between `causalCompletion O₁`
++and `causalCompletion O₂` is equivalent to separation between `O₁` and `O₂`. -/
++theorem causalCompletion_separation_iff_of_causallyComplete
++    {O₁ O₂ : Set MinkowskiSpace}
++    (hO₁ : causalCompletion O₁ = O₁) (hO₂ : causalCompletion O₂ = O₂) (d : ℝ) :
++    (∀ x ∈ causalCompletion O₁, ∀ y ∈ causalCompletion O₂,
++      lorentzInner (x - y) (x - y) ≥ d ^ 2) ↔
++    (∀ x ∈ O₁, ∀ y ∈ O₂, lorentzInner (x - y) (x - y) ≥ d ^ 2) := by
++  rw [hO₁, hO₂]
++
++/-- Open right Rindler wedge shifted to spatial threshold `a`:
++`W_R(a) = {x ∈ ℝ^{1,3} : |x₀| < x₁ - a}`. -/
++def rightWedge (a : ℝ) : Set MinkowskiSpace :=
++  { x | |x 0| < x 1 - a }
++
++/-- Open left Rindler wedge shifted to spatial threshold `a`:
++`W_L(a) = {x ∈ ℝ^{1,3} : |x₀| < a - x₁}`. -/
++def leftWedge (a : ℝ) : Set MinkowskiSpace :=
++  { x | |x 0| < a - x 1 }
++
++/-- Closed right Rindler wedge shifted to spatial threshold `a`:
++`W̄_R(a) = {x ∈ ℝ^{1,3} : |x₀| ≤ x₁ - a}`. -/
++def closedRightWedge (a : ℝ) : Set MinkowskiSpace :=
++  { x | |x 0| ≤ x 1 - a }
++
++/-- Closed left Rindler wedge shifted to spatial threshold `a`:
++`W̄_L(a) = {x ∈ ℝ^{1,3} : |x₀| ≤ a - x₁}`. -/
++def closedLeftWedge (a : ℝ) : Set MinkowskiSpace :=
++  { x | |x 0| ≤ a - x 1 }
++
++/-- The causal complement of the open left wedge `W_L(a)` is the closed right
++wedge `W̄_R(a)`. -/
++theorem causalComplement_leftWedge (a : ℝ) :
++    causalComplement (leftWedge a) = closedRightWedge a := by
++  ext z
++  simp only [causalComplement, leftWedge, closedRightWedge, Set.mem_setOf_eq]
++  constructor
++  · intro hz
++    by_contra hnot
++    have hlt : z 1 - a < |z 0| := lt_of_not_ge hnot
++    let y : MinkowskiSpace := ![0, z 1 - |z 0|, z 2, z 3]
++    have hy : |y 0| < a - y 1 := by
++      simp only [y, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, abs_zero]
++      linarith
++    have hpos := hz y hy
++    rw [lorentzInner_self_eq] at hpos
++    simp only [y, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
++      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
++      sub_zero, sub_self] at hpos
++    have hsq : (z 1 - (z 1 - |z 0|)) ^ 2 = (z 0) ^ 2 := by
++      ring_nf
++      exact sq_abs (z 0)
++    linarith
++  · intro hz y hy
++    rw [lorentzInner_self_eq]
++    simp only [Pi.sub_apply]
++    have hz' := abs_le.mp hz
++    have hy' := abs_lt.mp hy
++    nlinarith [sq_nonneg (z 2 - y 2), sq_nonneg (z 3 - y 3)]
++
++/-- The causal complement of the closed right wedge `W̄_R(a)` is the open left
++wedge `W_L(a)`. -/
++theorem causalComplement_closedRightWedge (a : ℝ) :
++    causalComplement (closedRightWedge a) = leftWedge a := by
++  ext z
++  simp only [causalComplement, closedRightWedge, leftWedge, Set.mem_setOf_eq]
++  constructor
++  · intro hz
++    by_contra hnot
++    have hle : a - z 1 ≤ |z 0| := le_of_not_gt hnot
++    let y : MinkowskiSpace := ![0, z 1 + |z 0|, z 2, z 3]
++    have hy : |y 0| ≤ y 1 - a := by
++      simp only [y, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, abs_zero]
++      linarith
++    have hpos := hz y hy
++    rw [lorentzInner_self_eq] at hpos
++    simp only [y, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
++      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
++      sub_zero, sub_self] at hpos
++    have hsq : (z 1 - (z 1 + |z 0|)) ^ 2 = (z 0) ^ 2 := by
++      ring_nf
++      exact sq_abs (z 0)
++    linarith
++  · intro hz y hy
++    rw [lorentzInner_self_eq]
++    simp only [Pi.sub_apply]
++    have hz' := abs_lt.mp hz
++    have hy' := abs_le.mp hy
++    nlinarith [sq_nonneg (z 2 - y 2), sq_nonneg (z 3 - y 3)]
++
++/-- The causal complement of the open right wedge `W_R(a)` is the closed left
++wedge `W̄_L(a)`. -/
++theorem causalComplement_rightWedge (a : ℝ) :
++    causalComplement (rightWedge a) = closedLeftWedge a := by
++  ext z
++  simp only [causalComplement, rightWedge, closedLeftWedge, Set.mem_setOf_eq]
++  constructor
++  · intro hz
++    by_contra hnot
++    have hlt : a - z 1 < |z 0| := lt_of_not_ge hnot
++    let y : MinkowskiSpace := ![0, z 1 + |z 0|, z 2, z 3]
++    have hy : |y 0| < y 1 - a := by
++      simp only [y, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, abs_zero]
++      linarith
++    have hpos := hz y hy
++    rw [lorentzInner_self_eq] at hpos
++    simp only [y, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
++      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
++      sub_zero, sub_self] at hpos
++    have hsq : (z 1 - (z 1 + |z 0|)) ^ 2 = (z 0) ^ 2 := by
++      ring_nf
++      exact sq_abs (z 0)
++    linarith
++  · intro hz y hy
++    rw [lorentzInner_self_eq]
++    simp only [Pi.sub_apply]
++    have hz' := abs_le.mp hz
++    have hy' := abs_lt.mp hy
++    nlinarith [sq_nonneg (z 2 - y 2), sq_nonneg (z 3 - y 3)]
++
++/-- The causal complement of the closed left wedge `W̄_L(a)` is the open right
++wedge `W_R(a)`. -/
++theorem causalComplement_closedLeftWedge (a : ℝ) :
++    causalComplement (closedLeftWedge a) = rightWedge a := by
++  ext z
++  simp only [causalComplement, closedLeftWedge, rightWedge, Set.mem_setOf_eq]
++  constructor
++  · intro hz
++    by_contra hnot
++    have hle : z 1 - a ≤ |z 0| := le_of_not_gt hnot
++    let y : MinkowskiSpace := ![0, z 1 - |z 0|, z 2, z 3]
++    have hy : |y 0| ≤ a - y 1 := by
++      simp only [y, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, abs_zero]
++      linarith
++    have hpos := hz y hy
++    rw [lorentzInner_self_eq] at hpos
++    simp only [y, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
++      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
++      sub_zero, sub_self] at hpos
++    have hsq : (z 1 - (z 1 - |z 0|)) ^ 2 = (z 0) ^ 2 := by
++      ring_nf
++      exact sq_abs (z 0)
++    linarith
++  · intro hz y hy
++    rw [lorentzInner_self_eq]
++    simp only [Pi.sub_apply]
++    have hz' := abs_lt.mp hz
++    have hy' := abs_le.mp hy
++    nlinarith [sq_nonneg (z 2 - y 2), sq_nonneg (z 3 - y 3)]
++
++/-- Every open right Rindler wedge is causally complete: `(W_R(a))'' = W_R(a)`. -/
++theorem causalCompletion_rightWedge (a : ℝ) :
++    causalCompletion (rightWedge a) = rightWedge a := by
++  rw [causalCompletion, causalComplement_rightWedge, causalComplement_closedLeftWedge]
++
++/-- Every open left Rindler wedge is causally complete: `(W_L(a))'' = W_L(a)`. -/
++theorem causalCompletion_leftWedge (a : ℝ) :
++    causalCompletion (leftWedge a) = leftWedge a := by
++  rw [causalCompletion, causalComplement_leftWedge, causalComplement_closedRightWedge]
++
++/-- Every open right Rindler wedge is nonempty. -/
++theorem rightWedge_nonempty (a : ℝ) : (rightWedge a).Nonempty := by
++  refine ⟨![0, a + 1, 0, 0], ?_⟩
++  simp [rightWedge]
++
++/-- Every open left Rindler wedge is nonempty. -/
++theorem leftWedge_nonempty (a : ℝ) : (leftWedge a).Nonempty := by
++  refine ⟨![0, a - 1, 0, 0], ?_⟩
++  simp [leftWedge]
++
++/-- For `a ≥ 0`, the shifted wedges `rightWedge a` and `leftWedge (-a)` are
++spacelike separated and every pair of points in their causal completions is
++separated by Lorentz interval at least `(2a)²`. -/
++theorem rightWedge_leftWedge_neg_separated {a : ℝ} (ha : 0 ≤ a) :
++    leftWedge (-a) ⊆ causalComplement (rightWedge a) ∧
++    ∀ x ∈ causalCompletion (rightWedge a), ∀ y ∈ causalCompletion (leftWedge (-a)),
++      lorentzInner (x - y) (x - y) ≥ (2 * a) ^ 2 := by
++  rw [causalCompletion_rightWedge, causalCompletion_leftWedge]
++  refine ⟨?_, ?_⟩
++  · intro y hy x hx
++    rw [lorentzInner_self_eq]
++    simp only [Pi.sub_apply]
++    have hx' := abs_lt.mp (show |x 0| < x 1 - a from hx)
++    have hy' := abs_lt.mp (show |y 0| < -a - y 1 from hy)
++    nlinarith [sq_nonneg (y 2 - x 2), sq_nonneg (y 3 - x 3)]
++  · intro x hx y hy
++    rw [lorentzInner_self_eq]
++    simp only [Pi.sub_apply]
++    have hx' := abs_lt.mp (show |x 0| < x 1 - a from hx)
++    have hy' := abs_lt.mp (show |y 0| < -a - y 1 from hy)
++    nlinarith [sq_nonneg (x 2 - y 2), sq_nonneg (x 3 - y 3)]
++
++/-- Bounded double cone centered at `(0, a + 4, 0, 0)` with time vertices at `t = ±1`. -/
++def rightDoubleCone (a : ℝ) : Set MinkowskiSpace :=
++  DoubleCone ![-1, a + 4, 0, 0] ![1, a + 4, 0, 0]
++
++/-- Bounded double cone centered at `(0, -(a + 4), 0, 0)` with time vertices at `t = ±1`. -/
++def leftDoubleCone (a : ℝ) : Set MinkowskiSpace :=
++  DoubleCone ![-1, -(a + 4), 0, 0] ![1, -(a + 4), 0, 0]
++
++/-- The bounded double cone `rightDoubleCone a` is nonempty. -/
++theorem rightDoubleCone_nonempty (a : ℝ) : (rightDoubleCone a).Nonempty := by
++  refine ⟨![0, a + 4, 0, 0], ?_⟩
++  simp only [rightDoubleCone, DoubleCone, lorentzInner_self_eq,
++    Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
++    Matrix.cons_val_three]
++  norm_num
++
++/-- The bounded double cone `leftDoubleCone a` is nonempty. -/
++theorem leftDoubleCone_nonempty (a : ℝ) : (leftDoubleCone a).Nonempty := by
++  refine ⟨![0, -(a + 4), 0, 0], ?_⟩
++  simp only [leftDoubleCone, DoubleCone, lorentzInner_self_eq,
++    Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
++    Matrix.cons_val_three]
++  norm_num
++
++/-- The bounded double cone `rightDoubleCone a` lies inside `rightWedge a`. -/
++theorem rightDoubleCone_subset_rightWedge (a : ℝ) :
++    rightDoubleCone a ⊆ rightWedge a := by
++  intro z hz
++  rcases hz with ⟨hz0_lo, hpast, hz0_hi, _⟩
++  rw [lorentzInner_self_eq] at hpast
++  simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
++    Matrix.cons_val_three, sub_neg_eq_add, sub_zero] at hz0_lo hpast hz0_hi
++  have hz1 : a + 2 ≤ z 1 := by
++    by_contra hlt
++    nlinarith [sq_nonneg (z 2), sq_nonneg (z 3)]
++  show |z 0| < z 1 - a
++  exact abs_lt.mpr ⟨by linarith, by linarith⟩
++
++/-- The bounded double cone `leftDoubleCone a` lies inside `leftWedge (-a)`. -/
++theorem leftDoubleCone_subset_leftWedge_neg (a : ℝ) :
++    leftDoubleCone a ⊆ leftWedge (-a) := by
++  intro z hz
++  rcases hz with ⟨hz0_lo, hpast, hz0_hi, _⟩
++  rw [lorentzInner_self_eq] at hpast
++  simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
++    Matrix.cons_val_three, sub_neg_eq_add, sub_zero] at hz0_lo hpast hz0_hi
++  have hz1 : z 1 ≤ -(a + 2) := by
++    by_contra hgt
++    nlinarith [sq_nonneg (z 2), sq_nonneg (z 3)]
++  show |z 0| < -a - z 1
++  exact abs_lt.mpr ⟨by linarith, by linarith⟩
++
++/-- Nonempty positively-separated double-cone control: for `a > 0`, the bounded
++double cones `rightDoubleCone a` and `leftDoubleCone a` are nonempty, spacelike
++separated, and their causal completions `causalCompletion (rightDoubleCone a)`
++and `causalCompletion (leftDoubleCone a)` are separated by Lorentz interval at
++least `(2a)² > 0`. -/
++theorem rightDoubleCone_leftDoubleCone_causalCompletion_separated {a : ℝ} (ha : 0 < a) :
++    (rightDoubleCone a).Nonempty ∧
++    (leftDoubleCone a).Nonempty ∧
++    leftDoubleCone a ⊆ causalComplement (rightDoubleCone a) ∧
++    ∀ x ∈ causalCompletion (rightDoubleCone a),
++      ∀ y ∈ causalCompletion (leftDoubleCone a),
++        lorentzInner (x - y) (x - y) ≥ (2 * a) ^ 2 := by
++  have hR : causalCompletion (rightDoubleCone a) ⊆ rightWedge a := by
++    simpa only [causalCompletion_rightWedge] using
++      causalCompletion_mono (rightDoubleCone_subset_rightWedge a)
++  have hL : causalCompletion (leftDoubleCone a) ⊆ leftWedge (-a) := by
++    simpa only [causalCompletion_leftWedge] using
++      causalCompletion_mono (leftDoubleCone_subset_leftWedge_neg a)
++  have hsep := rightWedge_leftWedge_neg_separated ha.le
++  rw [causalCompletion_rightWedge, causalCompletion_leftWedge] at hsep
++  refine ⟨rightDoubleCone_nonempty a, leftDoubleCone_nonempty a, ?_, ?_⟩
++  · exact (leftDoubleCone_subset_leftWedge_neg a).trans
++      (hsep.1.trans (causalComplement_antitone (rightDoubleCone_subset_rightWedge a)))
++  · exact fun x hx y hy => hsep.2 x (hR hx) y (hL hy)
++
+ /-! ### Net of algebras -/
+ 
+ set_option linter.checkUnivs false in
+@@ -452,15 +796,18 @@ For local observables A ∈ A(O₁) and B ∈ A(O₂) where O₁ and O₂ are
+ spacelike-separated at distance d, the truncated correlation satisfies
+   |ω(AB) - ω(A)ω(B)| ≤ C · exp(-Δ · d)
+ 
+-This characterization is equivalent to a spectral gap of the Hamiltonian
+-in the GNS representation: σ(H) = {0} ∪ [Δ, ∞).
++In the GNS representation of a unique vacuum state with a self-adjoint
++Hamiltonian whose spectrum satisfies σ(H) ⊆ {0} ∪ [Δ, ∞), Fredenhagen's
++cluster theorem (1985) derives exponential decay of truncated correlations
++for bounded observables admitting a time-commutation interval; the converse
++or exact spectrum equality is not asserted by this definition alone.
+ 
+ The exponential decay formulation avoids needing to construct the GNS
+ Hilbert space and Hamiltonian explicitly, making it more natural in the
+ algebraic framework.
+ 
+-Reference: Haag, Local Quantum Physics, Ch. V;
+-Fredenhagen, On the existence of the real time evolution in QFT (1985). -/
++Reference: Haag, *Local Quantum Physics*, Ch. V;
++Fredenhagen, "A remark on the cluster theorem", *Commun. Math. Phys.* 97 (1985) 461–463. -/
+ def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
+   0 < Δ ∧
+   -- Exponential decay of truncated correlations:
+@@ -477,7 +824,75 @@ def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
+         - hk.vacuum (hk.net.embed O₁ a₁) * hk.vacuum (hk.net.embed O₂ a₂)‖
+         ≤ C * ‖hk.net.embed O₁ a₁‖ * ‖hk.net.embed O₂ a₂‖ * Real.exp (-Δ * d)
+ 
++/-- Causally-completed mass-gap clustering predicate for a Haag–Kastler theory:
++exponential decay of truncated vacuum correlations when the causal completions
++`causalCompletion O₁ = O₁''` and `causalCompletion O₂ = O₂''` are spacelike-separated
++at Lorentz distance `d`.
++
++This predicate is distinct from `HKTheory.hasMassGap`: because `O ⊆ causalCompletion O`
++(`subset_causalCompletion`), `HKTheory.hasMassGap` implies
++`HKTheory.hasCausallyCompleteMassGap` (`HKTheory.hasCausallyCompleteMassGap_of_hasMassGap`),
++and the two separation premises coincide on causally complete regions
++(`causalCompletion_separation_iff_of_causallyComplete`,
++`HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete`). Measuring separation
++between `causalCompletion O₁` and `causalCompletion O₂` avoids the finite-tube
++geometric separation growth studied in `FreeScalarFiniteTubeGeometry.lean` and
++`FreeScalarFiniteTubeCovarianceReduction.lean` while preserving `HKTheory.hasMassGap`
++unchanged.
++
++Reference: Haag, *Local Quantum Physics*, Ch. III.1 & Ch. V;
++Fredenhagen, "A remark on the cluster theorem", *Commun. Math. Phys.* 97 (1985) 461–463. -/
++def HKTheory.hasCausallyCompleteMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
++  0 < Δ ∧
++  ∃ (C : ℝ), 0 < C ∧
++    ∀ (O₁ O₂ : Set MinkowskiSpace) (a₁ : hk.net.algebra O₁) (a₂ : hk.net.algebra O₂),
++      O₂ ⊆ causalComplement O₁ →
++      ∀ (d : ℝ), 0 < d →
++      (∀ x ∈ causalCompletion O₁, ∀ y ∈ causalCompletion O₂,
++        lorentzInner (x - y) (x - y) ≥ d ^ 2) →
++      ‖hk.vacuum (hk.net.embed O₁ a₁ * hk.net.embed O₂ a₂)
++        - hk.vacuum (hk.net.embed O₁ a₁) * hk.vacuum (hk.net.embed O₂ a₂)‖
++        ≤ C * ‖hk.net.embed O₁ a₁‖ * ‖hk.net.embed O₂ a₂‖ * Real.exp (-Δ * d)
++
++/-- Bridge from the uncompleted `HKTheory.hasMassGap` predicate to the
++causally-completed predicate `HKTheory.hasCausallyCompleteMassGap`. -/
++theorem HKTheory.hasCausallyCompleteMassGap_of_hasMassGap
++    (hk : HKTheory) {Δ : ℝ} (h : hk.hasMassGap Δ) :
++    hk.hasCausallyCompleteMassGap Δ := by
++  obtain ⟨hΔ, C, hC, hbound⟩ := h
++  refine ⟨hΔ, C, hC, fun O₁ O₂ a₁ a₂ hloc d hd hsep =>
++    hbound O₁ O₂ a₁ a₂ hloc d hd (fun x hx y hy =>
++      hsep x (subset_causalCompletion O₁ hx) y (subset_causalCompletion O₂ hy))⟩
++
++/-- On causally complete regions (`causalCompletion O₁ = O₁` and
++`causalCompletion O₂ = O₂`), `HKTheory.hasCausallyCompleteMassGap` yields the
++same clustering bound under direct `O₁`–`O₂` Lorentz separation. -/
++theorem HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete
++    (hk : HKTheory) {Δ : ℝ} (h : hk.hasCausallyCompleteMassGap Δ) :
++    ∃ (C : ℝ), 0 < C ∧
++      ∀ (O₁ O₂ : Set MinkowskiSpace),
++        causalCompletion O₁ = O₁ → causalCompletion O₂ = O₂ →
++        ∀ (a₁ : hk.net.algebra O₁) (a₂ : hk.net.algebra O₂),
++          O₂ ⊆ causalComplement O₁ →
++          ∀ (d : ℝ), 0 < d →
++          (∀ x ∈ O₁, ∀ y ∈ O₂, lorentzInner (x - y) (x - y) ≥ d ^ 2) →
++          ‖hk.vacuum (hk.net.embed O₁ a₁ * hk.net.embed O₂ a₂)
++            - hk.vacuum (hk.net.embed O₁ a₁) * hk.vacuum (hk.net.embed O₂ a₂)‖
++            ≤ C * ‖hk.net.embed O₁ a₁‖ * ‖hk.net.embed O₂ a₂‖ * Real.exp (-Δ * d) := by
++  obtain ⟨_, C, hC, hbound⟩ := h
++  refine ⟨C, hC, fun O₁ O₂ hO₁ hO₂ a₁ a₂ hloc d hd hsep =>
++    hbound O₁ O₂ a₁ a₂ hloc d hd ?_⟩
++  rwa [causalCompletion_separation_iff_of_causallyComplete hO₁ hO₂ d]
++
+ #check @HKTheory.hasMassGap
++#check @HKTheory.hasCausallyCompleteMassGap
++#check @HKTheory.hasCausallyCompleteMassGap_of_hasMassGap
++#check @HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete
++#check @causalCompletion
++#check @subset_causalCompletion
++#check @causalCompletion_idempotent
++#check @rightWedge_leftWedge_neg_separated
++#check @rightDoubleCone_leftDoubleCone_causalCompletion_separated
+ 
+ /-! ### Poincare representation helper lemmas -/
+ 
+@@ -1373,6 +1788,39 @@ namespace PhysProof
+ assert_no_sorry DoubleCone
+ assert_no_sorry GNS_Hilbert
+ assert_no_sorry causalComplement
++assert_no_sorry lorentzInner_self_eq
++assert_no_sorry lorentzInner_sub_self_comm
++assert_no_sorry causalCompletion
++assert_no_sorry subset_causalCompletion
++assert_no_sorry causalComplement_antitone
++assert_no_sorry causalCompletion_mono
++assert_no_sorry causalComplement_causalCompletion
++assert_no_sorry causalCompletion_idempotent
++assert_no_sorry causalCompletion_separation_iff_of_causallyComplete
++assert_no_sorry rightWedge
++assert_no_sorry leftWedge
++assert_no_sorry closedRightWedge
++assert_no_sorry closedLeftWedge
++assert_no_sorry causalComplement_leftWedge
++assert_no_sorry causalComplement_closedRightWedge
++assert_no_sorry causalComplement_rightWedge
++assert_no_sorry causalComplement_closedLeftWedge
++assert_no_sorry causalCompletion_rightWedge
++assert_no_sorry causalCompletion_leftWedge
++assert_no_sorry rightWedge_nonempty
++assert_no_sorry leftWedge_nonempty
++assert_no_sorry rightWedge_leftWedge_neg_separated
++assert_no_sorry rightDoubleCone
++assert_no_sorry leftDoubleCone
++assert_no_sorry rightDoubleCone_nonempty
++assert_no_sorry leftDoubleCone_nonempty
++assert_no_sorry rightDoubleCone_subset_rightWedge
++assert_no_sorry leftDoubleCone_subset_leftWedge_neg
++assert_no_sorry rightDoubleCone_leftDoubleCone_causalCompletion_separated
++assert_no_sorry HKTheory.hasMassGap
++assert_no_sorry HKTheory.hasCausallyCompleteMassGap
++assert_no_sorry HKTheory.hasCausallyCompleteMassGap_of_hasMassGap
++assert_no_sorry HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete
+ assert_no_sorry wightmanLocalAlgebraNet
+ assert_no_sorry vacuumFunctional
+ assert_no_sorry poincareRep_adjoint_eq_inv
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean
+index a72979372..05c7415bc 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean
+@@ -218,6 +218,90 @@ theorem hasMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
+   exact fun O V A B hlocal d hd hsep =>
+     public_uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd hsep
+ 
++/-- Completed-region bounded covariance estimate: the conditional bounded-region
++clustering premise where Lorentz separation is measured between the causal completions
++`causalCompletion O` and `causalCompletion V` rather than the uncompleted regions `O, V`.
++Unlike `BoundedCovarianceEstimate` (whose uncompleted separation premise is triggered by
++the thin finite tubes `tubeSequence n` in `FreeScalarFiniteTubeGeometry.lean`), this
++premise measures separation on `causalCompletion O` and `causalCompletion V` while
++remaining an explicit conditional assumption. -/
++def CausallyCompleteBoundedCovarianceEstimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ) : Prop :=
++  ∀ O V : Set MinkowskiSpace, Bornology.IsBounded O → Bornology.IsBounded V →
++    ∀ A : regionAlgebra m hm O, ∀ B : regionAlgebra m hm V,
++      V ⊆ causalComplement O → ∀ d : ℝ, 0 < d →
++      (∀ x ∈ causalCompletion O, ∀ y ∈ causalCompletion V,
++        lorentzInner (x - y) (x - y) ≥ d ^ 2) →
++      ‖vacuumCovariance m hm A B‖ ≤ C * ‖(A : Op m hm)‖ * ‖(B : Op m hm)‖ *
++        Real.exp (-Δ * d)
++
++set_option backward.isDefEq.respectTransparency false in
++/-- Restriction removal for `CausallyCompleteBoundedCovarianceEstimate`: monotonicity of
++`causalCompletion` (`On n ⊆ O → causalCompletion (On n) ⊆ causalCompletion O`) transfers
++completed-region separation from `O, V` to the bounded approximant subregions `On n, Vn n`
++with the same factor `16 * C`, distance `d`, and rate `Δ`. -/
++theorem causallyComplete_uniform_covariance_of_bounded (m : ℝ) (hm : 0 < m) (Δ C : ℝ) (hC : 0 ≤ C)
++    (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm Δ C)
++    (O V : Set MinkowskiSpace) (A : regionAlgebra m hm O) (B : regionAlgebra m hm V)
++    (hlocal : V ⊆ causalComplement O) (d : ℝ) (hd : 0 < d)
++    (hsep : ∀ x ∈ causalCompletion O, ∀ y ∈ causalCompletion V,
++      lorentzInner (x - y) (x - y) ≥ d ^ 2) :
++    ‖vacuumCovariance m hm A B‖ ≤ (16 * C) * ‖(A : Op m hm)‖ * ‖(B : Op m hm)‖ *
++      Real.exp (-Δ * d) := by
++  obtain ⟨On, An, hAn, ha, has⟩ := vacuum_approximation_sequence m hm O A A.property
++  obtain ⟨Vn, Bn, hBn, hb, _⟩ := vacuum_approximation_sequence m hm V B B.property
++  have hlimit := vacuumCovariance_tendsto m hm An Bn A B ha has hb
++  apply le_of_tendsto hlimit.norm
++  apply Eventually.of_forall
++  intro n
++  have hlocn : Vn n ⊆ causalComplement (On n) := by
++    intro y hy x hx
++    exact hlocal ((hBn n).2.1 hy) x ((hAn n).2.1 hx)
++  have hsepn : ∀ x ∈ causalCompletion (On n), ∀ y ∈ causalCompletion (Vn n),
++      lorentzInner (x - y) (x - y) ≥ d ^ 2 :=
++    fun x hx y hy =>
++      hsep x (causalCompletion_mono (hAn n).2.1 hx) y (causalCompletion_mono (hBn n).2.1 hy)
++  have hh := hbounded (On n) (Vn n) (hAn n).1 (hBn n).1
++    ⟨An n, (hAn n).2.2.1⟩ ⟨Bn n, (hBn n).2.2.1⟩ hlocn d hd hsepn
++  calc
++    _ ≤ C * ‖An n‖ * ‖Bn n‖ * Real.exp (-Δ * d) := hh
++    _ ≤ C * (4 * ‖(A : Op m hm)‖) * (4 * ‖(B : Op m hm)‖) *
++        Real.exp (-Δ * d) := by
++      gcongr
++      · exact (hAn n).2.2.2
++      · exact (hBn n).2.2.2
++    _ = _ := by ring
++
++/-- Completed-region restriction removal in the stored public theory's exact interfaces. -/
++theorem public_causallyComplete_uniform_covariance_of_bounded (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
++    (hC : 0 ≤ C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm Δ C)
++    (O V : Set MinkowskiSpace) (A : (theory m hm).net.algebra O)
++    (B : (theory m hm).net.algebra V) (hlocal : V ⊆ causalComplement O)
++    (d : ℝ) (hd : 0 < d)
++    (hsep : ∀ x ∈ causalCompletion O, ∀ y ∈ causalCompletion V,
++      lorentzInner (x - y) (x - y) ≥ d ^ 2) :
++    ‖(theory m hm).vacuum ((theory m hm).net.embed O A * (theory m hm).net.embed V B) -
++      (theory m hm).vacuum ((theory m hm).net.embed O A) *
++        (theory m hm).vacuum ((theory m hm).net.embed V B)‖ ≤
++      (16 * C) * ‖(theory m hm).net.embed O A‖ * ‖(theory m hm).net.embed V B‖ *
++        Real.exp (-Δ * d) := by
++  rw [theory_covariance, theory_embed_norm, theory_embed_norm]
++  exact causallyComplete_uniform_covariance_of_bounded m hm Δ C hC hbounded O V
++    ⟨theoryOperator m hm O A, theoryOperator_mem m hm O A⟩
++    ⟨theoryOperator m hm V B, theoryOperator_mem m hm V B⟩ hlocal d hd hsep
++
++set_option backward.isDefEq.respectTransparency false in
++/-- Conditional interface reduction from `CausallyCompleteBoundedCovarianceEstimate` to
++`(theory m hm).hasCausallyCompleteMassGap Δ`. The completed-region bounded estimate
++remains an explicit conditional premise; no unconditional mass gap is claimed. -/
++theorem hasCausallyCompleteMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
++    (hΔ : 0 < Δ) (hC : 0 < C)
++    (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm Δ C) :
++    (theory m hm).hasCausallyCompleteMassGap Δ := by
++  refine ⟨hΔ, 16 * C, mul_pos (by norm_num) hC, ?_⟩
++  exact fun O V A B hlocal d hd hsep =>
++    public_causallyComplete_uniform_covariance_of_bounded m hm Δ C hC.le hbounded
++      O V A B hlocal d hd hsep
++
+ /-- Zero operands have exactly zero actual truncated covariance.
+ This is a tautology of construction from the vector-state formula, serving only as a zero control;
+ the positive-variance limit control below supplies a genuine nonzero observable. -/
+@@ -276,6 +360,8 @@ theorem positive_variance_limit_control (m : ℝ) (hm : 0 < m) :
+ 
+ #check @uniform_covariance_of_bounded
+ #check @hasMassGap_of_bounded_estimate
++#check @causallyComplete_uniform_covariance_of_bounded
++#check @hasCausallyCompleteMassGap_of_bounded_estimate
+ assert_pure_kernel vacuumCovariance
+ assert_pure_kernel vacuumCovariance_eq_public
+ assert_pure_kernel theoryOperator
+@@ -290,6 +376,10 @@ assert_pure_kernel BoundedCovarianceEstimate
+ assert_pure_kernel uniform_covariance_of_bounded
+ assert_pure_kernel public_uniform_covariance_of_bounded
+ assert_pure_kernel hasMassGap_of_bounded_estimate
++assert_pure_kernel CausallyCompleteBoundedCovarianceEstimate
++assert_pure_kernel causallyComplete_uniform_covariance_of_bounded
++assert_pure_kernel public_causallyComplete_uniform_covariance_of_bounded
++assert_pure_kernel hasCausallyCompleteMassGap_of_bounded_estimate
+ assert_pure_kernel zero_covariance_control
+ assert_pure_kernel identity_covariance_control
+ assert_pure_kernel positive_variance_limit_control
+@@ -300,6 +390,9 @@ assert_pure_kernel positive_variance_limit_control
+ #print axioms theory_embed_norm
+ #print axioms public_uniform_covariance_of_bounded
+ #print axioms hasMassGap_of_bounded_estimate
++#print axioms causallyComplete_uniform_covariance_of_bounded
++#print axioms public_causallyComplete_uniform_covariance_of_bounded
++#print axioms hasCausallyCompleteMassGap_of_bounded_estimate
+ #print axioms positive_variance_limit_control
+ 
+ end PhysProof.FreeScalarUniformCovarianceTransfer

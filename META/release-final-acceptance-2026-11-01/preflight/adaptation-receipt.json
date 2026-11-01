@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "kind": "public-final-acceptance-wrapper-adaptation",
+  "recorded_at": "2026-11-01T19:31:21.922709+00:00",
+  "task": "release-final-acceptance-2026-11-01",
+  "target_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "target_public_branch": "main",
+  "target_public_url": "https://git.sr.ht/~thisness-us/PhysProof-alpha",
+  "agent": "Codex final acceptance worker",
+  "passed": true,
+  "ast_and_whitespace": "passed",
+  "helper_functions_ast_unchanged": [
+    "finish_capture",
+    "now",
+    "read_scheduler_receipt",
+    "save",
+    "scheduler_problems",
+    "sha"
+  ],
+  "existing_scheduler_controls_passed": 70,
+  "selector_controls": [
+    {
+      "branch": "main",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": true,
+      "passed": true
+    },
+    {
+      "branch": "codex/release-final-acceptance-2026-11-01",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": true,
+      "passed": true
+    },
+    {
+      "branch": "main/other",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "branch": "MAIN",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "branch": "refs/heads/main",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "branch": "gemini/reviewed",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "branch": "claude/reviewed",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "branch": "",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "branch": "main",
+      "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583ac",
+      "accepted": false,
+      "passed": true
+    },
+    {
+      "branch": "main",
+      "commit": "A45DF3CC18B83246BF5FA7A4647BA3DDD7583ACD",
+      "accepted": false,
+      "passed": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "META/release-final-acceptance-2026-11-01/preflight/prepare-public-attempt.py",
+        "--help"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "started_at": "2026-11-01T19:31:21.842726+00:00",
+      "exit_code": 0,
+      "stdout": "help.stdout.txt",
+      "stdout_sha256": "0b144869ffb0d75c34bc36695cc2065fa408533d327bd29b49cc4c58d740caf1",
+      "stderr": "help.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "META/release-final-acceptance-2026-11-01/preflight/test-scheduler-gate.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+      "started_at": "2026-11-01T19:31:21.883953+00:00",
+      "exit_code": 0,
+      "stdout": "scheduler-gate-controls.stdout.txt",
+      "stdout_sha256": "118d5dd20b234bcd541d9fd8a20353e2f31273a5c9ece2554cd657cdf50c56f6",
+      "stderr": "scheduler-gate-controls.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "artifact_sha256": {
+    "README.md": "914989ea944e5eaf776fc4f2afcb662e34111d813570a67250052e6e8796bb06",
+    "help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "help.stdout.txt": "0b144869ffb0d75c34bc36695cc2065fa408533d327bd29b49cc4c58d740caf1",
+    "prepare-public-attempt.before-scheduler-gate.py": "c529e15867310c01b458ae64f94914fb478e6a0b367f9de93e19d7b4ee17a222",
+    "prepare-public-attempt.py": "18ffc3baf753856c93b90b093563333678724fbc0929a29d70a6c1a8841a35a1",
+    "prepare-public-attempt.worker-only.py": "ba0ba6fb6d2ac2c60840998badd017b6da2dd3620f48e92343c375bb561604c2",
+    "scheduler-gate-controls.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scheduler-gate-controls.stdout.txt": "118d5dd20b234bcd541d9fd8a20353e2f31273a5c9ece2554cd657cdf50c56f6",
+    "test-scheduler-gate.py": "355b2f69ee337bd86e19c9f0377cc7bb037bcd7a0568945b9a71e206813a67be",
+    "validate-adaptation.py": "d8ccc8b4034d2e095d47088e2c8d7ee4fc580a404832acd048ea7e79a2f8720f",
+    "wrapper-adaptation.diff": "0a0608ed50d9ffc1f5a5861e90a37b1ae8434ab8139894c3cda056caaa6403b3"
+  },
+  "boundaries": [
+    "Only wrapper selector, identity and corresponding wording changed.",
+    "No real clone, guard child, build, release admission or publication executed.",
+    "Existing 70 controls use synthetic scheduler identities and actual schema; execution identity separately checked in AST.",
+    "Prepared exit 3 remains review-required, with scheduler cleanup and completed capture required.",
+    "Installed runtime trust and resource-advisory limitations remain unchanged."
+  ]
+}

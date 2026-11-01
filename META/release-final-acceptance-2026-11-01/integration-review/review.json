@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "kind": "exact-object-landed-source-review",
+  "recorded_at": "2026-11-01T19:30:56.210958+00:00",
+  "task": "release-final-acceptance-2026-11-01",
+  "commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "instrument_sha256": "ff563f0c4ce42e25a876b29c1d2fd2712e34d3b6fcaedaf5ec22f993cbb202fe",
+  "scope": "Consumer source preservation, ancestry, pin identity, and integration-receipt scope; not mass-gap semantics or runtime acceptance",
+  "tree": "6fe396e1d6f4697a4e88696025889737a698510d",
+  "parents": [
+    "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd 7193ed8d1ece068bcf655fe6c17fe798d2aa1451",
+    "9ab92ddc5895c5df0318234e5b35d7b73053e023 4f5c5ada31397ffb2759011d7d7f790deed67be8",
+    "136b37043da6e410ef2df063d516de05a8e79488 9ab92ddc5895c5df0318234e5b35d7b73053e023",
+    "a7b6eda4ee82568936877b68f6275f2bf624a10e ad365228d7a33eb8ae8b023b7b5f6b473250afae"
+  ],
+  "ancestry": [
+    {
+      "submission": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+      "is_ancestor": true
+    },
+    {
+      "submission": "136b37043da6e410ef2df063d516de05a8e79488",
+      "is_ancestor": true
+    },
+    {
+      "submission": "a7b6eda4ee82568936877b68f6275f2bf624a10e",
+      "is_ancestor": true
+    }
+  ],
+  "consumer_files": [
+    {
+      "path": "scripts/build-proof-atlas.py",
+      "submission": "136b37043da6e410ef2df063d516de05a8e79488",
+      "landed_sha256": "a44e5687e9e1e273b9f6b8451c83a1e98a612af6e83c46e36108c1c780419587",
+      "submission_sha256": "a44e5687e9e1e273b9f6b8451c83a1e98a612af6e83c46e36108c1c780419587",
+      "reviewed_sha256": "a44e5687e9e1e273b9f6b8451c83a1e98a612af6e83c46e36108c1c780419587",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    },
+    {
+      "path": "scripts/detect-warrant-empty.py",
+      "submission": "136b37043da6e410ef2df063d516de05a8e79488",
+      "landed_sha256": "5f576d548e1c68b24f60746638da34873fff4ec46fa20abd08acc498ce64b54f",
+      "submission_sha256": "5f576d548e1c68b24f60746638da34873fff4ec46fa20abd08acc498ce64b54f",
+      "reviewed_sha256": "5f576d548e1c68b24f60746638da34873fff4ec46fa20abd08acc498ce64b54f",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    },
+    {
+      "path": "tests/test-atlas-freshness.py",
+      "submission": "136b37043da6e410ef2df063d516de05a8e79488",
+      "landed_sha256": "3bd4786866bf1bd762d9917be8c3bcafda1df83f41d720fd5c0b0f403073be02",
+      "submission_sha256": "3bd4786866bf1bd762d9917be8c3bcafda1df83f41d720fd5c0b0f403073be02",
+      "reviewed_sha256": "3bd4786866bf1bd762d9917be8c3bcafda1df83f41d720fd5c0b0f403073be02",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    },
+    {
+      "path": "scripts/build-progress-observatory.py",
+      "submission": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+      "landed_sha256": "a94314767d971adf86b2343a737781ad568821f5603d361d7f84bdb8eb46f560",
+      "submission_sha256": "a94314767d971adf86b2343a737781ad568821f5603d361d7f84bdb8eb46f560",
+      "reviewed_sha256": "a94314767d971adf86b2343a737781ad568821f5603d361d7f84bdb8eb46f560",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    },
+    {
+      "path": "scripts/check-dashboard-freshness.py",
+      "submission": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+      "landed_sha256": "f39f038c6dcdfdc81d6c954be967908b03e7d05920e157b773fa694a9e3bf3d3",
+      "submission_sha256": "f39f038c6dcdfdc81d6c954be967908b03e7d05920e157b773fa694a9e3bf3d3",
+      "reviewed_sha256": "f39f038c6dcdfdc81d6c954be967908b03e7d05920e157b773fa694a9e3bf3d3",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    },
+    {
+      "path": "tests/test-census-contract-root-module.py",
+      "submission": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+      "landed_sha256": "d6f3728746162e074e3b65b8152125f4f5f5235460c300e0d48126a4d9376d2c",
+      "submission_sha256": "d6f3728746162e074e3b65b8152125f4f5f5235460c300e0d48126a4d9376d2c",
+      "reviewed_sha256": "d6f3728746162e074e3b65b8152125f4f5f5235460c300e0d48126a4d9376d2c",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    },
+    {
+      "path": "tests/test-dashboard-freshness.py",
+      "submission": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+      "landed_sha256": "dc970f21d847980fbec5ef2253e54da2305bbcd9cdc70c50b4cb13c053c08165",
+      "submission_sha256": "dc970f21d847980fbec5ef2253e54da2305bbcd9cdc70c50b4cb13c053c08165",
+      "reviewed_sha256": "dc970f21d847980fbec5ef2253e54da2305bbcd9cdc70c50b4cb13c053c08165",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    },
+    {
+      "path": "tests/test-progress-observatory.py",
+      "submission": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+      "landed_sha256": "1e1888a95f7e92f8cdfb71e5ae9a124a27bf00be530543159227a0f0d426d2b3",
+      "submission_sha256": "1e1888a95f7e92f8cdfb71e5ae9a124a27bf00be530543159227a0f0d426d2b3",
+      "reviewed_sha256": "1e1888a95f7e92f8cdfb71e5ae9a124a27bf00be530543159227a0f0d426d2b3",
+      "identical_bytes": true,
+      "matches_reviewed_hash": true
+    }
+  ],
+  "pins": [
+    {
+      "path": "lean-toolchain",
+      "landed_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "unchanged_from_followup": true
+    },
+    {
+      "path": "lakefile.toml",
+      "landed_sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "unchanged_from_followup": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "landed_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "unchanged_from_followup": true
+    }
+  ],
+  "report_commit_source_changes": [],
+  "integration_receipt": {
+    "path": "META/gemini-integrate-followup-2026-11-01/receipt.json",
+    "sha256": "15c32b3f6de8d65ae7f4d28e04b8a3e8b5ee78de31a5939d935cf1475a196af3",
+    "files_in_receipt_directory": [
+      "META/gemini-integrate-followup-2026-11-01/receipt.json"
+    ],
+    "validation_claims": {
+      "lake_build": "20519/20519 jobs succeeded (0 errors in 36713 declarations, all 6 linters passed)",
+      "test_proof_evidence": "make test-proof-evidence (exit 0)",
+      "test_dashboard": "make test-dashboard (exit 0, including test-unified-validation.py 14/14 and glossary-generation.mjs 631 shared entries)"
+    },
+    "qualification": "Textual integrator claims; this receipt has no build/test log hashes, exact tested commit/tree, commands/timestamps, or selected-kernel acceptance bundle."
+  },
+  "retained_artifact_hashes": {
+    "META/release-acceptance-2026-11-01/consumer-regression/final-receipt.json": "344d29f2991f519af6ed7a82d7359f70123a9ab48b990b76c60648708cc51241",
+    "META/release-consumer-followup-2026-11-01/atlas/final-receipt.json": "a4ed0f63d4402e873b889ab4daed9e9b443b54ceca3b8d08c6d895a028b53628",
+    "META/release-consumer-followup-2026-11-01/preflight/prepare-public-attempt.py": "ba0ba6fb6d2ac2c60840998badd017b6da2dd3620f48e92343c375bb561604c2"
+  },
+  "census_static_consistency": {
+    "query_scope": "declaring-module-v2-all-constants",
+    "source_modules_including_root": 1117,
+    "source_submodules": 1116,
+    "coverage_modules": 1117,
+    "coverage_exactly_matches_source": true,
+    "missing_modules": [],
+    "extra_modules": [],
+    "source_module_list_sha256": "6d64046327816be94cecca17b656cd3a04bc1d3e13880cc0787528d4ca9cd134",
+    "module_totals_nonempty_modules": 1108,
+    "scanned": 65745,
+    "pure": 65175,
+    "impure": 570,
+    "distinct_carrier_axioms": 136,
+    "arithmetic_consistent": true,
+    "binding_storage": "pure-sibling-v1",
+    "binding_sha256": "1e0bf5e4c6c0f5a1013071325f5570473ca89a49761da6b36577cb3581deca60",
+    "pure_sibling_tracked": false,
+    "qualification": "Source-list and recorded arithmetic consistency only; frozen Git objects do not contain the pure sibling or compiled artifact inventory needed to replay current census validation."
+  },
+  "genuine_report": {
+    "genuine_done_total": 567,
+    "pure": 500,
+    "impure": 62,
+    "unresolved": 5,
+    "unknown": 0,
+    "evidence_status": "partially-unverified",
+    "counts_complete": false,
+    "confirmed_pure_count": null,
+    "confirmed_impure_count": null,
+    "source_to_artifact_correspondence": "not-established-by-census"
+  },
+  "proof_kind_report": {
+    "headline_done": 650,
+    "honest_genuine_count": 567,
+    "evidence_status": "partially-unverified",
+    "counts_complete": false,
+    "confirmed_headline_done": null,
+    "confirmed_genuine_count": null
+  },
+  "progress_report": {
+    "source_revision": "7193ed8d1ece068bcf655fe6c17fe798d2aa1451",
+    "census_status": "available",
+    "annotation_status": "stale",
+    "qualification": "Generated at the parent source commit; final commit changes reports only. Recorded available census is not independently rerun here; historical annotations remain stale."
+  },
+  "metadata_followup": {
+    "receipt_open_sorries": 26,
+    "landed_sorry_db_stats_open": 8,
+    "landed_sorry_db_total_sorry_tokens": 9,
+    "action": "Correct open_sorries=26 or name its different counting scope; it is not the landed .sorry-db open count of 8 or token count of 9."
+  },
+  "source_preservation_passed": true,
+  "verdict": "Consumer integration preserved; eligible to begin exact-commit acceptance preparation subject to other semantic/ownership checks. Release acceptance not established.",
+  "not_established": [
+    "Live remote, signatures and registry landing (parent-owned checks)",
+    "Mass-gap or companion-paper semantic review (separate lane)",
+    "Exact new-commit full build, clean public bootstrap, ordinary replay, selected-kernel acceptance, release admission, or publication",
+    "A complete certified genuine total: five unresolved entries keep the confirmed totals null"
+  ]
+}
