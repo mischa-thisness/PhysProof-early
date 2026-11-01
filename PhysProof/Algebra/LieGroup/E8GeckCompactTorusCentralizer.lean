@@ -51,7 +51,8 @@ theorem splitEnd_fixes_cartan (f : Compact →ₗ⁅ℝ⁆ Compact)
       Complex.I ⊗ₜ[ℝ] (h : Algebra) := by
     change forward ((1 : ℂ) ⊗ₜ[ℝ] element 0 (h : Algebra)
       skewAlgebra.zero_mem (cartan_dagger_fixed h.property)) = _
-    rw [forward_element]
+    rw [forward_element (1 : ℂ) 0 (h : Algebra) skewAlgebra.zero_mem
+      (cartan_dagger_fixed h.property)]
     simp only [tmul_zero, zero_add, mul_one]
   have hx := splitEnd_forward f ((1 : ℂ) ⊗ₜ[ℝ] embedding h)
   rw [complexHom_tmul, hf, he] at hx
@@ -88,7 +89,7 @@ theorem coefficient_root_mem (T : SplitComplex →ₗ⁅ℂ⁆ SplitComplex)
   have hp := congrArg P he
   rw [hP, map_smul] at hp
   exact ⟨1, by simpa only [pow_one, LinearMap.sub_apply, toEnd_apply_apply,
-    LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] using hp⟩
+    LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] using! hp⟩
 
 /-- Every vector in an actual simple-root space is a scalar multiple of its nonzero generator. -/
 theorem simple_root_scalar (i : base.support) (x : Algebra)

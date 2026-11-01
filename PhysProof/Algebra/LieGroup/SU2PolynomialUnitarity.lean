@@ -32,7 +32,7 @@ def pair (p q : Poly) : BiPoly := C p * MvPolynomial.map C q
 
 /-- Coefficient extraction separates the independent variable blocks. -/
 theorem coeff_pair (p q : Poly) (d e : Fin 2 →₀ ℕ) :
-    coeff d (coeff e (pair p q)) = coeff d p * coeff e q := by
+    ((pair p q).coeff e).coeff d = p.coeff d * q.coeff e := by
   simp only [pair, coeff_C_mul, coeff_map]
   rw [mul_comm p (C _), coeff_C_mul, mul_comm]
 
@@ -40,7 +40,7 @@ theorem coeff_pair (p q : Poly) (d e : Fin 2 →₀ ℕ) :
 def bar (p : Poly) : Poly := MvPolynomial.map (starRingEnd ℂ) p
 
 @[simp] theorem coeff_bar (p : Poly) (d : Fin 2 →₀ ℕ) :
-    coeff d (bar p) = starRingEnd ℂ (coeff d p) := by simp [bar, coeff_map]
+    (bar p).coeff d = starRingEnd ℂ (p.coeff d) := by simp [bar, coeff_map]
 
 @[simp] theorem bar_mul (p q : Poly) : bar (p*q) = bar p * bar q := by simp [bar]
 
@@ -48,7 +48,7 @@ def bar (p : Poly) : Poly := MvPolynomial.map (starRingEnd ℂ) p
 
 /-- Extraction of a scalar-weighted product in the independent variable blocks. -/
 theorem coeff_weighted_pair (a : ℂ) (p q : Poly) (d e : Fin 2 →₀ ℕ) :
-    coeff d (coeff e (C (C a) * pair p q)) = a * coeff d p * coeff e q := by
+    ((C (C a) * pair p q).coeff e).coeff d = a * p.coeff d * q.coeff e := by
   rw [coeff_C_mul, coeff_C_mul, coeff_pair]
   ring
 
@@ -83,7 +83,7 @@ theorem kernel_power (p q r s : Poly) (n : ℕ) :
 
 /-- Matrix entries of the actual action in its unnormalized monomial coordinates. -/
 def rawMatrix (n : ℕ) (U : SU2) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=
-  fun i k => coeff (exponent n i) (substitute U.val (monomialVector n k).val)
+  fun i k => (substitute U.val (monomialVector n k).val).coeff (exponent n i)
 
 /-- The full weighted Gram identity, with binomial weights earned by the kernel. -/
 theorem weighted_gram (n : ℕ) (U : SU2) (i j : Fin (n + 1)) :
@@ -92,7 +92,7 @@ theorem weighted_gram (n : ℕ) (U : SU2) (i j : Fin (n + 1)) :
   have hk := congrArg (fun p : BiPoly => p^n) (kernel_invariant U)
   simp only [Fin.sum_univ_two] at hk
   rw [kernel_power, kernel_power] at hk
-  have hc := congrArg (fun p : BiPoly => coeff (exponent n i) (coeff (exponent n j) p)) hk
+  have hc := congrArg (fun p : BiPoly => (p.coeff (exponent n j)).coeff (exponent n i)) hk
   simp only [coeff_sum, coeff_weighted_pair] at hc
   have hsub (k : Fin (n + 1)) :
       column U 0 ^ (n - k) * column U 1 ^ (k : ℕ) =
@@ -273,7 +273,7 @@ theorem continuous_euclideanAction (n : ℕ) :
   apply continuous_pi
   intro i
   simp only [Matrix.mulVec, dotProduct]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro k _
   exact (((continuous_apply k).comp ((continuous_apply i).comp
     (continuous_normalizedMatrix n))).comp continuous_fst).mul
@@ -299,7 +299,7 @@ theorem continuous_normalizedAction (n : ℕ) :
   apply continuous_pi
   intro i
   simp only [Matrix.mulVec, dotProduct]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro k _
   exact (((continuous_apply k).comp ((continuous_apply i).comp
     (continuous_normalizedMatrix n))).comp continuous_fst).mul
@@ -404,11 +404,9 @@ theorem degree_two_control (U : SU2) (v : Vec 2) :
     ext k
     fin_cases k <;>
       norm_num [normalization_apply, scale, SU2PolynomialRepresentation.normalize, sqrtTwo]
-    rfl
   have hd (w : Vec 2) : (normalization 2).symm w = denormalize w := by
     ext k
     fin_cases k <;> norm_num [normalization_symm_apply, scale, denormalize, sqrtTwo]
-    rfl
   rw [normalizedAction_apply, hn, hd]
   rfl
 
@@ -416,6 +414,7 @@ theorem degree_two_control (U : SU2) (v : Vec 2) :
 theorem raw_mixer_control :
     action 2 SU2PolynomialIrreducibility.mixer (Pi.single 0 1) =
       ![9/25,-24/25,16/25] := by
+  rw [action_two]
   ext k
   fin_cases k <;> norm_num [action_two, SU2PolynomialIrreducibility.mixer,
     SpecialUnitaryGroup.SU2.pythagoreanSU2, Pi.single_apply, Fin.ext_iff]

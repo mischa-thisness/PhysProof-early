@@ -302,7 +302,6 @@ theorem period_of_identity (a : Fin 8 → ℝ) (ha : cartanExp a = 1) : PeriodLa
     simp only [Pi.smul_apply, smul_eq_mul, mul_comm]
   refine ⟨CartanMatrix.E₈.adjugate *ᵥ n, ?_⟩
   have hi := congrArg (fun v => CartanMatrix.E₈.adjugate.map (Int.castRingHom ℝ) *ᵥ v) he
-  dsimp only at hi
   rw [Matrix.mulVec_mulVec, real_inverse, Matrix.one_mulVec, Matrix.mulVec_smul] at hi
   intro i
   have hv := congrFun hi i

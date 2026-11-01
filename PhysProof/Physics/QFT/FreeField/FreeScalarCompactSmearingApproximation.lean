@@ -27,7 +27,7 @@ theorem toComplexSchwartz_eq (f : SchwartzSpace4) :
 theorem continuous_shellSchwartz (m : ℝ) (hm : 0 < m) :
     Continuous (massShellRestrictionSchwartz m hm) := by
   have hc : Continuous toComplexSchwartz := by
-    simpa only [toComplexSchwartz_eq] using
+    simpa only [toComplexSchwartz_eq] using!
       (SchwartzMap.postcompCLM (E := PauliJordan.Position) Complex.ofRealCLM).continuous
   exact (SchwartzMap.compCLM ℂ (massShellEmbed_hasTemperateGrowth m hm)
     (massShellEmbed_polynomialBound m hm)).continuous.comp
@@ -43,7 +43,7 @@ theorem massShellRestriction_eq_toLp (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
 /-- The public mass-shell restriction is continuous in the Schwartz topology. -/
 theorem continuous_massShellRestriction (m : ℝ) (hm : 0 < m) :
     Continuous (massShellRestriction m hm) := by
-  simpa only [massShellRestriction_eq_toLp] using
+  simpa only [massShellRestriction_eq_toLp] using!
     SchwartzMap.continuous_toLp.comp (continuous_shellSchwartz m hm)
 
 /-- Compact cutoffs converge in the actual one-particle Hilbert norm. -/

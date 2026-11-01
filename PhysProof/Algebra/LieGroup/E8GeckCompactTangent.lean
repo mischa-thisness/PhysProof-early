@@ -83,14 +83,16 @@ theorem canonical_bracket_coordinates (v w : Tangent) :
   change (ContinuousLinearMap.id ℝ Model).inverse _ = _
   rw [ContinuousLinearMap.inverse_id]
   simp only [chartField, modelWithCornersSelf_coe, Set.range_id, ContinuousLinearMap.id_apply]
+  exact congrFun VectorField.lieBracketWithin_univ 0
 
 /-- Smoothness of actual invariant fields gives differentiability of their chart expression. -/
 theorem chartField_differentiable (v : Tangent) : DifferentiableAt ℝ (chartField v) 0 := by
   have h0 := mdifferentiableAt_mulInvariantVectorField v (g := (1 : Carrier))
   have h1 := h0.mdifferentiableWithinAt (s := Set.univ)
   have h := h1.differentiableWithinAt_mpullbackWithin_vectorField
+  refine differentiableWithinAt_univ.mp ?_
   simpa only [chartField, Set.preimage_univ, Set.univ_inter, modelWithCornersSelf_coe, Set.range_id,
-    identity_chart_center, differentiableWithinAt_univ] using h
+    identity_chart_center, differentiableWithinAt_univ] using! h
 
 /-- The actual manifold inclusion carries left-invariant fields to left multiplication. -/
 theorem inclusion_left_field (g : Carrier) (v : Tangent) :
@@ -107,7 +109,7 @@ theorem inclusion_left_field (g : Carrier) (v : Tangent) :
   rw [heq, mfderiv_comp (I' := 𝓘(ℝ, Operator))] at hc
   · simpa only [mul_one, inclusion_mfderiv, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.mfderiv_eq, ContinuousLinearMap.mul_apply', mulInvariantVectorField]
-      using congrArg (fun L => L v) hc.symm
+      using! congrArg (fun L => L v) hc.symm
   · exact (ContinuousLinearMap.mul ℝ Operator (operator g)).contMDiff.mdifferentiableAt
       (by simp : (ω : WithTop ℕ∞) ≠ 0)
   · exact hf 1
@@ -124,14 +126,14 @@ def inclusionChart (X : Model) : Operator :=
   exact congrArg operator h
 
 theorem inclusionChart_contDiff : ContDiff ℝ ω inclusionChart := by
-  simpa only [inclusionChart_eq] using exponential_contDiff
+  simpa only [inclusionChart_eq] using! exponential_contDiff
 
 theorem inclusionChart_derivative : fderiv ℝ inclusionChart 0 = kernel.subtypeL := by
   have h : HasFDerivAt inclusionChart kernel.subtypeL 0 := by
     have he : inclusionChart = fun X : Model => NormedSpace.exp (X : Operator) :=
       funext fun X => (inclusionChart_eq X).trans (operator_exponential X)
     rw [he]
-    simpa only [Submodule.coe_zero, ContinuousLinearMap.id_comp] using
+    simpa only [Submodule.coe_zero, ContinuousLinearMap.id_comp] using!
       (hasFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := Operator)).comp
         (0 : Model) kernel.subtypeL.hasFDerivAt
   exact h.fderiv
@@ -161,7 +163,11 @@ theorem inclusionChart_field (v : Tangent) {X : Model}
     (operator_contMDiff.mdifferentiable (by simp : (ω : WithTop ℕ∞) ≠ 0) (φ.symm X)) hs
   rw [mfderiv_eq_fderiv] at hc
   change fderiv ℝ ((operator : Carrier → Operator) ∘ φ.symm) X (chartField v X) = _
-  rw [hc]
+  have hcv : fderiv ℝ ((operator : Carrier → Operator) ∘ φ.symm) X (chartField v X) =
+      (mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator) (φ.symm X))
+        ((mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Model) φ.symm X) (chartField v X)) :=
+    congrArg (fun L => L (chartField v X)) hc
+  rw [hcv]
   change (mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator) (φ.symm X))
     ((mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Model) φ.symm X) (chartField v X)) = _
   rw [hv]
@@ -175,7 +181,7 @@ theorem inclusion_bracket (v w : Tangent) :
   have ht : ∀ᶠ X in 𝓝 (0 : Model),
       X ∈ (extChartAt 𝓘(ℝ, Model) (1 : Carrier)).target := by
     simpa only [identity_chart_center, modelWithCornersSelf_coe, Set.range_id,
-      nhdsWithin_univ] using (extChartAt_target_mem_nhdsWithin (I := 𝓘(ℝ, Model)) (1 : Carrier))
+      nhdsWithin_univ] using! (extChartAt_target_mem_nhdsWithin (I := 𝓘(ℝ, Model)) (1 : Carrier))
   have he (u : Tangent) :
       (fun X => fderiv ℝ inclusionChart X (chartField u X)) =ᶠ[𝓝 (0 : Model)]
       (fun X => inclusionChart X * (differential u : Operator)) := by
@@ -185,7 +191,7 @@ theorem inclusion_bracket (v w : Tangent) :
       fderiv ℝ (fun X => inclusionChart X * (differential u : Operator)) 0 =
         (ContinuousLinearMap.mul ℝ Operator).flip (differential u) ∘L kernel.subtypeL := by
     have h := inclusionChart_contDiff.differentiable (by simp : (ω : WithTop ℕ∞) ≠ 0) 0
-    simpa only [inclusionChart_derivative] using
+    simpa only [inclusionChart_derivative] using!
       (((ContinuousLinearMap.mul ℝ Operator).flip (differential u)).hasFDerivAt.comp
         0 h.hasFDerivAt).fderiv
   have hb := VectorField.fderiv_apply_lieBracket
@@ -211,7 +217,7 @@ def tangentEquiv : Tangent ≃ₗ⁅ℝ⁆ Space where
       simpa only [innerEquiv_apply, adjointOperator_apply] using
         congrArg (fun A : Operator => A z) h
     apply hi
-    rw [adjointOperator_lie, model_adjoint, model_adjoint, model_adjoint]
+    rw [adjointOperator_lie, model_adjoint (⁅v,w⁆ : Tangent), model_adjoint v, model_adjoint w]
     exact inclusion_bracket v w
 
 /-- A genuine Lie equivalence reaches the original constructed compact real E8 algebra. -/

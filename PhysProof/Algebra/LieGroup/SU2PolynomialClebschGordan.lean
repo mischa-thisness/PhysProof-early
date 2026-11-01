@@ -169,7 +169,7 @@ theorem sumMap_injective (n m : ℕ) : Function.Injective (sumMap n m) := by
     change (∑ r, componentInjection n m r (v r)) = 0
     rw [← sumMap_apply]
     exact hv
-  have h := (iSupIndep_iff_finset_sum_eq_zero_imp_eq_zero (componentImage n m)).mp
+  have h := (iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero (componentImage n m)).mp
     (componentImage_independent n m) Finset.univ
     (fun r => componentModuleMap n m r
       ((normalizedRepresentation (componentDegree n m r)).asModuleEquiv.symm (v r)))
@@ -177,16 +177,22 @@ theorem sumMap_injective (n m : ℕ) : Function.Injective (sumMap n m) := by
   apply DFinsupp.ext
   intro r
   apply componentInjection_injective n m r
-  simpa using h r (Finset.mem_univ r)
+  simpa using! h r (Finset.mem_univ r)
 
 /-- The actual sum of component dimensions is computed before using it. -/
 theorem component_dimension_sum (n m : ℕ) :
     (∑ r : Component n m, (componentDegree n m r + 1)) = (n + 1) * (m + 1) := by
   induction n generalizing m with
-  | zero => simp [Component, componentDegree, degree]
+  | zero =>
+    change (∑ r : Fin (min 0 m + 1), (0 + m - 2 * (r : ℕ) + 1)) = _
+    rw [Nat.zero_min]
+    simp
   | succ n ih =>
     cases m with
-    | zero => simp [Component, componentDegree, degree]
+    | zero =>
+      change (∑ r : Fin (min (n + 1) 0 + 1), (n + 1 + 0 - 2 * (r : ℕ) + 1)) = _
+      rw [Nat.min_zero]
+      simp
     | succ m =>
       have hmin : min (n + 1) (m + 1) = min n m + 1 := by omega
       change (∑ r : Fin (min (n + 1) (m + 1) + 1),
@@ -306,7 +312,7 @@ def componentLabelEquiv (n m : ℕ) :
 theorem right_scalar_control (n : ℕ) (v : Vec n) :
     sumMap n 0 (DirectSum.lof ℂ (Component n 0) (fun r => Vec (componentDegree n 0 r)) 0 v) =
       v ⊗ₜ[ℂ] SU2PolynomialIrreducibility.basisVector 0 0 := by
-  rw [sumMap_lof]
+  rw [sumMap_lof n 0 0 v]
   exact zero_right n v
 
 /-- Normalized left scalar inclusion, with the degree equality made explicit. -/
@@ -340,7 +346,7 @@ theorem fundamental_singlet (i j : Fin 2) :
       (fun r => Vec (componentDegree 1 1 r)) 1
       (SU2PolynomialIrreducibility.basisVector 0 0))) j i =
       if i = 0 ∧ j = 1 then 1 else if i = 1 ∧ j = 0 then -1 else 0 := by
-  rw [sumMap_lof]
+  rw [sumMap_lof 1 1 1 (SU2PolynomialIrreducibility.basisVector 0 0)]
   exact singlet_entries i j
 
 /-- Every ordered fundamental triplet coordinate is retained by this actual sum map. -/
@@ -351,7 +357,7 @@ theorem fundamental_triplet (k : Fin 3) (i j : Fin 2) :
       if k = 0 then (if i = 0 ∧ j = 0 then 2 else 0)
       else if k = 1 then (if i ≠ j then sqrtTwo else 0)
       else (if i = 1 ∧ j = 1 then 2 else 0) := by
-  rw [sumMap_lof]
+  rw [sumMap_lof 1 1 0 (SU2PolynomialIrreducibility.basisVector 2 k)]
   exact triplet_entries k i j
 
 /-- The zero-degree product is a nonzero actual tensor. -/
@@ -359,7 +365,7 @@ theorem zero_product_nonzero :
     sumMap 0 0 (DirectSum.lof ℂ (Component 0 0)
       (fun r => Vec (componentDegree 0 0 r)) 0
       (SU2PolynomialIrreducibility.basisVector 0 0)) ≠ 0 := by
-  rw [sumMap_lof]
+  rw [sumMap_lof 0 0 0 (SU2PolynomialIrreducibility.basisVector 0 0)]
   exact zero_component_nonzero
 
 /-- The actual singlet norm remains two, so this sum map asserts no isometry. -/
@@ -367,7 +373,7 @@ theorem fundamental_singlet_norm :
     tensorCoefficientNormSq 1 1 (sumMap 1 1 (DirectSum.lof ℂ (Component 1 1)
       (fun r => Vec (componentDegree 1 1 r)) 1
       (SU2PolynomialIrreducibility.basisVector 0 0))) = 2 := by
-  rw [sumMap_lof]
+  rw [sumMap_lof 1 1 1 (SU2PolynomialIrreducibility.basisVector 0 0)]
   exact singlet_norm_control
 
 /-- The highest triplet norm remains four before any further normalization. -/
@@ -375,7 +381,7 @@ theorem fundamental_triplet_norm :
     tensorCoefficientNormSq 1 1 (sumMap 1 1 (DirectSum.lof ℂ (Component 1 1)
       (fun r => Vec (componentDegree 1 1 r)) 0
       (SU2PolynomialIrreducibility.basisVector 2 0))) = 4 := by
-  rw [sumMap_lof]
+  rw [sumMap_lof 1 1 0 (SU2PolynomialIrreducibility.basisVector 2 0)]
   exact triplet_norm_control
 
 /-- No nonzero vector in one actual summand lies in any other component image. -/

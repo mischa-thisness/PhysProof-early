@@ -64,7 +64,7 @@ def encode (n : ℕ) : Vec n →ₗ[ℂ] Homogeneous n where
 
 /-- Read the actual monomial coefficients. -/
 def decode (n : ℕ) : Homogeneous n →ₗ[ℂ] Vec n where
-  toFun p k := coeff (exponent n k) p.val
+  toFun p k := p.val.coeff (exponent n k)
   map_add' p q := by ext k; simp
   map_smul' c p := by ext k; simp
 
@@ -128,7 +128,7 @@ theorem substitute_mul (A B : Matrix (Fin 2) (Fin 2) ℂ) :
 
 theorem substitute_homogeneous (A : Matrix (Fin 2) (Fin 2) ℂ) (n : ℕ)
     (p : Homogeneous n) : (substitute A p.val).IsHomogeneous n := by
-  simpa [substitute, aeval_def] using p.property.eval₂ C
+  simpa [substitute, aeval_def] using! p.property.eval₂ C
     (fun j => ∑ i : Fin 2, C (A i j) * X i)
     (fun c => isHomogeneous_C _ c)
     (fun j => IsHomogeneous.sum _ _ 1 (fun i _ => isHomogeneous_C_mul_X _ _))
@@ -182,27 +182,27 @@ theorem encode_coe (n : ℕ) (v : Vec n) :
   simp [encode]
 
 theorem action_apply (n : ℕ) (U : SU2) (v : Vec n) (k : Fin (n + 1)) :
-    action n U v k = coeff (exponent n k) (substitute U.val (encode n v).val) := rfl
+    action n U v k = (substitute U.val (encode n v).val).coeff (exponent n k) := rfl
 
 theorem action_apply_sum (n : ℕ) (U : SU2) (v : Vec n) (k : Fin (n + 1)) :
     action n U v k = ∑ j : Fin (n + 1),
-      v j * coeff (exponent n k) (substitute U.val (monomialVector n j).val) := by
+      v j * (substitute U.val (monomialVector n j).val).coeff (exponent n k) := by
   rw [action_apply, encode_coe]
   simp [map_sum, coeff_sum]
 
 /-- Every coefficient of substitution is continuous in all matrix entries. -/
 theorem continuous_coefficient (p : Poly) (d : Fin 2 →₀ ℕ) :
-    Continuous (fun A : Matrix (Fin 2) (Fin 2) ℂ => coeff d (substitute A p)) := by
+    Continuous (fun A : Matrix (Fin 2) (Fin 2) ℂ => (substitute A p).coeff d) := by
   classical
   induction p using MvPolynomial.induction_on generalizing d with
   | C c => simpa [substitute] using (continuous_const : Continuous
-      (fun _ : Matrix (Fin 2) (Fin 2) ℂ => coeff d (C c : Poly)))
-  | add p q hp hq => simpa using (hp d).add (hq d)
+      (fun _ : Matrix (Fin 2) (Fin 2) ℂ => (C c : Poly).coeff d))
+  | add p q hp hq => simpa using! (hp d).add (hq d)
   | mul_X p j hp =>
     simp only [map_mul, substitute_X, Fin.sum_univ_two, mul_add,
       show ∀ (A : Matrix (Fin 2) (Fin 2) ℂ) i,
         substitute A p * (C (A i j) * X i) = C (A i j) * (substitute A p * X i) by
-          intros; ring, coeff_add, coeff_C_mul, coeff_mul_X']
+          intros; ring, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_C_mul, coeff_mul_X']
     apply Continuous.add
     · apply Continuous.mul
       · fun_prop
@@ -217,7 +217,7 @@ theorem continuous_action (n : ℕ) :
   apply continuous_pi
   intro k
   simp only [action_apply_sum]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro j _
   exact (continuous_apply j |>.comp continuous_snd).mul
     ((continuous_coefficient _ _).comp (continuous_subtype_val.comp continuous_fst))
@@ -227,7 +227,8 @@ theorem action_one_degree (U : SU2) (v : Vec 1) : action 1 U v = U.val.mulVec v 
   ext k
   fin_cases k <;>
     simp [action_apply_sum, monomialVector_coe, Fin.sum_univ_two, substitute_X,
-      exponent, Matrix.mulVec, dotProduct, coeff_add, coeff_C_mul] <;> ring_nf
+      exponent, Matrix.mulVec, dotProduct, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      coeff_C_mul] <;> ring_nf
 
 /-- Diagonal substitution acts by the actual monomial weights. -/
 theorem substitute_diagonal (a b : ℂ) (n : ℕ) (k : Fin (n + 1)) :
@@ -446,6 +447,7 @@ theorem singlet_fixed (U : SU2) : tensorAction U singlet = singlet := by
 
 theorem triplet_quarterTurn :
     tripletAction SpecialUnitaryGroup.SU2.pauliJ ![1, 0, 0] = ![0, 0, 1] := by
+  rw [tripletAction, action_two]
   ext k
   fin_cases k <;>
     simp [tripletAction, action_two, normalize, denormalize, SpecialUnitaryGroup.SU2.pauliJ]

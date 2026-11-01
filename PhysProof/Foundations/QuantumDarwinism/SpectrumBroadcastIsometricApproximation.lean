@@ -607,7 +607,7 @@ theorem noisyTriple_distance_tendsto :
   intro t
   have h := (decoded_approximation fairWeights (noisyTriple t)
     coordinatePOVM coordinatePOVM coordinatePOVM).2
-  simpa only [noisyTriple_correlation,noisyTriple_deficit,Real.sqrt_zero,zero_add] using h
+  simpa only [noisyTriple_correlation,noisyTriple_deficit,Real.sqrt_zero,zero_add] using! h
 
 open SpectrumBroadcastIndependenceBoundary in
 /-- The parity control uses its actual finite perfect readout, not only an information premise. -/

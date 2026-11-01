@@ -139,7 +139,7 @@ theorem multiplier_derivative_bound (n j : ℕ) (x : E) :
       ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
     _ ≤ ‖iteratedFDeriv ℝ j (bump (E := E) : E → ℝ) (dilation n x)‖ * 1 := by
       gcongr
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => dilation_norm n)
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => dilation_norm n)
     _ ≤ derivativeBound (E := E) j := by
       rw [mul_one]
       exact SchwartzMap.norm_iteratedFDeriv_le_seminorm ℝ

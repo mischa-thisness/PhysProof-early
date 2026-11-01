@@ -75,7 +75,7 @@ theorem zero_mem_source (a : ℝ) (ha : a ≠ 0) : 0 ∈ (localChart a ha).sourc
   (chart_strictDerivative a ha).mem_toOpenPartialHomeomorph_source
 
 theorem zero_mem_target (a : ℝ) (ha : a ≠ 0) : 0 ∈ (localChart a ha).target := by
-  simpa using (chart_strictDerivative a ha).image_mem_toOpenPartialHomeomorph_target
+  simpa using! (chart_strictDerivative a ha).image_mem_toOpenPartialHomeomorph_target
 
 /-- The actual inverse function, used only in its earned neighborhoods. -/
 def localInverse (a : ℝ) (ha : a ≠ 0) : ComplexSpacetime → ComplexSpacetime :=
@@ -455,7 +455,7 @@ theorem ambientCorrelation_lower {O V : Set MinkowskiSpace} {d M : ℝ}
       lower m hm (embed m hm O A) (embed m hm V B) z := by
   have hy : FutureTimelike (-imagPart z) := by
     have ht' : ‖spatialPart (imagPart (-z))‖ < imagPart (-z) 0 := sub_pos.mp ht
-    simpa only [imagPart_neg] using ht'
+    simpa only [imagPart_neg] using! ht'
   have hyn : imagPart z ≠ 0 := neg_ne_zero.mp (futureTimelike_ne_zero hy)
   have hny := norm_pos_iff.mpr hyn
   have he := ambientRadius_pos hd hM

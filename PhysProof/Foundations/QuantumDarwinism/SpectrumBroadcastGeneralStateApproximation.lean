@@ -424,7 +424,7 @@ theorem inactive_canonical_conditionals :
   funext i
   fin_cases i
   · exact pointerConditional_cq_active _ _ _ (by simp [ProbDistribution.constant])
-  · simpa [pointerConditional,pointerPrior_cq,ProbDistribution.constant] using hm
+  · simpa [pointerConditional,pointerPrior_cq,ProbDistribution.constant_eq] using hm
 
 /-- A zero-prior supplied entangled state is not the canonical fallback state. -/
 theorem inactive_canonical_distinct :

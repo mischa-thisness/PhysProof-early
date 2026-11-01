@@ -77,7 +77,7 @@ theorem dampedVector_norm_le (m : ℝ) (hm : 0 < m) (ε : ℝ≥0) (v : OneParti
     dampedVector m hm 0 v = v := by
   apply Lp.ext
   filter_upwards [dampedVector_ae m hm 0 v] with p hp
-  simpa only [damping_zero, Complex.ofReal_one, one_mul] using hp
+  simpa only [damping_zero, Complex.ofReal_one, one_mul] using! hp
 
 /-- The exact positive phase in the existing mass-shell Fourier formula. -/
 def shellPhase (m : ℝ) (hm : 0 < m) (z : ClassicalParameter) (p : Momentum) : ℂ :=
@@ -238,7 +238,7 @@ theorem damped_difference_norm_sq (m : ℝ) (hm : 0 < m) (ε : ℝ≥0)
   calc
     _ = ∫ p, ‖representative m hm (dampedVector m hm ε v - v) p‖ ^ 2
         ∂massShellMeasure m hm := by
-      simpa using norm_toLp_sq (Lp.memLp (dampedVector m hm ε v - v))
+      simpa using! norm_toLp_sq (Lp.memLp (dampedVector m hm ε v - v))
     _ = _ := by
       apply integral_congr_ae
       filter_upwards [Lp.coeFn_sub (dampedVector m hm ε v) v,
@@ -292,7 +292,9 @@ theorem regularizedCoefficient_sub (m : ℝ) (hm : 0 < m)
     (v w : OneParticleSpace m hm) (f : SchwartzSpace4) (z : ClassicalParameter) :
     regularizedCoefficient m hm (v - w) f z =
       regularizedCoefficient m hm v f z - regularizedCoefficient m hm w f z := by
-  simp only [regularizedCoefficient, realFunctional_apply, inner_sub_left, Complex.sub_re]
+  have hsub (x y u : OneParticleSpace m hm) :
+      inner ℂ (x - y) u = inner ℂ x u - inner ℂ y u := inner_sub_left x y u
+  simp only [regularizedCoefficient, realFunctional_apply, hsub, Complex.sub_re]
 
 /-- A single Hilbert-space error controls the coefficient error uniformly in real spacetime. -/
 theorem gaussianCoefficient_error_bound (m : ℝ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε)
@@ -400,7 +402,7 @@ theorem positive_mode_survives (m : ℝ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε) 
     exact ⟨fun h => (mul_ne_zero_iff.mp h).2, fun h => mul_ne_zero hpos h⟩
   rw [hs, ← integral_pos_iff_support_of_nonneg (fun p => sq_nonneg _) hn]
   have hnorm : ‖v‖ ^ 2 = ∫ p, ‖representative m hm v p‖ ^ 2 ∂massShellMeasure m hm := by
-    simpa using norm_toLp_sq (Lp.memLp v)
+    simpa using! norm_toLp_sq (Lp.memLp v)
   rw [← hnorm]
   exact sq_pos_of_pos (norm_pos_iff.2 (modeVector_ne_zero m hm))
 
