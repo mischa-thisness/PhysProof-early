@@ -1,0 +1,52 @@
+{
+ "base_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/base-sprinkling-2d-refinement",
+ "candidate_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/cand-sprinkling-2d-refinement",
+ "detectors": {
+  "conditional-form": {
+   "base_count": 28,
+   "candidate_count": 28,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "unused-hyp": {
+   "base_count": 485,
+   "candidate_count": 485,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "axiom-discharge": {
+   "base_count": 56,
+   "candidate_count": 55,
+   "added": [],
+   "removed": [
+    {
+     "key": "axiom-discharge|findings|PhysProof/Foundations/Pregeometry/Sprinkling.lean|myrheimMeyer_2d|MyrheimMeyer2dHolds.placeholder",
+     "detector": "axiom-discharge",
+     "category": "findings",
+     "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+     "line": 316,
+     "name": "myrheimMeyer_2d",
+     "cls": "MyrheimMeyer2dHolds.placeholder"
+    }
+   ],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "exfalso": {
+   "base_count": 1,
+   "candidate_count": 1,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  }
+ }
+}
