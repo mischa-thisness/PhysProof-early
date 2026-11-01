@@ -1,0 +1,157 @@
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean
+index 37c8e9a7b..a82e24df8 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean
+@@ -33,14 +33,17 @@ theorem covariance_error_le (A B D : Op m hm) :
+     simpa only [norm_star, hΩ, mul_one] using (star A).le_opNorm Ω
+   have he : vacuumCovariance m hm A B - vacuumCovariance m hm A D =
+       inner ℂ (star A Ω) E - inner ℂ Ω (A Ω) * inner ℂ Ω E := by
+-    simp only [vacuumCovariance_eq_inner_star, E, ContinuousLinearMap.sub_apply, inner_sub_right, Ω]
++    have hsub (x y z : ScalarFockSpace m hm) :
++        inner ℂ x (y - z) = inner ℂ x y - inner ℂ x z := inner_sub_right x y z
++    simp only [vacuumCovariance_eq_inner_star, E, ContinuousLinearMap.sub_apply, Ω]
++    rw [hsub, hsub (vacuum (OneParticleSpace m hm))]
+     ring
+   have hleft : ‖inner ℂ (star A Ω) E‖ ≤ ‖A‖ * ‖E‖ :=
+     (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right hAs (norm_nonneg _))
+   have hmean : ‖inner ℂ Ω (A Ω)‖ ≤ ‖A‖ := by
+     exact (norm_inner_le_norm _ _).trans (by simpa only [hΩ, one_mul] using hA)
+   have hright : ‖inner ℂ Ω E‖ ≤ ‖E‖ := by
+-    simpa only [hΩ, one_mul] using norm_inner_le_norm Ω E
++    simpa only [hΩ, one_mul] using! norm_inner_le_norm Ω E
+   rw [he]
+   calc
+     _ ≤ ‖inner ℂ (star A Ω) E‖ + ‖inner ℂ Ω (A Ω) * inner ℂ Ω E‖ := norm_sub_le _ _
+@@ -104,6 +107,8 @@ theorem zero_approximation_control : TubeVacuumApproximation m hm 0 0 := by
+   · change ‖(0 : Op m hm)‖ ≤ 0
+     simp
+   · change ‖((0 : Op m hm) - 0) (vacuum (OneParticleSpace m hm))‖ < ε
++    rw [sub_self]
++    change ‖(0 : ScalarFockSpace m hm)‖ < ε
+     simpa using hε
+ 
+ /-- Exact approximation of zero coexists with zero covariance, in contrast to
+@@ -122,7 +127,7 @@ theorem actual_pair_incompatibility_control :
+         ∀ Δ C : ℝ, 0 < Δ → 0 ≤ C → ¬ BoundedCovarianceEstimate m hm Δ C := by
+   obtain ⟨C, _, _, _, x, hx, D, he, _, hne⟩ := separated_box_nonzero_control m hm
+   have hn : vacuumCovariance m hm (star C) D ≠ 0 := by
+-    simpa only [vacuumCovariance_eq_public, FreeScalarSubregionClustering.localCovariance] using hne
++    simpa only [vacuumCovariance_eq_public, FreeScalarSubregionClustering.localCovariance] using! hne
+   exact ⟨star C, D, hn, fun K hK happ Δ C₀ hΔ hC =>
+     no_bounded_estimate_of_tube_approximation m hm (star C) D hn K hK happ Δ C₀ hΔ hC⟩
+ 
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean
+index c396e6904..cd9bb54ff 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean
+@@ -172,7 +172,7 @@ theorem separation_tendsto : Tendsto separation atTop atTop :=
+ theorem rate_tendsto_zero {Δ : ℝ} (hΔ : 0 < Δ) :
+     Tendsto (fun n => Real.exp (-Δ * separation n)) atTop (𝓝 0) := by
+   have ht := tendsto_neg_atTop_atBot.comp (separation_tendsto.const_mul_atTop hΔ)
+-  exact Real.tendsto_exp_atBot.comp (by simpa only [neg_mul] using ht)
++  exact Real.tendsto_exp_atBot.comp (by simpa only [neg_mul] using! ht)
+ 
+ #check tube
+ #check separatedBox_in_diamond
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean
+index ceac3783c..43c37236b 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean
+@@ -77,7 +77,7 @@ theorem dampedVector_norm_le (m : ℝ) (hm : 0 < m) (ε : ℝ≥0) (v : OneParti
+     dampedVector m hm 0 v = v := by
+   apply Lp.ext
+   filter_upwards [dampedVector_ae m hm 0 v] with p hp
+-  simpa only [damping_zero, Complex.ofReal_one, one_mul] using hp
++  simpa only [damping_zero, Complex.ofReal_one, one_mul] using! hp
+ 
+ /-- The exact positive phase in the existing mass-shell Fourier formula. -/
+ def shellPhase (m : ℝ) (hm : 0 < m) (z : ClassicalParameter) (p : Momentum) : ℂ :=
+@@ -238,7 +238,7 @@ theorem damped_difference_norm_sq (m : ℝ) (hm : 0 < m) (ε : ℝ≥0)
+   calc
+     _ = ∫ p, ‖representative m hm (dampedVector m hm ε v - v) p‖ ^ 2
+         ∂massShellMeasure m hm := by
+-      simpa using norm_toLp_sq (Lp.memLp (dampedVector m hm ε v - v))
++      simpa using! norm_toLp_sq (Lp.memLp (dampedVector m hm ε v - v))
+     _ = _ := by
+       apply integral_congr_ae
+       filter_upwards [Lp.coeFn_sub (dampedVector m hm ε v) v,
+@@ -292,7 +292,9 @@ theorem regularizedCoefficient_sub (m : ℝ) (hm : 0 < m)
+     (v w : OneParticleSpace m hm) (f : SchwartzSpace4) (z : ClassicalParameter) :
+     regularizedCoefficient m hm (v - w) f z =
+       regularizedCoefficient m hm v f z - regularizedCoefficient m hm w f z := by
+-  simp only [regularizedCoefficient, realFunctional_apply, inner_sub_left, Complex.sub_re]
++  have hsub (x y u : OneParticleSpace m hm) :
++      inner ℂ (x - y) u = inner ℂ x u - inner ℂ y u := inner_sub_left x y u
++  simp only [regularizedCoefficient, realFunctional_apply, hsub, Complex.sub_re]
+ 
+ /-- A single Hilbert-space error controls the coefficient error uniformly in real spacetime. -/
+ theorem gaussianCoefficient_error_bound (m : ℝ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε)
+@@ -400,7 +402,7 @@ theorem positive_mode_survives (m : ℝ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε)
+     exact ⟨fun h => (mul_ne_zero_iff.mp h).2, fun h => mul_ne_zero hpos h⟩
+   rw [hs, ← integral_pos_iff_support_of_nonneg (fun p => sq_nonneg _) hn]
+   have hnorm : ‖v‖ ^ 2 = ∫ p, ‖representative m hm v p‖ ^ 2 ∂massShellMeasure m hm := by
+-    simpa using norm_toLp_sq (Lp.memLp v)
++    simpa using! norm_toLp_sq (Lp.memLp v)
+   rw [← hnorm]
+   exact sq_pos_of_pos (norm_pos_iff.2 (modeVector_ne_zero m hm))
+ 
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean
+index 447cf6b92..be1364f98 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean
+@@ -113,7 +113,7 @@ theorem coefficientFourier_apply (m : ℝ) (hm : 0 < m)
+   rw [integral_map (continuous_classicalShell m hm).aemeasurable]
+   · apply integral_congr_ae
+     filter_upwards with p
+-    simp only [ContinuousLinearMap.toLinearMap₁₂_apply, classicalPairing_apply,
++    simp only [ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply, classicalPairing_apply,
+       classicalShell, neg_neg, amplitude, Circle.smul_def, smul_eq_mul,
+       Real.fourierChar_apply]
+   · exact (((Real.continuous_fourierChar.comp
+@@ -381,7 +381,8 @@ theorem regularizedCoefficient_kleinGordon (m : ℝ) (hm : 0 < m)
+         (coordinateDeriv i.succ (coordinateDeriv i.succ f)) +
+       (2 * Real.pi * m) ^ 2 • poincareActTestFn (spacetime (t, x), (1 : SL2C)) f := by
+     ext y
+-    simp only [poincareActTestFn_apply, kleinGordon, ContinuousLinearMap.add_apply,
++    simp only [poincareActTestFn_apply (spacetime (t, x), (1 : SL2C)), kleinGordon,
++      ContinuousLinearMap.add_apply,
+       ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.sum_apply,
+       ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, SchwartzMap.add_apply,
+       SchwartzMap.sub_apply, SchwartzMap.sum_apply, SchwartzMap.smul_apply]
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean
+index b62cc7bb0..3cd1d59ba 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean
+@@ -63,7 +63,8 @@ theorem restriction_kleinGordon (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+ theorem realFunctional_kleinGordon (m : ℝ) (hm : 0 < m)
+     (v : OneParticleSpace m hm) (f : SchwartzSpace4) :
+     realFunctional m hm v (PauliJordan.kleinGordon m f) = 0 := by
+-  simp only [realFunctional_apply, restriction_kleinGordon, inner_zero_right, Complex.zero_re]
++  have h0 : inner ℂ v (0 : OneParticleSpace m hm) = 0 := inner_zero_right v
++  simp only [realFunctional_apply, restriction_kleinGordon, h0, Complex.zero_re]
+ 
+ /-- Actual real tests supported in the original Minkowski region. -/
+ def testsIn (O : Set MinkowskiSpace) : Submodule ℝ SchwartzSpace4 where
+@@ -201,7 +202,8 @@ theorem real_complex_control (m : ℝ) (hm : 0 < m) :
+     inner ℂ (modeVector m hm) (Complex.I • modeVector m hm) ≠ 0 := by
+   constructor
+   · exact real_inner_I_smul_self ℂ _
+-  · rw [inner_smul_right]
++  · rw [show inner ℂ (modeVector m hm) (Complex.I • modeVector m hm) =
++        Complex.I * inner ℂ (modeVector m hm) (modeVector m hm) from inner_smul_right _ _ _]
+     exact mul_ne_zero Complex.I_ne_zero (inner_self_ne_zero.mpr (modeVector_ne_zero m hm))
+ 
+ /-- Empty-region tests and their actual real image are zero. -/
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean
+index 715f70324..e8bfc7f2d 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean
+@@ -37,7 +37,7 @@ theorem convex_futureTube : Convex ℝ futureTube := by
+     by_cases ha0 : a = 0
+     · subst a
+       have hb1 : b = 1 := by simpa using hab
+-      simpa [hb1] using hw
++      simpa [hb1] using! hw
+     · exact add_pos_of_pos_of_nonneg (mul_pos (lt_of_le_of_ne ha (Ne.symm ha0)) hz)
+         (mul_nonneg hb hw.le)
+   change 0 < margin (a • z + b • w)

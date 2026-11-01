@@ -1,0 +1,125 @@
+{
+ "read_at_utc": "2026-11-01T03:33:12Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "free-scalar-separated-covariance-nonzero-2026-10-27",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-separated-covariance-nonzero-2026-10-27",
+   "base": "b8c1b14ee1abb2152f3eb0c38e301094a94a32f3",
+   "head": "905678ceb06765283c3905d650cee1d524c24b5c",
+   "tree": "a5c48ff887ee6e4e40934d51e43c4d6972f954e4",
+   "scopes": [
+    "META/free-scalar-separated-covariance-nonzero-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean"
+   ],
+   "dependencies": [
+    "free-scalar-uniform-covariance-transfer-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-separated-covariance-nonzero-2026-10-27",
+   "evidence_paths": [
+    "META/free-scalar-separated-covariance-nonzero-2026-10-27/validation.json",
+    "META/free-scalar-separated-covariance-nonzero-2026-10-27/report.md",
+    "META/free-scalar-separated-covariance-nonzero-2026-10-27/peer-review.json",
+    "META/free-scalar-separated-covariance-nonzero-2026-10-27/outcome.json",
+    "META/free-scalar-separated-covariance-nonzero-2026-10-27/submission-note.md"
+   ]
+  },
+  {
+   "task": "free-scalar-finite-tube-covariance-reduction-2026-10-27",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-finite-tube-covariance-reduction-2026-10-27",
+   "base": "905678ceb06765283c3905d650cee1d524c24b5c",
+   "head": "d94ef86eca0565f7b3fbabf2a032e09e4c9b3b2d",
+   "tree": "54a75d181de1c3075554dba6fe5619d8592d9411",
+   "scopes": [
+    "META/free-scalar-finite-tube-covariance-reduction-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean"
+   ],
+   "dependencies": [
+    "free-scalar-separated-covariance-nonzero-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-finite-tube-covariance-reduction-2026-10-27",
+   "evidence_paths": [
+    "META/free-scalar-finite-tube-covariance-reduction-2026-10-27/validation.json",
+    "META/free-scalar-finite-tube-covariance-reduction-2026-10-27/report.md",
+    "META/free-scalar-finite-tube-covariance-reduction-2026-10-27/peer-review.json",
+    "META/free-scalar-finite-tube-covariance-reduction-2026-10-27/outcome.json",
+    "META/free-scalar-finite-tube-covariance-reduction-2026-10-27/submission-note.md"
+   ]
+  },
+  {
+   "task": "free-scalar-local-real-klein-gordon-2026-10-27",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-local-real-klein-gordon-2026-10-27",
+   "base": "d94ef86eca0565f7b3fbabf2a032e09e4c9b3b2d",
+   "head": "2132e69709b4f78715a55224b62e5290e3800f7f",
+   "tree": "e4e58574a2b576b51afadfdddd3e42d353f44954",
+   "scopes": [
+    "META/free-scalar-local-real-klein-gordon-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean"
+   ],
+   "dependencies": [
+    "free-scalar-finite-tube-covariance-reduction-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-local-real-klein-gordon-2026-10-27",
+   "evidence_paths": [
+    "META/free-scalar-local-real-klein-gordon-2026-10-27/validation.json",
+    "META/free-scalar-local-real-klein-gordon-2026-10-27/report.md",
+    "META/free-scalar-local-real-klein-gordon-2026-10-27/peer-review.json",
+    "META/free-scalar-local-real-klein-gordon-2026-10-27/outcome.json",
+    "META/free-scalar-local-real-klein-gordon-2026-10-27/submission-note.md"
+   ]
+  },
+  {
+   "task": "free-scalar-klein-gordon-regularization-2026-10-27",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-klein-gordon-regularization-2026-10-27",
+   "base": "2132e69709b4f78715a55224b62e5290e3800f7f",
+   "head": "7269247a1630a342ce28c62d43066f39283b11d9",
+   "tree": "67dbe949f7ccce0eb95d31de08616e544c789419",
+   "scopes": [
+    "META/free-scalar-klein-gordon-regularization-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean"
+   ],
+   "dependencies": [
+    "free-scalar-local-real-klein-gordon-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-klein-gordon-regularization-2026-10-27",
+   "evidence_paths": [
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/validation.json",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/report.md",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "free-scalar-gaussian-time-localization-2026-10-27",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-gaussian-time-localization-2026-10-27",
+   "base": "7269247a1630a342ce28c62d43066f39283b11d9",
+   "head": "511728dc593258b3c258528ecc7c7493ab350df4",
+   "tree": "e244ddab30939c7f51499a4b3a14794ca28bd0b9",
+   "scopes": [
+    "META/free-scalar-gaussian-time-localization-2026-10-27",
+    "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean"
+   ],
+   "dependencies": [
+    "free-scalar-klein-gordon-regularization-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-gaussian-time-localization-2026-10-27",
+   "evidence_paths": [
+    "META/free-scalar-gaussian-time-localization-2026-10-27/validation.json",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/report.md",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/peer-review.json",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/peer-evidence-review.json"
+   ]
+  }
+ ]
+}

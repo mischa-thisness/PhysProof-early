@@ -1,0 +1,117 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
+   "declaration": "convex_futureTube",
+   "edit": "`simpa [hb1] using hw` -> `simpa [hb1] using! hw` (hw : w ∈ futureTube must close goal 0 < margin w by unfolding futureTube)",
+   "cause": "Lean RC2 simpa closes at reducible transparency; `using!` restores the default-transparency close (lean4 v4.36.0-rc2 src/lean/Lean/Elab/Tactic/Simpa.lean:54,121)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry",
+   "declaration": "rate_tendsto_zero",
+   "edit": "`simpa only [neg_mul] using ht` -> `using! ht` (Neg.neg ∘ f vs fun n => -(f n) needs default-transparency close)",
+   "cause": "RC2 simpa reducible close (Lean/Elab/Tactic/Simpa.lean:54,121)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction",
+   "declaration": "covariance_error_le",
+   "edit": "In `have he`: removed `inner_sub_right` from the simp set, added local `have hsub (x y z : ScalarFockSpace m hm) : inner ℂ x (y - z) = inner ℂ x y - inner ℂ x z := inner_sub_right x y z`, then `rw [hsub, hsub (vacuum (OneParticleSpace m hm))]` before the existing `ring`. In `have hright`: `simpa only [hΩ, one_mul] using norm_inner_le_norm Ω E` -> `using!`.",
+   "cause": "RC2 checks implicit/instance-implicit args and mvar-assignment types only at the new `.implicit` transparency (Lean/Meta/ExprDefEq.lean:323 withImplicitConfig, used at :395/:461/:471/:609), where 4.30-rc1 used at least `.default` (withInferTypeConfig, 4.30 Lean/Meta/InferType.lean:201-207 via ExprDefEq.lean:390/398). So `?x : ScalarFockSpace m hm := vacuum .. : BoseFockSpace (OneParticleSpace m hm)` fails (ScalarFockSpace is a plain def, ScalarField.lean:936), and `inner ℂ` here elaborates through `CStarModule.toInner` (Mathlib Analysis/CStarAlgebra/Module/Constructions.lean:353 instCStarModuleComplex), which no longer unifies with `InnerProductSpace.toInner` under `.implicit`. The term-mode `inner_sub_right x y z` is checked at default transparency. hright: RC2 simpa reducible close (Simpa.lean:121).",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction",
+   "declaration": "zero_approximation_control",
+   "edit": "Second bullet: inserted `rw [sub_self]` and `change ‖(0 : ScalarFockSpace m hm)‖ < ε` before the existing `simpa using hε`.",
+   "cause": "`ContinuousLinearMap.zero_apply` no longer fires on `(0 : Op m hm) (vacuum ..)`: assigning ?x : ScalarFockSpace m hm := vacuum .. : BoseFockSpace .. is type-checked at `.implicit` and ScalarFockSpace is a plain def (Lean/Meta/ExprDefEq.lean:609, ScalarField.lean:936); `change` checks at default transparency.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction",
+   "declaration": "actual_pair_incompatibility_control",
+   "edit": "`simpa only [vacuumCovariance_eq_public, FreeScalarSubregionClustering.localCovariance] using hne` -> `using! hne` (goal `vacuumCovariance (star ↑C) ↑D ≠ 0` is closed from the localCovariance form by unfolding)",
+   "cause": "RC2 simpa reducible close (Lean/Elab/Tactic/Simpa.lean:54,121)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon",
+   "declaration": "realFunctional_kleinGordon",
+   "edit": "Added `have h0 : inner ℂ v (0 : OneParticleSpace m hm) = 0 := inner_zero_right v` and used `h0` in place of `inner_zero_right` in the simp only set.",
+   "cause": "`inner ℂ v 0` elaborates via CStarModule.toInner (Mathlib Analysis/CStarAlgebra/Module/Constructions.lean:353). Matching it to `inner_zero_right`'s InnerProductSpace.toInner means unfolding `instInnerProductSpaceComplexOneParticleSpace` to L2's instance and then `OneParticleSpace m hm =?= ↥(Lp ℂ 2 ..)`, a plain def (ScalarField.lean:835). RC2 does this check only at `.implicit` transparency (Lean/Meta/ExprDefEq.lean:323,395), so simp and rw both fail. The isDefEq trace shows this failure. The term-mode proof checks at default transparency.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon",
+   "declaration": "real_complex_control",
+   "edit": "`rw [inner_smul_right]` -> `rw [show inner ℂ (modeVector m hm) (Complex.I • modeVector m hm) = Complex.I * inner ℂ (modeVector m hm) (modeVector m hm) from inner_smul_right _ _ _]`; the following exact is unchanged",
+   "cause": "Same as above: CStarModule.toInner instance path vs InnerProductSpace.toInner under RC2 `.implicit` instance-argument transparency on the plain def OneParticleSpace (Lean/Meta/ExprDefEq.lean:323; Mathlib Constructions.lean:353)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+   "declaration": "coefficientFourier_apply",
+   "edit": "simp only lemma `ContinuousLinearMap.toLinearMap₁₂_apply` -> `ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply`",
+   "cause": "In RC2 Mathlib, toLinearMap₁₂ is a bundled linear map with `@[simps -isSimp apply]` (Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean:305-312). So `toLinearMap₁₂_apply` now unfolds to `coeLMₛₗ ∘ₗ ↑L`, and the old `L.toLinearMap₁₂ v w = L v w` lemma (4.30 Mathlib same file :286) is now `toLinearMap₁₂_apply_apply_apply` (:311).",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+   "declaration": "regularizedCoefficient_kleinGordon",
+   "edit": "In `have he`: simp lemma `poincareActTestFn_apply` instantiated explicitly as `poincareActTestFn_apply (spacetime (t, x), (1 : SL2C))` (one line split for length)",
+   "cause": "Assigning ?g : PoincareCover := (spacetime (t,x), 1) : MinkowskiSpace × SL2C is type-checked at RC2 `.implicit` transparency. PoincareCover is a plain def (PhysProof/Physics/QFT/Axioms/PoincareGroup.lean:834), so `PoincareCover =?= MinkowskiSpace × SL2C` fails (isDefEq trace; Lean/Meta/ExprDefEq.lean:609). Explicit instantiation elaborates at default transparency.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+   "declaration": "dampedVector_zero_width",
+   "edit": "`simpa only [damping_zero, Complex.ofReal_one, one_mul] using hp` -> `using! hp` (representative vs ↑↑ coercion)",
+   "cause": "RC2 simpa reducible close (Lean/Elab/Tactic/Simpa.lean:54,121)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+   "declaration": "damped_difference_norm_sq",
+   "edit": "`simpa using norm_toLp_sq (Lp.memLp (dampedVector m hm ε v - v))` -> `simpa using! ...`",
+   "cause": "RC2 simpa reducible close (Lean/Elab/Tactic/Simpa.lean:54,121); representative vs ↑↑ coercion",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+   "declaration": "regularizedCoefficient_sub",
+   "edit": "Added local `have hsub (x y u : OneParticleSpace m hm) : inner ℂ (x - y) u = inner ℂ x u - inner ℂ y u := inner_sub_left x y u` and used `hsub` in place of `inner_sub_left` in the simp only set",
+   "cause": "CStarModule.toInner instance path vs InnerProductSpace.toInner under RC2 `.implicit` instance-argument transparency on the plain def OneParticleSpace (Lean/Meta/ExprDefEq.lean:323; Mathlib Constructions.lean:353)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+   "declaration": "positive_mode_survives",
+   "edit": "In `have hnorm`: `simpa using norm_toLp_sq (Lp.memLp v)` -> `simpa using! norm_toLp_sq (Lp.memLp v)`",
+   "cause": "RC2 simpa reducible close (Lean/Elab/Tactic/Simpa.lean:54,121); representative vs ↑↑ coercion",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+   "line": 431,
+   "task": "free-scalar-klein-gordon-regularization-2026-10-27; free-scalar-gaussian-time-localization-2026-10-27",
+   "declaration": "regularizedCoefficient_eq_zero_on_cylinder; gaussian_cylinder_leakage (FreeScalarGaussianTimeLocalization.lean:315); gaussian_cylinder_leakage_scaled (:338)",
+   "summary": "The only witness for the tube-annihilation premise hvan is the degenerate v = 0, where the conclusions are trivially true. The positive-mode controls use modeVector, which is never shown to satisfy hvan, so neither file shows that the cylinder-vanishing and Gaussian-leakage theorems apply to any nonzero vector.",
+   "evidence": "Both theorems assume hvan: realFunctional v g = 0 for every g with support in tube T. The controls are zero_vector_control (KGReg:525) and gaussian_zero_vector (FSGTL:408), both for v = 0, and positive_mode_control (KGReg:517) and positive_mode_survives (FSGTL:359), both for v = modeVector with no hvan. modeVector = R(modeTest), with modeTest supported in the unit box, spacelike to the tube. Re<Rg,Rf> is the symmetric two-point function, which is nonzero at spacelike separation, so modeVector is not expected to satisfy hvan. A nonzero witness can be built from existing APIs: I•R(g), with g supported spacelike to the tube, gives Im<Rg,Rf>, which vanishes by the Pauli-Jordan support identity imported through SegalFieldLocalAlgebras/PauliJordanCausalSupport. Codex did not supply it. The theorems themselves are correct and non-vacuous. conditional-contract.md for task 4 discloses that 'The annihilator is inhabited by the zero vector', so this is a missing nondegeneracy control, not an overclaim."
+  }
+ ],
+ "port_verifier_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+   "line": 130,
+   "declaration": "actual_pair_incompatibility_control",
+   "task": "free-scalar-finite-tube-covariance-reduction-2026-10-27",
+   "summary": "The `using hne` -> `using! hne` edit makes the line 101 characters long, which adds a new linter.style.longLine warning. The line is inside the proof body and the change is cosmetic.",
+   "evidence": "Codex's original line 125 is exactly 100 chars, and the ported line 130 is 101 chars. My own check.sh run printed `FreeScalarFiniteTubeCovarianceReduction.lean:130:100: warning: This line exceeds the 100 character limit`, and the porter's build-final.log shows the same warning. No other edited line in the group goes over 100 chars."
+  }
+ ]
+}

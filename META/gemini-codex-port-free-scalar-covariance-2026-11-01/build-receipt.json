@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Analysis.Measure.GaussianTimeLocalization PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
+ "head": "060bacbf0639673ef13a0072190e7079f2b2eb32",
+ "tree": "759fc2b85b323a8031227ec2d2b6d696e98aa4c7",
+ "exit": 0,
+ "elapsed_seconds": 4.5,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "info: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean:474:0: 'PhysProof.FreeScalarGaussianTimeLocalization.dampedVector_norm_le' depends on axioms: [propext,",
+  " Classical.choice,",
+  " Quot.sound]",
+  "\u26a0 [20445/20445] Ran PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization:irArts",
+  "warning: PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+  "Build completed successfully (20445 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 149729,
+ "full_log_sha256": "40ddb1d2d35a8dba0c8134379603b63c0ce1807ca75f4ad1bf05b1a522f808f8",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
