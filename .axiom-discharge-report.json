@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-31T21:31:15.967830+00:00",
+  "generated": "2026-11-01T01:10:15.939972+00:00",
   "total_axioms": 106,
   "total_findings": 56,
   "findings": [
@@ -14,7 +14,7 @@
     {
       "theorem": "clebschGordanDecomp_unconditional",
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 861,
+      "line": 868,
       "axiom": "clebschGordan_equivariant_iso_inhabited_axiom",
       "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:841",
       "proof_preview": "clebschGordan_equivariant_iso_inhabited_axiom j1 j2"
@@ -78,25 +78,25 @@
     {
       "theorem": "hauptvermutung",
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 164,
+      "line": 179,
       "axiom": "HauptvermutungHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:151",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:159",
       "proof_preview": "HauptvermutungHolds.placeholder C M\u2081 M\u2082                                                                                      opaque Malament"
     },
     {
       "theorem": "malament_theorem",
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 190,
+      "line": 211,
       "axiom": "MalamentTheoremHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:176",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:191",
       "proof_preview": "MalamentTheoremHolds.placeholder M\u2081 M\u2082 f                                                                                                   o"
     },
     {
       "theorem": "kleitman_rothschild_statement",
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 216,
+      "line": 243,
       "axiom": "KleitmanRothschildHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:203",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:224",
       "proof_preview": "KleitmanRothschildHolds.placeholder n"
     },
     {
@@ -286,33 +286,33 @@
     {
       "theorem": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1427,
+      "line": 1437,
       "axiom": "wightman_reconstruction_antiunitary_axiom",
-      "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1284",
+      "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1294",
       "proof_preview": "wightman_reconstruction_antiunitary_axiom qft     (BargmannHallWightmanProperty.feeds_jost_point qft hForwardTube)"
     },
     {
       "theorem": "wilsonAction_classical_limit",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 277,
+      "line": 286,
       "axiom": "WilsonActionClassicalLimitHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:275",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:284",
       "proof_preview": "WilsonActionClassicalLimitHolds.placeholder                                                                                                 "
     },
     {
       "theorem": "continuum_limit_implies_poincare",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 306,
+      "line": 315,
       "axiom": "ContinuumLimitImpliesPoincareHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:303",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:312",
       "proof_preview": "ContinuumLimitImpliesPoincareHolds.placeholder"
     },
     {
       "theorem": "it_from_bit_handles_continuous_symmetries",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 531,
+      "line": 547,
       "axiom": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:528",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:544",
       "proof_preview": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder                                                            example : hypercubicGroupOr"
     },
     {
@@ -350,81 +350,81 @@
     {
       "theorem": "bousso_covariant_entropy_bound",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 210,
+      "line": 211,
       "axiom": "BoussoBoundHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:194",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:195",
       "proof_preview": "BoussoBoundHolds.placeholder                                                                                                                "
     },
     {
       "theorem": "casini_bekenstein_from_relative_entropy",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 245,
+      "line": 246,
       "axiom": "CasiniBoundHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:228",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:229",
       "proof_preview": "CasiniBoundHolds.placeholder                                                                                                                "
     },
     {
       "theorem": "holographic_principle",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 272,
+      "line": 273,
       "axiom": "HolographicPrincipleHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:258",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:259",
       "proof_preview": "HolographicPrincipleHolds.placeholder                                                                                              opaque En"
     },
     {
       "theorem": "entanglement_is_geometry",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 291,
+      "line": 292,
       "axiom": "EntanglementIsGeometryHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:281",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:282",
       "proof_preview": "EntanglementIsGeometryHolds.placeholder"
     },
     {
       "theorem": "pregeometry_thesis",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 185,
+      "line": 212,
       "axiom": "PregeometryThesisHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:133",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:151",
       "proof_preview": "PregeometryThesisHolds.placeholder"
     },
     {
       "theorem": "bits_to_geometry",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 202,
+      "line": 236,
       "axiom": "BitsToGeometryHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:140",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:158",
       "proof_preview": "BitsToGeometryHolds.placeholder"
     },
     {
       "theorem": "geometry_to_gravity",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 213,
+      "line": 247,
       "axiom": "GeometryToGravityHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:145",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:163",
       "proof_preview": "GeometryToGravityHolds.placeholder"
     },
     {
       "theorem": "gravity_to_matter",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 224,
+      "line": 258,
       "axiom": "GravityToMatterHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:150",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:168",
       "proof_preview": "GravityToMatterHolds.placeholder"
     },
     {
       "theorem": "the_bootstrap",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 241,
+      "line": 279,
       "axiom": "BootstrapHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:156",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:175",
       "proof_preview": "BootstrapHolds.placeholder"
     },
     {
       "theorem": "universe_bit_count_bound",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 261,
+      "line": 305,
       "axiom": "UniverseBitCountBoundHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:161",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:180",
       "proof_preview": "UniverseBitCountBoundHolds.placeholder"
     },
     {
