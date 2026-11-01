@@ -27,7 +27,7 @@ variable (D : Diamond)
 def samplePrefix (n : ℕ) (x : ℕ → Event) : Fin n → Event := fun i => x i
 
 @[fun_prop] theorem measurable_samplePrefix (n : ℕ) : Measurable (samplePrefix n) := by
-  exact measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
+  exact Measurable.of_eval (fun i => measurable_pi_apply i.val)
 
 /-- The actual infinite iid sequence has the previously constructed finite product marginals. -/
 theorem samplePrefix_preserving (n : ℕ) :
@@ -39,7 +39,7 @@ theorem samplePrefix_preserving (n : ℕ) :
     have he := (iIndepFun_iff_map_fun_eq_pi_map
       (fun i : Fin n => (measurable_pi_apply i.val).aemeasurable)).mp hi
     simpa only [samplePrefix,PoissonSpatial.placementLaw,Measure.infinitePi_map_eval,iidLaw]
-      using he
+      using! he
 
 /-- Actual finite random sample: Poisson size, independently sampled positions. -/
 def poissonLaw (r : ℝ≥0) : Measure (ℕ × (ℕ → Event)) := PoissonSpatial.spatialLaw r D.law
@@ -272,9 +272,9 @@ theorem expected_fraction_given_size {r : ℝ≥0} (hr : 0 < r) (n : ℕ) (hn : 
   exact expected_fraction_slice D n hn
 
 /-- Continuous geometric volume makes the actual diamond law atomless. -/
-instance diamondLaw_noAtoms : NoAtoms D.law := by
-  letI : NoAtoms (volume : Measure Event) :=
-    inferInstanceAs (NoAtoms ((volume : Measure ℝ).prod (volume : Measure ℝ)))
+instance diamondLaw_noAtoms : NullSingletonClass D.law := by
+  letI : NullSingletonClass (volume : Measure Event) :=
+    inferInstanceAs (NullSingletonClass ((volume : Measure ℝ).prod (volume : Measure ℝ)))
   constructor
   intro x
   rw [D.law_uniform,Measure.smul_apply,measure_singleton,smul_zero]

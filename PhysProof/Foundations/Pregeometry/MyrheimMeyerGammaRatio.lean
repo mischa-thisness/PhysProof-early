@@ -69,7 +69,7 @@ theorem logRatio_hasDeriv {d : ℝ} (hd : 0 < d) :
     ((hasDerivAt_id d).div_const 2)
   have h3 := (gammaLog_differentiable (by linarith : 0 < 3*d/2)).hasDerivAt.comp d
     (((hasDerivAt_id d).const_mul 3).div_const 2)
-  convert ((h1.add h2).sub h3).sub_const (Real.log 4) using 1
+  convert! ((h1.add h2).sub h3).sub_const (Real.log 4) using 1
   dsimp [logSlope]
   ring
 
@@ -145,7 +145,7 @@ theorem ratio_four : ratio 4 = 1/20 := by
 theorem dimension_mul_ratio_antitone : AntitoneOn (fun d => d*ratio d) (Ici 2) := by
   have hderiv (d : ℝ) (hd : 0 < d) :
       HasDerivAt (fun x => x*ratio x) (ratio d+d*(ratio d*logSlope d)) d := by
-    convert (hasDerivAt_id d).mul (ratio_hasDeriv hd) using 1
+    convert! (hasDerivAt_id d).mul (ratio_hasDeriv hd) using 1
     simp only [id_eq,one_mul]
   apply antitoneOn_of_deriv_nonpos (convex_Ici 2)
   · intro d hd
