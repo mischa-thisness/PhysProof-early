@@ -1,0 +1,33 @@
+{
+  "author": "Codex Wilson gauge averaging worker",
+  "session": null,
+  "task": "wilson-gauge-averaging-2026-10-26",
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "source_sha256": "37e2cbdf905ce8dabf51b35c24908f589a3f181a2dd4f2eda7334f6058b8cf16",
+  "result": "Actual finite Wilson compact-Haar gauge projection with continuity, linearity, invariance/idempotence and expectation preservation through earned joint integrability/Fubini; correct zero-invariant-component sector.",
+  "controls": [
+    "Distinct-endpoint SU2 path: zero projection and mean, strictly positive variance",
+    "Affine1+path: gauge dependent, projection1, mean1",
+    "General closed walks fixed by averaging",
+    "Nonconstant invariant plaquette fixed and positive variance",
+    "Empty path projection1"
+  ],
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "next_boundary": "Original opaque Elitzur predicate unchanged; finite model does not prove continuum/thermodynamic-limit SSB or FMS. Any public refinement requires separate specification review.",
+  "failed_attempts": [
+    2,
+    3,
+    5
+  ],
+  "interrupted_unknown_status_attempts": [
+    1
+  ],
+  "baseline_counts": {
+    "all_tracked_baseline": 2660,
+    "tracked_lean": 2656,
+    "lean_under_PhysProof": 1060,
+    "historical_META_lean": 1543,
+    "configs": 4
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "donor": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26",
+  "donor_head": "eee01ecf1e79fa211f039cb9c70f5bb63882c2e3",
+  "private_copy": "/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake",
+  "method": "cp -a --reflink=auto; no shared writable inode for checked files; no donor writes",
+  "matching_preexisting_lean": 2653,
+  "different_sources": [
+    "PhysProof/Validation/Unified.lean"
+  ],
+  "new_sources": [
+    "PhysProof/Physics/Gravity/PhotonSphere.lean",
+    "PhysProof/Physics/Quantum/CasimirModeSum.lean"
+  ],
+  "invalidated_artifacts": [
+    ".lake/build/lib/lean/PhysProof/Validation/Unified.trace",
+    ".lake/build/lib/lean/PhysProof/Validation/Unified.olean",
+    ".lake/build/lib/lean/PhysProof/Validation/Unified.ilean",
+    ".lake/build/lib/lean/PhysProof/Validation/Unified.olean.hash",
+    ".lake/build/lib/lean/PhysProof/Validation/Unified.ilean.hash",
+    ".lake/build/ir/PhysProof/Validation/Unified.setup.json",
+    ".lake/build/ir/PhysProof/Validation/Unified.c",
+    ".lake/build/ir/PhysProof/Validation/Unified.c.hash"
+  ],
+  "config_match": true,
+  "inode_samples": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Util/AssertPureKernel.olean",
+      "sha256": "27c817f8e24949811145b532009d2450773d598298c392737d55a373d18f841c",
+      "distinct_inodes": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/Exponential.lean",
+      "sha256": "e38a114005b7d7538f9ed037ceae3010607ee882b17cb861f465b245b0297be5",
+      "distinct_inodes": true
+    },
+    {
+      "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Algebra/Exponential.olean",
+      "sha256": "7c1ca2152594c121712291da05f77a114bedb206766a6552e5b57d150ae7c024",
+      "distinct_inodes": true
+    }
+  ]
+}
