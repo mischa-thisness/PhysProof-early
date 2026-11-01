@@ -1,0 +1,124 @@
+// The guards in front of the Worker's KV writes, each of which had no test
+// that could fail: the missing-SYNC_KEY refusal on every write route, the
+// /api/sync body cap and its pair in scripts/push-dashboard.sh, the
+// per-isolate rate limiter, and the retired /api/data/* routes (their
+// unauthenticated refresh wrote KV and called third-party APIs). Runs the
+// real handlers over an in-memory KV. No network.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { handleApiRequest } from '../dashboard/src/api/routes.js';
+
+const ROUTES_SRC = readFileSync(new URL('../dashboard/src/api/routes.js', import.meta.url), 'utf8');
+const PUSH_SRC = readFileSync(new URL('../scripts/push-dashboard.sh', import.meta.url), 'utf8');
+
+const stored = new Map();
+const ops = [];
+function kv() {
+  return {
+    async put(k, v) { ops.push('put:' + k); stored.set(k, String(v)); },
+    async get(k, type) { ops.push('get:' + k); const v = stored.has(k) ? stored.get(k) : null; return type === 'json' && v !== null ? JSON.parse(v) : v; },
+    async delete(k) { ops.push('delete:' + k); stored.delete(k); },
+    async list() { ops.push('list'); return { keys: [], list_complete: true }; },
+  };
+}
+const env = { SYNC_KEY: 'test-only', PHYSPROOF: kv() };
+async function request(path, { method = 'POST', body, key = 'test-only', target = env } = {}) {
+  const url = new URL(path, 'https://example.test');
+  const init = { method, headers: key ? { 'X-Sync-Key': key } : {} };
+  if (body !== undefined) init.body = body;
+  return handleApiRequest(new Request(url, init), target, url.pathname, url);
+}
+const puts = () => ops.filter(o => !o.startsWith('get:')).length;
+let passed = 0;
+function ok(name) { passed++; console.log('PASS ' + name); }
+
+// 1. Without SYNC_KEY every write route refuses with 500 before touching KV.
+// The routes are read from the router, so a new write route is covered too.
+const writes = [...ROUTES_SRC.matchAll(/path === "(\/api\/[\w-]+)" && request\.method === "POST"/g)].map(m => ['POST', m[1]])
+  .concat([...ROUTES_SRC.matchAll(/path\.startsWith\("(\/api\/[\w-]+\/)"\) && request\.method === "DELETE"/g)].map(m => ['DELETE', m[1] + '1']));
+assert.ok(writes.length >= 12, 'found the write routes (' + writes.length + ')');
+const unkeyed = { PHYSPROOF: kv() };
+for (const [method, path] of writes) {
+  ops.length = 0;
+  const r = await request(path, { method, body: '{}', target: unkeyed });
+  assert.equal(r.status, 500, method + ' ' + path + ' without SYNC_KEY');
+  assert.match((await r.json()).error, /^SYNC_KEY not configured/);
+  assert.equal(ops.length, 0, method + ' ' + path + ' touches no KV without SYNC_KEY');
+}
+ok('every write route (' + writes.length + ') answers 500 without SYNC_KEY and touches no KV');
+
+// 2. /api/sync caps its body at 24 MiB of UTF-16 units, and push-dashboard.sh
+// refuses the same 25,165,824 bytes before posting (bytes are never fewer
+// than units, so the client refuses first). Both sides of the boundary,
+// with the number taken from the script.
+const pushCaps = [...PUSH_SRC.matchAll(/"\$PAYLOAD(?:_OUT)?_SIZE" -gt (\d+)/g)].map(m => Number(m[1]));
+assert.ok(pushCaps.length >= 1, 'push-dashboard.sh compares the payload size');
+assert.equal(new Set(pushCaps).size, 1, 'push-dashboard.sh uses one cap: ' + pushCaps.join(', '));
+const SYNC_CAP = pushCaps[0];
+assert.equal(SYNC_CAP, 24 * 1024 * 1024);
+const head = '{"git_hash":"abcdef1","sorry_db":{"stats":{"done":1,"total":2}},"pad":"';
+const syncBody = units => head + 'x'.repeat(units - head.length - 2) + '"}';
+ops.length = 0;
+let r = await request('/api/sync', { body: syncBody(SYNC_CAP + 1) });
+assert.equal(r.status, 413, 'one unit over the cap is refused');
+assert.equal(r.headers.get('Content-Type'), 'application/json');
+assert.deepEqual(await r.json(), { error: 'Request too large' });
+assert.equal(puts(), 0, 'a refused sync writes nothing');
+r = await request('/api/sync', { body: syncBody(SYNC_CAP) });
+assert.equal(r.status, 200, 'a body of exactly the cap is accepted');
+assert.equal(JSON.parse(stored.get('current-state')).sorry_db.stats.done, 1);
+ok('/api/sync refuses cap+1 units with 413 and no writes, accepts the cap, and matches push-dashboard.sh');
+
+// 3. The in-memory rate limiter: 120 POSTs per endpoint per minute per
+// isolate, then 429 with nothing written; other endpoints keep their own
+// budget, and the window slides.
+const realNow = Date.now;
+let now = realNow();
+Date.now = () => now;
+try {
+  for (let i = 0; i < 120; i++) {
+    r = await request('/api/claude-nature', { body: '{"content":"x"}' });
+    assert.equal(r.status, 200, 'request ' + (i + 1) + ' of 120 is allowed');
+  }
+  ops.length = 0;
+  r = await request('/api/claude-nature', { body: '{"content":"x"}' });
+  assert.equal(r.status, 429, 'the 121st request in a minute is limited');
+  assert.equal(r.headers.get('Content-Type'), 'application/json');
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://physproof.thisness.us');
+  assert.deepEqual(await r.json(), { error: 'Rate limit exceeded' });
+  assert.equal(ops.length, 0, 'a limited request touches no KV');
+  r = await request('/api/annotations', { body: '{"annotations":[]}' });
+  assert.equal(r.status, 200, 'another endpoint has its own bucket');
+  now += 59999;
+  assert.equal((await request('/api/claude-nature', { body: '{"content":"x"}' })).status, 429, 'still limited inside the minute');
+  now += 2;
+  assert.equal((await request('/api/claude-nature', { body: '{"content":"x"}' })).status, 200, 'allowed once the oldest request is a minute old');
+  // Unauthenticated requests are refused before they can spend the budget.
+  for (let i = 0; i < 130; i++) assert.equal((await request('/api/diagrams', { body: '{}', key: 'wrong' })).status, 401);
+  assert.equal((await request('/api/diagrams', { body: '{"diagrams":[]}' })).status, 200);
+} finally {
+  Date.now = realNow;
+}
+ok('the rate limiter allows 120 per endpoint per minute, then 429s without writing, and slides');
+
+// 4. /api/data/* is retired: the normal API 404, no KV access, no upstream fetch.
+const realFetch = globalThis.fetch;
+let fetched = 0;
+globalThis.fetch = async () => { fetched++; throw new Error('no network in this test'); };
+try {
+  for (const [method, path] of [['GET', '/api/data/pdg'], ['GET', '/api/data/'], ['POST', '/api/data/pdg/refresh'], ['POST', '/api/data/hepdata/refresh']]) {
+    ops.length = 0;
+    r = await request(path, { method, key: method === 'POST' ? undefined : null });
+    assert.equal(r.status, 404, method + ' ' + path);
+    assert.equal(await r.text(), 'Not found');
+    assert.equal(r.headers.get('Cache-Control'), 'no-cache, no-store');
+    assert.equal(ops.length, 0, method + ' ' + path + ' touches no KV');
+  }
+  assert.equal(fetched, 0, 'nothing is fetched upstream');
+} finally {
+  globalThis.fetch = realFetch;
+}
+assert.ok(!/["'`]\/api\/data\/|handleDataRequest/.test(ROUTES_SRC.replace(/\/\/.*$/gm, '')), 'the router no longer dispatches /api/data/');
+ok('/api/data/* answers the normal 404 and touches neither KV nor the network');
+
+console.log('PASS dashboard write guards: ' + passed + ' cases');

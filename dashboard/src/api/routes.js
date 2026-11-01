@@ -3,19 +3,19 @@ import { analyticsResponse } from './analytics.js';
 // All API route handlers
 import { corsHeaders, checkAuth } from './cors.js';
 import { defaultState } from '../lib/constants.js';
-import { handleDataRequest } from './data.js';
 import { handleAtlasApi } from './atlas.js';
+import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from '../lib/http.js';
 
-// Tiny non-cryptographic string hash for ETag derivation (FNV-1a 32-bit).
-// We want stability and speed, not collision resistance — same input always
-// yields the same number across Worker invocations.
-function hashString(s) {
-  var h = 2166136261;
-  for (var i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = (h * 16777619) >>> 0;
-  }
-  return h | 0;
+// A body served with a content ETag, or a 304 when the client already holds
+// it. headers must carry the ETag. etagMatches compares weakly: Cloudflare
+// weakens the tag whenever it compresses the response.
+function revalidated(request, body, headers) {
+  return etagMatches(request.headers.get("If-None-Match"), headers.ETag)
+    ? new Response(null, { status: 304, headers }) : new Response(body, { headers });
+}
+
+function escXml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 // NaN-safe integer query-param parsing with clamping. parseInt of an
@@ -144,9 +144,6 @@ async function readPaperCurrentness(env) {
 async function paperContentHash(content) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(content));
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-}
-function paperText(text) {
-  return String(text || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
 
 function supportedProgress(report) {
@@ -281,7 +278,7 @@ var cachedHeaders = {
 // 120/min × (number of live isolates); this is accepted as a best-effort
 // brake on accidental client loops, not a hard quota — KV write limits are
 // the real backstop. A strict global limit would need a Durable Object or a
-// KV timestamp (see api/data.js checkRateLimit).
+// per-endpoint KV timestamp.
 var _rateBuckets = new Map();
 function checkRateLimit(endpoint) {
   var now = Date.now();
@@ -291,7 +288,7 @@ function checkRateLimit(endpoint) {
   // Prune old entries
   while (bucket.length > 0 && bucket[0] < cutoff) bucket.shift();
   if (bucket.length >= 120) {
-    return new Response(JSON.stringify({ error: "Rate limit exceeded" }), { status: 429, headers: apiHeaders });
+    return Response.json({ error: "Rate limit exceeded" }, { status: 429, headers: apiHeaders });
   }
   bucket.push(now);
   return null;
@@ -343,41 +340,64 @@ export async function handleApiRequest(request, env, path, url) {
         // the steady-state per-poll body from ~3.2 MB to ~250 KB during an
         // active session, where the ETag rotates on every event.
         const lite = url.searchParams.get("lite") === "1";
-        // ETag inputs: last-sync changes on push-dashboard.sh sync; last-activity
-        // is bumped by every event POST except pure-telemetry sysmetrics ticks
-        // (see the /api/event handler) — context/limits arrive at ~60 s cadence
-        // from the stats daemon while a session runs, so the ETag rotates on
-        // activity, not constantly, and 304s fire in the gaps. Every OTHER
-        // write handler whose key is served here (universe-metrics, session
-        // POST/DELETE) must also bump last-activity, or conditional requests
-        // keep 304ing on stale data (audit 2026-06-10). include= params
-        // (and the lite flag) are folded in so different selections don't
-        // collide on cache. Read ONLY these two keys before the If-None-Match
-        // check (audit 2026-06-10): a 304 must not pay the other ~12 KV gets
-        // for a ~3 MB body it never builds.
-        const [lastSync, lastActivity] = await Promise.all([
+        // The ETag must change whenever the body could, or a 304 serves a
+        // stale copy. Two kinds of input:
+        // - Version stamps. last-sync covers every key /api/sync writes
+        //   (state, history, universe-metrics, mathlib-imports,
+        //   lean-file-index) and is written after them. last-activity covers
+        //   events, sessions and POSTed universe-metrics; each of those
+        //   handlers bumps it after its own write (audit 2026-06-10).
+        // - Content. The telemetry keys (context-usage, usage-limits,
+        //   sysmetrics, session-vitals, inverter-state) are served in both
+        //   modes and are small (the 60-sample sysmetrics ring is ~80 KB), and
+        //   sysmetrics ticks deliberately do not bump last-activity. Their
+        //   stored text is folded into the ETag, so a 304 always means the
+        //   client already holds this exact telemetry: the Live freshness
+        //   badge, which ages the newest sysmetrics sample against the client
+        //   clock, shows what a 200 would have shown.
+        // include= and the lite flag are folded in so selections don't collide.
+        // Only these keys are read before the If-None-Match check: a 304 must
+        // not pay for the events, sessions or ~3 MB state it never builds.
+        // Stamps have millisecond resolution, and KV propagates keys
+        // independently (an edge caches a value for about a minute), so a
+        // second write in the same millisecond, or a distant edge pairing a
+        // new stamp with an older value, can put a stale body behind a fresh
+        // tag. A sync is usually followed by hours with no write at all, so
+        // waiting for the next input change is no bound. Instead a tag minted
+        // within 5 minutes of the newest stamp is marked as settling and
+        // cannot outlive that window: the first request after it is a 200
+        // built from settled keys, and 304s resume. During a session the
+        // stamps move every minute anyway, so this costs one 200 per client
+        // after the last write.
+        const [lastSync, lastActivity, ...telemetryText] = await Promise.all([
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
+          env.PHYSPROOF.get("context-usage", "text"),
+          env.PHYSPROOF.get("usage-limits", "text"),
+          wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "text") : Promise.resolve(null),
+          env.PHYSPROOF.get("session-vitals", "text"),
+          env.PHYSPROOF.get("inverter-state", "text"),
         ]);
-        const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include + (lite ? '|lite' : '');
-        const etag = '"s' + (etagBase.length) + '-' + Math.abs(hashString(etagBase)).toString(16) + '"';
-        const ifNoneMatch = request.headers.get('If-None-Match');
-        if (ifNoneMatch && ifNoneMatch === etag) {
+        // A missing or unparseable stamp is NaN, which counts as long settled.
+        const newestStamp = Math.max(Date.parse(lastSync) || 0, Date.parse(lastActivity) || 0);
+        const settling = Date.now() - newestStamp < 300000;
+        // Length-prefixed, so no two telemetry tuples share an ETag input.
+        const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include + (lite ? '|lite' : '')
+          + (settling ? '|settling' : '')
+          + telemetryText.map(t => t === null ? '|' : '|' + t.length + ':' + t).join('');
+        const etag = '"s' + (etagBase.length) + '-' + fnv1aHex(etagBase) + '"';
+        if (etagMatches(request.headers.get('If-None-Match'), etag)) {
           return new Response(null, { status: 304, headers: { ...cachedHeaders, "ETag": etag } });
         }
+        const [contextUsage, usageLimits, sysmetrics, sessionVitals, inverterState] = telemetryText.map(t => t === null ? null : JSON.parse(t));
         // Events: trim to the newest 400. The feed renders newest-first and the
         // client caps the DOM at 500; older events rotate out anyway. (was 1000)
         const EVENTS_TAIL = 400;
         if (lite) {
           // Lite body: only the fast-changing data + a sessions signature so the
           // client can detect a new session push and trigger a full refetch.
-          const [events, contextUsage, usageLimits, sysmetrics, sessionVitals, inverterState, sessionsMeta] = await Promise.all([
+          const [events, sessionsMeta] = await Promise.all([
             wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
-            env.PHYSPROOF.get("context-usage", "json"),
-            env.PHYSPROOF.get("usage-limits", "json"),
-            wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
-            env.PHYSPROOF.get("session-vitals", "json"),
-            env.PHYSPROOF.get("inverter-state", "json"),
             env.PHYSPROOF.get("sessions", "json"),
           ]);
           const safeEvents = events || [];
@@ -402,16 +422,11 @@ export async function handleApiRequest(request, env, path, url) {
           wantSessions ? env.PHYSPROOF.get("sessions", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("history", "json"),
           wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
-          env.PHYSPROOF.get("context-usage", "json"),
-          env.PHYSPROOF.get("usage-limits", "json"),
-          wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("universe-metrics", "json"),
-          env.PHYSPROOF.get("session-vitals", "json"),
           env.PHYSPROOF.get("mathlib-imports", "json"),
-          env.PHYSPROOF.get("inverter-state", "json"),
           env.PHYSPROOF.get("lean-file-index", "json"),
         ];
-        const [state, sessions, history, events, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals, mathlibImports, inverterState, leanFileIndex] = await Promise.all(fetches);
+        const [state, sessions, history, events, universeMetrics, mathlibImports, leanFileIndex] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -445,7 +460,7 @@ export async function handleApiRequest(request, env, path, url) {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
         const body = await request.text();
-        if (body.length > 512 * 1024) return new Response("Too large", { status: 413 });
+        if (body.length > 512 * 1024) return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         await env.PHYSPROOF.put("universe-metrics", body);
         // universe-metrics is served by /api/state, whose ETag derives from
         // last-sync + last-activity — bump it so conditional requests don't
@@ -466,7 +481,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (rlErr) return rlErr;
         const eventBody = await request.text();
         if (eventBody.length > 100 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         let event;
         try { event = JSON.parse(eventBody); } catch { return Response.json({ error: "Invalid event JSON" }, { status: 400, headers: apiHeaders }); }
@@ -533,10 +548,9 @@ export async function handleApiRequest(request, env, path, url) {
         // System metrics: store as ring buffer (last 60 samples ≈ 5 min at 5s intervals)
         if (event.type === "sysmetrics" && event.message) {
           // Pure machine telemetry — deliberately NO last-activity bump (audit
-          // 2026-06-10): a 30 s CPU/RAM tick isn't project activity, and the
-          // bump rotated the /api/state ETag so 304s never fired. The stats
-          // daemon's context/limits events (60 s) keep last-activity fresh,
-          // bounding sysmetrics-widget staleness behind a 304 to ~60 s.
+          // 2026-06-10): a 30 s CPU/RAM tick isn't project activity. /api/state
+          // folds the sysmetrics text into its ETag by content instead, so a
+          // 304 never hides a newer sample (see the /api/state ETag comment).
           try {
             const sample = typeof event.message === "string" ? JSON.parse(event.message) : event.message;
             sample.received_at = event.received_at;
@@ -625,14 +639,21 @@ export async function handleApiRequest(request, env, path, url) {
         return Response.json(out.slice(-limit), { headers: apiHeaders });
       }
 
-      if (path === "/api/references") {
-        const refs = await env.PHYSPROOF.get("references", "json") || { sources: [] };
-        return Response.json(refs, { headers: apiHeaders });
-      }
-
-      if (path === "/api/narratives") {
-        const narratives = await env.PHYSPROOF.get("narratives", "json") || { files: {} };
-        return Response.json(narratives, { headers: apiHeaders });
+      // References and narratives change only on /api/sync, which stores them
+      // as JSON.stringify output: serve that text verbatim (the bytes a parse
+      // and re-stringify produced) with a content ETag. no-cache keeps every
+      // use revalidated, as no-store did, but an unchanged copy is now a 304.
+      if (path === "/api/references" || path === "/api/narratives") {
+        const refs = path === "/api/references";
+        const text = await env.PHYSPROOF.get(refs ? "references" : "narratives", "text");
+        const body = text || JSON.stringify(refs ? { sources: [] } : { files: {} });
+        return revalidated(request, body, {
+          ...corsHeaders,
+          "Cache-Control": "no-cache",
+          "Vary": "Accept-Encoding",
+          "ETag": '"' + (refs ? 'rf' : 'nr') + body.length + '-' + fnv1aHex(body) + '"',
+          "Content-Type": "application/json",
+        });
       }
 
       if (path === "/api/history") {
@@ -660,15 +681,20 @@ export async function handleApiRequest(request, env, path, url) {
       // Heartbeats: structured Claude.Nature.md heartbeat reflections, extracted
       // into their own source (heartbeats.md → heartbeats.json) in session 575.
       // POST stores the heartbeats payload; GET serves it to the dashboard frame
-      // and the Claude.Nature.md heartbeats view. ~1.2 MB; cap raised to 4 MiB.
+      // and the Claude.Nature.md heartbeats view. The body passed 3.3 MB in
+      // October 2026 and grows 15-25 KB a day; the cap is 16 MiB of UTF-16
+      // units, under the 25 MiB KV value limit. scripts/sync-heartbeats.sh
+      // carries the same cap (HB_CAP_BYTES, in bytes, which is never fewer than
+      // UTF-16 units) and warns past 85%; tests/heartbeats-post-cap.mjs fails
+      // if the two disagree.
       if (path === "/api/heartbeats" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/heartbeats");
         if (rlErr) return rlErr;
         const rawBody = await request.text();
-        if (rawBody.length > 4 * 1024 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+        if (rawBody.length > 16 * 1024 * 1024) {
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         // s920 (W2): derive the header's heartbeats summary from the same body,
         // parsed once, so the pill and /api/heartbeats move together on the
@@ -692,18 +718,13 @@ export async function handleApiRequest(request, env, path, url) {
         // TTL keeps a fresh heartbeat visible well inside its hourly cadence.
         const hbText = await env.PHYSPROOF.get("heartbeats", "text");
         const hbBody = hbText || JSON.stringify({ entries: [], count: 0, latest: null, latest_label: null, generated: "" });
-        const hbEtag = '"hb' + hbBody.length + '-' + Math.abs(hashString(hbBody)).toString(16) + '"';
-        const hbHeaders = {
+        return revalidated(request, hbBody, {
           ...corsHeaders,
           "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
           "Vary": "Accept-Encoding",
-          "ETag": hbEtag,
+          "ETag": '"hb' + hbBody.length + '-' + fnv1aHex(hbBody) + '"',
           "Content-Type": "application/json",
-        };
-        if (request.headers.get('If-None-Match') === hbEtag) {
-          return new Response(null, { status: 304, headers: hbHeaders });
-        }
-        return new Response(hbBody, { headers: hbHeaders });
+        });
       }
 
       if (path === "/api/lessons") {
@@ -714,18 +735,13 @@ export async function handleApiRequest(request, env, path, url) {
         // the store changes once per session, so real caching is safe.
         const lsText = await env.PHYSPROOF.get("lessons-index", "text");
         const lsBody = lsText || JSON.stringify({ entries: [], count: 0, generated: "" });
-        const lsEtag = '"ls' + lsBody.length + '-' + Math.abs(hashString(lsBody)).toString(16) + '"';
-        const lsHeaders = {
+        return revalidated(request, lsBody, {
           ...corsHeaders,
           "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
           "Vary": "Accept-Encoding",
-          "ETag": lsEtag,
+          "ETag": '"ls' + lsBody.length + '-' + fnv1aHex(lsBody) + '"',
           "Content-Type": "application/json",
-        };
-        if (request.headers.get('If-None-Match') === lsEtag) {
-          return new Response(null, { status: 304, headers: lsHeaders });
-        }
-        return new Response(lsBody, { headers: lsHeaders });
+        });
       }
 
       if (path === "/api/annotations" && request.method === "POST") {
@@ -741,13 +757,12 @@ export async function handleApiRequest(request, env, path, url) {
           return Response.json({ error: "Failed to read request body" }, { status: 400, headers: apiHeaders });
         }
         if (annRawBody.length > 2 * 1024 * 1024) {
-          return new Response("Too large", { status: 413, headers: apiHeaders });
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         var body;
         try { body = JSON.parse(annRawBody); } catch (e) { body = null; }
         if (!body || !Array.isArray(body.annotations)) {
-          return new Response(JSON.stringify({ error: "Expected { annotations: [...] }" }),
-                              { status: 400, headers: apiHeaders });
+          return Response.json({ error: "Expected { annotations: [...] }" }, { status: 400, headers: apiHeaders });
         }
         await env.PHYSPROOF.put("annotations", JSON.stringify(body));
         return Response.json({ ok: true, count: body.annotations.length },
@@ -773,7 +788,6 @@ export async function handleApiRequest(request, env, path, url) {
           })
           .sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)))
           .slice(0, 50);
-        const escXml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         const nowIso = new Date().toISOString();
         let atom = '<?xml version="1.0" encoding="utf-8"?>\n';
         atom += '<feed xmlns="http://www.w3.org/2005/Atom">\n';
@@ -811,7 +825,7 @@ export async function handleApiRequest(request, env, path, url) {
         // envelope reached ~16.8 MB across 975 sessions. Cloudflare's KV
         // value ceiling (25 MB) applies per-key below, not to this body.
         if (rawBody.length > 24 * 1024 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
         if (Object.hasOwn(body, 'paper_currentness') && (!supportedPaperCurrentness(body.paper_currentness)
@@ -930,7 +944,6 @@ export async function handleApiRequest(request, env, path, url) {
             size_bytes: body.briefing.length,
           })));
         }
-        kvWrites.push(env.PHYSPROOF.put("last-sync", syncedAt));
         // s920 (W1): the revision this sync published, in a ~100-byte key the
         // compare-and-swap above can read without parsing the ~2 MB
         // current-state. nonce is the push's own provenance nonce
@@ -950,6 +963,10 @@ export async function handleApiRequest(request, env, path, url) {
           stuck: stats.stuck || 0, git_hash: body.git_hash || "",
         });
         await env.PHYSPROOF.put("history", JSON.stringify(history.slice(-500)));
+        // last-sync is the /api/state ETag's version stamp for everything this
+        // sync wrote, history included, so it goes last: a reader that sees the
+        // new stamp here also sees the new data, and a 304 cannot pin the old.
+        await env.PHYSPROOF.put("last-sync", syncedAt);
         return Response.json({ ok: true, timestamp: state.synced_at }, { headers: apiHeaders });
       }
 
@@ -960,7 +977,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (rlErr) return rlErr;
         const rawBody = await request.text();
         if (rawBody.length > 2 * 1024 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
         // Support bulk: { sessions: [...] } or single: { session_id, ... }
@@ -1096,7 +1113,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (match) {
           return Response.json({ ok: true, session: match }, { headers: apiHeaders });
         }
-        return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
+        return Response.json({ ok: false, error: "Session not found" }, { status: 404, headers: apiHeaders });
       }
 
       // DELETE /api/session/:id — remove a session from KV (s470).
@@ -1125,7 +1142,7 @@ export async function handleApiRequest(request, env, path, url) {
           // NEITHER store contained the id.
           const perKey = await env.PHYSPROOF.get("session:" + sid);
           if (perKey === null) {
-            return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
+            return Response.json({ ok: false, error: "Session not found" }, { status: 404, headers: apiHeaders });
           }
           await env.PHYSPROOF.delete("session:" + sid);
           await env.PHYSPROOF.put("last-activity", new Date().toISOString());
@@ -1150,7 +1167,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (rlErr) return rlErr;
         const rawBody = await request.text();
         if (rawBody.length > 1 * 1024 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
         var kvWrites = [];
@@ -1277,17 +1294,22 @@ export async function handleApiRequest(request, env, path, url) {
 
       // Declaration index: name -> file:line for every declaration in the
       // library, plus per-file outlines, axiom trust levels, and honest-count
-      // detector marks. Lazy by design — ~350 KB raw / ~90 KB gzipped, fetched
-      // once on first use and cached client-side, never in /api/state.
+      // detector marks. Lazy by design — ~1.5 MB raw / ~370 KB gzipped
+      // (October 2026), fetched once on first use and cached client-side,
+      // never in /api/state.
       if (path === "/api/decl-index") {
         const idx = await env.PHYSPROOF.get("decl-index");
         if (!idx) return new Response("Index not built", { status: 404, headers: apiHeaders });
-        return new Response(idx, {
-          headers: {
-            ...apiHeaders,
-            "Content-Type": "application/json; charset=utf-8",
-            "Cache-Control": "public, max-age=300",
-          },
+        // The content ETag lets a forced refresh (PPLeanRefs.refresh, cache
+        // 'no-cache') and every revisit after max-age come back as a 304.
+        // Hashing the index costs ~3 ms of CPU on every request, 304 or not;
+        // a hash written beside it at deploy (scripts/deploy-dashboard.sh)
+        // would remove that.
+        return revalidated(request, idx, {
+          ...apiHeaders,
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          "ETag": '"di' + idx.length + '-' + fnv1aHex(idx) + '"',
         });
       }
 
@@ -1303,14 +1325,17 @@ export async function handleApiRequest(request, env, path, url) {
         const row = report?.files[filePath];
         const matches = !!content && !!row && await paperContentHash(content) === row.paper_sha256;
         const current = matches && synced && row.status === 'current';
+        // Both HTML answers are documents a reader can open in a tab, so they
+        // carry the site security headers like every other HTML route; KaTeX
+        // (cdn.jsdelivr.net) and the inline scripts are within its CSP.
         if (url.searchParams.get('archive') === '1' && content && matches) {
           const notice = '<aside role="note" style="padding:1rem;border:2px solid #b7791f">'
-            + '<strong>Archived generated draft</strong><p>Generated ' + paperText(row.generated_at || 'at an unrecorded date')
+            + '<strong>Archived generated draft</strong><p>Generated ' + escapeHtml(row.generated_at || 'at an unrecorded date')
             + '. This retained text may contain obsolete claims or proof status; matching inputs is not scientific review.</p>'
             + '<a href="/api/file?path=' + encodeURIComponent(filePath) + '">Read the current Lean source</a></aside>';
           const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            + '<title>Archived draft — ' + paperText(filePath.split('/').pop()) + '</title>'
+            + '<title>Archived draft — ' + escapeHtml(filePath.split('/').pop()) + '</title>'
             + '<style>body{max-width:850px;margin:2rem auto;padding:0 1rem;font:18px/1.65 Georgia,serif;color:#222;background:#fffdf8}aside{font:16px/1.5 system-ui;margin-bottom:2rem}a{color:#075985}.katex-display{overflow:auto}pre{overflow:auto}article code{overflow-wrap:anywhere}img,svg{max-width:100%;height:auto}</style>'
             + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">'
             + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>'
@@ -1319,7 +1344,7 @@ export async function handleApiRequest(request, env, path, url) {
             // Render the historical mathtools shorthand without altering stored
             // HTML or prose. String.raw preserves the emitted JavaScript escapes.
             + String.raw`<script>window.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.querySelector("article"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,preProcess:function(math){return math.split("\\begin{psmallmatrix}").join("\\left(\\begin{smallmatrix}").split("\\end{psmallmatrix}").join("\\end{smallmatrix}\\right)");}});});</script></body></html>`;
-          return new Response(withGlossaryTooltips(page), { headers: { ...apiHeaders,
+          return new Response(withGlossaryTooltips(page), { headers: { ...apiHeaders, ...securityHeaders,
             'Content-Type': 'text/html; charset=utf-8', 'X-Paper-Status': 'archived' } });
         }
         if (!current) {
@@ -1328,7 +1353,7 @@ export async function handleApiRequest(request, env, path, url) {
             generated_at: matches ? row.generated_at : null, archive_available: matches,
           }, { status: 404, headers: apiHeaders });
         }
-        return new Response(withGlossaryTooltips(content), { headers: { ...apiHeaders,
+        return new Response(withGlossaryTooltips(content), { headers: { ...apiHeaders, ...securityHeaders,
           'Content-Type': 'text/html; charset=utf-8', 'X-Paper-Status': 'current-inputs' } });
       }
 
@@ -1342,7 +1367,6 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/feed.xml") {
         const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
         const revSessions = sessions.slice().reverse().slice(0, 30);
-        const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         const items = revSessions.map(s => {
           const sid = s.id || s.session_id || "?";
           const title = `Session #${sid}` + (s.goal ? ` — ${escXml(s.goal)}` : "");
@@ -1383,7 +1407,6 @@ ${items}
       if (path === "/heartbeats.xml") {
         const hb = await env.PHYSPROOF.get("heartbeats", "json") || { entries: [], generated: "" };
         const entries = (hb.entries || []).slice(0, 30);
-        const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         const items = entries.map(e => {
           const label = e.label || e.n || "?";
           const title = `Heartbeat ${escXml(label)}` + (e.title ? ` — ${escXml(e.title)}` : "");
@@ -1433,7 +1456,7 @@ ${items}
         // Size cap (audit 2026-06-10): mirror the sibling write routes — a
         // clear 413 beats failing deep in the per-report KV puts as a 500.
         if (reportsRawBody.length > 8 * 1024 * 1024) {
-          return new Response("Too large", { status: 413, headers: apiHeaders });
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         var body;
         try { body = JSON.parse(reportsRawBody); } catch (e) {
@@ -1498,7 +1521,7 @@ ${items}
         }
         // Size cap (audit 2026-06-10): mirror the sibling write routes.
         if (diagramsRawBody.length > 4 * 1024 * 1024) {
-          return new Response("Too large", { status: 413, headers: apiHeaders });
+          return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         }
         var body;
         try { body = JSON.parse(diagramsRawBody); } catch (e) {
@@ -1743,11 +1766,6 @@ ${items}
           return { file: c.file, name: c.name, text: c.text, lineStart: c.lineStart, lineEnd: c.lineEnd, type: c.type || "source", score: Math.min(s.score, 1) };
         });
         return Response.json({ results: results }, { headers: apiHeaders });
-      }
-
-      // Data pipeline routes (PDG, CODATA, HEPData)
-      if (path.startsWith("/api/data/")) {
-        return handleDataRequest(request, env, path, url);
       }
 
       // Proof Atlas artefacts (manifest / gzip bin / detail shards) — api/atlas.js
