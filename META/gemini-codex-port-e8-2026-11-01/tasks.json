@@ -1,0 +1,137 @@
+{
+ "read_at_utc": "2026-11-01T03:33:07Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "e8-geck-compact-manifold-2026-10-26",
+   "owner": "Codex E8 compact manifold worker",
+   "state": "submitted",
+   "branch": "codex/e8-geck-compact-manifold-2026-10-26",
+   "base": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+   "head": "12ebe6c994830afd9d7ba4067c1d5cad1c9c210d",
+   "tree": "b44e32692990d6909fdfcc6c0754c921b3af29c8",
+   "scopes": [
+    "META/e8-geck-compact-manifold-2026-10-26",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-manifold-2026-10-26",
+   "evidence_paths": [
+    "META/e8-geck-compact-manifold-2026-10-26/validation.json",
+    "META/e8-geck-compact-manifold-2026-10-26/report.md",
+    "META/e8-geck-compact-manifold-2026-10-26/peer-review.json",
+    "META/e8-geck-compact-manifold-2026-10-26/packaging-peer-review.json"
+   ]
+  },
+  {
+   "task": "e8-geck-compact-tangent-2026-10-26",
+   "owner": "Codex E8 compact tangent worker",
+   "state": "submitted",
+   "branch": "codex/e8-geck-compact-tangent-2026-10-26",
+   "base": "12ebe6c994830afd9d7ba4067c1d5cad1c9c210d",
+   "head": "5ce562d42418f0e817ce682fcc797ce1ec5a3551",
+   "tree": "3363add2b9c8ddbb43bed83a853a172da6974fd0",
+   "scopes": [
+    "META/e8-geck-compact-tangent-2026-10-26",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean"
+   ],
+   "dependencies": [
+    "e8-geck-compact-manifold-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-tangent-2026-10-26",
+   "evidence_paths": [
+    "META/e8-geck-compact-tangent-2026-10-26/validation.json",
+    "META/e8-geck-compact-tangent-2026-10-26/report.md",
+    "META/e8-geck-compact-tangent-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "e8-geck-compact-cartan-2026-10-26",
+   "owner": "Codex E8 compact Cartan worker",
+   "state": "submitted",
+   "branch": "codex/e8-geck-compact-cartan-2026-10-26",
+   "base": "5ce562d42418f0e817ce682fcc797ce1ec5a3551",
+   "head": "d36f9d4bb1683d8f39f4bc2f630d64ce0c408270",
+   "tree": "8091ede689057d017c83ccf6fed5ae6831eefa13",
+   "scopes": [
+    "META/e8-geck-compact-cartan-2026-10-26",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean"
+   ],
+   "dependencies": [
+    "e8-geck-compact-tangent-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-cartan-2026-10-26",
+   "evidence_paths": [
+    "META/e8-geck-compact-cartan-2026-10-26/validation.json",
+    "META/e8-geck-compact-cartan-2026-10-26/report.md",
+    "META/e8-geck-compact-cartan-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "e8-geck-compact-torus-2026-10-26",
+   "owner": "Codex E8 compact torus worker",
+   "state": "submitted",
+   "branch": "codex/e8-geck-compact-torus-2026-10-26",
+   "base": "d36f9d4bb1683d8f39f4bc2f630d64ce0c408270",
+   "head": "7843294c1fa03ec0fb89d6cfbf0c963820fd38f6",
+   "tree": "01beabe87c1fedad1194e2f2daca279501644547",
+   "scopes": [
+    "META/e8-geck-compact-torus-2026-10-26",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean"
+   ],
+   "dependencies": [
+    "e8-geck-compact-cartan-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-torus-2026-10-26",
+   "evidence_paths": [
+    "META/e8-geck-compact-torus-2026-10-26/validation.json",
+    "META/e8-geck-compact-torus-2026-10-26/report.md",
+    "META/e8-geck-compact-torus-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "e8-geck-compact-maximal-torus-2026-10-26",
+   "owner": "Codex E8 compact maximal torus worker",
+   "state": "submitted",
+   "branch": "codex/e8-geck-compact-maximal-torus-2026-10-26",
+   "base": "7843294c1fa03ec0fb89d6cfbf0c963820fd38f6",
+   "head": "8627810620c4379b396ebfad3edaf0c58eb216a4",
+   "tree": "df3abd7b0a00bd2d8ae226e7eb2d090db5752b4f",
+   "scopes": [
+    "META/e8-geck-compact-maximal-torus-2026-10-26",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactMaximalTorus.lean"
+   ],
+   "dependencies": [
+    "e8-geck-compact-torus-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-maximal-torus-2026-10-26",
+   "evidence_paths": [
+    "META/e8-geck-compact-maximal-torus-2026-10-26/validation.json",
+    "META/e8-geck-compact-maximal-torus-2026-10-26/report.md",
+    "META/e8-geck-compact-maximal-torus-2026-10-26/peer-review.json"
+   ]
+  },
+  {
+   "task": "e8-geck-compact-torus-centralizer-2026-10-26",
+   "owner": "Codex E8 compact torus centralizer worker",
+   "state": "submitted",
+   "branch": "codex/e8-geck-compact-torus-centralizer-2026-10-26",
+   "base": "8627810620c4379b396ebfad3edaf0c58eb216a4",
+   "head": "e7c14ea7913ad66459f065d3ad9e413395700ee7",
+   "tree": "5c359d9aa9c66486371cd559d0cab2c90dfb7689",
+   "scopes": [
+    "META/e8-geck-compact-torus-centralizer-2026-10-26",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean"
+   ],
+   "dependencies": [
+    "e8-geck-compact-maximal-torus-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-torus-centralizer-2026-10-26",
+   "evidence_paths": [
+    "META/e8-geck-compact-torus-centralizer-2026-10-26/validation.json",
+    "META/e8-geck-compact-torus-centralizer-2026-10-26/report.md",
+    "META/e8-geck-compact-torus-centralizer-2026-10-26/peer-review.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+diff --git a/PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean b/PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean
+index 64c6d6018..dd43ab464 100644
+--- a/PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean
++++ b/PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean
+@@ -41,10 +41,10 @@ def embedding : Cartan →ₗ⁅ℝ⁆ Compact where
+   toFun h := element 0 h skewAlgebra.zero_mem (cartan_dagger_fixed h.property)
+   map_add' h k := by
+     apply Subtype.ext
+-    simpa only [zero_add] using block_add 0 h 0 k
++    simpa only [zero_add] using! block_add 0 h 0 k
+   map_smul' t h := by
+     apply Subtype.ext
+-    simpa only [smul_zero] using block_smul t 0 h
++    simpa only [smul_zero] using! block_smul t 0 h
+   map_lie' {h k} := by
+     have hz : ⁅h,k⁆ = 0 := trivial_lie_zero Cartan Cartan h k
+     apply Subtype.ext
+@@ -254,7 +254,7 @@ theorem continuous_cartanExp : Continuous cartanExp := by
+       (innerEquiv (cartanLinear a))))
+     simp only [continuousOperator_inner]
+     exact NormedSpace.exp_continuous.comp
+-      ((adjointOperator.continuous.comp cartanContinuous.continuous).const_smul (-1))
++      ((adjointOperator.continuous.comp cartanContinuous.continuous).fun_const_smul (-1))
+ 
+ /-- A faithful eight-dimensional infinitesimal family in the actual operator space. -/
+ def infinitesimal : (Fin 8 → ℝ) →L[ℝ] Space →L[ℝ] Space :=
+@@ -296,7 +296,7 @@ theorem cartanExp_derivative :
+   have he : (fun a => (cartanExp a).val.val.val) =
+       fun a => NormedSpace.exp (infinitesimal a) := funext cartanExp_operator
+   rw [he]
+-  simpa only [map_zero] using h
++  simpa only [map_zero] using! h
+ 
+ theorem infinitesimal_dimension : Module.finrank ℝ infinitesimal.toLinearMap.range = 8 := by
+   rw [LinearMap.finrank_range_of_inj infinitesimal_injective]
+@@ -327,7 +327,7 @@ private theorem exponential_rotation (D : Derivation) (x y : Space) (a : ℝ)
+       (fun r => Real.cos (a*r) • x + Real.sin (a*r) • y)
+       (D (Real.cos (a*s) • x + Real.sin (a*s) • y)) s := by
+     have ha := (hasDerivAt_id s).const_mul a
+-    convert (ha.cos.smul_const x).add (ha.sin.smul_const y) using 1
++    convert! (ha.cos.smul_const x).add (ha.sin.smul_const y) using 1
+     rw [map_add, map_smul, map_smul, hx, hy]
+     simp only [id_eq, mul_one]
+     module
+@@ -354,7 +354,7 @@ theorem rotation_skew (i j : base.support) (t : ℝ) :
+     rw [innerEquiv_apply]
+     rw [← toCompact.symm.map_lie, bracket_symmetric, map_smul]
+   have h := congrArg toCompact (exponential_rotation D _ _ _ hx hy t)
+-  simpa only [map_add, map_smul, toCompact.apply_symm_apply] using h
++  simpa only [map_add, map_smul, toCompact.apply_symm_apply] using! h
+ 
+ 
+ theorem rotation_symmetric (i j : base.support) (t : ℝ) :
+@@ -375,7 +375,7 @@ theorem rotation_symmetric (i j : base.support) (t : ℝ) :
+     rw [lie_neg, ← toCompact.symm.map_lie, bracket_skew, map_smul, neg_smul]
+   have h := congrArg toCompact (exponential_rotation D _ _ _ hx hy t)
+   simpa only [map_add, map_smul, map_neg, toCompact.apply_symm_apply, smul_neg,
+-    sub_eq_add_neg] using h
++    sub_eq_add_neg] using! h
+ 
+ /-- Every actual Cartan vector is fixed by every Cartan exponential. -/
+ theorem cartanAction_fixes (h k : Cartan) (t : ℝ) :
+@@ -437,7 +437,7 @@ theorem orthogonal_plane_control (t : ℝ) :
+     cartanAction (generators.h' (baseIndex 1)) t
+       (compactSkewGenerator (baseIndex 0)) = compactSkewGenerator (baseIndex 0) := by
+   rw [rotation_skew, actual_cartan_matrix]
+-  norm_num [CartanMatrix.E₈]
++  norm_num [CartanMatrix.E_eight_eq]
+ 
+ #check embedding
+ #check compactCartan_isCartan
+diff --git a/PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean b/PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean
+index 6204089cb..1766acb4a 100644
+--- a/PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean
++++ b/PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean
+@@ -48,10 +48,10 @@ theorem continuous_exponential : Continuous exponential := by
+   apply Units.continuous_iff.mpr
+   constructor
+   · change Continuous (fun X : Model => NormedSpace.exp (1 • (X : Operator)))
+-    simpa only [one_smul] using
++    simpa only [one_smul] using!
+       (hc.comp continuous_subtype_val)
+   · change Continuous (fun X : Model => NormedSpace.exp ((-1 : ℝ) • (X : Operator)))
+-    exact hc.comp (continuous_const.smul continuous_subtype_val)
++    exact hc.comp (continuous_const.fun_smul continuous_subtype_val)
+ 
+ /-- The ambient slice is real analytic, hence smooth. -/
+ theorem slice_contDiff : ContDiff ℝ ω slice := by
+@@ -63,7 +63,7 @@ theorem slice_contDiff : ContDiff ℝ ω slice := by
+ theorem sliceInverse_contDiffAt : ContDiffAt ℝ ω sliceInverse (1 : Operator) := by
+   have h := slice_contDiff.contDiffAt.to_localInverse
+     slice_strict_derivative.hasFDerivAt (by simp : (ω : WithTop ℕ∞) ≠ 0)
+-  simpa only [slice_zero] using h
++  simpa only [slice_zero] using! h
+ 
+ /-- Restrict to one open neighborhood where the inverse is smooth and the
+ actual bracket-preserving equation kills the complementary coordinate. -/
+@@ -201,7 +201,7 @@ instance chartedSpace : @ChartedSpace Model
+ theorem exponential_contDiff : ContDiff ℝ ω (fun X : Model => operator (exponential X)) := by
+   have he : ContDiff ℝ ω (NormedSpace.exp : Operator → Operator) :=
+     contDiff_iff_contDiffAt.mpr fun X => (NormedSpace.exp_analytic (𝕂 := ℝ) X).contDiffAt
+-  simpa only [operator_exponential] using he.comp kernel.subtypeL.contDiff
++  simpa only [operator_exponential] using! he.comp kernel.subtypeL.contDiff
+ 
+ theorem coordinate_contDiffAt {A : Operator} (hA : A ∈ neighborhood) :
+     ContDiffAt ℝ ω localGenerator A :=
+@@ -219,7 +219,7 @@ theorem transition_contDiffOn (g h : Carrier) :
+     contDiff_const.mul exponential_contDiff
+   have hc := (coordinate_contDiffAt (by simpa only [map_mul, mul_assoc] using hm)).comp X
+     hf.contDiffAt
+-  convert hc.contDiffWithinAt using 1
++  convert! hc.contDiffWithinAt using 1
+ 
+ /-- The constructed group is an analytic manifold in the actual exponential charts. -/
+ instance analyticManifold :
+@@ -261,7 +261,7 @@ theorem multiplication_contMDiff :
+     simpa only [exponential_zero, map_one, mul_one, ← map_mul, inv_mul_cancel] using
+       neighborhood_spec.2.1
+   have h := (coordinate_contDiffAt h0).comp (0,0) hf.contDiffAt
+-  convert h.contDiffWithinAt using 1
++  convert! h.contDiffWithinAt using 1
+   simp only [mfld_simps, chartAt_eq]
+   exact Prod.ext (chart_center a) (chart_center b)
+ 
+@@ -278,7 +278,7 @@ theorem inversion_contMDiff :
+   refine ⟨continuous_inv.continuousAt, ?_⟩
+   have he : ContDiff ℝ ω (fun X : Model => operator (exponential X)⁻¹) := by
+     have hx := exponential_contDiff.comp contDiff_neg
+-    simpa only [operator_exponential_inv, operator_exponential, Submodule.coe_neg] using hx
++    simpa only [operator_exponential_inv, operator_exponential, Submodule.coe_neg] using! hx
+   have hf : ContDiff ℝ ω (fun X : Model =>
+       operator a * (operator (exponential X)⁻¹ * operator a⁻¹)) :=
+     contDiff_const.mul (he.mul contDiff_const)
+@@ -289,7 +289,7 @@ theorem inversion_contMDiff :
+       ← map_mul, mul_inv_cancel, map_one]
+     exact neighborhood_spec.2.1
+   have h := (coordinate_contDiffAt h0).comp 0 hf.contDiffAt
+-  convert h.contDiffWithinAt using 1
++  convert! h.contDiffWithinAt using 1
+   simp only [mfld_simps, chartAt_eq]
+   exact chart_center a
+ 
+@@ -309,7 +309,7 @@ theorem operator_contMDiff :
+   refine ⟨continuous_operator.continuousAt, ?_⟩
+   have h : ContDiff ℝ ω (fun X : Model => operator g * operator (exponential X)) :=
+     contDiff_const.mul exponential_contDiff
+-  convert h.contDiffAt.contDiffWithinAt using 1
++  convert! h.contDiffAt.contDiffWithinAt using 1
+ 
+ /-- The derivative has the actual source and target tangent models. -/
+ def inclusionTangent : TangentSpace 𝓘(ℝ, Model) (1 : Carrier) →L[ℝ]
+@@ -320,7 +320,7 @@ theorem inclusion_hasMFDerivAt :
+     HasMFDerivAt 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator)
+       1 inclusionTangent := by
+   have hd : HasFDerivAt (fun X : Model => operator (exponential X)) kernel.subtypeL 0 := by
+-    simpa only [operator_exponential, Submodule.coe_zero, ContinuousLinearMap.id_comp] using
++    simpa only [operator_exponential, Submodule.coe_zero, ContinuousLinearMap.id_comp] using!
+       (hasFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := Operator)).comp
+         (0 : Model) kernel.subtypeL.hasFDerivAt
+   refine ⟨continuous_operator.continuousAt, ?_⟩
+@@ -328,7 +328,7 @@ theorem inclusion_hasMFDerivAt :
+   change HasFDerivWithinAt (fun X : Model => operator ((chart 1).symm X))
+     kernel.subtypeL Set.univ (chart 1 1)
+   rw [chart_center]
+-  convert hd.hasFDerivWithinAt (s := Set.univ) using 1
++  convert! hd.hasFDerivWithinAt (s := Set.univ) using 1
+ 
+ theorem inclusion_mfderiv :
+     mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator) 1 =
+@@ -362,7 +362,7 @@ theorem model_adjoint (X : Model) : adjointOperator (modelEquiv X) = (X : Operat
+ /-- The computed manifold derivative recovers each actual infinitesimal adjoint operator. -/
+ theorem tangent_adjoint (x : Space) :
+     inclusionTangent (modelEquiv.symm x) = adjointOperator x := by
+-  simpa only [modelEquiv.apply_symm_apply] using (model_adjoint (modelEquiv.symm x)).symm
++  simpa only [modelEquiv.apply_symm_apply] using! (model_adjoint (modelEquiv.symm x)).symm
+ 
+ /-- A concrete tangent direction acts nontrivially on a concrete compact-algebra vector. -/
+ theorem nonzero_tangent_control :
+diff --git a/PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean b/PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean
+index d88b87ad2..8f908ee99 100644
+--- a/PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean
++++ b/PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean
+@@ -83,14 +83,16 @@ theorem canonical_bracket_coordinates (v w : Tangent) :
+   change (ContinuousLinearMap.id ℝ Model).inverse _ = _
+   rw [ContinuousLinearMap.inverse_id]
+   simp only [chartField, modelWithCornersSelf_coe, Set.range_id, ContinuousLinearMap.id_apply]
++  exact congrFun VectorField.lieBracketWithin_univ 0
+ 
+ /-- Smoothness of actual invariant fields gives differentiability of their chart expression. -/
+ theorem chartField_differentiable (v : Tangent) : DifferentiableAt ℝ (chartField v) 0 := by
+   have h0 := mdifferentiableAt_mulInvariantVectorField v (g := (1 : Carrier))
+   have h1 := h0.mdifferentiableWithinAt (s := Set.univ)
+   have h := h1.differentiableWithinAt_mpullbackWithin_vectorField
++  refine differentiableWithinAt_univ.mp ?_
+   simpa only [chartField, Set.preimage_univ, Set.univ_inter, modelWithCornersSelf_coe, Set.range_id,
+-    identity_chart_center, differentiableWithinAt_univ] using h
++    identity_chart_center, differentiableWithinAt_univ] using! h
+ 
+ /-- The actual manifold inclusion carries left-invariant fields to left multiplication. -/
+ theorem inclusion_left_field (g : Carrier) (v : Tangent) :
+@@ -107,7 +109,7 @@ theorem inclusion_left_field (g : Carrier) (v : Tangent) :
+   rw [heq, mfderiv_comp (I' := 𝓘(ℝ, Operator))] at hc
+   · simpa only [mul_one, inclusion_mfderiv, ContinuousLinearMap.comp_apply,
+       ContinuousLinearMap.mfderiv_eq, ContinuousLinearMap.mul_apply', mulInvariantVectorField]
+-      using congrArg (fun L => L v) hc.symm
++      using! congrArg (fun L => L v) hc.symm
+   · exact (ContinuousLinearMap.mul ℝ Operator (operator g)).contMDiff.mdifferentiableAt
+       (by simp : (ω : WithTop ℕ∞) ≠ 0)
+   · exact hf 1
+@@ -124,14 +126,14 @@ def inclusionChart (X : Model) : Operator :=
+   exact congrArg operator h
+ 
+ theorem inclusionChart_contDiff : ContDiff ℝ ω inclusionChart := by
+-  simpa only [inclusionChart_eq] using exponential_contDiff
++  simpa only [inclusionChart_eq] using! exponential_contDiff
+ 
+ theorem inclusionChart_derivative : fderiv ℝ inclusionChart 0 = kernel.subtypeL := by
+   have h : HasFDerivAt inclusionChart kernel.subtypeL 0 := by
+     have he : inclusionChart = fun X : Model => NormedSpace.exp (X : Operator) :=
+       funext fun X => (inclusionChart_eq X).trans (operator_exponential X)
+     rw [he]
+-    simpa only [Submodule.coe_zero, ContinuousLinearMap.id_comp] using
++    simpa only [Submodule.coe_zero, ContinuousLinearMap.id_comp] using!
+       (hasFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := Operator)).comp
+         (0 : Model) kernel.subtypeL.hasFDerivAt
+   exact h.fderiv
+@@ -161,7 +163,11 @@ theorem inclusionChart_field (v : Tangent) {X : Model}
+     (operator_contMDiff.mdifferentiable (by simp : (ω : WithTop ℕ∞) ≠ 0) (φ.symm X)) hs
+   rw [mfderiv_eq_fderiv] at hc
+   change fderiv ℝ ((operator : Carrier → Operator) ∘ φ.symm) X (chartField v X) = _
+-  rw [hc]
++  have hcv : fderiv ℝ ((operator : Carrier → Operator) ∘ φ.symm) X (chartField v X) =
++      (mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator) (φ.symm X))
++        ((mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Model) φ.symm X) (chartField v X)) :=
++    congrArg (fun L => L (chartField v X)) hc
++  rw [hcv]
+   change (mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator) (φ.symm X))
+     ((mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Model) φ.symm X) (chartField v X)) = _
+   rw [hv]
+@@ -175,7 +181,7 @@ theorem inclusion_bracket (v w : Tangent) :
+   have ht : ∀ᶠ X in 𝓝 (0 : Model),
+       X ∈ (extChartAt 𝓘(ℝ, Model) (1 : Carrier)).target := by
+     simpa only [identity_chart_center, modelWithCornersSelf_coe, Set.range_id,
+-      nhdsWithin_univ] using (extChartAt_target_mem_nhdsWithin (I := 𝓘(ℝ, Model)) (1 : Carrier))
++      nhdsWithin_univ] using! (extChartAt_target_mem_nhdsWithin (I := 𝓘(ℝ, Model)) (1 : Carrier))
+   have he (u : Tangent) :
+       (fun X => fderiv ℝ inclusionChart X (chartField u X)) =ᶠ[𝓝 (0 : Model)]
+       (fun X => inclusionChart X * (differential u : Operator)) := by
+@@ -185,7 +191,7 @@ theorem inclusion_bracket (v w : Tangent) :
+       fderiv ℝ (fun X => inclusionChart X * (differential u : Operator)) 0 =
+         (ContinuousLinearMap.mul ℝ Operator).flip (differential u) ∘L kernel.subtypeL := by
+     have h := inclusionChart_contDiff.differentiable (by simp : (ω : WithTop ℕ∞) ≠ 0) 0
+-    simpa only [inclusionChart_derivative] using
++    simpa only [inclusionChart_derivative] using!
+       (((ContinuousLinearMap.mul ℝ Operator).flip (differential u)).hasFDerivAt.comp
+         0 h.hasFDerivAt).fderiv
+   have hb := VectorField.fderiv_apply_lieBracket
+@@ -211,7 +217,7 @@ def tangentEquiv : Tangent ≃ₗ⁅ℝ⁆ Space where
+       simpa only [innerEquiv_apply, adjointOperator_apply] using
+         congrArg (fun A : Operator => A z) h
+     apply hi
+-    rw [adjointOperator_lie, model_adjoint, model_adjoint, model_adjoint]
++    rw [adjointOperator_lie, model_adjoint (⁅v,w⁆ : Tangent), model_adjoint v, model_adjoint w]
+     exact inclusion_bracket v w
+ 
+ /-- A genuine Lie equivalence reaches the original constructed compact real E8 algebra. -/
+diff --git a/PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean b/PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean
+index 0f7fa2dad..d31afa0e8 100644
+--- a/PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean
++++ b/PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean
+@@ -302,7 +302,6 @@ theorem period_of_identity (a : Fin 8 → ℝ) (ha : cartanExp a = 1) : PeriodLa
+     simp only [Pi.smul_apply, smul_eq_mul, mul_comm]
+   refine ⟨CartanMatrix.E₈.adjugate *ᵥ n, ?_⟩
+   have hi := congrArg (fun v => CartanMatrix.E₈.adjugate.map (Int.castRingHom ℝ) *ᵥ v) he
+-  dsimp only at hi
+   rw [Matrix.mulVec_mulVec, real_inverse, Matrix.one_mulVec, Matrix.mulVec_smul] at hi
+   intro i
+   have hv := congrFun hi i
+diff --git a/PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean b/PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean
+index babf65792..803461437 100644
+--- a/PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean
++++ b/PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean
+@@ -51,7 +51,8 @@ theorem splitEnd_fixes_cartan (f : Compact →ₗ⁅ℝ⁆ Compact)
+       Complex.I ⊗ₜ[ℝ] (h : Algebra) := by
+     change forward ((1 : ℂ) ⊗ₜ[ℝ] element 0 (h : Algebra)
+       skewAlgebra.zero_mem (cartan_dagger_fixed h.property)) = _
+-    rw [forward_element]
++    rw [forward_element (1 : ℂ) 0 (h : Algebra) skewAlgebra.zero_mem
++      (cartan_dagger_fixed h.property)]
+     simp only [tmul_zero, zero_add, mul_one]
+   have hx := splitEnd_forward f ((1 : ℂ) ⊗ₜ[ℝ] embedding h)
+   rw [complexHom_tmul, hf, he] at hx
+@@ -88,7 +89,7 @@ theorem coefficient_root_mem (T : SplitComplex →ₗ⁅ℂ⁆ SplitComplex)
+   have hp := congrArg P he
+   rw [hP, map_smul] at hp
+   exact ⟨1, by simpa only [pow_one, LinearMap.sub_apply, toEnd_apply_apply,
+-    LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] using hp⟩
++    LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] using! hp⟩
+ 
+ /-- Every vector in an actual simple-root space is a scalar multiple of its nonzero generator. -/
+ theorem simple_root_scalar (i : base.support) (x : Algebra)

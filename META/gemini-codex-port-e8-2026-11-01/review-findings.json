@@ -1,0 +1,242 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "continuous_exponential",
+   "edit": "`simpa only [one_smul] using` -> `using!`; `hc.comp (continuous_const.smul continuous_subtype_val)` -> `hc.comp (continuous_const.fun_smul continuous_subtype_val)`",
+   "cause": "Lean core: `simpa ... using h` now closes at reducible transparency (Lean/Elab/Tactic/Simpa.lean; `using!` restores the default-transparency close). Mathlib: `Continuous.smul` now concludes `Continuous (f • g)` (Pi smul), and `@[to_fun]` generates `Continuous.fun_smul` for the pointwise lambda form (Mathlib/Topology/Algebra/MulAction.lean:131-133). The 4.30 unifier unfolded the Pi smul at default; RC2 checks the assignment at implicit transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "sliceInverse_contDiffAt",
+   "edit": "`simpa only [slice_zero] using h` -> `using! h`",
+   "cause": "Lean core simpa reducible-transparency close (Lean/Elab/Tactic/Simpa.lean)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "exponential_contDiff",
+   "edit": "`simpa only [operator_exponential] using he.comp ...` -> `using!`",
+   "cause": "Lean core simpa reducible-transparency close (the `exp ∘ subtypeL` vs `fun X => exp ↑X` mismatch)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "transition_contDiffOn",
+   "edit": "`convert hc.contDiffWithinAt using 1` -> `convert! ...`",
+   "cause": "Mathlib `convert` now runs congr! with reducible post-transparency (Mathlib/Tactic/Convert.lean:80-86,119-125). `convert!` restores the 4.30 behaviour (:104-109,182-183)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "multiplication_contMDiff",
+   "edit": "`convert h.contDiffWithinAt using 1` -> `convert!`",
+   "cause": "Mathlib convert transparency (Mathlib/Tactic/Convert.lean)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "inversion_contMDiff",
+   "edit": "inner `simpa ... using hx` -> `using! hx`; `convert h.contDiffWithinAt using 1` -> `convert!`",
+   "cause": "Lean core simpa transparency; Mathlib convert transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "operator_contMDiff",
+   "edit": "`convert h.contDiffAt.contDiffWithinAt using 1` -> `convert!`",
+   "cause": "Mathlib convert transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "inclusion_hasMFDerivAt",
+   "edit": "`simpa only [...] using` -> `using!` (hd); `convert hd.hasFDerivWithinAt (s := Set.univ) using 1` -> `convert!`",
+   "cause": "Lean core simpa transparency (normed vs subtype instance paths, `exp ∘ subtypeL`); Mathlib convert transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+   "declaration": "tangent_adjoint",
+   "edit": "`simpa only [modelEquiv.apply_symm_apply] using (...)` -> `using!`",
+   "cause": "Lean core simpa transparency (TangentSpace 𝓘(ℝ,Operator) (operator 1) vs Space →L[ℝ] Space)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "canonical_bracket_coordinates",
+   "edit": "appended final step `exact congrFun VectorField.lieBracketWithin_univ 0`",
+   "cause": "The `simp only [..., VectorField.lieBracketWithin_univ, ...]` rewrite no longer fires. After `identity_chart_center` rewrites, the target is not type-correct at implicit transparency (TangentSpace 𝓘 1 vs TangentSpace 𝓘 (extChartAt 1 1)). RC2 checks types at `.implicit` (backward.isDefEq.respectTransparency, Lean/Meta/ExprDefEq.lean:57-61), and the rw error names this. The leftover goal `lieBracketWithin V W univ 0 = lieBracket V W 0` is closed by the same Mathlib lemma (Mathlib/Analysis/Calculus/VectorField.lean:75-78) through elaboration at default transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "chartField_differentiable",
+   "edit": "inserted `refine differentiableWithinAt_univ.mp ?_` before the unchanged simpa, and `using h` -> `using! h`",
+   "cause": "Same implicit-transparency type-correctness issue: simp cannot apply `differentiableWithinAt_univ` (Mathlib/Analysis/Calculus/FDeriv/Basic.lean:229) inside the hypothesis, so the lemma is applied to the goal by elaboration instead. Plus the simpa transparency change",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "inclusion_left_field",
+   "edit": "`using congrArg (fun L => L v) hc.symm` -> `using!`",
+   "cause": "Lean core simpa transparency (TangentSpace point mismatch g*1 vs g)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "inclusionChart_contDiff",
+   "edit": "`simpa only [inclusionChart_eq] using exponential_contDiff` -> `using!`",
+   "cause": "Lean core simpa transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "inclusionChart_derivative",
+   "edit": "`simpa only [...] using` -> `using!`",
+   "cause": "Lean core simpa transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "inclusionChart_field",
+   "edit": "replaced `rw [hc]` with `have hcv : fderiv ℝ (operator ∘ φ.symm) X (chartField v X) = (mfderiv .. operator (φ.symm X)) ((mfderiv .. φ.symm X) (chartField v X)) := congrArg (fun L => L (chartField v X)) hc` then `rw [hcv]`",
+   "cause": "RC2 Mathlib `mfderiv_eq_fderiv` now reads `mfderiv% f x = (fromTangentSpace (f x)).symm ∘L fderiv 𝕜 f x ∘L fromTangentSpace x` (Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean:786-790). So after `rw ... at hc` its LHS is no longer the bare `fderiv`, and `rw [hc]` finds no occurrence. `fromTangentSpace` is the identity cast (Mathlib/Geometry/Manifold/IsManifold/Basic.lean:1054-1064), so the applied equation is definitionally the old one",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "inclusion_bracket",
+   "edit": "two `simpa ... using` -> `using!` (ht and hp)",
+   "cause": "Lean core simpa transparency (`target ∈ 𝓝 0` vs `∀ᶠ X in 𝓝 0, X ∈ target`; `⇑L ∘ inclusionChart` vs lambda)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+   "declaration": "tangentEquiv (map_lie' proof field only; data `__ := modelEquiv.toLinearEquiv` unchanged)",
+   "edit": "`rw [adjointOperator_lie, model_adjoint, model_adjoint, model_adjoint]` -> `rw [adjointOperator_lie, model_adjoint (⁅v,w⁆ : Tangent), model_adjoint v, model_adjoint w]`",
+   "cause": "Lean core now checks metavariable assignment types at `.implicit` (Lean/Meta/ExprDefEq.lean:57-61,662-675). `?X : Model` cannot be assigned `⁅v,w⁆ : Tangent` because GroupLieAlgebra/TangentSpace unfolds to Model only at default. Explicit arguments elaborate at default",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+   "declaration": "embedding (map_add' and map_smul' proof fields only; data `toFun` unchanged)",
+   "edit": "`simpa only [zero_add] using block_add 0 h 0 k` and `simpa only [smul_zero] using block_smul t 0 h` -> `using!`",
+   "cause": "Lean core simpa transparency (`↑(element 0 ..)` vs `block 0 ..`)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+   "declaration": "continuous_cartanExp",
+   "edit": "`(...).const_smul (-1)` -> `(...).fun_const_smul (-1)`",
+   "cause": "Mathlib `Continuous.const_smul` now concludes `Continuous (c • g)`, and `@[to_fun]` generates `fun_const_smul` for the lambda form (Mathlib/Topology/Algebra/ConstMulAction.lean:109-112)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+   "declaration": "cartanExp_derivative",
+   "edit": "final `simpa only [map_zero] using h` -> `using! h`",
+   "cause": "Lean core simpa transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+   "declaration": "exponential_rotation",
+   "edit": "`convert (ha.cos.smul_const x).add (ha.sin.smul_const y) using 1` -> `convert!`",
+   "cause": "Mathlib convert transparency. Plain convert left a function-equality goal `case e'_8` that 4.30 closed by defeq",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+   "declaration": "rotation_skew",
+   "edit": "`simpa only [...] using h` -> `using! h`",
+   "cause": "Lean core simpa transparency (cartanAction unfolds only at default)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+   "declaration": "rotation_symmetric",
+   "edit": "`simpa only [...] using h` -> `using! h`",
+   "cause": "Lean core simpa transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactCartan",
+   "declaration": "orthogonal_plane_control",
+   "edit": "`norm_num [CartanMatrix.E₈]` -> `norm_num [CartanMatrix.E_eight_eq]`",
+   "cause": "`CartanMatrix.E₈` is now `@[deprecated] abbrev E₈ := E 8` over the if-formula family. The 4.30 Bourbaki literal is now the lemma `E_eight_eq` (Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean:57-107), which is the same substitution batch 1/2 made",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorus",
+   "declaration": "period_of_identity",
+   "edit": "deleted the line `dsimp only at hi`",
+   "cause": "RC2 reports \"`dsimp` made no progress\": the hypothesis from `have hi := congrArg (fun v => ...) he` is already beta-reduced in RC2, so the line was a no-op that now errors. I did not trace this to a specific Lean source line",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorusCentralizer",
+   "declaration": "splitEnd_fixes_cartan",
+   "edit": "`rw [forward_element]` -> `rw [forward_element (1 : ℂ) 0 (h : Algebra) skewAlgebra.zero_mem (cartan_dagger_fixed h.property)]`",
+   "cause": "After the unchanged `change`, the target holds `cartan_dagger_fixed h.property : dagger ↑h = ↑h` at a binder of type `↑h ∈ symmetricSpace`. It is therefore not type-correct at implicit transparency, and pattern `?hp` cannot be assigned (Lean/Meta/ExprDefEq.lean:57-61,662-675). Explicit arguments elaborate at default",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorusCentralizer",
+   "declaration": "coefficient_root_mem",
+   "edit": "inner `simpa only [...] using hp` -> `using! hp`",
+   "cause": "Lean core simpa transparency (`⁅(h : Algebra), _⁆` vs LieSubalgebra action `⁅h, _⁆`)",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean",
+   "line": 1,
+   "task": "e8-geck-compact-manifold/tangent/cartan/torus/maximal-torus/torus-centralizer-2026-10-26",
+   "declaration": "(module wiring)",
+   "summary": "None of the six new E8 leaves is reachable from the root module PhysProof.lean, and E8GeckCompactTorusCentralizer has no importer at all. lakefile.toml has defaultTargets = [\"PhysProof\"] and no globs, so the default build and root-level environment scans compile and census none of this chain.",
+   "evidence": "At 5bbe7080f `git show 5bbe7080f:PhysProof.lean | grep LieGroup.E8GeckCompact{Manifold,Tangent,Cartan,Torus,MaximalTorus,TorusCentralizer}` returns 0 for each. Manifold through MaximalTorus each have exactly one importer: the next leaf in the chain. TorusCentralizer has 0. `git diff --stat 6e341a143 5bbe7080f -- PhysProof.lean` is empty. Earlier E8 leaves such as E8GeckCompactSimple were wired into root by integrator commit 7abf397b0. No E8 report, outcome or validation file mentions root wiring as a followup. The three Spin10 leaves are reachable transitively through AnomalyCancellation, which PhysProof.lean imports at line 780. This is a packaging gap, not dropped content."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean",
+   "line": 261,
+   "task": "e8-geck-compact-tangent-2026-10-26 (also e8-geck-compact-torus-centralizer-2026-10-26)",
+   "declaration": "diagonal_bracket_control, sign_control; E8GeckCompactTorusCentralizer.half_turn_control",
+   "summary": "Some items the reports present as controls test nothing specific to E8. diagonal_bracket_control is `lie_self v` and holds in every Lie algebra, including an abelian or zero one. sign_control is derived from nonabelian_control by antisymmetry alone. In the centralizer file, the first conjunct of half_turn_control holds only because the half-turn is a torus element and the torus is abelian; it never uses centralizing_mem_torus.",
+   "evidence": "Tangent.lean:261 `theorem diagonal_bracket_control (v : Tangent) : ⁅v,v⁆ = 0 := lie_self v`. Tangent.lean:247-258 proves sign_control from nonabelian_control plus lie_skew. The report lists 'every direction has zero self-bracket' among its controls. TorusCentralizer.lean:319-322: `(centralizes_iff_mem _).mpr ((mem_torus_iff _).mpr ⟨_, rfl⟩)`, where the reverse direction is torus_commutes. The report says 'A genuine nonidentity half-turn centralizes the torus' as a control. Separately, the Cartan report's remark that the adjacent half-turn is nonidentity 'even though the same coroot has diagonal Cartan entry two' is not stated as a theorem. Genuine nondegeneracy controls do exist (nonabelian_control, half_turn_ne_one, noncentralizing_control, adjacent_half_turn_control), so no headline is degenerate."
+  }
+ ],
+ "port_verifier_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+   "line": 44,
+   "declaration": "embedding (def, LieHom)",
+   "task": "E8 compact chain (e7c14ea79 branch)",
+   "summary": "Two proof fields inside a data-bearing def changed: map_add' (line 44) and map_smul' (line 47) go from `simpa ... using` to `using!`. The data field toFun is unchanged. The porter disclosed both.",
+   "evidence": "In the diff, only those two lines changed inside `def embedding`, and `toFun h := element 0 h skewAlgebra.zero_mem (cartan_dagger_fixed h.property)` is byte-identical. Both fields are Prop-valued, so by definitional proof irrelevance the def's value is unchanged. Lean core Simpa.lean:52-54 and Init/Tactics.lean:816 confirm that `using!` only closes the final match at default instead of reducible transparency; the kernel still checks the term."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean",
+   "line": 220,
+   "declaration": "tangentEquiv (def, LieEquiv)",
+   "task": "E8 compact chain (e7c14ea79 branch)",
+   "summary": "A proof field inside a data-bearing def changed: in map_lie', `rw [adjointOperator_lie, model_adjoint, model_adjoint, model_adjoint]` now passes explicit arguments, `model_adjoint (⁅v,w⁆ : Tangent)`, `model_adjoint v`, `model_adjoint w`. The data `__ := modelEquiv.toLinearEquiv` is unchanged. The porter disclosed this.",
+   "evidence": "The diff hunk at line 220 is the only change in tangentEquiv, and map_lie' is a Prop field. Giving explicit arguments to the same lemma rewrites at the same positions, and the next tactic is the unchanged `exact inclusion_bracket v w`."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+   "line": 440,
+   "declaration": "orthogonal_plane_control (and unchanged CartanMatrix.E₈ statement text in Cartan/Torus/TorusCentralizer)",
+   "task": "E8 compact chain",
+   "summary": "This is upstream drift, not a porter edit. Unchanged statement text that names `CartanMatrix.E₈` now resolves to RC2's `@[deprecated] abbrev E₈ := E 8` instead of the 4.30 literal def. The proof edit `norm_num [CartanMatrix.E₈]` -> `norm_num [CartanMatrix.E_eight_eq]` is proof-only. I checked that the meaning of the statements is preserved.",
+   "evidence": "The 4.30 literal (.lake/packages.v430-2026-10-31/mathlib/Mathlib/Data/Matrix/Cartan.lean:73-81) and RC2 `E_eight_eq` (LinearLinearAlgebra/Matrix/Cartan/Basic.lean:95-104, proved by decide) agree entry by entry in all 8 rows. Only deprecation warnings remain (e.g. TorusCentralizer 253-262 in my check output)."
+  }
+ ]
+}
