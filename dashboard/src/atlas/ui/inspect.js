@@ -16,6 +16,7 @@ import { STATUS_PLAIN, statusCss } from '../palette.js';
 import { drawGlyph, shapeForNode, SHAPE_WORD, markForNode, MARK_SHORT, MARK_WORD, ROLE_WORD } from './legend.js';
 import { bandDotSvg, fracToNum, fmtNum, fmtMeasure } from './banddot.js';
 import { gloss, STATUS_GLOSS } from './gloss.js';
+import { empVerdict, VERDICT_LINE, negationNote } from '../data/verdict.js';
 import { sortedNeighbours } from '../graph/traverse.js';
 import { humanise, shortDeclName } from '../labels.js';
 import { word } from './guide.js';
@@ -353,8 +354,9 @@ export function createInspect(root, atlas, opts) {
       // the picture: the proved band as a wash, the datum as a bead with whiskers
       const lo = em.b ? fracToNum(em.b[0]) : null, hi = em.b ? fracToNum(em.b[1]) : null;
       const val = fracToNum(em.mv), sg = fracToNum(em.mu);
-      const outside = !!(q & EMPQ.NEGATED);
-      const beadCol = (q & EMPQ.OWN_MISS) ? (emp.ownMiss || pal.css.red) : (q & EMPQ.MUTANT) ? (emp.mutant || pal.css.text3) : outside ? (emp.outside || pal.css.text2)
+      // data/verdict.js: CONTAINED outranks NEGATED, as the producer's tally and the Book count it
+      const vk = empVerdict(role, q);
+      const beadCol = vk === 'own-miss' ? (emp.ownMiss || pal.css.red) : vk === 'mutant' ? (emp.mutant || pal.css.text3) : vk === 'outside' ? (emp.outside || pal.css.text2)
         : byC ? ((emp.klass && emp.klass[3]) || pal.css.text3) : klassName === 'DISCRIMINATING' ? ((emp.klass && emp.klass[0]) || pal.css.text) : klassName === 'WEAK' ? ((emp.klass && emp.klass[1]) || pal.css.text2) : ((emp.klass && emp.klass[2]) || pal.css.text3);
       let picVal = val;
       if (picVal === null && role === EMP_ROLE.negation && em.lit !== undefined) picVal = fracToNum(em.lit);
@@ -367,15 +369,11 @@ export function createInspect(root, atlas, opts) {
       if (em.b) kv('band', '[' + (lo === null ? '−∞' : fmtNum(lo)) + ', ' + (hi === null || (x & EMPX.OPEN_HIGH) ? '∞' : fmtNum(hi)) + ']' + ((x & EMPX.APPROX_ENDPOINT) ? ' — an endpoint is approximate here; the exact bound is the Lean text' : ''));
       if (val !== null) kv('datum', fmtMeasure(val, sg) + (em.mv && /\//.test(String(em.mv)) ? '  (exact: ' + em.mv + (em.mu ? ' ± ' + em.mu : '') + ')' : ''));
       if (role === EMP_ROLE.negation && em.lit !== undefined) kv('proves', em.lit + ' ∉ the interval');
-      // the verdict: icon + word, only beside the fact that earns it
-      let verdict = null;
-      if (q & EMPQ.OWN_MISS) verdict = '○ outside — the project’s own prediction proved outside its band (YAML pass: false, corroborated by this proved negation)';
-      else if (q & EMPQ.MUTANT) verdict = '○ outside — a planted error, rejected as it should be';
-      else if (outside) verdict = '○ outside — proved not inside the band';
-      else if (q & EMPQ.CONTAINED) verdict = '● inside its band';
-      else if (role === EMP_ROLE.falsifier_chain) verdict = '△ hypothesis — if the datum sits inside, the theory is out';
-      if (verdict) kv('verdict', verdict);
-      if (x & EMPX.ALSO_NEGATED) kv('note', 'this statement also carries a negated claim');
+      // the verdict: icon + word, only beside the fact that earns it; then any
+      // negation riding on the statement (both worded in data/verdict.js)
+      if (VERDICT_LINE[vk]) kv('verdict', VERDICT_LINE[vk]);
+      const negNote = negationNote(role, q, x);
+      if (negNote) kv('note', negNote);
       // accuracy: the approach margin in decades, with its class word
       if (typeof em.m === 'number' && Number.isFinite(em.m)) kv('margin', em.m.toFixed(2) + ' decades of room before the theorem would have broken — ' + (KLASS_WORD[klassName] || klassName));
       else if (byC) kv('margin', 'not on the ramp — ' + (KLASS_WORD[klassName] || 'could not have failed by construction'));

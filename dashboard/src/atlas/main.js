@@ -49,6 +49,7 @@ import { createSearch } from './ui/search.js';
 import { createExplorer } from './ui/explorer.js';
 import { renderFallback } from './fallback.js';
 import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ } from './data/format.js';
+import { empVerdict, HOVER_WORD } from './data/verdict.js';
 const EMP_ROLE_MEASUREMENT = EMP_ROLE.measurement;
 
 // the third channel's tooltip line: mark or role word · verdict · discrimination class, all from the bin
@@ -58,7 +59,8 @@ export function empiricalLine(S, i) {
   const q = S.EMPQ[i];
   const mark = markForNode(role, shapeForNode(S.STAT[i], S.KIND[i]));
   const head = mark ? MARK_SHORT[mark] : (ROLE_WORD[EMP_ROLE_NAMES[role]] || '');
-  const verdict = (q & EMPQ.NEGATED) ? ((q & EMPQ.OWN_MISS) ? 'our own miss, proved' : (q & EMPQ.MUTANT) ? 'mutant rejected' : 'outside the band') : (q & EMPQ.CONTAINED) ? 'inside its band' : '';
+  // data/verdict.js decides and words the verdict (CONTAINED outranks NEGATED, as the producer counts it)
+  const verdict = HOVER_WORD[empVerdict(role, q)] || '';
   const klass = KLASS_SHORT[EMP_KLASS_NAMES[q & EMPQ.KLASS_MASK]] || '';
   return [head, verdict, klass].filter(Boolean).join(' · ');
 }
