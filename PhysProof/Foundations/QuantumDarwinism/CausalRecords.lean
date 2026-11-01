@@ -76,9 +76,9 @@ order relation, no distances — and the record definition deliberately counts
 POSSIBLE record sites (causal contact), not sites that actually recorded.
 -/
 
-import Mathlib
 import PhysProof.Foundations.Pregeometry.CausalSet
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
+import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false

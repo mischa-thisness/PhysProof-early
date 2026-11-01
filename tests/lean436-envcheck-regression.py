@@ -55,6 +55,7 @@ from pathlib import Path
 assert sys.argv[1] == '--json'
 assert Path(os.environ['LEAN_PATH'].split(os.pathsep)[0]).resolve() == Path('toolchain/lib/lean').resolve()
 assert Path(os.environ['PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB']).resolve() == Path('toolchain/lib/lean').resolve()
+assert int(os.environ['PHYSPROOF_ENVCHECK_WORKERS']) >= 1
 mode = os.environ.get('FIXTURE_MODE', 'clean')
 action = os.environ['PHYSPROOF_ENVCHECK_ACTION']
 names = Path(os.environ['PHYSPROOF_ENVCHECK_MODULE_LIST']).read_text().splitlines()
@@ -136,13 +137,23 @@ exit 99
         self.assertEqual(receipt["modules"], self.modules)
         self.assertTrue(receipt["completed"])
         self.assertEqual(receipt["completed_modules"], self.modules)
-        self.assertEqual(receipt["workers"], 1)
+        self.assertEqual(receipt["workers"], 8)
+        self.assertEqual(receipt["timeout_seconds"], 0)
+        self.assertEqual(receipt["fingerprint_algorithm"], "envcheck-fingerprint-v5-bundled-complete-parts")
         self.assertIn("trusted imported environments", receipt["claim"])
         self.assertIn("unsafe/partial constants skipped", receipt["claim"])
         self.assertEqual(len(receipt["module_parts"]["PhysProof.B"]["parts"]), 3)
         self.assertEqual([json.loads(line) for line in (self.root / "calls.jsonl").read_text().splitlines()],
                          [self.modules])
         self.assertIn("cached", self.run_wrapper(force=False))
+        self.run_wrapper(ENVCHECK_WORKERS="3", ENVCHECK_TIMEOUT="2400")
+        receipt3 = json.loads((self.root / ".lake/envcheck-coverage.json").read_text())
+        self.assertEqual(receipt3["workers"], 3)
+        self.assertEqual(receipt3["timeout_seconds"], 2400)
+        for bad_w in ["0", "-1", "65", "nope"]:
+            self.assertIn("positive integer", self.run_wrapper(expected=1, ENVCHECK_WORKERS=bad_w))
+        for bad_t in ["-1", "nope", "1.5"]:
+            self.assertIn("non-negative integer", self.run_wrapper(expected=1, ENVCHECK_TIMEOUT=bad_t))
 
     def test_checker_content_changes_invalidate_cache(self):
         self.run_wrapper()
@@ -262,6 +273,84 @@ exit 99
         for mode in ["changed_list", "missing_ack"]:
             with self.subTest(mode=mode):
                 self.assertNotIn("CLEAN", self.run_wrapper(mode, expected=1))
+
+    def test_fingerprint_json_is_read_only_and_matches_receipt(self):
+        res = subprocess.run(
+            ["bash", "scripts/envcheck.sh", "--fingerprint-json"],
+            cwd=self.root, env=self.env, text=True, capture_output=True
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        fp_data = json.loads(res.stdout)
+        self.assertEqual(fp_data["schema_version"], 1)
+        self.assertEqual(fp_data["fingerprint_algorithm"], "envcheck-fingerprint-v5-bundled-complete-parts")
+        self.assertEqual(fp_data["checker_mode"], "bundled")
+        self.assertEqual(fp_data["workers"], 8)
+        self.assertEqual(fp_data["timeout_seconds"], 0)
+        self.assertTrue(fp_data["scope"]["read_only"])
+        self.assertFalse(fp_data["scope"]["strict_multi_kernel_certification"])
+        self.assertFalse((self.root / ".envcheck-result").exists())
+        self.assertFalse((self.root / ".lake/envcheck-coverage.json").exists())
+        self.assertFalse((self.root / "calls.jsonl").exists())
+
+        self.run_wrapper(ENVCHECK_WORKERS="5", ENVCHECK_TIMEOUT="2400")
+        receipt = json.loads((self.root / ".lake/envcheck-coverage.json").read_text())
+        self.assertEqual(fp_data["fingerprint"], receipt["input_fingerprint"])
+        self.assertEqual(fp_data["fingerprint_algorithm"], receipt["fingerprint_algorithm"])
+        self.assertEqual(receipt["workers"], 5)
+        self.assertEqual(receipt["timeout_seconds"], 2400)
+
+        # Admission passing receipt resources into --fingerprint-json matches exactly:
+        matched = subprocess.run(
+            ["bash", "scripts/envcheck.sh", "--fingerprint-json"],
+            cwd=self.root,
+            env={
+                **self.env,
+                "ENVCHECK_WORKERS": str(receipt["workers"]),
+                "ENVCHECK_TIMEOUT": str(receipt["timeout_seconds"]),
+            },
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(matched.returncode, 0, matched.stderr)
+        matched_data = json.loads(matched.stdout)
+        self.assertEqual(matched_data["workers"], receipt["workers"])
+        self.assertEqual(matched_data["timeout_seconds"], receipt["timeout_seconds"])
+        self.assertEqual(matched_data["fingerprint_algorithm"], receipt["fingerprint_algorithm"])
+        self.assertEqual(matched_data["fingerprint"], receipt["input_fingerprint"])
+
+        # Explicit worker or timeout mismatch is surfaced in the JSON payload:
+        mismatch_w = json.loads(
+            subprocess.check_output(
+                ["bash", "scripts/envcheck.sh", "--fingerprint-json"],
+                cwd=self.root,
+                env={**self.env, "ENVCHECK_WORKERS": "2", "ENVCHECK_TIMEOUT": "2400"},
+                text=True,
+            )
+        )
+        self.assertNotEqual(mismatch_w["workers"], receipt["workers"])
+        mismatch_t = json.loads(
+            subprocess.check_output(
+                ["bash", "scripts/envcheck.sh", "--fingerprint-json"],
+                cwd=self.root,
+                env={**self.env, "ENVCHECK_WORKERS": "5", "ENVCHECK_TIMEOUT": "1800"},
+                text=True,
+            )
+        )
+        self.assertNotEqual(mismatch_t["timeout_seconds"], receipt["timeout_seconds"])
+
+        for bad_env in [{"ENVCHECK_WORKERS": "0"}, {"ENVCHECK_TIMEOUT": "nope"}]:
+            bad = subprocess.run(
+                ["bash", "scripts/envcheck.sh", "--fingerprint-json"],
+                cwd=self.root, env={**self.env, **bad_env}, text=True, capture_output=True
+            )
+            self.assertNotEqual(bad.returncode, 0)
+
+        (self.root / "lean-toolchain").unlink()
+        missing_tc = subprocess.run(
+            ["bash", "scripts/envcheck.sh", "--fingerprint-json"],
+            cwd=self.root, env=self.env, text=True, capture_output=True
+        )
+        self.assertNotEqual(missing_tc.returncode, 0)
 
 
 if __name__ == "__main__":

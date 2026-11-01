@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "script_sha256": "9778d650bdddea08e856b8e21999608bb1f922bfea6455a2fbbb62d2b5a52ba3",
+  "self_test_exit": 0,
+  "cases": {
+    "defaultProjection": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  defaultProjection : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "classicality": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  classicality : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "structureCode": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  structureCode : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "opaqueField": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  opaqueField : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "ordinaryField": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  ordinaryField : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "def'": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  def' : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "end'": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  end' : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "section'": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {
+        "bad_exists": "statement names flagged structure BadPVM"
+      },
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 \u211d\n  section' : Nat\n  proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d), Pairwise (Disjoint on f) \u2192\n    proj (\u22c3 i, f i) = \u2211' i, proj (f i)\n\n"
+      }
+    },
+    "healthy_followed_by_example": {
+      "flagged_structures": {
+        "BadPVM": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field"
+      },
+      "flagged_axioms": {},
+      "bodies": {
+        "BadPVM": "structure BadPVM where\n  proj : Set \u211d \u2192 Nat\n  proj_iUnion : \u2200 (f : \u2115 \u2192 Set \u211d), True\n\n",
+        "Healthy": "structure Healthy where\n  n : Nat\n\n"
+      }
+    }
+  }
+}

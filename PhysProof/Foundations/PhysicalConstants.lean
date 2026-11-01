@@ -114,7 +114,6 @@ breaks: the two dials suggest exact numeric readings, but the file deliberately 
 </svg>
 -/
 
-import Mathlib
 import PhysProof.Foundations.Units
 
 /- REFERENCES

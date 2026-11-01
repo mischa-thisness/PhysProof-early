@@ -78,7 +78,6 @@ breaks: Marbles capture the add-one/remove-one and bounded-growth picture but lo
 </svg>
 -/
 
-import Mathlib
 import PhysProof.Mathlib.HilbertTensorProduct
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import Mathlib.Util.AssertNoSorry
