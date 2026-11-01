@@ -120,7 +120,10 @@ lifecycle command there.
    integrator paths (`PhysProof.lean` imports, `.sorry-db`, `.proposals.json`,
    `heartbeats.md`, canonical reports, `.roads.json`) in the submission.
 6. Reply to Mischa with the task id, branch, exact SHA and the task, owner,
-   state and head columns of `coordination.py status`.
+   state and head columns of `coordination.py status`. Send the same through
+   the seat mailbox ([COORDINATION.md, Seat mailbox](docs/COORDINATION.md#seat-mailbox))
+   to the integrator's seat and to any seat that asked for the work, unless
+   that seat is your own.
 
 ## Hold these lines
 

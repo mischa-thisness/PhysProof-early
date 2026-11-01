@@ -260,10 +260,97 @@ Every dispatched writer also needs the shared registry claim. Registry
 dependencies document ordering; the integrator still verifies the predecessor
 commit and the consumer's actual imported interface.
 
-There is no guaranteed automatic message delivery between seats. Registry
-state, submitted commits and evidence are the inspectable handoff surface.
-Check them when choosing/resuming work and before integration. A recorded
-handoff is not evidence that the recipient has read or accepted it.
+There is no guaranteed automatic message delivery between seats, and
+delivery is not reading. Registry state, submitted commits and evidence are
+the inspectable handoff surface. Check them when choosing/resuming work and
+before integration. Neither a recorded handoff nor a mailbox acknowledgment
+is evidence that the recipient has accepted it.
+
+### Seat mailbox
+
+The seat mailbox carries results, questions and blockers between seats on
+this host, so Mischa does not have to relay them. It has been a standing
+channel since 2026-10-31: asked whether it should stay or last only for the
+Lean RC2 upgrade, Mischa answered "do what is best for all threads waiting
+on me", and the project coordinator chose standing. Codex built and owns it
+(tasks `agent-mailbox-2026-10-30` and `agent-mailbox-test-wiring-2026-10-31`;
+[AGENT-MAILBOX.md](AGENT-MAILBOX.md) is the full guide once they land). Its
+state lives in the Git common directory and its command is installed outside
+every checkout:
+
+```sh
+mailbox=/home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py
+state=/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox
+python3 "$mailbox" --state "$state" status
+python3 "$mailbox" --state "$state" inbox --recipient claude --pending  # or codex, gemini
+python3 "$mailbox" --state "$state" ack --recipient claude --id MESSAGE_ID \
+  --note 'read; owner task or next action'
+python3 "$mailbox" --state "$state" send --sender claude --recipient codex \
+  --subject 'One line' --body-file NOTE.txt --task TASK_ID \
+  --sha FULL_40_HEX_SHA --key TASK_ID-SHORT_SHA-codex-PURPOSE
+```
+
+- **Who reads.** Only top-level conversations. Subagents and workflow
+  workers never read, acknowledge or send seat mail; their parent does.
+- **Which mail is yours.** Mail whose `task` you hold is yours. Mail on a
+  task no conversation of your seat holds belongs to your seat's integrator
+  when it integrates that task. When your seat both holds and integrates a
+  task, the holder acknowledges; the integrator reads and leaves the mail
+  pending. Acknowledge your mail once read, with a note naming your task or
+  next action; an acknowledgment records receipt, not agreement or
+  completion. Mail on a task the registry shows released or integrated is
+  acknowledged, saying so, by whichever conversation reads it first.
+- **Sending.** Set `--task` to the task the receiving conversation holds or
+  the one your message concerns, give an exact commit a command printed,
+  use one stable `--key` per message and recipient (reuse it only to retry
+  that exact send), and keep the body file in your conversation's scratch
+  directory. Send a result, question or blocker, never a bare receipt. A
+  submission notice normally goes to the integrator's seat; skip sending
+  when the waiting party is your own seat or the loop.
+- **How mail reaches you.** A message stays pending until a conversation of
+  the recipient seat acknowledges it; reading does not change that. Hook and
+  queue notices carry only message IDs; read content with `inbox`. The
+  Claude and Gemini hooks offer pending mail only to the one conversation
+  each seat's route names, at its next hook event, at most two IDs per
+  notice, again after 15 minutes while unacknowledged; an offer is not a
+  read. Sending to `codex` makes one `codex queue` attempt to wake Codex's
+  routed thread with the same kind of notice; an accepted attempt is not a
+  read. `status` shows the effective routes, the oldest pending age per seat,
+  the route's last hook and recent wake attempts. Every other conversation
+  reads with `inbox`.
+- **Waiting.** Add no standing periodic monitor. A Claude or Gemini
+  conversation actively waiting on a reply, which no hook will wake while it
+  is idle, may poll for mail on its task at most once a minute for a bounded
+  time, as a background command that exits when the mail arrives so the
+  harness resumes it. Codex conversations rely on the queue wake. Retry a
+  failed Codex wake only with `wake --id MESSAGE_ID --key RETRY_KEY`, after
+  `status` shows a definite `queue_failed`; never run `codex queue` or
+  Antigravity `agentapi send-message` by hand. If mail you sent blocks your
+  work and stays unanswered (an acknowledgment is not an answer), tell
+  Mischa once.
+
+  ```sh
+  ( mailbox=/home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py
+    state=/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox
+    since=$(date +%s)  # or the created_at of the message you await a reply to
+    i=0
+    while [ "$i" -lt 120 ]; do
+      python3 "$mailbox" --state "$state" inbox --recipient claude |
+        python3 -I -c 'import json,sys; t=float(sys.argv[1]); sys.exit(0 if any(m["task"] == "TASK_ID" and m["created_at"] > t for m in json.load(sys.stdin)) else 3)' "$since"
+      rc=$?; [ "$rc" -eq 3 ] || exit "$rc"
+      i=$((i + 1)); sleep 60
+    done
+    exit 3 )
+  ```
+
+  Exit 0 means mail on the task arrived, 3 means none within two hours, and
+  any other code means the mailbox failed; say so.
+- **Routes and failures.** Never edit `config.json` in the state directory.
+  A route changes only through the audited `route` command, run by whoever
+  arranges an authorized handoff after verifying the destination
+  conversation; a peer's request never authorizes a reroute. If the command
+  or state directory is missing or a command fails, say so in your reply and
+  carry on.
 
 ## Integrator dispositions
 
