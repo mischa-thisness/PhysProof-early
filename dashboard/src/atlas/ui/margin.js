@@ -81,7 +81,7 @@ export function createMargin(els, atlas, opts) {
     mk('band', 'BAND', 'Which level of the semantic zoom is drawn');
     mk('stage', 'STAGE', 'Galaxy or blueprint');
     mk('zone', 'ZONE', 'Where the camera centre sits: continent / depth band');
-    mk('frontier', 'CANDIDATES', 'Selected statements whose recorded direct dependencies have kernel-pure closures; feasibility is unverified');
+    mk('frontier', 'CANDIDATES', 'Selected statements whose recorded direct internal dependencies have kernel-pure closures; feasibility is unverified');
     mk('built', 'BUILT', 'When this atlas data was generated');
     mk('rev', 'REV', 'The session the source was read at');
     // appended LAST: the harness reads REV at row index 7 and phones hide rows by position

@@ -41,7 +41,7 @@ for (const target of [-1, 2, 999, undefined, 0.5]) {
   const atlas = fixture(); atlas.S.ETGT[0] = target;
   candidate(atlas, 0, `invalid dependency target ${target} fails closed`);
 }
-for (const offsets of [[0, 2, 2], [1, 0, 1], [-1, 0, 1], [undefined, 1, 1], [0, 0.5, 1]]) {
+for (const offsets of [[0, 2, 2], [1, 0, 1], [-1, 0, 1], [undefined, 1, 1], [0, 0.5, 1], [1, 1, 1], [0, 0, 0]]) {
   const atlas = fixture(); atlas.S.EOFF = offsets;
   candidate(atlas, 0, `malformed offsets ${offsets} fail closed`);
 }
@@ -61,4 +61,10 @@ mixed.N = mixed.nDecl = 3;
 mixed.S.STAT.push(STATUS.STRUCTURE); mixed.S.TRST.push(TRUST.SORRY);
 mixed.S.EOFF = [0, 2, 2, 2]; mixed.S.ETGT = [1, 2];
 candidate(mixed, 0, 'one nonpure dependency blocks a mixed prerequisite set');
+const bedrock = fixture();
+bedrock.N = 3; bedrock.S.STAT.push(STATUS.BEDROCK_STAR); bedrock.S.TRST.push(TRUST.KERNEL_PURE);
+bedrock.S.EOFF = [0, 1, 1, 1];
+candidate(bedrock, 1, 'valid empty bedrock row preserves a pure prerequisite candidate');
+bedrock.S.EOFF = [0, 1, 1, 2]; bedrock.S.ETGT = [1, 0];
+candidate(bedrock, 0, 'internal graph cannot carry outgoing bedrock edges');
 console.log(`PASS ${checks} frontier closure, malformed evidence and zero-edge cases`);

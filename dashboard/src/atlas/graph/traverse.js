@@ -55,7 +55,7 @@ export function bfs(atlas, start, dir, opts) {
 // ---------------------------------------------------------------- frontier
 // computeFrontier(atlas) → Uint8Array(N), 1 = a candidate for dependency review.
 // A selected unfinished/assumption-carrying statement qualifies only when all
-// recorded direct dependencies have both an eligible status and a known
+// recorded direct internal dependencies have both an eligible status and a known
 // kernel-pure axiom closure. A definition-like status alone says nothing about
 // its closure. Missing census/graph evidence never establishes readiness.
 //
@@ -70,13 +70,20 @@ export function computeFrontier(atlas) {
   const S = atlas.S, N = atlas.N, nDecl = atlas.nDecl;
   const out = new Uint8Array(N);
   if (!S || !S.STAT || S.STAT.length < N || !S.TRST || S.TRST.length < N
-    || !S.EOFF || S.EOFF.length < nDecl + 1 || !S.ETGT) return out;
+    || !S.EOFF || S.EOFF.length < N + 1 || !S.ETGT) return out;
+  // Orphan prefix/trailing edges can make an occupied row look empty. Check
+  // the complete CSR before using the special zero-edge candidate rule.
+  if (S.EOFF[0] !== 0 || S.EOFF[nDecl] !== S.ETGT.length) return out;
+  for (let i = 0; i < N; i++) {
+    const start = S.EOFF[i], end = S.EOFF[i + 1];
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0
+      || end < start || end > S.ETGT.length || (i >= nDecl && end !== start)) return out;
+  }
   for (let i = 0; i < nDecl; i++) {
     const st = S.STAT[i];
     if (!OPEN_LIKE.has(st)) continue;              // already done, or an axiom by choice
     if (!Number.isInteger(S.TRST[i]) || S.TRST[i] < TRUST.KERNEL_PURE || S.TRST[i] > TRUST.UNSTRATIFIED) continue;
     const start = S.EOFF[i], end = S.EOFF[i + 1];
-    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end < start || end > S.ETGT.length) continue;
     let allPure = true, deps = 0;
     for (let j = start; j < end; j++) {
       const t = S.ETGT[j];

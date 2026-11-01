@@ -267,6 +267,19 @@ console.log('using flag set: ' + chosen.name);
       title: document.title,
     }));
     check('workspace starts with the region index and a clear overview title', workspace.regions === manifest.counts.regions && workspace.heading.length > 10 && workspace.technical === 'none', JSON.stringify(workspace));
+    const graphLinks = await page.evaluate(() => {
+      const a = window.__atlas;
+      const href = () => document.querySelector('#atlas-inspect a[href^="/#node:"]')?.getAttribute('href');
+      a.inspect.render({ kind: 'd', idx: 0 });
+      const decl = href(), declFile = a.atlas.moduleFile(a.atlas.S.MODL[0]);
+      a.inspect.render({ kind: 'm', idx: 0 });
+      const module = href(), moduleFile = a.atlas.moduleFile(0);
+      a.inspect.close();
+      return { decl, declFile, module, moduleFile };
+    });
+    check('declaration and module Graph actions preserve full file identity',
+      graphLinks.decl === '/#node:' + encodeURIComponent(graphLinks.declFile)
+      && graphLinks.module === '/#node:' + encodeURIComponent(graphLinks.moduleFile), JSON.stringify(graphLinks));
     const workspacePerf = await page.evaluate(async () => {
       const a = window.__atlas, wait = (ms) => new Promise((r) => setTimeout(r, ms));
       a.camera.stop(); a.camera.setView(0, 0, 4.5); await a.debug.frame();
