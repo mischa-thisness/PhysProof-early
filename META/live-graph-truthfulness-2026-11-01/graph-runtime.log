@@ -1,0 +1,83 @@
+(node:3214389) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/live-graph-truthfulness-2026-11-01/PhysProof/dashboard/src/html/shell.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/live-graph-truthfulness-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: Offscreen cards are culled; positions and accessible list size remain complete
+PASS: Static mode stops SMIL and spinner timers
+PASS: All filters keep SVG identity and viewport; filtering still matches data
+PASS: Filters defer all style writes on culled cards
+PASS: Keyboard reveal applies the latest deferred filter before painting
+PASS: Selection defers hidden opacity writes without losing selected state
+PASS: Repeated selection makes no graph DOM writes
+PASS: Colour-mode selection styles the card and preserves its corner chip
+PASS: End reveals, scrolls to, and focuses the final node
+PASS: Home returns to the first node without losing the graph
+PASS: Home reveals the first card after a graph refresh at the bottom
+PASS: Scroll reveals lower cards and culls the old viewport
+PASS: Motion toggles preserve SVG and viewport
+PASS: Reduced motion wins over the saved motion setting
+PASS: Hidden/visible round trip keeps Motion off paused
+PASS: Search focus preserves the SVG
+PASS: A pointer selection renders its inspector only once
+PASS: Phone list releases graph runtime and timers
+PASS: Touch pinch changes the graph once per frame, leaving control icons alone
+PASS: Pinch viewport survives filter and motion changes
+PASS: All lenses rebuild their own runtime without missing cards
+PASS: Leaving the graph disposes runtime, observers and spinner
+{
+  "stateSha256": "5489ea5064eaeeb6b6b23147a94a17a0898c3da33eb3ad4cac45ec72deb69b8c",
+  "cpuSlowdown": 4,
+  "checks": [
+    "Offscreen cards are culled; positions and accessible list size remain complete",
+    "Static mode stops SMIL and spinner timers",
+    "All filters keep SVG identity and viewport; filtering still matches data",
+    "Filters defer all style writes on culled cards",
+    "Keyboard reveal applies the latest deferred filter before painting",
+    "Selection defers hidden opacity writes without losing selected state",
+    "Repeated selection makes no graph DOM writes",
+    "Colour-mode selection styles the card and preserves its corner chip",
+    "End reveals, scrolls to, and focuses the final node",
+    "Home returns to the first node without losing the graph",
+    "Home reveals the first card after a graph refresh at the bottom",
+    "Scroll reveals lower cards and culls the old viewport",
+    "Motion toggles preserve SVG and viewport",
+    "Reduced motion wins over the saved motion setting",
+    "Hidden/visible round trip keeps Motion off paused",
+    "Search focus preserves the SVG",
+    "A pointer selection renders its inspector only once",
+    "Phone list releases graph runtime and timers",
+    "Touch pinch changes the graph once per frame, leaving control icons alone",
+    "Pinch viewport survives filter and motion changes",
+    "All lenses rebuild their own runtime without missing cards",
+    "Leaving the graph disposes runtime, observers and spinner",
+    "No uncaught browser errors"
+  ],
+  "measurement": {
+    "nodes": 630,
+    "elements": 12381,
+    "renderMs": [
+      2013,
+      1626.5,
+      1766.3999999910593,
+      1671.2999999970198,
+      1879.3999999910593
+    ],
+    "selectionMs": [
+      65.09999999403954,
+      7.0999999940395355,
+      5.300000011920929,
+      3.8999999910593033,
+      3.7999999970197678
+    ],
+    "selectionMutations": 19,
+    "filterMs": [
+      38.599999994039536,
+      31.5,
+      30.80000001192093,
+      30.299999997019768,
+      32.79999999701977
+    ],
+    "filterReplacedSvg": false
+  },
+  "errors": []
+}
