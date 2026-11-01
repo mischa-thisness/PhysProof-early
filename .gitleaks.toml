@@ -64,3 +64,21 @@
   regexes = [
     '''^[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+$''',
   ]
+
+# Narrow exception for three retained public source fingerprints.
+# The original repository policy above is preserved byte for byte.
+[[rules]]
+  id = "discord-api-token"
+
+[[rules.allowlists]]
+  description = "Exact public source fingerprint in three immutable reports"
+  condition = "AND"
+  regexTarget = "line"
+  paths = [
+    '''^META/honesty\-evidence\-2026\-10\-31/declarations/selected\-attempt\-1/report\.json$''',
+    '''^META/honesty\-evidence\-2026\-10\-31/declarations/full\-production\-attempt\-1/report\.json$''',
+    '''^META/honesty\-evidence\-2026\-10\-31/portfolio\-18\-audit/report\.json$''',
+  ]
+  regexes = [
+    '''^\n?      "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord\.lean": "d2e0bf78c1ccc09d(?:421ab6543b772f2a)(?:a3f2f61687e25898)(?:03885009f880ba46)",$''',
+  ]
