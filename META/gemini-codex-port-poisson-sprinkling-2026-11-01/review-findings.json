@@ -1,0 +1,91 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment",
+   "declaration": "unboundedWindow_volume",
+   "edit": "`simpa only [PoissonMinkowskiCovariance.unitCube_volume] using` -> `using!`",
+   "cause": "simpa reducible close: `unboundedWindow` needs delta unfolding, and the LE instance paths differ (ENNReal.instLE vs instPartialOrder.toLE) (Lean Simpa.lean:54)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+   "declaration": "family_charFun_exhaustion_tendsto",
+   "edit": "two `measurable_pi_lambda _ (fun i => ...)` -> `Measurable.of_eval (fun i => ...)`",
+   "cause": "Deprecated alias with a changed signature (Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean:596-600)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+   "declaration": "finiteVolume_count_family_law",
+   "edit": "haveI proof `Measure.isProbabilityMeasure_map (measurable_pi_lambda _ ...).aemeasurable` -> `inferInstance`",
+   "cause": "Lemma removed; unconditional map instance at Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean:124",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+   "declaration": "finiteVolume_count_marginal",
+   "edit": "haveI proof `fun _ => Measure.isProbabilityMeasure_map ...` -> `fun _ => inferInstance`; `measurable_pi_lambda _ (...)` -> `Measurable.of_eval (...)` in the rw",
+   "cause": "Probability.lean:124 map instance; measurable_pi_lambda signature change (Constructions.lean:596-600)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+   "declaration": "countingMeasureLaw_finiteVolume_family",
+   "edit": "`measurable_pi_lambda _ (...)` -> `Measurable.of_eval (...)`",
+   "cause": "measurable_pi_lambda signature change (Constructions.lean:596-600)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+   "declaration": "thinBox",
+   "edit": "HEADER: added the modifier `noncomputable` before `def thinBox`. Binders, type and data body are byte-identical",
+   "cause": "RC2 code generation: 'failed to compile definition, consider marking it as noncomputable because it depends on Real.instDivInvMonoid'. `Set` is now a structure (Mathlib/Data/Set/Defs.lean:48), so a `Set`-valued def is compiled, where the old `α → Prop` was erased. The file has no `noncomputable section`. No proof-body edit can fix a code-generation error. Precedent: main's Lean 4.36 port recorded three `noncomputable` annotations on real-valued set definitions as explicit header exceptions (META/lean436-main-frontier-2026-10-23/report.md:7,9)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+   "declaration": "positiveTailWindow",
+   "edit": "HEADER: added the modifier `noncomputable` before `def positiveTailWindow`. Type and data body are byte-identical",
+   "cause": "Code generation: 'failed to compile definition ... depends on thinBox, which is noncomputable'. Same `Set`-structure cause and precedent as thinBox",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",
+   "declaration": "poisson_lowerTail_tendsto",
+   "edit": "`tendsto_finset_sum` -> `tendsto_finsetSum`; `simpa only [...] using h` -> `using! h`",
+   "cause": "finset_sum -> finsetSum rename; simpa reducible close leaves `Function.comp` unreduced in h (Lean Simpa.lean:54)",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "task": "poisson-minkowski-first-moment-2026-10-27",
+   "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+   "line": 210,
+   "declaration": "unboundedWindow / unboundedWindow_control",
+   "summary": "The docstring calls this a 'genuinely unbounded window', but it is unbounded only through the null time lattice. It is almost-everywhere equal to the bounded unit cube, so the control does not exercise unbounded positive-volume support. The report and statement-boundary say so; the source docstring does not.",
+   "evidence": "`def unboundedWindow := PoissonMinkowskiCovariance.unitCube ∪ timeLattice`, and timeLattice_volume = 0. statement-boundary.json unbounded_control_boundary: \"topologically unbounded but differs from the bounded unit cube by an unbounded countable null time-lattice. It tests removal of boundedness, not unbounded probability support.\" The general theorem expected_distinctCount_of_volume_ne_top has no boundedness premise. The sibling FiniteVolumeLaw.positiveTailWindow supplies the genuine positive-tail control, so no content is missing."
+  },
+  {
+   "severity": "minor",
+   "task": "poisson-minkowski-infinite-region-2026-10-27",
+   "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean",
+   "line": 19,
+   "declaration": "module docstring",
+   "summary": "The module-doc opener is malformed: `/-!+# Actual infinite-region Poisson counts`, with a stray '+' that looks like a patch artifact. The heading renders as literal '+# ...'.",
+   "evidence": "`git show 5bbe7080f:...InfiniteRegion.lean | sed -n 19p | cat -A` prints `/-!+# Actual infinite-region Poisson counts$`. The same quirk exists on main in PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean:5. Cosmetic only; the file compiles."
+  }
+ ],
+ "port_verifier_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+   "line": 234,
+   "declaration": "thinBox, positiveTailWindow (line 287)",
+   "task": "poisson-minkowski-finite-volume-law-2026-10-27",
+   "summary": "The header modifier `noncomputable` was added to `def thinBox` (line 234) and `def positiveTailWindow` (line 287). Binders, types and data bodies are byte-identical. The porter reported both. Code generation fails without them, so they are needed, but they go beyond a name-only header change.",
+   "evidence": "I tested a mutant with both `noncomputable` modifiers removed (verify/mut/FVLMutNoncomp.lean). It fails with `234:4: error(lean.dependsOnNoncomputable): failed to compile definition ... depends on 'Real.instDivInvMonoid'` and `287:4: ... depends on 'thinBox'`. The cause: Mathlib/Data/Set/Defs.lean:48 now defines `structure Set (α) where ofPred :: protected Mem : α → Prop`, so a Set-valued def is now compiled. The file has no `noncomputable section`. The kernel term is unchanged, and `assert_pure_kernel thinBox` (412) and `positiveTailWindow` (419) still pass. The precedent the porter cites exists: META/lean436-main-frontier-2026-10-23/report.md mentions 'three `noncomputable` annotations on existing real-valued dyadic-set definitions'. The integrator still has to approve these as header exceptions."
+  }
+ ]
+}

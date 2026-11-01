@@ -1,0 +1,35 @@
+{
+ "batch": "poisson-sprinkling",
+ "tasks": [
+  "poisson-minkowski-first-moment-2026-10-27",
+  "poisson-minkowski-finite-volume-law-2026-10-27",
+  "poisson-minkowski-infinite-region-2026-10-27",
+  "sprinkling-expected-count-boundary-2026-10-27"
+ ],
+ "files": [
+  "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean"
+ ],
+ "tips": [
+  "c97ce39ca73da1225e3bff536ae28e934b511050",
+  "d9510e76f4ae13d302b3873e98a0214055760032"
+ ],
+ "depends_on": [],
+ "candidate_branch": "claude/codex-port-cand-poisson-sprinkling",
+ "base_commit": "6e341a1436d059a9c86ec545f910422becbad5ae",
+ "merge_commit": "d6401ee299f8c36d4a94a127d6b988ee5f15c2c0",
+ "merge_tree": "d4a4ec6e47ba4cca81e1078b5a59a769a0ebd690",
+ "patched_commit": "699f843ce8da983cc4b71c5884d1c03a974248b5",
+ "patched_tree": "f2e27521693ed19beb495ca734d2fc10923acce9",
+ "port_commit": "52f8e4c45900786d27dbfc3494133e50305eb0c2",
+ "scratch_merge": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "origin_main": "6e341a1436d059a9c86ec545f910422becbad5ae",
+ "patch_sha256": "16a6e25595b18e3a350d47607da05245eeff408133bb2fa54ba36279b65c059d",
+ "patch_files": [
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean"
+ ]
+}

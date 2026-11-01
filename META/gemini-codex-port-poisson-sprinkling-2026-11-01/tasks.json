@@ -1,0 +1,89 @@
+{
+ "read_at_utc": "2026-11-01T03:33:09Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "poisson-minkowski-first-moment-2026-10-27",
+   "owner": "Codex Poisson first-moment worker",
+   "state": "submitted",
+   "branch": "codex/poisson-minkowski-first-moment-2026-10-27",
+   "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+   "head": "28873e059a170036214b2546e565e0f22f4cd9d5",
+   "tree": "bdb5c32d1266d2ae6ae74ca96c3f9216374a0211",
+   "scopes": [
+    "META/poisson-minkowski-first-moment-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27",
+   "evidence_paths": [
+    "META/poisson-minkowski-first-moment-2026-10-27/validation.json",
+    "META/poisson-minkowski-first-moment-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "poisson-minkowski-finite-volume-law-2026-10-27",
+   "owner": "Codex Poisson finite-volume law worker",
+   "state": "submitted",
+   "branch": "codex/poisson-minkowski-finite-volume-law-2026-10-27",
+   "base": "28873e059a170036214b2546e565e0f22f4cd9d5",
+   "head": "eda0094852531ee2584e694ca8f1abbf609933aa",
+   "tree": "1e9f7fc90f14b9449603c9ba2213038d61e63f11",
+   "scopes": [
+    "META/poisson-minkowski-finite-volume-law-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean"
+   ],
+   "dependencies": [
+    "poisson-minkowski-first-moment-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27",
+   "evidence_paths": [
+    "META/poisson-minkowski-finite-volume-law-2026-10-27/validation.json",
+    "META/poisson-minkowski-finite-volume-law-2026-10-27/peer-review.json",
+    "META/poisson-minkowski-finite-volume-law-2026-10-27/report.md"
+   ]
+  },
+  {
+   "task": "poisson-minkowski-infinite-region-2026-10-27",
+   "owner": "Codex Poisson infinite-region worker",
+   "state": "submitted",
+   "branch": "codex/poisson-minkowski-infinite-region-2026-10-27",
+   "base": "eda0094852531ee2584e694ca8f1abbf609933aa",
+   "head": "c97ce39ca73da1225e3bff536ae28e934b511050",
+   "tree": "41607a3080a7d8c8c4357b68c523eb911cbcea62",
+   "scopes": [
+    "META/poisson-minkowski-infinite-region-2026-10-27",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean"
+   ],
+   "dependencies": [
+    "poisson-minkowski-finite-volume-law-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27",
+   "evidence_paths": [
+    "META/poisson-minkowski-infinite-region-2026-10-27/validation.json",
+    "META/poisson-minkowski-infinite-region-2026-10-27/peer-review.json",
+    "META/poisson-minkowski-infinite-region-2026-10-27/report.md"
+   ]
+  },
+  {
+   "task": "sprinkling-expected-count-boundary-2026-10-27",
+   "owner": "Codex Sprinkling expected-count boundary worker",
+   "state": "submitted",
+   "branch": "codex/sprinkling-expected-count-boundary-2026-10-27",
+   "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+   "head": "d9510e76f4ae13d302b3873e98a0214055760032",
+   "tree": "1adde06c9b8f54b028a298a9058e54d3fac9aee5",
+   "scopes": [
+    "META/sprinkling-expected-count-boundary-2026-10-27",
+    "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27",
+   "evidence_paths": [
+    "META/sprinkling-expected-count-boundary-2026-10-27/validation.json",
+    "META/sprinkling-expected-count-boundary-2026-10-27/peer-review.json",
+    "META/sprinkling-expected-count-boundary-2026-10-27/report.md"
+   ]
+  }
+ ]
+}
