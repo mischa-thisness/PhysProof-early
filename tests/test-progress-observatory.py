@@ -317,6 +317,57 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(result["landmarks"]["items"][0]["assumption_count"],1)
             self.assertEqual(result["landmarks"]["items"][0]["assumptions"][0]["category"],"unclassified")
 
+    def test_v2_query_scope_is_accepted_and_disclosed(self):
+        c=self.census({"PhysProof.result":["ax"]})
+        c["query_scope"]="declaring-module-v2-all-constants"
+        self.assertTrue(self.mod.valid_census(c))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/"PhysProof").mkdir();(root/"data").mkdir()
+            source=root/"PhysProof/M.lean"
+            source.write_text("namespace PhysProof\ntheorem result : True := trivial\nend PhysProof\n")
+            (root/"PhysProof.lean").write_text("import PhysProof.M\n")
+            for args in (("init","-q"),("add","."),("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","fixture")):
+                subprocess.run(["git","-C",str(root),*args],check=True,capture_output=True)
+            rev=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"]).decode().strip()
+            c["lean_max_mtime"]=max(source.stat().st_mtime,(root/"PhysProof.lean").stat().st_mtime)+1
+            (root/".axiom-closure-census.json").write_text(json.dumps(c))
+            ref={"name":"PhysProof.result","file":"PhysProof/M.lean","line":2}
+            a={"reviewed_revision":rev,"landmarks":[{"id":"landmark","declaration":ref}]}
+            (root/"data/progress-evidence.json").write_text(json.dumps(a))
+            result=self.mod.build(root)
+            self.assertEqual(result["methodology"]["census_status"],"available")
+            self.assertEqual(result["methodology"]["census_query_scope"],"declaring-module-v2-all-constants")
+            self.assertIn("private and generated internal constants",result["methodology"]["census_scanned_scope"])
+            self.assertEqual(result["landmarks"]["status"],"available")
+
+    def test_content_bound_v2_census_defers_to_strict_census_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/"PhysProof").mkdir();(root/"data").mkdir();(root/"scripts").mkdir()
+            source=root/"PhysProof/M.lean"
+            source.write_text("namespace PhysProof\ntheorem result : True := trivial\nend PhysProof\n")
+            (root/"PhysProof.lean").write_text("import PhysProof.M\n")
+            for args in (("init","-q"),("add","."),("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","fixture")):
+                subprocess.run(["git","-C",str(root),*args],check=True,capture_output=True)
+            rev=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"]).decode().strip()
+            c=self.census({"PhysProof.result":["ax"]})
+            c["query_scope"]="declaring-module-v2-all-constants"
+            c["binding"]={"schema":"physproof-honesty-inputs-v1"}
+            c["lean_max_mtime"]=max(source.stat().st_mtime,(root/"PhysProof.lean").stat().st_mtime)+100
+            (root/".axiom-closure-census.json").write_text(json.dumps(c))
+            (root/"scripts/axiom-closure-census.py").write_text(
+                "_UNSET = object()\n"
+                "def census_status(census=_UNSET, pure=_UNSET, *, root=None):\n"
+                "    return {'current': False, 'status': 'unverified', 'reasons': ['dependency drift']}\n"
+            )
+            ref={"name":"PhysProof.result","file":"PhysProof/M.lean","line":2}
+            a={"reviewed_revision":rev,"landmarks":[{"id":"landmark","declaration":ref}]}
+            (root/"data/progress-evidence.json").write_text(json.dumps(a))
+            result=self.mod.build(root)
+            self.assertEqual(result["methodology"]["census_status"],"stale")
+            self.assertIsNone(result["methodology"]["census_binding"])
+            self.assertEqual(result["landmarks"]["status"],"stale")
+            self.assertEqual(result["landmarks"]["items"][0]["status"],"unknown")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

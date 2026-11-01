@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task": "gemini-release-lane-2026-11-01",
+  "agent": "Gemini 4 Argon (Antigravity worker)",
+  "base_commit": "6e341a1436d059a9c86ec545f910422becbad5ae",
+  "codex_followup_commit": "b13db2168dae2fd1f9dfebac738ba91e87a58b8d",
+  "adopted_patches": {
+    "owner-gitleaks.patch": "9485e6aee21b56a19f23ff64c3053ac4376e1c7136059b835468472c57be2a93",
+    "owner-wiring.patch": "0f15afb1888ef20124dc0b1811b041987af072c90877a6169e863d586e4c263d"
+  },
+  "findings_addressed": [
+    6,
+    10,
+    11,
+    35,
+    38
+  ],
+  "files_sha256": {
+    ".gitleaks.toml": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+    "docs/REPRODUCIBILITY.md": "d409ccda31156d2eb2cad6668769ac4c5b138c92c112980f9618b985f99c810f",
+    "scripts/build-progress-observatory.py": "625c4946e5b8869e81130b55e1220946719373d22afbf7ba0d91b2480c2ab37f",
+    "scripts/build-proof-atlas.py": "ff0107d1d19254082c810a726444c06adf163fdd01baaf35addf7f808d500b71",
+    "scripts/detect-warrant-empty.py": "a7d6c22ad0bfcb5dd76c4aec57bfd92262f5bec51e93e6da74066a60402bdfd3",
+    "tests/test-atlas-freshness.py": "26c8855eaf575456ffd247756b56588b78de2f1c48409a8f0862c90e3b052ba6",
+    "tests/test-gitleaks-config.py": "20c0880512fd33d85e019d399a2a71594f0ae6755b4507315bf6d0f68b56c2f7",
+    "tests/test-progress-observatory.py": "feda2188464afa79b944e854d2956f5e41573c16eee850d748e150ab3e59ae2f",
+    "tests/test-proof-evidence-wiring.py": "e8d3017f05fe819cfdcce27ffadbe987b9a2f27cb0b2ebb6f4d9296378f65dd5",
+    ".build.yml": "f7710a391733dd09df122e87a6cb11201dbb0a6237c1b1aa66e78f9a4f120ab9",
+    "scripts/verify-checkout.py": "d2c1d166751267428f798a2bd6f345b5495a801c68f46c6b09c797e38fac18fe"
+  },
+  "validation": [
+    {
+      "cmd": "python3 -B scripts/detect-warrant-empty.py --self-test",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 -B tests/test-atlas-freshness.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 -B tests/test-root-module-lifecycle.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 -B tests/test-progress-observatory.py",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 -B tests/test-gitleaks-config.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B tests/test-proof-evidence-wiring.py",
+      "exit_code": 0,
+      "summary": "Ran 20 tests in 0.462s OK (verified with Makefile + .build.yml + scripts/verify-checkout.py)"
+    }
+  ]
+}

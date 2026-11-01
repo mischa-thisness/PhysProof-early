@@ -196,8 +196,11 @@ def inventory(files):
     return result
 
 
+VALID_CENSUS_SCOPES = ("declaring-module-v1", "declaring-module-v2-all-constants")
+
+
 def valid_census(census):
-    if not isinstance(census, dict) or census.get("query_scope") != "declaring-module-v1":
+    if not isinstance(census, dict) or census.get("query_scope") not in VALID_CENSUS_SCOPES:
         return False
     try:
         modules = census["module_totals"]
@@ -211,6 +214,31 @@ def valid_census(census):
                         for n,r in census["impure"].items()))
     except (KeyError, TypeError):
         return False
+
+
+def strict_census_status(root, census, pure=None):
+    """Consult axiom-closure-census.census_status when content-binding metadata is present."""
+    if not isinstance(census, dict):
+        return None
+    has_binding = ("binding" in census or "binding_sha256" in census
+                   or (isinstance(pure, dict) and ("binding" in pure or "binding_sha256" in pure)))
+    if not has_binding:
+        return None
+    script = root / "scripts/axiom-closure-census.py"
+    if not script.exists():
+        script = ROOT / "scripts/axiom-closure-census.py"
+    if not script.exists():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("_progress_census_status", script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        if not hasattr(mod, "census_status"):
+            return None
+        pure_arg = pure if isinstance(pure, dict) and pure else getattr(mod, "_UNSET", None)
+        return mod.census_status(census, pure_arg, root=root)
+    except Exception:
+        return {"current": False, "status": "unverified", "reasons": ["census_status evaluation failed"]}
 
 
 def review_matches_snapshot(review, side, revision, sources_hash, census):
@@ -522,26 +550,36 @@ def build(root):
 
     census_status="unavailable"
     census_binding=None
-    if valid_census(census):
-        newest=max((root/n).stat().st_mtime for n in files)
-        if census.get("lean_max_mtime",0)>=newest:
-            census_status="available"; census_binding="source-mtime"
-        else:
-            try:
-                recorded=git(root,"log","-1","--format=%H","--",".axiom-closure-census.json").decode().strip()
-                _i, old, commit, old_hash=snapshot(recorded)
-                reviewed=any(review_matches_snapshot(e.get("historical_census_review",{}),side,commit,old_hash,old)
-                             for e in annotation.get("comparisons",[]) for side in ("before","after"))
-                if old==census and old_hash==source_hash and reviewed:
-                    census_status="available";census_binding=commit
-                else:
-                    census_status="stale"
-            except (OSError,ValueError,subprocess.SubprocessError):
-                census_status="stale"
-    usable_census=dict(census) if census_status=="available" else {}
     pure=read_json(root/".axiom-closure-pure.json",{})
+    if valid_census(census):
+        strict=strict_census_status(root,census,pure)
+        if isinstance(strict,dict):
+            if strict.get("current") is True:
+                census_status="available"; census_binding="content-binding"
+            else:
+                census_status="stale"
+        else:
+            newest=max((root/n).stat().st_mtime for n in files)
+            if census.get("lean_max_mtime",0)>=newest:
+                census_status="available"; census_binding="source-mtime"
+            else:
+                try:
+                    recorded=git(root,"log","-1","--format=%H","--",".axiom-closure-census.json").decode().strip()
+                    _i, old, commit, old_hash=snapshot(recorded)
+                    reviewed=any(review_matches_snapshot(e.get("historical_census_review",{}),side,commit,old_hash,old)
+                                 for e in annotation.get("comparisons",[]) for side in ("before","after"))
+                    if old==census and old_hash==source_hash and reviewed:
+                        census_status="available";census_binding=commit
+                    else:
+                        census_status="stale"
+                except (OSError,ValueError,subprocess.SubprocessError):
+                    census_status="stale"
+    usable_census=dict(census) if census_status=="available" else {}
+    pure_pair_match=(pure.get("census_id")==census.get("census_id")
+                     if census.get("census_id")
+                     else pure.get("lean_max_mtime")==census.get("lean_max_mtime"))
     if (usable_census and pure.get("query_scope")==census.get("query_scope")
-            and pure.get("lean_max_mtime")==census.get("lean_max_mtime")
+            and pure_pair_match
             and isinstance(pure.get("pure_names"),list) and len(pure["pure_names"])==census.get("pure")):
         usable_census["_pure_names"]={normalize_name(n) for n in pure["pure_names"]}
     dividends=[]
@@ -678,6 +716,12 @@ def build(root):
                                  reuse="Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
                                  frontier="Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
                                  coverage=coverage,census_status=census_status,census_binding=census_binding,
+                                 census_query_scope=census.get("query_scope") if isinstance(census,dict) else None,
+                                 census_scanned_scope=("all compiled module constants including private and generated internal constants"
+                                                       if isinstance(census,dict) and census.get("query_scope")=="declaring-module-v2-all-constants"
+                                                       else "authored module constants"
+                                                       if isinstance(census,dict) and census.get("query_scope")=="declaring-module-v1"
+                                                       else None),
                                  annotation_status=annotation_status,annotation_revision=annotation.get("reviewed_revision"),
                                  review_lag_commits=review_lag_commits,
                                  fingerprints=dict(lean_sources=source_hash,census=digest(json.dumps(census,sort_keys=True)),annotations=digest(json.dumps(annotation,sort_keys=True)))))

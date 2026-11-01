@@ -95,7 +95,7 @@ def checker_identity(root=ROOT):
     return row
 
 
-def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None):
+def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None, proof_evidence=False):
     steps = []
     if bootstrap:
         steps += [("mathlib-cache", ["lake", "exe", "cache", "get"]),
@@ -111,6 +111,11 @@ def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None):
     return steps + [
         ("statement-regressions", ["python3", "scripts/statement-repairs.py", "--build"]),
         ("catalogue-scan", ["bash", "scripts/sorry-scan.sh"]),
+        # The nested preparation phase owns one census query and one forced
+        # ordinary replay. Its declaration exit 3 is retained outside steps.
+        (("proof-evidence", None) if proof_evidence else
+         ("compiled-census", ["python3", "scripts/axiom-closure-census.py", "--force",
+                              "--publish-mode", "--timeout", "1800"])),
         ("catalogue-classification", ["python3", "scripts/classify-proof-kind.py"]),
         ("integrity", ["make", "integrity"]),
         ("tooling-tests", ["python3", "tests/test-repository-maintenance.py"]),
@@ -119,6 +124,7 @@ def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None):
         ("bundled-replay-wrapper-tests", ["python3", "tests/lean436-envcheck-regression.py"]),
         ("native-trust-scanner-tests", ["python3", "tests/lean436-trust-scan.py"]),
         ("kernel-wrapper-tests", ["python3", "tests/test-verify-kernels.py"]),
+        *[("proof-evidence-test-" + name, ["python3", "-B", "tests/" + name]) for name in PROOF_TESTS],
         ("docs-verifier", ["python3", "scripts/verify-docs-read.py", "--self-test"]),
         ("state-policy", ["python3", "scripts/repo_state.py", "--check"]),
         ("dashboard-build", ["npm", "run", "build", "--prefix", "dashboard"]),
@@ -128,14 +134,136 @@ def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None):
     ]
 
 
+PROOF_TESTS = (
+    "test-honesty-evidence.py", "test-axiom-census-cache.py",
+    "test-census-contract-root-module.py", "test-proof-declaration-audit.py",
+    "test-compiled-honesty.py", "test-validate-proof-release.py",
+    "test-proof-evidence-wiring.py",
+)
+MAKE_CONTROLS = ("MAKEFLAGS", "MFLAGS", "GNUMAKEFLAGS", "MAKELEVEL", "MAKEFILES")
+
+
+def verification_environment(environ):
+    """Nested make must not inherit caller skip/ignore/injection controls."""
+    env = environ.copy()
+    for key in MAKE_CONTROLS:
+        env.pop(key, None)
+    env.update(LAKE_NO_EMIT="1", LAKE_QUIET="1", GIT_TERMINAL_PROMPT="0",
+               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1",
+               PYTHONDONTWRITEBYTECODE="1")
+    return env
+
+
+def ci_artifact_exit(receipt, raw_exit):
+    """Transport prepared evidence; job success is never release admission."""
+    if raw_exit != 3:
+        return raw_exit if raw_exit != 0 else 1
+    nested = receipt.get("proof_evidence", {})
+    steps = receipt.get("steps", [])
+    evidence_steps = nested.get("steps", [])
+    declaration = [r for r in evidence_steps if r.get("name") == "declaration-audit"]
+    ready = (receipt.get("exit_code") == 3 and receipt.get("passed") is True
+             and receipt.get("overall_status") == "review_required"
+             and receipt.get("publication_admitted") is False
+             and receipt.get("errors") == [] and bool(steps)
+             and all(r.get("exit_code") == 0 for r in steps)
+             and nested.get("generation_passed") is True
+             and nested.get("release_admitted") is False
+             and nested.get("semantic_review_status") == "review_required"
+             and nested.get("errors") == [] and bool(nested.get("artifacts"))
+             and len(declaration) == 1
+             and declaration[0].get("exit_code") in (0, 3)
+             and all(r.get("exit_code") == 0 for r in evidence_steps
+                     if r.get("name") != "declaration-audit"))
+    return 0 if ready else 1
+
+
+def prepare_proof_evidence(output, env):
+    """Produce external evidence, preserving semantic review as a separate gate.
+
+    Exit 3 from the declaration producer means complete extraction awaiting
+    review. Keep that actual exit code in this separate phase; it is neither a
+    failed Lean build nor semantic approval. The caller returns 3 while review
+    remains pending, even when its legacy build/tooling receipt is green.
+    """
+    evidence = {"requested": True, "generation_passed": False,
+                "semantic_review_status": "review_required", "release_admitted": False,
+                "steps": [], "artifacts": {}, "errors": [],
+                "claim": "Compiled metadata and test evidence; explicit release admission and trusted review are separate."}
+    declarations = output / "declarations"
+    census = output / "census"
+    commands = [
+        ("compiled-honesty-controls", ["python3", "scripts/compiled-honesty-check.py",
+                                      "--output", str(output / "compiled-honesty")]),
+        ("declaration-audit", ["python3", "scripts/proof-declaration-audit.py", "export",
+                               "--root", str(ROOT), "--all-modules",
+                               "--contracts", str(ROOT / "verification/proof-contracts.json"),
+                               "--output", str(declarations), "--timeout", "7200"]),
+        ("release-census", ["python3", "scripts/axiom-closure-census.py", "--force",
+                            "--output-dir", str(census), "--timeout", "1800"]),
+        ("release-census-status", ["python3", "scripts/axiom-closure-census.py", "--status",
+                                   "--output-dir", str(census)]),
+        ("ordinary-envcheck", ["bash", "scripts/envcheck.sh", "--force"]),
+    ]
+    for name, command in commands:
+        evidence["steps"].append(run_step(name, command, ROOT, output, env))
+    by_name = {row["name"]: row for row in evidence["steps"]}
+    try:
+        report = json.loads((declarations / "report.json").read_text())
+        status = report.get("status")
+        evidence["declaration_policy_status"] = status
+        evidence["semantic_review_needed"] = report.get("semantic_review_needed")
+        evidence["declaration_report_exit_code"] = by_name["declaration-audit"]["exit_code"]
+        policy_code = {"pass": 0, "review_required": 3}.get(status)
+        extraction_complete = (policy_code is not None and by_name["declaration-audit"]["exit_code"] == policy_code
+                               and report.get("coverage", {}).get("complete") is True
+                               and report.get("violations") == [] and report.get("unknown_reasons") == [])
+        if not extraction_complete:
+            evidence["errors"].append("Declaration extraction/policy failed or is incomplete/unknown.")
+        if not all(row["exit_code"] == 0 for name, row in by_name.items() if name != "declaration-audit"):
+            evidence["errors"].append("A production census, replay or compiled-control phase failed.")
+        if not evidence["errors"]:
+            replay = output / "envcheck"
+            replay.mkdir()
+            coverage = json.loads((ROOT / ".lake/envcheck-coverage.json").read_text())
+            if (coverage.get("fingerprint_algorithm") != "envcheck-fingerprint-v5-bundled-complete-parts"
+                    or type(coverage.get("workers")) is not int or coverage["workers"] < 1
+                    or type(coverage.get("timeout_seconds")) is not int or coverage["timeout_seconds"] < 1):
+                raise ValueError("Ordinary replay requires the reviewed envcheck fingerprint/worker/timeout API")
+            shutil.copyfile(ROOT / ".lake/envcheck-coverage.json", replay / "coverage.json")
+            shutil.copyfile(ROOT / ".envcheck-result", replay / "result.txt")
+            required = [declarations / "report.json", declarations / "snapshot.json",
+                        declarations / "declarations.raw.jsonl", declarations / "source-artifact-binding.json",
+                        declarations / "build.command.json", declarations / "export.command.json",
+                        declarations / "build.log", declarations / "export.log",
+                        census / ".axiom-closure-census.json", census / ".axiom-closure-pure.json",
+                        output / "compiled-honesty/receipt.json", replay / "coverage.json", replay / "result.txt"]
+            required += [output / row["log"] for row in evidence["steps"]]
+            evidence["artifacts"] = {str(path.relative_to(output)): sha(path) for path in required}
+            # Local refresh consumers use this same measured pair. This is a
+            # report write in the disposable clone, never a second Lean query.
+            for name in (".axiom-closure-census.json", ".axiom-closure-pure.json"):
+                shutil.copyfile(census / name, ROOT / name)
+            evidence["generation_passed"] = True
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        evidence["errors"].append(f"Incomplete retained proof evidence: {type(error).__name__}: {error}")
+    # Never mint an approval or convert an initial review_required report to pass.
+    # Even a later unchanged-baseline report needs an external reviewed attestation.
+    return evidence
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, required=True, help="new directory, preferably outside the clone")
     ap.add_argument("--skip-bootstrap", action="store_true", help="local rerun only; receipt records reuse")
     ap.add_argument("--kernel-manifest", type=Path, help="also certify these selected theorem closures with all bundled kernels")
+    ap.add_argument("--proof-evidence", action="store_true",
+                    help="prepare production census, declarations, compiled controls and ordinary replay; exits 3 pending explicit review")
     args = ap.parse_args()
+    if args.proof_evidence and args.kernel_manifest is None:
+        ap.error("--proof-evidence requires --kernel-manifest; selected certification remains separate")
     out = args.output.resolve()
-    if out == ROOT or ROOT in out.parents:
+    if out == ROOT or ROOT in out.parents or out in ROOT.parents:
         ap.error("receipt output must be outside the verified checkout")
     out.mkdir(parents=True, exist_ok=False)
     before = inputs()
@@ -148,14 +276,14 @@ def main():
                "preexisting_lake": (ROOT / ".lake").exists(), "steps": [], "errors": [],
                "runtime_controls": {k: os.environ.get(k) for k in
                                     ("LEAN_NUM_THREADS", "ENVCHECK_WORKERS", "ENVCHECK_TIMEOUT",
-                                     "PUPPETEER_EXECUTABLE_PATH", "PUPPETEER_SKIP_DOWNLOAD")},
+                                     "PUPPETEER_EXECUTABLE_PATH", "PUPPETEER_SKIP_DOWNLOAD", *MAKE_CONTROLS)},
                "state_before": repo_state.inventory(),
                "claim": "Commands and exact source/dependency identity; not independent kernel replay. Integrity includes existing advisory checks."}
     receipt["selected_kernel_verification"] = {"requested": args.kernel_manifest is not None,
         "claim": "Separate optional receipt; acceptance covers only named theorem closures, never the whole project."}
-    env = os.environ.copy()
-    env.update(LAKE_NO_EMIT="1", LAKE_QUIET="1", GIT_TERMINAL_PROMPT="0",
-               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
+    receipt["proof_evidence"] = {"requested": args.proof_evidence, "generation_passed": False,
+                                 "semantic_review_status": "not_established", "release_admitted": False}
+    env = verification_environment(os.environ)
     # Bootstrap gets an empty public download cache, not the operator's old cache.
     if not args.skip_bootstrap:
         env.update(MATHLIB_CACHE_DIR=str(out / "mathlib-cache"),
@@ -171,8 +299,17 @@ def main():
                                   ("python-version", ["python3", "--version"])] + planned_steps(
                                       not args.skip_bootstrap,
                                       args.kernel_manifest.resolve() if args.kernel_manifest else None,
-                                      out / "selected-kernels"):
-                receipt["steps"].append(run_step(name, command, ROOT, out, env))
+                                      out / "selected-kernels", args.proof_evidence):
+                if name == "proof-evidence":
+                    if not all(row["exit_code"] == 0 for row in receipt["steps"]):
+                        receipt["errors"].append("Proof evidence was not prepared because an earlier verification phase failed.")
+                        break
+                    receipt["proof_evidence"] = prepare_proof_evidence(out, env)
+                    if not receipt["proof_evidence"]["generation_passed"]:
+                        receipt["errors"].extend(receipt["proof_evidence"]["errors"])
+                        break
+                else:
+                    receipt["steps"].append(run_step(name, command, ROOT, out, env))
             receipt["dependencies"] = dependencies()
             receipt["checker"] = checker_identity()
             if not receipt["checker"]["available"]:
@@ -204,11 +341,16 @@ def main():
     receipt["snapshot_claim"] = "Observed report bytes after the listed commands; individual cache freshness is not inferred."
     receipt["finished_at"] = utc()
     receipt["passed"] = not receipt["errors"] and bool(receipt["steps"]) and all(s["exit_code"] == 0 for s in receipt["steps"])
+    # "passed" retains its existing build/tooling meaning; publication is not admitted here.
+    receipt["publication_admitted"] = False
+    receipt["overall_status"] = ("failed" if not receipt["passed"] else
+                                 "review_required" if args.proof_evidence else "build_tooling_passed")
+    receipt["exit_code"] = 1 if not receipt["passed"] else 3 if args.proof_evidence else 0
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     (out / "receipt.sha256").write_text(sha(out / "receipt.json") + "  receipt.json\n")
     print(json.dumps({k: receipt[k] for k in ("commit", "passed", "errors")}, indent=2))
     print(f"Receipt: {out / 'receipt.json'}")
-    return 0 if receipt["passed"] else 1
+    return receipt["exit_code"]
 
 
 if __name__ == "__main__":

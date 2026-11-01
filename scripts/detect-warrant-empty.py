@@ -168,7 +168,8 @@ def registry_consistency(registry: Dict, census: Dict,
 def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict],
             tree_mtime: Optional[float] = None,
             pure_names: Optional[Iterable[str]] = None,
-            pure_note: str = "") -> Dict:
+            pure_note: str = "",
+            strict_status: Optional[Dict] = None) -> Dict:
     reg_names = [a["name"] for a in registry.get("axioms", []) if a.get("name")]
 
     # Carrier computation + artifact tagging live in scripts/_warrant_lib.py
@@ -213,6 +214,16 @@ def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict],
                 })
 
     actionable = [c for c in carriers if not c["is_refutation_artifact"]]
+    mtime_fresh = census_freshness(census, tree_mtime)
+    if isinstance(strict_status, dict):
+        strict_current = bool(strict_status.get("current"))
+        fresh_val: Optional[bool] = bool(strict_current and (mtime_fresh is not False))
+        status_label = strict_status.get("status")
+        status_reasons = list(strict_status.get("reasons") or [])
+    else:
+        fresh_val = mtime_fresh
+        status_label = "current" if mtime_fresh is True else "unverified"
+        status_reasons = []
     return {
         "generated": datetime.datetime.now(datetime.timezone.utc)
                      .strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -222,7 +233,9 @@ def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict],
         "census_scanned": census.get("scanned"),
         "census_lean_max_mtime": census.get("lean_max_mtime"),
         "tree_lean_max_mtime": tree_mtime,
-        "census_fresh": census_freshness(census, tree_mtime),
+        "census_fresh": fresh_val,
+        "census_status": status_label,
+        "census_reasons": status_reasons,
         "carrier_count": len(carriers),
         "actionable_count": len(actionable),
         "headline_contamination_count": len(headline),
@@ -247,29 +260,57 @@ def _census_age_days(census: Dict) -> Optional[float]:
         return None
 
 
-def _tree_lean_max_mtime() -> Optional[float]:
-    """The census's own cache key, computed by the census script itself
-    (imported, as build-proof-atlas.py does), so the two cannot drift."""
+def _census_module():
     try:
         spec = importlib.util.spec_from_file_location(
             "axiom_closure_census",
             Path(__file__).resolve().parent / "axiom-closure-census.py")
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
+        return mod
+    except Exception:  # noqa: BLE001 — cannot-tell, reported as such
+        return None
+
+
+def _tree_lean_max_mtime() -> Optional[float]:
+    """The census's own cache key, computed by the census script itself
+    (imported, as build-proof-atlas.py does), so the two cannot drift."""
+    mod = _census_module()
+    if mod is None:
+        return None
+    try:
         return mod.lean_max_mtime() or None
     except Exception:  # noqa: BLE001 — cannot-tell, reported as such
         return None
 
 
-def _load_pure_names(census: Dict) -> Tuple[Optional[List[str]], str]:
+def _strict_census_status(census: Dict, pure: Optional[Dict] = None) -> Optional[Dict]:
+    mod = _census_module()
+    if mod is None or not hasattr(mod, "census_status"):
+        return None
+    try:
+        if pure is None:
+            return mod.census_status(census, root=REPO_ROOT)
+        return mod.census_status(census, pure, root=REPO_ROOT)
+    except Exception:  # noqa: BLE001
+        return {"current": False, "status": "unverified", "reasons": ["census_status evaluation failed"]}
+
+
+def _load_pure_names(census: Dict) -> Tuple[Optional[List[str]], str, Optional[Dict]]:
     try:
         pure = _load_json(PURE_PATH)
     except (OSError, json.JSONDecodeError):
-        return None, f"{PURE_PATH.name} absent"
+        return None, f"{PURE_PATH.name} absent", _strict_census_status(census)
+    strict = _strict_census_status(census, pure)
     if abs((pure.get("lean_max_mtime") or -1.0)
            - (census.get("lean_max_mtime") or -2.0)) > 1e-6:
-        return None, f"{PURE_PATH.name} out of step with the census"
-    return list(pure.get("pure_names") or []), f"{PURE_PATH.name} in step"
+        return None, f"{PURE_PATH.name} out of step with the census", strict
+    if census.get("census_id") and pure.get("census_id") != census.get("census_id"):
+        return None, f"{PURE_PATH.name} census_id mismatch with the census", strict
+    if isinstance(strict, dict) and not strict.get("current"):
+        reasons = "; ".join(strict.get("reasons") or ["unverified"])
+        return None, f"{PURE_PATH.name} unverified ({reasons})", strict
+    return list(pure.get("pure_names") or []), f"{PURE_PATH.name} in step", strict
 
 
 def _utc(ts: Optional[float]) -> str:
@@ -296,9 +337,10 @@ def run(json_out: bool) -> int:
     except (OSError, json.JSONDecodeError):
         sorry_db = None  # degraded: raw carriers still reported
 
-    pure_names, pure_note = _load_pure_names(census)
+    pure_names, pure_note, strict_status = _load_pure_names(census)
     report = analyze(registry, census, sorry_db, tree_mtime=_tree_lean_max_mtime(),
-                     pure_names=pure_names, pure_note=pure_note)
+                     pure_names=pure_names, pure_note=pure_note,
+                     strict_status=strict_status)
     try:
         with open(REPORT_PATH, "w", encoding="utf-8") as fh:
             json.dump(report, fh, indent=2)
@@ -506,6 +548,14 @@ def self_test() -> int:
     check("fresh-wired", analyze(reg3, dict(census3, lean_max_mtime=100.0), None,
                                  tree_mtime=200.0)["census_fresh"] is False,
           "analyze() records census_fresh from the tree mtime it is given")
+    strict_res = analyze(
+        reg3, dict(census3, lean_max_mtime=100.0), None, tree_mtime=100.0,
+        strict_status={"current": False, "status": "unverified", "reasons": ["binding drift"]})
+    check("strict-status-wired",
+          strict_res["census_fresh"] is False
+          and strict_res["census_status"] == "unverified"
+          and strict_res["census_reasons"] == ["binding drift"],
+          "strict census_status overrides mtime equality when unverified")
 
     # ── s905: registry-consistency advisory (census-based) ─────────────────
     reg4 = {"axioms": [{"name": "bad_axiom"}, {"name": "ghost_axiom"}]}

@@ -91,6 +91,51 @@ class CensusFreshness(unittest.TestCase):
         self.assertEqual(state['queries'], 0)
         self.assertNotEqual(code, 0)
 
+    def test_strict_census_status_gates_stage1_when_present(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / 'PhysProof/A.lean'
+            source.parent.mkdir()
+            source.write_text('theorem a : True := True.intro\n')
+            ilean = root / 'PhysProof/A.ilean'
+            ilean.write_text('{}')
+            import os
+            os.utime(source, (10, 10))
+            os.utime(ilean, (11, 11))
+            di = root / '.decl-index.json'
+            di.write_text('{}')
+            os.utime(di, (12, 12))
+            out = root / 'out'
+            out.mkdir()
+            state = {'strict_current': False, 'queries': 0}
+            census = SimpleNamespace(
+                lean_max_mtime=lambda: 10,
+                load_cache=lambda: {}, load_pure=lambda: {},
+                cache_pair_usable=lambda *args: True,
+                census_status=lambda *args, **kwargs: {
+                    'current': state['strict_current'],
+                    'status': 'current' if state['strict_current'] else 'unverified',
+                    'reasons': [] if state['strict_current'] else ['binding mismatch'],
+                },
+            )
+            def run(cmd, **kwargs):
+                if any('axiom-closure-census.py' in str(arg) for arg in cmd):
+                    state['queries'] += 1
+                    state['strict_current'] = True
+                    return SimpleNamespace(returncode=0, stdout='census refreshed', stderr='')
+                return SimpleNamespace(returncode=0, stdout='head', stderr='')
+            a = SimpleNamespace(args=SimpleNamespace(modules_prefix=[], allow_stale=True,
+                out=str(out), force=False, stars=2), report={}, timer=SimpleNamespace(stage=lambda x: None))
+            with patch.object(atlas, 'ROOT', str(root)), patch.object(atlas, 'ILEAN_ROOT', str(root)), \
+                 patch.object(atlas, 'lean_files', return_value=['PhysProof/A.lean']), \
+                 patch.object(atlas, 'import_script', return_value=census), \
+                 patch.object(atlas, 'compute_inputs_sha', return_value='same'), \
+                 patch.object(atlas.subprocess, 'run', side_effect=run):
+                atlas.stage1_freshness(a)
+            self.assertEqual(state['queries'], 1)
+            self.assertTrue(a.report['stage1']['censusRebuilt'])
+            self.assertEqual(a.report['stage1']['censusStatus'], 'current')
+
 
 class FileProvenance(unittest.TestCase):
     def test_commit_display_uses_timestamp_and_only_explicit_session(self):
