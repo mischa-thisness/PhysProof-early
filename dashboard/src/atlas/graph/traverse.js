@@ -7,9 +7,9 @@
 // count, maxDepth, touchedStars}. Mask weights: 255 = the node itself,
 // 200 = touched, 0 = untouched. ≤ 2 ms at 10k nodes.
 //
-// computeFrontier(atlas): the "ready to be closed" pass — one sweep over the
+// computeFrontier(atlas): a candidate-planning pass — one sweep over the
 // forward CSR, see below.
-import { STATUS } from '../data/format.js';
+import { STATUS, TRUST } from '../data/format.js';
 
 export function bfs(atlas, start, dir, opts) {
   opts = opts || {};
@@ -53,36 +53,36 @@ export function bfs(atlas, start, dir, opts) {
 }
 
 // ---------------------------------------------------------------- frontier
-// computeFrontier(atlas) → Uint8Array(N), 1 = "closable today".
+// computeFrontier(atlas) → Uint8Array(N), 1 = a candidate for dependency review.
+// A selected unfinished/assumption-carrying statement qualifies only when all
+// recorded direct dependencies have both an eligible status and a known
+// kernel-pure axiom closure. A definition-like status alone says nothing about
+// its closure. Missing census/graph evidence never establishes readiness.
 //
-// This is leanblueprint's `can_prove` in PhysProof's vocabulary: a statement is
-// on the frontier when it is NOT yet proved from the bedrock alone, but every
-// prerequisite it names already IS. Nothing between it and the bedrock is
-// missing — only the proof itself.
-//
-//   frontier(i)  ⇔  status(i) ∉ {KERNEL_PURE, DEF, STRUCTURE, INSTANCE,
-//                                OPAQUE, OTHER, bedrock}
-//                ∧  every out-edge target is KERNEL_PURE or definition-like
-//
-// A node with zero dependency edges counts only when it is a genuine open item
-// (SORRY_OPEN or an axiom-carrier): a leaf definition is not "ready to close",
-// it is already done. Bedrock nodes are excluded — they are the ground, not
-// work. One pass over the CSR; O(N + E).
+// Compiler reference edges are not a complete list of logical prerequisites;
+// this filter proves neither statement validity nor feasibility. Zero-edge
+// candidates remain restricted to open sorrys and axiom carriers. One pass
+// over the CSR; O(N + E).
 const PURE_LIKE = new Set([STATUS.KERNEL_PURE, STATUS.DEF, STATUS.STRUCTURE, STATUS.INSTANCE, STATUS.OPAQUE, STATUS.OTHER, STATUS.BEDROCK_STAR, STATUS.BEDROCK_PLATE]);
-const OPEN_LIKE = new Set([STATUS.SORRY_OPEN, STATUS.SORRY_TAINTED, STATUS.CARRIES_AXIOM, STATUS.AXIOM_DISCHARGED, STATUS.CONDITIONAL_FORM, STATUS.VACUOUS, STATUS.COMPILER_TRUSTED, STATUS.UNCENSUSED]);
+const OPEN_LIKE = new Set([STATUS.SORRY_OPEN, STATUS.SORRY_TAINTED, STATUS.CARRIES_AXIOM, STATUS.AXIOM_DISCHARGED, STATUS.CONDITIONAL_FORM, STATUS.VACUOUS, STATUS.COMPILER_TRUSTED]);
 
 export function computeFrontier(atlas) {
   const S = atlas.S, N = atlas.N, nDecl = atlas.nDecl;
   const out = new Uint8Array(N);
+  if (!S || !S.STAT || S.STAT.length < N || !S.TRST || S.TRST.length < N
+    || !S.EOFF || S.EOFF.length < nDecl + 1 || !S.ETGT) return out;
   for (let i = 0; i < nDecl; i++) {
     const st = S.STAT[i];
     if (!OPEN_LIKE.has(st)) continue;              // already done, or an axiom by choice
+    if (!Number.isInteger(S.TRST[i]) || S.TRST[i] < TRUST.KERNEL_PURE || S.TRST[i] > TRUST.UNSTRATIFIED) continue;
+    const start = S.EOFF[i], end = S.EOFF[i + 1];
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end < start || end > S.ETGT.length) continue;
     let allPure = true, deps = 0;
-    for (let j = S.EOFF[i]; j < S.EOFF[i + 1]; j++) {
+    for (let j = start; j < end; j++) {
       const t = S.ETGT[j];
-      if (t >= N) continue;
+      if (!Number.isInteger(t) || t < 0 || t >= N) { allPure = false; break; }
       deps++;
-      if (!PURE_LIKE.has(S.STAT[t])) { allPure = false; break; }
+      if (!PURE_LIKE.has(S.STAT[t]) || S.TRST[t] !== TRUST.KERNEL_PURE) { allPure = false; break; }
     }
     if (!allPure) continue;
     if (deps === 0 && !(st === STATUS.SORRY_OPEN || st === STATUS.CARRIES_AXIOM)) continue;

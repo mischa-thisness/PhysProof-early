@@ -342,9 +342,12 @@ export function createLegend(el, atlas, opts) {
     }
 
     // ---- frontier: the lens the drawing exists to motivate
-    const gF = document.createElement('div'); gF.className = 'a-leg-group'; gF.textContent = 'Ready to be closed';
+    const gF = document.createElement('div'); gF.className = 'a-leg-group'; gF.textContent = 'Frontier candidates';
     body.appendChild(gF);
-    body.appendChild(staticRow('disc', pal.css.frontier || pal.css.text2, 'every prerequisite is already proved — closable today', frontierN));
+    body.appendChild(staticRow('disc', pal.css.frontier || pal.css.text2, 'recorded direct dependencies have kernel-pure closures', frontierN));
+    const frontierNote = document.createElement('div'); frontierNote.className = 'a-leg-note';
+    frontierNote.textContent = 'Candidates need statement and dependency review. Recorded edges do not establish complete prerequisites or proof feasibility.';
+    body.appendChild(frontierNote);
 
     const g2 = document.createElement('div'); g2.className = 'a-leg-group'; g2.textContent = 'Continents';
     body.appendChild(g2);

@@ -403,7 +403,7 @@ console.log('using flag set: ' + chosen.name);
       `dwg=${JSON.stringify(bp.dwg)} scale=${JSON.stringify(bp.scale)} rev=${JSON.stringify(bp.rev)} rows=${bp.rowsNonEmpty}`);
     check('technical drawing keeps its legend on the sheet', bp.legendVisible && bp.legendText > 200, `visible=${bp.legendVisible} chars=${bp.legendText}`);
     check('general notes are on the sheet', bp.notesVisible && bp.notesText > 200, `visible=${bp.notesVisible} chars=${bp.notesText}`);
-    check('frontier count > 0', bp.frontier > 0, `${bp.frontier} statements closable today`, manifest.counts.decls < 100);
+    check('frontier count > 0', bp.frontier > 0, `${bp.frontier} dependency-review candidates`, manifest.counts.decls < 100);
     check('at least one dimension figure drawn', (bp.kinds.dim || 0) >= 1, JSON.stringify(bp.kinds));
     check('zone grid names the bedrock core', bp.zoneOfOrigin === 'BEDROCK/0', String(bp.zoneOfOrigin));
     if (Array.isArray(manifest.callouts) && manifest.callouts.length) {
