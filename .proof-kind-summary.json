@@ -1,16 +1,8 @@
 {
-  "generated": "2026-11-01T16:50:38.924560+00:00",
-  "census_current": false,
-  "census_generated": "2026-10-26T01:15:31.236715+00:00",
-  "census_reasons": [
-    "incomplete input inventory",
-    "source/pins/dependencies/toolchain/artifact content binding differs or is absent",
-    "invalid or inconsistent census/pure payload",
-    "census sibling content ID mismatch",
-    "incomplete compiled declaration/module coverage",
-    "pure declarations lack exact declaring modules",
-    "954 .lean newer than its .ilean, 0 missing .ileans"
-  ],
+  "generated": "2026-11-01T19:16:35.777551+00:00",
+  "census_current": true,
+  "census_generated": "2026-11-01T19:15:03.537788+00:00",
+  "census_reasons": [],
   "counts": {
     "genuine": 567,
     "specified": 21,
@@ -19,7 +11,7 @@
     "warrant_empty": 0,
     "inhabitation_only": 7,
     "sorry_transitive": 7,
-    "stale": 159,
+    "stale": 158,
     "stuck": 0,
     "ready": 0,
     "blocked": 0,
@@ -34,7 +26,7 @@
     "warrant_empty": 0,
     "inhabitation_only": 7,
     "sorry_transitive": 7,
-    "stale": 159,
+    "stale": 158,
     "stuck": 0,
     "ready": 0,
     "blocked": 0,
@@ -42,7 +34,7 @@
     "other": 32
   },
   "proof_form_headline_done": 650,
-  "evidence_status": "unverified",
+  "evidence_status": "partially-unverified",
   "counts_complete": false,
   "confirmed_headline_done": null,
   "confirmed_genuine_count": null,
@@ -51,11 +43,11 @@
   "honest_genuine_count_scope": "Legacy raw source-form genuine residual; not an axiom-free or kernel-verified claim.",
   "confirmed_genuine_count_scope": "Source-form genuine with only standard axioms in the current compiled census; not independent replay.",
   "kernel_certification": "not-assessed-by-classifier",
-  "unverified_done_count": 650,
+  "unverified_done_count": 5,
   "incomplete_done_count": 0,
-  "census_impure_genuine_count": 0,
+  "census_impure_genuine_count": 62,
   "source_to_artifact_correspondence": "not-established-by-census",
-  "total_declarations": 866,
+  "total_declarations": 865,
   "honest_genuine_count": 567,
   "headline_done": 650,
   "warrant_empty_excluded": 0,
@@ -70,7 +62,7 @@
     "typeCheck_rm_simulable",
     "yang_mills_continuum_limit_unconditional"
   ],
-  "stale_excluded": 159,
+  "stale_excluded": 158,
   "duplicate_entries_skipped": 0,
   "vacuous_detail": [
     {

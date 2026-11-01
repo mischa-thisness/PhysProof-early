@@ -1,22 +1,24 @@
 {
- "generated": "2026-09-28T00:15:26.877594+00:00",
- "genuine_done_total": 554,
- "pure": 458,
- "impure": 91,
+ "generated": "2026-11-01T19:16:54.543045+00:00",
+ "census_current": true,
+ "evidence_status": "partially-unverified",
+ "counts_complete": false,
+ "confirmed_pure_count": null,
+ "confirmed_impure_count": null,
+ "census_reasons": [],
+ "source_to_artifact_correspondence": "not-established-by-census",
+ "genuine_done_total": 567,
+ "unknown": 0,
+ "pure": 500,
+ "impure": 62,
  "unresolved": 5,
  "impure_by_bucket": {
-  "project-axiom": 82,
+  "project-axiom": 53,
   "native_decide": 9
  },
  "axiom_hits": {
-  "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 12,
   "PhysProof.LieAlgValued2FormIsSmooth.placeholder": 11,
   "PhysProof.compact_simple_classification": 10,
-  "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 10,
-  "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 10,
-  "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 10,
-  "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 10,
-  "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 7,
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_00._native.native_decide.ax_1_1": 7,
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_01._native.native_decide.ax_1_1": 7,
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_10._native.native_decide.ax_1_1": 7,
@@ -31,53 +33,28 @@
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_11._native.native_decide.ax_1_1": 7,
   "PhysProof.LCQFT.CausallyConvexM.placeholder": 6,
   "PhysProof.LCQFT.PreservesOrientationM.placeholder": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": 6,
   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": 6,
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": 6,
   "PhysProof.LieGroupRepIsSmooth.placeholder": 5,
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_nonzero_tail._native.native_decide.ax_1_1": 5,
   "PhysProof.LieAlgValued1FormIsSmooth.placeholder": 5,
-  "PhysProof.Spin10": 4,
-  "PhysProof.Spin10.instGroup": 4,
   "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1": 4,
   "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1": 4,
   "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1": 4,
   "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1": 4,
   "PhysProof.constructive_yang_mills_existence_axiom": 4,
-  "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom": 4,
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail._native.native_decide.ax_1_1": 3,
   "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": 3,
   "PhysProof.Constructive.mathlib_debt_limit_temperedness": 3,
-  "PhysProof.Spin10.instCompactSimpleLieGroup": 3,
-  "PhysProof.Spin10.instTopologicalSpace": 3,
   "PhysProof.ReflPos.OSHamiltonian_axiom": 2,
   "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": 2,
-  "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gaugeElement_inv_continuous_axiom": 2,
-  "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder": 2,
   "PhysProof.inclPS_Spin10": 2,
   "PhysProof.inclSU5_Spin10": 2,
   "_private.PhysProof.Physics.GUT.Spin10Model.0.PhysProof.baez_huerta_commutative_axiom": 2,
-  "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.son_simple_axiom": 1,
-  "_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom": 1,
-  "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom": 1,
-  "PhysProof.stones_theorem_bijection_nontrivial_axiom": 1,
-  "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": 1,
   "PhysProof.borchers_wightman_hk_gap_transfer": 1,
   "PhysProof.borchers_wightman_hk_net": 1,
   "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": 1,
   "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom": 1,
+  "PhysProof.RiemannHypothesis.riemann_hypothesis_axiom": 1,
   "PhysProof.cubitt_perez_wolf_encoding": 1,
   "PhysProof.cubitt_perez_wolf_encoding_computable": 1,
   "PhysProof.cubitt_perez_wolf_encoding_halting": 1
@@ -86,7 +63,7 @@
   {
    "name": "theorem gapDetectorBitmap_correct",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-   "line": 489,
+   "line": 486,
    "full_name": "PhysProof.gapDetectorBitmap_correct",
    "axioms": [
     "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
@@ -116,7 +93,7 @@
   {
    "name": "theorem unary_bitmap_agree",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-   "line": 644,
+   "line": 641,
    "full_name": "PhysProof.unary_bitmap_agree",
    "axioms": [
     "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
@@ -146,7 +123,7 @@
   {
    "name": "theorem bitmap_nonzero_any_tail",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-   "line": 863,
+   "line": 861,
    "full_name": "PhysProof.bitmap_nonzero_any_tail",
    "axioms": [
     "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
@@ -175,7 +152,7 @@
   {
    "name": "theorem bitmap_nonzero_tail_eq_canonical",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-   "line": 733,
+   "line": 731,
    "full_name": "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.bitmap_nonzero_tail_eq_canonical",
    "axioms": [
     "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
@@ -202,279 +179,9 @@
    "levels": {}
   },
   {
-   "name": "def freeScalarField",
-   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-   "line": 1195,
-   "full_name": "PhysProof.freeScalarField",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": 2
-   }
-  },
-  {
-   "name": "theorem OS_reconstruction_unconditional",
-   "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-   "line": 1552,
-   "full_name": "PhysProof.OS_reconstruction_unconditional",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": 2
-   }
-  },
-  {
-   "name": "theorem freeScalarField_isWightman",
-   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-   "line": 1379,
-   "full_name": "PhysProof.freeScalarField_isWightman",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": 2
-   }
-  },
-  {
-   "name": "theorem freeScalarField_massGap",
-   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-   "line": 1447,
-   "full_name": "PhysProof.freeScalarField_massGap",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": 2
-   }
-  },
-  {
-   "name": "theorem freeScalarField_twoPoint",
-   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-   "line": 1502,
-   "full_name": "PhysProof.freeScalarField_twoPoint",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": 2
-   }
-  },
-  {
-   "name": "theorem hydrogen_hamiltonian_selfadjoint_unconditional",
-   "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-   "line": 449,
-   "full_name": "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": 2
-   }
-  },
-  {
    "name": "theorem bitmapScanLoop_postState",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-   "line": 583,
+   "line": 581,
    "full_name": "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.bitmapScanLoop_postState",
    "axioms": [
     "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_00._native.native_decide.ax_1_1",
@@ -498,7 +205,7 @@
   {
    "name": "theorem scanBody_inputBuf_ext",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-   "line": 262,
+   "line": 260,
    "full_name": "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.scanBody_inputBuf_ext",
    "axioms": [
     "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_00._native.native_decide.ax_1_1",
@@ -522,7 +229,7 @@
   {
    "name": "theorem scanBody_stateEq",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-   "line": 94,
+   "line": 92,
    "full_name": "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.scanBody_stateEq",
    "axioms": [
     "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_00._native.native_decide.ax_1_1",
@@ -546,14 +253,9 @@
   {
    "name": "theorem grand_unified_proof_spin10_unconditional",
    "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 673,
+   "line": 699,
    "full_name": "PhysProof.grand_unified_proof_spin10_unconditional",
    "axioms": [
-    "PhysProof.Spin10",
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
-    "PhysProof.Spin10.instGroup",
-    "PhysProof.Spin10.instTopologicalSpace",
-    "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
     "PhysProof.compact_simple_classification",
     "PhysProof.constructive_yang_mills_existence_axiom",
     "PhysProof.inclPS_Spin10",
@@ -564,7 +266,6 @@
     "project-axiom"
    ],
    "levels": {
-    "PhysProof.Spin10": 3,
     "PhysProof.compact_simple_classification": 3,
     "PhysProof.constructive_yang_mills_existence_axiom": 2,
     "PhysProof.inclPS_Spin10": 3,
@@ -575,14 +276,9 @@
   {
    "name": "theorem grand_unified_proof_spin10",
    "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 401,
+   "line": 427,
    "full_name": "PhysProof.grand_unified_proof_spin10",
    "axioms": [
-    "PhysProof.Spin10",
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
-    "PhysProof.Spin10.instGroup",
-    "PhysProof.Spin10.instTopologicalSpace",
-    "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
     "PhysProof.compact_simple_classification",
     "PhysProof.inclPS_Spin10",
     "PhysProof.inclSU5_Spin10",
@@ -592,7 +288,6 @@
     "project-axiom"
    ],
    "levels": {
-    "PhysProof.Spin10": 3,
     "PhysProof.compact_simple_classification": 3,
     "PhysProof.inclPS_Spin10": 3,
     "PhysProof.inclSU5_Spin10": 3,
@@ -600,281 +295,9 @@
    }
   },
   {
-   "name": "theorem mass_gap_universality_unconditional",
-   "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 717,
-   "full_name": "PhysProof.mass_gap_universality_unconditional",
-   "axioms": [
-    "PhysProof.Spin10",
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
-    "PhysProof.Spin10.instGroup",
-    "PhysProof.Spin10.instTopologicalSpace",
-    "PhysProof.compact_simple_classification",
-    "PhysProof.constructive_yang_mills_existence_axiom",
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "PhysProof.Spin10": 3,
-    "PhysProof.compact_simple_classification": 3,
-    "PhysProof.constructive_yang_mills_existence_axiom": 2,
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 2
-   }
-  },
-  {
-   "name": "def fermionSectorCore",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 2250,
-   "full_name": "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionSectorCore",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "def fermionicCreationComponent",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 5907,
-   "full_name": "PhysProof.FermiFockSpace.fermionicCreationComponent",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "def vacuum",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 2463,
-   "full_name": "PhysProof.FermiFockSpace.vacuum",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "instance FermionNParticleSpace.instCompleteSpace",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 2374,
-   "full_name": "PhysProof.FermionNParticleSpace.instCompleteSpace",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "instance FermionNParticleSpace.instInnerProductSpace",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 2369,
-   "full_name": "PhysProof.FermionNParticleSpace.instInnerProductSpace",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 2364,
-   "full_name": "PhysProof.FermionNParticleSpace.instNormedAddCommGroup",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "instance instCompleteSpace",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 2439,
-   "full_name": "PhysProof.FermiFockSpace.instCompleteSpace",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "instance instNormedAddCommGroup",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 2422,
-   "full_name": "PhysProof.FermiFockSpace.instNormedAddCommGroup",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "theorem car",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 7620,
-   "full_name": "PhysProof.FermiFockSpace.car",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "theorem pauli_exclusion",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 7699,
-   "full_name": "PhysProof.FermiFockSpace.pauli_exclusion",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul",
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt": 4,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul": 2,
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_\u03b9Multi": 4
-   }
-  },
-  {
-   "name": "theorem grand_unified_bootstrap_unconditional",
-   "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 795,
-   "full_name": "PhysProof.grand_unified_bootstrap_unconditional",
-   "axioms": [
-    "PhysProof.compact_simple_classification",
-    "PhysProof.constructive_yang_mills_existence_axiom",
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "PhysProof.compact_simple_classification": 3,
-    "PhysProof.constructive_yang_mills_existence_axiom": 2,
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 2
-   }
-  },
-  {
-   "name": "theorem grand_unified_proof_su5_unconditional",
-   "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 619,
-   "full_name": "PhysProof.grand_unified_proof_su5_unconditional",
-   "axioms": [
-    "PhysProof.compact_simple_classification",
-    "PhysProof.constructive_yang_mills_existence_axiom",
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "PhysProof.compact_simple_classification": 3,
-    "PhysProof.constructive_yang_mills_existence_axiom": 2,
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 2
-   }
-  },
-  {
    "name": "theorem spectral_gap_halting_reduction_unconditional",
    "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-   "line": 995,
+   "line": 1005,
    "full_name": "PhysProof.spectral_gap_halting_reduction_unconditional",
    "axioms": [
     "PhysProof.cubitt_perez_wolf_encoding",
@@ -905,52 +328,37 @@
    "levels": {}
   },
   {
-   "name": "instance instGroup",
-   "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-   "line": 357,
-   "full_name": "PhysProof.Spin10.instGroup",
-   "axioms": [
-    "PhysProof.Spin10",
-    "PhysProof.Spin10.instGroup"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "PhysProof.Spin10": 3
-   }
-  },
-  {
-   "name": "theorem gaugeEquivalent_equiv",
-   "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-   "line": 519,
-   "full_name": "PhysProof.gaugeEquivalent_equiv",
-   "axioms": [
-    "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
-    "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gaugeElement_inv_continuous_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gaugeElement_inv_continuous_axiom": 2
-   }
-  },
-  {
-   "name": "theorem grand_unified_proof_su5",
+   "name": "theorem grand_unified_bootstrap_unconditional",
    "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 333,
-   "full_name": "PhysProof.grand_unified_proof_su5",
+   "line": 821,
+   "full_name": "PhysProof.grand_unified_bootstrap_unconditional",
    "axioms": [
     "PhysProof.compact_simple_classification",
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
+    "PhysProof.constructive_yang_mills_existence_axiom"
    ],
    "buckets": [
     "project-axiom"
    ],
    "levels": {
     "PhysProof.compact_simple_classification": 3,
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 2
+    "PhysProof.constructive_yang_mills_existence_axiom": 2
+   }
+  },
+  {
+   "name": "theorem grand_unified_proof_su5_unconditional",
+   "file": "PhysProof/Targets/GrandUnification.lean",
+   "line": 645,
+   "full_name": "PhysProof.grand_unified_proof_su5_unconditional",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "buckets": [
+    "project-axiom"
+   ],
+   "levels": {
+    "PhysProof.compact_simple_classification": 3,
+    "PhysProof.constructive_yang_mills_existence_axiom": 2
    }
   },
   {
@@ -970,7 +378,7 @@
   {
    "name": "theorem lattice_to_wightman_unconditional_strong",
    "file": "PhysProof/Targets/MassGapFromLattice.lean",
-   "line": 1640,
+   "line": 1796,
    "full_name": "PhysProof.lattice_to_wightman_unconditional_strong",
    "axioms": [
     "PhysProof.compact_simple_classification",
@@ -987,7 +395,7 @@
   {
    "name": "theorem localFieldStrength_eq_dA_plus_AwedgeA",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 512,
+   "line": 510,
    "full_name": "PhysProof.localFieldStrength_eq_dA_plus_AwedgeA",
    "axioms": [
     "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
@@ -997,6 +405,23 @@
     "project-axiom"
    ],
    "levels": {}
+  },
+  {
+   "name": "theorem mass_gap_universality_unconditional",
+   "file": "PhysProof/Targets/GrandUnification.lean",
+   "line": 743,
+   "full_name": "PhysProof.mass_gap_universality_unconditional",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "buckets": [
+    "project-axiom"
+   ],
+   "levels": {
+    "PhysProof.compact_simple_classification": 3,
+    "PhysProof.constructive_yang_mills_existence_axiom": 2
+   }
   },
   {
    "name": "theorem minkowski_recovers_poincare",
@@ -1057,7 +482,7 @@
   {
    "name": "theorem thermodynamic_limit_exists_unconditional",
    "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-   "line": 1494,
+   "line": 1563,
    "full_name": "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
    "axioms": [
     "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
@@ -1074,7 +499,7 @@
   {
    "name": "theorem thermodynamic_limit_preserves_OS_unconditional",
    "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-   "line": 1518,
+   "line": 1587,
    "full_name": "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
    "axioms": [
     "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
@@ -1091,7 +516,7 @@
   {
    "name": "theorem thermodynamic_limit_preserves_gap_unconditional",
    "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-   "line": 1542,
+   "line": 1611,
    "full_name": "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional",
    "axioms": [
     "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
@@ -1108,7 +533,7 @@
   {
    "name": "theorem wightman_to_haagKastler_unconditional",
    "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-   "line": 882,
+   "line": 1327,
    "full_name": "PhysProof.wightman_to_haagKastler_unconditional",
    "axioms": [
     "PhysProof.borchers_wightman_hk_gap_transfer",
@@ -1125,7 +550,7 @@
   {
    "name": "def CurvatureForm",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 369,
+   "line": 367,
    "full_name": "PhysProof.CurvatureForm",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1136,24 +561,9 @@
    "levels": {}
   },
   {
-   "name": "def GaugeTransformation.inv'",
-   "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-   "line": 231,
-   "full_name": "PhysProof.GaugeTransformation.inv'",
-   "axioms": [
-    "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gaugeElement_inv_continuous_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gaugeElement_inv_continuous_axiom": 2
-   }
-  },
-  {
    "name": "def IsAntiSelfDualBundle",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 747,
+   "line": 745,
    "full_name": "PhysProof.IsAntiSelfDualBundle",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1166,7 +576,7 @@
   {
    "name": "def IsSelfDualBundle",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 734,
+   "line": 732,
    "full_name": "PhysProof.IsSelfDualBundle",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1179,7 +589,7 @@
   {
    "name": "def IsYangMillsBundle",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 716,
+   "line": 714,
    "full_name": "PhysProof.IsYangMillsBundle",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1192,7 +602,7 @@
   {
    "name": "def OSHamiltonian",
    "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-   "line": 555,
+   "line": 600,
    "full_name": "PhysProof.ReflPos.OSHamiltonian",
    "axioms": [
     "PhysProof.ReflPos.OSHamiltonian_axiom"
@@ -1207,7 +617,7 @@
   {
    "name": "def OS_Hamiltonian",
    "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-   "line": 1480,
+   "line": 1496,
    "full_name": "PhysProof.OS_Hamiltonian",
    "axioms": [
     "PhysProof.ReflPos.OSHamiltonian_axiom"
@@ -1222,7 +632,7 @@
   {
    "name": "def adjointRep",
    "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-   "line": 642,
+   "line": 657,
    "full_name": "PhysProof.adjointRep",
    "axioms": [
     "PhysProof.LieGroupRepIsSmooth.placeholder"
@@ -1233,24 +643,9 @@
    "levels": {}
   },
   {
-   "name": "def annihilation",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 4508,
-   "full_name": "PhysProof.BoseFockSpace.annihilation",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2
-   }
-  },
-  {
    "name": "def antiFundamentalRepSU",
    "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-   "line": 1115,
+   "line": 1130,
    "full_name": "PhysProof.antiFundamentalRepSU",
    "axioms": [
     "PhysProof.LieGroupRepIsSmooth.placeholder"
@@ -1263,7 +658,7 @@
   {
    "name": "def classicalMedium",
    "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-   "line": 192,
+   "line": 190,
    "full_name": "PhysProof.ConstructorTheory.classicalMedium",
    "axioms": [
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder"
@@ -1276,7 +671,7 @@
   {
    "name": "def covariantExteriorDerivative",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 561,
+   "line": 559,
    "full_name": "PhysProof.covariantExteriorDerivative",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1287,24 +682,9 @@
    "levels": {}
   },
   {
-   "name": "def creation",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 4478,
-   "full_name": "PhysProof.BoseFockSpace.creation",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2
-   }
-  },
-  {
    "name": "def fiveBarRep",
    "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-   "line": 510,
+   "line": 514,
    "full_name": "PhysProof.fiveBarRep",
    "axioms": [
     "PhysProof.LieGroupRepIsSmooth.placeholder"
@@ -1315,9 +695,24 @@
    "levels": {}
   },
   {
+   "name": "def freeScalarField",
+   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+   "line": 2346,
+   "full_name": "PhysProof.freeScalarField",
+   "axioms": [
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+   ],
+   "buckets": [
+    "project-axiom"
+   ],
+   "levels": {
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2
+   }
+  },
+  {
    "name": "def fundamentalRepSU",
    "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-   "line": 715,
+   "line": 730,
    "full_name": "PhysProof.fundamentalRepSU",
    "axioms": [
     "PhysProof.LieGroupRepIsSmooth.placeholder"
@@ -1330,7 +725,7 @@
   {
    "name": "def gaugeActionOnConnection",
    "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-   "line": 428,
+   "line": 438,
    "full_name": "PhysProof.gaugeActionOnConnection",
    "axioms": [
     "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
@@ -1343,7 +738,7 @@
   {
    "name": "def localFieldStrength",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 472,
+   "line": 470,
    "full_name": "PhysProof.localFieldStrength",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1356,7 +751,7 @@
   {
    "name": "def localGaugePotential",
    "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-   "line": 525,
+   "line": 524,
    "full_name": "PhysProof.ConnectionForm.localGaugePotential",
    "axioms": [
     "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
@@ -1367,84 +762,9 @@
    "levels": {}
   },
   {
-   "name": "def spectralPVM",
-   "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-   "line": 592,
-   "full_name": "PhysProof.spectralPVM",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom": 2
-   }
-  },
-  {
-   "name": "instance SOSimple",
-   "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-   "line": 3193,
-   "full_name": "PhysProof.SOSimple",
-   "axioms": [
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.son_simple_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.son_simple_axiom": 2
-   }
-  },
-  {
-   "name": "instance instCompactSimpleLieGroupSU",
-   "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-   "line": 3106,
-   "full_name": "PhysProof.instCompactSimpleLieGroupSU",
-   "axioms": [
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 2
-   }
-  },
-  {
-   "name": "instance instCompactSimpleSU3",
-   "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 290,
-   "full_name": "PhysProof.instCompactSimpleSU3",
-   "axioms": [
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 2
-   }
-  },
-  {
-   "name": "instance instCompactSimpleSU5",
-   "file": "PhysProof/Targets/GrandUnification.lean",
-   "line": 295,
-   "full_name": "PhysProof.instCompactSimpleSU5",
-   "axioms": [
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": 2
-   }
-  },
-  {
    "name": "theorem CurvatureForm.equivariant",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 441,
+   "line": 439,
    "full_name": "PhysProof.CurvatureForm.equivariant",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1457,7 +777,7 @@
   {
    "name": "theorem CurvatureForm.is_horizontal",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 417,
+   "line": 415,
    "full_name": "PhysProof.CurvatureForm.is_horizontal",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1468,24 +788,39 @@
    "levels": {}
   },
   {
-   "name": "theorem annihilationComponent_adjoint",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 3035,
-   "full_name": "PhysProof.BoseFockSpace.annihilationComponent_adjoint",
+   "name": "theorem OS_reconstruction_unconditional",
+   "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+   "line": 1569,
+   "full_name": "PhysProof.OS_reconstruction_unconditional",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ],
    "buckets": [
     "project-axiom"
    ],
    "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2
+   }
+  },
+  {
+   "name": "theorem berryKeatingOperatorExistenceProperty",
+   "file": "PhysProof/Targets/RiemannHypothesis.lean",
+   "line": 957,
+   "full_name": "PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty",
+   "axioms": [
+    "PhysProof.RiemannHypothesis.riemann_hypothesis_axiom"
+   ],
+   "buckets": [
+    "project-axiom"
+   ],
+   "levels": {
+    "PhysProof.RiemannHypothesis.riemann_hypothesis_axiom": 4
    }
   },
   {
    "name": "theorem bianchi_identity_bundle",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 603,
+   "line": 601,
    "full_name": "PhysProof.bianchi_identity_bundle",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1498,7 +833,7 @@
   {
    "name": "theorem bitmap_correct_nonzero_tail",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-   "line": 1284,
+   "line": 1282,
    "full_name": "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_nonzero_tail",
    "axioms": [
     "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_nonzero_tail._native.native_decide.ax_1_1"
@@ -1511,7 +846,7 @@
   {
    "name": "theorem bitmap_correct_zero_tail",
    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-   "line": 1264,
+   "line": 1262,
    "full_name": "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail",
    "axioms": [
     "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail._native.native_decide.ax_1_1"
@@ -1522,69 +857,54 @@
    "levels": {}
   },
   {
-   "name": "theorem cameron_martin",
-   "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-   "line": 868,
-   "full_name": "PhysProof.cameron_martin",
+   "name": "theorem freeScalarField_isWightman",
+   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+   "line": 2549,
+   "full_name": "PhysProof.freeScalarField_isWightman",
    "axioms": [
-    "_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ],
    "buckets": [
     "project-axiom"
    ],
    "levels": {
-    "_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom": 2
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2
    }
   },
   {
-   "name": "theorem ccr",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 5210,
-   "full_name": "PhysProof.BoseFockSpace.ccr",
+   "name": "theorem freeScalarField_massGap",
+   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+   "line": 2626,
+   "full_name": "PhysProof.freeScalarField_massGap",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ],
    "buckets": [
     "project-axiom"
    ],
    "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2
    }
   },
   {
-   "name": "theorem ccr",
-   "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-   "line": 274,
-   "full_name": "PhysProof.BoseFockSpace.ccr",
+   "name": "theorem freeScalarField_twoPoint",
+   "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+   "line": 2666,
+   "full_name": "PhysProof.freeScalarField_twoPoint",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ],
    "buckets": [
     "project-axiom"
    ],
    "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2
-   }
-  },
-  {
-   "name": "theorem creation_adjoint",
-   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-   "line": 4734,
-   "full_name": "PhysProof.BoseFockSpace.creation_adjoint",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": 2
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2
    }
   },
   {
    "name": "theorem fundamentalRepSU_irreducible",
    "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-   "line": 1067,
+   "line": 1082,
    "full_name": "PhysProof.fundamentalRepSU_irreducible",
    "axioms": [
     "PhysProof.LieGroupRepIsSmooth.placeholder"
@@ -1595,9 +915,52 @@
    "levels": {}
   },
   {
+   "name": "theorem gaugeEquivalent_equiv",
+   "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+   "line": 529,
+   "full_name": "PhysProof.gaugeEquivalent_equiv",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ],
+   "buckets": [
+    "project-axiom"
+   ],
+   "levels": {}
+  },
+  {
+   "name": "theorem grand_unified_proof_su5",
+   "file": "PhysProof/Targets/GrandUnification.lean",
+   "line": 355,
+   "full_name": "PhysProof.grand_unified_proof_su5",
+   "axioms": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "buckets": [
+    "project-axiom"
+   ],
+   "levels": {
+    "PhysProof.compact_simple_classification": 3
+   }
+  },
+  {
+   "name": "theorem hydrogen_hamiltonian_selfadjoint_unconditional",
+   "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+   "line": 493,
+   "full_name": "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
+   "axioms": [
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+   ],
+   "buckets": [
+    "project-axiom"
+   ],
+   "levels": {
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": 2
+   }
+  },
+  {
    "name": "theorem lieDim_pos",
    "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-   "line": 886,
+   "line": 890,
    "full_name": "PhysProof.lieDim_pos",
    "axioms": [
     "PhysProof.compact_simple_classification"
@@ -1612,7 +975,7 @@
   {
    "name": "theorem quantum_no_cloning_from_constructors",
    "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-   "line": 269,
+   "line": 267,
    "full_name": "PhysProof.ConstructorTheory.quantum_no_cloning_from_constructors",
    "axioms": [
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder"
@@ -1625,7 +988,7 @@
   {
    "name": "theorem selfDual_is_yangMills",
    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-   "line": 770,
+   "line": 768,
    "full_name": "PhysProof.selfDual_is_yangMills",
    "axioms": [
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
@@ -1636,69 +999,9 @@
    "levels": {}
   },
   {
-   "name": "theorem stones_theorem_unconditional",
-   "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-   "line": 3197,
-   "full_name": "PhysProof.stones_theorem_unconditional",
-   "axioms": [
-    "PhysProof.stones_theorem_bijection_nontrivial_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "PhysProof.stones_theorem_bijection_nontrivial_axiom": 2
-   }
-  },
-  {
-   "name": "theorem transferMatrix_bounded",
-   "file": "PhysProof/Targets/MassGapFromLattice.lean",
-   "line": 1068,
-   "full_name": "PhysProof.transferMatrix_bounded",
-   "axioms": [
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom": 2
-   }
-  },
-  {
-   "name": "theorem transferMatrix_contraction",
-   "file": "PhysProof/Targets/MassGapFromLattice.lean",
-   "line": 1041,
-   "full_name": "PhysProof.transferMatrix_contraction",
-   "axioms": [
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom": 2
-   }
-  },
-  {
-   "name": "theorem transferMatrix_largestEigenvalue_pos",
-   "file": "PhysProof/Targets/MassGapFromLattice.lean",
-   "line": 1164,
-   "full_name": "PhysProof.transferMatrix_largestEigenvalue_pos",
-   "axioms": [
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom": 2
-   }
-  },
-  {
    "name": "theorem transferMatrix_positive_unconditional",
    "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-   "line": 749,
+   "line": 801,
    "full_name": "PhysProof.Constructive.transferMatrix_positive_unconditional",
    "axioms": [
     "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
@@ -1711,39 +1014,9 @@
    }
   },
   {
-   "name": "theorem transferMatrix_secondEigenvalue_pos",
-   "file": "PhysProof/Targets/MassGapFromLattice.lean",
-   "line": 1197,
-   "full_name": "PhysProof.transferMatrix_secondEigenvalue_pos",
-   "axioms": [
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom": 2
-   }
-  },
-  {
-   "name": "theorem universal_approximation_certified_unconditional",
-   "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-   "line": 5733,
-   "full_name": "PhysProof.universal_approximation_certified_unconditional",
-   "axioms": [
-    "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom"
-   ],
-   "buckets": [
-    "project-axiom"
-   ],
-   "levels": {
-    "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": 2
-   }
-  },
-  {
    "name": "theorem yangMills_gauge_invariant_bundle",
    "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-   "line": 493,
+   "line": 503,
    "full_name": "PhysProof.yangMills_gauge_invariant_bundle",
    "axioms": [
     "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
@@ -1756,7 +1029,7 @@
   {
    "name": "theorem yang_mills_it_from_bit",
    "file": "PhysProof/Targets/YangMillsMassGap.lean",
-   "line": 876,
+   "line": 909,
    "full_name": "PhysProof.yang_mills_it_from_bit",
    "axioms": [
     "PhysProof.compact_simple_classification"
@@ -1771,7 +1044,7 @@
   {
    "name": "theorem ym_wightman_from_os",
    "file": "PhysProof/Targets/MassGapFromOS.lean",
-   "line": 668,
+   "line": 682,
    "full_name": "PhysProof.ym_wightman_from_os",
    "axioms": [
     "PhysProof.compact_simple_classification"
