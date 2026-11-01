@@ -21,7 +21,7 @@
 # hang rather than a failure (--summary exits 0 even when it counts errors,
 # so the callers' `|| echo "(envcheck failed)"` branch was effectively dead).
 #
-#   1. ENVCHECK_TIMEOUT (default 900s; 0 = unlimited) bounds every run.
+#   1. ENVCHECK_TIMEOUT (default 1800s; 0 = unlimited) bounds every run.
 #      A timeout reports TIMEOUT — never CLEAN, and never "N ERRORS" either,
 #      which would be a false alarm. Not-verified is not verified-and-broken.
 #   2. A fingerprint cache skips the replay when the verified artifacts are
@@ -51,12 +51,14 @@ FORCE=false
 # the artifacts cannot be fingerprinted. build-progress-observatory.py
 # compares it with the receipt to tell a current replay from a stale one.
 FINGERPRINT_MODE=false
+FINGERPRINT_JSON_MODE=false
 for arg in "$@"; do
     case "$arg" in
         --summary) SUMMARY_MODE=true ;;
         --async)   ASYNC_MODE=true ;;
         --force)   FORCE=true ;;
         --fingerprint) FINGERPRINT_MODE=true ;;
+        --fingerprint-json) FINGERPRINT_JSON_MODE=true ;;
         *) echo "ERROR: unknown envcheck argument: $arg" >&2; exit 2 ;;
     esac
 done
@@ -86,22 +88,24 @@ RESULT_FILE=".envcheck-result"
 PID_FILE=".envcheck.pid"
 LOCK_FILE=".envcheck.lock"
 ASYNC_LOG=".envcheck.log"
-ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-900}"
+ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-1800}"
 # Each checker worker loads a large imported environment. LEAN_NUM_THREADS
 # does not control this separate pool. Keep one worker on the Mac seat and
-# two on Linux. In s932, two workers replayed 634 modules in 575 seconds with
-# a recorded 15 GiB resident high-water mark and no sampled swap; the earlier
-# eight-worker run timed out while using swap. See the source-bound receipt
-# in META/s932-normed-base-integration/whole-replay-result.json. Override this
-# pool explicitly with ENVCHECK_WORKERS when measuring another host.
+# two on Linux as the conservative default (s932: 634 modules in 575s, 15 GiB
+# RSS; 2026-10-31: 1,061 modules in 1,338.4s with ENVCHECK_WORKERS=6 on 24
+# threads). Override explicitly with ENVCHECK_WORKERS (bounded 1..64).
 if [ -z "${ENVCHECK_WORKERS:-}" ]; then
     case "$(uname -s)" in
         Linux) ENVCHECK_WORKERS=2 ;;
         *)     ENVCHECK_WORKERS=1 ;;
     esac
 fi
-if ! [[ "$ENVCHECK_WORKERS" =~ ^[1-9][0-9]*$ ]]; then
-    echo "ERROR: ENVCHECK_WORKERS must be a positive integer" >&2
+if ! [[ "$ENVCHECK_WORKERS" =~ ^[1-9][0-9]*$ ]] || [ "$ENVCHECK_WORKERS" -gt 64 ]; then
+    echo "ERROR: ENVCHECK_WORKERS must be a positive integer between 1 and 64" >&2
+    exit 1
+fi
+if ! [[ "$ENVCHECK_TIMEOUT" =~ ^[0-9]+$ ]]; then
+    echo "ERROR: ENVCHECK_TIMEOUT must be a non-negative integer" >&2
     exit 1
 fi
 
@@ -187,6 +191,8 @@ if sys.argv[3] == "bundled":
                 record(["checker_library", str(path.resolve()), file_hash(path)])
     for path in sorted(runtime.rglob("*.olean*")):
         record(["toolchain_import", str(path), metadata(path)])
+if not Path("lean-toolchain").is_file() or not sys.argv[2].strip() or sys.argv[2] == "unknown":
+    raise FileNotFoundError("Cannot fingerprint missing or empty lean-toolchain")
 for path in [Path("lean-toolchain"), Path("lakefile.toml"), Path("lake-manifest.json"),
              Path(sys.argv[6]) / "envcheck.sh", Path(sys.argv[6]) / "EnvcheckCoverage.lean",
              Path("PhysProof.lean"), *sorted(Path("PhysProof").rglob("*.lean"))]:
@@ -223,6 +229,51 @@ PY
 
 if $FINGERPRINT_MODE; then
     compute_fingerprint
+    exit $?
+fi
+
+if $FINGERPRINT_JSON_MODE; then
+    FP=$(compute_fingerprint)
+    python3 - "$FP" "$CHECKER_MODE" "$CHECKER_REV" "$TOOLCHAIN" "$ENVCHECK_WORKERS" "$ENVCHECK_TIMEOUT" <<'PY'
+import json
+import sys
+
+fp, checker_mode, checker_rev, toolchain, workers_s, timeout_s = sys.argv[1:]
+payload = {
+    "schema_version": 1,
+    "fingerprint_algorithm": "envcheck-fingerprint-v5-bundled-complete-parts",
+    "fingerprint": fp,
+    "checker_mode": checker_mode,
+    "checker_revision": checker_rev,
+    "toolchain": toolchain,
+    "workers": int(workers_s),
+    "timeout_seconds": int(timeout_s),
+    "scope": {
+        "project_artifacts": {
+            "root": ".lake/build/lib/lean",
+            "hash_mode": "content_sha256",
+            "parts": [".olean", ".olean.server", ".olean.private"],
+        },
+        "dependency_artifacts": {
+            "root": ".lake/packages",
+            "hash_mode": "metadata_size_mtime_ctime",
+            "parts": [".olean", ".olean.server", ".olean.private"],
+        },
+        "source_and_config_inputs": [
+            "lean-toolchain",
+            "lakefile.toml",
+            "lake-manifest.json",
+            "scripts/envcheck.sh",
+            "scripts/EnvcheckCoverage.lean",
+            "PhysProof.lean",
+            "PhysProof/**/*.lean",
+        ],
+        "read_only": True,
+        "strict_multi_kernel_certification": False,
+    },
+}
+print(json.dumps(payload, indent=2))
+PY
     exit $?
 fi
 
@@ -434,7 +485,8 @@ REPLAY_COMMAND=(lake env "$CHECKER_BIN" "--num-workers=$ENVCHECK_WORKERS" PhysPr
 if [ "$CHECKER_MODE" = bundled ]; then
     # Bundled leanchecker ignores unknown flags, including --num-workers. Its
     # namespace mode launches a task for every module. Invoke the bundled
-    # replayFromImports function sequentially through the small adapter.
+    # replayFromImports function across ENVCHECK_WORKERS strided workers
+    # through the small adapter.
     BUNDLED_REPLAY_PY=$(cat <<'PY'
 import hashlib
 import json
@@ -443,7 +495,9 @@ from pathlib import Path
 import subprocess
 import sys
 
-checker, lean, helper, input_fingerprint = sys.argv[1:]
+checker, lean, helper, input_fingerprint, workers_str, timeout_str = sys.argv[1:]
+workers = int(workers_str)
+timeout_seconds = int(timeout_str)
 toolchain_lib = Path(lean).resolve().parent.parent / "lib/lean"
 checker_libraries = {}
 for name in ["LeanChecker", "Lean/Replay"]:
@@ -455,7 +509,8 @@ for name in ["LeanChecker", "Lean/Replay"]:
 # of the adapter, before its own runtime identity checks can execute.
 helper_env = {**os.environ,
               "LEAN_PATH": os.pathsep.join([str(toolchain_lib), os.environ.get("LEAN_PATH", "")]),
-              "PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB": str(toolchain_lib)}
+              "PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB": str(toolchain_lib),
+              "PHYSPROOF_ENVCHECK_WORKERS": str(workers)}
 root = Path(".lake/build/lib/lean").resolve()
 paths = [root / "PhysProof.olean", *sorted((root / "PhysProof").rglob("*.olean"))]
 if not paths[0].is_file():
@@ -523,11 +578,13 @@ for row in headers:
 if graph.keys() != modules.keys():
     raise SystemExit("error: compiled header census did not cover every project artifact")
 receipt = {"schema_version": 1, "mode": "bundled-project-module-replay",
+           "fingerprint_algorithm": "envcheck-fingerprint-v5-bundled-complete-parts",
            "input_fingerprint": input_fingerprint, "modules": sorted(modules),
            "module_list_sha256": module_list_hash, "actions": ["headers", "replay"],
            "covered_module_count": len(modules), "compiled_imports": all_imports,
            "module_parts": module_parts, "checker_libraries": checker_libraries,
-           "completed_modules": [], "completed": False, "workers": 1,
+           "completed_modules": [], "completed": False, "workers": workers,
+           "timeout_seconds": timeout_seconds,
            "checker_path": str(Path(checker).resolve()),
            "checker_sha256": hashlib.sha256(Path(checker).read_bytes()).hexdigest(),
            "checker_entrypoint": "LeanChecker.replayFromImports",
@@ -540,7 +597,7 @@ receipt_path = Path(".lake/envcheck-coverage.json")
 def save():
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
 save()
-print(f"Coverage: {len(modules)} modules selected for sequential project replay", flush=True)
+print(f"Coverage: {len(modules)} modules selected for project replay ({workers} worker(s))", flush=True)
 replayed = invoke_helper("replay")
 if replayed != [{"replayed": name} for name in sorted(modules)]:
     raise SystemExit("error: replay acknowledgements did not match the exact module census")
@@ -550,7 +607,7 @@ save()
 print(f"Completed replay: {len(modules)} modules covered; imports trusted", flush=True)
 PY
 )
-    REPLAY_COMMAND=(lake env python3 -c "$BUNDLED_REPLAY_PY" "$CHECKER_BIN" "$LEAN_BIN" "$SCRIPT_DIR/EnvcheckCoverage.lean" "$FP")
+    REPLAY_COMMAND=(lake env python3 -c "$BUNDLED_REPLAY_PY" "$CHECKER_BIN" "$LEAN_BIN" "$SCRIPT_DIR/EnvcheckCoverage.lean" "$FP" "$ENVCHECK_WORKERS" "$ENVCHECK_TIMEOUT")
 fi
 if [ "$ENVCHECK_TIMEOUT" != "0" ] && command -v timeout >/dev/null 2>&1; then
     REPLAY_OUT=$(timeout -k 30 "$ENVCHECK_TIMEOUT" "${REPLAY_COMMAND[@]}" 2>&1) || REPLAY_EXIT=$?

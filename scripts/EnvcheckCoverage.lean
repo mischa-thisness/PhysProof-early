@@ -2,7 +2,8 @@ import LeanChecker
 
 /- Read compiled import edges, including private module parts, without loading
    an Environment. Replay mode delegates exact modules to the bundled
-   `replayFromImports`, sequentially, for safe non-partial declarations.
+   `replayFromImports` across bounded strided worker tasks (`PHYSPROOF_ENVCHECK_WORKERS`,
+   default 1, max 64) for safe non-partial declarations.
    Imported environments are trusted, as in
    the legacy project-only replay; this is not strict axiom certification.
    `envcheck.sh` verifies module-list bytes and the complete returned census. -/
@@ -72,19 +73,27 @@ unsafe def envcheckAction : IO Unit := do
       regions.reverse.forM CompactedRegion.free
   | "replay" =>
     let arr := args.toArray
-    let numWorkers := 6
-    let mut workers : Array (Task (Except IO.Error Unit)) := #[]
-    for w in [0:numWorkers] do
-      let t ← IO.asTask do
-        let mut idx := w
-        while h : idx < arr.size do
-          replayFromImports arr[idx].toName
-          idx := idx + numWorkers
-      workers := workers.push t
-    for w in workers do
-      match w.get with
-      | .ok () => pure ()
-      | .error e => throw e
+    let workersStr := (← IO.getEnv "PHYSPROOF_ENVCHECK_WORKERS").getD "1"
+    let some numWorkers := workersStr.toNat? |
+      throw <| IO.userError s!"invalid PHYSPROOF_ENVCHECK_WORKERS: {workersStr}"
+    if numWorkers == 0 || numWorkers > 64 then
+      throw <| IO.userError s!"invalid PHYSPROOF_ENVCHECK_WORKERS (must be 1..64): {workersStr}"
+    if numWorkers == 1 then
+      for arg in arr do
+        replayFromImports arg.toName
+    else
+      let mut workers : Array (Task (Except IO.Error Unit)) := #[]
+      for w in [0:numWorkers] do
+        let t ← IO.asTask do
+          let mut idx := w
+          while h : idx < arr.size do
+            replayFromImports arr[idx].toName
+            idx := idx + numWorkers
+        workers := workers.push t
+      for w in workers do
+        match w.get with
+        | .ok () => pure ()
+        | .error e => throw e
     for arg in arr do
       IO.println <| Json.compress <| Json.mkObj [("replayed", toJson arg)]
   | _ => throw <| IO.userError s!"unsupported envcheck action: {action}"
