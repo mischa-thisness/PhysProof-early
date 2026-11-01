@@ -1,0 +1,65 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Foundations.Pregeometry.TwoPerfectTensorContraction",
+   "declaration": "network (Prop-valued `symm` proof field of the SimpleGraph def)",
+   "edit": "`symm := by intro u v h; exact h.symm` -> `symm := ⟨by intro u v h; exact h.symm⟩`. Header, the `Adj` data and `loopless` are byte-identical. Only the proof of the Prop field is wrapped in the class's anonymous constructor, so by proof irrelevance the def's value is unchanged. This is a proof inside a data def's body, so I am reporting it explicitly.",
+   "cause": "Mathlib RC2 changed the SimpleGraph field to `symm : Std.Symm Adj := by aesop_graph` (.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Basic.lean:96). In the 4.30 Mathlib (.lake/packages.v430-2026-10-31/mathlib/Mathlib/Combinatorics/SimpleGraph/Basic.lean:95) it was `symm : Symmetric Adj`, a function type. `Std.Symm` is a class with field `symm : ∀ a b, r a b → r b a` (Lean src Init/Core.lean:2454), so `intro` found no binder ('introN failed').",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode",
+   "declaration": "decoder_logical",
+   "edit": "`fin_cases k <;> dsimp [split, decoder] <;> ring` -> `fin_cases k <;> simp [split, decoder] <;> ring`",
+   "cause": "On RC2, after fin_cases the dsimp call reduces the `![..] k` vectors but leaves the `(Equiv.ofBijective f hf) x` applications unreduced, so ring got unsolved goals. Even `dsimp only [split, decoder, Equiv.ofBijective_apply]` does not rewrite them, while `simp` does. I measured this in a scratch test. The lemma is unchanged: `@[simps (attr := grind =) apply]` at Mathlib/Logic/Equiv/Defs.lean:818 on RC2, and at :814 in 4.30. The Lean-core change behind the dsimp difference is not pinned down.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy",
+   "declaration": "entropy_pair",
+   "edit": "`simpa only [...] using h` -> `simpa only [...] using! h` (simp set unchanged)",
+   "cause": "Lean RC2 `simpa ... using h` closes at reducible transparency, and `using!` restores the default-transparency close (Lean src Init/Tactics.lean:816-831). The leftover mismatch was `Real.log ↑3` (Nat.cast of the card) against `Real.log 3` (OfNat literal), which differ only by instance unfolding.",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+   "line": 272,
+   "declaration": "two_cut_entropy_identity",
+   "task": "two-perfect-tensor-contraction-2026-10-27",
+   "summary": "The entropy/min-cut 'identity' links graph regions to state reductions only by naming, with no formal map from vertices to tensor legs. The theorem is a conjunction of two separately computed numbers.",
+   "evidence": "leftRegion={2,3,4} and mixedRegion={2,3,5} (lines 255-256) are paired with boundaryState.traceRight and (boundaryState.relabel mixedCut).traceRight only through the docstring at lines 217-218 ('2,3,4 are b,c,e and 5,6,7 are d,f,g'). Nothing in Lean relates Fin 8 vertices to the Boundary coordinates. A mislabelled region would still typecheck. I checked the labels by hand: traceRight is (b,c,e), and mixedCut sends new (p,q,r | s,t,u) to old b=p, c=q, d=r, e=s, so its traceRight is (b,c,d) = {2,3,5}. The pairing is therefore correct but informal. ThreeQutritBulkEntropy avoids this weakness: it indexes both its graph and its reduced states by one Region type."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+   "line": 286,
+   "declaration": "product_boundary_not_cut_entropy",
+   "task": "two-perfect-tensor-contraction-2026-10-27",
+   "summary": "The docstring 'Graph geometry and bond dimension alone cannot supply an entropy equality' overstates a weak control. A related trivial conjunct appears in FourQutritPerfectTensor.product_entropy_control.",
+   "evidence": "The proof shows only that an unrelated basis product state on the six boundary sites has S=0, which differs from minCut*log 3 = log 3. No tensor network is built on this graph with bond dimension 3, so the control says nothing about network states. The report itself admits the product state 'does not arise from the two perfect tensors'. Similarly, FourQutritPerfectTensor.lean:213 product_entropy_control has the second conjunct `0 < 2 * Real.log 3`, an arithmetic fact that does not depend on the state. Both controls are true and honestly disclosed in the reports. They are weak, not defective."
+  }
+ ],
+ "port_verifier_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+   "line": 224,
+   "declaration": "network",
+   "task": "tensors-quantum",
+   "summary": "This edit is inside a def body: it changes the structure-instance field `symm` of the data def `network : SimpleGraph (Fin 8)`. The field is Prop-valued, the porter reported it, and it changes no data.",
+   "evidence": "The diff changes `symm := by intro u v h; exact h.symm` to `symm := ⟨by intro u v h; exact h.symm⟩`. The def header, the `Adj u v := (u, v) ∈ edges ∨ (v, u) ∈ edges` line and `loopless := ⟨by decide⟩` are byte-identical. The cause is real. The RC2 Mathlib field is `symm : Std.Symm Adj := by aesop_graph` (.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Basic.lean:96). The 4.30 copy has `symm : Symmetric Adj` (.lake/packages.v430-2026-10-31/mathlib/.../SimpleGraph/Basic.lean:95). `Std.Symm` is a Prop class with the single field `symm : ∀ a b, r a b → r b a` (Init/Core.lean:2454). Because the field is Prop-valued, proof irrelevance keeps `network` definitionally equal to the original. `assert_pure_kernel network` (line 325) still stands and passes."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+   "line": 115,
+   "declaration": "decoder_logical",
+   "task": "tensors-quantum",
+   "summary": "The new proof `fin_cases k <;> simp [split, decoder] <;> ring` adds two linter warnings. They are cosmetic; the porter predicted them.",
+   "evidence": "build-final.log shows `ThreeQutritErasureCode.lean:115:40: Unused tactic linter: <;> can be replaced with ;` and `Used tac1 <;> tac2 where (tac1; tac2) would suffice`. The statement is unchanged. `assert_pure_kernel decoder_logical` (line 332) passes."
+  }
+ ]
+}
