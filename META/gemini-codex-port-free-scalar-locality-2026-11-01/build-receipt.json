@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension PhysProof.Physics.QFT.FreeField.FreeScalarLocalityAmbientExtension PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+ "head": "2e2a0f1aa3a7e4dfad97c0af0720a89508ec4242",
+ "tree": "ca234f0c07331211da2b4e9e4971764558bfcd21",
+ "exit": 0,
+ "elapsed_seconds": 4.5,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  " Quot.sound]",
+  "info: PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean:884:0: 'PhysProof.FreeScalarLocalityDomainExtension.nonzero_continuation_control' depends on axioms: [propext,",
+  " Classical.choice,",
+  " Quot.sound]",
+  "\u2714 [20417/20417] Ran PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension:irArts",
+  "Build completed successfully (20417 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148981,
+ "full_log_sha256": "9ef9f9da450d92c78bd73a856c35ab4d790727130d7c84a322ccd30aa133a71c",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
