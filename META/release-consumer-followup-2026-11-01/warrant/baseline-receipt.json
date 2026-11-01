@@ -1,0 +1,29 @@
+{
+  "source_commit": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+  "source_sha256": "a7d6c22ad0bfcb5dd76c4aec57bfd92262f5bec51e93e6da74066a60402bdfd3",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/detect-warrant-empty.py",
+        "--self-test"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "log": "baseline-self-test.log",
+      "log_sha256": "bd80c6d81b8e0c4cf0850e6231a0e64b1c7af6927c8885c278b94d0514ac1e18"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "META/release-consumer-followup-2026-11-01/warrant/boundary-probe.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof",
+      "exit_code": 0,
+      "log": "baseline-boundary.log",
+      "log_sha256": "e1e07a331ce9b1901da7d95799f3dbc0464685a5674e360fade6dfb0c6ae2458"
+    }
+  ]
+}

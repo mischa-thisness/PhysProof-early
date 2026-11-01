@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "planned-wrapper-scheduler-and-capture-gate-correction",
+  "recorded_at": "2026-11-01T18:42:01.712798+00:00",
+  "scope": "META wrapper and direct predicate controls only; no production edits, build, guard child, clone, mailbox, registry or admission.",
+  "guard_source": {
+    "path": "scripts/heavy-job-guard.sh",
+    "sha256": "bb084519749bc21cd49953c17e20363310bc497c34be5b066e4c09cf93a18d11"
+  },
+  "artifact_sha256": {
+    "prepare-public-attempt.py": "ba0ba6fb6d2ac2c60840998badd017b6da2dd3620f48e92343c375bb561604c2",
+    "PLAN.md": "e73dbbeeef510c2bd0a6edb62cc63b8b5de49dbd8ccdac7f2f6cbacd9d25d0fe",
+    "test-scheduler-gate.py": "355b2f69ee337bd86e19c9f0377cc7bb037bcd7a0568945b9a71e206813a67be",
+    "scheduler-gate-controls-output.json": "568c9bdd9f04582959f232f26011e1d84f2b92be57aa4acafc280b8f81c02e71"
+  },
+  "earlier_receipts_and_source_preserved": {
+    "preflight-receipt.json": "a30f854601f7a00d56aaddd3cc45c168064dcecfabe497a0ef8d4b98f5b3d389",
+    "final-review-receipt.json": "7cc1df1f1a65460e9fe762c139b3a7db6160bf15c37c3f2a1a6f7ad03f003212",
+    "prepare-public-attempt.before-scheduler-gate.py": "c529e15867310c01b458ae64f94914fb478e6a0b367f9de93e19d7b4ee17a222",
+    "PLAN.before-scheduler-gate.md": "51b3e054a141cdfec1cdda953b9bf8ddd9fa5a5a1a3509cd05ef270373b057ee"
+  },
+  "controls": {
+    "argv": [
+      "python3",
+      "-B",
+      "META/release-consumer-followup-2026-11-01/preflight/test-scheduler-gate.py"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof",
+    "stdout": "META/release-consumer-followup-2026-11-01/preflight/scheduler-gate-controls-output.json",
+    "exit_code": 0,
+    "control_count": 70,
+    "all_passed": true
+  },
+  "static_validation": {
+    "python_ast": "passed",
+    "trailing_whitespace": "passed",
+    "help": {
+      "argv": [
+        "python3",
+        "-B",
+        "META/release-consumer-followup-2026-11-01/preflight/prepare-public-attempt.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a97ed5661af56f52cdafe6e461ecda534295bbc07b2f5002c310cc1d06ec81de",
+      "stderr": ""
+    }
+  },
+  "qualification": "Actual scheduler schema fixture with synthetic expected exit3/identities; no real cleanup guarantee. Raw producer exit remains independent of readiness."
+}

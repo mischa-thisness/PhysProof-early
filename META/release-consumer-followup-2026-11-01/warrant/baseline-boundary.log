@@ -1,0 +1,29 @@
+[
+  {
+    "input": [],
+    "error": "AttributeError: 'list' object has no attribute 'get'"
+  },
+  {
+    "input": null,
+    "error": "AttributeError: 'NoneType' object has no attribute 'get'"
+  },
+  {
+    "input": "scalar",
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+  },
+  {
+    "input": {
+      "lean_max_mtime": 100,
+      "pure_names": [
+        "Fixture.good"
+      ]
+    },
+    "error": null,
+    "names": [
+      "Fixture.good"
+    ],
+    "status": null,
+    "census_fresh": true,
+    "census_status": "current"
+  }
+]
