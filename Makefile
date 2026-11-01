@@ -565,8 +565,11 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-atlas-bundle-identity.py
 	@bash tests/deploy-atlas-freshness.sh
 	@python3 tests/deploy-browser-gate.py
+	@python3 tests/deploy-smoke-teardown.py
 	@node tests/dashboard-browser-selection.js
 	@node tests/svg-style-isolation.js
+	@node tests/spa-header-browser.mjs
+	@node tests/spa-a11y-browser.mjs
 	@python3 tests/test-backup-offsite.py
 	@python3 tests/header-producers-regression.py
 	@python3 tests/session-vitals-regression.py
@@ -574,14 +577,15 @@ test: test-bound-widening honesty-self-test
 	@node tests/session-vitals-ui.mjs
 	@bash tests/envcheck-wrapper-regression.sh
 	@python3 tests/push-dashboard-prerequisites.py
+	@python3 tests/push-dashboard-journals.py
 	@python3 tests/dashboard-freshness-check.py
 	@python3 tests/test-census-contract-root-module.py
 	@python3 tests/test-root-module-lifecycle.py
 	@python3 tests/test-unified-build-receipts.py
 	@python3 tests/validation-axiom-evidence.py
+	@python3 tests/test-deploy-ordering-guard.py
 	@python3 tests/test-unified-validation.py
 	@python3 tests/test-gitleaks-config.py
-	@python3 tests/test-deploy-ordering-guard.py
 	@python3 tests/test-prune-worktrees-safety.py
 	@python3 tests/test-seats.py
 	@python3 tests/test-end-session-commit-refusal.py
@@ -613,13 +617,16 @@ test: test-bound-widening honesty-self-test
 	@node tests/session-continuity-api.mjs
 	@node tests/session-continuity-rendering.js
 	@node tests/session-continuity-browser.js
+	@node tests/dashboard-worker-memos.mjs
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"
 
-# Fast offline dashboard regressions: Worker routes, the Atlas contract,
-# budget and publication, heartbeats, papers, validation and metrics views.
+# Fast offline dashboard regressions: Worker routes, revalidation and write
+# guards, the Atlas contract and Argon's reading of it, budget and publication,
+# heartbeats, the SPA client, the push and deploy scripts, papers, validation
+# and metrics views.
 # Nothing here needs network (publication checks use loopback fixtures), a
 # browser, a build or dashboard/dist; the validator scans dist only if one
 # exists. The round-trip's per-check ok lines are dropped, its FAIL lines and
@@ -633,11 +640,21 @@ test-dashboard:
 	@node tests/atlas-camera.mjs
 	@node tests/atlas-spatial.mjs
 	@node tests/atlas-state.mjs
+	@node tests/atlas-gloss-terms.mjs
+	@node tests/argon-decode.mjs
+	@node tests/atlas-verdict.mjs
 	@python3 tests/test-atlas-publication.py
 	@python3 scripts/tests/test_atlas_compression.py
-	@python3 scripts/tests/test_atlas_legacy_retention.py
+	@node tests/dashboard-etag-revalidation.mjs
+	@node tests/dashboard-write-guards.mjs
+	@node tests/dashboard-api-headers.mjs
+	@node tests/heartbeats-post-cap.mjs
+	@python3 tests/push-dashboard-doc-cuts.py
+	@python3 tests/push-sync-key-stdin.py
+	@python3 tests/deploy-verdict.py
 	@node tests/heartbeats-summary.mjs
 	@node tests/heartbeat-loading.mjs
+	@node tests/spa-client-regressions.mjs
 	@node tests/lean-refs-resolution.mjs
 	@node tests/dashboard-reader-freshness.mjs
 	@node tests/paper-currentness.mjs
