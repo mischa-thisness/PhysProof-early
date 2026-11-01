@@ -57,14 +57,17 @@ fi
 # upload. A deploy from a checkout behind the live revision (a main checkout
 # that has not pulled, or main while the site runs an unmerged branch, as it
 # did on 2026-10-10 with Codex's e32458f17) swapped in older code first and
-# only then had its data push refused. Ask the same guard before any work, and
-# again just before the upload. The guard reads the live revision from the
+# only then had its data push refused. Ask the same guard before any work,
+# again just before the first upload (the Atlas KV writes), and once more just
+# before the Worker upload. The guard reads the live revision from the
 # last data sync (/api/history); the Worker upload records none, so another
 # checkout's deploy that has uploaded but not yet synced is invisible to it.
 # Closing that gap needs a shared publish lock or a revision stamped into the
 # Worker (coordination proposal, P4). An unreadable live revision (exit 3) is
 # not a refusal: a broken live Worker must not block the deploy that repairs
 # it, and the data sync's own check before its POST still fails closed.
+# $2, when given, replaces "Nothing was uploaded." in the refusal: a check that
+# runs after an upload must say what that upload already changed.
 worker_ordering_check() {
     local rc=0
     (cd "$PROJECT_DIR" && DASHBOARD_ORDER_CHECK_ONLY=1 REQUIRE_DASHBOARD_SYNC=1 \
@@ -73,7 +76,7 @@ worker_ordering_check() {
     case "$rc" in
         0) ;;
         3) echo "  ⚠ ($1) the live revision could not be read (is the live Worker down?); deploying anyway." ;;
-        *) echo "  ❌ ABORT ($1): the live dashboard is not at HEAD or an ancestor of HEAD, so this deploy would replace newer live code. Nothing was uploaded."
+        *) echo "  ❌ ABORT ($1): the live dashboard is not at HEAD or an ancestor of HEAD, so this deploy would replace newer live code. ${2:-Nothing was uploaded.}"
            exit 1 ;;
     esac
 }
@@ -181,31 +184,62 @@ echo "-> Pre-deploy Worker startup test..."
 # Allow concurrent local projects to keep their dev servers; the smoke test
 # must reach the Worker launched here, not an unrelated service on port 8788.
 SMOKE_PORT="${PHYSPROOF_SMOKE_PORT:-8788}"
-cd "$PROJECT_DIR/dashboard"
-# --config is mandatory: wrangler 4.x walks up the tree and would otherwise
-# pick up /home/mischa/projects/PhysProof/wrangler.papers.jsonc (the Papers/
-# Pages artifact config) instead of dashboard/wrangler.toml, resulting in a
-# 215-file asset-only worker with no KV binding that 404s all routes.
-npx wrangler dev --config ./wrangler.toml --port "$SMOKE_PORT" 2>/dev/null &
-SMOKE_WRANGLER_PID=$!
-cd "$PROJECT_DIR"
 
-# Wait for server (max 30s)
-SMOKE_READY=false
-for i in $(seq 1 60); do
-    if curl -sf "http://localhost:$SMOKE_PORT/" >/dev/null 2>&1; then
-        SMOKE_READY=true
-        break
-    fi
-    sleep 0.5
-done
+# One EXIT trap for the rest of the deploy, set before the first thing it
+# cleans up. A later `trap ... EXIT` replaces an earlier one, so the temp files
+# made further down are named here instead of installing traps of their own.
+# It also stops wrangler dev: a deploy that died mid-test (a signal, or an
+# unguarded command under set -e) used to leave it running on the smoke port.
+SMOKE_WRANGLER_PID=""
+CF_HEADERS_FILE=""
+PROBE_BODY=""
+deploy_cleanup() {
+    if [ -n "$SMOKE_WRANGLER_PID" ]; then kill "$SMOKE_WRANGLER_PID" 2>/dev/null || true; fi
+    if [ -n "$CF_HEADERS_FILE" ]; then rm -f "$CF_HEADERS_FILE"; fi
+    if [ -n "$PROBE_BODY" ]; then rm -f "$PROBE_BODY"; fi
+}
+trap deploy_cleanup EXIT
 
 SMOKE_OK=true
+SMOKE_READY=false
 
-if [ "$SMOKE_READY" = false ]; then
-    echo "  ❌ FAIL: Worker did not start within 30s"
+# The port must be free before wrangler starts. wrangler dev exits at once when
+# it cannot bind, and the checks below would then pass against whatever holds
+# the port: another PhysProof wrangler dev (a second worktree or seat,
+# tests/dashboard-smoke.js, an orphan) serves the same shell (review
+# 2026-10-31). Only "connection refused" (curl exit 7) means the port is free;
+# a server that accepts and never answers holds it too.
+SMOKE_PORT_PROBE=0
+curl -s -o /dev/null --max-time 5 "http://localhost:$SMOKE_PORT/" 2>/dev/null || SMOKE_PORT_PROBE=$?
+if [ "$SMOKE_PORT_PROBE" -ne 7 ]; then
+    echo "  ❌ FAIL: port $SMOKE_PORT is already in use (curl exit $SMOKE_PORT_PROBE), so the test would not reach this build"
+    echo "     Stop the server holding it, or set PHYSPROOF_SMOKE_PORT to a free port."
     SMOKE_OK=false
 else
+    cd "$PROJECT_DIR/dashboard"
+    # --config is mandatory: wrangler 4.x walks up the tree and would otherwise
+    # pick up /home/mischa/projects/PhysProof/wrangler.papers.jsonc (the Papers/
+    # Pages artifact config) instead of dashboard/wrangler.toml, resulting in a
+    # 215-file asset-only worker with no KV binding that 404s all routes.
+    npx wrangler dev --config ./wrangler.toml --port "$SMOKE_PORT" 2>/dev/null &
+    SMOKE_WRANGLER_PID=$!
+    cd "$PROJECT_DIR"
+
+    # Wait for server (max 30s)
+    for i in $(seq 1 60); do
+        if curl -sf "http://localhost:$SMOKE_PORT/" >/dev/null 2>&1; then
+            SMOKE_READY=true
+            break
+        fi
+        sleep 0.5
+    done
+    if [ "$SMOKE_READY" = false ]; then
+        echo "  ❌ FAIL: Worker did not start within 30s"
+        SMOKE_OK=false
+    fi
+fi
+
+if [ "$SMOKE_READY" = true ]; then
     # --max-time is load-bearing, not decoration: a wedged `wrangler dev`
     # accepts the connection and then never answers, so a curl without a
     # deadline blocks the whole deploy forever instead of failing the gate.
@@ -262,16 +296,28 @@ else
         echo "  ❌ FAIL: /argon did not return the Argon shell (${#ARGON_HTML_SMOKE} bytes)"
         SMOKE_OK=false
     fi
-    ARGON_JS_BYTES=$(curl -sf --max-time 60 "http://localhost:$SMOKE_PORT/argon.js" 2>/dev/null | wc -c)
+    # `|| ARGON_JS_BYTES=0` is load-bearing: under set -e and pipefail a failed
+    # fetch would otherwise end the deploy with curl's exit code and no FAIL line.
+    ARGON_JS_BYTES=$(curl -sf --max-time 60 "http://localhost:$SMOKE_PORT/argon.js" 2>/dev/null | wc -c) || ARGON_JS_BYTES=0
     if [ "${ARGON_JS_BYTES:-0}" -lt 100000 ]; then
         echo "  ❌ FAIL: /argon.js returned ${ARGON_JS_BYTES:-0} bytes (expected the Argon client bundle)"
         SMOKE_OK=false
     fi
 fi
 
-# Tear down
-kill "$SMOKE_WRANGLER_PID" 2>/dev/null
-wait "$SMOKE_WRANGLER_PID" 2>/dev/null
+# Tear down. Neither status may end the deploy under set -e (that skipped the
+# SKIP_PREDEPLOY_SMOKE branch below). kill fails when wrangler has already
+# exited; if the checks above ran all the same, something else answered them
+# (a server that took the port after the probe), so the test fails. wait
+# returns wrangler's own status, 143 when SIGTERM ends it.
+if [ -n "$SMOKE_WRANGLER_PID" ]; then
+    if ! kill "$SMOKE_WRANGLER_PID" 2>/dev/null && [ "$SMOKE_READY" = true ]; then
+        echo "  ❌ FAIL: wrangler dev exited during the test, so what answered on port $SMOKE_PORT may not have been this build"
+        SMOKE_OK=false
+    fi
+    wait "$SMOKE_WRANGLER_PID" 2>/dev/null || true
+    SMOKE_WRANGLER_PID=""  # reaped: the EXIT trap must not signal a reused PID
+fi
 
 if [ "$SMOKE_OK" = true ]; then
     echo "  ✅ Pre-deploy checks passed (JS valid, Worker started, ${SMOKE_LEN:-0}B HTML)"
@@ -493,33 +539,16 @@ if [ -z "$CF_ANALYTICS_TOKEN" ]; then
     echo "  ⚠ No Analytics API Token available — analytics page will not work"
 fi
 
-# The v1 manifest is frozen at its existing complete bundle. Pin that bundle
-# before any new Worker or v2 manifest publication; a failed preservation is a
-# deployment blocker, not permission to strand cached v1-only clients.
-# BEGIN LEGACY ATLAS RETENTION
-echo "-> Preserving the existing v1 Atlas bundle without expiration..."
-# END LEGACY ATLAS RETENTION
-
 # Write auth headers to temp file to avoid exposing the credential in ps aux
-# Create with restrictive permissions from the start (no race window)
+# Create with restrictive permissions from the start (no race window); the
+# EXIT trap (deploy_cleanup) removes it.
 CF_HEADERS_FILE=$(umask 077 && mktemp /tmp/cf-headers-XXXXXX)
-trap 'rm -f "$CF_HEADERS_FILE"' EXIT
 if [ -n "$CF_API_TOKEN" ]; then
     printf 'Authorization: Bearer %s\n' "$CF_API_TOKEN" > "$CF_HEADERS_FILE"
 else
     echo "  ⚠ DEPRECATED: authenticating with the legacy Global API Key — create a scoped token (Workers Scripts:Edit + Workers KV Storage:Edit) and provide it as CF_API_TOKEN"
     printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
 fi
-
-# BEGIN LEGACY ATLAS RETENTION GATE
-if ! python3 "$PROJECT_DIR/scripts/atlas_legacy_retention.py" \
-    --account-id "$ACCOUNT_ID" --namespace-id "$KV_NAMESPACE_ID" \
-    --headers-file "$CF_HEADERS_FILE" > "$ATLAS_DIR/legacy-retention.json"; then
-    echo "  ❌ Legacy Atlas preservation failed — no Worker or v2 manifest uploaded."
-    exit 1
-fi
-cat "$ATLAS_DIR/legacy-retention.json"
-# END LEGACY ATLAS RETENTION GATE
 
 # Preflight (s902): a 7 MB multipart PUT with a token the account refuses does
 # not come back as a 403 — Cloudflare closes the stream early and `curl -sf`
@@ -561,6 +590,14 @@ kv_put() {
     kv_put_file "$1" "$2" "${3:-}" || { echo "  ⚠ KV put failed: $1"; KV_FAIL=$((KV_FAIL + 1)); }
 }
 
+# Ask the ordering guard again here, before the first KV write, not only before
+# the Worker upload (audit 2026-10-31). Every deploy writes the same
+# atlas:manifest:v2 key, and the first check ran minutes ago, before the
+# refresh, the Atlas build, the bundlers, the build and the startup test. A
+# refusal that came only after the Atlas writes left the newer live Worker
+# serving this checkout's older Atlas while the message said nothing was uploaded.
+worker_ordering_check "before the Atlas upload"
+
 # Sync the Proof Atlas (/atlas) — the declaration-level GPU graph payload.
 # scripts/build-proof-atlas.py reads the .ilean files Lean already wrote plus
 # the honesty databases and emits .proof-atlas/ (gitignored): a content-hashed
@@ -589,7 +626,9 @@ if [ -s "$ATLAS_DIR/manifest.json" ]; then
             [ -z "$akey" ] && continue
             case "$akey" in
                 atlas:manifest)
-                    echo "   ❌ Refusing to replace the retained v1 Atlas manifest."
+                    # The v1 Atlas is retired (2026-10-31): nothing serves this
+                    # key any more, and its frozen data stays in KV untouched.
+                    echo "   ❌ kv-manifest.txt names the retired v1 key atlas:manifest — refusing to write it (is the Atlas builder out of date?)."
                     exit 1 ;;
                 atlas:manifest:v2)
                     if [ "$KV_FAIL" -gt "$ATLAS_FAILS_BEFORE" ]; then
@@ -619,7 +658,8 @@ fi
 # END ATLAS V2 PUBLICATION GATE
 
 # ── Deploy worker only after complete v2 data exists ──
-worker_ordering_check "before the Worker upload"
+# The Atlas is already live at this point, so a refusal here says so.
+worker_ordering_check "before the Worker upload" "This checkout's Atlas ($EXPECTED_ATLAS_HASH) is already published and the live Worker now serves it: redeploy the live revision to restore its Atlas."
 echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 
 # CF_UPLOAD_CURL_EXTRA (s902): extra curl flags for the large uploads, e.g.
@@ -1033,8 +1073,7 @@ fi
 # passed every gate. Probe the key data routes directly: HTTP 200, non-empty
 # body, JSON/XML shape. Two attempts per route to ride out edge flakes.
 LAYER4_OK=true
-PROBE_BODY=$(umask 077 && mktemp /tmp/deploy-api-probe-XXXXXX)
-trap 'rm -f "$CF_HEADERS_FILE" "$PROBE_BODY"' EXIT
+PROBE_BODY=$(umask 077 && mktemp /tmp/deploy-api-probe-XXXXXX)  # deploy_cleanup removes it
 
 probe_route() {
     # $1 = path, $2 = json|jsonobj|xml (jsonobj: a JSON object with at least
@@ -1079,6 +1118,7 @@ if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" ==
 else
     echo "  ⚠ Layer 4 (API): https://${DOMAIN}/argon → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing"
 fi
+EXTRA_PROBES_FAILED=""
 for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
     [ -n "$EXTRA_WORKER" ] || continue
     case " $EXTRA_WORKERS_FAILED " in *" $EXTRA_WORKER "*) continue ;; esac
@@ -1087,6 +1127,7 @@ for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
         echo "  ✅ Layer 4 (API): https://${EXTRA_WORKER}.thisness.us/ → Argon shell with sanitizer tag"
     else
         echo "  ⚠ Layer 4 (API): https://${EXTRA_WORKER}.thisness.us/ → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing (hostname routing is outside this script)"
+        EXTRA_PROBES_FAILED="$EXTRA_PROBES_FAILED $EXTRA_WORKER"
     fi
 done
 # Proof Atlas binary: the manifest names the current hash; the blob must come
@@ -1130,6 +1171,50 @@ else
     echo "  ❌ Layer 4 (API): no atlas published — expected $EXPECTED_ATLAS_HASH"
     LAYER4_OK=false
 fi
+# The hash label and the bin probe above compare no bytes. The complete
+# readback, which integrators used to run by hand after a deploy (audit
+# 2026-10-31), compares the live v2 manifest, the binary and every detail shard
+# with the .proof-atlas files this deploy uploaded, recomputes the bundle hash
+# and re-reads the manifest. Any non-zero exit fails Layer 4: 1 = missing or
+# different content, 2 = the local reference is invalid, 3 = the live site could
+# not be read, which is not a verification either. Exit 3 alone gets a second
+# attempt, like probe_route, to ride out an edge flake; it needs a receipt path
+# of its own, since the checker never overwrites one. Content and reference
+# failures would not change on a re-read.
+# BEGIN ATLAS PUBLICATION READBACK
+ATLAS_RECEIPT_DIR=$(mktemp -d "${TMPDIR:-/tmp}/atlas-readback-XXXXXX" 2>/dev/null) || ATLAS_RECEIPT_DIR=""
+if [ -z "$ATLAS_RECEIPT_DIR" ]; then
+    echo "  ❌ Layer 4 (API): Atlas readback not run (no temp directory for its receipt)"
+    LAYER4_OK=false
+else
+    ATLAS_READBACK_TRIES=""
+    for ATLAS_READBACK_ATTEMPT in 1 2; do
+        ATLAS_RECEIPT="$ATLAS_RECEIPT_DIR/receipt-$ATLAS_READBACK_ATTEMPT.json"
+        ATLAS_READBACK_RC=0
+        python3 "$PROJECT_DIR/scripts/check-atlas-publication.py" --expected-dir "$ATLAS_DIR" \
+            --url "https://${DOMAIN}" --output "$ATLAS_RECEIPT" >/dev/null || ATLAS_READBACK_RC=$?
+        if [ "$ATLAS_READBACK_RC" -ne 3 ] || [ "$ATLAS_READBACK_ATTEMPT" = 2 ]; then break; fi
+        ATLAS_READBACK_TRIES=", 2 attempts"
+        sleep 3
+    done
+    if [ "$ATLAS_READBACK_RC" -eq 0 ]; then
+        echo "  ✅ Layer 4 (API): Atlas readback matches .proof-atlas (manifest, binary, every detail shard)"
+        rm -rf "$ATLAS_RECEIPT_DIR"
+    else
+        echo "  ❌ Layer 4 (API): Atlas readback failed (check-atlas-publication.py exit ${ATLAS_READBACK_RC}${ATLAS_READBACK_TRIES})"
+        if [ -s "$ATLAS_RECEIPT" ]; then
+            python3 -c 'import json,sys
+for i in json.load(open(sys.argv[1])).get("issues", [])[:5]: print("     %s %s: %s" % (i.get("status"), i.get("asset"), i.get("message")))' \
+                "$ATLAS_RECEIPT" 2>/dev/null || true
+            echo "     receipt: $ATLAS_RECEIPT"
+        else
+            rm -rf "$ATLAS_RECEIPT_DIR"
+        fi
+        LAYER4_OK=false
+    fi
+fi
+PROBE_COUNT=$((PROBE_COUNT + 1))
+# END ATLAS PUBLICATION READBACK
 # Latest session route. Keyed on the newest journal that actually EXISTS on
 # disk, not on .session-number.
 #
@@ -1144,7 +1229,7 @@ fi
 # The journal-file question is the one worth asking: push-dashboard.sh ran just
 # above and pushed whatever journals exist, so the newest of those must now be
 # retrievable. If it isn't, the sync genuinely failed.
-LATEST_SESSION=$(ls "$PROJECT_DIR"/JOURNAL/session-*.md 2>/dev/null \
+LATEST_SESSION=$({ ls "$PROJECT_DIR"/JOURNAL/session-*.md 2>/dev/null || true; } \
     | sed -n 's#.*/session-0*\([0-9][0-9]*\)\.md$#\1#p' \
     | sort -n | tail -1)
 if [ -n "$LATEST_SESSION" ]; then
@@ -1216,7 +1301,16 @@ fi
 # END HEADER FRESHNESS GATE
 
 # ── Final verdict — gates the exit code ──
-if [ "$PROD_OK" = true ]; then
+# The extra Workers and the search index only warn (a stale index or a side
+# hostname is not a broken site), but a clean "verified and live" line used to
+# hide them. Name them on the verdict line itself.
+DEPLOY_WARNINGS=""
+[ -n "${EXTRA_WORKERS_FAILED:-}" ] && DEPLOY_WARNINGS="$DEPLOY_WARNINGS; extra Worker upload failed:${EXTRA_WORKERS_FAILED:-}"
+[ -n "${EXTRA_PROBES_FAILED:-}" ] && DEPLOY_WARNINGS="$DEPLOY_WARNINGS; extra Worker shell missing:${EXTRA_PROBES_FAILED:-}"
+[ "${SEARCH_INDEX_OK:-true}" = true ] || DEPLOY_WARNINGS="$DEPLOY_WARNINGS; search index not rebuilt (live index unchanged)"
+if [ "$PROD_OK" = true ] && [ -n "$DEPLOY_WARNINGS" ]; then
+    echo "-> ⚠ Dashboard verified and live at https://${DOMAIN}/, with warnings: ${DEPLOY_WARNINGS#; }"
+elif [ "$PROD_OK" = true ]; then
     echo "-> ✅ Dashboard verified and live at https://${DOMAIN}/"
 else
     echo "-> ❌ POST-DEPLOY VERIFICATION FAILED"
