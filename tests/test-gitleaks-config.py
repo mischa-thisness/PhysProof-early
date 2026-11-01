@@ -128,6 +128,32 @@ class GitleaksConfigTests(unittest.TestCase):
         self.assertFalse(token in out, "scan output exposed the fixture token")
         self.assertFalse(token[4:] in out, "scan output exposed the fixture token body")
 
+    def public_fingerprint_fixture(self):
+        digest = "d2e0bf78c1ccc09d" + "421ab6543b772f2a" + "a3f2f61687e25898" + "03885009f880ba46"
+        name = "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjective" + "Discord.lean"
+        line = '      "' + name + '": "' + digest + '",\n'
+        prefix = "META/honesty-evidence-2026-10-31/"
+        paths = [prefix + item for item in (
+            "declarations/selected-attempt-1/report.json",
+            "declarations/full-production-attempt-1/report.json",
+            "portfolio-18-audit/report.json")]
+        return paths, line
+
+    def test_exact_historical_source_fingerprints_are_allowed(self):
+        paths, line = self.public_fingerprint_fixture()
+        self.assertEqual(self.protect(dict.fromkeys(paths, line)), 0)
+
+    def test_source_fingerprint_exception_is_path_and_content_bound(self):
+        paths, line = self.public_fingerprint_fixture()
+        self.assertEqual(self.protect({"META/other/report.json": line}), 1)
+        self.assertEqual(self.protect({paths[0]: line.replace("d2e0bf78", "d3e0bf78")}), 1)
+        self.assertEqual(self.protect({paths[0]: line.rstrip("\n") + " \n"}), 1)
+
+    def test_real_credentials_still_fail_at_exception_paths(self):
+        paths, _ = self.public_fingerprint_fixture()
+        self.assertEqual(self.protect({paths[0]: 'token = "' + self.fake_token() + '"\n'}), 1)
+        self.assertEqual(self.protect({paths[0]: 'sync_key = "' + secrets.token_hex(32) + '"\n'}), 1)
+
     def test_allowlist_only_config_was_blind(self):
         """Control: the pre-2026-10-11 config (allowlist only) passed a token."""
         with tempfile.TemporaryDirectory(prefix="physproof-gitleaks-old-") as tmp:

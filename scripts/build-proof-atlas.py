@@ -594,10 +594,19 @@ def stage1_freshness(A):
             log("build-decl-index.py failed (%d): %s" % (r.returncode, (r.stderr or r.stdout)[-400:]))
             sys.exit(1)
         A.report["stage1"]["declIndexRebuilt"] = True
+    def _census_pair_current():
+        c, p = census_mod.load_cache(), census_mod.load_pure()
+        if hasattr(census_mod, "census_status"):
+            status = census_mod.census_status(c, p, root=ROOT)
+            A.report["stage1"]["censusStatus"] = status.get("status")
+            A.report["stage1"]["censusReasons"] = list(status.get("reasons") or [])
+            return bool(status.get("current"))
+        return census_mod.cache_pair_usable(c, p, lean_max)
+
     # The tracked census and gitignored pure-name list are one measurement.
     # A checkout may have the former without the latter. Refresh before the
     # atlas cache check: otherwise an old payload can hide missing evidence.
-    if not census_mod.cache_pair_usable(census_mod.load_cache(), census_mod.load_pure(), lean_max):
+    if not _census_pair_current():
         if stale or missing:
             log("census is incomplete or stale and compiler metadata is not current — run scripts/lake-build.sh")
             sys.exit(3)
@@ -609,12 +618,12 @@ def stage1_freshness(A):
         except (OSError, subprocess.SubprocessError) as exc:
             log("axiom census refresh failed: %s" % exc)
             sys.exit(1)
-        if result.returncode != 0 or not census_mod.cache_pair_usable(
-                census_mod.load_cache(), census_mod.load_pure(), lean_max):
+        if result.returncode != 0 or not _census_pair_current():
             log("axiom census refresh did not produce a current complete pair: %s" %
                 (result.stderr or result.stdout)[-400:])
             sys.exit(1)
         A.report["stage1"]["censusRebuilt"] = True
+    A.census_current = True
     # git HEAD is part of the time stage's inputs
     try:
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
@@ -1117,13 +1126,26 @@ def stage6_semantics(A):
     strat = load_json(".axiom-stratification.json") or {}
     sorry_db = load_json(".sorry-db") or {}
     di = A.decl_index
+    census_ok = getattr(A, "census_current", None)
+    if census_ok is None:
+        try:
+            cmod = import_script("axiom_closure_census_s6", "axiom-closure-census.py")
+            if hasattr(cmod, "census_status"):
+                census_ok = bool(cmod.census_status(census, pure, root=ROOT).get("current"))
+            else:
+                census_ok = cmod.cache_pair_usable(census, pure, cmod.lean_max_mtime())
+        except Exception:
+            census_ok = False
     st = {"censusGenerated": census.get("generated"), "censusScanned": census.get("scanned"),
-          "censusPureNames": len(pure.get("pure_names") or []), "censusImpure": len(census.get("impure") or {})}
+          "censusCurrent": bool(census_ok),
+          "censusPureNames": len(pure.get("pure_names") or []) if census_ok else 0,
+          "censusImpure": len(census.get("impure") or {}) if census_ok else 0}
     A.report["stage6"] = st
-    pure_set = {norm_name(n) for n in (pure.get("pure_names") or [])}
+    pure_set = {norm_name(n) for n in (pure.get("pure_names") or [])} if census_ok else set()
     impure = {}
-    for n, v in (census.get("impure") or {}).items():
-        impure[norm_name(n)] = v.get("axioms") or []
+    if census_ok:
+        for n, v in (census.get("impure") or {}).items():
+            impure[norm_name(n)] = v.get("axioms") or []
     # stratification: namespace-less names -> level; suffix match
     strat_names = {}
     for ax in strat.get("axioms") or []:
