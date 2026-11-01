@@ -1,0 +1,90 @@
+{
+  "at": "2026-10-26T20:53:16.039710+00:00",
+  "reviewer": "Codex primary coordinator review",
+  "task": "e8-geck-compact-manifold-2026-10-26",
+  "base_commit": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "source": "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean",
+  "source_sha256": "6a5b973a23e15176fa46f0309b95700cc7931cab931c59eb0ffddbe79c06698d",
+  "source_lines_read": 458,
+  "validation_sha256": "e58842e198ebe382c2677850ef1dc30b603202f638e5dd86bfc6e600ba7b4c71",
+  "report_sha256": "eea8a73eeac69ddeccb3cb5cd80f4ac222031f8acac6056eb13fbaabfed1b9af",
+  "checked": {
+    "input_sha256": 57,
+    "compiler_artifact_sha256": 12,
+    "document_sha256": 7,
+    "baseline_exact_git_and_current": 2658,
+    "retained_attempts_exact": 16,
+    "pinned_clean_packages": 10
+  },
+  "public_declarations": 49,
+  "guards": 49,
+  "printed_closures": {
+    "identityChart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sliceInverse_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "analyticManifold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "analyticLieGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "operator_contMDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inclusion_hasMFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inclusion_derivative_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tangent_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonzero_tangent_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "identity_excluded_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "grade": "Independent full source and exact evidence review; no independent rebuild or external kernel replay of this new leaf.",
+  "findings": [],
+  "mathematical_review": [
+    "The actual derivation exponential takes values in the existing identity component; continuity follows from actual unit exponential and inverse.",
+    "Ambient analytic inverse is restricted using earned complement rigidity. Both chart inverses, source/target openness and continuity are explicitly proved. The actual source topology is preserved.",
+    "The 248-dimensional model is the existing derivation kernel, continuously linearly equivalent to the actual compact algebra through the proved inner derivation equivalence.",
+    "Translations use original group operations. Actual chart transitions, multiplication and inversion are analytic, producing exported Mathlib analytic and smooth LieGroup instances.",
+    "The actual faithful inclusion has a proved manifold derivative at1; its image is exactly the derivation kernel and it is injective. The adjoint-direction, nonzero and identity-exclusion controls substantiate the identification.",
+    "The explicit model topology binding is a norm-induced presentation of the same subtype topology, not an arbitrary transported topology. The locally selected model does not replace the existing Carrier topology."
+  ],
+  "limitations": [
+    "No identification of the canonical GroupLieAlgebra bracket, maximal torus rank8 or simply-connectedness.",
+    "No original opaque carrier/interface migration, axiom retirement, integration or publication.",
+    "The raw target build retains304 inherited warnings and two Connection admission diagnostics; new exports have standard-only closures, which is not whole-import-environment purity.",
+    "The original baseline selector missed lakefile.toml; that historical receipt is retained and a separate exact-base/current check now covers all2658 Lean/config files."
+  ],
+  "decision": "Accept frozen additive manifold construction for normal signed worker submission; fixed-commit binding remains after commit."
+}

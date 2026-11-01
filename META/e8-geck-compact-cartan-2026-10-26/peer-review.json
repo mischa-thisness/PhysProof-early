@@ -1,0 +1,26 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-26T22:03:03.690822+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-cartan-2026-10-26",
+  "base": "5ce562d42418f0e817ce682fcc797ce1ec5a3551",
+  "source_sha256": "212d74d6871fa9cf944cc98ae6c088f949ef32364be8943dea1278bec13932c2",
+  "validation_sha256": "a471f4f5700a62ab1c6db793ac601b6f78949b1efa8c6392e5620f8dff8f8a28",
+  "result": "PASS",
+  "source_review": "Read all 508 lines and primary Mathlib Cartan/normalizer, exponential and zero-derivative APIs. Actual imaginary block embedding earns injectivity, eight dimensions and centralizer. Split self-normalization is used only to force centralizing components into split Cartan. Skew/symmetric intersection forces the unwanted component to zero. Positive Killing inner product proves compact self-normalization; nilpotence follows from proved abelianness. Exponential hom uses actual commuting adjoint operators. Actual full derivative is injective and eight dimensional. Signed root-plane rotations follow by differentiating exp(-tD) times the candidate; inverse exponentials fix uniqueness. Controls detect genuine nonidentity. Existing topology instances are exposed rather than replaced. No period lattice is inferred from a single plane.",
+  "verified": {
+    "input_sha256": 61,
+    "compiler_artifact_sha256": 12,
+    "document_sha256": 7,
+    "exact_base_and_current_files": 2684,
+    "complete_attempts": 6
+  },
+  "strict_guards": 46,
+  "printed_standard_closures": 9,
+  "dependency_pins_clean": 10,
+  "limits": [
+    "No original opaque E8 carrier or SOConnectivity migration and no original axiom retirement.",
+    "No integral period lattice, actual group torus, maximal group torus, rank equality or simply-connectedness claim.",
+    "Private incremental target build and named strict declaration closures; canonical integration, independent cache-free replay and publication remain separate."
+  ],
+  "method": "Read-only complete source/API/evidence review with independent hash, immutable base-blob, pin and raw-log checks. No duplicate compile or external-kernel claim."
+}
