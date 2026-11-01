@@ -37,7 +37,7 @@ theorem convex_futureTube : Convex ℝ futureTube := by
     by_cases ha0 : a = 0
     · subst a
       have hb1 : b = 1 := by simpa using hab
-      simpa [hb1] using hw
+      simpa [hb1] using! hw
     · exact add_pos_of_pos_of_nonneg (mul_pos (lt_of_le_of_ne ha (Ne.symm ha0)) hz)
         (mul_nonneg hb hw.le)
   change 0 < margin (a • z + b • w)
