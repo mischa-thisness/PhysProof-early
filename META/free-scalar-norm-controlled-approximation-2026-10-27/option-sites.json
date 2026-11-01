@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean": [],
+    "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean": [
+      {
+        "line": 119,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      }
+    ],
+    "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean": [
+      {
+        "line": 32,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 79,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 92,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 140,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 239,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      }
+    ]
+  },
+  "description": "Theorem-local backward.isDefEq.respectTransparency false options only affect elaborator matching of subtype and concrete Fock structures. No trust, linter or resource-budget changes; default maxHeartbeats500000 unchanged. One omit CompleteSpace site removes an unused premise from the finite-sum estimate. Historical attempts retain all prior diagnostics."
+}
