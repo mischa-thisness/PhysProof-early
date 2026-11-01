@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
+ "head": "8af1866445147226b07e8e92eb5f43f9741cdb0b",
+ "tree": "0f2174ebf3e1b706914e9f4bdbea5d339a66ed26",
+ "exit": 0,
+ "elapsed_seconds": 5.3,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20410/20411] Ran PhysProof:irArts",
+  "\u2714 [20411/20411] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20411 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148847,
+ "full_log_sha256": "e52cc85a0fd3785b7961bcff4a71ada806e78e8422c553942018bcbc0e3462ac",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
