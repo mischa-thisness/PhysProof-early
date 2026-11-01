@@ -1,0 +1,57 @@
+{
+ "batch": "myrheim-meyer",
+ "cause": "NoAtoms renamed NullSingletonClass (Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean:31,35)",
+ "reviewer": "Claude Code worker (Opus 5.5), Codex RC2 port thread",
+ "modules": {
+  "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson": {
+   "verdict": "statements preserved after manual review",
+   "pp_types_identical_to_v430": false,
+   "headers_identical": false,
+   "guards_byte_identical": true,
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "declarations": [
+    {
+     "name": "PhysProof.MyrheimMeyerPoisson.diamondLaw_noAtoms",
+     "v430_type": "∀ (D : PhysProof.MyrheimMeyerDiamondTransport.Diamond), MeasureTheory.NoAtoms D.law",
+     "rc2_original_type": "∀ (D : PhysProof.MyrheimMeyerDiamondTransport.Diamond), MeasureTheory.NoAtoms D.law",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (D : PhysProof.MyrheimMeyerDiamondTransport.Diamond), MeasureTheory.NullSingletonClass D.law"
+    }
+   ]
+  }
+ }
+}

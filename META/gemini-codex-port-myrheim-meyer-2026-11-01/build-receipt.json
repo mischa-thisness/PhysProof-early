@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.MyrheimMeyerConcentration PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency PhysProof.Foundations.Pregeometry.MyrheimMeyerStrongLaw PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional",
+ "head": "ccf9c9ffd177f7d7ef9ac04a8bb0901b600bfbc8",
+ "tree": "bc1d77baa220d2909c698cd2ff3d377bd6717f02",
+ "exit": 0,
+ "elapsed_seconds": 6.6,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20422/20423] Ran PhysProof:irArts",
+  "\u2714 [20423/20423] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20423 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 149057,
+ "full_log_sha256": "2e640fb77a2691c75233ee70290ded418e976df77ca24b92d32ea75ab78dcfde",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
