@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",
+ "head": "699f843ce8da983cc4b71c5884d1c03a974248b5",
+ "tree": "f2e27521693ed19beb495ca734d2fc10923acce9",
+ "exit": 0,
+ "elapsed_seconds": 64.2,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20414/20415] Ran PhysProof:irArts",
+  "\u2714 [20415/20415] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20415 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148952,
+ "full_log_sha256": "0e2431fdb4df5b28e89485880c84a5c93746af3d736d3e0e8cdab616925ebe48",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
