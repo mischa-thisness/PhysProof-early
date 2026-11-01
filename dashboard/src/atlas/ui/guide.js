@@ -24,7 +24,7 @@ export const LENS_COPY = {
   kind: 'Colour is what kind of declaration it is — a theorem, a definition, an instance, an axiom.',
   region: 'Colour is the continent: which part of physics the statement belongs to.',
   age: 'Colour is age: the session the file it lives in was first committed.',
-  frontier: 'Cyan marks review candidates whose recorded direct dependencies have kernel-pure axiom closures. The reference graph may omit logical prerequisites; this does not establish that a statement is correct or feasible to prove.',
+  frontier: 'Cyan marks review candidates whose recorded direct internal dependencies have kernel-pure axiom closures. The reference graph may omit logical prerequisites; this does not establish that a statement is correct or feasible to prove.',
   // the empirical lens (s888): PLG voice — the analogy, then where it breaks
   empirical: 'Colour is accuracy: think of each statement as an arrow shot at a cited measurement. One sea-green, bright where the target was small and the arrow could have missed (the test could have failed), dim where the target was a barn door (decades of room), grey-green where the statement could not have missed by construction. Purple marks a claim proved OUTSIDE a band, red the project’s own prediction proved outside its band, grey a planted error the check caught. Cyan reticles are the data records themselves. Where this breaks: a dim dot passed with room to spare — read the decades, not the tick — and colour never says a datum is right, only how tightly a statement was tested against it.',
 };
