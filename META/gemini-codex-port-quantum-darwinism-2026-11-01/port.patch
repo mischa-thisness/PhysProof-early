@@ -1,0 +1,38 @@
+diff --git a/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean b/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean
+index 029d5dbb9..b48c6b462 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean
+@@ -128,7 +128,6 @@ theorem traceDistance_projected_le (ρ σ : MState d) (P : HermitianMat d ℂ)
+   have hrrq : (r * r) * q = 1 := by rw [mul_assoc,hrq]; exact inv_mul_cancel₀ hs0
+   have ht : (P.mat * ρ.m).trace.re = q := by
+     have h := congrArg (fun M : Matrix d d ℂ => M.trace.re) hbranch
+-    dsimp only at h
+     rw [Matrix.trace_smul,Complex.smul_re,smul_eq_mul,σ.tr',Complex.one_re,mul_one] at h
+     rw [Matrix.trace_mul_cycle,hP] at h
+     exact h.symm
+diff --git a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean
+index f8d3a2a9d..1e35a4456 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean
+@@ -424,7 +424,7 @@ theorem inactive_canonical_conditionals :
+   funext i
+   fin_cases i
+   · exact pointerConditional_cq_active _ _ _ (by simp [ProbDistribution.constant])
+-  · simpa [pointerConditional,pointerPrior_cq,ProbDistribution.constant] using hm
++  · simpa [pointerConditional,pointerPrior_cq,ProbDistribution.constant_eq] using hm
+ 
+ /-- A zero-prior supplied entangled state is not the canonical fallback state. -/
+ theorem inactive_canonical_distinct :
+diff --git a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean
+index 4e6586e78..d164a9fc7 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean
+@@ -607,7 +607,7 @@ theorem noisyTriple_distance_tendsto :
+   intro t
+   have h := (decoded_approximation fairWeights (noisyTriple t)
+     coordinatePOVM coordinatePOVM coordinatePOVM).2
+-  simpa only [noisyTriple_correlation,noisyTriple_deficit,Real.sqrt_zero,zero_add] using h
++  simpa only [noisyTriple_correlation,noisyTriple_deficit,Real.sqrt_zero,zero_add] using! h
+ 
+ open SpectrumBroadcastIndependenceBoundary in
+ /-- The parity control uses its actual finite perfect readout, not only an information premise. -/

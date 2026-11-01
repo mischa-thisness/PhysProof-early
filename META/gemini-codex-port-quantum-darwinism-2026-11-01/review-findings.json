@@ -1,0 +1,37 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization",
+   "declaration": "traceDistance_projected_le",
+   "edit": "Deleted the line `dsimp only at h` after `have h := congrArg (fun M : Matrix d d ℂ => M.trace.re) hbranch`. The rest of the proof is unchanged.",
+   "cause": "RC2 reports '`dsimp` made no progress'. On RC2 the `have h := congrArg (fun ..) hbranch` hypothesis is already beta-reduced, so the beta-only dsimp is a no-op, and a no-op is an error.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation",
+   "declaration": "noisyTriple_distance_tendsto",
+   "edit": "Final `simpa only [...] using h` -> `simpa only [...] using! h` (simp set unchanged)",
+   "cause": "The RC2 reducible-transparency simpa close (Init/Tactics.lean:816-831). The hypothesis has `TrDistance ρ σ`, while the squeeze_zero goal has its unfolding `1 / 2 * (ρ.m - σ.m).traceNorm`.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation",
+   "declaration": "inactive_canonical_conditionals",
+   "edit": "Second fin_cases branch: simp set entry `ProbDistribution.constant` (def unfolding) -> `ProbDistribution.constant_eq` (its equation lemma, .lake/packages/quantumInfo/ClassicalInfo/Distribution.lean:88). The rest of the simpa is unchanged.",
+   "cause": "On RC2, simp unfolds `ProbDistribution.constant` inside `cqState` into `⟨fun y ↦ if 0 = y then 1 else 0, ⋯⟩`, and `pointerPrior_cq` then no longer fires. This leaves `dite (¬ pointerPrior (cqState ⟨..⟩ _) 1 = 0)` and a simpa type mismatch. I checked that `simp only [pointerConditional, pointerPrior_cq]` fires when the constant is not unfolded. The likely root cause (not proved) is the RC2 Lean-core change that checks assignment types at implicit transparency (Lean/Meta/ExprDefEq.lean:57-61, 666-667, cited in META/claude-e8-rc2-batch1-2026-10-30/README.md): the anonymous-constructor term's type is the unfolded subtype, not `ProbDistribution (Fin 2)`.",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean",
+   "line": 295,
+   "declaration": "coherent_full_state_control / parity_full_state_control / noisy_full_state_control / mixed_full_state_control",
+   "task": "spectrum-broadcast-general-state-approximation-2026-10-26",
+   "summary": "Most full-state controls never instantiate the new headline distance bounds. They pass user-supplied (p,τ) to decodedJointEmbedding and reduce, through decodedJointEmbedding_cq, to the predecessor's cq theorem (decoded_approximation). The bridge lemmas to the canonical (pointerPrior ρ, pointerConditional ρ) are proved but never used.",
+   "evidence": "arbitrary_isometricSBS_distance and arbitrary_isometricSBS_approximation (lines 173 and 199) take p := pointerPrior ρ and τ := pointerConditional ρ. The coherent, parity, noisy and mixed controls (lines 295-396) use coherentPrior/coherentRecords, fairWeights/conditionalState, fairWeights/noisyTriple and uniform/mixedTriple directly. They then go through decoded_zero_cost/decodedJointEmbedding_cq or rewrite the predecessor controls. coherent_conditionals (line 268) and pointerConditional_cq_positive (line 257) are proved but referenced nowhere. Only inactive_full_state_control (line 469) applies the headline's distance conjunct, and only coherent_original_correlation_control (line 346) uses the SBS conjunct (.1) of locally_fixed_isometricSBS_approximation. For positive weights the two parameterizations agree, so the controls stay valid. However, the report's 'final distance' claims are not formally about the headline theorem's objects."
+  }
+ ],
+ "port_verifier_findings": []
+}
