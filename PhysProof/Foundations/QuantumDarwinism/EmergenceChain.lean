@@ -79,9 +79,9 @@ shared foundations; and the probe's flat-spacetime crossing is the easiest
 possible weather — vacuum, zero curvature.
 -/
 
-import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
 import PhysProof.Physics.Quantum.JacobsonDerivation
+import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
