@@ -1,0 +1,47 @@
+{
+  "kind": "independent-read-only-wiring-and-consumer-review",
+  "recommendation": "no_blocker_found_in_bounded_review",
+  "heavy_runs": 0,
+  "new_test_runs": 0,
+  "checks": [
+    {
+      "area": "sequencing",
+      "result": "One selected-kernel step precedes report-generating checks. Source catalogue scanning precedes evidence preparation but does not call the classifier/census. The single nested preparation produces one forced census and one forced ordinary replay before catalogue-classification/integrity; it copies the measured census pair for the downstream consumers. Integrity can use the replay cache; the code/docs do not claim a second forced replay is absent under all changed-fingerprint conditions."
+    },
+    {
+      "area": "nested exit status",
+      "result": "Declaration status/actual exit must agree (pass/0 or review_required/3), coverage must be complete, and violations/unknown reasons empty. Other preparation phases must exit 0. The nested declaration exit remains intact outside ordinary steps, and CLI returns 3 with publication_admitted=false while explicit review is pending. Earlier failures prevent starting preparation; failed generation aborts later consumers."
+    },
+    {
+      "area": "CI artifact mapping",
+      "result": "The inline CI adapter maps only a structurally complete exit-3 review-required receipt with successful ordinary/generation steps to job success. The original receipt is not rewritten; REVIEW_REQUIRED.txt and documentation make artifact availability distinct from release admission. Raw selected/declaration exports and logs remain archived; omitted caches are not certified reconstructible by this review."
+    },
+    {
+      "area": "MAKEFLAGS",
+      "result": "MAKEFLAGS, MFLAGS, GNUMAKEFLAGS, MAKELEVEL, and MAKEFILES are recorded then stripped for nested execution. This protects the runner's nested make invocations, not an outer user-invoked make that never launches the runner. CI invokes Python directly. Existing offline tests exercise actual child failure/injected Makefile refusal."
+    },
+    {
+      "area": "producer and admission",
+      "result": "B snapshot['export'] stores the full command result. C compares both command rows to reviewed snapshot rows, ties cwd to the retained input root, checks each log hash and exact command/import scope. Hash-bound raw exports are reparsed; C's coverage negatives rebind outer hashes/review to exercise header/footer/owning-module guards directly."
+    },
+    {
+      "area": "release boundary",
+      "result": "The preparation code does not synthesize semantic or execution-review attestation. C separately rechecks source/compiled/kernel identities and exact per-declaration approval. C still requires a clean release checkout and current compiled evidence; this artifact transport does not establish a public deployment or a portable/independent replay."
+    }
+  ],
+  "remaining_limits": [
+    "Read-only code/test review; root reports 20 wiring tests passing and C reports 59 admission controls passing. This reviewer did not rerun those suites or execute CI/heavy Lean phases.",
+    "Default verify-checkout remains dependent on trusted caller executable environment except specifically scrubbed Make controls; C admission separately uses its explicit constrained environment. No hermetic preparation claim is made.",
+    "Wiring skips duplicate forced phases, not every potential cached/checking invocation embedded in existing integrity scripts.",
+    "All receipts referenced by earlier lane results remain immutable."
+  ],
+  "observed_sha256": {
+    "META/honesty-evidence-2026-10-31/six-lens-followup/wiring/proposal/scripts/verify-checkout.py": "d2c1d166751267428f798a2bd6f345b5495a801c68f46c6b09c797e38fac18fe",
+    "META/honesty-evidence-2026-10-31/six-lens-followup/wiring/proposal/.build.yml": "f7710a391733dd09df122e87a6cb11201dbb0a6237c1b1aa66e78f9a4f120ab9",
+    "META/honesty-evidence-2026-10-31/six-lens-followup/wiring/proposal/Makefile": "813c0261fde97d328a8da62042a18400b3d5812c77d83561e5d6ecdf316a31e9",
+    "META/honesty-evidence-2026-10-31/six-lens-followup/wiring/proposal/tests/test-proof-evidence-wiring.py": "e8d3017f05fe819cfdcce27ffadbe987b9a2f27cb0b2ebb6f4d9296378f65dd5",
+    "META/honesty-evidence-2026-10-31/six-lens-followup/wiring/proposal/docs/REPRODUCIBILITY.md": "d409ccda31156d2eb2cad6668769ac4c5b138c92c112980f9618b985f99c810f",
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5"
+  }
+}

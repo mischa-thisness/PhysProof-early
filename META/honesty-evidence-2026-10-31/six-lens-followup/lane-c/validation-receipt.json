@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "lane-c-six-lens-validator-followup",
+  "passed": true,
+  "source_base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "source_before": {
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5",
+    "scripts/_honesty_binding.py": "7bf79146965ba47c9e98e9268afe8de5dcda0936e90bdf9df294d1f736e7db7d",
+    "scripts/axiom-closure-census.py": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3",
+    "scripts/proof-declaration-audit.py": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+    "scripts/verify-kernels.py": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c",
+    "scripts/_lean_comments.py": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc"
+  },
+  "source_after": {
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5",
+    "scripts/_honesty_binding.py": "7bf79146965ba47c9e98e9268afe8de5dcda0936e90bdf9df294d1f736e7db7d",
+    "scripts/axiom-closure-census.py": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3",
+    "scripts/proof-declaration-audit.py": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+    "scripts/verify-kernels.py": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c",
+    "scripts/_lean_comments.py": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc"
+  },
+  "inputs_unchanged": true,
+  "commands": [
+    {
+      "name": "tests-final",
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-validate-proof-release.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 3.5353076457977295,
+      "log": "tests-final.log",
+      "log_sha256": "9fe0c7760a9b6358e0587540b6e191c2875593eccf9d24f776759d0f620b83a8"
+    },
+    {
+      "name": "after-probes",
+      "command": [
+        "python3",
+        "-B",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/reproduce-validator-findings.py",
+        "--source-root",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+        "--output",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/after-probes.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.9700808525085449,
+      "log": "after-probes.log",
+      "log_sha256": "7c5e8f6649ad2bded427fcf31db983ef542240d73d0e7f2d2606b98a8c35559e"
+    },
+    {
+      "name": "envcheck-integration-final",
+      "command": [
+        "python3",
+        "-B",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/check-envcheck-integration.py",
+        "--output",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/envcheck-integration-final.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.7748515605926514,
+      "log": "envcheck-integration-final.log",
+      "log_sha256": "d20fed07ea02fe3704acfe413947562a75429c5c63804c87b22c57c79186483f"
+    },
+    {
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/validate-proof-release.py",
+        "tests/test-validate-proof-release.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.011558055877685547,
+      "log": "whitespace.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "syntax_check": true,
+  "independent_baseline_reproduced": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "new_release_parser_negatives": [
+    23
+  ],
+  "accepted_integration_dependency": "eec1b41d584939991471d2bfcc40d119d7af1134",
+  "real_kernel_execution": false,
+  "lean_build_executed": false,
+  "production_release_admitted": false
+}

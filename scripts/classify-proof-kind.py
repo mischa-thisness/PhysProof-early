@@ -182,7 +182,10 @@ def _warrant_empty_names():
     sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
     from _warrant_lib import actionable_short_names
     registry = load_json(REFUTED_AXIOMS_PATH, {"axioms": []})
-    census = load_json(AXIOM_CENSUS_PATH, {})
+    try:
+        census = load_json(AXIOM_CENSUS_PATH, {})
+    except (OSError, ValueError):
+        census = {}
     return actionable_short_names(registry, census)
 
 
@@ -214,11 +217,10 @@ def _sorry_transitive_names():
     deletions were correct and directed; what was wrong was that the holes
     they deliberately opened kept being counted as proofs.
 
-    Missing census ⇒ empty set: the bucket degrades to nothing rather than
-    crashing, matching `_warrant_empty_names`. Note that this makes the
-    bucket FAIL OPEN — a stale or absent census silently returns everything
-    to `genuine` — so the census must be regenerated before the classifier
-    for the count to mean anything. `make axiom-carriers` does that in ~6 s.
+    Missing census ⇒ empty raw refinement set. This is not certification:
+    the separate strict content/coverage status withholds qualified headline
+    counts and labels each entry unverified unless its exact module-qualified
+    closure is present in a valid pair.
 
     Returns (module, short-name) PAIRS, not bare short names, and the join
     is on both. Bare short names over-count: `adjoint` names two unrelated
@@ -230,51 +232,56 @@ def _sorry_transitive_names():
     instead of trusting the count. `_warrant_empty_names` above still joins
     on bare short names and has the same latent hazard.
     """
-    census = load_json(AXIOM_CENSUS_PATH, {})
+    try:
+        census = load_json(AXIOM_CENSUS_PATH, {})
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(census, dict) or not isinstance(census.get("impure", {}), dict):
+        return set()
     impure = census.get("impure", {}) or {}
     return {(rec.get("module") or "", decl.split(".")[-1])
             for decl, rec in impure.items()
-            if "sorryAx" in (rec.get("axioms") or [])}
+            if isinstance(rec, dict) and "sorryAx" in (rec.get("axioms") or [])}
+
+
+def _load_census_evidence():
+    """Load one pair and validate those exact objects; never trust old flags."""
+    census = pure = None
+    generated = None
+    try:
+        census = load_json(AXIOM_CENSUS_PATH, None)
+        pure = load_json(os.path.join(PROJECT_DIR, ".axiom-closure-pure.json"), None)
+        generated = census.get("generated") if isinstance(census, dict) else None
+        spec = importlib.util.spec_from_file_location(
+            "axiom_closure_census", os.path.join(PROJECT_DIR, "scripts", "axiom-closure-census.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        status = mod.census_status(census, pure, root=PROJECT_DIR)
+        if not isinstance(status, dict):
+            raise ValueError("census status was not a dict")
+        status.setdefault("generated", generated)
+    except Exception as exc:  # cannot tell -> no evidence, never optimistic
+        status = {"current": False, "generated": generated,
+                  "reasons": [f"census status could not be evaluated: {exc}"]}
+    return census, pure, status
 
 
 def _census_disclosure():
-    """(census_current, census_generated, reasons) for the census the
-    sorry_transitive and warrant_empty buckets just read (s920, R2).
-
-    Those buckets fail open on a stale census (see `_sorry_transitive_names`),
-    and the dashboard refresh helper deliberately continues when the census
-    cannot be re-measured (an unbuilt edit at close-out: make end never
-    builds). This label is how that degradation is disclosed instead of
-    hidden: compute-trust-weighted.py carries it into `.trust-weighted.json`,
-    push-dashboard.sh ships it, and the header appends "(census stale)".
-
-    The predicate is the census script's own `census_status()` (same .lean
-    key, measured from the oleans now on disk, no .lean newer than its
-    .ilean), imported rather than re-implemented so the label and the
-    helper's `--publish-mode` exit code cannot disagree. Any failure to
-    evaluate it reads as NOT current: the label is never optimistic.
-    """
-    generated = None
-    try:
-        census = load_json(AXIOM_CENSUS_PATH, {})
-        if isinstance(census, dict):
-            generated = census.get("generated")
-    except (OSError, ValueError):
-        pass
-    try:
-        spec = importlib.util.spec_from_file_location(
-            "axiom_closure_census",
-            os.path.join(PROJECT_DIR, "scripts", "axiom-closure-census.py"))
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        status = mod.census_status()
-    except Exception as exc:  # noqa: BLE001 — cannot tell ⇒ not current
-        return False, generated, [f"census status could not be evaluated: {exc}"]
-    if not isinstance(status, dict):
-        return False, generated, ["census status was not a dict"]
-    # `is True`, not truthiness: only an explicit True reads as current.
-    return (status.get("current") is True, status.get("generated", generated),
+    """Compatibility tuple backed by the same strict content/coverage predicate."""
+    _census, _pure, status = _load_census_evidence()
+    return (status.get("current") is True, status.get("generated"),
             list(status.get("reasons") or []))
+
+
+def _entry_closure(entry, census, pure, current):
+    """Module-qualified unique lookup. Missing or ambiguous means unverified."""
+    if not current:
+        return "unverified", None
+    from _honesty_binding import resolve_entry
+    result = resolve_entry(entry, census, pure, root=PROJECT_DIR)
+    if result["status"] == "unknown":
+        return "unverified", None
+    return ("non-kernel-axioms" if result["status"] == "impure" else "pure-kernel-census"), result["extra_axioms"]
 
 
 def _module_of_file(path):
@@ -481,6 +488,7 @@ def main():
         seen_identity.add(identity)
         kind = classify(entry)
         entry["proof_kind"] = kind
+        entry["proof_form_kind"] = kind
         if kind in counts:
             counts[kind] += 1
         else:
@@ -621,7 +629,33 @@ def main():
         })
     vacuous_undisclosed = [v["name"] for v in vacuous_detail if not v["disclosed"]]
 
-    census_current, census_generated, census_reasons = _census_disclosure()
+    census, pure, census_status = _load_census_evidence()
+    census_current = census_status.get("current") is True
+    census_generated = census_status.get("generated")
+    census_reasons = list(census_status.get("reasons") or [])
+    proof_form_headline = counts["genuine"] + counts["specified"] + counts["axiom_discharged"]
+    qualified_headline = qualified_genuine = unknown_done = incomplete_done = impure_genuine = 0
+    qualified_seen = set()
+    for entry in db.get("sorrys", []):
+        evidence, axioms = _entry_closure(entry, census, pure, census_current and not detector_failures)
+        entry["proof_evidence_status"] = evidence
+        entry["proof_evidence_extra_axioms"] = axioms
+        identity = (entry.get("file", ""), entry.get("decl_name") or entry.get("name", ""), entry.get("line"))
+        if entry.get("kind") == "orphan" or identity in qualified_seen:
+            continue
+        qualified_seen.add(identity)
+        if entry.get("proof_kind") not in ("genuine", "specified", "axiom_discharged"):
+            continue
+        if evidence == "unverified":
+            unknown_done += 1
+        elif "sorryAx" in axioms:
+            incomplete_done += 1
+        else:
+            qualified_headline += 1
+        if entry.get("proof_kind") == "genuine":
+            qualified_genuine += evidence == "pure-kernel-census"
+            impure_genuine += evidence == "non-kernel-axioms"
+    evidence_complete = census_current and not detector_failures and unknown_done == 0
     summary = {
         "generated": datetime.now(timezone.utc).isoformat(),
         # s920 R2: whether the kernel census behind sorry_transitive and
@@ -631,7 +665,23 @@ def main():
         "census_current": census_current,
         "census_generated": census_generated,
         "census_reasons": census_reasons,
-        "counts": counts,
+        "counts": counts,  # retained raw proof-FORM taxonomy, never certification
+        "proof_form_counts": dict(counts),
+        "proof_form_headline_done": proof_form_headline,
+        "evidence_status": ("unverified" if not census_current or detector_failures
+                            else "current-census" if evidence_complete else "partially-unverified"),
+        "counts_complete": evidence_complete,
+        "confirmed_headline_done": qualified_headline if evidence_complete else None,
+        "confirmed_genuine_count": qualified_genuine if evidence_complete else None,
+        "headline_done_scope": "Legacy raw proof-form work tracking: genuine + specified + axiom_discharged; not compiled evidence or certification.",
+        "confirmed_headline_done_scope": "Current-census admission-free subset; permits disclosed nonstandard axioms except sorryAx. Not selected-kernel or scientific certification.",
+        "honest_genuine_count_scope": "Legacy raw source-form genuine residual; not an axiom-free or kernel-verified claim.",
+        "confirmed_genuine_count_scope": "Source-form genuine with only standard axioms in the current compiled census; not independent replay.",
+        "kernel_certification": "not-assessed-by-classifier",
+        "unverified_done_count": unknown_done,
+        "incomplete_done_count": incomplete_done,
+        "census_impure_genuine_count": impure_genuine,
+        "source_to_artifact_correspondence": "not-established-by-census",
         "total_declarations": sum(counts.values()),
         "honest_genuine_count": counts["genuine"],
         # Headline "done" = live done entries that removed a real sorry: genuine +
@@ -642,7 +692,7 @@ def main():
         # — all reported separately. The s888 landing dropped the headline by
         # the measured 13 + 7; that fall is the point (the honest direction, as
         # with the s837 684→682 correction).
-        "headline_done": counts["genuine"] + counts["specified"] + counts["axiom_discharged"],
+        "headline_done": proof_form_headline,
         "warrant_empty_excluded": counts["warrant_empty"],
         "inhabitation_only_excluded": counts["inhabitation_only"],
         "warrant_empty_detail": sorted(bucketed["warrant_empty"]),
@@ -674,15 +724,15 @@ def main():
             "warrant_empty": "transitive axiom closure contains a currently-declared kernel-refuted axiom (.refuted-axioms.json × .axiom-closure-census.json; refutation artifacts excluded) — the proof form may be genuine, the warrant is void; excluded from the headline (s888, D3a)",
             "inhabitation_only": "curated .inhabitation-only.json registry (s858 Bucket-C triage): constant witness AND statement admits no failing input — closes by inhabiting the type, not by establishing the content; excluded from the headline (s888, D3b / prop-2026-08-20-002)",
             "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) — excluded from the headline",
-            "genuine": "default: proof does actual work (or at least typechecks without the above red flags)",
+            "genuine": "raw source proof-form residual, not a proof certificate; current census and independent release evidence are separate requirements",
         },
     }
     if not census_current:
         print("WARNING: axiom census is not current for this tree "
               f"(census generated {census_generated}): "
               + "; ".join(census_reasons)
-              + " — sorry_transitive / warrant_empty read the last measurable "
-              "census; recorded as census_current=false", file=sys.stderr)
+              + " — raw proof-form counts retained; confirmed headline and genuine "
+              "counts withheld as unverified", file=sys.stderr)
     if detector_failures:
         # Surface non-fatal detector crashes (stale-but-present reports) so
         # the briefing can flag that this classification may be stale.
@@ -732,7 +782,9 @@ def main():
             db.setdefault("stats", {})["done_scanner_raw"] = stats_done
     if not args.no_write and isinstance(db.get("stats"), dict):
         db["stats"]["done"] = summary["headline_done"]
-        db["stats"]["done_source"] = "classify-proof-kind.py (s837, prop-2026-08-12-011)"
+        db["stats"]["done_source"] = "classify-proof-kind.py (legacy proof-form headline)"
+        db["stats"]["done_proof_form_raw"] = proof_form_headline
+        db["stats"]["done_evidence_status"] = summary["evidence_status"]
 
     from _atomic_json import write_json
     write_json(SUMMARY_PATH, summary, indent=2)
@@ -741,7 +793,7 @@ def main():
         write_json(SORRY_DB, db, indent=2)
 
     total = summary["total_declarations"]
-    gen = counts["genuine"]
+    gen = summary["honest_genuine_count"]
     spec = counts["specified"]
     axd = counts["axiom_discharged"]
     vac = counts["vacuous"]
@@ -749,7 +801,10 @@ def main():
     inhab = counts["inhabitation_only"]
     stale = counts["stale"]
     # excl. vacuous + warrant_empty + inhabitation_only + sorry_transitive + stale
-    headline_done = gen + spec + axd
+    headline_done = summary["headline_done"]
+    if not census_current:
+        print(f"Evidence unverified: {proof_form_headline} raw proof-form done entries "
+              "are excluded from the confirmed headline.", file=sys.stderr)
 
     if args.summary:
         print(f"done (headline) = {headline_done}; genuine = {gen}; specified = {spec}; "

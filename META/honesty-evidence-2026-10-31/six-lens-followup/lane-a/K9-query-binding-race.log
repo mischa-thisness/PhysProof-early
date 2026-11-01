@@ -1,0 +1,25 @@
+F
+======================================================================
+FAIL: test_query_content_change_refuses_without_writes (__main__.CachePairTests.test_query_content_change_refuses_without_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-9us26g2e/tests/test-axiom-census-cache.py", line 246, in test_query_content_change_refuses_without_writes
+    self.assertEqual((result, self.query_calls), (4, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 1) != (4, 1)
+
+First differing element 0:
+0
+4
+
+- (0, 1)
+?  ^
+
++ (4, 1)
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

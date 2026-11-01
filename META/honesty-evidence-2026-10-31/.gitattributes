@@ -1,0 +1,10 @@
+# Unified patch context contains intentional prefix spaces and Make tabs.
+# Check its applied source with git apply --whitespace=error-all.
+release/integration-wiring.patch -whitespace
+gemini-review/proposed-b5e8-fix/heavy-job-guard.patch -whitespace
+six-lens-followup/**/*.patch -whitespace
+# Immutable unittest failure output retains its original progress-line spaces.
+six-lens-followup/lane-b/mutations-after-1/A1.log -whitespace
+six-lens-followup/lane-b/mutations-after-1/P1.log -whitespace
+six-lens-followup/lane-b/mutations-after-1/P2.log -whitespace
+six-lens-followup/lane-b/mutations-after-1/P3.log -whitespace

@@ -1,0 +1,219 @@
+{
+  "generated": "2026-11-01T01:43:16.120520+00:00",
+  "corpus_dir": "tests/honesty-fraud-corpus",
+  "detectors_total": 11,
+  "detectors_passed": 11,
+  "detectors_failed": 0,
+  "all_pass": true,
+  "cases": [
+    {
+      "detector": "conditional-form",
+      "script": "detect-conditional-form.py",
+      "expected_positive": [
+        "fraud_qft_existence",
+        "fraud_four_tuple_existence",
+        "fraud_private_conditional",
+        "fraud_lemma_conditional"
+      ],
+      "expected_negative": [
+        "clean_constant_witness",
+        "clean_tactic_proof"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 4,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "axiom-discharge",
+      "script": "detect-axiom-discharge.py",
+      "expected_positive": [
+        "fraud_term_mode",
+        "fraud_term_with_args",
+        "fraud_tactic_exact",
+        "fraud_tactic_apply",
+        "fraud_private_discharge",
+        "fraud_axiom_projection",
+        "fraud_axiom_eta"
+      ],
+      "expected_negative": [
+        "clean_decide",
+        "clean_mathlib_lemma",
+        "clean_hyp_projection",
+        "clean_eta_lemma"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 7,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "script": "detect-exfalso-vacuous.py",
+      "expected_positive": [
+        "fraud_exfalso_high",
+        "fraud_exfalso_low",
+        "fraud_absurd_entry",
+        "fraud_private_exfalso"
+      ],
+      "expected_negative": [
+        "clean_direct_proof",
+        "clean_late_exfalso"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 4,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "vacuous",
+      "script": "detect-vacuous.py",
+      "expected_positive": [
+        "fraud_conclusion_true",
+        "fraud_exists_true",
+        "fraud_exists_unique_true",
+        "vacuous_field",
+        "fraud_private_conclusion_true",
+        "fraud_attr_exists_true"
+      ],
+      "expected_negative": [
+        "clean_real_exists",
+        "clean_real_conclusion",
+        "clean_do_def"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 38,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "unused-hypothesis",
+      "script": "detect-unused-hypothesis.py",
+      "expected_positive": [
+        "fraud_unused_binders",
+        "fraud_one_unused"
+      ],
+      "expected_negative": [
+        "clean_all_used",
+        "clean_trivial_proof"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 3,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "totalised-operator-axiom",
+      "script": "detect-totalised-operator-axiom.py",
+      "expected_positive": [
+        "fraud_totalised_identity",
+        "fraud_private_totalised_identity"
+      ],
+      "expected_negative": [
+        "clean_combinatorial_identity",
+        "clean_totalised_boundedness"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 2,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "tautology",
+      "script": "tautology-audit.py",
+      "expected_positive": [
+        "fraud_def_rfl",
+        "fraud_tautology_restates",
+        "fraud_trivial_existence",
+        "fraud_placeholder_dep"
+      ],
+      "expected_negative": [
+        "clean_real_arith",
+        "clean_modus_ponens"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 22,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "degenerate-witness",
+      "script": "detect-degenerate-witness.py",
+      "expected_positive": [
+        "fraud_pempty_sigma",
+        "fraud_constant_lambda",
+        "fraud_stub_structure",
+        "fraud_registry_escape",
+        "fraud_open_sigma",
+        "fraud_missing_refusal"
+      ],
+      "expected_negative": [
+        "clean_impossibility",
+        "clean_constant_eq",
+        "clean_acknowledged_degenerate"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 6,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "name-claim",
+      "script": "lint-name-claim.py",
+      "expected_positive": [
+        "fraud_x_consistent_with_window",
+        "fraud_y_not_excluded",
+        "fraud_z_consistent_negated"
+      ],
+      "expected_negative": [
+        "clean_below_shortfall",
+        "clean_consistent_true"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 3,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "trust-factor",
+      "script": "trust-factor.py",
+      "expected_positive": [
+        "tf_genuine_anchored",
+        "tf_genuine_native",
+        "tf_l5_discharged",
+        "tf_refused_escape"
+      ],
+      "expected_negative": [],
+      "missing_positive": [],
+      "false_positive": [],
+      "severity_mismatch": [],
+      "passed": true,
+      "flagged_count": 5
+    },
+    {
+      "detector": "compiled-guard-and-contract-controls",
+      "script": "compiled-honesty-check.py",
+      "passed": true,
+      "missing_positive": [],
+      "false_positive": [],
+      "command": [
+        "/usr/bin/python3",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/compiled-honesty-check.py",
+        "--output",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final"
+      ],
+      "exit_code": 0,
+      "receipt": "META/honesty-evidence-2026-10-31/declarations/compiled-final/receipt.json"
+    }
+  ],
+  "methodology": "Each detector is run with --root tests/honesty-fraud-corpus and its JSON output is matched against a manifest of expected positive (must-flag) and negative (must-not-flag) declaration names. The corpus is hand-curated planted fraud \u2014 if a detector no longer catches its assigned class, the regression surfaces here at session-end before letting new fraud through."
+}

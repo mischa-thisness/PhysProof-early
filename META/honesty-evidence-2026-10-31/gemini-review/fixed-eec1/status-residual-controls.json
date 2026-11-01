@@ -1,0 +1,316 @@
+{
+  "reviewed_commit": "eec1b41d584939991471d2bfcc40d119d7af1134",
+  "script_sha256": "bb084519749bc21cd49953c17e20363310bc497c34be5b066e4c09cf93a18d11",
+  "passed": true,
+  "direct_statuses": {
+    "direct-zero": {
+      "exit_code": 0,
+      "status": "ok",
+      "signal": null,
+      "cleanup_complete": true,
+      "residual_pids": [],
+      "subreaper_enabled": true,
+      "proc_discovery_errors": 0
+    },
+    "direct-37": {
+      "exit_code": 37,
+      "status": "failed",
+      "signal": null,
+      "cleanup_complete": true,
+      "residual_pids": [],
+      "subreaper_enabled": true,
+      "proc_discovery_errors": 0
+    },
+    "direct-signal": {
+      "exit_code": 143,
+      "status": "interrupted",
+      "signal": "SIGTERM",
+      "cleanup_complete": true,
+      "residual_pids": [],
+      "subreaper_enabled": true,
+      "proc_discovery_errors": 0
+    },
+    "direct-timeout": {
+      "exit_code": 124,
+      "status": "timeout",
+      "signal": null,
+      "cleanup_complete": true,
+      "residual_pids": [],
+      "subreaper_enabled": true,
+      "proc_discovery_errors": 0
+    }
+  },
+  "actual_child_interleavings": [
+    {
+      "initial_poll": null,
+      "reap_none": null,
+      "expected": 37,
+      "reap_proc": 37,
+      "subsequent_poll": 37
+    },
+    {
+      "initial_poll": null,
+      "reap_none": null,
+      "expected": -15,
+      "reap_proc": -15,
+      "subsequent_poll": -15
+    }
+  ],
+  "known_residual_gating": [
+    {
+      "mode": "pid",
+      "status_while_alive": "busy_residual",
+      "blocked_exit": 125,
+      "command_not_started_while_residual_alive": true,
+      "status_after_exit": "free",
+      "later_job_started": true
+    },
+    {
+      "mode": "pgid",
+      "status_while_alive": "busy_residual",
+      "blocked_exit": 125,
+      "command_not_started_while_residual_alive": true,
+      "status_after_exit": "free",
+      "later_job_started": true
+    }
+  ],
+  "commands": [
+    {
+      "label": "direct-zero",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-direct-zero",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/direct-zero-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "raise SystemExit(0)"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.209
+    },
+    {
+      "label": "direct-37",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-direct-37",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/direct-37-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "raise SystemExit(37)"
+      ],
+      "exit_code": 37,
+      "expected": 37,
+      "elapsed_seconds": 0.232
+    },
+    {
+      "label": "direct-signal",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-direct-signal",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/direct-signal-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "import os,signal;os.kill(os.getpid(),signal.SIGTERM)"
+      ],
+      "exit_code": 143,
+      "expected": 143,
+      "elapsed_seconds": 0.228
+    },
+    {
+      "label": "direct-timeout",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-direct-timeout",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/direct-timeout-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "import time;time.sleep(8)"
+      ],
+      "exit_code": 124,
+      "expected": 124,
+      "elapsed_seconds": 1.254
+    },
+    {
+      "label": "pid-residual-status",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--status"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.082
+    },
+    {
+      "label": "pid-residual-blocked",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-pid-residual-blocked",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "1",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pid-residual-blocked-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "from pathlib import Path;Path('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pid-must-not-start.txt').write_text(\"started\")"
+      ],
+      "exit_code": 125,
+      "expected": 125,
+      "elapsed_seconds": 1.125
+    },
+    {
+      "label": "pid-residual-ended-status",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--status"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.063
+    },
+    {
+      "label": "pid-residual-released",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-pid-residual-released",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "1",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pid-residual-released-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "from pathlib import Path;Path('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pid-must-not-start.txt').write_text(\"started\")"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.263
+    },
+    {
+      "label": "pgid-residual-status",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--status"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.138
+    },
+    {
+      "label": "pgid-residual-blocked",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-pgid-residual-blocked",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "1",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pgid-residual-blocked-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "from pathlib import Path;Path('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pgid-must-not-start.txt').write_text(\"started\")"
+      ],
+      "exit_code": 125,
+      "expected": 125,
+      "elapsed_seconds": 1.141
+    },
+    {
+      "label": "pgid-residual-ended-status",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--status"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.102
+    },
+    {
+      "label": "pgid-residual-released",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-pgid-residual-released",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "1",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pgid-residual-released-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "from pathlib import Path;Path('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/pgid-must-not-start.txt').write_text(\"started\")"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.322
+    }
+  ],
+  "scope": "Exact extracted source and synthetic private processes/locks only. Residual gating uses seeded known-live-PID/PGID records; no unkillable cleanup failure or unsupported-platform behavior is claimed."
+}

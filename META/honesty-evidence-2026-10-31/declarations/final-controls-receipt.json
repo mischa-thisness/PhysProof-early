@@ -1,0 +1,40 @@
+[
+  {
+    "command": [
+      "python3",
+      "tests/test-proof-declaration-audit.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.188,
+    "log": "META/honesty-evidence-2026-10-31/declarations/final-controls-0.log",
+    "log_sha256": "c7fffa79061bb407af538eda55f6773f0844649cfb7d098eadaffccddb864424"
+  },
+  {
+    "command": [
+      "python3",
+      "tests/test-compiled-honesty.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.059,
+    "log": "META/honesty-evidence-2026-10-31/declarations/final-controls-1.log",
+    "log_sha256": "da35b935fe5b0dc8034a26ed1a36c1b58f980e9ab08c06c5f26cb0d383775151"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/test-honesty-detectors.py",
+      "--compiled",
+      "--compiled-output",
+      "META/honesty-evidence-2026-10-31/declarations/compiled-bound-final",
+      "--output",
+      "META/honesty-evidence-2026-10-31/declarations/compiled-harness-bound-final.json",
+      "--json"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 29.513,
+    "log": "META/honesty-evidence-2026-10-31/declarations/final-controls-2.log",
+    "log_sha256": "66a33808d61bc0557455c9112e810877b4f59606c73db60a2fe21a4c0d0066b6"
+  }
+]

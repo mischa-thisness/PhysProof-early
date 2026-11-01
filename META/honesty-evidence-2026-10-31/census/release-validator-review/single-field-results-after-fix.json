@@ -1,0 +1,25 @@
+{
+  "validator_sha256": "1a2baf2059a8a23a5de5bb873b56fe037ff8e65e7ecaa5d2b264ff6da29d4c1e",
+  "tests_sha256": "d9a9d3d5d1ac624272b143385ab4a5d55b1222b70cb9c3a377e0059ba5f8cfb6",
+  "results": [
+    {
+      "case": "control",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case": "only-export-filename",
+      "passed": false,
+      "errors": [
+        "Invalid: Paranoid command checked a different export"
+      ]
+    },
+    {
+      "case": "only-selected-theorem",
+      "passed": false,
+      "errors": [
+        "Invalid: Export command/sandbox/selected-theorem scope mismatch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "base_commit": "b5e8f4e233acba2e375b6e40d98f6714d1e9d1d9",
+  "passed": true,
+  "old_control": "Exact original helper with proc supplied and actual child exiting after poll/before generic reap; expected assertion 0 != 37 observed. Demonstrates why merely changing the monitor argument is insufficient.",
+  "patched_control": "Same deterministic actual-child regression passed inside owner suite; 5 pre-existing owner tests also passed.",
+  "status_results": {
+    "success": {
+      "status": "ok",
+      "exit_code": 0,
+      "timed_out": false,
+      "signal": null
+    },
+    "nonzero": {
+      "status": "failed",
+      "exit_code": 37,
+      "timed_out": false,
+      "signal": null
+    },
+    "signal": {
+      "status": "interrupted",
+      "exit_code": 143,
+      "timed_out": false,
+      "signal": "SIGTERM"
+    },
+    "timeout": {
+      "status": "timeout",
+      "exit_code": 124,
+      "timed_out": true,
+      "signal": null
+    }
+  },
+  "commands": [
+    {
+      "label": "old-interleaving-expected-failure",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import importlib.util,unittest\nspec=importlib.util.spec_from_file_location(\"guard_tests\",'/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/tests/test-heavy-job-guard.py')\nmodule=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\nmodule.SCRIPT=module.Path('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/original/scripts/heavy-job-guard.sh')\nsuite=unittest.TestSuite([module.HeavyJobGuardTests(\"test_direct_child_exit_status_is_not_stolen_by_descendant_reaper\")])\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(0 if result.wasSuccessful() else 1)"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 0.218
+    },
+    {
+      "label": "patched-owner-suite",
+      "command": [
+        "/usr/bin/python3",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/tests/test-heavy-job-guard.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 9.911
+    },
+    {
+      "label": "status-success",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-success",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/success-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "raise SystemExit(0)"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.472
+    },
+    {
+      "label": "status-nonzero",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-nonzero",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/nonzero-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "raise SystemExit(37)"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched",
+      "exit_code": 37,
+      "expected_exit_code": 37,
+      "passed": true,
+      "elapsed_seconds": 0.428
+    },
+    {
+      "label": "status-signal",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-signal",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/signal-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "import os,signal; os.kill(os.getpid(),signal.SIGTERM)"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched",
+      "exit_code": 143,
+      "expected_exit_code": 143,
+      "passed": true,
+      "elapsed_seconds": 0.478
+    },
+    {
+      "label": "status-timeout",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/scripts/heavy-job-guard.sh",
+        "--task",
+        "honesty-evidence-2026-10-31-timeout",
+        "--workers",
+        "1",
+        "--timeout",
+        "1",
+        "--wait-timeout",
+        "2",
+        "--receipt",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/timeout-receipt.json",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "import time; time.sleep(8)"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched",
+      "exit_code": 124,
+      "expected_exit_code": 124,
+      "passed": true,
+      "elapsed_seconds": 1.456
+    },
+    {
+      "label": "patch-git-init",
+      "command": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/tmp/patch-check-sesy8lk9",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.011
+    },
+    {
+      "label": "patch-git-add",
+      "command": [
+        "git",
+        "add",
+        "--",
+        "scripts/heavy-job-guard.sh",
+        "tests/test-heavy-job-guard.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/tmp/patch-check-sesy8lk9",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.01
+    },
+    {
+      "label": "patch-apply-check",
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/heavy-job-guard.patch"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/tmp/patch-check-sesy8lk9",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.006
+    },
+    {
+      "label": "patch-apply",
+      "command": [
+        "git",
+        "apply",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/heavy-job-guard.patch"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/tmp/patch-check-sesy8lk9",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.005
+    },
+    {
+      "label": "patch-applied-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/tmp/patch-check-sesy8lk9",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.004
+    }
+  ],
+  "applied_source_sha256": {
+    "scripts/heavy-job-guard.sh": "a4665c15d6b54982b3d7b0566bec7d61b9aa47dea923d1b7442af28e6f2980cf",
+    "tests/test-heavy-job-guard.py": "3cb3a5fc99a7adf09e031a86b2bd2e7ffd011e72783d21e34937533db4da781e"
+  },
+  "patch_sha256": "d4b9c59275eb884e6f8ce70621be39afcb34b99115c680e70cd8ba955840bd6d",
+  "scope": "Private extracted fixtures and synthetic process/lock controls only. Patch application checked in temporary private Git repository; that repository was removed after recording matching applied-source hashes. No production scripts, shared lock, registry or foreign checkout modified."
+}

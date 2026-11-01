@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "timeout",
+  "seat": "codex",
+  "agent": "Codex proof-evidence reviewer",
+  "task": "honesty-evidence-2026-10-31",
+  "worktree": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+  "head": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "command": [
+    "/usr/bin/python3",
+    "-c",
+    "import subprocess,sys,time; subprocess.Popen([sys.executable,\"-c\",'import time; from pathlib import Path; time.sleep(2); Path(\\'/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/timeout-descendant-marker.txt\\').write_text(\"descendant survived wrapper timeout\\\\n\")']); time.sleep(8)"
+  ],
+  "workers": 1,
+  "timeout_seconds": 1,
+  "wait_timeout_seconds": 1,
+  "contended_at_entry": false,
+  "prior_holder": null,
+  "queued_at": "2026-11-01T02:04:26.615701+00:00",
+  "started_at": "2026-11-01T02:04:26.615748+00:00",
+  "finished_at": "2026-11-01T02:04:27.617079+00:00",
+  "queue_wait_seconds": 0.0,
+  "run_duration_seconds": 1.001,
+  "exit_code": 124,
+  "timed_out": true
+}

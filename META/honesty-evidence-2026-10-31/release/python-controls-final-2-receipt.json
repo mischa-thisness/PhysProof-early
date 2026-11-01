@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "offline-release-admission-controls",
+  "passed": true,
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "tests/test-validate-proof-release.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+  "exit_code": 0,
+  "instrument_inputs_unchanged": true,
+  "source_sha256": {
+    "scripts/validate-proof-release.py": "ce694cb70681bbcd334b576f41ef39b2445616f4db5f928152ea93cd4467e730",
+    "tests/test-validate-proof-release.py": "a630f271a52b82c0acef9af067bee8a7576bdb7562c79609afb4533f79d3671f",
+    "scripts/axiom-closure-census.py": "f04c00f57f0c40c8aead4ca3f7117002b04d204d074c00bf9116e29cf667d38a",
+    "scripts/_honesty_binding.py": "e6eb2ac3e55871aa053b3ac462a691445b853649abc8fec0a23dc6e92425c565",
+    "scripts/proof-declaration-audit.py": "9a686d09cc7a5db2b117aaffa0d94384447c317cd0e904a49e15609c6ad0700f",
+    "scripts/_lean_comments.py": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc",
+    "scripts/verify-kernels.py": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c"
+  },
+  "log": "python-controls-final-2.log",
+  "log_sha256": "b220e8e01f8f9537c517fd059d500e98381653b20da197f04e14cee685d803de",
+  "started_at": "2026-11-01T02:05:56.867581+00:00",
+  "finished_at": "2026-11-01T02:06:01.140452+00:00",
+  "elapsed_seconds": 4.273,
+  "lean_build_executed": false,
+  "kernel_replay_executed": false,
+  "real_release_admitted": false,
+  "scope": "49 offline unit/CLI tests; synthetic evidence, actual parsers/content inventory and argv generation; no execution authentication."
+}

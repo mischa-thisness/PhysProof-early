@@ -1,0 +1,15 @@
+test_sibling_changed_while_read_is_rejected (__main__.ContentEvidenceTests.test_sibling_changed_while_read_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_sibling_changed_while_read_is_rejected (__main__.ContentEvidenceTests.test_sibling_changed_while_read_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-gia7dtjv/tests/test-honesty-evidence.py", line 326, in test_sibling_changed_while_read_is_rejected
+    self.assertFalse(status["current"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+FAILED (failures=1)

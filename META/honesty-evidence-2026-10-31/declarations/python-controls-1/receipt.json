@@ -1,0 +1,37 @@
+[
+  {
+    "command": [
+      "python3",
+      "tests/test-proof-declaration-audit.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.061,
+    "log": "META/honesty-evidence-2026-10-31/declarations/python-controls-1/0.log",
+    "log_sha256": "94478582d270536f71b867f7c01c480ae450d3479365c0d0eec57e30b4f449af"
+  },
+  {
+    "command": [
+      "python3",
+      "tests/test-compiled-honesty.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.05,
+    "log": "META/honesty-evidence-2026-10-31/declarations/python-controls-1/1.log",
+    "log_sha256": "da35b935fe5b0dc8034a26ed1a36c1b58f980e9ab08c06c5f26cb0d383775151"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/test-honesty-detectors.py",
+      "--output",
+      "META/honesty-evidence-2026-10-31/declarations/python-controls-1/fast-scanner-report.json",
+      "--json"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.794,
+    "log": "META/honesty-evidence-2026-10-31/declarations/python-controls-1/2.log",
+    "log_sha256": "13d74b68783bba797b2b90e69170e1e282ce6406e0ffb2cb88c5da51ba30c4c2"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "label": "old-interleaving-expected-failure",
+  "command": [
+    "/usr/bin/python3",
+    "-c",
+    "import importlib.util,unittest\nspec=importlib.util.spec_from_file_location(\"guard_tests\",'/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/tests/test-heavy-job-guard.py')\nmodule=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\nmodule.SCRIPT=module.Path('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/original/scripts/heavy-job-guard.sh')\nsuite=unittest.TestSuite([module.HeavyJobGuardTests(\"test_direct_child_exit_status_is_not_stolen_by_descendant_reaper\")])\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(0 if result.wasSuccessful() else 1)"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix",
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "passed": true,
+  "elapsed_seconds": 0.218
+}

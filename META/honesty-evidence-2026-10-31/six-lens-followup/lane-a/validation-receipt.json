@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "task": "honesty-evidence-2026-10-31",
+  "lane": "A",
+  "author": "Codex",
+  "base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "recorded_at": "2026-11-01T15:45:44.269080+00:00",
+  "source_sha256": {
+    "scripts/_honesty_binding.py": "7bf79146965ba47c9e98e9268afe8de5dcda0936e90bdf9df294d1f736e7db7d",
+    "scripts/axiom-closure-census.py": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3",
+    "scripts/classify-proof-kind.py": "98482ded832866400f7aa2fe01beb148dbd911420ece5459f1c27dad6e7bd834",
+    "scripts/genuine-closure-check.py": "f9407aec168f3f1bdbb7207f4b97e471e66d4aff0a53507e650303e9a5acb359",
+    "tests/test-honesty-evidence.py": "fc163c481ddd2502912d94c3b927d31468157014ebb061500c90051f85947a46",
+    "tests/test-axiom-census-cache.py": "bf206664052ccff2ca8b4e34ec52d2ed21865a201b1fc14d711207523a550fd1",
+    "tests/test-census-contract-root-module.py": "cb729f92053e8af0f98d24e83b31c1f78b8c401579821cd621e03cdcfe17611a"
+  },
+  "commands": [
+    {
+      "name": "final-honesty",
+      "command": [
+        "python3",
+        "tests/test-honesty-evidence.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 1.632,
+      "log": "META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/final-honesty.log",
+      "log_sha256": "b17d737b905ff169614440e371d49c3632821b7fb14e13d3c402332fb48222f9"
+    },
+    {
+      "name": "final-cache",
+      "command": [
+        "python3",
+        "tests/test-axiom-census-cache.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.176,
+      "log": "META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/final-cache.log",
+      "log_sha256": "7a70c246b5019eca978f1a0812f23bf895831afb27b3a2df33db9833a16ba207"
+    },
+    {
+      "name": "final-root-module",
+      "command": [
+        "python3",
+        "tests/test-census-contract-root-module.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.106,
+      "log": "META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/final-root-module.log",
+      "log_sha256": "e141c8c9f43e979be449c38d3b163f94dff180e3d61e541b24e8723a7d0e0a01"
+    },
+    {
+      "name": "final-syntax",
+      "command": [
+        "python3",
+        "-c",
+        "import ast,pathlib,sys; [ast.parse(pathlib.Path(p).read_text(),filename=p) for p in sys.argv[1:]]",
+        "scripts/_honesty_binding.py",
+        "scripts/axiom-closure-census.py",
+        "scripts/classify-proof-kind.py",
+        "scripts/genuine-closure-check.py",
+        "tests/test-honesty-evidence.py",
+        "tests/test-axiom-census-cache.py",
+        "tests/test-census-contract-root-module.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.056,
+      "log": "META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/final-syntax.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "final-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/_honesty_binding.py",
+        "scripts/axiom-closure-census.py",
+        "scripts/classify-proof-kind.py",
+        "scripts/genuine-closure-check.py",
+        "tests/test-honesty-evidence.py",
+        "tests/test-axiom-census-cache.py",
+        "tests/test-census-contract-root-module.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 0.02,
+      "log": "META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/final-whitespace.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "final-mutations",
+      "command": [
+        "python3",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutation-controls.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 2.002,
+      "log": "META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/final-mutations.log",
+      "log_sha256": "b5ca7c04cd2cc9d15150ae939fa4aa8f3f0a3187e8cf662a7de578afd80ae679"
+    },
+    {
+      "name": "final-corpus",
+      "command": [
+        "python3",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/real-corpus-reproduction.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+      "exit_code": 0,
+      "elapsed_seconds": 2.959,
+      "log": "META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/final-corpus.log",
+      "log_sha256": "cadca22de93b09c07d38cbb91bcfa27b752d32eb180fa78697cbcfc280b120f1"
+    }
+  ],
+  "passed": true,
+  "scope": "Python fixtures and retained-corpus controls only. No Lean build, fresh census query, source-replay certificate, canonical stores, registry, or main mutation."
+}

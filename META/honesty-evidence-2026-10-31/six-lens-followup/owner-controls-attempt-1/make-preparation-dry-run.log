@@ -1,0 +1,3 @@
+test -n "/external/new-evidence" || { echo "Set PROOF_EVIDENCE_OUTPUT to a new directory outside this clone" >&2; exit 2; }
+python3 -B scripts/verify-checkout.py --output "/external/new-evidence" \
+  --kernel-manifest verification/selected-theorems.json --proof-evidence

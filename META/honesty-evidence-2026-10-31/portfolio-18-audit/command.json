@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "scripts/proof-declaration-audit.py",
+    "compare",
+    "--snapshot",
+    "META/honesty-evidence-2026-10-31/declarations/full-production-attempt-1/snapshot.json",
+    "--contracts",
+    "verification/proof-contracts.json",
+    "--output",
+    "META/honesty-evidence-2026-10-31/portfolio-18-audit"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+  "exit_code": 3,
+  "expected_status": "review_required",
+  "observed_status": "review_required",
+  "violations": [],
+  "unknown_reasons": [],
+  "expected_root_count": 18,
+  "actual_root_count": 18,
+  "report_sha256": "8de2bfd060f02e3a0ba98f4564a5573cc856b27523e7e62cd46c8eb74e1f7642",
+  "scope": "Post-export contract expansion on the preserved complete worker snapshot; no new build or kernel replay."
+}
