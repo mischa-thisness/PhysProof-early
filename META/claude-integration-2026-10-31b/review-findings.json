@@ -1,0 +1,414 @@
+{
+ "rule": "a finding survives when at least 2 of 3 independent skeptics fail to refute it",
+ "round_review": {
+  "workflow": "integration-review-round2-2026-10-31 (wf_17add73f-593), reviewed head ea83267de (included d2451b601, since replaced)",
+  "findings_total": 18,
+  "survivors": [
+   {
+    "lens": "honesty-docstrings",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+    "line": 133,
+    "title": "Kolmogorov NARRATIVE still claims a native_decide-verified K(hasGap) <= 95 witness, contradicting the branch's own corrected text",
+    "failure_scenario": "NARRATIVE blocks are canonical: per the branch README they regenerate .narratives-db at integration. After integration the file publishes two contradictory status claims, and the NARRATIVE asserts a Kolmogorov bound and a compiler-trusted (native_decide) proof that do not exist. This is the 'proved claim not in the Lean' drift the sweep says it targeted. The defect predates the branch but survives in an edited file."
+   },
+   {
+    "lens": "mailbox-safety",
+    "severity_votes": [
+     "low",
+     "medium",
+     "low"
+    ],
+    "file": "scripts/agent-mailbox.py",
+    "line": 322,
+    "title": "Stop-event offers keep the routed Claude conversation running; the docs never say so",
+    "failure_scenario": "The integrator ends a turn to wait for Mischa (for example on a deploy decision). Mail is pending, either new or past the 15-minute re-offer window. The Stop hook returns additionalContext and Claude Code continues the integrator's turn with no user prompt. COORDINATION.md:296-299 now tells the integrator to read mail on tasks its own seat's worker holds and leave it pending, so this repeats at turn end, at most once per 15 minutes, until the worker acks. stop_hook_active and offered_at bound it to one continuation per Stop, but each one is an extra turn the user did not ask for."
+   },
+   {
+    "lens": "mailbox-safety",
+    "severity_votes": [
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 69,
+    "title": "AGENT-MAILBOX.md 'after reading, acknowledge' contradicts COORDINATION.md 'integrator reads and leaves the mail pending'",
+    "failure_scenario": "The routed integrator follows AGENT-MAILBOX.md and acks mail on a task held by a Claude worker conversation. The message leaves 'inbox --recipient claude --pending', so the worker that holds the task never sees it as pending. If the integrator follows COORDINATION.md instead, the hook re-offers the same IDs to it every 15 minutes indefinitely, which compounds the Stop finding."
+   },
+   {
+    "lens": "mailbox-safety",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "META/agent-mailbox-2026-10-30/live-exchange.json",
+    "line": 10,
+    "title": "Integration publishes verbatim peer message bodies and PIDs although the review's publication decision is still open",
+    "failure_scenario": "The next push of main publishes these bodies and process details to origin and the SourceHut mirror before Mischa decides decision 2."
+   },
+   {
+    "lens": "mailbox-safety",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 287,
+    "title": "Current-tense doc pointers name the superseded runtime hash and a deleted Codex heartbeat",
+    "failure_scenario": "An operator checks the installed copy against 'the installation receipt' and finds a hash that does not match. Rollback step 1 targets an automation that does not exist, and readers can take the heartbeat rows (lines 218, 235) as Codex's current receive path."
+   },
+   {
+    "lens": "paper-rebind",
+    "severity_votes": [
+     "medium",
+     "medium",
+     "medium"
+    ],
+    "file": "Papers/materials-technology/build.py",
+    "line": 149,
+    "title": "Rendered page and text edition now claim three re-reviews at 5237f6af1 that, by the branch's own record, never took place",
+    "failure_scenario": "After deploy, a reader of /materials-technology or /materials-technology/paper.md sees that each of the three files was re-reviewed twice on 2026-10-23, once at the orphan worker commit and once at the main landing. That reads as two independent inspections, and it overstates the review record by three events. Anyone checking the page against the receipt finds that the published page contradicts it ('No source file is re-reviewed'). The claim audit's per-card source_revision also names a revision at which nobody inspected the file."
+   },
+   {
+    "lens": "records-truth",
+    "severity_votes": [
+     "medium",
+     "medium",
+     "medium"
+    ],
+    "file": "META/gemini-rc2-integration-2026-10-31/README.md",
+    "line": 1157,
+    "title": "Gemini record cites nonexistent commit 748a0482368e as Claude's version-doc submission",
+    "failure_scenario": "Anyone auditing why Gemini skipped the 4.30.0-rc1 doc updates follows the recorded SHA and finds nothing; the machine-readable integration-record.json carries the same unresolvable SHA."
+   },
+   {
+    "lens": "records-truth",
+    "severity_votes": [
+     "low",
+     "medium",
+     "medium"
+    ],
+    "file": "META/gemini-rc2-integration-2026-10-31/README.md",
+    "line": 19,
+    "title": "Gemini README 'Parent SHA(s)' column is wrong for 5 of 12 rows, one not even an ancestor",
+    "failure_scenario": "A reader reconstructing the RC2 lineage from the README believes the Codex prep base was built on main 52e2b9550, when it was built on an older line and only merged with main at 1f5cd4b37; the README contradicts its own JSON."
+   },
+   {
+    "lens": "records-truth",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "META/gemini-rc2-integration-2026-10-31/README.md",
+    "line": 1161,
+    "title": "Gemini README cites a Codex peer-review path that is not in the repository",
+    "failure_scenario": "Public-mirror readers and later seats cannot open the review that the record says shaped its qualifications."
+   },
+   {
+    "lens": "records-truth",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "META/claude-envcheck-rc2-2026-10-31/README.md",
+    "line": 7,
+    "title": "Envcheck cause section: 'verbatim copy' is not verbatim, and stock leanchecker repro is concurrent, not a 'second call'",
+    "failure_scenario": "The proposed upstream report ('the two-module leanchecker reproduction above') would describe a sequential second-call bug while the stock reproduction exercises concurrent tasks, which may have a different trigger; readers trusting 'verbatim' may assume the variant isolates only freeRegions when it also differs at the guard."
+   },
+   {
+    "lens": "cross-interaction",
+    "severity_votes": [
+     "low",
+     "low",
+     "medium"
+    ],
+    "file": "META/agent-mailbox-2026-10-30/live-exchange.json",
+    "line": 10,
+    "title": "Mailbox receipts publish verbatim peer message bodies even though the review merged in this same round says to replace them with hashes first",
+    "failure_scenario": "The integrator pushes main to origin and the public SourceHut mirror. Peer-written message bodies, local PIDs, conversation and session UUIDs, and the note that Codex read a Claude transcript then become public permanently, while the decision the review asked for before integration is still open. Removing them later from a pushed history means rewriting it, which the coordination contract forbids."
+   },
+   {
+    "lens": "cross-interaction",
+    "severity_votes": [
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 285,
+    "title": "Mailbox rollback and the new 'no standing periodic monitor' rule leave Gemini's recorded */10 in-conversation schedule in place",
+    "failure_scenario": "After rollback, or under the new standing rule, the Gemini integrator-capable conversation can keep waking itself every ten minutes indefinitely. That spends Antigravity turns, and it keeps a self-triggering former integrator active while a Claude thread integrates this round. Only GEMINI.md's pre-integration checks stand in the way. Whether the schedule is still armed could not be verified read-only."
+   },
+   {
+    "lens": "cross-interaction",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "GEMINI.md",
+    "line": 123,
+    "title": "GEMINI.md step 6 leaves out the 'or the loop' exception that the new COORDINATION.md sending rule has",
+    "failure_scenario": "While a non-Gemini autonomous loop integrates (for example the Codex axiom loop), a Gemini worker following GEMINI.md sends every submission notice to codex. Each send wakes Codex's routed upgrade thread, not the loop, and leaves mail that no holder acknowledges."
+   }
+  ],
+  "rejected": [
+   {
+    "lens": "honesty-docstrings",
+    "title": "MartinLof NARRATIVE still calls EffectiveMLRandom 'the correct notion', which the new mlrandom_false note says is degenerate"
+   },
+   {
+    "lens": "honesty-docstrings",
+    "title": "lattice_massGap_uniform binder comment still calls hbound the Millennium hypothesis and the 'same axiom' as yang_mills_continuum_limit"
+   },
+   {
+    "lens": "records-truth",
+    "title": "Envcheck receipt asserts envelope/per-module results the committed harness never computes; no outputs or olean binding retained"
+   },
+   {
+    "lens": "records-truth",
+    "title": "Gemini README claims 81 _unconditional companions; its own list has 75"
+   },
+   {
+    "lens": "records-truth",
+    "title": "Mailbox review verdict says every post-parse runtime error fails open; its own text says config shape errors exit 1"
+   }
+  ],
+  "critic": [
+   {
+    "severity": "medium",
+    "file": "dashboard/src/data/glossary-entries.json",
+    "title": "Honesty docstring edits silently void 11 evidence-bound glossary reviews; the next deploy flips them to 'Source review needs renewal' on the live glossary",
+    "failure_scenario": "The integrator lands the round and runs `make deploy`. esbuild regenerates glossary.js from the merged tree. On physproof.thisness.us/glossary, 11 entries that showed 'Source reviewed 2026-10-1x at revision 1b243a5077a9/48ee95d0d934' change to 'Source review needs renewal · source changed: PhysProof/...'. This lands on the most-read published surface with no record of why, even though the source changes were docstring-only."
+   }
+  ]
+ },
+ "sanitized_mailbox_check": {
+  "workflow": "verify-sanitized-mailbox-2026-10-31 (wf_d01fa748-564), reviewed head f01424a82",
+  "findings_total": 18,
+  "survivors": [
+   {
+    "lens": "privacy",
+    "severity_votes": [
+     "medium",
+     "medium",
+     "medium"
+    ],
+    "file": "META/agent-mailbox-2026-10-30/maintenance-2026-10-31/COMMANDS.md",
+    "line": 38,
+    "title": "COMMANDS.md still says the public route receipt holds the command, reason, key, native metadata and registry binding",
+    "failure_scenario": "An auditor relies on COMMANDS.md and treats the public receipt as reproducible command and registry evidence, which it no longer is. Worse, a later maintainer could make the doc true again by restoring the claimed fields from the privately kept original. That would re-publish the Claude process PID, startedAt, cwd, session name and the free-text reason onto main and the SourceHut mirror."
+   },
+   {
+    "lens": "privacy",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "META/agent-mailbox-2026-10-30/publication-correction-2026-10-31/README.md",
+    "line": 10,
+    "title": "Route-receipt schema claims list 'status'/'actor' fields the Oct-30 route projection lacks",
+    "failure_scenario": "A reviewer checks the projection against its stated schema. The Oct-30 receipt does not match, so the reviewer cannot tell whether fields were lost or the schema text is wrong. This is a small accuracy defect in the evidence that is supposed to document what was published."
+   },
+   {
+    "lens": "privacy",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 296,
+    "title": "Published guide links to absolute local files under /home/mischa/.gemini",
+    "failure_scenario": "A reader of the public guide clicks 'Hook contracts' and gets a 404 or a site-relative path that does not exist. The guide cites these links as its authority for the hook contract, so that support is unverifiable outside this one host."
+   },
+   {
+    "lens": "privacy",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 216,
+    "title": "Guide points new evidence at maintenance-2026-10-31 although current install evidence lives in publication-correction",
+    "failure_scenario": "A seat following the guide files its next install receipt under maintenance-2026-10-31, or reads that directory as current. It then misidentifies the installed runtime hash."
+   },
+   {
+    "lens": "privacy",
+    "severity_votes": [
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 108,
+    "title": "Guide implies only an older installation keeps a Stop hook entry; the current one does too",
+    "failure_scenario": "An operator reads 'older installation' and assumes the Stop entry was removed. They then reason wrongly about process spawns on every Stop event, or about what the rollback has to remove (three Claude entries, not two)."
+   },
+   {
+    "lens": "behavior",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "scripts/agent-mailbox.py",
+    "line": 309,
+    "title": "PostToolUse delivery is silently skipped when the hook payload exceeds 64 KiB, and stdin is left undrained",
+    "failure_scenario": "The routed Claude session runs a long autonomous stretch with no user prompts, and most of its tool calls return large outputs (Read or Bash). Each of those PostToolUse hooks returns {} and offers nothing, so pending mail waits until the next small tool call or prompt, and nothing records why. Nothing blocks. The host may also get EPIPE writing the rest of the payload to a pipe whose reader has exited; I did not verify whether Claude Code handles that."
+   },
+   {
+    "lens": "behavior",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "META/agent-mailbox-2026-10-30/maintenance-2026-10-31/install/install-runtime.py",
+    "line": 36,
+    "title": "Stop hook entry stays installed and the installer requires it, while the guide calls it a leftover",
+    "failure_scenario": "An operator who reads the guide as saying Stop is obsolete deletes the Stop entry. The next rollout with install-runtime.py then stops with 'Stop: expected exactly one known mailbox command'. If the entry is left in place, every turn end in every Claude project starts python3 under a 3.5 s timeout for a guaranteed no-op {}. This does not block or hijack a session."
+   },
+   {
+    "lens": "behavior",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "scripts/agent-mailbox.py",
+    "line": 225,
+    "title": "Manual wake rejects keys of 154-160 characters because of the internal 'manual:' prefix",
+    "failure_scenario": "An operator retries a definite queue_failed with a 155-character retry key (for example task-id plus SHA plus purpose). The command fails with 'wake key must contain 1..160 non-NUL characters' although the key is 155 characters, and no wake attempt is recorded."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "medium",
+     "medium",
+     "medium"
+    ],
+    "file": "docs/COORDINATION.md",
+    "line": 295,
+    "title": "ACK ownership leaves cross-seat mail with no one allowed to acknowledge it",
+    "failure_scenario": "Claude integrates. Codex sends Gemini a review request with --task codex-foo, which is allowed because it is the task the message concerns. No Gemini conversation holds codex-foo, Gemini has no integrator, and the task is neither released nor integrated, so no Gemini conversation may acknowledge it. That includes the Gemini conversation that does the review under its own gemini-review task. The message is re-offered to the routed Gemini conversation every 15 minutes, and status shows a growing oldest_pending_age until codex-foo lands, possibly days later. The same happens to the 'any seat that asked for the work' notices in GEMINI.md step 6."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "GEMINI.md",
+    "line": 122,
+    "title": "GEMINI.md submission-notice rule drops COORDINATION's loop exception",
+    "failure_scenario": "A Claude- or Codex-run loop is the integrator, and a Gemini worker follows its own briefing. If the loop is Codex's, `send --recipient codex` fires a `codex queue` wake into Codex's routed thread, which need not be the loop. If the loop is Claude's, the notice goes to the pinned Claude route. Either way COORDINATION.md says that send should not happen, and it leaves an unacknowledgeable pending message (see the ACK finding)."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 267,
+    "title": "No rule retires Gemini's reported ten-minute mailbox schedule, though the standing rules forbid periodic monitors",
+    "failure_scenario": "Under the standing channel, Gemini's ten-minute schedule (if still armed) keeps running as exactly the standing periodic monitor COORDINATION forbids. No seat is told to inventory or disarm it, because the only instruction is in Rollback, which applies when the mailbox is retired. Readers of the rules record believe no monitor exists."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low"
+    ],
+    "file": "META/claude-seat-mailbox-rules-2026-10-31/README.md",
+    "line": 61,
+    "title": "Landed rules record still says to land d2451b601 first and that the installed runtime equals d2451b601's script",
+    "failure_scenario": "An integrator or re-verifier follows the landed record's Landing order and merges d2451b601, which is still on origin. That puts the raw peer message bodies and process observations into main, and on the next push onto the public SourceHut mirror. Separately, anyone checking the record's verification claim finds the installed hash does not match."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/COORDINATION.md",
+    "line": 325,
+    "title": "A waiting Codex conversation that is not the routed one has no wake path and may not poll",
+    "failure_scenario": "A second Codex worker sends Claude a blocker question and waits. Claude's reply wakes only the routed Codex thread, and the waiting worker may not poll, so it stalls until something else gives it a turn."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/COORDINATION.md",
+    "line": 338,
+    "title": "The poll recipe is Claude-only and assumes the harness resumes on background exit, which the guide says is unverified for Gemini",
+    "failure_scenario": "A Gemini conversation pastes the recipe verbatim and polls Claude's inbox, so it either never matches or matches mail meant for Claude. On Antigravity, a finished background command may not resume an idle conversation, so the reply goes unnoticed."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 203,
+    "title": "Guide says `status` is the way to change current routes",
+    "failure_scenario": "A reader who wants to reroute runs status, sees no way to change the route, and may fall back to editing config.json, which the rules forbid. Effective routes come from the SQLite journal, so that edit is also ignored."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 210,
+    "title": "Guide's maintenance section cites rules revision 1 and the wrong evidence folder",
+    "failure_scenario": "A reviewer tracing the ACK rule from the guide's citation finds the superseded 'hold or integrate' text. A maintainer following line 216 puts new evidence in the wrong folder."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/COORDINATION.md",
+    "line": 326,
+    "title": "No retry path when the Codex wake comes back 'unavailable'",
+    "failure_scenario": "Under database lock contention, a send to codex stores the message but returns wake 'unavailable'. Status shows no attempt, the sender may not run `wake` or `codex queue`, and Codex's routed thread is never woken."
+   },
+   {
+    "lens": "rules",
+    "severity_votes": [
+     "low",
+     "low",
+     "low"
+    ],
+    "file": "docs/AGENT-MAILBOX.md",
+    "line": 296,
+    "title": "Product-reference links in the guide point at absolute paths on this host",
+    "failure_scenario": "A reader of the published guide follows these links and gets 404s, so the cited hook and automation contracts cannot be checked."
+   }
+  ],
+  "rejected": []
+ }
+}
