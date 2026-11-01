@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "independent-bounded-atlas-cross-review",
+  "reviewed_at": "2026-11-01T18:25:52.437866+00:00",
+  "source_base_commit": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+  "source_sha256": {
+    "scripts/build-proof-atlas.py": "a44e5687e9e1e273b9f6b8451c83a1e98a612af6e83c46e36108c1c780419587",
+    "tests/test-atlas-freshness.py": "3bd4786866bf1bd762d9917be8c3bcafda1df83f41d720fd5c0b0f403073be02"
+  },
+  "result": "no blocker found in bounded stage-1/stage-6 source and control review",
+  "findings": [],
+  "verified_mechanisms": [
+    "Stage 1 clears prior acceptance state, requires the strict evaluator, and retains the accepted census/pure object digest.",
+    "Stage 6 reloads and validates the objects it consumes, compares the accepted digest, and aborts normal flow with exit 3 on changed pair or failed source/artifact binding.",
+    "An unbound census_current flag cannot certify later objects; standalone unverified semantics is UNCENSUSED with null unavailable census counts.",
+    "Version 1.2.1 changes the atlas cache identity so the previous pipeline version does not silently reuse outputs.",
+    "Actual strict-API transition controls cover unchanged pairs, valid-but-different replacement, malformed/missing input, same-mtime source/artifact drift, and evaluator absence/failure."
+  ],
+  "evidence": {
+    "producer_receipt": "META/release-consumer-followup-2026-11-01/atlas/final-receipt.json",
+    "producer_receipt_sha256": "a4ed0f63d4402e873b889ab4daed9e9b443b54ceca3b8d08c6d895a028b53628",
+    "checked_logs": [
+      {
+        "path": "META/release-consumer-followup-2026-11-01/atlas/after-controls-attempt-1.log",
+        "sha256": "334530ba3bb01344e696b69bbead47431c60c49179cfa9727c980eaf4232cb54",
+        "recorded_exit": 0
+      },
+      {
+        "path": "META/release-consumer-followup-2026-11-01/atlas/baseline-final-controls-replay.log",
+        "sha256": "a76f76e49d736520cd844aeb421b7220ad8d89f8ab9bb4d6ed74e618e24b21bd",
+        "recorded_exit": 1
+      },
+      {
+        "path": "META/release-consumer-followup-2026-11-01/atlas/adjacent-1.log",
+        "sha256": "4e6d45692ed1a035ad0ae66736d0f5aef7dfcf6425438ad113a7ef007707b9f4",
+        "recorded_exit": 0
+      },
+      {
+        "path": "META/release-consumer-followup-2026-11-01/atlas/adjacent-2.log",
+        "sha256": "a7e93a81942959305226d96f02fea24261642d777f1cbbd4d5b4e4b7e597b9d8",
+        "recorded_exit": 0
+      },
+      {
+        "path": "META/release-consumer-followup-2026-11-01/atlas/adjacent-3.log",
+        "sha256": "b65369332e0c6335899df5ef1c69897e76d7de0eba1f7718c7627f00c41a5273",
+        "recorded_exit": 0
+      }
+    ],
+    "observed_passing_python_tests": 52,
+    "shell_fixture_recorded_exit": 0,
+    "old_source_replay_expected_failure_retained": true
+  },
+  "limits": [
+    "Read-only review; no independent test execution by this reviewer.",
+    "Strict-API controls use explicitly synthetic compiler artifacts and toolchain discovery; no Lean or kernel validation is established.",
+    "Intermediate parsing/layout is not executed by stage transition fixtures.",
+    "This closes the named handoff; no whole-pipeline transactional snapshot or authenticated execution claim.",
+    "Existing private-name normalization and source/compiler join semantics were not redesigned."
+  ]
+}
