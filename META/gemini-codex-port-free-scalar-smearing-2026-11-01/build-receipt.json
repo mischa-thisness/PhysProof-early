@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation PhysProof.Analysis.Distribution.SchwartzCutoffApproximation PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer PhysProof.Physics.QFT.FreeField.SegalSmearingStrongContinuity",
+ "head": "f78a07eaa5a38dbc84621e663f2b323ec9825664",
+ "tree": "0d69826f116533264338ee00a413ecb9ad5ba8d5",
+ "exit": 0,
+ "elapsed_seconds": 4.7,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20420/20421] Ran PhysProof:irArts",
+  "\u2714 [20421/20421] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20421 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 149074,
+ "full_log_sha256": "24b75140b1e2ad16589c249807abff584baffe5ea7b42c145596af66c0a3df5f",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}

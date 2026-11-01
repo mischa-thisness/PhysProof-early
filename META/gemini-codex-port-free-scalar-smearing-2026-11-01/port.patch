@@ -1,0 +1,147 @@
+diff --git a/PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean b/PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean
+index d8e61e311..0b8ebb98b 100644
+--- a/PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean
++++ b/PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean
+@@ -33,7 +33,7 @@ theorem norm_sub_one_lt_two (u : unitary A) (hu : ‖ℜ (u : A)‖ ≤ 1 / 2) :
+       _ = 2 * ‖1 - (ℜ (u : A) : A)‖ := by rw [he, norm_smul]; norm_num
+       _ ≤ 2 * (1 + ‖ℜ (u : A)‖) := by
+         gcongr
+-        simpa only [norm_one, AddSubgroupClass.coe_norm] using norm_sub_le (1 : A) (ℜ (u : A))
++        simpa only [norm_one, AddSubgroupClass.coe_norm] using! norm_sub_le (1 : A) (ℜ (u : A))
+       _ ≤ 3 := by linarith
+   nlinarith [norm_nonneg ((u : A) - 1)]
+ 
+diff --git a/PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean b/PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean
+index f3ce4bd29..138ab1cc3 100644
+--- a/PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean
++++ b/PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean
+@@ -152,7 +152,7 @@ theorem tendsto_expRealPart_apply (T : α → K →L[ℂ] K) (T₀ : K →L[ℂ]
+     (Complex.I • (ℜ T₀ : K →L[ℂ] K))
+     (fun w => (tendsto_realPart_apply T T₀ hT hstar w).const_smul Complex.I) hC
+   · intro a
+-    simpa only [norm_smul, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using
++    simpa only [norm_smul, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using!
+       (realPart.norm_le (T a)).trans (hbound a)
+ 
+ /-- The adjoints of those same unitary approximants also converge strongly. -/
+@@ -167,7 +167,7 @@ theorem tendsto_star_expRealPart_apply (T : α → K →L[ℂ] K) (T₀ : K →L
+     (-Complex.I • (ℜ T₀ : K →L[ℂ] K))
+     (fun w => (tendsto_realPart_apply T T₀ hT hstar w).const_smul (-Complex.I)) hC
+   · intro a
+-    simpa only [norm_smul, norm_neg, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using
++    simpa only [norm_smul, norm_neg, Complex.norm_I, one_mul, AddSubgroupClass.coe_norm] using!
+       (realPart.norm_le (T a)).trans (hbound a)
+ 
+ omit [CompleteSpace K] in
+diff --git a/PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean b/PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean
+index e24e20945..bace960ba 100644
+--- a/PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean
++++ b/PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean
+@@ -139,7 +139,7 @@ theorem multiplier_derivative_bound (n j : ℕ) (x : E) :
+       ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
+     _ ≤ ‖iteratedFDeriv ℝ j (bump (E := E) : E → ℝ) (dilation n x)‖ * 1 := by
+       gcongr
+-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => dilation_norm n)
++      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => dilation_norm n)
+     _ ≤ derivativeBound (E := E) j := by
+       rw [mul_one]
+       exact SchwartzMap.norm_iteratedFDeriv_le_seminorm ℝ
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean
+index 7ef0667d0..48186d6c0 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean
+@@ -27,7 +27,7 @@ theorem toComplexSchwartz_eq (f : SchwartzSpace4) :
+ theorem continuous_shellSchwartz (m : ℝ) (hm : 0 < m) :
+     Continuous (massShellRestrictionSchwartz m hm) := by
+   have hc : Continuous toComplexSchwartz := by
+-    simpa only [toComplexSchwartz_eq] using
++    simpa only [toComplexSchwartz_eq] using!
+       (SchwartzMap.postcompCLM (E := PauliJordan.Position) Complex.ofRealCLM).continuous
+   exact (SchwartzMap.compCLM ℂ (massShellEmbed_hasTemperateGrowth m hm)
+     (massShellEmbed_polynomialBound m hm)).continuous.comp
+@@ -43,7 +43,7 @@ theorem massShellRestriction_eq_toLp (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+ /-- The public mass-shell restriction is continuous in the Schwartz topology. -/
+ theorem continuous_massShellRestriction (m : ℝ) (hm : 0 < m) :
+     Continuous (massShellRestriction m hm) := by
+-  simpa only [massShellRestriction_eq_toLp] using
++  simpa only [massShellRestriction_eq_toLp] using!
+     SchwartzMap.continuous_toLp.comp (continuous_shellSchwartz m hm)
+ 
+ /-- Compact cutoffs converge in the actual one-particle Hilbert norm. -/
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean
+index 9be1217ee..619dd3925 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean
+@@ -158,7 +158,7 @@ theorem bounded_operator_approximation (m : ℝ) (hm : 0 < m)
+   have hH (i : Fin 4) : H i ∈ FreeScalarLocalAlgebras.algebra m hm O := (h i : S).property
+   have heq : A = ∑ i, c i • expRealPart (H i) := by
+     have he := congrArg S.subtype hrep
+-    simp only [map_sum, map_smul] at he
++    simp only [map_sum, StarSubalgebra.subtype_apply, SetLike.val_smul] at he
+     change A = _ at he
+     refine he.trans (Finset.sum_congr rfl (fun i _ => ?_))
+     exact congrArg (fun x : Op m hm => c i • x) (expUnitary_subtype S (h i))
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean
+index ff32916f3..a72979372 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean
+@@ -69,8 +69,9 @@ theorem vacuumCovariance_eq_inner_star (m : ℝ) (hm : 0 < m) (A B : Op m hm) :
+         (A (vacuum (OneParticleSpace m hm))) *
+       @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
+         (B (vacuum (OneParticleSpace m hm))) := by
+-  rw [vacuumCovariance, ContinuousLinearMap.star_eq_adjoint,
+-    ContinuousLinearMap.adjoint_inner_left]
++  rw [vacuumCovariance, ContinuousLinearMap.star_eq_adjoint]
++  congr 1
++  exact (ContinuousLinearMap.adjoint_inner_left A _ _).symm
+ 
+ set_option backward.isDefEq.respectTransparency false in
+ /-- Bounded subregions in the public Minkowski coordinates, with the same operator bound. -/
+@@ -222,14 +223,22 @@ This is a tautology of construction from the vector-state formula, serving only
+ the positive-variance limit control below supplies a genuine nonzero observable. -/
+ theorem zero_covariance_control (m : ℝ) (hm : 0 < m) (A : Op m hm) :
+     vacuumCovariance m hm 0 A = 0 ∧ vacuumCovariance m hm A 0 = 0 := by
+-  simp [vacuumCovariance]
++  simp only [vacuumCovariance]
++  set v : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
++  simp
+ 
+ /-- The normalized vacuum makes both identity-operand covariances exactly zero. -/
+ theorem identity_covariance_control (m : ℝ) (hm : 0 < m) (A : Op m hm) :
+     vacuumCovariance m hm 1 A = 0 ∧ vacuumCovariance m hm A 1 = 0 := by
+   have hn : ‖(vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm)‖ = 1 := vacuum_norm _
+-  simp only [vacuumCovariance, ContinuousLinearMap.one_apply, inner_self_eq_norm_sq_to_K]
+-  erw [hn]
++  simp only [vacuumCovariance]
++  set v : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
++  have hvv : @inner ℂ (ScalarFockSpace m hm) _ v v = 1 := by
++    have h : @inner ℂ (ScalarFockSpace m hm) _ v v = ((‖v‖ : ℝ) : ℂ) ^ 2 :=
++      inner_self_eq_norm_sq_to_K v
++    rw [h, show ‖v‖ = 1 from hn]
++    simp
++  simp only [ContinuousLinearMap.one_apply, hvv]
+   simp
+ 
+ set_option backward.isDefEq.respectTransparency false in
+diff --git a/PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean b/PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean
+index 5330c03fb..4035ff362 100644
+--- a/PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean
++++ b/PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean
+@@ -66,7 +66,7 @@ def cutoffFamily (N : ℕ) : h →L[ℝ] (particleCutoff h N →L[ℂ] BoseFockS
+        exact segalField_add_left f g (cutoff_finite N Ψ)
+      map_smul' := fun r f => by
+        ext Ψ
+-       simpa only [RCLike.real_smul_eq_coe_smul (K := ℂ)] using
++       simpa only [RCLike.real_smul_eq_coe_smul (K := ℂ)] using!
+          segalField_smul_real r f (cutoff_finite N Ψ) } :
+     h →ₗ[ℝ] (particleCutoff h N →L[ℂ] BoseFockSpace h)).mkContinuous
+       (2 * Real.sqrt ((N + 1 : ℕ) : ℝ)) (cutoffOperator_norm N)
+@@ -149,7 +149,7 @@ theorem continuous_small_core {R : ℝ} (hR : 0 ≤ R) {t : ℝ}
+   have hterm : ∀ n : ℕ, Continuous (fun f : Metric.closedBall (0 : h) R =>
+       ((Complex.I * (t : ℂ)) ^ n / (n.factorial : ℂ)) •
+         iteratedSegalField f.val Ψ n) := fun n =>
+-    ((continuous_iterated ⟨N, hN⟩ n).comp continuous_subtype_val).const_smul _
++    ((continuous_iterated ⟨N, hN⟩ n).comp continuous_subtype_val).fun_const_smul _
+   have hs : Summable (fun n : ℕ => ‖Ψ‖ * ((n + N).choose N : ℝ) * (1 / 2 : ℝ) ^ n) := by
+     simpa only [mul_assoc] using
+       (summable_choose_mul_geometric_of_norm_lt_one N
