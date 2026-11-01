@@ -1,0 +1,197 @@
+import PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation
+
+/-!
+# Removing the bounded-region restriction for the actual free-scalar vacuum
+
+This is a conditional restriction-removal theorem. A geometry-independent
+bounded-region covariance estimate remains an explicit, unproved premise.
+The actual vector state and earned norm-controlled finite-vector approximation
+extend that estimate to arbitrary regions with fixed prefactor sixteen and
+unchanged distance/rate. No unconditional HK mass gap or generic OS result is claimed.
+-/
+
+noncomputable section
+open Set Filter NormedSpace
+open scoped Topology
+
+namespace PhysProof.FreeScalarUniformCovarianceTransfer
+open BoseFockSpace FreeScalarNormControlledApproximation FreeScalarVacuumAlgebraNet
+
+/-- The truncated correlation of the actual completed Fock vacuum. -/
+def vacuumCovariance (m : ℝ) (hm : 0 < m) (A B : Op m hm) : ℂ :=
+  @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
+      (A (B (vacuum (OneParticleSpace m hm)))) -
+    @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
+      (A (vacuum (OneParticleSpace m hm))) *
+    @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
+      (B (vacuum (OneParticleSpace m hm)))
+
+/-- Exact agreement with the public net's embedded operators and vacuum functional. -/
+theorem vacuumCovariance_eq_public (m : ℝ) (hm : 0 < m) (O V : Set MinkowskiSpace)
+    (A : regionAlgebra m hm O) (B : regionAlgebra m hm V) :
+    vacuumCovariance m hm A B =
+      vacuumState m hm (embed m hm O A * embed m hm V B) -
+        vacuumState m hm (embed m hm O A) * vacuumState m hm (embed m hm V B) := rfl
+
+/-- The product coefficient needs only the adjoint and forward vacuum images. -/
+theorem vacuumCovariance_eq_inner_star (m : ℝ) (hm : 0 < m) (A B : Op m hm) :
+    vacuumCovariance m hm A B =
+      @inner ℂ (ScalarFockSpace m hm) _ (star A (vacuum (OneParticleSpace m hm)))
+        (B (vacuum (OneParticleSpace m hm))) -
+      @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
+        (A (vacuum (OneParticleSpace m hm))) *
+      @inner ℂ (ScalarFockSpace m hm) _ (vacuum (OneParticleSpace m hm))
+        (B (vacuum (OneParticleSpace m hm))) := by
+  rw [vacuumCovariance, ContinuousLinearMap.star_eq_adjoint,
+    ContinuousLinearMap.adjoint_inner_left]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Bounded subregions in the public Minkowski coordinates, with the same operator bound. -/
+theorem bounded_region_approximation (m : ℝ) (hm : 0 < m) (O : Set MinkowskiSpace)
+    (A : Op m hm) (hA : A ∈ regionAlgebra m hm O)
+    (F : Finset (ScalarFockSpace m hm)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ W : Set MinkowskiSpace, Bornology.IsBounded W ∧ W ⊆ O ∧
+      ∃ B : Op m hm, B ∈ regionAlgebra m hm W ∧ ‖B‖ ≤ 4 * ‖A‖ ∧
+        ∀ v ∈ F, ‖(B - A) v‖ < ε ∧ ‖(star B - star A) v‖ < ε := by
+  obtain ⟨V, hVb, hVO, B, hB, hBn, herr⟩ :=
+    bounded_operator_approximation m hm (WithLp.ofLp ⁻¹' O) A hA F hε
+  let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)
+  have hWb : Bornology.IsBounded (WithLp.ofLp '' V : Set MinkowskiSpace) :=
+    e.toContinuousLinearMap.lipschitz.isBounded_image hVb
+  refine ⟨WithLp.ofLp '' V, hWb, ?_, B, ?_, hBn, herr⟩
+  · rintro x ⟨y, hy, rfl⟩
+    exact hVO hy
+  · have hsub : V ⊆ WithLp.ofLp ⁻¹' (WithLp.ofLp '' V) :=
+      fun x hx => Set.mem_image_of_mem WithLp.ofLp hx
+    change B ∈ FreeScalarLocalAlgebras.algebra m hm (WithLp.ofLp ⁻¹' (WithLp.ofLp '' V))
+    exact FreeScalarLocalAlgebras.isotony m hm hsub hB
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A sequence is selected for the two specified vacuum images only. No common strong sequence
+on every Fock vector is inferred. -/
+theorem vacuum_approximation_sequence (m : ℝ) (hm : 0 < m) (O : Set MinkowskiSpace)
+    (A : Op m hm) (hA : A ∈ regionAlgebra m hm O) :
+    ∃ W : ℕ → Set MinkowskiSpace, ∃ B : ℕ → Op m hm,
+      (∀ n, Bornology.IsBounded (W n) ∧ W n ⊆ O ∧
+        B n ∈ regionAlgebra m hm (W n) ∧ ‖B n‖ ≤ 4 * ‖A‖) ∧
+      Tendsto (fun n => B n (vacuum (OneParticleSpace m hm))) atTop
+        (𝓝 (A (vacuum (OneParticleSpace m hm)))) ∧
+      Tendsto (fun n => star (B n) (vacuum (OneParticleSpace m hm))) atTop
+        (𝓝 (star A (vacuum (OneParticleSpace m hm)))) := by
+  classical
+  let Ω : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm)
+  have heps : Tendsto (fun n : ℕ => (1 : ℝ) / (n + 1)) atTop (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have happ (n : ℕ) := bounded_region_approximation m hm O A hA {Ω}
+    (show 0 < (1 : ℝ) / (n + 1) by positivity)
+  choose W hWb hWO B hB hBn hclose using happ
+  refine ⟨W, B, fun n => ⟨hWb n, hWO n, hB n, hBn n⟩, ?_, ?_⟩
+  · apply Metric.tendsto_nhds.mpr
+    intro ε hε
+    filter_upwards [Metric.tendsto_nhds.mp heps ε hε] with n hn
+    have hc := (hclose n Ω (Finset.mem_singleton_self Ω)).1
+    rw [ContinuousLinearMap.sub_apply, ← dist_eq_norm] at hc
+    have hn' : (1 : ℝ) / (n + 1) < ε := by
+      simpa only [Real.dist_eq, sub_zero, abs_of_pos (by positivity : 0 < (1 : ℝ) / (n + 1))]
+        using hn
+    exact hc.trans hn'
+  · apply Metric.tendsto_nhds.mpr
+    intro ε hε
+    filter_upwards [Metric.tendsto_nhds.mp heps ε hε] with n hn
+    have hc := (hclose n Ω (Finset.mem_singleton_self Ω)).2
+    rw [ContinuousLinearMap.sub_apply, ← dist_eq_norm] at hc
+    have hn' : (1 : ℝ) / (n + 1) < ε := by
+      simpa only [Real.dist_eq, sub_zero, abs_of_pos (by positivity : 0 < (1 : ℝ) / (n + 1))]
+        using hn
+    exact hc.trans hn'
+
+/-- Continuity is proved for the actual vector state, not assumed for arbitrary states. -/
+theorem vacuumCovariance_tendsto (m : ℝ) (hm : 0 < m) {α : Type*} {l : Filter α}
+    (A B : α → Op m hm) (A₀ B₀ : Op m hm)
+    (hA : Tendsto (fun a => A a (vacuum (OneParticleSpace m hm))) l
+      (𝓝 (A₀ (vacuum (OneParticleSpace m hm)))))
+    (hAs : Tendsto (fun a => star (A a) (vacuum (OneParticleSpace m hm))) l
+      (𝓝 (star A₀ (vacuum (OneParticleSpace m hm)))))
+    (hB : Tendsto (fun a => B a (vacuum (OneParticleSpace m hm))) l
+      (𝓝 (B₀ (vacuum (OneParticleSpace m hm))))) :
+    Tendsto (fun a => vacuumCovariance m hm (A a) (B a)) l
+      (𝓝 (vacuumCovariance m hm A₀ B₀)) := by
+  simp only [vacuumCovariance_eq_inner_star]
+  exact (hAs.inner hB).sub ((tendsto_const_nhds.inner hA).mul (tendsto_const_nhds.inner hB))
+
+/-- The still-unproved geometry-independent premise is restricted to bounded regions.
+The coefficient C precedes every region, operator and distance quantifier. -/
+def BoundedCovarianceEstimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ) : Prop :=
+  ∀ O V : Set MinkowskiSpace, Bornology.IsBounded O → Bornology.IsBounded V →
+    ∀ A : regionAlgebra m hm O, ∀ B : regionAlgebra m hm V,
+      V ⊆ causalComplement O → ∀ d : ℝ, 0 < d →
+      (∀ x ∈ O, ∀ y ∈ V, lorentzInner (x - y) (x - y) ≥ d ^ 2) →
+      ‖vacuumCovariance m hm A B‖ ≤ C * ‖(A : Op m hm)‖ * ‖(B : Op m hm)‖ *
+        Real.exp (-Δ * d)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Genuine restriction removal: the bounded-region estimate earns an arbitrary-region estimate
+with exactly factor16 and the same distance and exponential rate.
+This does not prove its premise. -/
+theorem uniform_covariance_of_bounded (m : ℝ) (hm : 0 < m) (Δ C : ℝ) (hC : 0 ≤ C)
+    (hbounded : BoundedCovarianceEstimate m hm Δ C)
+    (O V : Set MinkowskiSpace) (A : regionAlgebra m hm O) (B : regionAlgebra m hm V)
+    (hlocal : V ⊆ causalComplement O) (d : ℝ) (hd : 0 < d)
+    (hsep : ∀ x ∈ O, ∀ y ∈ V, lorentzInner (x - y) (x - y) ≥ d ^ 2) :
+    ‖vacuumCovariance m hm A B‖ ≤ (16 * C) * ‖(A : Op m hm)‖ * ‖(B : Op m hm)‖ *
+      Real.exp (-Δ * d) := by
+  obtain ⟨On, An, hAn, ha, has⟩ := vacuum_approximation_sequence m hm O A A.property
+  obtain ⟨Vn, Bn, hBn, hb, _⟩ := vacuum_approximation_sequence m hm V B B.property
+  have hlimit := vacuumCovariance_tendsto m hm An Bn A B ha has hb
+  apply le_of_tendsto hlimit.norm
+  apply Eventually.of_forall
+  intro n
+  have hlocn : Vn n ⊆ causalComplement (On n) := by
+    intro y hy x hx
+    exact hlocal ((hBn n).2.1 hy) x ((hAn n).2.1 hx)
+  have hsepn : ∀ x ∈ On n, ∀ y ∈ Vn n,
+      lorentzInner (x - y) (x - y) ≥ d ^ 2 :=
+    fun x hx y hy => hsep x ((hAn n).2.1 hx) y ((hBn n).2.1 hy)
+  have hh := hbounded (On n) (Vn n) (hAn n).1 (hBn n).1
+    ⟨An n, (hAn n).2.2.1⟩ ⟨Bn n, (hBn n).2.2.1⟩ hlocn d hd hsepn
+  calc
+    _ ≤ C * ‖An n‖ * ‖Bn n‖ * Real.exp (-Δ * d) := hh
+    _ ≤ C * (4 * ‖(A : Op m hm)‖) * (4 * ‖(B : Op m hm)‖) *
+        Real.exp (-Δ * d) := by
+      gcongr
+      · exact (hAn n).2.2.2
+      · exact (hBn n).2.2.2
+    _ = _ := by ring
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Conditional interface reduction for the actual public theory. The bounded-region premise
+remains explicit; no unconditional mass gap or axiom retirement is asserted. -/
+theorem hasMassGap_of_bounded_estimate (m : ℝ) (hm : 0 < m) (Δ C : ℝ)
+    (hΔ : 0 < Δ) (hC : 0 < C) (hbounded : BoundedCovarianceEstimate m hm Δ C) :
+    (theory m hm).hasMassGap Δ := by
+  refine ⟨hΔ, 16 * C, mul_pos (by norm_num) hC, ?_⟩
+  intro O V A B hlocal d hd hsep
+  change regionAlgebra m hm O at A
+  change regionAlgebra m hm V at B
+  change ‖vacuumCovariance m hm A B‖ ≤
+    (16 * C) * ‖(A : Op m hm)‖ * ‖(B : Op m hm)‖ * Real.exp (-Δ * d)
+  exact uniform_covariance_of_bounded m hm Δ C hC.le hbounded O V A B hlocal d hd hsep
+
+#check @uniform_covariance_of_bounded
+#check @hasMassGap_of_bounded_estimate
+assert_pure_kernel vacuumCovariance
+assert_pure_kernel vacuumCovariance_eq_public
+assert_pure_kernel vacuumCovariance_eq_inner_star
+assert_pure_kernel bounded_region_approximation
+assert_pure_kernel vacuum_approximation_sequence
+assert_pure_kernel vacuumCovariance_tendsto
+assert_pure_kernel BoundedCovarianceEstimate
+assert_pure_kernel uniform_covariance_of_bounded
+assert_pure_kernel hasMassGap_of_bounded_estimate
+#print axioms bounded_region_approximation
+#print axioms vacuum_approximation_sequence
+#print axioms vacuumCovariance_tendsto
+#print axioms uniform_covariance_of_bounded
+#print axioms hasMassGap_of_bounded_estimate
+
+end PhysProof.FreeScalarUniformCovarianceTransfer
