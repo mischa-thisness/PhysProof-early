@@ -221,7 +221,7 @@ def edges : Finset (Fin 8 × Fin 8) :=
 
 def network : SimpleGraph (Fin 8) where
   Adj u v := (u, v) ∈ edges ∨ (v, u) ∈ edges
-  symm := by intro u v h; exact h.symm
+  symm := ⟨by intro u v h; exact h.symm⟩
   loopless := ⟨by decide⟩
 
 instance networkDecidable : DecidableRel network.Adj :=
