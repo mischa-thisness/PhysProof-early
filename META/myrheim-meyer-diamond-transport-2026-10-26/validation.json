@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "task": "myrheim-meyer-diamond-transport-2026-10-26",
+  "author": "Codex Myrheim Meyer worker",
+  "session": null,
+  "base_commit": "ef1151e2d8830a76e917aa617138094c1119b738",
+  "branch": "codex/myrheim-meyer-diamond-transport-2026-10-26",
+  "recorded_at": "2026-10-26T23:04:14.845417+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+  "source_sha256": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e",
+  "source_lines": 406,
+  "config_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "dependency_pins": [
+    {
+      "name": "quantumInfo",
+      "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "status": ""
+    },
+    {
+      "name": "mathlib",
+      "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "status": ""
+    },
+    {
+      "name": "plausible",
+      "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "status": ""
+    },
+    {
+      "name": "importGraph",
+      "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "status": ""
+    },
+    {
+      "name": "aesop",
+      "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "status": ""
+    },
+    {
+      "name": "Qq",
+      "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "status": ""
+    },
+    {
+      "name": "batteries",
+      "head": "bf597c77bf9b8e66720d724928207f5911533113",
+      "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "status": ""
+    },
+    {
+      "name": "Cli",
+      "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "status": ""
+    }
+  ],
+  "input_sha256": {
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean": "bd8caa8ff330bd4bcfdf1a697350eecde7324966f6ee828945de86b5d0e7a9e1",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "83959379984246cc33bb6c3ebe1a00bc028db477ce8b8caefd972ec0b2b876ee",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": "8bc0726ac6d10819e9eb66d05dd984331c0dd10ee378e42acaa351d70d8b92b0",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/UnitInterval.lean": "4e28a0b5c043c641855ad1e417e65859e2d934b1554d65e1c0a2d4fc77aceb12",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Map.lean": "948b3bb9dca5b02de5cead153508ac68f24bf6c67f962a406548841414487416",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean": "b67b9e4928958783e9c57c3d61c37ab106adc9f3395f99221fde6f1e7b457f0c",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean": "657056c8597b7cc5b251fd8e952f93cfc039e9daf50fc79737055e926c97c451",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean": "fc458dc8dcc870458fbd4f6146cc3b4494cf08fdb9db78b657584c3eba894a9e",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.olean": "ed3d3c849556c6d1d7c71fbeefdca045aad18ee30e34cfb7b7b2e5d9654a3df3",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.ilean": "101b6f5042e6758d641e006c2c62827be70559c408f6d15990d42926629b8931",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.olean.hash": "9ee0606938d328657158e184c1097c2c9b93585051ec68db89c0f1c9af8d9e5f",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.ilean.hash": "d5554d4bc1b341f0bfce1633bba997b9a1a6d1c8425165339f3b5b3ac845e8a3",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.trace": "6996c0241574a6f9b5732b4fb974356ed3d0e6b88518bc7d14234aa1c484bb69",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.setup.json": "5caa595aa9902f491c35a2b2b68b9f06c8aa610bc52ade02a1a5190c7b643d02",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.c": "b1a5bc4b93c385a61fe2287d24dc6917ea4c7f7e693b192dad1f8c5d6aec9927",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.c.hash": "5880327d96dda09c01796c7d157a20f7a7d7985239ac48bccf0ebc63eb545cb7",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.trace": "8f882f986ad9c49a4be49f644ed3add7a68e2b77321c90a4c52888c1f5d55627",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.olean": "e7110588211513538cec27db256ed8b5fe08249d483eed11182c12f7202292c5",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.ilean": "28a8413d75d92b28e5272ba1bae69dd77c85bce0ecee11ed6854f5413d04fdb6",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.olean.hash": "38893a04bd6e29e045206d896edaebe08f9d84659524b83865058ac77cd0acec",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.ilean.hash": "51fd70a1ecbdd4144d5450d299c28c59e974f265635cfdc0d76faf392c72a681",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.setup.json": "7e1d35c12711aef672e46e96dd5b4691a46b4a8b5fd44082c81164940e3813b2",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.c": "91faf8d488021f9cbec27bbfc03f972dc2cb2fe0372321d403e3587c9563534b",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.c.hash": "8d5fceb4cbc5e6ec7a1e69d368fb34f99f57db2aa43cf1cef7f5258d557ac818"
+  },
+  "builds": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport"
+      ],
+      "exit_code": 1,
+      "seconds": 11.940348386764526,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "source_sha256": "d4da5e1f697fce4557222869598bd5ae1c4b8814885f8fe92a037868ca5522d4",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-01.log",
+      "raw_sha256": "b374a1b83f0f8afa25392a36f5e930cf1d401e4dc12a39df8d3edbb36ce3d0b3",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-01.lean"
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport"
+      ],
+      "exit_code": 1,
+      "seconds": 12.293957948684692,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "source_sha256": "401af79fbb3a69bcdceab1c13418aa1a21dba17e51079b0221f3a7c873ae4f36",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-02.log",
+      "raw_sha256": "8c36b3affc89a0f2847b6f200cdf603f439aa9eeb3a581b675850110c52867df",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-02.lean"
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport"
+      ],
+      "exit_code": 1,
+      "seconds": 10.533170938491821,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "source_sha256": "662c020edb18ea77cb1c3df64ee3b7010042aed1921e5e8fdafdf78d577d6b04",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-03.log",
+      "raw_sha256": "372260a158f32378f3615dda954f649692a0c3a8f565d054c95b348c674ef600",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-03.lean"
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport"
+      ],
+      "exit_code": 1,
+      "seconds": 12.460759401321411,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "source_sha256": "1dd0b64a7d302e49898ec1cafd42787b8cf90717d12e69bad9ed049f168f26a7",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-04.log",
+      "raw_sha256": "4f9212ca6126c7adba30feabf5060f12556dc0d8af821b450f2dec743d443be6",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-04.lean"
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport"
+      ],
+      "exit_code": 0,
+      "seconds": 9.632376194000244,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "source_sha256": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-05.log",
+      "raw_sha256": "12d5c93087653b562c401c440134b8b30b917f188bfbc2b3d95dd9810933b683",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-diamond-transport/build-05.lean"
+    }
+  ],
+  "guards": [
+    "Diamond",
+    "precedes_iff_null",
+    "chronological_iff_null",
+    "Diamond.widthU",
+    "Diamond.widthV",
+    "Diamond.widthU_pos",
+    "Diamond.widthV_pos",
+    "Diamond.scaling",
+    "Diamond.linearPart",
+    "Diamond.place",
+    "Diamond.measurable_place",
+    "Diamond.place_u",
+    "Diamond.place_v",
+    "Diamond.place_precedes_iff",
+    "Diamond.place_chronological_iff",
+    "Diamond.place_zero",
+    "Diamond.place_one",
+    "Diamond.place_injective",
+    "Diamond.place_surjective",
+    "Diamond.region",
+    "Diamond.region_measurable",
+    "Diamond.preimage_region",
+    "Diamond.event",
+    "Diamond.measurable_event",
+    "Diamond.event_precedes_iff",
+    "Diamond.event_chronological_iff",
+    "Diamond.event_injective",
+    "Diamond.range_event",
+    "Diamond.law",
+    "Diamond.law_uniform",
+    "Diamond.region_volume_ne_zero",
+    "Diamond.region_volume_ne_top",
+    "Diamond.law_comparable",
+    "Diamond.law_chronological",
+    "Diamond.iidLaw",
+    "Diamond.sampleMap",
+    "Diamond.sampleMap_preserving",
+    "Diamond.causalCount",
+    "Diamond.measurable_causalCount",
+    "Diamond.causalCount_sampleMap",
+    "Diamond.expected_causalCount",
+    "Diamond.causalCount_integrable",
+    "Diamond.causalFraction",
+    "Diamond.expected_causalFraction",
+    "Diamond.expected_nSquared_normalization",
+    "Diamond.timelike_sample_count",
+    "Diamond.spacelike_sample_count",
+    "Diamond.finite_sample_control",
+    "Diamond.endpoints_ne",
+    "Diamond.specification",
+    "tiltedDiamond",
+    "tilted_control",
+    "Diamond.mk",
+    "Diamond.past",
+    "Diamond.future",
+    "Diamond.timelike"
+  ],
+  "printed_axioms": {
+    "Diamond.law_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Diamond.law_comparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Diamond.expected_causalCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Diamond.expected_causalFraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Diamond.finite_sample_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Diamond.specification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tilted_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "initial_count": 2661,
+    "unchanged_count": 2661,
+    "unchanged_all_match_initial_and_exact_base": true
+  },
+  "diagnostics": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "raw_sha256": "b374a1b83f0f8afa25392a36f5e930cf1d401e4dc12a39df8d3edbb36ce3d0b3",
+      "warnings": [],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:162:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:162:30: `fun_prop` was unable to prove `Measurable ?m.148`",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "raw_sha256": "8c36b3affc89a0f2847b6f200cdf603f439aa9eeb3a581b675850110c52867df",
+      "warnings": [],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:164:26: Unknown constant `MeasureTheory.Measure.map_add_left_eq_self`",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "raw_sha256": "372260a158f32378f3615dda954f649692a0c3a8f565d054c95b348c674ef600",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:162:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:199:34: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:199:62: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:214:34: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:214:62: This simp argument is unused:"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:197:82: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:212:65: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:270:6: Failed to rewrite using equation theorems for `causalFraction`",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 4,
+      "exit_code": 1,
+      "raw_sha256": "4f9212ca6126c7adba30feabf5060f12556dc0d8af821b450f2dec743d443be6",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:200:73: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:215:73: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:283:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:200:34: Unknown constant `Prod.fst_map`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:200:47: Unknown constant `Prod.snd_map`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:198:82: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:215:34: Unknown constant `Prod.fst_map`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:215:47: Unknown constant `Prod.snd_map`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:213:65: unsolved goals",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 5,
+      "exit_code": 0,
+      "raw_sha256": "12d5c93087653b562c401c440134b8b30b917f188bfbc2b3d95dd9810933b683",
+      "warnings": [],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    }
+  ],
+  "new_axioms": 0,
+  "old_axioms_removed": 0,
+  "evidence_sha256": {
+    "setup.json": "8ea035a1e81ce14722a465b8db742c98562103527852cb027ce590aeee37baee",
+    "retention-manifest.json": "26a0267c6f73375745bd2538109f58a0c871ffbd8b6383bd9ef57e7e93d542e8",
+    "baseline.json.gz": "c14ee8f96b4d072bfbe0f87e939277f61a95376bc4863955d0bb049f890e2389",
+    "preservation.json": "06e0c2dd825fc470dfd188575434c8061382b4f83fdc7cbb3917cf32b9b81b2a",
+    "primary-inputs.json": "a08a48189b68dc6c34e377db1e34dd6fe6bc42a24ea25940277291747ce6baab",
+    "honesty.json": "79f1c9047489274b6d3e703f40c92a948dd980e24412fa0bd6d1e36b853a7b34",
+    "diagnostics.json": "84ad7e9abc4a0648e37f002a1548616b1c9f7009ce97e162d1d9a6d65aaaaaa3",
+    "outcome.json": "f161aacb9603c9b3bbc9295c476ca00ab236d9ccc465f8e2f3f67444b0b4ebe3",
+    "report.md": "329f828e982ed6339151a62d0a1c7a783f1bd2b3a8f2eaa07939435fb438d0de",
+    "scan-adjudication.json": "b036fd885039aa0cf04cc665b67e3b3a3da2257b97285286857f6a4ffd526fb3"
+  },
+  "limits": [
+    "Original opaque generic-dimensional interface unchanged.",
+    "Fixed-size iid sampling, not Poisson conditioning or asymptotic estimator convergence.",
+    "Expected finite-sample quantities, not deterministic realized fraction.",
+    "Incremental targeted wrapper build only; no full build, external kernel, integration or publication."
+  ]
+}

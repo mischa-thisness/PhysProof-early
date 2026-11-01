@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "task": "myrheim-meyer-two-dimensional-2026-10-26",
+  "author": "Codex Myrheim Meyer worker",
+  "session": null,
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "branch": "codex/myrheim-meyer-two-dimensional-2026-10-26",
+  "recorded_at": "2026-10-26T22:49:18.944888+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+  "source_sha256": "bd8caa8ff330bd4bcfdf1a697350eecde7324966f6ee828945de86b5d0e7a9e1",
+  "source_lines": 604,
+  "config_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "dependency_pins": [
+    {
+      "name": "quantumInfo",
+      "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "status": ""
+    },
+    {
+      "name": "mathlib",
+      "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "status": ""
+    },
+    {
+      "name": "plausible",
+      "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "status": ""
+    },
+    {
+      "name": "importGraph",
+      "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "status": ""
+    },
+    {
+      "name": "aesop",
+      "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "status": ""
+    },
+    {
+      "name": "Qq",
+      "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "status": ""
+    },
+    {
+      "name": "batteries",
+      "head": "bf597c77bf9b8e66720d724928207f5911533113",
+      "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "status": ""
+    },
+    {
+      "name": "Cli",
+      "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "status": ""
+    }
+  ],
+  "input_sha256": {
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "83959379984246cc33bb6c3ebe1a00bc028db477ce8b8caefd972ec0b2b876ee",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": "8bc0726ac6d10819e9eb66d05dd984331c0dd10ee378e42acaa351d70d8b92b0",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/UnitInterval.lean": "4e28a0b5c043c641855ad1e417e65859e2d934b1554d65e1c0a2d4fc77aceb12",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Prod.lean": "36d26062c62d498d98cc6766fff0fc0b1e5d6b0269cd4064c44a146129d436d3",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Real.lean": "73d4563de66b47351874859ba7b693c9f8dc3d6f6e6d1007623ad2b02e291d75",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean": "fc458dc8dcc870458fbd4f6146cc3b4494cf08fdb9db78b657584c3eba894a9e",
+    ".lake/packages/mathlib/Mathlib/Probability/Independence/Basic.lean": "67f71d5c3d32371ad4822fc29f0db84bb0cffbbab24f82ae2f88702152ffe33b",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean": "b67b9e4928958783e9c57c3d61c37ab106adc9f3395f99221fde6f1e7b457f0c",
+    ".lake/packages/mathlib/Mathlib/Tactic.lean": "f049def0be2ca7688084314d6d483292c83c43b37798773c8c480436fa5b89cd"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.trace": "8f882f986ad9c49a4be49f644ed3add7a68e2b77321c90a4c52888c1f5d55627",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.olean": "e7110588211513538cec27db256ed8b5fe08249d483eed11182c12f7202292c5",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.ilean": "28a8413d75d92b28e5272ba1bae69dd77c85bce0ecee11ed6854f5413d04fdb6",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.olean.hash": "38893a04bd6e29e045206d896edaebe08f9d84659524b83865058ac77cd0acec",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.ilean.hash": "51fd70a1ecbdd4144d5450d299c28c59e974f265635cfdc0d76faf392c72a681",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.setup.json": "7e1d35c12711aef672e46e96dd5b4691a46b4a8b5fd44082c81164940e3813b2",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.c": "91faf8d488021f9cbec27bbfc03f972dc2cb2fe0372321d403e3587c9563534b",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.c.hash": "8d5fceb4cbc5e6ec7a1e69d368fb34f99f57db2aa43cf1cef7f5258d557ac818",
+    ".lake/build/lib/lean/PhysProof/Util/AssertPureKernel.trace": "d65a4977c7f8d05506bf26d0b31253cc2796635f4ba7f7c7a7867f4d4ba2f66e",
+    ".lake/build/lib/lean/PhysProof/Util/AssertPureKernel.olean": "27c817f8e24949811145b532009d2450773d598298c392737d55a373d18f841c",
+    ".lake/build/lib/lean/PhysProof/Util/AssertPureKernel.ilean": "f7dbdf1cd8145bb1b411dcf2bc270ab4794bd2552998c5f45db89786d8c21ba9",
+    ".lake/build/lib/lean/PhysProof/Util/AssertPureKernel.olean.hash": "1ff4387fc7c1f908a17883ca7a7e65228ebaf0ca04dee9a926c81a619e7fdff7",
+    ".lake/build/lib/lean/PhysProof/Util/AssertPureKernel.ilean.hash": "6e269c41030ca5d662ee91d7776b1b6bcdb2a9fd3f66fd17364d6e7971ac34f2",
+    ".lake/build/ir/PhysProof/Util/AssertPureKernel.setup.json": "c4f18a8084646808a3fb03db774c14a38f158085ec68fad052f24fb8e24ddabb",
+    ".lake/build/ir/PhysProof/Util/AssertPureKernel.c": "5046cb9e7fa0ea7d98193499444e5ffa49d53184d68e7686c807c41612d0840c",
+    ".lake/build/ir/PhysProof/Util/AssertPureKernel.c.hash": "b973883c499bf9c667fb9280ac90ec2df96d23ef1d7b5fd1e5bbac9260dfe332"
+  },
+  "builds": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 24.346294403076172,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "76993aee5ddf7e3594f7c381b40f368ab0b3e33d05bdfc982432cbfec0e6595a",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-01.log",
+      "raw_sha256": "8d659451e5411ae241ea2363e421402682105abb1f404789c8aa755e60253065",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-01.lean"
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 13.439972639083862,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "5a2590f29d17ad6771a5a0e2ac36d18a9c16553c3504ee0f2c000101e13b40ff",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-02.log",
+      "raw_sha256": "d897dc57d2baedf33c10dff2ba58d6c30af89a6d93ad335af966a4ed4a7af30e",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-02.lean"
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 10.316151142120361,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "9a6f55313ce386c60965648da860aeb6adb734e31d8beba31f0a1453667cac64",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-03.log",
+      "raw_sha256": "1943d4d62cb9e536f53bf50176ed5839f61c715af1311d0e7813d8906c0053c8",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-03.lean"
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 8.059178113937378,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "d98d3048d4d53654ae102127036171c47a53b6b2b2e1b39e50a49f599209dd31",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-04.log",
+      "raw_sha256": "995f3cdd7c09e8134eca7d3135fe53cfb6f1f7d26dc3cafc03c021865f9dcc06",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-04.lean"
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 16.57840919494629,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "3bd627dc5de250e9414d06a4934e9db8f960592e3622be3f4ccabd4cdde938c8",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-05.log",
+      "raw_sha256": "7a2496ac60b9b55194a33c1b2d3f563f13147698bf63568cfa5e646e5b1c5526",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-05.lean"
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 15.85565996170044,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "11270e928b8ed30a22342c01d291795451b719b42f1a8ec8d13c278477293d41",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-06.log",
+      "raw_sha256": "27e5be43712b235662d35565675baf719c9743ff3be4f6483adfc2ec05313484",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-06.lean"
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 14.384300947189331,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "5a4f389ce5a5d7f7d15d7fe4d3793af63a6dda3dd31e2a3f439a3c92436b4951",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-07.log",
+      "raw_sha256": "6bff02e4bfdfd9084d39f2363d3a4efe0558ed68f86c82160baf22b14d21e396",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-07.lean"
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 1,
+      "seconds": 15.46065616607666,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "1a1181a59ef5796ea31d59e650e3dce53b106b825323040ad03b03f4b9d8d670",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-08.log",
+      "raw_sha256": "0f559d61f8ea5ecc8b4bbee08e10fe2e9a42bebc86103066ea8a375be1c2aa8d",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-08.lean"
+    },
+    {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 0,
+      "seconds": 11.977153539657593,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "ebf76819d4eb5732fcbf0f8cfcdcf91ae541f5f2b6d2bd0e6b117d499880492a",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-09.log",
+      "raw_sha256": "b3ba57c1f7b36392ce289ba505e3435d5417b28ecb5c7b8388dd0f2c32d111f1",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-09.lean"
+    },
+    {
+      "attempt": 10,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerTwoDimensional"
+      ],
+      "exit_code": 0,
+      "seconds": 18.168724060058594,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "source_sha256": "bd8caa8ff330bd4bcfdf1a697350eecde7324966f6ee828945de86b5d0e7a9e1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-10.log",
+      "raw_sha256": "70289e46f60ec9fc95ccd612159c55c7c51981d85963c77b849b1ba455b6136f",
+      "cache": "private reflink seed; fresh main source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-two-dimensional/build-10.lean"
+    }
+  ],
+  "guards": [
+    "NullPoint",
+    "Event",
+    "event",
+    "Precedes",
+    "Chronological",
+    "diamond",
+    "event_precedes_iff",
+    "event_chronological_iff",
+    "event_injective",
+    "event_mem_diamond",
+    "range_event",
+    "measurable_event",
+    "diamondLaw",
+    "nullEquiv",
+    "measurable_nullEquiv",
+    "diamond_measurable",
+    "nullEquiv_preimage_diamond",
+    "diamondLaw_uniform",
+    "coordinate_diagonal_null",
+    "coordinate_less_half",
+    "shuffle",
+    "shuffle_preserving",
+    "forward",
+    "forward_measurable",
+    "forward_probability",
+    "timelike",
+    "forward_reverse_disjoint",
+    "timelike_probability",
+    "nullBoundary",
+    "nullBoundary_probability",
+    "comparable",
+    "comparable_ae_timelike",
+    "comparable_probability",
+    "diamondLaw_comparable",
+    "Sample",
+    "sampleLaw",
+    "sample_pair_preserving",
+    "pairIndicator",
+    "pairIndicator_integrable",
+    "pairIndicator_expectation",
+    "relatedPairs",
+    "relatedPairs_integrable",
+    "relatedPairsNat",
+    "relatedPairs_eq_card",
+    "expected_relatedPairs",
+    "orderingFraction",
+    "expected_orderingFraction",
+    "sample_no_null_ae",
+    "sample_events_injective_ae",
+    "incomparable_probability",
+    "relatedPairs_small",
+    "orderingFraction_small",
+    "expected_nSquared_normalization",
+    "low",
+    "high",
+    "timelikeSample",
+    "spacelikeSample",
+    "offDiag_two",
+    "timelikeSample_count",
+    "spacelikeSample_count",
+    "sample_fraction_is_not_fixed",
+    "causalPairs",
+    "relatedPairs_eq_causal_ae",
+    "causalPairs_integrable",
+    "expected_causalPairs",
+    "two_point_fraction_ne_half"
+  ],
+  "printed_axioms": {
+    "diamondLaw_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coordinate_less_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forward_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "comparable_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diamondLaw_comparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_relatedPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_orderingFraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sample_events_injective_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_causalPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sample_fraction_is_not_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "two_point_fraction_ne_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "initial_count": 2660,
+    "unchanged_count": 2660,
+    "unchanged_all_match_initial_and_exact_base": true
+  },
+  "diagnostics": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "raw_sha256": "8d659451e5411ae241ea2363e421402682105abb1f404789c8aa755e60253065",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:47:38: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:47:48: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:52:43: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:52:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:116:18: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:116:33: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:116:47: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:116:61: This simp argument is unused:"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:48:76: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:48:76: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:53:76: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:53:76: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:66:34: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:66:34: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:66:34: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:66:34: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:97:46: Function expected at",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:117:4: Type mismatch",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:119:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:127:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.event_precedes_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:128:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.event_chronological_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:130:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.event_mem_diamond' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:131:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.range_event' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:132:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.coordinate_diagonal_null' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:133:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.coordinate_less_half' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "raw_sha256": "d897dc57d2baedf33c10dff2ba58d6c30af89a6d93ad335af966a4ed4a7af30e",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:47:38: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:57:43: This simp argument is unused:"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:107:45: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:145:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.coordinate_diagonal_null' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:146:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.coordinate_less_half' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "raw_sha256": "1943d4d62cb9e536f53bf50176ed5839f61c715af1311d0e7813d8906c0053c8",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:226:41: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:226:54: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:226:64: This simp argument is unused:"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:175:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:191:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:205:44: typeclass instance problem is stuck",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:209:4: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:228:29: Unknown identifier `le_iff_lt`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:228:47: Unknown identifier `le_iff_lt`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:229:16: Unknown identifier `le_iff_lt`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:229:39: Unknown identifier `le_iff_lt`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:244:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.forward_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:245:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.timelike_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:246:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.nullBoundary_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:247:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.comparable_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 4,
+      "exit_code": 1,
+      "raw_sha256": "995f3cdd7c09e8134eca7d3135fe53cfb6f1f7d26dc3cafc03c021865f9dcc06",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:230:29: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:230:35: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:230:41: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:230:52: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:230:63: This simp argument is unused:"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:169:90: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:189:92: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:221:67: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:245:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.forward_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:246:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.timelike_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:248:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.comparable_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 5,
+      "exit_code": 1,
+      "raw_sha256": "7a2496ac60b9b55194a33c1b2d3f563f13147698bf63568cfa5e646e5b1c5526",
+      "warnings": [],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:190:92: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:247:32: `fun_prop` was unable to prove `Measurable ?m.71`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:247:46: `fun_prop` was unable to prove `Measurable ?m.72`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:248:28: `fun_prop` was unable to prove `Measurable ?m.88`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:248:42: `fun_prop` was unable to prove `Measurable ?m.89`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:286:6: Failed to rewrite using equation theorems for `pairIndicator`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:305:20: Invalid projection: Type of",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:305:27: Invalid projection: Type of",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:305:58: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:336:6: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:347:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.timelike_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:349:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.comparable_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:350:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.diamondLaw_comparable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:352:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.relatedPairs_eq_card' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:353:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.expected_relatedPairs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:354:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.expected_orderingFraction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 6,
+      "exit_code": 1,
+      "raw_sha256": "27e5be43712b235662d35565675baf719c9743ff3be4f6483adfc2ec05313484",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:244:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:391:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:137:4: Unknown identifier `map_linearMap_addHaar_eq_smul_addHaar`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:357:23: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:358:74: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:393:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.diamondLaw_uniform' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:409:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.relatedPairs_eq_card' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 7,
+      "exit_code": 1,
+      "raw_sha256": "6bff02e4bfdfd9084d39f2363d3a4efe0558ed68f86c82160baf22b14d21e396",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:21:33: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements."
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:137:4: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:244:4: Function expected at",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:406:4: Type mismatch",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:455:66: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:471:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:473:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.diamondLaw_uniform' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:484:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.timelike_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:486:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.comparable_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:487:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.diamondLaw_comparable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:492:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.sample_no_null_ae' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:493:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.sample_events_injective_ae' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:494:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.incomparable_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:496:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.sample_fraction_is_not_fixed' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 8,
+      "exit_code": 1,
+      "raw_sha256": "0f559d61f8ea5ecc8b4bbee08e10fe2e9a42bebc86103066ea8a375be1c2aa8d",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:153:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:466:66: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:482:2: Type mismatch: After simplification, term",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:507:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerTwoDimensional.sample_fraction_is_not_fixed' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 9,
+      "exit_code": 0,
+      "raw_sha256": "b3ba57c1f7b36392ce289ba505e3435d5417b28ecb5c7b8388dd0f2c32d111f1",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean:484:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 10,
+      "exit_code": 0,
+      "raw_sha256": "70289e46f60ec9fc95ccd612159c55c7c51981d85963c77b849b1ba455b6136f",
+      "warnings": [],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    }
+  ],
+  "new_axioms": 0,
+  "old_axioms_removed": 0,
+  "evidence_sha256": {
+    "setup.json": "84678545df97abbb18ec6a7c4a23fbff394821d2b2535c000515ad573c12a700",
+    "retention-manifest.json": "3e3240d0279420da5d834ab9a14158b35292dc9ea1360311b4c521280ea3814c",
+    "baseline.json.gz": "be12fdfe2392b0232869fa910d158ea97959f773bdc9fe89b4b23a60a4298c99",
+    "preservation.json": "611a8b61e1aee63ec078502500aad119a83ffbf6dccb7796a1f04ce9ede7ab2f",
+    "primary-inputs.json": "b74b96d8d30c269ee3547e70e6649d34e332e89250c08823ce9644fa5c654336",
+    "honesty.json": "10fa10aac1c8f700d13ba1228984e2457ba60b28f1d63319f3fcc5fe649c01b8",
+    "diagnostics.json": "5ac18e283617dec4c82e95bcee3ac266a62fc1fa692a1d1382d3950f7fef7302",
+    "outcome.json": "f60dbd1f272b48098e79d006643a34b96930416c1dd49feb246cc0a40f20212f",
+    "report.md": "a2e3f77285e3f9342bc04feb7e2e430675b888784b6494a2caa76867a59820bb",
+    "scan-adjudication.json": "79ce69ee97fb6e3fba67397a6d69d9337f32152a8de5a5b157d13381b22e37a4"
+  },
+  "limits": [
+    "Original opaque generic-dimensional interface unchanged.",
+    "Fixed-size iid sampling, not Poisson conditioning or asymptotic estimator convergence.",
+    "Expected finite-sample quantities, not deterministic realized fraction.",
+    "Incremental targeted wrapper build only; no full build, external kernel, integration or publication."
+  ]
+}
