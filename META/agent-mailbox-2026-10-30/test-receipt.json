@@ -1,0 +1,28 @@
+{
+  "kind": "local Python regression suite; no Lean validation implied",
+  "command": "python3 tests/test-agent-mailbox.py",
+  "cwd": "/home/mischa/.codex/worktrees/agent-mailbox-2026-10-30/PhysProof",
+  "observed_exit_code": 0,
+  "tests_run": 23,
+  "elapsed_seconds": 10.977,
+  "summary": "Ran 23 tests in 10.977s; OK",
+  "source_sha256": {
+    "scripts/agent-mailbox.py": "f325f632474cfebfa44ad26592499d1a069e63add931f38b4833d59909878337",
+    "tests/test-agent-mailbox.py": "ba1f1e8a02cbfb6524caa46ae73ce27b9a8a9c572ff5d0a7fae6fe81fc5b9e01"
+  },
+  "additional_checks": [
+    "python3 -m py_compile scripts/agent-mailbox.py tests/test-agent-mailbox.py",
+    "git diff --check"
+  ],
+  "review_fixes": [
+    "Clear inherited GIT_* when resolving repository identity",
+    "Exclude Claude subagents and in-process teammates from parent-session delivery",
+    "Bound rendered hook context and leave unrepresented messages pending",
+    "Publish initial configuration atomically without overwriting concurrent initialization"
+  ],
+  "limits": [
+    "Tests use isolated fixture repositories, settings and mailboxes",
+    "No fixture acknowledgment establishes current worker adoption",
+    "Current Claude/Gemini live acknowledgments pending"
+  ]
+}
