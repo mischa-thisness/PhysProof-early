@@ -1,0 +1,15 @@
+test_direct_child_exit_status_is_not_stolen_by_descendant_reaper (guard_tests.HeavyJobGuardTests.test_direct_child_exit_status_is_not_stolen_by_descendant_reaper) ... FAIL
+
+======================================================================
+FAIL: test_direct_child_exit_status_is_not_stolen_by_descendant_reaper (guard_tests.HeavyJobGuardTests.test_direct_child_exit_status_is_not_stolen_by_descendant_reaper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/tests/test-heavy-job-guard.py", line 68, in test_direct_child_exit_status_is_not_stolen_by_descendant_reaper
+    self.assertEqual(child.wait(timeout=2), 37)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 37
+
+----------------------------------------------------------------------
+Ran 1 test in 0.043s
+
+FAILED (failures=1)

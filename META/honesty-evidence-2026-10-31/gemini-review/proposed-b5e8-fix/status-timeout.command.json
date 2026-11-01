@@ -1,0 +1,26 @@
+{
+  "label": "status-timeout",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched/scripts/heavy-job-guard.sh",
+    "--task",
+    "honesty-evidence-2026-10-31-timeout",
+    "--workers",
+    "1",
+    "--timeout",
+    "1",
+    "--wait-timeout",
+    "2",
+    "--receipt",
+    "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/timeout-receipt.json",
+    "--",
+    "/usr/bin/python3",
+    "-c",
+    "import time; time.sleep(8)"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/proposed-b5e8-fix/patched",
+  "exit_code": 124,
+  "expected_exit_code": 124,
+  "passed": true,
+  "elapsed_seconds": 1.456
+}
