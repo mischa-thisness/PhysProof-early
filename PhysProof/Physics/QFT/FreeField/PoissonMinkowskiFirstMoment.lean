@@ -220,7 +220,7 @@ theorem unboundedWindow_volume : (volume : Measure Spacetime) unboundedWindow = 
   apply le_antisymm
   · exact (measure_union_le _ _).trans (by
       rw [PoissonMinkowskiCovariance.unitCube_volume, timeLattice_volume, add_zero])
-  · simpa only [PoissonMinkowskiCovariance.unitCube_volume] using
+  · simpa only [PoissonMinkowskiCovariance.unitCube_volume] using!
       (measure_mono (μ := volume) (Set.subset_union_left :
         PoissonMinkowskiCovariance.unitCube ⊆ unboundedWindow))
 

@@ -50,10 +50,10 @@ theorem poisson_lowerTail_tendsto (K : ℕ) (r : ℕ → ℝ≥0)
     (hr : Tendsto (fun n => (r n : ℝ)) atTop atTop) :
     Tendsto (fun n => (poissonMeasure (r n)).real {k : ℕ | k ≤ K}) atTop (𝓝 0) := by
   simp_rw [poisson_lowerTail]
-  have h := tendsto_finset_sum (Finset.range (K+1)) (fun k _ =>
+  have h := tendsto_finsetSum (Finset.range (K+1)) (fun k _ =>
     ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero k).comp hr).div_const
       (k.factorial : ℝ))
-  simpa only [mul_comm, zero_div, Finset.sum_const_zero] using h
+  simpa only [mul_comm, zero_div, Finset.sum_const_zero] using! h
 
 /-- Bounded counts use finite ENNReal mass before converting to the real Poisson law. -/
 theorem bounded_count_lowerTail (ρ : ℝ≥0) (B : Set Spacetime)

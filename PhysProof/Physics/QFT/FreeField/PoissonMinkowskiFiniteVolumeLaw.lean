@@ -88,9 +88,9 @@ theorem family_charFun_exhaustion_tendsto (ρ : ℝ≥0) (A : ι → Set Spaceti
   let X (ω : Sample) : ι → ℝ := fun i => (sampleMeasure ω).real (A i)
   let e (v : ι → ℝ) : ℂ := Complex.exp ((L v : ℂ) * Complex.I)
   have he : Continuous e := by fun_prop
-  have hF (n : ℕ) : Measurable (F n) := measurable_pi_lambda _ (fun i =>
+  have hF (n : ℕ) : Measurable (F n) := Measurable.of_eval (fun i =>
     bounded_count_measurable _ ((hA i).inter measurableSet_closedBall))
-  have hX : Measurable X := measurable_pi_lambda _ (fun i =>
+  have hX : Measurable X := Measurable.of_eval (fun i =>
     bounded_count_measurable _ (hA i))
   have hlim : ∀ᵐ ω ∂samplingLaw ρ,
       Tendsto (fun n => e (F n ω)) atTop (𝓝 (e (X ω))) := by
@@ -148,8 +148,7 @@ theorem finiteVolume_count_family_law (ρ : ℝ≥0) (A : ι → Set Spacetime)
   classical
   haveI : IsProbabilityMeasure ((samplingLaw ρ).map
       (fun ω i => (sampleMeasure ω).real (A i))) :=
-    Measure.isProbabilityMeasure_map
-      (measurable_pi_lambda _ (fun i => bounded_count_measurable _ (hA i))).aemeasurable
+    inferInstance
   apply Measure.ext_of_charFunDual
   funext L
   rw [finiteVolume_family_charFun ρ A hA hv hd L, Complex.exp_sum, charFunDual_pi]
@@ -171,10 +170,10 @@ theorem finiteVolume_count_marginal [Finite ι] (ρ : ℝ≥0) (A : ι → Set S
   letI := Fintype.ofFinite ι
   haveI : ∀ i : ι, IsProbabilityMeasure ((poissonMeasure
       (ρ * (volume (A i)).toNNReal)).map (fun n : ℕ => (n : ℝ))) :=
-    fun _ => Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+    fun _ => inferInstance
   have h := congrArg (Measure.map (Function.eval i)) (finiteVolume_count_family_law ρ A hA hv hd)
   rw [Measure.map_map (measurable_pi_apply i)
-    (measurable_pi_lambda _ (fun i => bounded_count_measurable _ (hA i))),
+    (Measurable.of_eval (fun i => bounded_count_measurable _ (hA i))),
     (measurePreserving_eval _ i).map_eq] at h
   exact h
 
@@ -217,7 +216,7 @@ theorem countingMeasureLaw_finiteVolume_family (ρ : ℝ≥0) (A : ι → Set Sp
       Measure.pi (fun i => (poissonMeasure (ρ * (volume (A i)).toNNReal)).map
         (fun n : ℕ => (n : ℝ))) := by
   have hm : Measurable (fun ν : Measure Spacetime => fun i => ν.real (A i)) :=
-    measurable_pi_lambda _ (fun i => (Measure.measurable_coe (hA i)).ennreal_toReal)
+    Measurable.of_eval (fun i => (Measure.measurable_coe (hA i)).ennreal_toReal)
   rw [countingMeasureLaw, Measure.map_map hm sampleMeasure_measurable]
   exact finiteVolume_count_family_law ρ A hA hv hd
 
@@ -232,7 +231,7 @@ theorem finiteVolume_count_law (ρ : ℝ≥0) (A : Set Spacetime)
     (fun i j hij => (hij (Subsingleton.elim i j)).elim) ()
 
 /-- Separated rectangles whose positive four-volumes form a summable geometric sequence. -/
-def thinBox (i : Fin 3) (n : ℕ) : Set Spacetime :=
+noncomputable def thinBox (i : Fin 3) (n : ℕ) : Set Spacetime :=
   (MeasurableEquiv.toLp 2 (Fin 4 → ℝ)) ''
     Set.Icc ![((3 * n + i.val : ℕ) : ℝ), 0, 0, 0]
       ![((3 * n + i.val : ℕ) : ℝ) + 1 / 2, ((1 : ℝ) / 2) ^ n, 1, 1]
@@ -285,7 +284,7 @@ theorem thinBox_disjoint {i j : Fin 3} {m n : ℕ}
     linarith
 
 /-- Each window has genuinely positive geometric volume arbitrarily far away. -/
-def positiveTailWindow (i : Fin 3) : Set Spacetime := ⋃ n : ℕ, thinBox i n
+noncomputable def positiveTailWindow (i : Fin 3) : Set Spacetime := ⋃ n : ℕ, thinBox i n
 
 theorem positiveTailWindow_measurable (i : Fin 3) : MeasurableSet (positiveTailWindow i) :=
   MeasurableSet.iUnion (thinBox_measurable i)
