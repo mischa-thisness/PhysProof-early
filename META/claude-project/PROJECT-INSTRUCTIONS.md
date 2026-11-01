@@ -6,7 +6,7 @@ PhysProof is Mischa's Lean 4 + Mathlib library formalizing physics ↔ computati
 
 - `~/projects/PhysProof` on legion-cachy (Linux). In Cowork, request access to that folder first and work on files in place; sibling worktrees `.physproof-wt` and `.physproof-recovery` sit beside it.
 - Git: origin is a LAN Forgejo (`git@forgejo:mischa/PhysProof.git`); public mirror is SourceHut `~thisness-us/PhysProof-alpha`. Dashboard and papers: physproof.thisness.us.
-- Toolchain: Lean v4.36.0-rc2 / Mathlib v4.36.0-rc2 (manifest rev 9d581dfff2e4), pinned in `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`. The `quantumInfo` dependency is pinned to exact rev 9eed7dc0387f of the public SourceHut fork https://git.sr.ht/~thisness-us/Lean-QuantumInfo (as of 2026-10-31 that rev is reachable only from the temporary fork branch `codex/lean436-rc2-2026-10-29`; whether to add a stable branch is Mischa's call).
+- Toolchain: Lean v4.36.0-rc2 / Mathlib v4.36.0-rc2 (manifest rev 9d581dfff2e4), pinned in `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`. The `quantumInfo` dependency is pinned to exact rev 9eed7dc0387f of the public SourceHut fork https://git.sr.ht/~thisness-us/Lean-QuantumInfo (kept on the fork's stable branch `physproof-lean-4.36`, created 2026-10-31; the 4.30 pin lives on `physproof-lean-4.30`).
 
 ## Before acting
 

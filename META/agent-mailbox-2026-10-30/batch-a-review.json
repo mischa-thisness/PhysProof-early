@@ -1,0 +1,30 @@
+{
+  "head": "0da505e79193dd3a693e5d454d2080204c23aebd",
+  "base": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+  "reviewer": "Codex read-only reviewer /root/review_minkowski_a",
+  "grade": "source and retained receipt review; no independent rebuild or external kernel replay",
+  "result": "no blocking proof issue found",
+  "good_signature": true,
+  "remote_matches": true,
+  "source_and_evidence_hashes_match": true,
+  "kernel_guards_preserved": 80,
+  "build_log_sha256": "61c9b20c43a2d638923173a8353f381a660c04d2caf3e1845fe0e5370f375cc6",
+  "build_log_bytes": 2093637,
+  "recorded_build_jobs": 18289,
+  "recorded_build_success": true,
+  "ownership_correction": {
+    "main": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+    "not_ancestors_of_main": [
+      "28873e059a170036214b2546e565e0f22f4cd9d5",
+      "eda0094852531ee2584e694ca8f1abbf609933aa",
+      "c97ce39ca73da1225e3bff536ae28e934b511050"
+    ],
+    "files_absent_from_main_and_batch_a": [
+      "PoissonMinkowskiFirstMoment.lean",
+      "PoissonMinkowskiFiniteVolumeLaw.lean",
+      "PoissonMinkowskiInfiniteRegion.lean"
+    ],
+    "disposition": "Preserve the three submitted claims. They do not overlap or occur in the direct imports of the approved seven-module Batch B."
+  },
+  "assignment_message_id": "c9cc2528-f976-4ea5-9162-3d078562e3a8"
+}

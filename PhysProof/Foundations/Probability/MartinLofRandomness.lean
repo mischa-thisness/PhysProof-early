@@ -5,7 +5,7 @@ phase: 9
 difficulty: hard
 blocks: born_rule_from_bits
 blockedBy: kolmogorov_complexity
-desc: Martin-Löf randomness — a sequence is random iff it passes all effective statistical tests iff it is incompressible
+desc: Martin-Löf randomness — ML tests, MLRandom and EffectiveMLRandom; MLRandom is false for every sequence (mlrandom_false) and EffectiveMLRandom holds for every sequence at universal interpreters (kernel probe outside the tree), so Schnorr's equivalence (random iff incompressible) is background only and is not stated here
 relevance: Bridges physical randomness to computational randomness. A quantum measurement outcome is "truly random" iff its bit sequence is Martin-Löf random (incompressible). This is the rigorous form of "quantum randomness is computational randomness."
 diffRationale: Hard. The definition requires enumerating effective tests (Σ⁰₁ classes). The equivalence with incompressibility (Schnorr's theorem) requires Kolmogorov complexity. Core definitions are accessible; proofs are substantial.
 ref: Martin-Löf (1966), Schnorr (1971), Li & Vitanyi (2019)
@@ -40,7 +40,8 @@ in the Kolmogorov complexity sense.
 * `MLTest` — a Martin-Löf test with nesting and measure bound
 * `MLRandom` — a sequence is Martin-Löf random
 * `mlrandom_implies_incompressible` — ML-random → incompressible (vacuously true)
-* `incompressible_implies_effective_random` — incompressible → effectively ML-random (Schnorr ←)
+* `incompressible_implies_effective_random` — incompressible → effectively ML-random (modelled on
+  Schnorr ←, but its conclusion holds for every sequence at a universal interpreter)
 
 ## Connection to "It from Bit"
 
@@ -250,10 +251,9 @@ The `MLTest` structure does not require computably enumerable levels,
 so the singleton test `{s}` is a valid test that catches any s.
 
 In the standard mathematical theory, ML tests are required to have
-computably enumerable (Σ⁰₁) levels. Our `EffectiveMLRandom` captures
-the correct notion by requiring a coding bound on prefix elements.
-
-For the mathematically meaningful formulation, use `EffectiveMLRandom`.
+computably enumerable (Σ⁰₁) levels. `EffectiveMLRandom` adds a coding
+bound but is itself degenerate at universal interpreters (see the note at
+`mlrandom_false`).
 
 Reference: Martin-Löf (1966), Definition 2. -/
 def MLRandom (s : InfSequence) : Prop :=
@@ -288,17 +288,29 @@ computability condition on `MLTest`. The standard definition of ML tests
 requires computably enumerable levels. Our `MLTest` structure only enforces
 the measure bound (cover bound), which is necessary but not sufficient.
 
-The correct (non-vacuous) notion is `EffectiveMLRandom`, which restricts
-to tests carrying a coding witness. The meaningful Schnorr equivalence is:
-  `EffectiveMLRandom U s ↔ isIncompressible U s`
-See `incompressible_implies_effective_random` for the (←) direction. -/
+`EffectiveMLRandom` was introduced as the repair, but it is degenerate as
+well: at every universal interpreter (`UniversalInterpreter.IsUniversal`)
+every sequence is `EffectiveMLRandom`. The reason is that `codeBound_spec`
+bounds `K_bits` of every length-`m` prefix of level `m` by one constant for
+all `m`, while `K_bits` is injective there (`K_bits_injective_of_universal`)
+and the levels are nested (`MLTest.nested`). A non-empty level `m` therefore
+gives `m + 1` distinct prefixes, of lengths `0..m`, all with
+`K_bits ≤ codeBound`, so an effective test has non-empty level `m` only for
+`m ≤ codeBound` (META/audit-2026-09-03, U21__audit-022). Moreover
+`EffectiveMLRandom U s ↔ isIncompressible U s` fails at some universal `U`.
+Take an interpreter whose program `2k` prints the encoding of `2^k` copies of
+`false` and whose odd programs enumerate all byte lists. There the
+length-`2^k` prefix of `fun _ => false` has `K_bits ≤ 2k`, so that sequence
+is not incompressible. The degeneracy and this counter-model were checked by
+kernel probes outside the tree; neither is stated as a theorem in this tree.
+This file states no Schnorr equivalence. -/
 theorem mlrandom_false (s : InfSequence) : ¬ MLRandom s := by
   intro h
   have := h (singletonTest s)
   obtain ⟨m, hm⟩ := this
   exact hm rfl
 
-/-! ## Part III: Schnorr's Theorem — Randomness = Incompressibility -/
+/-! ## Part III: Schnorr's Theorem (background; no equivalence is stated in this file, see the note at `mlrandom_false`) -/
 
 /-- Encode a finite bit string as a byte list (for Kolmogorov complexity).
 
@@ -467,7 +479,12 @@ Formally: s is incompressible if K_U(s↾n) ≥ n - c for all n,
 for some constant c (independent of n).
 
 By the invariance theorem (`invariance_theorem` in KolmogorovComplexity.lean),
-incompressibility is independent of U up to a change in the constant c.
+incompressibility is the same at two interpreters that simulate each other
+(`CanSimulate` in both directions), up to a change in the constant c. It is not
+independent of `U` among interpreters that satisfy only
+`UniversalInterpreter.IsUniversal`: the constant sequence `fun _ => false` is
+incompressible at some such `U` and not at others (checked by kernel probes
+outside the tree; see the note at `mlrandom_false` for the second).
 
 Reference: Li & Vitanyi (2019), Definition 2.3.1. -/
 noncomputable def isIncompressible (U : UniversalInterpreter)
@@ -575,8 +592,10 @@ theorem test_failure_prefix_bound (T : MLTest)
 /-- **Forward direction of Schnorr's theorem (vacuously true).**
 
 `MLRandom s` is false for all s (see `mlrandom_false`), so this implication
-is trivially true. The meaningful backward direction is
-`incompressible_implies_effective_random` (proved, sorry-free).
+is trivially true. The backward direction
+`incompressible_implies_effective_random` is proved, but at a universal
+interpreter its conclusion holds for every sequence (see the note at
+`mlrandom_false`).
 
 The biconditional `MLRandom s ↔ isIncompressible U s` was removed because
 the backward direction is provably false: `MLRandom s` is false for ALL s
@@ -588,7 +607,7 @@ theorem mlrandom_implies_incompressible (U : UniversalInterpreter)
     isIncompressible U s :=
   absurd hrand (mlrandom_false s)
 
-/-! ### Part III-B: Effective ML Tests — Completing Schnorr's Theorem
+/-! ### Part III-B: Effective ML Tests (degenerate at universal interpreters; see the note at `mlrandom_false`)
 
 The backward direction of Schnorr's theorem (incompressible → random) requires
 the test to be **effective**: there must be a program that can enumerate the
@@ -599,44 +618,46 @@ Kolmogorov complexity."
 The standard mathematical formulation of ML-randomness only considers effective
 (computably enumerable) tests. Our `EffectiveMLTest` adds a coding bound: for
 each level m, the unique element of `prefixesAt (T.level m) m` has K ≤ k
-for some universal constant k (independent of m). This is the formalization of
-"the test is computable, so the singleton element can be computed by a fixed
-program."
+for one constant k independent of m. This condition makes the notion
+degenerate at universal interpreters (see the note at `mlrandom_false`).
 
 Reference: Li & Vitanyi (2019), Theorem 2.3.1, proof of (← direction). -/
 
 /-- An **effective** Martin-Löf test: an `MLTest` together with a bound on
 the Kolmogorov complexity of elements in the singleton prefix sets.
 
-In the standard theory, an ML test has computably enumerable levels. This
-implies that for each level m, the unique element of `prefixesAt (T.level m) m`
-(which has at most 1 element by `test_singleton_prefix`) can be computed by
-a fixed program — giving a K bound independent of m.
-
-We formalize this as: there exists a constant `codeBound` such that for
-every m and every w in `prefixesAt (T.level m) m`, `K_bits U w ≤ codeBound`.
+In the standard theory, an ML test has computably enumerable levels. The
+field `codeBound_spec` instead demands one constant `codeBound` with
+`K_bits U w ≤ codeBound` for every `m` and every `w ∈ prefixesAt (T.level m) m`.
+(That set has at most one element, by `test_singleton_prefix`.) It is not a formalization of
+computable enumerability. Because `K_bits` is
+injective at a universal interpreter and the levels are nested, a test
+satisfying this field there has non-empty level `m` only for `m ≤ codeBound`,
+so every sequence passes every such test (see the note at `mlrandom_false`).
 
 Reference: Li & Vitanyi (2019), Definition 2.4.1 + proof of Theorem 2.3.1. -/
 structure EffectiveMLTest (U : UniversalInterpreter) extends MLTest where
   /-- The K-complexity bound for singleton prefix elements. -/
   codeBound : ℕ
-  /-- Every element of the singleton prefix set at level m has K ≤ codeBound.
-      This captures "the test is effective": a fixed program (of index ≤ codeBound)
-      can compute the unique element of the singleton prefix set. -/
+  /-- Every element of the length-`m` prefix set of level `m` has
+      `K_bits ≤ codeBound`, with one bound for every `m`. -/
   codeBound_spec : ∀ (m : ℕ) (w : List Bool),
     w ∈ prefixesAt (toMLTest.level m) m → K_bits U w ≤ codeBound
 
 /-- A sequence is **effectively ML-random** if it passes every effective ML test.
 
-This is equivalent to `MLRandom` in the standard theory (where all ML tests
-are effective by definition), but in our formalization it restricts to tests
-that carry a coding witness. -/
+Intended as the counterpart of Martin-Löf randomness in the standard theory.
+It is not that: at every universal interpreter every sequence satisfies it
+(see the note at `mlrandom_false`). -/
 noncomputable def EffectiveMLRandom (U : UniversalInterpreter)
     (s : InfSequence) : Prop :=
   ∀ T : EffectiveMLTest U, passes_test s T.toMLTest
 
 /-- `MLRandom` implies `EffectiveMLRandom`: if s passes ALL tests, it certainly
-passes all effective tests (which are a subset). -/
+passes all effective tests (which are a subset).
+
+Vacuously true: `MLRandom s` is false for every `s` (`mlrandom_false`), so its
+hypothesis is never satisfied. -/
 theorem MLRandom_implies_EffectiveMLRandom (U : UniversalInterpreter)
     (s : InfSequence) (h : MLRandom s) : EffectiveMLRandom U s :=
   fun T => h T.toMLTest
@@ -653,8 +674,9 @@ theorem effective_test_failure_gives_K_bound
   intro m
   exact T.codeBound_spec m (seqPrefix s m) (seqPrefix_mem_prefixesAt (hfail m) m)
 
-/-- **Backward direction of Schnorr's theorem for effective tests:**
-incompressible → effectively ML-random.
+/-- **Incompressible → `EffectiveMLRandom`** (modelled on the backward direction of
+Schnorr's theorem; see **Scope** below: at a universal interpreter it does not
+capture that direction).
 
 **Proof:** By contrapositive. Suppose s fails an effective test T (s ∈ T.level m
 for all m). Then by `effective_test_failure_gives_K_bound`, for all m:
@@ -662,6 +684,11 @@ for all m). Then by `effective_test_failure_gives_K_bound`, for all m:
 
 But incompressibility gives: for all n, n ≤ K(seqPrefix s n) + c.
 Combining: for all m, m ≤ k + c. This is false for m = k + c + 1.
+
+**Scope.** At a universal interpreter the conclusion holds for every sequence,
+so `hinc` does no work there (META/audit-2026-09-03, U21__audit-022).
+Schnorr's backward direction is not captured; a repaired `EffectiveMLTest` is
+an open design question.
 
 Reference: Li & Vitanyi (2019), Theorem 2.3.1 (← direction). -/
 theorem incompressible_implies_effective_random
@@ -722,9 +749,14 @@ Removed false statements (session 193):
 
 Remaining sorrys: 0 in this file.
 
-The CORRECT Schnorr equivalence is `EffectiveMLRandom ↔ isIncompressible`:
-  (←): proved via `incompressible_implies_effective_random`
-  (→): needs effective compressibility test (future work). -/
+`EffectiveMLRandom ↔ isIncompressible` is not a target as stated: at a
+universal interpreter the left side holds for every sequence, and the constant
+sequence `fun _ => false` is not incompressible at some universal interpreter
+(witness in the note at `mlrandom_false`). A Schnorr
+equivalence first needs a repaired `EffectiveMLTest` (META/audit-2026-09-03,
+U21__audit-022). The (←) implication `incompressible_implies_effective_random`
+is proved, but its conclusion holds for every sequence at a universal
+interpreter. -/
 
 /-! ## Part IV: Bridge to It from Bit — Compressible vs Incompressible -/
 

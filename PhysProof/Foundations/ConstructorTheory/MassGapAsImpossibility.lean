@@ -224,11 +224,20 @@ theorem mass_gap_as_impossible_task (Δ : ℝ) :
   have hout := maps_correctly ⟨0⟩ hvac
   simp [vacuumExcitationTask, hempty] at hout
 
-/-- The converse: if the excitation task is impossible because the
-output is empty, then the mass gap is at least Δ.
+/-- If the low-energy attribute `lowEnergyAttribute Δ` is empty, every state of
+nonnegative energy has energy `0` or energy `≥ Δ`.
 
-(The full converse requires connecting to spectral theory; this is
-the definitional direction showing that empty output ↔ impossibility.) -/
+This is not a converse of `mass_gap_as_impossible_task`: its hypothesis is the
+emptiness of the attribute, not the impossibility of the task, and no
+`IsImpossible` appears in its type (META/audit-2026-09-03, U26__audit-14).
+
+**Honesty note.** Over the unconstrained `EnergyState` the hypothesis
+`lowEnergyAttribute Δ = ∅` holds exactly when `Δ ≤ 0` (for `Δ > 0` the state
+`⟨Δ/2⟩` lies in the attribute), and for `Δ ≤ 0` the conclusion holds for every
+state of nonnegative energy without the hypothesis. The theorem therefore
+carries no mass-gap content. The statement in which the emptiness of the gap
+region is derived from `HasMassGap` (via `spectralSupport_no_gap`) is
+`hasMassGap_implies_vacuumExcitation_impossible` below. -/
 theorem impossible_task_means_empty_output (Δ : ℝ) :
     (lowEnergyAttribute Δ = ∅) →
     ∀ (s : EnergyState), s.energy ≥ 0 → (s.energy = 0 ∨ s.energy ≥ Δ) := by

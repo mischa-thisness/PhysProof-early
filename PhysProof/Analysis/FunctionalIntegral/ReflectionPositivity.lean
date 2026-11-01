@@ -34,8 +34,10 @@ Hilbert space with a self-adjoint Hamiltonian.
 ## Main definitions
 
 * `PhysProof.ReflPos.euclideanTimeReflection` -- the reflection theta : (tau, x) -> (-tau, x)
-* `PhysProof.ReflPos.ReflectionPositive` -- the OS positivity condition
-* `PhysProof.ReflPos.OSHilbertSpace` -- Hilbert space from reflection positivity
+* `PhysProof.ReflPos.ReflectionPositive` -- two-point reflection positivity of one
+  bilinear form `S₂` (not the full OS axiom)
+* `PhysProof.ReflPos.OSHilbertSpace` -- completion of the positive-time functions under
+  the reflected two-point form (not the full OS reconstruction space)
 * `PhysProof.ReflPos.OSHamiltonian` -- axiom-backed MARKER for the generator of
   Euclidean time translations (bare function type; carries no operator properties
   -- see the honesty note on `OSHamiltonian_axiom`)
@@ -52,18 +54,19 @@ exponential decay of Euclidean correlations in the time direction.
 ## Physics context
 
 Given Euclidean correlation functions (Schwinger functions) S_n(x_1,...,x_n),
-reflection positivity states: for test functions f_1,...,f_n supported in
-the positive-time half-space {tau > 0},
+the two-point part of reflection positivity states: for test functions
+f_1,...,f_n supported in the positive-time half-space {tau > 0},
 
   sum_{i,j} conj(c_i) c_j S_2(theta f_i, f_j) >= 0
 
-This positivity allows constructing a physical Hilbert space via
-GNS-like quotient construction, and the Hamiltonian is the generator
-of tau-translations on this space.
+In the full OS theory, the analogous positivity of all the Schwinger
+functions allows constructing the physical Hilbert space by a GNS-like
+quotient, with the Hamiltonian as the generator of tau-translations.
+This file states and uses only the two-point condition above.
 -/
 
 /- PLAIN
-Imagine folding a symmetric inkblot along its center line and checking that the two halves line up — reflection positivity is the rule that says a physical theory must "match itself across the fold" in time. The vertical fold here is the instant of time-reflection θ(τ,x)=(−τ,x); the right half is a positive-time configuration f and the left half is its mirror image θf. Only theories that pass this mirror test — a non-negativity check on the paired halves — can be turned from a static statistical picture into a real, moving quantum world. This file builds the **mirror test** and shows how passing it lets you assemble the proper space of physical states.
+Imagine folding a symmetric inkblot along its center line and checking that the two halves line up — reflection positivity is the rule that says a physical theory must "match itself across the fold" in time. The vertical fold here is the instant of time-reflection θ(τ,x)=(−τ,x); the right half is a positive-time configuration f and the left half is its mirror image θf. Only theories that pass this mirror test — a non-negativity check on the paired halves — can be turned from a static statistical picture into a real, moving quantum world. This file builds the two-point version of the **mirror test** and defines the completed space that a form passing it yields; the full space of physical states would need every Schwinger function, not just the two-point one.
 confidence: 60
 breaks: the fold-and-match picture reads as literal geometric congruence of halves, losing that the 'match' is a ≥0 positivity condition on an inner product, with a quotient by zero-norm directions (amber) before completion.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -128,29 +131,34 @@ PAPER: [Glimm & Jaffe, Ch. 6.1](https://link.springer.com/book/10.1007/978-1-461
 -/
 
 /- NARRATIVE
-This file formalizes reflection positivity, the mathematical condition that allows
-physicists to extract a quantum theory with a well-defined notion of energy from
-computations performed in an imaginary-time (Euclidean) setting -- the same setting used
-by every lattice QCD simulation that predicts hadron masses from first principles.
+This file formalizes the two-point case of reflection positivity, the mathematical
+condition that allows physicists to extract a quantum theory with a well-defined notion of
+energy from computations performed in an imaginary-time (Euclidean) setting -- the same
+setting used by every lattice QCD simulation that predicts hadron masses from first
+principles.
 Following the foundational axioms of Osterwalder and Schrader (1973, 1975) and the
 reconstruction program of Glimm and Jaffe, the formalization defines Euclidean time
 reflection theta(tau, x) = (-tau, x) on R^4, proves it is an involution, then constructs
 the Osterwalder-Schrader sesquilinear form B(f, g) = S_2(theta f, g) on test functions
 supported in the positive-time half-space {tau > 0}. The OS form is shown to be symmetric
-(from OS1) and positive semi-definite (from OS2), yielding a verified
-PreInnerProductSpace.Core instance that Mathlib can use as the foundation for inner
-product space reasoning. The physical Hilbert space -- the central object in the OS
-reconstruction theorem -- is constructed concretely as the metric completion of the
-separation quotient (quotienting by the null space of B), using Mathlib's
-SeparationQuotient and UniformSpace.Completion rather than a sorry'd placeholder type.
-Lattice gauge theory computations at CERN and Fermilab implicitly rely on this
-construction: they compute Euclidean correlators and extract particle masses from
-exponential decay rates, which is only justified when reflection positivity holds. Of
-five declarations, two are fully proved (the involutivity of theta and the Hilbert space
-type construction) and one remains sorry'd: the OS Hamiltonian H >= 0 as the
-infinitesimal generator of the Euclidean time-translation contraction semigroup, which is
-blocked by the need for C_0-semigroup generator infrastructure and corresponds to Theorem
-6.1.2 of Glimm-Jaffe.
+(from the `symmetry` field of `ReflectionPositive`) and positive semi-definite (from the
+`positivity` field), and with the `bilinear_left` field this gives
+`osPreInnerProductCore rp`, a `PreInnerProductSpace.Core` on the positive-time functions
+(a `def`, not a registered instance). `OSHilbertSpace rp` is defined as the completion of
+the separation quotient of the resulting seminormed space (quotienting by the null space
+of B), using Mathlib's SeparationQuotient and UniformSpace.Completion. The file defines
+only this carrier type: it registers no uniform, inner-product or completeness instance
+on `OSHilbertSpace rp`. It uses the two-point form only, so it is not the full OS
+reconstruction space, and `ReflectionPositive` has no translation-invariance, covariance
+or continuity field. The OS Hamiltonian H >= 0, the intended generator of Euclidean time
+translations (Glimm-Jaffe Thm 6.1.2), is not constructed: `OSHamiltonian_axiom` is a
+bare-function-type marker inhabited by `id` (see its DEGENERATE STATEMENT note). Without
+a time-translation-invariance hypothesis, time translation need not descend to
+`OSHilbertSpace rp`; for `pointReflectionPositive` it does not. PhysProof's
+C_0-semigroup theory (`PhysProof/Analysis/UnboundedOperator/Semigroup.lean`) is stated
+on complex Hilbert spaces, so using it would also need complexification and those
+instances. No declaration in this file formalizes lattice computations or mass
+extraction.
 -/
 
 noncomputable section
@@ -191,11 +199,11 @@ theorem euclideanTimeReflection_involutive : Function.Involutive (euclideanTimeR
 /-- The positive-time half-space ℝ⁴₊ = {x ∈ ℝ⁴ | x₀ > 0}.
 
 In the Osterwalder-Schrader framework, test functions supported in ℝ⁴₊
-represent "positive Euclidean time" configurations. Reflection positivity
-(OS2) asserts that the sesquilinear form S₂(θf, g) is positive
-semi-definite when f and g are supported in this half-space. The
-physical Hilbert space is constructed from functions on ℝ⁴₊ modulo
-the null space of this form.
+represent "positive Euclidean time" configurations. The two-point part of
+reflection positivity (OS2), as encoded by `ReflectionPositive`, asserts
+that the form S₂(θf, g) is symmetric and positive semi-definite when f
+and g are supported in this half-space. `OSHilbertSpace` is built from
+functions on ℝ⁴₊ modulo the null space of this form.
 
 Reference: Glimm & Jaffe, *Quantum Physics*, Ch. 6. -/
 def positiveTimeHalfSpace : Set (EuclideanSpace ℝ (Fin 4)) :=
@@ -207,41 +215,49 @@ def positiveTimeHalfSpace : Set (EuclideanSpace ℝ (Fin 4)) :=
 def supportedInPositiveTime (f : EuclideanSpace ℝ (Fin 4) → ℝ) : Prop :=
   ∀ x, f x ≠ 0 → x ∈ positiveTimeHalfSpace
 
-/-- A Schwinger function system is reflection-positive if for all
-    test functions supported in {τ > 0}, the sesquilinear form defined
-    by S₂(θf, g) is positive semi-definite.
+/-- Two-point reflection positivity for one bilinear form. The data is a
+    real bilinear form `S₂` on all functions ℝ⁴ → ℝ (no Schwartz domain, no
+    continuity, no higher Schwinger functions). For f, g supported in
+    {τ > 0}, the reflected pairing `S₂(θf, g)` is assumed symmetric, and
+    `S₂(θf, f) ≥ 0` is assumed.
 
-    This is the key axiom (OS2) of the Osterwalder-Schrader framework. -/
+    This has the shape of the two-point (n = m = 1) term of
+    Osterwalder-Schrader reflection positivity (OS2). It is not the full
+    axiom. In-tree producers: `pointReflectionPositive` below (rank one on
+    positive-time functions) and `OSTheory.toReflectionPositive`
+    (Reconstruction.lean). -/
 structure ReflectionPositive where
-  /-- The 2-point Schwinger function S₂(f, g) = ∫∫ S₂(x, y) f(x) g(y) dx dy.
-  In Euclidean QFT, S₂ is the analytically continued two-point Wightman
-  function W₂, evaluated against test functions. For the free field of
-  mass m, S₂(x, y) = (-Δ + m²)⁻¹(x, y) is the Green's function. -/
+  /-- The two-point form, a data field of the structure constrained only by the
+  fields below: no integral kernel, domain or continuity is assumed. Intended
+  meaning (background): the 2-point Schwinger function
+  S₂(f, g) = ∫∫ S₂(x, y) f(x) g(y) dx dy. In Euclidean QFT, S₂ is the
+  analytically continued two-point Wightman function W₂, evaluated against
+  test functions. For the free field of mass m, S₂(x, y) = (-Δ + m²)⁻¹(x, y)
+  is the Green's function. -/
   S₂ : (EuclideanSpace ℝ (Fin 4) → ℝ) → (EuclideanSpace ℝ (Fin 4) → ℝ) → ℝ
   /-- Left bilinearity: S₂(af₁ + bf₂, g) = a S₂(f₁, g) + b S₂(f₂, g).
-  This follows from the linearity of integration against the Schwinger
-  function kernel. -/
+  Assumed as a field; for an integral kernel it would follow from the
+  linearity of integration. -/
   bilinear_left : ∀ (a b : ℝ) (f₁ f₂ g : EuclideanSpace ℝ (Fin 4) → ℝ),
     S₂ (a • f₁ + b • f₂) g = a * S₂ f₁ g + b * S₂ f₂ g
   /-- Right bilinearity: S₂(f, ag₁ + bg₂) = a S₂(f, g₁) + b S₂(f, g₂). -/
   bilinear_right : ∀ (a b : ℝ) (f g₁ g₂ : EuclideanSpace ℝ (Fin 4) → ℝ),
     S₂ f (a • g₁ + b • g₂) = a * S₂ f g₁ + b * S₂ f g₂
-  /-- Symmetry of the reflected form (OS1): S₂(θf, g) = S₂(θg, f) for
-  test functions supported in {τ > 0}. This is a consequence of
-  Euclidean covariance and the symmetry of Schwinger functions under
-  permutation of arguments. It ensures that the would-be inner product
+  /-- Symmetry of the reflected form, assumed as a field: S₂(θf, g) = S₂(θg, f)
+  for test functions supported in {τ > 0}. For genuine Schwinger functions
+  this would follow from Euclidean covariance (OS1) and the symmetry of
+  Schwinger functions under permutation of arguments; here nothing derives
+  it. It ensures that the would-be inner product
   ⟨f, g⟩ := S₂(θf, g) is symmetric, as required for a real inner product.
 
   Reference: Osterwalder & Schrader (1973), Axiom OS1. -/
   symmetry : ∀ (f g : EuclideanSpace ℝ (Fin 4) → ℝ),
     supportedInPositiveTime f → supportedInPositiveTime g →
     S₂ (f ∘ euclideanTimeReflection) g = S₂ (g ∘ euclideanTimeReflection) f
-  /-- Reflection positivity (OS2): for test functions f supported in the
-  positive-time half-space {τ > 0}, the reflected sesquilinear form
-  satisfies S₂(θf, f) ≥ 0. This is the crucial axiom that enables
-  construction of a positive-definite Hilbert space from Euclidean data.
-  Without this condition, the would-be inner product ⟨f, g⟩ := S₂(θf, g)
-  might fail to be positive semi-definite.
+  /-- Two-point reflection positivity, assumed as a field: for f supported
+  in the positive-time half-space {τ > 0}, `S₂(θf, f) ≥ 0`. This is the
+  n = m = 1 case of the Osterwalder-Schrader positivity condition (OS2), not
+  the full axiom. It makes `osForm` positive semi-definite (`osForm_nonneg`).
 
   Reference: Osterwalder & Schrader (1975), Axiom OS2. -/
   positivity : ∀ (f : EuclideanSpace ℝ (Fin 4) → ℝ),
@@ -344,8 +360,9 @@ def positiveTimeTestFunctions : Submodule ℝ (EuclideanSpace ℝ (Fin 4) → �
     This bilinear form is the key ingredient in the GNS-like construction.
     It is:
     - Bilinear: by bilinearity of S₂ and linearity of composition with θ
-    - Symmetric: by the OS1 symmetry axiom
-    - Positive semi-definite: by the OS2 reflection positivity axiom
+    - Symmetric: by the `symmetry` field of `ReflectionPositive`
+    - Positive semi-definite: by the `positivity` field (two-point reflection
+      positivity)
 
     The kernel of B defines the null space that must be quotiented out. -/
 def osForm (rp : ReflectionPositive) (f g : positiveTimeTestFunctions) : ℝ :=
@@ -423,8 +440,8 @@ theorem osForm_smul_left (rp : ReflectionPositive) (a : ℝ) (f g : positiveTime
     This equips the submodule of test functions supported in {τ > 0}
     with the OS sesquilinear form B(f, g) = S₂(θf, g) as an inner
     product. The core verifies the axioms:
-    - Conjugate symmetry (= symmetry for ℝ): from OS1
-    - Positive semi-definiteness: from OS2
+    - Conjugate symmetry (= symmetry for ℝ): from the `symmetry` field
+    - Positive semi-definiteness: from the `positivity` field
     - Additivity in first argument: from bilinearity of S₂
     - Homogeneity in first argument: from bilinearity of S₂
 
@@ -452,7 +469,8 @@ noncomputable def osSeminormedAddCommGroup (rp : ReflectionPositive) :
   letI := osPreInnerProductCore rp
   exact InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
 
-/-- The physical Hilbert space constructed from reflection positivity.
+/-- The completion of the positive-time functions modulo the null space of the
+    reflected two-point form.
 
     Starting from the space of test functions supported in {τ > 0},
     we define the semi-inner product ⟨f, g⟩ := S₂(θf, g), then:
@@ -460,14 +478,25 @@ noncomputable def osSeminormedAddCommGroup (rp : ReflectionPositive) :
     2. Take the SeparationQuotient to quotient by null space {f | S₂(θf, f) = 0}
     3. Complete the resulting inner product space
 
-    The result is a real Hilbert space — the "physical" Hilbert space
-    of the Osterwalder-Schrader reconstruction.
+    Mathematically the result is a real Hilbert space, built from the single
+    two-point form `rp.S₂`. It is not the Osterwalder-Schrader (1975)
+    reconstruction space, which is built from all the Schwinger functions;
+    `OS_HilbertSpace` in `Reconstruction.lean` is this same two-point
+    construction applied to `OSTheory.toReflectionPositive`. For the
+    inhabitation witness `pointReflectionPositive` it is one-dimensional
+    (see that witness's docstring).
 
-    This is NOT a sorry'd type: we give a concrete type via Mathlib's
-    SeparationQuotient and UniformSpace.Completion, which are already
-    equipped with InnerProductSpace and CompleteSpace instances.
+    This is NOT a sorry'd type: it is the concrete type
+    `UniformSpace.Completion (SeparationQuotient _)` over the OS seminorm. No
+    `InnerProductSpace` or `CompleteSpace` instance is registered on
+    `OSHilbertSpace rp` itself (instance search does not even find its
+    `UniformSpace`). Mathlib supplies both once `osSeminormedAddCommGroup rp`
+    and `InnerProductSpace.ofCore (osPreInnerProductCore rp)` are the instances
+    in scope, for example on a type synonym of `positiveTimeTestFunctions`;
+    that completion is definitionally `OSHilbertSpace rp`.
 
-    Reference: Osterwalder & Schrader (1975), Thm 2.1
+    Reference (the full construction this two-point version follows):
+    Osterwalder & Schrader (1975), Thm 2.1
       https://doi.org/10.1007/BF01608978 -/
 noncomputable def OSHilbertSpace (rp : ReflectionPositive) : Type :=
   @UniformSpace.Completion
@@ -484,23 +513,20 @@ noncomputable def OSHilbertSpace (rp : ReflectionPositive) : Type :=
 /-- Euclidean time translation on ℝ⁴: shifts the time coordinate by t,
     mapping (τ, x) ↦ (τ - t, x).
 
-    For t > 0, this maps functions supported in {τ > t} to functions
-    supported in {τ > 0}. -/
+    For t > 0, this maps the region {τ > t} into {τ > 0}. -/
 def euclideanTimeTranslation (t : ℝ) :
     EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4) :=
   fun x => EuclideanSpace.equiv (Fin 4) ℝ |>.symm
     (fun i => if i = 0 then EuclideanSpace.equiv (Fin 4) ℝ x i - t
               else EuclideanSpace.equiv (Fin 4) ℝ x i)
 
-/-- Time translation of a test function: (T_t f)(x) = f(x + t e₀) where e₀ is
-    the time direction. For t > 0, if f is supported in {τ > 0}, then
-    T_t f is supported in {τ > -t}, which contains {τ > 0}. However, for
-    the OS construction we need translation by *negative* time to shift
-    support *deeper* into the positive-time half-space:
-    if f is supported in {τ > 0}, then f(· + t e₀) for t > 0 is supported
-    in {τ > -t}, which is *larger* than {τ > 0}. So we use positive shift
-    in the time argument, which makes the function supported in a larger
-    region (still containing the positive-time half-space). -/
+/-- Time translation of a test function: `(timeTranslateTestFn t f)(x) = f(x + t e₀)`, where
+    `e₀` is the time direction, i.e. `(timeTranslateTestFn t f)(τ, x) = f(τ + t, x)`. For
+    `t > 0` it maps a function supported in {τ > 0} to one supported in {τ > -t}, which need
+    not lie in {τ > 0}. The OS construction uses the opposite sign: for `s ≥ 0`,
+    `timeTranslateTestFn (-s) f` evaluates `f` at time `x₀ - s` and keeps positive-time
+    support (`PhysProof.timeTranslateTestFn_preserves_positiveTime` and
+    `PhysProof.timeTranslateOnPositiveTime` in Reconstruction.lean). -/
 def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
     EuclideanSpace ℝ (Fin 4) → ℝ :=
   fun x => f (euclideanTimeTranslation (-t) x)
@@ -519,14 +545,23 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
     time translations) — see the honesty note below for what the type
     does and does not carry.
 
-    Intended mathematics: given the physical Hilbert space constructed
-    from reflection positivity, Euclidean time translation by `t > 0`
-    defines a contraction semigroup on the OS Hilbert space. The
-    Hamiltonian `H ≥ 0` is its generator: `U(t) = e^{-tH}`. The construction:
-    1. Time translation `T_t` acts on test functions: `(T_t f)(τ, x) = f(τ+t, x)`
-    2. For `t > 0`, `T_t` preserves positive-time support
-    3. `T_t` is a contraction w.r.t. the OS seminorm (reflection positivity)
-    4. `T_t` descends to a bounded operator on the quotient + completion
+    Intended mathematics: in the full OS theory (Schwinger functions that are
+    reflection positive and invariant under Euclidean time translation),
+    Euclidean time translation by `t > 0` defines a contraction semigroup on
+    the OS Hilbert space, and the Hamiltonian `H ≥ 0` is its generator:
+    `U(t) = e^{-tH}`. In this file the candidate space is `OSHilbertSpace rp`,
+    built from the two-point form only; for a general `rp` steps 3-4 below are
+    not available. The construction:
+    1. Time translation `T_t` acts on test functions: `(T_t f)(τ, x) = f(τ - t, x)`,
+       i.e. `T_t f = timeTranslateTestFn (-t) f`
+    2. For `t ≥ 0`, `T_t` preserves positive-time support
+       (`PhysProof.timeTranslateTestFn_preserves_positiveTime`, Reconstruction.lean)
+    3. `T_t` is a contraction w.r.t. the OS seminorm (in OS theory: reflection
+       positivity together with time-translation invariance of `S₂`, which
+       `ReflectionPositive` does not assume)
+    4. `T_t` descends to a bounded operator on the quotient + completion (this
+       fails for `pointReflectionPositive`, whose null space is not
+       translation-invariant)
     5. `{T_t}_{t ≥ 0}` is a strongly continuous contraction semigroup
     6. `H = -d/dt T_t|_{t=0}` is the generator — non-negative self-adjoint.
 
@@ -547,8 +582,11 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
     axiom so the transitive-sorry contagion on downstream OS
     constructions stops. The correct construction requires full
     semigroup-generator theory on `OSHilbertSpace rp` (Hille-Yosida
-    applied to the τ-translation contraction semigroup), which needs
-    `Semigroup.lean` machinery that PhysProof does not yet formalize.
+    applied to the τ-translation contraction semigroup). PhysProof's
+    `C0Semigroup` (`PhysProof/Analysis/UnboundedOperator/Semigroup.lean`) is
+    stated on complex Hilbert spaces, so applying it here would also need
+    complexification, Hilbert-space instances on `OSHilbertSpace rp`, and a
+    time-translation-invariance hypothesis for step 4.
 
     Reference: Glimm & Jaffe, *Quantum Physics*, Ch. 6.1 Thm 6.1.2
     https://doi.org/10.1007/978-1-4612-4728-9 -/

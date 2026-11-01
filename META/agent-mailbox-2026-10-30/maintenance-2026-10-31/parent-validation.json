@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-10-31T23:06:06.160658+00:00",
+  "task": "agent-mailbox-2026-10-30",
+  "related_claim": "agent-mailbox-test-wiring-2026-10-31",
+  "base": "5821903065c2d93f5ac8b84b09056e0384ac58e5",
+  "main_observed": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "mailbox_tests": 40,
+  "install_tests": 5,
+  "source_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "Makefile",
+      "scripts/agent-mailbox.py",
+      "tests/test-agent-mailbox.py",
+      "docs/AGENT-MAILBOX.md"
+    ],
+    "exit_code": 0
+  },
+  "full_staged_diff_check": {
+    "exit_code": 2,
+    "only_findings": "Three whitespace-only lines in verbatim codex queue --help output at implementation/codex-queue-help.txt:20,45,76; retained as exact CLI evidence."
+  },
+  "normal_test_wiring": "make -n test includes python3 tests/test-agent-mailbox.py",
+  "installed_runtime_sha256": "a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55",
+  "source_sha256": "a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55",
+  "claude_current_route": "7745e4c2-e2f9-4520-9eab-723c9a036666",
+  "route_acknowledgment": "pending; no live hook invocation was synthesized",
+  "lean_or_dependency_changes": false,
+  "global_build_or_test_umbrella_run": false,
+  "main_or_publication_writes": false
+}

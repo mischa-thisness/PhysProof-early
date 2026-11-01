@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "task": "claude-seat-mailbox-rules-2026-10-31",
+  "author": "Claude Code worker (Opus 5.5)",
+  "patch": {
+    "path": "META/claude-seat-mailbox-rules-2026-10-31/standing-rules.patch",
+    "sha256": "cc3f3c48b039e4a40848e3904a6b85cf44697b688f97408c789edcaf34842252",
+    "files": [
+      "AGENTS.md",
+      "docs/COORDINATION.md",
+      "GEMINI.md"
+    ]
+  },
+  "applies_to": {
+    "origin_main": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+    "merge_tree_origin_main_plus_d2451b601": "c1eec87e3ae0464900890517baf7d52f2aa7ad48",
+    "merge_conflicts": false,
+    "check": "GIT_INDEX_FILE=<tmp> git read-tree <tree>; git apply --cached --check <patch>: passes for both trees",
+    "note": "docs/AGENT-MAILBOX.md exists only after d2451b601 lands; land that first"
+  },
+  "depends_on": [
+    "agent-mailbox-2026-10-30",
+    "agent-mailbox-test-wiring-2026-10-31"
+  ],
+  "doc_freshness": "python3 scripts/check-doc-freshness.py on the three patched files: All doc files pass numeric-freshness check",
+  "live_command_checks": {
+    "status_and_inbox": "read-only status and inbox ran against the installed runtime; inbox rows carry task and created_at",
+    "background_poll": "self-contained bounded loop tested in bash and zsh: mail on task -> exit 0; absent task -> still waiting at 4 s timeout; missing script -> exit 1"
+  },
+  "review": {
+    "revision_1": {
+      "skeptics": 2,
+      "workflow": "wf_3368d1b9-84e"
+    },
+    "revision_2": {
+      "skeptics": 2,
+      "workflow": "wf_81832452-da1",
+      "folded": [
+        "self-contained bounded poll with distinct exit codes and python3 -I",
+        "poll matches created_at after the wait began, not --pending",
+        "ownership: holder acknowledges, integrator reads and leaves pending",
+        "manual codex queue / agentapi replaced by audited wake retry",
+        "no standing periodic monitor as a directive; Codex relies on queue wake",
+        "unanswered, not unacknowledged, triggers escalation",
+        "subagents never send either",
+        "per-message-and-recipient --key",
+        "offer is not a read; at most two IDs per notice",
+        "GEMINI.md: unless that seat is your own",
+        "AGENT-MAILBOX.md link hedged until it lands"
+      ]
+    }
+  },
+  "decision_basis": {
+    "message": "cmsg_015RuM3qAodoF2adBMpa1ERu8XXkUCd7R3uTC2GMt4zG9e",
+    "at": "2026-10-31T21:16:57Z",
+    "text": "do what is best for all threads waiting on me",
+    "interpreted_by": "project coordinator: standing channel, Codex woken when mail arrives"
+  },
+  "codex_request": {
+    "mailbox_message": "f73e752b-91bd-41bd-aeea-ce661b422b49",
+    "codex_queue_pointer": "01a193d6-c525-76a2-91dd-f6ba0841f8dd"
+  },
+  "revision": 2,
+  "revision_1": {
+    "head": "b922e724a2753c7a15420ea1e48119c3f373533a",
+    "superseded_because": "Codex mailbox revision d2451b601 made three phrases stale (reply template, route command, periodic monitor)"
+  },
+  "mailbox_runtime": {
+    "installed_sha256": "a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55",
+    "d2451b601_sha256": "a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55"
+  }
+}

@@ -581,9 +581,12 @@ theorem boundary_symmDiff_triangle (A B C : Finset (Vertex L)) :
   rwa [hid] at h
 
 /-- **Zero-distance rigidity of the symmetric-difference boundary pseudometric:**
-On a non-empty `L × L` open grid (`[NeZero L]`), `boundary (symmDiff A B) = 0` forces
-`A = B` or `A = Bᶜ`. Thus `boundary (symmDiff · ·)` is a genuine metric on the quotient of
-grid regions modulo global complementation `{B, Bᶜ}`. -/
+On the `L × L` open grid, for every `L`, `boundary (symmDiff A B) = 0` forces
+`A = B` or `A = Bᶜ`. Together with `boundary_nonneg`, `boundary_symmDiff_self`,
+`boundary_symmDiff_comm`, `boundary_symmDiff_triangle`, `boundary_symmDiff_compl_left` and
+`boundary_symmDiff_compl_right`, this means `boundary (symmDiff · ·)` descends to a metric on grid
+regions modulo global complementation `{B, Bᶜ}` (informal; no quotient type or metric is
+constructed in Lean). -/
 theorem eq_or_eq_compl_of_boundary_symmDiff_eq_zero {A B : Finset (Vertex L)}
     (hb : boundary (symmDiff A B) = 0) : A = B ∨ A = Bᶜ := by
   rcases eq_empty_or_eq_univ_of_boundary_eq_zero hb with h0 | huniv
@@ -787,7 +790,7 @@ theorem mutualInformation_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
     vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ A,
     vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ B]
 
-/-- **Rigidity of mutual information at zero symmetric-difference boundary distance (`[NeZero L]`):**
+/-- **Rigidity of mutual information at zero symmetric-difference boundary distance (the `[NeZero L]` binder is not used by the proof):**
 if `boundary (symmDiff A B) = 0`, then either `A = B` (`I_Ω(A : B) = S_Ω(A)`) or `A = Bᶜ`
 (`I_Ω(A : B) = 2 * S_Ω(A)`). -/
 theorem mutualInformation_eq_of_boundary_symmDiff_eq_zero [NeZero L] {q : ℕ}
