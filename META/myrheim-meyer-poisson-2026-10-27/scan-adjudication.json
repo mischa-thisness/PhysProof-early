@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-10-27T21:28:46.095398+00:00",
+  "findings": [
+    {
+      "scanner": "unused-hypothesis",
+      "declaration": "fraction_small",
+      "confidence": "low",
+      "hypothesis": "h : omega.1 < 2",
+      "disposition": "False positive: omega uses the local arithmetic hypothesis to derive omega.1=0 or omega.1=1. The source does not explicitly name h in the tactic body; it is not unused. At size two the predecessor gives an actual timelike sample with fraction one, so the small-size premise cannot be dropped."
+    }
+  ],
+  "zero_scans": 8,
+  "strict_guards": 47,
+  "limitations": "Heuristic absence is not a theorem about completeness or conjunct independence."
+}

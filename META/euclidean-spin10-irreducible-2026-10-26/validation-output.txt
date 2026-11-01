@@ -1,0 +1,19 @@
+[8286/8286] Built PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible (33s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean -o /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.olean -i /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.ilean -c /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.c --setup /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.setup.json --json
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:188:0: PhysProof.EuclideanSpin10SpinorIrreducible.coordinateFilter_eq (s : BasisIndex) (v : DiracSpace) :
+  coordinateFilter s v = Pi.single s (v s)
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:189:0: PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_of_coordinate_ne_zero (N : Submodule ℂ DiracSpace)
+  (hN : Invariant N) (v : DiracSpace) (hv : v ∈ N) (s : BasisIndex) (hs : v s ≠ 0) : Pi.single s 1 ∈ N
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:209:0: 'PhysProof.EuclideanSpin10SpinorIrreducible.coordinateFilter_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:210:0: 'PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_of_coordinate_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:211:0: 'PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_same_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:212:0: 'PhysProof.EuclideanSpin10SpinorIrreducible.chiralRep_isIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8286 jobs).

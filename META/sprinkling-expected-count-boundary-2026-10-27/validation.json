@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "task": "sprinkling-expected-count-boundary-2026-10-27",
+  "author": "Codex Sprinkling expected-count boundary worker",
+  "session": null,
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "dependency_tasks": [],
+  "base_reason": "Fresh fetched origin/main, independent finite interface-boundary construction.",
+  "branch": "codex/sprinkling-expected-count-boundary-2026-10-27",
+  "validated_at": "2026-10-27T23:02:37.825808+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+  "source_sha256": "c60d465f5b88741c6ce27855b9461a6f0ad90b952783b6bc681da614a71992dc",
+  "source_git_blob": "005adcb08f003c3bd8cc6b9636b92672704fe4b3",
+  "source_lines": 253,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Sprinkling expected-count boundary worker",
+    "PHYSPROOF_INVESTIGATION_ID": "sprinkling-expected-count-boundary-2026-10-27",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "18,19 inherited before wrapper, not an environment-only thread cap.",
+  "exit_code": 0,
+  "jobs": 2424,
+  "new_module_seconds": 2.3,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "count",
+    "count_measurable",
+    "count_integrable",
+    "count_union",
+    "expected_count_union",
+    "volume_additive_of_expected_count",
+    "volume_empty_of_expected_count",
+    "count_le_card",
+    "expected_count_le_card",
+    "no_counting_volume_law_above_one",
+    "twoPointVolume",
+    "twoPointModel",
+    "twoPoint_empty",
+    "twoPoint_singleton",
+    "twoPoint_univ",
+    "twoPoint_monotone",
+    "twoPoint_union",
+    "twoPoint_control",
+    "no_expected_count_law",
+    "zero_density_control",
+    "fairSingletonLaw",
+    "fairSingletonLaw_probability",
+    "fairSingleton_expected_count",
+    "fairSingleton_outcomes"
+  ],
+  "own_declarations": [
+    "count",
+    "count_measurable",
+    "count_integrable",
+    "count_union",
+    "expected_count_union",
+    "volume_additive_of_expected_count",
+    "volume_empty_of_expected_count",
+    "count_le_card",
+    "expected_count_le_card",
+    "no_counting_volume_law_above_one",
+    "twoPointVolume",
+    "twoPointModel",
+    "twoPoint_empty",
+    "twoPoint_singleton",
+    "twoPoint_univ",
+    "twoPoint_monotone",
+    "twoPoint_union",
+    "twoPoint_control",
+    "no_expected_count_law",
+    "zero_density_control",
+    "fairSingletonLaw",
+    "fairSingletonLaw_probability",
+    "fairSingleton_expected_count",
+    "fairSingleton_outcomes"
+  ],
+  "all_own_declarations_guarded": true,
+  "printed_axioms": {
+    "count_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_count_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "volume_additive_of_expected_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_counting_volume_law_above_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twoPointModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twoPoint_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_expected_count_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_density_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fairSingleton_expected_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fairSingleton_outcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "recorded_at": "2026-10-27T22:52:49.107415+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 7.428414611000335,
+      "source_sha256": "bffd55ea1088a5aecf7d8216bc46b2b8c4edcded556d7fd9901e3d56aab8c3e9",
+      "raw_log": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-01.log",
+      "raw_sha256": "9e28b370f1f8dcf6232a091613e1afa05d503d96922ceccb2815b2c522aa8a8c",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-01.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-01.json",
+      "attempt_receipt_sha256": "965098be5a5f12940134b6187cb4364b3a36a96d88f480af1da4b69a7a201165",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:85:44: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:97:47: Tactic `split_ifs` failed: no if-then-else conditions to split",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:99:55: unsolved goals",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:100:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:100:23: declaration uses `sorry`",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:102:73: unsolved goals",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:103:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:103:23: declaration uses `sorry`",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:105:61: unsolved goals",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:106:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:106:23: declaration uses `sorry`",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:115:4: Tactic `split_ifs` failed: no if-then-else conditions to split",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:113:10: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:113:26: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:113:30: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:114:31: This simp argument is unused:",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:123:48: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:123:50: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:124:34: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:124:36: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:125:51: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:126:30: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:126:57: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:138:8: Unknown identifier `twoPoint_control`",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:153:81: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:162:4: Type mismatch: After simplification, term",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:171:65: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:188:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPointVolume' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:189:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPointModel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:190:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_empty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:191:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_singleton' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:192:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_univ' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:193:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_monotone' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:195:19: Unknown constant `twoPoint_control`",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:196:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.no_expected_count_law' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:197:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.zero_density_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:199:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingletonLaw_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:200:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingleton_expected_count' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:201:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingleton_outcomes' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:206:14: Unknown constant `twoPoint_control`"
+      ]
+    },
+    {
+      "attempt": 2,
+      "recorded_at": "2026-10-27T22:53:28.933400+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 2.8195952480000415,
+      "source_sha256": "483f514080a5c18efb9499e6d00e517cc67f3ead3cf497a6cdfc2792bd7a7c27",
+      "raw_log": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-02.log",
+      "raw_sha256": "9cd133c7573ae907bc4fb89091f5ad595a09061835d9944620ffa52dff24fb4e",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-02.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-02.json",
+      "attempt_receipt_sha256": "d597f70ae2c2bb9a32435ad35acd2edb3bd789f3e5c16a967b92c9d01cd00eab",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:101:55: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:104:73: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:115:2: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:116:2: unsolved goals",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:115:26: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:115:30: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:116:31: This simp argument is unused:",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:127:51: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:128:30: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:128:57: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:129:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:140:8: Unknown identifier `twoPoint_control`",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:155:81: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:174:65: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:193:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_empty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:194:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_singleton' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:196:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_monotone' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:198:19: Unknown constant `twoPoint_control`",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:199:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.no_expected_count_law' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:202:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingletonLaw_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:204:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingleton_outcomes' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:209:14: Unknown constant `twoPoint_control`"
+      ]
+    },
+    {
+      "attempt": 3,
+      "recorded_at": "2026-10-27T22:56:56.811268+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 2.7911655289999544,
+      "source_sha256": "8429426b0a70fc5ce1c863f050c98277c098c0dc1f8e00e11d2ba45ca1acc8f7",
+      "raw_log": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-03.log",
+      "raw_sha256": "e669afa5bcb36f5603a88d1aa06f1074026ec944facd3689504add751f2c9b23",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-03.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-03.json",
+      "attempt_receipt_sha256": "8e3ee81916f461dc6eb017b51f0307c05eafca591334aa0426473b3de554db21",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:87:2: mod_cast has type",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:156:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:182:81: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:218:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.count_le_card' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:219:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.expected_count_le_card' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:220:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.no_counting_volume_law_above_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:228:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:229:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.no_expected_count_law' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:232:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingletonLaw_probability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "recorded_at": "2026-10-27T22:57:19.606840+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 2.9176536619997933,
+      "source_sha256": "d075e2a4cee8cfa1c37fb01db2dcb72c5485b1b67791dd54248dbd2dcf4b0400",
+      "raw_log": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-04.log",
+      "raw_sha256": "e776a7eb1e186b2c550d4ee0848d9d6f773c23359a75a6740fbb02f36f561384",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-04.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-04.json",
+      "attempt_receipt_sha256": "e9224b950fffbce97c95a3b17df8242edf7acc2fdb856152e7c39f05e87e8355",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 5,
+      "recorded_at": "2026-10-27T23:00:17.338485+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 3.364444330999504,
+      "source_sha256": "c60d465f5b88741c6ce27855b9461a6f0ad90b952783b6bc681da614a71992dc",
+      "raw_log": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-05.log",
+      "raw_sha256": "4b74f649824217f0f46da32ee392e047ebce16b73a27ca04570842dbaf7931c1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-05.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private source-matching validated worker reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-05.json",
+      "attempt_receipt_sha256": "7df66bda0077141b569b4a1f6772ef39fd16b9e395510653cc24acab00dfde00",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.ilean",
+      "sha256": "ca83e597090822e57e65bd93be46c98058be7c7f49fe0dc19af1d1dad7bf05f4",
+      "bytes": 45417
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.ilean.hash",
+      "sha256": "092758d70a7733ab787682e0e80923409b188ea3d7f1fa75cf63c06b3acd45c8",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.olean",
+      "sha256": "f2d50ab617760dcad9eb4b4cec9e6657c08fee3894d689105caea61f81526870",
+      "bytes": 276664
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.olean.hash",
+      "sha256": "65d5090a595c58fe39e540873175e36fe9437fab92520267357f88579e5d44ea",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.trace",
+      "sha256": "0ceb3cfdb6c0c5805bc89d51d31dbc4d414679c789b5eca4381cd5b07d49946e",
+      "bytes": 8640
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.c",
+      "sha256": "ccb6312eaf86a590941d820c6a60f0eb183de3f0e31c21283106367d0fcbe399",
+      "bytes": 2712
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.c.hash",
+      "sha256": "8e08be62beb49ff0b9aa2348998b9200aa9a4bca0a0a4658a6a8e156808ff21d",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.setup.json",
+      "sha256": "b994336236cb9b9f11c9f17e54b21adfaf98d6e3a1040528564d7cbf18855dfe",
+      "bytes": 1825142
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+      "bytes": 20900
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+      "bytes": 16685
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "bytes": 19169
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "sha256": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+      "bytes": 72257
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean",
+      "sha256": "b9175c737ba9ee1a56ef9a7348533e4580e5f7ac1a68abff71312b004f8ad551",
+      "bytes": 57382
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean",
+      "sha256": "2c1aea30d1dee58e32f14fea7ada922f3cec8e42ec5b86b093e796305283e733",
+      "bytes": 43825
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Dirac.lean",
+      "sha256": "01ebd0ae57e37a96a316ef76507bcc7b008834884a32dd12e23e2cfca1d8b92a",
+      "bytes": 17376
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/MeasureSpace.lean",
+      "sha256": "64ddbf87a78844fb042da5fa9b33ba4c92f083085fb2859db64dbdb37aa87a92",
+      "bytes": 71165
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Fintype/Powerset.lean",
+      "sha256": "273ea100981f4567acc82d9f8794a39903fb90154bca059c7735a134ce3487da",
+      "bytes": 2115
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Set/Card.lean",
+      "sha256": "09942e2b66a4dfafd949dc32da33c41d3ada901769fda4ceb1f7e06dc8b0b5f5",
+      "bytes": 63280
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/ENNReal/Action.lean",
+      "sha256": "1ab53e479a8d366b692051be35eb72b37f5902dfd84e0563ad64dd3cebde0d8e",
+      "bytes": 4738
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/ENNReal/Inv.lean",
+      "sha256": "89703fab7b7484d8a305cf9dc01f219cc7e1388f699d851e3d851a306d061836",
+      "bytes": 43628
+    }
+  ],
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-05.log",
+    "sha256": "4b74f649824217f0f46da32ee392e047ebce16b73a27ca04570842dbaf7931c1"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/run-build.py",
+    "sha256": "4c8ef97db4bc6df33813714b295b6b2dfb9f54c9aefc5a6a725d031513366329"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2660,
+      "tracked_lean": 2656,
+      "lean_under_PhysProof": 1060,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/baseline.json",
+    "sha256": "831fdf602f9cdeb58e2203dd44a02d54cf979f7beef781b64a7a7b6497a58c00",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "raw_log": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/build-05.log",
+    "raw_sha256": "4b74f649824217f0f46da32ee392e047ebce16b73a27ca04570842dbaf7931c1",
+    "warning_count": 19,
+    "own_warning_count": 0,
+    "inherited_warning_files": {
+      "PhysProof/Foundations/Pregeometry/CausalSet.lean": 10,
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": 9
+    },
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:6:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:44:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:50:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/CausalSet.lean:62:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:337:4: The `show` tactic should only be used to indicate intermediate goal states for readability.",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:405:2: The `show` tactic should only be used to indicate intermediate goal states for readability.",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:34:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:51:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:63:100: This line exceeds the 100 character limit, please shorten it!"
+    ],
+    "error_count": 0,
+    "panic_count": 0,
+    "panics": [],
+    "sorry_diagnostic_count": 0,
+    "admissions": [],
+    "clean_dependency_replay": false,
+    "meaning": "19 inherited cached warnings; no own diagnostics, admission or PANIC diagnostic observed. Named closure purity does not certify the full imported environment."
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "cache-seed.json",
+      "sha256": "5a6447076bda33922b8b13a96956cf4d6257f71c36310883fcb16439ef07b6e3"
+    },
+    {
+      "path": "claim.json",
+      "sha256": "b0825b5d3b28adac81bef1764771355b81153f0c47298ea2e88d37d3ed6203b0"
+    },
+    {
+      "path": "honesty-before-disclosure.json.gz",
+      "sha256": "b95a6f2322f59f77fa45a320bf00029b881b378a1e38b43d2f10fe0ead445608"
+    },
+    {
+      "path": "honesty-review.json",
+      "sha256": "a3d2ca5c5122fe558cd91b3f4645c6137c1375204a06fb81754b9a7feb5a90d9"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "faa22e0d60f9d24959dcc9dd18cf3c977551085ba2ab37285ebacb5af4a97645"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "84ae3bd4f6532ed92ee4d2602c846a34a9a145af4beacdfb4bfba3a1a6296e17"
+    },
+    {
+      "path": "manuals.json",
+      "sha256": "0816e329feb1a2a61e289095052878950483bfee2e0b886b557060c412a90d98"
+    },
+    {
+      "path": "original-audit.json",
+      "sha256": "9a820d3fb933cd2c294f1044230df36f4babe32720930131d39da0eaec8ed7e8"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "fa216a0230d0c63ada02beb8ae17ac41956bbf02f9804aad064d31bd08b21708"
+    },
+    {
+      "path": "preserved-sources-format.json",
+      "sha256": "47c31ab55df7cf146a66f3bb976e932dd8f74272ccf52e3ac04f9cff6b962044"
+    },
+    {
+      "path": "preserved-sources.json.gz",
+      "sha256": "795e9dc73fee58c1a533b966e0cfd382faad14efaa2e91d0dd96138ac944b30c"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "09d502866e5ffee44881719bbf8bd04c8677f0f3c0b2b075a092e1d14c58b49b"
+    },
+    {
+      "path": "report.md",
+      "sha256": "7e089eb005d5d0ddc70b78ada72d821978205142ecf13c381e0536044f90cb0f"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "227d79d9f57c4fd132122fbe076800205598487ccba830a0471d69adf2b355fb"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "ab12544a265801e5f2888d0e2c4382deedfca66b48226c1f66d35b37bb036a42"
+    },
+    {
+      "path": "statement-boundary.json",
+      "sha256": "f8fc00e4cdc3a71f7dd574f588446b4a37453d21a59e30a3bed1fc80971f2197"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "060d9828d624ae48e1bd4de15f2cc5a13db5cd67c4b1e7d648f18b64e77bb01b"
+    }
+  ],
+  "independent_review": "Pending frozen root full source/API/evidence review before signed submission.",
+  "limitations": [
+    "Legacy finite record countermodel, not a smooth Lorentzian manifold.",
+    "No opaque predicate refutation/equivalence or axiom retirement; original interfaces unchanged.",
+    "Simple subset-valued atomic sampling has capacity1 per point; multiplicity-valued processes require another configuration model.",
+    "Finite-carrier probability assertions exclude infinite-set ncard totalization.",
+    "Targeted incremental private-cache validation, not clean/full build or external kernel replay.",
+    "No canonical integration/publication.",
+    "Selected input bindings do not claim complete transitive artifact-source correspondence.",
+    "19 inherited warnings; no own/admission/PANIC diagnostics.",
+    "Five complete attempted source/raw/terminal sets retained, including three failed elaboration attempts."
+  ]
+}

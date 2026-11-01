@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "task": "myrheim-meyer-poisson-2026-10-27",
+  "author": "Codex Myrheim Meyer worker",
+  "session": null,
+  "base_commit": "c2957e27a75ab5ff6da64efeaa2194f577f9a64a",
+  "branch": "codex/myrheim-meyer-poisson-2026-10-27",
+  "recorded_at": "2026-10-27T21:28:29.335484+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+  "source_sha256": "ffb02bd9a0bc2ba657e874dadb7c52143b28f469de96663e02e80f711dbd3a44",
+  "source_lines": 437,
+  "config_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "manual_sha256": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "dependency_pins": [
+    {
+      "name": "quantumInfo",
+      "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "status": ""
+    },
+    {
+      "name": "mathlib",
+      "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "status": ""
+    },
+    {
+      "name": "plausible",
+      "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "status": ""
+    },
+    {
+      "name": "importGraph",
+      "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "status": ""
+    },
+    {
+      "name": "aesop",
+      "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "status": ""
+    },
+    {
+      "name": "Qq",
+      "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "status": ""
+    },
+    {
+      "name": "batteries",
+      "head": "bf597c77bf9b8e66720d724928207f5911533113",
+      "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "status": ""
+    },
+    {
+      "name": "Cli",
+      "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "status": ""
+    }
+  ],
+  "input_sha256": {
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean": "bd8caa8ff330bd4bcfdf1a697350eecde7324966f6ee828945de86b5d0e7a9e1",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "83959379984246cc33bb6c3ebe1a00bc028db477ce8b8caefd972ec0b2b876ee",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": "8bc0726ac6d10819e9eb66d05dd984331c0dd10ee378e42acaa351d70d8b92b0",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/UnitInterval.lean": "4e28a0b5c043c641855ad1e417e65859e2d934b1554d65e1c0a2d4fc77aceb12",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Map.lean": "948b3bb9dca5b02de5cead153508ac68f24bf6c67f962a406548841414487416",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean": "b67b9e4928958783e9c57c3d61c37ab106adc9f3395f99221fde6f1e7b457f0c",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean": "657056c8597b7cc5b251fd8e952f93cfc039e9daf50fc79737055e926c97c451",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean": "fc458dc8dcc870458fbd4f6146cc3b4494cf08fdb9db78b657584c3eba894a9e",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e",
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean": "6561dec4f2fe9050ffeb44c07c2a74d92706959b275b18a24c8eb08d833d5c16",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6",
+    ".lake/packages/mathlib/Mathlib/Probability/ProductMeasure.lean": "5f90deb8a7679e5a5631f6dca5615ddefa80ae0776978b9ab1107f256a42d485",
+    ".lake/packages/mathlib/Mathlib/Probability/Independence/Basic.lean": "67f71d5c3d32371ad4822fc29f0db84bb0cffbbab24f82ae2f88702152ffe33b",
+    ".lake/packages/mathlib/Mathlib/Probability/Distributions/Poisson/Basic.lean": "5156e31584e22055ccca4e11023e18aa7abf8208776235854e3abfa955976660",
+    ".lake/packages/mathlib/Mathlib/Probability/ConditionalProbability.lean": "c3e6b20df733dd6e50267cd5c6b84ad0d0df362e2ea19de6e8efa9b2e18c90f3",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Prod.lean": "36d26062c62d498d98cc6766fff0fc0b1e5d6b0269cd4064c44a146129d436d3",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Real.lean": "73d4563de66b47351874859ba7b693c9f8dc3d6f6e6d1007623ad2b02e291d75",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Dirac.lean": "01ebd0ae57e37a96a316ef76507bcc7b008834884a32dd12e23e2cfca1d8b92a",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Typeclasses/NoAtoms.lean": "00c911ddff66ff8cee84a136785326a441ad91e6f4f8373f000f5a931c05a5d9"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.trace": "9cbd5824f30ce3d78c58d9134a0139bfce63e1a3b03cdd4e94a965562a29b32f",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.olean": "9daf784f932b0fd718a248aa8b05db47ef0029dfe3f9ca9c9f566091290b36c2",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.ilean": "ad44b8e335f7ba3383edd642300585aff7e6d4c41abda7df04adaff657e82949",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.olean.hash": "04c8f33ca45d18c3ff18bc5426fc56bb31136aec3abfac24783260ad12bad0dd",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.ilean.hash": "c83864900f976820cbfc672510b7f22fd77922b7aa3eb17ee28a24995dfb6e2b",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.setup.json": "d29c3d0d3b50297c8e3ba52a984b34e3e99866209ce1497e05aed05f8d49b71f",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.c": "131bad20d195229fddc8d8dd2c637cda7a62f26a6de29c40f244339327f9a202",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.c.hash": "3b6543148d523d5b8c43fb7389715080d478c86417815e0557a0d24231b93ffe",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.olean": "ed3d3c849556c6d1d7c71fbeefdca045aad18ee30e34cfb7b7b2e5d9654a3df3",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.ilean": "101b6f5042e6758d641e006c2c62827be70559c408f6d15990d42926629b8931",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.olean.hash": "9ee0606938d328657158e184c1097c2c9b93585051ec68db89c0f1c9af8d9e5f",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.ilean.hash": "d5554d4bc1b341f0bfce1633bba997b9a1a6d1c8425165339f3b5b3ac845e8a3",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.trace": "6996c0241574a6f9b5732b4fb974356ed3d0e6b88518bc7d14234aa1c484bb69",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.setup.json": "5caa595aa9902f491c35a2b2b68b9f06c8aa610bc52ade02a1a5190c7b643d02",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.c": "b1a5bc4b93c385a61fe2287d24dc6917ea4c7f7e693b192dad1f8c5d6aec9927",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.c.hash": "5880327d96dda09c01796c7d157a20f7a7d7985239ac48bccf0ebc63eb545cb7",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.trace": "8f882f986ad9c49a4be49f644ed3add7a68e2b77321c90a4c52888c1f5d55627",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.olean": "e7110588211513538cec27db256ed8b5fe08249d483eed11182c12f7202292c5",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.ilean": "28a8413d75d92b28e5272ba1bae69dd77c85bce0ecee11ed6854f5413d04fdb6",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.olean.hash": "38893a04bd6e29e045206d896edaebe08f9d84659524b83865058ac77cd0acec",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.ilean.hash": "51fd70a1ecbdd4144d5450d299c28c59e974f265635cfdc0d76faf392c72a681",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.setup.json": "7e1d35c12711aef672e46e96dd5b4691a46b4a8b5fd44082c81164940e3813b2",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.c": "91faf8d488021f9cbec27bbfc03f972dc2cb2fe0372321d403e3587c9563534b",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.c.hash": "8d5fceb4cbc5e6ec7a1e69d368fb34f99f57db2aa43cf1cef7f5258d557ac818",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.olean": "01504f185b9f4619f016c54fec1df8af90b7ef92374e9f4d9258eafc6e721aba",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.ilean": "dd537a1cd935f06d11a49a391431503f2599176e1e874d2b3a22379bc4e14512",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.olean.hash": "ad13510c11eea560885efe874d6c85f6c6d9dbfc4922cfa06e27e35b11bd6031",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.ilean.hash": "6853c5ee498518adf487a41280b285d953b4d67dd23e2fc3f2ff6bd1d61700df",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.trace": "d2e7c3b3346cdade9bc2c13d0ee493e6bd85c2a09bcceb5e0ef16c370bdf3036",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.setup.json": "f494f8472aa951fcaaf3a66879e81fe5965ddefe90b9dc28809df4d1674808da",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.c": "7b39f7448ebc1b4d36bf09644071b9fcff26b93c0bafa2d8c7eff69905f1d759",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.c.hash": "aeb6c8f7164a491fc236e29c7a476fa331b07e99989071266be4a7e529b8a342"
+  },
+  "builds": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 1,
+      "seconds": 9.214591979980469,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "a24f3711ed32c0a45d19ba7d3f71e8b247f2ebb52144c118f08b918a0b42821d",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-01.log",
+      "raw_sha256": "a4ff1ffdcbac3241c364720c7bfe9915e45d736f37c8eb45b7e1e1efa511486e",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-01.lean"
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 1,
+      "seconds": 3.1660754680633545,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "23a2bf956bc97a03f216b3687737fb1862984982878c2734e2f3fa087c5a78af",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-02.log",
+      "raw_sha256": "d9553864c7739db3767cc8977c8436eb40d4bf742119d83d9583ff10ea3b0156",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-02.lean"
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 1,
+      "seconds": 3.756582021713257,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "0bc537667460b84cd6c3328004cc3f44bdeccf0fa9e126fbea022bb5e93f3819",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-03.log",
+      "raw_sha256": "1847fcce42613f9528089f1202cd9fb32a41fc79dade5cba1261b2445b794b20",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-03.lean"
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 1,
+      "seconds": 4.445384979248047,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "72d3e26709e4346a0994c0985eec7d5789f5e4c59ffe99ea3596c4fe891de17c",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-04.log",
+      "raw_sha256": "1dce9d4b39831d809000dd9c01579a3efa406cca97889114df0c5d9a5afd13bb",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-04.lean"
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 1,
+      "seconds": 4.386985778808594,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "f8c40694d90d5feda25a62b4145c178d0ef3a548f036154530036c72275a25d6",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-05.log",
+      "raw_sha256": "f6b2672355df8ab8ff88e2ce517354da1b165d961a65272d2a7086bcc771a332",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-05.lean"
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 1,
+      "seconds": 4.23931884765625,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "6c49ceea593f1d640edd14bdfbe65dd0cd6d989ed7708876fb67d39515fa8025",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-06.log",
+      "raw_sha256": "d35907dc405d3a48ede4aedb798082230aebaf0c53c8b07c8c49fe6aa287170e",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-06.lean"
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 0,
+      "seconds": 4.831356048583984,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "be7c01da0e67c9482ee102fe58bed320ef0433b482ec412859ca3575421f75f8",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-07.log",
+      "raw_sha256": "c276e7afb84b3cab1a1b14db2d454d3104b752b4db75ca600ff278595529c2b0",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-07.lean"
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+      ],
+      "exit_code": 0,
+      "seconds": 4.862109661102295,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "source_sha256": "ffb02bd9a0bc2ba657e874dadb7c52143b28f469de96663e02e80f711dbd3a44",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-08.log",
+      "raw_sha256": "c058f5b5808dc5503806700d7c5549692fca6560f1bc587e6480691c2c40861b",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-2026-10-27/build-08.lean"
+    }
+  ],
+  "guards": [
+    "samplePrefix",
+    "measurable_samplePrefix",
+    "samplePrefix_preserving",
+    "poissonLaw",
+    "poissonLaw_isProbabilityMeasure",
+    "pairCount",
+    "fraction",
+    "measurable_pairCount",
+    "measurable_fraction",
+    "integrable_pairCount_slice",
+    "expected_pairCount_slice",
+    "integrable_fraction_slice",
+    "expected_fraction_slice",
+    "size_probability",
+    "size_probability_pos",
+    "conditional_size_law",
+    "pairCount_nonneg",
+    "pairCount_le_square",
+    "integrable_size_square",
+    "pairCount_integrable",
+    "expected_pairCount",
+    "fraction_small",
+    "fraction_bounds",
+    "fraction_integrable_product",
+    "expected_fraction_slice_all",
+    "expected_fraction_tail",
+    "size_tail_real",
+    "expected_fraction",
+    "conditional_size_set_law",
+    "size_tail_pos",
+    "expected_fraction_conditioned",
+    "expected_pairCount_given_size",
+    "expected_fraction_given_size",
+    "diamondLaw_noAtoms",
+    "placement_mem_region_ae",
+    "retained_mem_region_ae",
+    "retained_injective_ae",
+    "two_distinct_pos",
+    "regionVolume_finite",
+    "regionVolume_neZero",
+    "intensity",
+    "intensity_pos",
+    "poissonLaw_eq_finiteVolume",
+    "expected_region_count",
+    "zero_intensity_control",
+    "unconditional_fraction_lt_half",
+    "unit_intensity_control"
+  ],
+  "printed_axioms": {
+    "samplePrefix_preserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditional_size_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_pairCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_fraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_fraction_conditioned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_fraction_given_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "retained_injective_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "retained_mem_region_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "poissonLaw_eq_finiteVolume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_region_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unconditional_fraction_lt_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unit_intensity_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "initial_count": 2661,
+    "unchanged_count": 2661,
+    "unchanged_all_match_initial_and_exact_base": true
+  },
+  "diagnostics": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "raw_sha256": "a4ff1ffdcbac3241c364720c7bfe9915e45d736f37c8eb45b7e1e1efa511486e",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:85:13: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:83:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:83:41: unused variable `hn`",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:85:22: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:86:2: 'rw [integral_const_mul]' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:87:2: 'change",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:89:2: 'rw [expected_pairCount_slice]' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:90:2: 'have hn' : (2 : \u211d) \u2264 n := by exact_mod_cast hn' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:91:2: 'have h0 : (n : \u211d) \u2260 0 := by linarith' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:92:2: 'have h1 : (n : \u211d) - 1 \u2260 0 := by linarith' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:93:2: 'field_simp' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:94:2: 'ring' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:87:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:89:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:90:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:91:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:92:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:93:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:94:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:99:8: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:99:12: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:99:38: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:118:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:121:2: 'apply Finset.sum_nonneg' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:122:2: 'intro ij hij' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:123:2: 'exact Set.indicator_nonneg (fun _ _ => by norm_num) _' tactic does nothing",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:121:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:122:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:123:2: this tactic is never executed",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:126:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:129:2: 'calc",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:129:2: this tactic is never executed"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:27:3: unexpected token 'prefix'; expected identifier",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:29:60: unexpected token 'prefix'; expected ')', '\u2191', '\u21a5', '\u21d1' or term",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:29:66: unexpected identifier; expected ':'",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:34:23: unexpected token 'prefix'; expected ')', '\u2191', '\u21a5', '\u21d1' or term",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:34:29: unexpected identifier; expected ':'",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:41:22: unexpected token ','; expected ':'",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:47:49: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:51:56: unexpected token 'prefix'; expected ')', '\u2191', '\u21a5', '\u21d1' or term",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:51:62: unexpected identifier; expected ':'",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:54:58: unexpected token 'prefix'; expected ')', '\u2191', '\u21a5', '\u21d1' or term",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:54:64: unexpected identifier; expected ':'",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:59:41: Unknown identifier `measurable_prefix`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:64:63: Unknown identifier `measurable_prefix`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:69:5: Invalid field `prefix_preserving`: The environment does not contain `PhysProof.MyrheimMeyerDiamondTransport.Diamond.prefix_preserving`, so it is not possible to project the field `prefix_preserving` from an expression",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:74:34: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.32` is a value of type",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:81:5: Invalid field `integrable_pairCount_slice`: The environment does not contain `PhysProof.MyrheimMeyerDiamondTransport.Diamond.integrable_pairCount_slice`, so it is not possible to project the field `integrable_pairCount_slice` from an expression",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:98:11: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:98:74: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:102:15: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:108:4: overloaded, errors ",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:113:6: Ambiguous term",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:109:68: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:147:69: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:148:74: Unknown identifier `D.law`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:155:29: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:156:6: Failed to rewrite using equation theorems for `law`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:162:8: Unknown identifier `prefix_preserving`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:164:8: Unknown identifier `expected_pairCount`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:166:19: Unknown constant `prefix_preserving`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:167:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.conditional_size_law' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:168:19: Unknown constant `expected_pairCount`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:169:14: Unknown constant `prefix_preserving`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:171:14: Unknown constant `expected_pairCount`",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 4,
+      "panic_count": 0
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "raw_sha256": "d9553864c7739db3767cc8977c8436eb40d4bf742119d83d9583ff10ea3b0156",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:113:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:64:2: Type mismatch",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:81:2: Type mismatch",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:136:37: Unknown constant `Finset.offDiag_subset_product`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:135:21: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:168:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.expected_pairCount' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "raw_sha256": "1847fcce42613f9528089f1202cd9fb32a41fc79dade5cba1261b2445b794b20",
+      "warnings": [],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:66:2: `fun_prop` was unable to prove `Measurable fun x \u21a6 2 / (\u2191n * (\u2191n - 1)) * causalCount (samplePrefix n x)`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:199:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:201:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:243:68: unexpected token 'at'; expected ')', ',' or ':'",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:243:34: Tactic `assumption` failed",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:259:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.expected_fraction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:260:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.expected_fraction_conditioned' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 4,
+      "exit_code": 1,
+      "raw_sha256": "1dce9d4b39831d809000dd9c01579a3efa406cca97889114df0c5d9a5afd13bb",
+      "warnings": [],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:277:2: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:298:41: Unknown constant `MeasureTheory.Measure.zero_apply`",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:346:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.retained_injective_ae' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 5,
+      "exit_code": 1,
+      "raw_sha256": "f6b2672355df8ab8ff88e2ce517354da1b165d961a65272d2a7086bcc771a332",
+      "warnings": [],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:275:47: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:409:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.diamondLaw_noAtoms' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:412:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.retained_injective_ae' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:413:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.two_distinct_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 6,
+      "exit_code": 1,
+      "raw_sha256": "d35907dc405d3a48ede4aedb798082230aebaf0c53c8b07c8c49fe6aa287170e",
+      "warnings": [],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:278:39: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:275:47: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:408:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.diamondLaw_noAtoms' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:411:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.retained_injective_ae' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean:412:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerPoisson.two_distinct_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 7,
+      "exit_code": 0,
+      "raw_sha256": "c276e7afb84b3cab1a1b14db2d454d3104b752b4db75ca600ff278595529c2b0",
+      "warnings": [],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 8,
+      "exit_code": 0,
+      "raw_sha256": "c058f5b5808dc5503806700d7c5549692fca6560f1bc587e6480691c2c40861b",
+      "warnings": [],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    }
+  ],
+  "new_axioms": 0,
+  "old_axioms_removed": 0,
+  "evidence_sha256": {
+    "retention-manifest.json": "619339e6076533ec62fb319a1b65234ba2a9095cc36efbed357295ed0a94128a",
+    "baseline.json.gz": "0a7895692b4706a0bff89399ba75fdc2358f5bd125fc5d71f500da28047238b1",
+    "preservation.json": "4c083ccf215e71d5093e886678de2e841d53295d5fbe744cd8d614ce9b59a50e",
+    "manuals.json": "45645ef118da436fc8a57a2aca815d4e3bfea8a97ab9c4405353617f2cc0757a",
+    "primary-inputs.json": "674d01665cb820524441464257cf2c633998b866ef61a4bfef1fe01f3ea24b47",
+    "honesty.json": "90e7fc349449b29552b157c457310652d10989fe8efa1d64fe3bd08f9cd57562",
+    "diagnostics.json": "0bf990e24587491597adb76f656e258d86a701e3d7598520b2be9114711e8c5d",
+    "outcome.json": "44a8f1ed331155c3125a2bfb73a065565a572102da962dc746b352d5129a6d73",
+    "report.md": "e73a6ef507f999d3247f01216aec9a7bb235decc6a8d1f51c8795b6a2b831717",
+    "scan-adjudication.json": "98d5050979a153c8fe881b190b4f36669c9b1cbf9ce2a8f323ceaf4cbbfaae30"
+  },
+  "limits": [
+    "Original opaque interfaces unchanged; no axiom retired.",
+    "Actual fixed-intensity finite Poisson sampling on any nondegenerate 1+1 diamond; no generic-dimensional formula or estimator convergence.",
+    "Conditioned and unconditioned expectations distinguished; no deterministic realized fraction claim.",
+    "Incremental targeted wrapper build only; no full build, external kernel, integration or publication."
+  ],
+  "scan_adjudication": {
+    "zero_scans": 8,
+    "adjudicated_low_confidence_implicit_tactic_use": 1
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "reviewer": "Codex root independent reviewer",
+  "at": "2026-10-27T23:20:15.608922+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-finite-tube-covariance-reduction-2026-10-27",
+  "base": "905678ceb06765283c3905d650cee1d524c24b5c",
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean": {
+      "sha256": "3d382158ac3c9e3612b037e0b0ac0b0d17b0a5316f8bfa3256d63adf7bb8ffdd",
+      "lines": 209
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean": {
+      "sha256": "8d6e7eb44df220fc3b60581fe666f6448d6897eaf0e08c310dfd687ece782ffe",
+      "lines": 143
+    }
+  },
+  "validation_sha256": "0eb2528d647623fc0ac071d083c36358ec88e210e14f33d0d8150e8bb8c2fc33",
+  "report_sha256": "4ab2648936a526a3445891e38390c1f7159a157b701e8548ae3dae0760ea5d7c",
+  "outcome_sha256": "7335d6fb4e54d108829f821b93cde940139207fe0c4719c1da2ce4fdfa566d53",
+  "raw_sha256": "d9ec76bcba43f262e3c22f889f77e9f233e232510aa931ffa9c448bc4f31ea4f",
+  "scope": "Full352-line mathematical and evidence review. No author-worktree edits or builds.",
+  "mathematical_review": [
+    "Tube T is open bounded nonempty for T>=8; exact coordinate endpoints and closed vertical segment are inside it.",
+    "Original Lorentz square gains spatial(T+59/4)^2 minus time(T+1)^2, strictly exceedingT. All-pairs locality and separation sqrt(n+8) diverging are earned.",
+    "Actual Euclidean spatial norm is bounded by L1. The fixed remote box has strict FutureTimelike inequalities to both endpoints, while its center lies outside the thin tube for T>=9. Chronological containment is not algebra inclusion.",
+    "Covariance error is derived from actual bounded operators, normalized vacuum, adjoint identity and Cauchy-Schwarz with constant2; only forward vacuum error is needed.",
+    "A single K is fixed before every tube index and every tolerance. Choice at1/(n+1) gives the nonzero coefficient limit, while the original bounded-region estimate gives norm convergence tozero through the actual all-pairs separation. C>=0 and K>=0 are used legitimately.",
+    "The existential final pair is supplied by independently reviewed actual separated covariance, not assumed. Its tube approximation remains an explicit unproved premise. Exact zero approximants carry zero covariance and cannot discharge it.",
+    "Seven lexical unused flags are contextual tactic inputs: six hT by linarith/nlinarith, one hC by gcongr/positivity. No Lean unused-hypothesis warning."
+  ],
+  "evidence_counts": {
+    "source_lines": 352,
+    "guards": 29,
+    "standard_printed_closures": 9,
+    "selected_inputs": 182,
+    "artifacts": 6,
+    "evidence_documents": 14,
+    "manuals": 12,
+    "baseline_exact_base_and_current": 2956,
+    "clean_manifest_pins": 10,
+    "complete_attempts": 5,
+    "raw_gzip_roundtrips": 5,
+    "scoped_zero_scanners": 7,
+    "adjudicated_unused_flags": 7,
+    "inherited_warnings": 1067,
+    "own_diagnostics": 0
+  },
+  "boundaries": [
+    "Incremental targeted build, not independent compiler or external kernel replay. Geometry compiled04 and reused05, final reduction compiled05.",
+    "One inherited Reconstruction admission remains in import diagnostics; named closures are standard-only.",
+    "Actual localized real density, envelope theorem and fixed-K approximation for the nonzero witness remain unproved. No unconditional HK refutation, axiom retirement, canonical integration or publication."
+  ]
+}

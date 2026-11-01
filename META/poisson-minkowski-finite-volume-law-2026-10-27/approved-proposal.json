@@ -1,0 +1,112 @@
+{
+  "recorded_at": "2026-10-27T21:43:27.148873+00:00",
+  "status": "Read-only proposal, no writing claim or new source. Await coordinator exact scope.",
+  "task": "poisson-minkowski-finite-volume-law-2026-10-27",
+  "base_commit": "28873e059a170036214b2546e565e0f22f4cd9d5",
+  "dependency_task": "poisson-minkowski-first-moment-2026-10-27",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+  "meta": "META/poisson-minkowski-finite-volume-law-2026-10-27",
+  "imports": [
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.Analysis.SpecificLimits.Basic"
+  ],
+  "exact_main_statement": "For every finite index type iota, density rho : NNReal, A : iota -> Set Spacetime, measurable A_i, volume(A_i) != infinity, and pairwise disjoint A_i: (samplingLaw rho).map (fun omega i => (sampleMeasure omega).real (A i)) = Measure.pi (fun i => (poissonMeasure (rho * (volume (A i)).toNNReal)).map (fun n : Nat => (n : Real))). No boundedness premise.",
+  "endpoints": [
+    "Actual finite-volume joint count law and singleton marginal, using existing actual samplingLaw; empty/null windows and zero density included.",
+    "Actual finite-family iIndepFun derived from the joint law.",
+    "Transfer the same law to actual distinctCount after earned AE finiteness/noncollision, and to actual Giry countingMeasureLaw by measurable evaluation.",
+    "Three concrete disjoint unbounded windows with finite positive volume and positive volume beyond every closed ball; actual joint one-count event has positive probability at every positive density.",
+    "For each such window and every radius R >= 0, a retained point beyond R has positive probability; this proves genuinely unbounded probability support rather than adding a null tail."
+  ],
+  "proof_route": [
+    "Intersect every A_i with closedBall 0 n. Finite-family disjointness and measurability are inherited. Existing bounded_family_charFun gives the exact characteristic function for each n; no independence of the overlapping successive exhaustions is assumed.",
+    "measure_eq_iSup_bounded and tendsto_atTop_iSup give ENNReal mass convergence for every sample and for volume. FirstMoment.expected_mass plus ae_lt_top earns sample mass finiteness AE; volume finiteness is explicit. ENNReal.tendsto_toReal is used only at these finite limits.",
+    "The finite vector converges coordinatewise AE. Compose with the actual continuous dual functional and complex exponential. Complex.norm_exp_ofReal_mul_I bounds all characteristic integrands by constant one, integrable under the actual probability law. Use tendsto_integral_of_dominated_convergence with explicit measurability and the bound.",
+    "Pass the known bounded characteristic formula to the limit in finite sums and Complex.exp. Measure.ext_of_charFunDual and charFunDual_pi identify the genuine product law. Existing iIndepFun_iff_map_fun_eq_pi_map gives independence, with marginals earned from the product identity.",
+    "AE distinct-count equality comes from GoodSample plus finite-volume AE finiteness. The Giry result uses measurable real evaluation and sampleMeasure_measurable, not a configuration-space equivalence."
+  ],
+  "positive_support_construction": {
+    "box": "For i : Fin 3 and n : Nat, B(i,n) is the image under MeasurableEquiv.toLp 2 of the coordinate rectangle [3*n+i, 3*n+i+1/2] x [0, (1/2)^n] x [0,1] x [0,1].",
+    "window": "H_i = union over n of B(i,n).",
+    "earned_geometry": [
+      "Rectangles are measurable compact and mutually disjoint across all pairs (i,n), by their separated time coordinates.",
+      "PiLp.volume_preserving_toLp and Real.volume_Icc_pi give volume(B(i,n)) = (1/2)^(n+1).",
+      "measure_iUnion and ENNReal.tsum_geometric_add_one give volume(H_i)=1. Thus each H_i has finite positive volume and the three windows are disjoint.",
+      "For every R>=0 choose n with 3*n+i > R. The entire positive-volume B(i,n) lies outside closedBall 0 R because norm dominates the time coordinate. Hence volume(H_i minus closedBall 0 R)>0.",
+      "Use the new one-region law on that tail (volume at most1) and poissonMeasure_real_singleton_pos to obtain actual positive probability of a point beyond R. Each realization still has only finitely many H_i points almost surely; unbounded probability support does not assert infinitely many realized H_i points."
+    ]
+  },
+  "controls": [
+    "Positive density: probability of exactly one point in each H_i is positive, with independent Poisson(rho) coordinates.",
+    "All radii: each H_i tail has positive volume and positive one-point probability.",
+    "Zero density: the three-vector is zero with probability one.",
+    "Nonempty null timeLattice from FirstMoment: count law is Dirac zero at every density.",
+    "No original-dimensional or generic-manifold claim; no inference that an arbitrary infinite-volume region has infinite count from expectation alone."
+  ],
+  "primary_apis": {
+    "PoissonMinkowskiBoundedLaw.bounded_family_charFun": "Exact dual characteristic formula for bounded disjoint finite families.",
+    "PoissonMinkowskiLorentzLaw.measure_eq_iSup_bounded": "For every Measure Spacetime and A, nu A = sup_n nu (A intersect closedBall 0 n).",
+    "PoissonMinkowskiFirstMoment.expected_mass": "Actual ENNReal first moment for every measurable region.",
+    "MeasureTheory.ae_lt_top'": "AEMeasurable f and finite lintegral imply f < infinity AE.",
+    "tendsto_atTop_iSup": "Monotone sequence tends to its supremum in the order topology.",
+    "ENNReal.tendsto_toReal": "Continuity into Real only at a != infinity.",
+    "MeasureTheory.tendsto_integral_of_dominated_convergence": "AEStronglyMeasurable sequence, integrable real bound, AE norm bound and AE pointwise convergence imply integral convergence.",
+    "Complex.norm_exp_ofReal_mul_I": "norm(exp(x*I))=1 for real x.",
+    "Measure.ext_of_charFunDual; charFunDual_pi": "Genuine finite-measure law determination and product characteristic functions.",
+    "PiLp.volume_preserving_toLp; Real.volume_Icc_pi": "Actual geometric volume transport and coordinate rectangle volume.",
+    "ENNReal.tsum_geometric_add_one": "sum_n r^(n+1)=r*(1-r)^(-1), with actual extended-real boundary behavior."
+  },
+  "risks": [
+    "Finite-dimensional characteristic-map elaboration and AE finite-coordinate intersection must be proved explicitly; no law convergence assumed as a premise.",
+    "Real toReal endpoints can silently lose infinity without explicit finite limits; all uses will carry the earned finite-volume/AE mass proofs.",
+    "The geometric three-window control adds elementary rectangle bookkeeping but no new probability assumptions. Its positive tails are load-bearing controls, not optional decoration.",
+    "No opaque predicate or legacy globally finite Sprinkling interface migration. Actual all-measurable finite-volume Poisson law strengthens concrete process semantics, but the old nullary original still needs a reviewed specification choice."
+  ],
+  "inputs": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+      "sha256": "ff236733fc1f0558ad8fc965f888a9020672de7a1be77992610c725609f3aa16"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+      "sha256": "2d4a983b399d76d3558fbaeabac5f8595d2cb63edfb57c799eb9cf88d21f6c64"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+      "sha256": "e6acbd11a53314c50d0c32e72d5f26dbd961bdb23628592c82c0042a88fd824f"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      "sha256": "967aff89500aeff8a1a94358c79bb3200c4e77bdfabe1e6481d2beeda67f6191"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Instances/ENNReal/Lemmas.lean",
+      "sha256": "4517f4bb30716616fe0fef9495a6585d13b2b569164ca0e3a2ff3d6683251ec2"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Order/MonotoneConvergence.lean",
+      "sha256": "315ef0ad0c4a1eb44d07fa60fd1d09855219ee2e552d630d209b34767f75d892"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+      "sha256": "c25fa7bec393a7ff980b5ab783a71e777916e0de76334b21907e1c79a199546b"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/Basic.lean",
+      "sha256": "610f7383f9487ad6a68c0e27eeedc98236f5cb5cffed8bfbbf78cf2c43b521ca"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Trigonometric.lean",
+      "sha256": "9039ce3b960c884373fb3e6ce8ad2ccbcc636953d65fd8c65d930b14f5767fd0"
+    }
+  ]
+}

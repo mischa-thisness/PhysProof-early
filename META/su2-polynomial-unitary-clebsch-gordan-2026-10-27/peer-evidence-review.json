@@ -1,0 +1,122 @@
+{
+  "at": "2026-10-28T00:34:03.411033+00:00",
+  "task": "su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+  "result": "PASS",
+  "source_sha256": "4b4dd04ef9ac22d54e1b12ad63798428118b11a14aaaeea3c5908a96e2c94459",
+  "validation_sha256": "6662da8e1d9315a83c15224e0a33b1cc2bb53eb942bcbd8eb209dd4ac33e8af8",
+  "counts": {
+    "input_sha256": 56,
+    "compiler_artifact_sha256": 32,
+    "document_sha256": 12,
+    "exact_base_current_files": 2665,
+    "manuals": 12,
+    "clean_dependency_pins": 10,
+    "retained_roundtrips": 30,
+    "guards": 73,
+    "printed_standard_closures": 12,
+    "attempts": 10,
+    "scans": 8,
+    "inherited_warnings": 533,
+    "inherited_admission_diagnostics": 2
+  },
+  "failed_attempt_errors": [
+    {
+      "attempt": 1,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:63:4: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:105:9: Invalid field notation: Type of",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:105:28: Invalid field notation: Type of",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:118:2: Type mismatch: After simplification, term",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:139:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.productCoordinates_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:140:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.crossGram_equivariant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    },
+    {
+      "attempt": 2,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:121:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:144:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.crossGram_equivariant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    },
+    {
+      "attempt": 3,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:168:4: Type mismatch",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:188:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.crossGram_eq_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    },
+    {
+      "attempt": 4,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:169:4: Type mismatch",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:203:8: typeclass instance problem is stuck",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:216:2: Type mismatch",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:262:2: failed to synthesize",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:267:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.crossGram_eq_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:269:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.componentGramScalar_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:270:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.selfGram_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:271:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.component_inner_orthogonal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:272:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.component_inner_self' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    },
+    {
+      "attempt": 6,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:287:83: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:290:2: mod_cast has type",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    },
+    {
+      "attempt": 7,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:492:23: don't know how to synthesize placeholder for argument `hm`",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:492:21: don't know how to synthesize placeholder for argument `hn`",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:489:49: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:504:23: don't know how to synthesize placeholder for argument `hm`",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:504:21: don't know how to synthesize placeholder for argument `hn`",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:501:47: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:518:60: unsolved goals",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    },
+    {
+      "attempt": 8,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:517:60: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:547:69: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:558:2: Tactic `simp` failed with a nested error:",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:580:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:656:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.fundamental_uncouple' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:657:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.fundamental_couple' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:659:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.right_scalar_gram' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:660:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.left_scalar_gram' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:661:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.right_scalar_coeff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:662:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.zero_degree_coeff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:663:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.raw_triplet_not_isometric' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    },
+    {
+      "attempt": 9,
+      "errors": [
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:572:53: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean:680:0: assert_pure_kernel failed: 'PhysProof.SU2PolynomialUnitaryClebschGordan.left_scalar_gram' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ]
+    }
+  ],
+  "limits": "Read-only exact-byte and receipt verification; no author checkout mutation/build/package rerun or external kernel."
+}

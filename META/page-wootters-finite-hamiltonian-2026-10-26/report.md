@@ -1,0 +1,35 @@
+# Finite Hamiltonian Page–Wootters dynamics
+
+This additive leaf derives finite relational quantum dynamics from the actual noninteracting zero-energy equation. The clock and system may have different finite dimensions; the amplitude matrix is genuinely rectangular. For Hermitian clock and system Hamiltonians, the proof earns joint stationarity, exact clock-conditioned unitary evolution, the real-time Schrödinger derivative, constant Born mass, and normalized conditional evolution on positive-probability clock events.
+
+The coefficient convention is explicit. The constraint is `HC * Ψ + Ψ * HS.transpose = 0`, and the actual clock bra is `star c`. With `U H t = exp (-it H)`, conjugating the clock evolution first gives `exp (+it HC)`. The constraint transfers this to `exp (-it HS.transpose)`, yielding the system evolution with the correct sign. The exponential-intertwining theorem is proved from powers and the convergent exponential series through continuous rectangular multiplication. It does not assume the desired evolution or require a square or invertible joint amplitude.
+
+The real derivative follows the actual matrix-exponential orbit through a real continuous linear evaluation map. Hermiticity of the system is used for unitary norm preservation, not inserted into purely algebraic intertwining statements. The sum-of-norm-squares Born mass is bounded by the product of actual joint and clock masses using complex Cauchy–Schwarz. Hence normalized inputs give a probability in `[0,1]`. Positive mass earns a normalized conditional vector of mass one. Zero mass separately implies an identically zero conditional orbit; the totalized normalization formula then equals zero and is never described as a physical normalized state.
+
+## Nonvacuity and controls
+
+- The actual clock is three-dimensional and the system two-dimensional. Opposite diagonal energies support a normalized entangled amplitude with a nonzero two-by-two minor. Its total Hamiltonian annihilates this state but remains a nonzero operator on rectangular amplitudes.
+- A normalized clock superposition has constant probability `1/2`. The actual plus/minus system readouts have conditional probabilities `cos²(t)` and `sin²(t)`. The plus event changes from probability one at zero to zero at `π/2`; this is observable dynamics, not a global phase.
+- The unused normalized third clock level has zero probability and gives zero totalized conditioning. The boundary is not hidden by division at zero.
+- A normalized product state satisfies the same nonzero generators and has probability one, but its conditional vector acquires only a global phase and its system readout is static.
+- `constraint_is_needed` is specifically a vector-ODE countercontrol with a zero clock generator and a system energy eigenket. That discrepancy is a global phase at ray level and is not claimed as a probability counterexample.
+- The separate product-superposition control `constraint_needed_for_readout` has joint mass one and clock probability one. Its static actual clock gives plus probability one while the proposed system evolution at `π/2` gives zero. Thus omitting the constraint can also fail at the observable level.
+- Zero Hamiltonians give the static boundary by unfolding the evolution definition and using the matrix exponential at zero. This small check is not presented as the load-bearing relational-dynamics proof.
+
+## Original statement boundary
+
+`PageWoottersMechanismHolds` and its placeholder in `WheelerDeWitt.lean` remain unchanged. The existing `PageWoottersConditioning.lean` model is also preserved. This leaf is a substantive generic finite construction supporting the mechanism documented by that original interface, not a proof of an opaque proposition or an axiom retirement. A future content-bearing specification refinement requires separate review.
+
+No perfect continuous clock, mutually orthogonal orbit of clock-time kets, complete time POVM, time-operator theorem, cosmological Wheeler–DeWitt solution, interacting Hamiltonian result, or infinite-dimensional theorem follows here. The finite clock states need not resolve a continuum of perfectly distinguishable times. No positivity of both Hamiltonians is assumed: that would exclude the nontrivial opposite-energy example. Empty finite dimensions are allowed; positive-event and normalized-input statements then retain their actual premises.
+
+The approved proposal originally suggested nonempty dimensions and a namespaced derivative API. The implemented theorem needs no nonempty hypothesis; the actual pinned derivative theorem is the global `hasDerivAt_exp_smul_const'`. These are earned API/hypothesis improvements, not weakened conclusions. The final control suite includes both the narrower derivative-only countercontrol and the promised superposition readout countercontrol.
+
+## Validation and provenance
+
+The exact final source, wrapper command, source/config hashes, named strict kernel guards, printed axiom closures, build artifacts, and every failed and successful attempt are bound in `validation.json`. Complete attempted source, raw output, and per-attempt receipts are retained as deterministic gzip files with roundtrip hashes. The exact base is `71075c2de64a2f19572daa6a0bfb891a76cd7e59`, freshly fetched `origin/main` at task setup. All prior tracked Lean/config files are checked against both the observed baseline and exact Git blobs. The source uses the unchanged pinned dependency trees.
+
+All builds use the unchanged `scripts/lake-build.sh` under inherited CPU affinity `18,19`, `LAKE_NO_EMIT=1`, and an explicitly unassigned worker session. The private `.lake` was seeded by source-matching reflink/copy from the reviewed prior worker cache; differing/new dependency artifacts were invalidated and representative inodes verified distinct. These are targeted incremental local builds, not independent clean replay, external kernel verification, full-project integration, deployment, or public readback. The final log contains no own or inherited warnings, admission diagnostics, or native PANIC diagnostics; this does not assert that every declaration in every dependency is admission-free. The explicit named strict closures are the proof dependency evidence.
+
+The one-file honesty scans and each advisory adjudication are retained. Conjunctions in the null-event and product controls are related conclusions, and no logical independence of their components is claimed. The zero-generator boundary check is explicitly disclosed as unfolding the exponential definition.
+
+The primary source citation remains Page and Wootters, Phys. Rev. D27 (1983)2885, DOI `10.1103/PhysRevD.27.2885`. Publisher full text was unavailable during this investigation (HTTP401); no precise full-text attribution is claimed. The modern primary discussion at arXiv:1610.04773 was consulted at abstract level for the stationary noninteracting clock/system interpretation. The formal convention and scope are established directly by the Lean statements, not inferred from inaccessible text.

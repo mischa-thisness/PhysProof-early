@@ -1,0 +1,26 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-26T22:26:13.713375+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-torus-2026-10-26",
+  "base": "d36f9d4bb1683d8f39f4bc2f630d64ce0c408270",
+  "source_sha256": "55d1b654d7b69c47b2391b7e9d85fbbd022d62e7f9cda726992d24cfc0fd5544",
+  "validation_sha256": "0a9ac09b14b242673e9a78bfde39840ff21aebab1019a87601305b9cb86502b0",
+  "result": "PASS",
+  "source_review": "Read all 548 source lines and checked primary quotient, compact embedding, scalar extension and determinant APIs. Compact simple-plane axes determine split Chevalley generators by complex linearity; the existing generation theorem and faithful scalar extension earn whole-algebra determination. Arbitrary coordinate rotations follow from the actual predecessor basis, coordinate decomposition and exponential multiplication. Identity forces all root-angle cosines to one; integral Cartan adjugate and actual determinant one recover the coordinate lattice. Conversely lattice periods fix every simple plane and therefore the whole algebra. The eight-circle quotient has exactly that kernel; representative choice is used algebraically, and continuity follows through the open quotient rather than assumed continuous choice. Compactness gives the closed embedding into the actual Hausdorff automorphism group. Full and half-turn controls distinguish genuine periods and nonidentity. No group maximality or simply-connectedness is inferred.",
+  "verified": {
+    "input_sha256": 68,
+    "compiler_artifact_sha256": 12,
+    "document_sha256": 7,
+    "exact_base_and_current_files": 2691,
+    "complete_attempts": 8
+  },
+  "strict_guards": 54,
+  "printed_standard_closures": 8,
+  "dependency_pins_clean": 10,
+  "limits": [
+    "No original opaque E8 carrier or SOConnectivity migration and no original axiom retirement.",
+    "No maximality of the group torus, group rank equality or simply-connectedness claim.",
+    "Private incremental target build and named strict declaration closures; canonical integration, independent cache-free replay and publication remain separate."
+  ],
+  "method": "Read-only complete source/API/evidence review with independent hash, immutable base-blob, pin and raw-log checks. No duplicate compile or external-kernel claim."
+}

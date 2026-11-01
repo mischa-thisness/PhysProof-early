@@ -1,0 +1,1051 @@
+{
+  "schema_version": 1,
+  "author": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "session_id": null,
+  "task": "free-scalar-locality-fourier-extension-2026-10-26",
+  "base_commit": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "dependency": "Fetched origin/main at the exact independently integrated LocalityNeighborhood base.",
+  "branch": "codex/free-scalar-locality-fourier-extension-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-fourier-extension-2026-10-26",
+  "sources": {
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean": {
+      "sha256": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f",
+      "lines": 765
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": {
+      "sha256": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+      "lines": 385
+    }
+  },
+  "build": {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "24",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+    "started_at": "2026-10-26T21:26:34.412298+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 18.93162940395996,
+    "source_sha256": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+    "log_sha256": "f573a8833f9a2d596ecee9c285ff45d7a1e8bc384420c0662798300d9bc972d3",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension"
+    ],
+    "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-24.log",
+    "tracked_log": "META/free-scalar-locality-fourier-extension-2026-10-26/build-final.log",
+    "reported_jobs": 8401,
+    "source_snapshot_unchanged": true,
+    "compilation": "Actual leaf compiled on the final run; generic helper compiled in attempt19 and reused unchanged thereafter. Exact predecessor artifacts reused incrementally.",
+    "resource_limits": "Inherited actual CPU affinity22-23 throughout. LEAN_NUM_THREADS=2 is an environment setting, not proof of a thread count. Affinity is a CPU cap, not an exclusive reservation. Shared memory pressure during attempts19-20 recorded separately."
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex GPT-6 analytic proof worker",
+    "PHYSPROOF_SESSION_ID": null,
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-locality-fourier-extension-2026-10-26",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_QUIET": "1"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "input_sha256": {
+    "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean": "56fb7ac2f25e1ed5dafef13253c577dbc31d7f54e5361e8d47166dd9d1191aad",
+    "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean": "5df867da792ad96abbc800fd761829861f42bdc70e94de081c6c58fe99d83daa",
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f",
+    "PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean": "e5ba4e4f25e3772dcc642e424f43739c2bf868a2f84ebff73fec716307e2a39c",
+    "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+    "PhysProof/Analysis/Distribution/SchwartzSpace.lean": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+    "PhysProof/Analysis/Distribution/TemperedDistribution.lean": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": "3141188fc9ae6e34ff3f6d3ddb47e190bd120964da6fbc9a7b52aacf793f3e6d",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+    "PhysProof/Analysis/MargolusLevitinBound.lean": "9bcdaba17dd4d7306a6c747744aa7868705678323db19c0eede1a852cd45e49d",
+    "PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean": "33b0710b94fe09c869c96fbf70debcaeaa1ba27fdbe2c3916be892d0e73ccb08",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean": "b38a673dd20ee051cb7d85216e298467a3e918f19bf9506e3fb10ce97b1f219b",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4SubspaceInvariance.lean": "0f73f52eb2148b766d4f1c822898774b036562751f1b86389fd53836a7b3187d",
+    "PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean": "aefd4a83b55b40be98461d83429a141fbf1b4db04059e8ef9c865ce3d629f7c3",
+    "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+    "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean": "09b3bd420ee66fa6fffd93cc9da2105103a225914d694ce7e4a3ac83f90b48fe",
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelCalculus.lean": "8b3378827f4b7fc3d05959c4d71b7768c4e0fd0523cee18401c8809061c38708",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelPVM.lean": "c85072b9ae56696f7389c151eb0e0b8eaca493f193118ad9060584c33faa1938",
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean": "de994515d5c8028981f255aad4faab785ade24d454fcde8cfb7da01de8ddb2f8",
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": "6d7fa9fb669d833a4bf84e1094db69fe6f9738ed4cf4aa432abc85c18dcf65e7",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean": "9cc307e63a988c7e4ee30ec213eb245dcb9b0e2ad1ef5963cf35a6c466476f29",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    "PhysProof/Analysis/UnboundedOperator/Basic.lean": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": "ffc6151079c2ca7c8412008f82323a754af896d50f6315d64ae8a6a63677ffe2",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVMInvariantSubspace.lean": "06221fd56e8cda0f2a02ea2bead142d58aa0b438d29e18dd094ace9b7602af72",
+    "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+    "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean": "e3a3de1f09a50636de1abfcd57ea848309e02e4e0cd2ad6959afce2410b40b28",
+    "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean": "3518e661111fd7a7e09db0a60debbdd24420bcfbdb44be03e9a57f8b5a982025",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean": "d2b958022393c78735e74c3cf525a33bb99ec2b1c247111336c01a98e0c17b08",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean": "3774212232020d2d7bcab88db438acab36885aac51cc86433dec01e0d2f3217d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean": "35cb899c460a0f709e3e2ce77cfda441447be0a4396433ca21528011ca35a417",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean": "4417c7fd806cf11a696e68cb035ea0a691c868a6966e6a526985a0e20cf1d506",
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": "3dcc826795e3a5ffa7f1b260353a4a53690051e0f1e5b3355c4455657b070839",
+    "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": "487d553ec4d445776fe73fd29347c9201999a823f61988ba48a00ca34f18b7d6",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+    "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": "47fff8a9960e3437ddc393e0831a47d8bb71c24ceda6ad905b2cb94cefcb5e97",
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean": "ffce8f2422325c825ea673eda07584383d786f5bfcc7974120f37e185156e188",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": "01ba74aa3efb5908549709b044c53e6591ed34e9d427e9bdff90d3e7a4c04ed4",
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+    "PhysProof/Axioms/MathLibDebt.lean": "b6be1206fd54a9e988e65d2ea4df9d5b50e37bd6386b03e0949d15ce2e6564eb",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Foundations/PhysicalConstants.lean": "a3e5786505f92504b61913e7fefd2dd44f2c4c4bda9c043133c0993eb7de5ac2",
+    "PhysProof/Foundations/Units.lean": "98fa13e39e15d1f231f3805d86dd653530586469bbe95f69c3a3619b23d50bbc",
+    "PhysProof/Linter.lean": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+    "PhysProof/Mathlib/HilbertTensorProduct.lean": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+    "PhysProof/Mathlib/IteratedTensor.lean": "8b971b912e1c55af5da86449fe848c4a1dc9eb3605df4d3c3593dd4e899c440a",
+    "PhysProof/Mathlib/LpSeparable.lean": "c5546c8da903e15e6ec0588432ab9eb002e36d5165c5d2cf8a412827b04b53f7",
+    "PhysProof/Mathlib/PermanentPosSemidef.lean": "410ba0cb1adb2f1b7a17361bde33b8fc78631642d7cada6621d502ae76b2aea9",
+    "PhysProof/Mathlib/SymMapDescent.lean": "8590c7d359e460e614569cc94c7874993406b8add692746a5303772efc490abd",
+    "PhysProof/Mathlib/ULiftInnerProduct.lean": "6179984f2abf12100ba691153eb3cd47d2ae1429de3f99d6830dde28fec73fd0",
+    "PhysProof/Physics/QFT/Axioms/CausalStructure.lean": "956bb3f5fffc186a426398166cb2656abf42529fdc123f9309b1ba12dcb236f3",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": "fb6137f654fd1d846db839e6589ea5349a724000c8cde150f28eda11c13164ec",
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+    "PhysProof/Physics/QFT/FreeField/FockCyclicity.lean": "96187f60e4168872807435043ea960c0419f3af49baacbda9967263e99663b45",
+    "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean": "5b763781fc8e2cab43eb1780aa128ebb3736db822fea3733d4a9cb9d154bce8a",
+    "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean": "88ecb81fc416d804d461a0b345573a3f4b458b3729d4f9da907f2a42f065e58a",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+    "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean": "b4ea0da0153e39179ac90e7164c5617c96208e76f2a8ffeffa5feeac6e4fe522",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean": "0c4f9862fcbb2b5b78f08f1ccae862b9a8f652f5f8d685d8f16e018d2e8bebcb",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean": "3c219d0992e2c69689e20923f9f278e2ebb4d17a94fa928684893242a75e15a0",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean": "7347b09719f7a593fedc5308346bfe5ca874843397c4808a5535044517d8e7cc",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean": "1cbeffa6da791bb4bc796c4b3af7b5b1e69c78753b8311a70d28cf80b1c9fc71",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean": "c5c846289d785d0e4c5d31b2f3cd99950f67871adec83660a6ee9ded26257cde",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean": "bbc4cf6fc5b9a75f26dc92c0e0257a0193c0c262d05f2a2daeb0b3f9e047e9a9",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean": "e016a514c8c4d473ef75021d1206e1bb34e7ac5aba91997b0c32c22839b86806",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean": "c3af0668708529d12cab922abac064ff514706b5c4425189090f726c7821ee1f",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean": "f28f999c389eaa4e3ccfd0ce623171abd97a61a12df7295e9da5aa5c739a031d",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean": "f728e48e77bac2ccb1d31e41f9a848a65360f842d1919657ef6a9d7c0301faea",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean": "25de005c211962a64d77929ce47560c2ae8d7e0c37dcfee4cbe0e3efbbfc10ce",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean": "de2db85c6dbc544854c19cadc981b88afaff755fe2b09a1ca47e8c90b319a3c4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean": "48299ddd08cfefccae2b429f2da40d1df76a195d495f1134823755ccd160190c",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean": "2985334e1602a92a2564f4bb5133d7c7e0387db2b281db16eb4e1f22873b21bb",
+    "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+    "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean": "533dd74f37a34b6f380dc8e037d0686ba48d021f36021e4fdb6d5660481c5953",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean": "b163194c43657459395c33ea28cd8ce65c0a61417b6c16f1a70fce88e270528d",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean": "b27e36ebbebdb3a61d3a0098468b5ac181e1984c775ae54bd51c9213f7e33406",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean": "09aa2f290138e23a4f78866a00498fd15c598cf821f079664ff0136b1723f281",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean": "c0e26ab69f54e7a33628f26b35f029371df1608b7e99e10528f59df890e82761",
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+    "PhysProof/Util/AssertNotAxiom.lean": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    ".lake/packages/mathlib/Mathlib/Analysis/Fourier/AddCircleMulti.lean": "2717c3cdc6855521c04a6e467ec7f853deed7af93da59f9c574815f035416499",
+    ".lake/packages/mathlib/Mathlib/Analysis/Fourier/AddCircle.lean": "32363b7144bee4cdc3f96e41237eb6944c8dd6ac92449340a0c27462959e7c81",
+    ".lake/packages/mathlib/Mathlib/Analysis/Complex/CauchyIntegral.lean": "789be7502594767af0e692807cc0500f21df3b81154ed178dabf5f1e5b1e42b0",
+    ".lake/packages/mathlib/Mathlib/Analysis/Complex/Convex.lean": "d2beac895dd0db3571afdf63d7f866e72abb6651b7b199b532f986666e834b45",
+    ".lake/packages/mathlib/Mathlib/Analysis/Complex/Trigonometric.lean": "9039ce3b960c884373fb3e6ce8ad2ccbcc636953d65fd8c65d930b14f5767fd0",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/SmoothSeries.lean": "a3ff46b0688b105a6d72b3d161ecc4dbea68fd0ed47a803db6d32cb288b8fccc",
+    ".lake/packages/mathlib/Mathlib/Analysis/Analytic/IsolatedZeros.lean": "6b3d76d7e2957d3ca41e0118feb896698226125aae5eccb856a96adaa2e7c814",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/l2Space.lean": "4c0ae7ee924606528019f34c96638f770a11b09259a4a3806ccd113e226c06b4",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean": "5333ddfca25cf8abfa2002cb743afb4436287109ae072604ce5b6c5bc1e96ceb",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/Basic.lean": "610f7383f9487ad6a68c0e27eeedc98236f5cb5cffed8bfbbf78cf2c43b521ca",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean": "443e6da73eb78bfd1ae454df3abc7d9d76c82a3cee0011861d87f2e7a4bb8aff",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Ring/InfiniteSum.lean": "7fe3442852cc5a9cc9cdd84a9119ee1d41f630a16a83074b064a4c57d69eddc1",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean": "3e282052e94c1383e060478017dc0c2e3e50e0b6017a3e968b687bd111f91391",
+    ".lake/packages/mathlib/Mathlib/Algebra/Order/Archimedean/Basic.lean": "eea25795220c723c3dfdb55aa9ab5c62c4aec21947bc9f12732fde95bd7cadc0"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.olean": "04b11dae1af74996c56effb1a6ae94efc9cef922ac948cb593cebaebb3f23a74",
+    ".lake/build/lib/lean/PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.ilean": "1df845fbb317139cda488703b418494867dc4c87ea3f51244b5514c3c6aed0ac",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.olean": "99550a8e44d6ecb47f943e7ddde9aee172c4277042c0f864bcefee93d74f724a",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.ilean": "e7946ef78dd845c6654610bc4bddf494f23852f075469332a9bb6707a89bc79e",
+    ".lake/build/ir/PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.c": "dc76479f7843f5825627761945f7a5d8804fa9d5d6b6546de69e9c1c5cbe49ac",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.c": "1988660954b50cb619ad1d365145285bd30a54bd00f4ee3dbfac4a4fe5fd6990"
+  },
+  "pure_kernel_guards": {
+    "UniformStripFourierExtension.lean": [
+      "closedStrip",
+      "character",
+      "character_real",
+      "character_periodic",
+      "differentiable_character",
+      "norm_character",
+      "coefficient",
+      "horizontal_integral_eq",
+      "coefficient_eq_shift",
+      "norm_coefficient_le",
+      "coefficient_eq_fourierCoeff",
+      "HasStripSlices",
+      "continuous_insertNth",
+      "mFourier_insertNth",
+      "mFourierCoeff_eq_iterated",
+      "norm_mFourierCoeff_le_coordinate",
+      "frequencySize",
+      "weight",
+      "frequencySize_nonneg",
+      "weight_nonneg",
+      "norm_mFourierCoeff_le_weight",
+      "hasSum_integer_weight",
+      "weight_cons",
+      "hasSum_weight",
+      "summable_weight",
+      "tsum_weight",
+      "summable_mFourierCoeff",
+      "frequencyLinear",
+      "frequencyLinear_apply",
+      "norm_frequencyLinear_le",
+      "wave",
+      "wave_real",
+      "hasFDerivAt_wave",
+      "norm_wave",
+      "norm_wave_le",
+      "smallStrip",
+      "extension",
+      "norm_term_le",
+      "summable_terms",
+      "extension_real",
+      "norm_extension_le_geometric",
+      "frequencySize_mul_weight_le",
+      "isOpen_smallStrip",
+      "convex_smallStrip",
+      "extensionDerivative",
+      "norm_termDerivative_le",
+      "hasFDerivAt_extension",
+      "differentiableOn_extension",
+      "eqOn_openStrip_of_real",
+      "eqOn_smallStrip_of_real",
+      "HasStripSlices.pow",
+      "extension_pow",
+      "norm_extension_le",
+      "mFourierCoeff_monomial",
+      "extension_monomial",
+      "norm_mFourier_apply",
+      "hasStripSlices_monomial",
+      "extension_constant",
+      "full_product_strip_control"
+    ],
+    "FreeScalarLocalityFourierExtension.lean": [
+      "torusSine",
+      "continuous_torusSine",
+      "torusSine_real",
+      "abs_torusSine_le",
+      "chart",
+      "partialChart",
+      "continuous_chart",
+      "chart_insertNth",
+      "norm_partialChart_le",
+      "stripWidth",
+      "stripWidth_pos",
+      "norm_sin_le_two",
+      "sine_periodic",
+      "realTubeChart",
+      "boundary",
+      "boundary_real",
+      "hasStripSlices_boundary",
+      "jointCorrelation",
+      "hasFDerivAt_jointCorrelation",
+      "norm_jointCorrelation_le",
+      "jointCorrelation_real",
+      "complexChart",
+      "directionLinear",
+      "directionLinear_apply",
+      "directionInverse",
+      "directionInverse_left",
+      "directionInverse_right",
+      "chartDerivative",
+      "hasFDerivAt_complexChart",
+      "chartDerivative_bijective",
+      "chartDerivative_neighborhood_bijective",
+      "complexChart_real",
+      "chartAmplitude_boxes",
+      "local_pair_joint_control"
+    ]
+  },
+  "guard_count": 93,
+  "anonymous_local_instance_count": 3,
+  "printed_axiom_closures": {
+    "PhysProof.UniformStripFourierExtension.full_product_strip_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.norm_extension_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.hasFDerivAt_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.norm_extension_le_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.extension_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.hasSum_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.summable_mFourierCoeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.norm_mFourierCoeff_le_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.horizontal_integral_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.UniformStripFourierExtension.norm_coefficient_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.hasFDerivAt_jointCorrelation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.norm_jointCorrelation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.jointCorrelation_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.chartDerivative_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.hasFDerivAt_complexChart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.local_pair_joint_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.hasStripSlices_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityFourierExtension.norm_sin_le_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "existing_tracked_lean_count": 2654,
+    "existing_PhysProof_lean_count": 1058,
+    "config_count": 4,
+    "changed": [],
+    "exact_base_git_blob_equality": true,
+    "baseline_path": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/baseline.json",
+    "baseline_sha256": "de25b8aa1e593f78ed56bb6333999db3e9a3d3e8e1fcc759019bf63959647c55",
+    "tracked_baseline_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "be13da3151b6d49de61024e1e9839a63616840cf04f71325f1c4414a6b4b97db"
+  },
+  "warnings": {
+    "own": [],
+    "inherited_count": 1067,
+    "inherited_sorry_warnings": [
+      "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+    ],
+    "panic_headers": []
+  },
+  "session_record_check": {
+    "status": "not_applicable",
+    "explanation": "Explicitly unassigned investigation. No session number borrowed, session record check/emitter/global lifecycle invoked, or canonical continuity written."
+  },
+  "attempts": [
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "01",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:47:55.266263+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 10.919569737045094,
+      "source_sha256": "08afbe99b995cac920221d48b7a028d555e2056090ed7a8ea294236b54b98e38",
+      "log_sha256": "e0f5d4f8c9ea83d970c4b30e32b57b6538a6d1e79d29a9b2f6ee4a31a6253697",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-01.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-01.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-01-UniformStripFourierExtension.lean": "08afbe99b995cac920221d48b7a028d555e2056090ed7a8ea294236b54b98e38"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-01-UniformStripFourierExtension.lean": "08afbe99b995cac920221d48b7a028d555e2056090ed7a8ea294236b54b98e38"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-01.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-01.log.gz",
+      "tracked_raw_gzip_sha256": "af05a81a8e0ccc059368eac74d31207cbb150c91511befdb4b7e9e4d98d3daa8"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "02",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:48:39.727678+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 8.858535139006563,
+      "source_sha256": "9b5c42c032743cf865b8b8e97307679511d4eac3cedd24ec49ca48c73868ce3f",
+      "log_sha256": "ca46ff75c32939d00c10804e8c7f79b8ecc36d7496105f1623a18d74d5452369",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-02.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-02.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-02-UniformStripFourierExtension.lean": "9b5c42c032743cf865b8b8e97307679511d4eac3cedd24ec49ca48c73868ce3f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-02-UniformStripFourierExtension.lean": "9b5c42c032743cf865b8b8e97307679511d4eac3cedd24ec49ca48c73868ce3f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-02.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-02.log.gz",
+      "tracked_raw_gzip_sha256": "95def2126bce6834fb403c040053980babb4ad4e5623f98fde7d3396336c9d43"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "03",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:49:02.511493+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 4.35000046598725,
+      "source_sha256": "f03a64572ce6007e4317b83a26ccd49da4c48856bd1d7770198704c2b7916cdd",
+      "log_sha256": "8dd862d6f61c8b861763922c37d792f80686b36b64154658259943591d1fd290",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-03.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-03.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-03-UniformStripFourierExtension.lean": "f03a64572ce6007e4317b83a26ccd49da4c48856bd1d7770198704c2b7916cdd"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-03-UniformStripFourierExtension.lean": "f03a64572ce6007e4317b83a26ccd49da4c48856bd1d7770198704c2b7916cdd"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-03.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-03.log.gz",
+      "tracked_raw_gzip_sha256": "20ed464a52bc6f6ff5888ed13c2ce8960b1afeae6ba186d3d40c033b4cd070cf"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "04",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:50:27.286985+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 5.632558645913377,
+      "source_sha256": "81e7cfafb0887b8154166568acd646dfafd66bb1d80c31f78de154c7015f8bb3",
+      "log_sha256": "63935c0c06f0f7f4140aee402c2c05616049c03a5e2964d0646365bd9a2f19ca",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-04.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-04.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-04-UniformStripFourierExtension.lean": "81e7cfafb0887b8154166568acd646dfafd66bb1d80c31f78de154c7015f8bb3"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-04-UniformStripFourierExtension.lean": "81e7cfafb0887b8154166568acd646dfafd66bb1d80c31f78de154c7015f8bb3"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-04.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-04.log.gz",
+      "tracked_raw_gzip_sha256": "ca578786b8acdae0e7c78de65a19d2face4f6060bae7b4153c5648713a020513"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "05",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:51:05.488153+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 5.352772336918861,
+      "source_sha256": "7885e85ebfdb35840fc4f12e8654c8c740e21f90d71436825933855621dd8a4b",
+      "log_sha256": "bca1c9c7f23b9a3637f045045d6dc8043805ebe485fb2c2fbe822062565a1d26",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-05.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-05.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-05-UniformStripFourierExtension.lean": "7885e85ebfdb35840fc4f12e8654c8c740e21f90d71436825933855621dd8a4b"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-05-UniformStripFourierExtension.lean": "7885e85ebfdb35840fc4f12e8654c8c740e21f90d71436825933855621dd8a4b"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-05.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-05.log.gz",
+      "tracked_raw_gzip_sha256": "353740ccc24366a4c87ffbb95dcae389be68bb1e1ec9ca7d1870bf95819183fe"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "06",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:51:28.077421+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 5.585061180987395,
+      "source_sha256": "24ef36e8c897a921352757a4038102894aacf6b7a5a2bc8469c91f20e26e1fca",
+      "log_sha256": "8215a621f9854a126aa37bee2dff75bcffacc49f7ce3127cf416b292dd3de809",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-06.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-06.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-06-UniformStripFourierExtension.lean": "24ef36e8c897a921352757a4038102894aacf6b7a5a2bc8469c91f20e26e1fca"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-06-UniformStripFourierExtension.lean": "24ef36e8c897a921352757a4038102894aacf6b7a5a2bc8469c91f20e26e1fca"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-06.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-06.log.gz",
+      "tracked_raw_gzip_sha256": "794a2acd7444aa388b64d697e76df5494f48d4f747bc55da2bbf30f3727840b6"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "07",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:51:52.710958+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 7.20809259894304,
+      "source_sha256": "cca5434dd84de2d2a6c49984215fa65806dbb9ec180f87e4d3e7778a867e6b05",
+      "log_sha256": "0693dd4967cd2b1d762576a3ac5d8d6e0e827a6cdb9f6529194c0d596e10d713",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-07.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-07.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-07-UniformStripFourierExtension.lean": "cca5434dd84de2d2a6c49984215fa65806dbb9ec180f87e4d3e7778a867e6b05"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-07-UniformStripFourierExtension.lean": "cca5434dd84de2d2a6c49984215fa65806dbb9ec180f87e4d3e7778a867e6b05"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-07.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-07.log.gz",
+      "tracked_raw_gzip_sha256": "cfd44e31fb70a48f11464549fc541bdcdefe6c8a4a29159b204c6efa0baa8e2b"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "08",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:52:39.823878+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 9.021268539945595,
+      "source_sha256": "aaf1bd9d7274d0b821c5402bc4ffc6085db0552ba8a0267f8982bcd3781b0e41",
+      "log_sha256": "a7ccb27a45afb78be94b4fd23259fde6444c666921f54d5e90fecce8eff89f0a",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-08.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-08.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-08-UniformStripFourierExtension.lean": "aaf1bd9d7274d0b821c5402bc4ffc6085db0552ba8a0267f8982bcd3781b0e41"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-08-UniformStripFourierExtension.lean": "aaf1bd9d7274d0b821c5402bc4ffc6085db0552ba8a0267f8982bcd3781b0e41"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-08.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-08.log.gz",
+      "tracked_raw_gzip_sha256": "30ba7015d18f518bf770859014c4192a692b074e7b58ff31622eeca799b3d05f"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "09",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:53:02.866713+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 8.062872763955966,
+      "source_sha256": "b594a34c2b58348f462c93e727abc9e2e2e99ea8bd03015768065e36e0990d8f",
+      "log_sha256": "c2c7db7b42a43e6d37cf11278b328aab5c0ffb747e213c3febd6cf0eab8da0f8",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-09.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-09.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-09-UniformStripFourierExtension.lean": "b594a34c2b58348f462c93e727abc9e2e2e99ea8bd03015768065e36e0990d8f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-09-UniformStripFourierExtension.lean": "b594a34c2b58348f462c93e727abc9e2e2e99ea8bd03015768065e36e0990d8f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-09.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-09.log.gz",
+      "tracked_raw_gzip_sha256": "deeca4d8727d4c310b18b68249adcd4f320c97ad93ae24b00106049fd71e4171"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "10",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:53:40.439332+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 42.28325606405269,
+      "source_sha256": "67e76cc8de7d7c5f9c3233b604ce72ecb1823ca56a5e2866db061e2458fe58fb",
+      "log_sha256": "28b48ce115660ad0d6ca50ba2458537ae36f9d106abbd3f4d48d1fb9aa11c2d7",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-10.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-10.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-10-UniformStripFourierExtension.lean": "67e76cc8de7d7c5f9c3233b604ce72ecb1823ca56a5e2866db061e2458fe58fb"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-10-UniformStripFourierExtension.lean": "67e76cc8de7d7c5f9c3233b604ce72ecb1823ca56a5e2866db061e2458fe58fb"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-10.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-10.log.gz",
+      "tracked_raw_gzip_sha256": "c1dad9b77e99c3b813776303eeb8f81f652268f9726a022b7e2edf66b0904826"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "11",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:54:54.914878+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 13.262566162040457,
+      "source_sha256": "fd0dadfc0e4fb71cdc9a9b9c86d98a4bf6213d11564bbeffdb34deef98b08ea2",
+      "log_sha256": "78714939d87bac08850fb026c0bdfc01bb544e0c791bcc0331ebaf05fd87ba6b",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-11.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-11.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-11-UniformStripFourierExtension.lean": "fd0dadfc0e4fb71cdc9a9b9c86d98a4bf6213d11564bbeffdb34deef98b08ea2"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-11-UniformStripFourierExtension.lean": "fd0dadfc0e4fb71cdc9a9b9c86d98a4bf6213d11564bbeffdb34deef98b08ea2"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-11.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-11.log.gz",
+      "tracked_raw_gzip_sha256": "acc259e5c149c558f7514833355b36cc9a34a99468c1a60929f653f031bbb823"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "12",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:56:11.547396+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 16.73005072399974,
+      "source_sha256": "9cb1b471994756455dabe47fe22bae408f70fbdc6fea58d4d64b47d2601e8d5c",
+      "log_sha256": "e5e34823ecfd9e38023372def0b32e00e196a4e1ca857cccf5ee4ba6e16abaed",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-12.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-12.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-12-UniformStripFourierExtension.lean": "9cb1b471994756455dabe47fe22bae408f70fbdc6fea58d4d64b47d2601e8d5c"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-12-UniformStripFourierExtension.lean": "9cb1b471994756455dabe47fe22bae408f70fbdc6fea58d4d64b47d2601e8d5c"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-12.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-12.log.gz",
+      "tracked_raw_gzip_sha256": "f0986588d42ce1b792864c9af1e028adf4a9b4c1cd93230841cd4b5c0a7eae95"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "13",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T20:59:07.108057+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 14.983209759928286,
+      "source_sha256": "373eae3120f165617e8cd59ac2825fa3445f399b219608eae7426df8e8e769e0",
+      "log_sha256": "7b395b02e52d09579c2ce59a7ae6b71c838bbffcdf57136586bc15035d65b3e3",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-13.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-13.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-13-UniformStripFourierExtension.lean": "373eae3120f165617e8cd59ac2825fa3445f399b219608eae7426df8e8e769e0"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-13-UniformStripFourierExtension.lean": "373eae3120f165617e8cd59ac2825fa3445f399b219608eae7426df8e8e769e0"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-13.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-13.log.gz",
+      "tracked_raw_gzip_sha256": "0de1ec9265930380eff2971a0d8fe3cf932e1ce057328f4d3ca878adb6e1cf42"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "14",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T21:00:07.529692+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 38.90814463305287,
+      "source_sha256": "a0dd711c4f13fc1d2f4fbf23f93f8a0a52f983732921b11fb1919b3e61907fe5",
+      "log_sha256": "7e5c9f7a3044bd5b774665cd910c705748f18e81487e0f95818fe73f524c22b9",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-14.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-14.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-14-UniformStripFourierExtension.lean": "a0dd711c4f13fc1d2f4fbf23f93f8a0a52f983732921b11fb1919b3e61907fe5"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-14-UniformStripFourierExtension.lean": "a0dd711c4f13fc1d2f4fbf23f93f8a0a52f983732921b11fb1919b3e61907fe5"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-14.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-14.log.gz",
+      "tracked_raw_gzip_sha256": "98b5c26bd5194e35a3a16009d0f1dbf4ca03bf85bcf9c62bf2c87bf2a6e7728e"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "15",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T21:01:23.594225+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 42.32614969497081,
+      "source_sha256": "1294cbc511196ccb7ef685a821ca150dab4b5d8ba90785928350a0290bc1eb85",
+      "log_sha256": "7bf94c3bbdbe4dabebae5afbe098e12bbbce5ce2f14b8f60fd2d204d8d5e4304",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-15.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-15.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-15-UniformStripFourierExtension.lean": "1294cbc511196ccb7ef685a821ca150dab4b5d8ba90785928350a0290bc1eb85"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-15-UniformStripFourierExtension.lean": "1294cbc511196ccb7ef685a821ca150dab4b5d8ba90785928350a0290bc1eb85"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-15.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-15.log.gz",
+      "tracked_raw_gzip_sha256": "c762e6306913f9bd4371c7ba197cb602c2dc36052d1c0e1a90d700e388571869"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "16",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T21:03:00.932355+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 70.4526788139483,
+      "source_sha256": "b3ca6c94d975978c143b726fd0f9b7e35217e6048f26bf1d2f107061208e56cf",
+      "log_sha256": "fda853d756fb61ae7aef6cd1792daecc11ec9e30f074835fc121d7bbae744ef9",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-16.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-16.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-16-UniformStripFourierExtension.lean": "b3ca6c94d975978c143b726fd0f9b7e35217e6048f26bf1d2f107061208e56cf"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-16-UniformStripFourierExtension.lean": "b3ca6c94d975978c143b726fd0f9b7e35217e6048f26bf1d2f107061208e56cf"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-16.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-16.log.gz",
+      "tracked_raw_gzip_sha256": "2dce3bc7541513bb35491713987bffb9f415009c0f4b71d3765f38025f7aa6a4"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "17",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T21:05:12.807758+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 90.83552731503733,
+      "source_sha256": "e5f9fa5473f52fbaff74952043cbd2c61cf5fce3119fcdae8c8c7bdeba45e2c0",
+      "log_sha256": "362119a71d2dc7cb10fe469dcfa474da7e15abdd76a464d59ab0285b06174aad",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-17.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-17.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-17-UniformStripFourierExtension.lean": "e5f9fa5473f52fbaff74952043cbd2c61cf5fce3119fcdae8c8c7bdeba45e2c0"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-17-UniformStripFourierExtension.lean": "e5f9fa5473f52fbaff74952043cbd2c61cf5fce3119fcdae8c8c7bdeba45e2c0"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-17.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-17.log.gz",
+      "tracked_raw_gzip_sha256": "c0811f2f24d2ffc794037d59fdb0244f5c559c1be7741be2a507b00838616a2a"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "18",
+      "leaf": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+      "started_at": "2026-10-26T21:07:10.190374+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 46.00649505702313,
+      "source_sha256": "274c7f8346b835ebc2c345b58b21498d68dc08dbe677ea7d9b937642a28a9758",
+      "log_sha256": "ac45214442c86429219cac41f39967f6eb978585acf7e5f0c44067780ee71450",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-18.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-18.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-18-UniformStripFourierExtension.lean": "274c7f8346b835ebc2c345b58b21498d68dc08dbe677ea7d9b937642a28a9758"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-18-UniformStripFourierExtension.lean": "274c7f8346b835ebc2c345b58b21498d68dc08dbe677ea7d9b937642a28a9758"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-18.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-18.log.gz",
+      "tracked_raw_gzip_sha256": "44cd1dbdbc1dd52f9dbe63ff917d487a4a41e8795df244be62e985de00d37644"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "19",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+      "started_at": "2026-10-26T21:09:00.998629+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 382.0719188170042,
+      "source_sha256": "c9b0c77d9594a798e3e147b37ae6615e4f58b4f3f57601f6d0fdc60d3b35927d",
+      "log_sha256": "19229bbdd670d39f5f12310599eeb82e3b45cc7ea567b6eebe784d30ca7e13c7",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-19.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-19.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-19-FreeScalarLocalityFourierExtension.lean": "c9b0c77d9594a798e3e147b37ae6615e4f58b4f3f57601f6d0fdc60d3b35927d",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-19-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-19-FreeScalarLocalityFourierExtension.lean": "c9b0c77d9594a798e3e147b37ae6615e4f58b4f3f57601f6d0fdc60d3b35927d",
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-19-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-19.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-19.log.gz",
+      "tracked_raw_gzip_sha256": "06172fe81bba66002209273d0db5aee0e26ea4676a94908c8b556e5bbeda1617"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "20",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+      "started_at": "2026-10-26T21:15:57.400664+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 296.4752682639519,
+      "source_sha256": "7d4afdd1d021b56b238f3a4f1f5a3dc4576ece62bb07d9c6cfa95b5b7fe3668f",
+      "log_sha256": "ec5c972848da152db844e86c3b8fa64c16665ef0eb4f86e17da0d537600d590d",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-20.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-20.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-20-FreeScalarLocalityFourierExtension.lean": "7d4afdd1d021b56b238f3a4f1f5a3dc4576ece62bb07d9c6cfa95b5b7fe3668f",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-20-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-20-FreeScalarLocalityFourierExtension.lean": "7d4afdd1d021b56b238f3a4f1f5a3dc4576ece62bb07d9c6cfa95b5b7fe3668f",
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-20-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-20.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-20.log.gz",
+      "tracked_raw_gzip_sha256": "361938210b87ce870db594fb70aba6cb32b8a9f6a821c4f149759588eb7efad6"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "21",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+      "started_at": "2026-10-26T21:23:03.458083+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 37.52854038099758,
+      "source_sha256": "129600e59f69901608b38d5e64327e545e4635d326d393999dd9cbf725af5b9a",
+      "log_sha256": "2aaf8930f4c898f6c07ddfa3d6172574dc5bca80db7a9b22012226e6201941e0",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-21.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-21.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-21-FreeScalarLocalityFourierExtension.lean": "129600e59f69901608b38d5e64327e545e4635d326d393999dd9cbf725af5b9a",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-21-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-21-FreeScalarLocalityFourierExtension.lean": "129600e59f69901608b38d5e64327e545e4635d326d393999dd9cbf725af5b9a",
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-21-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-21.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-21.log.gz",
+      "tracked_raw_gzip_sha256": "17a9932012ef0fac8d9d473ca640a011bae0b47d55d4f118977d768a57543585"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "22",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+      "started_at": "2026-10-26T21:24:30.877482+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 30.520295675029047,
+      "source_sha256": "f9a22bbc334ea4fd94c9f11d5f5945c836678a7d2ceec63e8976385bfe63f69d",
+      "log_sha256": "3320d5ded6960703898aaa14176e4dce5d155bf917075737f129a99ce03da949",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-22.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-22.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-22-FreeScalarLocalityFourierExtension.lean": "f9a22bbc334ea4fd94c9f11d5f5945c836678a7d2ceec63e8976385bfe63f69d",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-22-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-22-FreeScalarLocalityFourierExtension.lean": "f9a22bbc334ea4fd94c9f11d5f5945c836678a7d2ceec63e8976385bfe63f69d",
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-22-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-22.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-22.log.gz",
+      "tracked_raw_gzip_sha256": "f2498475eef618d68a784db5e5249059072e841b1b030ed1c1aec1cd70e5b3dc"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "23",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+      "started_at": "2026-10-26T21:25:33.170677+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 19.40692862693686,
+      "source_sha256": "1437c12c3452a54fedf036b9a2d9c4878c4f8ecbf650744153eed14c1082a360",
+      "log_sha256": "d272b07d5f1f725fe8125de9447ffdca2c9a76d32cef00abba22ddd29750cb7a",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-23.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-23.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-23-FreeScalarLocalityFourierExtension.lean": "1437c12c3452a54fedf036b9a2d9c4878c4f8ecbf650744153eed14c1082a360",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-23-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-23-FreeScalarLocalityFourierExtension.lean": "1437c12c3452a54fedf036b9a2d9c4878c4f8ecbf650744153eed14c1082a360",
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-23-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-23.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-23.log.gz",
+      "tracked_raw_gzip_sha256": "22f63e851beef081bcf7bfb3c1cf5ddb07146ffe842b2aabec3a0a3845f1a64f"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "24",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+      "started_at": "2026-10-26T21:26:34.412298+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 18.93162940395996,
+      "source_sha256": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+      "log_sha256": "f573a8833f9a2d596ecee9c285ff45d7a1e8bc384420c0662798300d9bc972d3",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-24.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-24.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-24-FreeScalarLocalityFourierExtension.lean": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/attempt-24-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_module_snapshots": {
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-24-FreeScalarLocalityFourierExtension.lean": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+        "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-24-UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-24.lean",
+      "tracked_raw_gzip": "META/free-scalar-locality-fourier-extension-2026-10-26/attempts/attempt-24.log.gz",
+      "tracked_raw_gzip_sha256": "878c453b83270cc5bc6ebf54be10f47216c531b72aba076f329169d1ba2da5e3"
+    }
+  ],
+  "evidence_sha256": {
+    "META/free-scalar-locality-fourier-extension-2026-10-26/setup.json": "6cb4dac2bc10dfa76504ff922b4c2eea7d258924b73fcc8af5f72ab725a0de88",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/proposal.md": "829683d1d1b392034fdfa78569b6a075de0c930472950b0ac0db047e7a678235",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/report.md": "90d72f626f21cb3830f43dee1e46751b8a26b816c7791cfb80361ea1c46aad86",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/next-step.md": "138796a63e5cbcb9b387d6a9b0b6f900f5e8204276cafd4d82973efe40fc7f02",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/outcome.json": "ca0cb7bfe9b447fa048e430745ca4940fda73eae9e1194e81afe27fbd17b137b",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/attempts.json": "005187dfd673f6f53f016f654fa2c111ec3708654d7dfec0d411c2fd74816f9b",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/scans.json": "888def7ec033244f583a27968dba159d0261c967b9c25354ea0c160ab3a83c1d",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/build-final.log": "f573a8833f9a2d596ecee9c285ff45d7a1e8bc384420c0662798300d9bc972d3",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/history-check.json": "5900975465cb26b2089fd138e2a5f2cae2077e569f2ee78fcf959053042a5185",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/dependency-repositories.json": "20a36617038d1e4dd20743a3045b0b85828f16ddcf95414e0c53acb92580baa3",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/resource-observation.json": "bbed2887fd9340080184da31eeb99d37116ec5c678fc648cca96be074044a07c",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/option-sites.json": "06071c36fbc98dfcfec097dfd1ef65af37008b3fdbdc2e6d658d98bda846b4b9",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/guard-coverage.json": "0fba4628edc3ffdf3486717f492b4388c89ff023c8c088702aff817ec3026e03"
+  },
+  "scope_limits": [
+    "No old axiom or source modified; no signature weakened.",
+    "Generic Fourier construction earns contour/Fubini/sign/normalization, summability, real boundary, full joint complex Frechet differentiability and exact C via fixed-domain powers/uniqueness.",
+    "Actual bounded-region covariance is extended in a smaller sine-chart polystrip with exact operator-norm product, actual real translation boundary, and earned derivative invertibility. No separated cross coefficient claimed nonzero.",
+    "Ambient inverse construction, matching with original open future/past tubes, global quantitative propagation, arbitrary-region uniform HK and generic OS reconstruction remain open.",
+    "Incremental targeted private wrapper build, not cache-free clean replay. Root owns integration/full canonical validation/publication."
+  ]
+}

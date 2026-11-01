@@ -1,0 +1,35 @@
+{
+  "raw_honesty_sha256": "7fa551db942f2842b0ca709511d6607bacf7c1a45703063dff31de9cf1dd3718",
+  "source_sha256": "13528d501d7111c1661c972ec2b4b6f784447c1c8858be67282fcc587b8a2bb7",
+  "disposition": "Four low-confidence lexical unused-hypothesis flags; all are used through linarith arithmetic context. No suppression or source weakening. Eight other scanners report zero findings.",
+  "findings": [
+    {
+      "declaration": "logRatio_hasDeriv",
+      "hypothesis": [
+        "hd"
+      ],
+      "reason": "hd supplies positivity of d+1, d/2 and3*d/2 in three gammaLog_differentiable applications."
+    },
+    {
+      "declaration": "logSlope_le",
+      "hypothesis": [
+        "hd"
+      ],
+      "reason": "hd:2<=d supplies strict positivity and both argument comparisons through linarith; without it the comparisons are not justified."
+    },
+    {
+      "declaration": "ratio_eq_exp_logRatio",
+      "hypothesis": [
+        "hd"
+      ],
+      "reason": "hd supplies positive Gamma arguments needed by each exp_log rewrite through linarith."
+    },
+    {
+      "declaration": "ratio_pos",
+      "hypothesis": [
+        "hd"
+      ],
+      "reason": "hd supplies positive Gamma arguments for numerator and denominator through linarith."
+    }
+  ]
+}

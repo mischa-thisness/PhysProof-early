@@ -1,0 +1,6 @@
+{
+  "scope": "One new source; heuristic results do not establish theorem independence.",
+  "finding": "unused-hypothesis reports relatedPairs_small hn with low confidence.",
+  "adjudication": "The proof invokes omega with hn : n <= 1 and both Fin n bounds in context to derive equality of distinct indices, so hn is used semantically. The assertion is false for the explicit n=2 timelike sample, whose count is one. No source change is necessary.",
+  "other_scans": "Eight remaining scoped scans have zero findings; no conjunct independence claim."
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "task": "free-scalar-uniform-covariance-transfer-2026-10-27",
+  "reviewer": "Codex /root/triage_other",
+  "status": "PASS",
+  "changes_requested": [],
+  "reviewed_at": "2026-10-27T22:38:20.346434+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27",
+  "base_commit": "00363bf7dd8a9fdbd14a736a9854d5cda8b35f15",
+  "source": {
+    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+    "sha256": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02",
+    "lines": 296,
+    "reading": "Entire frozen source read; load-bearing predecessor and Mathlib APIs independently inspected."
+  },
+  "frozen_package": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27/META/free-scalar-uniform-covariance-transfer-2026-10-27/validation.json",
+      "sha256": "171e2e245f71b4a2ff4a58b497078521a5632fe8508a271fafa501ba3cbd9bf3"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27/META/free-scalar-uniform-covariance-transfer-2026-10-27/report.md",
+      "sha256": "55ba6d1285c3a7ce4513483a2ecc0ece0dd9d466efafd23e98af31bf12fdbbef"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27/META/free-scalar-uniform-covariance-transfer-2026-10-27/outcome.json",
+      "sha256": "58284f79c5e85b6e3b68ec35a1e5ad4053897ccb6b99263ab7ac03c01dcbbc1c"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27/META/free-scalar-uniform-covariance-transfer-2026-10-27/conditional-contract.md",
+      "sha256": "db3ba60d3157efc99e3cfd25599b6adff53ca2aecc11870a6b0fe2bfaac03cb4"
+    }
+  ],
+  "raw_final": {
+    "path": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-08.log",
+    "sha256": "4654ac0385471f20fd05ded0d1eaa22a11b7d80d1459059f2037167822b1aedd",
+    "reported_jobs": 8387,
+    "exit_code": 0,
+    "own_diagnostics": 0,
+    "inherited_warnings": 1056,
+    "inherited_admissions": [
+      "Reconstruction.lean:2068"
+    ],
+    "panic_headers": 0
+  },
+  "mathematical_findings": [
+    "The actual finite-vector approximation supplies bounded subregions and both forward and adjoint vacuum images with factor4 operator norm control. PiLp continuous-linear equivalence earns public-coordinate boundedness without equating spacetime norms.",
+    "Selecting epsilon=1/(n+1) only on the singleton vacuum earns the required two-image sequence. No common sequence on every Hilbert vector or hidden separability premise is used.",
+    "The actual product coefficient equals the inner product of the adjoint vacuum image with the forward vacuum image. Continuity of inner products and scalar products proves the covariance limit.",
+    "Subregion inclusions preserve causal locality and exactly the same Lorentz-square lower bound d. A single C precedes all bounded-region/operator/distance quantifiers. Nonnegative multiplication yields factor4 times factor4=16; the closed inequality passes to the actual covariance limit.",
+    "The stored public net/state/norm bridges are exact subtype equalities. The conditional HK hasMassGap conclusion uses the same geometric premise and rate with positive16C; it does not substitute a Euclidean distance.",
+    "The positive control is an actual centered nonscalar local observable with strictly positive variance, and approximants eventually have positive variance by convergence. It does not claim nonzero separated cross correlation.",
+    "The restriction-removal hypothesis is strictly restricted to bounded regions. This is an earned reduction, not conclusion-as-input tuple projection; the documented conditional-contract interpretation matches the actual source and cited manuals."
+  ],
+  "evidence_verification": {
+    "path": "/home/mischa/.codex/task-artifacts/poisson-minkowski-infinite-region-2026-10-27/factor16-evidence-verification.json",
+    "sha256": "24264ad8194efe895c9626fe5710b71ec35b3c44981a47e0b0450c462e524a35",
+    "baseline_files_current_and_exact_base_git": 2924,
+    "baseline_lean": 2920,
+    "configs": 4,
+    "primary_inputs": 147,
+    "compiled_artifacts": 3,
+    "evidence_files": 14,
+    "manual_hash_bindings": 12,
+    "clean_manifest_pins": 10,
+    "complete_attempts": 8,
+    "retention": "Every original source/module snapshot, raw log and terminal receipt matched tracked copies; eight deterministic gzip raw logs roundtripped exactly. Five failed and three successful terminal attempts preserved.",
+    "guards": 17,
+    "complete_standard_only_prints": 8,
+    "scans": "Six zero-finding scans; one low-confidence hC lexical flag is genuinely consumed by gcongr; three definitional/zero-control findings explicitly disclosed. All scans bind final source."
+  },
+  "inspected_primary_sources": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+      "sha256": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean",
+      "sha256": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+      "sha256": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "sha256": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c"
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "sha256": "08218f9c59623e93818c293000810a2d15a9b543340feaba3b1a58b4749831a6"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Continuous.lean",
+      "sha256": "53269b5b57378d4fe7dd88091d4df115455663302af19b056b290a38dbc8ade5"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Order/OrderClosed.lean",
+      "sha256": "6240a5c8871b5e1cbb5fc165f5408e83df3b6457c5507c13a59be527e6025a15"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/PiLp.lean",
+      "sha256": "56d013276e1231acd6bd29fb8eb5113690f47b413c0ec46cbf5c70dbdb886980"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5"
+    }
+  ],
+  "limitations": [
+    "The geometry-independent bounded-region positive-rate estimate remains an explicit unproved premise; this review does not establish its satisfiability for positive rate.",
+    "No unconditional mass gap, generic OS theorem, original axiom retirement, or separated positive cross coefficient follows from this leaf.",
+    "Targeted incremental private-cache wrapper evidence and named standard-only closures are not a new full clean build or independent external-kernel replay.",
+    "Imported Reconstruction admission remains in the environment but is absent from the eight printed named closures and strict guarded exports.",
+    "Source worktree was read only; no build or mutation performed. Only external review artifacts were written."
+  ],
+  "evidence_counts_note": "The package has fourteen hashed evidence files and twelve explicit manual hash bindings; these distinct counts are recorded separately."
+}

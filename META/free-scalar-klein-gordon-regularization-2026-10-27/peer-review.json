@@ -1,0 +1,56 @@
+{
+  "reviewer": "Codex root, sole independent reviewer",
+  "at": "2026-10-28T00:12:54.301380+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-klein-gordon-regularization-2026-10-27",
+  "base": "2132e69709b4f78715a55224b62e5290e3800f7f",
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean": {
+      "sha256": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a",
+      "lines": 608
+    }
+  },
+  "validation_sha256": "03f2f601e0aa86f64ad569e100b0018ab48a5d79bceb22a722166b61d4d2e4a6",
+  "report_sha256": "c7bae309e439f23378afaa6f899d10482b3fc26ceeae2a21a840d54270700c5b",
+  "outcome_sha256": "b354f90c729734c3200f0c5bb5eb5fcd3d5ef10f1c2f550d38239958f8d81da9",
+  "raw_sha256": "f2849fdc853a944cb211a3c672eb669d42d69b7b0314bb00e728e6a623f6c056",
+  "scope": "Full608-line mathematical source, primary L2/Fourier/derivative/translation and support APIs, exact frozen evidence review; no author-worktree edits or reviewer build.",
+  "mathematical_review": [
+    "The coefficient is the existing continuous real functional on the actual public translated real Schwartz test. representative uses exactly the Lp coercion of arbitrary v; no pointwise regularity of v is assumed.",
+    "The energy power multiplier has earned temperate growth. Multiplying the restriction Schwartz map gives a genuine Schwartz vector in L2 of the shell measure. L2.integrable_inner and ae equality to its actual representative earn every weighted L1 moment. Strong measurability plus the zero moment supplies genuine integrability, excluding use of the totalized Fourier integral zero fallback.",
+    "The actual shell pushforward has product norm equal to positive shell energy. The negative classicalPairing convention gives positive exp(2pi i(omega t+p.x)). integral_map, public inverse-Fourier translation and actual almost-everywhere L2 representatives identify the Fourier coefficient with the actual complex inner product.",
+    "Joint C-infinity follows from all earned moments. Iterated Fourier derivatives are evaluated in actual coordinate directions; shell concentration yields the negative first test derivative and positive second derivative. Real-part composition, actual time inclusion and spatial inclusion identify ordinary second time derivative and ordinary spatial Laplacian.",
+    "The actual shell restriction of kleinGordon is zero. Translation and real functional linearity combine this earned test equation with derivative identities to give u_tt-Delta u+(2pi*m)^2*u=0 for every v and Schwartz f. No Klein-Gordon premise or missing unique-continuation result enters.",
+    "Actual oneParticleTranslation isometry and Cauchy-Schwarz earn the uniform real-spacetime bound. No norm of a chosen representative is substituted for the Hilbert norm.",
+    "Small closed topological support and coordinate norm bounds genuinely place translated Function.support inside the original open tube throughout the eroded cylinder. Local annihilation then earns vanishing there only. Nonempty-cylinder control is valid under T>=8 and r<1/4; negative radius is not used to claim a nonzero compact test.",
+    "Closed-box bounds use closure of each continuous coordinate slab, norm<=coordinate L1, and four width3/2 estimates, yielding |t|+distance<=T-2. Closure-minimal transfers target Function.support to closed-box tsupport; r<1/4 gives strict margin. This is geometry for a future propagation theorem, not propagation itself.",
+    "Positive compact mode has u(0)=norm(modeVector)^2>0; zero-vector control is exact. A real compact smooth bump proves Function.support subset open ball does not entail tsupport subset open ball. These prevent zero-solution and support-convention misreadings."
+  ],
+  "evidence_counts": {
+    "source_lines": 608,
+    "guards": 40,
+    "standard_printed_closures": 8,
+    "selected_inputs": 184,
+    "artifacts": 3,
+    "evidence_documents": 14,
+    "manuals": 12,
+    "baseline_exact_base_and_current": 2977,
+    "clean_manifest_pins": 10,
+    "complete_attempts": 13,
+    "raw_gzip_roundtrips": 13,
+    "scoped_zero_scanners": 7,
+    "adjudicated_contextual_tactic_findings": 3,
+    "inherited_warnings": 1067,
+    "own_diagnostics": 0,
+    "local_elaboration_transparency_scopes": 4
+  },
+  "scanner_review": "The three low-confidence unused-hypothesis findings are real linarith context uses: hT fixes sign of8-T, hT/hr give positive eroded radii, hr makes T-2<T-r. Original findings retained.",
+  "options_review": "Four declaration-local backward.isDefEq.respectTransparency false settings affect elaboration only. No budget, linter, axiom or trust extension was introduced.",
+  "boundaries": [
+    "Targeted private incremental build of source13, not reviewer recompilation, full build or external-kernel replay.",
+    "One inherited Reconstruction admission remains in import diagnostics; all named exports have strict standard-only closures.",
+    "Citations describe unformalized analytic uniqueness hypotheses only. Constant mass potential and smoothness are earned, but local Holmgren/Carleman uniqueness, semiglobal cylinder propagation, finite partition reconstruction, real density and fixed-K operator approximation are not.",
+    "No original HK/OS axiom retirement, canonical integration or public publication."
+  ]
+}

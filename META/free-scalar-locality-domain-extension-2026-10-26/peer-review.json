@@ -1,0 +1,38 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-26T22:47:51.210931+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-domain-extension-2026-10-26",
+  "base": "1ed9aa52a44878bc06a4d87be3be7c64da2f9e02",
+  "source_sha256": {
+    "PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean": {
+      "sha256": "475b94dfb56d93f19bcb4e2ae3227bc12a8f3abb8a37592590df1d2a365aac29",
+      "lines": 270
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean": {
+      "sha256": "9941df318356158ddea26a00685837cc05ac1a397a1384f5007942cec7a4d898",
+      "lines": 886
+    }
+  },
+  "validation_sha256": "4516dccc807a4c88eebffd10038f7835456f39043ac8b542da7d6a0cc0e6dfcc",
+  "result": "PASS",
+  "source_review": "Read all 1156 source lines and the actual predecessor radius/derivative/tube matching APIs; checked original unrestricted HaagKastler quantifiers. Generic uniqueness uses the real projection inside both real-centered balls and a genuinely open convex complex-line domain containing 0 and i. Upper-boundary uniqueness first earns analytic extension of the difference by zero. The actual translated coefficients use earned action/vacuum identities and closed-tube uniqueness, with null-boundary density proved. Two time shifts inside locality interior earn positive uniform invariant separation; boundedness earns the independent coordinate bound. Every patch-to-patch and patch-to-tube overlap is proved. The geometry-only union is fixed before observables; exact local equality transfers the derivative and norm product to the glued function. Both directions of the bounded-region real-trace equivalence are earned. Empty regions and nonreal-center failure controls are honest; separated nonscalar operators and a nonzero same-region tube coefficient substantiate nonvacuity. No claim of a nonzero separated cross coefficient or computed analytic envelope is made.",
+  "verified": {
+    "input_sha256": 167,
+    "compiler_artifact_sha256": 6,
+    "evidence_sha256": 13,
+    "exact_base_and_current_files": 2731,
+    "complete_attempts": 12
+  },
+  "strict_guards": 94,
+  "printed_standard_closures": 19,
+  "clean_dependency_pins": 10,
+  "scan_adjudication": "The sole medium degenerate-witness advisory is the proof fun _ => isOpen_ball for two explicitly different balls in the nonconstant identity-function control. Its values at zero and one are proved distinct. This is not a degenerate analytic witness.",
+  "limits": [
+    "No old axiom or source modified; no signature weakened.",
+    "Generic real-centered ball overlap uniqueness is earned by genuine one-variable analytic identity; compatible open-cover gluing earns the full joint complex derivative and exact common majorant.",
+    "One geometry-only open domain contains the full future/past tubes, has exactly the interior-locality real trace for bounded regions, and carries one actual all-observable coefficient with joint complex Frechet derivative, exact norm product and physical boundaries. Empty-region, nonempty-patch and actual nonzero-mode controls are included.",
+    "The constructed domain is proper, with an explicit imaginary spatial point outside it. Nonreal-center counterexample limits the generic uniqueness method. A larger quantitative propagation domain, original arbitrary-region uniform exponential HK and generic OS reconstruction remain open.",
+    "Incremental targeted private wrapper build, not cache-free clean replay. The named Claude integrator owns canonical integration, full canonical validation and publication; root coordinates worker review/submission."
+  ],
+  "method": "Complete read-only source/API/evidence review; independent exact base/current hash, retained attempts, artifact, pin and raw-log checks. No duplicate compile, full clean replay, external kernel, integration or publication claim."
+}

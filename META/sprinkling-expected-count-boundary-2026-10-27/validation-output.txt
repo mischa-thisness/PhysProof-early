@@ -1,0 +1,39 @@
+[2424/2424] Built PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary (2.3s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean -o /home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/build/lib/lean/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.olean -i /home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/build/lib/lean/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.ilean -c /home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/build/ir/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.c --setup /home/mischa/projects/PhysProof-worktrees/sprinkling-expected-count-boundary-2026-10-27/.lake/build/ir/PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.setup.json --json
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:217:0: PhysProof.Pregeometry.SprinklingExpectedCountBoundary.volume_additive_of_expected_count.{u_1} {α : Type u_1} [Finite α]
+  (μ : Measure (Set α)) [IsFiniteMeasure μ] (v : Set α → ℝ) (ρ : ℝ) (hρ : ρ ≠ 0)
+  (hcount : ∀ (A : Set α), ∫ (S : Set α), count A S ∂μ = ρ * v A) (A B : Set α) (hAB : Disjoint A B) :
+  v (A ∪ B) = v A + v B
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:218:0: PhysProof.Pregeometry.SprinklingExpectedCountBoundary.no_expected_count_law (ρ : ℝ) (hρ : 0 < ρ) :
+  ¬∃ μ, IsProbabilityMeasure μ ∧ ∀ (A : Set (Fin 2)), ∫ (S : Set (Fin 2)), count A S ∂μ = ρ * twoPointModel.volume A
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:243:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.count_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:244:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.expected_count_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:245:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.volume_additive_of_expected_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:246:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.no_counting_volume_law_above_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:247:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPointModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:248:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.twoPoint_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:249:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.no_expected_count_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:250:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.zero_density_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:251:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingleton_expected_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean:252:0: 'PhysProof.Pregeometry.SprinklingExpectedCountBoundary.fairSingleton_outcomes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2424 jobs).
