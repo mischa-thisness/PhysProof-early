@@ -1,0 +1,115 @@
+(node:3197481) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+data dir: /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/public-atlas
+out dir:  /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-public
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/src/atlas/main.js --bundle --format=iife --minify --charset=ascii --target=es2022 --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-public/atlas.dev.js
+
+  ...tlas-frontier-truthfulness-2026-11-01/render-public/atlas.dev.js  245.3kb
+
+⚡ Done in 17ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/dashboard/src/glossary/main.js --bundle --format=iife --minify --charset=ascii --target=es2022 --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-public/glossary-tooltips.js
+
+  ...ntier-truthfulness-2026-11-01/render-public/glossary-tooltips.js  465.6kb
+
+⚡ Done in 32ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-public/_entry.mjs --bundle --platform=node --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-public/_emit.cjs
+
+  ...A/atlas-frontier-truthfulness-2026-11-01/render-public/_emit.cjs  130.2kb
+
+⚡ Done in 5ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-public/_emit2.mjs --bundle --platform=node --outfile=/home/mischa/.codex/worktrees/atlas-frontier-truthfulness-2026-11-01/PhysProof/META/atlas-frontier-truthfulness-2026-11-01/render-public/_emit2.cjs
+
+  ...A/atlas-frontier-truthfulness-2026-11-01/render-public/_emit2.cjs  25.1kb
+
+⚡ Done in 3ms
+bundled in 1140 ms: 251193 chars js, 105885 chars html
+  PASS  html has doctype + script tag
+  PASS  html preloads the boot chain (script + manifest + bin)  — 4 preload links
+manifest hash 645686e6d597: 33534 nodes, 138027 edges, 200185 star edges, 13 regions
+scrubbed from the browser env: VK_LOADER_DRIVERS_SELECT=*nvidia*
+  GL tier under angle-swiftshader: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  GL tier under smoke-flags: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+using flag set: angle-swiftshader
+  PASS  window.__atlas.ready resolved  — TTI 2075 ms
+  PASS  debug.gl === webgl2  — webgl2
+  status text: ""
+  PASS  sample().lit > 0  — lit=8229
+  stats: {"fps":0,"p50":0.6000000089406967,"p95":21.099999994039536,"draws":4,"band":0,"scale":0.28,"labels":19,"N":33534,"E":138027,"SE":200185,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+  PASS  labels() >= 8 (band 0)  — 19 labels
+  PASS  workspace starts with the region index and a clear overview title  — {"regions":13,"heading":"The landscape of a proof","technical":"none","title":"Proof Atlas — PhysProof"}
+  PASS  stationary close-up renders no idle frames  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":3787,"N":33534}
+  PASS  hover reuses the pick buffer; camera movement rebuilds it  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":3787,"N":33534}
+  PASS  close-up skips invisible density hulls and narrows label candidates  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":3787,"N":33534}
+  PASS  inspect header carries the node’s map glyph (hollow ring for a permanent gap)  — {"ink":402,"word":"Map glyph: hollow ring"}
+  PASS  inspect glyph follows the shared shape table (star for an axiom)  — {"ink":324,"word":"Map glyph: four-pointed star"}
+  PASS  load waterfall is attributed by performance marks  — {"manifestMs":58,"binMs":7,"parseMs":69,"gpuBuildMs":49,"firstFrameAt":457}
+  PASS  every glossable term resolves in the shared glossary reader  — 21 terms; unresolved []
+  PASS  a glossable term opens the shared popup with its entry’s definition on focus, Esc closes it, and the Atlas has no popover of its own  — {"id":"bedrock","open":true,"title":"bedrock (Mathlib and Lean core)","definition":"559 chars","expanded":"true","legacy":false,"closed":true} of 21 terms
+  PASS  kind lens swaps the legend to the shapes group  — {"firstGroup":"What each shape means (kind)","rows":33}
+  PASS  title block: DWG + SCALE + REV are live, non-empty  — dwg="DWG PP-645686e6" scale="1 STEP = 3.1 PX" rev="1025" rows=9
+  PASS  technical drawing keeps its legend on the sheet  — visible=true chars=2251
+  PASS  general notes are on the sheet  — visible=true chars=699
+  PASS  frontier count > 0  — 65 dependency-review candidates
+  PASS  at least one dimension figure drawn  — {"callout":9,"zone":13,"band":6,"cut":1,"dim":2,"region":5,"region-stat":5,"tower":3}
+  PASS  zone grid names the bedrock core  — BEDROCK/0
+  PASS  callouts + detail plates render from the manifest  — resolved=9 plates=9 circled=9
+  PASS  revision table renders from the manifest  — rows=10
+  label pass (band 0): last 4.30 ms  p50 3.10 ms  p95 7.00 ms over 11 passes
+  PASS  empirical layer is on exactly when the manifest carries validation  — {"on":true,"manifest":true}
+  PASS  legend carries the touches-the-world group without interaction (counts = manifest roles)  — {"rows":[359,573,157,2391],"markable":3480}
+  PASS  title block appends MARGIN after REV with a live figure  — {"dts":["BUILT","REV","MARGIN"],"dd":"MEDIAN 0.6 DEC"}
+  PASS  general note 7 is on the sheet  — 7 notes
+  PASS  the marks group names its glossary term (band-dot)  — 1 glossable terms
+  PASS  hover tooltip carries the empirical line on a prediction  — "electroweak keystone master bridge · proved from the bedrock alone\ndisc · theorem · 6 steps up\nband-dot · inside its band · room to spare
+  PASS  band-0 continent stat lines carry the empirical tallies  — ["6009 · 100% kernel-pure · 359 cited data · 2035 in band · 157 outside","5848 · 99% of theorems kernel-pure","2759 · 100% of theorems kernel-pure"]
+  PASS  band 1 renders  — {"band":1,"labels":39,"lit":61516}
+  label pass (band 1): p50 5.10 ms  p95 5.90 ms
+  PASS  band 2 renders with a selection  — {"band":2,"labels":10,"lit":65536,"inspect":1150}
+  label pass (band 2): p50 1.40 ms  p95 2.70 ms
+  PASS  selection draws a radial dimension to the bedrock  — {"sel":1,"nb":1,"seldim":1,"module":9}
+  PASS  inspect(i) over 300 random decls never throws, non-empty  — ok=300 empty=0 threw=0 | hawking gw150914 energy bound matches derivedstatementproved from the bedrock alonetheorem×Atlas › Validation against Ex
+  PASS  inspect: hensen2015 says how it touches the world  — {"mark":"Map mark: reticle — a cited datum record — value ± σ, source","bd":false,"missing":[]}
+  PASS  inspect: hensen_consistent_with_qm says how it touches the world  — {"mark":"Map mark: band-dot — a prediction proved inside its declared","bd":true,"missing":[]}
+  PASS  inspect: chsh_tsirelson_matches_derived says how it touches the world  — {"mark":"Map mark: lock — named as a derived cross-reference — the bo","bd":true,"missing":[]}
+  PASS  inspect: bbn_lithium7_not_consistent_with_sbbn_band says how it touches the world  — {"mark":"Map mark: bead outside the band — a claim proved outside a b","bd":true,"missing":[]}
+  PASS  inspect: z_mass_mutant_rejected says how it touches the world  — {"mark":"Map mark: bead outside the band — a claim proved outside a b","bd":true,"missing":[]}
+  PASS  inspect: gr_prediction_not_mem_hulse_taylor_1sigma says how it touches the world  — {"mark":"Map mark: bead outside the band — a claim proved outside a b","bd":false,"missing":[]}
+  PASS  time-lapse + strata layouts render  — {"l1":64412,"l2":13173}
+  scripted pan: 3 rAF ticks in 2412 ms (~1.2 fps), renderer p50 4.0 ms p95 21.1 ms
+  PASS  no console errors / pageerrors
+  PASS  ?stage=blueprint boots on the blueprint stage  — {"stage":"blueprint","dataStage":"blueprint"}
+  PASS  blueprint title block says STAGE: BLUEPRINT  — Proof AtlasDWG PP-645686e6SCALE1 STEP = 2.9 PXSHEETHONESTYBAND0 CONTINENTSSTAGEBLUEPRINTZO
+  PASS  blueprint stage paints a different ground than the galaxy  — blueprint rgb(23,54,84) vs galaxy rgb(13,13,13)
+  PASS  blueprint stage still renders the drawing  — {"lit":17428,"labels":19}
+  PASS  no console errors on the blueprint stage
+  PASS  ?book=1 opens the book as a real split view  — {"vis":true,"split":true,"stageW":1000}
+  PASS  the book has one chapter per continent  — 13 chapters vs 13 regions
+  PASS  authored chapter paragraphs are counted  — 13 vs 13 in the manifest
+  PASS  the routes section lists every named pathway  — 9 vs 9
+  PASS  a chapter opens with its schedule table and module sections  — {"rows":59,"mods":59,"lms":6,"filled":6}
+  PASS  landmark statements arrive from the detail shard  — 6/6 filled
+  PASS  a route draws numbered steps on the drawing and clears again  — {"on":{"badges":11,"active":0},"offBadges":0}
+  PASS  scrolling the book flies the camera without touching history  — {"moved":true,"scrollTop":13739,"focusInURL":false}
+file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/common/CallbackRegistry.js:97
+    #error = new ProtocolError();
+             ^
+
+ProtocolError: Protocol error (Runtime.callFunctionOn): Promise was collected
+    at <instance_members_initializer> (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/common/CallbackRegistry.js:97:14)
+    at new Callback (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/common/CallbackRegistry.js:101:16)
+    at CallbackRegistry.create (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/common/CallbackRegistry.js:20:26)
+    at Connection._rawSend (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/Connection.js:89:26)
+    at CdpCDPSession.send (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/CDPSession.js:65:33)
+    at #evaluate (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/ExecutionContext.js:360:50)
+    at ExecutionContext.evaluate (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/ExecutionContext.js:275:36)
+    at IsolatedWorld.evaluate (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/IsolatedWorld.js:97:30)
+    at CdpFrame.evaluate (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:345:43)
+    at CdpFrame.<anonymous> (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:101:27)
+
+Node.js v26.12.1
