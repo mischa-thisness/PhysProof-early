@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-10-27T21:30:04.729323+00:00",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rg",
+        "-n",
+        "^def HKTheory.hasMassGap|^axiom borchers_wightman_hk_gap_transfer",
+        "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "447:def HKTheory.hasMassGap (hk : HKTheory) (\u0394 : \u211d) : Prop :=\n805:axiom borchers_wightman_hk_gap_transfer {FI : Type*} [Fintype FI] [DecidableEq FI]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "-6",
+        "--",
+        "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "5218f5a8c Repair 367 corrupted REFERENCES entries across 117 files and upgrade TopQuarkTest, QuantumDarwinismTest, and GlueballTest primary sources\n73c93c9d5 s797: Bundle B3+C \u2014 ten vacuity disclosures land where readers read; genuine 580 -> 578\nadfa367bf session 738: citation-graft guard + 37 false enrichments removed corpus-wide\n83f98a93a PLG metaphor-SVG backfill: +88 nodes (SVG coverage 89->177/289, wave 2)\ndf4022966 s648: execute the full source audit \u2014 227 findings fixed across 18 surfaces\nbb4c8545d modesty audit: standing detector for under-claiming staleness + first sweep\n",
+      "stderr": ""
+    }
+  ],
+  "interpretation": "The original HK gap predicate has unrestricted region quantifiers and one C before regions/operators/d. The Borchers transfer axiom is present. The sorry attempt tool has no matching entry; this is missing tool history, not evidence of no earlier mathematical attempts. Existing fixed analytic/collar/locality results are retained through the exact dependency. This task adds actual compact-smearing and finite-word strong approximation; it neither edits nor discharges either original axiom."
+}
