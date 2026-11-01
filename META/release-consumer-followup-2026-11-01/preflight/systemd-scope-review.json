@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "readonly-systemd-scope-feasibility",
+  "recorded_at": "2026-11-01T18:33:18.738992+00:00",
+  "commands": [
+    {
+      "argv": [
+        "systemctl",
+        "--user",
+        "show",
+        "--property=Version",
+        "--property=DefaultMemoryAccounting"
+      ],
+      "exit_code": 0,
+      "stdout": "Version=262.1-1-arch\nDefaultMemoryAccounting=yes\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "--user",
+        "show",
+        "init.scope",
+        "--property=ControlGroup"
+      ],
+      "exit_code": 0,
+      "stdout": "ControlGroup=/user.slice/user-1000.slice/user@1000.service/init.scope\n"
+    },
+    {
+      "argv": [
+        "systemd-run",
+        "--version"
+      ],
+      "exit_code": 0,
+      "version": "systemd 262 (262.1-1-arch)"
+    }
+  ],
+  "read_only_cgroup_observation": {
+    "cgroup_v2": true,
+    "user_manager_cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service",
+    "controllers": "cpuset cpu io memory pids",
+    "subtree_control": "cpu io memory pids",
+    "memory_max": "max",
+    "memory_high": "max"
+  },
+  "scope_created": false,
+  "settings_changed": false,
+  "actual_memory_cap_tested": false,
+  "conclusion": "Straightforward optional transient user scope appears available; actual creation and applied limits remain execution-time evidence obligations."
+}

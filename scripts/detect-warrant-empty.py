@@ -22,14 +22,22 @@ Machine copy: `.warrant-empty-report.json`.
 
 REPORT-FORM ONLY — never a gate (the never-gate-on-first-run rule; wiring a
 gate is part of the D3 taxonomy decision, `prop-2026-08-20-002` + sibling).
-Exit 0 always except --self-test failures and a missing or unreadable census
-or registry, which exit 2 (cannot-tell is never compliant — the
-verify-docs-read convention). A STALE census is still used, under a banner.
+Exit 0 always except --self-test failures, missing/unreadable census or
+registry files, and malformed raw census carrier/module-total records, which
+exit 2 (cannot-tell is never compliant — the verify-docs-read convention).
+Registry and sorry-db shapes and nonoperational census metadata are not fully
+validated by this consumer. A structurally readable STALE census is still
+reported, under a banner, as retained observations rather than current evidence.
+Current status requires the strict content-bound census and pure sibling; mtime
+agreement is diagnostic only. This report does not establish a source rebuild,
+external-kernel acceptance or physical truth.
 
 DENOMINATORS (s788: report the denominator or the numerator is meaningless):
 census age, declarations scanned, registry size are all printed and recorded.
 
 s905 additions (prop-2026-08-12-014, the parts its closure half did not cover):
+These describe the historical instrument; timestamp freshness is now only a
+diagnostic alongside strict content-bound status.
   - FRESHNESS BY MTIME. The age rule alone missed the s905 instrument
     finding: a 9-day-old census, predating that day's deletions, listed ten
     deleted declarations as live carriers under no banner at all. The census
@@ -95,16 +103,47 @@ def _load_json(path: Path):
 
 
 def census_freshness(census: Dict, tree_mtime: Optional[float]) -> Optional[bool]:
-    """True iff the census measured THIS tree: its lean_max_mtime equals the
-    tree's, which is the census's own cache key. Either direction of mismatch
-    is stale (a newer file, or a deleted newest file). None = cannot tell."""
+    """Legacy timestamp comparison only; never establishes current evidence."""
+    if not isinstance(census, dict):
+        return None
     cm = census.get("lean_max_mtime")
     if cm is None or not tree_mtime:
         return None
     try:
         return abs(float(cm) - float(tree_mtime)) < 1e-6
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
+
+
+def _unverified(reason: str) -> Dict:
+    return {"current": False, "status": "unverified", "reasons": [reason]}
+
+
+def _status_or_unverified(status) -> Dict:
+    if (not isinstance(status, dict) or type(status.get("current")) is not bool
+            or status.get("status") != ("current" if status["current"] else "unverified")
+            or not isinstance(status.get("reasons"), list)
+            or not all(isinstance(reason, str) for reason in status["reasons"])
+            or status["current"] and status["reasons"]):
+        return _unverified("strict census status is unavailable or malformed")
+    return status
+
+
+def _reportable_census(census) -> bool:
+    """A legacy raw census may be reported, but malformed counts are not zeros."""
+    if not isinstance(census, dict) or not isinstance(census.get("impure"), dict):
+        return False
+    if not all(isinstance(name, str) and name and isinstance(row, dict)
+               and isinstance(row.get("axioms"), list)
+               and all(isinstance(ax, str) and ax for ax in row["axioms"])
+               and (row.get("module") is None or isinstance(row["module"], str))
+               for name, row in census["impure"].items()):
+        return False
+    totals = census.get("module_totals")
+    return totals is None or (isinstance(totals, dict) and all(
+        isinstance(name, str) and isinstance(row, dict)
+        and all(type(row.get(key)) is int and row[key] >= 0 for key in ("pure", "impure"))
+        for name, row in totals.items()))
 
 
 def refutation_stem(short: str) -> Optional[str]:
@@ -215,15 +254,10 @@ def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict],
 
     actionable = [c for c in carriers if not c["is_refutation_artifact"]]
     mtime_fresh = census_freshness(census, tree_mtime)
-    if isinstance(strict_status, dict):
-        strict_current = bool(strict_status.get("current"))
-        fresh_val: Optional[bool] = bool(strict_current and (mtime_fresh is not False))
-        status_label = strict_status.get("status")
-        status_reasons = list(strict_status.get("reasons") or [])
-    else:
-        fresh_val = mtime_fresh
-        status_label = "current" if mtime_fresh is True else "unverified"
-        status_reasons = []
+    strict_status = _status_or_unverified(strict_status)
+    fresh_val = strict_status["current"] is True
+    status_label = strict_status["status"]
+    status_reasons = strict_status["reasons"]
     return {
         "generated": datetime.datetime.now(datetime.timezone.utc)
                      .strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -234,8 +268,11 @@ def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict],
         "census_lean_max_mtime": census.get("lean_max_mtime"),
         "tree_lean_max_mtime": tree_mtime,
         "census_fresh": fresh_val,
+        "census_mtime_matches": mtime_fresh,
         "census_status": status_label,
         "census_reasons": status_reasons,
+        "count_scope": "recorded census observations; current only when census_fresh is true",
+        "source_to_artifact_correspondence": "not-established-by-census",
         "carrier_count": len(carriers),
         "actionable_count": len(actionable),
         "headline_contamination_count": len(headline),
@@ -256,7 +293,7 @@ def _census_age_days(census: Dict) -> Optional[float]:
         ts = datetime.datetime.fromisoformat(str(gen).replace("Z", "+00:00"))
         now = datetime.datetime.now(datetime.timezone.utc)
         return (now - ts).total_seconds() / 86400.0
-    except ValueError:
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -284,57 +321,62 @@ def _tree_lean_max_mtime() -> Optional[float]:
         return None
 
 
-def _strict_census_status(census: Dict, pure: Optional[Dict] = None) -> Optional[Dict]:
+def _strict_census_status(census, pure=None) -> Dict:
     mod = _census_module()
     if mod is None or not hasattr(mod, "census_status"):
-        return None
+        return _unverified("census_status evaluator is unavailable")
     try:
-        if pure is None:
-            return mod.census_status(census, root=REPO_ROOT)
-        return mod.census_status(census, pure, root=REPO_ROOT)
+        # Explicit None is missing input, never permission to reload another file.
+        return _status_or_unverified(mod.census_status(census, pure, root=REPO_ROOT))
     except Exception:  # noqa: BLE001
-        return {"current": False, "status": "unverified", "reasons": ["census_status evaluation failed"]}
+        return _unverified("census_status evaluation failed")
 
 
 def _load_pure_names(census: Dict) -> Tuple[Optional[List[str]], str, Optional[Dict]]:
     try:
         pure = _load_json(PURE_PATH)
-    except (OSError, json.JSONDecodeError):
-        return None, f"{PURE_PATH.name} absent", _strict_census_status(census)
+    except (OSError, ValueError):
+        return None, f"{PURE_PATH.name} absent or unreadable", _strict_census_status(census, None)
+    if not isinstance(pure, dict):
+        return None, f"{PURE_PATH.name} malformed (expected object)", _unverified("pure sibling is not an object")
     strict = _strict_census_status(census, pure)
-    if abs((pure.get("lean_max_mtime") or -1.0)
-           - (census.get("lean_max_mtime") or -2.0)) > 1e-6:
-        return None, f"{PURE_PATH.name} out of step with the census", strict
-    if census.get("census_id") and pure.get("census_id") != census.get("census_id"):
-        return None, f"{PURE_PATH.name} census_id mismatch with the census", strict
-    if isinstance(strict, dict) and not strict.get("current"):
+    if strict["current"] is not True:
         reasons = "; ".join(strict.get("reasons") or ["unverified"])
         return None, f"{PURE_PATH.name} unverified ({reasons})", strict
-    return list(pure.get("pure_names") or []), f"{PURE_PATH.name} in step", strict
+    names = pure.get("pure_names")
+    if not isinstance(names, list) or not all(isinstance(n, str) and n for n in names) or len(set(names)) != len(names):
+        return None, f"{PURE_PATH.name} malformed names", _unverified("pure names are malformed")
+    return list(names), f"{PURE_PATH.name} current content-bound pair", strict
 
 
 def _utc(ts: Optional[float]) -> str:
     if not ts:
         return "unknown"
-    return datetime.datetime.fromtimestamp(float(ts), datetime.timezone.utc) \
-        .strftime("%Y-%m-%d %H:%M UTC")
+    try:
+        return datetime.datetime.fromtimestamp(float(ts), datetime.timezone.utc) \
+            .strftime("%Y-%m-%d %H:%M UTC")
+    except (TypeError, ValueError, OverflowError, OSError):
+        return "unknown"
 
 
 def run(json_out: bool) -> int:
     try:
         registry = _load_json(REGISTRY_PATH)
-    except (OSError, json.JSONDecodeError) as e:
+    except (OSError, ValueError) as e:
         print(f"warrant-empty: cannot read {REGISTRY_PATH.name}: {e}", file=sys.stderr)
         return 2
     try:
         census = _load_json(CENSUS_PATH)
-    except (OSError, json.JSONDecodeError) as e:
+    except (OSError, ValueError) as e:
         print(f"warrant-empty: cannot read {CENSUS_PATH.name}: {e} — "
               "cannot-tell is not compliant", file=sys.stderr)
         return 2
+    if not _reportable_census(census):
+        print("warrant-empty: malformed census carrier/count schema — cannot tell", file=sys.stderr)
+        return 2
     try:
         sorry_db = _load_json(SORRY_DB_PATH)
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
         sorry_db = None  # degraded: raw carriers still reported
 
     pure_names, pure_note, strict_status = _load_pure_names(census)
@@ -359,10 +401,9 @@ def run(json_out: bool) -> int:
           f"{report['census_scanned']} decls ({age_s}"
           f"{' — STALE, re-run make axiom-carriers' if stale else ''})")
     if report["census_fresh"] is False:
-        print(f"  STALE CENSUS: it measured the Lean tree as of "
-              f"{_utc(report['census_lean_max_mtime'])}; the tree is now "
-              f"{_utc(report['tree_lean_max_mtime'])}. Every count below "
-              f"describes the older tree — re-run `make axiom-carriers`.")
+        print("  UNVERIFIED CENSUS: " + "; ".join(report["census_reasons"]) +
+              ". Counts below are retained census observations, not current evidence; "
+              "re-run `make axiom-carriers`.")
     elif report["census_fresh"] is None:
         print("  census freshness: cannot tell (no lean_max_mtime in the census, "
               "or the tree mtime is unreadable)")
@@ -535,8 +576,8 @@ def self_test() -> int:
           "no fabricated denominator")
 
     # ── s905: mtime freshness (the tree mtime is a parameter) ───────────────
-    check("fresh-equal", census_freshness({"lean_max_mtime": 100.0}, 100.0) is True,
-          "census lean_max_mtime == tree ⇒ fresh")
+    check("mtime-equal", census_freshness({"lean_max_mtime": 100.0}, 100.0) is True,
+          "timestamp diagnostic agrees; this alone is not freshness evidence")
     check("stale-newer-tree", census_freshness({"lean_max_mtime": 100.0}, 200.0) is False,
           "a Lean file changed after the census ⇒ stale")
     check("stale-deleted-newest",
@@ -545,9 +586,11 @@ def self_test() -> int:
     check("fresh-cannot-tell", census_freshness({}, 100.0) is None
           and census_freshness({"lean_max_mtime": 100.0}, None) is None,
           "no census mtime or no tree mtime ⇒ cannot tell, not fresh")
-    check("fresh-wired", analyze(reg3, dict(census3, lean_max_mtime=100.0), None,
-                                 tree_mtime=200.0)["census_fresh"] is False,
-          "analyze() records census_fresh from the tree mtime it is given")
+    no_status = analyze(reg3, dict(census3, lean_max_mtime=100.0), None, tree_mtime=100.0)
+    check("mtime-not-evidence", no_status["census_fresh"] is False
+          and no_status["census_status"] == "unverified"
+          and no_status["census_mtime_matches"] is True,
+          "timestamp equality remains diagnostic when strict status is absent")
     strict_res = analyze(
         reg3, dict(census3, lean_max_mtime=100.0), None, tree_mtime=100.0,
         strict_status={"current": False, "status": "unverified", "reasons": ["binding drift"]})
@@ -610,8 +653,123 @@ def self_test() -> int:
           and [c["axiom"] for c in rc_none["unregistered_candidates"]] == ["Z_axiom"],
           "no pure names ⇒ 'cannot tell' flagged, impure half still checked")
 
+    _self_test_evidence(check)
     print(f"  {'all fixtures pass' if not failures else str(failures) + ' fixture(s) FAILED'}")
     return 1 if failures else 0
+
+
+def _self_test_evidence(check) -> None:
+    """Actual strict evaluator; synthetic bytes/discovery, no compiler execution.
+
+    Reuse the isolated Git/content fixture already tested by the honesty suite.
+    Only toolchain discovery is synthetic; no evaluator returns a planted True.
+    All report paths below are inside that temporary fixture, never the project.
+    """
+    import contextlib
+    import copy
+    import io
+    import os
+    import types
+    from unittest.mock import patch
+
+    spec = importlib.util.spec_from_file_location(
+        "_warrant_content_fixture", REPO_ROOT / "tests/test-honesty-evidence.py")
+    fixtures = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fixtures)
+    fixture = fixtures.ContentEvidenceTests("test_valid_data_is_current_but_not_a_source_rebuild_or_kernel_certificate")
+    try:
+        fixture.setUp()
+        root = fixture.root
+        pure_path = root / ".axiom-closure-pure.json"
+        census_path = root / ".axiom-closure-census.json"
+        pure_path.write_text(json.dumps(fixture.p))
+        with patch.dict(globals(), dict(REPO_ROOT=root, PURE_PATH=pure_path,
+                            CENSUS_PATH=census_path, REGISTRY_PATH=root / "registry.json",
+                            SORRY_DB_PATH=root / "sorry.json", REPORT_PATH=root / "report.json")):
+            names, _, status = _load_pure_names(fixture.c)
+            check("content-current", names == fixture.p["pure_names"] and status["current"] is True,
+                  "actual strict evaluator accepts the complete synthetic byte-bound pair")
+            result = analyze({"axioms": []}, fixture.c, None, tree_mtime=200,
+                             pure_names=names, strict_status=status)
+            check("mtime-no-veto", result["census_fresh"] is True and result["census_mtime_matches"] is False,
+                  "timestamp diagnostics do not veto byte-current evidence")
+            check("explicit-none", _strict_census_status(fixture.c, None)["current"] is False,
+                  "explicit missing sibling cannot reload the available file")
+
+            for value in (None, "null", "[]", '"scalar"', "{", "{}", '{"pure_names":"abc"}'):
+                if value is None:
+                    pure_path.unlink(missing_ok=True)
+                else:
+                    pure_path.write_text(value)
+                names, _, status = _load_pure_names(fixture.c)
+                check("sibling-" + str(value), names is None and status["current"] is False,
+                      "missing or malformed sibling is unknown without AttributeError")
+            pure_path.write_text(json.dumps(fixture.p))
+
+            source = root / "PhysProof/A.lean"
+            original, stamp = source.read_bytes(), source.stat()
+            fixture.same_mtime_edit(source)
+            names, _, status = _load_pure_names(fixture.c)
+            check("same-mtime-drift", names is None and status["current"] is False,
+                  "actual strict evaluator detects source-byte changes despite unchanged timestamps")
+            source.write_bytes(original)
+            os.utime(source, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+
+            for label, mutate in (
+                ("corrupt-binding", lambda c, p: c.update(binding_sha256="0" * 64)),
+                ("pair-mismatch", lambda c, p: p.update(census_id="0" * 64)),
+                ("missing-binding", lambda c, p: (c.pop("binding", None), c.pop("binding_sha256", None))),
+                ("legacy-schema", lambda c, p: c.update(query_scope="declaring-module-v1")),
+            ):
+                c, p = copy.deepcopy(fixture.c), copy.deepcopy(fixture.p)
+                mutate(c, p); pure_path.write_text(json.dumps(p))
+                names, _, status = _load_pure_names(c)
+                check(label, names is None and status["current"] is False,
+                      "strict pair/schema refusal has no timestamp fallback")
+            pure_path.write_text(json.dumps(fixture.p))
+
+            for label, evaluator in (
+                ("no-evaluator", None), ("no-api", types.SimpleNamespace()),
+                ("bad-status", types.SimpleNamespace(census_status=lambda *a, **kw: [])),
+                ("truthy-current", types.SimpleNamespace(census_status=lambda *a, **kw:
+                    {"current": 1, "status": "current", "reasons": []})),
+                ("inconsistent-status", types.SimpleNamespace(census_status=lambda *a, **kw:
+                    {"current": True, "status": "unverified", "reasons": []})),
+            ):
+                with patch.dict(globals(), {"_census_module": lambda: evaluator}):
+                    names, _, status = _load_pure_names(fixture.c)
+                    check(label, names is None and status["current"] is False,
+                          "unavailable or malformed evaluator response cannot establish current evidence")
+
+            def fail(*args, **kwargs):
+                raise RuntimeError("fixture evaluator failure")
+            with patch.dict(globals(), {"_census_module": lambda: types.SimpleNamespace(census_status=fail)}):
+                names, _, status = _load_pure_names(fixture.c)
+                check("failed-evaluator", names is None and status["current"] is False,
+                      "evaluation failure is unknown")
+
+            (root / "registry.json").write_text(json.dumps({"axioms": [{"name": "bad_axiom"}]}))
+            for value in (None, [], "scalar", {}, {"impure": []}, {"impure": {"x": []}},
+                          {"impure": {"x": {"axioms": "not-a-list"}}}):
+                census_path.write_text(json.dumps(value))
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    code = run(True)
+                check("census-shape-" + str(value), code == 2 and not (root / "report.json").exists(),
+                      "malformed raw census refuses before writing a report")
+
+            raw = {"lean_max_mtime": 1.0, "impure": {
+                "Fixture.carrier": {"module": "PhysProof.A", "axioms": ["Fixture.bad_axiom"]}}}
+            census_path.write_text(json.dumps(raw))
+            pure_path.write_text("[]")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = run(True)
+            report = json.loads((root / "report.json").read_text())
+            check("raw-report-not-gate", code == 0 and report["carrier_count"] == 1
+                  and report["actionable_count"] == 1 and report["census_fresh"] is False
+                  and report["registry_consistency"]["pure_names_available"] is False,
+                  "raw carrier observations remain reported under an unverified label, never a new gate")
+    finally:
+        fixture.doCleanups()
 
 
 def main() -> int:

@@ -1,0 +1,87 @@
+{
+  "base_commit": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+  "time": "2026-11-01T18:25:03.166601+00:00",
+  "source_sha256": {
+    "scripts/build-proof-atlas.py": "a44e5687e9e1e273b9f6b8451c83a1e98a612af6e83c46e36108c1c780419587",
+    "tests/test-atlas-freshness.py": "3bd4786866bf1bd762d9917be8c3bcafda1df83f41d720fd5c0b0f403073be02"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex",
+    "PHYSPROOF_INVESTIGATION_ID": "release-consumer-followup-2026-11-01",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "session": "unassigned; no lifecycle/emitter invoked"
+  },
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "tests/test-atlas-freshness.py"
+      ],
+      "exit_code": 0,
+      "tests": 21,
+      "log": "after-controls-attempt-1.log",
+      "log_sha256": "334530ba3bb01344e696b69bbead47431c60c49179cfa9727c980eaf4232cb54"
+    },
+    {
+      "command": [
+        "python3",
+        "META/release-consumer-followup-2026-11-01/atlas/replay-baseline.py"
+      ],
+      "exit_code": 1,
+      "expected": "Regression controls reject exact old producer; 17 failures, 2 errors over 21 tests including subtests",
+      "log": "baseline-final-controls-replay.log",
+      "log_sha256": "a76f76e49d736520cd844aeb421b7220ad8d89f8ab9bb4d6ed74e618e24b21bd"
+    }
+  ],
+  "adjacent_checks": {
+    "time": "2026-11-01T18:21:03.569219+00:00",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "tests/test-atlas-bundle-identity.py"
+        ],
+        "exit_code": 0,
+        "log": "META/release-consumer-followup-2026-11-01/atlas/adjacent-1.log",
+        "log_sha256": "4e6d45692ed1a035ad0ae66736d0f5aef7dfcf6425438ad113a7ef007707b9f4"
+      },
+      {
+        "command": [
+          "python3",
+          "tests/test-atlas-publication.py"
+        ],
+        "exit_code": 0,
+        "log": "META/release-consumer-followup-2026-11-01/atlas/adjacent-2.log",
+        "log_sha256": "a7e93a81942959305226d96f02fea24261642d777f1cbbd4d5b4e4b7e597b9d8"
+      },
+      {
+        "command": [
+          "bash",
+          "tests/deploy-atlas-freshness.sh"
+        ],
+        "exit_code": 0,
+        "log": "META/release-consumer-followup-2026-11-01/atlas/adjacent-3.log",
+        "log_sha256": "b65369332e0c6335899df5ef1c69897e76d7de0eba1f7718c7627f00c41a5273"
+      }
+    ]
+  },
+  "python_test_total": 52,
+  "additional_check": "deploy-atlas-freshness.sh local stubs exit 0",
+  "static": {
+    "syntax_log_sha256": "5275453f6537de6848576bcfd3e01304832968442b987529809dfe4edfd676d4",
+    "diff_check_exit": 0,
+    "diff_check_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "retained_replay_sha256": {
+    "replay-baseline.py": "52ca6ce812c68897651281d583124124dbcc759449f3bd01cfe9fd3521bb0981",
+    "baseline-producer.py.txt": "ff0107d1d19254082c810a726444c06adf163fdd01baaf35addf7f808d500b71",
+    "final-controls-for-baseline.py.txt": "3bd4786866bf1bd762d9917be8c3bcafda1df83f41d720fd5c0b0f403073be02"
+  },
+  "limits": [
+    "Real content-binding/status API over synthetic compiler bytes and toolchain discovery; no Lean process or new census generation.",
+    "Actual stage 1 then stage 6 exercised; intermediate compiler parsing/layout is not run by the transition fixtures.",
+    "The named stage-1-to-stage-6 handoff is fixed; this is not a new whole-pipeline transactional snapshot or external-kernel certificate.",
+    "No canonical output, registry, mailbox, integration, commit, or deployment mutation."
+  ]
+}

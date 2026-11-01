@@ -1,0 +1,32 @@
+{
+  "file": "scripts/detect-warrant-empty.py",
+  "sha256": "5f576d548e1c68b24f60746638da34873fff4ec46fa20abd08acc498ce64b54f",
+  "verdict": "no blocker found in bounded read-only census-consumer review",
+  "evidence": [
+    {
+      "lines": "120-127",
+      "finding": "Literal bool, status label and reason schema must agree; invalid evaluator output becomes unverified."
+    },
+    {
+      "lines": "130-144,360-374",
+      "finding": "Malformed carrier/module-total schema exits 2 before report creation."
+    },
+    {
+      "lines": "254-273",
+      "finding": "Timestamp result is diagnostic; current status uses strict API and raw count scope is disclosed."
+    },
+    {
+      "lines": "322-347",
+      "finding": "Actual sibling supplied explicitly; missing/scalar/list/null rejected before field access; absent/failed strict API remains unverified."
+    },
+    {
+      "lines": "654-677",
+      "finding": "Synthetic content fixture is self-test-only; production flow has no fixture-positive fallback."
+    }
+  ],
+  "limits": [
+    "No rerun of peer tests; reviewed current source and test logic.",
+    "Existing unrelated registry/sorry-db shape behavior is unchanged and not certified by this census-focused review.",
+    "Raw historical carrier arithmetic remains report-only; strict census current is not source replay or external-kernel acceptance."
+  ]
+}
