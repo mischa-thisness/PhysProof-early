@@ -129,7 +129,7 @@ theorem eqOn_overlap {n : ℕ} (c d : Fin n → ℝ) (r s : ℝ) {f g : Space n 
       exact lt_of_le_of_lt (norm_real_projection_sub_le z c) (by simpa [dist_eq_norm] using hz.1)
     · rw [mem_ball, dist_eq_norm]
       exact lt_of_le_of_lt (norm_real_projection_sub_le z d) (by simpa [dist_eq_norm] using hz.2)
-  have hI : Complex.I ∈ U := by simpa [U, verticalLine_I] using hz
+  have hI : Complex.I ∈ U := by simpa [U, verticalLine_I] using! hz
   have hfa : AnalyticOnNhd ℂ (fun w => f (verticalLine z w)) U := by
     apply DifferentiableOn.analyticOnNhd _ hU
     intro w hw

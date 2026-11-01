@@ -147,7 +147,7 @@ theorem continuous_insertNth (i : Fin 4) :
   rcases Fin.eq_self_or_eq_succAbove i j with rfl | ⟨k, rfl⟩
   · simpa only [Fin.insertNth_apply_same] using
       (continuous_fst : Continuous (fun p : UnitAddCircle × UnitAddTorus (Fin 3) => p.1))
-  · simpa only [Fin.insertNth_apply_succAbove] using
+  · simpa only [Fin.insertNth_apply_succAbove] using!
       (continuous_apply k).comp
         (continuous_snd : Continuous (fun p : UnitAddCircle × UnitAddTorus (Fin 3) => p.2))
 
@@ -458,7 +458,7 @@ theorem convex_smallStrip (σ : ℝ) : Convex ℝ (smallStrip σ) := by
   have h : Convex ℝ {z : ℂ | |z.im| < σ / 8} := by
     simpa only [abs_lt, setOf_and] using
       (convex_halfSpace_im_gt (-(σ / 8))).inter (convex_halfSpace_im_lt (σ / 8))
-  simpa only [smallStrip, Set.pi, mem_univ, true_imp_iff] using
+  simpa only [smallStrip, Set.pi, mem_univ, true_imp_iff] using!
     (convex_pi (s := Set.univ) (t := fun _ : Fin 4 => {z : ℂ | |z.im| < σ / 8}) (fun _ _ => h))
 
 /-- The actual differentiated series, with convergence justified below. -/
@@ -501,7 +501,7 @@ theorem hasFDerivAt_extension (g : C(UnitAddTorus (Fin 4), ℂ))
     (isOpen_smallStrip σ) (convex_smallStrip σ).isPreconnected
     (fun n x _ => ?_) (fun n x hx => norm_termDerivative_le g hσ hC hs hx n)
     h0 (summable_terms g hσ hC hs h0) hz
-  simpa only [Pi.smul_apply, smul_smul, smul_eq_mul, mul_assoc] using
+  simpa only [Pi.smul_apply, smul_smul, smul_eq_mul, mul_assoc] using!
     (hasFDerivAt_wave n x).const_smul (UnitAddTorus.mFourierCoeff g n)
 
 theorem differentiableOn_extension (g : C(UnitAddTorus (Fin 4), ℂ))
@@ -561,8 +561,10 @@ theorem eqOn_smallStrip_of_real {σ : ℝ} (hσ : 0 < σ)
         · simp [Function.update_of_ne hj]
       have ho : IsOpen {w : ℂ | |w.im| < σ / 8} :=
         isOpen_lt Complex.continuous_im.abs continuous_const
-      have hH' := (hH.comp hdiff.differentiableOn hmem).analyticOnNhd ho
-      have hK' := (hK.comp hdiff.differentiableOn hmem).analyticOnNhd ho
+      have hH' := (hH.comp (s := {w : ℂ | |w.im| < σ / 8}) hdiff.differentiableOn
+        (fun w hw => hmem w hw)).analyticOnNhd ho
+      have hK' := (hK.comp (s := {w : ℂ | |w.im| < σ / 8}) hdiff.differentiableOn
+        (fun w hw => hmem w hw)).analyticOnNhd ho
       have hreal' (t : ℝ) : H (Function.update z i (t : ℂ)) =
           K (Function.update z i (t : ℂ)) := by
         apply ih _ (hmem _ (by

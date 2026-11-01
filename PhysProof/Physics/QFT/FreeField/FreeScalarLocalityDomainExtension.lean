@@ -279,9 +279,9 @@ theorem eqOn_closedFutureTube_of_real {f g : ComplexSpacetime → ℂ}
     let x := FreeScalarLocalityAmbientExtension.realPart z
     let y := imagPart z
     have hy : FutureTimelike y := sub_pos.mp hz
-    have hfc := hf.comp (continuous_slice x y).continuousOn
+    have hfc := hf.comp (s := {w : ℂ | 0 ≤ w.im}) (continuous_slice x y).continuousOn
       (fun _ hw => slice_closed_future x hy hw)
-    have hgc := hg.comp (continuous_slice x y).continuousOn
+    have hgc := hg.comp (s := {w : ℂ | 0 ≤ w.im}) (continuous_slice x y).continuousOn
       (fun _ hw => slice_closed_future x hy hw)
     have hfa : AnalyticOnNhd ℂ (fun w => f (slice x y w)) {w : ℂ | 0 < w.im} := by
       apply DifferentiableOn.analyticOnNhd _ (isOpen_lt continuous_const Complex.continuous_im)
