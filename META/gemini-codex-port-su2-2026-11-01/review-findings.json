@@ -1,0 +1,371 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "decode (def, data body toFun)",
+   "edit": "`toFun p k := coeff (exponent n k) p.val` -> `toFun p k := p.val.coeff (exponent n k)`",
+   "cause": "MvPolynomial is now `abbrev MvPolynomial σ R := AddMonoidAlgebra R (σ →₀ ℕ)` (Mathlib/Algebra/MvPolynomial/Basic.lean:80). The def `MvPolynomial.coeff m p` was removed with no alias, so `coeff` became an unknown identifier. Its replacement is the structure projection `AddMonoidAlgebra.coeff : R[M] → M →₀ R` (Mathlib/Algebra/MonoidAlgebra/Defs.lean:69), which takes the polynomial first. A pure name substitution cannot elaborate, so the argument order is swapped. The term is the same: coefficient of monomial m in p.",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "action_apply",
+   "edit": "header `coeff (exponent n k) (substitute U.val (encode n v).val)` -> `(substitute U.val (encode n v).val).coeff (exponent n k)`; proof `rfl` unchanged",
+   "cause": "MvPolynomial.coeff removed; replaced by AddMonoidAlgebra.coeff projection with swapped argument order (Mathlib/Algebra/MvPolynomial/Basic.lean:80, Mathlib/Algebra/MonoidAlgebra/Defs.lean:69)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "action_apply_sum",
+   "edit": "header `v j * coeff (exponent n k) (substitute U.val (monomialVector n j).val)` -> `v j * (substitute U.val (monomialVector n j).val).coeff (exponent n k)`; proof unchanged",
+   "cause": "MvPolynomial.coeff removed (same as decode)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "continuous_coefficient",
+   "edit": "Header: `coeff d (substitute A p)` -> `(substitute A p).coeff d`. Proof, C case: `coeff d (C c : Poly)` -> `(C c : Poly).coeff d`. Add case: `simpa using` -> `simpa using!`. mul_X case: `coeff_add` -> `AddMonoidAlgebra.coeff_add, Finsupp.add_apply`.",
+   "cause": "MvPolynomial.coeff removed (same as decode). `MvPolynomial.coeff_add` is now protected and deprecated +typeChanged (Mathlib/Algebra/MvPolynomial/Basic.lean:536-537), so the bare `coeff_add` is unknown under `open MvPolynomial`. The replacement is the Finsupp-level `AddMonoidAlgebra.coeff_add` (Mathlib/Algebra/MonoidAlgebra/Defs.lean:198). `simpa ... using h` now closes at reducible transparency (Lean RC2 Lean/Elab/Tactic/Simpa.lean, documented in META/claude-e8-rc2-batch3-2026-10-30/README.md:92); the goal differs from `f + g` only up to Pi.add unfolding.",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "substitute_homogeneous",
+   "edit": "`simpa [substitute, aeval_def] using p.property.eval₂ ...` -> `simpa [substitute, aeval_def] using! p.property.eval₂ ...`",
+   "cause": "simp now rewrites `aeval` to `bind₁` (aeval_eq_bind₁, Mathlib/Algebra/MvPolynomial/Monad.lean:100). eval₂ C f p and bind₁ f p are only default-transparency defeq, and RC2 simpa closes at reducible transparency (Lean/Elab/Tactic/Simpa.lean)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "continuous_action",
+   "edit": "`apply continuous_finset_sum` -> `apply continuous_finsetSum`",
+   "cause": "lemma renamed to continuous_finsetSum (to_additive of continuous_finsetProd, Mathlib/Topology/Algebra/Monoid.lean:959)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "action_one_degree",
+   "edit": "simp set `coeff_add` -> `AddMonoidAlgebra.coeff_add, Finsupp.add_apply`",
+   "cause": "MvPolynomial.coeff_add protected and deprecated +typeChanged (Mathlib/Algebra/MvPolynomial/Basic.lean:536); AddMonoidAlgebra.coeff_add (Mathlib/Algebra/MonoidAlgebra/Defs.lean:198)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "declaration": "triplet_quarterTurn",
+   "edit": "added `rw [tripletAction, action_two]` before the existing `ext k; fin_cases k <;> simp [...]`",
+   "cause": "simp unfolds pauliJ to a Subtype.mk whose type is not reducibly `SpecialUnitaryGroup 2`, a plain def at PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:344. RC2 simp then refuses to instantiate action_two's `U : SU2` (unused-simp-arg warning, unsolved goals). Rewriting first avoids this.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "coeff_pair",
+   "edit": "header `coeff d (coeff e (pair p q)) = coeff d p * coeff e q` -> `((pair p q).coeff e).coeff d = p.coeff d * q.coeff e`; proof unchanged",
+   "cause": "MvPolynomial.coeff removed; AddMonoidAlgebra.coeff projection with swapped argument order (Mathlib/Algebra/MvPolynomial/Basic.lean:80, Mathlib/Algebra/MonoidAlgebra/Defs.lean:69)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "coeff_bar",
+   "edit": "header `coeff d (bar p) = starRingEnd ℂ (coeff d p)` -> `(bar p).coeff d = starRingEnd ℂ (p.coeff d)`; proof unchanged; @[simp] kept",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "coeff_weighted_pair",
+   "edit": "header `coeff d (coeff e (C (C a) * pair p q)) = a * coeff d p * coeff e q` -> `((C (C a) * pair p q).coeff e).coeff d = a * p.coeff d * q.coeff e`; proof unchanged",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "rawMatrix (def, data body)",
+   "edit": "`fun i k => coeff (exponent n i) (substitute U.val (monomialVector n k).val)` -> `fun i k => (substitute U.val (monomialVector n k).val).coeff (exponent n i)`",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "weighted_gram",
+   "edit": "proof: congrArg lambda `coeff (exponent n i) (coeff (exponent n j) p)` -> `(p.coeff (exponent n j)).coeff (exponent n i)`",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "continuous_euclideanAction",
+   "edit": "`continuous_finset_sum` -> `continuous_finsetSum`",
+   "cause": "rename (Mathlib/Topology/Algebra/Monoid.lean:959)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "continuous_normalizedAction",
+   "edit": "`continuous_finset_sum` -> `continuous_finsetSum`",
+   "cause": "rename (Mathlib/Topology/Algebra/Monoid.lean:959)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "degree_two_control",
+   "edit": "removed the trailing `rfl` after each of the two `fin_cases k <;> norm_num [...]` blocks (hn, hd)",
+   "cause": "RC2 norm_num/simp set now closes every case, so the extra `rfl` errored with 'No goals to be solved'",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
+   "declaration": "raw_mixer_control",
+   "edit": "added `rw [action_two]` before `ext k`",
+   "cause": "After mixer/pythagoreanSU2 unfold to a Subtype.mk, RC2 simp cannot instantiate action_two's `U : SU2`, because SpecialUnitaryGroup is a non-reducible def (MatrixLieGroup.lean:344). Same cause as triplet_quarterTurn.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "biHomogeneous (def, Submodule carrier)",
+   "edit": "`∀ e, (coeff e p).IsHomogeneous n` -> `∀ e, (p.coeff e).IsHomogeneous n`; zero/add/smul proofs unchanged",
+   "cause": "MvPolynomial.coeff removed; AddMonoidAlgebra.coeff projection with swapped argument order (Mathlib/Algebra/MvPolynomial/Basic.lean:80, Mathlib/Algebra/MonoidAlgebra/Defs.lean:69)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "pair_mem",
+   "edit": "proof `have he : coeff e (pair p.val q.val) = C (coeff e q.val) * p.val` -> `(pair p.val q.val).coeff e = C (q.val.coeff e) * p.val`",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "biDecode (def, data body toFun)",
+   "edit": "`toFun p j i := coeff (exponent n i) (coeff (exponent m j) p.val)` -> `toFun p j i := (p.val.coeff (exponent m j)).coeff (exponent n i)`",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "biEncode_coe",
+   "edit": "`simp [biEncode, biMonomial]` -> `simp only [biEncode, biMonomial, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_sum, Submodule.coe_smul]`",
+   "cause": "Full simp hit a deterministic whnf timeout at 500000 heartbeats under RC2 Mathlib. The targeted simp only closes the goal. No heartbeat option was added.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "weightedSeries_mul",
+   "edit": "`Finset.mem_antidiagonal.mp hij` -> `Finset.HasAntidiagonal.mem_antidiagonal.mp hij` (2 places)",
+   "cause": "The name `Finset.mem_antidiagonal` now resolves to the renamed former `mem_addAntidiagonal` (Mathlib/Data/Finset/MulAntidiagonal.lean:112), which shadows the export of `HasAntidiagonal.mem_antidiagonal` (Mathlib/Algebra/Order/Antidiag/Prod.lean:67-69)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "rawPolynomialMap_mem",
+   "edit": "`simpa only [h1,h2] using h` -> `simpa only [h1,h2] using! h`",
+   "cause": "RC2 simpa closes at reducible transparency; `rawPolynomialMap n m r v` unfolds to `delta^r * polarization ...` only at default transparency (Lean/Elab/Tactic/Simpa.lean)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "injection_injective",
+   "edit": "The term-mode body `:= (e.symm.injective).comp (...)` became `:= by have h := <same term>; exact h`",
+   "cause": "The term elaborated against `Function.Injective (injection ...)` timed out at whnf (500000 heartbeats) while unifying the composition with the LinearMap coercion. Elaborating the term alone and then calling `exact` checks the defeq directly.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "highestProjection_coeff",
+   "edit": "Header: `coeff e (highestProjection p.val) = coeff (exponent n 0) (coeff e p.val)` -> `(highestProjection p.val).coeff e = (p.val.coeff e).coeff (exponent n 0)`. Proof: `⟨coeff e p.val, _⟩` -> `⟨p.val.coeff e, _⟩`.",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "highest_image_coefficient",
+   "edit": "Header: `coeff (exponent n 0) (coeff (exponent m ⟨r, by omega⟩) (rawPolynomialMap ...))` -> `((rawPolynomialMap ...).coeff (exponent m ⟨r, by omega⟩)).coeff (exponent n 0)` (line breaks reflowed). Proof: `congrArg (coeff (exponent m ⟨r, by omega⟩))` -> `congrArg (fun p : Poly => p.coeff (exponent m ⟨r, by omega⟩))`.",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "entries_rawInjection",
+   "edit": "header `coeff (exponent n i) (coeff (exponent m j) (rawPolynomialMap n m r v))` -> `((rawPolynomialMap n m r v).coeff (exponent m j)).coeff (exponent n i)`; proof unchanged",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "entries_injection",
+   "edit": "Header: `coeff (exponent n i) (coeff (exponent m j) (rawPolynomialMap n m r (normalization _ v)))` -> `((rawPolynomialMap n m r (normalization _ v)).coeff (exponent m j)).coeff (exponent n i)`. Proof: `simpa [mul_comm] using h.symm` -> `using! h.symm`.",
+   "cause": "MvPolynomial.coeff removed (as above). RC2 simpa reducible close: `injection` is unfolded in h but not in the goal (Lean/Elab/Tactic/Simpa.lean).",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "entries_injection_basis",
+   "edit": "header `coeff (exponent n i) (coeff (exponent m j) (delta^r * polarization (m-r) (monomialVector _ k).val))` -> `((delta^r * polarization (m-r) (monomialVector _ k).val).coeff (exponent m j)).coeff (exponent n i)`; proof unchanged",
+   "cause": "MvPolynomial.coeff removed (as above)",
+   "header_touched": true
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "raw_zero_right",
+   "edit": "`rw [tensorCoordinates_rawInjection, ...]` -> `rw [tensorCoordinates_rawInjection n 0 0 (Nat.zero_le _) (Nat.zero_le _) v, ...]`",
+   "cause": "RC2 rw/simp reject a pattern instantiation that is not type-correct at implicit transparency (Lean/Meta/Check.lean:360 note): `v : Vec n` against `Vec (degree n 0 0)`. With explicit arguments the elaborator accepts it by default-transparency defeq.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "singlet_entries",
+   "edit": "Added `simp only [monomialVector_coe] at h` after `have h`. The final `simpa [...] using h` -> `using! h`.",
+   "cause": "After simp reduces `degree 1 1 1`, monomialVector_coe no longer instantiates: the Fin literal's type is not reducibly `Fin (0+1)`. Rewriting first avoids this. The simplified h then matches the goal only up to `Vec 0` vs `Vec (degree 1 1 1)`, which needs the default-transparency close of `using!`.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "triplet_entries",
+   "edit": "Added `rw [monomialVector_coe (degree 1 1 0) k] at h` after `have h`. norm_num set `coeff_add` -> `AddMonoidAlgebra.coeff_add, Finsupp.add_apply`.",
+   "cause": "Here `k : Fin 3` sits where `Fin (degree 1 1 0 + 1)` is expected. RC2 simp will not instantiate monomialVector_coe, since the instantiation is not type-correct at implicit transparency (Lean/Meta/Check.lean:360); rw with explicit arguments works. MvPolynomial.coeff_add is protected and deprecated (Basic.lean:536).",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "declaration": "zero_right",
+   "edit": "`rw [injection_apply]` -> `rw [injection_apply n 0 0 (Nat.zero_le _) (Nat.zero_le _) v]`; `raw_zero_right` -> `raw_zero_right n (normalization (degree n 0 0) v)`",
+   "cause": "rw instantiation not type-correct at implicit transparency (Vec n vs Vec (degree n 0 0)); Lean/Meta/Check.lean:360",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialClebschGordan",
+   "declaration": "sumMap_injective",
+   "edit": "`iSupIndep_iff_finset_sum_eq_zero_imp_eq_zero` -> `iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero`; `simpa using h r _` -> `simpa using! h r _`",
+   "cause": "Lemma renamed (Mathlib/LinearAlgebra/DFinsupp.lean:581). The second change is RC2 simpa reducible close: componentModuleMap/asModule vs componentInjection/Target are only default-transparency defeq.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialClebschGordan",
+   "declaration": "component_dimension_sum",
+   "edit": "Both zero cases: `simp [Component, componentDegree, degree]` -> `change (∑ r : Fin (min 0 m + 1), (0 + m - 2 * (r : ℕ) + 1)) = _; rw [Nat.zero_min]; simp`. The succ/zero case uses the analogue with `Nat.min_zero`.",
+   "cause": "RC2 simp no longer collapses `min 0 m` in the dependent binder type `Fin (min 0 m + 1)` of the sum and leaves `∑ x, (m - 2*x + 1) = m + 1`. rw rewrites the type occurrence.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialClebschGordan",
+   "declaration": "right_scalar_control, fundamental_singlet, fundamental_triplet, zero_product_nonzero, fundamental_singlet_norm, fundamental_triplet_norm",
+   "edit": "`rw [sumMap_lof]` -> `rw [sumMap_lof n m r v]` with explicit arguments in each proof. The arguments are `n 0 0 v`, `1 1 1 (basisVector 0 0)`, `1 1 0 (basisVector 2 k)`, `0 0 0 (basisVector 0 0)`, `1 1 1 (basisVector 0 0)` and `1 1 0 (basisVector 2 0)`.",
+   "cause": "rw pattern instantiation not type-correct at implicit transparency (e.g. `Vec 0` vs `Vec (componentDegree 1 1 1)`), Lean/Meta/Check.lean:360",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+   "declaration": "coordinateInjection_equivariant",
+   "edit": "`rw [injection_equivariant]` -> `rw [injection_equivariant n m r (component_le_left n m r) (component_le_right n m r) U v]`",
+   "cause": "rw instantiation not type-correct at implicit transparency (Vec (componentDegree n m r) vs Vec (degree n m r)), Lean/Meta/Check.lean:360",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+   "declaration": "componentMatrix_adjoint_equivariant",
+   "edit": "removed `dsimp only at he`",
+   "cause": "RC2 already beta-reduces the type of `congrArg (fun A => ...) h`, so dsimp errored with 'made no progress'",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+   "declaration": "selfGram_scalar",
+   "edit": "`simpa [...] using he.symm` -> `using! he.symm`",
+   "cause": "RC2 simpa reducible close: crossIntertwiner application vs crossGram.mulVec are only default-transparency defeq (Lean/Elab/Tactic/Simpa.lean)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+   "declaration": "componentGramScalar_pos",
+   "edit": "`simpa only [map_zero] using he` -> `using! he`",
+   "cause": "RC2 simpa reducible close: `WithLp.ofLp (toLp ...)` vs `productCoordinates` are only default-transparency defeq",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+   "declaration": "zero_degree_coeff",
+   "edit": "`simp [right_scalar_coeff]` -> `exact (right_scalar_coeff 0 0 0).trans (by simp)`",
+   "cause": "RC2 simp cannot instantiate right_scalar_coeff: the goal's `0 : Fin (componentDegree 0 0 0 + 1)` is not reducibly `Fin (0 + 1)`. `exact` checks at default transparency.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+   "declaration": "raw_triplet_not_isometric",
+   "edit": "removed `dsimp only at he`",
+   "cause": "congrArg with a lambda is already beta-reduced in RC2; dsimp 'made no progress'",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+   "line": 693,
+   "summary": "A control the reviewed proposal required in this leaf was dropped without being reported: the general r=0 identification of symmetric polarization 'with the coefficient definition, not merely its dimension'. The promised link of the n=m=1 images to the existing SU2PolynomialRepresentation singlet and triplet inclusion is also not proved in this leaf.",
+   "evidence": "reviewed-proposal.md, under 'Controls required in the same leaf', lists 'r=0: identify the actual symmetric polarization with the coefficient definition', 'giving the existing genuine singlet up to its explicit positive sqrt(2) normalization' and 'half this injection recovers the reviewed triplet inclusion'. The source has only raw coefficient tables: singlet_entries (line 677) and triplet_entries (line 693) for n=m=1, plus polarization_zero and polarization_top, which handle only the b=0 and b=n scalar-factor cases. No theorem mentions SU2PolynomialRepresentation.singlet, uncouple or tripletAction, and none gives a general r=0 symmetrization formula. report.md lists its controls without noting the omission. The singlet/triplet link is later supplied by SU2PolynomialUnitaryClebschGordan.fundamental_uncouple; the general r=0 item never is."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+   "line": 115,
+   "summary": "The report says 'Every weight is positive' and the proposal promised to 'Prove every s(n,k)>0', but no theorem states positivity of scale. Only scale_ne_zero, scale_sq and star_scale are proved; positivity holds only because of how scale is defined.",
+   "evidence": "`def scale (n) (k) : ℂ := (Real.sqrt (n.choose k : ℝ) : ℂ)` carries the docstring 'Positive binomial square-root weights'. The guarded lemmas give ≠ 0, square = choose, and self-conjugacy. No `0 < (scale n k).re` or equivalent statement exists. reviewed-proposal.md: 'Prove every s(n,k)>0'. report.md: 'Every weight is positive.' The unitarity proof does not need positivity, so this is wording drift, not a mathematical gap. By contrast, the downstream UnitaryCG file does prove normalizationFactor_re_pos."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+   "line": 436,
+   "summary": "normalized_norm_positive_control is just an instance of the theorem it is meant to control. It rewrites with euclideanAction_inner and never computes the normalized image, so it cannot fail independently of that theorem.",
+   "evidence": "The proof is `rw [euclideanAction_inner]; norm_num [EuclideanSpace.inner_toLp_toLp, ...]`, which reduces the goal to ⟨e0,e0⟩ = 1. The report presents it as the normalized counterpart of the raw 913/625 control: 'Its normalized Hilbert-space action preserves the unit vector's squared norm exactly.' That sentence is true, but the explicit image (9/25, -24/(25*sqrt2), 16/25) from the proposal is never computed. The raw negative control (raw_mixer_control, raw_norm_negative_control) is computed independently and is fine."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "line": 572,
+   "summary": "For the left scalar factor (n=0), the proposal's control that both scalar-factor maps 'give the exact standard scalar-unit tensor inclusions' is proved only as a Gram norm. The coefficient identity is proved only for the right factor, and the report does not mention the asymmetry.",
+   "evidence": "right_scalar_coeff (line 587) proves the cgMatrix n 0 coefficients equal the identity. For the left factor there is only left_scalar_gram (line 572): componentGramScalar 0 m 0 = 1. There is no cgMatrix 0 m coefficient theorem. reviewed-proposal.md: 'Both scalar-factor maps have c=1 and give the exact standard scalar-unit tensor inclusions'. report.md says 'Both scalar-factor Gram norms are one in every degree', which is accurate but narrower. The left identity follows easily from left_scalar_gram plus the CG file's normalized_zero_left, so the gap is small."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "line": 422,
+   "summary": "Two short names now mean different things in different namespaces. `coupledAction` is defined in both SU2PolynomialRepresentation (singlet-first, 4-dim) and SU2PolynomialUnitaryClebschGordan (degree-first block action). `SU2` in SU2PolynomialRepresentation (PhysProof's subtype SpecialUnitaryGroup 2) also clashes with `SU2` in PhysProof.SpecialUnitaryQuaternionAction (Mathlib's Matrix.specialUnitaryGroup). No meaning changes today, but any downstream file opening both namespaces gets an ambiguous identifier.",
+   "evidence": "SU2PolynomialRepresentation.lean:395 `def coupledAction (U : SU2) (c : CoupledVec) : CoupledVec`. SU2PolynomialUnitaryClebschGordan.lean:422 `def coupledAction (n m : ℕ) (U : SU2) (v : CoupledIndex n m → ℂ)`. The UnitaryCG file opens SU2PolynomialRepresentation, but inside its own namespace the local name takes precedence (resolveUsingNamespace runs before open declarations), and no use precedes line 422, so the file's meaning is unaffected. SU2PolynomialRepresentation.lean:22 `abbrev SU2 := SpecialUnitaryGroup 2`. SpecialUnitaryQuaternionAction.lean:22 `abbrev SU2 := Matrix.specialUnitaryGroup (Fin 2) ℂ`. These are distinct types, related only through MatrixLieGroup.nativeHomeomorph."
+  }
+ ],
+ "port_verifier_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean, SU2PolynomialUnitarity.lean, SU2PolynomialTensorIntertwiners.lean",
+   "declaration": "action_apply, action_apply_sum, continuous_coefficient, coeff_pair, coeff_bar, coeff_weighted_pair, highestProjection_coeff, highest_image_coefficient, entries_rawInjection, entries_injection, entries_injection_basis",
+   "task": "su2 port",
+   "summary": "The edits are not all proof-only. 11 theorem headers were rewritten from `coeff A B` to `(B).coeff A`. The change is forced by Mathlib, the porter disclosed it (header_touched=true), and I found no change in meaning. Under honesty rule 2 the integrator still has to sign it off.",
+   "evidence": "In RC2 Mathlib, MvPolynomial is `abbrev ... := AddMonoidAlgebra R (σ →₀ ℕ)` (Mathlib/Algebra/MvPolynomial/Basic.lean:80). AddMonoidAlgebra is now a structure whose only field is `coeff : M →₀ R` (Mathlib/Algebra/MonoidAlgebra/Defs.lean:61-69). Grepping Mathlib/Algebra/MvPolynomial and Mathlib/RingTheory/MvPolynomial finds no def, abbrev or alias named `MvPolynomial.coeff`. Grepping PhysProof finds no `Poly.coeff`, `BiPoly.coeff` or `MvPolynomial.coeff` that could capture the dot notation. I matched each header's arguments by hand. For example, coeff_pair was `coeff d (coeff e (pair p q)) = coeff d p * coeff e q` and is now `((pair p q).coeff e).coeff d = p.coeff d * q.coeff e`: inner and outer indices, operator precedence and the `/ (scale..)` factors are all preserved. In a scratch file (verify/elab_check.lean, exit 0) I printed the elaborated headers and proved two anchors: `(monomial d c : Poly).coeff d = c` and `= 0` at e ≠ d. So `.coeff` is the monomial coefficient, the same thing the 4.30 `MvPolynomial.coeff` returned. The @[simp] attribute on coeff_bar is unchanged. No binder, universe or hypothesis changed."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean, SU2PolynomialUnitarity.lean, SU2PolynomialTensorIntertwiners.lean",
+   "declaration": "decode (toFun), rawMatrix, biHomogeneous (carrier), biDecode (toFun)",
+   "task": "su2 port",
+   "summary": "Four definition bodies (data) changed in the same way, from `coeff A B` to `(B).coeff A`. The porter disclosed this. Each body still denotes the same function or set.",
+   "evidence": "Diff lines: Representation:67 `p.val.coeff (exponent n k)`, Unitarity:86 `(substitute U.val (monomialVector n k).val).coeff (exponent n i)`, TensorIntertwiners:23 `∀ e, (p.coeff e).IsHomogeneous n`, TensorIntertwiners:54 `(p.val.coeff (exponent m j)).coeff (exponent n i)`. In each, the index order (outer index exponent m j, inner index exponent n i) matches the original. `#print` of all four in elab_check.out shows the expected bodies. These checks pass: `decode n p k = p.val.coeff (exponent n k) := rfl` and `p ∈ biHomogeneous n m ↔ (p.IsHomogeneous m ∧ ∀ e, (p.coeff e).IsHomogeneous n) := Iff.rfl`. The map_add', map_smul', zero_mem', add_mem' and smul_mem' fields are unchanged."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+   "line": 611,
+   "declaration": "raw_zero_right",
+   "task": "su2 port",
+   "summary": "The edit to raw_zero_right, which adds explicit rw arguments, makes the line 101 characters long. That triggers a new longLine linter warning. The edits table does not mention it.",
+   "evidence": "build-final.log:24814 reads `warning: ...SU2PolynomialTensorIntertwiners.lean:611:100: This line exceeds the 100 character limit`. awk gives line 611 a length of 101. The original line `rw [tensorCoordinates_rawInjection, tensorCoordinates_tmul,` was short."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+   "line": 453,
+   "declaration": "triplet_quarterTurn",
+   "task": "su2 port",
+   "summary": "The added `rw [tripletAction, action_two]` makes the arguments `tripletAction` and `action_two` in the following simp redundant. This produces two new unusedSimpArgs warnings, which the porter did not clean up or report.",
+   "evidence": "build-final.log:24619 and 24626 read `Representation.lean:453:10` and `453:25: This simp argument is unused: tripletAction / action_two`. Line 453 is `simp [tripletAction, action_two, normalize, denormalize, SpecialUnitaryGroup.SU2.pauliJ]`, which follows the new rw at line 450. This is cosmetic: the proof still closes."
+  }
+ ]
+}

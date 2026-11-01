@@ -1,0 +1,136 @@
+{
+ "read_at_utc": "2026-11-01T03:33:08Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "su2-polynomial-representation-2026-10-27",
+   "owner": "Codex su4_kernel proof worker",
+   "state": "submitted",
+   "branch": "codex/su2-polynomial-representation-2026-10-27",
+   "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+   "head": "0350c5614ccb1576d91478b5dc0647094970de5a",
+   "tree": "a973abce089a4d6a890385676bea7108d9b4d96c",
+   "scopes": [
+    "META/su2-polynomial-representation-2026-10-27",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-representation-2026-10-27",
+   "evidence_paths": [
+    "META/su2-polynomial-representation-2026-10-27/validation.json",
+    "META/su2-polynomial-representation-2026-10-27/peer-review.json",
+    "META/su2-polynomial-representation-2026-10-27/report.md"
+   ]
+  },
+  {
+   "task": "su2-polynomial-irreducibility-2026-10-27",
+   "owner": "Codex su4_kernel proof worker",
+   "state": "submitted",
+   "branch": "codex/su2-polynomial-irreducibility-2026-10-27",
+   "base": "0350c5614ccb1576d91478b5dc0647094970de5a",
+   "head": "3c8e92d23b1086ac40640cdba9a2beb16812dd49",
+   "tree": "df0ed03dd79da3bfc98769cd9e95b47e9b5518e8",
+   "scopes": [
+    "META/su2-polynomial-irreducibility-2026-10-27",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean"
+   ],
+   "dependencies": [
+    "su2-polynomial-representation-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-irreducibility-2026-10-27",
+   "evidence_paths": [
+    "META/su2-polynomial-irreducibility-2026-10-27/validation.json",
+    "META/su2-polynomial-irreducibility-2026-10-27/peer-review.json",
+    "META/su2-polynomial-irreducibility-2026-10-27/report.md"
+   ]
+  },
+  {
+   "task": "su2-polynomial-unitarity-2026-10-27",
+   "owner": "Codex su4_kernel proof worker",
+   "state": "submitted",
+   "branch": "codex/su2-polynomial-unitarity-2026-10-27",
+   "base": "3c8e92d23b1086ac40640cdba9a2beb16812dd49",
+   "head": "2ee9992f22d56ad25c74cf3b80da4f5a2a9facf7",
+   "tree": "0632d7490a7ae553a8b1a1c22ab42f680951d10e",
+   "scopes": [
+    "META/su2-polynomial-unitarity-2026-10-27",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean"
+   ],
+   "dependencies": [
+    "su2-polynomial-irreducibility-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-unitarity-2026-10-27",
+   "evidence_paths": [
+    "META/su2-polynomial-unitarity-2026-10-27/validation.json",
+    "META/su2-polynomial-unitarity-2026-10-27/report.md",
+    "META/su2-polynomial-unitarity-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "su2-polynomial-tensor-intertwiners-2026-10-27",
+   "owner": "Codex su4_kernel proof worker",
+   "state": "submitted",
+   "branch": "codex/su2-polynomial-tensor-intertwiners-2026-10-27",
+   "base": "2ee9992f22d56ad25c74cf3b80da4f5a2a9facf7",
+   "head": "5b250bf99ec174b7f67a89da62ff8891fbca707d",
+   "tree": "b2a2ab2f052a78ec4cf356df7c41d1df9321208d",
+   "scopes": [
+    "META/su2-polynomial-tensor-intertwiners-2026-10-27",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean"
+   ],
+   "dependencies": [
+    "su2-polynomial-unitarity-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-tensor-intertwiners-2026-10-27",
+   "evidence_paths": [
+    "META/su2-polynomial-tensor-intertwiners-2026-10-27/validation.json",
+    "META/su2-polynomial-tensor-intertwiners-2026-10-27/report.md",
+    "META/su2-polynomial-tensor-intertwiners-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "su2-polynomial-clebsch-gordan-2026-10-27",
+   "owner": "Codex su4_kernel proof worker",
+   "state": "submitted",
+   "branch": "codex/su2-polynomial-clebsch-gordan-2026-10-27",
+   "base": "5b250bf99ec174b7f67a89da62ff8891fbca707d",
+   "head": "b4eeb89d03969d0ff0336bbeb76fdd5afb7b633f",
+   "tree": "0a533650a8076d6dc97b00425833444290a355b7",
+   "scopes": [
+    "META/su2-polynomial-clebsch-gordan-2026-10-27",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean"
+   ],
+   "dependencies": [
+    "su2-polynomial-tensor-intertwiners-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27",
+   "evidence_paths": [
+    "META/su2-polynomial-clebsch-gordan-2026-10-27/validation.json",
+    "META/su2-polynomial-clebsch-gordan-2026-10-27/report.md",
+    "META/su2-polynomial-clebsch-gordan-2026-10-27/peer-review.json"
+   ]
+  },
+  {
+   "task": "su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+   "owner": "Codex su4_kernel proof worker",
+   "state": "submitted",
+   "branch": "codex/su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+   "base": "b4eeb89d03969d0ff0336bbeb76fdd5afb7b633f",
+   "head": "d4cb795a585601d868be0a717bf5893d8746fb1f",
+   "tree": "5e22bb857efd216e908a990dae1a5d206ef2e104",
+   "scopes": [
+    "META/su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+   ],
+   "dependencies": [
+    "su2-polynomial-clebsch-gordan-2026-10-27"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+   "evidence_paths": [
+    "META/su2-polynomial-unitary-clebsch-gordan-2026-10-27/validation.json",
+    "META/su2-polynomial-unitary-clebsch-gordan-2026-10-27/report.md",
+    "META/su2-polynomial-unitary-clebsch-gordan-2026-10-27/peer-review.json"
+   ]
+  }
+ ]
+}

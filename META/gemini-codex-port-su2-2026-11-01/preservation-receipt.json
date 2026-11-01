@@ -1,0 +1,652 @@
+{
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761",
+ "original_revision": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "ported_dump": "dump-rc2-ported.jsonl",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "modules": {
+  "PhysProof.Algebra.LieGroup.SU2PolynomialClebschGordan": {
+   "source_sha256": "c31b64826e55dffd2a363c76abfbe2af88d59ee6482e766e3a30cf3aa17038e9",
+   "original_sha256": "4bbc6d0685f713ab018f9b68b3885c99d0adb6e0444c9e4849b8750e90e74264",
+   "source_identical": false,
+   "declarations": {
+    "ported": 49,
+    "rc2_original": 49,
+    "v430": 49,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialClebschGordan.componentInjection_injective",
+    "PhysProof.SU2PolynomialClebschGordan.component_dimension_sum",
+    "PhysProof.SU2PolynomialClebschGordan.fundamental_singlet",
+    "PhysProof.SU2PolynomialClebschGordan.fundamental_singlet_norm",
+    "PhysProof.SU2PolynomialClebschGordan.fundamental_triplet",
+    "PhysProof.SU2PolynomialClebschGordan.fundamental_triplet_norm",
+    "PhysProof.SU2PolynomialClebschGordan.right_scalar_control",
+    "PhysProof.SU2PolynomialClebschGordan.sumMap_injective",
+    "PhysProof.SU2PolynomialClebschGordan.zero_product_nonzero"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 48,
+   "header_diffs": [],
+   "guards": {
+    "original": 48,
+    "ported": 48,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.SU2PolynomialIrreducibility": {
+   "source_sha256": "528bfa34ed1459e927c80428ae80a5b862a3588cd82008ed17ff2988d4b512cd",
+   "original_sha256": "528bfa34ed1459e927c80428ae80a5b862a3588cd82008ed17ff2988d4b512cd",
+   "source_identical": true,
+   "declarations": {
+    "ported": 40,
+    "rc2_original": 40,
+    "v430": 40,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialIrreducibility.mixer_highest_to_all"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 37,
+   "header_diffs": [],
+   "guards": {
+    "original": 35,
+    "ported": 35,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 9,
+    "ported": 9,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation": {
+   "source_sha256": "13a84a7582eab21900952e490afe3c3b654c5c712e0a74fb7d5c0dbee32f9e32",
+   "original_sha256": "e9876a932629f8dd86bbdb95f0982d3bfd257d527a18ade9bd6a2eefaf5eacfc",
+   "source_identical": false,
+   "declarations": {
+    "ported": 95,
+    "rc2_original": 94,
+    "v430": 95,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.SU2PolynomialRepresentation.action_apply",
+    "PhysProof.SU2PolynomialRepresentation.action_apply_sum"
+   ],
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.SU2PolynomialRepresentation.decode"
+   ],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialRepresentation.decode"
+   ],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialRepresentation.action_apply_sum",
+    "PhysProof.SU2PolynomialRepresentation.action_of_diagonal",
+    "PhysProof.SU2PolynomialRepresentation.action_one_degree",
+    "PhysProof.SU2PolynomialRepresentation.action_zero_degree",
+    "PhysProof.SU2PolynomialRepresentation.continuous_action",
+    "PhysProof.SU2PolynomialRepresentation.decode",
+    "PhysProof.SU2PolynomialRepresentation.decode_encode",
+    "PhysProof.SU2PolynomialRepresentation.encode_decode",
+    "PhysProof.SU2PolynomialRepresentation.substitute_homogeneous",
+    "PhysProof.SU2PolynomialRepresentation.triplet_quarterTurn"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.SU2PolynomialRepresentation.action_apply",
+    "PhysProof.SU2PolynomialRepresentation.action_apply_sum",
+    "PhysProof.SU2PolynomialRepresentation.decode.eq_1"
+   ],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [
+    "PhysProof.SU2PolynomialRepresentation.continuous_coefficient"
+   ],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [
+    "PhysProof.SU2PolynomialRepresentation.action_apply",
+    "PhysProof.SU2PolynomialRepresentation.action_apply_sum",
+    "PhysProof.SU2PolynomialRepresentation.continuous_coefficient"
+   ],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": false,
+   "declaration_header_count": 79,
+   "header_diffs": [
+    {
+     "original": "theorem action_apply (n : ℕ) (U : SU2) (v : Vec n) (k : Fin (n + 1)) : action n U v k = coeff (exponent n k) (substitute U.val (encode n v).val)",
+     "ported": "theorem action_apply (n : ℕ) (U : SU2) (v : Vec n) (k : Fin (n + 1)) : action n U v k = (substitute U.val (encode n v).val).coeff (exponent n k)"
+    },
+    {
+     "original": "theorem action_apply_sum (n : ℕ) (U : SU2) (v : Vec n) (k : Fin (n + 1)) : action n U v k = ∑ j : Fin (n + 1), v j * coeff (exponent n k) (substitute U.val (monomialVector n j).val)",
+     "ported": "theorem action_apply_sum (n : ℕ) (U : SU2) (v : Vec n) (k : Fin (n + 1)) : action n U v k = ∑ j : Fin (n + 1), v j * (substitute U.val (monomialVector n j).val).coeff (exponent n k)"
+    },
+    {
+     "original": "theorem continuous_coefficient (p : Poly) (d : Fin 2 →₀ ℕ) : Continuous (fun A : Matrix (Fin 2) (Fin 2) ℂ => coeff d (substitute A p))",
+     "ported": "theorem continuous_coefficient (p : Poly) (d : Fin 2 →₀ ℕ) : Continuous (fun A : Matrix (Fin 2) (Fin 2) ℂ => (substitute A p).coeff d)"
+    }
+   ],
+   "guards": {
+    "original": 79,
+    "ported": 79,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": false,
+   "preserved": false
+  },
+  "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners": {
+   "source_sha256": "9c9b41a745c1bd76a78d2c2cb0027522c9c409ae118537b3edf29071458d98f8",
+   "original_sha256": "591a4322e75747951c1aacd4963e3a7811ff268205052996e5540f2123b67733",
+   "source_identical": false,
+   "declarations": {
+    "ported": 106,
+    "rc2_original": 104,
+    "v430": 106,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection_basis",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_rawInjection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.highest_image_coefficient"
+   ],
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.SU2PolynomialTensorIntertwiners.biDecode",
+    "PhysProof.SU2PolynomialTensorIntertwiners.biHomogeneous"
+   ],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialTensorIntertwiners.biDecode",
+    "PhysProof.SU2PolynomialTensorIntertwiners.biHomogeneous"
+   ],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialTensorIntertwiners.biDecode",
+    "PhysProof.SU2PolynomialTensorIntertwiners.biDecode_biEncode",
+    "PhysProof.SU2PolynomialTensorIntertwiners.biEncode_biDecode",
+    "PhysProof.SU2PolynomialTensorIntertwiners.biEncode_coe",
+    "PhysProof.SU2PolynomialTensorIntertwiners.biHomogeneous",
+    "PhysProof.SU2PolynomialTensorIntertwiners.bi_mul",
+    "PhysProof.SU2PolynomialTensorIntertwiners.bi_one",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection_basis",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_rawInjection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.highest_image_coefficient",
+    "PhysProof.SU2PolynomialTensorIntertwiners.pair_mem",
+    "PhysProof.SU2PolynomialTensorIntertwiners.rawPolynomialMap_mem",
+    "PhysProof.SU2PolynomialTensorIntertwiners.raw_zero_right",
+    "PhysProof.SU2PolynomialTensorIntertwiners.singlet_entries",
+    "PhysProof.SU2PolynomialTensorIntertwiners.tensorCoordinates_tmul",
+    "PhysProof.SU2PolynomialTensorIntertwiners.triplet_entries",
+    "PhysProof.SU2PolynomialTensorIntertwiners.weightedSeries_mul",
+    "PhysProof.SU2PolynomialTensorIntertwiners.zero_right"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.SU2PolynomialTensorIntertwiners.biDecode.eq_1",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection_basis",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_rawInjection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.highest_image_coefficient"
+   ],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [
+    "PhysProof.SU2PolynomialTensorIntertwiners.highestProjection_coeff",
+    "PhysProof.SU2PolynomialTensorIntertwiners.injection_injective"
+   ],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection_basis",
+    "PhysProof.SU2PolynomialTensorIntertwiners.entries_rawInjection",
+    "PhysProof.SU2PolynomialTensorIntertwiners.highestProjection_coeff",
+    "PhysProof.SU2PolynomialTensorIntertwiners.highest_image_coefficient"
+   ],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": false,
+   "declaration_header_count": 88,
+   "header_diffs": [
+    {
+     "original": "theorem highestProjection_coeff (n m : ℕ) (p : BiHomogeneous n m) (e : Fin 2 →₀ ℕ) : coeff e (highestProjection p.val) = coeff (exponent n 0) (coeff e p.val)",
+     "ported": "theorem highestProjection_coeff (n m : ℕ) (p : BiHomogeneous n m) (e : Fin 2 →₀ ℕ) : (highestProjection p.val).coeff e = (p.val.coeff e).coeff (exponent n 0)"
+    },
+    {
+     "original": "theorem highest_image_coefficient (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) : coeff (exponent n 0) (coeff (exponent m ⟨r, by omega⟩) (rawPolynomialMap n m r (SU2PolynomialIrreducibility.basisVector (degree n m r) 0))) = ((degree n m r).choose (m-r) : ℂ)",
+     "ported": "theorem highest_image_coefficient (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) : ((rawPolynomialMap n m r (SU2PolynomialIrreducibility.basisVector (degree n m r) 0)).coeff (exponent m ⟨r, by omega⟩)).coeff (exponent n 0) = ((degree n m r).choose (m-r) : ℂ)"
+    },
+    {
+     "original": "theorem entries_rawInjection (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : Vec (degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)) : entries n m (rawInjection n m r hn hm v) j i = coeff (exponent n i) (coeff (exponent m j) (rawPolynomialMap n m r v))",
+     "ported": "theorem entries_rawInjection (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : Vec (degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)) : entries n m (rawInjection n m r hn hm v) j i = ((rawPolynomialMap n m r v).coeff (exponent m j)).coeff (exponent n i)"
+    },
+    {
+     "original": "theorem entries_injection (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : Vec (degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)) : entries n m (injection n m r hn hm v) j i = coeff (exponent n i) (coeff (exponent m j) (rawPolynomialMap n m r (normalization (degree n m r) v))) / (scale n i * scale m j)",
+     "ported": "theorem entries_injection (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : Vec (degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)) : entries n m (injection n m r hn hm v) j i = ((rawPolynomialMap n m r (normalization (degree n m r) v)).coeff (exponent m j)).coeff (exponent n i) / (scale n i * scale m j)"
+    },
+    {
+     "original": "theorem entries_injection_basis (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (k : Fin (degree n m r + 1)) (i : Fin (n + 1)) (j : Fin (m + 1)) : entries n m (injection n m r hn hm (SU2PolynomialIrreducibility.basisVector (degree n m r) k)) j i = scale (degree n m r) k * coeff (exponent n i) (coeff (exponent m j) (delta^r * polarization (m-r) (monomialVector (degree n m r) k).val)) / (scale n i * scale m j)",
+     "ported": "theorem entries_injection_basis (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (k : Fin (degree n m r + 1)) (i : Fin (n + 1)) (j : Fin (m + 1)) : entries n m (injection n m r hn hm (SU2PolynomialIrreducibility.basisVector (degree n m r) k)) j i = scale (degree n m r) k * ((delta^r * polarization (m-r) (monomialVector (degree n m r) k).val).coeff (exponent m j)).coeff (exponent n i) / (scale n i * scale m j)"
+    }
+   ],
+   "guards": {
+    "original": 88,
+    "ported": 88,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": false,
+   "preserved": false
+  },
+  "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity": {
+   "source_sha256": "1085768d67beda92de2a545ecbf10f82e584a252f060016e21e754ed1007063e",
+   "original_sha256": "2ede5b479ed10221fd5edeb307a92d27f2195d953dd8eff8124d9a859447e6e7",
+   "source_identical": false,
+   "declarations": {
+    "ported": 64,
+    "rc2_original": 63,
+    "v430": 64,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.SU2PolynomialUnitarity.coeff_bar",
+    "PhysProof.SU2PolynomialUnitarity.coeff_weighted_pair"
+   ],
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.SU2PolynomialUnitarity.rawMatrix"
+   ],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialUnitarity.rawMatrix"
+   ],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialUnitarity.coeff_bar",
+    "PhysProof.SU2PolynomialUnitarity.coeff_weighted_pair",
+    "PhysProof.SU2PolynomialUnitarity.continuous_euclideanAction",
+    "PhysProof.SU2PolynomialUnitarity.continuous_normalizedAction",
+    "PhysProof.SU2PolynomialUnitarity.continuous_normalizedMatrix",
+    "PhysProof.SU2PolynomialUnitarity.degree_two_control",
+    "PhysProof.SU2PolynomialUnitarity.normalizedAction_matrix",
+    "PhysProof.SU2PolynomialUnitarity.rawMatrix",
+    "PhysProof.SU2PolynomialUnitarity.raw_mixer_control",
+    "PhysProof.SU2PolynomialUnitarity.weighted_gram"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.SU2PolynomialUnitarity.coeff_bar",
+    "PhysProof.SU2PolynomialUnitarity.coeff_weighted_pair",
+    "PhysProof.SU2PolynomialUnitarity.rawMatrix.eq_1"
+   ],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [
+    "PhysProof.SU2PolynomialUnitarity.coeff_pair"
+   ],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [
+    "PhysProof.SU2PolynomialUnitarity.coeff_bar",
+    "PhysProof.SU2PolynomialUnitarity.coeff_pair",
+    "PhysProof.SU2PolynomialUnitarity.coeff_weighted_pair"
+   ],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": false,
+   "declaration_header_count": 60,
+   "header_diffs": [
+    {
+     "original": "theorem coeff_pair (p q : Poly) (d e : Fin 2 →₀ ℕ) : coeff d (coeff e (pair p q)) = coeff d p * coeff e q",
+     "ported": "theorem coeff_pair (p q : Poly) (d e : Fin 2 →₀ ℕ) : ((pair p q).coeff e).coeff d = p.coeff d * q.coeff e"
+    },
+    {
+     "original": "theorem coeff_bar (p : Poly) (d : Fin 2 →₀ ℕ) : coeff d (bar p) = starRingEnd ℂ (coeff d p)",
+     "ported": "theorem coeff_bar (p : Poly) (d : Fin 2 →₀ ℕ) : (bar p).coeff d = starRingEnd ℂ (p.coeff d)"
+    },
+    {
+     "original": "theorem coeff_weighted_pair (a : ℂ) (p q : Poly) (d e : Fin 2 →₀ ℕ) : coeff d (coeff e (C (C a) * pair p q)) = a * coeff d p * coeff e q",
+     "ported": "theorem coeff_weighted_pair (a : ℂ) (p q : Poly) (d e : Fin 2 →₀ ℕ) : ((C (C a) * pair p q).coeff e).coeff d = a * p.coeff d * q.coeff e"
+    }
+   ],
+   "guards": {
+    "original": 57,
+    "ported": 57,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 9,
+    "ported": 9,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": false,
+   "preserved": false
+  },
+  "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan": {
+   "source_sha256": "12832099e70cdda1288fbc30316ba224937e448ab652ecd5b816a28daae4a7d8",
+   "original_sha256": "4b4dd04ef9ac22d54e1b12ad63798428118b11a14aaaeea3c5908a96e2c94459",
+   "source_identical": false,
+   "declarations": {
+    "ported": 81,
+    "rc2_original": 81,
+    "v430": 81,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.SU2PolynomialUnitaryClebschGordan.componentGramScalar_pos",
+    "PhysProof.SU2PolynomialUnitaryClebschGordan.componentMatrix_adjoint_equivariant",
+    "PhysProof.SU2PolynomialUnitaryClebschGordan.coordinateInjection_equivariant",
+    "PhysProof.SU2PolynomialUnitaryClebschGordan.raw_triplet_not_isometric",
+    "PhysProof.SU2PolynomialUnitaryClebschGordan.selfGram_scalar",
+    "PhysProof.SU2PolynomialUnitaryClebschGordan.zero_degree_coeff"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 73,
+   "header_diffs": [],
+   "guards": {
+    "original": 73,
+    "ported": 73,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 12,
+    "ported": 12,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  }
+ },
+ "all_preserved": false
+}

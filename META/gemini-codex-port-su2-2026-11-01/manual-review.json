@@ -1,0 +1,261 @@
+{
+ "batch": "su2",
+ "cause": "MvPolynomial coeff argument order (AddMonoidAlgebra.coeff, Mathlib/Algebra/MvPolynomial/Basic.lean:99-538)",
+ "reviewer": "Claude Code worker (Opus 5.5), Codex RC2 port thread",
+ "modules": {
+  "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation": {
+   "verdict": "statements preserved after manual review",
+   "pp_types_identical_to_v430": false,
+   "headers_identical": false,
+   "guards_byte_identical": true,
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "declarations": [
+    {
+     "name": "PhysProof.SU2PolynomialRepresentation.action_apply",
+     "v430_type": "∀ (n : ℕ) (U : PhysProof.SU2PolynomialRepresentation.SU2) (v : PhysProof.SU2PolynomialRepresentation.Vec n) (k : Fin (n + 1)), (PhysProof.SU2PolynomialRepresentation.action n U) v k = MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent n k) ((PhysProof.SU2PolynomialRepresentation.substitute ↑U) ↑((PhysProof.SU2PolynomialRepresentation.encode n) v))",
+     "rc2_original_type": "∀ (n : ℕ) (U : PhysProof.SU2PolynomialRepresentation.SU2) (v : PhysProof.SU2PolynomialRepresentation.Vec n) (k : Fin (n + 1)), (PhysProof.SU2PolynomialRepresentation.action n U) v k = sorry",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": false,
+     "ported_type": "∀ (n : ℕ) (U : PhysProof.SU2PolynomialRepresentation.SU2) (v : PhysProof.SU2PolynomialRepresentation.Vec n) (k : Fin (n + 1)), (PhysProof.SU2PolynomialRepresentation.action n U) v k = ((PhysProof.SU2PolynomialRepresentation.substitute ↑U) ↑((PhysProof.SU2PolynomialRepresentation.encode n) v)).coeff (PhysProof.SU2PolynomialRepresentation.exponent n k)"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialRepresentation.action_apply_sum",
+     "v430_type": "∀ (n : ℕ) (U : PhysProof.SU2PolynomialRepresentation.SU2) (v : PhysProof.SU2PolynomialRepresentation.Vec n) (k : Fin (n + 1)), (PhysProof.SU2PolynomialRepresentation.action n U) v k = ∑ j, v j * MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent n k) ((PhysProof.SU2PolynomialRepresentation.substitute ↑U) ↑(PhysProof.SU2PolynomialRepresentation.monomialVector n j))",
+     "rc2_original_type": "∀ (n : ℕ) (U : PhysProof.SU2PolynomialRepresentation.SU2) (v : PhysProof.SU2PolynomialRepresentation.Vec n) (k : Fin (n + 1)), (PhysProof.SU2PolynomialRepresentation.action n U) v k = ∑ j, v j * sorry",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (n : ℕ) (U : PhysProof.SU2PolynomialRepresentation.SU2) (v : PhysProof.SU2PolynomialRepresentation.Vec n) (k : Fin (n + 1)), (PhysProof.SU2PolynomialRepresentation.action n U) v k = ∑ j, v j * ((PhysProof.SU2PolynomialRepresentation.substitute ↑U) ↑(PhysProof.SU2PolynomialRepresentation.monomialVector n j)).coeff (PhysProof.SU2PolynomialRepresentation.exponent n k)"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialRepresentation.continuous_coefficient",
+     "v430_type": "∀ (p : PhysProof.SU2PolynomialRepresentation.Poly) (d : Fin 2 →₀ ℕ), Continuous fun A => MvPolynomial.coeff d ((PhysProof.SU2PolynomialRepresentation.substitute A) p)",
+     "rc2_original_type": null,
+     "rc2_original_type_has_sorry": null,
+     "rc2_original_value_has_sorry": null,
+     "ported_type": "∀ (p : PhysProof.SU2PolynomialRepresentation.Poly) (d : Fin 2 →₀ ℕ), Continuous fun A => ((PhysProof.SU2PolynomialRepresentation.substitute A) p).coeff d"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialRepresentation.decode",
+     "v430_type": "(n : ℕ) → ↥(PhysProof.SU2PolynomialRepresentation.Homogeneous n) →ₗ[ℂ] PhysProof.SU2PolynomialRepresentation.Vec n",
+     "rc2_original_type": "(n : ℕ) → ↥(PhysProof.SU2PolynomialRepresentation.Homogeneous n) →ₗ[ℂ] PhysProof.SU2PolynomialRepresentation.Vec n",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "(n : ℕ) → ↥(PhysProof.SU2PolynomialRepresentation.Homogeneous n) →ₗ[ℂ] PhysProof.SU2PolynomialRepresentation.Vec n"
+    }
+   ]
+  },
+  "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners": {
+   "verdict": "statements preserved after manual review",
+   "pp_types_identical_to_v430": false,
+   "headers_identical": false,
+   "guards_byte_identical": true,
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "declarations": [
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.biDecode",
+     "v430_type": "(n m : ℕ) → ↥(PhysProof.SU2PolynomialTensorIntertwiners.BiHomogeneous n m) →ₗ[ℂ] PhysProof.SU2PolynomialTensorIntertwiners.BiVec n m",
+     "rc2_original_type": "(n m : ℕ) → ↥(PhysProof.SU2PolynomialTensorIntertwiners.BiHomogeneous n m) →ₗ[ℂ] PhysProof.SU2PolynomialTensorIntertwiners.BiVec n m",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "(n m : ℕ) → ↥(PhysProof.SU2PolynomialTensorIntertwiners.BiHomogeneous n m) →ₗ[ℂ] PhysProof.SU2PolynomialTensorIntertwiners.BiVec n m"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.biHomogeneous",
+     "v430_type": "ℕ → ℕ → Submodule ℂ PhysProof.SU2PolynomialUnitarity.BiPoly",
+     "rc2_original_type": "ℕ → ℕ → Submodule ℂ PhysProof.SU2PolynomialUnitarity.BiPoly",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "ℕ → ℕ → Submodule ℂ PhysProof.SU2PolynomialUnitarity.BiPoly"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection",
+     "v430_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : PhysProof.SU2PolynomialRepresentation.Vec (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm) v) j i = MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent n i) (MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent m j) ((PhysProof.SU2PolynomialTensorIntertwiners.rawPolynomialMap n m r) ((PhysProof.SU2PolynomialUnitarity.normalization (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) v))) / (PhysProof.SU2PolynomialUnitarity.scale n i * PhysProof.SU2PolynomialUnitarity.scale m j)",
+     "rc2_original_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : PhysProof.SU2PolynomialRepresentation.Vec (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm) v) j i = sorry / (PhysProof.SU2PolynomialUnitarity.scale n i * PhysProof.SU2PolynomialUnitarity.scale m j)",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : PhysProof.SU2PolynomialRepresentation.Vec (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm) v) j i = (((PhysProof.SU2PolynomialTensorIntertwiners.rawPolynomialMap n m r) ((PhysProof.SU2PolynomialUnitarity.normalization (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) v)).coeff (PhysProof.SU2PolynomialRepresentation.exponent m j)).coeff (PhysProof.SU2PolynomialRepresentation.exponent n i) / (PhysProof.SU2PolynomialUnitarity.scale n i * PhysProof.SU2PolynomialUnitarity.scale m j)"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.entries_injection_basis",
+     "v430_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (k : Fin (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r + 1)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm) (PhysProof.SU2PolynomialIrreducibility.basisVector (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k)) j i = PhysProof.SU2PolynomialUnitarity.scale (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k * MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent n i) (MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent m j) (PhysProof.SU2PolynomialTensorIntertwiners.delta ^ r * (PhysProof.SU2PolynomialTensorIntertwiners.polarization (m - r)) ↑(PhysProof.SU2PolynomialRepresentation.monomialVector (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k))) / (PhysProof.SU2PolynomialUnitarity.scale n i * PhysProof.SU2PolynomialUnitarity.scale m j)",
+     "rc2_original_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (k : Fin (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r + 1)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm) (PhysProof.SU2PolynomialIrreducibility.basisVector (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k)) j i = PhysProof.SU2PolynomialUnitarity.scale (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k * sorry / (PhysProof.SU2PolynomialUnitarity.scale n i * PhysProof.SU2PolynomialUnitarity.scale m j)",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (k : Fin (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r + 1)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm) (PhysProof.SU2PolynomialIrreducibility.basisVector (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k)) j i = PhysProof.SU2PolynomialUnitarity.scale (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k * ((PhysProof.SU2PolynomialTensorIntertwiners.delta ^ r * (PhysProof.SU2PolynomialTensorIntertwiners.polarization (m - r)) ↑(PhysProof.SU2PolynomialRepresentation.monomialVector (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) k)).coeff (PhysProof.SU2PolynomialRepresentation.exponent m j)).coeff (PhysProof.SU2PolynomialRepresentation.exponent n i) / (PhysProof.SU2PolynomialUnitarity.scale n i * PhysProof.SU2PolynomialUnitarity.scale m j)"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.entries_rawInjection",
+     "v430_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : PhysProof.SU2PolynomialRepresentation.Vec (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.rawInjection n m r hn hm) v) j i = MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent n i) (MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent m j) ((PhysProof.SU2PolynomialTensorIntertwiners.rawPolynomialMap n m r) v))",
+     "rc2_original_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : PhysProof.SU2PolynomialRepresentation.Vec (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.rawInjection n m r hn hm) v) j i = sorry",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m) (v : PhysProof.SU2PolynomialRepresentation.Vec (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r)) (i : Fin (n + 1)) (j : Fin (m + 1)), (PhysProof.SU2PolynomialTensorIntertwiners.entries n m) ((PhysProof.SU2PolynomialTensorIntertwiners.rawInjection n m r hn hm) v) j i = (((PhysProof.SU2PolynomialTensorIntertwiners.rawPolynomialMap n m r) v).coeff (PhysProof.SU2PolynomialRepresentation.exponent m j)).coeff (PhysProof.SU2PolynomialRepresentation.exponent n i)"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.highestProjection_coeff",
+     "v430_type": "∀ (n m : ℕ) (p : ↥(PhysProof.SU2PolynomialTensorIntertwiners.BiHomogeneous n m)) (e : Fin 2 →₀ ℕ), MvPolynomial.coeff e (PhysProof.SU2PolynomialTensorIntertwiners.highestProjection ↑p) = MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent n 0) (MvPolynomial.coeff e ↑p)",
+     "rc2_original_type": null,
+     "rc2_original_type_has_sorry": null,
+     "rc2_original_value_has_sorry": null,
+     "ported_type": "∀ (n m : ℕ) (p : ↥(PhysProof.SU2PolynomialTensorIntertwiners.BiHomogeneous n m)) (e : Fin 2 →₀ ℕ), (PhysProof.SU2PolynomialTensorIntertwiners.highestProjection ↑p).coeff e = ((↑p).coeff e).coeff (PhysProof.SU2PolynomialRepresentation.exponent n 0)"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.highest_image_coefficient",
+     "v430_type": "∀ (n m r : ℕ), r ≤ n → ∀ (hm : r ≤ m), MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent n 0) (MvPolynomial.coeff (PhysProof.SU2PolynomialRepresentation.exponent m ⟨r, ⋯⟩) ((PhysProof.SU2PolynomialTensorIntertwiners.rawPolynomialMap n m r) (PhysProof.SU2PolynomialIrreducibility.basisVector (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) 0))) = ↑((PhysProof.SU2PolynomialTensorIntertwiners.degree n m r).choose (m - r))",
+     "rc2_original_type": "∀ (n m r : ℕ), r ≤ n → r ≤ m → sorry = ↑((PhysProof.SU2PolynomialTensorIntertwiners.degree n m r).choose (m - r))",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (n m r : ℕ), r ≤ n → ∀ (hm : r ≤ m), (((PhysProof.SU2PolynomialTensorIntertwiners.rawPolynomialMap n m r) (PhysProof.SU2PolynomialIrreducibility.basisVector (PhysProof.SU2PolynomialTensorIntertwiners.degree n m r) 0)).coeff (PhysProof.SU2PolynomialRepresentation.exponent m ⟨r, ⋯⟩)).coeff (PhysProof.SU2PolynomialRepresentation.exponent n 0) = ↑((PhysProof.SU2PolynomialTensorIntertwiners.degree n m r).choose (m - r))"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialTensorIntertwiners.injection_injective",
+     "v430_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m), Function.Injective ⇑(PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm)",
+     "rc2_original_type": null,
+     "rc2_original_type_has_sorry": null,
+     "rc2_original_value_has_sorry": null,
+     "ported_type": "∀ (n m r : ℕ) (hn : r ≤ n) (hm : r ≤ m), Function.Injective ⇑(PhysProof.SU2PolynomialTensorIntertwiners.injection n m r hn hm)"
+    }
+   ]
+  },
+  "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity": {
+   "verdict": "statements preserved after manual review",
+   "pp_types_identical_to_v430": false,
+   "headers_identical": false,
+   "guards_byte_identical": true,
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "declarations": [
+    {
+     "name": "PhysProof.SU2PolynomialUnitarity.coeff_bar",
+     "v430_type": "∀ (p : PhysProof.SU2PolynomialRepresentation.Poly) (d : Fin 2 →₀ ℕ), MvPolynomial.coeff d (PhysProof.SU2PolynomialUnitarity.bar p) = (starRingEnd ℂ) (MvPolynomial.coeff d p)",
+     "rc2_original_type": "∀ (p : PhysProof.SU2PolynomialRepresentation.Poly) (d : Fin 2 →₀ ℕ), sorry = (starRingEnd ℂ) sorry",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (p : PhysProof.SU2PolynomialRepresentation.Poly) (d : Fin 2 →₀ ℕ), (PhysProof.SU2PolynomialUnitarity.bar p).coeff d = (starRingEnd ℂ) (p.coeff d)"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialUnitarity.coeff_pair",
+     "v430_type": "∀ (p q : PhysProof.SU2PolynomialRepresentation.Poly) (d e : Fin 2 →₀ ℕ), MvPolynomial.coeff d (MvPolynomial.coeff e (PhysProof.SU2PolynomialUnitarity.pair p q)) = MvPolynomial.coeff d p * MvPolynomial.coeff e q",
+     "rc2_original_type": null,
+     "rc2_original_type_has_sorry": null,
+     "rc2_original_value_has_sorry": null,
+     "ported_type": "∀ (p q : PhysProof.SU2PolynomialRepresentation.Poly) (d e : Fin 2 →₀ ℕ), ((PhysProof.SU2PolynomialUnitarity.pair p q).coeff e).coeff d = p.coeff d * q.coeff e"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialUnitarity.coeff_weighted_pair",
+     "v430_type": "∀ (a : ℂ) (p q : PhysProof.SU2PolynomialRepresentation.Poly) (d e : Fin 2 →₀ ℕ), MvPolynomial.coeff d (MvPolynomial.coeff e (MvPolynomial.C (MvPolynomial.C a) * PhysProof.SU2PolynomialUnitarity.pair p q)) = a * MvPolynomial.coeff d p * MvPolynomial.coeff e q",
+     "rc2_original_type": "∀ (a : ℂ) (p q : PhysProof.SU2PolynomialRepresentation.Poly) (d e : Fin 2 →₀ ℕ), sorry = a * sorry * sorry",
+     "rc2_original_type_has_sorry": true,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "∀ (a : ℂ) (p q : PhysProof.SU2PolynomialRepresentation.Poly) (d e : Fin 2 →₀ ℕ), ((MvPolynomial.C (MvPolynomial.C a) * PhysProof.SU2PolynomialUnitarity.pair p q).coeff e).coeff d = a * p.coeff d * q.coeff e"
+    },
+    {
+     "name": "PhysProof.SU2PolynomialUnitarity.rawMatrix",
+     "v430_type": "(n : ℕ) → PhysProof.SU2PolynomialRepresentation.SU2 → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ",
+     "rc2_original_type": "(n : ℕ) → PhysProof.SU2PolynomialRepresentation.SU2 → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ",
+     "rc2_original_type_has_sorry": false,
+     "rc2_original_value_has_sorry": true,
+     "ported_type": "(n : ℕ) → PhysProof.SU2PolynomialRepresentation.SU2 → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ"
+    }
+   ]
+  }
+ }
+}
