@@ -44,7 +44,7 @@ def partialChart (a : ℝ) (i : Fin 4) (θ : UnitAddTorus (Fin 3)) : MinkowskiSp
   ∑ j, (a * torusSine (θ j)) • direction (i.succAbove j)
 
 theorem continuous_chart (a : ℝ) : Continuous (chart a) := by
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _
   exact (continuous_const.mul (continuous_torusSine.comp (continuous_apply i))).smul
     continuous_const
@@ -260,7 +260,7 @@ theorem hasFDerivAt_complexChart (a : ℝ) :
       (x := 0)).const_mul (2 * Real.pi)).csin.const_mul (a : ℂ)).smul_const
       (ofRealSpace (direction i))
   have hh := HasFDerivAt.fun_sum (u := Finset.univ) (fun i _ => h i)
-  convert hh using 1
+  convert! hh using 1
   ext z j
   simp [chartDerivative, directionLinear, ContinuousLinearMap.sum_apply,
     Finset.smul_sum, smul_smul, mul_assoc, mul_left_comm, mul_comm]
