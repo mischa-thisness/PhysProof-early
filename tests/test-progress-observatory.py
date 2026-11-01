@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 import subprocess
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/build-progress-observatory.py"
@@ -294,7 +295,7 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(result["evidence"]["build"]["status"],"unavailable")
             self.assertEqual(result["evidence"]["publication"]["status"],"unavailable")
 
-    def test_reviewed_scope_is_stale_after_source_change_even_with_fresh_census(self):
+    def test_reviewed_scope_is_stale_and_unbound_census_is_unknown(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/"PhysProof").mkdir();(root/"data").mkdir()
             source=root/"PhysProof/M.lean"
@@ -304,7 +305,7 @@ class ProgressTests(unittest.TestCase):
                 subprocess.run(["git","-C",str(root),*args],check=True,capture_output=True)
             rev=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"]).decode().strip()
             source.write_text("namespace PhysProof\nvariable (h : True)\ninclude h\ntheorem result : True := h\nend PhysProof\n")
-            c=self.census({"PhysProof.result":["ax"]});c["lean_max_mtime"]=max(source.stat().st_mtime,(root/"PhysProof.lean").stat().st_mtime)+1
+            c=self.census({"PhysProof.result":["ax"]});c["lean_max_mtime"]=source.stat().st_mtime+100
             (root/".axiom-closure-census.json").write_text(json.dumps(c))
             ref={"name":"PhysProof.result","file":"PhysProof/M.lean","line":2}
             a={"reviewed_revision":rev,"scope_gains":[{"id":"scope","source":ref}],
@@ -314,31 +315,17 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(result["scope_gains"]["status"],"stale")
             self.assertEqual(result["scope_gains"]["items"][0]["status"],"stale")
             self.assertEqual(result["landmarks"]["status"],"stale")
-            self.assertEqual(result["landmarks"]["items"][0]["assumption_count"],1)
-            self.assertEqual(result["landmarks"]["items"][0]["assumptions"][0]["category"],"unclassified")
+            self.assertIsNone(result["landmarks"]["items"][0]["assumption_count"])
+            self.assertEqual(result["landmarks"]["items"][0]["status"],"unknown")
 
-    def test_v2_query_scope_is_accepted_and_disclosed(self):
-        c=self.census({"PhysProof.result":["ax"]})
+    def test_v2_query_scope_is_not_current_without_content_binding(self):
+        c=self.census()
         c["query_scope"]="declaring-module-v2-all-constants"
-        self.assertTrue(self.mod.valid_census(c))
+        self.assertTrue(self.mod.valid_census(c))  # Historical arithmetic only.
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);(root/"PhysProof").mkdir();(root/"data").mkdir()
-            source=root/"PhysProof/M.lean"
-            source.write_text("namespace PhysProof\ntheorem result : True := trivial\nend PhysProof\n")
-            (root/"PhysProof.lean").write_text("import PhysProof.M\n")
-            for args in (("init","-q"),("add","."),("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","fixture")):
-                subprocess.run(["git","-C",str(root),*args],check=True,capture_output=True)
-            rev=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"]).decode().strip()
-            c["lean_max_mtime"]=max(source.stat().st_mtime,(root/"PhysProof.lean").stat().st_mtime)+1
-            (root/".axiom-closure-census.json").write_text(json.dumps(c))
-            ref={"name":"PhysProof.result","file":"PhysProof/M.lean","line":2}
-            a={"reviewed_revision":rev,"landmarks":[{"id":"landmark","declaration":ref}]}
-            (root/"data/progress-evidence.json").write_text(json.dumps(a))
-            result=self.mod.build(root)
-            self.assertEqual(result["methodology"]["census_status"],"available")
-            self.assertEqual(result["methodology"]["census_query_scope"],"declaring-module-v2-all-constants")
-            self.assertIn("private and generated internal constants",result["methodology"]["census_scanned_scope"])
-            self.assertEqual(result["landmarks"]["status"],"available")
+            status=self.mod.strict_census_status(Path(tmp),c,{})
+            self.assertFalse(status["current"])
+            self.assertEqual(status["status"],"unverified")
 
     def test_content_bound_v2_census_defers_to_strict_census_status(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -367,6 +354,108 @@ class ProgressTests(unittest.TestCase):
             self.assertIsNone(result["methodology"]["census_binding"])
             self.assertEqual(result["landmarks"]["status"],"stale")
             self.assertEqual(result["landmarks"]["items"][0]["status"],"unknown")
+
+
+class CurrentProgressTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("progress_content_fixture", ROOT / "tests/test-dashboard-freshness.py")
+        cls.fixture_tools = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.fixture_tools)
+        spec = importlib.util.spec_from_file_location("current_progress", SCRIPT)
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def setUp(self):
+        self.fixture = self.fixture_tools.content_fixture(self)
+        self.root = self.fixture.root
+        rev = self.fixture_tools.fixtures.git(self.root, "rev-parse", "HEAD")
+        ref = {"name": "good", "file": "PhysProof/A.lean", "line": 1}
+        annotations = {"reviewed_revision": rev, "landmarks": [{"id": "good", "declaration": ref}],
+                       "scope_gains": [{"id": "good", "source": ref}]}
+        (self.root / "data").mkdir()
+        (self.root / "data/progress-evidence.json").write_text(json.dumps(annotations))
+
+    def assert_unknown(self):
+        result = self.mod.build(self.root)
+        self.assertNotEqual(result["methodology"]["census_status"], "available")
+        self.assertIsNone(result["methodology"]["census_binding"])
+        self.assertEqual(result["methodology"]["census_evidence_status"], "unverified")
+        self.assertTrue(result["methodology"]["census_evidence_reasons"])
+        item = result["landmarks"]["items"][0]
+        self.assertEqual(item["status"], "unknown")
+        self.assertIsNone(item["assumption_count"])
+        self.assertNotEqual(result["scope_gains"]["items"][0]["status"], "verified")
+
+    def test_complete_current_pair_is_available(self):
+        result = self.mod.build(self.root)
+        self.assertEqual(result["methodology"]["census_status"], "available")
+        self.assertEqual(result["methodology"]["census_binding"], "content-binding")
+        self.assertEqual(result["methodology"]["census_query_scope"], "declaring-module-v2-all-constants")
+        self.assertIn("private and generated", result["methodology"]["census_scanned_scope"])
+        self.assertEqual(result["landmarks"]["status"], "available")
+        self.assertEqual(result["landmarks"]["items"][0]["assumption_count"], 0)
+        self.assertEqual(result["scope_gains"]["items"][0]["status"], "verified")
+
+    def test_missing_binding_does_not_fall_back_to_timestamps(self):
+        for row in (self.fixture.c, self.fixture.p):
+            row.pop("binding", None)
+            row.pop("binding_sha256", None)
+            row["lean_max_mtime"] = 1e20
+        self.fixture_tools.write_pair(self.fixture)
+        self.assert_unknown()
+
+    def test_corrupt_binding_is_unknown(self):
+        self.fixture.c["binding_sha256"] = "0" * 64
+        self.fixture_tools.write_pair(self.fixture)
+        self.assert_unknown()
+
+    def test_missing_and_malformed_sibling_are_unknown(self):
+        path = self.root / ".axiom-closure-pure.json"
+        for value in (None, "null", "[]", '"scalar"', "{", "{}"):
+            with self.subTest(value=value):
+                if value is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    path.write_text(value)
+                self.assert_unknown()
+
+    def test_missing_and_malformed_census_are_unknown(self):
+        path = self.root / ".axiom-closure-census.json"
+        for value in (None, "null", "[]", '"scalar"', "{", "{}"):
+            with self.subTest(value=value):
+                if value is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    path.write_text(value)
+                self.assert_unknown()
+
+    def test_same_mtime_source_edit_is_unknown(self):
+        self.fixture.same_mtime_edit(self.root / "PhysProof/A.lean")
+        self.assert_unknown()
+
+    def test_name_absent_from_current_pair_does_not_inherit_purity(self):
+        self.fixture.p["pure_names"] = ["different"]
+        self.fixture.p["pure_modules"] = {"different": "PhysProof.A"}
+        self.fixture.resign()
+        self.fixture_tools.write_pair(self.fixture)
+        result = self.mod.build(self.root)
+        self.assertEqual(result["methodology"]["census_status"], "available")
+        self.assertIsNone(result["landmarks"]["items"][0]["assumption_count"])
+        self.assertEqual(result["scope_gains"]["items"][0]["status"], "unknown")
+
+    def test_absent_status_api_cannot_use_timestamp_fallback(self):
+        (self.root / "scripts/axiom-closure-census.py").write_text("legacy = True\n")
+        self.assert_unknown()
+
+    def test_absent_evaluator_cannot_pass(self):
+        (self.root / "scripts/axiom-closure-census.py").unlink()
+        with tempfile.TemporaryDirectory() as empty, patch.object(self.mod, "ROOT", Path(empty)):
+            self.assert_unknown()
+
+    def test_failed_evaluator_cannot_pass(self):
+        (self.root / "scripts/axiom-closure-census.py").write_text("raise RuntimeError('fixture failure')\n")
+        self.assert_unknown()
 
 
 if __name__ == "__main__":

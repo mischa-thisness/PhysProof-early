@@ -1,0 +1,58 @@
+{
+  "base_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "recorded_at": "2026-11-01T17:24:29.898615+00:00",
+  "source_sha256": {
+    "scripts/build-progress-observatory.py": "a94314767d971adf86b2343a737781ad568821f5603d361d7f84bdb8eb46f560",
+    "scripts/check-dashboard-freshness.py": "f39f038c6dcdfdc81d6c954be967908b03e7d05920e157b773fa694a9e3bf3d3",
+    "tests/test-progress-observatory.py": "1e1888a95f7e92f8cdfb71e5ae9a124a27bf00be530543159227a0f0d426d2b3",
+    "tests/test-dashboard-freshness.py": "dc970f21d847980fbec5ef2253e54da2305bbcd9cdc70c50b4cb13c053c08165",
+    "tests/test-census-contract-root-module.py": "d6f3728746162e074e3b65b8152125f4f5f5235460c300e0d48126a4d9376d2c"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/test-progress-observatory.py"
+      ],
+      "exit_code": 0,
+      "tests": 43,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/final-test-progress-observatory.py.log",
+      "log_sha256": "4f7bbb884f4fc1226ffba51a0439dabe213ef9d7e6e1b9ab8dd7dacc29329e33"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-census-contract-root-module.py"
+      ],
+      "exit_code": 0,
+      "tests": 18,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/final-root-entrypoint.log",
+      "log_sha256": "ad7000262e29f385fe4b8d2a58344b49238a67e4a22ff150b9ff374051443fe1"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/dashboard-freshness-check.py"
+      ],
+      "exit_code": 0,
+      "tests": 59,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/dashboard-integration-attempt-1.log",
+      "log_sha256": "ac5e154a8d7905d3737cb71dcb39c4283ca4f97c3d80a2ed3fb9b6b4d5cc043c"
+    }
+  ],
+  "unique_tests_in_checks": 120,
+  "canonical_proof_evidence_entrypoint": "tests/test-census-contract-root-module.py load_tests includes 9 shared strict-dashboard cases plus 9 root-module cases",
+  "additional_standalone_run": "9 strict-dashboard cases already included in final 18; not additional unique tests",
+  "static_checks": {
+    "syntax_log_sha256": "c313850e34d19b327a713b47af59bcb5354693234ac0b7dac55b0a55c339901b",
+    "git_diff_check_exit": 0,
+    "git_diff_check_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": [
+    "Synthetic compiler artifact bytes and toolchain discovery; actual content binding and validity evaluator.",
+    "No Lean build, new census generation, kernel execution, registry/mailbox mutation, canonical integration, or publication.",
+    "Current census still does not establish source-to-artifact correspondence; private rebuild and exact selected-kernel release evidence remain separate.",
+    "Historical comparisons remain separately pinned; current purity requires explicit named sibling coverage.",
+    "Existing normalized private-name lookup and lexical source inventory boundary is unchanged."
+  ]
+}

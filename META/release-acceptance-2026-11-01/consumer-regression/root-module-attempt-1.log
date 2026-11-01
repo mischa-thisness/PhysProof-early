@@ -1,0 +1,23 @@
+test_current_complete_root_and_submodule_inventory (__main__.CensusContractRootModule.test_current_complete_root_and_submodule_inventory) ... ok
+test_legacy_mtime_success_is_no_longer_current (__main__.CensusContractRootModule.test_legacy_mtime_success_is_no_longer_current) ... FAIL
+test_missing_root_module_is_unknown (__main__.CensusContractRootModule.test_missing_root_module_is_unknown) ... ok
+test_omitted_root_coverage_is_unknown (__main__.CensusContractRootModule.test_omitted_root_coverage_is_unknown) ... ok
+test_root_module_edit_with_preserved_mtime_is_unknown (__main__.CensusContractRootModule.test_root_module_edit_with_preserved_mtime_is_unknown) ... ok
+test_root_olean_edit_with_preserved_mtime_is_unknown (__main__.CensusContractRootModule.test_root_olean_edit_with_preserved_mtime_is_unknown) ... ok
+test_submodule_edit_with_preserved_mtime_is_unknown (__main__.CensusContractRootModule.test_submodule_edit_with_preserved_mtime_is_unknown) ... ok
+test_submodule_olean_edit_with_preserved_mtime_is_unknown (__main__.CensusContractRootModule.test_submodule_olean_edit_with_preserved_mtime_is_unknown) ... ok
+test_timestamp_diagnostics_combine_root_and_submodules (__main__.CensusContractRootModule.test_timestamp_diagnostics_combine_root_and_submodules) ... ok
+
+======================================================================
+FAIL: test_legacy_mtime_success_is_no_longer_current (__main__.CensusContractRootModule.test_legacy_mtime_success_is_no_longer_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-acceptance-2026-11-01/PhysProof/tests/test-census-contract-root-module.py", line 76, in test_legacy_mtime_success_is_no_longer_current
+    self.assertTrue(detail["lean_ok"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.619s
+
+FAILED (failures=1)
