@@ -42,6 +42,8 @@ import re
 import sys
 from datetime import datetime, timezone
 
+from _lean_decl_re import DECL_PREFIX
+
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(PROJECT_ROOT, ".decl-index.json")
 
@@ -60,17 +62,31 @@ KIND_CODE = {
     "example": "e",
 }
 
-# Modifiers that may precede the declaration keyword.
-MODIFIERS = r"(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+|scoped\s+|local\s+)*"
-
+# Lean 4.36 Init/Meta/Defs.lean: isLetterLike / isIdFirst / isIdRest.
+# Python's \w both misses Lean's letter-like symbols and accepts characters
+# Lean excludes. Keep complete tokens (including escaped name components),
+# rather than silently indexing an ASCII prefix such as C from Cφ.
+LETTER_LIKE = (
+    "\u03b1-\u03ba\u03bc-\u03c9\u0391-\u039f\u03a1\u03a4-\u03a9"
+    "\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f"
+    "\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f"
+)
+ID_FIRST = "A-Za-z_" + LETTER_LIKE
+ID_REST = ID_FIRST + "0-9'!?\u2080-\u2089\u2090-\u209c\u1d62-\u1d6a\u2c7c"
+NAME_PART = r"(?:«[^»\n]*»|[" + ID_FIRST + "][" + ID_REST + "]*)"
+NAME = NAME_PART + r"(?:\." + NAME_PART + r")*"
+# A declaration may have explicit universe parameters (`foo.{u}`).
+NAME_END = r"(?=$|[ \t:({\[]|\.\{)"
 DECL_RE = re.compile(
-    r"^" + MODIFIERS + r"(" + "|".join(KIND_CODE) + r")\s+([A-Za-z_α-ω][A-Za-z0-9_.'₁-₉]*)"
+    r"^[ \t]*" + DECL_PREFIX + r"(" + "|".join(KIND_CODE)
+    + r")[ \t]+(" + NAME + r")" + NAME_END
 )
 
 # `instance : Foo Bar := ...` is anonymous; only named instances are indexed.
-NAMESPACE_RE = re.compile(r"^namespace\s+([A-Za-z_][A-Za-z0-9_.']*)")
-SECTION_RE = re.compile(r"^section\b(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?")
-END_RE = re.compile(r"^end\b\s*([A-Za-z_][A-Za-z0-9_.']*)?")
+NAMESPACE_RE = re.compile(r"^[ \t]*namespace[ \t]+(" + NAME + r")" + NAME_END)
+SECTION_RE = re.compile(r"^[ \t]*(?:noncomputable[ \t]+)?section\b(?:[ \t]+(" + NAME + r"))?")
+MUTUAL_RE = re.compile(r"^[ \t]*mutual(?:[ \t]|$)")
+END_RE = re.compile(r"^[ \t]*end(?:[ \t]|$)")
 
 # Honest-count detector reports: (filename, findings key, mark code, label).
 # Every one of these already carries file+line; the viewer renders them as
@@ -84,38 +100,88 @@ DETECTOR_REPORTS = [
 ]
 
 
-def strip_comments_for_scan(line: str) -> str:
-    """Drop a trailing `--` line comment so a commented-out decl is not indexed."""
-    i = line.find("--")
-    return line if i < 0 else line[:i]
+SCAN_TOKEN_RE = re.compile(r'/-|--|r#*"|"|«|\'')
+COMMENT_TOKEN_RE = re.compile(r"/-|-/")
+CHAR_RE = re.compile(r"'(?:\\(?:u\{[0-9a-fA-F]+\}|x[0-9a-fA-F]{2}|[^\n])|[^'\\\n])'")
+ID_REST_RE = re.compile("[" + ID_REST + "]")
+
+
+def code_for_scan(text: str) -> str:
+    """Blank comments and literals, preserving source offsets and line numbers.
+
+    This index needs multiline/raw strings and escaped identifiers preserved
+    correctly. The generic _lean_comments helper ends strings at a newline;
+    changing it here would change unrelated honesty detectors' populations.
+    This is still a lexical index, not Lean's elaborated declaration census.
+    """
+    out = []
+    pos = 0
+    while match := SCAN_TOKEN_RE.search(text, pos):
+        start, end = match.span()
+        token = match.group()
+        out.append(text[pos:start])
+        if token == "«":
+            # Quotes and comment markers are literal inside escaped names.
+            close = text.find("»", end)
+            end = len(text) if close < 0 else close + 1
+            out.append(text[start:end])
+            pos = end
+            continue
+        if token == "'":
+            # A prime in foo' is part of its identifier, not a char literal.
+            char = CHAR_RE.match(text, start) if start == 0 or not ID_REST_RE.fullmatch(text[start - 1]) else None
+            if char is None:
+                out.append(token)
+                pos = end
+                continue
+            end = char.end()
+        elif token == "--":
+            close = text.find("\n", end)
+            end = len(text) if close < 0 else close
+        elif token == "/-":
+            # Match the pinned Lean 4.36 parser, not a generic comment lexer:
+            # whitespace (Basic.lean) advances past the first content char;
+            # /-- and /-! command tokens likewise consume three characters.
+            # VericodingTest.lean has /-/--: its third-char slash does NOT
+            # begin a nested comment in Lean. Nested openers consume two.
+            end = min(len(text), end + 1)
+            depth = 1
+            while depth:
+                comment = COMMENT_TOKEN_RE.search(text, end)
+                if comment is None:
+                    end = len(text)
+                    break
+                depth += 1 if comment.group() == "/-" else -1
+                end = comment.end()
+        elif token.startswith("r"):
+            close_token = '"' + token[1:-1]
+            close = text.find(close_token, end)
+            end = len(text) if close < 0 else close + len(close_token)
+        else:
+            while end < len(text):
+                char = text[end]
+                end += 1
+                if char == "\\":
+                    end = min(len(text), end + 1)
+                elif char == '"':
+                    break
+        out.append("".join("\n" if c == "\n" else " " for c in text[start:end]))
+        pos = end
+    out.append(text[pos:])
+    return "".join(out)
 
 
 def scan_file(path: str, rel: str, text: str | None = None):
     """Return an ordered list of (line, kindCode, shortName, namespacePrefix)."""
     out = []
     scope_stack = []
-    in_block_comment = 0
     if text is None:
         try:
-            text = open(path, encoding="utf-8").read()
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
         except (OSError, UnicodeDecodeError):
             return out
-    for lineno, raw in enumerate(text.split("\n"), 1):
-        line = raw
-
-        # Track /- ... -/ block comments (they nest in Lean 4).
-        if in_block_comment:
-            in_block_comment += line.count("/-") - line.count("-/")
-            if in_block_comment < 0:
-                in_block_comment = 0
-            continue
-        opens = line.count("/-")
-        closes = line.count("-/")
-        if opens > closes:
-            in_block_comment = opens - closes
-            continue
-
-        stripped = strip_comments_for_scan(line)
+    for lineno, stripped in enumerate(code_for_scan(text).split("\n"), 1):
         if not stripped.strip():
             continue
 
@@ -126,6 +192,9 @@ def scan_file(path: str, rel: str, text: str | None = None):
         sec = SECTION_RE.match(stripped)
         if sec:
             scope_stack.append(("section", sec.group(1) or ""))
+            continue
+        if MUTUAL_RE.match(stripped):
+            scope_stack.append(("mutual", ""))
             continue
         if END_RE.match(stripped) and scope_stack:
             scope_stack.pop()
@@ -139,6 +208,8 @@ def scan_file(path: str, rel: str, text: str | None = None):
         if kind == "example":
             continue
         ns_prefix = ".".join(val for skind, val in scope_stack if skind == "namespace")
+        if name.startswith("_root_."):
+            ns_prefix = ""
         out.append([lineno, KIND_CODE[kind], name, ns_prefix])
     return out
 
