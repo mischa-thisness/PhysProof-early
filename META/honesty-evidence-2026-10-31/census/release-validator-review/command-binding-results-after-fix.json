@@ -1,0 +1,58 @@
+[
+  {
+    "case": "control",
+    "passed": true,
+    "errors": [],
+    "mutated_command": null
+  },
+  {
+    "case": "other-export-file",
+    "passed": false,
+    "errors": [
+      "Invalid: Unexpected paranoid-check command"
+    ],
+    "mutated_command": [
+      "lake",
+      "check",
+      "--paranoid",
+      "--from-export=not-the-retained-export.ndjson"
+    ]
+  },
+  {
+    "case": "wrong-checker-entrypoint",
+    "passed": false,
+    "errors": [
+      "Invalid: Unexpected paranoid-check command"
+    ],
+    "mutated_command": [
+      "/bin/echo",
+      "check",
+      "--paranoid",
+      "--from-export=selected.ndjson"
+    ]
+  },
+  {
+    "case": "no-rebuild-command",
+    "passed": false,
+    "errors": [
+      "Invalid: Rebuild command/sandbox/scope mismatch"
+    ],
+    "mutated_command": [
+      "echo",
+      "--offline",
+      "--no-cache",
+      "--unshare-all"
+    ]
+  },
+  {
+    "case": "no-export-command",
+    "passed": false,
+    "errors": [
+      "Invalid: Export command/sandbox/selected-theorem scope mismatch"
+    ],
+    "mutated_command": [
+      "echo",
+      "not-an-export"
+    ]
+  }
+]

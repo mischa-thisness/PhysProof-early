@@ -1,0 +1,70 @@
+{
+  "baseline_required": false,
+  "comparison": {
+    "added": [],
+    "changes": [],
+    "definition_influence": {},
+    "external_definition_boundary": "Upstream definitions are not expanded; changed toolchain/dependency pins require review.",
+    "ledger_complete": true,
+    "ledger_rows": 5,
+    "new_count": 5,
+    "old_count": 5,
+    "paired": 5,
+    "public_review_candidates": [],
+    "public_review_scope": "Includes unrecognized generated public helpers; no heuristic exemption or claim of logical weakening.",
+    "raw_type_deltas": [],
+    "removed": []
+  },
+  "contracts": [
+    {
+      "axioms": [],
+      "classification": "mathematical_theorem",
+      "companion": "PhysProof.CompiledHonesty.surface_unconditional",
+      "companion_axioms": [],
+      "companion_required": true,
+      "companion_type_sha256": "8ade4b42196edc3a8db53b5e8dba2c0668dba56b9b3cb2627e72c7530bdea3ff",
+      "definition_closure": {
+        "external_constants": [
+          "Eq",
+          "Nat",
+          "OfNat.ofNat",
+          "instOfNatNat"
+        ],
+        "project_declarations": [
+          "PhysProof.CompiledHonesty.bound",
+          "PhysProof.CompiledHonesty.surface"
+        ],
+        "sha256": "4f5380ce7462d9b75bb5e20bf9c98491e9d52f530f5dc7dbfc0236775901962c"
+      },
+      "definition_closure_sha256": "4f5380ce7462d9b75bb5e20bf9c98491e9d52f530f5dc7dbfc0236775901962c",
+      "name": "PhysProof.CompiledHonesty.surface",
+      "semantic_review_needed": false,
+      "status": "pass",
+      "type_sha256": "ece2073b06ad34bea9d2b540ae46f838146d9733031ab5ee39efa6b90b1dcbc6",
+      "violations": []
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "declarations": 5
+  },
+  "human_approval": false,
+  "kind": "proof-declaration-audit",
+  "passed": true,
+  "schema_version": 1,
+  "scientific_truth_established": false,
+  "selected_theorems": [
+    "PhysProof.CompiledHonesty.surface"
+  ],
+  "semantic_review_needed": false,
+  "source": {
+    "fixture_only": true,
+    "input_sha256": "45160f8fcf3479ff2358273e89b27d5efe3e18fcd8b2e6e9360d4466750a8f26",
+    "manifest_sha256": null,
+    "toolchain_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "status": "pass",
+  "trust_boundary": "Compiler-imported metadata, not kernel replay. Structural deltas require interpretation; scientific truth is not established.",
+  "unknown_reasons": [],
+  "violations": []
+}

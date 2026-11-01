@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "purpose": "Narrow public-fingerprint false-positive exception; no credential allowlist",
+  "base_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "public_source_sha256": "d2e0bf78c1ccc09d421ab6543b772f2aa3f2f61687e2589803885009f880ba46",
+  "base_blob_id": "a130bded107e9fc98486956ab4f9a2c966c54bcd",
+  "head": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "base_blob_and_current_source_equal": true,
+  "before_sha256": {
+    "META/honesty-evidence-2026-10-31/declarations/selected-attempt-1/report.json": "1bf6b172def9a2648239504edfe2392d3174bbebc7f9f6d9c412353dc0355ed6",
+    "META/honesty-evidence-2026-10-31/declarations/full-production-attempt-1/report.json": "a94dac4dcb4f50ecc96c3e3df0119ff22452c3f0e739415233a404b53e3141da",
+    "META/honesty-evidence-2026-10-31/portfolio-18-audit/report.json": "8de2bfd060f02e3a0ba98f4564a5573cc856b27523e7e62cd46c8eb74e1f7642",
+    ".gitleaks.toml": "6d277d506741414001a268cad7c4ef81b2e15c902f5956309ca1aa9478b7e5e0",
+    ".githooks/pre-commit": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+    "META/honesty-evidence-2026-10-31/gitleaks-proof-evidence.toml": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f"
+  },
+  "after_sha256": {
+    "META/honesty-evidence-2026-10-31/declarations/selected-attempt-1/report.json": "1bf6b172def9a2648239504edfe2392d3174bbebc7f9f6d9c412353dc0355ed6",
+    "META/honesty-evidence-2026-10-31/declarations/full-production-attempt-1/report.json": "a94dac4dcb4f50ecc96c3e3df0119ff22452c3f0e739415233a404b53e3141da",
+    "META/honesty-evidence-2026-10-31/portfolio-18-audit/report.json": "8de2bfd060f02e3a0ba98f4564a5573cc856b27523e7e62cd46c8eb74e1f7642",
+    ".gitleaks.toml": "6d277d506741414001a268cad7c4ef81b2e15c902f5956309ca1aa9478b7e5e0",
+    ".githooks/pre-commit": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+    "META/honesty-evidence-2026-10-31/gitleaks-proof-evidence.toml": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f"
+  },
+  "original_reports_config_hook_unchanged": true,
+  "staged_diff_before_sha256": "e6c285ab464b87c84f839ea2ee7a602e705120f652d7b4647b4e6b14e5ec0031",
+  "staged_diff_after_sha256": "e6c285ab464b87c84f839ea2ee7a602e705120f652d7b4647b4e6b14e5ec0031",
+  "staged_index_unchanged": true,
+  "all_default_rules_preserved": true,
+  "repository_custom_rules_preserved": [
+    "codex-private-config",
+    "explicit-hex-api-sync-key"
+  ],
+  "existing_repository_allowlists_preserved": true,
+  "new_allowlist_rule": "discord-api-token",
+  "new_allowlist_path_count": 3,
+  "new_allowlist_condition": "AND",
+  "new_allowlist_target": "line",
+  "source_path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+  "scanner_binary": "/usr/bin/gitleaks",
+  "scanner_binary_sha256": "cfe673db0118e8bb9e925d5424458a11a0b621517436f41744779bb9d4b26b79",
+  "scanner_version": "version is set by build process",
+  "controls": [
+    {
+      "name": "three-lines-existing-policy",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "6d277d506741414001a268cad7c4ef81b2e15c902f5956309ca1aa9478b7e5e0",
+      "exit_code": 1,
+      "rules": [
+        "discord-api-token",
+        "discord-api-token",
+        "discord-api-token"
+      ],
+      "elapsed_seconds": 1.523,
+      "log": "three-lines-existing-policy.redacted.log",
+      "log_sha256": "0d7f123f3e2fba49ef746c6af7d45deec1f5474f8e2875d9332c5ee895fecca1",
+      "passed": true
+    },
+    {
+      "name": "three-lines-scoped-policy",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+      "exit_code": 0,
+      "rules": [],
+      "elapsed_seconds": 1.398,
+      "log": "three-lines-scoped-policy.redacted.log",
+      "log_sha256": "a65fd379d7cd9120ee88a0f6bdf2b6cbf9726f6f19ad5b3e95667a5272f1425e",
+      "passed": true
+    },
+    {
+      "name": "same-line-outside-path",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+      "exit_code": 1,
+      "rules": [
+        "discord-api-token"
+      ],
+      "elapsed_seconds": 0.067,
+      "log": "same-line-outside-path.redacted.log",
+      "log_sha256": "5d4717c80bca2c22657f3dd63b0e42a6ffd2e73685e825a7a17ce847e58153d7",
+      "passed": true
+    },
+    {
+      "name": "changed-hash-same-path",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+      "exit_code": 1,
+      "rules": [
+        "discord-api-token"
+      ],
+      "elapsed_seconds": 0.056,
+      "log": "changed-hash-same-path.redacted.log",
+      "log_sha256": "7f9428e50274ecac15041a0a5e3a180cef272dd9a3457fb563f2b4774d0ce0e8",
+      "passed": true
+    },
+    {
+      "name": "changed-line-same-path",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+      "exit_code": 1,
+      "rules": [
+        "discord-api-token"
+      ],
+      "elapsed_seconds": 0.044,
+      "log": "changed-line-same-path.redacted.log",
+      "log_sha256": "e792f4d1f57840d4b54bede5c103b1c6534f62f681a94c1bebaf89c93edde0e0",
+      "passed": true
+    },
+    {
+      "name": "custom-private-config-rule",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+      "exit_code": 1,
+      "rules": [
+        "codex-private-config"
+      ],
+      "elapsed_seconds": 0.053,
+      "log": "custom-private-config-rule.redacted.log",
+      "log_sha256": "8c6a389b9eb6bcb8848d34cb1007c76669ca70afebe8aa0219da98a867451dbf",
+      "passed": true
+    },
+    {
+      "name": "custom-explicit-key-rule",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+      "exit_code": 1,
+      "rules": [
+        "explicit-hex-api-sync-key"
+      ],
+      "elapsed_seconds": 0.049,
+      "log": "custom-explicit-key-rule.redacted.log",
+      "log_sha256": "71f9be3ce0e36ccd8c1494952cd753537ed797b96feb5c1db7dd3ee82e2857a2",
+      "passed": true
+    },
+    {
+      "name": "actual-staged-hook-scanner",
+      "command": [
+        "gitleaks",
+        "protect",
+        "--staged",
+        "--redact",
+        "--verbose"
+      ],
+      "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+      "exit_code": 0,
+      "rules": [],
+      "elapsed_seconds": 1.431,
+      "log": "actual-staged-hook-scanner.redacted.log",
+      "log_sha256": "9786f70b19fd415098e347f53578794aa49259a92084eb019b13cfb01368b04f",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No commit performed",
+    "No hooks or global configuration modified",
+    "Evidence exception matches exactly three paths AND one exact complete line"
+  ]
+}

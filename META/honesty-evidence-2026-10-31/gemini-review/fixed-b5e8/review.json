@@ -1,0 +1,63 @@
+{
+  "reviewed_commit": "b5e8f4e233acba2e375b6e40d98f6714d1e9d1d9",
+  "recommendation": "request_changes",
+  "scope": "Independent bounded exact-object process cleanup / lock / truthful exit-status review; all executions used synthetic children and a private lock directory. No production, foreign checkout, registry, mailbox or actual heavy-job lock mutation.",
+  "positive_findings": [
+    "Exact owner regression suite: 5 tests passed, exit 0, including timeout descendants, contention, signal interruption and startup failure.",
+    "Original predecessor parent/child delayed-marker reproducer now exits 124 with marker absent after observation interval and private lock free.",
+    "Independent TERM-ignoring child creates a separate session; queued second job begins only after child disappearance, with zero later child trace events."
+  ],
+  "findings": [
+    {
+      "priority": "P1",
+      "status": "confirmed_by_deterministic_exact_function_control",
+      "title": "Generic reaper can steal the direct child exit status and report failed jobs as successful",
+      "source": "scripts/heavy-job-guard.sh",
+      "lines": [
+        235,
+        244,
+        469,
+        492
+      ],
+      "explanation": "After outer proc.poll() returns None, the direct child can exit before reap_available_children(None). Its waitpid(-1, WNOHANG) consumes that child status without storing it. The next Popen.poll() encounters ECHILD and reports 0. Exact function control with an actual child that exits 37 produced None then 0. This is a legal monitor scheduling interleaving, not a measurement of production frequency.",
+      "requested_fix": "Ensure only one mechanism owns and preserves the direct child exit status. Exclude the live Popen child from generic reaping or explicitly route its wait status into the monitor. Merely calling proc.poll() before waitpid(-1) leaves another race. Retain nonzero-exit and signal-exit controls alongside descendant cleanup tests."
+    }
+  ],
+  "bounded_limitations": [
+    {
+      "source": "scripts/heavy-job-guard.sh:153-160,307-329",
+      "detail": "Subreaper setup errors/return values are not checked, /proc discovery tolerates read failures, and cleanup has a 5-second deadline without recording residual processes. The passing tests establish the exercised ordinary Linux TERM/KILL behavior, not an unconditional guarantee that no descendant can ever survive lock release. No uninterruptible-process/permission-failure simulation was performed."
+    }
+  ],
+  "commands": [
+    [
+      "python3",
+      "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-b5e8/fixture/tests/test-heavy-job-guard.py",
+      "-v"
+    ],
+    [
+      "python3",
+      "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-b5e8/independent-controls.py"
+    ],
+    [
+      "python3",
+      "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-b5e8/reap-exit-status-control.py"
+    ]
+  ],
+  "artifacts_sha256": {
+    "extraction.json": "420ce62b1831a2f25dff334469e011480b6b896f671155cef1920ece9dc0473e",
+    "owner-suite.command.json": "e4d0fac11d80c8529b7f49283b9d47449938d34220ad04ab4d7892b59a76283c",
+    "owner-suite.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "owner-suite.stderr": "2e6b54fd3fd2003ec457842978d38a7ad6ea2cd69bb58a2cdd0fc40838c6cd9e",
+    "independent-controls.py": "227087f869df4346c510ad6b071aee1e404c3d50da5a8e10fe799d51eedd5973",
+    "independent-controls.json": "9f71c0d47a57a9ab0f5e48d56a1bbe38ed2a610e6c0e3fa7a08597383dbeac34",
+    "reap-exit-status-control.py": "4565c2a07cd58957231c89e6daa98ce13ffb1540fcc1161b54a6fb5352e9fc54",
+    "reap-exit-status-control.json": "7f880649e1c171833fd4c81cc6297f5796ea1f120b96f78e18ae152d4d39f878",
+    "fixture/scripts/heavy-job-guard.sh": "2712ce31525134f265b19804937f8246460d076cb326e91b4119ba3b5490becb",
+    "fixture/tests/test-heavy-job-guard.py": "61c022e1f88ece87609b35d6e09742ea78bdae6c7ce2bd9339868cd42890b464",
+    "original-receipt.json": "7cf49db4fe96bbdee60b8936cbf0d341ebd5f65d60d4b0aa793553dad3d2d9f1",
+    "overlap-first-receipt.json": "d3f7ffcc376b7746f8a3af427c81b7ed8808646e7c90d7121f440e0be0ca2da7",
+    "overlap-second-receipt.json": "90acb157a1343a15d0e21c73fe8497d947937e3820cc3ce365f51117f9784d05",
+    "trace.jsonl": "c8ced14e39eb92a2abb1005daf8fb57eab1468d43b2983fbbccaa384731e1241"
+  }
+}

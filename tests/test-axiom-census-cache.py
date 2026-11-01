@@ -31,7 +31,7 @@ MTIME = 1000.0
 # Newest olean when the fixture census was measured: before its `generated`.
 OLEAN = datetime.fromisoformat("2026-09-21T00:00:00+00:00").timestamp()
 CENSUS = {
-    "query_scope": "declaring-module-v1",
+    "query_scope": census_tool.QUERY_SCOPE,
     "generated": "2026-09-22T00:00:00+00:00",
     "lean_max_mtime": MTIME,
     "scanned": 3,
@@ -45,8 +45,17 @@ CENSUS = {
     "carriers": {"PhysProof.assumption": ["PhysProof.assumed"]},
     "module_totals": {"PhysProof.M": {"pure": 2, "impure": 1}},
 }
-PURE = {"query_scope": "declaring-module-v1", "lean_max_mtime": MTIME,
-        "pure_names": ["PhysProof.a", "PhysProof.b"]}
+BINDING = {"complete": True, "errors": [], "source": {"files": {
+    "PhysProof.lean": "root", "PhysProof/M.lean": "module"}}}
+CENSUS.update({"olean_max_mtime": OLEAN, "binding": BINDING,
+               "binding_sha256": census_tool.digest_json(BINDING),
+               "coverage": {"complete": True, "query_scope": census_tool.QUERY_SCOPE,
+                            "modules": ["PhysProof", "PhysProof.M"], "declarations": 3}})
+PURE = {"query_scope": census_tool.QUERY_SCOPE, "lean_max_mtime": MTIME,
+        "pure_names": ["PhysProof.a", "PhysProof.b"],
+        "pure_modules": {"PhysProof.a": "PhysProof.M", "PhysProof.b": "PhysProof.M"},
+        "binding_sha256": CENSUS["binding_sha256"]}
+CENSUS["census_id"] = PURE["census_id"] = census_tool.pair_id(CENSUS, PURE)
 
 
 class CachePairTests(unittest.TestCase):
@@ -66,6 +75,8 @@ class CachePairTests(unittest.TestCase):
             patch.object(census_tool, "ilean_freshness", return_value=([], [])))
         self.lock = self.stack.enter_context(
             patch.object(census_tool, "build_lock_held", return_value=False))
+        self.binding = self.stack.enter_context(
+            patch.object(census_tool, "capture_binding", return_value=copy.deepcopy(BINDING)))
         self.argv = self.stack.enter_context(patch("sys.argv", [str(SCRIPT)]))
         self.write_pair()
 
@@ -80,6 +91,7 @@ class CachePairTests(unittest.TestCase):
         fresh = copy.deepcopy(CENSUS)
         fresh["generated"] = "2026-09-22T01:00:00+00:00"
         fresh["_pure_names"] = list(PURE["pure_names"])
+        fresh["_pure_modules"] = dict(PURE["pure_modules"])
         stdout, stderr = io.StringIO(), io.StringIO()
         with patch.object(census_tool, "run_query",
                           return_value=fresh if query_ok else None) as query, \
@@ -106,7 +118,10 @@ class CachePairTests(unittest.TestCase):
         result, stdout, _ = self.run_main()
         self.assertEqual(result, 0)
         self.assertIn("(fresh)", stdout)
-        self.assertEqual(json.loads(self.pure_path.read_text()), PURE)
+        written = json.loads(self.pure_path.read_text())
+        self.assertEqual(written["pure_names"], PURE["pure_names"])
+        self.assertEqual(written["pure_modules"], PURE["pure_modules"])
+        self.assertTrue(census_tool.census_status()["current"])
         self.assertEqual(json.loads(self.census_path.read_text())["generated"],
                          "2026-09-22T01:00:00+00:00")
 
@@ -179,11 +194,11 @@ class CachePairTests(unittest.TestCase):
 
     # ---- s920 R1: the build is part of the key ---------------------------
 
-    def test_census_older_than_newest_olean_rebuilds(self):
-        # Pre-s920 census (no olean key): a build after `generated` voids it.
-        self.olean.return_value = datetime.fromisoformat(
-            "2026-09-23T00:00:00+00:00").timestamp()
-        self.assert_rebuilt()
+    def test_mtime_only_artifact_change_does_not_invalidate_content_pair(self):
+        self.olean.return_value = OLEAN + 100
+        result, stdout, _ = self.run_main(query_ok=False)
+        self.assertEqual(result, 0)
+        self.assertIn("(cached)", stdout)
 
     def test_written_census_records_the_olean_key(self):
         self.pure_path.unlink()
@@ -200,7 +215,9 @@ class CachePairTests(unittest.TestCase):
         # A rebuild, even one that leaves the newest olean OLDER than the
         # census `generated` (restored mtimes), changes the key.
         self.olean.return_value = OLEAN - 60
-        self.assert_rebuilt()
+        result, stdout, _ = self.run_main(query_ok=False)
+        self.assertEqual(result, 0)
+        self.assertIn("(cached)", stdout)
 
     def test_stale_or_missing_ilean_refuses_without_query(self):
         for ileans in ((["PhysProof/A.lean"], []), ([], ["PhysProof/B.lean"])):
@@ -216,13 +233,12 @@ class CachePairTests(unittest.TestCase):
         self.lock.return_value = True
         self.assert_refused(4)
 
-    def test_held_build_lock_refuses_a_miss_but_not_a_hit(self):
+    def test_held_build_lock_refuses_both_a_miss_and_a_hit(self):
         self.lock.return_value = True
         self.assert_refused(2)
         self.write_pair()
         result, stdout, _ = self.run_main(query_ok=False)
-        self.assertEqual((result, self.query_calls), (0, 0))
-        self.assertIn("(cached)", stdout)
+        self.assertEqual((result, self.query_calls), (2, 0))
 
     def test_publish_mode_query_failure_exits_4_and_keeps_cache(self):
         self.publish_mode()
@@ -277,7 +293,7 @@ class CachePairTests(unittest.TestCase):
         self.assertFalse(status["current"])
         self.assertIn("newer than its .ilean", status["reasons"][0])
         self.ileans.return_value = ([], [])
-        self.olean.return_value = OLEAN + 10 ** 6
+        self.binding.return_value = dict(BINDING, transplanted_artifact="changed")
         self.assertFalse(census_tool.census_status()["current"])
 
     def test_query_timeout_is_a_failure_not_a_crash(self):
@@ -307,8 +323,10 @@ class CachePairTests(unittest.TestCase):
             result = census_tool.run_query(30)
         self.assertIn("unless modName.getRoot == `PhysProof do return", emitted["query"])
         self.assertNotIn("unless userName.getRoot", emitted["query"])
-        self.assertIn("if userName.isInternal then return", emitted["query"])
-        self.assertEqual(result["query_scope"], "declaring-module-v1")
+        self.assertIn("(level := .private)", emitted["query"])
+        self.assertNotIn("if userName.isInternal then return", emitted["query"])
+        self.assertIn("MODULE\\t", emitted["query"])
+        self.assertEqual(result["query_scope"], census_tool.QUERY_SCOPE)
         self.assertEqual(result["_pure_names"], ["bells_theorem"])
         self.assertEqual(result["impure"]["ExistingNamespace.extension"]["module"],
                          "PhysProof.Extensions")
@@ -449,7 +467,7 @@ class CensusCurrentLabelTests(unittest.TestCase):
 
     def fake_census_status(self, body):
         (self.root / "scripts/axiom-closure-census.py").write_text(
-            "def census_status():\n" + "".join("    " + line + "\n" for line in body.splitlines()))
+            "def census_status(*args, **kwargs):\n" + "".join("    " + line + "\n" for line in body.splitlines()))
 
     def test_disclosure_is_the_census_scripts_own_predicate(self):
         self.fake_census_status('return {"current": True, "generated": "G", "reasons": []}')

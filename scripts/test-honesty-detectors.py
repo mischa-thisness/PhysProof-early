@@ -393,7 +393,15 @@ def main():
                     help="Print the report JSON to stdout (and write the file).")
     ap.add_argument("--quiet", action="store_true",
                     help="Suppress text output; exit code only.")
+    ap.add_argument("--compiled", action="store_true",
+                    help="Also run isolated actual Lean guard/contract mutation controls.")
+    ap.add_argument("--compiled-output",
+                    help="New/empty directory for compiled commands, logs and receipts (required with --compiled).")
+    ap.add_argument("--output", default=REPORT_PATH,
+                    help="Report path; lets workers retain evidence without replacing the canonical report.")
     args = ap.parse_args()
+    if args.compiled and not args.compiled_output:
+        ap.error("--compiled requires --compiled-output; prior attempts must be retained")
 
     if not os.path.isdir(CORPUS_DIR):
         print(f"ERROR: corpus directory not found: {CORPUS_DIR}", file=sys.stderr)
@@ -401,6 +409,17 @@ def main():
 
     case_results = ([evaluate_case(c) for c in CORPUS_MANIFEST]
                     + [evaluate_trust_factor_case()])
+
+    if args.compiled:
+        invocation = [sys.executable, os.path.join(PROJECT_DIR, "scripts", "compiled-honesty-check.py"),
+                      "--output", os.path.abspath(args.compiled_output)]
+        proc = subprocess.run(invocation, cwd=PROJECT_DIR, capture_output=True, text=True)
+        case_results.append({"detector": "compiled-guard-and-contract-controls",
+                             "script": "compiled-honesty-check.py", "passed": proc.returncode == 0,
+                             "missing_positive": [], "false_positive": [],
+                             "command": invocation, "exit_code": proc.returncode,
+                             "receipt": os.path.join(args.compiled_output, "receipt.json"),
+                             **({"error": proc.stderr[-1000:] or proc.stdout[-1000:]} if proc.returncode else {})})
 
     total = len(case_results)
     passed = sum(1 for r in case_results if r["passed"])
@@ -424,7 +443,7 @@ def main():
         ),
     }
 
-    with open(REPORT_PATH, "w") as fh:
+    with open(args.output, "w") as fh:
         json.dump(summary, fh, indent=2)
 
     if args.json:
@@ -445,7 +464,7 @@ def main():
             for n in r.get("severity_mismatch", []):
                 print(f"          SEVERITY: {n}")
         print("=" * 64)
-        print(f"Report: {os.path.relpath(REPORT_PATH, PROJECT_DIR)}")
+        print(f"Report: {os.path.relpath(args.output, PROJECT_DIR)}")
 
     return 0 if all_pass else 1
 

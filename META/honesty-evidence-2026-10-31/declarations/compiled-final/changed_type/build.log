@@ -1,0 +1,17 @@
+info: CompiledHonestyFixture: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [0/5] Ran job computation
+✔ [1/5] Ran CompiledHonestyFixture:extraDep
+ℹ [2/5] Built PhysProof.Util.AssertPureKernel (230ms)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/PhysProof/Util/AssertPureKernel.lean -o /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/lib/lean/PhysProof/Util/AssertPureKernel.olean -i /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/lib/lean/PhysProof/Util/AssertPureKernel.ilean -c /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/ir/PhysProof/Util/AssertPureKernel.c --setup /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/ir/PhysProof/Util/AssertPureKernel.setup.json --json
+✔ [3/5] Ran PhysProof.Util.AssertPureKernel:irArts
+⚠ [4/5] Built PhysProof.CompiledHonesty (195ms)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/PhysProof/CompiledHonesty.lean -o /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/lib/lean/PhysProof/CompiledHonesty.olean -i /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/lib/lean/PhysProof/CompiledHonesty.ilean -c /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/ir/PhysProof/CompiledHonesty.c --setup /home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/.lake/build/ir/PhysProof/CompiledHonesty.setup.json --json
+warning: PhysProof/CompiledHonesty.lean:4:17: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5/5] Ran PhysProof.CompiledHonesty:irArts
+Build completed successfully (5 jobs).

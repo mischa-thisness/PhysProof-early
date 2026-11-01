@@ -1,0 +1,10 @@
+{
+  "reviewed_commit": "b5e8f4e233acba2e375b6e40d98f6714d1e9d1d9",
+  "guard_sha256": "2712ce31525134f265b19804937f8246460d076cb326e91b4119ba3b5490becb",
+  "exact_function": "reap_available_children",
+  "requested_child_exit_code": 37,
+  "outer_poll_before_child_exit": null,
+  "poll_after_exact_reaper_call": 0,
+  "failure_status_lost": true,
+  "scope": "Deterministic function-level scheduler interleaving using exact extracted reaper and actual Popen child; not a measured production race frequency. No production files, actual shared lock, or foreign checkout touched."
+}

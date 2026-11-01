@@ -1,0 +1,56 @@
+{
+  "baseline_required": true,
+  "comparison": null,
+  "contracts": [
+    {
+      "axioms": [],
+      "classification": "conditional_specification",
+      "companion": null,
+      "companion_axioms": null,
+      "companion_required": false,
+      "companion_type_sha256": null,
+      "name": "PhysProof.CompiledHonesty.conditionalGap",
+      "semantic_review_needed": true,
+      "status": "review_required",
+      "type_sha256": "816ea839c41bf1462fb73d1923a00f75cbbef40f272746d47784e1f751b05fec",
+      "violations": []
+    },
+    {
+      "axioms": [],
+      "classification": "conditional_impossible_premise",
+      "companion": null,
+      "companion_axioms": null,
+      "companion_required": false,
+      "companion_type_sha256": null,
+      "name": "PhysProof.CompiledHonesty.impossiblePremise",
+      "semantic_review_needed": true,
+      "status": "review_required",
+      "type_sha256": "68a83e8ebd13e539eac7c4bfae9877ae20188cde47b69cf509f98b2100346a13",
+      "violations": []
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "declarations": 4
+  },
+  "human_approval": false,
+  "kind": "proof-declaration-audit",
+  "passed": false,
+  "schema_version": 1,
+  "scientific_truth_established": false,
+  "selected_theorems": [
+    "PhysProof.CompiledHonesty.conditionalGap",
+    "PhysProof.CompiledHonesty.impossiblePremise"
+  ],
+  "semantic_review_needed": true,
+  "source": {
+    "fixture_only": true,
+    "input_sha256": "6d8e83359319661a27add9e96391c5524219b672d27e4423e091dbfc2d8933ef",
+    "manifest_sha256": null,
+    "toolchain_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "status": "review_required",
+  "trust_boundary": "Compiler-imported metadata, not kernel replay. Structural deltas require interpretation; scientific truth is not established.",
+  "unknown_reasons": [],
+  "violations": []
+}

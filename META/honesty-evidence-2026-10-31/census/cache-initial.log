@@ -1,0 +1,14 @@
+....F............................
+======================================================================
+FAIL: test_emitted_lean_query_selects_declaring_modules (__main__.CachePairTests.test_emitted_lean_query_selects_declaring_modules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/tests/test-axiom-census-cache.py", line 327, in test_emitted_lean_query_selects_declaring_modules
+    self.assertIn("MODULE\\t", repr(emitted["query"]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'MODULE\\t' not found in '\'import PhysProof\\n\\nopen Lean in\\n#eval show Lean.CoreM Unit from do\\n  let env ← getEnv\\n  let rows ← IO.mkRef (#[] : Array String)\\n  let scanned ← IO.mkRef (0 : Nat)\\n  let pure ← IO.mkRef (0 : Nat)\\n  for modName in env.header.moduleNames do\\n    if modName.getRoot == `PhysProof then\\n      rows.modify (·.push s!"MODULE\\\\t{modName}")\\n  env.constants.map₁.forM fun name _info => do\\n    -- Scope by provenance: project modules also declare global theorems\\n    -- and extend namespaces owned by Mathlib.\\n    let modName := match env.getModuleIdxFor? name with\\n      | some idx => env.header.moduleNames[idx.toNat]!\\n      | none => Name.anonymous\\n    unless modName.getRoot == `PhysProof do return\\n    -- Include private and generated internal constants: coverage is compiled,\\n    -- not a source-name heuristic.\\n    scanned.modify (· + 1)\\n    let axioms ← Lean.collectAxioms name\\n    let extra := axioms.filter fun a =>\\n      !(a == ``propext || a == ``Classical.choice || a == ``Quot.sound)\\n    if extra.isEmpty then\\n      pure.modify (· + 1)\\n      rows.modify (·.push s!"PURE_NAME\\\\t{name}\\\\t{modName}")\\n    else\\n      let axs := ",".intercalate (extra.toList.map toString)\\n      rows.modify (·.push s!"{name}\\\\t{modName}\\\\t{axs}")\\n  IO.println "CENSUS_START"\\n  IO.println s!"SCANNED\\\\t{← scanned.get}"\\n  IO.println s!"PURE\\\\t{← pure.get}"\\n  for r in (← rows.get) do\\n    IO.println r\\n  IO.println "CENSUS_END"\\n\''
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.099s
+
+FAILED (failures=1)

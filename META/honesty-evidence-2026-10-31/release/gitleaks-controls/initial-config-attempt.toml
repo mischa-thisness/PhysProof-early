@@ -1,0 +1,84 @@
+# Gitleaks configuration for PhysProof
+
+# Gitleaks replaces its built-in rules with this file's rules unless the file
+# extends them. Before 2026-10-11 this file had only an allowlist, so the
+# pre-commit scan ran with no rules at all and passed everything, including
+# the plaintext API key in an untracked .codex/config.toml.
+[extend]
+  useDefault = true
+
+# The Codex app keeps its private config, credentials included, in
+# .codex/config.toml inside the checkout. Never commit it, whatever it holds.
+[[rules]]
+  id = "codex-private-config"
+  description = "Codex private configuration file"
+  path = '''(^|/)\.codex/(config\.toml|auth\.json)$'''
+
+# A 64-hex dashboard key can fall below the built-in generic rule's entropy
+# threshold. Explicit API/sync credential fields get a separate, entropy-free rule.
+# Match the field itself, not a hash-valued filename such as "api-key.py";
+# receipt/id allowlists below apply only to the generic rule, never this one.
+[[rules]]
+  id = "explicit-hex-api-sync-key"
+  description = "Hex API or dashboard sync credential"
+  regex = '''(?i)\b(?:[a-z0-9]+[_-])*(?:api|sync)[_-]?key\b["']?[ \t]*[=:][ \t]*["']?([a-f0-9]{32}(?:[a-f0-9]{8}|[a-f0-9]{32})?)\b'''
+  secretGroup = 1
+  keywords = ["api_key", "api-key", "apikey", "sync_key", "sync-key", "synckey"]
+
+[[allowlists]]
+  description = "Public tokens"
+  # Cloudflare Web Analytics beacon token (public tracking ID, not a secret)
+  # Equivalent to Google Analytics measurement ID - safe to commit.
+  regexes = [
+    '''^1bdcf9e4c8474019a89b508e0f635c6d$''',
+  ]
+
+# The two allowlists below clear the heuristic generic-api-key rule's false
+# positives in generated research records, and nothing else: every finding
+# in the last 1,500 commits was one of these two shapes. Format-specific rules
+# (GitHub, Anthropic, OpenAI, Cloudflare, AWS, private keys) are unaffected,
+# and a hex-shaped secret such as the dashboard sync key is still refused,
+# in META/ too, unless it sits under a content-hash key.
+[[allowlists]]
+  description = "Content hashes in receipts and evidence records"
+  # "evidence_key": "<sha1|sha256>" and "<file>.<ext>": "<sha1|sha256>"
+  targetRules = ["generic-api-key"]
+  condition = "AND"
+  regexTarget = "match"
+  paths = [
+    '''^(META/.+|\.validation-axiom-evidence\.json)$''',
+  ]
+  regexes = [
+    '''^(?:evidence_key|[\w.+-]*\.[A-Za-z0-9]{1,5})"\s*:\s*"[0-9a-f]{40}(?:[0-9a-f]{24})?"''',
+  ]
+
+[[allowlists]]
+  description = "Snake-case identifiers in research records"
+  # Workflow keys such as "m3_bayes_mixture" and Lean names such as
+  # chain2_causalVolume.
+  targetRules = ["generic-api-key"]
+  condition = "AND"
+  paths = [
+    '''^META/.+$''',
+  ]
+  regexes = [
+    '''^[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+$''',
+  ]
+
+# Narrow exception for three retained public source fingerprints.
+# The original repository policy above is preserved byte for byte.
+[[rules]]
+  id = "discord-api-token"
+
+[[rules.allowlists]]
+  description = "Exact public source fingerprint in three immutable reports"
+  condition = "AND"
+  regexTarget = "line"
+  paths = [
+    '''^META/honesty\-evidence\-2026\-10\-31/declarations/selected\-attempt\-1/report\.json$''',
+    '''^META/honesty\-evidence\-2026\-10\-31/declarations/full\-production\-attempt\-1/report\.json$''',
+    '''^META/honesty\-evidence\-2026\-10\-31/portfolio\-18\-audit/report\.json$''',
+  ]
+  regexes = [
+    '''^      "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord\.lean": "d2e0bf78c1ccc09d(?:421ab6543b772f2a)(?:a3f2f61687e25898)(?:03885009f880ba46)",$''',
+  ]

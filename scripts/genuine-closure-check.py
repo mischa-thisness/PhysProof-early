@@ -39,6 +39,7 @@ Output: `.genuine-closure-report.json` + a stderr summary.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -95,18 +96,23 @@ def main() -> int:
     census = load(CENSUS)
     pure = load(PURE) or {}
     strat = load(STRAT) or {}
-    if not db or not census:
-        print("genuine-closure-check: missing .sorry-db or "
-              ".axiom-closure-census.json (run scripts/axiom-closure-census.py)",
-              file=sys.stderr)
+    if not isinstance(db, dict):
+        print("genuine-closure-check: missing or malformed .sorry-db", file=sys.stderr)
         return 2
-    if pure and abs(pure.get("lean_max_mtime", -1)
-                    - census.get("lean_max_mtime", -2)) > 1e-6:
-        print("genuine-closure-check: WARNING .axiom-closure-pure.json is out "
-              "of step with the census; unresolved-vs-pure will be unreliable",
-              file=sys.stderr)
-    pure_names = set(pure.get("pure_names", []))
-    impure = census.get("impure", {})
+    try:
+        spec = importlib.util.spec_from_file_location("axiom_closure_census", os.path.join(
+            PROJECT_DIR, "scripts/axiom-closure-census.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        status = mod.census_status(census, pure, root=PROJECT_DIR)
+    except Exception as exc:  # failed evidence must never become pure
+        status = {"current": False, "status": "unverified", "reasons": [str(exc)]}
+    current = status.get("current") is True
+    # Invalid old rows may still be useful historical data, but cannot classify
+    # a present declaration as pure OR impure. Preserve unknown explicitly.
+    pure_names = set(pure.get("pure_names", [])) if current else set()
+    pure_modules = pure.get("pure_modules", {}) if current else {}
+    impure = census.get("impure", {}) if current else {}
 
     # axiom short-name → stratification level (best effort)
     level_of = {}
@@ -126,18 +132,12 @@ def main() -> int:
         """Return ('impure', full) | ('pure', full) | ('unresolved', None)."""
         cands = [f for f in by_module.get(module, [])
                  if f == short or f.endswith("." + short)]
-        if cands:
-            # prefer the shortest (least-nested) match
-            cands.sort(key=len)
-            return "impure", cands[0]
-        # any-module fallback for impure (namespace/file mismatch)
-        cands = [f for f in impure if f == short or f.endswith("." + short)]
-        if len(cands) == 1:
-            return "impure", cands[0]
-        pc = [f for f in pure_names if f == short or f.endswith("." + short)]
-        if pc:
-            pc.sort(key=len)
-            return "pure", pc[0]
+        pc = [f for f in pure_names if pure_modules.get(f) == module
+              and (f == short or f.endswith("." + short))]
+        # A short name is evidence only when unique inside its exact module.
+        # Cross-module and shortest-name fallbacks could certify the wrong decl.
+        if len(cands) + len(pc) == 1:
+            return ("impure", cands[0]) if cands else ("pure", pc[0])
         return "unresolved", None
 
     findings = []
@@ -151,6 +151,11 @@ def main() -> int:
         genuine_total += 1
         short = short_name(e.get("name", ""))
         module = file_to_module(e.get("file", ""))
+        if not current:
+            unresolved.append({"name": e.get("name"), "file": e.get("file"),
+                               "evidence_status": "unverified"})
+            counts["unknown"] += 1
+            continue
         kind, full = resolve(short, module)
         if kind == "unresolved":
             unresolved.append({"name": e.get("name"), "file": e.get("file")})
@@ -180,7 +185,12 @@ def main() -> int:
     findings.sort(key=lambda f: (-len(f["axioms"]), f["name"]))
     report = {
         "generated": datetime.now(timezone.utc).isoformat(),
+        "census_current": current,
+        "evidence_status": "current-census" if current else "unverified",
+        "census_reasons": status.get("reasons", []),
+        "source_to_artifact_correspondence": "not-established-by-census",
         "genuine_done_total": genuine_total,
+        "unknown": counts["unknown"],
         "pure": counts["pure"],
         "impure": counts["impure"],
         "unresolved": counts["unresolved"],
@@ -199,7 +209,8 @@ def main() -> int:
     ep = lambda *a: print(*a, file=sys.stderr)
     ep(f"genuine-closure-check: {genuine_total} genuine-classified done "
        f"declarations — {counts['pure']} pure-kernel, {counts['impure']} carry a "
-       f"non-kernel axiom, {counts['unresolved']} unresolved (name→constant)")
+       f"non-kernel axiom, {counts['unresolved']} unresolved (name→constant), "
+       f"{counts['unknown']} unknown (unverified census)")
     ep(f"  impure by bucket: " + ", ".join(
         f"{k}={v}" for k, v in report["impure_by_bucket"].items()) or "  (none)")
     if not args.summary:

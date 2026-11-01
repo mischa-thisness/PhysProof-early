@@ -1,0 +1,28 @@
+{
+  "explanation": "LeanExport interns Expr with BEq=Expr.eqv, which ignores binder annotations; prior implicit forall can supply index for an explicit forall. Pointer-based declaration audit preserves binderInfo.",
+  "imported_type_sha256": "cb8ec87ea02261214f140e3043d83c7338022dd829d1a0cb0e832f6381473aa3",
+  "matches_retained_kernel_export_hash_reported_by_lane_C": true,
+  "name": "PhysProof.SpecialUnitarySphere.pole._proof_1",
+  "peer_diagnostic_path": "META/honesty-evidence-2026-10-31/release/pole-proof-type-diagnostic.json",
+  "policy": "Retain raw mismatch. A proof-helper bridge may compare independently binder-erased hashes with an explicit exporter-annotation-loss label. Do not normalize away public statement deltas in the declaration ledger.",
+  "source_evidence": {
+    "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/src/lean/Lean/Expr.lean": {
+      "lines": [
+        803,
+        805,
+        810,
+        811
+      ],
+      "sha256": "c2483cdc2c5d7444b27b2e4018444b271f1d32571d6740a05946b8d7fe07222b"
+    },
+    "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/src/lean/LeanExport/Basic.lean": {
+      "lines": [
+        55,
+        101,
+        175
+      ],
+      "sha256": "2e839d4ac1ef1992cfe09c489a97928ad8f8eaea3925bc76b511c6bf85e1b8aa"
+    }
+  },
+  "type_sha256_with_only_outer_binder_changed_to_implicit": "c68c5e042c231a96b1f22cc8df1b0ee12581e6b3115090148f36072ad730d874"
+}
