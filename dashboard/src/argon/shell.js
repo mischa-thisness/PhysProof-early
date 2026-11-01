@@ -8,7 +8,7 @@ export function getArgonShellHtml() {
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>PhysProof-Argon — 3D Live Formal Verification Cosmos (WebGL2 + WebAssembly)</title>
-  <meta name="description" content="Interactive 3D WebGL2 + WebAssembly live observatory uniting the 25,825-node Proof Atlas, 580-node Milestone Dependency Graph, Live Lean 4 Source Inspector, Cognitive Activity Emitter, 631-Term Glossary, and 28 Companion/Pillar Papers."/>
+  <meta name="description" content="Interactive 3D WebGL2 + WebAssembly live observatory uniting the Proof Atlas, the Milestone Dependency Graph, Live Lean 4 Source Inspector, Cognitive Activity Emitter, 631-Term Glossary, and 28 Companion/Pillar Papers."/>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23050a18' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fbbf24'/%3E%3C/svg%3E"/>
   <style>
     :root {
@@ -1216,15 +1216,15 @@ export function getArgonShellHtml() {
         <div class="argon-ctrl-group" role="group" aria-label="3D Spatial Geometry">
           <span class="argon-ctrl-lbl">3D Geometry</span>
           <button class="argon-ctrl-btn active" data-geom="cosmos" title="3D Spherical/Harmonic Proof Cosmos + Citadel Crown">Cosmos</button>
-          <button class="argon-ctrl-btn" data-geom="strata" title="3D Stratigraphic Towers (Altitude = Axiom Trust L0-L5 & Phase)">Strata Towers</button>
+          <button class="argon-ctrl-btn" data-geom="strata" title="3D Stratigraphic Towers (Altitude = axiom trust tier: kernel-pure, L2–L5, compiler-trusted, sorry, then no census evidence; dependency depth adds up to about one and a half tiers)">Strata Towers</button>
           <button class="argon-ctrl-btn" data-geom="nebula" title="3D Module & Dependency Force Nebula">Nebula</button>
-          <button class="argon-ctrl-btn" data-geom="bridge" title="Dual-Layer Bridge: Lower Atlas (25.8k) ↔ Upper Dependency Graph (580)">Dual Bridge</button>
+          <button class="argon-ctrl-btn" data-geom="bridge" title="Dual-Layer Bridge: Lower Atlas ↔ Upper Dependency Graph">Dual Bridge</button>
         </div>
 
         <div class="argon-ctrl-group" role="group" aria-label="3D Shader Lens">
           <span class="argon-ctrl-lbl">Lens</span>
-          <button class="argon-ctrl-btn active" data-lens="honesty">Honesty (7-Bucket)</button>
-          <button class="argon-ctrl-btn" data-lens="trust">Axiom L0–L5</button>
+          <button class="argon-ctrl-btn active" data-lens="honesty">Honesty</button>
+          <button class="argon-ctrl-btn" data-lens="trust">Axiom Trust</button>
           <button class="argon-ctrl-btn" data-lens="empirical">Empirical</button>
           <button class="argon-ctrl-btn" data-lens="frontier">Frontier Heat</button>
           <button class="argon-ctrl-btn" data-lens="pillars">Continents</button>
@@ -1261,8 +1261,8 @@ export function getArgonShellHtml() {
   <!-- Time-Lapse Scrubber Bar -->
   <div id="argon-timelapse-bar" hidden>
     <button class="argon-mini-btn" id="argon-timelapse-play">▶ Play Growth</button>
-    <input id="argon-timelapse-slider" type="range" min="1" max="1001" value="1001"/>
-    <span id="argon-timelapse-label">s1001</span>
+    <input id="argon-timelapse-slider" type="range" min="1" max="1" value="1"/>
+    <span id="argon-timelapse-label">—</span>
   </div>
 
   <!-- Left Dock: Live Cognitive Activity & Emission Stream -->

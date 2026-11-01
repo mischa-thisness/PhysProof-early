@@ -163,7 +163,12 @@ The atlas annotates itself rather than answering questions on demand:
   are cut out of plain discs/squares (reticle = cited datum record, band-dot =
   prediction proved inside its band with the bead at the datum's true position,
   bead beyond a short slit = proved outside, two slits = `_matches_derived`
-  lock; `markForNode` in `ui/legend.js` mirrors the VS branch). The empirical
+  lock; `markForNode` in `ui/legend.js` mirrors the VS branch). The verdict
+  words live once in `data/verdict.js` (`VERDICT_LINE`, `HOVER_WORD`,
+  `negationNote`); hover, inspector, legend and Argon all print from it, and
+  a CONTAINED claim reads inside its band even when a NEGATED bit rides
+  beside it, unless it is an own miss or a planted mutant
+  (`tests/atlas-verdict.mjs`). The empirical
   lens (`?lens=empirical`, LENS_ID 5) colours accuracy (the discrimination ramp
   on LUT 72–75) and verdict (purple outside, red own miss, grey mutant); the
   evidence flood (`setPulse(t0, -1)`) runs the pulse OUTWARD from a selected

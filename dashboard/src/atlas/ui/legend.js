@@ -17,8 +17,9 @@
 //   glossary#bedrock-star glossary#time-lapse glossary#proof-kind
 //   glossary#honest-count glossary#trust-level glossary#axiom-discharge
 //   glossary#module-dag
-import { STATUS, KIND, TRUST, EMP_ROLE } from '../data/format.js';
+import { STATUS, KIND, TRUST, EMP_ROLE, EMP_KLASS, EMPQ, EMPX } from '../data/format.js';
 import { STATUS_PLAIN, statusCss, RING_CHANNEL } from '../palette.js';
+import { empVerdict } from '../data/verdict.js';
 
 const STATUS_ORDER = ['KERNEL_PURE', 'CARRIES_AXIOM', 'COMPILER_TRUSTED', 'AXIOM', 'SORRY_OPEN', 'SORRY_PERMANENT', 'SORRY_TAINTED', 'VACUOUS', 'AXIOM_DISCHARGED', 'CONDITIONAL_FORM', 'DEF', 'STRUCTURE', 'INSTANCE', 'OPAQUE', 'OTHER', 'UNCENSUSED', 'BEDROCK_STAR', 'BEDROCK_PLATE'];
 const STATUS_LEAN = {
@@ -100,6 +101,28 @@ const RING_ROWS = [
   { chan: 3, shape: 'chan-broken', tokenKey: 'ringBroken' },
   { chan: 4, shape: 'chan-heavy', tokenKey: 'ringBedrock' },
 ];
+// The accuracy group under the empirical lens, tallied from the bin: ramp 0..3
+// the discrimination ramp (tight / room / wide / by-construction-or-unscored),
+// then datum, lock, outside, own miss, mutant, mentions. A row with NEGATED is
+// outside only when data/verdict.js says so (CONTAINED outranks it). Pure, so
+// tests/atlas-verdict.mjs runs it on the fixture and a real atlas.
+export function accuracyTally(S, nDecl) {
+  const acc = { ramp: new Uint32Array(4), datum: 0, lock: 0, outside: 0, ownMiss: 0, mutant: 0, mentions: 0 };
+  for (let i = 0; i < nDecl; i++) {
+    const role = S.EMPR[i];
+    if (!role) continue;
+    const q = S.EMPQ[i], klass = q & EMPQ.KLASS_MASK;
+    const byC = klass === EMP_KLASS.UNFALSIFIABLE_BY_WIDTH || klass === EMP_KLASS.SELF_BANDED_TAUTOLOGY || klass === EMP_KLASS.UNDEFINED_ZERO_WIDTH || (S.EMPX[i] & EMPX.DEFINITIONAL);
+    if (role === EMP_ROLE.measurement) acc.datum++;
+    else if (role === EMP_ROLE.derived) acc.lock++;
+    else if (role === EMP_ROLE.mutant_rejected) acc.mutant++;
+    else if (q & EMPQ.OWN_MISS) acc.ownMiss++;
+    else if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || empVerdict(role, q) === 'outside') acc.outside++;
+    else if (role === EMP_ROLE.prediction || role === EMP_ROLE.falsifier_chain) acc.ramp[byC ? 3 : klass === EMP_KLASS.DISCRIMINATING ? 0 : klass === EMP_KLASS.WEAK ? 1 : klass === EMP_KLASS.NON_DISCRIMINATING ? 2 : 3]++;
+    else if (role === EMP_ROLE.triangle || role === EMP_ROLE.anchored || role === EMP_ROLE.covered_axiom) acc.mentions++;
+  }
+  return acc;
+}
 const AMBER_NOTE = 'Our amber means a statement carries an assumption the project chose. It is NOT leanblueprint\u2019s orange, which marks work that is not ready to start.';
 
 export function drawGlyph(cv, shape, color) {
@@ -174,23 +197,12 @@ export function createLegend(el, atlas, opts) {
   // counts
   const statusCount = new Uint32Array(32), kindCount = new Uint32Array(16), regionCount = new Uint32Array(64), carriesByTrust = new Uint32Array(8);
   const markCount = new Uint32Array(8);   // isolate-4 groups, from EMPR (the empirical layer)
-  // the accuracy group under the empirical lens: 0..3 the discrimination ramp (tight / room / wide /
-  // by-construction-or-unscored), then datum, lock, outside, own miss, mutant, mentions
-  const accCount = { ramp: new Uint32Array(4), datum: 0, lock: 0, outside: 0, ownMiss: 0, mutant: 0, mentions: 0 };
   const hasEmp = !!atlas.hasEmpirical;
+  // the accuracy group under the empirical lens (accuracyTally)
+  const accCount = accuracyTally(S, hasEmp ? atlas.nDecl : 0);
   for (let i = 0; i < atlas.N; i++) {
     statusCount[S.STAT[i]]++; kindCount[Math.min(15, S.KIND[i])]++;
     if (i < atlas.nDecl) { const r = S.REGN[i]; if (r < 64) regionCount[r]++; if (hasEmp) markCount[markGroupOf(S.EMPR[i])]++; }
-    if (hasEmp && i < atlas.nDecl && S.EMPR[i]) {
-      const role = S.EMPR[i], q = S.EMPQ[i], klass = q & 15, byC = (klass === 4 || klass === 5 || klass === 6) || (S.EMPX[i] & 32);
-      if (role === EMP_ROLE.measurement) accCount.datum++;
-      else if (role === EMP_ROLE.derived) accCount.lock++;
-      else if (role === EMP_ROLE.mutant_rejected) accCount.mutant++;
-      else if (q & 64) accCount.ownMiss++;
-      else if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || (q & 32)) accCount.outside++;
-      else if (role === EMP_ROLE.prediction || role === EMP_ROLE.falsifier_chain) accCount.ramp[byC ? 3 : klass === 1 ? 0 : klass === 2 ? 1 : klass === 3 ? 2 : 3]++;
-      else if (role === EMP_ROLE.triangle || role === EMP_ROLE.anchored || role === EMP_ROLE.covered_axiom) accCount.mentions++;
-    }
     if (S.STAT[i] === STATUS.CARRIES_AXIOM) { const t = S.TRST[i]; carriesByTrust[t >= 1 && t <= 4 ? t : 0]++; }
   }
   function censusFooter() {
