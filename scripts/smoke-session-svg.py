@@ -681,7 +681,7 @@ def check_svg_text(text: str, heartbeat: bool = False) -> list:
     findings.extend(check_animation_safety(text))
 
     # Byte budget — only for message-emitted strips (see SVG_BYTE_BUDGET note).
-    # Heartbeat SVGs ride the /api/heartbeats pipeline (4 MiB), not the 4000-byte
+    # Heartbeat SVGs ride the /api/heartbeats pipeline (16 MiB), not the 4000-byte
     # event-message cap, so they are exempt even at strip-like dimensions.
     if _is_strip(vb) and not heartbeat:
         nbytes = len(text.encode("utf-8"))

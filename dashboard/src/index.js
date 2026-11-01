@@ -27,6 +27,7 @@ import ARGON_JS from 'argon:client';
 import { getArgonShellHtml } from './argon/shell.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders } from './api/cors.js';
+import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from './lib/http.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
 import { OG_IMAGE_PNG_BASE64 } from './assets/og-image.js';
@@ -84,18 +85,6 @@ import { FIELD_ESSAY_HTML } from './assets/field-essay.js';
 import { WHEELER_ESSAY_HTML } from './assets/wheeler-essay.js';
 import { CARD_READER_ESSAY_HTML } from './assets/cardreader-essay.js';
 import { WORKSPACE_ESSAY_HTML } from './assets/workspace-essay.js';
-
-function escapeHtml(s) {
-  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-
-const securityHeaders = {
-  "X-Content-Type-Options": "nosniff",
-  "X-Frame-Options": "SAMEORIGIN",
-  "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
-};
 
 function withSecurityHeaders(headers) {
   return { ...headers, ...securityHeaders };
@@ -157,18 +146,6 @@ let glossaryTooltipEtag;
 // Decode the pre-generated og:image PNG once per isolate (~32 KB).
 const OG_IMAGE_PNG = Uint8Array.from(atob(OG_IMAGE_PNG_BASE64), function (c) { return c.charCodeAt(0); });
 
-// FNV-1a over UTF-16 code units — sync and deterministic (crypto.subtle is
-// async). Combined with body length in the ETag; collision risk is acceptable
-// for a validator scoped to a single resource.
-function fnv1aHex(s) {
-  var h = 0x811c9dc5;
-  for (var i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return (h >>> 0).toString(16);
-}
-
 function getSpaShell(ogDesc) {
   var entry = SPA_SHELL_CACHE.get(ogDesc);
   if (!entry) {
@@ -182,17 +159,32 @@ function getSpaShell(ogDesc) {
   return entry;
 }
 
-// If-None-Match is a comma-separated list of entity tags, or "*".
-// Weak comparison: a W/ prefix on either side still matches (RFC 9110 §8.8.3).
-function etagMatches(ifNoneMatch, etag) {
-  if (!ifNoneMatch) return false;
-  if (ifNoneMatch.trim() === '*') return true;
-  return ifNoneMatch.split(',').some(function (t) {
-    t = t.trim();
-    if (t.startsWith('W/')) t = t.slice(2);
-    return t === etag;
-  });
+// The og:description numbers (sorry_db.stats done/total) live in the
+// multi-MB current-state blob. Parse it once per sync per isolate, not on
+// every SPA request: last-sync, a ~25-byte key every /api/sync writes, is the
+// version signal. KV propagates keys independently, so an edge can briefly
+// pair a new last-sync with the previous current-state; the 300 s bound keeps
+// such a pairing from sticking past the og staleness the SPA's max-age=300
+// already accepts. A failed read throws to the caller and memoises nothing.
+var proofStatsMemo = { lastSync: null, at: 0, stats: null };
+async function readProofStats(env) {
+  var lastSync = await env.PHYSPROOF.get("last-sync");
+  var now = Date.now();
+  if (proofStatsMemo.stats && proofStatsMemo.lastSync === lastSync && now - proofStatsMemo.at < 300000) {
+    return proofStatsMemo.stats;
+  }
+  var state = await env.PHYSPROOF.get("current-state", "json");
+  var s = state && state.sorry_db && state.sorry_db.stats ? state.sorry_db.stats : {};
+  var stats = { done: typeof s.done === 'number' ? s.done : 0, total: typeof s.total === 'number' ? s.total : 0 };
+  proofStatsMemo = { lastSync: lastSync, at: now, stats: stats };
+  return stats;
 }
+
+// The bundled validation and openai-math JSON (2.2 MB and 1.2 MB), serialized
+// on first request and kept for the isolate's life: the data is constant per
+// deploy.
+let validationJson;
+let openaiMathJson;
 
 // Milestone-story SSR memo + stylesheet (s873, P4). The stylesheet rides the
 // shared --paper/--ink var family so the satellite chrome's paper dark-mode
@@ -228,7 +220,8 @@ const STORY_CSS = [
 // /atlas preload memo: the page body depends on the CURRENT bin hash (from
 // the KV manifest) so its preload hint stays truthful; one KV read per isolate
 // per 60 s, and any KV failure serves the hint-less page — never an error.
-var atlasPageMemo = { at: 0, binHash: "", body: null };
+// The ETag is computed with the body, once per refresh, not per request.
+var atlasPageMemo = { at: 0, binHash: "", body: null, etag: "" };
 
 export default {
   async fetch(request, env) {
@@ -278,12 +271,14 @@ export default {
       }
       // API routes + RSS/ATOM feeds
       if (path === '/api/unified-validation') {
-        return new Response(JSON.stringify(VALIDATION_DATA), {
+        if (!validationJson) validationJson = JSON.stringify(VALIDATION_DATA);
+        return new Response(validationJson, {
           headers: withSecurityHeaders({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
         });
       }
       if (path === '/api/openai-math') {
-        return new Response(JSON.stringify(OPENAI_MATH_DATA), {
+        if (!openaiMathJson) openaiMathJson = JSON.stringify(OPENAI_MATH_DATA);
+        return new Response(openaiMathJson, {
           headers: withSecurityHeaders({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
         });
       }
@@ -309,10 +304,9 @@ export default {
       if (path === "/og-image.svg") {
         var done = 0, open = 0;
         try {
-          var state = await env.PHYSPROOF.get("current-state", "json");
-          var stats = state && state.sorry_db && state.sorry_db.stats ? state.sorry_db.stats : {};
-          done = typeof stats.done === 'number' ? stats.done : 0;
-          open = typeof stats.total === 'number' ? stats.total : 0;
+          var proofStats = await readProofStats(env);
+          done = proofStats.done;
+          open = proofStats.total;
         } catch (e) { /* defaults remain 0 */ }
 
         var ogSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
@@ -394,20 +388,19 @@ export default {
               if (atlasBinM) atlasBinHash = atlasBinM[1];
             }
           } catch (e) { atlasBinHash = ""; }
-          atlasPageMemo = { at: atlasNow, binHash: atlasBinHash, body: withLeanRefs(
-            atlasHtmlWithBin(atlasBinHash).replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>')) };
+          var atlasBody = withLeanRefs(atlasHtmlWithBin(atlasBinHash).replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>'));
+          atlasPageMemo = { at: atlasNow, binHash: atlasBinHash, body: atlasBody,
+            etag: '"' + atlasBody.length.toString(16) + '-' + fnv1aHex(atlasBody) + '-' + ATLAS_HASH + '-' + (atlasBinHash || 'nobin') + '"' };
         }
-        var atlasBody = atlasPageMemo.body;
-        var atlasEtag = '"' + atlasBody.length.toString(16) + '-' + fnv1aHex(atlasBody) + '-' + ATLAS_HASH + '-' + (atlasPageMemo.binHash || 'nobin') + '"';
         var atlasHeaders = withSecurityHeaders({
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "public, max-age=60, stale-while-revalidate=3600",
-          "ETag": atlasEtag
+          "ETag": atlasPageMemo.etag
         });
-        if (etagMatches(request.headers.get("If-None-Match"), atlasEtag)) {
+        if (etagMatches(request.headers.get("If-None-Match"), atlasPageMemo.etag)) {
           return new Response(null, { status: 304, headers: atlasHeaders });
         }
-        return new Response(atlasBody, { headers: atlasHeaders });
+        return new Response(atlasPageMemo.body, { headers: atlasHeaders });
       }
       var atlasScript = path.match(ATLAS_SCRIPT_RE);
       if (atlasScript) {
@@ -889,20 +882,24 @@ export default {
           })
         });
       }
-      const superoptimizationDownloads = {
-        "/stochastic-superoptimization/paper.pdf": [STOCHASTIC_SUPEROPTIMIZATION_PDF, "application/pdf", 'inline; filename="let-search-wander.pdf"'],
-        "/stochastic-superoptimization/paper.md": [STOCHASTIC_SUPEROPTIMIZATION_MD, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander.md"'],
-        "/stochastic-superoptimization/plain-language.md": [STOCHASTIC_SUPEROPTIMIZATION_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander-in-plain-language.md"'],
-        "/stochastic-superoptimization/refs.bib": [STOCHASTIC_SUPEROPTIMIZATION_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="let-search-wander.bib"'],
-        "/stochastic-superoptimization/claim-audit.json": [JSON.stringify(STOCHASTIC_SUPEROPTIMIZATION_AUDIT, null, 2) + '\n', "application/json; charset=utf-8", 'attachment; filename="let-search-wander-claim-audit.json"']
-      };
-      if (Object.hasOwn(superoptimizationDownloads, path)) {
-        const [body, contentType, disposition] = superoptimizationDownloads[path];
-        return new Response(body, { headers: withSecurityHeaders({
-          "Content-Type": contentType,
-          "Content-Disposition": disposition,
-          "Cache-Control": "public, max-age=300"
-        }) });
+      // Built only for its own paths: every SPA route and 404 falls through
+      // here, and the claim-audit entry pretty-prints a 222 KB JSON.
+      if (path.startsWith("/stochastic-superoptimization/")) {
+        const superoptimizationDownloads = {
+          "/stochastic-superoptimization/paper.pdf": [STOCHASTIC_SUPEROPTIMIZATION_PDF, "application/pdf", 'inline; filename="let-search-wander.pdf"'],
+          "/stochastic-superoptimization/paper.md": [STOCHASTIC_SUPEROPTIMIZATION_MD, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander.md"'],
+          "/stochastic-superoptimization/plain-language.md": [STOCHASTIC_SUPEROPTIMIZATION_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander-in-plain-language.md"'],
+          "/stochastic-superoptimization/refs.bib": [STOCHASTIC_SUPEROPTIMIZATION_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="let-search-wander.bib"'],
+          "/stochastic-superoptimization/claim-audit.json": [JSON.stringify(STOCHASTIC_SUPEROPTIMIZATION_AUDIT, null, 2) + '\n', "application/json; charset=utf-8", 'attachment; filename="let-search-wander-claim-audit.json"']
+        };
+        if (Object.hasOwn(superoptimizationDownloads, path)) {
+          const [body, contentType, disposition] = superoptimizationDownloads[path];
+          return new Response(body, { headers: withSecurityHeaders({
+            "Content-Type": contentType,
+            "Content-Disposition": disposition,
+            "Cache-Control": "public, max-age=300"
+          }) });
+        }
       }
 
       // Reviewed paper and exact downloadable supplement. The supplement's
@@ -915,20 +912,22 @@ export default {
           })
         });
       }
-      const compassionateDownloads = {
-        "/compassionate-intelligence/plain-language.md": [COMPASSIONATE_INTELLIGENCE_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence-in-plain-language.md"'],
-        "/compassionate-intelligence/paper.pdf": [COMPASSIONATE_INTELLIGENCE_PDF, "application/pdf", 'inline; filename="compassionate-intelligence.pdf"'],
-        "/compassionate-intelligence/paper.md": [COMPASSIONATE_INTELLIGENCE_MD, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence.md"'],
-        "/compassionate-intelligence/refs.bib": [COMPASSIONATE_INTELLIGENCE_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="compassionate-intelligence.bib"'],
-        "/compassionate-intelligence/review-bundle.zip": [COMPASSIONATE_INTELLIGENCE_REVIEW, "application/zip", 'attachment; filename="compassionate-intelligence-review-bundle.zip"']
-      };
-      if (Object.hasOwn(compassionateDownloads, path)) {
-        const [body, contentType, disposition] = compassionateDownloads[path];
-        return new Response(body, { headers: withSecurityHeaders({
-          "Content-Type": contentType,
-          "Content-Disposition": disposition,
-          "Cache-Control": "public, max-age=300"
-        }) });
+      if (path.startsWith("/compassionate-intelligence/")) {
+        const compassionateDownloads = {
+          "/compassionate-intelligence/plain-language.md": [COMPASSIONATE_INTELLIGENCE_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence-in-plain-language.md"'],
+          "/compassionate-intelligence/paper.pdf": [COMPASSIONATE_INTELLIGENCE_PDF, "application/pdf", 'inline; filename="compassionate-intelligence.pdf"'],
+          "/compassionate-intelligence/paper.md": [COMPASSIONATE_INTELLIGENCE_MD, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence.md"'],
+          "/compassionate-intelligence/refs.bib": [COMPASSIONATE_INTELLIGENCE_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="compassionate-intelligence.bib"'],
+          "/compassionate-intelligence/review-bundle.zip": [COMPASSIONATE_INTELLIGENCE_REVIEW, "application/zip", 'attachment; filename="compassionate-intelligence-review-bundle.zip"']
+        };
+        if (Object.hasOwn(compassionateDownloads, path)) {
+          const [body, contentType, disposition] = compassionateDownloads[path];
+          return new Response(body, { headers: withSecurityHeaders({
+            "Content-Type": contentType,
+            "Content-Disposition": disposition,
+            "Cache-Control": "public, max-age=300"
+          }) });
+        }
       }
 
       if (path === "/common-model" || path === "/common-model/") {
@@ -1160,8 +1159,8 @@ export default {
           return new Response('story not synced yet', { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
         }
         const storyMemoKey = storyKey + '|' + storyMd.length + '|' + fnv1aHex(storyMd.slice(0, 512));
-        let storyBody = STORY_PAGE_CACHE.get(storyMemoKey);
-        if (!storyBody) {
+        let story = STORY_PAGE_CACHE.get(storyMemoKey);
+        if (!story) {
           const inner = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             + '<meta name="viewport" content="width=device-width, initial-scale=1">'
             + '<title>' + escapeHtml(storyPage.label) + ' — PhysProof</title>'
@@ -1172,20 +1171,20 @@ export default {
             + (storyPage.thesis ? '<p class="story-lede">' + escapeHtml(storyPage.thesis) + '</p>' : '')
             + renderMd(storyMd)
             + '</div></body></html>';
-          storyBody = withChrome(withLeanRefs(inner), storyPage.href);
+          const storyBody = withChrome(withLeanRefs(inner), storyPage.href);
+          story = { body: storyBody, etag: '"st' + storyBody.length.toString(16) + '-' + fnv1aHex(storyBody) + '"' };
           if (STORY_PAGE_CACHE.size > 24) STORY_PAGE_CACHE.clear();
-          STORY_PAGE_CACHE.set(storyMemoKey, storyBody);
+          STORY_PAGE_CACHE.set(storyMemoKey, story);
         }
-        const storyEtag = '"st' + storyBody.length.toString(16) + '-' + fnv1aHex(storyBody) + '"';
         const storyHeaders = withSecurityHeaders({
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
-          "ETag": storyEtag,
+          "ETag": story.etag,
         });
-        if (etagMatches(request.headers.get("If-None-Match"), storyEtag)) {
+        if (etagMatches(request.headers.get("If-None-Match"), story.etag)) {
           return new Response(null, { status: 304, headers: storyHeaders });
         }
-        return new Response(storyBody, { headers: storyHeaders });
+        return new Response(story.body, { headers: storyHeaders });
       }
 
       const SPA_ROUTES = new Set([
@@ -1197,10 +1196,9 @@ export default {
       if (SPA_ROUTES.has(path)) {
         var ogDesc = 'Formalizing Yang-Mills from first principles in Lean4.';
         try {
-          var state = await env.PHYSPROOF.get("current-state", "json");
-          var stats = state && state.sorry_db && state.sorry_db.stats ? state.sorry_db.stats : {};
-          var done = typeof stats.done === 'number' ? stats.done : 0;
-          var open = typeof stats.total === 'number' ? stats.total : 0;
+          var proofStats = await readProofStats(env);
+          var done = proofStats.done;
+          var open = proofStats.total;
           if (done > 0 || open > 0) {
             ogDesc = done + ' proofs done, ' + open + ' open \u2014 Formalizing Yang-Mills from first principles.';
           }
