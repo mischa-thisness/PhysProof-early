@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+  "author": "Codex Spin10 anomaly refinement worker",
+  "session": null,
+  "base_commit": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+  "branch": "codex/spin10-anomaly-concrete-refinement-2026-10-26",
+  "recorded_at": "2026-10-26T22:26:22.724506+00:00",
+  "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+  "source_sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+  "source_lines": 431,
+  "config_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+  },
+  "dependency_pins": [
+    {
+      "name": "quantumInfo",
+      "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "status": ""
+    },
+    {
+      "name": "mathlib",
+      "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "status": ""
+    },
+    {
+      "name": "plausible",
+      "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "status": ""
+    },
+    {
+      "name": "importGraph",
+      "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "status": ""
+    },
+    {
+      "name": "aesop",
+      "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "status": ""
+    },
+    {
+      "name": "Qq",
+      "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "status": ""
+    },
+    {
+      "name": "batteries",
+      "head": "bf597c77bf9b8e66720d724928207f5911533113",
+      "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "status": ""
+    },
+    {
+      "name": "Cli",
+      "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "status": ""
+    }
+  ],
+  "input_sha256": {
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean": "7f033720c75ad4a26ae3ae7ca21c5f4632384a763bd8301d4a32dbb2695ccdc4",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+    "PhysProof/Targets/GrandUnification.lean": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+    "PhysProof/Axioms/MathLibDebt.lean": "b6be1206fd54a9e988e65d2ea4df9d5b50e37bd6386b03e0949d15ce2e6564eb",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Classical.lean": "3f7f9d8944e51ef4f005210f99a97e689f39329ff10713f2962e75f59216f5e9",
+    ".lake/packages/mathlib/Mathlib/RepresentationTheory/Irreducible.lean": "6de670df9b66d220dc8315e233113c1614e2523e5377e686d39ec82ab7ab8a4d",
+    "PhysProof/Physics/GUT/Spin10Model.lean": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/AnomalyCancellation.trace": "1fa4a5cd60acfc49d3f52869dd5bd328db771104da6e12fe59f34dc0e5ee8f98",
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/AnomalyCancellation.olean": "e35662f514c1eff17849685be3bccb02934b9b62de612e8b031c8d7e35441c8e",
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/AnomalyCancellation.ilean": "085dabdc340a355dd2dff30700bb21130263e27c3c95404f951752c9a5b138ea",
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/AnomalyCancellation.olean.hash": "76ea5e42ed4ea35525d39b3bf9ebfb53da6afd40fcfc48abd9040c871f374590",
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/AnomalyCancellation.ilean.hash": "b41a7a06f7db1d4c55cb961bafaea2344e80d64d1b90f63656fda3e72a0d36be",
+    ".lake/build/ir/PhysProof/Physics/GUT/AnomalyCancellation.setup.json": "98178a3b4c5a0a5c467b937241cca436df75ade8fc834033a183a185a493c29e",
+    ".lake/build/ir/PhysProof/Physics/GUT/AnomalyCancellation.c": "8fe801c93591e5f9190eeea337f7eb5a204364bf4a230adbfe73657366ccd22b",
+    ".lake/build/ir/PhysProof/Physics/GUT/AnomalyCancellation.c.hash": "89581b7894fb116c5762359d083dfafb5d118547b6692062ce160f0c5cae9fe0",
+    ".lake/build/lib/lean/PhysProof/Targets/GrandUnification.trace": "e956c15e95ec42ecc431a910491c7bb85b6c61c910d054fae1866beaa2e801c9",
+    ".lake/build/lib/lean/PhysProof/Targets/GrandUnification.olean": "ca142926fa6c6de76b87fd02ef918175f878359a73ceeaad885056fcfdd4ec35",
+    ".lake/build/lib/lean/PhysProof/Targets/GrandUnification.ilean": "59b00453f370f7ae1b4978d933b7b09903a2c4ca74ff959aa9852c4da3a6dbe0",
+    ".lake/build/lib/lean/PhysProof/Targets/GrandUnification.olean.hash": "b8a79771c0fbfb4a75624f1cd3f79839fffbb216ccdaf3d0b56e6a81fc6ad9a3",
+    ".lake/build/lib/lean/PhysProof/Targets/GrandUnification.ilean.hash": "f0b1bd6e72aef5c557384968e89b1dd9337c24f969f7189a6c1399bcc0e2b5d0",
+    ".lake/build/ir/PhysProof/Targets/GrandUnification.setup.json": "ef14c9493e2a2340ed1e367479b5ea703d02993b21934c2b68a17509d20bda70",
+    ".lake/build/ir/PhysProof/Targets/GrandUnification.c": "9a5904917106dd794941b64865666e0779cf45b6a77216964b2e003d33745f54",
+    ".lake/build/ir/PhysProof/Targets/GrandUnification.c.hash": "43027ad771acb019e86a17b3df313951a6fffb65289e5925373945b45fc9ee9e",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.trace": "5c27602786f7153becaa7ebdff317bc32aa7efd3beb4f5b0725fa9463d81ecca",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.olean": "b9b8b9f395cf89c26481c85f372515fd25ada6db0daee7d98932a71ee3449db6",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.ilean": "7b7943628e78800a0f1d2c6db19fcbc38f73a3b62764997f333707ccabca4da7",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.olean.hash": "56365814b370a7d93c2c663309911d655f7d9296aa4dbbdab44fc7272ac52138",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.ilean.hash": "c35d0c8196790870bd5a9f1d18dc9717022df4e2dc902ff5412a421c53fac610",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.setup.json": "1a90716fdd251bc04db69be11af511eb11a593310714db3aa9aac3e4f8730c66",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.c": "ebd47783e4f2796fda6a0dbbc5c52fe2838f4063b787e6ea11829d7f14a9a70e",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.c.hash": "a9af1a6bb8805d1261c6d9ea129286c1a0eb0b66c6588cb5a54c2652e7f3292a"
+  },
+  "builds": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.AnomalyCancellation"
+      ],
+      "exit_code": 0,
+      "seconds": 36.57721495628357,
+      "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "source_sha256": "47de44202965550f19df989b5c9a759ceaa1e31824de4eefc60ce4110d2db043",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-01.log",
+      "raw_sha256": "152d1c899281fc49309b200431bfc2281addf15f9413abdda29202735486688c",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-01.lean",
+      "jobs": 8308
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GrandUnification"
+      ],
+      "exit_code": 0,
+      "seconds": 21.480619430541992,
+      "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "source_sha256": "47de44202965550f19df989b5c9a759ceaa1e31824de4eefc60ce4110d2db043",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-02.log",
+      "raw_sha256": "cdcbfdeb4fce0d920ca079e4dc3edeafcad22932fd6801ca3133eca0caceb328",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-02.lean",
+      "jobs": 8420
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.AnomalyCancellation"
+      ],
+      "exit_code": 0,
+      "seconds": 17.548433303833008,
+      "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "source_sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-03.log",
+      "raw_sha256": "4b1a28e4ff705585594e408095583c897f4f16530ac22815b4e263019221d54e",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-03.lean",
+      "jobs": 8308
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GrandUnification"
+      ],
+      "exit_code": 0,
+      "seconds": 52.34536337852478,
+      "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "source_sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-04.log",
+      "raw_sha256": "10c36a905db8d29a09681ab2e86a08dd91f219a5df544852014ae2ea745b1d99",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/build-04.lean",
+      "jobs": 8420
+    }
+  ],
+  "guards": [
+    "Spin10SpinorAnomalyFreeHolds",
+    "anomaly_cancels_spin10_spinor",
+    "Spin10SpinorAnomalyFreeHolds.placeholder",
+    "spin10_anomaly_quadratic_control",
+    "spin10_anomaly_coordinate_derivative"
+  ],
+  "printed_axioms": {
+    "anomaly_cancels_spin10_spinor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spin10SpinorAnomalyFreeHolds.placeholder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spin10_anomaly_coordinate_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "initial_count": 2661,
+    "unchanged_count": 2660,
+    "changed_source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "unchanged_all_match_initial_and_exact_base": true
+  },
+  "diagnostics": [
+    {
+      "attempt": 1,
+      "attributed_inherited_diagnostics": [
+        {
+          "line": 10359,
+          "section": "\u26a0 [8280/8308] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1598:8: declaration uses `sorry`"
+        },
+        {
+          "line": 10360,
+          "section": "\u26a0 [8280/8308] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1620:8: declaration uses `sorry`"
+        },
+        {
+          "line": 13454,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "info: PhysProof/Physics/GUT/GeorgiGlashow.lean:512:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached"
+        },
+        {
+          "line": 13520,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached"
+        },
+        {
+          "line": 13585,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map"
+        },
+        {
+          "line": 13655,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none"
+        },
+        {
+          "line": 13725,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table"
+        }
+      ],
+      "target": "PhysProof.Physics.GUT.AnomalyCancellation",
+      "raw_sha256": "152d1c899281fc49309b200431bfc2281addf15f9413abdda29202735486688c",
+      "source_warnings": [
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:299:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:8:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:101:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:103:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:104:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "all_warning_count": 575,
+      "admission_diagnostic_count": 2,
+      "panic_count": 5
+    },
+    {
+      "attempt": 2,
+      "attributed_inherited_diagnostics": [
+        {
+          "line": 15495,
+          "section": "\u26a0 [8354/8420] Replayed PhysProof.Foundations.Metatheory.Soundness",
+          "diagnostic": "warning: PhysProof/Foundations/Metatheory/Soundness.lean:574:8: declaration uses `sorry`"
+        },
+        {
+          "line": 16717,
+          "section": "\u26a0 [8360/8420] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1598:8: declaration uses `sorry`"
+        },
+        {
+          "line": 16718,
+          "section": "\u26a0 [8360/8420] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1620:8: declaration uses `sorry`"
+        },
+        {
+          "line": 19812,
+          "section": "\u26a0 [8376/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "info: PhysProof/Physics/GUT/GeorgiGlashow.lean:512:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached"
+        },
+        {
+          "line": 19878,
+          "section": "\u26a0 [8376/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached"
+        },
+        {
+          "line": 19943,
+          "section": "\u26a0 [8376/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map"
+        },
+        {
+          "line": 20013,
+          "section": "\u26a0 [8376/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none"
+        },
+        {
+          "line": 20083,
+          "section": "\u26a0 [8376/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table"
+        },
+        {
+          "line": 22604,
+          "section": "\u26a0 [8407/8420] Replayed PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "diagnostic": "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+        }
+      ],
+      "target": "PhysProof.Targets.GrandUnification",
+      "raw_sha256": "cdcbfdeb4fce0d920ca079e4dc3edeafcad22932fd6801ca3133eca0caceb328",
+      "source_warnings": [
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:299:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:8:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:101:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:103:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:104:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "all_warning_count": 2254,
+      "admission_diagnostic_count": 4,
+      "panic_count": 5
+    },
+    {
+      "attempt": 3,
+      "attributed_inherited_diagnostics": [
+        {
+          "line": 10359,
+          "section": "\u26a0 [8280/8308] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1598:8: declaration uses `sorry`"
+        },
+        {
+          "line": 10360,
+          "section": "\u26a0 [8280/8308] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1620:8: declaration uses `sorry`"
+        },
+        {
+          "line": 13454,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "info: PhysProof/Physics/GUT/GeorgiGlashow.lean:512:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached"
+        },
+        {
+          "line": 13520,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached"
+        },
+        {
+          "line": 13585,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map"
+        },
+        {
+          "line": 13655,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none"
+        },
+        {
+          "line": 13725,
+          "section": "\u26a0 [8296/8308] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table"
+        }
+      ],
+      "target": "PhysProof.Physics.GUT.AnomalyCancellation",
+      "raw_sha256": "4b1a28e4ff705585594e408095583c897f4f16530ac22815b4e263019221d54e",
+      "source_warnings": [
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:299:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:8:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:101:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:103:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:104:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "all_warning_count": 575,
+      "admission_diagnostic_count": 2,
+      "panic_count": 5
+    },
+    {
+      "attempt": 4,
+      "attributed_inherited_diagnostics": [
+        {
+          "line": 15495,
+          "section": "\u26a0 [8354/8420] Replayed PhysProof.Foundations.Metatheory.Soundness",
+          "diagnostic": "warning: PhysProof/Foundations/Metatheory/Soundness.lean:574:8: declaration uses `sorry`"
+        },
+        {
+          "line": 16717,
+          "section": "\u26a0 [8360/8420] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1598:8: declaration uses `sorry`"
+        },
+        {
+          "line": 16718,
+          "section": "\u26a0 [8360/8420] Replayed PhysProof.Geometry.FiberBundle.Connection",
+          "diagnostic": "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1620:8: declaration uses `sorry`"
+        },
+        {
+          "line": 22150,
+          "section": "\u26a0 [8403/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "info: PhysProof/Physics/GUT/GeorgiGlashow.lean:512:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached"
+        },
+        {
+          "line": 22216,
+          "section": "\u26a0 [8403/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached"
+        },
+        {
+          "line": 22281,
+          "section": "\u26a0 [8403/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map"
+        },
+        {
+          "line": 22351,
+          "section": "\u26a0 [8403/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none"
+        },
+        {
+          "line": 22421,
+          "section": "\u26a0 [8403/8420] Replayed PhysProof.Physics.GUT.GeorgiGlashow",
+          "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table"
+        },
+        {
+          "line": 22775,
+          "section": "\u26a0 [8409/8420] Replayed PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "diagnostic": "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+        }
+      ],
+      "target": "PhysProof.Targets.GrandUnification",
+      "raw_sha256": "10c36a905db8d29a09681ab2e86a08dd91f219a5df544852014ae2ea745b1d99",
+      "source_warnings": [
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:299:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:8:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:101:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:103:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/GUT/AnomalyCancellation.lean:104:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "all_warning_count": 2254,
+      "admission_diagnostic_count": 4,
+      "panic_count": 5
+    }
+  ],
+  "new_axioms": 0,
+  "local_named_axiom_replaced": 1,
+  "canonical_count_change_claimed": false,
+  "evidence_sha256": {
+    "setup.json": "f9c04bfab49e6c153e0dfcf1b3d45b927c0e9a0bbe5c51b91ee737f3ee51461e",
+    "statement-refinement.json": "08ef6d75dd101c6441d6090592c24c75ff61e0adeb32f92af98c88e05b0e76d5",
+    "original-source.lean.gz": "4ed162d430c092877dbb7e405dac4bb9b535048115236f52c094bada560bd979",
+    "source.diff": "3f4599b02c0dbc700497f5ef87443425915e42e0ad5f33ba2adeeba5509a603c",
+    "retention-manifest.json": "5b1c72d8f1012f8f89eaa8fb51154c102cb4509151645a5e62cd05c8a35d800e",
+    "primary-inputs.json": "b62815644a8062ec4017ba6dda4c4ed34a68854f71cc8c434adc6bff667a3cec",
+    "honesty.json": "8f7361c51ccd18ef54625a22424ec0a6dc04a286567d03305d9090dc2c6d05bc",
+    "diagnostics.json": "6fdb1addfcc243c3165f55f3b5c3c373c1ae9b74ab2a6bcb8c5b0b2b7bfb15f3",
+    "attempt-history.txt": "1b64435085e4d24f3bcf63a88e53381d6a82024190224ac9c87fa25218404805",
+    "outcome.json": "6529681b6c2c339fb404441dceafcd8fcc7ec36158105d21f1d62dc8af11c3cc",
+    "report.md": "43963cdef3eda1ae5fc8138170bda7e66a36c121a0741cf711cf862ccdd5395e",
+    "setup-followup.json": "11b60fed16b57995a37e24b6742ec48baf3f5df14ac5695a15a94200e2a1b382",
+    "preserved-sources.json.gz": "dc31428902f1c448774044d0427f77deec8dffad0cd2d40c3dab98e5f25f1249",
+    "packaging-followup.json": "96c8ee9df14ced4e2fabb1d610d5fc24b87d1f259bdb0da2bc37771fc24a9185"
+  },
+  "limits": [
+    "Explicit refinement of old opaque proposition; no formal equivalence to inaccessible prior meaning.",
+    "Specific actual chiral cubic tensor; no all-representations/global anomaly, branching or canonical tangent equivalence.",
+    "Two incremental wrapper targets, each checked before and after the source-comment correction, including unchanged GrandUnification consumer. No full canonical build, cache-free replay, external kernel verification, integration or publication.",
+    "Catalogue MathLibDebt, GrandUnification prose and root retirement gate remain integrator followups under preserved ownership."
+  ]
+}
