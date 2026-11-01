@@ -191,9 +191,34 @@ remain until the leader exits; the previous five-second residual cleanup and
 discovery limitations remain. Root readback binds the patch, exact base and
 retained results in the supplemental parent-review.json. Core implementation,
 production theorem files, dependency pins and earlier receipts are unchanged.
-This proposal still needs Gemini's owner adoption and fixed signed submission.
+At that submission, this proposal still needed owner adoption and a fixed signed submission.
 
 Preserve this evidence directory. To replay its helper, copy only the original/
 and patched/ source fixtures, heavy-job-guard.patch, and run-review-controls.py
 into a new empty attempt directory and execute the copied script there. Do not
 rerun it over the retained reports.
+
+## Reviewed Gemini correction
+
+Gemini subsequently submitted its independent correction at signed remote
+`eec1b41d584939991471d2bfcc40d119d7af1134`, parent `b5e8f4e2`. The bounded
+review in `gemini-review/fixed-eec1/` recommends acceptance for tested cooperative
+Linux coordination with healthy local metadata. All seven owner tests and
+independent exit-status, timeout, descendant/no-overlap, and known PID/PGID
+residual exclusion controls pass. The exact signature, origin readback, both
+registry submissions, source blobs and retained artifact hashes were checked.
+The 18-root manifest and ordinary-replay wrapper are unchanged by this fix.
+
+This owner fix supersedes the need to adopt our earlier proposed patch; preserve
+that proposal and its failure/repair evidence without applying it over eec1.
+A separate source review records a nonblocking hardening issue: unreadable or
+malformed holder metadata is treated as empty, and holder writes can fail
+silently. Residual exclusion is therefore qualified by successful persistence
+and discovery, not a universal process-containment claim. No fresh Lean or
+six-checker acceptance, canonical integration or publication occurred here.
+
+Claude's active release-lane claim was verified; that existing integrator is
+reviewing the core and coordinating the separately owned dashboard/Makefile
+work before assembling a frozen candidate. Copied-cache census uncertainty
+remains explicit. The final candidate needs its own complete acceptance, and
+off-LAN fetching remains unverified without an available external runner.
