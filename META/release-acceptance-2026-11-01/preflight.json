@@ -1,0 +1,70 @@
+{
+  "observed_at": "2026-11-01T17:13:20.999400+00:00",
+  "task": "release-acceptance-2026-11-01",
+  "source_commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "source_tree": "409100a7c2e007c823b9c37a929dee7820c0921b",
+  "observations": [
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout": "4f5c5ada31397ffb2759011d7d7f790deed67be8\trefs/heads/main\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "sourcehut",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout": "4f5c5ada31397ffb2759011d7d7f790deed67be8\trefs/heads/main\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H%n%T%n%G? %GF%n%P",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8"
+      ],
+      "exit_code": 0,
+      "stdout": "4f5c5ada31397ffb2759011d7d7f790deed67be8\n409100a7c2e007c823b9c37a929dee7820c0921b\nG BF1D15B97643FB92777EABF40603BC876BB7E4B0\n71152b1913054a4a9bc83f7c4b17dfbd4bf3582d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "df",
+        "-B1",
+        "/home/mischa"
+      ],
+      "exit_code": 0,
+      "stdout": "Filesystem         1B-blocks          Used  Available Use% Mounted on\n/dev/nvme0n1p2 1022060990464 1007145377792 2135859200 100% /home\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "71152b1913054a4a9bc83f7c4b17dfbd4bf3582d",
+        "4f5c5ada31397ffb2759011d7d7f790deed67be8"
+      ],
+      "exit_code": 0,
+      "stdout": "M\t.conclusion-defeq-report.json\nA\tMETA/gemini-integrate-2026-11-01/README.md\nA\tMETA/gemini-integrate-2026-11-01/receipt.json\n",
+      "stderr": ""
+    }
+  ],
+  "fresh_production_replay": "not_run_insufficient_disk",
+  "checkout_kind": "sparse worker worktree; offline controls only; no .lake seeded",
+  "full_build_receipt": "not independently verified; integration summary is narrative",
+  "selected_kernels": "not_run_for_this_commit",
+  "release_admission": "not_run",
+  "main_checkout": "untouched"
+}

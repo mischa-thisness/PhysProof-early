@@ -875,59 +875,59 @@ class Checker:
         return value
 
     def derive_census_contract(self):
-        """Census contract on the real tree (no Lean): lean_max_mtime equals the
-        newest .lean mtime and generated is at or after the newest .olean.
+        """Require a complete, content-bound current census pair (no Lean build).
 
-        Both sides include the root module, exactly as axiom-closure-census.py
-        keys them (lean_max_mtime / olean_max_mtime: PhysProof.lean and
-        PhysProof/**/*.lean, PhysProof.olean and PhysProof/**/*.olean). Without
-        the root, an edit that leaves PhysProof.lean the newest source (adding
-        an import) made this contract report a current census as STALE."""
+        Root and submodule mtimes remain diagnostic, not an acceptance fallback
+        or a veto on a byte-identical portable observation. A current census is
+        not itself a private rebuild or selected-kernel certificate.
+        """
+        census = None
         try:
             census = json.loads((self.root / ".axiom-closure-census.json").read_text())
         except (OSError, ValueError) as exc:
             self.notes.append(f"census contract: census store unreadable ({exc})")
-            return False
+        pure = None
+        try:
+            pure = json.loads((self.root / ".axiom-closure-pure.json").read_text())
+        except (OSError, ValueError) as exc:
+            self.notes.append(f"census contract: pure sibling unreadable ({exc})")
+        metadata = census if isinstance(census, dict) else {}
         lean = [m for m, _ in self.glob_mtimes("PhysProof.lean")]
         lean += [m for m, _ in self.glob_mtimes("PhysProof/**/*.lean")]
         olean = [m for m, _ in self.glob_mtimes(".lake/build/lib/lean/PhysProof.olean")]
         olean += [m for m, _ in self.glob_mtimes(".lake/build/lib/lean/PhysProof/**/*.olean")]
         newest_lean = max(lean) if lean else None
         newest_olean = max(olean) if olean else None
-        gen = parse_iso(census.get("generated"))
-        lmm = census.get("lean_max_mtime")
+        gen = parse_iso(metadata.get("generated"))
+        lmm = metadata.get("lean_max_mtime")
         ok_lean = isinstance(lmm, (int, float)) and newest_lean is not None and abs(lmm - newest_lean) < 1e-3
         ok_olean = gen is not None and (newest_olean is None or gen >= newest_olean)
-        strict_ok = True
-        strict_status = None
-        strict_reasons = []
-        if (isinstance(census, dict) and (
-                census.get("query_scope") == "declaring-module-v2-all-constants"
-                or "binding" in census or "binding_sha256" in census
-                or (self.root / ".axiom-closure-pure.json").exists())):
-            census_script = self.root / "scripts" / "axiom-closure-census.py"
-            if not census_script.exists():
-                census_script = HERE / "axiom-closure-census.py"
-            if census_script.exists():
-                try:
-                    import importlib.util
-                    spec = importlib.util.spec_from_file_location("_freshness_census_status", census_script)
-                    mod = importlib.util.module_from_spec(spec)
-                    spec.loader.exec_module(mod)
-                    if hasattr(mod, "census_status"):
-                        st = mod.census_status(census, root=self.root)
-                        strict_ok = bool(st.get("current"))
-                        strict_status = st.get("status")
-                        strict_reasons = list(st.get("reasons") or [])
-                except Exception as exc:
-                    strict_ok = False
-                    strict_status = "unverified"
-                    strict_reasons = [str(exc)]
+        strict_ok = False
+        strict_status = "unverified"
+        strict_reasons = ["census_status evaluator is unavailable"]
+        census_script = self.root / "scripts" / "axiom-closure-census.py"
+        if not census_script.exists():
+            census_script = HERE / "axiom-closure-census.py"
+        if census_script.exists():
+            try:
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("_freshness_census_status", census_script)
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                if hasattr(mod, "census_status"):
+                    st = mod.census_status(census, pure, root=self.root)
+                    strict_ok = st.get("current") is True
+                    strict_status = st.get("status", "unverified")
+                    strict_reasons = list(st.get("reasons") or [])
+            except Exception as exc:
+                strict_ok = False
+                strict_status = "unverified"
+                strict_reasons = [str(exc)]
         self._derive_cache["_census_detail"] = {
-            "lean_max_mtime": lmm, "newest_lean_mtime": newest_lean, "generated": census.get("generated"),
+            "lean_max_mtime": lmm, "newest_lean_mtime": newest_lean, "generated": metadata.get("generated"),
             "newest_olean_mtime": newest_olean, "lean_ok": ok_lean, "olean_ok": ok_olean,
             "strict_ok": strict_ok, "strict_status": strict_status, "strict_reasons": strict_reasons}
-        return bool(ok_lean and ok_olean and strict_ok)
+        return strict_ok
 
     def derive_build_status(self):
         path = self.root / "scripts" / "_build_status.py"

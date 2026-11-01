@@ -1,0 +1,30 @@
+{
+  "commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "time": "2026-11-01T17:15:14.136245+00:00",
+  "sources": {
+    "scripts/build-progress-observatory.py": "625c4946e5b8869e81130b55e1220946719373d22afbf7ba0d91b2480c2ab37f",
+    "scripts/check-dashboard-freshness.py": "e12016eba470e5fc015b852d8db9674756c107ef09a58695102242c99239d574",
+    "tests/test-progress-observatory.py": "feda2188464afa79b944e854d2956f5e41573c16eee850d748e150ab3e59ae2f",
+    "tests/test-census-contract-root-module.py": "cb729f92053e8af0f98d24e83b31c1f78b8c401579821cd621e03cdcfe17611a"
+  },
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "tests/test-progress-observatory.py"
+      ],
+      "exit_code": 0,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/baseline-test-progress-observatory.py.log",
+      "log_sha256": "b678effd3a398f244a08a52127c110c33dc323e349ce89967ffa448849dc8cd6"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-census-contract-root-module.py"
+      ],
+      "exit_code": 0,
+      "log": "META/release-acceptance-2026-11-01/consumer-regression/baseline-test-census-contract-root-module.py.log",
+      "log_sha256": "c9000f0e88cd235383db54462f5fecf6ddaad248cbaa70784a73c41db57e8f4a"
+    }
+  ]
+}

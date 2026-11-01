@@ -1,0 +1,65 @@
+{
+  "atlas_reloaded_unbound_pair": {
+    "in_census": true,
+    "reported_current": true,
+    "status": "KERNEL_PURE"
+  },
+  "commit": "4f5c5ada31397ffb2759011d7d7f790deed67be8",
+  "dashboard_unbound": {
+    "accepted": true,
+    "detail": {
+      "generated": "2026-11-01T00:00:00Z",
+      "lean_max_mtime": 100,
+      "lean_ok": true,
+      "newest_lean_mtime": 100,
+      "newest_olean_mtime": 100,
+      "olean_ok": true,
+      "strict_ok": true,
+      "strict_reasons": [],
+      "strict_status": null
+    }
+  },
+  "exact_source_sha256": {
+    "scripts/build-progress-observatory.py": "625c4946e5b8869e81130b55e1220946719373d22afbf7ba0d91b2480c2ab37f",
+    "scripts/build-proof-atlas.py": "ff0107d1d19254082c810a726444c06adf163fdd01baaf35addf7f808d500b71",
+    "scripts/check-dashboard-freshness.py": "e12016eba470e5fc015b852d8db9674756c107ef09a58695102242c99239d574",
+    "scripts/detect-warrant-empty.py": "a7d6c22ad0bfcb5dd76c4aec57bfd92262f5bec51e93e6da74066a60402bdfd3"
+  },
+  "limits": "AST-extracted exact functions with bounded synthetic inputs; no pipeline build or kernel execution",
+  "progress_missing_import": {
+    "current": false,
+    "reasons": [
+      "census_status evaluation failed"
+    ],
+    "status": "unverified"
+  },
+  "progress_unbound": {
+    "mtime_fallback_accepts": true,
+    "strict_status": null,
+    "unmeasured_closure": [],
+    "valid_arithmetic": true
+  },
+  "warrant_malformed_sibling": [
+    {
+      "result": {
+        "exception": "AttributeError",
+        "message": "'list' object has no attribute 'get'"
+      },
+      "value": []
+    },
+    {
+      "result": {
+        "exception": "AttributeError",
+        "message": "'NoneType' object has no attribute 'get'"
+      },
+      "value": null
+    },
+    {
+      "result": {
+        "exception": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "value": "scalar"
+    }
+  ]
+}
