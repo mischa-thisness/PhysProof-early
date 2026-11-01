@@ -1,0 +1,41 @@
+{
+  "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "records": [
+    {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "SprinklingExpectedCountHolds",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'SprinklingExpectedCountHolds'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "sprinklingExpectedCount",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  theorem sprinklingExpectedCount: no recorded attempts\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rg",
+        "-n",
+        "structure LorentzianManifold|structure Sprinkling|SprinklingExpectedCountHolds|sprinklingExpectedCount",
+        "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "PhysProof/Foundations/Pregeometry/Sprinkling.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:117:structure Sprinkling (M : LorentzianManifold) (density : \u211d) where\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:235:opaque SprinklingExpectedCountHolds : Prop\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:236:axiom SprinklingExpectedCountHolds.placeholder : SprinklingExpectedCountHolds\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:241:`SprinklingExpectedCountHolds`. -/\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:242:theorem sprinklingExpectedCount : SprinklingExpectedCountHolds :=\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:243:  SprinklingExpectedCountHolds.placeholder\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:329:assert_no_sorry sprinklingExpectedCount\nPhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:112:structure LorentzianManifold where\n",
+      "stderr": ""
+    }
+  ],
+  "duplicate_check": "Prior immutable embedding boundary concerns exact deterministic volume matching and singleton-zero geometric volume, not expected-count additivity. Actual all-region Minkowski Poisson construction uses a genuine atomless measure and is unaffected.",
+  "boundary": "Original opaque proposition has no exposed expected-count definition. The legacy record has a partial order and nonnegative real set function only; no additivity, measure, topology or smoothness fields. The original finite injective Sprinkling has no probability law. Neither original source is edited."
+}

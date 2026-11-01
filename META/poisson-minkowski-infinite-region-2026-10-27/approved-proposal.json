@@ -1,0 +1,134 @@
+{
+  "task_proposed": "poisson-minkowski-infinite-region-2026-10-27",
+  "recorded_at": "2026-10-27T22:08:58.542046+00:00",
+  "status": "read-only proposal; no new worktree, claim, source edits or builds",
+  "base_proposed": "eda0094852531ee2584e694ca8f1abbf609933aa",
+  "dependency": "poisson-minkowski-finite-volume-law-2026-10-27",
+  "source_proposed": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean",
+  "meta_proposed": "META/poisson-minkowski-infinite-region-2026-10-27",
+  "least_import": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw; Mathlib.Analysis.SpecialFunctions.Exp if not already transitively available",
+  "main_statement": "For rho : NNReal with 0 < rho and each fixed measurable A : Set Spacetime with volume A = infinity, almost surely sampleMeasure omega A = infinity and (retainedLocations omega intersect A).Infinite. Transfer to the actual Giry countingMeasureLaw and extendedDistinctCount.",
+  "quantifier_boundary": "For every fixed measurable A, almost everywhere omega. Not almost everywhere omega, for every measurable A, and not sample-dependent/adaptively selected windows. A deterministic countable family may be combined by ae_all_iff.",
+  "planned_core_exports": [
+    {
+      "name": "bounded_count_lowerTail",
+      "statement": "For bounded measurable B and K : Nat, P(sampleMeasure omega B <= K) = sum k in range(K+1), exp(-r)*r^k/k!, where r = rho * volume.real B. Probability is evaluated under actual samplingLaw rho."
+    },
+    {
+      "name": "bounded_exhaustion_intensity_tendsto",
+      "statement": "If volume A = infinity and rho > 0, r_n = rho * volume.real (A intersect closedBall 0 n) tends to atTop; every individual volume is finite."
+    },
+    {
+      "name": "infinite_region_lowerTail_zero",
+      "statement": "For every K : Nat, samplingLaw rho {omega | sampleMeasure omega A <= K} = 0."
+    },
+    {
+      "name": "samplingLaw_ae_infinite_region",
+      "statement": "Under rho > 0, measurable A and volume A = infinity, AE sampleMeasure omega A = infinity and actual retained intersection is infinite."
+    },
+    {
+      "name": "countingMeasureLaw_infinite_region",
+      "statement": "The actual Giry pushforward law of evaluation at this fixed A is dirac infinity; AE infinity is a measurable evaluation statement."
+    },
+    {
+      "name": "region_count_classification",
+      "statement": "For positive rho and fixed measurable A, AE sampleMeasure omega A < infinity iff volume A < infinity; actual retained intersection has the matching finite/infinite classification. Zero rho remains the separate zero-measure law."
+    }
+  ],
+  "optional_cohesive_law_export": {
+    "definition": "extendedPoissonMeasure(lambda : ENNReal) = if lambda = infinity then dirac infinity else (poissonMeasure lambda.toNNReal).map (Nat.cast : Nat -> ENNReal)",
+    "statement": "For any rho >= 0 and fixed measurable A, (samplingLaw rho).map (fun omega => sampleMeasure omega A) = extendedPoissonMeasure (rho * volume A). This packages finite-region Poisson law, infinite positive-intensity Dirac infinity and zero intensity in one genuine extended-valued law.",
+    "route": "Finite-volume case pushes the reviewed real count law through ENNReal.ofReal using separately earned AE finite sample mass; infinity/zero cases use the main AE theorem and existing samplingLaw_zero_measure. No new measure-law uniqueness theorem needed."
+  },
+  "proof_route": [
+    "Take B_n = A intersect closedBall 0 n. Actual pointwise local finiteness permits converting its ENNReal count to real without totalizing infinity. Use bounded_count_law and map_apply to obtain the exact finite Poisson lower-tail sum.",
+    "Apply sum_measureReal_singleton to range(K+1), poissonMeasure_real_singleton and the Nat-cast order equivalence. Each summand tends to zero by Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero and division by k!. A finite sum tends to zero.",
+    "Actual volume continuity from below is measure_eq_iSup_bounded plus monotonicity. ENNReal.ofReal(volume.real B_n)=volume B_n uses each bounded finite volume. ENNReal.tendsto_ofReal_nhds_top then proves real-volume divergence; do not apply ENNReal.tendsto_toReal at infinity.",
+    "Since B_n is a subset of A, {sample mass A <= K} is contained in every corresponding bounded lower-tail event. Measure monotonicity and convergence force its probability to zero. No independence between overlapping truncations is assumed.",
+    "Combine the countable K certificates via ae_all_iff. Any finite ENNReal mass has a natural upper bound by ENNReal.exists_nat_gt; contradiction earns infinity. Use the already proved GoodSample extendedDistinctCount=sampleMeasure and Measure.count_apply_eq_top for actual infinite retained locations.",
+    "Measurability comes from Measure.measurable_coe hA composed with sampleMeasure_measurable. Map-congruence with constants yields the Dirac law. Combine with reviewed finite-volume AE-finiteness and zero-density measure law for classification."
+  ],
+  "controls": [
+    "A proper measurable infinite-volume region: union over n of the existing separated unit trialCube n. Pairwise disjointness and volume 1 give infinite volume; the negative-time point lies outside. At positive density this proper region has infinite count AE.",
+    "The existing positiveTailWindow 0 is topologically unbounded but has volume 1 and positive count-one probability; retain AE finite count to show unboundedness alone does not trigger infinity.",
+    "The nonempty unbounded timeLattice has volume zero and zero count AE, including positive density.",
+    "At zero density the same proper infinite-volume region has zero mass AE; rho > 0 is essential.",
+    "On the infinite-region AE event, actual extended count is infinity while legacy Set.ncard / Measure.real totalizes to zero. Keep this a boundary control, not a meaningful real count formula.",
+    "Formal adaptive-region countercontrol, if direct as expected: for every sample omega, A_omega = (retainedLocations omega).compl is measurable, has full infinite geometric volume, and sampleMeasure omega A_omega = 0. Existing countability plus atomless volume and actual support prove it. This demonstrates why no simultaneous all-measurable-regions AE statement is asserted."
+  ],
+  "verified_local_apis": [
+    "ProbabilityTheory.poissonMeasure_real_singleton (r : NNReal) (n : Nat)",
+    "MeasureTheory.sum_measureReal_singleton (s : Finset alpha), under measurable singletons and SigmaFinite",
+    "Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero (n : Nat)",
+    "ENNReal.tendsto_ofReal_nhds_top; ENNReal.exists_nat_gt",
+    "PoissonMinkowskiLorentzLaw.measure_eq_iSup_bounded",
+    "PoissonMinkowskiLocallyFinite.sampleMeasure_bounded_lt_top, sampleMeasure_measurable",
+    "PoissonMinkowskiFirstMoment.samplingLaw_ae_extendedDistinctCount and samplingLaw_ae_finite_region",
+    "Measure.count_apply_eq_top and count_apply_lt_top",
+    "PoissonMinkowskiDistinctCount.retainedLocations_countable and sampleMeasure_compl_retainedLocations",
+    "PoissonMinkowskiSimplicity.samplingLaw_zero_measure",
+    "Measure.map_const, Measure.map_congr, Measure.measurable_coe"
+  ],
+  "missing_glue_not_assumed": [
+    "Finite lower-tail event/pushforward/cast equality and finite singleton sum.",
+    "Diverging truncation rates with finite toReal conversion proved separately at each n.",
+    "Countable null-event assembly, extended count transport and probability-law packaging."
+  ],
+  "scope_limits": [
+    "Actual four-dimensional Minkowski construction and fixed measurable regions only. No arbitrary Lorentzian manifold measure manufactured from the legacy real set-function.",
+    "No infinite-expectation-implies-AE-infinity inference; no independence of nested windows; no uncountable intersection of AE claims.",
+    "Original SprinklingExpectedCountHolds and globally finite legacy Sprinkling remain unchanged. This closes actual regional count semantics; it does not formally equate a new model theorem with an opaque proposition.",
+    "No fresh write claim or compiler invocation has been made. Fresh seats/registry and exact path ownership must be checked again on authorization."
+  ],
+  "ownership_audit": "Current registry reports FiniteVolumeLaw submitted at eda009485, FirstMoment submitted at 28873e059, older infinite-total task released. No existing infinite-region task/source found. attempt-log.py samplingLaw_ae_infinite_region --show reports no matching row; no catalogue mutation.",
+  "inputs": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+      "sha256": "47d9e9dd3fae630dcd6e45a4d6be68e725e166c5f8c3654ae43667406660a546"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+      "sha256": "ff236733fc1f0558ad8fc965f888a9020672de7a1be77992610c725609f3aa16"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+      "sha256": "9b120e6e9dfb8faca1bf8a6c8ce24bd1cb0623625f4ecb18feec0ac9ab1541f5"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+      "sha256": "dd41b80535fa0515555102576178bb5a93a68cca30da50516fc85dbf03e31f53"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "sha256": "b3f4d2c8c11b12a3e85adc5b317e0b942c5fc8bcc8469fadcdd4b20c593a7b6a"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+      "sha256": "afb31ca274863cb81cc65494ca739a92cccd4ccccd05a91b6e044b6bea53afd7"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Probability/Distributions/Poisson/Basic.lean",
+      "sha256": "5156e31584e22055ccca4e11023e18aa7abf8208776235854e3abfa955976660"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean",
+      "sha256": "5333ddfca25cf8abfa2002cb743afb4436287109ae072604ce5b6c5bc1e96ceb"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Instances/ENNReal/Lemmas.lean",
+      "sha256": "4517f4bb30716616fe0fef9495a6585d13b2b569164ca0e3a2ff3d6683251ec2"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Real.lean",
+      "sha256": "73d4563de66b47351874859ba7b693c9f8dc3d6f6e6d1007623ad2b02e291d75"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Count.lean",
+      "sha256": "9b9b97cfd6742ebd22b25b46c9d9e9eb94bd6f19910d94ff7decddec03318012"
+    }
+  ]
+}
