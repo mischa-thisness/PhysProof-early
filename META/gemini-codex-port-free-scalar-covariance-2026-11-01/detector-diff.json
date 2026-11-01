@@ -1,0 +1,278 @@
+{
+ "base_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/base-free-scalar-covariance",
+ "candidate_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/cand-free-scalar-covariance",
+ "detectors": {
+  "conditional-form": {
+   "base_count": 28,
+   "candidate_count": 28,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "unused-hyp": {
+   "base_count": 487,
+   "candidate_count": 500,
+   "added": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Analysis/Measure/GaussianTimeLocalization.lean|kernel_gap_bound|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+     "line": 72,
+     "name": "kernel_gap_bound",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean|no_bounded_estimate_of_tube_approximation|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+     "line": 64,
+     "name": "no_bounded_estimate_of_tube_approximation",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|center_mem_tube|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 57,
+     "name": "center_mem_tube",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|center_not_mem_tube|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 148,
+     "name": "center_not_mem_tube",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|diamond_margin|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 108,
+     "name": "diamond_margin",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|endpoints_mem|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 71,
+     "name": "endpoints_mem",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|tube_bounded|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 35,
+     "name": "tube_bounded",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|tube_separation|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 78,
+     "name": "tube_separation",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean|gaussian_cylinder_leakage_scaled|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+     "line": 340,
+     "name": "gaussian_cylinder_leakage_scaled",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean|gaussian_cylinder_leakage|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+     "line": 317,
+     "name": "gaussian_cylinder_leakage",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean|closed_box_margin|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+     "line": 443,
+     "name": "closed_box_margin",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean|erodedCylinder_nonempty|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+     "line": 496,
+     "name": "erodedCylinder_nonempty",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean|target_tsupport_margin|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+     "line": 474,
+     "name": "target_tsupport_margin",
+     "cls": "low"
+    }
+   ],
+   "removed": [],
+   "added_in_batch_files": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Analysis/Measure/GaussianTimeLocalization.lean|kernel_gap_bound|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+     "line": 72,
+     "name": "kernel_gap_bound",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean|no_bounded_estimate_of_tube_approximation|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+     "line": 64,
+     "name": "no_bounded_estimate_of_tube_approximation",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|center_mem_tube|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 57,
+     "name": "center_mem_tube",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|center_not_mem_tube|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 148,
+     "name": "center_not_mem_tube",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|diamond_margin|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 108,
+     "name": "diamond_margin",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|endpoints_mem|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 71,
+     "name": "endpoints_mem",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|tube_bounded|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 35,
+     "name": "tube_bounded",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean|tube_separation|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+     "line": 78,
+     "name": "tube_separation",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean|gaussian_cylinder_leakage_scaled|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+     "line": 340,
+     "name": "gaussian_cylinder_leakage_scaled",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean|gaussian_cylinder_leakage|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+     "line": 317,
+     "name": "gaussian_cylinder_leakage",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean|closed_box_margin|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+     "line": 443,
+     "name": "closed_box_margin",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean|erodedCylinder_nonempty|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+     "line": 496,
+     "name": "erodedCylinder_nonempty",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean|target_tsupport_margin|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+     "line": 474,
+     "name": "target_tsupport_margin",
+     "cls": "low"
+    }
+   ],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "axiom-discharge": {
+   "base_count": 56,
+   "candidate_count": 56,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "exfalso": {
+   "base_count": 1,
+   "candidate_count": 1,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "batch": "free-scalar-covariance",
+ "tasks": [
+  "free-scalar-separated-covariance-nonzero-2026-10-27",
+  "free-scalar-finite-tube-covariance-reduction-2026-10-27",
+  "free-scalar-local-real-klein-gordon-2026-10-27",
+  "free-scalar-klein-gordon-regularization-2026-10-27",
+  "free-scalar-gaussian-time-localization-2026-10-27"
+ ],
+ "files": [
+  "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean"
+ ],
+ "tips": [
+  "511728dc593258b3c258528ecc7c7493ab350df4"
+ ],
+ "depends_on": [
+  "free-scalar-locality",
+  "free-scalar-smearing"
+ ],
+ "candidate_branch": "claude/codex-port-cand-free-scalar-covariance",
+ "base_commit": "7081385479535787023f0277aab434e150faacf4",
+ "merge_commit": "d58e540459ce454ca12584c7ebcea7a74c62c53d",
+ "merge_tree": "57c9096f4000e62a929e254fb3dfd37ca49aecdd",
+ "patched_commit": "060bacbf0639673ef13a0072190e7079f2b2eb32",
+ "patched_tree": "759fc2b85b323a8031227ec2d2b6d696e98aa4c7",
+ "port_commit": "52f8e4c45900786d27dbfc3494133e50305eb0c2",
+ "scratch_merge": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "origin_main": "6e341a1436d059a9c86ec545f910422becbad5ae",
+ "patch_sha256": "48d3a7cd025ac7d92269b65242534ecf98aa16855d6e2d465d8e9a4693a3b687",
+ "patch_files": [
+  "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean"
+ ]
+}
