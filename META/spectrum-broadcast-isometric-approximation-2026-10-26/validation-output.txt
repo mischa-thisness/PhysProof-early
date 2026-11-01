@@ -1,0 +1,43 @@
+[8338/8338] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation (33s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean -o /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.olean -i /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.ilean -c /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.c --setup /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:247:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.localEmbedding_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:342:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.pointerProduct_gentle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:505:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.isometricSBS_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:695:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.noisyTriple_distance_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:696:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.parity_isometric_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:697:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.inactive_isometric_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:698:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.mixed_isometric_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:699:0: PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.original_dimension_boundary :
+  Filter.Tendsto
+      (fun t ↦
+        Hₛ (ProbDistribution.coin t) -
+          measuredInformation (ProbDistribution.coin t) (fun x ↦ coordinateRecord 0) coordinatePOVM)
+      (nhds 0) (nhds 0) ∧
+    ¬∃ R, (R 0).m * (R 1).m = 0
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:752:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.rectangular_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:753:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.zero_product_projection_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:755:0: PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.traceDistance_embedState.{u_1, u_2} {d : Type u_1}
+  {e : Type u_2} [Fintype d] [DecidableEq d] [Fintype e] [DecidableEq e] (V : Matrix e d ℂ) (hV : Vᴴ * V = 1)
+  (ρ σ : MState d) : TrDistance (embedState V hV ρ) (embedState V hV σ) = TrDistance ρ σ
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean:768:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIsometricApproximation.traceDistance_embedState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8338 jobs).
