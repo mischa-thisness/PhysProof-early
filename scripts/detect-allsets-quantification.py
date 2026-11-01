@@ -84,13 +84,29 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lean_decl_re import BODY_STOP_RE  # noqa: E402
+from _lean_decl_re import DECL_PREFIX, KINDS  # noqa: E402
 
-# Multiline body-stop regex so `_decl_body` stops at the next declaration,
-# `section`, `example`, `end`, `#check`, or `assert_no_sorry` (using `decl_re`
-# alone let a trailing `section Probes ... example (E : SpectralMeasure T hsa)`
-# bleed into the preceding `structure JointSpectralMeasureB` body).
-NEXT_DECL_RE = re.compile(BODY_STOP_RE.pattern, re.MULTILINE)
+# Token-safe declaration/command boundary for `_decl_body`:
+# 1. Any named declaration header (`theorem|lemma|def|...` + whitespace + identifier),
+#    using `(?![\w.'])` so keyword prefixes (`defaultProjection`, `classicality`,
+#    `structureCode`, `opaqueField`) and apostrophe identifiers (`def'`, `end'`,
+#    `section'`, `example'`) never match as keywords; and
+# 2. Top-level commands (`example`, `section`, `end`, `namespace`, `variable`,
+#    `attribute`, `open` without `in`, `#check`, `#eval`, `#print`, `#guard`,
+#    `assert_no_sorry`, `assert_not_vacuous`, `/-!`) with `(?![\w.'])` and
+#    `(?![ \t]*:)` so a trailing `section Probes ... example (E : SpectralMeasure ...)`
+#    never bleeds into a preceding `structure` body.
+NEXT_DECL_RE = re.compile(
+    r"^[ \t]*" + DECL_PREFIX
+    + r"(?:"
+    + r"(?:" + "|".join(KINDS) + r")(?![\w.'])[ \t]+(?![ \t]*:)[^\s:({\[⟨]+"
+    + r"|(?:example|namespace|end|section|attribute|variable|assert_no_sorry|assert_not_vacuous)(?![\w.'])(?![ \t]*:)"
+    + r"|open(?![\w.'])\s(?![^\n]*\bin\b)(?![ \t]*:)"
+    + r"|#(?:check|eval|print|guard)(?![\w.'])"
+    + r"|/-!"
+    + r")",
+    re.MULTILINE,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / ".allsets-quantification-report.json"
@@ -404,6 +420,42 @@ def self_test() -> int:
 structure BadPVM (H : Type*) where
   proj : Set ℝ → Nat
   proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ), Pairwise (Disjoint on f) → True
+
+structure BadPVMDefault where
+  proj : Set ℝ → ℝ
+  defaultProjection : Nat
+  proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ), Pairwise (Disjoint on f) →
+    proj (⋃ i, f i) = ∑' i, proj (f i)
+
+structure BadPVMClass where
+  proj : Set ℝ → ℝ
+  classicality : Nat
+  proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ), Pairwise (Disjoint on f) →
+    proj (⋃ i, f i) = ∑' i, proj (f i)
+
+structure BadPVMStruct where
+  proj : Set ℝ → ℝ
+  structureCode : Nat
+  proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ), Pairwise (Disjoint on f) →
+    proj (⋃ i, f i) = ∑' i, proj (f i)
+
+structure BadPVMOpaque where
+  proj : Set ℝ → ℝ
+  opaqueField : Nat
+  proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ), Pairwise (Disjoint on f) →
+    proj (⋃ i, f i) = ∑' i, proj (f i)
+
+structure BadPVMApostrophe where
+  proj : Set ℝ → ℝ
+  def' : Nat
+  class' : Nat
+  structure' : Nat
+  opaque' : Nat
+  end' : Nat
+  section' : Nat
+  example' : Nat
+  proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ), Pairwise (Disjoint on f) →
+    proj (⋃ i, f i) = ∑' i, proj (f i)
 """
     healthy_struct = """
 structure GoodPVM (H : Type*) where
@@ -415,9 +467,17 @@ structure GoodPVM (H : Type*) where
 structure Predicates where
   good : Set ℝ → Prop
   nice : Nat
+
+structure HealthyFollowedByExample where
+  n : Nat
+
+section Probes
+example (E : BadPVM Nat) : True := trivial
+end Probes
 """
     sick_axiom = """
 axiom bad_exists (n : Nat) : ∃ E : BadPVM Nat, True
+axiom bad_default_exists : ∃ E : BadPVMDefault, True
 """
     clean_axiom = """
 axiom fine_axiom (n : Nat) : n = n
@@ -433,18 +493,25 @@ axiom fine_axiom (n : Nat) : n = n
     ok = True
     for want_in, coll, label in [
             ("BadPVM", fs, "sick structure flagged"),
-            ("bad_exists", fa, "sick axiom flagged")]:
+            ("BadPVMDefault", fs, "defaultProjection prefix field flagged"),
+            ("BadPVMClass", fs, "classicality prefix field flagged"),
+            ("BadPVMStruct", fs, "structureCode prefix field flagged"),
+            ("BadPVMOpaque", fs, "opaqueField prefix field flagged"),
+            ("BadPVMApostrophe", fs, "apostrophe keyword fields flagged"),
+            ("bad_exists", fa, "sick axiom flagged"),
+            ("bad_default_exists", fa, "prefix-field sick axiom flagged")]:
         if want_in not in coll:
             print(f"SELF-TEST FAIL: {label} — {want_in} missing")
             ok = False
     for want_out, coll, label in [
             ("GoodPVM", fs, "MeasurableSet-guarded structure clean"),
             ("Predicates", fs, "innocent predicate structure clean"),
+            ("HealthyFollowedByExample", fs, "healthy structure before section/example clean"),
             ("fine_axiom", fa, "clean axiom clean")]:
         if want_out in coll:
             print(f"SELF-TEST FAIL: {label} — {want_out} wrongly flagged")
             ok = False
-    print("SELF-TEST " + ("PASS (5/5 fixture verdicts)" if ok else "FAILED"))
+    print("SELF-TEST " + ("PASS (12/12 fixture verdicts)" if ok else "FAILED"))
     return 0 if ok else 1
 
 

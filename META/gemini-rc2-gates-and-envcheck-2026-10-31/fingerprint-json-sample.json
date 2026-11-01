@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "fingerprint_algorithm": "envcheck-fingerprint-v5-bundled-complete-parts",
+  "fingerprint": "44d7ef4f812b8bdc7ba0e6f3bb8a8a99a538a7f18cf6a2503aaa24d5c4f8ce1c",
+  "checker_mode": "bundled",
+  "checker_revision": "bundled:leanprover/lean4:v4.36.0-rc2",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "workers": 2,
+  "timeout_seconds": 1800,
+  "scope": {
+    "project_artifacts": {
+      "root": ".lake/build/lib/lean",
+      "hash_mode": "content_sha256",
+      "parts": [
+        ".olean",
+        ".olean.server",
+        ".olean.private"
+      ]
+    },
+    "dependency_artifacts": {
+      "root": ".lake/packages",
+      "hash_mode": "metadata_size_mtime_ctime",
+      "parts": [
+        ".olean",
+        ".olean.server",
+        ".olean.private"
+      ]
+    },
+    "source_and_config_inputs": [
+      "lean-toolchain",
+      "lakefile.toml",
+      "lake-manifest.json",
+      "scripts/envcheck.sh",
+      "scripts/EnvcheckCoverage.lean",
+      "PhysProof.lean",
+      "PhysProof/**/*.lean"
+    ],
+    "read_only": true,
+    "strict_multi_kernel_certification": false
+  }
+}
