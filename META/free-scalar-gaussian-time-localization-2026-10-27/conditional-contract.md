@@ -1,0 +1,7 @@
+# Genuine deductions and still-open uniqueness
+
+The generic result proves the actual L2 norm of a Gaussian integral operator between measurable cutoffs bounded by one, from a genuine positive support gap. Weighted Cauchy-Schwarz and Fubini earn the almost-everywhere integrability and L2 membership; no Young inequality or operator estimate is assumed. A compact smooth bump, zero near the observation point, has strictly positive Gaussian leakage.
+
+The actual physical convolution equals a derived bounded multiplier on the original Hilbert space. Its strong limit, smoothness, normalized KG equation and uniform scalar norm bound have no spectral moment premises on the arbitrary Hilbert vector. The cylinder theorem genuinely deduces an exponential remainder from the previously stated test annihilation and strict compact topological-support condition. These are inherited localization premises, not the desired remainder or unique-continuation conclusion; no unconditional companion asserting unearned propagation is warranted. The positive mode survives every positive width, while the zero vector gives zero.
+
+No conclusion states local Carleman coercivity, noncharacteristic uniqueness, finite-tube density, fixed-K operator approximation, the original uniform-region HK bound, generic OS reconstruction, or equality of norm-closed and von Neumann algebras. Those remain open. No new axiom or admission is introduced and all old signatures are preserved.

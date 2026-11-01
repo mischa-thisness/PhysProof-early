@@ -1,0 +1,12 @@
+{
+  "cpu_affinity": [
+    22,
+    23
+  ],
+  "mechanism": "Runner calls os.sched_setaffinity before unchanged wrapper. LEAN_NUM_THREADS=2 does not establish internal thread count.",
+  "cache": "Private reflink of exact reviewed predecessor; incremental targeted validation, not cache-free replay.",
+  "attempts": "All five terminated normally, none signaled; default budgets unchanged.",
+  "session": null,
+  "no_emit": true,
+  "foreign_processes_modified": false
+}
