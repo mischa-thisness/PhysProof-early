@@ -59,6 +59,30 @@
       "revision": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
       "reviewed": "2026-10-23",
       "scope": "Lean 4.36 compatibility only: the edge-crossing count proof explicitly identifies Boolean and propositional crossing filters by endpoint-membership cases. All declaration headers, circuit and boundary definitions, entropy bounds, edge-use hypotheses, guards and options are unchanged. The finite circuit preparation assumptions and the open general gap-only area-law boundary remain unchanged; no engineering or empirical claim is added."
+    },
+    {
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "previous_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
+      "revision": "5237f6af1082f681ca98496b706cb9910ca02af7",
+      "reviewed": "2026-10-23",
+      "kind": "rebind",
+      "scope": "Rebound on 2026-10-31, no new review: 18a794490e is on no branch, so a public clone cannot read it. 5237f6af1, the Session 1010 Wave 32 landing on main, carries the byte-identical blob 91c021b1122a2bcd76dc6fa43ab4e1d75ff59d65, so the 2026-10-23 review applies unchanged."
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "previous_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
+      "revision": "5237f6af1082f681ca98496b706cb9910ca02af7",
+      "reviewed": "2026-10-23",
+      "kind": "rebind",
+      "scope": "Rebound on 2026-10-31, no new review: 18a794490e is on no branch, so a public clone cannot read it. 5237f6af1, the Session 1010 Wave 32 landing on main, carries the byte-identical blob b25eb326745fd9faa70e4965a5c158b7e8e2e278, so the 2026-10-23 review applies unchanged."
+    },
+    {
+      "file": "PhysProof/Validation/LandauerLadderTest.lean",
+      "previous_revision": "c546e311e87a8e69e218155085d7ec43b42f6219",
+      "revision": "5237f6af1082f681ca98496b706cb9910ca02af7",
+      "reviewed": "2026-10-23",
+      "kind": "rebind",
+      "scope": "Rebound on 2026-10-31, no new review: c546e311e is on no branch, so a public clone cannot read it. 5237f6af1, the Session 1010 Wave 32 landing on main, carries the byte-identical blob 29eba3fcf5dc984185b1ffdbc8c5ac4f38da69ec, so the 2026-10-23 review applies unchanged."
     }
   ],
   "scope": "Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.",
@@ -134,7 +158,7 @@
           "line": 75,
           "sha256": "11b886147d3812c58d9856fa535b154e84880ebf3daf28648399a2d4f9f8adaa",
           "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L75",
-          "source_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f"
+          "source_revision": "5237f6af1082f681ca98496b706cb9910ca02af7"
         },
         {
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
@@ -153,7 +177,7 @@
         "line": 136,
         "sha256": "11b886147d3812c58d9856fa535b154e84880ebf3daf28648399a2d4f9f8adaa",
         "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L136",
-        "source_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f"
+        "source_revision": "5237f6af1082f681ca98496b706cb9910ca02af7"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -177,7 +201,7 @@
           "line": 353,
           "sha256": "dba434260ecbc5dcbe322f43f480091c0ac181522aa3370da3818a259f0ca64c",
           "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L353",
-          "source_revision": "c546e311e87a8e69e218155085d7ec43b42f6219"
+          "source_revision": "5237f6af1082f681ca98496b706cb9910ca02af7"
         }
       ],
       "reference": "https://www.nature.com/articles/nature10872",
@@ -188,7 +212,7 @@
         "line": 320,
         "sha256": "dba434260ecbc5dcbe322f43f480091c0ac181522aa3370da3818a259f0ca64c",
         "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L320",
-        "source_revision": "c546e311e87a8e69e218155085d7ec43b42f6219"
+        "source_revision": "5237f6af1082f681ca98496b706cb9910ca02af7"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -298,7 +322,7 @@
           "line": 1,
           "sha256": "42a2f154ed6482624b75624e00a76c9bfef4c9bce350ceb6d78ff4dcc9d9df42",
           "href": "/?file=PhysProof%2FValidation%2FQuantumSpeedLimitTest.lean#L1",
-          "source_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f"
+          "source_revision": "5237f6af1082f681ca98496b706cb9910ca02af7"
         }
       ],
       "reference": null,

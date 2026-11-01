@@ -322,18 +322,31 @@ def landauerBekensteinConsistent (n : ℕ) (R E T : ℝ) : Prop :=
 
 /-! ## Part IV: Bridges to Earlier Phases -/
 
-/-- **Bridge 3: Bekenstein bound constrains FiniteSpectrum length.**
+/-- **Bridge 3: `bekensteinMaxStates` unfolded on a `FiniteSpectrum` length
+(definitional unfolding).**
 
-A `FiniteSpectrum` (from GapDetector.lean) physically realized in a
-region of radius R with energy E can have at most ⌊exp(2πRE)⌋ levels.
+For a `FiniteSpectrum` (from GapDetector.lean): if
+`spec.length ≤ bekensteinMaxStates R E`, then `spec.length ≤ exp(2πRE)`.
+This is a **tautology by definitional unfolding** (`bekensteinMaxStates R E`
+is `Real.exp (bekensteinBound R E)` and `bekensteinBound R E` is
+`2 * Real.pi * R * E`), so the proof is `intro h; exact h` and it holds for
+every `R`, `E`. The hypotheses `hR`, `hE` are retained for physical context
+only; they are unused in the proof.
 
-This connects the abstract `FiniteSpectrum := List ℕ` to physical
-realizability: real spectra are finite because the Bekenstein bound
-limits the information content of any physical region. -/
+What this theorem does **not** state: that a `FiniteSpectrum` physically
+realized in a region of radius R with energy E has at most ⌊exp(2πRE)⌋
+levels. The Bekenstein limit is assumed as the antecedent; the conclusion is
+the same inequality with `bekensteinMaxStates` unfolded, so nothing about
+realizability is derived. See `bekenstein_constrains_spectrum` for the same
+caveat.
+
+Intended physics reading (background, not formalized): real spectra are
+finite because the Bekenstein bound limits the information content of any
+physical region. -/
 theorem bekenstein_bounds_finiteSpectrum (R E : ℝ) (hR : 0 < R) (hE : 0 < E)
     (spec : FiniteSpectrum) :
-    -- If the spectrum is physically realizable in region (R, E),
-    -- then its length is bounded by the Bekenstein limit
+    -- Antecedent: the length is bounded by the named limit bekensteinMaxStates R E
+    -- (no physical-realizability predicate appears in this statement)
     (spec.length : ℝ) ≤ bekensteinMaxStates R E →
     -- This is a tautology by assumption, but the TYPE SIGNATURE is the point:
     -- it formally connects FiniteSpectrum to bekensteinMaxStates

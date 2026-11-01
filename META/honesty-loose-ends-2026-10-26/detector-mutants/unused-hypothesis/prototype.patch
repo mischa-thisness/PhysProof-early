@@ -1,0 +1,221 @@
+--- a/scripts/detect-unused-hypothesis.py
++++ b/scripts/detect-unused-hypothesis.py
+@@ -91,6 +91,23 @@
+     return "".join(out)
+ 
+ 
++_DECL_START_RE = re.compile(
++    r"^\s*(?:@\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*)*"
++    r"(?:(?:private|protected|nonrec|noncomputable|scoped|local)\s+)*"
++    r"(theorem|lemma)\s+(\S+)"
++)
++
++# Column-0 commands that end the current declaration's body. Tested on the raw
++# (indentation-preserving) line, like `open`, because `set_option ... in` and
++# similar may appear indented INSIDE a proof.
++_COL0_TERMINATOR_RE = re.compile(
++    r"^(?:@\[|private\s|protected\s|nonrec\s|scoped\s|local\s|example\b|abbrev\b|"
++    r"axiom\b|opaque\b|section\b|variable\b|universe\b|attribute\b|set_option\b|"
++    r"mutual\b|inductive\b|macro\b|syntax\b|notation\b|alias\b|include\b|omit\b|"
++    r"end\b|irreducible_def\b|elab\b|initialize\b|export\b)"
++)
++
++
+ def extract_theorems(filepath):
+     """Yield (name, line, explicit_hyps, proof_text) for each theorem."""
+     try:
+@@ -112,27 +129,44 @@
+     i = 0
+     while i < len(lines):
+         line = lines[i]
+-        m = re.match(r"^\s*(theorem|lemma)\s+(\S+)", line)
++        # `@[simp] theorem`, `private lemma`, `protected theorem` ... put the
++        # keyword after a prefix. Anchoring the keyword at line start made
++        # every such declaration invisible (1,900+ library-wide) and let its
++        # text bleed into the previous theorem's body.
++        m = _DECL_START_RE.match(line)
+         if not m:
+             i += 1
+             continue
+         name = m.group(2)
+         thm_line = i + 1
+ 
+-        # Collect signature through first `:=`
++        # Collect signature through first `:=`. A declaration proved by
++        # equations (`| 0 => ...`) has no `:=`; the scan used to run on into
++        # the NEXT declaration, take its `:=`, and swallow it unscanned. Stop
++        # at an equation line or at the next declaration instead.
+         sig_parts = [line]
+         j = i + 1
+         combined = line
++        eqn_style = False
+         while ":=" not in combined and j < len(lines) and j < i + 200:
+-            sig_parts.append(lines[j])
++            nxt = lines[j]
++            if re.match(r"^\s*\|.*=>", nxt):
++                eqn_style = True
++                break
++            if (_DECL_START_RE.match(nxt) or _COL0_TERMINATOR_RE.match(nxt)
++                    or re.match(r"^(def|noncomputable|instance|class|structure|namespace|open)\b", nxt)):
++                break
++            sig_parts.append(nxt)
+             combined = "\n".join(sig_parts)
+             j += 1
+-        if ":=" not in combined:
++        if ":=" in combined:
++            sig_text, _, body_start = combined.partition(":=")
++        elif eqn_style:
++            sig_text, body_start = combined, ""
++        else:
+             i = j
+             continue
+ 
+-        sig_text, _, body_start = combined.partition(":=")
+-
+         # Collect proof body until a blank line + next top-level decl,
+         # or end of file.
+         body_parts = [body_start]
+@@ -150,6 +184,11 @@
+             # remainder. Test on the raw line so indentation survives.
+             if re.match(r"^open\s", cur):
+                 break
++            # A following `@[simp] theorem`, `private lemma`, `example`,
++            # `axiom` ... was not a terminator, so its binder names were read
++            # as uses in THIS proof and hid this theorem's unused hypotheses.
++            if _COL0_TERMINATOR_RE.match(cur):
++                break
+             body_parts.append(cur)
+             k += 1
+         proof_text = "\n".join(body_parts).strip()
+@@ -203,9 +242,13 @@
+             continue
+         if ch in ")}]⟩":
+             depth -= 1
+-            if depth == 0 and open_ch == "(":
+-                names.extend(_parse_binder_names("".join(buf)))
+-            open_ch = None
++            # Reset only when the OUTER group closes. Resetting on every
++            # closing bracket dropped each binder whose type contains a
++            # bracket, e.g. `(hdecay : ∃ (m C : ℝ), ...)` or `(h : (n : ℤ) = 3)`.
++            if depth == 0:
++                if open_ch == "(":
++                    names.extend(_parse_binder_names("".join(buf)))
++                open_ch = None
+             continue
+         if depth >= 1 and open_ch == "(":
+             buf.append(ch)
+@@ -233,9 +276,14 @@
+ 
+ 
+ def _strip_conclusion(sig):
+-    """Remove the final `: ReturnType` from a signature."""
++    """Remove the `: ReturnType` from a signature.
++
++    Declaration binders are all bracketed, so the FIRST colon outside brackets
++    is the type colon. Splitting at the LAST one let binder notation in the
++    conclusion (`∀ x : T,`, `∑' p : T,`) pull bracketed conclusion terms such
++    as `(divisorCanonicalProduct 1 f (Set.univ : Set ℂ))` into the binder list.
++    """
+     depth = 0
+-    last_colon = -1
+     i = 0
+     while i < len(sig):
+         c = sig[i]
+@@ -244,14 +292,10 @@
+         elif c in ")}]⟩":
+             depth = max(0, depth - 1)
+         elif c == ":" and depth == 0:
+-            if i + 1 < len(sig) and sig[i + 1] in ":=":
+-                pass
+-            else:
+-                last_colon = i
++            if not (i + 1 < len(sig) and sig[i + 1] in ":="):
++                return sig[:i]
+         i += 1
+-    if last_colon < 0:
+-        return sig
+-    return sig[:last_colon]
++    return sig
+ 
+ 
+ def proof_is_trivial(proof_text):
+@@ -283,6 +327,11 @@
+     # false; summable_unitary_smul's `hs`).
+     "simp_all", "simp_arith", "rwa", "grind", "fun_prop", "bound",
+     "measurability", "continuity", "subst_vars", "solve_by_elim",
++    # `subst x` consumes the equation about x without naming it; `congr` and
++    # `contradiction` close goals from the context (live high-confidence false
++    # positives: decomposition_unique, eigenvalues₀_of_eq_real_smul,
++    # representsBW_of_eq, OrthogonalProjection.ext_toClm).
++    "subst", "congr", "contradiction", "assumption_mod_cast", "apply_assumption",
+ )
+ 
+ _IMPLICIT_TACTIC_RE = re.compile(
+@@ -312,6 +361,20 @@
+     )
+ 
+ 
++# A hypothesis is used when it occurs as an identifier that is not the tail of
++# a dotted constant: `Nat.succ_pos` does not use a binder named `succ_pos`,
++# while `h.le` and `h.1` do use `h`. Splitting on `.` (IDENT_RE) counted any
++# dotted component as a use.
++def _used_in_proof(name, text):
++    return re.search(
++        r"(?<![" + _IDENT_CHARS + r".])" + re.escape(name) + r"(?![" + _IDENT_CHARS + r"])",
++        text,
++    ) is not None
++
++
++_CLEAR_RE = re.compile(r"\bclear\b[^\n;]*")
++
++
+ # Phrases this codebase actually uses to record a deliberately-unused binder.
+ # Mirrors `has_conditional_form_annotation` in detect-conditional-form.py, where
+ # 21 of 22 findings turned out to be already on record; the same was true here
+@@ -350,25 +413,32 @@
+       suspect.
+     """
+     proof = thm["proof_text"]
+-    if proof_is_trivial(proof):
+-        return [], "high"
++    # A trivial proof (`rfl`, `by decide`, `by simp` ...) used to return "no
++    # finding" outright. That exempted exactly the planted case
++    # `(ha : a = 1) (hb : b = 2) (hc : c = 3) : 0 = 0 := rfl`: a closed goal
++    # proved without the hypotheses is the clearest cosmetic-binder shape, not
++    # an excuse. Deliberate arity binders carry a `_` prefix (skipped below).
++    # Context-reading tactics in the trivial set (simp, norm_num, omega,
++    # positivity, trivial, decide) still downgrade to low confidence through
++    # IMPLICIT_CONTEXT_TACTICS.
+     sig = thm["signature_text"]
+     # Strip only the theorem-keyword + name prefix from the signature, keep binders + conclusion
+     m = re.search(r"(theorem|lemma)\s+" + re.escape(thm["name"]), sig)
+     sig_tail = sig[m.end():] if m else sig
+-    used = set(IDENT_RE.findall(proof))
+-    sig_idents = set(IDENT_RE.findall(sig_tail))
++    # `clear h` names h only to remove it; it is not a use.
++    proof_uses = _CLEAR_RE.sub(" ", proof)
+     # Count occurrences of each name in the signature — a binder that appears
+     # only once (its own declaration) and not elsewhere is cosmetic.
+     unused = []
+     for h in thm["hypotheses"]:
+-        if h in used:
++        if _used_in_proof(h, proof_uses):
+             continue  # appears in proof body → used
+         occurrences = len(_ident_occurrences(h, sig_tail))
+         if occurrences <= 1:
+             # Only appears at its own binding site → cosmetic
+             unused.append(h)
+-    confidence = "low" if (unused and proof_uses_implicit_context_tactic(proof)) else "high"
++    confidence = "low" if (unused and (proof_uses_implicit_context_tactic(proof)
++                                       or "‹" in proof)) else "high"
+     return unused, confidence
+ 
+ 
+@@ -389,6 +459,7 @@
+                     "total_hypotheses": len(thm["hypotheses"]),
+                     "confidence": confidence,
+                     "self_annotated": has_unused_hypothesis_annotation(thm),
++                    "trivial_proof": proof_is_trivial(thm["proof_text"]),
+                     "proof_preview": thm["proof_text"][:160].replace("\n", " "),
+                 })
+     return findings

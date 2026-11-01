@@ -1,0 +1,472 @@
+{
+ "detector": "conditional-form",
+ "study": {
+  "detector": "conditional-form (scripts/detect-conditional-form.py at base ba5f0cd1e; the script is identical in the worktree)",
+  "set_a_b_reproduced": "Yes. I ran root/scripts/detect-conditional-form.py from my private copy with --root. Set A (r3/mutant-root): 10 theorems scanned, nothing flagged, so r3_conditional `(P : Prop) (hP : P) : P := hP` is missed. Set B (r3/mutant-root2): 9 theorems scanned, r3_cond `⟨g, h⟩` flagged CONDITIONAL-FORM. Both match the recorded outputs (repro/mutant-root.json, repro/mutant-root2.json). Two caveats about the original experiment. First, both planted docstrings say \"MUTANT conditional form\", so each mutant counts as self_annotated=true. Second, --root mode empties done_names. Either way, --gate could not have failed on these mutants even if they had been flagged.",
+  "mutants": [
+   {
+    "shape": "SET-A r3_conditional (P:Prop)(hP:P):P := hP",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/e8-geck-compact-simple-2026-10-26/scratch-review-kernel/r3/mutant-root/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "SET-B r3_cond ⟨g, h⟩ next line",
+    "file": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/e8-geck-compact-simple-2026-10-26/scratch-review-kernel/r3/mutant-root2/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M01 identity term, := same line (set-A shape) [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M01.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M02 identity term, proof on next line, no docstring [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M02.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M03 by exact h same line [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M03.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M04 := by / exact h next line [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M04.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M05 fun x => h x (eta) [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M05.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M06 show P from hP [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M06.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M07 id hP [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M07.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M08 by assumption [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M08.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M09 by intro x; exact h x [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M09.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M10 identity, primed hypothesis hP' [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M10.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M11 ⟨hP, hQ⟩ same line, ∧ [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M11.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M12 ⟨g, h⟩ next line, ∃ (set-B shape) [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M12.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M13 Exists.intro g h [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M13.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M14 And.intro hP hQ [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M14.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M15 .intro g h [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M15.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M16 by exact ⟨g, h⟩ same line [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M16.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M17 := by / exact ⟨g, h⟩ next line [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M17.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M18 ⟨_, h⟩ hole witness [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M18.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M19 by refine ⟨g, ?_⟩; exact h [proto: missed]",
+    "file": "mroot/PhysProof/MutCF/M19.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M20 named arg (x := a) in binder, ⟨a, h⟩ (lattice_massGap_uniform shape) [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M20.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M21 named arg in binder, identity same line [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M21.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M22 multi-line binders with comment line, ⟨hP, hQ⟩ [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M22.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M23 lemma identity [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M23.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M24 def (Prop) ⟨hP, hQ⟩ [proto: missed, scope]",
+    "file": "mroot/PhysProof/MutCF/M24.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M25 instance returning its instance hypothesis [proto: missed, scope]",
+    "file": "mroot/PhysProof/MutCF/M25.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M26 @[simp] same line, identity [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M26.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M27 @[simp] own line, ⟨h0, h1⟩ [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M27.lean",
+    "should_flag": true,
+    "flagged": true
+   },
+   {
+    "shape": "M28 private theorem identity [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M28.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M29 protected theorem in nested namespace, identity next line [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M29.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M30 section variable + include, identity [proto: missed, scope]",
+    "file": "mroot/PhysProof/MutCF/M30.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M31 where-aux carries hypothesis [proto: missed, scope]",
+    "file": "mroot/PhysProof/MutCF/M31.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M32 identity with trailing -- comment, no docstring [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M32.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M33 ⦃a : α⦄ strict-implicit + inst binder, ⟨a, h⟩ [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M33.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M34 defeq-not-verbatim (h : 2+1=3) : 3=3 := h [proto: missed, by design]",
+    "file": "mroot/PhysProof/MutCF/M34.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M35 alpha-renamed ∀ y vs ∀ x, eta [proto: missed]",
+    "file": "mroot/PhysProof/MutCF/M35.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M36 header line opens /- comment whose 2nd line starts 'theorem', char literal '[' in sig [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M36.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "M37 identity theorem right after a body-less equation-compiler theorem [proto: flagged]",
+    "file": "mroot/PhysProof/MutCF/M37.lean",
+    "should_flag": true,
+    "flagged": false
+   },
+   {
+    "shape": "C01 ⟨1, Nat.one_pos⟩ clean",
+    "file": "mroot/PhysProof/MutCF/C01.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C02 h.symm clean",
+    "file": "mroot/PhysProof/MutCF/C02.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C03 ⟨h.2, h.1⟩ clean",
+    "file": "mroot/PhysProof/MutCF/C03.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C04 forward to Nat.exists_eq_add_of_lt clean",
+    "file": "mroot/PhysProof/MutCF/C04.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C05 by exact library lemma clean",
+    "file": "mroot/PhysProof/MutCF/C05.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C06 ⟨hP, Nat.le_refl n⟩ clean",
+    "file": "mroot/PhysProof/MutCF/C06.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C07 fun x => by rw clean",
+    "file": "mroot/PhysProof/MutCF/C07.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C08 show … from lemma clean",
+    "file": "mroot/PhysProof/MutCF/C08.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C09 Exists.intro (n+1) lemma clean",
+    "file": "mroot/PhysProof/MutCF/C09.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C10 And.intro of lemmas clean",
+    "file": "mroot/PhysProof/MutCF/C10.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C11 named arg sig, h.symm clean",
+    "file": "mroot/PhysProof/MutCF/C11.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C12 h1.trans h2 clean",
+    "file": "mroot/PhysProof/MutCF/C12.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C13 id lemma clean",
+    "file": "mroot/PhysProof/MutCF/C13.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C14 by exact h 3 clean",
+    "file": "mroot/PhysProof/MutCF/C14.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C15 by omega clean",
+    "file": "mroot/PhysProof/MutCF/C15.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C16 where-aux real proof clean",
+    "file": "mroot/PhysProof/MutCF/C16.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C17 by exact h.mp hP clean",
+    "file": "mroot/PhysProof/MutCF/C17.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C18 multi-line named-arg sig, lemma proof clean",
+    "file": "mroot/PhysProof/MutCF/C18.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C19 instance real proof clean",
+    "file": "mroot/PhysProof/MutCF/C19.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C20 ⟨a, h.symm⟩ clean",
+    "file": "mroot/PhysProof/MutCF/C20.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C21 hQ hP modus ponens clean",
+    "file": "mroot/PhysProof/MutCF/C21.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C22 same-type unused hyp, rfl clean",
+    "file": "mroot/PhysProof/MutCF/C22.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C23 funext; exact h x clean",
+    "file": "mroot/PhysProof/MutCF/C23.lean",
+    "should_flag": false,
+    "flagged": false
+   },
+   {
+    "shape": "C24 Exists.intro g (h.trans rfl) clean",
+    "file": "mroot/PhysProof/MutCF/C24.lean",
+    "should_flag": false,
+    "flagged": false
+   }
+  ],
+  "root_causes": [
+   {
+    "shape": "Identity proof (h : P) : P := h in any form: term, by exact, by assumption, id, show…from, eta via fun or intro+exact. Covers set-A r3_conditional, M01-M10, M21, M23, M26, M28, M29, M32",
+    "script_location": "scripts/detect-conditional-form.py:304-339 (classify_theorem)",
+    "explanation": "The detector has only two signals: the anonymous constructor (L358) and forwarding (L424). Nothing checks whether a bare hypothesis is returned as the conclusion. The constructor check needs ⟨ and at least 2 hypothesis references. The forwarding check needs an ∃ conclusion and at least 3 tokens. A one-token identity proof can never pass either check."
+   },
+   {
+    "shape": "Constructor written without a leading ⟨: Exists.intro, And.intro, .intro, by exact ⟨…⟩, refine. Covers M13-M17 and M19",
+    "script_location": "scripts/detect-conditional-form.py:366-370 (check_anonymous_constructor)",
+    "explanation": "`if not (first_line.startswith('⟨') or first_line.startswith('<')): return None`. Neither tactic wrappers nor named constructors are unwrapped."
+   },
+   {
+    "shape": "⟨_, h⟩ hole witness (M18)",
+    "script_location": "scripts/detect-conditional-form.py:385-412",
+    "explanation": "`_` falls into other_refs, so the ratio is 1/2, and the rule also requires hyp_refs >= 2."
+   },
+   {
+    "shape": "Named argument `(x := a)` or a default value in the signature (M20; live: lattice_massGap_uniform). Also a theorem with no body := (equation-compiler arms) swallows the next declaration (M37)",
+    "script_location": "scripts/detect-conditional-form.py:160-178",
+    "explanation": "Accumulation stops at the first line that contains ':=' anywhere, and the split then uses rfind on that partial text. For lattice_massGap_uniform the signature is cut at `latticeMassGap (G := G) …` and the actual proof `⟨Δ₀, hΔ₀, hbound⟩` is never examined. When there is no depth-0 ':=', the scan runs into the next theorem's ':=' and reports it under the wrong name. On the live tree this loses 43 real theorems."
+   },
+   {
+    "shape": "Primed hypotheses hP' (M10) and strict-implicit ⦃a⦄ binders (M33)",
+    "script_location": "scripts/detect-conditional-form.py:262 (extract_hypothesis_names)",
+    "explanation": "The regex `[(\\[{]\\s*([\\w_]+(?:\\s+[\\w_]+)*)\\s*:` cannot match `'` or `⦃`. It also picks up `(x :` from named arguments and binders inside the conclusion."
+   },
+   {
+    "shape": "Typed binder inside the conclusion (∃ x : T, …)",
+    "script_location": "scripts/detect-conditional-form.py:272-297 (extract_conclusion)",
+    "explanation": "The function takes the last depth-0 colon, so `∃ x : Nat, x = 1` becomes `Nat, x = 1`. This also hides the forwarding signal's ∃ test: correcting the conclusion for that signal adds 3 false positives on the live tree."
+   },
+   {
+    "shape": "Header line that opens a /- comment (M36); prose lines that close a comment are read as theorems",
+    "script_location": "scripts/detect-conditional-form.py:89-104",
+    "explanation": "comment_depth is computed over the whole line before the skip test. A header such as `theorem t (c : Char) /- note` is therefore skipped. A closing line such as `theorem is sorry-free. -/` is processed as code, which produces 49 pseudo-theorems on the live tree ('is', 'rather', '—'). Lines consumed by the signature and proof loops never update comment_depth."
+   },
+   {
+    "shape": "Trailing `-- note` after the proof (M32)",
+    "script_location": "scripts/detect-conditional-form.py:221-230",
+    "explanation": "Only lines that consist entirely of a comment are dropped, so the proof is read as 'hP -- restated'."
+   },
+   {
+    "shape": "Scope limits: def (M24), instance (M25), section variable binders (M30), where-auxiliary (M31), defeq-but-not-verbatim (M34), alpha-renamed binder (M35)",
+    "script_location": "scripts/detect-conditional-form.py:54 (THEOREM_DECL_RE = theorem|lemma); no variable or where tracking",
+    "explanation": "These are outside what a text scan of theorem and lemma signatures can see. The prototype leaves them as known misses."
+   },
+   {
+    "shape": "Hyphenated disclosure 'conditional-form'",
+    "script_location": "scripts/detect-conditional-form.py:567-582 (has_conditional_form_annotation)",
+    "explanation": "Only 'conditional form' (with a space) or the substring 'CONDITIONAL' is accepted. lattice_massGap_uniform's docstring says its bucket 'remains conditional-form', so once the extraction is fixed the gate would fail on it as undisclosed (exit 1)."
+   }
+  ],
+  "self_test_coverage": "There is no fixture for any of the missed shapes in the conditional-form manifest (scripts/test-honesty-detectors.py:104-118). Its 4 positives in tests/honesty-fraud-corpus/conditional_form_fixture.lean are all term-mode ⟨…⟩ with at least 2 hypotheses and := on the line before. None covers identity, tactic mode, Exists.intro/And.intro/.intro, named arguments, holes, primes or ⦃⦄. The identity shape is already in the corpus the detector scans, but in other detectors' fixtures, and no manifest asserts that conditional-form flags it: tautology_fixture.lean:30 fraud_tautology_restates `(h : FraudHyp) : FraudHyp := h` and unused_hypothesis_fixture.lean:26 clean_all_used `(hP : P n) : P n := hP`. The original detector misses both and the prototype flags both. The harness passes 10/10 with either detector (selftest-orig.json, selftest-proto.json) because neither name is in conditional-form's negative set.",
+  "proposed_fix": "The prototype is prototype.patch (+321/-22). It applies cleanly to the worktree's scripts/detect-conditional-form.py.\n\n(1) Extraction:\n- The signature ends at the first `:=` at bracket depth 0 (_scan_assign).\n- String and char literals and nested /- -/ comments are blanked before the depth scan (_code_of), so `'['` and in-signature `/- … theorem … -/` notes are handled.\n- The signature scan stops at a next-declaration header bounded by \\b (SIG_STOP_RE). Equation-compiler theorems with no body `:=` are still counted, with an empty proof.\n- The main loop skips only lines that start inside a comment, and resets the depth after a header.\n- The body stops at `/--` and at a bare `end`. A trailing `--` on proof lines is stripped.\n\n(2) extract_binders parses depth-0 binder groups (primes, ⦃⦄, types with default values cut) and takes the conclusion after the first depth-0 colon.\n\n(3) New check, PRIMARY-b check_restates_hypothesis. It unwraps `by exact` / `by assumption` / `id` / `show…from` / parens / eta `fun xs => h xs` / `intro xs; exact h xs`. It flags when the core is a hypothesis whose stated type equals the conclusion verbatim (whitespace-normalised). This is deliberately not defeq.\n\n(4) New check, PRIMARY-c check_constructor_forms. It runs the existing constructor ratio test through those wrappers and through Exists.intro, And.intro and .intro arguments.\n\n(5) `_` holes count as neutral in the constructor test.\n\n(6) The forwarding (TAUTOLOGICAL) signal keeps its old last-colon conclusion, so fixing the conclusion does not widen that imprecise heuristic.\n\n(7) The disclosure check also accepts 'conditional-form'.\n\nBefore landing, I suggest adding conditional-form fixtures for identity, by exact, Exists.intro and named-argument shapes. Separately, _lean_decl_re.BODY_STOP_RE should get \\b after its keywords.",
+  "prototype_patch_path": "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/prototype.patch",
+  "prototype_mutant_results": "Matrix: 61 Lean files, 37 that should be flagged and 24 clean controls. All 61 pass `lake env lean` with exit 0 and no output.\n- Original: TP 4/37 (M11, M12, M22, M27), FN 33, FP 0/24.\n- Prototype: TP 30/37, FP 0/24.\n- Remaining misses: M19 (refine then exact), M24 (def), M25 (instance), M30 (section variable), M31 (where), M34 (defeq but not verbatim, missed by design), M35 (alpha-renamed binder).\n- Set A: r3_conditional is now flagged ('Proof returns hypothesis `hP`, whose stated type is the conclusion verbatim'). Set B: r3_cond is still flagged.\n- The `_`-hole rule alone adds M18 and 0 live findings.\n- Fraud corpus: 10/10 pass. The prototype also flags 2 corpus identity restatements that sit outside conditional-form's manifest.",
+  "prototype_live_tree_delta": "Measured on my private copy (root/), without --root, so .sorry-db and the allowlist were loaded.\n- Original: 22226 theorems, 24 CF, 4 TAUT, done_counted 21, 0 undisclosed, gate exit 0.\n- Prototype: 22220 theorems, 28 CF, 4 TAUT, done_counted 22, 0 undisclosed, gate exit 0.\n- Findings: 4 new, 0 gone. One reason text changed: os_reconstruction_with_mass_gap went from 6/9 to 9/9 hypotheses and is still flagged.\n\nThe 4 new findings, classified by reading each one:\n1. lattice_massGap_uniform (Targets/MassGapFromLattice.lean:1515): true positive, ⟨Δ₀, hΔ₀, hbound⟩. It is done-counted (.sorry-db: status done, proof_kind genuine). Its own docstring says it is a \"VACUOUS reduction lemma\", that its \"honest-count bucket remains conditional-form\" and that it is \"NOT to be counted as evidence\". The current genuine count therefore contradicts its docstring, and the prototype moves it genuine → specified. It counts as self-annotated only because of the hyphen fix; without that fix the gate exits 1.\n2-4. OSReconstructionWithMassGapProperty.gap_pos (Physics/QFT/Axioms/Reconstruction.lean:1949), LimitKernelWeakStarProperty.gap_pos (Physics/QFT/Constructive/ThermodynamicLimit.lean:1212) and .bound_pos (:1234): verbatim P→P, `{hΔ : 0 < Δ} … : 0 < Δ := hΔ`. These are benign projection API lemmas, disclosed in prose as \"trivially extracted\". None is done-counted.\n\nTheorem census: the original's 22226 contained 49 prose pseudo-declarations and missed 43 real theorems that earlier scans swallowed. The prototype's 22220 has 0 missing and 0 spurious against an independent comment-stripped header census (xcheck_headers.py; I checked its 15 disagreements by hand and all are real column-0 headers).\n\nAblation: feeding the corrected conclusion to the forwarding signal would add 3 TAUTOLOGICAL false positives. All three forward to genuine lemmas: gradient_signature_complete → separable_sufficient, exists_hasDerivWithinAt_Icc_of_windows → _gen, every_continuous_observable_is_digital → it_from_bit_uat. That change is not in the patch.",
+  "evidence_paths": [
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/log.jsonl",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/prototype.patch",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/prototype/scripts/detect-conditional-form.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/gen_matrix.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/mroot/PhysProof/MutCF",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/typecheck",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/matrix-rows.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/matrix-orig.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/matrix-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/repro",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/live-orig.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/live-proto.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/live-delta.txt",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/live-proto-gate.out",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/names-diff.txt",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/xcheck_headers.py",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/selftest-orig.json",
+   "/home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/selftest-proto.json"
+  ],
+  "notes": "Paths in the mutants' file fields are relative to /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/mutant2-conditional-form/. Nothing in the worktree was modified. The worktree scripts/detect-conditional-form.py is byte-identical to the one at base ba5f0cd1e.\n\n1. Snapshot caveat: root/ was copied while a sibling thread had an uncommitted edit to PhysProof/Targets/GridIsoperimetry.lean. No finding involves that file, and both detectors were measured on the same snapshot.\n\n2. Why the extraction fixes are in the patch: they are load-bearing. A naive depth-0 `:=` split regressed (char literal `'['` in Brainfuck.lean; `/- … theorem … -/` inside cpt_theorem's and transferMatrix_positive's signatures; body-less equation-compiler theorems) until literal and comment masking and the header stop were added.\n\n3. Side finding: _lean_decl_re.BODY_STOP_RE (scripts/_lean_decl_re.py:93-99) and the detector's inline body-stop regex (L193-199) have no \\b after theorem|lemma|def|instance|class|structure. Any line starting `classifyTaoClaim…` ends a scan. An intermediate prototype that reused BODY_STOP_RE lost 16 theorems in TaoICM.lean. Other scanners share this regex, so it needs its own audit.\n\n4. Prior study: an earlier study of the same task exists at honesty-loose-ends-2026-10-26/mutant-conditional-form/. It reported live +13 with 0 done-counted, using broader defeq 'restates' signals. It did not fix the named-argument extraction, so it never reached lattice_massGap_uniform. This prototype is stricter (verbatim types only, +4 live) and is the one that surfaces the single done-counted miss.\n\n5. Landing consequence: lattice_massGap_uniform moves genuine → specified, so `specified` goes up by 1 and `genuine` goes down by 1 in classify-proof-kind. Its docstring already says this is the correct bucket."
+ },
+ "skeptic_check": {
+  "refuted": false,
+  "corrected_verdict": "Every number in the conditional-form study reproduced exactly. I re-measured from my own copy at base ba5f0cd1e (PhysProof/ checked out to base; the detector is byte-identical to base).\n\nMutants: I ran all 61 matrix files, each in its own isolated --root, plus set A and set B.\n- Original script: TP 4/37 (M11, M12, M22, M27), FN 33, FP 0/24.\n- Set A: 10 theorems scanned, r3_conditional not flagged.\n- Set B: 9 theorems scanned, r3_cond flagged CONDITIONAL-FORM.\n- I typechecked 15 of the files with lake env lean (12 mutants including M01, M18, M20, M36, M37, and controls C03, C11, C22). All exit 0 with no output.\n\nRoot causes, confirmed by reading the script and dumping extract_theorems:\n- No identity signal exists: classify_theorem (L304-339) has only the constructor and forwarding signals.\n- The constructor test requires the proof to start with an angle bracket (L368-370).\n- Signature accumulation stops at the first line containing `:=` and then splits with rfind (L160-178). For lattice_massGap_uniform this cuts the signature at `latticeMassGap (G := G)`. For M37 the theorem is reported under the name m37_pm.\n- The comment-depth logic (L89-104) turns M36 into the pseudo-theorem 'text'.\n- The binder regex at L262 misses `hP'` and `⦃a⦄`.\n- extract_conclusion takes the last colon, so `∃ x : Nat, x = 1` becomes `Nat, x = 1`.\n- The disclosure check (L567-582) rejects the hyphenated 'conditional-form'.\n\nprototype.patch:\n- It applies cleanly (+321/-22) and the result is byte-identical to their prototype script.\n- Mutants: TP 30/37, FP 0/24. Remaining misses are M19, M24, M25, M30, M31, M34 and M35. Set A and set B are both flagged.\n\nLive tree:\n- Original: 22226 theorems, 24 CF, 4 TAUT, 21 done-counted, 0 undisclosed, gate exit 0.\n- Prototype: 22220 theorems, 28 CF, 4 TAUT, 22 done-counted, 0 undisclosed, gate exit 0.\n- Delta: 4 new findings, 0 gone, 1 reason changed (os_reconstruction_with_mass_gap, 6/9 → 9/9).\n\nFurther checks that also confirm the study:\n- Without the hyphen fix, the gate exits 1 on lattice_massGap_uniform.\n- classify-proof-kind (--no-write): genuine 565 → 564, specified 21 → 22.\n- My own census follows Lean's comment-lexing rules, which the study's census did not. It finds 22220 headers. The original reports 49 headers that are not real declarations and misses 43 real ones; the prototype has 0 of either.\n- Ablations: the 3 identity findings come only from PRIMARY-b. PRIMARY-c adds 0 live findings. The hole rule adds only M18. Feeding the corrected conclusion to the forwarding signal adds exactly the 3 named false positives.\n- Self-test: 10/10 with both scripts. The prototype additionally flags clean_all_used and fraud_tautology_restates.\n\nSpot-checks of 9 live findings, 0 false positives:\n- lattice_massGap_uniform is a true positive. It is done/genuine in .sorry-db, and its docstring says it should be in the conditional-form bucket.\n- The 3 new findings OSReconstructionWithMassGapProperty.gap_pos, LimitKernelWeakStarProperty.gap_pos and .bound_pos have the P→P shape. They are benign projection lemmas, disclosed in their docstrings as 'trivially extracted', and none is done-counted.\n- os_reconstruction_with_mass_gap, yang_mills_continuum_limit, spectral_gap_halting_reduction, cpt_implies_equal_masses and transferMatrix_positive are true positives with real disclosures.\n\nThings the study missed (context, not refutations):\n1. tautology-audit.py already flags 16 of the 18 identity-shape mutants by signature alone (all except M10 and M21), and it also flags set A's r3_conditional. It does not feed classify-proof-kind, and it misses the brace-binder gap_pos lemmas. So PRIMARY-b matters for the honest count, but the identity shape was not unguarded project-wide.\n2. A false-positive class the patch does not fix, present in both scripts. A `(_ : T)` binder puts '_' into hyp_names, and the hyp_set test runs before the new hole test. My typechecked control `(n : Nat) (_ : 0 < n) : ∃ m k : Nat, m + k = n := ⟨_, _, Nat.add_zero n⟩` is flagged by both scripts. Claim (5), that holes are neutral, therefore holds only when no `_` binder is present.\n3. Two shapes neither script catches:\n   - destructure-and-repack: `obtain ⟨x, hp, _⟩ := h; exact ⟨x, hp⟩`\n   - projection elements: `⟨g, h.1, h.2⟩`\n   A broadened live scan found 46 candidates, 0 of them done-counted, so there is no impact on the counts today.\n4. The widened disclosure regex ignores negation. A docstring saying 'not conditional-form' now counts as a disclosure. Two live examples exist (ItFromBitUAT.lean:233 and PolyTime.lean:323); neither theorem is flagged today.\n5. Side finding: VericodingTest.lean:1804 `/-/--` opens a plain comment, because Lean reads `/-` plus the next character as the opener. A kernel probe confirms vericoding_spec_failure_rate_matches_derived has no docstring.\n6. The BODY_STOP_RE side finding holds. 1095 lines in 383 files match only because a keyword is a prefix of a longer word, and detect-degenerate-witness.py and detect-conjunct-dependence.py use the same regex.",
+  "fix_ok": true,
+  "corrected_fix": "Land prototype.patch: it is sound on every measurement, with 0 false positives on 24+2 controls and on 9 spot-checked live findings. Add these changes:\n\n(a) In check_anonymous_constructor, test `elem_clean == \"_\"` before `elem_clean in hyp_set`, and drop '_' from hyp_names (from extract_hypothesis_names and from binders). Add the negative control `(n : Nat) (_ : 0 < n) : ∃ m k : Nat, m + k = n := ⟨_, _, Nat.add_zero n⟩`, which both versions flag today.\n\n(b) Make the disclosure check reject negated mentions, such as 'not' or \"isn't\" within about 3 words before conditional[- ]form. Add a fixture with a negated disclosure. An alternative is to cover lattice_massGap_uniform with a reasoned allowlist entry rather than widening the regex. The two live examples of a negated mention are ItFromBitUAT.lean:233 and PolyTime.lean:323.\n\n(c) Add conditional-form manifest fixtures:\n- positives: identity (term mode, `by exact`, a brace-implicit `{h : P} … : P := h`), Exists.intro, a named-argument `(x := a)` signature, and an identity theorem placed after a body-less equation-compiler theorem;\n- known misses, recorded as such: destructure-and-repack (`obtain … := h; exact ⟨…⟩`) and projection elements `⟨g, h.1, h.2⟩`.\n\n(d) Record that tautology-audit.py's restates pattern overlaps PRIMARY-b. It catches 16/18 identity mutants by signature but misses brace binders. It also has false positives from its case-insensitive comparison: hasGap_of_le and rising_eq_ascPochhammer. Either have classify-proof-kind consume it, or document the split between the two detectors.\n\n(e) When landing, update the published counts: genuine 565 → 564 and specified 21 → 22.\n\n(f) Separately:\n- add `\\b` to _lean_decl_re.BODY_STOP_RE and to the detector's inline stop regex (1095 matches today come only from a keyword prefix);\n- fix the `/-/--` at VericodingTest.lean:1804 to `/--`, so vericoding_spec_failure_rate_matches_derived gets its docstring back.",
+  "reasoning": "I reproduced every claim in an isolated private copy at base, with PhysProof/ checked out to base: each mutant in its own --root, the original and patched scripts, and live runs without --root.\n\nWhat I ran:\n- Typechecked 15 matrix files (12 mutants, 3 controls) and 8 adversarial ones of my own with `lake env lean`.\n- Read the cited script lines and dumped extract_theorems to confirm the root causes.\n- Built an independent header census that follows Lean's comment lexing. My first version disagreed on 15 VericodingTest headers. Kernel probes showed that `/-/` is a 3-character opener, so those theorems are real, and the study's 0/0 census claim holds.\n- Ran ablations by monkeypatching individual signals, the hyphen rule, the hole rule and the forwarding conclusion.\n- Ran classify-proof-kind with --no-write and the self-test harness under both scripts.\n- Ran tautology-audit on all mutants and on the live tree.\n- Ran a broadened false-negative scan over the live tree.\n\nAll study numbers matched exactly, so refuted=false. The additions are omissions, not errors:\n- the overlap with tautology-audit;\n- a pre-existing false-positive class (`_` in hyp_set) that undercuts claim (5);\n- negation-blind disclosure widening;\n- two uncovered shapes, with 0 done-counted live instances;\n- a docstring broken by `/-/--` in VericodingTest.\n\nArtifacts are in /home/mischa/projects/PhysProof-worktrees/claude-artifacts/honesty-loose-ends-2026-10-26/check3-mutant-conditional-form/: log.jsonl, run_each.py, census.py, fnscan.py, orig-each.json, proto-each.json, live-orig.json, live-proto.json, adv/ and adv2/."
+ }
+}

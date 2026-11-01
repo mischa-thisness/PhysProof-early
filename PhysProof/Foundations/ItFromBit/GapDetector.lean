@@ -6,8 +6,8 @@ difficulty: hard
 blocks: bf_gap_correctness
 blockedBy: bf_interpreter
 desc: Concrete 102-character BF program that detects spectral gaps in finite spectra, with unary and bitmap encodings
-relevance: The "bit" in "It from Bit": a BF program that computes whether a finite spectrum has a mass gap. Verified on 4 test spectra via #eval.
-diffRationale: Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints. 3 open sorrys (bitmap AST, bitmap string, parse_bitmap).
+relevance: The "bit" in "It from Bit": a BF program that computes whether a finite spectrum has a mass gap. The unary program is run on 4 test spectra via #eval; the correctness theorems for both encodings are in GapCorrectness.lean.
+diffRationale: Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints. No sorry remains in this file: gapDetectorBitmapAST, gapDetectorBitmapStr, parse_bitmap and parse_unary carry assert_no_sorry guards.
 ref: Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 links:
@@ -46,8 +46,11 @@ We provide two encodings:
 - **Unary encoding**: cell `i` holds 2 if energy level `i` is present,
   1 if absent. A concrete BF program detects the gap.
 - **Bitmap encoding**: 256 energy levels packed into 32 bytes as a
-  bitmask. The BF program is more complex (its correctness theorem
-  `gapDetectorBitmap_correct` is fully proved in GapCorrectness.lean).
+  bitmask. The BF program is more complex. Its correctness theorem
+  `gapDetectorBitmap_correct` (GapCorrectness.lean), for spectra with all
+  levels below 256 and fuel at least 40000, has no sorry but is
+  compiler-trusted: its axiom closure includes `native_decide` axioms
+  (docs/AXIOM-LEDGER.md section 3).
 
 ## Main definitions
 
@@ -56,7 +59,9 @@ We provide two encodings:
 * `PhysProof.encodeUnary` / `PhysProof.decodeUnary` -- unary encoding/decoding
 * `PhysProof.gapDetectorUnaryAST` / `PhysProof.gapDetectorUnaryStr` -- concrete BF program
 * `PhysProof.encodeBitmap` / `PhysProof.decodeBitmap` -- bitmap encoding/decoding
-* `PhysProof.gapDetectorBitmapAST` / `PhysProof.gapDetectorBitmapStr` -- sorry'd BF program
+* `PhysProof.gapDetectorBitmapAST` / `PhysProof.gapDetectorBitmapStr` -- concrete BF program
+  (correctness for levels below 256: `gapDetectorBitmap_correct`, GapCorrectness.lean,
+  compiler-trusted)
 
 ## Connection to Yang-Mills
 
@@ -158,9 +163,11 @@ situate itself relative to the undecidability result of Cubitt, Perez-Garcia, an
 lattice Hamiltonians; the gap detector is provably correct only for finite spectra, a
 restriction that is physically meaningful for lattice approximations. All four
 declarations that previously carried sorry are now fully proved, including parser
-roundtrip theorems (via native_decide) confirming that the BF string representations
-faithfully recover the AST, and the programs are verified against four test spectra
-through executable evaluation within Lean.
+roundtrip theorems (via native_decide at the time; now closed by kernel decide +kernel,
+see TRUST BASE above) confirming that the BF string representations
+faithfully recover the AST, and the unary program is run by #eval on four test spectra
+(its correctness for every finite spectrum, given enough fuel, is gapDetectorUnary_correct
+in GapCorrectness.lean).
 -/
 
 set_option autoImplicit false

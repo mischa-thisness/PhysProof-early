@@ -1,0 +1,31 @@
+{
+  "installed_at": 1793409975.7138586,
+  "source": "/home/mischa/.codex/worktrees/agent-mailbox-2026-10-30/PhysProof/scripts/agent-mailbox.py",
+  "runtime": "/home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py",
+  "runtime_sha256": "f325f632474cfebfa44ad26592499d1a069e63add931f38b4833d59909878337",
+  "state": "/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox",
+  "routes": {
+    "codex": "01a15497-1230-73d2-b2db-06a1643fb8f3",
+    "claude": "f36144d9-7b2b-4558-af2c-ae485c9601a9",
+    "gemini": "51ff6104-1ba5-4649-9c03-9ae227b46429"
+  },
+  "settings": [
+    {
+      "role": "claude",
+      "path": "/home/mischa/.claude/settings.json",
+      "before_sha256": "e9a07ed9f4935380fda83bbb8520e268afcd80399dec9444c4690e1f577ef835",
+      "after_sha256": "8d07ff99caeae018b0620fd81e0e16989371481223a48beac9b9dc9050299f51",
+      "unrelated_settings_preserved": true,
+      "command": "python3 /home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py --state /home/mischa/projects/PhysProof/.git/physproof-agent-mailbox hook --agent claude"
+    },
+    {
+      "role": "gemini",
+      "path": "/home/mischa/.gemini/config/hooks.json",
+      "before_sha256": null,
+      "after_sha256": "3dcdcb6714e52e10f453fd8a3aecc38f1b1ec05dadba89b4ff61aad539a53ca0",
+      "unrelated_settings_preserved": true,
+      "command": "python3 /home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py --state /home/mischa/projects/PhysProof/.git/physproof-agent-mailbox hook --agent gemini"
+    }
+  ],
+  "live_acknowledgments": false
+}

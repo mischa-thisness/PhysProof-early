@@ -5,8 +5,8 @@ phase: 3
 difficulty: hard
 blocks:
 blockedBy: wightman, fock
-desc: Free massive scalar field satisfying Wightman axioms — the first complete QFT construction
-relevance: THE first verification target. Proving the free scalar field satisfies all Wightman axioms would be the first complete Wightman axiom verification in any proof assistant. Its mass gap is exactly m (the particle mass).
+desc: Free massive scalar field as a WightmanTheory construction — sorry-free, with locality taken as one named axiom (freeScalarField_locality_axiom); a full Wightman verification remains the target
+relevance: THE first verification target. Proving the free scalar field satisfies all Wightman axioms would be the first complete Wightman axiom verification in any proof assistant. Physically its mass gap is the particle mass m; here hasMassGap m is proved only conditionally, from two spectral hypotheses.
 diffRationale: Requires: mass shell measure, one-particle Hilbert space, Fock space construction, Segal field operators, Wightman functions, and verification of all 7 axioms. Hard but known — the construction is standard.
 integrity: 100
 findings: 0
@@ -73,19 +73,35 @@ analysis of the free Hamiltonian.
 
 ## Main theorems
 
-- `freeScalarField`           : WightmanTheory construction (sorry'd fields within)
-- `freeScalarField_isWightman` : PROVED (modulo massShellRestriction_nonzero)
-- `freeScalarField_massGap`   : the mass gap equals m (sorry'd)
-- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator (sorry'd)
+- `freeScalarField`           : WightmanTheory construction; sorry-free, with one
+                                named assumption, the private
+                                `freeScalarField_locality_axiom`
+- `freeScalarField_isWightman` : sorry-free; proves only `isNontrivial` (some φ(f)Ω
+                                is not a multiple of Ω), using the proved
+                                `massShellRestriction_nonzero`
+- `freeScalarField_massGap`   : conditional form (specification, not proof):
+                                `hasMassGap m`, with its two spectral conditions
+                                (the spectral projections of `spectralMeasureH`
+                                vanish on measurable subsets of (0, m), and the
+                                projection of [m, ∞) is nonzero) taken as
+                                hypotheses; sorry-free; the threshold m is not the
+                                sharp one in this file's convention (item 5)
+- `freeScalarField_twoPoint`  : sorry-free: smeared 2-point function ⟨Ω, φ(f)φ(g)Ω⟩
+                                = inner product ⟨f̃, g̃⟩ of the mass-shell
+                                restrictions (the smeared form of the
+                                positive-frequency propagator)
+  These three theorems are stated about `freeScalarField`, so each one's axiom closure is
+  the core axioms plus `freeScalarField_locality_axiom`.
 
 ## Sorry status
 
 One-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)
 are proved via Mathlib's L² instances. The freeScalarField structure has domain_dense,
 vacuum_in_domain, and vacuum_norm proved. The fieldMap is the actual Segal field
-φ(f) = a(f̃) + a†(conj f̃); its linearity fields are theorems on the finite-particle
-domain (`segalFieldFn_map_add` and `freeScalarField_fieldMap_map_smul_axiom`, a theorem
-despite its historical name), while additivity on the full Fock space is
+φ(f) = a(f̃) + a†(f̃); its linearity fields are theorems on the finite-particle
+domain (`segalFieldFn_map_add` and `segalFieldFn_smul`; the `⊤`-domain form
+`freeScalarField_fieldMap_map_smul_axiom` is also a theorem despite its historical
+name), while additivity on the full Fock space is
 kernel-refuted (`freeScalarField_fieldMap_map_add_yields_false`).
 The `separable` field is a THEOREM (free-field separability stage 2,
 claude-lp-separable-stage2-2026-10-16: `freeScalarField_separable_axiom` is a private
@@ -112,9 +128,12 @@ The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved propert
 
 ### Segal field operator (sorry-free function, used in fieldMap)
 
-- `segalFieldFn` — the Segal field φ(f)(Ψ) = a(f̃)+a†(star f̃) as a plain function
-  on Fock space. Now used as the underlying function of fieldMap (with sorry'd linearity).
-- `segalFieldFn_vacuum` — PROVED: φ(f)|0⟩ = a†(conj f̃)|0⟩ (annihilation kills vacuum).
+- `segalFieldFn` — the Segal field φ(f)(Ψ) = a(f̃)Ψ + a†(f̃)Ψ (the same vector f̃ in both)
+  as a plain function on Fock space. It is the underlying function of fieldMap. Additivity
+  on the finite-particle domain (`segalFieldFn_map_add`) and homogeneity on all of Fock
+  space (`segalFieldFn_smul`) are proved; additivity on the full Fock space is
+  kernel-refuted (see Sorry status).
+- `segalFieldFn_vacuum` — PROVED: φ(f)|0⟩ = a†(f̃)|0⟩ (annihilation kills vacuum).
 
 ### Nontriviality (SORRY-FREE)
 
@@ -124,6 +143,8 @@ The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved propert
   `massShellMeasure_isOpenPosMeasure` (positive density → charges all open sets).
 - `freeScalarField_isWightman` — PROVED: the free scalar field is nontrivial.
   Uses sector decomposition + ccr_vacuum to show φ(f)Ω ≠ c·Ω for nonzero f̃.
+  Sorry-free; its axiom closure includes `freeScalarField_locality_axiom` through
+  `freeScalarField`.
 
 ### Mass shell measure infrastructure (SORRY-FREE)
 
@@ -936,9 +957,10 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
     2. eLpNorm < ∞: the Fourier transform of a Schwartz function has rapid decay,
        and the mass shell measure has temperate growth, so the L² integral converges.
 
-    The eLpNorm bound is sorry'd because Mathlib lacks HasTemperateGrowth for
-    pi-type-valued functions. Once that gap is filled, compCLM + SchwartzMap.memLp
-    completes this proof. -/
+    In Lean both components come at once: the restriction is viewed as a Schwartz
+    map on ℝ³ (`massShellRestrictionSchwartz`, identified with
+    `massShellRestrictionFn` by `massShellRestrictionSchwartz_eq`), and
+    `SchwartzMap.memLp` gives the result. -/
 theorem massShellRestrictionFn_memLp (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
     MeasureTheory.MemLp (massShellRestrictionFn m hm f) 2 (massShellMeasure m hm) := by
   -- The key insight: massShellRestrictionFn is a Schwartz function on ℝ³
@@ -1236,8 +1258,8 @@ theorem massShellRestriction_ext (m : ℝ) (hm : 0 < m)
 
     This is the actual quantum field operator for the free scalar field.
     It maps n-particle states to superpositions of (n-1)- and (n+1)-particle
-    states. To be promoted to a proper `fieldMap` (linear map on the common
-    domain), linearity of creation/annihilation must be proved.
+    states. It is the underlying function of `freeScalarField`'s `fieldMap` on the
+    finite-particle domain (see `segalFieldFn_map_add`, `segalFieldFn_smul`).
 
     -- gemini-suggest: To rigorously define the `fieldMap`, prove that `segalFieldFn`
     -- is linear by showing that the `Memℓp` condition in `creation` and `annihilation`
@@ -2308,8 +2330,10 @@ private axiom freeScalarField_locality_axiom (m : ℝ) (hm : 0 < m) :
     φ(f) maps n-particle states to superpositions of (n−1)- and
     (n+1)-particle states.
 
-    Session 239: 7 Poincare-related sorry'd sub-fields lifted into
-    named `private axiom` declarations above. Concrete fields
+    Session 239 lifted the constructor's sorry'd sub-fields, locality among
+    them, into named `private axiom` declarations. The only `private axiom` that remains
+    in the constructor is `freeScalarField_locality_axiom` (the `locality`
+    field); every other field is now constructed or proved. Concrete fields
     (`.vacuum`, `.fieldMap`, etc.) retain their explicit values.
 
     **Session 904 (`prop-2026-09-09-002`, option (a)):** `commonDomain` is the
@@ -2351,9 +2375,10 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   covariance := fun g α f x => freeScalarField_covariance_axiom m hm g α f x.val x.2
   locality := fun α β f g hsep x =>
     Subtype.ext (freeScalarField_locality_axiom m hm α β f g hsep x.val x.2)
-  -- Session 239: all sorry'd sub-fields lifted into named `private axiom`
-  -- declarations above. See ScalarField.lean lines 750-900 for the
-  -- individual Mathlib-debt axioms with citations.
+  -- Session 239 lifted the sorry'd sub-fields into named `private axiom`
+  -- declarations. Every field is now constructed or proved except locality
+  -- (`freeScalarField_locality_axiom`); `map_add'` holds only after the s904
+  -- narrowing of `commonDomain` (the `⊤` additivity axiom was kernel-refuted).
 
 /-! Dependency audit after constructing the representation and its two laws.
 The constructor retains the independent locality assumption. -/
@@ -2507,7 +2532,8 @@ theorem segalFieldFn_vacuum (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
 /-- **The free scalar field is a nontrivial Wightman theory.**
 
     The Wightman axioms (W0-W7) are encoded in the `WightmanTheory` structure,
-    which `freeScalarField` already constructs. The remaining mathematical
+    which `freeScalarField` constructs; its `locality` field is supplied by the
+    private `freeScalarField_locality_axiom`. The remaining mathematical
     content is that this theory is **nontrivial**: there exists a test function
     f such that φ(f)Ω is not proportional to Ω. Physically, this means the
     field creates genuine single-particle excitations from the vacuum.
@@ -2585,9 +2611,10 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
   -- g = massShellRestriction = 0 contradicts hf
   exact hf (inner_self_eq_zero.mp h_inner_zero)
 
-/-- **The free scalar field has mass gap m.**
+/-- **Conditional form: given its two spectral hypotheses, the free scalar field
+    satisfies `hasMassGap m`.**
 
-    The spectrum of H is σ(H) = {0} ∪ [m, ∞) in the physicist's units.
+    Physically (physicist's units; not proved here) the spectrum of H is σ(H) = {0} ∪ [m, ∞).
 
     **Normalisation note (s919).** `massShellRestrictionFn` uses Mathlib's 2π-normalised
     Fourier kernel. After the s919 sign repair, the time-translation generator `P 0` acts

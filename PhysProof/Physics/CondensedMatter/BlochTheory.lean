@@ -7,7 +7,7 @@ blocks: band_gap
 blockedBy: crystal_lattice
 desc: Bloch waves, band structure E_n(k), direct and indirect band gaps
 relevance: Band structure is the k-space decomposition that reveals spectral gaps in crystals. The band gap in condensed matter is the physical analogue of the mass gap in QFT — proving a spectral gap in a lattice Hamiltonian is a key step toward Yang-Mills.
-diffRationale: 1 sorry (hasIndirectBandGap needs sup/inf). Clean mathematical definitions with BandStructure ordering axiomatized.
+diffRationale: Sorry-free (assert_no_sorry guard on hasIndirectBandGap). Definitions only, no theorems: BlochWave, BandStructure, hasDirectBandGap, hasIndirectBandGap. hasIndirectBandGap avoids sup/inf by quantifying over all pairs k₁, k₂. Band ordering E_n(k) ≤ E_{n+1}(k) is the structure field BandStructure.ordered, a hypothesis every BandStructure value carries, not a Lean axiom.
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 8 | https://en.wikipedia.org/wiki/Solid_State_Physics_(book)
 url: https://en.wikipedia.org/wiki/Bloch%27s_theorem
 links:
@@ -34,8 +34,9 @@ auditDate: 2026-03-17
 
 **Role in PhysProof:** Found in your `CondensedMatter.BlochTheory` files. This represents finite-dimensional/lattice spectral theory. Structurally, proving band gaps for electrons in a lattice is a great "warm-up" theorem before tackling the infinite-dimensional QFT gap.
 
-This file formalizes Bloch's theorem and the band structure of
-crystalline solids. Bloch's theorem is the foundational result of
+This file defines Bloch waves and the band structure of
+crystalline solids (definitions only: Bloch's theorem itself is not
+stated or proved here). Bloch's theorem is the foundational result of
 solid-state physics: it shows that electrons in a periodic potential
 have wave functions labeled by a crystal momentum **k**, leading to
 the band structure E_n(**k**) that determines whether a material is
@@ -113,14 +114,17 @@ PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mer
 -/
 
 /- NARRATIVE
-This file formalizes Bloch's theorem and electronic band structure, the foundational
+This file defines Bloch waves and electronic band structure (it does not state or prove Bloch's
+theorem), the foundational
 framework explaining why some materials conduct electricity and others do not. Following
 Ashcroft and Mermin's Solid State Physics (Chapters 8 and 12) and Bloch's original 1929
 paper, the formalization defines BlochWave as a structure pairing a crystal momentum
 vector k with a lattice-periodic function u_k, enforcing the periodicity condition u_k(r
 + R) = u_k(r) for all lattice vectors R. The BandStructure type then encodes the energy
-dispersion E_n(k) with a built-in ordering axiom ensuring bands do not cross: E_n(k) <=
-E_{n+1}(k) for all k. Two notions of band gap are distinguished: hasDirectBandGap
+dispersion E_n(k) with a built-in ordering field (the structure hypothesis BandStructure.ordered,
+not a
+Lean axiom) requiring E_n(k) <= E_{n+1}(k) for all k. Two notions of band gap are distinguished:
+hasDirectBandGap
 requires a gap at a single k-point (relevant for optical transitions in materials like
 GaAs used in LEDs), while hasIndirectBandGap demands that the minimum of band n+1 over
 all crystal momenta exceeds the maximum of band n by at least Delta, the condition that
@@ -159,7 +163,7 @@ potentials, generalizing the plane-wave basis of free space.
 Reference: Ashcroft & Mermin, Solid State Physics, Ch. 8;
 Bloch, Z. Physik 52 (1928). -/
 structure BlochWave (d : ℕ) (L : BravaisLattice d) where
-  /-- Crystal momentum k in the Brillouin zone -/
+  /-- Crystal momentum k (any vector in ℝ^d; not restricted to the Brillouin zone) -/
   crystalMomentum : EuclideanSpace ℝ (Fin d)
   /-- The periodic part u_k -/
   periodicPart : EuclideanSpace ℝ (Fin d) → ℂ
@@ -172,7 +176,7 @@ structure BlochWave (d : ℕ) (L : BravaisLattice d) where
 For a crystal with a periodic potential, the electronic energy levels
 form bands E_n(k) indexed by:
 - n : ℕ (the band index, starting from 0 = lowest band)
-- k : BZ (the crystal momentum in the Brillouin zone) -/
+- k : ℝ^d (the crystal momentum; the type does not restrict k to the Brillouin zone) -/
 structure BandStructure (d : ℕ) (L : BravaisLattice d) where
   /-- Energy of band n at crystal momentum k -/
   energy : ℕ → EuclideanSpace ℝ (Fin d) → ℝ

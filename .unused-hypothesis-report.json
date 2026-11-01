@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-31T21:31:23.676569+00:00",
+  "generated": "2026-11-01T01:10:22.821505+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 212,
+      "line": 235,
       "unused": [
         "hd",
         "family",
@@ -18,7 +18,7 @@
     {
       "name": "thermodynamic_limit_preserves_OS",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 240,
+      "line": 272,
       "unused": [
         "hd",
         "family",
@@ -32,7 +32,7 @@
     {
       "name": "thermodynamic_limit_preserves_gap",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 262,
+      "line": 305,
       "unused": [
         "hd",
         "h\u0394\u2080",
@@ -46,7 +46,7 @@
     {
       "name": "bekenstein_bounds_finiteSpectrum",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
-      "line": 333,
+      "line": 346,
       "unused": [
         "hR",
         "hE"
@@ -96,7 +96,7 @@
     {
       "name": "compactSelfAdjoint_spectralDecomp",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 420,
+      "line": 421,
       "unused": [
         "hcompact"
       ],
@@ -108,7 +108,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1786,
+      "line": 1804,
       "unused": [
         "hv"
       ],
@@ -144,7 +144,7 @@
     {
       "name": "envariance_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 958,
+      "line": 963,
       "unused": [
         "hd"
       ],
@@ -360,7 +360,7 @@
     {
       "name": "born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1074,
+      "line": 1078,
       "unused": [
         "hd",
         "hprob_nonneg",
@@ -1410,14 +1410,14 @@
     {
       "name": "rt_subadditivity",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 304,
+      "line": 310,
       "unused": [
         "haA",
         "haB"
       ],
       "total_hypotheses": 4,
       "confidence": "low",
-      "self_annotated": false,
+      "self_annotated": true,
       "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
     },
     {
@@ -2125,7 +2125,7 @@
     {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 994,
+      "line": 999,
       "unused": [
         "hprob_nonneg"
       ],
@@ -2377,7 +2377,7 @@
     {
       "name": "compressibleAtLength_eq",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 433,
+      "line": 445,
       "unused": [
         "hmn"
       ],
@@ -2389,13 +2389,13 @@
     {
       "name": "computable_physics_complete_bridge",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 354,
+      "line": 362,
       "unused": [
         "hn"
       ],
       "total_hypotheses": 4,
       "confidence": "low",
-      "self_annotated": false,
+      "self_annotated": true,
       "proof_preview": "by         refine \u27e8H.toFiniteSpectrum scale, rfl, ?_, ?_\u27e9   \u00b7      simp [RatHermitian.toFiniteSpectrum]   \u00b7      intro i     have hlen : (H.toFiniteSpectrum sca"
     },
     {
@@ -3265,7 +3265,7 @@
     {
       "name": "geometric_cauchy_bound",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 336,
+      "line": 379,
       "unused": [
         "hm"
       ],
@@ -3625,7 +3625,7 @@
     {
       "name": "integral_exp_term_eq_sum_mul_expFeatureCoeff",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
-      "line": 199,
+      "line": 202,
       "unused": [
         "ht"
       ],
@@ -3769,7 +3769,7 @@
     {
       "name": "lattice_massGap_uniform_hbound_unsatisfiable",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1557,
+      "line": 1566,
       "unused": [
         "h\u0394\u2080"
       ],
@@ -4345,7 +4345,7 @@
     {
       "name": "normalized_T_images_orthonormal",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 462,
+      "line": 467,
       "unused": [
         "hk"
       ],
@@ -4489,7 +4489,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1183,
+      "line": 1215,
       "unused": [
         "hm"
       ],
@@ -4573,7 +4573,7 @@
     {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 457,
+      "line": 458,
       "unused": [
         "hcompact"
       ],
@@ -4609,7 +4609,7 @@
     {
       "name": "potentialTest_relative_bound",
       "file": "PhysProof/Physics/Quantum/CoulombRelativeBound.lean",
-      "line": 75,
+      "line": 76,
       "unused": [
         "h\u03b5"
       ],
@@ -4681,7 +4681,7 @@
     {
       "name": "preimage_band_empty",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 881,
+      "line": 912,
       "unused": [
         "hk'"
       ],
@@ -5089,7 +5089,7 @@
     {
       "name": "schwinger_two_point_decay",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 314,
+      "line": 317,
       "unused": [
         "h\u0394"
       ],
@@ -5281,7 +5281,7 @@
     {
       "name": "sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
-      "line": 746,
+      "line": 757,
       "unused": [
         "hc0"
       ],
@@ -5593,7 +5593,7 @@
     {
       "name": "timeTranslateTestFn_preserves_positiveTime",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 547,
+      "line": 559,
       "unused": [
         "h\u03c4"
       ],
@@ -5797,7 +5797,7 @@
     {
       "name": "val_add_one_of_lt_half",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
-      "line": 136,
+      "line": 142,
       "unused": [
         "hz"
       ],
@@ -5821,7 +5821,7 @@
     {
       "name": "vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le",
       "file": "PhysProof/Targets/GridIsoperimetry.lean",
-      "line": 698,
+      "line": 701,
       "unused": [
         "hB"
       ],

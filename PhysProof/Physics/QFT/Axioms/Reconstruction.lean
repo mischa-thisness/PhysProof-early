@@ -76,8 +76,13 @@ conclusion is gameable by the `_qft`-independent `trivialOSTheory` witness —
 the s790 tripwire `OS_massGap_existential_is_hypothesis_free` mechanizes that
 fact, and the guard for it stays disabled by design. Everything else is
 sorry-free: the contraction pipeline and OS Cauchy–Schwarz are genuine
-proofs; `OS_reconstruction*` and `OS_massGap_implies_Wightman_massGap*` are
-axiom-backed (see `#print axioms` and the CLASSIFICATION notes in-body);
+proofs; `OS_reconstruction` and `OS_massGap_implies_Wightman_massGap` are
+conditional forms (specification, not proof) that return their hypotheses, and
+their `_unconditional` companions take no Wightman theory as input:
+`OS_reconstruction_unconditional` is witnessed by the free scalar field (its only project
+axiom is the free-field locality axiom) and `OS_massGap_implies_Wightman_massGap_unconditional`
+uses `os_reconstruction_with_mass_gap_and_nontriviality_axiom` (see `#print axioms` and the
+CLASSIFICATION note on the latter in-body);
 `OS_timeSemigroup_c0` and `Wightman_to_OS` are disclosed trivial-witness stub
 closes. `OS_HilbertSpace` is the real type from `ReflectionPositivity.lean`
 (completion of separation quotient of positive-time test functions), not
@@ -171,21 +176,27 @@ the reconstruction pipeline in four stages: extracting a Hilbert space from the
 reflection positivity inner product via a GNS-like quotient-and-completion construction,
 defining the Euclidean time-translation semigroup by lifting test function shifts through
 SeparationQuotient.map and Completion.map, identifying the Hamiltonian as the semigroup's
-infinitesimal generator via Hille-Yosida, and finally stating the full reconstruction and
-mass gap transfer theorems. The file's principal achievement is a complete, sorry-free
-proof of Cauchy-Schwarz for the OS bilinear form via a discriminant argument, which then
+infinitesimal generator via Hille-Yosida, and finally stating conditional forms of the
+reconstruction and mass gap transfer theorems. The file's principal achievement is a
+complete, sorry-free proof of Cauchy-Schwarz for the OS bilinear form via a discriminant
+argument, which then
 drives the contraction iteration bound showing osForm(T_tau f, T_tau f)^{2^n} is
 controlled by osForm(f,f) and osForm(T_{2^n tau} f, T_{2^n tau} f) -- the analytical core
 needed to establish that the time-translation operators are contractions. This machinery
 directly mirrors how lattice QCD practitioners approach confinement: they compute
 Schwinger function correlators on a Euclidean lattice, observe exponential decay at a
-rate Delta, and infer a physical mass gap -- the formalized mass gap transfer theorems
-(OS_massGap_implies_Wightman_massGap and its converse) are the rigorous justification for
-that inference. A single honest sorry remains — Wightman_massGap_implies_OS_massGap,
+rate Delta, and infer a physical mass gap -- the mass gap transfer theorems
+(OS_massGap_implies_Wightman_massGap and its converse) are named for that inference but
+neither states it: the forward conditional form's conclusion does not mention the OS theory,
+and the converse's conclusion does not mention the Wightman theory (and is an open sorry).
+A single honest sorry remains — Wightman_massGap_implies_OS_massGap,
 deliberately reopened by the 2026-06-11 audit because its bare existential is gameable
 by a witness independent of the given Wightman theory; its genuine content (the Wick
 rotation) is open. The contraction pipeline is fully proved; the top-level
-reconstruction and forward mass-gap transfer are axiom-backed; the C_0-semigroup and
+reconstruction and forward mass-gap transfer are conditional forms; their `_unconditional`
+companions (no Wightman theory as input) are axiom-backed: the first is witnessed by the free
+scalar field (whose only project axiom is the free-field locality axiom), the second by the
+reconstruction axiom; the C_0-semigroup and
 Wightman-to-OS statements are disclosed trivial-witness closes. (Prose corrected s797
 -- 2026-08-06 audit: this paragraph previously reported 11 declarations carrying
 sorries with 5 remaining.)
@@ -514,7 +525,8 @@ noncomputable def OSTheory.toReflectionPositive (os : OSTheory) :
     4. Take `UniformSpace.Completion` to obtain a complete inner product space
 
     The result is a real Hilbert space. For the Wightman theory (which needs
-    a complex Hilbert space), complexification is performed in `OS_reconstruction`.
+    a complex Hilbert space), a complexification would be needed; `OS_reconstruction`
+    is a conditional form and does not perform it.
 
     Reference: Osterwalder & Schrader (1975), Thm 2.1;
     Glimm & Jaffe, Quantum Physics, Ch. 6 -/
@@ -1488,14 +1500,20 @@ noncomputable def OS_Hamiltonian (os : OSTheory) :
 
 /-! ### Main reconstruction theorem -/
 
-/-- **Osterwalder-Schrader Reconstruction Theorem.**
+/-- **Osterwalder-Schrader reconstruction — conditional form (specification, not proof).**
 
-Every OS theory (satisfying axioms OS0-OS4) gives rise to a Wightman theory
-satisfying axioms W0-W7, with the Wightman n-point functions obtained by
-analytic continuation of the Schwinger functions from Euclidean to Minkowski
-signature.
+The Hilbert space, the Wightman theory `qft` and its nontriviality `hnt` are hypotheses,
+and the proof returns them. The conclusion asserts only that some nontrivial
+`Unit`-indexed Wightman theory exists; it does not mention `_os`, its Schwinger functions
+or analytic continuation, and the free scalar field satisfies it
+(`OS_reconstruction_unconditional`).
 
-The reconstruction proceeds in four steps:
+Classical background (not formalized here): every OS theory (satisfying axioms OS0-OS4)
+gives rise to a Wightman theory satisfying axioms W0-W7, with the Wightman n-point
+functions obtained by analytic continuation of the Schwinger functions from Euclidean to
+Minkowski signature.
+
+The classical reconstruction proceeds in four steps:
 1. Build the Hilbert space H from the reflection positivity inner product.
 2. Identify the vacuum Ω as the image of the constant function 1.
 3. Extract the Hamiltonian H ≥ 0 as the generator of the Euclidean time
@@ -1503,12 +1521,7 @@ The reconstruction proceeds in four steps:
 4. Analytically continue the Schwinger functions τ → it to obtain the
    Wightman distributions, and verify all Wightman axioms.
 
-The conclusion asserts existence of a Wightman theory (on some Hilbert space)
-that is both nontrivial and whose n-point functions are the analytic
-continuations of the Schwinger functions. The `isNontrivial` condition
-ensures we do not produce the trivial theory.
-
-This theorem is the linchpin of the constructive QFT programme: construct
+The classical theorem is the linchpin of the constructive QFT programme: construct
 the Euclidean theory (which is analytically tractable), then invoke OS
 reconstruction to obtain the physical Minkowski-space theory.
 
@@ -1566,14 +1579,21 @@ theorem OS_reconstruction_unconditional (_os : OSTheory) :
 
 /-! ### Mass gap equivalence -/
 
-/-- The Euclidean mass gap implies the Minkowski mass gap.
+/-- **Euclidean to Minkowski mass gap — conditional form (specification, not proof).**
 
-If the two-point Schwinger function S_2(x, y) decays exponentially as
+The Hilbert space, the Wightman theory `qft` and its mass gap `hgap` are hypotheses, and
+the proof returns them. The conclusion asserts only that some `Unit`-indexed Wightman
+theory has mass gap `Δ`; it does not mention `_os` or `_hos`. For `0 < Δ` the free scalar
+field of mass `Δ` satisfies it (`freeScalarField_massGap_unconditional`), so the statement
+records nothing about OS theories.
+
+Classical background (not formalized here): the Euclidean mass gap implies the
+Minkowski mass gap. If the two-point Schwinger function S_2(x, y) decays exponentially as
 |S_2| <= C exp(-Delta |tau_x - tau_y|) for large Euclidean time separations,
 then the Hamiltonian H of the reconstructed Wightman theory has spectrum
 sigma(H) = {0} union [Delta, infinity).
 
-The proof uses the spectral theorem: if the semigroup e^{-tau H} has
+The classical proof uses the spectral theorem: if the semigroup e^{-tau H} has
 ||e^{-tau H} P_perp|| <= exp(-Delta tau) where P_perp projects onto the
 complement of the vacuum, then the spectrum of H restricted to the
 vacuum-orthogonal subspace is contained in [Delta, infinity). The decay
@@ -1581,7 +1601,7 @@ rate of S_2 is exactly this semigroup norm.
 
 This is the key technical step in the lattice approach to the Yang-Mills
 mass gap: prove exponential decay of lattice Schwinger functions, take
-the continuum limit, then apply this theorem.
+the continuum limit, then apply the classical theorem.
 
 Reference: Glimm & Jaffe, Quantum Physics, Ch. 7. -/
 theorem OS_massGap_implies_Wightman_massGap (_os : OSTheory) (Δ : ℝ) (_hΔ : 0 < Δ)
@@ -1986,12 +2006,16 @@ theorem OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap
 
 /-- **UNCONDITIONAL OS mass gap → Wightman mass gap (axiom-backed).**
 
-    If an OS Euclidean theory has a mass gap Δ > 0 (exponential decay of
-    two-point Schwinger function), then the reconstructed Wightman theory
-    has Hamiltonian with spectral gap Δ. No reconstructed Wightman theory
-    is supplied as input — but the entire mathematical content rests on
-    the undischarged Mathlib-debt axiom
+    Classical content (not what the conclusion states): if an OS Euclidean
+    theory has a mass gap Δ > 0 (exponential decay of the two-point
+    Schwinger function), then the reconstructed Wightman theory has
+    Hamiltonian with spectral gap Δ. No Wightman theory is supplied as
+    input; the proof takes one from the undischarged Mathlib-debt axiom
     `os_reconstruction_with_mass_gap_and_nontriviality_axiom`.
+    The stated conclusion asks for less than the axiom provides: it does not
+    mention `os`, and the free scalar field of mass `Δ` satisfies it without
+    this axiom (`freeScalarField_massGap_unconditional`). The axiom's tie to
+    `os` (`OSReconstructionTwoPointTie`) is dropped by this theorem.
 
     Companion to the conditional-form `OS_massGap_implies_Wightman_massGap`
     above (session 247), closed session 250.
@@ -2135,11 +2159,12 @@ The resulting Schwinger functions S_n satisfy all OS axioms. Reflection
 positivity (OS2) follows from the positivity of the Hilbert space inner
 product in the Wightman theory.
 
-The conclusion includes a (sorry'd) proof that the resulting OS theory
-has reflection positivity, making it suitable for the reverse direction.
+The conclusion here asserts only that some OS theory has Euclidean-covariant
+Schwinger functions. It does not mention `_qft`, and the proof uses the
+`_qft`-independent witness `trivialOSTheory` (see the comment in the proof).
 
-This is the forward direction of the OS equivalence; the reconstruction
-theorem `OS_reconstruction` provides the reverse.
+This is the forward direction of the OS equivalence; the classical reconstruction
+theorem provides the reverse (`OS_reconstruction` here is only its conditional form).
 
 Reference: Streater & Wightman, PCT, Spin and Statistics, section 2.4. -/
 theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI]

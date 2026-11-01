@@ -25,12 +25,13 @@ giving entanglement entropy from minimal bulk surfaces in AdS/CFT; Bousso's cova
 entropy bound generalizing Bekenstein to arbitrary light-sheets in any spacetime; and
 Casini's derivation of the Bekenstein bound purely from positivity of relative entropy.
 All three point to the same conclusion: bulk spacetime geometry is redundant and can be
-reconstructed from boundary data. The file proves RT non-negativity and subadditivity
-from the definitions and states the deeper results as typed placeholders.
+reconstructed from boundary data. The file proves RT non-negativity (for non-negative
+area) and RT subadditivity given the area inequality as a hypothesis, and states the
+deeper results as typed placeholders.
 -/
 
 /- PLAIN
-Imagine deciding how much you could ever know about a sealed room by running a ruler along its walls instead of sampling the air inside -- the **Ryu-Takayanagi** rule sets that 'wall-area number' equal to the boundary area divided by a fixed constant. This file proves two bookkeeping facts about that number: it can never be negative, and the number for two rooms knocked together is never bigger than the two rooms' numbers added up. The famous claim that the walls really do cap everything inside -- that the interior (the faint dashed echo) is just a redundant copy of its surface -- is written down here as a clearly labeled placeholder, not yet established.
+Imagine deciding how much you could ever know about a sealed room by running a ruler along its walls instead of sampling the air inside -- the **Ryu-Takayanagi** rule sets that 'wall-area number' equal to the boundary area divided by a fixed constant. This file proves two bookkeeping facts about that number: it can never be negative, and, if the combined room's wall area is assumed to be no bigger than the two rooms' wall areas added up, the same then holds for their numbers. The famous claim that the walls really do cap everything inside -- that the interior (the faint dashed echo) is just a redundant copy of its surface -- is written down here as a clearly labeled placeholder, not yet established.
 confidence: 70
 breaks: The ruler nods at non-negativity but does not show subadditivity, and the single dashed echo collapses four distinct still-open results (Bousso, Casini, holographic principle, ER=EPR) that live only as opaque-axiom placeholders, not proofs.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -294,13 +295,18 @@ theorem entanglement_is_geometry : EntanglementIsGeometryHolds :=
   -- DIFFICULTY: Open research problem
   -- REFERENCE: Van Raamsdonk (2010), Maldacena-Susskind (2013)
 
-/-- The RT entropy satisfies subadditivity: S(AB) ≤ S(A) + S(B).
+/-- Ryu-Takayanagi subadditivity from an assumed area inequality: if
+`areaAB ≤ areaA + areaB` (`hmin`) then
+`S_RT(areaAB) ≤ S_RT(areaA) + S_RT(areaB)`, where `S_RT(a) = a / (4 G)`
+(`ryuTakayanagiEntropy`); the proof divides `hmin` by `4G > 0`.
 
-In the RT framework, this follows from the triangle inequality for
-minimal surfaces: the minimal surface for AB cannot be longer than
-the sum of minimal surfaces for A and B separately.
+The areas are arbitrary reals: no minimal surfaces appear in the
+statement, so the geometric input (background: in the RT framework the
+minimal surface for AB is no longer than the union of those for A and B)
+is the hypothesis `hmin`, not a result.
 
-This is the holographic version of strong subadditivity of von Neumann entropy. -/
+This is the RT form of subadditivity S(AB) ≤ S(A) + S(B), not of strong
+subadditivity. `haA` and `haB` are unused in the proof. -/
 theorem rt_subadditivity (setup : RTSetup) {areaA areaB areaAB : ℝ}
     (hmin : areaAB ≤ areaA + areaB)
     (haA : 0 ≤ areaA) (haB : 0 ≤ areaB) :
