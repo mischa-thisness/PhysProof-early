@@ -15,7 +15,6 @@ import { RESPONSIVE_CSS } from '../styles/responsive.js';
 import { ANALYTICS_VIEW_CSS } from './analytics-view.js';
 import { SURFACE_REFRESH_CSS } from './surface-refresh.js';
 import { PHYSICS_METRICS_CSS } from './physics-metrics.js';
-import { PAPER_FEATURE_CSS } from './paper-feature.js';
 import { CLIENT_APP_JS } from './client-app.js';
 import { SESSION_CONTINUITY_CSS } from './session-continuity.js';
 import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
@@ -657,8 +656,8 @@ export function buildSpaHtml(opts) {
     + LEAN_REFS_CSS + '\n'
     // The responsive tier model comes after the legacy sheets above, so it
     // beats them at equal specificity. It is not the last word: the feature
-    // sheets below, the #pp-design-system contract (FOUNDATION, APP_DESIGN,
-    // PAPER_FEATURE) and CSS that views install at run time (Progress and
+    // sheets below, the #pp-design-system contract (FOUNDATION, APP_DESIGN)
+    // and CSS that views install at run time (Progress and
     // Roadmap insert theirs just before the contract) all follow it and win
     // ties. See "Shared sources" in dashboard/DESIGN.md.
     + RESPONSIVE_CSS + '\n'
@@ -669,7 +668,6 @@ export function buildSpaHtml(opts) {
     + '</style>\n<style id="pp-design-system">\n'
     + FOUNDATION_CSS + '\n'
     + APP_DESIGN_CSS + '\n'
-    + PAPER_FEATURE_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY.replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>');
