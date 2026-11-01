@@ -1,0 +1,142 @@
+{
+  "author": "Codex Atlas frontier truthfulness worker",
+  "investigation": "atlas-frontier-truthfulness-2026-11-01",
+  "recorded_utc": "2026-11-01T23:01:35.490134+00:00",
+  "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "implementation_source_commit": "52d9e8eac03e0920726b42bdc170c1cb548a0e27",
+  "final_glossary_commit": "226c6d2f4e06dec44aa8b4026effdab5eaeb154b",
+  "branch": "codex/atlas-frontier-truthfulness-2026-11-01",
+  "tasks": [
+    "atlas-frontier-truthfulness-2026-11-01",
+    "atlas-frontier-glossary-2026-11-01"
+  ],
+  "checks": [
+    {
+      "name": "baseline-production-smoke",
+      "command": "node tests/dashboard-smoke.js --url https://physproof.thisness.us --skip-server",
+      "exit_code": 0,
+      "result": "All assertions passed; API-mocked structure before edits",
+      "evidence": "baseline-smoke.log",
+      "sha256": "0989337f2f00605681de31c2340ace175875860bc5356c80795ef9f2de2d15c3"
+    },
+    {
+      "name": "frontier-regressions",
+      "command": "node tests/atlas-frontier.mjs",
+      "exit_code": 0,
+      "result": "99 cases passed",
+      "evidence": "frontier-tests.log",
+      "sha256": "d5ec772db04c3d282aa886909efc7337a85cf9eb9771dab8ee67566c38a4a6ae"
+    },
+    {
+      "name": "exact-navigation",
+      "command": "node tests/atlas-navigation.mjs",
+      "exit_code": 0,
+      "result": "6 exact-path cases passed",
+      "evidence": "navigation-tests.log",
+      "sha256": "b1152c0d3bc78eb6d6f30375bed9ac5953c371232214a9df722f350d6bcf1ca9"
+    },
+    {
+      "name": "real-payload-frontier",
+      "command": "node META/atlas-frontier-truthfulness-2026-11-01/audit-public.mjs",
+      "exit_code": 0,
+      "result": "116 old candidates;65 new;all51 exclusions have nonpure prerequisites",
+      "evidence": "frontier-delta.json",
+      "sha256": "cd8ea69ffa8ce328549b3706395f18da957e3e3bdd30affcc206961366da8d8d"
+    },
+    {
+      "name": "fixture-render",
+      "command": "node tests/atlas-render.mjs --out META/atlas-frontier-truthfulness-2026-11-01/render-fixture --require-gl",
+      "exit_code": 0,
+      "result": "62/64 checks passed;2 soft fixture omissions",
+      "evidence": "render-fixture.log",
+      "sha256": "13947198ec07d5d8b25eede40828fa6d9051282dd871c5e1bc1964f084f90190"
+    },
+    {
+      "name": "full-public-render",
+      "command": "node tests/atlas-render.mjs --data META/atlas-frontier-truthfulness-2026-11-01/public-atlas --out META/atlas-frontier-truthfulness-2026-11-01/render-public --require-gl",
+      "exit_code": 1,
+      "result": "Incomplete: Puppeteer Runtime.callFunctionOn Promise was collected during book/camera synchronization, after all inspected frontier/zoom/300-selection checks passed",
+      "evidence": "render-public.log",
+      "sha256": "3b9a335c330d4336aba5e606e884b6b3054a0184cb9aa6c1a0921665bdcd0aa5"
+    },
+    {
+      "name": "final-public-workspace",
+      "command": "node tests/atlas-render.mjs --data META/atlas-frontier-truthfulness-2026-11-01/public-atlas --out META/atlas-frontier-truthfulness-2026-11-01/render-public-workspace-final --require-gl --workspace-only",
+      "exit_code": 0,
+      "result": "27/27 checks passed;actual module/declaration Graph hrefs,WebGL2,mobile controls,fallback",
+      "evidence": "render-public-workspace-final.log",
+      "sha256": "83859eac6b9086e2ea6152ea27c73610e990bf0ff28e0f5502b6971bb3031d6b"
+    },
+    {
+      "name": "local-smoke-port-probe",
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 1,
+      "result": "Refused failed ownership probe at8787;did not test other server;own spawned process stopped",
+      "evidence": "local-smoke.log",
+      "sha256": "71366090b2cb296e9f5930b140b9b9273ae2622de1062bc44b4d3ed7b09c358e"
+    },
+    {
+      "name": "final-local-smoke",
+      "command": "node tests/dashboard-smoke.js --url http://localhost:8793 --skip-server",
+      "exit_code": 0,
+      "result": "All assertions passed against own dedicated Wrangler local Worker serving final source bundle;API mocked",
+      "evidence": "local-smoke-final.log",
+      "sha256": "89122397cf4323bda2204ff427b411e396ba0b5a530ebde252a31fa36b8f80d6"
+    },
+    {
+      "name": "final-js-validator",
+      "command": "node scripts/validate-dashboard-js.js",
+      "exit_code": 0,
+      "result": "All source and built-worker checks passed",
+      "evidence": "js-validation-final.log",
+      "sha256": "5117720080d303f374ed1065dd55136bb7361e3264202eb6483aec1191a92643"
+    },
+    {
+      "name": "glossary-generation",
+      "command": "node tests/glossary-generation.mjs",
+      "exit_code": 0,
+      "result": "Deterministic generation verified;all631 shared definitions retain scope",
+      "evidence": "glossary-generation-final.log",
+      "sha256": "b1d41f156d346db6168897f16cf1e0e5e3ad98f5469940416b7dc40ed0c5c564"
+    },
+    {
+      "name": "glossary-semantic",
+      "command": "python3 scripts/check-glossary-semantic.py dashboard/src/html/glossary.js docs/generated/dashboard-glossary.md",
+      "exit_code": 0,
+      "result": "Both files clean",
+      "evidence": "glossary-semantic-final.log",
+      "sha256": "2876297c0d521c62ee8f23c108d194790607bef608b3209de0014cfa1d1f6ce0"
+    },
+    {
+      "name": "glossary-coverage",
+      "command": "python3 scripts/check-glossary-coverage.py --gate --summary --output META/atlas-frontier-truthfulness-2026-11-01/glossary-coverage-final.json",
+      "exit_code": 1,
+      "result": "Inherited249 hard/346 advisory,both before and after;0 structural errors;atlas-frontier source review current",
+      "evidence": "glossary-coverage-final.log",
+      "sha256": "cfd9aa12e09429d178d5493da2d719446d34db237d06b42be3cd644a49f99afe"
+    }
+  ],
+  "source_review": {
+    "entry": "atlas-frontier",
+    "unchanged_other_entries": 630,
+    "receipt": "atlas-frontier-review-final.json",
+    "bound": true,
+    "stale": false,
+    "errors": []
+  },
+  "peer_review": "Source-audit sibling independently reran99 frontier+6 navigation cases;orphan-edge findings repaired;no remaining blocker in bounded review.",
+  "integration_dependency": "Requires sibling live/graph exact-path #node receiver change in dashboard/src/html/client-app.js before deployment. Baseline receiver cannot decode the new sender links.",
+  "limits": [
+    "No Lean source changes,Lean builds,independent external kernel acceptance,integration or deployment.",
+    "Full public-payload render incomplete on Puppeteer Promise-collected error;fixture and public workspace subsets pass.",
+    "Full glossary coverage retains inherited unmapped modules/documents/domains and stale source reviews outside this single entry.",
+    "Normal dashboard hooks regenerate an unrelated unified-validation source_fingerprint;that local build byproduct is restored and excluded. Local bundle smoke is not an exact-commit deployment receipt.",
+    "Raw public downloads and generated bundles retained locally under ignored evidence subdirectories;manifest and artifact identities committed."
+  ],
+  "preserved": [
+    "Lean statements and source status taxonomy",
+    "All unrelated glossary entries",
+    "Normal Git hooks and signing",
+    "Other worktrees and lifecycle/publisher ownership"
+  ]
+}

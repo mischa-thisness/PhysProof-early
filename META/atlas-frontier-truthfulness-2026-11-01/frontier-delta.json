@@ -1,0 +1,755 @@
+{
+  "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "publicHash": "645686e6d597",
+  "sourceRevision": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "binarySha256": "9d2310dab88107b241b4120a1e53dae949ab1e6c1b28b8aa1fda4fcc251689d5",
+  "counts": {
+    "clusters": 88,
+    "decls": 33317,
+    "edges": 138027,
+    "maxDepth": 85,
+    "moduleEdges": 4576,
+    "modules": 1116,
+    "nodes": 33534,
+    "plates": 25,
+    "regions": 13,
+    "starEdges": 200185,
+    "stars": 192
+  },
+  "oldCandidates": 116,
+  "newCandidates": 65,
+  "removed": [
+    {
+      "name": "PhysProof.LCQFT.locMorphism_need_not_be_isometric",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.timelikeLine",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.locCovQFTTheory_nonempty",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.trivialLocCovQFTTheory",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.push_id_eq",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.id",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.push_comp_eq",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.comp",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.comp",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
+      "status": "SORRY_OPEN",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.relative_cauchy_evolution",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.id",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.minkowski_recovers_poincare",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.minkowski_recovers_poincare_unconditional",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.id",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.comp",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.minkowskiGlobHyp_causal_order_is_minkowskiPrecedes",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.minkowskiGlobHyp",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.minkowskiGlobHyp_causallyPrecedes_iff",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.minkowskiGlobHyp",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.minkowskiRegionIncl_refl",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.id",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegion",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegionIncl",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.minkowskiRegionIncl_trans",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.comp",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegionIncl",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.minkowskiRegionEmbed_incl",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.comp",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegionIncl",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.spacelikeSeparatedRegions_locMorphism_separated",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.minkowskiGlobHyp",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegion",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.causalSymmetry_embed_comm",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocMorphism.comp",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.causalSymmetryMorphism",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.causalSymmetryOnRegion",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.canonical_covariance",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LCQFT.LocCovQFT",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.LocCovQFTTheory",
+          "status": "STRUCTURE",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.canonicalNet",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.canonicalEmbed",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.causalSymmetryMorphism",
+          "status": "DEF",
+          "trust": 3
+        },
+        {
+          "name": "PhysProof.LCQFT.causalSymmetryOnRegion",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_isWightman",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.freeScalarField",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_massGap",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.freeScalarField",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_twoPoint",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.freeScalarField",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_massGap_unconditional",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.freeScalarField",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.yang_mills_existence_and_mass_gap",
+      "status": "CONDITIONAL_FORM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.yang_mills_3d_mass_gap",
+      "status": "CONDITIONAL_FORM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.yang_mills_it_from_bit",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.os_reconstruction_with_mass_gap",
+      "status": "CONDITIONAL_FORM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.lattice_to_wightman",
+      "status": "CONDITIONAL_FORM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.verified_digital_physics_bootstrap",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.Metatheory.HasType",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.grand_unified_proof_su5",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.mass_gap_universality",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.yangMillsFieldContent",
+          "status": "DEF",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.CurvatureForm.is_horizontal",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.CurvatureForm",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.CurvatureForm.equivariant",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.CurvatureForm",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.localFieldStrength_eq_dA_plus_AwedgeA",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.ConnectionForm.localGaugePotential",
+          "status": "DEF",
+          "trust": 1
+        },
+        {
+          "name": "PhysProof.CurvatureForm",
+          "status": "DEF",
+          "trust": 1
+        },
+        {
+          "name": "PhysProof.localFieldStrength",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.bianchi_identity_bundle",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LieAlgValued2Form.zero",
+          "status": "DEF",
+          "trust": 1
+        },
+        {
+          "name": "PhysProof.CurvatureForm",
+          "status": "DEF",
+          "trust": 1
+        },
+        {
+          "name": "PhysProof.covariantExteriorDerivative",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.gaugeAction_comp",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.gaugeActionOnConnection",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.gaugeAction_one",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.gaugeActionOnConnection",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.yangMills_gauge_invariant_bundle",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.gaugeActionOnConnection",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.mem_gaugeOrbit_iff",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.GaugeOrbit",
+          "status": "DEF",
+          "trust": 1
+        },
+        {
+          "name": "PhysProof.GaugeEquivalent",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.HorizontalLiftGap.lift_uniqueness_underdetermined",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.HorizontalLiftGap.canonicalConnection",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.HorizontalLiftChoice.schema_iff_zuniq",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.HorizontalLiftGap.canonicalConnection",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.HorizontalLiftChoice.schema_false_at_zero",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.HorizontalLiftChoice.ω₀",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.HorizontalLiftChoice.exists_false_at_Vstar",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.HorizontalLiftGap.canonicalConnection",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.HorizontalLiftChoice.Vstar_hyps_inhabited",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.HorizontalLiftChoice.ω₀",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.HorizontalLiftChoice.lB_not_horizontal_at_Vstar",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.HorizontalLiftChoice.ω₀",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.fundamentalRepSU_apply",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.fundamentalRepSU",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.character_trivial",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.LieGroupRep.trivial",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.freeScalarField",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.Pregeometry.haPPYCode_nonempty",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.Pregeometry.trivialHaPPYCode",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.ConstructorTheory.information_medium_classical_copyable",
+      "status": "CARRIES_AXIOM",
+      "blockedBy": [
+        {
+          "name": "PhysProof.ConstructorTheory.classicalMedium",
+          "status": "DEF",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "name": "PhysProof.Metatheory.self_verification_chain",
+      "status": "SORRY_OPEN",
+      "blockedBy": [
+        {
+          "name": "PhysProof.Metatheory.HasType",
+          "status": "DEF",
+          "trust": 1
+        }
+      ]
+    }
+  ],
+  "interpretation": "Candidate selection over recorded direct project-reference dependencies; not proof feasibility or complete logical prerequisites."
+}

@@ -1,0 +1,32 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+3:59PM INF 0 commits scanned.
+3:59PM INF scanned ~9283 bytes (9.28 KB) in 50.6ms
+3:59PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  SPA inline scripts: V8 syntax OK (4 scripts, 1,964,797 chars)
+  Template exports: 21 stylesheets and 12 script fragments OK across 23 modules
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/atlas-frontier-truthfulness-2026-11-01 226c6d2f4] Bind Atlas glossary review to adversarially checked predicate
+ 4 files changed, 94 insertions(+), 8 deletions(-)
+ create mode 100644 META/atlas-frontier-truthfulness-2026-11-01/atlas-frontier-review-final.json
