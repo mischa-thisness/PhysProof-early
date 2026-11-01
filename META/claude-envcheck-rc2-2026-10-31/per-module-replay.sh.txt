@@ -1,0 +1,12 @@
+#!/bin/bash
+# Investigation harness (2026-10-31), not a repository entry point. Replays ONE module per lean process through the
+# unchanged adapter scripts/EnvcheckCoverage.lean, which calls the toolchain's bundled LeanChecker.replayFromImports.
+# Usage from a built checkout:
+#   xargs -P 3 -n 1 ./per-module-replay.sh < .lake/envcheck-modules.txt > results.txt
+set -u
+m="$1"; out="${OUT_DIR:-per}/$m"; mkdir -p "$(dirname "$out")"
+LEAN=$(elan which lean); TL=$(dirname "$(dirname "$LEAN")")/lib/lean; LP=$(lake env printenv LEAN_PATH)
+echo "$m" > "$out.list"
+env LEAN_PATH="$TL:$LP" PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB="$TL" PHYSPROOF_ENVCHECK_ACTION=replay \
+    PHYSPROOF_ENVCHECK_MODULE_LIST="$out.list" timeout 900 "$LEAN" --json scripts/EnvcheckCoverage.lean > "$out.out" 2> "$out.err"
+echo "$m rc=$?"
