@@ -31,10 +31,10 @@ import { STATUS_PLAIN } from '../dashboard/src/atlas/palette.js';
 import {
   classifyDecl, classifyAll, decodeEmpirical, empiricalRows, atlasTotals, headerCounts, hudMetrics, headerPills,
   sessionTag, BUCKETS, BUCKET_INFO, bucketLabel, TRUST_ORDER, trustLabel, LENS_FILTER, STAT_LENS,
-  bucketFilter, trustFilter, regionFilter, phaseFilter, litSummary, litText, drawerLists, phaseCounts,
+  bucketFilter, trustFilter, regionFilter, phaseFilter, litSummary, litText, drawerLists, phaseCounts, graphNodesOf,
   HONESTY_PALETTE, bucketColor, TRUST_PALETTE, trustColor, trustAltitude, lensColor, lensVisible,
   bodySession, timelapseState, sessionMax, badgeClass, bucketBadgeCss, dockBadgeText,
-  regionOf, regionColor, REGION_HEX, regionSectors, labelAngle, nodeAngle, depthNorm, planBodies,
+  regionOf, regionColor, REGION_HEX, regionSectors, labelAngle, labelWorld, LABEL_RING, nodeAngle, depthNorm, planBodies,
   moduleIndex, atlasBody, nodeIsOpen, nodeRegion, graphNodeBody, starBody, bodyStyle, edgeTint, bodyOfAtlas,
   linkedBodies, bodyTarget, inspectorMetrics
 } from '../dashboard/src/argon/decode.js';
@@ -55,6 +55,8 @@ const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + ': got '
 const near = (a, b, m, tol = 1e-9) => ok(Math.abs(a - b) <= tol, m + ': got ' + a + ', want ' + b);
 const byName = (obj, names) => names.map((n) => obj[n]);
 const TAU = Math.PI * 2;
+// a - b as an angle in [-pi, pi)
+const angDiff = (a, b) => ((a - b + Math.PI) % TAU + TAU) % TAU - Math.PI;
 
 // ---------------------------------------------------------------- the independent answer
 // Written from the STATUS names, apart from decode.js's sets. A new STATUS must
@@ -207,7 +209,7 @@ const EMP_CASES = [
   [{ role: R.derived, q: KL.WEAK | Q.CONTAINED | Q.NEGATED, p: 120 }, { verdict: 'inside', negated: true, notes: [SECONDARY] }],
   [{ role: R.derived, q: KL.WEAK | Q.CONTAINED | Q.NEGATED, p: 120, x: EMPX.ALSO_NEGATED }, { verdict: 'inside', notes: ['this statement also carries a negated claim'] }],
   [{ role: R.falsifier, q: KL.NEGATED_CLAIM | Q.NEGATED | Q.OWN_MISS, p: 254 }, { klassName: 'NEGATED_CLAIM', negated: true, ownMiss: true, verdict: 'own-miss', bandSide: 'above', bandAlong: null, positionText: 'above the band' }],
-  // an own miss or a mutant reads outside, so no negation is noted beside it (as the Atlas inspector)
+  // an own miss or a mutant outranks CONTAINED, so no negation is noted beside it (as the Atlas inspector)
   [{ role: R.prediction, q: KL.WEAK | Q.CONTAINED | Q.NEGATED | Q.OWN_MISS, p: 100 }, { verdict: 'own-miss', notes: [] }],
   [{ role: R.mutant_rejected, q: KL.NEGATED_CLAIM | Q.CONTAINED | Q.NEGATED | Q.MUTANT, p: 0 }, { mutant: true, ownMiss: false, verdict: 'mutant', bandSide: 'below', positionText: 'below the band', notes: [] }],
   [{ role: R.falsifier, q: KL.NEGATED_CLAIM | Q.NEGATED, p: 254 }, { verdict: 'outside' }],
@@ -215,6 +217,10 @@ const EMP_CASES = [
   // a negation's EMPP places the proved-out literal against the measurement's ±σ window
   [{ role: R.negation, q: Q.NEGATED, p: 254 }, { bandSide: 'above', positionText: 'the proved-out literal lies above the measurement’s ±σ window' }],
   [{ role: R.negation, q: Q.NEGATED, p: 0 }, { bandSide: 'below', positionText: 'the proved-out literal lies below the measurement’s ±σ window' }],
+  // a falsifier or negation reads outside whatever CONTAINED says (the producer's
+  // record of a proved negation, the Book's OUT column), so nothing is noted beside it
+  [{ role: R.falsifier, q: KL.WEAK | Q.CONTAINED | Q.NEGATED, p: 120 }, { contained: true, negated: true, verdict: 'outside', notes: [] }],
+  [{ role: R.negation, q: KL.HYPOTHESIS_POSITION | Q.CONTAINED | Q.NEGATED, p: NONE_U8 }, { contained: true, verdict: 'outside', notes: [] }],
   [{ role: R.falsifier_chain, q: KL.HYPOTHESIS_POSITION }, { klassName: 'HYPOTHESIS_POSITION', verdict: 'hypothesis' }],
   [{ role: R.prediction, q: KL.SELF_BANDED_TAUTOLOGY | Q.CONTAINED, p: 127 }, { byConstruction: true }],
   [{ role: R.prediction, q: KL.UNDEFINED_ZERO_WIDTH | Q.CONTAINED, p: 127 }, { byConstruction: true }],
@@ -229,7 +235,7 @@ const EMP_CASES = [
 ];
 // the verdict line every verdict prints, written out here (the Atlas inspector's words)
 const VERDICT_WORDS = {
-  'own-miss': '○ outside — the project’s own prediction proved outside its band (YAML pass: false, corroborated by this proved negation)',
+  'own-miss': '○ own miss — the project’s own prediction riding on this statement, proved outside its benchmark band (YAML pass: false, corroborated by a proved negation)',
   mutant: '○ outside — a planted error, rejected as it should be',
   outside: '○ outside — proved not inside the band',
   inside: '● inside its band',
@@ -283,7 +289,23 @@ Object.keys(EMPX).forEach((name, i) => {
 }
 
 // ---- the header: counts, instrument readings, pills (every number with its unit)
-const LIVE_SDB = { session: 1026, stats: { done: 650, open: 8, ready: 7, vacuous: 3, permanent: 32 }, derived_bounds: { count: 2389, items: [], files_with: 1, files_total: 2, core_count: 1, wave_w_count: 1, wave_s_count: 1, wave_count: 1 } };
+// Shaped like the live /api/state and /api/intelligence payloads (scripts/_sorry_stats.py,
+// scripts/push-dashboard.sh), every sibling field included, with a distinct value in each
+// field a pill could read by mistake: done vs done_historical, done_scanner_raw and the
+// provenance census; open vs total, total_sorry_tokens and orphaned; ready vs open;
+// stats.vacuous vs meta.vacuous_count. Live, ready equals open and total equals
+// total_sorry_tokens; here they differ, so a pill reading the wrong one changes value.
+const LIVE_SDB = {
+  generated: '2026-10-31T20:01:33', session: 1026, meta: { vacuous_count: 0 },
+  stats: {
+    total: 9, open: 8, orphaned: 1, total_sorry_tokens: 11, done: 650, done_historical: 822,
+    provenance_census: { present: 667, axiomatized: 2, vanished: 133, missing: 23, unverifiable: 0 },
+    vacuous: 3, ready: 7, blocked: 4, stuck: 5, permanent: 32, in_progress: 6,
+    phases: { 0: { open: 0, done: 58, open_tokens: 0, done_tokens: 58 }, 10: { open: 30, done: 14, open_tokens: 30, done_tokens: 14 } },
+    done_scanner_raw: 664, done_source: 'classify-proof-kind.py'
+  },
+  derived_bounds: { count: 2389, items: [], files_with: 139, files_total: 142, core_count: 561, wave_w_count: 970, wave_s_count: 858, wave_count: 1828 }
+};
 const TOTALS = { nDecl: 100, proved: 70, axioms: 5, emp: 9, derived: 4, sorryKinds: { open: 2, permanent: 3, tainted: 1 } };
 {
   eq(headerCounts(TOTALS, LIVE_SDB),
@@ -300,11 +322,24 @@ const TOTALS = { nDecl: 100, proved: 70, axioms: 5, emp: 9, derived: 4, sorryKin
   eq(headerCounts({ ...TOTALS }, { derived_bounds: { items: [] } }).derivedCount, 4, 'derived_bounds without a count falls back to the derived role');
   eq(headerCounts(null, null), { proved: null, provedUnit: 'proved atlas theorems', openSorrys: null, openSource: 'atlas', frontierSecond: null, frontierSecondUnit: 'permanent',
     axiomCount: null, empCount: null, derivedCount: null, derivedUnit: 'derived-role declarations', honestyScore: null }, 'no atlas, no state: nothing invented');
+  // an atlas without the empirical layer: atlasTotals holds emp and derived as null
+  const noLayer = headerCounts({ ...TOTALS, emp: null, derived: null }, { stats: { done: 650, open: 8, ready: 7, vacuous: 3 } });
+  eq([noLayer.empCount, noLayer.derivedCount, noLayer.derivedUnit, noLayer.axiomCount], [null, null, 'derived-role declarations', 5], 'no empirical layer: the empirical and derived-role counts are null, never 0');
 }
-const LIVE_STATE = { sessionCount: 100, contextUsage: { used: 7, total: 10, pct: 75 }, state: { sorry_db: LIVE_SDB },
-  universeMetrics: { spectral: { spectral_gap: 0, first_positive_eigenvalue: 0.0104 }, kolmogorov: { overall_ratio: 0.25 } } };
-// distinct values where two fields could be confused (detector_count vs reports_present)
-const LIVE_INTEL = { rigor_suite: { detector_count: 9, reports_present: 7, actionable: 132 } };
+const LIVE_STATE = { sessionCount: 100, contextUsage: { used: 7, total: 10, pct: 75, updated_at: '2026-11-01T03:16:09Z' }, state: { sorry_db: LIVE_SDB },
+  universeMetrics: {
+    spectral: { spectral_gap: 0, first_positive_eigenvalue: 0.0104, largest_component_gap: 0.0207, von_neumann_ratio: 0.912, node_count: 621 },
+    kolmogorov: { overall_ratio: 0.25, avg_density: 469.7, total_raw: 32441999, total_compressed: 8324783, weighted_density: 324.8 }
+  } };
+// distinct values where two fields could be confused: detector_count vs
+// reports_present (equal live), actionable vs total_findings, the payload's own
+// caveat says to read actionable
+const LIVE_INTEL = { rigor_suite: {
+  generated: '2026-11-01T01:51:24Z', detector_count: 9, reports_present: 7,
+  by_severity: { critical: 3, high: 129, medium: 250, low: 236, informational: 490 },
+  total_findings: 1108, actionable: 132, families: { physics: 81, honesty: 51 }, selftests_passed: null, selftests_total: null,
+  caveat: 'total_findings sums heterogeneous detectors and is not a quality score; `actionable` (critical + high) is the number to read.'
+} };
 {
   eq(hudMetrics(LIVE_STATE, LIVE_INTEL), { session: 1026, contextPct: 75, lambda2: 0, gzipRatio: 4, rigorActionable: 132, rigorDetectors: 9 },
     'HUD readings from the payloads (λ₂ is the producer spectral_gap, the session is the sorry-db one, not sessionCount)');
@@ -336,15 +371,21 @@ const LIVE_INTEL = { rigor_suite: { detector_count: 9, reports_present: 7, actio
     ok(without.test(pill(statless, id).title) && !withStats.test(pill(statless, id).title), id + ' title without stats says so: ' + pill(statless, id).title);
   }
   ok(/rigor_suite\.actionable/.test(pill(live, 'rigor').title) && /contextUsage/.test(pill(live, 'resources').title) && /sorry_db\.stats\.done and \.vacuous/.test(pill(live, 'honesty').title), 'RIGOR, TELEMETRY and HONESTY titles name their fields');
-  const bare = headerPills({ counts: headerCounts(null, null), hud: hudMetrics(null, null), atlasCount: null, drawnDecl: 0, msCount: 0 });
+  const bare = headerPills({ counts: headerCounts(null, null), hud: hudMetrics(null, null), atlasCount: null, drawnDecl: 0, msCount: null });
   eq(bare.map((p) => [p.val, p.sub]), [
-    ['— + 0', 'declarations + graph nodes'], ['—', 'proved atlas theorems'], ['— open', '— permanent'], ['—', 'project axioms'],
+    ['— + —', 'declarations + graph nodes'], ['—', 'proved atlas theorems'], ['— open', '— permanent'], ['—', 'project axioms'],
     ['—', 'world-coupled declarations'], ['—', 'derived-role declarations'], ['—', 'closed / closed + vacuous'],
     ['—', 'actionable findings'], ['λ₂ —', 'Gzip —'], ['—', 'Ctx —'], ['Phases 0–11', 'Millennium Arc']
   ], 'with no data every pill shows a dash, never an invented number');
   const bareText = JSON.stringify(bare.map((p) => [p.val, p.sub]));
   for (const invented of ['9/9', '0.418', '3.77', '34%', '1001', '652', '1549', '21,747', '580']) ok(!bareText.includes(invented), 'no invented fallback ' + invented + ' in the pills');
   eq(pill(headerPills({ counts: headerCounts(TOTALS, {}), hud: hudMetrics(null, null), atlasCount: 31252, drawnDecl: 29455, msCount: 621 }), 'atlas').sub, '29,455 of 31,252 drawn', 'a capped view says how many are drawn');
+  // a degraded boot: the atlas without a graph, an empty graph, a layer-less atlas
+  const noGraph = headerPills({ counts: headerCounts(TOTALS, {}), hud: hudMetrics(null, null), atlasCount: 31252, drawnDecl: 31252, msCount: null });
+  eq([pill(noGraph, 'atlas').val, pill(headerPills({ counts: headerCounts(TOTALS, {}), hud: hudMetrics(null, null), atlasCount: 31252, drawnDecl: 31252, msCount: 0 }), 'atlas').val],
+    ['31,252 + —', '31,252 + 0'], 'no graph arrived prints a dash; a graph that arrived empty prints 0');
+  const layerless = headerPills({ counts: headerCounts({ ...TOTALS, emp: null, derived: null }, {}), hud: hudMetrics(null, null), atlasCount: 100, drawnDecl: 100, msCount: 621 });
+  eq(['empirical', 'derived'].map((id) => [pill(layerless, id).val, pill(layerless, id).sub]), [['—', 'world-coupled declarations'], ['—', 'derived-role declarations']], 'an atlas without the empirical layer: EMPIRICAL and DERIVED print a dash');
 }
 
 // ---- filters, the stat lenses and what they light
@@ -397,6 +438,13 @@ const lit = (f) => Object.keys(BODY).filter((k) => f(BODY[k]));
   const all = drawerLists(BODIES, 32);
   eq([all.open.map((b) => Object.keys(BODY).find((k) => BODY[k] === b)), all.openTotal, all.empirical.length, all.empiricalTotal], [['nodeReady', 'atlasSorry'], 2, 1, 1], 'drawer chips: open graph nodes, then sorry declarations, never closed nodes; a quiet role is no empirical chip');
   eq(phaseCounts([{ phase: 0 }, { phase: 3 }, { phase: 3 }, { phase: null }, { phase: 12 }, { phase: 11 }]), [1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1], 'phase strip: a node with no phase is counted nowhere');
+  eq([phaseCounts(null), phaseCounts([])], [new Array(12).fill(null), new Array(12).fill(0)], 'phase strip: no graph counts nothing (dashes), an empty graph counts zeros');
+  // where the graph comes from: the nested sorry-db, a top-level sorry-db, a top-level list, or nowhere
+  const nodesA = [{ id: 'a' }], nodesB = [{ id: 'b' }];
+  eq([graphNodesOf({ state: { sorry_db: { nodes: nodesA } }, nodes: nodesB }), graphNodesOf({ sorry_db: { nodes: nodesA } }), graphNodesOf({ nodes: nodesB }), graphNodesOf({ state: { sorry_db: { nodes: [] } } })],
+    [nodesA, nodesA, nodesB, []], 'graphNodesOf: state.sorry_db.nodes first, else a top-level list; an empty list is a graph with no nodes');
+  eq([graphNodesOf(null), graphNodesOf({}), graphNodesOf({ state: { sorry_db: { stats: { open: 8 } } } }), graphNodesOf({ nodes: { 0: { id: 'a' } } }), graphNodesOf({ lite: true, events: [] })],
+    [null, null, null, null, null], 'graphNodesOf: no node list (no state, no sorry_db.nodes, a non-array, a lite payload) is null, never an empty graph');
 }
 
 // ---- colours, altitude, badges
@@ -523,6 +571,13 @@ function closest(cols) {
   const over = regionSectors({ R: 1, S: { RANG: [0, 7] } }, 1)[0];
   near(over.a1 - over.a0, TAU, 'a span past a full turn is drawn as one turn');
   eq([labelAngle(sec, 1), labelAngle(sec, 3), labelAngle(sec, -1)], [sec[1].mid, null, null], 'a continent label sits at its sector middle');
+  // where app.js draws it (labelWorld): that angle in the bodies' frame, x = cos, z = sin
+  for (const geometry of ['cosmos', 'strata', 'nebula', 'bridge']) {
+    const ws = sec.map((_, r) => labelWorld(sec, r, geometry));
+    eq(ws.map((w, r) => [+angDiff(Math.atan2(w[2], w[0]), sec[r].mid).toFixed(9), +Math.hypot(w[0], w[2]).toFixed(9), w[1]]),
+      sec.map(() => [0, LABEL_RING, geometry === 'bridge' ? -0.34 : 0.02]), geometry + ': every continent label is drawn at its sector middle, LABEL_RING out, at its height');
+  }
+  eq([labelWorld(sec, 3, 'cosmos'), labelWorld(sec, -1, 'bridge'), LABEL_RING], [null, null, 1.12], 'no sector, no label position; the label ring');
   const inSec = (theta, s) => { let t = ((theta % TAU) + TAU) % TAU; if (t < s.a0) t += TAU; return t >= s.a0 && t < s.a1; };
   near(nodeAngle({ region: 1, moduleTheta: 1.0 }, sec, 0.5), 1.0, 'a graph node sits on its module angle');
   ok(Math.abs(nodeAngle({ region: 1, moduleTheta: 1.0 }, sec, 0.99) - 1.0) <= 0.03 + 1e-9, 'graph nodes of one file stay within 0.03 rad of its module');
@@ -630,6 +685,11 @@ const MINI = {
   near(ang(bodyTarget('cosmos', b1, 1, ctx)), 1.0, 'cosmos: a declaration sits at its polar angle');
   near(ang(bodyTarget('cosmos', { ...b0, polarTheta: 0 }, 0, ctx)), 0, 'cosmos: polar angle 0 is an angle, not a missing one');
   near(ang(bodyTarget('bridge', { ...b0, polarTheta: 0 }, 0, ctx)), 0, 'bridge: polar angle 0 is an angle');
+  // a continent label lines up with a declaration at its sector middle (the same frame)
+  for (const mode of ['cosmos', 'bridge']) {
+    eq(ctx.sectors.map((s, r) => +angDiff(ang(labelWorld(ctx.sectors, r, mode)), ang(bodyTarget(mode, { ...b1, polarTheta: s.mid }, 1, ctx))).toFixed(9)), ctx.sectors.map(() => 0),
+      mode + ': each continent label sits on the angle of a declaration at its sector middle');
+  }
   for (const mode of ['cosmos', 'bridge']) {
     const a = ang(bodyTarget(mode, closed, 4, ctx));
     ok(Math.abs(a - 1.2) <= 0.03 + 1e-9, mode + ': a graph node sits by its module angle (got ' + a.toFixed(3) + ')');
@@ -679,9 +739,10 @@ function tally(list) { const t = {}; for (const k of list) t[k] = (t[k] || 0) + 
 // atlasTotals against counts taken straight from the bytes and the enum names
 function checkTotals(atlas, totals, label) {
   const S = atlas.S;
-  let axioms = 0, proved = 0, emp = 0, derived = 0;
+  let axioms = 0, proved = 0, emp = 0, derived = 0, empBucket = 0;
   const trust = {}, sorryKinds = { open: 0, permanent: 0, tainted: 0 };
   for (let i = 0; i < atlas.nDecl; i++) {
+    if (expectedBucket(S, i, atlas.hasEmpirical) === 'empirical') empBucket++;
     const st = STATUS_NAMES[S.STAT[i]], ax = st === 'AXIOM' || KIND_NAMES[S.KIND[i]] === 'axiom';
     if (ax) axioms++;
     if (!ax && PROVED_NAMES.includes(st)) proved++;
@@ -691,10 +752,13 @@ function checkTotals(atlas, totals, label) {
     if (!ax && SORRY_NAMES.includes(st)) sorryKinds[{ SORRY_OPEN: 'open', SORRY_PERMANENT: 'permanent', SORRY_TAINTED: 'tainted' }[st]]++;
     else if (!ax && S.TRST[i] === TRUST.SORRY) sorryKinds.tainted++;
   }
-  eq([totals.nDecl, totals.axioms, totals.proved, totals.emp, totals.derived], [atlas.nDecl, axioms, proved, emp, derived], label + ': atlasTotals nDecl/axioms/proved/emp/derived from the bytes');
+  // without the empirical layer the empirical and derived counts are unknown: null, never 0
+  const layer = (n) => (atlas.hasEmpirical ? n : null);
+  eq([totals.nDecl, totals.axioms, totals.proved, totals.emp, totals.derived], [atlas.nDecl, axioms, proved, layer(emp), layer(derived)], label + ': atlasTotals nDecl/axioms/proved/emp/derived from the bytes');
   eq(totals.trust, trust, label + ': atlasTotals trust histogram = TRST histogram');
   eq(totals.sorryKinds, sorryKinds, label + ': atlasTotals sorry kinds');
   eq(Object.values(totals.buckets).reduce((a, b) => a + b, 0), atlas.nDecl, label + ': atlasTotals buckets partition the declarations');
+  eq(totals.buckets.empirical, layer(empBucket), label + ': the empirical bucket from the bytes, null without the layer');
 }
 // Hand-checked against scripts/atlas_format.py write_fixture: decls are Toy.Op (structure,
 // framework), Toy.Op.selfAdj (def, measurement), Toy.op_spectrum (kernel-pure theorem,
@@ -719,8 +783,11 @@ for (const variant of ['plain', 'empirical']) {
   eq(cs.map((c) => c.isProved), [false, false, true, false, false, true, false], label + ' isProved on the two proved theorems');
   eq(cs.map((c) => c.restsOnAxiom), [false, false, false, true, false, true, false], label + ' restsOnAxiom on the L3 axiom and the statement carrying it');
   eq(cs.map((c) => c.isHeadline), [false, false, false, false, false, false, false], label + ' no milestone-file headline');
-  const totals = atlasTotals(cs);
+  const totals = atlasTotals(cs, atlas.hasEmpirical);
   checkTotals(atlas, totals, label);
+  // the header over this atlas with no sorry-db stats: no figure for a layer the atlas lacks
+  const fxPills = headerPills({ counts: headerCounts(totals, {}), hud: hudMetrics(null, null), atlasCount: totals.nDecl, drawnDecl: totals.nDecl, msCount: null });
+  eq(['atlas', 'empirical', 'derived'].map((id) => fxPills.find((p) => p.id === id).val), variant === 'empirical' ? ['7 + —', '5', '1'] : ['7 + —', '—', '—'], label + ': ATLAS + GRAPH, EMPIRICAL and DERIVED pills');
   eq(atlas.R, 2, label + ' declares 2 regions');
   // body records over the real loader: verbatim classification, the sections, the edges
   const bodies = cs.map((c, i) => atlasBody(atlas, i, c));
@@ -784,7 +851,7 @@ eq(lineOf(appSrc, new RegExp('\\.' + CLASS_FIELD + '\\s*(?:\\|\\||&&|\\?\\?)?=(?
 const HANDED_ON = ['badgeClass(decl.honestyBucket)', 'badgeClass(b.honestyBucket)', 'esc(b.badge)', 'empiricalRows(b.emp, b.neighborhood && b.neighborhood.emp)'];
 eq(lineOf(HANDED_ON.reduce((src, u) => src.split(u).join(''), appSrc), /\.(?:isSorry|isAxiom|isEmp|isProved|restsOnAxiom|isHeadline|sorryKind|honestyBucket|badge|emp|nodeStatus)\b/), [], 'app.js: no predicate on a classification field, only hand-offs to decode.js (lines)');
 // the classification reaches a body only through decode.js
-const CLASSIFIED_USES = ['const classified = hasAtlas ? classifyAll(atlas) : [];', 'atlasTotals(classified)', 'planBodies(classified.length, rawNodes.length, ', 'atlasBody(atlas, i, classified[i])'];
+const CLASSIFIED_USES = ['const classified = hasAtlas ? classifyAll(atlas) : [];', 'atlasTotals(classified, atlas.hasEmpirical)', 'planBodies(classified.length, rawNodes.length, ', 'atlasBody(atlas, i, classified[i])'];
 eq([(appSrc.match(/\bclassified\b/g) || []).length, (appSrc.match(/\bclassifyAll\(/g) || []).length, CLASSIFIED_USES.map((u) => appSrc.split(u).length - 1)],
   [CLASSIFIED_USES.length, 1, CLASSIFIED_USES.map(() => 1)], 'app.js: classifies once and passes the result only to atlasTotals, planBodies and atlasBody');
 // a member name is never built from pieces (rec['honesty' + 'Bucket']): that
@@ -801,8 +868,11 @@ const WIRING = [
   ['const atlas = appState.atlas;', 5],
   'const nestedState = (appState.stateData && appState.stateData.state) || appState.stateData || {};',
   'const sorryDb = nestedState.sorry_db || {};',
+  'const graphNodes = graphNodesOf(appState.stateData);',
+  'appState.graphLoaded = graphNodes !== null;',
+  'const rawNodes = graphNodes || [];',
   'const hasAtlas = !!(atlas && atlas.nDecl);',
-  'appState.atlasTotals = hasAtlas ? atlasTotals(classified) : null;',
+  'appState.atlasTotals = hasAtlas ? atlasTotals(classified, atlas.hasEmpirical) : null;',
   'const plan = planBodies(classified.length, rawNodes.length, hasAtlas ? atlas.nStar : 0, MAX_BODIES);',
   'appState.drawnDecl = plan.decl;',
   'const atlasToBody = new Int32Array(hasAtlas ? atlas.N : 0).fill(-1);',
@@ -833,27 +903,36 @@ const WIRING = [
   'let pass = lensVisible(lensMode, b, ctx);',
   'const s = appState.stateData || {};',
   'const nested = s.state || s;',
-  'const totals = appState.atlasTotals;',
+  ['const totals = appState.atlasTotals;', 2],
   'counts: headerCounts(totals, nested.sorry_db || {}),',
   'hud: hudMetrics(appState.stateData, appState.intelData),',
   'atlasCount: totals ? totals.nDecl : null,',
   'drawnDecl: appState.drawnDecl,',
-  'msCount: appState.milestoneBodies.length',
+  'msCount: appState.graphLoaded ? appState.milestoneBodies.length : null',
   'const pills = headerPills(getHeaderMetrics());',
   'const sl = STAT_LENS[statId];',
   'appState.filterPredicate = sl ? sl.filter : null;',
   "appState.filterLabel = sl ? sl.label : '';",
   'const lit = litText(litSummary(appState.bodies, appState.filterPredicate));',
-  'const totals = appState.atlasTotals || atlasTotals([]);',
-  'const phases = phaseCounts(appState.milestoneBodies);',
+  'const phases = phaseCounts(appState.graphLoaded ? appState.milestoneBodies : null);',
   'const lists = drawerLists(appState.bodies, 32);',
-  'const ang = labelAngle(appState.sectors, r);',
+  // the drawer: a note where no atlas loaded, a dash for a count with no source
+  'const drawnNote = totals && appState.drawnDecl < totals.nDecl',
+  ': `<div class="argon-sec-title">DECLARATION CLASSES · NO ATLAS LOADED</div>` +',
+  '`<strong>${fmtNum(totals.buckets[key])}</strong>` +',
+  '`<span>P${ph}</span><strong>${fmtNum(cnt)}</strong>` +',
+  // where each continent tag is drawn: its own name, its own sector, the screen point of that angle
+  'const btn = continentTagEls[r];',
+  'btn.textContent = rNames[r];',
+  'const w = labelWorld(appState.sectors, r, appState.geometry);',
+  'const scr = glEngine.projectToScreen(w[0], w[1], w[2]);',
+  'btn.style.transform = `translate3d(${scr.x.toFixed(1)}px,${scr.y.toFixed(1)}px,0)`;',
   'appState.filterPredicate = bucketFilter(bk);',
   'appState.filterPredicate = trustFilter(lvl);',
   'appState.filterPredicate = phaseFilter(ph);',
   'appState.filterPredicate = regionFilter(rg);'
 ].map((w) => (Array.isArray(w) ? w : [w, 1]));
-const PINNED_CALL = /\b(?:regionSectors|atlasTotals|planBodies|moduleIndex|bodyStyle|atlasBody|graphNodeBody|starBody|sessionMax|bodyTarget|lensColor|lensVisible|headerCounts|hudMetrics|headerPills|litSummary|phaseCounts|drawerLists|labelAngle|bucketFilter|trustFilter|phaseFilter|regionFilter)\(/;
+const PINNED_CALL = /\b(?:regionSectors|atlasTotals|planBodies|moduleIndex|bodyStyle|atlasBody|graphNodeBody|starBody|sessionMax|bodyTarget|lensColor|lensVisible|headerCounts|hudMetrics|headerPills|litSummary|phaseCounts|graphNodesOf|drawerLists|labelAngle|labelWorld|bucketFilter|trustFilter|phaseFilter|regionFilter)\(/;
 const appLines = lines(appSrc).map((l) => l.trim());
 eq(WIRING.filter(([w, n]) => appLines.filter((l) => l === w).length !== n).map(([w]) => w), [], 'app.js: every decode.js hand-off in WIRING appears whole, as often as pinned');
 eq(appLines.map((l, n) => [l, n + 1]).filter(([l]) => PINNED_CALL.test(l) && !WIRING.some(([w]) => w === l)).map(([, n]) => n), [], 'app.js: no other line calls a helper WIRING pins (lines)');
@@ -872,18 +951,20 @@ if (!existsSync(join(realDir, 'manifest.json'))) {
   if (real) {
     const { atlas, manifest } = real, S = atlas.S, label = 'real ' + atlas.hash;
     const cs = classifyAll(atlas);
-    let mismatch = 0, recordOnlySorry = 0, badBand = 0, badRegion = 0, containedNotInside = 0;
+    let mismatch = 0, recordOnlySorry = 0, badBand = 0, badRegion = 0, containedNotInside = 0, negationNotOutside = 0;
     for (let i = 0; i < atlas.nDecl; i++) {
       const c = cs[i];
       if (c.honestyBucket !== expectedBucket(S, i, atlas.hasEmpirical)) { if (mismatch++ < 5) console.log('  mismatch #' + i + ' ' + atlas.name(i) + ' ' + c.honestyBucket); }
       const stSorry = SORRY_NAMES.includes(STATUS_NAMES[S.STAT[i]]);
       if (c.isSorry && !stSorry && S.TRST[i] !== TRUST.SORRY) recordOnlySorry++;
       if (c.emp && (c.emp.bandSide !== null) !== (c.emp.band && S.EMPP[i] !== NONE_U8)) badBand++;
-      if (c.emp && c.emp.band && c.emp.contained && !c.emp.ownMiss && !c.emp.mutant && c.emp.verdict !== 'inside') containedNotInside++;
+      const negRole = c.emp && (c.emp.roleName === 'falsifier' || c.emp.roleName === 'negation');
+      if (c.emp && c.emp.band && c.emp.contained && !c.emp.ownMiss && !c.emp.mutant && !negRole && c.emp.verdict !== 'inside') containedNotInside++;
+      if (negRole && c.emp.verdict !== (c.emp.ownMiss ? 'own-miss' : c.emp.mutant ? 'mutant' : 'outside')) negationNotOutside++;
       const r = regionOf(S.REGN[i], atlas.R);
       if (r !== S.REGN[i] || r >= (manifest.regions || []).length) badRegion++;
     }
-    const totals = atlasTotals(cs);
+    const totals = atlasTotals(cs, atlas.hasEmpirical);
     eq(mismatch, 0, label + ': every bucket agrees with the independent computation');
     checkTotals(atlas, totals, label);
     eq(cs.filter((c) => c.isAxiom && c.kindName === 'abbrev').length, 0, label + ': no abbrev counted as an axiom');
@@ -909,7 +990,8 @@ if (!existsSync(join(realDir, 'manifest.json'))) {
     if (atlas.hasEmpirical && V) {
       const pd = (c) => c.emp && (c.emp.roleName === 'prediction' || c.emp.roleName === 'derived');
       eq(cs.filter((c) => pd(c) && c.emp.contained).length, V.inside, label + ': contained predictions and derived locks = manifest verdict.inside (CONTAINED counts as inside)');
-      eq(containedNotInside, 0, label + ': every contained band claim without own-miss or mutant reads inside');
+      eq(containedNotInside, 0, label + ': every contained band claim without own-miss or mutant, save a falsifier or negation, reads inside');
+      eq(negationNotOutside, 0, label + ': every falsifier and negation reads outside (or own miss, or mutant)');
       eq([cs.filter((c) => c.emp && c.emp.ownMiss).length, cs.filter((c) => c.emp && c.emp.mutant).length], [V.ownMiss, V.mutant], label + ': own-miss and mutant counts = manifest verdict');
     }
     // leverage is what rests on a declaration (FANI), never what it rests on (FANO)
@@ -936,8 +1018,9 @@ if (!existsSync(join(realDir, 'manifest.json'))) {
         if (Math.abs(((a - mod.theta + Math.PI) % TAU + TAU) % TAU - Math.PI) > 0.03 + 1e-9) nodeOff++;
       }
     }
-    // a label sits over its own continent's declarations: every declaration
-    // within the window of it is of that region, and a region that has
+    // a label, at the angle app.js draws it (labelWorld), sits over its own
+    // continent's declarations: every declaration within the window of it is
+    // of that region, and a region that has
     // declarations has one there (at a sector's start, or at the old even
     // angle, a neighbour's are there too). The window is 0.1 rad, or half the
     // sector when that is narrower, so a continent that shrinks or empties in
@@ -946,7 +1029,8 @@ if (!existsSync(join(realDir, 'manifest.json'))) {
     const regionSize = new Array(atlas.R).fill(0);
     for (let i = 0; i < atlas.nDecl; i++) if (S.REGN[i] < atlas.R) regionSize[S.REGN[i]]++;
     for (let r = 0; r < atlas.R; r++) {
-      const a = labelAngle(sec, r);
+      const w = labelWorld(sec, r, 'cosmos');
+      const a = Math.atan2(w[2], w[0]);
       const win = Math.min(0.1, (sec[r].a1 - sec[r].a0) / 2);
       let own = 0, other = 0;
       for (let i = 0; i < atlas.nDecl; i++) if (angDist(atlas.polar(i)[1], a) <= win) { if (S.REGN[i] === r) own++; else other++; }

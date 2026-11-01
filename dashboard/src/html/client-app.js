@@ -18011,13 +18011,27 @@ async function fetchData(retries) {
     window._fetchInFlight = true;
     retries = 2;
   }
+  // One stamp per sync (routes.js, POST /api/sync): state.synced_at, lastSync
+  // and the newest history row carry the same instant, so a full body whose
+  // stamps disagree holds keys from two syncs. KV propagates each key on its
+  // own, and an edge can pair a new last-sync with an older current-state or
+  // history for about a minute. An empty history is no evidence either way.
+  function statePairingSettled(d) {
+    var stamp = d.lastSync || null;
+    if (((d.state && d.state.synced_at) || null) !== stamp) return false;
+    var h = d.history, row = h && h.length ? h[h.length - 1] : null;
+    return !row || row.timestamp === stamp;
+  }
+  var STATE_SETTLE_RETRY_MS = 65000, STATE_SETTLE_MAX_TRIES = 3;
+  var settle = window._stateSettle || (window._stateSettle = { sync: null, tries: 0, timer: null });
   try {
     // LITE poll (mobile-audit perf): once the heavy state blob is cached, every
     // subsequent poll requests only the fast-changing data (~250 KB) instead of
     // re-pulling the ~3.2 MB state+sessions+metrics every tick. A full fetch is
     // forced on first load and whenever the previous poll saw lastSync / the
-    // sessions signature change (i.e. a push landed). _stateHydrated gates it.
-    var useLite = window._stateHydrated && appData && appData.state;
+    // sessions signature change (i.e. a push landed). _stateHydrated gates it;
+    // while a settle refetch is pending (below), polls stay lite until it fires.
+    var useLite = (window._stateHydrated || settle.timer) && appData && appData.state;
     var stateUrl = '/api/state?include=sessions,events,sysmetrics' + (useLite ? '&lite=1' : '');
     // First paint waits on the STATE only. /api/references (~470 KB) and
     // /api/narratives (~251 KB) feed the detail panel's literature list and its
@@ -18039,7 +18053,10 @@ async function fetchData(retries) {
       resp = await _pre.catch(function() { return null; });
       if (resp && !resp.ok) resp = null;
     }
-    if (!resp) resp = await fetch(stateUrl);
+    // A settle refetch goes past the HTTP cache: the mixed body is cached under
+    // a tag that stays valid through the Worker's settling window, and
+    // stale-while-revalidate would hand it back without asking at all.
+    if (!resp) resp = await fetch(stateUrl, (!useLite && settle.tries) ? { cache: 'reload' } : undefined);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     var newData = await resp.json();
     _clearStaleDataNotice();
@@ -18085,11 +18102,33 @@ async function fetchData(retries) {
         || (appData.sessionsSig !== newData.sessionsSig);
       if (heavyStale) {
         window._stateHydrated = false;
+        // A pending settle refetch would keep the next poll lite; this one replaces it.
+        if (settle.timer) { clearTimeout(settle.timer); settle.timer = null; }
         setTimeout(function() { try { fetchData(); } catch (_) {} }, 80);
       }
     } else {
-      // Full fetch landed — the heavy blobs are fresh; switch polls to lite.
-      window._stateHydrated = true;
+      // Full fetch landed. Stamps that agree mean the heavy blobs are fresh:
+      // switch polls to lite. Stamps that disagree mean this edge paired the
+      // new stamp with older data (or the sync's history append failed). The
+      // body is still applied, being the newest on offer, but the client stays
+      // unhydrated and refetches in full once the edge's copy has expired, at
+      // most STATE_SETTLE_MAX_TRIES times per lastSync. Without this, the one
+      // full refetch per publication could pin the older state until the next.
+      if (settle.timer) { clearTimeout(settle.timer); settle.timer = null; }
+      if (settle.sync !== newData.lastSync) { settle.sync = newData.lastSync; settle.tries = 0; }
+      if (statePairingSettled(newData)) {
+        settle.tries = 0;
+        window._stateHydrated = true;
+      } else if (settle.tries < STATE_SETTLE_MAX_TRIES) {
+        settle.tries++;
+        window._stateHydrated = false;
+        settle.timer = setTimeout(function() { settle.timer = null; try { fetchData(); } catch (_) {} }, STATE_SETTLE_RETRY_MS);
+      } else {
+        // Bounded: keep the newest body served and poll lite, but say so.
+        console.warn('fetchData: /api/state stamps still disagree after ' + settle.tries + ' refetches (lastSync '
+          + newData.lastSync + ', state.synced_at ' + ((newData.state && newData.state.synced_at) || 'none') + ')');
+        window._stateHydrated = true;
+      }
     }
 
     // Lazy-fetch history for burndown chart (once, not on every poll)
@@ -18203,7 +18242,10 @@ async function fetchData(retries) {
     // This preserves scroll position, filter state, and avoids layout thrashing.
     // The continuity reader rebuilds coordinated groups with reading-position
     // preservation; the old prepend-only path cannot maintain linked threads.
-    if (appData && eventsChanged && !syncChanged && !sessionsChanged && currentView === 'live' && !document.getElementById('session-continuity-controls')) {
+    // Lite bodies only, as for the early return above: a full body under an
+    // unchanged lastSync (the 80 ms refetch, a settle refetch) carries the
+    // state it was fetched for, and this path returns before applying it.
+    if (appData && newData.lite && eventsChanged && !syncChanged && !sessionsChanged && currentView === 'live' && !document.getElementById('session-continuity-controls')) {
       var eventList = document.getElementById('event-list');
       if (eventList && oldEvts.length > 0 && newEvts.length > 0) {
         var oldLatest = oldEvts[oldEvts.length - 1].timestamp || oldEvts[oldEvts.length - 1].received_at;

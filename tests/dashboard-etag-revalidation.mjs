@@ -27,8 +27,10 @@ ok('etagMatches: weak tags, lists and * match; near misses do not');
 const stored = new Map();
 const puts = [];
 const reads = [];
+// A put of a key in failPuts rejects as a rate-limited KV write does.
+const failPuts = new Set();
 const env = { SYNC_KEY: 'test-only', PHYSPROOF: {
-  async put(k, v) { puts.push(k); stored.set(k, String(v)); },
+  async put(k, v) { if (failPuts.has(k)) throw new Error('KV PUT failed: 429 Too Many Requests'); puts.push(k); stored.set(k, String(v)); },
   async get(k, type) { reads.push(k); const v = stored.has(k) ? stored.get(k) : null; return type === 'json' && v !== null ? JSON.parse(v) : v; },
   async delete(k) { puts.push('delete:' + k); stored.delete(k); },
 } };
@@ -222,7 +224,8 @@ ok('/api/state: events, gauges, sysmetrics, sessions, universe-metrics and syncs
 // 3d. Each version stamp is written after the data it versions, so a reader
 // that sees the new stamp at the writing location sees the new data too.
 function after(stamp, keys) {
-  const at = puts.lastIndexOf(stamp);
+  // The first write of the stamp: an extra, earlier one is the bug.
+  const at = puts.indexOf(stamp);
   assert.ok(at >= 0, stamp + ' was written');
   for (const k of keys) assert.ok(puts.lastIndexOf(k) >= 0 && puts.lastIndexOf(k) < at, stamp + ' is written after ' + k);
 }
@@ -240,7 +243,64 @@ await request('/api/universe-metrics', { body: { n: 4 } });
 after('last-activity', ['universe-metrics']);
 ok('last-sync and last-activity are written after the keys they version');
 
-// 3e. A tag minted within 5 minutes of the newest stamp, when a distant edge
+// 3e. A sync that stored its data but failed afterwards must still move
+// last-sync, or every client holding the old body keeps getting a 304 for it
+// (push-dashboard.sh makes one attempt; only some callers retry). The failure
+// is still reported, as a 500 the pusher does not record as a publication.
+async function failedSync(name, { fail, restore, historyGrows, error }) {
+  const before = await stateTag(LIVE), beforeLite = await stateTag(LITE);
+  const stamp = stored.get('last-sync'), rows = JSON.parse(stored.get('history') || '[]').length;
+  const t = Date.now();
+  while (Date.now() === t) { /* next millisecond */ }
+  fail();
+  let r;
+  try {
+    r = await request('/api/sync', { body: { sorry_db: { stats: { done: 700, total: 5 } }, git_hash: 'abcdef1', mathlib_imports: { m: 9 } } });
+  } catch (e) {
+    // What src/index.js answers for an exception the handler lets escape.
+    r = Response.json({ error: e instanceof SyntaxError ? 'Invalid JSON' : 'Internal server error' }, { status: e instanceof SyntaxError ? 400 : 500 });
+  } finally { restore(); }
+  assert.equal(r.status, 500, name + ': reported as a server failure, not a 200 (or a 400 blaming the request)');
+  assert.notEqual(stored.get('last-sync'), stamp, name + ': last-sync moved');
+  const reply = await r.json();
+  assert.equal(reply.code, 'sync_incomplete');
+  assert.match(reply.error, error);
+  assert.ok(!('ok' in reply), name + ': no success field beside the error');
+  assert.equal(reply.timestamp, stored.get('last-sync'), name + ': the reply names the stamp it wrote');
+  assert.equal(JSON.parse(stored.get('current-state')).synced_at, stored.get('last-sync'), name + ': the data it stored carries that stamp');
+  assert.equal(JSON.parse(stored.get('history') || '[]').length, rows + (historyGrows ? 1 : 0), name + ': history rows');
+  for (const [path, b] of [[LIVE, before], [LITE, beforeLite]]) {
+    const again = await request(path, { inm: 'W/' + b.etag });
+    assert.equal(again.status, 200, name + ': the tag held before the sync is not a 304 (' + path + ')');
+    assert.notEqual(again.headers.get('ETag'), b.etag);
+    assert.equal((await again.json()).lastSync, stored.get('last-sync'));
+  }
+  const full = await stateTag(LIVE);
+  assert.equal(full.body.state.sorry_db.stats.done, 700, name + ': a fresh read serves the stored data');
+}
+await failedSync('the history put fails', {
+  fail: () => failPuts.add('history'), restore: () => failPuts.delete('history'),
+  historyGrows: false, error: /history row was not appended \(KV PUT failed: 429/,
+});
+const goodHistory = stored.get('history');
+await failedSync('the stored history is not JSON', {
+  fail: () => stored.set('history', '[{"timestamp":"2026-10-31T21:00:00.000Z",'), restore: () => stored.set('history', goodHistory),
+  historyGrows: false, error: /history row was not appended/,
+});
+await failedSync('one data write fails', {
+  fail: () => failPuts.add('mathlib-imports'), restore: () => failPuts.delete('mathlib-imports'),
+  // The re-push appends the row; this attempt must not, or it would count twice.
+  historyGrows: false, error: /^Sync incomplete: 1 of \d+ data writes failed \(KV PUT failed: 429/,
+});
+// The same sync with nothing failing appends its row and answers 200.
+const rowsBefore = JSON.parse(stored.get('history')).length;
+const okSync = await request('/api/sync', { body: { sorry_db: { stats: { done: 701, total: 4 } }, git_hash: 'abcdef1' } });
+assert.equal(okSync.status, 200);
+assert.equal((await okSync.json()).timestamp, stored.get('last-sync'));
+assert.equal(JSON.parse(stored.get('history')).length, rowsBefore + 1);
+ok('/api/sync: a failed history append or data write still moves last-sync and rotates the tag, and answers 500');
+
+// 3f. A tag minted within 5 minutes of the newest stamp, when a distant edge
 // may still pair that stamp with an older value, must not be honoured after
 // the window, even if nothing is written again; a tag minted after it must
 // stay valid indefinitely, or idle polls would lose their 304s.
