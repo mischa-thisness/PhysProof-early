@@ -48,10 +48,10 @@ theorem continuous_exponential : Continuous exponential := by
   apply Units.continuous_iff.mpr
   constructor
   · change Continuous (fun X : Model => NormedSpace.exp (1 • (X : Operator)))
-    simpa only [one_smul] using
+    simpa only [one_smul] using!
       (hc.comp continuous_subtype_val)
   · change Continuous (fun X : Model => NormedSpace.exp ((-1 : ℝ) • (X : Operator)))
-    exact hc.comp (continuous_const.smul continuous_subtype_val)
+    exact hc.comp (continuous_const.fun_smul continuous_subtype_val)
 
 /-- The ambient slice is real analytic, hence smooth. -/
 theorem slice_contDiff : ContDiff ℝ ω slice := by
@@ -63,7 +63,7 @@ theorem slice_contDiff : ContDiff ℝ ω slice := by
 theorem sliceInverse_contDiffAt : ContDiffAt ℝ ω sliceInverse (1 : Operator) := by
   have h := slice_contDiff.contDiffAt.to_localInverse
     slice_strict_derivative.hasFDerivAt (by simp : (ω : WithTop ℕ∞) ≠ 0)
-  simpa only [slice_zero] using h
+  simpa only [slice_zero] using! h
 
 /-- Restrict to one open neighborhood where the inverse is smooth and the
 actual bracket-preserving equation kills the complementary coordinate. -/
@@ -201,7 +201,7 @@ instance chartedSpace : @ChartedSpace Model
 theorem exponential_contDiff : ContDiff ℝ ω (fun X : Model => operator (exponential X)) := by
   have he : ContDiff ℝ ω (NormedSpace.exp : Operator → Operator) :=
     contDiff_iff_contDiffAt.mpr fun X => (NormedSpace.exp_analytic (𝕂 := ℝ) X).contDiffAt
-  simpa only [operator_exponential] using he.comp kernel.subtypeL.contDiff
+  simpa only [operator_exponential] using! he.comp kernel.subtypeL.contDiff
 
 theorem coordinate_contDiffAt {A : Operator} (hA : A ∈ neighborhood) :
     ContDiffAt ℝ ω localGenerator A :=
@@ -219,7 +219,7 @@ theorem transition_contDiffOn (g h : Carrier) :
     contDiff_const.mul exponential_contDiff
   have hc := (coordinate_contDiffAt (by simpa only [map_mul, mul_assoc] using hm)).comp X
     hf.contDiffAt
-  convert hc.contDiffWithinAt using 1
+  convert! hc.contDiffWithinAt using 1
 
 /-- The constructed group is an analytic manifold in the actual exponential charts. -/
 instance analyticManifold :
@@ -261,7 +261,7 @@ theorem multiplication_contMDiff :
     simpa only [exponential_zero, map_one, mul_one, ← map_mul, inv_mul_cancel] using
       neighborhood_spec.2.1
   have h := (coordinate_contDiffAt h0).comp (0,0) hf.contDiffAt
-  convert h.contDiffWithinAt using 1
+  convert! h.contDiffWithinAt using 1
   simp only [mfld_simps, chartAt_eq]
   exact Prod.ext (chart_center a) (chart_center b)
 
@@ -278,7 +278,7 @@ theorem inversion_contMDiff :
   refine ⟨continuous_inv.continuousAt, ?_⟩
   have he : ContDiff ℝ ω (fun X : Model => operator (exponential X)⁻¹) := by
     have hx := exponential_contDiff.comp contDiff_neg
-    simpa only [operator_exponential_inv, operator_exponential, Submodule.coe_neg] using hx
+    simpa only [operator_exponential_inv, operator_exponential, Submodule.coe_neg] using! hx
   have hf : ContDiff ℝ ω (fun X : Model =>
       operator a * (operator (exponential X)⁻¹ * operator a⁻¹)) :=
     contDiff_const.mul (he.mul contDiff_const)
@@ -289,7 +289,7 @@ theorem inversion_contMDiff :
       ← map_mul, mul_inv_cancel, map_one]
     exact neighborhood_spec.2.1
   have h := (coordinate_contDiffAt h0).comp 0 hf.contDiffAt
-  convert h.contDiffWithinAt using 1
+  convert! h.contDiffWithinAt using 1
   simp only [mfld_simps, chartAt_eq]
   exact chart_center a
 
@@ -309,7 +309,7 @@ theorem operator_contMDiff :
   refine ⟨continuous_operator.continuousAt, ?_⟩
   have h : ContDiff ℝ ω (fun X : Model => operator g * operator (exponential X)) :=
     contDiff_const.mul exponential_contDiff
-  convert h.contDiffAt.contDiffWithinAt using 1
+  convert! h.contDiffAt.contDiffWithinAt using 1
 
 /-- The derivative has the actual source and target tangent models. -/
 def inclusionTangent : TangentSpace 𝓘(ℝ, Model) (1 : Carrier) →L[ℝ]
@@ -320,7 +320,7 @@ theorem inclusion_hasMFDerivAt :
     HasMFDerivAt 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator)
       1 inclusionTangent := by
   have hd : HasFDerivAt (fun X : Model => operator (exponential X)) kernel.subtypeL 0 := by
-    simpa only [operator_exponential, Submodule.coe_zero, ContinuousLinearMap.id_comp] using
+    simpa only [operator_exponential, Submodule.coe_zero, ContinuousLinearMap.id_comp] using!
       (hasFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := Operator)).comp
         (0 : Model) kernel.subtypeL.hasFDerivAt
   refine ⟨continuous_operator.continuousAt, ?_⟩
@@ -328,7 +328,7 @@ theorem inclusion_hasMFDerivAt :
   change HasFDerivWithinAt (fun X : Model => operator ((chart 1).symm X))
     kernel.subtypeL Set.univ (chart 1 1)
   rw [chart_center]
-  convert hd.hasFDerivWithinAt (s := Set.univ) using 1
+  convert! hd.hasFDerivWithinAt (s := Set.univ) using 1
 
 theorem inclusion_mfderiv :
     mfderiv 𝓘(ℝ, Model) 𝓘(ℝ, Operator) (operator : Carrier → Operator) 1 =
@@ -362,7 +362,7 @@ theorem model_adjoint (X : Model) : adjointOperator (modelEquiv X) = (X : Operat
 /-- The computed manifold derivative recovers each actual infinitesimal adjoint operator. -/
 theorem tangent_adjoint (x : Space) :
     inclusionTangent (modelEquiv.symm x) = adjointOperator x := by
-  simpa only [modelEquiv.apply_symm_apply] using (model_adjoint (modelEquiv.symm x)).symm
+  simpa only [modelEquiv.apply_symm_apply] using! (model_adjoint (modelEquiv.symm x)).symm
 
 /-- A concrete tangent direction acts nontrivially on a concrete compact-algebra vector. -/
 theorem nonzero_tangent_control :
