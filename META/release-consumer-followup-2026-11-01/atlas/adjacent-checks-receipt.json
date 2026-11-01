@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-01T18:21:03.569219+00:00",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "tests/test-atlas-bundle-identity.py"
+      ],
+      "exit_code": 0,
+      "log": "META/release-consumer-followup-2026-11-01/atlas/adjacent-1.log",
+      "log_sha256": "4e6d45692ed1a035ad0ae66736d0f5aef7dfcf6425438ad113a7ef007707b9f4"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-atlas-publication.py"
+      ],
+      "exit_code": 0,
+      "log": "META/release-consumer-followup-2026-11-01/atlas/adjacent-2.log",
+      "log_sha256": "a7e93a81942959305226d96f02fea24261642d777f1cbbd4d5b4e4b7e597b9d8"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/deploy-atlas-freshness.sh"
+      ],
+      "exit_code": 0,
+      "log": "META/release-consumer-followup-2026-11-01/atlas/adjacent-3.log",
+      "log_sha256": "b65369332e0c6335899df5ef1c69897e76d7de0eba1f7718c7627f00c41a5273"
+    }
+  ]
+}

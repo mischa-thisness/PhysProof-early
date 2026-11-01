@@ -1,0 +1,4 @@
+Atlas preflight: stale build blocks publication; valid hash retained; no allow-stale override.
+Published atlas: old and missing hashes fail; exact source hash passes.
+Atlas publication: upload v2 blobs, commit v2 manifest, then switch Worker; every failure blocks Worker; retired v1 manifest never written.
+Atlas readback: Layer 4 runs the complete checker against .proof-atlas, reads again once when the site was unreachable, and fails on any other non-zero exit.

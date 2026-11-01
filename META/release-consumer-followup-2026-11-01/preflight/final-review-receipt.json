@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "preflight-final-artifact-review",
+  "recorded_at": "2026-11-01T18:33:18.802816+00:00",
+  "source_commit": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+  "planned_wrapper_executed": false,
+  "heavy_jobs_started": false,
+  "python_ast": "passed",
+  "trailing_whitespace": "passed",
+  "help_command": {
+    "argv": [
+      "python3",
+      "-B",
+      "META/release-consumer-followup-2026-11-01/preflight/prepare-public-attempt.py",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "a97ed5661af56f52cdafe6e461ecda534295bbc07b2f5002c310cc1d06ec81de",
+    "stderr": ""
+  },
+  "artifact_sha256": {
+    "PLAN.before-systemd.md": "52dc999a116baad1448fb97e1390ebb42ed821b59052543be5f4edc02a8194c1",
+    "PLAN.md": "51b3e054a141cdfec1cdda953b9bf8ddd9fa5a5a1a3509cd05ef270373b057ee",
+    "preflight-receipt.json": "a30f854601f7a00d56aaddd3cc45c168064dcecfabe497a0ef8d4b98f5b3d389",
+    "prepare-public-attempt.py": "c529e15867310c01b458ae64f94914fb478e6a0b367f9de93e19d7b4ee17a222",
+    "systemd-scope-review.json": "945491e52ed5341d33de7e8f0400499a336fd8c9c7e4d7924161f6ac0aecaa84"
+  },
+  "npm_control_receipt_sha256": {
+    "distinct-empty-config-receipt.json": "8bcd7d4d1aaf4185cdba48a9eb757c558834c65bc312f55873d17b6fadca4ac0",
+    "double-devnull-receipt.json": "f1f7aa129967075dfc5a56488ea52d0b8c43fbe18441359ea1d8589a301087e3"
+  },
+  "scope": "Planned capture wrapper and bounded preflight controls only; no source release, clone, build, replay, approval or admission. Initial preflight plan bytes retained as PLAN.before-systemd.md; final PLAN adds the requested optional scope."
+}

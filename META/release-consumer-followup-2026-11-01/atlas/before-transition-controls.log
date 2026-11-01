@@ -1,0 +1,201 @@
+...FFFEFFFFEFFFFFFF
+======================================================================
+ERROR: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-census.json', payload='"scalar"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 201, in assert_stage6_aborts
+    atlas.stage6_semantics(self.a)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/scripts/build-proof-atlas.py", line 1139, in stage6_semantics
+    st = {"censusGenerated": census.get("generated"), "censusScanned": census.get("scanned"),
+                             ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-pure.json', payload='"scalar"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 201, in assert_stage6_aborts
+    atlas.stage6_semantics(self.a)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/scripts/build-proof-atlas.py", line 1141, in stage6_semantics
+    "censusPureNames": len(pure.get("pure_names") or []) if census_ok else 0,
+                           ^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-census.json', payload=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-census.json', payload='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-census.json', payload='[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-census.json', payload='{')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-pure.json', payload=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-pure.json', payload='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-pure.json', payload='[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_malformed_or_missing_sibling_after_stage1_aborts (__main__.ConsumedPairTransitions.test_malformed_or_missing_sibling_after_stage1_aborts) (filename='.axiom-closure-pure.json', payload='{')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 252, in test_malformed_or_missing_sibling_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_missing_strict_api_after_stage1_aborts (__main__.ConsumedPairTransitions.test_missing_strict_api_after_stage1_aborts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 267, in test_missing_strict_api_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_same_pair_but_changed_artifact_after_stage1_aborts (__main__.ConsumedPairTransitions.test_same_pair_but_changed_artifact_after_stage1_aborts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 262, in test_same_pair_but_changed_artifact_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_same_pair_but_changed_source_after_stage1_aborts (__main__.ConsumedPairTransitions.test_same_pair_but_changed_source_after_stage1_aborts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 257, in test_same_pair_but_changed_source_after_stage1_aborts
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_standalone_stage6_does_not_trust_unbound_current_flag (__main__.ConsumedPairTransitions.test_standalone_stage6_does_not_trust_unbound_current_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 274, in test_standalone_stage6_does_not_trust_unbound_current_flag
+    self.assertFalse(self.a.report['stage6']['censusCurrent'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_unbound_replacement_cannot_borrow_stage1_current (__main__.ConsumedPairTransitions.test_unbound_replacement_cannot_borrow_stage1_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 221, in test_unbound_replacement_cannot_borrow_stage1_current
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_valid_different_pair_cannot_use_stage1_inputs_hash (__main__.ConsumedPairTransitions.test_valid_different_pair_cannot_use_stage1_inputs_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 233, in test_valid_different_pair_cannot_use_stage1_inputs_hash
+    self.assert_stage6_aborts()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof/tests/test-atlas-freshness.py", line 200, in assert_stage6_aborts
+    with self.assertRaises(SystemExit) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.747s
+
+FAILED (failures=14, errors=2)
+cache hit: /tmp/tmpfyqfz3qp/out/inputs.sha unchanged (hash fixture)

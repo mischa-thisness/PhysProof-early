@@ -34,14 +34,14 @@ CLI:
     and exits non-zero on any failure. `--summary` also prints the default spot checks.
 
 Exit codes: 0 ok / cache hit · 1 hard failure (taxonomy, budget, invariant) ·
-3 stale or missing ileans (unless --allow-stale).
+3 stale or missing ileans (unless --allow-stale), or evidence changed after stage 1.
 
 Optional numpy accelerates the per-cell relaxation; a pure-Python path exists
 and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 
 import argparse
 import bisect
@@ -551,7 +551,35 @@ def compute_inputs_sha(files, ilean_of, extra_bytes):
     return h.hexdigest()
 
 
+def strict_census_status(census, pure, census_mod=None):
+    """Validate the exact consumed pair; missing strict API is never a fallback."""
+    try:
+        if census_mod is None:
+            census_mod = import_script("atlas_census_status", "axiom-closure-census.py")
+        if not callable(getattr(census_mod, "census_status", None)):
+            raise ValueError("census_status evaluator is unavailable")
+        status = census_mod.census_status(census, pure, root=ROOT)
+        if not isinstance(status, dict):
+            raise ValueError("census_status did not return a status object")
+        return {"current": status.get("current") is True,
+                "status": "current" if status.get("current") is True else "unverified",
+                "reasons": list(status.get("reasons") or [])}
+    except Exception as exc:
+        return {"current": False, "status": "unverified",
+                "reasons": ["census_status evaluation failed: " + str(exc)]}
+
+
+def census_pair_digest(census, pure):
+    """In-memory object identity across stages, not a new proof certificate."""
+    return hashlib.sha256(json.dumps([census, pure], sort_keys=True,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
 def stage1_freshness(A):
+    A.census_current = False
+    # A repeated stage-1 attempt cannot retain an earlier acceptance token.
+    if hasattr(A, "census_pair_sha256"):
+        del A.census_pair_sha256
     args = A.args
     census_mod = import_script("axiom_closure_census", "axiom-closure-census.py")
     lean_max = census_mod.lean_max_mtime()
@@ -596,12 +624,13 @@ def stage1_freshness(A):
         A.report["stage1"]["declIndexRebuilt"] = True
     def _census_pair_current():
         c, p = census_mod.load_cache(), census_mod.load_pure()
-        if hasattr(census_mod, "census_status"):
-            status = census_mod.census_status(c, p, root=ROOT)
-            A.report["stage1"]["censusStatus"] = status.get("status")
-            A.report["stage1"]["censusReasons"] = list(status.get("reasons") or [])
-            return bool(status.get("current"))
-        return census_mod.cache_pair_usable(c, p, lean_max)
+        status = strict_census_status(c, p, census_mod)
+        A.report["stage1"]["censusStatus"] = status["status"]
+        A.report["stage1"]["censusReasons"] = status["reasons"]
+        if status["current"]:
+            A.census_pair_sha256 = census_pair_digest(c, p)
+            A.report["stage1"]["censusPairSha256"] = A.census_pair_sha256
+        return status["current"]
 
     # The tracked census and gitignored pure-name list are one measurement.
     # A checkout may have the former without the latter. Refresh before the
@@ -1121,26 +1150,34 @@ def stage5_bedrock(A, regions_json):
 
 # ================================================================ stage 6: semantics
 def stage6_semantics(A):
-    census = load_json(".axiom-closure-census.json") or {}
-    pure = load_json(".axiom-closure-pure.json") or {}
+    census = load_json(".axiom-closure-census.json")
+    pure = load_json(".axiom-closure-pure.json")
+    status = strict_census_status(census, pure)
+    accepted_pair = getattr(A, "census_pair_sha256", None)
+    pair_sha = census_pair_digest(census, pure)
+    if accepted_pair is not None and pair_sha != accepted_pair:
+        status = {"current": False, "status": "unverified",
+                  "reasons": status["reasons"] + ["census pair changed after stage 1"]}
+    census_ok = status["current"]
+    A.census_current = census_ok
+    metadata = census if isinstance(census, dict) else {}
+    st = {"censusGenerated": metadata.get("generated"), "censusScanned": metadata.get("scanned"),
+          "censusCurrent": census_ok, "censusStatus": status["status"], "censusReasons": status["reasons"],
+          "censusPairSha256": pair_sha,
+          "censusPureNames": len(pure["pure_names"]) if census_ok else None,
+          "censusImpure": len(census["impure"]) if census_ok else None}
+    A.report["stage6"] = st
+    if accepted_pair is not None and not census_ok:
+        # The normal pipeline must not write even diagnostic rows under the
+        # inputs.sha captured before this evidence changed. Standalone stage 6
+        # can still describe an unverified input as UNCENSUSED below.
+        log("census evidence changed after stage 1 — restart the atlas pipeline: %s" % "; ".join(status["reasons"]))
+        sys.exit(3)
+    census = metadata if census_ok else {}
+    pure = pure if census_ok else {}
     strat = load_json(".axiom-stratification.json") or {}
     sorry_db = load_json(".sorry-db") or {}
     di = A.decl_index
-    census_ok = getattr(A, "census_current", None)
-    if census_ok is None:
-        try:
-            cmod = import_script("axiom_closure_census_s6", "axiom-closure-census.py")
-            if hasattr(cmod, "census_status"):
-                census_ok = bool(cmod.census_status(census, pure, root=ROOT).get("current"))
-            else:
-                census_ok = cmod.cache_pair_usable(census, pure, cmod.lean_max_mtime())
-        except Exception:
-            census_ok = False
-    st = {"censusGenerated": census.get("generated"), "censusScanned": census.get("scanned"),
-          "censusCurrent": bool(census_ok),
-          "censusPureNames": len(pure.get("pure_names") or []) if census_ok else 0,
-          "censusImpure": len(census.get("impure") or {}) if census_ok else 0}
-    A.report["stage6"] = st
     pure_set = {norm_name(n) for n in (pure.get("pure_names") or [])} if census_ok else set()
     impure = {}
     if census_ok:

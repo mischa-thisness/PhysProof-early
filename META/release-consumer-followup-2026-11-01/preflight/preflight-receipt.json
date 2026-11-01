@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "kind": "bounded-public-acceptance-preflight",
+  "recorded_at": "2026-11-01T18:31:14.862136+00:00",
+  "source_commit": "9ab92ddc5895c5df0318234e5b35d7b73053e023",
+  "source_inputs": [
+    {
+      "path": "scripts/verify-checkout.py",
+      "sha256": "d2c1d166751267428f798a2bd6f345b5495a801c68f46c6b09c797e38fac18fe",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "scripts/validate-proof-release.py",
+      "sha256": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "scripts/heavy-job-guard.sh",
+      "sha256": "bb084519749bc21cd49953c17e20363310bc497c34be5b066e4c09cf93a18d11",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "scripts/envcheck.sh",
+      "sha256": "84c3bb5b8a668b3039f13c8f670368aed824ced716acd234a9601c37deb94e7d",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "scripts/verify-kernels.py",
+      "sha256": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "scripts/proof-declaration-audit.py",
+      "sha256": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "scripts/_honesty_binding.py",
+      "sha256": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "scripts/repo_state.py",
+      "sha256": "3e7dd372ab82b300a265d059d97edef00c408efe1783c83bfe2e94cfca21d460",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "verification/selected-theorems.json",
+      "sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "verification/proof-contracts.json",
+      "sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "sha256": "d409ccda31156d2eb2cad6668769ac4c5b138c92c112980f9618b985f99c810f",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches_reviewed_commit": true
+    },
+    {
+      "path": ".build.yml",
+      "sha256": "f7710a391733dd09df122e87a6cb11201dbb0a6237c1b1aa66e78f9a4f120ab9",
+      "matches_reviewed_commit": true
+    }
+  ],
+  "script_sha256": "c529e15867310c01b458ae64f94914fb478e6a0b367f9de93e19d7b4ee17a222",
+  "plan_sha256": "52dc999a116baad1448fb97e1390ebb42ed821b59052543be5f4edc02a8194c1",
+  "heavy_execution_performed": false,
+  "public_clone_or_push_performed": false,
+  "review_or_admission_issued": false,
+  "static_validation": {
+    "python_ast": "passed",
+    "trailing_whitespace": true,
+    "help_and_namespace_checks": [
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "META/release-consumer-followup-2026-11-01/preflight/prepare-public-attempt.py",
+          "--help"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof",
+        "exit_code": 0,
+        "stdout": "usage: prepare-public-attempt.py [-h] --commit COMMIT --branch BRANCH\n                                 [--public-url PUBLIC_URL]\n                                 --attempt-root ATTEMPT_ROOT\n                                 --toolchain-root TOOLCHAIN_ROOT\n                                 --heavy-lock-dir HEAVY_LOCK_DIR\n                                 [--chrome CHROME] --task TASK\n                                 [--workers WORKERS]\n                                 [--total-timeout TOTAL_TIMEOUT]\n                                 [--queue-timeout QUEUE_TIMEOUT]\n                                 [--envcheck-timeout ENVCHECK_TIMEOUT]\n\nPLANNED ONLY: one public-clone producer attempt, then stop for real review. No\npush, main mutation, deployment, cleanup, review approval or release\nadmission. Parent must review this script and the final signed public worker\nSHA first.\n\noptions:\n  -h, --help            show this help message and exit\n  --commit COMMIT       final reviewed signed SHA, already on the public\n                        worker ref\n  --branch BRANCH       public codex/ worker branch, without refs/heads/\n  --public-url PUBLIC_URL\n  --attempt-root ATTEMPT_ROOT\n                        new absolute directory; never /tmp or inside a\n                        checkout\n  --toolchain-root TOOLCHAIN_ROOT\n  --heavy-lock-dir HEAVY_LOCK_DIR\n                        existing shared host coordination directory, not the\n                        fresh clone .git\n  --chrome CHROME\n  --task TASK           actual parent-approved acceptance task ID\n  --workers WORKERS\n  --total-timeout TOTAL_TIMEOUT\n  --queue-timeout QUEUE_TIMEOUT\n  --envcheck-timeout ENVCHECK_TIMEOUT\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/bwrap",
+          "--ro-bind",
+          "/",
+          "/",
+          "--tmpfs",
+          "/home",
+          "--tmpfs",
+          "/root",
+          "--proc",
+          "/proc",
+          "--dev",
+          "/dev",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--",
+          "/usr/bin/true"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/release-consumer-followup-2026-11-01/PhysProof",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "earlier_same_preflight_observations": {
+    "scheduler_status": "free",
+    "scheduler_command": [
+      "bash",
+      "scripts/heavy-job-guard.sh",
+      "--status"
+    ],
+    "lean_lake_checker_process_rows": [],
+    "disk_available_bytes": 190993498112,
+    "memory_available_kb": 36830020,
+    "volatile_state_not_reservation": true,
+    "operator_netrc_exists_metadata_only": false,
+    "toolchain_prefix": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "chrome": "/usr/bin/google-chrome-stable",
+    "chrome_version": "Google Chrome 156.0.8078.47",
+    "chromium_available": false,
+    "selected_manifest_names_equal_contract_names": true,
+    "contract_loader_count": 18
+  },
+  "npm_config_controls": {
+    "distinct-empty-config-receipt.json": "8bcd7d4d1aaf4185cdba48a9eb757c558834c65bc312f55873d17b6fadca4ac0",
+    "double-devnull-receipt.json": "f1f7aa129967075dfc5a56488ea52d0b8c43fbe18441359ea1d8589a301087e3"
+  },
+  "limits": [
+    "No remote ref/signature/reachability check in this preflight.",
+    "No actual producer clone/build/replay/admission executed.",
+    "Shared guard cooperates across the supplied host directory only; requested thread/worker settings are not an actual process/RSS cap.",
+    "Private rebuild trusts installed Lean runtime/standard library and recorded source-controlled build logic.",
+    "Public worker branch acceptance does not establish main integration, remote CI, off-LAN access or deployment."
+  ]
+}
