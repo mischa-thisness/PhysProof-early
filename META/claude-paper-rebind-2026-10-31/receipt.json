@@ -42,6 +42,7 @@
    "error": "git show 18a794490eda0eaf22e79b0e0bd2f4451cb1a88f:PhysProof/Validation/QuantumInfo/CHSHPrediction.lean returned exit status 128"
   }
  },
- "output_change": "index.html and paper.md each gain three review sentences; claim-audit.json gains three source_review_updates; nothing else changes",
- "honesty": "No source file is re-reviewed. The original 2026-10-23 review records are kept; the appended records keep that review date and state the rebinding on 2026-10-31."
+ "output_change": "index.html and paper.md each gain three sentences saying the 2026-10-23 review of each file now points to 5237f6af1, which holds the same bytes, and that no new review was made; claim-audit.json gains three source_review_updates marked kind=rebind; nothing else changes",
+ "honesty": "No source file is re-reviewed. The original 2026-10-23 review records are kept; the appended records keep that review date and state the rebinding on 2026-10-31.",
+ "revision_2": "Integration review (2026-10-31, 3 of 3 skeptics) found the first rendering said each file 'was re-reviewed on 2026-10-23 at 5237f6af1', which reads as a review that never happened. Rebinding records now carry kind=rebind and render as rebindings."
 }
