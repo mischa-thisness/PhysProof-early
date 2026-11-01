@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation",
+ "head": "e5e7b18f5a132a1537f52c56e7bf0731787ba535",
+ "tree": "aa75a2f009f517ace11526778af63557cdc34677",
+ "exit": 0,
+ "elapsed_seconds": 5.9,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "    TrDistance (decodedJointEmbedding p \u03c4 \u039bA \u039bB \u039bC \u03c1) (decodedReference p \u03c4 \u039bA \u039bB \u039bC) \u2264",
+  "      \u221a(2 * conditionalTotalCorrelation \u03c1) + \u221a(measurementDeficit p \u03c4 \u039bA \u039bB \u039bC)",
+  "\u2714 [20411/20413] Ran PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation:irArts",
+  "\u2714 [20412/20413] Ran PhysProof:irArts",
+  "\u2714 [20413/20413] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20413 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148903,
+ "full_log_sha256": "0f12257f06f6d7f8e1cf7c46baa1f068d4e6109792a608f7a35b4a99c76d85b0",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}

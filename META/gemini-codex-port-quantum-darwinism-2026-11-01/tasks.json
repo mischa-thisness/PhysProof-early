@@ -1,0 +1,68 @@
+{
+ "read_at_utc": "2026-11-01T03:33:10Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "finite-quantum-povm-orthogonalization-2026-10-26",
+   "owner": "Codex finite POVM orthogonalization worker",
+   "state": "submitted",
+   "branch": "codex/finite-quantum-povm-orthogonalization-2026-10-26",
+   "base": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+   "head": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+   "tree": "09b88497319ff490c08c539fcf547fedb2d1c5da",
+   "scopes": [
+    "META/finite-quantum-povm-orthogonalization-2026-10-26",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean"
+   ],
+   "dependencies": [
+    "claude-finite-quantum-povm-decoding-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26",
+   "evidence_paths": [
+    "META/finite-quantum-povm-orthogonalization-2026-10-26/validation.json"
+   ]
+  },
+  {
+   "task": "spectrum-broadcast-isometric-approximation-2026-10-26",
+   "owner": "Codex isometric SBS worker",
+   "state": "submitted",
+   "branch": "codex/spectrum-broadcast-isometric-approximation-2026-10-26",
+   "base": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+   "head": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+   "tree": "3efee1d879ec6ea5115543a3e991e48ba7fed6ab",
+   "scopes": [
+    "META/spectrum-broadcast-isometric-approximation-2026-10-26",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean"
+   ],
+   "dependencies": [
+    "finite-quantum-povm-orthogonalization-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26",
+   "evidence_paths": [
+    "META/spectrum-broadcast-isometric-approximation-2026-10-26/validation.json",
+    "META/spectrum-broadcast-isometric-approximation-2026-10-26/peer-review.json",
+    "META/spectrum-broadcast-isometric-approximation-2026-10-26/mathematical-peer-review.json"
+   ]
+  },
+  {
+   "task": "spectrum-broadcast-general-state-approximation-2026-10-26",
+   "owner": "Codex general-state SBS worker",
+   "state": "submitted",
+   "branch": "codex/spectrum-broadcast-general-state-approximation-2026-10-26",
+   "base": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+   "head": "eee01ecf1e79fa211f039cb9c70f5bb63882c2e3",
+   "tree": "621339b42e741483f6a73df4147f8ecf8e7996bf",
+   "scopes": [
+    "META/spectrum-broadcast-general-state-approximation-2026-10-26",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean"
+   ],
+   "dependencies": [
+    "spectrum-broadcast-isometric-approximation-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26",
+   "evidence_paths": [
+    "META/spectrum-broadcast-general-state-approximation-2026-10-26/validation.json"
+   ]
+  }
+ ]
+}
