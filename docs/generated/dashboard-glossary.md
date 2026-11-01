@@ -3285,7 +3285,7 @@ Source review needs renewal · source changed: scripts/build-proof-atlas.py
 <p>Missing or unknown census evidence and malformed dependency rows do not qualify. Nodes with no recorded project-reference edges qualify only when their status is open sorry or axiom carrier; an empty row does not establish that there are no mathematical prerequisites.</p>
 <p>The filter uses the available compiler reference graph and census. It does not establish that all logical prerequisites are shown, that a statement is correct, or that its proof is feasible or can be completed today. A candidate still needs statement and dependency review.</p>
 
-Source reviewed 2026-11-01 at revision fe9f85c05a9d · Reviewed the frontier predicate, trust enum and census producer: require eligible dependency status plus known kernel-pure closure, fail closed on missing evidence, and retain explicit statement, graph-completeness and proof-feasibility limits.
+Source reviewed 2026-11-01 at revision 52d9e8eac03e · Reviewed the frontier predicate, trust enum and census producer: require eligible dependency status plus known kernel-pure closure, fail closed on missing evidence, and retain explicit statement, graph-completeness and proof-feasibility limits. Adversarial review also checks complete CSR offset coverage so orphan prefix or trailing edges cannot create a false empty row.
 
 ## blueprint stage {#blueprint-stage}
 
