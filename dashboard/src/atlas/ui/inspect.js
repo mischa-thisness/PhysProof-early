@@ -40,6 +40,10 @@ export function formatFileCommit(prov) {
   return parts.join(' · ');
 }
 
+// Preserve module identity across files with the same basename. The Graph
+// reader resolves this exact repository-relative path, or reports it missing.
+export function graphFileHref(file) { return '/#node:' + encodeURIComponent(file); }
+
 // ---- the third channel (s888): "Touches the world". Words for the discrimination classes and the
 // authored plain-language bank keyed by role x class — analogy, self-rated confidence, and where
 // it breaks (PLAIN-LANGUAGE-PROTOCOL: the confidence is the honesty valve; breaks always stated).
@@ -284,7 +288,7 @@ export function createInspect(root, atlas, opts) {
     const s6 = sec('Rests on (' + up.length + ')'); s6.appendChild(up.length ? list(up, 12, 'up') : el('div', 'a-muted', stars.length ? 'nothing inside PhysProof — only bedrock' : 'nothing recorded'));
     if (stars.length) { const sb = el('div', 'a-muted', 'bedrock: ' + stars.slice(0, 8).map((k) => atlas.name(k)).join(', ') + (stars.length > 8 ? ' …' : '')); sb.style.marginTop = '4px'; s6.appendChild(sb); }
     body.appendChild(s6);
-    const s7 = sec('Rested on by (' + down.length + ')'); s7.appendChild(down.length ? list(down, 12, 'down') : el('div', 'a-muted', 'nothing rests on it yet (a frontier statement)'));
+    const s7 = sec('Rested on by (' + down.length + ')'); s7.appendChild(down.length ? list(down, 12, 'down') : el('div', 'a-muted', 'no recorded consumers'));
     body.appendChild(s7);
     // provenance
     const s8 = sec('Provenance');
@@ -302,7 +306,7 @@ export function createInspect(root, atlas, opts) {
     body.appendChild(actions([
       { label: 'Light ancestry', title: 'Pulse the chain this statement rests on, down to the bedrock (P)', fn: () => app.pulse && app.pulse(i) },
       { label: 'full viewer ↗', href: '/?file=' + encodeURIComponent(file) + '#L' + line, blank: true, title: 'Open in the dashboard source viewer' },
-      { label: 'Graph view ↗', href: '/#node:' + fileBase(file), blank: true, title: 'Open this file’s node in the dashboard Graph view' },
+      { label: 'Graph view ↗', href: graphFileHref(file), blank: true, title: 'Find this exact file in the dashboard Graph view' },
       { label: 'Copy link', fn: (ev) => copyLink(ev.currentTarget) },
     ]));
     root.appendChild(body);
@@ -454,7 +458,7 @@ export function createInspect(root, atlas, opts) {
     body.appendChild(actions([
       { label: 'Light this file', title: 'Highlight every declaration in this file', fn: () => app.lightModule && app.lightModule(m) },
       { label: 'Open source', fn: () => { if (window.PPLeanRefs && window.PPLeanRefs.open) window.PPLeanRefs.open(file, 1); else window.open('/?file=' + encodeURIComponent(file), '_blank'); } },
-      { label: 'Graph view ↗', href: '/#node:' + fileBase(file), blank: true },
+      { label: 'Graph view ↗', href: graphFileHref(file), blank: true },
       { label: 'Copy link', fn: (ev) => copyLink(ev.currentTarget) },
     ]));
     root.appendChild(body);
