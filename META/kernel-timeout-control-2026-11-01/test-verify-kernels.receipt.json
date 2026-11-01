@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "tests/test-verify-kernels.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/kernel-timeout-control-2026-11-01/PhysProof",
+  "started_at": "2026-11-01T23:51:51.772075+00:00",
+  "finished_at": "2026-11-01T23:51:52.036768+00:00",
+  "exit_code": 0,
+  "log_sha256": "51cf008f680aaee9bdefb92f6c9217a8644d373a2d0caed1ec7dbf553b704ce0",
+  "source_hashes": {
+    "scripts/verify-checkout.py": "bf87abf8290561136d85ec6a4c7d0f0d3afebea0f4d21b12fe710e0f80f3de8b",
+    "tests/test-repository-maintenance.py": "c7c3ed9f77151ae7b5bb146820fbaadb31ff7d096e17fb00671726db755005ca",
+    "docs/REPRODUCIBILITY.md": "c187b42f4e3cd4a3c1cc474c5472e5b3e53145b72237f3826effce8fbfa8a0ac"
+  },
+  "scope": "Offline fixtures and Python routing tests; no Lean verification or scientific acceptance."
+}

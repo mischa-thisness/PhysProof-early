@@ -1,0 +1,254 @@
+diff --git a/docs/REPRODUCIBILITY.md b/docs/REPRODUCIBILITY.md
+index 1b6631bc6..1a3e42ac1 100644
+--- a/docs/REPRODUCIBILITY.md
++++ b/docs/REPRODUCIBILITY.md
+@@ -91,6 +91,10 @@ python3 scripts/verify-kernels.py --manifest selected-theorems.json \
+ # Or request the same separate receipt during clean-checkout verification.
+ python3 scripts/verify-checkout.py --output ../verification-COMMIT \
+   --kernel-manifest selected-theorems.json
++
++# Allow six hours per selected-verifier subprocess for a larger cold rebuild.
++python3 scripts/verify-checkout.py --output ../verification-COMMIT-long \
++  --kernel-manifest selected-theorems.json --kernel-timeout 21600
+ ```
+ 
+ Linux, bubblewrap, working user/PID/network namespaces and all bundled checker
+@@ -145,6 +149,15 @@ working-tree snapshot receipt with `commit_bound: false`; it cannot certify the
+ recorded commit's bytes. `--timeout` bounds each subprocess (default 7200 seconds)
+ and `--lock-timeout` bounds the build-lock wait. `--threads` accepts a positive
+ Lean thread count, defaults to 2, and records the requested value in the receipt.
++The checkout runner forwards `--kernel-timeout` explicitly as the selected
++verifier's `--timeout` and records the requested and effective values. Its
++default remains 7200 seconds; an explicit value must be positive and finite
++and requires `--kernel-manifest`. Invalid values fail before output creation
++or verification work. This budget applies separately to the private rebuild,
++export and checker subprocesses, not to the entire checkout run or the other
++evidence phases. Allow enough time in the enclosing job for all phases. A
++larger budget preserves the same selected roots, six required checkers and
++cache isolation; it does not guarantee completion or admit a failed receipt.
+ 
+ This establishes acceptance of the retained selected closures after a fresh
+ rebuild of their selected module import closure. It trusts the installed Lean
+diff --git a/scripts/verify-checkout.py b/scripts/verify-checkout.py
+index 25825175a..7bc73a54a 100644
+--- a/scripts/verify-checkout.py
++++ b/scripts/verify-checkout.py
+@@ -10,6 +10,7 @@ import argparse
+ import datetime as dt
+ import hashlib
+ import json
++import math
+ import os
+ import platform
+ import shutil
+@@ -95,7 +96,19 @@ def checker_identity(root=ROOT):
+     return row
+ 
+ 
+-def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None, proof_evidence=False):
++def kernel_timeout_seconds(kernel_manifest, requested=None):
++    """Resolve the per-subprocess kernel budget without starting verification."""
++    if requested is not None:
++        if type(requested) not in (int, float) or not math.isfinite(requested) or requested <= 0:
++            raise ValueError("--kernel-timeout must be positive finite seconds")
++        if kernel_manifest is None:
++            raise ValueError("--kernel-timeout requires --kernel-manifest")
++    return (7200 if requested is None else requested) if kernel_manifest is not None else None
++
++
++def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None, proof_evidence=False,
++                  kernel_timeout=None):
++    timeout = kernel_timeout_seconds(kernel_manifest, kernel_timeout)
+     steps = []
+     if bootstrap:
+         steps += [("mathlib-cache", ["lake", "exe", "cache", "get"]),
+@@ -106,7 +119,7 @@ def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None, proo
+     if kernel_manifest is not None:
+         if kernel_output is None:
+             raise ValueError("Kernel verification requires a receipt output directory")
+-        steps += [("selected-kernels", ["python3", "scripts/verify-kernels.py", "--manifest",
++        steps += [("selected-kernels", ["python3", "scripts/verify-kernels.py", "--timeout", str(timeout), "--manifest",
+                                         str(kernel_manifest), "--output", str(kernel_output)])]
+     return steps + [
+         ("statement-regressions", ["python3", "scripts/statement-repairs.py", "--build"]),
+@@ -257,9 +270,15 @@ def main():
+     ap.add_argument("--output", type=Path, required=True, help="new directory, preferably outside the clone")
+     ap.add_argument("--skip-bootstrap", action="store_true", help="local rerun only; receipt records reuse")
+     ap.add_argument("--kernel-manifest", type=Path, help="also certify these selected theorem closures with all bundled kernels")
++    ap.add_argument("--kernel-timeout", type=float,
++                    help="positive finite seconds per selected-kernel subprocess (default: 7200; requires --kernel-manifest)")
+     ap.add_argument("--proof-evidence", action="store_true",
+                     help="prepare production census, declarations, compiled controls and ordinary replay; exits 3 pending explicit review")
+     args = ap.parse_args()
++    try:
++        kernel_timeout = kernel_timeout_seconds(args.kernel_manifest, args.kernel_timeout)
++    except ValueError as exc:
++        ap.error(str(exc))
+     if args.proof_evidence and args.kernel_manifest is None:
+         ap.error("--proof-evidence requires --kernel-manifest; selected certification remains separate")
+     out = args.output.resolve()
+@@ -280,6 +299,8 @@ def main():
+                "state_before": repo_state.inventory(),
+                "claim": "Commands and exact source/dependency identity; not independent kernel replay. Integrity includes existing advisory checks."}
+     receipt["selected_kernel_verification"] = {"requested": args.kernel_manifest is not None,
++        "requested_timeout_seconds": args.kernel_timeout,
++        "subprocess_timeout_seconds": kernel_timeout,
+         "claim": "Separate optional receipt; acceptance covers only named theorem closures, never the whole project."}
+     receipt["proof_evidence"] = {"requested": args.proof_evidence, "generation_passed": False,
+                                  "semantic_review_status": "not_established", "release_admitted": False}
+@@ -299,7 +320,8 @@ def main():
+                                   ("python-version", ["python3", "--version"])] + planned_steps(
+                                       not args.skip_bootstrap,
+                                       args.kernel_manifest.resolve() if args.kernel_manifest else None,
+-                                      out / "selected-kernels", args.proof_evidence):
++                                      out / "selected-kernels", args.proof_evidence,
++                                      kernel_timeout=args.kernel_timeout):
+                 if name == "proof-evidence":
+                     if not all(row["exit_code"] == 0 for row in receipt["steps"]):
+                         receipt["errors"].append("Proof evidence was not prepared because an earlier verification phase failed.")
+diff --git a/tests/test-repository-maintenance.py b/tests/test-repository-maintenance.py
+index 1f1ce5c9f..2d32e44b9 100644
+--- a/tests/test-repository-maintenance.py
++++ b/tests/test-repository-maintenance.py
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python3
+ """Regression controls for documentation scope, evidence identity and state retention."""
++import contextlib
+ import importlib.util
++import io
+ import json
+ import os
+ import subprocess
+@@ -134,7 +136,132 @@ class EvidenceTests(unittest.TestCase):
+                     )
+                     for name, command in expected.items():
+                         self.assertEqual([args for step, args in steps if step == name], [command])
++class KernelTimeoutTests(unittest.TestCase):
++    def test_default_and_custom_budget_are_explicit_in_kernel_command(self):
++        for requested, expected in [(None, 7200), (21600, 21600), (1.25, 1.25)]:
++            with self.subTest(requested=requested):
++                steps = verify.planned_steps(False, Path("selected.json"), Path("kernels"),
++                                             kernel_timeout=requested)
++                command = dict(steps)["selected-kernels"]
++                self.assertEqual(command[:2], ["python3", "scripts/verify-kernels.py"])
++                self.assertEqual(command.count("--timeout"), 1)
++                self.assertEqual(float(command[command.index("--timeout") + 1]), expected)
++                self.assertEqual(command[-4:], ["--manifest", "selected.json", "--output", "kernels"])
++                self.assertEqual([name for name, _ in steps[:3]],
++                                 ["build", "selected-kernels", "statement-regressions"])
+ 
++    def test_plan_rejects_invalid_or_unused_budget(self):
++        for value in [0, -1, float("nan"), float("inf"), -float("inf"), True, "21600"]:
++            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "positive finite"):
++                verify.planned_steps(False, Path("selected.json"), Path("kernels"), kernel_timeout=value)
++        with self.assertRaisesRegex(ValueError, "requires --kernel-manifest"):
++            verify.planned_steps(kernel_timeout=21600)
++        self.assertNotIn("selected-kernels", dict(verify.planned_steps()))
++
++    def test_invalid_cli_exits_before_output_creation(self):
++        cases = [(value, True, "--kernel-timeout") for value in
++                 ["0", "-1", "-0", "nan", "inf", "-inf", "1e309", "invalid"]]
++        cases.append(("21600", False, "--kernel-timeout requires --kernel-manifest"))
++        for value, manifest, diagnostic in cases:
++            with self.subTest(value=value, manifest=manifest), tempfile.TemporaryDirectory() as td:
++                output = Path(td) / "must-not-exist" / "receipt"
++                command = [sys.executable, "-B", str(ROOT / "scripts/verify-checkout.py"),
++                           "--output", str(output), "--kernel-timeout=" + value]
++                if manifest:
++                    command += ["--kernel-manifest", str(Path(td) / "absent-manifest.json")]
++                result = subprocess.run(command, capture_output=True, text=True, timeout=10)
++                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
++                self.assertIn(diagnostic, result.stderr)
++                self.assertEqual(result.stdout, "")
++                self.assertFalse(output.parent.exists())
++
++    def test_invalid_budget_does_not_inspect_checkout_or_launch_steps(self):
++        with tempfile.TemporaryDirectory() as td:
++            output = Path(td) / "new-receipt"
++            argv = ["verify-checkout.py", "--output", str(output),
++                    "--kernel-manifest", "unused.json", "--kernel-timeout=nan"]
++            with patch.object(sys, "argv", argv), \
++                    patch.object(verify, "inputs", side_effect=AssertionError("must not inspect inputs")) as inputs, \
++                    patch.object(verify, "git", side_effect=AssertionError("must not inspect Git")) as git, \
++                    patch.object(verify, "run_step", side_effect=AssertionError("must not run checks")) as step, \
++                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
++                verify.main()
++            self.assertEqual(raised.exception.code, 2)
++            inputs.assert_not_called()
++            git.assert_not_called()
++            step.assert_not_called()
++            self.assertFalse(output.exists())
++
++    def receipt_fixture(self, requested=None, *, selected=True, kernel_exit=0):
++        """Exercise main/plan/receipt routing with fake subprocesses; never run Lean."""
++        with tempfile.TemporaryDirectory() as td:
++            base = Path(td)
++            root, output = base / "checkout", base / "evidence"
++            root.mkdir()
++            (root / "lean-toolchain").write_text("leanprover/lean4:v4.36.0-rc2\n")
++            calls = []
++
++            def fake_git(*args, **kwargs):
++                return {("rev-parse", "HEAD"): "a" * 40,
++                        ("rev-parse", "HEAD^{tree}"): "b" * 40,
++                        ("rev-parse", "--is-shallow-repository"): "false"}.get(args, "")
++
++            def fake_step(name, command, cwd, out, env):
++                calls.append((name, command))
++                if name == "selected-kernels":
++                    path = out / "selected-kernels/receipt.json"
++                    path.parent.mkdir()
++                    path.write_text(json.dumps({"fixture_only": True, "passed": kernel_exit == 0}))
++                return {"name": name, "command": command,
++                        "exit_code": kernel_exit if name == "selected-kernels" else 0}
++
++            argv = ["verify-checkout.py", "--skip-bootstrap", "--output", str(output)]
++            if selected:
++                argv += ["--kernel-manifest", str(root / "selected.json")]
++            if requested is not None:
++                argv += ["--kernel-timeout", str(requested)]
++            with patch.object(sys, "argv", argv), patch.object(verify, "ROOT", root), \
++                    patch.object(verify, "inputs", return_value={}), \
++                    patch.object(verify, "git", side_effect=fake_git), \
++                    patch.object(verify, "dependencies", return_value=[]), \
++                    patch.object(verify, "checker_identity", return_value={"available": True}), \
++                    patch.object(verify.repo_state, "inventory", return_value=[]), \
++                    patch.object(verify, "run_step", side_effect=fake_step), \
++                    contextlib.redirect_stdout(io.StringIO()):
++                code = verify.main()
++            return code, json.loads((output / "receipt.json").read_text()), calls
++
++    def test_main_records_requested_and_effective_budget(self):
++        for requested in [None, 21600, 1.25]:
++            with self.subTest(requested=requested):
++                code, receipt, calls = self.receipt_fixture(requested)
++                self.assertEqual(code, 0)
++                kernel = receipt["selected_kernel_verification"]
++                self.assertTrue(kernel["requested"])
++                self.assertEqual(kernel["requested_timeout_seconds"], requested)
++                expected = 7200 if requested is None else requested
++                self.assertEqual(kernel["subprocess_timeout_seconds"], expected)
++                command = dict(calls)["selected-kernels"]
++                self.assertEqual(float(command[command.index("--timeout") + 1]), expected)
++                self.assertFalse(receipt["publication_admitted"])
++
++    def test_no_selected_verification_records_no_effective_budget(self):
++        code, receipt, calls = self.receipt_fixture(selected=False)
++        self.assertEqual(code, 0)
++        kernel = receipt["selected_kernel_verification"]
++        self.assertFalse(kernel["requested"])
++        self.assertIsNone(kernel["requested_timeout_seconds"])
++        self.assertIsNone(kernel["subprocess_timeout_seconds"])
++        self.assertNotIn("selected-kernels", dict(calls))
++
++    def test_larger_budget_does_not_hide_kernel_failure(self):
++        code, receipt, _ = self.receipt_fixture(21600, kernel_exit=1)
++        self.assertEqual(code, 1)
++        self.assertFalse(receipt["passed"])
++        self.assertEqual(receipt["overall_status"], "failed")
++        self.assertFalse(receipt["publication_admitted"])
++        self.assertEqual(receipt["selected_kernel_verification"]["subprocess_timeout_seconds"], 21600)
++        self.assertEqual(next(row for row in receipt["steps"] if row["name"] == "selected-kernels")["exit_code"], 1)
+ 
+ 
+ class RepairRoutingTests(unittest.TestCase):

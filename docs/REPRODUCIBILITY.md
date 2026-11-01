@@ -91,6 +91,10 @@ python3 scripts/verify-kernels.py --manifest selected-theorems.json \
 # Or request the same separate receipt during clean-checkout verification.
 python3 scripts/verify-checkout.py --output ../verification-COMMIT \
   --kernel-manifest selected-theorems.json
+
+# Allow six hours per selected-verifier subprocess for a larger cold rebuild.
+python3 scripts/verify-checkout.py --output ../verification-COMMIT-long \
+  --kernel-manifest selected-theorems.json --kernel-timeout 21600
 ```
 
 Linux, bubblewrap, working user/PID/network namespaces and all bundled checker
@@ -145,6 +149,15 @@ working-tree snapshot receipt with `commit_bound: false`; it cannot certify the
 recorded commit's bytes. `--timeout` bounds each subprocess (default 7200 seconds)
 and `--lock-timeout` bounds the build-lock wait. `--threads` accepts a positive
 Lean thread count, defaults to 2, and records the requested value in the receipt.
+The checkout runner forwards `--kernel-timeout` explicitly as the selected
+verifier's `--timeout` and records the requested and effective values. Its
+default remains 7200 seconds; an explicit value must be positive and finite
+and requires `--kernel-manifest`. Invalid values fail before output creation
+or verification work. This budget applies separately to the private rebuild,
+export and checker subprocesses, not to the entire checkout run or the other
+evidence phases. Allow enough time in the enclosing job for all phases. A
+larger budget preserves the same selected roots, six required checkers and
+cache isolation; it does not guarantee completion or admit a failed receipt.
 
 This establishes acceptance of the retained selected closures after a fresh
 rebuild of their selected module import closure. It trusts the installed Lean
