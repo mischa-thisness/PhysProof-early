@@ -1,0 +1,427 @@
+{
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761",
+ "original_revision": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "ported_dump": "dump-rc2-ported.jsonl",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "modules": {
+  "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing": {
+   "source_sha256": "afb0d6d0d9f66eb65e05ba02007f389f24be5217d9310475c12e24e3c44ef3f0",
+   "original_sha256": "475b94dfb56d93f19bcb4e2ae3227bc12a8f3abb8a37592590df1d2a365aac29",
+   "source_identical": false,
+   "declarations": {
+    "ported": 24,
+    "rc2_original": 24,
+    "v430": 24,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.RealCenteredBallGluing.eqOn_overlap"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 19,
+   "header_diffs": [],
+   "guards": {
+    "original": 19,
+    "ported": 19,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 6,
+    "ported": 6,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  },
+  "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension": {
+   "source_sha256": "d696dcf2dfed2a7f0e85e15bd3a29a5efc22eeca9ef6054294e8a36b22cef1c6",
+   "original_sha256": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f",
+   "source_identical": false,
+   "declarations": {
+    "ported": 71,
+    "rc2_original": 71,
+    "v430": 71,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.UniformStripFourierExtension.continuous_insertNth",
+    "PhysProof.UniformStripFourierExtension.convex_smallStrip",
+    "PhysProof.UniformStripFourierExtension.eqOn_smallStrip_of_real",
+    "PhysProof.UniformStripFourierExtension.hasFDerivAt_extension"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 60,
+   "header_diffs": [],
+   "guards": {
+    "original": 59,
+    "ported": 59,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  },
+  "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityAmbientExtension": {
+   "source_sha256": "5e2780a5aaadf072342c46c9aaac6c2ef3aa55c40152b28d3396684e8866b73a",
+   "original_sha256": "f68355c1c584b234c2217d9232e5988e7e75e2550b074d74828665eb415644eb",
+   "source_identical": false,
+   "declarations": {
+    "ported": 64,
+    "rc2_original": 64,
+    "v430": 64,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.FreeScalarLocalityAmbientExtension.ambientCorrelation_lower",
+    "PhysProof.FreeScalarLocalityAmbientExtension.zero_mem_target"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [
+    "PhysProof.FreeScalarLocalityAmbientExtension.hasFDerivAt_ambientCorrelation"
+   ],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 54,
+   "header_diffs": [],
+   "guards": {
+    "original": 54,
+    "ported": 54,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": false,
+   "preserved": true
+  },
+  "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension": {
+   "source_sha256": "118e49488fdeacbfe1af454d5222974cc4bca7da003f1c74edcd8af1d82a428f",
+   "original_sha256": "9941df318356158ddea26a00685837cc05ac1a397a1384f5007942cec7a4d898",
+   "source_identical": false,
+   "declarations": {
+    "ported": 107,
+    "rc2_original": 107,
+    "v430": 107,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.FreeScalarLocalityDomainExtension.eqOn_closedFutureTube_of_real"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [
+    "PhysProof.FreeScalarLocalityDomainExtension.Patch.mk.sizeOf_spec",
+    "PhysProof.FreeScalarLocalityDomainExtension.Piece.lower.sizeOf_spec",
+    "PhysProof.FreeScalarLocalityDomainExtension.Piece.patch.sizeOf_spec",
+    "PhysProof.FreeScalarLocalityDomainExtension.Piece.upper.sizeOf_spec"
+   ],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 64,
+   "header_diffs": [],
+   "guards": {
+    "original": 75,
+    "ported": 75,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 13,
+    "ported": 13,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": false,
+   "preserved": true
+  },
+  "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension": {
+   "source_sha256": "8ce8def12c85d0a213682df232603246f1bb00db8af6914198b411627b066dad",
+   "original_sha256": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+   "source_identical": false,
+   "declarations": {
+    "ported": 41,
+    "rc2_original": 41,
+    "v430": 41,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.FreeScalarLocalityFourierExtension.continuous_chart",
+    "PhysProof.FreeScalarLocalityFourierExtension.hasFDerivAt_complexChart"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 38,
+   "header_diffs": [],
+   "guards": {
+    "original": 34,
+    "ported": 34,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 8,
+    "ported": 8,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  }
+ },
+ "all_preserved": true
+}

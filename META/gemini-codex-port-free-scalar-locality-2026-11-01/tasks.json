@@ -1,0 +1,77 @@
+{
+ "read_at_utc": "2026-11-01T03:33:11Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "free-scalar-locality-fourier-extension-2026-10-26",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-locality-fourier-extension-2026-10-26",
+   "base": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+   "head": "9b03a64ccf068c7ea678cc55c307642fc176bba1",
+   "tree": "73eece13ea80ae86a01e32f3e9ad6f1df5c0a1f2",
+   "scopes": [
+    "META/free-scalar-locality-fourier-extension-2026-10-26",
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-fourier-extension-2026-10-26",
+   "evidence_paths": [
+    "META/free-scalar-locality-fourier-extension-2026-10-26/validation.json",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/report.md",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/outcome.json",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/peer-review.json",
+    "META/free-scalar-locality-fourier-extension-2026-10-26/submission-note.md"
+   ]
+  },
+  {
+   "task": "free-scalar-locality-ambient-extension-2026-10-26",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-locality-ambient-extension-2026-10-26",
+   "base": "9b03a64ccf068c7ea678cc55c307642fc176bba1",
+   "head": "1ed9aa52a44878bc06a4d87be3be7c64da2f9e02",
+   "tree": "4e38a4b1c923209b44ab63271cd33d9e50066ffa",
+   "scopes": [
+    "META/free-scalar-locality-ambient-extension-2026-10-26",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean"
+   ],
+   "dependencies": [
+    "free-scalar-locality-fourier-extension-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-ambient-extension-2026-10-26",
+   "evidence_paths": [
+    "META/free-scalar-locality-ambient-extension-2026-10-26/validation.json",
+    "META/free-scalar-locality-ambient-extension-2026-10-26/report.md",
+    "META/free-scalar-locality-ambient-extension-2026-10-26/outcome.json",
+    "META/free-scalar-locality-ambient-extension-2026-10-26/peer-review.json",
+    "META/free-scalar-locality-ambient-extension-2026-10-26/submission-note.md"
+   ]
+  },
+  {
+   "task": "free-scalar-locality-domain-extension-2026-10-26",
+   "owner": "Codex physics analytic worker",
+   "state": "submitted",
+   "branch": "codex/free-scalar-locality-domain-extension-2026-10-26",
+   "base": "1ed9aa52a44878bc06a4d87be3be7c64da2f9e02",
+   "head": "d0b9d7d88fc28ab558130d6efda26f6616be8e73",
+   "tree": "d9d041939b8e3fd4f0932d4962c48f7561ff9a76",
+   "scopes": [
+    "META/free-scalar-locality-domain-extension-2026-10-26",
+    "PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean"
+   ],
+   "dependencies": [
+    "free-scalar-locality-ambient-extension-2026-10-26"
+   ],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-domain-extension-2026-10-26",
+   "evidence_paths": [
+    "META/free-scalar-locality-domain-extension-2026-10-26/validation.json",
+    "META/free-scalar-locality-domain-extension-2026-10-26/report.md",
+    "META/free-scalar-locality-domain-extension-2026-10-26/peer-review.json",
+    "META/free-scalar-locality-domain-extension-2026-10-26/submission-note.md"
+   ]
+  }
+ ]
+}

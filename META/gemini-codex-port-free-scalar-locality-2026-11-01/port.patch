@@ -1,0 +1,117 @@
+diff --git a/PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean b/PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean
+index 56fafc422..247264e6a 100644
+--- a/PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean
++++ b/PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean
+@@ -129,7 +129,7 @@ theorem eqOn_overlap {n : ℕ} (c d : Fin n → ℝ) (r s : ℝ) {f g : Space n
+       exact lt_of_le_of_lt (norm_real_projection_sub_le z c) (by simpa [dist_eq_norm] using hz.1)
+     · rw [mem_ball, dist_eq_norm]
+       exact lt_of_le_of_lt (norm_real_projection_sub_le z d) (by simpa [dist_eq_norm] using hz.2)
+-  have hI : Complex.I ∈ U := by simpa [U, verticalLine_I] using hz
++  have hI : Complex.I ∈ U := by simpa [U, verticalLine_I] using! hz
+   have hfa : AnalyticOnNhd ℂ (fun w => f (verticalLine z w)) U := by
+     apply DifferentiableOn.analyticOnNhd _ hU
+     intro w hw
+diff --git a/PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean b/PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean
+index 79e170834..2fd1a601a 100644
+--- a/PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean
++++ b/PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean
+@@ -147,7 +147,7 @@ theorem continuous_insertNth (i : Fin 4) :
+   rcases Fin.eq_self_or_eq_succAbove i j with rfl | ⟨k, rfl⟩
+   · simpa only [Fin.insertNth_apply_same] using
+       (continuous_fst : Continuous (fun p : UnitAddCircle × UnitAddTorus (Fin 3) => p.1))
+-  · simpa only [Fin.insertNth_apply_succAbove] using
++  · simpa only [Fin.insertNth_apply_succAbove] using!
+       (continuous_apply k).comp
+         (continuous_snd : Continuous (fun p : UnitAddCircle × UnitAddTorus (Fin 3) => p.2))
+ 
+@@ -458,7 +458,7 @@ theorem convex_smallStrip (σ : ℝ) : Convex ℝ (smallStrip σ) := by
+   have h : Convex ℝ {z : ℂ | |z.im| < σ / 8} := by
+     simpa only [abs_lt, setOf_and] using
+       (convex_halfSpace_im_gt (-(σ / 8))).inter (convex_halfSpace_im_lt (σ / 8))
+-  simpa only [smallStrip, Set.pi, mem_univ, true_imp_iff] using
++  simpa only [smallStrip, Set.pi, mem_univ, true_imp_iff] using!
+     (convex_pi (s := Set.univ) (t := fun _ : Fin 4 => {z : ℂ | |z.im| < σ / 8}) (fun _ _ => h))
+ 
+ /-- The actual differentiated series, with convergence justified below. -/
+@@ -501,7 +501,7 @@ theorem hasFDerivAt_extension (g : C(UnitAddTorus (Fin 4), ℂ))
+     (isOpen_smallStrip σ) (convex_smallStrip σ).isPreconnected
+     (fun n x _ => ?_) (fun n x hx => norm_termDerivative_le g hσ hC hs hx n)
+     h0 (summable_terms g hσ hC hs h0) hz
+-  simpa only [Pi.smul_apply, smul_smul, smul_eq_mul, mul_assoc] using
++  simpa only [Pi.smul_apply, smul_smul, smul_eq_mul, mul_assoc] using!
+     (hasFDerivAt_wave n x).const_smul (UnitAddTorus.mFourierCoeff g n)
+ 
+ theorem differentiableOn_extension (g : C(UnitAddTorus (Fin 4), ℂ))
+@@ -561,8 +561,10 @@ theorem eqOn_smallStrip_of_real {σ : ℝ} (hσ : 0 < σ)
+         · simp [Function.update_of_ne hj]
+       have ho : IsOpen {w : ℂ | |w.im| < σ / 8} :=
+         isOpen_lt Complex.continuous_im.abs continuous_const
+-      have hH' := (hH.comp hdiff.differentiableOn hmem).analyticOnNhd ho
+-      have hK' := (hK.comp hdiff.differentiableOn hmem).analyticOnNhd ho
++      have hH' := (hH.comp (s := {w : ℂ | |w.im| < σ / 8}) hdiff.differentiableOn
++        (fun w hw => hmem w hw)).analyticOnNhd ho
++      have hK' := (hK.comp (s := {w : ℂ | |w.im| < σ / 8}) hdiff.differentiableOn
++        (fun w hw => hmem w hw)).analyticOnNhd ho
+       have hreal' (t : ℝ) : H (Function.update z i (t : ℂ)) =
+           K (Function.update z i (t : ℂ)) := by
+         apply ih _ (hmem _ (by
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean
+index e98a5e6bf..0def034c7 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean
+@@ -75,7 +75,7 @@ theorem zero_mem_source (a : ℝ) (ha : a ≠ 0) : 0 ∈ (localChart a ha).sourc
+   (chart_strictDerivative a ha).mem_toOpenPartialHomeomorph_source
+ 
+ theorem zero_mem_target (a : ℝ) (ha : a ≠ 0) : 0 ∈ (localChart a ha).target := by
+-  simpa using (chart_strictDerivative a ha).image_mem_toOpenPartialHomeomorph_target
++  simpa using! (chart_strictDerivative a ha).image_mem_toOpenPartialHomeomorph_target
+ 
+ /-- The actual inverse function, used only in its earned neighborhoods. -/
+ def localInverse (a : ℝ) (ha : a ≠ 0) : ComplexSpacetime → ComplexSpacetime :=
+@@ -455,7 +455,7 @@ theorem ambientCorrelation_lower {O V : Set MinkowskiSpace} {d M : ℝ}
+       lower m hm (embed m hm O A) (embed m hm V B) z := by
+   have hy : FutureTimelike (-imagPart z) := by
+     have ht' : ‖spatialPart (imagPart (-z))‖ < imagPart (-z) 0 := sub_pos.mp ht
+-    simpa only [imagPart_neg] using ht'
++    simpa only [imagPart_neg] using! ht'
+   have hyn : imagPart z ≠ 0 := neg_ne_zero.mp (futureTimelike_ne_zero hy)
+   have hny := norm_pos_iff.mpr hyn
+   have he := ambientRadius_pos hd hM
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean
+index 9b41a2a96..8365b3a5d 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean
+@@ -279,9 +279,9 @@ theorem eqOn_closedFutureTube_of_real {f g : ComplexSpacetime → ℂ}
+     let x := FreeScalarLocalityAmbientExtension.realPart z
+     let y := imagPart z
+     have hy : FutureTimelike y := sub_pos.mp hz
+-    have hfc := hf.comp (continuous_slice x y).continuousOn
++    have hfc := hf.comp (s := {w : ℂ | 0 ≤ w.im}) (continuous_slice x y).continuousOn
+       (fun _ hw => slice_closed_future x hy hw)
+-    have hgc := hg.comp (continuous_slice x y).continuousOn
++    have hgc := hg.comp (s := {w : ℂ | 0 ≤ w.im}) (continuous_slice x y).continuousOn
+       (fun _ hw => slice_closed_future x hy hw)
+     have hfa : AnalyticOnNhd ℂ (fun w => f (slice x y w)) {w : ℂ | 0 < w.im} := by
+       apply DifferentiableOn.analyticOnNhd _ (isOpen_lt continuous_const Complex.continuous_im)
+diff --git a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean
+index 94999e399..bb39f48ec 100644
+--- a/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean
++++ b/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean
+@@ -44,7 +44,7 @@ def partialChart (a : ℝ) (i : Fin 4) (θ : UnitAddTorus (Fin 3)) : MinkowskiSp
+   ∑ j, (a * torusSine (θ j)) • direction (i.succAbove j)
+ 
+ theorem continuous_chart (a : ℝ) : Continuous (chart a) := by
+-  apply continuous_finset_sum
++  apply continuous_finsetSum
+   intro i _
+   exact (continuous_const.mul (continuous_torusSine.comp (continuous_apply i))).smul
+     continuous_const
+@@ -260,7 +260,7 @@ theorem hasFDerivAt_complexChart (a : ℝ) :
+       (x := 0)).const_mul (2 * Real.pi)).csin.const_mul (a : ℂ)).smul_const
+       (ofRealSpace (direction i))
+   have hh := HasFDerivAt.fun_sum (u := Finset.univ) (fun i _ => h i)
+-  convert hh using 1
++  convert! hh using 1
+   ext z j
+   simp [chartDerivative, directionLinear, ContinuousLinearMap.sum_apply,
+     Finset.smul_sum, smul_smul, mul_assoc, mul_left_comm, mul_comm]

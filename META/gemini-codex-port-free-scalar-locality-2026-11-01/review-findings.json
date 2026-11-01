@@ -1,0 +1,104 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+   "declaration": "continuous_insertNth",
+   "edit": "succAbove branch: `simpa only [Fin.insertNth_apply_succAbove] using` -> `... using!`",
+   "cause": "RC2 `simpa ... using h` closes at reducible transparency, so `(fun p => p k) ∘ Prod.snd` no longer matches `fun a => a.2 k`; `using!` restores the default-transparency close (Lean src/lean/Lean/Elab/Tactic/Simpa.lean:54, Init/Tactics.lean:816)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+   "declaration": "convex_smallStrip",
+   "edit": "final `simpa only [smallStrip, Set.pi, mem_univ, true_imp_iff] using` -> `using!`",
+   "cause": "Reducible-transparency simpa close (Simpa.lean:54): the convex_pi term has `Pi.instSMul` and set `{f | ∀ i, f i ∈ {z | ..}}`, while the goal has `Function.hasSMul` and `{z | ∀ i, |(z i).im| < σ/8}`. These are defeq only at default transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+   "declaration": "hasFDerivAt_extension",
+   "edit": "final `simpa only [Pi.smul_apply, smul_smul, smul_eq_mul, mul_assoc] using` -> `using!`",
+   "cause": "Reducible-transparency simpa close (Simpa.lean:54): `c • wave n` vs `fun y => c * wave n y` are equal only after unfolding Pi smul at default transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension",
+   "declaration": "eqOn_smallStrip_of_real",
+   "edit": "`hH.comp hdiff.differentiableOn hmem` (and the same for hK) -> `hH.comp (s := {w : ℂ | |w.im| < σ / 8}) hdiff.differentiableOn (fun w hw => hmem w hw)`",
+   "cause": "Mathlib now makes `Set` a one-field structure (`Set.ofPred`, Mathlib/Data/Set/Defs.lean:48-50), so the unifier can no longer solve the metavariable set `?s` in `MapsTo f ?s t` (Mathlib/Data/Set/Operations.lean:293) from `w ∈ ?s =?= |w.im| < σ/8`. The domain set is now passed explicitly",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+   "declaration": "continuous_chart",
+   "edit": "`apply continuous_finset_sum` -> `apply continuous_finsetSum`",
+   "cause": "Renamed with no deprecated alias. The to_additive name of `continuous_finsetProd` (Mathlib/Topology/Algebra/Monoid.lean:958-959) is now `continuous_finsetSum`",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension",
+   "declaration": "hasFDerivAt_complexChart",
+   "edit": "`convert hh using 1` -> `convert! hh using 1`",
+   "cause": "RC2 `convert` solves side goals at reducible transparency. It left `complexChart a = fun .. => ∑ ..` (needs a delta of complexChart) and the Pi.addCommGroup vs Pi.normedAddCommGroup.toAddCommGroup instance goals open. `convert!` uses default transparency (Mathlib/Tactic/Convert.lean:91-101, 182)",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityAmbientExtension",
+   "declaration": "zero_mem_target",
+   "edit": "`simpa using (chart_strictDerivative a ha).image_mem_toOpenPartialHomeomorph_target` -> `simpa using! ...`",
+   "cause": "Reducible-transparency simpa close (Simpa.lean:54): `localChart a ha` is a def that unfolds to `HasStrictFDerivAt.toOpenPartialHomeomorph (complexChart a) _` only at default transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityAmbientExtension",
+   "declaration": "ambientCorrelation_lower",
+   "edit": "`simpa only [imagPart_neg] using ht'` -> `using! ht'`",
+   "cause": "Reducible-transparency simpa close (Simpa.lean:54): `FutureTimelike y` unfolds to `‖spatialPart y‖ < y 0` only at default transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing",
+   "declaration": "eqOn_overlap",
+   "edit": "`have hI : Complex.I ∈ U := by simpa [U, verticalLine_I] using hz` -> `using! hz`",
+   "cause": "Reducible-transparency simpa close (Simpa.lean:54): the goal reduces to `z ∈ S` with `S` a local `let` of the ball intersection, and `hz : dist .. < r ∧ dist .. < s` closes it only at default transparency",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
+   "declaration": "eqOn_closedFutureTube_of_real",
+   "edit": "`hf.comp (continuous_slice x y).continuousOn (fun _ hw => slice_closed_future x hy hw)` (and the same for hg) -> `hf.comp (s := {w : ℂ | 0 ≤ w.im}) (continuous_slice x y).continuousOn (...)`",
+   "cause": "`Set` is now a structure (Mathlib/Data/Set/Defs.lean:48-50), so `?s` in the `MapsTo` argument of ContinuousOn.comp (Mathlib/Topology/ContinuousOn.lean:505-506) cannot be solved from `x ∈ ?s =?= 0 ≤ x.im`. The set is now passed explicitly",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean",
+   "line": 757,
+   "declaration": "nonzero_continuation_control",
+   "task": "free-scalar-locality-domain-extension-2026-10-26",
+   "summary": "The docstring ('The new function itself is nonzero at strictly interior tube points') and report.md ('a nonzero value of the new continuation itself') overstate this control. The witness point lies in futureTube, where `continuation` is by construction (glued_eq on Piece.upper) the predecessor's observableCorrelation. The control therefore exercises none of the new patch or gluing content.",
+   "evidence": "Proof (lines 767-772): `obtain ... := local_observable_control m hm`; `refine ⟨Or.inl (Or.inl ht), ?_⟩`; `rw [continuation_upper m hm (star C) C ht, map_star]; exact hne`. The nonzero fact is FreeScalarSubregionClustering.local_observable_control, which is inherited. The point is never shown to be in any patchBall. The pair is same-region (modeRegion, modeRegion), not separated. No value of `continuation` off the two tubes is ever shown nonzero."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+   "line": 524,
+   "declaration": "local_pair_ambient_control (also FreeScalarLocalityFourierExtension.local_pair_joint_control line 301, FreeScalarLocalityDomainExtension.local_pair_continuation_control line 725)",
+   "task": "all three tasks",
+   "summary": "Degenerate-model check: every conjunct about the extension in the three separated-pair controls (box, rightBox) also holds if the cross-correlation function is identically zero. The extension conjuncts are differentiability, the norm bound <= ||A||*||B||, and upper/lower tube matching. The positive-variance and nonscalar conjuncts concern A and B individually. The controls therefore show the hypotheses are satisfiable, but not that the constructed continuation is nonzero for any separated pair. All three reports disclose this ('No nonzero separated cross coefficient is asserted').",
+   "evidence": "The controls destructure FreeScalarLocalityBoundaryMatching.local_pair_control and conclude only universal-shape facts about jointCorrelation, ambientCorrelation and continuation (bounds, DifferentiableAt, equalities with observableCorrelation and lower), all true of 0. A downstream sibling task at the same commit, FreeScalarSeparatedCovarianceNonzero.separated_box_nonzero_control, proves nonzero covariance for box/separatedBox. It does not cover the (box, rightBox) pair used in these three controls, and it is outside this group. The theorems are quantified over all A and B, so the statements are not degenerate; only the controls are weak."
+  },
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean",
+   "line": 181,
+   "declaration": "jointCorrelation / jointCorrelation_real / hasFDerivAt_jointCorrelation",
+   "task": "free-scalar-locality-fourier-extension-2026-10-26",
+   "summary": "Type pun: `jointCorrelation` is typed `ComplexSpacetime → ℂ`, but its argument is the torus sine-chart coordinate, not a spacetime point. `jointCorrelation_real` evaluates it at `ofRealSpace t` and returns the correlation at translation `chart a t` = sum_i a sin(2 pi t_i) direction_i, not at t. The function is 1-periodic in each coordinate. Someone reading the API could misread it as a continuation in spacetime coordinates. The report states the chart caveat correctly, and the Ambient leaf composes with the local inverse to fix the coordinates, so this is naming drift, not a false claim.",
+   "evidence": "Line 181-182: `def jointCorrelation ... : ComplexSpacetime → ℂ := extension (boundary m hm A B (neighborhoodRadius d M / 16))` where `extension : (Fin 4 → ℂ) → ℂ` is the torus Fourier series. Lines 213-217: `jointCorrelation ... (ofRealSpace t) = vacuumState (... action m hm (chart (neighborhoodRadius d M / 16) (fun i => (t i : UnitAddCircle)), 1) ...) - ...`. The domain of hasFDerivAt_jointCorrelation is `smallStrip stripWidth`, a polystrip in chart coordinates."
+  }
+ ],
+ "port_verifier_findings": []
+}

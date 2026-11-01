@@ -1,0 +1,80 @@
+{
+ "base_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/base-free-scalar-locality",
+ "candidate_root": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761/.lake/ref-trees/cand-free-scalar-locality",
+ "detectors": {
+  "conditional-form": {
+   "base_count": 28,
+   "candidate_count": 28,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "unused-hyp": {
+   "base_count": 479,
+   "candidate_count": 481,
+   "added": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean|eqOn_smallStrip_of_real|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+     "line": 531,
+     "name": "eqOn_smallStrip_of_real",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean|slice_mem_ambient_ball|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+     "line": 312,
+     "name": "slice_mem_ambient_ball",
+     "cls": "low"
+    }
+   ],
+   "removed": [],
+   "added_in_batch_files": [
+    {
+     "key": "unused-hyp|findings|PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean|eqOn_smallStrip_of_real|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+     "line": 531,
+     "name": "eqOn_smallStrip_of_real",
+     "cls": "low"
+    },
+    {
+     "key": "unused-hyp|findings|PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean|slice_mem_ambient_ball|low",
+     "detector": "unused-hyp",
+     "category": "findings",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+     "line": 312,
+     "name": "slice_mem_ambient_ball",
+     "cls": "low"
+    }
+   ],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "axiom-discharge": {
+   "base_count": 56,
+   "candidate_count": 56,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  },
+  "exfalso": {
+   "base_count": 1,
+   "candidate_count": 1,
+   "added": [],
+   "removed": [],
+   "added_in_batch_files": [],
+   "base_rc": 0,
+   "candidate_rc": 0
+  }
+ }
+}
