@@ -1,0 +1,87 @@
+{
+  "actual_affinity": [
+    22,
+    23
+  ],
+  "environment_threads": 2,
+  "limitation": "CPU affinity is a CPU execution cap, not an internal-thread cap or exclusive reservation. LEAN_NUM_THREADS is not evidence of thread count.",
+  "observations": [
+    {
+      "observed_at": "2026-10-26T22:32:00.874963+00:00",
+      "attempt": "08",
+      "source_unchanged_while_active": true,
+      "cpu_affinity_cap": [
+        22,
+        23
+      ],
+      "note": "One active Lean worker thread observed in D / folio_wait_bit_common; read bytes and VmSwap are direct observations. Paging/I/O slowdown is an inference; no terminal proof/build verdict yet. No duplicate compiler or foreign process change.",
+      "process": "    PID ELAPSED     TIME   RSS %CPU NLWP STAT\n3137442     522 00:04:57 10753752 57.0 14 S<l\n",
+      "threads": "    PID     TID PSR %CPU STAT WCHAN\n3137442 3137442  23  0.0 S<l  futex_wait\n3137442 3137444  22  0.0 S<l  do_epoll_wait\n3137442 3137445  23  1.5 S<l  futex_wait\n3137442 3137834  23  0.2 S<l  futex_wait\n3137442 3137841  23  0.2 S<l  futex_wait\n3137442 3137842  23  0.1 S<l  futex_wait\n3137442 3137844  22  0.1 S<l  futex_wait\n3137442 3137845  23  0.1 S<l  futex_wait\n3137442 3137846  23 54.4 R<l  -\n3137442 3137847  23  0.0 S<l  futex_wait\n3137442 3137848  23  0.4 S<l  futex_wait\n3137442 3137961  23  0.1 S<l  futex_wait\n3137442 3137962  23  0.6 S<l  futex_wait\n3137442 3137963  23  0.0 S<l  futex_wait\n",
+      "io": "rchar: 10387408\nwchar: 2\nsyscr: 41729\nsyscw: 2\nread_bytes: 8479780864\nwrite_bytes: 0\ncancelled_write_bytes: 0\n",
+      "status": "VmRSS:\t10753752 kB\nVmSwap:\t 1179000 kB\nThreads:\t14\nCpus_allowed_list:\t22-23"
+    },
+    {
+      "observed_at": "2026-10-26T22:38:31.421377+00:00",
+      "attempt": "10",
+      "source_frozen": true,
+      "status": "State:\tS (sleeping)\nVmRSS:\t 8131572 kB\nVmSwap:\t  888592 kB\nThreads:\t26\nCpus_allowed_list:\t22-23",
+      "process": "    PID     ELAPSED     TIME   RSS %CPU NLWP STAT\n3218981       02:30 00:02:31 8131572 100  26 S<l\n",
+      "note": "Actual CPU cap 22-23; one own compile, no foreign process modified. Observation is not a terminal build verdict."
+    }
+  ],
+  "terminal_receipts": {
+    "08": {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "08",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
+      "started_at": "2026-10-26T22:23:12.097804+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 549.1368091760669,
+      "source_sha256": "7763fb7b0199ce2340a789eb008475545c77770fbd1896a5fdb93a8ef9dc8254",
+      "log_sha256": "723f4c61fc14de9f79c543a123d312eddb84aa75605bee611ab33b7ce0fa9725"
+    },
+    "10": {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "10",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
+      "started_at": "2026-10-26T22:35:50.619382+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 252.59339154406916,
+      "source_sha256": "184dfee7294d6a9d5c4d808e118883f4360f78ce1c2565ba8bb525487139dbf6",
+      "log_sha256": "24d306d84c615fcef0014406b49806b96b8b395dc65a12bd5c46281ca619be40"
+    },
+    "11": {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "11",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
+      "started_at": "2026-10-26T22:40:47.039774+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 62.7984776890371,
+      "source_sha256": "9941df318356158ddea26a00685837cc05ac1a397a1384f5007942cec7a4d898",
+      "log_sha256": "f9b6f3bd2cabad8bf0979a65ca6f39e6b0f58faabeba78012a68b26a3fab9eca"
+    },
+    "12": {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "12",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
+      "started_at": "2026-10-26T22:42:30.598954+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 38.51901453000028,
+      "source_sha256": "9941df318356158ddea26a00685837cc05ac1a397a1384f5007942cec7a4d898",
+      "log_sha256": "e31854117bd0dcbd7b26f99b34510304b3ac55a6bc908825b6d5e867a90343b4"
+    }
+  },
+  "retention": "Every attempt and exact source/raw/module snapshot retained. No duplicate own compiler, foreign process modification, trust option, resource-budget increase, wrapper/config change, or global lifecycle was used."
+}

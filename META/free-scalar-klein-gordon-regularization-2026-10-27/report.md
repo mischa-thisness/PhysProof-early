@@ -1,0 +1,31 @@
+# Actual smooth Klein–Gordon regularization
+
+Frozen worker construction, 2026-10-28T00:08:26.246531+00:00. Exact dependent base `2132e69709b4f78715a55224b62e5290e3800f7f`; sole source `PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean` (608 lines, SHA256 `ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a`).
+
+## Earned mathematics
+
+For every actual one-particle vector v and real spacetime Schwartz test f, the leaf defines u(t,x) as the existing real functional applied to the public translation of f. The amplitude uses the existing measurable L² representative explicitly. A temperate energy multiplier makes ω^n Rf Schwartz for every natural n; its L² class paired with v has integrable inner product. No energy moment, domain or smoothness premise is imposed on v. The actual shell pushforward has all required amplitude moments and is concentrated on the shell graph.
+
+The Fourier integral has positive phase exp(2πi(ωt+p·x)). The public inverse-Fourier translation formula and actual almost-everywhere representatives identify it with the complex translated-test inner product. Taking real part proves joint `ContDiff ℝ ∞` for the original functional coefficient. First parameter differentiation is minus test differentiation; second derivatives agree. The actual shell test equation then gives ∂t²u−Δxu+(2πm)²u=0. The existing one-particle translation isometry gives |u(t,x)|≤‖v‖‖Rf‖ at every real point.
+
+If v annihilates the actual real tests in tube T and tsupport(f)⊆closedBall(0,r), coordinate norm estimates prove translated tests remain in that tube when |t|<T−r and each spatial coordinate is within 1/4−r of the tube center. This earns vanishing on the explicit eroded cylinder. For T≥8 the entire closed remote box satisfies |t|+‖x−cT‖≤T−2. Thus pointwise-supported target tests have their topological support strictly inside the larger prospective propagation region whenever r<1/4. This is a geometric margin, not a unique-continuation conclusion.
+
+The actual compact local mode gives u(0)=‖modeVector‖²>0; the zero vector gives zero. A genuine compact smooth bump has pointwise support in an open ball but topological support reaching its boundary, formally demonstrating why those support hypotheses cannot be interchanged. The eroded cylinder is explicitly nonempty under T≥8 and r<1/4.
+
+## Validation and retained attempts
+
+The unchanged `bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization` wrapper passed attempt 13: 8,415 jobs in 14.041 seconds, inherited CPUs 22–23, explicit worker identity, unassigned `LAKE_NO_EMIT=1`, private cache. There are 40 active strict guards and 8 complete printed closures. Every named definition/theorem has its own guard. No named or anonymous instance is introduced. One inline example instantiates actual joint smoothness at m=1.
+
+All 13 complete source/module snapshots, original raw logs and terminal receipts are preserved; tracked gzip copies roundtrip to original bytes. Attempts 01–03 exposed a coercion issue with the public OneParticleSpace alias; explicit `representative` uses its existing Lp coercion. Attempts 04–07 completed norm/measure simplification and public Fourier identification. Attempts 08–10 completed coordinate signs and second derivative algebra. Attempts 11–12 completed time restriction/closed-support proofs; attempt 13 removed a redundant already-closed tactic in the negative control and passed all guards. No failed diagnostics or source snapshots were overwritten.
+
+Final own warnings/errors/PANIC: zero. The raw build replays 1,067 inherited warnings, including the unchanged Reconstruction.lean:2068 admission; exact text is bound by validation.json. Seven scoped scans have zero findings. The unused-hypothesis scan flags three declarations at low confidence: the positive cylinder radii, absolute-value normalization and strict target margin use the named hypotheses through `linarith`; each is adjudicated in validation.json. Named-export closure purity is distinct from purity of the entire imported environment. Four theorem-local `backward.isDefEq.respectTransparency false` sites are elaboration controls only; no trust, resource-budget, linter or configuration setting changed. Exact site lines are retained.
+
+This is a private incremental targeted wrapper build, not a cache-free or external-kernel replay. All 2,973 preceding tracked Lean files and four configuration/wrapper files are compared both with current bytes and exact base Git blobs. Ten dependency repositories are checked clean against manifest revisions. Source imports, selected primary Mathlib APIs, 12 reading bindings, generated compiler artifacts and the complete evidence package are hashed.
+
+## Primary-source context and limits
+
+[Strohmaier, Theorem 3.2](https://arxiv.org/pdf/math-ph/0008043), pp.8–10, treats distributional wave solutions with smooth lower-order terms and local time analyticity of the coefficients. Its envelope propagation uses noncharacteristic uniqueness. Theorem 5.1 concerns von Neumann closures in continuous quasifree representations, not equality of norm-closed C*-algebras.
+
+[Laurent–Léautaud, Theorem 3.24](https://arxiv.org/pdf/2307.02155), p.38, treats H¹loc wave solutions on a connected spatial Riemannian manifold, with time-independent locally bounded potential, zero on (−T,T)×ω. Its distance-region conclusion relies on local noncharacteristic uniqueness and a time-regularized Carleman estimate. Our actual smooth flat solution meets the differential equation and initial cylinder requirements; the analytic uniqueness theorem itself is not formalized here.
+
+Standard compact tests in an open set require tsupport⊆O, while our existing local-real class states Function.support⊆O. The input class is larger; the closed-box margin handles target topological support only after a larger propagation region is genuinely earned. No external theorem is inserted as a formal proof. Local Holmgren/Carleman work, cylinder propagation, finite partition reconstruction, real density and norm-controlled operator transfer remain separate. All original HK/OS statements are unchanged; no original axiom is removed. Named Claude integrator owns canonical integration/lifecycle/publication; root coordinates worker reviews/submission.

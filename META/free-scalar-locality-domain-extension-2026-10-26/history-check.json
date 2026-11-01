@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-10-26T22:36:45.191344+00:00",
+  "queries": {
+    "HKTheory.hasMassGap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "HKTheory.hasMassGap",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  def HKTheory.hasMassGap: no recorded attempts\n",
+      "stderr": ""
+    },
+    "borchers_wightman_hk_gap_transfer": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'os_reconstruction_with_mass_gap_and_nontriviality_axiom'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "FreeScalarLocalityDomainExtension.continuation_spec": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "FreeScalarLocalityDomainExtension.continuation_spec",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'FreeScalarLocalityDomainExtension.continuation_spec'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "RealCenteredBallGluing.eqOn_overlap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "RealCenteredBallGluing.eqOn_overlap",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'RealCenteredBallGluing.eqOn_overlap'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  },
+  "interpretation": "Missing sorry-database entries and no recorded attempts are separate observations; neither erases historical construction. Exact reviewed ambient predecessor plus its preserved evidence supplies dependency history. This unassigned investigation does not append session-attributed sorry-db records. Original arbitrary-region HK and generic OS remain unchanged."
+}

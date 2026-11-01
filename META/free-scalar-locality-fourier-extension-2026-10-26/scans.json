@@ -1,0 +1,366 @@
+{
+  "scope": "Only the two new leaves copied verbatim into private scan root. Heuristics do not replace full source review and strict declaration-closure guards; missing repository anchors in scoped scans are expected.",
+  "source_sha256": {
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6"
+  },
+  "scans": {
+    "axiom-discharge": {
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-26T21:33:20.860484+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    "conditional-form": {
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-26T21:33:20.869189+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 71,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    "exfalso-vacuous": {
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-26T21:33:20.850717+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    "unused-hypothesis": {
+      "command": [
+        "python3",
+        "scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-26T21:33:20.863053+00:00",
+        "findings": [
+          {
+            "name": "eqOn_smallStrip_of_real",
+            "file": "../../../.codex/free-scalar-locality-fourier-extension-attempts/scan-input/UniformStripFourierExtension.lean",
+            "line": 531,
+            "unused": [
+              "h\u03c3"
+            ],
+            "total_hypotheses": 1,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   classical   have hind : \u2200 s : Finset (Fin 4), \u2200 z \u2208 smallStrip \u03c3,       (\u2200 i \u2209 s, (z i).im = 0) \u2192 H z = K z := by     intro s     induction s using Finset."
+          }
+        ],
+        "stats": {
+          "total_findings": 1,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 1,
+          "high_confidence_3plus": 0
+        }
+      }
+    },
+    "vacuous": {
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "total": 0,
+        "by_severity": {},
+        "by_pattern": {},
+        "findings": []
+      }
+    },
+    "kernel-trust-extension": {
+      "command": [
+        "python3",
+        "scripts/detect-kernel-trust-extension.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-26T21:33:20.884091+00:00",
+        "root": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "escape_sites": [],
+        "findings": [],
+        "advisories": [],
+        "headline_blast_radius": [
+          {
+            "role": "AWARENESS capstone (declared grade)",
+            "module": "PhysProof.Foundations.Awareness.PhysProof",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS capstone (rich grade, s706)",
+            "module": "PhysProof.Foundations.Awareness.Rich",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS predicate core",
+            "module": "PhysProof.Foundations.Awareness.Core",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "ItFromBit capstone",
+            "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills target",
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills continuum limit",
+            "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 info-thermodynamic",
+            "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic",
+            "module": "PhysProof.Foundations.Holography.BekensteinBousso",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic (area theorem)",
+            "module": "PhysProof.Foundations.Holography.AreaTheorem",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 pregeometric",
+            "module": "PhysProof.Foundations.Pregeometry.Triangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75",
+            "module": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a74",
+            "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75-\u00a76",
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a78",
+            "module": "PhysProof.Foundations.Metatheory.HonestGaps",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Deepfake Medium (Chiang reply)",
+            "module": "PhysProof.Foundations.Metatheory.ChiangTest",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Compression Is Intelligence",
+            "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (Tao ICM 2026)",
+            "module": "PhysProof.Foundations.Metatheory.TaoICM",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (exposition channel)",
+            "module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 The Aware Sun",
+            "module": "PhysProof.Foundations.Awareness.Sun",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          }
+        ],
+        "module_tiers": {
+          "FreeScalarLocalityFourierExtension": "kernel-pure",
+          "UniformStripFourierExtension": "kernel-pure"
+        },
+        "stats": {
+          "files_scanned": 2,
+          "modules": 2,
+          "import_edges": 3,
+          "escape_sites": 0,
+          "escape_sites_suppressed": 0,
+          "escapes_by_kind": {},
+          "disclosure_tiers": {},
+          "findings": 0,
+          "findings_by_severity": {},
+          "advisories": 0,
+          "module_tier_counts": {
+            "kernel-pure": 2,
+            "compiler-trusted-direct": 0,
+            "compiler-trusted-transitive": 0
+          },
+          "module_tier_pct": {
+            "kernel-pure": 100.0,
+            "compiler-trusted-direct": 0.0,
+            "compiler-trusted-transitive": 0.0
+          },
+          "headline_anchors": 19,
+          "headline_direct": 0,
+          "headline_transitive_possible": 0,
+          "headline_refuted_pure_kernel": 0,
+          "headline_clear": 0,
+          "headline_missing": 19
+        },
+        "methodology": {
+          "comment_and_string_stripping": true,
+          "attribution": "nearest preceding declaration header; `attribute [...] g` re-attributed to g",
+          "blast_radius_bound": "module-import closure is an OVER-approximation of proof dependency; `transitive-possible` means 'not ruled out by imports', never 'does depend'",
+          "not_covered": "sorry/sorryAx contagion (axiom-contagion.py), project-axiom stratification (axiom-stratification.py), `partial def` (kernel-opaque, deliberately excluded)",
+          "suppression": "compiler-trusted-by-design"
+        }
+      }
+    },
+    "degenerate-witness": {
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-26T21:33:20.868013+00:00",
+        "root": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "registry": null,
+        "mode_a_findings": [],
+        "mode_b_findings": [],
+        "registry_violations": [],
+        "stats": {
+          "files_scanned": 2,
+          "done_theorems_scanned": 71,
+          "open_sorries_checked": 0,
+          "registry_entries": 0,
+          "registry_missing": true,
+          "sorry_db_loaded": false,
+          "stub_structures": [],
+          "stub_types_resolved": {},
+          "mode_a_count": 0,
+          "mode_b_count": 0,
+          "registry_violation_count": 0,
+          "mode_b_critical": 0
+        }
+      }
+    },
+    "construction-tautology": {
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-26T21:33:20.878766+00:00",
+        "root": "/home/mischa/.codex/free-scalar-locality-fourier-extension-attempts/scan-input",
+        "undisclosed": [],
+        "disclosed": [],
+        "stats": {
+          "files_scanned": 2,
+          "proof_decls_scanned": 76,
+          "definitional_closures": 1,
+          "excluded_unfolding_lemma": 1,
+          "excluded_interface_lemma": 0,
+          "excluded_numeric_or_nonlocal": 0,
+          "excluded_low_locality": 0,
+          "suppressed": 0,
+          "by_closer": {
+            "simp-local": 1
+          },
+          "interface_lemma_examples": [],
+          "undisclosed_count": 0,
+          "disclosed_count": 0,
+          "total_findings": 0,
+          "disclosed_ratio": null,
+          "undisclosed_high": 0,
+          "undisclosed_by_scope_module_disclosed": 0,
+          "top_files": []
+        }
+      }
+    }
+  }
+}

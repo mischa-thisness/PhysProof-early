@@ -1,0 +1,46 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-27T21:32:15.862232+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-compact-smearing-approximation-2026-10-26",
+  "base": "d0b9d7d88fc28ab558130d6efda26f6616be8e73",
+  "sources": {
+    "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean": {
+      "sha256": "077e185f06fdf5c83a4ff55da1054a7c0f39bf58f1e574452fc09fc1276234d0",
+      "lines": 281
+    },
+    "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean": {
+      "sha256": "f399a5399e726e6baa360be37623def2727dd849538aae4b7f34ca95d08e757f",
+      "lines": 272
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean": {
+      "sha256": "fb4462fc0b6e5944e8111c5ecdc6aa8558b27766d19aa57570f6d83861eca9c4",
+      "lines": 380
+    }
+  },
+  "validation_sha256": "37cdc34cc8828fa23733009d7aaea283aa64b54a9046be0eb4909f9cdaa9d542",
+  "result": "PASS",
+  "source_review": "Read all 933 lines in the three frozen modules and checked actual predecessor Stone-series, particle-cutoff, mass-shell restriction, local-algebra and dense-isometry APIs. A single fixed smooth bump is dilated; all derivatives of the error vanish locally inside the inner ball. Outside the ball, an extra polynomial Schwartz weight earns the inverse-radius factor through the full Leibniz bound, yielding convergence in every Schwartz seminorm. Support is preserved in arbitrary original regions, and compact input is eventually exactly unchanged. The actual Segal field is bounded and real-linear on the existing closed finite-particle cutoff; its iterates are continuous in smearing. The actual Stone series has a uniform summable binomial-geometric majorant on norm balls at a genuinely common time interval. Density plus isometry gives completed-Fock continuity and finite subdivision of the actual group law covers every real time. The physical source identifies the actual public mass-shell L2 class with continuous Schwartz-to-Lp, not a proxy map. Actual unitary generators and finite ordered words use a common bounded subregion; their adjoints reverse the product and the proof tracks both strong limits. Norm one is earned using the unit vacuum, and inverse identities are established in the actual generic Segal group. The constructed compact cosine mode gives nonzero shell and fixed-time vacuum motion, avoiding an assumed inhabitation witness. The result covers finite words, not arbitrary norm-closed algebra elements or operator-norm convergence. Two theorem-local transparency options reconcile actual inherited instances without changing resource or trust settings.",
+  "verified": {
+    "input_sha256": 136,
+    "compiler_artifact_sha256": 9,
+    "evidence_sha256": 14,
+    "exact_base_and_current_files": 2766,
+    "complete_attempts": 19
+  },
+  "strict_guards": 87,
+  "printed_standard_closures": 14,
+  "clean_dependency_pins": 10,
+  "inherited_warnings": 1056,
+  "inherited_admission": "Reconstruction.lean:2068 retained; full environment is not claimed pure.",
+  "scan_adjudication": "Seven zero scoped scans; three low-confidence unused-hypothesis findings are false positives because gcongr consumes hf/ht in series_bound, linarith consumes hf in uniformRadius_le and positivity consumes hR in uniformRadius_pos. The raw findings are retained. Scoped missing headline anchors do not establish global trust purity.",
+  "limits": [
+    "No old axiom or source modified; no signature weakened.",
+    "Actual full Schwartz cutoff convergence, L2 shell restriction continuity and actual all-time smearing strong continuity are earned.",
+    "Every finite word of actual generators has norm-one unitary approximants in a bounded subregion of its original arbitrary region; strong and star-strong limits and actual coefficients are proved.",
+    "Zero, compact eventually-exact, nonzero actual shell and actual fixed-time vacuum-motion controls are included.",
+    "All-operator norm-controlled strong approximation and the proposed four-exponential factor4/two-operator factor16 transfer remain unproved.",
+    "The geometry-independent bounded-region majorant, original unrestricted-region HK and generic OS remain open.",
+    "Incremental targeted private wrapper build, not cache-free clean replay. The named Claude integrator owns canonical integration, validation and publication; root coordinates worker review/submission."
+  ],
+  "method": "Read-only full source and selected API review, independent exact-current/base hash checks, dependency pins, retained attempts and raw closure verification. No duplicate compile or external-kernel/full-replay claim."
+}

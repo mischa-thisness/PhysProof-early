@@ -1,0 +1,93 @@
+{
+  "source_sha256": "b55a2a230bb496da6e30bc42ff23e0e443565f4b574118805ca17cc192d65418",
+  "scope": "All findings retained and adjudicated individually; no suppression or scanner bypass. Seven other scans have zero findings.",
+  "findings": [
+    {
+      "scanner": "construction-tautology",
+      "name": "zero_generators_static",
+      "severity": "informational",
+      "disclosed": true,
+      "decision": "Retain. Zero Hamiltonian is a disclosed boundary check from exponential zero, not the nonzero-generator proof or opaque axiom discharge."
+    },
+    {
+      "scanner": "conjunct-dependence",
+      "name": "example_null_event",
+      "strength": "weak",
+      "pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "ketMass (![0, 0, 1] : Fin 3 \u2192 \u2102) = 1",
+          "text_j": "clockMass exampleState (evolution exampleClockH t *\u1d65 ![0, 0, 1]) = 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`clockMass` (conjunct 2) is defined in this file and its body mentions `ketMass` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "clockMass exampleState (evolution exampleClockH t *\u1d65 ![0, 0, 1]) = 0",
+          "text_j": "normalizedConditioned exampleState (evolution exampleClockH t *\u1d65 ![0, 0, 1]) = 0",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`normalizedConditioned` (conjunct 3) is defined in this file and its body mentions `clockMass` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "decision": "Retain. These are deliberately related conclusions of an actual control. No logical independence of conjunction components is advertised."
+    },
+    {
+      "scanner": "conjunct-dependence",
+      "name": "product_static_readout",
+      "strength": "weak",
+      "pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "clockMass productState (evolution exampleClockH t *\u1d65 ![1, 0, 0]) = 1",
+          "text_j": "readoutProb productState (evolution exampleClockH t *\u1d65 ![1, 0, 0]) ![1, 0] = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`readoutProb` (conjunct 3) is defined in this file and its body mentions `clockMass` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "decision": "Retain. These are deliberately related conclusions of an actual control. No logical independence of conjunction components is advertised."
+    },
+    {
+      "scanner": "conjunct-dependence",
+      "name": "constraint_needed_for_readout",
+      "strength": "weak",
+      "pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "clockMass unconstrainedState (![1, 0, 0] : Fin 3 \u2192 \u2102) = 1",
+          "text_j": "readoutProb unconstrainedState (evolution (0 : Matrix (Fin 3) (Fin 3) \u2102) (Real.pi / 2) *\u1d65 ![1, 0, 0]) plusKet = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`readoutProb` (conjunct 3) is defined in this file and its body mentions `clockMass` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "decision": "Retain. These are deliberately related conclusions of an actual control. No logical independence of conjunction components is advertised."
+    }
+  ]
+}

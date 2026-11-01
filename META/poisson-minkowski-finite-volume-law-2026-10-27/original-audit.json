@@ -1,0 +1,30 @@
+{
+  "base": "28873e059a170036214b2546e565e0f22f4cd9d5",
+  "records": [
+    {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "sprinklingExpectedCount",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  theorem sprinklingExpectedCount: no recorded attempts\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rg",
+        "-n",
+        "SprinklingExpectedCountHolds|sprinklingExpectedCount",
+        "PhysProof",
+        "--glob",
+        "*.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "PhysProof/Axioms/MathLibDebt.lean:1414:    \"SprinklingExpectedCountHolds.placeholder\",\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:235:opaque SprinklingExpectedCountHolds : Prop\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:236:axiom SprinklingExpectedCountHolds.placeholder : SprinklingExpectedCountHolds\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:241:`SprinklingExpectedCountHolds`. -/\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:242:theorem sprinklingExpectedCount : SprinklingExpectedCountHolds :=\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:243:  SprinklingExpectedCountHolds.placeholder\nPhysProof/Foundations/Pregeometry/Sprinkling.lean:329:assert_no_sorry sprinklingExpectedCount\nPhysProof/Foundations/Pregeometry/PoissonCount.lean:36:opaque `SprinklingExpectedCountHolds` in `Sprinkling.lean`, whose statement must\n",
+      "stderr": ""
+    }
+  ],
+  "prior_work": "Exact reviewed FirstMoment predecessor plus the actual bounded joint-count and global measure-law chain; absence of an attempt-log row for the public opaque wrapper does not erase that construction history."
+}

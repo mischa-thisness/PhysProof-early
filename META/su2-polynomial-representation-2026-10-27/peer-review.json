@@ -1,0 +1,33 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-27T21:50:17.931241+00:00",
+  "result": "PASS",
+  "source_sha256": "e9876a932629f8dd86bbdb95f0982d3bfd257d527a18ade9bd6a2eefaf5eacfc",
+  "validation_sha256": "93259efecccce508b430a37a99bd330b82056a3500489ff5c5fc7be8bc72d08c",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-representation-2026-10-27",
+  "source_review": "Read all580 lines and the native SU2 subtype/group definitions, circle/central/Pauli elements, existing SpinVec carrier, homogeneous-polynomial and inner-preserving-isometry APIs. Exponent degree, injection and exhaustive recovery yield a true monomial coordinate equivalence and actual finite rank. Matrix-column substitution has the correct multiplication order; degree1 recovers native action. The actual native topology gives coefficient and joint continuity. Full circle weights and central parity are earned. Degree2 normalization is sqrt2 times the middle monomial. The explicit singlet-triplet linear transform has a proved inverse and preserves the standard complex Hilbert inner product; its intertwining statement quantifies over every native SU2 matrix and the actual product-coordinate action, whose pure-tensor compatibility is proved. The nonzero invariant singlet and moved triplet are nondegenerate controls. The universal coordinate-permutation counterexample compares the actual quarter-turn zero diagonal coefficient with the invariant singlet coordinate. No arbitrary permutation is confused with a Clebsch-Gordan intertwiner. The current actual circle weight agrees with existing descending twiceMagWeight convention; the older ascending convention is explicitly separate in SU2Irreps. All-degree unitarity and irreducibility remain unproved and unclaimed. No original opaque proposition is assumed or reinterpreted.",
+  "verified": {
+    "input_sha256": 44,
+    "compiler_artifact_sha256": 16,
+    "document_sha256": 9,
+    "exact_base_current_files": 2660
+  },
+  "manuals": 12,
+  "dependency_pins": 10,
+  "complete_attempts": 9,
+  "gzip_roundtrips": 27,
+  "guards": 79,
+  "printed_closures": 10,
+  "build_jobs": 8294,
+  "inherited_warnings": 533,
+  "inherited_admission_warnings": 2,
+  "own_diagnostics": 0,
+  "scope_limits": [
+    "No all-degree irreducibility, all-degree unitary normalization, or general Clebsch-Gordan decomposition.",
+    "No use of an opaque irreducibility, Clebsch-Gordan or smoothness premise. Original SU2Irreps and other foreign-owned interfaces are unchanged.",
+    "The new action is continuous; no global smoothness theorem is claimed.",
+    "Zero original axioms removed. This is a constructive prerequisite for a later all-spin decomposition and separately reviewed interface migration.",
+    "Private targeted incremental wrapper build and strict named declaration closures; no independent cache-free kernel replay, canonical integration or publication claim."
+  ],
+  "method": "Read-only independent mathematical/API and source-bound evidence review. No author-source edits, build rerun, external-kernel replay or canonical integration."
+}

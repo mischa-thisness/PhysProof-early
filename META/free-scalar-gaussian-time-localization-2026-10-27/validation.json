@@ -1,0 +1,1067 @@
+{
+  "schema_version": 1,
+  "author": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "session_id": null,
+  "task": "free-scalar-gaussian-time-localization-2026-10-27",
+  "base_commit": "7269247a1630a342ce28c62d43066f39283b11d9",
+  "dependency": "Exact independently reviewed, signed and submitted actual KG regularization 7269247a1630a342ce28c62d43066f39283b11d9, explicitly authorized as the dependent predecessor.",
+  "branch": "codex/free-scalar-gaussian-time-localization-2026-10-27",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-gaussian-time-localization-2026-10-27",
+  "sources": {
+    "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean": {
+      "sha256": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802",
+      "lines": 414
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean": {
+      "sha256": "563ef9342fcefd0d71646e9af884aee9c2cf414ceeddaa0ca7ec31ded6898162",
+      "lines": 474
+    }
+  },
+  "build": {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "20",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+    "started_at": "2026-10-28T00:48:45.429255+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 10.419180626000525,
+    "source_sha256": "563ef9342fcefd0d71646e9af884aee9c2cf414ceeddaa0ca7ec31ded6898162",
+    "log_sha256": "f6ce047073dda7f69d7fce61e46562b0901ae5a2667878f4b06114890a9e6a79",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization"
+    ],
+    "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-20.log",
+    "tracked_log": "META/free-scalar-gaussian-time-localization-2026-10-27/build-final.log",
+    "reported_jobs": 8417,
+    "source_snapshot_unchanged": true,
+    "compilation": "Generic final source compiled in attempt17; actual final source compiled in attempt20. Every complete attempted source, then-existing module snapshot, raw log and terminal receipt is retained. Exact reviewed predecessor artifacts reused incrementally.",
+    "resource_limits": "Inherited actual CPU affinity 22-23 throughout. LEAN_NUM_THREADS=2 is an environment setting, not proof of a thread count. Affinity is a CPU cap, not an exclusive reservation. All failed/successful diagnostics and their complete source snapshots and terminal receipts are retained."
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex GPT-6 analytic proof worker",
+    "PHYSPROOF_SESSION_ID": null,
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-gaussian-time-localization-2026-10-27",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_QUIET": "1"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "input_sha256": {
+    "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+    "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean": "26fd71b544df215afa49cf516f58ea7bbd991d58e3fcaece9085084083d23fe6",
+    "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean": "56fb7ac2f25e1ed5dafef13253c577dbc31d7f54e5361e8d47166dd9d1191aad",
+    "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean": "5df867da792ad96abbc800fd761829861f42bdc70e94de081c6c58fe99d83daa",
+    "PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean": "475b94dfb56d93f19bcb4e2ae3227bc12a8f3abb8a37592590df1d2a365aac29",
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f",
+    "PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean": "e5ba4e4f25e3772dcc642e424f43739c2bf868a2f84ebff73fec716307e2a39c",
+    "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+    "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean": "077e185f06fdf5c83a4ff55da1054a7c0f39bf58f1e574452fc09fc1276234d0",
+    "PhysProof/Analysis/Distribution/SchwartzSpace.lean": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+    "PhysProof/Analysis/Distribution/TemperedDistribution.lean": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": "3141188fc9ae6e34ff3f6d3ddb47e190bd120964da6fbc9a7b52aacf793f3e6d",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+    "PhysProof/Analysis/MargolusLevitinBound.lean": "9bcdaba17dd4d7306a6c747744aa7868705678323db19c0eede1a852cd45e49d",
+    "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802",
+    "PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean": "33b0710b94fe09c869c96fbf70debcaeaa1ba27fdbe2c3916be892d0e73ccb08",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean": "b38a673dd20ee051cb7d85216e298467a3e918f19bf9506e3fb10ce97b1f219b",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4SubspaceInvariance.lean": "0f73f52eb2148b766d4f1c822898774b036562751f1b86389fd53836a7b3187d",
+    "PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean": "aefd4a83b55b40be98461d83429a141fbf1b4db04059e8ef9c865ce3d629f7c3",
+    "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+    "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean": "09b3bd420ee66fa6fffd93cc9da2105103a225914d694ce7e4a3ac83f90b48fe",
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelCalculus.lean": "8b3378827f4b7fc3d05959c4d71b7768c4e0fd0523cee18401c8809061c38708",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelPVM.lean": "c85072b9ae56696f7389c151eb0e0b8eaca493f193118ad9060584c33faa1938",
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean": "de994515d5c8028981f255aad4faab785ade24d454fcde8cfb7da01de8ddb2f8",
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": "6d7fa9fb669d833a4bf84e1094db69fe6f9738ed4cf4aa432abc85c18dcf65e7",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean": "9cc307e63a988c7e4ee30ec213eb245dcb9b0e2ad1ef5963cf35a6c466476f29",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    "PhysProof/Analysis/UnboundedOperator/Basic.lean": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": "ffc6151079c2ca7c8412008f82323a754af896d50f6315d64ae8a6a63677ffe2",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVMInvariantSubspace.lean": "06221fd56e8cda0f2a02ea2bead142d58aa0b438d29e18dd094ace9b7602af72",
+    "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+    "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean": "e3a3de1f09a50636de1abfcd57ea848309e02e4e0cd2ad6959afce2410b40b28",
+    "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean": "3518e661111fd7a7e09db0a60debbdd24420bcfbdb44be03e9a57f8b5a982025",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean": "d2b958022393c78735e74c3cf525a33bb99ec2b1c247111336c01a98e0c17b08",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean": "3774212232020d2d7bcab88db438acab36885aac51cc86433dec01e0d2f3217d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean": "35cb899c460a0f709e3e2ce77cfda441447be0a4396433ca21528011ca35a417",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean": "4417c7fd806cf11a696e68cb035ea0a691c868a6966e6a526985a0e20cf1d506",
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": "3dcc826795e3a5ffa7f1b260353a4a53690051e0f1e5b3355c4455657b070839",
+    "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": "487d553ec4d445776fe73fd29347c9201999a823f61988ba48a00ca34f18b7d6",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+    "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": "47fff8a9960e3437ddc393e0831a47d8bb71c24ceda6ad905b2cb94cefcb5e97",
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean": "ffce8f2422325c825ea673eda07584383d786f5bfcc7974120f37e185156e188",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": "01ba74aa3efb5908549709b044c53e6591ed34e9d427e9bdff90d3e7a4c04ed4",
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+    "PhysProof/Axioms/MathLibDebt.lean": "b6be1206fd54a9e988e65d2ea4df9d5b50e37bd6386b03e0949d15ce2e6564eb",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Foundations/PhysicalConstants.lean": "a3e5786505f92504b61913e7fefd2dd44f2c4c4bda9c043133c0993eb7de5ac2",
+    "PhysProof/Foundations/Units.lean": "98fa13e39e15d1f231f3805d86dd653530586469bbe95f69c3a3619b23d50bbc",
+    "PhysProof/Linter.lean": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+    "PhysProof/Mathlib/HilbertTensorProduct.lean": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+    "PhysProof/Mathlib/IteratedTensor.lean": "8b971b912e1c55af5da86449fe848c4a1dc9eb3605df4d3c3593dd4e899c440a",
+    "PhysProof/Mathlib/LpSeparable.lean": "c5546c8da903e15e6ec0588432ab9eb002e36d5165c5d2cf8a412827b04b53f7",
+    "PhysProof/Mathlib/PermanentPosSemidef.lean": "410ba0cb1adb2f1b7a17361bde33b8fc78631642d7cada6621d502ae76b2aea9",
+    "PhysProof/Mathlib/SymMapDescent.lean": "8590c7d359e460e614569cc94c7874993406b8add692746a5303772efc490abd",
+    "PhysProof/Mathlib/ULiftInnerProduct.lean": "6179984f2abf12100ba691153eb3cd47d2ae1429de3f99d6830dde28fec73fd0",
+    "PhysProof/Physics/QFT/Axioms/CausalStructure.lean": "956bb3f5fffc186a426398166cb2656abf42529fdc123f9309b1ba12dcb236f3",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": "fb6137f654fd1d846db839e6589ea5349a724000c8cde150f28eda11c13164ec",
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+    "PhysProof/Physics/QFT/FreeField/FockCyclicity.lean": "96187f60e4168872807435043ea960c0419f3af49baacbda9967263e99663b45",
+    "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean": "5b763781fc8e2cab43eb1780aa128ebb3736db822fea3733d4a9cb9d154bce8a",
+    "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean": "88ecb81fc416d804d461a0b345573a3f4b458b3729d4f9da907f2a42f065e58a",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+    "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean": "b4ea0da0153e39179ac90e7164c5617c96208e76f2a8ffeffa5feeac6e4fe522",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean": "0c4f9862fcbb2b5b78f08f1ccae862b9a8f652f5f8d685d8f16e018d2e8bebcb",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean": "fb4462fc0b6e5944e8111c5ecdc6aa8558b27766d19aa57570f6d83861eca9c4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean": "3c219d0992e2c69689e20923f9f278e2ebb4d17a94fa928684893242a75e15a0",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean": "3d382158ac3c9e3612b037e0b0ac0b0d17b0a5316f8bfa3256d63adf7bb8ffdd",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean": "7347b09719f7a593fedc5308346bfe5ca874843397c4808a5535044517d8e7cc",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean": "563ef9342fcefd0d71646e9af884aee9c2cf414ceeddaa0ca7ec31ded6898162",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean": "2272583ef6ba7ec933367b6b0bc33d3b75e9c381a62103b0ee138a8ae1575ce3",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean": "f68355c1c584b234c2217d9232e5988e7e75e2550b074d74828665eb415644eb",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean": "1cbeffa6da791bb4bc796c4b3af7b5b1e69c78753b8311a70d28cf80b1c9fc71",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean": "c5c846289d785d0e4c5d31b2f3cd99950f67871adec83660a6ee9ded26257cde",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean": "9941df318356158ddea26a00685837cc05ac1a397a1384f5007942cec7a4d898",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean": "bbc4cf6fc5b9a75f26dc92c0e0257a0193c0c262d05f2a2daeb0b3f9e047e9a9",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean": "e016a514c8c4d473ef75021d1206e1bb34e7ac5aba91997b0c32c22839b86806",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean": "2deab88e0f9bb81c6ac77223fa6c60922efde967d3cddb77b32ee4fbf934c818",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean": "c3af0668708529d12cab922abac064ff514706b5c4425189090f726c7821ee1f",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean": "f28f999c389eaa4e3ccfd0ce623171abd97a61a12df7295e9da5aa5c739a031d",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean": "f728e48e77bac2ccb1d31e41f9a848a65360f842d1919657ef6a9d7c0301faea",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean": "25de005c211962a64d77929ce47560c2ae8d7e0c37dcfee4cbe0e3efbbfc10ce",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean": "de2db85c6dbc544854c19cadc981b88afaff755fe2b09a1ca47e8c90b319a3c4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean": "48299ddd08cfefccae2b429f2da40d1df76a195d495f1134823755ccd160190c",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean": "2985334e1602a92a2564f4bb5133d7c7e0387db2b281db16eb4e1f22873b21bb",
+    "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+    "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean": "533dd74f37a34b6f380dc8e037d0686ba48d021f36021e4fdb6d5660481c5953",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean": "b163194c43657459395c33ea28cd8ce65c0a61417b6c16f1a70fce88e270528d",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean": "b27e36ebbebdb3a61d3a0098468b5ac181e1984c775ae54bd51c9213f7e33406",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean": "09aa2f290138e23a4f78866a00498fd15c598cf821f079664ff0136b1723f281",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean": "f399a5399e726e6baa360be37623def2727dd849538aae4b7f34ca95d08e757f",
+    "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean": "c0e26ab69f54e7a33628f26b35f029371df1608b7e99e10528f59df890e82761",
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+    "PhysProof/Util/AssertNotAxiom.lean": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    ".lake/packages/mathlib/Mathlib/Probability/Distributions/Gaussian/Real.lean": "95306a668938bfc85e0435c20c752df5d094eb6878c98fd4a15db2f82422aae8",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean": "b3dda09a7ef5278933c724af2e98f44689f36d5581dcf6e4d5ca2bd45a569e82",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Basic.lean": "5b95dccc6230b9251744b12292942814523bf36b7cb41bd50c31d00a99296f3e",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Laplacian.lean": "71514e153f8b99cf6f1ce177907898de85ae1fad0b03bf44f4dabd00b8111bda",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/Basic.lean": "b1abfd5f8861ac0fde77577d6fbe1207b2bdc8f4410b07764a2a781d2b63726b",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/FiniteDimension.lean": "ce33632137e73c531192f7f39477235f6787be5c6bea928f18f0f5d0ddd6432f",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/L2Space.lean": "e8b42a41614c048a74a5916a1f071ad129cdc4b35a3ac8721c8b30fab5464821",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean": "2eda0159075c46ae2a6df002e95cf42ef89ddcefe2fb1fa3ba53c5b3ec57e5fc",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/Complete.lean": "0e5c055f4d88ea357090fe64aa96008f78bedb21072e0fa4214dc4dff678e13b",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean": "e849c1fa8b9b499c93dada90025449c07d1b07126edd80f05f5c456b27ffc652",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean": "b9175c737ba9ee1a56ef9a7348533e4580e5f7ac1a68abff71312b004f8ad551",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean": "4dc36ae7494b92edcc5dd4decfdebb1a6d511c7c51eb089f10a129120c5f3694",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean": "967aff89500aeff8a1a94358c79bb3200c4e77bdfabe1e6481d2beeda67f6191",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/MeanInequalities.lean": "5c3e2095f3109cc7f2c392384a7a82ccb176a9c6ac92ead8c9f36f6abd7d2bb7",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Support.lean": "db4442cb4705fec80f4604cb5ed90c1f0c6edf4fd5ca33f0ffab0f30d0eaf041",
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Analysis/Measure/GaussianTimeLocalization.olean": "41e1967dbc6ba8aa83b4535d3a59444be635a6d6af12979eb1a492e72e2efea6",
+    ".lake/build/lib/lean/PhysProof/Analysis/Measure/GaussianTimeLocalization.ilean": "83d8eca9e058a190acf3ef1786745664bfa261a7cb6ce510737d94e62d3c7ae0",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.olean": "8aee78fc1b05c3615c79fc7532e7c1c93fd4234a7103c28490c2b40040a18651",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.ilean": "abe5b156a9801faf6b8937855ce883d1306400a783b92b4272c4459c12a8fa8a",
+    ".lake/build/ir/PhysProof/Analysis/Measure/GaussianTimeLocalization.c": "49242f1bfba83c67fd44e12797f20306fe7ea44de35498dd5a6f970d88003e65",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.c": "860a1f587b1cc0d34777c2def4ad4d6337728cd5c13f842ff7c8c533ec44689f"
+  },
+  "pure_kernel_guards": {
+    "GaussianTimeLocalization.lean": [
+      "kernel",
+      "kernel_apply",
+      "kernel_pos",
+      "kernel_nonneg",
+      "continuous_kernel",
+      "integrable_kernel",
+      "integral_kernel",
+      "kernel_split",
+      "kernel_gap_bound",
+      "gaussian_tail_bound",
+      "norm_toLp_sq",
+      "integral_mul_sq_le",
+      "weighted_integral_sq_le",
+      "tail_leakage_bound",
+      "leakageBump",
+      "leakageBump_zero_near",
+      "positive_leakage_control",
+      "cutoffConvolution_zero",
+      "cutoffConvolution",
+      "separated_cutoff_L2",
+      "kernel_fourier_angular",
+      "kernel_fourier",
+      "gaussian_dominated_L2"
+    ],
+    "FreeScalarGaussianTimeLocalization.lean": [
+      "damping",
+      "damping_pos",
+      "damping_le_one",
+      "continuous_damping",
+      "damping_zero",
+      "damped_memLp",
+      "dampedVector",
+      "dampedVector_ae",
+      "dampedVector_norm_le",
+      "dampedVector_zero_width",
+      "shellPhase",
+      "shellPhase_norm",
+      "shellPhase_time_sub",
+      "gaussianFourier",
+      "gaussianCoefficient",
+      "gaussianFourier_eq_damped",
+      "coefficientFourier_bound",
+      "gaussianFourier_integrable",
+      "gaussianCoefficient_eq_damped",
+      "contDiff_gaussianCoefficient",
+      "gaussianCoefficient_kleinGordon",
+      "damped_difference_norm_sq",
+      "dampedVector_tendsto",
+      "regularizedCoefficient_sub",
+      "gaussianCoefficient_error_bound",
+      "gaussian_error_tendsto_zero",
+      "gaussian_cylinder_leakage",
+      "gaussian_cylinder_leakage_scaled",
+      "positive_mode_survives",
+      "gaussian_zero_vector",
+      "gaussianCoefficient_integrable",
+      "gaussianCoefficient_bound"
+    ]
+  },
+  "guard_count": 55,
+  "anonymous_local_instance_count": 0,
+  "printed_axiom_closures": {
+    "PhysProof.GaussianTimeLocalization.positive_leakage_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GaussianTimeLocalization.tail_leakage_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GaussianTimeLocalization.separated_cutoff_L2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GaussianTimeLocalization.kernel_fourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GaussianTimeLocalization.gaussian_dominated_L2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GaussianTimeLocalization.gaussian_tail_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GaussianTimeLocalization.weighted_integral_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarGaussianTimeLocalization.positive_mode_survives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarGaussianTimeLocalization.gaussian_cylinder_leakage_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarGaussianTimeLocalization.dampedVector_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarGaussianTimeLocalization.gaussianCoefficient_error_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarGaussianTimeLocalization.gaussianCoefficient_kleinGordon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarGaussianTimeLocalization.gaussianFourier_eq_damped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarGaussianTimeLocalization.dampedVector_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "existing_tracked_lean_count": 3000,
+    "existing_PhysProof_lean_count": 1075,
+    "config_count": 4,
+    "changed": [],
+    "exact_base_git_blob_equality": true,
+    "baseline_path": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/baseline.json",
+    "baseline_sha256": "6881e1b4daefb226816d0e0e6cbfb43eca6c5178aa8380cf8f1cf49601bc7dfa",
+    "tracked_baseline_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "6141b2bd88a1c0c0d41d19d1c000620a454d77f522ffee55b706f37832ba5342"
+  },
+  "warnings": {
+    "own": [],
+    "inherited_count": 1067,
+    "inherited_sorry_warnings": [
+      "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+    ],
+    "panic_headers": []
+  },
+  "session_record_check": {
+    "status": "not_applicable",
+    "explanation": "Explicitly unassigned investigation. No session number borrowed, session record check/emitter/global lifecycle invoked, or canonical continuity written."
+  },
+  "attempts": [
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "01",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:25:15.183184+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 3.803776011000082,
+      "source_sha256": "ab0e39eeb4f5c5e071388e6eb5b9b2905479d12c38a35cc1dcbb9fe475a88be1",
+      "log_sha256": "487c8ec902da7ffbc57d859fb66bb5fe35ec111a1a3c410b729ec94c51e5fb8d",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-01.json",
+      "terminal_receipt_sha256": "25f138e534b54dfd4b0516f72093800b13b57607067ba62451f5a2496029d503",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-01.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-01.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-01-GaussianTimeLocalization.lean": "ab0e39eeb4f5c5e071388e6eb5b9b2905479d12c38a35cc1dcbb9fe475a88be1"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-01.json",
+      "tracked_terminal_receipt_sha256": "25f138e534b54dfd4b0516f72093800b13b57607067ba62451f5a2496029d503",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-01-GaussianTimeLocalization.lean": "ab0e39eeb4f5c5e071388e6eb5b9b2905479d12c38a35cc1dcbb9fe475a88be1"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-01.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-01.log.gz",
+      "tracked_raw_gzip_sha256": "655fd66f5903fe06522e6b8f6694ecf00b1e48692c6da38cef995ad6830916d9"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "02",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:27:53.738181+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 8.445266736000121,
+      "source_sha256": "57294b54bdbe5c54c39f168e3b4e655dba6892c52d8620fcc9b0b5741fa91152",
+      "log_sha256": "504e3b7ea595d1da21e2cd2f55a8ba5fd216e6a80efaadc0c34a415979c9fccf",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-02.json",
+      "terminal_receipt_sha256": "dde42e27938cf513b1cf881ca18265a3330edc37508e709865066ad0101b806d",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-02.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-02.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-02-GaussianTimeLocalization.lean": "57294b54bdbe5c54c39f168e3b4e655dba6892c52d8620fcc9b0b5741fa91152"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-02.json",
+      "tracked_terminal_receipt_sha256": "dde42e27938cf513b1cf881ca18265a3330edc37508e709865066ad0101b806d",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-02-GaussianTimeLocalization.lean": "57294b54bdbe5c54c39f168e3b4e655dba6892c52d8620fcc9b0b5741fa91152"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-02.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-02.log.gz",
+      "tracked_raw_gzip_sha256": "eb39ca9f642c56240a316fabf52d09e7e692e9c33b8a555203240955ca3fffa9"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "03",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:28:36.110749+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 4.076397999000619,
+      "source_sha256": "e608cf2c5fa9ff4dd698de61aaf61b3382848aafecffcb1a71c3e9d50990d7bd",
+      "log_sha256": "29c40b4192be1249fe2040b2d5ee472f9a983b4cba819ab899eeade7f2f621f6",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-03.json",
+      "terminal_receipt_sha256": "b62a98e71d71bb426f025233cdfbbd5a9ecb8af91c762d9038287a5513abcffd",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-03.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-03.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-03-GaussianTimeLocalization.lean": "e608cf2c5fa9ff4dd698de61aaf61b3382848aafecffcb1a71c3e9d50990d7bd"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-03.json",
+      "tracked_terminal_receipt_sha256": "b62a98e71d71bb426f025233cdfbbd5a9ecb8af91c762d9038287a5513abcffd",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-03-GaussianTimeLocalization.lean": "e608cf2c5fa9ff4dd698de61aaf61b3382848aafecffcb1a71c3e9d50990d7bd"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-03.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-03.log.gz",
+      "tracked_raw_gzip_sha256": "7fed818a9475ce4f3824d7fcbc334cbb79e9389a79229b5c8b2ff8ebb38af5c3"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "04",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:30:18.326167+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 5.917737096000565,
+      "source_sha256": "3caca81a50b828527c65efb86b2b2262e20d70c766c5a53324dff62e05adc2df",
+      "log_sha256": "257866c22ecb705beeded95952c10a16933b9d2844aa965cd70c313d1710d19e",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-04.json",
+      "terminal_receipt_sha256": "7775edb580ce9d409ac401882dba18e110f33082b71e62e6f3f96a957aba5472",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-04.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-04.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-04-GaussianTimeLocalization.lean": "3caca81a50b828527c65efb86b2b2262e20d70c766c5a53324dff62e05adc2df"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-04.json",
+      "tracked_terminal_receipt_sha256": "7775edb580ce9d409ac401882dba18e110f33082b71e62e6f3f96a957aba5472",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-04-GaussianTimeLocalization.lean": "3caca81a50b828527c65efb86b2b2262e20d70c766c5a53324dff62e05adc2df"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-04.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-04.log.gz",
+      "tracked_raw_gzip_sha256": "30b2c3c358942fb10815eac2ba10037acda8410047bf5b009c22bbde48d8649c"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "05",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:31:43.631566+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 5.943522240000675,
+      "source_sha256": "c455f6ee6c9ee72d4399494325829b6faf8b58f1ff9553a198bbabdd0c081c65",
+      "log_sha256": "b5837a39a5396aec636c580e60bcd48fe33bd9306cf098f23131779dd9635355",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-05.json",
+      "terminal_receipt_sha256": "eaf0548f573471668495c48c28586e1d6f75d912c46acba243c698373715a837",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-05.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-05.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-05-GaussianTimeLocalization.lean": "c455f6ee6c9ee72d4399494325829b6faf8b58f1ff9553a198bbabdd0c081c65"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-05.json",
+      "tracked_terminal_receipt_sha256": "eaf0548f573471668495c48c28586e1d6f75d912c46acba243c698373715a837",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-05-GaussianTimeLocalization.lean": "c455f6ee6c9ee72d4399494325829b6faf8b58f1ff9553a198bbabdd0c081c65"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-05.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-05.log.gz",
+      "tracked_raw_gzip_sha256": "5a9783d4cd8793d59b30f9bd3f744103f01b8614b11fde0a0f6677f5e277cc1a"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "06",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:32:37.009117+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 5.393241896999825,
+      "source_sha256": "c341238bdcc74e5a58b53017982289b8e90949b995b5cd206691c3a9ab0f92f5",
+      "log_sha256": "6865c0e08ab2fab7c738a5f451812729213d3980555568c890a6b5cab7a735bd",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-06.json",
+      "terminal_receipt_sha256": "cc7f9bda4303ca2670a24098b2ef4af6dfe29b746705d6500f1008557deb3a22",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-06.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-06.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-06-GaussianTimeLocalization.lean": "c341238bdcc74e5a58b53017982289b8e90949b995b5cd206691c3a9ab0f92f5"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-06.json",
+      "tracked_terminal_receipt_sha256": "cc7f9bda4303ca2670a24098b2ef4af6dfe29b746705d6500f1008557deb3a22",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-06-GaussianTimeLocalization.lean": "c341238bdcc74e5a58b53017982289b8e90949b995b5cd206691c3a9ab0f92f5"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-06.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-06.log.gz",
+      "tracked_raw_gzip_sha256": "82f1eb60383f2af68cc6a63e7f3094bc16c002b2eb65fdaf786f941c876b6899"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "07",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:33:23.813057+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 4.522747921999326,
+      "source_sha256": "2fc6a679199d3274f5845bda82cb647a21272b8b693847116beb884ba6386e28",
+      "log_sha256": "55186adf8bbc1666131ab4a6f7af22bc5b6b10aedc1735cad26006e8c141521a",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-07.json",
+      "terminal_receipt_sha256": "4fcfb531ae56886eac46e9454e47067f466e58591cd4402850f6fa314db02715",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-07.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-07.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-07-GaussianTimeLocalization.lean": "2fc6a679199d3274f5845bda82cb647a21272b8b693847116beb884ba6386e28"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-07.json",
+      "tracked_terminal_receipt_sha256": "4fcfb531ae56886eac46e9454e47067f466e58591cd4402850f6fa314db02715",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-07-GaussianTimeLocalization.lean": "2fc6a679199d3274f5845bda82cb647a21272b8b693847116beb884ba6386e28"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-07.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-07.log.gz",
+      "tracked_raw_gzip_sha256": "b0b684d0ae3083b1d758b9449cf24162215d4c42f500800c387596a3704bd5f6"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "08",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:34:32.755191+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 6.132229975999508,
+      "source_sha256": "d96ed7fafc44bab95c29898cf7c2c13517581a6e1ec7c9cf618ff258461a2751",
+      "log_sha256": "f973e2aea09890f776ff39521c1c5df14cddc0582c6463acde6e42a8e24ee2aa",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-08.json",
+      "terminal_receipt_sha256": "30316404f9286d2825260940a9e30ebfe3f9a6c5ff9ae3a57e7fb7a15d2b1bc6",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-08.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-08.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-08-GaussianTimeLocalization.lean": "d96ed7fafc44bab95c29898cf7c2c13517581a6e1ec7c9cf618ff258461a2751"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-08.json",
+      "tracked_terminal_receipt_sha256": "30316404f9286d2825260940a9e30ebfe3f9a6c5ff9ae3a57e7fb7a15d2b1bc6",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-08-GaussianTimeLocalization.lean": "d96ed7fafc44bab95c29898cf7c2c13517581a6e1ec7c9cf618ff258461a2751"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-08.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-08.log.gz",
+      "tracked_raw_gzip_sha256": "ea59710907393039a3653704b5d509e4f9b6273cc27d2114722b30641dcbd519"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "09",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:35:08.519560+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 9.061371047000648,
+      "source_sha256": "8afddbfd719e7b5c5c4f0958b7f9fb3c0e2e86ca8105963589e34e3f2c933b85",
+      "log_sha256": "7b9df4fb9097ca76c350a4a3ecb04bae190736cdd2763268ff8a8caaba44b21c",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-09.json",
+      "terminal_receipt_sha256": "036e3a866443bfa393fd964234da376bb968611e80440041bcd438593065f183",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-09.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-09.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-09-GaussianTimeLocalization.lean": "8afddbfd719e7b5c5c4f0958b7f9fb3c0e2e86ca8105963589e34e3f2c933b85"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-09.json",
+      "tracked_terminal_receipt_sha256": "036e3a866443bfa393fd964234da376bb968611e80440041bcd438593065f183",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-09-GaussianTimeLocalization.lean": "8afddbfd719e7b5c5c4f0958b7f9fb3c0e2e86ca8105963589e34e3f2c933b85"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-09.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-09.log.gz",
+      "tracked_raw_gzip_sha256": "3e1b8557e06c373a3f91b2556e920cd9a24bb2e0a32b37865ff45b2165fffaac"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "10",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:36:03.586950+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 8.358224829999017,
+      "source_sha256": "5f5b29a07de18e89af85ba3946200311dc47e33940e378cc34ef96afebcb0ea2",
+      "log_sha256": "9a08139faf901dad0b7f2bfa1ab94fb4032cd57eadf519f52ad68d5603c6cbe5",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-10.json",
+      "terminal_receipt_sha256": "6266eec1595976d7c0759f93a2223077a7911f80cea1260c14f22cf9a0371781",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-10.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-10.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-10-GaussianTimeLocalization.lean": "5f5b29a07de18e89af85ba3946200311dc47e33940e378cc34ef96afebcb0ea2"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-10.json",
+      "tracked_terminal_receipt_sha256": "6266eec1595976d7c0759f93a2223077a7911f80cea1260c14f22cf9a0371781",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-10-GaussianTimeLocalization.lean": "5f5b29a07de18e89af85ba3946200311dc47e33940e378cc34ef96afebcb0ea2"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-10.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-10.log.gz",
+      "tracked_raw_gzip_sha256": "74004950fd06c762cc887273f86ae7d6635224e265f3ad245e3e045ceeb23832"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "11",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:36:45.575482+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 6.30003300700082,
+      "source_sha256": "599153bcf4ec6f4f9a833dd5220fa1e2ab36d6d33e8004d6e6e2d3a2326d1531",
+      "log_sha256": "ced5aac31853824a1c18951971c67f20deef17f82a27bc59a5ab3914c4dec282",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-11.json",
+      "terminal_receipt_sha256": "795a87cb899ca288eddb2405af4eabf43b5bcf36ab2dc5b35c5b07e683e5e724",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-11.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-11.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-11-GaussianTimeLocalization.lean": "599153bcf4ec6f4f9a833dd5220fa1e2ab36d6d33e8004d6e6e2d3a2326d1531"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-11.json",
+      "tracked_terminal_receipt_sha256": "795a87cb899ca288eddb2405af4eabf43b5bcf36ab2dc5b35c5b07e683e5e724",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-11-GaussianTimeLocalization.lean": "599153bcf4ec6f4f9a833dd5220fa1e2ab36d6d33e8004d6e6e2d3a2326d1531"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-11.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-11.log.gz",
+      "tracked_raw_gzip_sha256": "66195af20c1464defcc5c817e02daa2c8d213786f741f388835a78158d8714cf"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "12",
+      "leaf": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+      "started_at": "2026-10-28T00:37:22.671426+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 12.830452338001123,
+      "source_sha256": "cc70fefe6662e927d0a6cd8742e8fa3cb140a42bec2c66dbf6f43353d578a910",
+      "log_sha256": "39f810e4c25d0317d507274f8f5ef43ae7e60938f9adad89753a2cd12b0f8c3a",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-12.json",
+      "terminal_receipt_sha256": "eddd8a7b2026905325f8feca3c9dfa728bbfc067005b78db7b752c10f482e7df",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-12.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-12.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-12-GaussianTimeLocalization.lean": "cc70fefe6662e927d0a6cd8742e8fa3cb140a42bec2c66dbf6f43353d578a910"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-12.json",
+      "tracked_terminal_receipt_sha256": "eddd8a7b2026905325f8feca3c9dfa728bbfc067005b78db7b752c10f482e7df",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-12-GaussianTimeLocalization.lean": "cc70fefe6662e927d0a6cd8742e8fa3cb140a42bec2c66dbf6f43353d578a910"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-12.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-12.log.gz",
+      "tracked_raw_gzip_sha256": "4268535f183d1ef6f4f49da8f92a27a5f3a3996a943edd482fb3cc2f41229e18"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "13",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:38:28.945040+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 17.891612065999652,
+      "source_sha256": "276cc18dbd89cb2ae4e63b7f37dcecf336f836c31d5820e049eeb341c3aa1cf4",
+      "log_sha256": "20acf18b2bdf1b799c36cd74275e7f4a12d067f43f1d8085efbe1bb9e443c1b9",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-13.json",
+      "terminal_receipt_sha256": "9a462d5e5276a9159353c1c7d32cff1727b7dd63ce0a29f2bd6861add2ab623e",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-13.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-13.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-13-FreeScalarGaussianTimeLocalization.lean": "276cc18dbd89cb2ae4e63b7f37dcecf336f836c31d5820e049eeb341c3aa1cf4",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-13-GaussianTimeLocalization.lean": "cc70fefe6662e927d0a6cd8742e8fa3cb140a42bec2c66dbf6f43353d578a910"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-13.json",
+      "tracked_terminal_receipt_sha256": "9a462d5e5276a9159353c1c7d32cff1727b7dd63ce0a29f2bd6861add2ab623e",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-13-FreeScalarGaussianTimeLocalization.lean": "276cc18dbd89cb2ae4e63b7f37dcecf336f836c31d5820e049eeb341c3aa1cf4",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-13-GaussianTimeLocalization.lean": "cc70fefe6662e927d0a6cd8742e8fa3cb140a42bec2c66dbf6f43353d578a910"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-13.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-13.log.gz",
+      "tracked_raw_gzip_sha256": "f96e694a266f8502fc391cb3b1433228a74754cf5b36d369bdcba7cf55af2fe3"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "14",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:40:23.298665+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 15.175253439001608,
+      "source_sha256": "58e1f6d1275c92435b7dfa7535292e76a9f8947f55d0d472085532fb5c62c15d",
+      "log_sha256": "4b32c88acec97aafd8accfdf025ff8404867962d70856618aa532bd91da10a89",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-14.json",
+      "terminal_receipt_sha256": "9c644bc8f6ea5d4980e3776ac451a1affce63eca9aeaf65ec66e43bbfaaa5546",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-14.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-14.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-14-FreeScalarGaussianTimeLocalization.lean": "58e1f6d1275c92435b7dfa7535292e76a9f8947f55d0d472085532fb5c62c15d",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-14-GaussianTimeLocalization.lean": "e0dce1fbd0ff610a2e41b4a442480327c7218de0ca2a19e56017642d4761d692"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-14.json",
+      "tracked_terminal_receipt_sha256": "9c644bc8f6ea5d4980e3776ac451a1affce63eca9aeaf65ec66e43bbfaaa5546",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-14-FreeScalarGaussianTimeLocalization.lean": "58e1f6d1275c92435b7dfa7535292e76a9f8947f55d0d472085532fb5c62c15d",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-14-GaussianTimeLocalization.lean": "e0dce1fbd0ff610a2e41b4a442480327c7218de0ca2a19e56017642d4761d692"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-14.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-14.log.gz",
+      "tracked_raw_gzip_sha256": "4a5942f8bb671c412fa3cb224bdbc28ad9df24386a72e544445cadef036ec15e"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "15",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:41:50.410331+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 9.028502303001005,
+      "source_sha256": "3ac3422a05177c0a442bc05654b812558bf03171345fd3ecacbe80682f8c18e7",
+      "log_sha256": "66e3a6f3f63eee7c2a889a34f40085394916db5f38f2d634b905e0c16af8dfaf",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-15.json",
+      "terminal_receipt_sha256": "b22b9d16dd6d241569373e849d05518ce94f8dde2351794f465ba07535788c99",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-15.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-15.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-15-FreeScalarGaussianTimeLocalization.lean": "3ac3422a05177c0a442bc05654b812558bf03171345fd3ecacbe80682f8c18e7",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-15-GaussianTimeLocalization.lean": "e0dce1fbd0ff610a2e41b4a442480327c7218de0ca2a19e56017642d4761d692"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-15.json",
+      "tracked_terminal_receipt_sha256": "b22b9d16dd6d241569373e849d05518ce94f8dde2351794f465ba07535788c99",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-15-FreeScalarGaussianTimeLocalization.lean": "3ac3422a05177c0a442bc05654b812558bf03171345fd3ecacbe80682f8c18e7",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-15-GaussianTimeLocalization.lean": "e0dce1fbd0ff610a2e41b4a442480327c7218de0ca2a19e56017642d4761d692"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-15.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-15.log.gz",
+      "tracked_raw_gzip_sha256": "4fdf8174d84a1f1dcd317fd27660f2343a1c63cafb81b738531089de5c803abc"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "16",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:43:35.952026+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 11.406965023999874,
+      "source_sha256": "26208c531b49189592c4a811ac2f424a8938bfeb77b85640a57fad850eaccd0e",
+      "log_sha256": "d7babdf5ebc5a4e0a5d4b995e6bbbca915c843f0367d96d49786515151759e3e",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-16.json",
+      "terminal_receipt_sha256": "1cd6244c646d52cd66b63ce83a895612418d32785d85f67f6274ab2d834785be",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-16.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-16.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-16-FreeScalarGaussianTimeLocalization.lean": "26208c531b49189592c4a811ac2f424a8938bfeb77b85640a57fad850eaccd0e",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-16-GaussianTimeLocalization.lean": "e0dce1fbd0ff610a2e41b4a442480327c7218de0ca2a19e56017642d4761d692"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-16.json",
+      "tracked_terminal_receipt_sha256": "1cd6244c646d52cd66b63ce83a895612418d32785d85f67f6274ab2d834785be",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-16-FreeScalarGaussianTimeLocalization.lean": "26208c531b49189592c4a811ac2f424a8938bfeb77b85640a57fad850eaccd0e",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-16-GaussianTimeLocalization.lean": "e0dce1fbd0ff610a2e41b4a442480327c7218de0ca2a19e56017642d4761d692"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-16.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-16.log.gz",
+      "tracked_raw_gzip_sha256": "fbe6882f0670bda6dd00da762fd7454df2df8ec7eaf7512d0e7e14fcb11839aa"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "17",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:44:44.791288+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 13.194533742000203,
+      "source_sha256": "f8b9653973f8429d925a2105d6901d94c6303a470705e370d29cd8e73bc64100",
+      "log_sha256": "e6a1d1cb7bae8f194e2d7dc9dbe6bebc1728489dcfdcaf7f35190eaaeb125539",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-17.json",
+      "terminal_receipt_sha256": "9b62c0a075a57e4f7de95112e4789e428ad205c7b4d24adba15e22ef645aadb2",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-17.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-17.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-17-FreeScalarGaussianTimeLocalization.lean": "f8b9653973f8429d925a2105d6901d94c6303a470705e370d29cd8e73bc64100",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-17-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-17.json",
+      "tracked_terminal_receipt_sha256": "9b62c0a075a57e4f7de95112e4789e428ad205c7b4d24adba15e22ef645aadb2",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-17-FreeScalarGaussianTimeLocalization.lean": "f8b9653973f8429d925a2105d6901d94c6303a470705e370d29cd8e73bc64100",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-17-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-17.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-17.log.gz",
+      "tracked_raw_gzip_sha256": "4d0c5ddf7f286ad049b20770471ec895169b0eb010ab6bbc6c56fa862c0e462c"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "18",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:45:39.255688+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 9.116189929998654,
+      "source_sha256": "b7918bb3ff6e28b89b40308ff2553a6c109e306dc0bca4467e966c551ae0f22f",
+      "log_sha256": "216e1ed272c0d4df5cf41307bf10db383f8495fa9d9a9cb7c8c2a1e446071531",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-18.json",
+      "terminal_receipt_sha256": "7611e1aea57453ed5d999bbb0da154f901b7aaa90db8d1a7b9be6c3a6d2fa059",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-18.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-18.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-18-FreeScalarGaussianTimeLocalization.lean": "b7918bb3ff6e28b89b40308ff2553a6c109e306dc0bca4467e966c551ae0f22f",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-18-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-18.json",
+      "tracked_terminal_receipt_sha256": "7611e1aea57453ed5d999bbb0da154f901b7aaa90db8d1a7b9be6c3a6d2fa059",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-18-FreeScalarGaussianTimeLocalization.lean": "b7918bb3ff6e28b89b40308ff2553a6c109e306dc0bca4467e966c551ae0f22f",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-18-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-18.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-18.log.gz",
+      "tracked_raw_gzip_sha256": "9199206cd6662a123775ea4d9313a8c79c852dcd94105646846ed3a8e2099794"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "19",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:46:34.679537+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 13.332820270999946,
+      "source_sha256": "aa14bd5130f593d06d12bce09440b949fd67faf425dcc46694baa24cc5883a09",
+      "log_sha256": "c007fbb12825588cbf092ae4d60b78185d53cf94022b0394d4b4e37948c75597",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-19.json",
+      "terminal_receipt_sha256": "047b27b802291bd9ac38511b5a25c70e2459219fcb62729785bed29e3bd2d91a",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-19.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-19.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-19-FreeScalarGaussianTimeLocalization.lean": "aa14bd5130f593d06d12bce09440b949fd67faf425dcc46694baa24cc5883a09",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-19-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-19.json",
+      "tracked_terminal_receipt_sha256": "047b27b802291bd9ac38511b5a25c70e2459219fcb62729785bed29e3bd2d91a",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-19-FreeScalarGaussianTimeLocalization.lean": "aa14bd5130f593d06d12bce09440b949fd67faf425dcc46694baa24cc5883a09",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-19-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-19.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-19.log.gz",
+      "tracked_raw_gzip_sha256": "e8903214c865c2166b61b9303d41933cf828ee39d2f20a25101231e23c512ef3"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "20",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
+      "started_at": "2026-10-28T00:48:45.429255+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 10.419180626000525,
+      "source_sha256": "563ef9342fcefd0d71646e9af884aee9c2cf414ceeddaa0ca7ec31ded6898162",
+      "log_sha256": "f6ce047073dda7f69d7fce61e46562b0901ae5a2667878f4b06114890a9e6a79",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-20.json",
+      "terminal_receipt_sha256": "aec1f96034d9566cc4c613a14ab9d14685bba5f3443942dd76d8dfd312852263",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-20.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-20.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-20-FreeScalarGaussianTimeLocalization.lean": "563ef9342fcefd0d71646e9af884aee9c2cf414ceeddaa0ca7ec31ded6898162",
+        "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/attempt-20-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-20.json",
+      "tracked_terminal_receipt_sha256": "aec1f96034d9566cc4c613a14ab9d14685bba5f3443942dd76d8dfd312852263",
+      "tracked_module_snapshots": {
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-20-FreeScalarGaussianTimeLocalization.lean": "563ef9342fcefd0d71646e9af884aee9c2cf414ceeddaa0ca7ec31ded6898162",
+        "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-20-GaussianTimeLocalization.lean": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+      },
+      "tracked_source_snapshot": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-20.lean",
+      "tracked_raw_gzip": "META/free-scalar-gaussian-time-localization-2026-10-27/attempts/attempt-20.log.gz",
+      "tracked_raw_gzip_sha256": "23a3a13d2336211c77890d57e01689de10b9b2763c1c84a008dd086f19d59ee3"
+    }
+  ],
+  "evidence_sha256": {
+    "META/free-scalar-gaussian-time-localization-2026-10-27/setup.json": "efcab9d8f737aa5cff433781f1b7faedb713ff86b4bc1b23aadc052a64b3760a",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/proposal.md": "624e8a1049d9e406275d9cef3c8b5aa009d2b1eac0e478c3948c4cbd7f4d2c41",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/report.md": "353d69ead5e025137278d64d5526699e2eaa65e27ab3dc3199544a09e9393121",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/next-step.md": "e7bfb988f781aefcf9e1ba08941ce73321e0f22f5cb4b13e3cf3cef8852b1fa8",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/outcome.json": "a782b0bb63045cd94933ec2f8722ddf4fb13bfac743231a6010c03b6a7f05202",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/attempts.json": "cabc23ed8c969fd9789698c62bb6b33ba2e571b018f85a08a71e888aac88e9e5",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/scans.json": "62d31922e04367a98ad496b8d88f22162cf2df9ff2517ce2cc906dfe9f6f15a4",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/build-final.log": "f6ce047073dda7f69d7fce61e46562b0901ae5a2667878f4b06114890a9e6a79",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/history-check.json": "21e92cd0132d52bb6e79d5877b50ead3f13a747cc479ea68d14c0e8722813b0b",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/dependency-repositories.json": "aa5c119c0989bd411d3abc5a977943d0499d576fe6403bc80869e10b9ce4158b",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/resource-observation.json": "abe663cd110471bb6ce5079f204f526fe550d8766b6971020e7c017e8446ce7f",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/option-sites.json": "6ac7e13a5bde04806ef50acdf387b1c2640a497023093ca51365b6086b42fb46",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/guard-coverage.json": "d8922fb88015c58a699f180ea3288ac262821c34f0e6bcbbea308ad892299ad4",
+    "META/free-scalar-gaussian-time-localization-2026-10-27/conditional-contract.md": "28a8ead7479d58b387bf59f667cd54323fca6e62d34b2ad8b929d10ddcc9c944"
+  },
+  "scope_limits": [
+    "All original sources, axioms and signatures preserved.",
+    "Actual Gaussian kernel Fourier and separated measurable-cutoff L2 operator bound, including ae integrability and MemLp, are earned.",
+    "The physical time integral equals an actual L2 shell multiplier with the public positive-phase normalization.",
+    "Strong convergence uses dominated convergence for arbitrary actual Hilbert vectors without energy moments.",
+    "The actual real convolution is jointly smooth and satisfies normalized KG, with a uniform scalar error bound.",
+    "The earned cylinder gives an exponentially small remainder after smoothing, not exact vanishing.",
+    "Actual positive compact mode survives every positive width; an actual compact bump proves nonzero leakage outside its support.",
+    "No weighted H1 Carleman estimate, noncharacteristic uniqueness, propagation, real density or fixed-K operator approximation claimed.",
+    "No original HK/OS retirement or norm-closed/von-Neumann equality claim.",
+    "Private incremental targeted wrapper build, not cache-free replay; named Claude integrator owns canonical integration/publication."
+  ],
+  "scanner_assessment": {
+    "status": "Seven scoped scans have zero findings. Three low-confidence unused-hypothesis findings are contextual tactic uses, adjudicated below.",
+    "adjudications": [
+      {
+        "declaration": "gaussian_cylinder_leakage_scaled",
+        "hypotheses": [
+          "h\u03b7",
+          "h\u03c4"
+        ],
+        "reason": "positivity consumes both strict positivity premises to construct the positive Gaussian width \u03b7/(2\u03c4); field_simp also discharges nonzero denominators."
+      },
+      {
+        "declaration": "kernel_gap_bound",
+        "hypotheses": [
+          "h\u03b4",
+          "hs"
+        ],
+        "reason": "nlinarith uses positive \u03b4 and \u03b4\u2264|s|, with sq_abs, to earn \u03b4\u00b2\u2264s\u00b2 before exponential monotonicity."
+      },
+      {
+        "declaration": "gaussian_cylinder_leakage",
+        "hypotheses": [
+          "ht"
+        ],
+        "reason": "Final linarith combines ht with |s|<\u03b4 and the absolute-value triangle bound to earn the strict time coordinate of the eroded cylinder."
+      }
+    ],
+    "limitations": "Source-scoped lexical heuristics, not a replacement for full mathematical review or strict guards."
+  },
+  "manual_sha256": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "module_compilation": {
+    "GaussianTimeLocalization": "Final generic source compiled in attempt17 and exact trace reused in final attempt20.",
+    "FreeScalarGaussianTimeLocalization": "Final complete source compiled in attempt20. All original and tracked snapshots retained."
+  },
+  "reproduction_helpers": {
+    "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/run.py": "9f6f443963b46bd717623e101768fdc9c1ee73ef45de66a22890ebd59aa80520",
+    "/home/mischa/.codex/free-scalar-gaussian-time-localization-2026-10-27-attempts/package.py": "64cccb73bab128363e0890bcca6346b20d9e661d9e7cae72d5f0be4999c4bb3d"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "author": "Codex isometric SBS worker",
+  "session": null,
+  "task": "spectrum-broadcast-isometric-approximation-2026-10-26",
+  "base_commit": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+  "dependency": "finite-quantum-povm-orthogonalization-2026-10-26",
+  "source_sha256": "d838d67c14fceb5cd84ace75e836fd24351b80a68a0b1d2acf0f36e3e3932dc5",
+  "result": "Actual tensor transport and enlarged three-fragment SBS reference with half-trace-distance at most sqrt(full conditional correlation)+sqrt(sum of actual finite measurement information deficits).",
+  "controls": [
+    "mixed orthogonal records yield exact enlarged SBS",
+    "parity zero measurement deficits and positive correlation imply positive actual approximation distance",
+    "noisy full-support product family has actual enlarged-state distance tending to zero",
+    "inactive entanglement and overlap unrestricted",
+    "zero product Born branch normalized at distance one",
+    "concrete rectangular2-to3 rank-deficient distance/entropy preservation",
+    "unchanged original-dimensional Fin1 obstruction strictly rechecked"
+  ],
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "next_boundary": "No original-fragment dimensional theorem, optimized measurement, arbitrary-state pointer coherence extension, original opaque StrongQD migration, global lifecycle or canonical publication.",
+  "failed_attempts": [
+    3,
+    5,
+    6,
+    7
+  ],
+  "baseline_counts": {
+    "all_tracked_baseline": 2659,
+    "tracked_lean": 2655,
+    "lean_under_PhysProof": 1059,
+    "historical_META_lean": 1543,
+    "configs": 4
+  }
+}

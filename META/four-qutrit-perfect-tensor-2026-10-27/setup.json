@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-27T23:21:36.899507+00:00",
+  "task": "four-qutrit-perfect-tensor-2026-10-27",
+  "author": "Codex four qutrit perfect tensor worker",
+  "session": null,
+  "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "base_reason": "Fresh fetched origin/main; new independent mathematical construction.",
+  "scope": [
+    "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+    "META/four-qutrit-perfect-tensor-2026-10-27"
+  ],
+  "private_cache_seed": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-dimension-consistency-2026-10-27/.lake",
+  "distinct_inode_verified": true,
+  "baseline_files": 2660,
+  "baseline_sha256": "dde76aad583e331c4d7c94c43e22cd2919a642762c377d4cd3f2cadd76cc61be",
+  "cpu_affinity": [
+    16,
+    17
+  ],
+  "intended_result": "Construct the actual normalized four qutrit state sum(i,j)|i,j,i+j,i+2j>/3 over ZMod3. Prove all three balanced cuts have both actual marginals uniform; derive one-site marginals and von Neumann entropies plus nonperfect product control.",
+  "limits": [
+    "Original opaque TensorNetwork declarations remain unchanged.",
+    "A single four-qutrit AME state does not construct a HaPPY tiling, a six-qubit code, a boundary contraction, or a Ryu-Takayanagi theorem.",
+    "Private incremental wrapper build; canonical integration and publication belong to named integrator."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "donor": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27",
+  "donor_head": "c97ce39ca73da1225e3bff536ae28e934b511050",
+  "matching_base_source_and_config_files": 2660,
+  "copy": "cp -a --reflink=always",
+  "sampled_distinct_inodes": [
+    {
+      "path": "packages/mathlib/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean",
+      "private_inode": 237062415,
+      "donor_inode": 235872881,
+      "sha256": "b9175c737ba9ee1a56ef9a7348533e4580e5f7ac1a68abff71312b004f8ad551"
+    },
+    {
+      "path": "build/lib/lean/PhysProof/Foundations/Pregeometry/FaithfulEmbedding.olean",
+      "private_inode": 237176566,
+      "donor_inode": 236127904,
+      "sha256": "54698a95dcc621bfd3bd6a68d22facfbc0d27ea409d2f35ae50050add254c4e3"
+    },
+    {
+      "path": "packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/Card.olean",
+      "private_inode": 237074187,
+      "donor_inode": 235902015,
+      "sha256": "835dd4b826877340879fd4a65d6d9bba3ebec4d04b1e58d26786c2add351db72"
+    }
+  ],
+  "grade": "Private writable source-matching incremental cache reuse; not a clean replay."
+}

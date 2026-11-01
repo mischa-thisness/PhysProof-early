@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex triage_other independent reviewer",
+  "reviewed_at": "2026-10-26T21:14:04.900614+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26",
+  "base_commit": "bd28ac96e03c79daf4a31f8c5b4850435474d715",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+    "lines": 215
+  },
+  "frozen_evidence": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/validation.json",
+      "sha256": "bd747a56263311ca2c98a3b8a979b88c2aa3c110ae0b0b703cc99c239d4f56c7"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/report.md",
+      "sha256": "7d322bb6eb50bfd80fbd7d69bb3cd9aa15800849bbb47d98c7b6509bdb340962"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/outcome.json",
+      "sha256": "c9ccffe2ed821aeebf71c781c9f61f04a164aec596e7d6a85bc5bd807a4c27fd"
+    },
+    {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.log",
+      "sha256": "9a1d869d187a948f109bc3249e742341507c97fa1106b200bd60ffa58a2292ac"
+    }
+  ],
+  "mathematical_review": [
+    "All215 source lines read, including both concrete chirality examples and all guards. The exported theorem is exactly Mathlib Representation.IsIrreducible of the existing actual chiralRep b.",
+    "The bit-filter sign is correct: each basisPair has phase \u00b1i and (I\u2212phase_s basisPair)/2 preserves the matching occupation and kills the opposite occupation. Its membership proof uses closure of the actual invariant complex submodule under genuine group actions and scalar linear combinations.",
+    "Five explicit filters isolate Pi.single s (v s). A nonzero actual coordinate earns invertibility of its complex scalar, giving a nonzero normalized basis spinor in the invariant submodule.",
+    "Actual pairSpin group actions flip the requested two sites with a proved nonzero phase. The phase inverse is justified by the existing Clifford square identity. Finite routes pairing each selected first-four bit with bit4 preserve parity and reach every coordinate of that parity; ordinary kernel decide proves the actual finite route property.",
+    "Finite coordinate expansion shows any invariant Dirac submodule containing a nonzero chiral vector contains the entire chiral space. No unsupported irreducibility premise or generator-spanning assumption is used.",
+    "An arbitrary Mathlib subrepresentation is mapped into the actual Dirac carrier through the chiral subtype. Invariance and nonzeroness are transported explicitly; subtype injectivity returns all chiral vectors to the original subrepresentation.",
+    "The simple-order nontriviality requirement is earned from the existing actual dimension16 theorem, preventing a zero-dimensional/vacuous irreducibility conclusion. Both unchanged chiral representations are instantiated inline."
+  ],
+  "primary_apis_read": [
+    "Mathlib.RepresentationTheory.Irreducible: IsIrreducible is IsSimpleOrder(Subrepresentation \u03c1), including nontriviality.",
+    "Mathlib.RepresentationTheory.Subrepresentation: actual invariant-submodule field apply_mem_toSubmodule and injective toSubmodule.",
+    "Existing EuclideanSpin10Spinor chiral carrier, actual restricted chiralRep, chiral_dimension, pairPhase, basisPair and dirac_basisPair_apply.",
+    "Reviewed EuclideanSpin10BivectorTrace actual pairSpin action, gamma_single and nonzero phase/square infrastructure."
+  ],
+  "evidence_review": {
+    "jobs": 8286,
+    "leaf_seconds": 33.0,
+    "wrapper_seconds": 40.504045724868774,
+    "guards": 19,
+    "complete_printed_closures": {
+      "coordinateFilter_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "single_mem_of_coordinate_ne_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "single_mem_same_parity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "chiralRep_isIrreducible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "all_named_declarations_guarded": true,
+    "baseline_current_and_exact_base_blobs": 2659,
+    "configs": 4,
+    "clean_exact_pins": 10,
+    "primary_inputs": 13,
+    "compiled_artifacts": 8,
+    "evidence_files": 10,
+    "attempts": 4,
+    "failed_attempts": [
+      1,
+      2,
+      3
+    ],
+    "deterministic_gzip_roundtrips": 12,
+    "own_diagnostics": 0,
+    "inherited_warnings": 184,
+    "inherited_admission_diagnostics": 0,
+    "inherited_panic_diagnostics": 0,
+    "all_nine_scans_zero": true,
+    "checker_receipt": {
+      "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/spin10-irreducible-package-checks.json",
+      "sha256": "6d5e771c518bfc817faab18cbb9f55df0cc3fdfd502d65e7d6587e6411698b2e"
+    },
+    "all_hash_checks": [
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+        "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+        "kind": "source"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/lean-toolchain",
+        "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+        "kind": "configs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/lakefile.toml",
+        "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+        "kind": "configs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/lake-manifest.json",
+        "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "kind": "configs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/scripts/lake-build.sh",
+        "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+        "kind": "configs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+        "sha256": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+        "sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+        "sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+        "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Physics/GUT/AnomalyCancellation.lean",
+        "sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/PhysProof/Util/AssertPureKernel.lean",
+        "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/Mathlib/RepresentationTheory/Irreducible.lean",
+        "sha256": "6de670df9b66d220dc8315e233113c1614e2523e5377e686d39ec82ab7ab8a4d",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/Mathlib/RepresentationTheory/Subrepresentation.lean",
+        "sha256": "76012798d00577130deda766cac1b30cbfe80733142c93483f491b66800ac54b",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/Lattice.lean",
+        "sha256": "fe1a9ef429724a96b4c46558250d7f85f81b54942ced1efe4130137c737cba21",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/Map.lean",
+        "sha256": "dd2c3074b372d270b86516724a27dfc07e4cfcf53b794a452975634aef71f5d7",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/Mathlib/Algebra/GroupWithZero/Action/Pi.lean",
+        "sha256": "1a6813f168139b620c2fab901f654d09808aef0e2a9c3564842cbb56130ab6e0",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finite.lean",
+        "sha256": "03324d5569abec9bb63e95a79b959245064c6df6970f33ad62d581214ae984fe",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/packages/mathlib/Mathlib/NumberTheory/Zsqrtd/GaussianInt.lean",
+        "sha256": "0b64c16580e123e3173e4db3c49e91d09a50785e69079249648d13fe9007d8b4",
+        "kind": "primary_inputs"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.ilean",
+        "sha256": "200a1b0fc771fd624d7ca0d46c2898f931a80cb56bb46fef082d0ae9f4737dd0",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.ilean.hash",
+        "sha256": "58b0a1d4e5e1d8d6f47a65a56303edb31a7ac5b43774623f9dc2ca01693ab1fc",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.olean",
+        "sha256": "6e0ac8c12852c474c167ed21c846d381e3ac2fbc7b281b5194f81775ad1fef39",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.olean.hash",
+        "sha256": "e3c71141cb2e11b87d4576df261c17414da2c2e87948267096d384c42e353f57",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.trace",
+        "sha256": "4b614d5eb6e2b5060cfbfe5f159bda35e4ef82f45d946a4951171e017ca1c671",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.c",
+        "sha256": "352c46b64ff7180f2efd7c224387928ed63d283f931d0efcef2eb38f842ffadf",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.c.hash",
+        "sha256": "00fe3cd52eec8d8fc2e219c01f32f5fedd50e66514e06a31918ddcccf49d0e54",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.setup.json",
+        "sha256": "592f5fa7db5f41d3dbc64f965c5b9e46472da913b985e3b89951e6591bbd1835",
+        "kind": "artifacts"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/claim.json",
+        "sha256": "3dcd8042ae0754366aa8d671806186686d21b9393500f3ab93f3875795bda686",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/honesty.json",
+        "sha256": "1983efa66a583ea37b9c15599058097f67dead7ae0e8edd6875b8b2e7de60372",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/imported-diagnostics.json",
+        "sha256": "2f0c0dea65ac18aa4b16ee54b0a4feaff76eb70c5f02b075d19c2d03d42824e7",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/outcome.json",
+        "sha256": "c9ccffe2ed821aeebf71c781c9f61f04a164aec596e7d6a85bc5bd807a4c27fd",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/preserved-sources.json",
+        "sha256": "4a88614cf6de14384026dca8473309873c022f9ce477cc919f30c3d6269f44ff",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/primary-inputs.json",
+        "sha256": "8af70a4d673f59de2eff0978adeecc6b5ce368e2e2258d2ae5a55e41c1522cba",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/report.md",
+        "sha256": "7d322bb6eb50bfd80fbd7d69bb3cd9aa15800849bbb47d98c7b6509bdb340962",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/retention-manifest.json",
+        "sha256": "4fb65c6a2b58d740ca55cabdeaacdc80e9b0d57a0cb8a80149a0d18df547e392",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/setup.json",
+        "sha256": "bbd6f26e9b24ad63f0aeea924b24a530b77ff9bc64e6debda31e9c5738208946",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/validation-output.txt",
+        "sha256": "edd45a02449f17ff7313688842ff9fd1fd2ab63af73bc10f21a18107057261a3",
+        "kind": "evidence"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.log",
+        "sha256": "9a1d869d187a948f109bc3249e742341507c97fa1106b200bd60ffa58a2292ac",
+        "kind": "retained_raw"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/run-build.py",
+        "sha256": "52d204a550dd950a5760b169cf5af26670a83db521b61a8b780967ae101fff3f",
+        "kind": "build_runner"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/baseline.json",
+        "sha256": "e906487406138e0a768fe77fbb807925c0b2ad5060e4b2a35bb78fc1e9669d36",
+        "kind": "baseline"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.log",
+        "sha256": "ae428bc00c3e86e05d0b833e46035b13a2d7bb61493188068b78b93c4cae73c0",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-01.log.gz",
+        "sha256": "d3010f5508e75c03b6d71072332509bf48cc9e7727ffb59fd57c3e5c171391a1",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.lean",
+        "sha256": "b5f6c9e99a368b4e75efa99d8405edd1ebc6f127d2ecda7a3647676091fd9fe5",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-01.lean.gz",
+        "sha256": "8170ae71d68f62b30946e1f02594e68aa0c1532d7343c40ddd6313811fbf21e3",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.json",
+        "sha256": "ee76cd8ccecd2089a7c583e26e660c84b93ccd1c7c1d1db2d702a6f72b075dd9",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-01.json.gz",
+        "sha256": "656b5f725443620df197c68309ad39da12ed26665a5e555a8d8c385900145e23",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.log",
+        "sha256": "f649cc396db1387393692b32ebc6db1460ea6f0bd9cb333e0b48a47edcb9ef2c",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-02.log.gz",
+        "sha256": "ef86aa93db3f011affa81778b71e8f30b78a7f90d96e11e55f7f105068a050fc",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.lean",
+        "sha256": "ccbcb28b127b9e918d2fd80b481692bbc134e7d4e5a3ac2a3e143c3120c1138e",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-02.lean.gz",
+        "sha256": "aff9da1740a9598f2bb5f66ce097d05a7c8339d7f310b735acdcd63351c5f385",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.json",
+        "sha256": "8c6f092abbd0a95a8be6837478a9704b213bccd62e8626059e5a8da41d786a72",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-02.json.gz",
+        "sha256": "c832bb47e436a7b38d1662ffa9ae7ee1ceaad98632672eb2853c7fb38ad86e79",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.log",
+        "sha256": "7079ec0b4dc47f5068ab5669ba44297c2a0c62a1fb66aecaf5d4602bf21b30a1",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-03.log.gz",
+        "sha256": "7458b16a33e1c71407db6d71cd6371b0303f263c11df36ac1cabbe823b35e57a",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.lean",
+        "sha256": "cab52a77e2677fc0ed6a2ef145167600eb7b488aca779e8428ed10fa80fba36c",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-03.lean.gz",
+        "sha256": "ce94bb785eb622fff4823546294c365fd1eb316cfaea7be0f16d004c9f70f95a",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.json",
+        "sha256": "e45b15da10ae55d5645ba9d96483d181aa550f45a679c3ae13f02a429c166fb6",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-03.json.gz",
+        "sha256": "ed64cb56654bd4be0f33241f11453b98f2a7a6ab69aa34a21206575599066602",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.log",
+        "sha256": "9a1d869d187a948f109bc3249e742341507c97fa1106b200bd60ffa58a2292ac",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-04.log.gz",
+        "sha256": "fe41840da69d1591b32e98d970c4e0f80823aa2bfd137027d0930db225c0ced4",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.lean",
+        "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-04.lean.gz",
+        "sha256": "9c3cf5f0872f08686932a098e8c25c77524b679e875c092dff8d75e9b29ab493",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.json",
+        "sha256": "fb10d3e54f8fcc9372d2001b593f9d60ebc23192b4bdbe174467d070cdf8f107",
+        "kind": "original attempt"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-irreducible-2026-10-26/META/euclidean-spin10-irreducible-2026-10-26/attempts/build-04.json.gz",
+        "sha256": "4930a8f6365877eed51d3a331da7412d39818c02cb3832bf0130a733d9c8d4a2",
+        "kind": "retained attempt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.lean",
+        "sha256": "b5f6c9e99a368b4e75efa99d8405edd1ebc6f127d2ecda7a3647676091fd9fe5",
+        "kind": "attempt source"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.log",
+        "sha256": "ae428bc00c3e86e05d0b833e46035b13a2d7bb61493188068b78b93c4cae73c0",
+        "kind": "attempt raw"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.json",
+        "sha256": "ee76cd8ccecd2089a7c583e26e660c84b93ccd1c7c1d1db2d702a6f72b075dd9",
+        "kind": "attempt receipt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.lean",
+        "sha256": "ccbcb28b127b9e918d2fd80b481692bbc134e7d4e5a3ac2a3e143c3120c1138e",
+        "kind": "attempt source"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.log",
+        "sha256": "f649cc396db1387393692b32ebc6db1460ea6f0bd9cb333e0b48a47edcb9ef2c",
+        "kind": "attempt raw"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.json",
+        "sha256": "8c6f092abbd0a95a8be6837478a9704b213bccd62e8626059e5a8da41d786a72",
+        "kind": "attempt receipt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.lean",
+        "sha256": "cab52a77e2677fc0ed6a2ef145167600eb7b488aca779e8428ed10fa80fba36c",
+        "kind": "attempt source"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.log",
+        "sha256": "7079ec0b4dc47f5068ab5669ba44297c2a0c62a1fb66aecaf5d4602bf21b30a1",
+        "kind": "attempt raw"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.json",
+        "sha256": "e45b15da10ae55d5645ba9d96483d181aa550f45a679c3ae13f02a429c166fb6",
+        "kind": "attempt receipt"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.lean",
+        "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+        "kind": "attempt source"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.log",
+        "sha256": "9a1d869d187a948f109bc3249e742341507c97fa1106b200bd60ffa58a2292ac",
+        "kind": "attempt raw"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.json",
+        "sha256": "fb10d3e54f8fcc9372d2001b593f9d60ebc23192b4bdbe174467d070cdf8f107",
+        "kind": "attempt receipt"
+      }
+    ]
+  },
+  "limitations": [
+    "Read-only independent source/evidence audit. Reviewer ran no builds and changed no author-worktree files.",
+    "Targeted incremental private-cache wrapper evidence is not independent clean replay or external-kernel verification.",
+    "Actual group irreducibility is earned; full canonical Spin Lie tangent identification, global gauge anomalies and original opaque anomaly-interface migration remain separate. No original axiom retirement is counted.",
+    "Fixed submission, canonical integration and publication remain separate author/integrator steps."
+  ]
+}

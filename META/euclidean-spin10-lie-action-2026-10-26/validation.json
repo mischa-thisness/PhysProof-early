@@ -1,0 +1,889 @@
+{
+  "schema_version": 1,
+  "task": "euclidean-spin10-lie-action-2026-10-26",
+  "author": "Codex Spin10 Lie action worker",
+  "session": null,
+  "base_commit": "737fad631309eb663ba3c1f320db8711c89b381e",
+  "branch": "codex/euclidean-spin10-lie-action-2026-10-26",
+  "validated_at": "2026-10-26T22:03:43.573202+00:00",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+  "source_sha256": "7f033720c75ad4a26ae3ae7ca21c5f4632384a763bd8301d4a32dbb2695ccdc4",
+  "source_git_blob": "2fec4a85acf17c91d3d6ac15a0b5cb591feb7399",
+  "source_lines": 492,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "16,17",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Spin10 Lie action worker",
+    "PHYSPROOF_INVESTIGATION_ID": "euclidean-spin10-lie-action-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "16,17 inherited before each wrapper launch.",
+  "exit_code": 0,
+  "jobs": 8287,
+  "new_module_seconds": 66.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "chiralOperatorMatrix",
+    "chiralMatrixAction",
+    "chiralMatrixAction_apply",
+    "chiralMatrixAction_cubic",
+    "coordinateSkew",
+    "coordinateSkew_action",
+    "gamma_anticommutator",
+    "gamma_sum_zero",
+    "diracLieHom_injective",
+    "chiralMatrixAction_lie",
+    "chiralMatrixAction_coordinate",
+    "chiral_quadratic_control",
+    "chiral_rotation_derivative",
+    "chiral_end_bracket",
+    "dirac_pairSpin",
+    "diracAction_preserves",
+    "chiralLieHom",
+    "chiralLieHom_coe",
+    "quadratic_left",
+    "quadratic_right",
+    "diracAction_lie",
+    "diracLieHom",
+    "diracAction_apply",
+    "diracAction_gamma",
+    "So10",
+    "so_entry_skew",
+    "so_entry_diag",
+    "gamma_swap",
+    "end_bracket",
+    "end_smul_lie",
+    "end_lie_smul",
+    "end_sum_lie",
+    "end_lie_sum",
+    "gamma_pair_bracket_right",
+    "gamma_pair_bracket",
+    "bracket_mul",
+    "rawAction",
+    "diracAction"
+  ],
+  "all_named_declarations_guarded": true,
+  "printed_axioms": {
+    "chiralMatrixAction_cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diracLieHom_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiralMatrixAction_lie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiral_quadratic_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiral_rotation_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiralLieHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diracLieHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diracAction_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "gamma_pair_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diracAction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 31.887460947036743,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "db13f03e43b117d054ea147aec8d5bfbd46998bed69a1bad1acaf68c7d4fc469",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-01.log",
+      "raw_sha256": "83348d5190015515bc69f0aa8bb06856ebd0c8f623d6c4a42473cc451e03150b",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-01.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-01.json",
+      "attempt_receipt_sha256": "3bdb6d653a30b5347a6e18c43af2db7e1ec71a201eab42061c4700a034796fe2",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:26:42: Application type mismatch: The argument",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:25:76: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:39:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:50:4: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:55:29: Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:60:6: Type mismatch: After simplification, term",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:51:25: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:65:2: `simp` made no progress",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:76:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:74:70: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:84:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.so_entry_skew' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:85:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.so_entry_diag' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:87:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.gamma_pair_bracket_right' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:88:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.gamma_pair_bracket' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:89:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.bracket_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:90:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.rawAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:91:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 0,
+      "seconds": 20.56638240814209,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "410872a8cfb97ff20c45ff580eca97c0fcd89a061003bd4be0fb1481c99f57ae",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-02.log",
+      "raw_sha256": "f11e789c7fcaf0b1972566304a97d25a36bf2d65d4d0c00384fcb52b6a2d8bec",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-02.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-02.json",
+      "attempt_receipt_sha256": "b853c616654eae82fdb402166a8a66f125f894adf5c038a88d08d76b70442b61",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:65:6: try 'simp' instead of 'simpa'"
+      ]
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 22.88255023956299,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "1b37e4d9d92591671383a222f7b9e09289d73e485f7dfdf40015dd6643cca6d3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-03.log",
+      "raw_sha256": "8c5c0a38155ab65dc1a39de66272c564599e5f83fb4542859d1f5a53c199cd7a",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-03.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-03.json",
+      "attempt_receipt_sha256": "9117a5629c0640217f8f329ad7107bf9d878749d56f1d0250fe5029e58684a57",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:65:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:98:2: `simp` made no progress",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:106:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracAction_gamma' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 13.117274522781372,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "119ece2de829401f25c094e2b6d359bae10f5008c037090977d7209618807c2e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-04.log",
+      "raw_sha256": "aaddd7d3323b17f780b171e20e969508b98b43a0e45830de0c611aa5be19618d",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-04.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-04.json",
+      "attempt_receipt_sha256": "2b2f4fa5bc15c8f0c321f62a631d6b16ca0ce31f22596a425dd12358ec74bccc",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:117:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:122:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracAction_gamma' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 0,
+      "seconds": 22.0202157497406,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "1ad563ace564c11be0a39d770ccff4a69f3036df0b01f2bb35af613f54643a1e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-05.log",
+      "raw_sha256": "12956a6d6636fcde1517849706e23b5808aa911349b88a574b768ad89350ec41",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-05.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-05.json",
+      "attempt_receipt_sha256": "5a7176b56d730a154ccd0e2cf8e89236a38cde2a53a2c26b31cda989605ea509",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'"
+      ]
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 35.85511350631714,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "7844d5ead07d1f616ec9b93aff53ce6b80ea8940077ed5e8bfeea2202158b50a",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-06.log",
+      "raw_sha256": "566078f7a45b3e48ecf0378e5467aa1b95a86ce1dededf039212f00a9a13abf0",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-06.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-06.json",
+      "attempt_receipt_sha256": "a7e28dcb07b95588e9b8fd7d368b9ca388bce699134025e28bf9a1df7273c373",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:185:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:191:14: Type mismatch",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:195:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracAction_lie' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:196:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracLieHom' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 34.38234186172485,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "02b53f42012bbb598ebabedff4c273a32efc6f0acf97b8eb8a3c8c65cfb4cdac",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-07.log",
+      "raw_sha256": "8ffe6151048717007c5a1333f109f2dbb1476505f7a691f30149de2fb1cf1ee6",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-07.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-07.json",
+      "attempt_receipt_sha256": "b804f2f957996af158f859c0fe84ae291bbeaad386d8d9b29bf9bfecf6796d75",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:178:59: unsolved goals",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:186:31: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:186:41: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:187:4: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:196:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracAction_lie' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:197:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracLieHom' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 59.667919397354126,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "6662257123e6e0a40bc154d207ab5d5763d70d36c3a6206afaa864a45fe5fbb3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-08.log",
+      "raw_sha256": "f0165160407388ee6325f808b17a8bc972f24ec77276c10bf59b8d725718169d",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-08.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-08.json",
+      "attempt_receipt_sha256": "4b9dd93a7c9be1c64621a0ae0671ff689907ec9304bfb7b86f82ca62fcf75b2d",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:196:2: Type mismatch",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:202:2: Tactic `apply` failed: could not unify the conclusion of `Submodule.smul_mem (chiral b)`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:216:4: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:221:4: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:227:4: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:235:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.dirac_pairSpin' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:236:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracAction_preserves' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:237:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiralLieHom' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:238:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiralLieHom_coe' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 134.50010442733765,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "cd500c54eb3c4f221d29d4914d2a6c296df02ae31d4e33bdd5b2d97a8d570ae6",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-09.log",
+      "raw_sha256": "7aeb32eae18d43ff316353242cb0e8c457bcbda2d84b3eed0504e5f1314642c1",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-09.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-09.json",
+      "attempt_receipt_sha256": "a95844b712fc00273b9f96dcd9378d71cfc69385690eb60b5aecf5994d51503e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:231:4: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:212:4: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:236:5: Unknown identifier `chiralLieHom`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:240:19: Unknown constant `chiralLieHom`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:241:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiralLieHom_coe' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:242:14: Unknown constant `chiralLieHom`"
+      ]
+    },
+    {
+      "attempt": 10,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 186.32509326934814,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "4056c352c82ff6ed72f66d7f16d926fd86da1c0a969bbb26a6bc23b281d3d72c",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-10.log",
+      "raw_sha256": "dbe24520a8c971fa3ef335036e64f9912a578e8fd37fd0db9af657062d31f025",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-10.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-10.json",
+      "attempt_receipt_sha256": "5cea6ce7bf7612af62268b40841143e03447751555568a5a6066cafc2f346d71",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:234:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:250:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiralLieHom' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:251:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiralLieHom_coe' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 11,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 129.79460763931274,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "c0b9954efe312fcfb068aecb12b9e78297b83c897a82652b1e781ca8ef06a23b",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-11.log",
+      "raw_sha256": "55ae1328e80542d1ae4f8e1c875f3ba422d74e2adc50a24ee9bb93c8f0db26ee",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-11.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-11.json",
+      "attempt_receipt_sha256": "5a565deebfb87904bcdc436de57a38c03a70ca313081e63f61cb337f4787708f",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:81:6: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:270:2: Tactic `rfl` failed: The left-hand side",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:262:38: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:309:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:313:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiralMatrixAction_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:314:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiralMatrixAction_cubic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:329:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:328:4: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:328:26: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:328:46: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:328:63: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:350:73: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:367:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.coordinateSkew_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:369:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.gamma_sum_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:370:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.diracLieHom_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 12,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 0,
+      "seconds": 117.09708428382874,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "8fd9f82e0f3978fad8e035c4638415b103959126466fafc140a8a1c13b10ebd4",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-12.log",
+      "raw_sha256": "7d464354536b0aa38ab88d315547d3f73ab1dae593b2b7f8b2c3d6c22a38d0f2",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-12.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-12.json",
+      "attempt_receipt_sha256": "e9e2a1ead987f5df50ca127b0736dfd79dea6aebcf756011e6d040a8f15bcc53",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 13,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 136.85714435577393,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "c96a480a58d78d25d7b8050b979baf4b84d553c4d82df6804d63b52ecf57c9cd",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-13.log",
+      "raw_sha256": "febff2425bbab3fb8af727ab99970fe8d09eabc942504b9c9c05c9daa40d3f88",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-13.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-13.json",
+      "attempt_receipt_sha256": "9f40a0228bb577a9621e816429ed9d1ad895f2b296aa67f2079e13228eb13e81",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:412:4: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:414:12: Application type mismatch: The argument",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:437:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiral_rotation_derivative' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 14,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 100.2074806690216,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "0980fa060be2d47aea9263ce490e7d2640500d5df18ce0aeb9999a9332c2c60e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-14.log",
+      "raw_sha256": "d6cb338a5fe62f37a82467db6a05cfff3110bfda6034b7d51517c7415fce3c05",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-14.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-14.json",
+      "attempt_receipt_sha256": "bb47923a14133ca3a8a0f51e146f0c193edc1631897fe7ff96ac4fa265afc46f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:423:12: Application type mismatch: The argument",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:445:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiral_rotation_derivative' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 15,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 1,
+      "seconds": 120.79423213005066,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "faae10c12ff5aae0d0e27dc991198cc6e0a49bddb6e0f0256c6a749a3ceceb5b",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-15.log",
+      "raw_sha256": "0df470a853d9ecd4cd195902e59c94972d141af6fee064f684dcf6ede214b30c",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-15.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-15.json",
+      "attempt_receipt_sha256": "c714c511e9e1804010b98916e34e95d4c6292820a61821ea31940ef0516d46f6",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:423:12: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:425:2: Type mismatch: After simplification, term",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean:445:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10LieAction.chiral_rotation_derivative' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 16,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction"
+      ],
+      "exit_code": 0,
+      "seconds": 71.64286661148071,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "source_sha256": "7f033720c75ad4a26ae3ae7ca21c5f4632384a763bd8301d4a32dbb2695ccdc4",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-16.log",
+      "raw_sha256": "3222c4fe44d26ae00a32f3fa543da2789501d70e3492dbe72e8b04a36a39b7ba",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-16.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-16.json",
+      "attempt_receipt_sha256": "41d89fc24ca0ea08aa9cb68a516167045a574303725370f74bb110b842cec203",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.ilean",
+      "sha256": "7b7943628e78800a0f1d2c6db19fcbc38f73a3b62764997f333707ccabca4da7",
+      "bytes": 82841
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.ilean.hash",
+      "sha256": "c35d0c8196790870bd5a9f1d18dc9717022df4e2dc902ff5412a421c53fac610",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.olean",
+      "sha256": "b9b8b9f395cf89c26481c85f372515fd25ada6db0daee7d98932a71ee3449db6",
+      "bytes": 777936
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.olean.hash",
+      "sha256": "56365814b370a7d93c2c663309911d655f7d9296aa4dbbdab44fc7272ac52138",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.trace",
+      "sha256": "5c27602786f7153becaa7ebdff317bc32aa7efd3beb4f5b0725fa9463d81ecca",
+      "bytes": 6600
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.c",
+      "sha256": "ebd47783e4f2796fda6a0dbbc5c52fe2838f4063b787e6ea11829d7f14a9a70e",
+      "bytes": 8313
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.c.hash",
+      "sha256": "a9af1a6bb8805d1261c6d9ea129286c1a0eb0b66c6588cb5a54c2652e7f3292a",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.setup.json",
+      "sha256": "1a90716fdd251bc04db69be11af511eb11a593310714db3aa9aac3e4f8730c66",
+      "bytes": 6307941
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+      "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+      "bytes": 9596
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "sha256": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+      "bytes": 26748
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+      "bytes": 17407
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+      "sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+      "bytes": 15638
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+      "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+      "bytes": 10317
+    },
+    {
+      "path": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+      "bytes": 19121
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Lie/Classical.lean",
+      "sha256": "3f7f9d8944e51ef4f005210f99a97e689f39329ff10713f2962e75f59216f5e9",
+      "bytes": 14182
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Lie/Basic.lean",
+      "sha256": "0a07b7b21d5b172504b622f1afd0c4e94f9ff92b7c5aedd01bd9e1c6039f07ee",
+      "bytes": 37744
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Lie/OfAssociative.lean",
+      "sha256": "def44c4576af7c3a05ba8d204b0f1b304fd8a1b4ce658cce169abc0917579a4d",
+      "bytes": 14562
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/LinearMap.lean",
+      "sha256": "44792472ea6dd5cb95d134f0aeb6673549ed58e5c5c0f2f854db124c6e5b0db9",
+      "bytes": 11930
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Basis.lean",
+      "sha256": "88abd482d8dcc0d2a67cdc05eee736f215fc471cb10849dc019d8b7ef8f12d22",
+      "bytes": 15574
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ToLin.lean",
+      "sha256": "a58c81046f02ed406daaf24bd50ab7a68c5e5b43f906b6c8180aea740c49ac2a",
+      "bytes": 52225
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Comp.lean",
+      "sha256": "4454c57eeaec84490722df7a2e522e370d9987a49386e64c0592d0ead7990b65",
+      "bytes": 13640
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+      "sha256": "3919610d44d9ce4f009723cc2ef4143af3cc34712930548bfccd311f74e3e1bb",
+      "bytes": 21866
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "sha256": "5e3a20e06e5b2b211121995d9e380a5144f9c531cf27ee20e782c46cf0379cc1",
+      "bytes": 40010
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-16.log",
+    "sha256": "3222c4fe44d26ae00a32f3fa543da2789501d70e3492dbe72e8b04a36a39b7ba"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/run-build.py",
+    "sha256": "d449470b7dedf75a6bf1b4794402d3458d1c5c9d8c605ff075f726724d71f49d"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2660,
+      "tracked_lean": 2656,
+      "lean_under_PhysProof": 1060,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/baseline.json",
+    "sha256": "d4d9a53e91081d12df088cfc6700509aa8e581b1cb4549d819e31b94e98fe5d5",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 0,
+    "panics": [],
+    "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-lie-action/build-16.log",
+    "raw_sha256": "3222c4fe44d26ae00a32f3fa543da2789501d70e3492dbe72e8b04a36a39b7ba",
+    "new_leaf_panic_count": 0,
+    "warning_count": 184,
+    "sorry_diagnostic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "claim.json",
+      "sha256": "5d5ad0c87b11c1ead56a1b3a882eb67f616f94b3f942549bb7bcf6536ee78881"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "80ee1d8f5f7cec71e9a25b8e7c2714e4e965ede8cbcf5ed896621d882ca6e954"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "481c349537ff8e29fef90872a392a7394717b282a4c8caf8b5cb7752ee2ddf9f"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "7c5c3efa6a25976c8cc294295645098b8e26e49f6b6cb7a24932109432d99100"
+    },
+    {
+      "path": "preserved-sources.json",
+      "sha256": "665c696552a6445e6c31ae1ca7455b782c8d2ace5fbed65e76456690920525a9"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "89c05223c322b79b0b8796e2d3277cbbc8f0768418f98c4f5c9bab68cdf9f958"
+    },
+    {
+      "path": "report.md",
+      "sha256": "e1ae26a1b481ab42492509937777b2a64ee775559b8a87e7f1cc20769d00ea38"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "3698a05e60851f7840763542ab8019bc29f9eb793bcf323bd131b6d616623079"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "53f94c42ef284c77088b6b5fa85d76b4a7263b190cbc2f23804264af3314360f"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "1c727eea5052d56b634ac824bc74462e4bca96e6f74c3eac1d8b76b329949bdd"
+    }
+  ],
+  "independent_review": "Pending independent frozen evidence binding; full source review already requested.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not clean replay or external kernel verification of the new leaf.",
+    "Actual so10 Lie action and chiral restriction proved; no full canonical Spin manifold tangent identification or chiral-faithfulness claim.",
+    "No global anomaly statement, original opaque-interface migration or axiom retirement.",
+    "All2660 prior Lean/config sources preserved, including historical evidence. Canonical checkout and other claims unchanged.",
+    "Heuristic scoped scans supplement mathematical and strict closure review; findings require individual reading.",
+    "No full integration, canonical lifecycle, deployment or public readback is claimed."
+  ],
+  "scan_adjudication": {
+    "construction-tautology": {
+      "finding": "chiralLieHom_coe",
+      "severity": "medium",
+      "assessment": "Definitional restriction coercion/interface lemma. Invariance and genuine bracket preservation separately earned; not an independent mathematical construction claim."
+    },
+    "other_eight_scans": "zero findings"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "status": "read_only_proposal",
+  "at": "2026-10-26T21:48:33.863952+00:00",
+  "base": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+  "task": "spectrum-broadcast-general-state-approximation-2026-10-26",
+  "proposed_scope": [
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean",
+    "META/spectrum-broadcast-general-state-approximation-2026-10-26"
+  ],
+  "least_import": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation",
+  "dependencies": [
+    "spectrum-broadcast-isometric-approximation-2026-10-26"
+  ],
+  "session": null,
+  "construction": {
+    "input": "Arbitrary finite density matrix rho : MState (iota x (a x b x c)), in one fixed specified pointer basis, and three actual finite fragment POVMs LambdaA, LambdaB, LambdaC.",
+    "prior_conditionals": "p := pointerPrior rho; tau := pointerConditional rho; these are actual Born prior and normalized principal blocks. Inactive fallback is rho.traceLeft.",
+    "isometries": "Gammaj are actual MAP-label coarse grainings of the given POVMs for the corresponding p,tau marginal ensemble; Vj := povmDilation Gammaj, W := VA tensor (VB tensor VC); each Vj shared by every pointer label.",
+    "embedded_input": "E(rho) := embedState (I tensor W) isometryProof rho, preserving the entire original density matrix including offdiagonal pointer blocks.",
+    "reference": "R := decodedReference p tau LambdaA LambdaB LambdaC; existing FixedPointerSBS3 p R in enlarged fragment spaces."
+  },
+  "endpoints": [
+    {
+      "name": "arbitrary_isometricSBS_distance",
+      "statement": "FixedPointerSBS3 p R and T(E(rho),R) <= T(rho,pointerDephase rho) + sqrt(Cdeph) + sqrt(Delta).",
+      "coherence_cost": "Actual direct half-trace-norm distance to the actual pointer-dephased state; not an assumed entropy cost."
+    },
+    {
+      "name": "arbitrary_isometricSBS_approximation",
+      "statement": "FixedPointerSBS3 p R and T(E(rho),R) <= sqrt(dephasingGap rho) + sqrt(Cdeph) + sqrt(Delta).",
+      "coherence_cost": "Earned entropy corollary using dephasingGap := S(pointerDephase rho)-S(rho) with natural logs and the proved support-sensitive Umegaki bound."
+    },
+    {
+      "name": "locally_fixed_isometricSBS_approximation",
+      "statement": "Under only LocalPointerFixed rho, same actual R and full embedded rho satisfy T(E(rho),R) <= sqrt(2*conditionalTotalCorrelation rho) + sqrt(Delta).",
+      "hypothesis_boundary": "OriginalLocalSaturation is not required. LocalPointerFixed is an actual common fixed-basis condition, not inferred from unrelated local discord optimizers."
+    }
+  ],
+  "new_substantive_transport": [
+    "Principal-block covariance under I tensor V for arbitrary rho.",
+    "Exact pointerPrior preservation.",
+    "Exact pointerConditional covariance for every label including zero Born mass, using the actual environment marginal fallback and earned opposite marginal transport.",
+    "pointerDephase(E_V rho)=E_V(pointerDephase rho).",
+    "dephasingGap(E_V rho)=dephasingGap rho and direct dephasing distance invariance.",
+    "Active-only recovery pointerConditional(cqState p tau) i=tau i when p i != 0; do not make this false claim at inactive labels."
+  ],
+  "proof_route": [
+    "Generic tensor matrix entry calculation gives principal-block covariance; existing partial-trace transport proves prior and inactive fallback covariance.",
+    "Earn exact conditional transport, then use pointerDephase_eq_cq and embedState_cq for dephasing commutation. Entropy invariance gives gap invariance.",
+    "Triangle through E(pointerDephase rho); traceDistance_embedState gives exact first leg, pointerDephase_eq_cq plus submitted isometricSBS_approximation gives remaining two.",
+    "Use traceDistance_dephase_le for entropy corollary. Under LocalPointerFixed, conditionalTotalCorrelation_of_local_fixed and the already used scalar sqrt estimate yield the Cq corollary."
+  ],
+  "controls": [
+    {
+      "input": "coherentDensity with coordinate POVMs",
+      "content": "Actual non-CQ, noncommuting GHZ-type input: gap=binEntropy(9/25)>0; Cdeph=0 and Delta=0. R equals embedded dephased state; final distance equals original strictly positive dephasing distance and is <=sqrt(gap)<1. Retain commutator entry84/625."
+    },
+    {
+      "input": "Actual parity cq state",
+      "content": "gap=0; Delta=0; Cdeph=(1/2)log2>0; actual final distance>0."
+    },
+    {
+      "input": "Actual noisy product cq state",
+      "content": "gap=0; Cdeph=0; Delta=3binEntropy(t); actual enlarged distance tends to0; original support obstruction retained."
+    },
+    {
+      "input": "Three mixed orthogonal records",
+      "content": "All three errors vanish and full embedded state equals actual SBS reference."
+    },
+    {
+      "input": "Inactive entangled and overlapping record",
+      "content": "Zero Born label remains irrelevant to the state but canonical fallback is the actual marginal; prove its exact embedding transport without false inactive ensemble identification."
+    }
+  ],
+  "original_boundary": {
+    "declaration": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean: strong_qd_implies_approx_sbs : StrongQDImpliesApproxSBS",
+    "fact": "StrongQDImpliesApproxSBS is an opaque Prop with no actual typed state premises. New finite model theorem cannot discharge it without a separately reviewed specification decision. Local MI/discord comments alone omit the full correlation and common-basis requirements exposed by existing controls.",
+    "attempt_history": "attempt-log --show reports one session82 historical success; this is provenance, not proof of the current opaque axiom.",
+    "ownership": "No unreleased matching claim on original SpectrumBroadcast.lean or proposed new path in current snapshot; QuantumInfoBridge, Redundancy and DensityOperator remain foreign-claimed. No editing/migration is proposed."
+  },
+  "boundaries": [
+    "Fixed specified common pointer, no basis discovery or optimizer alignment.",
+    "Output SBS in enlarged local spaces, not original dimensions.",
+    "No arbitrary correlated postselection factorization.",
+    "No generic admitted DPI, trace-norm triangle or contaminated qRelativeEnt bridge.",
+    "No original axiom retirement or opaque interface migration.",
+    "No source writes, claims or builds for the successor during this audit."
+  ],
+  "ownership_snapshot": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/successor-ownership-snapshot.json",
+    "sha256": "e4feec9da075f24be32cd6a0d89c57168f90f4485a05a9bf9bc070dde299f367"
+  },
+  "inputs": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean",
+      "sha256": "d838d67c14fceb5cd84ace75e836fd24351b80a68a0b1d2acf0f36e3e3932dc5"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01"
+    }
+  ]
+}

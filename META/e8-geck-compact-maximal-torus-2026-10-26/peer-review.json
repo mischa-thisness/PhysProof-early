@@ -1,0 +1,26 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-26T22:40:20.864590+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-maximal-torus-2026-10-26",
+  "base": "7843294c1fa03ec0fb89d6cfbf0c963820fd38f6",
+  "source_sha256": "2828661c00ada198d4892d363b89c3e90ef8ddf9b93b15c42321eba75711648f",
+  "validation_sha256": "7c6342d77e4822f1f498097e6a1dbb5e9c767f2209485791376cba5540767a48",
+  "result": "PASS",
+  "source_review": "Read all 270 lines and checked actual predecessor chart/conjugation/norm and connected subgroup APIs. The torus is the actual homomorphism range, with earned connectedness, closedness, nontrivial half-turn and ambient noncommutativity controls. Injectivity of the exponential on a positive Killing-norm ball comes from the actual open chart inverse. Differentiating genuine coroot exponential lines gives the Cartan centralizer condition; the proved self-centralizer identifies the fixed space. Conjugation and invariant norm keep both compared generators in that same injectivity ball. Small centralizing group elements therefore have Cartan generators and lie in the torus. The local inverse transfers this to a neighborhood of identity. In any connected abelian supergroup the torus pullback is an open subgroup, hence nonempty clopen and all of the supergroup. No arbitrary subgroup Lie chart, compactness of the supergroup or global centralizer theorem is assumed. The claimed maximality is genuinely derived, not supplied as a premise.",
+  "verified": {
+    "input_sha256": 56,
+    "compiler_artifact_sha256": 12,
+    "document_sha256": 7,
+    "exact_base_and_current_files": 2700,
+    "complete_attempts": 4
+  },
+  "strict_guards": 24,
+  "printed_standard_closures": 9,
+  "dependency_pins_clean": 10,
+  "limits": [
+    "No original opaque E8 carrier or SOConnectivity migration and no original axiom retirement.",
+    "No global centralizer equality, group rank equality or simply-connectedness claim.",
+    "Private incremental target build and named strict declaration closures; canonical integration, independent cache-free replay and publication remain separate."
+  ],
+  "method": "Read-only complete source/API/evidence review with independent hash, immutable base-blob, pin and raw-log checks. No duplicate compile or external-kernel claim."
+}

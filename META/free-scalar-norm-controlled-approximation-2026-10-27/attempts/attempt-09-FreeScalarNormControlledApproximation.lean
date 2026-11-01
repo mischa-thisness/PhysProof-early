@@ -1,0 +1,85 @@
+import PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition
+import PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation
+import PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation
+
+/-!
+# Norm-controlled finite-vector approximation in actual local algebras
+
+The input algebra is the actual norm-closed algebra for an arbitrary region.
+The final approximation will control finitely many vectors and their adjoint
+images; no separability or common sequence for arbitrary operators is assumed.
+-/
+
+noncomputable section
+open Set Filter NormedSpace
+open scoped Topology ComplexStarModule
+
+namespace PhysProof.FreeScalarNormControlledApproximation
+open BoseFockSpace FreeScalarCompactSmearingApproximation StrongExponentialApproximation
+
+abbrev Op (m : ℝ) (hm : 0 < m) := ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm
+
+/-- Intermediate algebraic approximants carry an earned uniform bound, which may depend on
+that polynomial. The final operator bound is earned later from exponential unitaries. -/
+def PolynomialApproximation (m : ℝ) (hm : 0 < m) (O : Set PauliJordan.Position)
+    (A : Op m hm) : Prop :=
+  ∃ B : ℕ → Op m hm, ∃ C : ℝ, 0 ≤ C ∧
+    (∀ n, B n ∈ FreeScalarLocalAlgebras.algebra m hm (boundedRegion O n)) ∧
+    (∀ n, ‖B n‖ ≤ C) ∧
+    (∀ v, Tendsto (fun n => B n v) atTop (𝓝 (A v))) ∧
+    (∀ v, Tendsto (fun n => star (B n) v) atTop (𝓝 (star A v)))
+
+/-- Every actual algebraic star polynomial has bounded strong/star cutoff approximants. -/
+set_option backward.isDefEq.respectTransparency false in
+theorem polynomial_approximation (m : ℝ) (hm : 0 < m) (O : Set PauliJordan.Position)
+    (A : Op m hm)
+    (hA : A ∈ StarAlgebra.adjoin ℂ
+      (segalUnitaryGenerators (FreeScalarLocalAlgebras.localizedOneParticle m hm O))) :
+    PolynomialApproximation m hm O A := by
+  induction hA using StarAlgebra.adjoin_induction with
+  | mem A hA =>
+    rcases hA with ⟨v, ⟨f, hf, rfl⟩, t, rfl⟩
+    exact ⟨fun n => generator m hm (SchwartzCutoffApproximation.cutoff n f) t,
+      1, zero_le_one, generator_cutoff_mem m hm f hf t,
+      fun n => (generator_norm m hm _ t).le,
+      generator_tendsto_cutoff m hm f t, generator_star_tendsto_cutoff m hm f t⟩
+  | algebraMap c =>
+    exact ⟨fun _ => algebraMap ℂ (Op m hm) c, ‖algebraMap ℂ (Op m hm) c‖,
+      norm_nonneg _, fun n => (FreeScalarLocalAlgebras.algebra m hm _).algebraMap_mem c,
+      fun _ => le_rfl, fun _ => tendsto_const_nhds, fun _ => tendsto_const_nhds⟩
+  | add A D hA hD ihA ihD =>
+    obtain ⟨B, C, hC, hmem, hb, hs, hstar⟩ := ihA
+    obtain ⟨E, K, hK, hemem, he, hes, hestar⟩ := ihD
+    refine ⟨fun n => B n + E n, C + K, add_nonneg hC hK,
+      fun n => (FreeScalarLocalAlgebras.algebra m hm _).add_mem (hmem n) (hemem n),
+      fun n => (norm_add_le _ _).trans (add_le_add (hb n) (he n)), ?_, ?_⟩
+    · intro v
+      simpa only [ContinuousLinearMap.add_apply] using (hs v).add (hes v)
+    · intro v
+      simpa only [star_add, ContinuousLinearMap.add_apply] using (hstar v).add (hestar v)
+  | mul A D hA hD ihA ihD =>
+    obtain ⟨B, C, hC, hmem, hb, hs, hstar⟩ := ihA
+    obtain ⟨E, K, hK, hemem, he, hes, hestar⟩ := ihD
+    refine ⟨fun n => B n * E n, C * K, mul_nonneg hC hK,
+      fun n => (FreeScalarLocalAlgebras.algebra m hm _).mul_mem (hmem n) (hemem n),
+      fun n => (norm_mul_le _ _).trans (mul_le_mul (hb n) (he n) (norm_nonneg _) hC), ?_, ?_⟩
+    · intro v
+      exact tendsto_apply_of_bound B A hs hC hb (hes v)
+    · intro v
+      have ht := tendsto_apply_of_bound (fun n => star (E n)) (star D) hestar hK
+        (fun n => by simpa only [norm_star] using he n) (hstar v)
+      simpa only [star_mul, ContinuousLinearMap.mul_apply] using ht
+  | star A hA ih =>
+    obtain ⟨B, C, hC, hmem, hb, hs, hstar⟩ := ih
+    refine ⟨fun n => star (B n), C, hC,
+      fun n => star_mem (hmem n),
+      fun n => by simpa only [norm_star] using hb n, hstar, ?_⟩
+    simpa only [star_star] using hs
+
+#check @polynomial_approximation
+assert_pure_kernel Op
+assert_pure_kernel PolynomialApproximation
+assert_pure_kernel polynomial_approximation
+#print axioms polynomial_approximation
+
+end PhysProof.FreeScalarNormControlledApproximation

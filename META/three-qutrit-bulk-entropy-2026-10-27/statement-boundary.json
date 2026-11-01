@@ -1,0 +1,14 @@
+{
+  "state": "Arbitrary normalized finite qutrit MState, including singular/pure and maximally mixed states; actual encoded state contains the logical density matrix, not a graph-only entropy surrogate.",
+  "regions": "Region empty/single k/pairMissing k/all is proven bijective with all Finset(Fin3). Carrier is respectively Unit/Qutrit/Pair/Triple. Empty is a full actual partial trace; one-share and pair states use predecessor split k with its surviving-pair/erased-site order.",
+  "entropy": "Actual von Neumann subsystem entropy. For mixed encoded inputs these are not claimed to be bipartite pure-state entanglement measures. Natural logarithms.",
+  "graph": "Vertices Option(Fin3), three actual edges (none,some k). Cut membership fixes boundary subset and chooses whether the one bulk vertex belongs to the same side. Capacity counts unequal endpoint memberships.",
+  "cost": "capacity*log3 plus S(logical input) exactly when the bulk lies inside. Graph/capacity definitions have no density or entropy input.",
+  "identity": "The actual entropy of every one of the eight subsystem states equals the minimum of the two generalized cut costs, proved from actual entropy identities and 0<=S(rho)<=log3.",
+  "controls": "Same encoder and graph, pure logical input gives pair entropy log3; uniform input gives2log3; hence no input-independent pair-entropy constant exists. At uniform input both pair costs tie; no unique state-dependent geometry or phase transition is asserted.",
+  "limitations": [
+    "No continuum gravity, all tensor-network RT, general operator-algebra-center theorem or HaPPY specification discharge.",
+    "No original axiom or public interface changed.",
+    "Finite star and eight regions only; no inferred uniqueness of minimizer."
+  ]
+}
