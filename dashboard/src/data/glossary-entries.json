@@ -14340,33 +14340,43 @@
   },
   {
     "id": "atlas-frontier",
-    "title": "frontier (ready to be closed)",
+    "title": "frontier (dependency-review candidates)",
     "category": {
       "id": "sec-graph",
       "title": "Graph and information theory"
     },
     "aliases": [],
-    "html": "<p class=\"entry-definition\">The Atlas frontier is a planning filter for selected unfinished or assumption-carrying statuses whose recorded direct dependencies all have a pure-like status. The allowed dependency statuses include definitions, structures, instances and other definition-like categories as well as kernel-pure theorems.</p>\n<p>There are additional restrictions for nodes with no recorded edges. This classification uses the available reference graph and census; it does not prove that all logical prerequisites are shown, the statement is correct, or its proof can be completed today.</p>\n<p>Intuition: the filter marks candidates near the recorded boundary of unfinished work. Each candidate still needs statement and dependency review.</p>",
+    "html": "<p class=\"entry-definition\">The Atlas frontier is a planning filter for selected unfinished or assumption-carrying statements whose recorded direct project dependencies have both an eligible declaration status and a known kernel-pure axiom closure. Definition-like statuses, including definitions, structures, instances and opaque declarations, do not qualify a prerequisite by themselves: its census trust must also be kernel-pure.</p>\n<p>Missing or unknown census evidence and malformed dependency rows do not qualify. Nodes with no recorded project-reference edges qualify only when their status is open sorry or axiom carrier; an empty row does not establish that there are no mathematical prerequisites.</p>\n<p>The filter uses the available compiler reference graph and census. It does not establish that all logical prerequisites are shown, that a statement is correct, or that its proof is feasible or can be completed today. A candidate still needs statement and dependency review.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "date": "2026-11-01",
+      "source_revision": "fe9f85c05a9d6d0f132cb7c8caff5ba8db5af85e",
       "source": "dashboard/src/atlas/graph/traverse.js",
       "sources": [
-        "dashboard/src/atlas/graph/traverse.js"
+        "dashboard/src/atlas/graph/traverse.js",
+        "dashboard/src/atlas/data/format.js",
+        "scripts/build-proof-atlas.py"
       ],
-      "scope": "Corrected the prerequisites from exclusively kernel-pure to the implementation’s pure-like status set.",
+      "scope": "Reviewed the frontier predicate, trust enum and census producer: require eligible dependency status plus known kernel-pure closure, fail closed on missing evidence, and retain explicit statement, graph-completeness and proof-feasibility limits.",
       "schema_version": 2,
-      "content_sha256": "671ddf55af8e9aa333655ec979da92f3d36ace4abec3be7f3c6d28012993737a",
-      "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/atlas-frontier.json",
-        "sha256": "352e7569dd8a29a400afa48fd588da8872b62394d31450b7a47e23f78d878062"
-      },
+      "content_sha256": "f8a0db15a5a309fbff0d96344aa890d3bf227598941927def34fa357c13d9a68",
       "source_snapshots": [
         {
           "path": "dashboard/src/atlas/graph/traverse.js",
-          "sha256": "4163e374b9411faa52d7c54b35d43d0fae2697c86dbd6e578f24daf1ac9246f6"
+          "sha256": "04bee3b9711a5c08734f1ca54c16dc19ab55e8a38e71a04928136b90889b285e"
+        },
+        {
+          "path": "dashboard/src/atlas/data/format.js",
+          "sha256": "8ad375ac1a65447846439678eb3ca0d5dbe555c1807a5ef720cea22a21b9d90e"
+        },
+        {
+          "path": "scripts/build-proof-atlas.py",
+          "sha256": "a44e5687e9e1e273b9f6b8451c83a1e98a612af6e83c46e36108c1c780419587"
         }
-      ]
+      ],
+      "receipt": {
+        "path": "META/atlas-frontier-truthfulness-2026-11-01/atlas-frontier-review.json",
+        "sha256": "259652b2fcb310820e5fbb6eccbe162932cae558807d6ee705801588fc18a63f"
+      }
     },
     "match_terms": [
       "atlas frontier"
@@ -14375,8 +14385,8 @@
       "docs/DASHBOARD-GUIDE.md"
     ],
     "editorial_review": {
-      "date": "2026-10-11",
-      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the prerequisites from exclusively kernel-pure to the implementation’s pure-like status set."
+      "date": "2026-11-01",
+      "scope": "Reviewed the complete title and definition against the predicate and census producer; removed the readiness claim and retained explicit feasibility limits. No other glossary entry reviewed or changed."
     }
   },
   {

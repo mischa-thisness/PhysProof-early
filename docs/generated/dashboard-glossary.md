@@ -3241,7 +3241,7 @@ Source review needs renewal · source changed: scripts/build-proof-atlas.py; sou
 <p>The Atlas computes these sets by graph traversal and highlights them. They describe the published reference graph, not all kernel dependencies; facts supplied silently by automation can be absent.</p>
 <p>Intuition: this is a visible family tree of references. A descendant is a candidate to inspect after a change, not proof that every possible change must alter that descendant.</p>
 
-Source review needs renewal · source changed: dashboard/src/atlas/main.js
+Source review needs renewal · source changed: dashboard/src/atlas/graph/traverse.js; source changed: dashboard/src/atlas/main.js
 
 ## bedrock star (a named Mathlib constant) {#bedrock-star}
 
@@ -3279,13 +3279,13 @@ Source review needs renewal · source changed: dashboard/src/atlas/main.js
 
 Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
-## frontier (ready to be closed) {#atlas-frontier}
+## frontier (dependency-review candidates) {#atlas-frontier}
 
-<p class="entry-definition">The Atlas frontier is a planning filter for selected unfinished or assumption-carrying statuses whose recorded direct dependencies all have a pure-like status. The allowed dependency statuses include definitions, structures, instances and other definition-like categories as well as kernel-pure theorems.</p>
-<p>There are additional restrictions for nodes with no recorded edges. This classification uses the available reference graph and census; it does not prove that all logical prerequisites are shown, the statement is correct, or its proof can be completed today.</p>
-<p>Intuition: the filter marks candidates near the recorded boundary of unfinished work. Each candidate still needs statement and dependency review.</p>
+<p class="entry-definition">The Atlas frontier is a planning filter for selected unfinished or assumption-carrying statements whose recorded direct project dependencies have both an eligible declaration status and a known kernel-pure axiom closure. Definition-like statuses, including definitions, structures, instances and opaque declarations, do not qualify a prerequisite by themselves: its census trust must also be kernel-pure.</p>
+<p>Missing or unknown census evidence and malformed dependency rows do not qualify. Nodes with no recorded project-reference edges qualify only when their status is open sorry or axiom carrier; an empty row does not establish that there are no mathematical prerequisites.</p>
+<p>The filter uses the available compiler reference graph and census. It does not establish that all logical prerequisites are shown, that a statement is correct, or that its proof is feasible or can be completed today. A candidate still needs statement and dependency review.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the prerequisites from exclusively kernel-pure to the implementation’s pure-like status set.
+Source reviewed 2026-11-01 at revision fe9f85c05a9d · Reviewed the frontier predicate, trust enum and census producer: require eligible dependency status plus known kernel-pure closure, fail closed on missing evidence, and retain explicit statement, graph-completeness and proof-feasibility limits.
 
 ## blueprint stage {#blueprint-stage}
 
@@ -3294,7 +3294,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the prerequisit
 <p>The identifier helps compare payloads; it is not an exact Git revision or an independent proof certificate. The displayed graph can omit dependencies, and its area and density describe layout rather than evidence.</p>
 <p>Intuition: two drawing styles can show the same dataset. For reproducibility, use the full source and verification receipts alongside the payload identity.</p>
 
-Source review needs renewal · source changed: scripts/build-proof-atlas.py
+Source review needs renewal · source changed: dashboard/src/atlas/ui/margin.js; source changed: scripts/build-proof-atlas.py
 
 ## empirical lens (atlas) {#empirical-lens}
 
@@ -3321,7 +3321,7 @@ Source review needs renewal · source changed: scripts/build-proof-atlas.py
 <p>A reached statement has a path through the published reference data. This does not prove that the measurement validates the statement, that it is central to the statement’s subject, or that each edge is a logical inference.</p>
 <p>Intuition: ripples reveal connections to inspect. The animation proves nothing; source review and theorem hypotheses determine what evidence actually supports a claim.</p>
 
-Source review needs renewal · source changed: dashboard/src/atlas/main.js; source changed: dashboard/src/atlas/gl/points.js
+Source review needs renewal · source changed: dashboard/src/atlas/main.js; source changed: dashboard/src/atlas/graph/traverse.js; source changed: dashboard/src/atlas/gl/points.js
 
 ## Bekenstein ratio (B) — node metric {#bekenstein-ratio}
 
