@@ -1,0 +1,24 @@
+{
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof PhysProof.Algebra.LieGroup.E8GeckCompactCartan PhysProof.Algebra.LieGroup.E8GeckCompactManifold PhysProof.Algebra.LieGroup.E8GeckCompactMaximalTorus PhysProof.Algebra.LieGroup.E8GeckCompactTangent PhysProof.Algebra.LieGroup.E8GeckCompactTorus PhysProof.Algebra.LieGroup.E8GeckCompactTorusCentralizer",
+ "head": "c8cbea686ddcc7fdeb23b8d5b82ed6237d36dda4",
+ "tree": "aff80d47b575da0f222530459b74e1f226cd2456",
+ "exit": 0,
+ "elapsed_seconds": 213.9,
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+ "error_lines": 0,
+ "first_errors": [],
+ "log_tail": [
+  "",
+  "",
+  "-- All linting checks passed!",
+  "\u2714 [20418/20419] Ran PhysProof:irArts",
+  "\u2714 [20419/20419] Ran PhysProof/PhysProof:default",
+  "Build completed successfully (20419 jobs)."
+ ],
+ "success": true,
+ "full_log_lines": 148950,
+ "full_log_sha256": "17b08a005526cbab90ae28bc041d657c05268a3c00c33ceaf6097b1e95c29258",
+ "committed_log": "build.log.gz (all job lines; message lines only for batch modules, root, failures, errors)"
+}
