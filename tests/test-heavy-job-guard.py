@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for scripts/heavy-job-guard.sh."""
 
+import ast
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,19 @@ import unittest
 
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "scripts/heavy-job-guard.sh"
+
+
+def extract_reap_function():
+    text = SCRIPT.read_text()
+    body = text.split("\"$@\" <<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
+    tree = ast.parse(body)
+    node = next(
+        n for n in tree.body
+        if isinstance(n, ast.FunctionDef) and n.name == "reap_available_children"
+    )
+    ns = {"os": os}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), str(SCRIPT), "exec"), ns)
+    return ns["reap_available_children"]
 
 
 class HeavyJobGuardTests(unittest.TestCase):
@@ -60,6 +74,9 @@ class HeavyJobGuardTests(unittest.TestCase):
         self.assertEqual(receipt["exit_code"], 0)
         self.assertIsNone(receipt["signal"])
         self.assertIsNone(receipt["startup_error"])
+        self.assertTrue(receipt["subreaper_enabled"])
+        self.assertTrue(receipt["cleanup_complete"])
+        self.assertEqual(receipt["residual_pids"], [])
 
     def test_contention_serializes_and_records_prior_holder(self):
         r1 = Path(self.temp.name) / "holder1.json"
@@ -154,6 +171,8 @@ class HeavyJobGuardTests(unittest.TestCase):
         self.assertEqual(rec_to["status"], "timeout")
         self.assertTrue(rec_to["timed_out"])
         self.assertEqual(rec_to["exit_code"], 124)
+        self.assertTrue(rec_to["cleanup_complete"])
+        self.assertEqual(rec_to["residual_pids"], [])
 
         time.sleep(1.5)
         self.assertFalse(marker.exists(), "Descendant process survived after heavy-job-guard timeout and lock release")
@@ -163,8 +182,6 @@ class HeavyJobGuardTests(unittest.TestCase):
         r1 = Path(self.temp.name) / "job1_timeout.json"
         r2 = Path(self.temp.name) / "job2_after_timeout.json"
 
-        # Job 1 spawns a SIGTERM-ignoring child that appends "job1_child" events for 3s,
-        # while Job 1 times out at 1s.
         child_code = (
             "import json, signal, time\n"
             "from pathlib import Path\n"
@@ -205,7 +222,6 @@ class HeavyJobGuardTests(unittest.TestCase):
             env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
         )
         try:
-            # Wait until job1 is holding the lock and its child has written at least one entry
             deadline = time.monotonic() + 3.0
             while time.monotonic() < deadline:
                 if trace_file.is_file() and trace_file.read_text().strip():
@@ -238,11 +254,129 @@ class HeavyJobGuardTests(unittest.TestCase):
         self.assertIn("job2_start", actors)
         job2_start_idx = actors.index("job2_start")
         job2_start_ts = events[job2_start_idx]["ts"]
-        # No job1_child event may appear after job2_start in file order or monotonic timestamp
         self.assertNotIn("job1_child", actors[job2_start_idx + 1 :])
         for e in events:
             if e["actor"] == "job1_child":
                 self.assertLessEqual(e["ts"], job2_start_ts)
+
+    def test_reap_available_children_preserves_nonzero_and_signaled_direct_child_status(self):
+        reap_fn = extract_reap_function()
+
+        # 1. Exact scheduling interleaving control: child exits 37 into zombie state,
+        # then reap_available_children(None) and reap_available_children(proc) are called.
+        for pass_proc in (False, True):
+            read_fd, write_fd = os.pipe()
+            proc = subprocess.Popen(
+                [sys.executable, "-c", f"import os; os.read({read_fd}, 1); os._exit(37)"],
+                pass_fds=(read_fd,),
+            )
+            os.close(read_fd)
+            self.assertIsNone(proc.poll())
+            os.write(write_fd, b"x")
+            os.close(write_fd)
+            deadline = time.monotonic() + 2.0
+            while time.monotonic() < deadline:
+                p = Path(f"/proc/{proc.pid}/stat")
+                if p.exists() and p.read_text().rsplit(")", 1)[1].split()[0] == "Z":
+                    break
+                time.sleep(0.001)
+            ret = reap_fn(proc if pass_proc else None)
+            after = proc.poll()
+            if pass_proc:
+                self.assertEqual(ret, 37)
+            self.assertEqual(after, 37)
+
+        # 2. End-to-end nonzero exit (37) and signal exit (SIGABRT -> 134)
+        r_37 = Path(self.temp.name) / "exit37.json"
+        res_37 = subprocess.run(
+            [
+                "bash", str(SCRIPT),
+                "--task", "exit37-task",
+                "--workers", "1",
+                "--timeout", "10",
+                "--receipt", str(r_37),
+                "--", sys.executable, "-c", "import os; os._exit(37)"
+            ],
+            env=self.env, text=True, capture_output=True
+        )
+        self.assertEqual(res_37.returncode, 37)
+        rec_37 = json.loads(r_37.read_text())
+        self.assertEqual(rec_37["status"], "failed")
+        self.assertEqual(rec_37["exit_code"], 37)
+
+        r_abrt = Path(self.temp.name) / "sigabrt.json"
+        res_abrt = subprocess.run(
+            [
+                "bash", str(SCRIPT),
+                "--task", "sigabrt-task",
+                "--workers", "1",
+                "--timeout", "10",
+                "--receipt", str(r_abrt),
+                "--", sys.executable, "-c", "import os, signal; os.kill(os.getpid(), signal.SIGABRT)"
+            ],
+            env=self.env, text=True, capture_output=True
+        )
+        expected_code = 128 + int(signal.SIGABRT)
+        self.assertEqual(res_abrt.returncode, expected_code)
+        rec_abrt = json.loads(r_abrt.read_text())
+        self.assertEqual(rec_abrt["status"], "interrupted")
+        self.assertEqual(rec_abrt["signal"], "SIGABRT")
+        self.assertEqual(rec_abrt["exit_code"], expected_code)
+
+    def test_residual_descendant_reporting_and_budget_gating(self):
+        self.lock_dir.mkdir(parents=True, exist_ok=True)
+        holder_file = self.lock_dir / "heavy-job.holder.json"
+        sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(10)"])
+        try:
+            holder_file.write_text(json.dumps({
+                "pid": 999999,
+                "job_pgid": sleeper.pid,
+                "seat": "codex",
+                "task": "prior-residual-task",
+                "state": "residual_descendants",
+                "residual_pids": [sleeper.pid],
+            }) + "\n")
+
+            # --status must report busy_residual, never free, while sleeper is alive
+            st = subprocess.run(
+                ["bash", str(SCRIPT), "--status"],
+                env=self.env, text=True, capture_output=True, check=True
+            )
+            st_data = json.loads(st.stdout)
+            self.assertEqual(st_data["state"], "busy_residual")
+            self.assertIn(sleeper.pid, st_data["holder"]["residual_pids"])
+
+            # A queued job with wait-timeout 1 must block and exit 125 rather than reusing budget
+            r_blocked = Path(self.temp.name) / "blocked_by_residual.json"
+            res_blocked = subprocess.run(
+                [
+                    "bash", str(SCRIPT),
+                    "--task", "blocked-task",
+                    "--workers", "1",
+                    "--timeout", "5",
+                    "--wait-timeout", "1",
+                    "--receipt", str(r_blocked),
+                    "--", "true"
+                ],
+                env=self.env, text=True, capture_output=True
+            )
+            self.assertEqual(res_blocked.returncode, 125)
+            rec_blocked = json.loads(r_blocked.read_text())
+            self.assertEqual(rec_blocked["status"], "queue_timeout")
+            self.assertTrue(rec_blocked["contended_at_entry"])
+
+            # Terminate the residual process and verify --status becomes free
+            sleeper.terminate()
+            sleeper.wait(timeout=3)
+            st_after = subprocess.run(
+                ["bash", str(SCRIPT), "--status"],
+                env=self.env, text=True, capture_output=True, check=True
+            )
+            self.assertEqual(json.loads(st_after.stdout)["state"], "free")
+        finally:
+            if sleeper.poll() is None:
+                sleeper.kill()
+                sleeper.wait()
 
     def test_signal_interruption_and_startup_failure_and_invalid_workers(self):
         # 1. Startup failure (ENOENT -> 127, status: startup_failed)

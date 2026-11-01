@@ -5,9 +5,10 @@
 # export/check, full lake builds) across cooperating worktrees sharing one Git
 # common directory (.git/physproof-coordination/heavy-job.lock), while preserving
 # strict worktree isolation, isolating the job in its own process group/session
-# with subreaper cleanup so no descendant survives lock release, and recording
-# queue wait, configured/advisory worker count, timeout, signal/startup status,
-# and runtime in a JSON receipt.
+# with Linux subreaper cleanup, single-owner direct-child exit-status tracking,
+# explicit residual-descendant reporting and budget gating, and recording queue
+# wait, configured/advisory worker count, timeout, signal/startup status, and
+# runtime in a JSON receipt.
 #
 # Usage:
 #   bash scripts/heavy-job-guard.sh --status
@@ -73,17 +74,91 @@ LOCK_FILE="$COORD_DIR/heavy-job.lock"
 HOLDER_FILE="$COORD_DIR/heavy-job.holder.json"
 
 if $STATUS_MODE; then
-    if [ -e "$LOCK_FILE" ] && ! flock -n "$LOCK_FILE" -c true 2>/dev/null; then
-        python3 - "$HOLDER_FILE" <<'PY'
-import json, sys
+    python3 - "$LOCK_FILE" "$HOLDER_FILE" <<'PY'
+import fcntl
+import json
+import os
 from pathlib import Path
-p = Path(sys.argv[1])
-holder = json.loads(p.read_text()) if p.is_file() else {}
-print(json.dumps({"state": "busy", "holder": holder}, indent=2))
+import sys
+
+lock_file = Path(sys.argv[1])
+holder_file = Path(sys.argv[2])
+
+def pid_is_live(pid):
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    stat_path = Path(f"/proc/{pid}/stat")
+    if stat_path.is_file():
+        try:
+            raw = stat_path.read_text()
+            rparen = raw.rfind(")")
+            if rparen >= 0:
+                state = raw[rparen + 2 :].split()[0]
+                return state != "Z"
+        except Exception:
+            pass
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+def pgid_has_live(pgid):
+    if not isinstance(pgid, int) or pgid <= 0:
+        return False
+    proc_root = Path("/proc")
+    if proc_root.is_dir():
+        for entry in proc_root.iterdir():
+            if not entry.name.isdigit():
+                continue
+            try:
+                raw = (entry / "stat").read_text()
+                rparen = raw.rfind(")")
+                if rparen < 0:
+                    continue
+                fields = raw[rparen + 2 :].split()
+                if fields[0] == "Z":
+                    continue
+                if int(fields[2]) == pgid or int(fields[3]) == pgid:
+                    return True
+            except Exception:
+                continue
+    return False
+
+lock_busy = False
+if lock_file.exists():
+    fd = os.open(str(lock_file), os.O_RDWR)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(fd, fcntl.LOCK_UN)
+    except BlockingIOError:
+        lock_busy = True
+    finally:
+        os.close(fd)
+
+holder = None
+if holder_file.is_file():
+    try:
+        holder = json.loads(holder_file.read_text())
+    except Exception:
+        holder = {}
+
+if lock_busy:
+    print(json.dumps({"state": "busy", "holder": holder}, indent=2))
+    sys.exit(0)
+
+if isinstance(holder, dict):
+    res_pids = [p for p in holder.get("residual_pids", []) if pid_is_live(p)]
+    pgid = holder.get("job_pgid")
+    if res_pids or pgid_has_live(pgid):
+        holder["residual_pids"] = res_pids
+        print(json.dumps({"state": "busy_residual", "holder": holder}, indent=2))
+        sys.exit(0)
+
+print('{"state": "free", "holder": null}')
 PY
-    else
-        echo '{"state": "free", "holder": null}'
-    fi
     exit 0
 fi
 
@@ -149,15 +224,26 @@ configured_workers = int(workers_s)
 job_timeout = int(timeout_s)
 wait_timeout = int(wait_timeout_s)
 self_pid = os.getpid()
+cleanup_grace_seconds = float(os.environ.get("PHYSPROOF_HEAVY_CLEANUP_GRACE_SEC", "0.25"))
+cleanup_kill_wait_seconds = float(os.environ.get("PHYSPROOF_HEAVY_CLEANUP_WAIT_SEC", "5.0"))
 
 # Become a child subreaper on Linux (PR_SET_CHILD_SUBREAPER = 36) so any
 # reparented grandchild/descendant stays attached to this guard until reaped.
+subreaper_enabled = False
+subreaper_error = None
 if sys.platform.startswith("linux"):
     try:
         libc = ctypes.CDLL(None, use_errno=True)
-        libc.prctl(36, 1, 0, 0, 0)
-    except Exception:
-        pass
+        rc = libc.prctl(36, 1, 0, 0, 0)
+        if rc == 0:
+            subreaper_enabled = True
+        else:
+            err = ctypes.get_errno()
+            subreaper_error = f"prctl(PR_SET_CHILD_SUBREAPER) returned {rc} (errno {err})"
+    except Exception as exc:
+        subreaper_error = f"{type(exc).__name__}: {exc}"
+else:
+    subreaper_error = f"unsupported platform: {sys.platform}"
 
 received_sig = None
 
@@ -189,8 +275,32 @@ def write_receipt(payload):
     tmp.write_text(json.dumps(payload, indent=2) + "\n")
     tmp.replace(p)
 
+proc_discovery_errors = 0
+
+def pid_is_live(pid):
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    stat_path = Path(f"/proc/{pid}/stat")
+    if stat_path.is_file():
+        try:
+            raw = stat_path.read_text()
+            rparen = raw.rfind(")")
+            if rparen >= 0:
+                state = raw[rparen + 2 :].split()[0]
+                return state != "Z"
+        except Exception:
+            pass
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
 def discover_job_pids(pgid):
     """Return all live (non-zombie) PIDs belonging to session/pgid or descended from self_pid."""
+    global proc_discovery_errors
     found = set()
     proc_root = Path("/proc")
     if not proc_root.is_dir():
@@ -218,9 +328,11 @@ def discover_job_pids(pgid):
             parent_map[pid] = ppid
             if pgid is not None and (pgrp == pgid or sid == pgid or pid == pgid):
                 found.add(pid)
-        except Exception:
+        except (FileNotFoundError, ProcessLookupError):
             continue
-    # Walk parent_map from self_pid and found PIDs to include any reparented or new-session children
+        except Exception:
+            proc_discovery_errors += 1
+            continue
     frontier = {self_pid} | set(found)
     changed = True
     while changed:
@@ -233,44 +345,51 @@ def discover_job_pids(pgid):
     return found
 
 def reap_available_children(proc):
-    """Non-blocking reap of any exited child processes."""
-    if proc is not None:
-        try:
-            proc.poll()
-        except Exception:
-            pass
+    """Single-owner non-blocking reaper that preserves direct-child exit status on proc.returncode.
+
+    If proc is None, refuses to call waitpid(-1) so the direct Popen child's
+    exit status can never be consumed and discarded behind Popen.poll()'s back.
+    """
+    if proc is None:
+        return None
     while True:
         try:
-            pid, _status = os.waitpid(-1, os.WNOHANG)
+            pid, wait_status = os.waitpid(-1, os.WNOHANG)
             if pid == 0:
                 break
+            if pid == proc.pid:
+                proc.returncode = os.waitstatus_to_exitcode(wait_status)
         except ChildProcessError:
             break
         except OSError:
             break
+    if proc.returncode is None:
+        try:
+            proc.poll()
+        except Exception:
+            pass
+    return proc.returncode
 
-def terminate_and_reap_tree(proc, pgid, grace_seconds=0.25):
-    """Terminate and reap the entire job process group/session and all descendants before releasing lock."""
+def terminate_and_reap_tree(proc, pgid):
+    """Terminate and reap the job process group/session and all descendants.
+
+    Returns sorted list of any residual live PIDs that survived SIGKILL + wait.
+    """
     if proc is None and pgid is None:
-        return
-    # 1. Send SIGTERM to process group and any discovered descendants
+        return []
     live = discover_job_pids(pgid)
     if pgid is not None:
         try:
             os.killpg(pgid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
-        except PermissionError:
+        except (ProcessLookupError, PermissionError):
             pass
     for pid in live:
         try:
             os.kill(pid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
-        except PermissionError:
+        except (ProcessLookupError, PermissionError):
             pass
 
-    t_deadline = time.monotonic() + grace_seconds
+    t_deadline = time.monotonic() + cleanup_grace_seconds
     while time.monotonic() < t_deadline:
         reap_available_children(proc)
         live = discover_job_pids(pgid)
@@ -284,28 +403,22 @@ def terminate_and_reap_tree(proc, pgid, grace_seconds=0.25):
             except PermissionError:
                 pg_alive = True
         if not live and not pg_alive:
-            break
+            return []
         time.sleep(0.02)
 
-    # 2. Escalate to SIGKILL for anything still alive
     live = discover_job_pids(pgid)
     if pgid is not None:
         try:
             os.killpg(pgid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        except PermissionError:
+        except (ProcessLookupError, PermissionError):
             pass
     for pid in live:
         try:
             os.kill(pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        except PermissionError:
+        except (ProcessLookupError, PermissionError):
             pass
 
-    # 3. Wait until all descendants and process group members are dead and reaped
-    kill_deadline = time.monotonic() + 5.0
+    kill_deadline = time.monotonic() + cleanup_kill_wait_seconds
     while time.monotonic() < kill_deadline:
         reap_available_children(proc)
         live = discover_job_pids(pgid)
@@ -324,33 +437,96 @@ def terminate_and_reap_tree(proc, pgid, grace_seconds=0.25):
             except PermissionError:
                 pg_alive = True
         if not live and not pg_alive:
-            break
+            return []
         time.sleep(0.02)
+
     reap_available_children(proc)
+    return sorted(discover_job_pids(pgid))
+
+def check_holder_residuals():
+    if not Path(holder_file).is_file():
+        return None, []
+    try:
+        h = json.loads(Path(holder_file).read_text())
+    except Exception:
+        return None, []
+    res = [p for p in h.get("residual_pids", []) if pid_is_live(p)]
+    pgid = h.get("job_pgid")
+    if isinstance(pgid, int) and pgid > 0:
+        for p in discover_job_pids(pgid):
+            if p not in res:
+                res.append(p)
+    return h, sorted(res)
 
 queued_at = iso_now()
 t_queue_start = time.monotonic()
 lock_fd = os.open(lock_file, os.O_CREAT | os.O_RDWR | getattr(os, "O_CLOEXEC", 0), 0o600)
 contended = False
 prior_holder = None
+deadline = t_queue_start + wait_timeout if wait_timeout > 0 else None
 
-try:
-    fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-except BlockingIOError:
-    contended = True
+while True:
+    if received_sig is not None:
+        queue_wait = round(time.monotonic() - t_queue_start, 3)
+        code = 128 + int(received_sig)
+        receipt = {
+            "schema_version": 1,
+            "status": "interrupted",
+            "seat": seat,
+            "agent": agent,
+            "task": task,
+            "worktree": worktree,
+            "head": head_sha,
+            "command": cmd,
+            "configured_workers": configured_workers,
+            "workers_mode": "configured_advisory",
+            "actual_workers": None,
+            "timeout_seconds": job_timeout,
+            "wait_timeout_seconds": wait_timeout,
+            "contended_at_entry": contended,
+            "prior_holder": prior_holder,
+            "queued_at": queued_at,
+            "started_at": None,
+            "finished_at": iso_now(),
+            "queue_wait_seconds": queue_wait,
+            "run_duration_seconds": 0.0,
+            "exit_code": code,
+            "timed_out": False,
+            "signal": sig_name(received_sig),
+            "startup_error": None,
+            "subreaper_enabled": subreaper_enabled,
+            "subreaper_error": subreaper_error,
+            "cleanup_complete": True,
+            "residual_pids": [],
+            "proc_discovery_errors": proc_discovery_errors,
+        }
+        write_receipt(receipt)
+        os.close(lock_fd)
+        sys.exit(code)
     try:
-        if Path(holder_file).is_file():
-            prior_holder = json.loads(Path(holder_file).read_text())
-    except Exception:
-        prior_holder = None
-    deadline = t_queue_start + wait_timeout if wait_timeout > 0 else None
-    while True:
-        if received_sig is not None:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Even after flock acquisition, refuse to reuse the budget if a prior
+        # holder recorded residual live descendants that have not yet exited.
+        h_prev, live_res = check_holder_residuals()
+        if live_res:
+            contended = True
+            prior_holder = h_prev
+            fcntl.flock(lock_fd, fcntl.LOCK_UN)
+            raise BlockingIOError("Residual descendants from prior job still alive")
+        break
+    except BlockingIOError:
+        if not contended:
+            contended = True
+            try:
+                if Path(holder_file).is_file():
+                    prior_holder = json.loads(Path(holder_file).read_text())
+            except Exception:
+                prior_holder = None
+        if deadline is not None and time.monotonic() >= deadline:
             queue_wait = round(time.monotonic() - t_queue_start, 3)
-            code = 128 + int(received_sig)
             receipt = {
                 "schema_version": 1,
-                "status": "interrupted",
+                "status": "queue_timeout",
                 "seat": seat,
                 "agent": agent,
                 "task": task,
@@ -369,51 +545,21 @@ except BlockingIOError:
                 "finished_at": iso_now(),
                 "queue_wait_seconds": queue_wait,
                 "run_duration_seconds": 0.0,
-                "exit_code": code,
+                "exit_code": 125,
                 "timed_out": False,
-                "signal": sig_name(received_sig),
+                "signal": None,
                 "startup_error": None,
+                "subreaper_enabled": subreaper_enabled,
+                "subreaper_error": subreaper_error,
+                "cleanup_complete": True,
+                "residual_pids": [],
+                "proc_discovery_errors": proc_discovery_errors,
             }
             write_receipt(receipt)
             os.close(lock_fd)
-            sys.exit(code)
-        try:
-            fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            break
-        except BlockingIOError:
-            if deadline is not None and time.monotonic() >= deadline:
-                queue_wait = round(time.monotonic() - t_queue_start, 3)
-                receipt = {
-                    "schema_version": 1,
-                    "status": "queue_timeout",
-                    "seat": seat,
-                    "agent": agent,
-                    "task": task,
-                    "worktree": worktree,
-                    "head": head_sha,
-                    "command": cmd,
-                    "configured_workers": configured_workers,
-                    "workers_mode": "configured_advisory",
-                    "actual_workers": None,
-                    "timeout_seconds": job_timeout,
-                    "wait_timeout_seconds": wait_timeout,
-                    "contended_at_entry": True,
-                    "prior_holder": prior_holder,
-                    "queued_at": queued_at,
-                    "started_at": None,
-                    "finished_at": iso_now(),
-                    "queue_wait_seconds": queue_wait,
-                    "run_duration_seconds": 0.0,
-                    "exit_code": 125,
-                    "timed_out": False,
-                    "signal": None,
-                    "startup_error": None,
-                }
-                write_receipt(receipt)
-                os.close(lock_fd)
-                sys.stderr.write(f"ERROR: heavy-job lock busy for {wait_timeout}s (holder: {prior_holder})\n")
-                sys.exit(125)
-            time.sleep(0.05)
+            sys.stderr.write(f"ERROR: heavy-job lock busy for {wait_timeout}s (holder: {prior_holder})\n")
+            sys.exit(125)
+        time.sleep(0.05)
 
 queue_wait = round(time.monotonic() - t_queue_start, 3)
 started_at = iso_now()
@@ -421,6 +567,7 @@ t_run_start = time.monotonic()
 
 holder_payload = {
     "pid": self_pid,
+    "job_pgid": None,
     "seat": seat,
     "agent": agent,
     "task": task,
@@ -432,6 +579,7 @@ holder_payload = {
     "actual_workers": None,
     "timeout_seconds": job_timeout,
     "started_at": started_at,
+    "residual_pids": [],
 }
 try:
     Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
@@ -444,6 +592,8 @@ status = "ok"
 exit_code = 0
 proc = None
 pgid = None
+residual_pids = []
+cleanup_complete = True
 
 try:
     env = {
@@ -459,6 +609,11 @@ try:
             close_fds=True,
         )
         pgid = proc.pid
+        holder_payload["job_pgid"] = pgid
+        try:
+            Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
+        except Exception:
+            pass
     except OSError as exc:
         startup_error = f"{type(exc).__name__}: {exc}"
         status = "startup_failed"
@@ -466,7 +621,7 @@ try:
 
     if proc is not None:
         while True:
-            rc = proc.poll()
+            rc = reap_available_children(proc)
             if rc is not None:
                 if received_sig is not None:
                     status = "interrupted"
@@ -489,13 +644,16 @@ try:
                 status = "timeout"
                 exit_code = 124
                 break
-            reap_available_children(None)
             time.sleep(0.02)
 finally:
-    # Terminate and reap the entire job process group/session and any reparented
-    # descendants BEFORE writing the receipt or releasing the shared lock.
     if proc is not None:
-        terminate_and_reap_tree(proc, pgid)
+        residual_pids = terminate_and_reap_tree(proc, pgid)
+        cleanup_complete = len(residual_pids) == 0
+        if not cleanup_complete:
+            if status == "ok":
+                status = "cleanup_incomplete"
+            if exit_code == 0:
+                exit_code = 125
     run_duration = round(time.monotonic() - t_run_start, 3)
     finished_at = iso_now()
     receipt = {
@@ -523,15 +681,29 @@ finally:
         "timed_out": timed_out,
         "signal": sig_name(received_sig),
         "startup_error": startup_error,
+        "subreaper_enabled": subreaper_enabled,
+        "subreaper_error": subreaper_error,
+        "cleanup_complete": cleanup_complete,
+        "residual_pids": residual_pids,
+        "proc_discovery_errors": proc_discovery_errors,
     }
     try:
         write_receipt(receipt)
     finally:
-        try:
-            if Path(holder_file).is_file():
-                Path(holder_file).unlink()
-        except Exception:
-            pass
+        if cleanup_complete:
+            try:
+                if Path(holder_file).is_file():
+                    Path(holder_file).unlink()
+            except Exception:
+                pass
+        else:
+            holder_payload["state"] = "residual_descendants"
+            holder_payload["residual_pids"] = residual_pids
+            holder_payload["finished_at"] = finished_at
+            try:
+                Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
+            except Exception:
+                pass
         try:
             fcntl.flock(lock_fd, fcntl.LOCK_UN)
         finally:
