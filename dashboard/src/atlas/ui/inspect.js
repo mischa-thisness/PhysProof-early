@@ -354,7 +354,8 @@ export function createInspect(root, atlas, opts) {
       // the picture: the proved band as a wash, the datum as a bead with whiskers
       const lo = em.b ? fracToNum(em.b[0]) : null, hi = em.b ? fracToNum(em.b[1]) : null;
       const val = fracToNum(em.mv), sg = fracToNum(em.mu);
-      // data/verdict.js: CONTAINED outranks NEGATED, as the producer's tally and the Book count it
+      // data/verdict.js decides: own miss, mutant, a falsifier or negation role (outside), then
+      // CONTAINED over NEGATED, as the producer's tally counts a prediction or derived lock
       const vk = empVerdict(role, q);
       const beadCol = vk === 'own-miss' ? (emp.ownMiss || pal.css.red) : vk === 'mutant' ? (emp.mutant || pal.css.text3) : vk === 'outside' ? (emp.outside || pal.css.text2)
         : byC ? ((emp.klass && emp.klass[3]) || pal.css.text3) : klassName === 'DISCRIMINATING' ? ((emp.klass && emp.klass[0]) || pal.css.text) : klassName === 'WEAK' ? ((emp.klass && emp.klass[1]) || pal.css.text2) : ((emp.klass && emp.klass[2]) || pal.css.text3);

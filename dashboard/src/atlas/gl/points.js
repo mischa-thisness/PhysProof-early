@@ -197,8 +197,9 @@ void main() {
     else if (empRole == 7) col = u_lut[66];
     else if (empRole == 11) col = u_lut[69];
     else if ((empQ & 64) != 0) col = u_lut[67];
-    // NEGATED counts as outside only without CONTAINED (data/verdict.js, the producer's tally)
-    else if (empRole == 4 || empRole == 5 || ((empQ & 32) != 0 && (empQ & 16) == 0)) col = u_lut[68];
+    // outside = data/verdict.js 'outside' past the own miss above: no MUTANT, then a falsifier (4)
+    // or negation (5) role whatever CONTAINED says, else NEGATED only without CONTAINED
+    else if ((empQ & 128) == 0 && (empRole == 4 || empRole == 5 || ((empQ & 32) != 0 && (empQ & 16) == 0))) col = u_lut[68];
     else if (empRole == 3 || empRole == 6) col = byConstruction ? u_lut[75] : (klass == 1) ? u_lut[72] : (klass == 2) ? u_lut[73] : (klass == 3) ? u_lut[74] : u_lut[75];
     else col = u_lut[70];
   } else {

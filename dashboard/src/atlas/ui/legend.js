@@ -103,21 +103,24 @@ const RING_ROWS = [
 ];
 // The accuracy group under the empirical lens, tallied from the bin: ramp 0..3
 // the discrimination ramp (tight / room / wide / by-construction-or-unscored),
-// then datum, lock, outside, own miss, mutant, mentions. A row with NEGATED is
-// outside only when data/verdict.js says so (CONTAINED outranks it). Pure, so
-// tests/atlas-verdict.mjs runs it on the fixture and a real atlas.
+// then datum, lock, outside, own miss, mutant, mentions. The roles the lens
+// leaves dark (none, datum_record, framework) count nowhere. The outside row
+// holds exactly the rows data/verdict.js reads outside (a falsifier or
+// negation role whatever CONTAINED says, else NEGATED without CONTAINED), the
+// rows the empirical lens paints the outside colour (gl/points.js). Pure, so
+// tests/atlas-verdict.mjs runs it on every byte, the fixture and a real atlas.
 export function accuracyTally(S, nDecl) {
   const acc = { ramp: new Uint32Array(4), datum: 0, lock: 0, outside: 0, ownMiss: 0, mutant: 0, mentions: 0 };
   for (let i = 0; i < nDecl; i++) {
     const role = S.EMPR[i];
-    if (!role) continue;
+    if (role === EMP_ROLE.none || role === EMP_ROLE.datum_record || role === EMP_ROLE.framework) continue;
     const q = S.EMPQ[i], klass = q & EMPQ.KLASS_MASK;
     const byC = klass === EMP_KLASS.UNFALSIFIABLE_BY_WIDTH || klass === EMP_KLASS.SELF_BANDED_TAUTOLOGY || klass === EMP_KLASS.UNDEFINED_ZERO_WIDTH || (S.EMPX[i] & EMPX.DEFINITIONAL);
     if (role === EMP_ROLE.measurement) acc.datum++;
     else if (role === EMP_ROLE.derived) acc.lock++;
     else if (role === EMP_ROLE.mutant_rejected) acc.mutant++;
     else if (q & EMPQ.OWN_MISS) acc.ownMiss++;
-    else if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || empVerdict(role, q) === 'outside') acc.outside++;
+    else if (empVerdict(role, q) === 'outside') acc.outside++;
     else if (role === EMP_ROLE.prediction || role === EMP_ROLE.falsifier_chain) acc.ramp[byC ? 3 : klass === EMP_KLASS.DISCRIMINATING ? 0 : klass === EMP_KLASS.WEAK ? 1 : klass === EMP_KLASS.NON_DISCRIMINATING ? 2 : 3]++;
     else if (role === EMP_ROLE.triangle || role === EMP_ROLE.anchored || role === EMP_ROLE.covered_axiom) acc.mentions++;
   }

@@ -1,14 +1,32 @@
-// The verdict an empirical claim earns from its EMPQ bits, and the words every
-// surface prints for it: one reading for the Atlas inspector (ui/inspect.js),
-// the hover line (main.js), the legend tally (ui/legend.js) and Argon
-// (../../argon/decode.js), matching the producer's own tally and the Book's IN
-// column. tests/atlas-verdict.mjs pins every entry by value.
+// The verdict an empirical claim earns from its role and EMPQ bits, and the
+// words every surface prints for it: one reading for the Atlas inspector
+// (ui/inspect.js), the hover line (main.js), the legend tally (ui/legend.js)
+// and Argon (../../argon/decode.js); the empirical lens colour (gl/points.js)
+// restates the outside rule in GLSL. tests/atlas-verdict.mjs pins every entry
+// by value and runs the shader's rule against this one.
 //
-// CONTAINED outranks NEGATED. scripts/build-proof-atlas.py counts a prediction or
-// derived lock whose primary claim is CONTAINED as inside (manifest
-// validation.verdict.inside) and counts as outside only NEGATED without
-// CONTAINED, because NEGATED is set by any negated claim or kernel-checked
-// negation riding on the statement, not only by the primary claim.
+// The first match wins, in the order empVerdict tests them:
+//  1. OWN_MISS: the project's own prediction riding on this statement, proved
+//     outside its benchmark band (YAML pass: false and a proved negated claim,
+//     scripts/build-proof-atlas.py stage 7b). The miss belongs to the negated
+//     claim, so on a statement whose primary claim is CONTAINED it is not the
+//     band drawn beside it; the producer counts that row in both
+//     validation.verdict.inside and .ownMiss, the Book in its IN column and
+//     its list of proved misses. Here it reads as the own miss.
+//  2. MUTANT: a planted error, rejected.
+//  3. A falsifier or negation role reads outside whatever CONTAINED says: the
+//     role is the producer's record of a proved negation, the Book counts it
+//     OUT and its mark is the bead outside the band. A CONTAINED bit on it
+//     comes from a hypothesis claim riding beside the negation, and the
+//     producer counts that row neither inside nor outside.
+//  4. CONTAINED outranks NEGATED: the producer counts a prediction or derived
+//     lock whose primary claim is CONTAINED as inside, because NEGATED is set
+//     by any negated claim or kernel-checked negation riding on the
+//     statement, not only by the primary claim.
+//  5. NEGATED without CONTAINED reads outside.
+//  6. A falsifier chain with neither bit is a hypothesis.
+// So on prediction and derived rows 'inside' is the producer's verdict.inside
+// and the Book's IN column less the rows carrying OWN_MISS or MUTANT.
 import { EMP_ROLE, EMPQ, EMPX } from './format.js';
 
 // 'own-miss' | 'mutant' | 'inside' | 'outside' | 'hypothesis' | null. The caller
@@ -16,6 +34,7 @@ import { EMP_ROLE, EMPQ, EMPX } from './format.js';
 export function empVerdict(role, q) {
   if (q & EMPQ.OWN_MISS) return 'own-miss';
   if (q & EMPQ.MUTANT) return 'mutant';
+  if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation) return 'outside';
   if (q & EMPQ.CONTAINED) return 'inside';
   if (q & EMPQ.NEGATED) return 'outside';
   if (role === EMP_ROLE.falsifier_chain) return 'hypothesis';
@@ -23,9 +42,10 @@ export function empVerdict(role, q) {
 }
 
 // The inspector's verdict line per verdict: icon + word, printed only beside
-// the fact that earns it.
+// the fact that earns it. The own miss names the benchmark band it missed,
+// which need not be the band drawn beside it (1. above).
 export const VERDICT_LINE = {
-  'own-miss': '○ outside — the project’s own prediction proved outside its band (YAML pass: false, corroborated by this proved negation)',
+  'own-miss': '○ own miss — the project’s own prediction riding on this statement, proved outside its benchmark band (YAML pass: false, corroborated by a proved negation)',
   mutant: '○ outside — a planted error, rejected as it should be',
   outside: '○ outside — proved not inside the band',
   inside: '● inside its band',

@@ -32,6 +32,7 @@ import {
   litText,
   drawerLists,
   phaseCounts,
+  graphNodesOf,
   lensColor,
   lensVisible,
   sessionMax,
@@ -39,7 +40,7 @@ import {
   bucketBadgeCss,
   dockBadgeText,
   regionSectors,
-  labelAngle,
+  labelWorld,
   planBodies,
   moduleIndex,
   atlasBody,
@@ -226,6 +227,7 @@ export async function bootPhysProofArgon() {
     moduleToAtlasIdxs: new Map(),
     nameToBodyIdx: new Map(),
     milestoneBodies: [],
+    graphLoaded: false,
     backboneEdges: [],
     geometry: 'cosmos',
     lens: 'honesty',
@@ -627,15 +629,17 @@ export async function bootPhysProofArgon() {
     const atlas = appState.atlas;
     const nestedState = (appState.stateData && appState.stateData.state) || appState.stateData || {};
     const sorryDb = nestedState.sorry_db || {};
-    const rawNodes = Array.isArray(sorryDb.nodes)
-      ? sorryDb.nodes
-      : ((appState.stateData && appState.stateData.nodes) || []);
+    // No node list in the payload: the graph is unknown (its counts print a
+    // dash), not empty.
+    const graphNodes = graphNodesOf(appState.stateData);
+    appState.graphLoaded = graphNodes !== null;
+    const rawNodes = graphNodes || [];
     const hasAtlas = !!(atlas && atlas.nDecl);
 
     // Every declaration is classified once; the pills and the drawer count all
     // of them, whether or not the body budget lets each one be drawn.
     const classified = hasAtlas ? classifyAll(atlas) : [];
-    appState.atlasTotals = hasAtlas ? atlasTotals(classified) : null;
+    appState.atlasTotals = hasAtlas ? atlasTotals(classified, atlas.hasEmpirical) : null;
     const plan = planBodies(classified.length, rawNodes.length, hasAtlas ? atlas.nStar : 0, MAX_BODIES);
     appState.drawnDecl = plan.decl;
     // Atlas node index (declarations, stars, plates) to body index; -1 = not drawn.
@@ -1243,7 +1247,7 @@ export async function bootPhysProofArgon() {
       hud: hudMetrics(appState.stateData, appState.intelData),
       atlasCount: totals ? totals.nDecl : null,
       drawnDecl: appState.drawnDecl,
-      msCount: appState.milestoneBodies.length
+      msCount: appState.graphLoaded ? appState.milestoneBodies.length : null
     };
   }
 
@@ -1675,10 +1679,12 @@ export async function bootPhysProofArgon() {
     const pane = document.getElementById('argon-pane-stats');
     if (!pane) return;
 
-    // Atlas-wide counts (every declaration, drawn or not); clicks light the drawn ones.
-    const totals = appState.atlasTotals || atlasTotals([]);
-    const phases = phaseCounts(appState.milestoneBodies);
-    const drawnNote = appState.drawnDecl < totals.nDecl
+    // Atlas-wide counts (every declaration, drawn or not); clicks light the drawn
+    // ones. With no atlas, or no graph, there is nothing to count: a note or a
+    // dash, never a row of zeros.
+    const totals = appState.atlasTotals;
+    const phases = phaseCounts(appState.graphLoaded ? appState.milestoneBodies : null);
+    const drawnNote = totals && appState.drawnDecl < totals.nDecl
       ? ` · ${fmtNum(appState.drawnDecl)} DRAWN`
       : '';
 
@@ -1688,32 +1694,35 @@ export async function bootPhysProofArgon() {
 
     pane.innerHTML =
       `<div class="argon-stats-drawer">` +
-        `<div class="argon-sec-title">DECLARATION CLASSES · ALL ${fmtNum(totals.nDecl)} DECLARATIONS${drawnNote} (CLICK TO SOLO IN 3D)</div>` +
-        `<div class="argon-bucket-grid">` +
-          BUCKETS.filter((key) => key !== 'unknown' || totals.buckets[key] > 0).map((key) =>
-            `<button class="argon-bucket-btn" data-bucket-filter="${key}">` +
-              `<span class="argon-badge ${badgeClass(key)}">${esc(BUCKET_INFO[key].tag)}</span>` +
-              `<strong>${fmtNum(totals.buckets[key] || 0)}</strong>` +
-              `<span>${esc(BUCKET_INFO[key].label)}</span>` +
-            `</button>`
-          ).join('') +
-        `</div>` +
+        (totals
+          ? `<div class="argon-sec-title">DECLARATION CLASSES · ALL ${fmtNum(totals.nDecl)} DECLARATIONS${drawnNote} (CLICK TO SOLO IN 3D)</div>` +
+            `<div class="argon-bucket-grid">` +
+              BUCKETS.filter((key) => key !== 'unknown' || totals.buckets[key] > 0).map((key) =>
+                `<button class="argon-bucket-btn" data-bucket-filter="${key}">` +
+                  `<span class="argon-badge ${badgeClass(key)}">${esc(BUCKET_INFO[key].tag)}</span>` +
+                  `<strong>${fmtNum(totals.buckets[key])}</strong>` +
+                  `<span>${esc(BUCKET_INFO[key].label)}</span>` +
+                `</button>`
+              ).join('') +
+            `</div>` +
 
-        `<div class="argon-sec-title">AXIOM TRUST STRATIFICATION (CLICK TO ISOLATE STRATUM)</div>` +
-        `<div class="argon-bucket-grid">` +
-          TRUST_ORDER.map((lvl) =>
-            `<button class="argon-bucket-btn" data-trust-filter="${lvl}">` +
-              `<strong>${fmtNum(totals.trust[lvl] || 0)}</strong>` +
-              `<span>${esc(trustLabel(lvl))}</span>` +
-            `</button>`
-          ).join('') +
-        `</div>` +
+            `<div class="argon-sec-title">AXIOM TRUST STRATIFICATION (CLICK TO ISOLATE STRATUM)</div>` +
+            `<div class="argon-bucket-grid">` +
+              TRUST_ORDER.map((lvl) =>
+                `<button class="argon-bucket-btn" data-trust-filter="${lvl}">` +
+                  `<strong>${fmtNum(totals.trust[lvl] || 0)}</strong>` +
+                  `<span>${esc(trustLabel(lvl))}</span>` +
+                `</button>`
+              ).join('') +
+            `</div>`
+          : `<div class="argon-sec-title">DECLARATION CLASSES · NO ATLAS LOADED</div>` +
+            `<div class="argon-empty-note">The Proof Atlas did not load, so no declaration class or trust stratum is counted here.</div>`) +
 
         `<div class="argon-sec-title">PHASES 0–11 NODE DEPENDENCY GRAPH (CLICK PHASE TO ISOLATE)</div>` +
         `<div class="argon-phase-strip">` +
           phases.map((cnt, ph) =>
             `<button class="argon-phase-btn" data-phase-filter="${ph}">` +
-              `<span>P${ph}</span><strong>${cnt}</strong>` +
+              `<span>P${ph}</span><strong>${fmtNum(cnt)}</strong>` +
             `</button>`
           ).join('') +
         `</div>` +
@@ -1820,15 +1829,13 @@ export async function bootPhysProofArgon() {
       if (btn.textContent !== rNames[r]) {
         btn.textContent = rNames[r];
       }
-      const ang = labelAngle(appState.sectors, r);
-      if (ang === null) {
+      // decode.js labelWorld: the sector middle, in the frame the bodies use
+      const w = labelWorld(appState.sectors, r, appState.geometry);
+      if (w === null) {
         btn.hidden = true;
         continue;
       }
-      const wx = Math.cos(ang) * 1.12;
-      const wz = Math.sin(ang) * 1.12;
-      const wy = appState.geometry === 'bridge' ? -0.34 : 0.02;
-      const scr = glEngine.projectToScreen(wx, wy, wz);
+      const scr = glEngine.projectToScreen(w[0], w[1], w[2]);
       if (
         scr &&
         scr.w > 0.4 &&

@@ -21,6 +21,19 @@
 #                                 after HTTP 200 and the publish record, write
 #                                 this push's nonce to <path>, so a caller can
 #                                 tell its own publish from a concurrent one.
+#   DASHBOARD_FAILURE_CAUSES_OUT=<path>
+#                                 emptied at start; then one word per line for
+#                                 each failure after the publish that makes
+#                                 this push exit 1: freshness (P7, "pushed but
+#                                 not live"), journal-upload (the journal
+#                                 upload did not complete), journal-not-served
+#                                 (the newest journal is not served after it).
+#                                 Callers branch on it instead of grepping.
+#   FULL_JOURNAL_PUSH=1           send every journal, not only the changed
+#                                 ones (deploy-09). make deploy sets it, so
+#                                 each deploy repairs a journal another
+#                                 checkout overwrote; make sync and make end
+#                                 stay incremental.
 #   DASHBOARD_ORDER_CHECK_ONLY=1  run only the P2 ordering guard against the
 #                                 live revision and exit 0 (ordered), 1
 #                                 (refused) or 3 (live revision unreadable).
@@ -46,6 +59,17 @@ fi
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
+
+# DASHBOARD_FAILURE_CAUSES_OUT: emptied here, so a caller never reads a
+# previous run's causes; record_failure_cause appends one word per failure.
+if [ -n "${DASHBOARD_FAILURE_CAUSES_OUT:-}" ]; then
+    : > "$DASHBOARD_FAILURE_CAUSES_OUT" 2>/dev/null \
+        || echo "  ⚠ could not empty DASHBOARD_FAILURE_CAUSES_OUT=$DASHBOARD_FAILURE_CAUSES_OUT" >&2
+fi
+record_failure_cause() {
+    [ -z "${DASHBOARD_FAILURE_CAUSES_OUT:-}" ] || printf '%s\n' "$1" >> "$DASHBOARD_FAILURE_CAUSES_OUT" 2>/dev/null \
+        || echo "  ⚠ could not record failure cause '$1' in DASHBOARD_FAILURE_CAUSES_OUT=$DASHBOARD_FAILURE_CAUSES_OUT" >&2
+}
 
 # P8 (s920): payload-only mode. Builds what a sync would send and stops before
 # the credential checks, the ordering guard and the POST. The freshness
@@ -1669,6 +1693,15 @@ fi
 # body reached ~16.8 MB after 975 sessions; individual KV values remain well
 # below Cloudflare's 25 MB per-key ceiling.
 PAYLOAD_SIZE=$(stat -c%s "$PAYLOAD_FILE" 2>/dev/null || stat -f%z "$PAYLOAD_FILE" 2>/dev/null || echo 0)
+# Announce the envelope filling, without failing, past 85% of the Worker's cap
+# (the same 24 MiB, dashboard/src/api/routes.js). Heartbeats ride this body as
+# well as their own 16 MiB POST /api/heartbeats, so this envelope is the
+# ceiling that binds first: 18.4 MB was shipped on 2026-10-31, heartbeats 3.4
+# MB of it. The bytes are UTF-16 units too, since the payload is ASCII JSON.
+SYNC_ENVELOPE_CAP=25165824
+if [ $((PAYLOAD_SIZE * 100)) -gt $((SYNC_ENVELOPE_CAP * 85)) ]; then
+    echo "  ⚠ The /api/sync payload is ${PAYLOAD_SIZE} bytes, over 85% of the Worker's ${SYNC_ENVELOPE_CAP}-byte envelope cap. Heartbeats ride this body too, so it fills before their own 16 MiB cap: split a block out (heartbeats is the largest separable one) or raise both caps before a sync is refused." >&2
+fi
 if [ "$PAYLOAD_SIZE" -gt 25165824 ]; then
     echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 24MB, KV ceiling 25MB)."
     echo "     Do NOT delete live content to fit — split the payload into"
@@ -1810,7 +1843,8 @@ elif [ -f scripts/check-dashboard-freshness.py ]; then
     case "$FRESHNESS_RC" in
         0) echo "  ✅ Fidelity: the live header inputs are the ones just shipped." ;;
         1) echo "  ❌ PUSHED BUT NOT LIVE: the fidelity check found live values that differ from what was shipped (see the table above and .dashboard-freshness.json)." >&2
-           PUSH_RC=1 ;;
+           PUSH_RC=1
+           record_failure_cause freshness ;;
         2) echo "  ⚠⚠ Fidelity check could not measure (instrument failure, exit 2): this publication is NOT verified. See .dashboard-freshness.json." >&2 ;;
         3) echo "  ⚠⚠ Fidelity check inconclusive (exit 3): the tree moved or a build is running; this publication is NOT verified." >&2 ;;
         *) echo "  ⚠⚠ Fidelity check exited $FRESHNESS_RC (not a documented code): this publication is NOT verified." >&2 ;;
@@ -1825,7 +1859,8 @@ if [ -z "${SKIP_BRIDGE:-}" ]; then
 fi
 
 # Push the session journals whose content changed since this checkout last
-# uploaded them, plus the newest (deploy-09; the uploader below says how).
+# uploaded them, plus the newest (deploy-09; the uploader below says how), or
+# every journal under FULL_JOURNAL_PUSH=1.
 # A chunk that does not land makes this push exit 1.
 # Skip if SKIP_JOURNALS is set (used by start-session.sh — journals haven't changed)
 if [ -n "${SKIP_JOURNALS:-}" ]; then
@@ -1984,6 +2019,11 @@ def _curl_cause(rc):
 # count). The newest session always goes: its pushed_at is the client's
 # journal refresh signal, as it was when every push re-sent everything.
 #
+# The live index carries no content fingerprint, so another checkout's
+# body-only or svg-only upload with the same goal and count is invisible here.
+# FULL_JOURNAL_PUSH=1 (set by make deploy) sends every journal and so repairs
+# it; make sync and make end stay incremental.
+#
 # The record lives in the git directory (`git rev-parse --git-path`):
 # untracked by construction, one per worktree, and absent from a fresh clone
 # or worktree, which therefore uploads everything once. Without git there is
@@ -2051,11 +2091,15 @@ def _live_index():
         return None, 'unreadable: %s' % e
 
 
-live, live_error = _live_index()
-if live is None:
-    print(f'  ⚠ Live journal index unreadable ({live_error}); sending every journal')
-elif not uploaded:
-    print('  No journal upload record for this dashboard in this checkout; sending every journal')
+if os.environ.get('FULL_JOURNAL_PUSH') == '1':
+    live = None                     # _unchanged() is then False for every session
+    print('  FULL_JOURNAL_PUSH=1: sending every journal (repairs one another checkout overwrote)')
+else:
+    live, live_error = _live_index()
+    if live is None:
+        print(f'  ⚠ Live journal index unreadable ({live_error}); sending every journal')
+    elif not uploaded:
+        print('  No journal upload record for this dashboard in this checkout; sending every journal')
 
 
 def _unchanged(key):
@@ -2167,7 +2211,7 @@ else:
     print(f'  ❌ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed{skip_note})')
     sys.exit(1)
 PUSH_PY
-python3 "$PUSH_SCRIPT" 9>&- || { echo "  ❌ Session journal push failed (exit $?)"; PUSH_RC=1; }
+python3 "$PUSH_SCRIPT" 9>&- || { echo "  ❌ Session journal push failed (exit $?)"; PUSH_RC=1; record_failure_cause journal-upload; }
 
 # Verify: check that the latest session journal made it to the dashboard
 # `grep -oP` is GNU-only: BSD grep rejects -P, so on macOS this returned
@@ -2175,7 +2219,10 @@ python3 "$PUSH_SCRIPT" 9>&- || { echo "  ❌ Session journal push failed (exit $
 # every satellite run, and the failed grep made the script exit non-zero —
 # which `deploy-dashboard.sh` reported as "(push-dashboard failed)" after the
 # sync had in fact succeeded (s904; docs/GOTCHAS.md PhysProof-6 family).
-LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 \
+# `|| true` inside the group: with no journal on disk ls exits 2, and pipefail
+# made that the exit of the whole push (2, an undocumented code) after the
+# payload had landed. deploy-dashboard.sh's lookup has the same guard.
+LATEST_SESSION=$({ ls -1 JOURNAL/session-*.md 2>/dev/null || true; } | sort -V | tail -1 \
     | sed -n 's/.*session-\([0-9][0-9]*\)\.md$/\1/p')
 if [ -n "$LATEST_SESSION" ]; then
     VERIFY=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" --connect-timeout 10 --max-time 20 "${DASH_URL}/api/session/${LATEST_SESSION}" \
@@ -2195,6 +2242,7 @@ if [ -n "$LATEST_SESSION" ]; then
         else
             echo "  ❌ Session $LATEST_SESSION NOT on dashboard after retry (HTTP $VERIFY2_CODE)"
             PUSH_RC=1
+            record_failure_cause journal-not-served
         fi
     fi
 fi

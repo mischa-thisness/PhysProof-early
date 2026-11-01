@@ -201,10 +201,10 @@ export function decodeEmpirical(S, i) {
     honesty[key] = (x & bit) !== 0;
     if (honesty[key]) notes.push(note);
   }
-  // The verdict, one reading shared with the Atlas (data/verdict.js: CONTAINED
-  // outranks NEGATED, as the producer's verdict tally and the Book count it);
-  // only a band role earns one. A negation beside a claim that reads inside is
-  // noted as the Atlas notes it (ALSO_NEGATED's note is already in `notes`).
+  // The verdict, one reading shared with the Atlas (data/verdict.js: own miss,
+  // mutant, a falsifier or negation role, then CONTAINED over NEGATED); only a
+  // band role earns one. A negation beside a claim that reads inside is noted
+  // as the Atlas notes it (ALSO_NEGATED's note is already in `notes`).
   const verdict = band ? empVerdict(role, q) : null;
   const negNote = band && !honesty.alsoNegated ? negationNote(role, q, x) : null;
   if (negNote) notes.push(negNote);
@@ -291,8 +291,10 @@ export function classifyAll(atlas) {
 }
 
 // Atlas-wide counts over every declaration, drawn or not: the drawer and the
-// header pills read these, never the drawn bodies.
-export function atlasTotals(classified) {
+// header pills read these, never the drawn bodies. `hasEmpirical` must be
+// atlas.hasEmpirical: without the layer the empirical and derived counts and
+// the empirical bucket are unknown, so they are null (a dash), never 0.
+export function atlasTotals(classified, hasEmpirical) {
   const buckets = Object.fromEntries(BUCKETS.map((b) => [b, 0]));
   const sorryKinds = { open: 0, permanent: 0, tainted: 0 };
   const trust = {};
@@ -307,7 +309,11 @@ export function atlasTotals(classified) {
     if (c.emp && c.emp.role === EMP_ROLE.derived) derived++;
     trust[c.trust] = (trust[c.trust] || 0) + 1;
   }
-  return { nDecl: classified.length, buckets, sorryKinds, trust, axioms, proved, emp, derived, restsOnAxiom };
+  if (!hasEmpirical) buckets.empirical = null;
+  return {
+    nDecl: classified.length, buckets, sorryKinds, trust, axioms, proved,
+    emp: hasEmpirical ? emp : null, derived: hasEmpirical ? derived : null, restsOnAxiom
+  };
 }
 
 // ---------------------------------------------------------------- the header
@@ -326,9 +332,11 @@ export function sessionTag(s) {
 // The header's counts, each with the unit it counts. sorry-db stats win where
 // the pill is a sorry-db fact (PROVED is its done count, FRONTIER its open and
 // ready counts); otherwise the atlas totals, under their own unit word. No
-// invented fallbacks: an absent value is null and prints as a dash. stats.done
-// is the present count (scripts/_sorry_stats.py): closed, not vacuous, the
-// declaration still in the source; stale closures sit in done_historical.
+// invented fallbacks: an absent value is null and prints as a dash, and so do
+// the empirical and derived-role counts of an atlas without the empirical layer
+// (atlasTotals holds them as null). stats.done is the present count
+// (scripts/_sorry_stats.py): closed, not vacuous, the declaration still in the
+// source; stale closures sit in done_historical.
 export function headerCounts(totals, sdb) {
   const stats = (sdb && sdb.stats) || {};
   const db = sdb && sdb.derived_bounds;
@@ -472,10 +480,21 @@ export function drawerLists(bodies, limit) {
   return { open: open.slice(0, limit), openTotal: open.length, empirical: empirical.slice(0, limit), empiricalTotal: empirical.length };
 }
 // Graph nodes per phase 0..11; a node with no phase on record is counted nowhere.
+// null (no graph arrived) counts nothing: twelve nulls, each printed as a dash.
 export function phaseCounts(milestones) {
+  if (milestones === null) return new Array(12).fill(null);
   const out = new Array(12).fill(0);
   for (const b of milestones) if (Number.isInteger(b.phase) && b.phase >= 0 && b.phase <= 11) out[b.phase]++;
   return out;
+}
+// The sorry-db dependency graph's nodes from an /api/state payload
+// (state.sorry_db.nodes, or a top-level nodes list), or null when the payload
+// carries no node list: a graph that never arrived is unknown, not empty.
+export function graphNodesOf(stateData) {
+  const s = stateData || {};
+  const sdb = (s.state || s).sorry_db || {};
+  if (Array.isArray(sdb.nodes)) return sdb.nodes;
+  return Array.isArray(s.nodes) ? s.nodes : null;
 }
 
 // ---------------------------------------------------------------- colours, tiers, badges
@@ -646,6 +665,15 @@ export function regionSectors(atlas, n) {
 // The continent label's angle: the middle of its sector, or null.
 export function labelAngle(sectors, r) {
   return sectors[r] ? sectors[r].mid : null;
+}
+// Where the continent label is drawn, [x, y, z], or null: its angle in the
+// frame bodyTarget lays bodies out in (angle θ at x = cos θ, z = sin θ), just
+// past the outer ring, below the disc on the bridge and on it elsewhere.
+export const LABEL_RING = 1.12;
+export function labelWorld(sectors, r, geometry) {
+  const ang = labelAngle(sectors, r);
+  if (ang === null) return null;
+  return [Math.cos(ang) * LABEL_RING, geometry === 'bridge' ? -0.34 : 0.02, Math.sin(ang) * LABEL_RING];
 }
 // theta moved into sector s (the nearer edge when it falls outside).
 function intoSector(theta, s) {

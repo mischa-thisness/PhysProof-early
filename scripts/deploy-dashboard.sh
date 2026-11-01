@@ -9,7 +9,9 @@
 #
 # Exit codes: 0 = deployed + verified; 1 = pre-deploy gate / deploy failure;
 #             2 = deployed but post-deploy verification FAILED (site may be
-#                 broken — callers like retry_cmd / loop_publish must see this).
+#                 broken, or only its data failed to publish; the verdict line
+#                 says which — callers like retry_cmd / loop_publish must see
+#                 this).
 #
 # Usage: ./scripts/deploy-dashboard.sh
 #        make deploy
@@ -837,16 +839,20 @@ fi
 # from them (name -> file:line for all ~8k declarations, plus the per-file
 # outline, the axiom stratification levels, and the honest-count detector
 # marks). Served lazily at /api/decl-index; deliberately NOT in the /api/state
-# payload, which per session 738 sits ~55 KB under the 8 MB cap.
+# payload, which per session 738 sits ~55 KB under the 8 MB cap. A skipped
+# index only warns (the live one then lags this code), and the verdict names it.
 echo "-> Syncing declaration index..."
+DECL_INDEX_OK=true
 if python3 "$PROJECT_DIR/scripts/build-decl-index.py"; then
     if [ -s "$PROJECT_DIR/.decl-index.json" ]; then
         kv_put "decl-index" "$PROJECT_DIR/.decl-index.json"
     else
         echo "   ⚠ .decl-index.json empty — skipped"
+        DECL_INDEX_OK=false
     fi
 else
     echo "   ⚠ decl-index build failed — keeping the previously synced index"
+    DECL_INDEX_OK=false
 fi
 
 # Sync papers from .papers-db to KV (paper:<path> keys)
@@ -982,9 +988,14 @@ if len(main) < 1000:
 sys.stdout.write(main)
 " <<< "$PROD_HTML" > "$JS_TMP" 2>/dev/null || JS_EXTRACT_RC=$?
 
+# An extraction failure means the syntax check did not run. It does not gate
+# (an empty page after an edge flake is Layer 1's and Layer 3's to judge), but
+# the verdict names it instead of implying the client JS was checked.
+LAYER2_CHECKED=true
 if [ "$JS_EXTRACT_RC" -ne 0 ] || [ ! -s "$JS_TMP" ]; then
     echo "  ⚠ Layer 2 (JS syntax): Could not extract client JS"
     LAYER2_OK=false
+    LAYER2_CHECKED=false
 else
     JS_CHECK=$(node -e "
 const vm = require('vm');
@@ -1058,13 +1069,35 @@ fi
 # Sync sorry-db + audit data BEFORE Layer 4 so the API probes validate fresh
 # data, and so the data push completes even when verification will fail the
 # deploy below. Failure to publish current source data fails verification.
+# FULL_JOURNAL_PUSH=1: a deploy sends every journal, so one that another
+# checkout overwrote (invisible to the incremental upload, deploy-09) is
+# repaired; make sync and make end stay incremental. The push names what
+# failed after its publish (DASHBOARD_FAILURE_CAUSES_OUT), and DATA_FAILURES
+# carries that to the verdict, which tells a data failure from a code one.
 echo "-> Syncing to dashboard..."
-if ! REQUIRE_DASHBOARD_SYNC=1 SKIP_BUILD=1 bash "$PROJECT_DIR/scripts/push-dashboard.sh" 2>&1; then
-    echo "   ❌ Source data sync failed"
+CODE_CHECKS_OK=$PROD_OK  # Layers 2 and 3, the only gates before this point
+DATA_FAILURES=""
+SYNC_CAUSES_FILE=$(umask 077 && mktemp /tmp/deploy-sync-causes-XXXXXX) || SYNC_CAUSES_FILE=""
+SYNC_RC=0
+REQUIRE_DASHBOARD_SYNC=1 SKIP_BUILD=1 FULL_JOURNAL_PUSH=1 DASHBOARD_FAILURE_CAUSES_OUT="$SYNC_CAUSES_FILE" \
+    bash "$PROJECT_DIR/scripts/push-dashboard.sh" 2>&1 || SYNC_RC=$?
+if [ "$SYNC_RC" -ne 0 ]; then
     PROD_OK=false
+    SYNC_CAUSES=" $(tr '\n' ' ' < "${SYNC_CAUSES_FILE:-/dev/null}" 2>/dev/null || true) "
+    case "$SYNC_CAUSES" in *" freshness "*) DATA_FAILURES="$DATA_FAILURES; pushed but not live (the push's fidelity check, table above)" ;; esac
+    case "$SYNC_CAUSES" in *" journal-upload "*) DATA_FAILURES="$DATA_FAILURES; session journal upload incomplete" ;; esac
+    case "$SYNC_CAUSES" in *" journal-not-served "*) DATA_FAILURES="$DATA_FAILURES; newest session journal not served after the push" ;; esac
+    if [ -n "$DATA_FAILURES" ]; then
+        echo "   ❌ Source data sync failed after its publish: ${DATA_FAILURES#; }"
+    else
+        echo "   ❌ Source data sync failed (push-dashboard.sh exit $SYNC_RC; its lines above say why)"
+        DATA_FAILURES="; source data sync failed (push-dashboard.sh exit $SYNC_RC)"
+    fi
 fi
+[ -z "$SYNC_CAUSES_FILE" ] || rm -f "$SYNC_CAUSES_FILE"
 if [ "$KV_FAIL" -gt 0 ]; then
     PROD_OK=false
+    DATA_FAILURES="$DATA_FAILURES; $KV_FAIL KV put(s) failed (those keys are stale)"
 fi
 
 # Layer 4: API route probes. Layers 1–3 only exercise the HTML shell — the
@@ -1111,12 +1144,15 @@ done
 # Worker updated above: each must answer 200 with the Argon shell and the
 # sanitizer library tag, since the stale second service served a bundle without
 # it (2026-10-25). Reported, not gating: the extra hostnames are optional
-# infrastructure whose routing lives outside this script.
+# infrastructure whose routing lives outside this script. Each failure, the
+# primary /argon included, is named on the verdict line.
+ARGON_PRIMARY_OK=true
 ARGON_PROBE_BODY=$(curl -s --max-time 20 "https://${DOMAIN}/argon" 2>/dev/null || echo "")
 if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" == *"dompurify"* ]]; then
     echo "  ✅ Layer 4 (API): https://${DOMAIN}/argon → Argon shell with sanitizer tag"
 else
     echo "  ⚠ Layer 4 (API): https://${DOMAIN}/argon → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing"
+    ARGON_PRIMARY_OK=false
 fi
 EXTRA_PROBES_FAILED=""
 for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
@@ -1228,12 +1264,20 @@ PROBE_COUNT=$((PROBE_COUNT + 1))
 #
 # The journal-file question is the one worth asking: push-dashboard.sh ran just
 # above and pushed whatever journals exist, so the newest of those must now be
-# retrievable. If it isn't, the sync genuinely failed.
+# retrievable. If it isn't, the sync genuinely failed: it still fails Layer 4,
+# and the verdict counts it with the data failures, not the code checks.
 LATEST_SESSION=$({ ls "$PROJECT_DIR"/JOURNAL/session-*.md 2>/dev/null || true; } \
     | sed -n 's#.*/session-0*\([0-9][0-9]*\)\.md$#\1#p' \
     | sort -n | tail -1)
+LAYER4_ROUTES_OK=$LAYER4_OK  # every Layer 4 check but the newest journal
 if [ -n "$LATEST_SESSION" ]; then
-    probe_route "/api/session/${LATEST_SESSION}" "json" || LAYER4_OK=false
+    if ! probe_route "/api/session/${LATEST_SESSION}" "json"; then
+        LAYER4_OK=false
+        case "$DATA_FAILURES" in
+            *"newest session journal not served"*) ;;  # the push said so already
+            *) DATA_FAILURES="$DATA_FAILURES; newest session journal not served (/api/session/${LATEST_SESSION})" ;;
+        esac
+    fi
     PROBE_COUNT=$((PROBE_COUNT + 1))
     # Informational only: an in-flight session with no journal yet is the normal
     # mid-session state, never a deploy failure.
@@ -1260,6 +1304,7 @@ fi
 # moved since the ship, or a build is running), which is not a verification.
 # BEGIN HEADER FRESHNESS GATE
 FRESHNESS_CHECK="$PROJECT_DIR/scripts/check-dashboard-freshness.py"
+LAYER5_OK=true
 if [ -f "$FRESHNESS_CHECK" ]; then
     echo "-> Layer 5: header freshness (live vs shipped vs fresh)..."
     # The check's sandbox copies with GNU cp's --reflink option, which BSD cp
@@ -1294,26 +1339,48 @@ if [ -f "$FRESHNESS_CHECK" ]; then
         *) echo "  ❌ Layer 5 (header freshness): unexpected exit $FRESHNESS_RC"
            PROD_OK=false ;;
     esac
+    [ "$FRESHNESS_RC" -eq 0 ] || LAYER5_OK=false
 else
     echo "  ❌ Layer 5 (header freshness): scripts/check-dashboard-freshness.py is missing, so header freshness is unverified"
     PROD_OK=false
+    LAYER5_OK=false
 fi
 # END HEADER FRESHNESS GATE
 
 # ── Final verdict — gates the exit code ──
-# The extra Workers and the search index only warn (a stale index or a side
-# hostname is not a broken site), but a clean "verified and live" line used to
-# hide them. Name them on the verdict line itself.
+# These only warn (a stale index, a side hostname or a skipped syntax check is
+# not a broken site), but a clean "verified and live" line used to hide them.
+# Name them on the verdict line itself. Layer 1 stays off it by design: its
+# misses are expected during edge propagation, and Layer 3 checks the same
+# markers and gates.
 DEPLOY_WARNINGS=""
 [ -n "${EXTRA_WORKERS_FAILED:-}" ] && DEPLOY_WARNINGS="$DEPLOY_WARNINGS; extra Worker upload failed:${EXTRA_WORKERS_FAILED:-}"
 [ -n "${EXTRA_PROBES_FAILED:-}" ] && DEPLOY_WARNINGS="$DEPLOY_WARNINGS; extra Worker shell missing:${EXTRA_PROBES_FAILED:-}"
+[ "${ARGON_PRIMARY_OK:-true}" = true ] || DEPLOY_WARNINGS="$DEPLOY_WARNINGS; /argon shell or sanitizer tag missing on ${DOMAIN}"
 [ "${SEARCH_INDEX_OK:-true}" = true ] || DEPLOY_WARNINGS="$DEPLOY_WARNINGS; search index not rebuilt (live index unchanged)"
+[ "${DECL_INDEX_OK:-true}" = true ] || DEPLOY_WARNINGS="$DEPLOY_WARNINGS; declaration index not rebuilt (live index unchanged)"
+[ "${LAYER2_CHECKED:-true}" = true ] || DEPLOY_WARNINGS="$DEPLOY_WARNINGS; client JS syntax not checked (Layer 2 could not extract it)"
+# A deploy that failed only on its data (the push, KV puts, the newest journal)
+# failed no check of the deployed code, and rolling the code back would not
+# re-send the data: say so instead of the rollback advice. A new gate that sets
+# PROD_OK=false must also clear one of these three flags.
+SITE_CHECKS_OK=true
+[ "${CODE_CHECKS_OK:-true}" = true ] && [ "${LAYER4_ROUTES_OK:-true}" = true ] && [ "${LAYER5_OK:-true}" = true ] \
+    || SITE_CHECKS_OK=false
 if [ "$PROD_OK" = true ] && [ -n "$DEPLOY_WARNINGS" ]; then
     echo "-> ⚠ Dashboard verified and live at https://${DOMAIN}/, with warnings: ${DEPLOY_WARNINGS#; }"
 elif [ "$PROD_OK" = true ]; then
     echo "-> ✅ Dashboard verified and live at https://${DOMAIN}/"
+elif [ -n "${DATA_FAILURES:-}" ] && [ "$SITE_CHECKS_OK" = true ]; then
+    echo "-> ❌ POST-DEPLOY VERIFICATION FAILED: data publication: ${DATA_FAILURES#; }"
+    echo "   No check of the deployed code failed (client JS, browser render, the other API routes, header freshness); a rollback would not re-send this data."
+    echo "   Re-run make deploy (or bash scripts/push-dashboard.sh for the data alone) and confirm the data lands."
+    [ -z "$DEPLOY_WARNINGS" ] || echo "   Warnings: ${DEPLOY_WARNINGS#; }"
+    exit 2
 else
     echo "-> ❌ POST-DEPLOY VERIFICATION FAILED"
+    [ -z "${DATA_FAILURES:-}" ] || echo "   Data publication failed too: ${DATA_FAILURES#; }"
+    [ -z "$DEPLOY_WARNINGS" ] || echo "   Warnings: ${DEPLOY_WARNINGS#; }"
     echo "   The site may be broken. Check https://${DOMAIN}/ immediately."
     echo "   To rollback: git stash dashboard changes, rebuild, redeploy."
     exit 2

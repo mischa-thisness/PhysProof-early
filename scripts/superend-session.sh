@@ -941,11 +941,12 @@ echo "-> Phase G: Deploy + verify..."
 # into Phase B here or correct the protocol doc; that choice is the owner's.
 DASH_SYNC_OK=false
 DASH_NONCE_FILE="$TMPDIR_END/dashboard-sync.nonce"
+DASH_CAUSES_FILE="$TMPDIR_END/dashboard-sync.causes"
 DASH_ATTEMPT=1
 while :; do
-    rm -f "$DASH_NONCE_FILE"
+    rm -f "$DASH_NONCE_FILE" "$DASH_CAUSES_FILE"
     DASH_RC=0
-    DASHBOARD_RECORD_NONCE_OUT="$DASH_NONCE_FILE" \
+    DASHBOARD_RECORD_NONCE_OUT="$DASH_NONCE_FILE" DASHBOARD_FAILURE_CAUSES_OUT="$DASH_CAUSES_FILE" \
         bash -c 'set -o pipefail; SKIP_BUILD=1 SKIP_BRIDGE=1 bash scripts/push-dashboard.sh 2>&1 | tee "$1"' _ "$TMPDIR_END/dashboard-sync" \
         || DASH_RC=$?
     if [ "$DASH_RC" -eq 0 ]; then
@@ -954,12 +955,22 @@ while :; do
         break
     fi
     if [ -s "$DASH_NONCE_FILE" ]; then
-        # The main payload landed. A journal chunk that did not is re-sent by
-        # the next push, so say which part failed instead of blaming freshness.
-        if grep -qE 'Session journal push failed|NOT on dashboard after retry' "$TMPDIR_END/dashboard-sync" 2>/dev/null; then
+        # The main payload landed. push-dashboard.sh names each failure after
+        # it (DASHBOARD_FAILURE_CAUSES_OUT), so the line names what failed: a
+        # freshness failure whenever there was one, even beside a journal
+        # failure; a journal chunk alone is re-sent by the next push.
+        DASH_FRESH=false
+        DASH_JOURNAL=false
+        if grep -qx 'freshness' "$DASH_CAUSES_FILE" 2>/dev/null; then DASH_FRESH=true; fi
+        if grep -qxE 'journal-upload|journal-not-served' "$DASH_CAUSES_FILE" 2>/dev/null; then DASH_JOURNAL=true; fi
+        if [ "$DASH_FRESH" = true ]; then
+            DASH_ALSO=""
+            [ "$DASH_JOURNAL" = false ] || DASH_ALSO="; the session journal upload failed too (the next push re-sends it)"
+            echo "  Dashboard data: ❌ published (HTTP 200, recorded) but NOT verified live (push-dashboard.sh exit $DASH_RC); not retried, see .dashboard-freshness.json$DASH_ALSO"
+        elif [ "$DASH_JOURNAL" = true ]; then
             echo "  Dashboard data: ❌ main payload published (HTTP 200, recorded) but the session journal upload failed (push-dashboard.sh exit $DASH_RC); the next push re-sends it, see the journal lines above"
         else
-            echo "  Dashboard data: ❌ published (HTTP 200, recorded) but NOT verified live (push-dashboard.sh exit $DASH_RC); not retried, see .dashboard-freshness.json"
+            echo "  Dashboard data: ❌ published (HTTP 200, recorded) but push-dashboard.sh exited $DASH_RC afterwards without naming a cause; not retried, see its lines above"
         fi
         DASH_SYNC_OK=true
         break

@@ -336,7 +336,9 @@ export async function handleApiRequest(request, env, path, url) {
         // sessions ~440 KB, universe-metrics ~140 KB, mathlib-imports,
         // lean-file-index, history) change only on a push, so a `lite=1` poll
         // OMITS them; the client keeps its cached copies and triggers ONE full
-        // refetch when lastSync (or the sessions signature) changes. This cuts
+        // refetch when lastSync (or the sessions signature) changes, repeated
+        // a bounded number of times while that full body's stamps disagree
+        // (state.synced_at, lastSync, the newest history row). This cuts
         // the steady-state per-poll body from ~3.2 MB to ~250 KB during an
         // active session, where the ETag rotates on every event.
         const lite = url.searchParams.get("lite") === "1";
@@ -368,7 +370,9 @@ export async function handleApiRequest(request, env, path, url) {
         // cannot outlive that window: the first request after it is a 200
         // built from settled keys, and 304s resume. During a session the
         // stamps move every minute anyway, so this costs one 200 per client
-        // after the last write.
+        // after the last write. The mark bounds the HTTP cache only: a client
+        // that keeps a mixed body in memory and polls lite never sees it, so
+        // the SPA checks the full body's stamps itself (fetchData).
         const [lastSync, lastActivity, ...telemetryText] = await Promise.all([
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
@@ -953,20 +957,51 @@ export async function handleApiRequest(request, env, path, url) {
           git_hash: body.git_hash || "", synced_at: syncedAt,
           nonce: publishRec && typeof publishRec.nonce === "string" ? publishRec.nonce.slice(0, 64) : null,
         })));
-        await Promise.all(kvWrites);
-        const history = await env.PHYSPROOF.get("history", "json") || [];
-        const stats = body.sorry_db?.stats || {};
-        history.push({
-          timestamp: syncedAt,
-          total: stats.total || 0, done: stats.done || 0,
-          ready: stats.ready || 0, blocked: stats.blocked || 0,
-          stuck: stats.stuck || 0, git_hash: body.git_hash || "",
-        });
-        await env.PHYSPROOF.put("history", JSON.stringify(history.slice(-500)));
+        // Wait for every data write, failed or not: one that failed may still
+        // have left the others stored, so the served body can have changed.
+        const failedWrites = (await Promise.allSettled(kvWrites)).filter(r => r.status === "rejected");
+        let failure = failedWrites.length
+          ? failedWrites.length + " of " + kvWrites.length + " data writes failed (" + String(failedWrites[0].reason && failedWrites[0].reason.message || failedWrites[0].reason) + ")"
+          : null;
+        // The history append is best-effort: its read-modify-write already
+        // loses a row when two syncs interleave (see the compare-and-swap
+        // above), and its failure must not keep last-sync from moving. A sync
+        // whose data writes failed appends no row; its re-push will.
+        if (!failure) {
+          try {
+            const history = await env.PHYSPROOF.get("history", "json") || [];
+            const stats = body.sorry_db?.stats || {};
+            history.push({
+              timestamp: syncedAt,
+              total: stats.total || 0, done: stats.done || 0,
+              ready: stats.ready || 0, blocked: stats.blocked || 0,
+              stuck: stats.stuck || 0, git_hash: body.git_hash || "",
+            });
+            await env.PHYSPROOF.put("history", JSON.stringify(history.slice(-500)));
+          } catch (e) {
+            failure = "the history row was not appended (" + String(e && e.message || e) + ")";
+          }
+        }
         // last-sync is the /api/state ETag's version stamp for everything this
-        // sync wrote, history included, so it goes last: a reader that sees the
-        // new stamp here also sees the new data, and a 304 cannot pin the old.
+        // sync wrote, so it goes after those writes and is written whatever
+        // they did: once any may have landed, a stamp left behind would let a
+        // 304 pin the old body. The order holds only where KV reads see the
+        // writes as made (the writing location). A distant edge can pair the
+        // new stamp with an older value for about a minute; the settling mark
+        // in GET /api/state bounds how long that can sit behind a 304, and the
+        // SPA refetches a full body whose stamps disagree (fetchData).
         await env.PHYSPROOF.put("last-sync", syncedAt);
+        if (failure) {
+          // Reported after the stamp, so a failed sync still rotates the ETag.
+          // Not a 200: the pusher records no publication and retries, and the
+          // compare-and-swap lets the retry through (sync-meta already holds
+          // this git_hash, or still holds the expected one).
+          return Response.json({
+            error: "Sync incomplete: " + failure + ". last-sync was still moved to " + syncedAt + "; push again.",
+            code: "sync_incomplete",
+            timestamp: syncedAt,
+          }, { status: 500, headers: apiHeaders });
+        }
         return Response.json({ ok: true, timestamp: state.synced_at }, { headers: apiHeaders });
       }
 

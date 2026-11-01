@@ -3,11 +3,14 @@
 // inspector, the Atlas hover line, the legend and Argon all print, against the
 // producer's own tally. Offline, no build, no browser:
 //   1. every EMPQ bit pattern on every role, against a rule written from the
-//      enum names (own miss, mutant, CONTAINED, NEGATED, falsifier chain), the
-//      negation note on every EMPX byte, and every verdict word by value;
+//      enum names (own miss, mutant, a falsifier or negation role, CONTAINED,
+//      NEGATED, falsifier chain), the negation note on every EMPX byte, and
+//      every verdict word by value;
 //   2. ui/inspect.js, main.js and Argon take the verdict and its words from
 //      verdict.js and read no verdict bit themselves; the empirical lens colour
-//      (gl/points.js) reads the bits the same way;
+//      (gl/points.js), transcribed from its GLSL, paints the outside, own-miss
+//      and mutant colours on exactly the rows the legend counts there, on
+//      every role and byte, and the legend's outside row is verdict.js's;
 //   3. the legend's accuracy tally (ui/legend.js accuracyTally), the v2
 //      --empirical fixture and a real atlas (argv[2], or .proof-atlas at the
 //      repo root) against manifest.validation.verdict; a loaded atlas without
@@ -41,13 +44,16 @@ const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + ': got '
 // ---------------------------------------------------------------- 1. the rule, from the names
 // scripts/build-proof-atlas.py: OWN_MISS and MUTANT ride only on a negated
 // claim, CONTAINED is the primary claim's, NEGATED is set by ANY negation on
-// the statement. So CONTAINED outranks NEGATED (the verdict tally counts a
-// contained prediction or derived lock as inside), and a falsifier chain
-// with neither bit is a hypothesis.
+// the statement. So a falsifier or negation role (the producer's record of a
+// proved negation, the Book's OUT column) reads outside whatever CONTAINED
+// says, otherwise CONTAINED outranks NEGATED (the verdict tally counts a
+// contained prediction or derived lock as inside), and a falsifier chain with
+// neither bit is a hypothesis.
 function expected(role, q) {
   const has = (name) => (q & EMPQ[name]) !== 0;
   if (has('OWN_MISS')) return 'own-miss';
   if (has('MUTANT')) return 'mutant';
+  if (EMP_ROLE_NAMES[role] === 'falsifier' || EMP_ROLE_NAMES[role] === 'negation') return 'outside';
   if (has('CONTAINED')) return 'inside';
   if (has('NEGATED')) return 'outside';
   return EMP_ROLE_NAMES[role] === 'falsifier_chain' ? 'hypothesis' : null;
@@ -60,8 +66,11 @@ function expected(role, q) {
   eq([
     empVerdict(R.derived, Q.CONTAINED | Q.NEGATED), empVerdict(R.prediction, Q.CONTAINED | Q.NEGATED), empVerdict(R.falsifier, Q.NEGATED),
     empVerdict(R.falsifier, Q.NEGATED | Q.OWN_MISS), empVerdict(R.mutant_rejected, Q.CONTAINED | Q.NEGATED | Q.MUTANT),
-    empVerdict(R.falsifier_chain, 0), empVerdict(R.falsifier_chain, Q.NEGATED), empVerdict(R.prediction, 0)
-  ], ['inside', 'inside', 'outside', 'own-miss', 'mutant', 'hypothesis', 'outside', null], 'named cases: a contained claim with a negation beside it reads inside');
+    empVerdict(R.falsifier_chain, 0), empVerdict(R.falsifier_chain, Q.NEGATED), empVerdict(R.prediction, 0),
+    empVerdict(R.falsifier, Q.CONTAINED | Q.NEGATED), empVerdict(R.negation, EMP_KLASS_NAMES.indexOf('HYPOTHESIS_POSITION') | Q.CONTAINED | Q.NEGATED),
+    empVerdict(R.derived, Q.CONTAINED | Q.NEGATED | Q.OWN_MISS)
+  ], ['inside', 'inside', 'outside', 'own-miss', 'mutant', 'hypothesis', 'outside', null, 'outside', 'outside', 'own-miss'],
+  'named cases: a contained prediction or lock with a negation beside it reads inside, a contained falsifier or negation outside, an own miss outranks CONTAINED');
   // the note: ALSO_NEGATED says the statement carries a negated claim too;
   // otherwise a negation beside a claim that reads inside is noted, nothing else
   let badNote = 0;
@@ -72,7 +81,7 @@ function expected(role, q) {
   eq(badNote, 0, 'negationNote = the rule on every role, EMPQ and EMPX byte');
   // every word by value: the Atlas inspector's verdict lines, the hover words, the notes
   eq(VERDICT_LINE, {
-    'own-miss': '○ outside — the project’s own prediction proved outside its band (YAML pass: false, corroborated by this proved negation)',
+    'own-miss': '○ own miss — the project’s own prediction riding on this statement, proved outside its benchmark band (YAML pass: false, corroborated by a proved negation)',
     mutant: '○ outside — a planted error, rejected as it should be',
     outside: '○ outside — proved not inside the band',
     inside: '● inside its band',
@@ -123,8 +132,38 @@ ok(/import \{ empVerdict, VERDICT_LINE, NEGATION_NOTE, negationNote \} from '\.\
   eq(Object.values(HOVER_WORD).filter((w) => new RegExp('[\'"`]' + w + '[\'"`]').test(main)), [], 'no hover word is written out in main.js');
   // the legend tallies through accuracyTally (section 3 runs it), nowhere inline
   eq([count(legend, 'const accCount = accuracyTally(S, hasEmp ? atlas.nDecl : 0);'), (legend.match(/accCount\.\w+(?:\[[^\]]*\])?\s*(?:\+\+|\+=|=(?!=))/g) || []).length], [1, 0], 'legend: the accuracy group is accuracyTally, never tallied inline');
-  const lensOut = points.split('\n').filter((l) => /col = u_lut\[68\]/.test(l));
-  eq(lensOut.map((l) => /\(\(empQ & 32\) != 0 && \(empQ & 16\) == 0\)/.test(l)), [true], 'empirical lens: the outside colour needs NEGATED without CONTAINED');
+  // The empirical lens colour, transcribed from the GLSL: the lens-5 branch of
+  // gl/points.js run in JS on (role, q, x) for its LUT slot (GLSL reads &, ==,
+  // &&, || and ?: as JS does). Slots: 15 bedrock, 63 dim, 65 datum, 66 lock,
+  // 67 own miss, 68 outside, 69 mutant, 70 base, 72..75 the ramp.
+  const LENS5 = '} else if (u_lens == 5) {';
+  const lens5 = between(points, LENS5, '} else {').slice(LENS5.length);
+  const lens5Js = lens5.replace(/\bint (\w+) =/g, 'let $1 =').replace(/\bbool (\w+) =/g, 'let $1 =').replace(/u_lut\[(\d+)\]/g, '$1');
+  let slotOf = null;
+  try { slotOf = new Function('empRole', 'empQ', 'empX', 'bedrock', 'let col = -1;\n' + lens5Js + '\nreturn col;'); } catch (e) { console.log('  lens 5: ' + e.message); }
+  ok(!!slotOf && /u_lut\[68\]/.test(lens5) && !/[{}]/.test(lens5), 'empirical lens: its branch in gl/points.js is found whole and transcribes');
+  if (slotOf) {
+    const R = EMP_ROLE, Q = EMPQ, K = Object.fromEntries(EMP_KLASS_NAMES.map((n, k) => [n, k]));
+    eq([slotOf(R.measurement, 0, 0, false), slotOf(R.derived, Q.CONTAINED | Q.NEGATED, 0, false), slotOf(R.mutant_rejected, Q.NEGATED | Q.MUTANT, 0, false),
+      slotOf(R.falsifier, Q.NEGATED | Q.OWN_MISS, 0, false), slotOf(R.falsifier, Q.NEGATED, 0, false), slotOf(R.prediction, K.DISCRIMINATING | Q.CONTAINED | Q.NEGATED, 0, false),
+      slotOf(R.prediction, K.WEAK | Q.CONTAINED, EMPX.DEFINITIONAL, false), slotOf(R.anchored, Q.NEGATED, 0, false), slotOf(R.none, Q.NEGATED, 0, false), slotOf(R.prediction, 0, 0, true)],
+    [65, 66, 69, 67, 68, 72, 75, 68, 63, 15], 'empirical lens: the transcribed branch paints named rows their slots');
+    // every role and byte: the verdict colours sit on exactly the rows the legend
+    // counts under the same verdict, and the legend's outside row is verdict.js's
+    // 'outside' on every role it lights past the datum, lock and mutant rows
+    const SLOT = { outside: 68, ownMiss: 67, mutant: 69 };
+    const PAST = ['none', 'datum_record', 'framework', 'measurement', 'derived', 'mutant_rejected'];
+    let badSlot = 0, badVerdict = 0;
+    for (const role of Object.values(EMP_ROLE)) for (let q = 0; q < 256; q++) for (const x of [0, EMPX.DEFINITIONAL]) {
+      const t = accuracyTally({ EMPR: Uint8Array.of(role), EMPQ: Uint8Array.of(q), EMPX: Uint8Array.of(x) }, 1), slot = slotOf(role, q, x, false);
+      const at = 'role ' + EMP_ROLE_NAMES[role] + ' q ' + q + ' x ' + x;
+      for (const [k, sl] of Object.entries(SLOT)) if ((t[k] === 1) !== (slot === sl)) { if (badSlot++ < 5) console.log('  ' + at + ': legend ' + k + ' ' + t[k] + ', lens slot ' + slot); }
+      const wantOut = !PAST.includes(EMP_ROLE_NAMES[role]) && empVerdict(role, q) === 'outside';
+      if ((t.outside === 1) !== wantOut) { if (badVerdict++ < 5) console.log('  ' + at + ': legend outside ' + t.outside + ', verdict ' + empVerdict(role, q)); }
+    }
+    eq(badSlot, 0, 'empirical lens: the outside, own-miss and mutant colours sit on exactly the legend rows of that verdict (every role, EMPQ byte, DEFINITIONAL or not)');
+    eq(badVerdict, 0, 'legend: every row it counts outside reads outside in verdict.js, and every row it lights that verdict.js reads outside is counted there');
+  }
 }
 
 // ---------------------------------------------------------------- 3. against the producer's tally
@@ -135,8 +174,10 @@ function loadDir(dir) {
   const buf = readFileSync(bin);
   return { manifest, atlas: buildAtlas(manifest, buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)) };
 }
-// The legend's accuracy group, written from the names: the first match wins,
-// and a row is outside only with NEGATED and none of CONTAINED, own miss, mutant.
+// The legend's accuracy group, written from the names: the first match wins;
+// the roles the lens leaves dark count nowhere; a row is outside with no own
+// miss or mutant and either a falsifier or negation role (CONTAINED or not) or
+// NEGATED without CONTAINED.
 function expectedTally(S, nDecl) {
   const t = { ramp: [0, 0, 0, 0], datum: 0, lock: 0, outside: 0, ownMiss: 0, mutant: 0, mentions: 0 };
   const RAMP = { DISCRIMINATING: 0, WEAK: 1, NON_DISCRIMINATING: 2 };
@@ -144,13 +185,13 @@ function expectedTally(S, nDecl) {
   for (let i = 0; i < nDecl; i++) {
     const role = EMP_ROLE_NAMES[S.EMPR[i]], q = S.EMPQ[i], klass = EMP_KLASS_NAMES[q & EMPQ.KLASS_MASK];
     const has = (name) => (q & EMPQ[name]) !== 0;
-    if (role === 'none') continue;
+    if (role === 'none' || role === 'datum_record' || role === 'framework') continue;
     const byC = BY_CONSTRUCTION.includes(klass) || (S.EMPX[i] & EMPX.DEFINITIONAL) !== 0;
     if (role === 'measurement') t.datum++;
     else if (role === 'derived') t.lock++;
     else if (role === 'mutant_rejected') t.mutant++;
     else if (has('OWN_MISS')) t.ownMiss++;
-    else if (role === 'falsifier' || role === 'negation' || (has('NEGATED') && !has('CONTAINED') && !has('MUTANT'))) t.outside++;
+    else if (!has('MUTANT') && (role === 'falsifier' || role === 'negation' || (has('NEGATED') && !has('CONTAINED')))) t.outside++;
     else if (role === 'prediction' || role === 'falsifier_chain') t.ramp[byC || !(klass in RAMP) ? 3 : RAMP[klass]]++;
     else if (role === 'triangle' || role === 'anchored' || role === 'covered_axiom') t.mentions++;
   }
@@ -158,8 +199,9 @@ function expectedTally(S, nDecl) {
 }
 // The legend tally on one row per branch, counted by hand: the first match wins
 // (datum, lock, mutant, own miss, outside, ramp, mentions); CONTAINED keeps a
-// NEGATED prediction on the ramp; DEFINITIONAL or a by-construction class puts
-// it at the ramp's end; datum records, the framework and no role count nowhere.
+// NEGATED prediction on the ramp but not a falsifier or negation, which count
+// outside; DEFINITIONAL or a by-construction class puts it at the ramp's end;
+// datum records, the framework and no role count nowhere, NEGATED or not.
 {
   const R = EMP_ROLE, Q = EMPQ, K = Object.fromEntries(EMP_KLASS_NAMES.map((n, k) => [n, k]));
   const rows = [
@@ -168,11 +210,14 @@ function expectedTally(S, nDecl) {
     [R.falsifier, Q.NEGATED], [R.negation, Q.NEGATED], [R.prediction, Q.NEGATED], [R.prediction, K.DISCRIMINATING | Q.CONTAINED | Q.NEGATED],
     [R.prediction, K.WEAK | Q.CONTAINED], [R.prediction, K.NON_DISCRIMINATING | Q.CONTAINED], [R.prediction, K.SELF_BANDED_TAUTOLOGY | Q.CONTAINED],
     [R.prediction, K.WEAK | Q.CONTAINED, EMPX.DEFINITIONAL], [R.prediction, Q.CONTAINED], [R.falsifier_chain, K.HYPOTHESIS_POSITION], [R.falsifier_chain, K.DISCRIMINATING],
-    [R.triangle, 0], [R.anchored, Q.CONTAINED | Q.NEGATED], [R.covered_axiom, 0], [R.anchored, Q.NEGATED], [R.none, Q.NEGATED]
+    [R.triangle, 0], [R.anchored, Q.CONTAINED | Q.NEGATED], [R.covered_axiom, 0], [R.anchored, Q.NEGATED], [R.none, Q.NEGATED],
+    [R.falsifier, K.WEAK | Q.CONTAINED | Q.NEGATED], [R.negation, K.HYPOTHESIS_POSITION | Q.CONTAINED | Q.NEGATED], [R.framework, Q.NEGATED]
   ];
   const S = { EMPR: Uint8Array.from(rows, (r) => r[0]), EMPQ: Uint8Array.from(rows, (r) => r[1]), EMPX: Uint8Array.from(rows, (r) => r[2] || 0) };
   const t = accuracyTally(S, rows.length);
-  const want = { ramp: [2, 1, 1, 4], datum: 1, lock: 1, outside: 4, ownMiss: 2, mutant: 1, mentions: 3 };
+  const want = { ramp: [2, 1, 1, 4], datum: 1, lock: 1, outside: 6, ownMiss: 2, mutant: 1, mentions: 3 };
+  // the row the legend counts outside reads outside wherever a verdict is printed
+  eq(rows.slice(-3, -1).map(([role, q]) => empVerdict(role, q)), ['outside', 'outside'], 'a contained falsifier or negation, counted outside by the legend, reads outside on the inspector, the hover and Argon');
   eq({ ...t, ramp: Array.from(t.ramp) }, want, 'legend accuracy tally, one row per branch, counted by hand');
   eq(expectedTally(S, rows.length), want, 'the names-written tally agrees on the same rows');
 }
@@ -184,19 +229,22 @@ function agree(atlas, label) {
   ok(atlas.hasEmpirical && !!V, label + ': the empirical layer and manifest.validation.verdict are published');
   if (!atlas.hasEmpirical || !V) return '';
   const name = (i) => EMP_ROLE_NAMES[S.EMPR[i]];
-  let inside = 0, insideAs = {}, outside = 0, outsideAs = {}, ownMiss = 0, mutant = 0, negatedFirst = 0;
+  let inside = 0, insideAs = {}, outside = 0, outsideAs = {}, ownMiss = 0, mutant = 0, negatedFirst = 0, bookOut = 0, bookOutAs = {};
   for (let i = 0; i < atlas.nDecl; i++) {
     const q = S.EMPQ[i], v = empVerdict(S.EMPR[i], q), role = name(i);
     if ((role === 'prediction' || role === 'derived') && (q & EMPQ.CONTAINED)) { inside++; insideAs[v] = (insideAs[v] || 0) + 1; }
     if ((role === 'falsifier' || role === 'negation' || role === 'mutant_rejected') && (q & EMPQ.NEGATED) && !(q & EMPQ.CONTAINED)) { outside++; outsideAs[v] = (outsideAs[v] || 0) + 1; }
+    // the Book's OUT column: every falsifier, negation and rejected mutant, by role
+    if (role === 'falsifier' || role === 'negation' || role === 'mutant_rejected') { bookOut++; bookOutAs[v] = (bookOutAs[v] || 0) + 1; }
     if (v === 'own-miss') ownMiss++;
     if (v === 'mutant') mutant++;
     // the reading every surface printed before: NEGATED tested first
     if ((role === 'prediction' || role === 'derived') && (q & EMPQ.CONTAINED) && (q & EMPQ.NEGATED) && !(q & (EMPQ.OWN_MISS | EMPQ.MUTANT))) negatedFirst++;
   }
   eq([inside, outside, ownMiss, mutant], [V.inside, V.outside, V.ownMiss, V.mutant], label + ': inside, outside, own-miss and mutant rows = manifest.validation.verdict');
-  eq(Object.keys(insideAs).filter((v) => v !== 'inside' && v !== 'own-miss' && v !== 'mutant'), [], label + ': no row the producer counts inside reads outside (' + JSON.stringify(insideAs) + ')');
+  eq(Object.keys(insideAs).filter((v) => v !== 'inside' && v !== 'own-miss' && v !== 'mutant'), [], label + ': every row the producer counts inside reads inside, or own miss or mutant, which outrank CONTAINED (' + JSON.stringify(insideAs) + ')');
   eq(Object.keys(outsideAs).filter((v) => v !== 'outside' && v !== 'own-miss' && v !== 'mutant'), [], label + ': every row the producer counts outside reads outside, own miss or mutant (' + JSON.stringify(outsideAs) + ')');
+  eq(Object.keys(bookOutAs).filter((v) => v !== 'outside' && v !== 'own-miss' && v !== 'mutant'), [], label + ': every row in the Book\'s OUT column (' + bookOut + ') reads outside, own miss or mutant (' + JSON.stringify(bookOutAs) + ')');
   // the legend: its accuracy group by value, and its own-miss row holds every own miss outside the datum, lock and mutant rows
   const tally = accuracyTally(S, atlas.nDecl);
   eq({ ...tally, ramp: Array.from(tally.ramp) }, expectedTally(S, atlas.nDecl), label + ': legend accuracy tally = the names-written tally');
