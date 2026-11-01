@@ -1,0 +1,5 @@
+# Substantive open step after the finite-tube reduction
+
+The source earns original-coordinate chronological geometry and an exact fixed-K conditional covariance incompatibility. It does not earn TubeVacuumApproximation for the actual nonzero D. The next constructive target must address localized real one-particle density or distributional Klein–Gordon unique continuation, not repeat a conditional majorant theorem.
+
+Already available: PauliJordanWaveEquation.restriction_kleinGordon annihilates the actual mass-shell restriction under the real test operator with mass2pi*m; FreeScalarCompactSmearingApproximation earns actual Schwartz-to-one-particle continuity; SegalSmearingStrongContinuity earns strong continuity of the actual unitary groups with norm1. Still missing: the finite timelike envelope deformation/identification and real localized density for actual tests, sufficient to approximate the chosen remote observable with one fixed norm bound. Unrestricted complex span density and weak closure statements do not suffice. No successor claim or source is created by this note; root must assign a precise new scope.

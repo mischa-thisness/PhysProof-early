@@ -1,0 +1,30 @@
+[8285/8285] Built PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace (21s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean -o /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.olean -i /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.ilean -c /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.c --setup /home/mischa/projects/PhysProof-worktrees/euclidean-spin10-bivector-trace-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.setup.json --json
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:519:0: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:537:0: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivectorAction_cubic_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:538:0: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_quadratic_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:540:0: PhysProof.EuclideanSpin10BivectorTrace.chiral_matrix_symmetric_cubic (b : Bool) (i j k l m n : Fin 10) (hij : i ≠ j)
+  (hkl : k ≠ l) (hmn : m ≠ n) :
+  (chiralBivector b i j *
+        (chiralBivector b k l * chiralBivector b m n + chiralBivector b m n * chiralBivector b k l)).trace =
+    0
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:549:0: 'PhysProof.EuclideanSpin10BivectorTrace.chiral_matrix_symmetric_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:550:0: PhysProof.EuclideanSpin10BivectorTrace.bivector_transpose_charge (i j : Fin 10) (hij : i ≠ j) :
+  (bivector i j)ᵀ * C = -(C * bivector i j)
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:562:0: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:568:0: 'PhysProof.EuclideanSpin10BivectorTrace.dirac_symmetric_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:587:0: 'PhysProof.EuclideanSpin10BivectorTrace.charge_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:588:0: 'PhysProof.EuclideanSpin10BivectorTrace.bivector_transpose_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8285 jobs).

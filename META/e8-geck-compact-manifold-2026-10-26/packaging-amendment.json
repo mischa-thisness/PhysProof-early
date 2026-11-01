@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-26T21:01:26.409188+00:00",
+  "kind": "evidence-only packaging amendment",
+  "authorization": "Root approved deterministic gzip retention and replacement validation binding after a normal gitleaks hook false positive. No hooks bypassed or allowlists added.",
+  "diagnostic": {
+    "tool": "gitleaks",
+    "rule": "discord-api-token",
+    "file": "META/e8-geck-compact-manifold-2026-10-26/exact-base-preservation.json",
+    "line": 2034,
+    "explanation": "A reviewed baseline entry for a source filename containing Discord has a SHA256 digest which was misclassified as an API token; it is a source content hash, not a credential."
+  },
+  "original_validation": {
+    "path": "META/e8-geck-compact-manifold-2026-10-26/validation.original.json",
+    "sha256": "e58842e198ebe382c2677850ef1dc30b603202f638e5dd86bfc6e600ba7b4c71"
+  },
+  "preserved_baseline": {
+    "original_path": "META/e8-geck-compact-manifold-2026-10-26/exact-base-preservation.json",
+    "uncompressed_sha256": "0986c93161897a9e0c1d7d750207ae03aa7592d3bb433a2353e54cdd1f94ca97",
+    "gzip_path": "META/e8-geck-compact-manifold-2026-10-26/exact-base-preservation.json.gz",
+    "gzip_sha256": "5a52286c1496a2c60ad96be9a1abbe90e84c995fee4d3d68400f623e55ee1855",
+    "roundtrip_sha256": "0986c93161897a9e0c1d7d750207ae03aa7592d3bb433a2353e54cdd1f94ca97",
+    "gzip_mtime": 0
+  },
+  "unchanged": {
+    "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean": "6a5b973a23e15176fa46f0309b95700cc7931cab931c59eb0ffddbe79c06698d",
+    "META/e8-geck-compact-manifold-2026-10-26/report.md": "eea8a73eeac69ddeccb3cb5cd80f4ac222031f8acac6056eb13fbaabfed1b9af",
+    "META/e8-geck-compact-manifold-2026-10-26/outcome.json": "2821fca30a993b9e56b52e0f3987d8a6b409a9b1673a091ee8d021bb4a2e4db4",
+    "META/e8-geck-compact-manifold-2026-10-26/peer-review.json": "af36c809bd9750f2c751b4082a9c7fce258bfb7ad98dfb613da6d93e777c9af2"
+  },
+  "proof_build_facts_changed": false,
+  "lean_rebuild_required": false,
+  "original_review_preserved": true
+}

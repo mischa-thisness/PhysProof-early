@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-10-27T23:17:56.324894+00:00",
+  "results": {
+    "borchers_wightman_hk_gap_transfer": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "HKTheory.hasMassGap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "HKTheory.hasMassGap",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  def HKTheory.hasMassGap: no recorded attempts\n",
+      "stderr": ""
+    },
+    "TubeVacuumApproximation": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "TubeVacuumApproximation",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'TubeVacuumApproximation'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "no_bounded_estimate_of_tube_approximation": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "no_bounded_estimate_of_tube_approximation",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'no_bounded_estimate_of_tube_approximation'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  },
+  "interpretation": "Missing catalogue entries do not establish absence of history. Exact reviewed predecessor, authorized proposal and all current attempts are retained."
+}

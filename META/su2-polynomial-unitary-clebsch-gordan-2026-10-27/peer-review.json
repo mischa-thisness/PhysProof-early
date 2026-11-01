@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex /root",
+  "role": "sole independent full source and primary API and evidence reviewer",
+  "at": "2026-10-28T00:35:31.327160+00:00",
+  "task": "su2-polynomial-unitary-clebsch-gordan-2026-10-27",
+  "decision": "PASS",
+  "changes_requested": [],
+  "blocking_findings": [],
+  "source_sha256": "4b4dd04ef9ac22d54e1b12ad63798428118b11a14aaaeea3c5908a96e2c94459",
+  "validation_sha256": "6662da8e1d9315a83c15224e0a33b1cc2bb53eb942bcbd8eb209dd4ac33e8af8",
+  "report_sha256": "9b38464db149200c29811195fed31c48189ee340a285f8048ba83d3cefcc68ba",
+  "outcome_sha256": "2115e86f729250450af4c5763b4565ae39a79a318db4bd1aa1e192229a16d541",
+  "retention_sha256": "5a7fab856d3df39c07ab1d1bde2dc5585f3186fd2944c3b4697a764569951200",
+  "source_lines_read": 704,
+  "mathematical_review": [
+    {
+      "topic": "Actual native coordinate and adjoint bridges",
+      "assessment": "Product coordinates use first and second tensor factors in the stated index order. The product action is the Kronecker product of the already proved unitary matrices on every tensor. Adjoint equivariance follows by taking the actual conjugate transpose and cancelling the earned two-sided unitary actions; Matrix.toEuclideanLin_conjTranspose_eq_adjoint identifies it with the standard Hilbert adjoint."
+    },
+    {
+      "topic": "Schur arguments and positive normalization",
+      "assessment": "Cross-Gram intertwiners run from component s to r. Native irreducibility and different finite dimensions exclude the bijective branch for r != s, so cross-Gram vanishes. The algebraically closed finite-dimensional Schur API supplies a scalar self-intertwiner; its (0,0) entry is identified with the actual finite squared norm. Injection injectivity and a nonzero basis vector prove this scalar strictly positive. The positive real square root fixes the scale of the existing construction, without postulating orthogonality or choosing an unrelated unitary."
+    },
+    {
+      "topic": "Complete coefficient and Hilbert statements",
+      "assessment": "The dependent component index retains degree and weight labels. cgMatrix is built from the actual injections and their normalization factors. Its action equals the previously proved algebraic equivalence after channel scaling. C-adjoint C=I follows from actual cross/self Gram identities; C C-adjoint=I uses actual surjectivity. The standard Euclidean Hilbert equivalence, inverse formula and native block/product equivariance follow from these same matrices. No dimension-only permutation substitutes for the map."
+    },
+    {
+      "topic": "Concrete controls",
+      "assessment": "All four fundamental columns are checked. Raw singlet and triplet squared Gram norms are2 and4, yielding factors1/sqrt2 and1/2. The complete all-vector comparison with the older singlet-first uncouple and couple maps retains the alternating phase. Both scalar-channel Gram norms equal1 in all degrees, right scalar coefficients are actual identities, and degree0 remains nonzero. The raw triplet is explicitly nonisometric."
+    },
+    {
+      "topic": "Strength and scope",
+      "assessment": "All natural n,m and all valid component labels are covered. No original opaque CG type is identified or axiom retired, no classification of all abstract SU2 representations or Haar-integral orthogonality is claimed. The actual highest weight convention remains that of the predecessor polynomial construction; an eventual old-interface migration must handle its opposite old label convention explicitly."
+    }
+  ],
+  "primary_api_review": [
+    {
+      "path": "Mathlib/RepresentationTheory/Irreducible.lean",
+      "facts": "IsIrreducible definition, transfer to simple group-algebra module, bijective_or_eq_zero and finite-dimensional algebraically-closed scalar-endomorphism theorem read directly."
+    },
+    {
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "facts": "Finite-dimensional LinearMap.adjoint_inner_right and matrix-conjugate-transpose standard Euclidean adjoint identity read."
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Lp/Matrix.lean",
+      "facts": "Actual toLpLin coordinate equivalence, multiplication/identity and ofLp formulas read."
+    },
+    {
+      "path": "Mathlib/Analysis/InnerProductSpace/LinearMap.lean",
+      "facts": "LinearEquiv.isometryOfInner bundles the supplied actual inner-product proof; no alternate norm introduced."
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+      "facts": "Normalized polynomial conjugation/action, its native representation and transported irreducibility checked. Prior exact reviewed source preserved."
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+      "facts": "Allowed component degrees/injectivity, actual injection, sum equivalence and surjectivity checked. Prior exact reviewed source preserved."
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+      "facts": "Actual tensorCoefficientNormSq Euclidean identity and existing concrete norm controls checked."
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "facts": "Unchanged collectAxioms traversal and three-standard-axiom allowlist re-read."
+    }
+  ],
+  "evidence_counts": {
+    "input_sha256": 56,
+    "compiler_artifact_sha256": 32,
+    "document_sha256": 12,
+    "exact_base_current_files": 2665,
+    "manuals": 12,
+    "clean_dependency_pins": 10,
+    "retained_roundtrips": 30,
+    "guards": 73,
+    "printed_standard_closures": 12,
+    "attempts": 10,
+    "scans": 8,
+    "inherited_warnings": 533,
+    "inherited_admission_diagnostics": 2
+  },
+  "evidence_verification": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/unitary-cg-evidence-review.json",
+    "sha256": "f906a2494fadee584d1fe40186798bd5ab03ab29a4fbe3231988f52550f25873",
+    "script": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/review-unitary-cg.py",
+    "script_sha256": "ce3bc287ba5f188de378f059e160ef86c5838b0b62e051ce5c1df03f1b002291"
+  },
+  "diagnostics": "Final8299-job wrapper PASS with zero own diagnostics; all73 declarations guarded, all12 complete printed closures standard-only. All ten full source/raw/terminal attempts and30 gzip roundtrips verified; failed elaborations and the typeclass-heartbeat failure retained. All ten attempted sources use only autoImplicit false; no trust/resource override.533 inherited warnings include2 unchanged Connection admissions; no panic in this replay.",
+  "limits": [
+    "No author checkout edits, builds or package reruns performed by reviewer.",
+    "Pinned private incremental targeted build on the recorded toolchain; no clean full build, external kernel, integration or publication.",
+    "Selected56 inputs and32 artifacts are exactly bound, not a full transitive artifact audit.",
+    "Eight lexical scans have empty findings; their isolated-root missing-anchor limits are disclosed.",
+    "This is the concrete native construction, not equivalence to an inaccessible old opaque specification."
+  ]
+}

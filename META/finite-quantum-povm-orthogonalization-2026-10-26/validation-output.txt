@@ -1,0 +1,43 @@
+[8337/8337] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization (24s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean -o /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.olean -i /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.ilean -c /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.c --setup /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-orthogonalization-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:427:0: PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le.{u_1} {d : Type u_1}
+  [Fintype d] [DecidableEq d] (ρ σ : MState d) (P : HermitianMat d ℂ) (hP : ↑P * ↑P = ↑P) (q : ℝ) (hq : 0 < q)
+  (hbranch : q • σ.m = ↑P * ρ.m * ↑P) : TrDistance ρ σ ≤ √(1 - q)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:428:0: PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decodedRecord_cq_distance.{u_1, u_2, u_3} {d : Type u_1}
+  [Fintype d] [DecidableEq d] {ι : Type u_2} {X : Type u_3} [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X]
+  (p : ProbDistribution ι) (ρ : ι → MState d) (Λ : POVM X d) :
+  TrDistance (cqState p fun i ↦ povmEmbedded (mapLabelPOVM p ρ Λ) (ρ i)) (cqState p (decodedRecord p ρ Λ)) ≤
+    √(Hₛ p - measuredInformation p ρ Λ)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:429:0: PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decoded_shared_isometry.{u_1, u_2, u_3} {d : Type u_1}
+  [Fintype d] [DecidableEq d] {ι : Type u_2} {X : Type u_3} [Fintype ι] [DecidableEq ι] [Fintype X]
+  (p : ProbDistribution ι) (ρ : ι → MState d) (Λ : POVM X d) :
+  have V := povmDilation (mapLabelPOVM p ρ Λ);
+  Vᴴ * V = 1 ∧ ∀ (i : ι), (povmEmbedded (mapLabelPOVM p ρ Λ) (ρ i)).m = V * (ρ i).m * Vᴴ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:459:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_sq_le_factor_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:460:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:461:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.pointerRecord_gentle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:462:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decoded_shared_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:463:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decodedRecord_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:464:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decodedRecord_cq_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:465:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.zeroBorn_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:466:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.coherent_sharp_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:467:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.original_dimension_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8337 jobs).

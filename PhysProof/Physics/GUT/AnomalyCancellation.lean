@@ -69,8 +69,8 @@ in `gravitational_anomaly_cancels'`.
 * `AnomalyCoefficient` — the cubic anomaly number A(R)
 * `anomaly_cancels_su5` — A(5̄) + A(10) = 0
 * `gravitational_anomaly_cancels` — Tr(Y) = 0 for SM hypercharges
-* `Spin10SpinorAnomalyFreeHolds` — A(16) = 0 for Spin(10), held as a
-  named build-queue axiom (the representation theory is not yet built)
+* `Spin10SpinorAnomalyFreeHolds` — actual sixteen-dimensional irreducible chiral
+  Spin(10) representations with vanishing cubic trace on the standard real so(10)
 
 ## References
 
@@ -91,15 +91,16 @@ analogous cancellation requires a mysterious relation between quark and lepton
 hypercharges; SU(5) explains this mystery. This file records the standard anomaly
 coefficients (Bilal, Lectures on Anomalies), proves the SU(5) cubic cancellation
 and the gravitational Tr(Y) = 0 condition as arithmetic over those recorded values
-and the explicit SM hypercharges, and holds the Spin(10) spinor anomaly-safety
-A(16) = 0 as the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder
-(the Spin-group representation theory needed to derive it is not yet built).
+and the explicit SM hypercharges. For Spin(10), actual Clifford chiral representations
+have proved dimension sixteen, group irreducibility and vanishing cubic trace for
+the genuine standard real so(10) Lie action. The former opaque target is explicitly
+refined to this algebraic statement; its old placeholder name is now a proved theorem.
 -/
 
 /- PLAIN
-Think of each kind of particle as an entry in a ledger, where a deep rule of symmetry fixes how much each entry is worth; the theory is only allowed to exist if all the entries add up to exactly zero. This file checks that the books balance for grand unification: the two bundles of particles in the SU(5) scheme weigh -1 and +1, so the scale sits perfectly level and they cancel, and a separate column of electric-charge-like numbers also sums to zero — what physicists call **anomaly cancellation**. The harder cousin (the elegant single-bundle Spin(10) scheme) is held as a recorded entry the file trusts rather than re-derives, with that debt openly flagged.
+Think of each kind of particle as an entry in a ledger, where a deep rule of symmetry fixes how much each entry is worth; the theory is only allowed to exist if all the entries add up to exactly zero. This file checks that the books balance for grand unification: the two bundles of particles in the SU(5) scheme weigh -1 and +1, so the scale sits perfectly level and they cancel, and a separate column of electric-charge-like numbers also sums to zero — what physicists call **anomaly cancellation**. For the single-bundle Spin(10) scheme, the actual sixteen-dimensional chiral representations are constructed and their cubic traces are proved to vanish.
 confidence: 70
-breaks: the balance image makes the -1 and +1 look like freely chosen weights, but they are fixed group-theory invariants (cubic Casimirs) recorded from the literature — and the dashed Spin(10) entry is held by an axiom, not weighed here
+breaks: the balance image makes the -1 and +1 look like freely chosen weights, but they are fixed group-theory invariants (cubic Casimirs) recorded from the literature — the Spin(10) result concerns the specific algebraic cubic anomaly, not every possible obstruction to a quantum theory
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="40" y1="24" x2="40" y2="55" stroke="var(--text2)"/>
   <line x1="33" y1="55" x2="47" y2="55" stroke="var(--text2)"/>
@@ -141,6 +142,7 @@ import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Physics.GUT.GeorgiGlashow
 import PhysProof.Algebra.LieGroup.Representations
+import PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
@@ -301,76 +303,106 @@ theorem gravitational_anomaly_cancels' :
   norm_num
 
 /-!
-### Anomaly cancellation for Spin(10)
+### Cubic gauge anomaly cancellation for the actual Spin(10) chiral spinors
 
-In Spin(10), each generation lives in a SINGLE irreducible
-16-dimensional spinor. Since the 16 is a chiral spinor of an
-even-dimensional orthogonal group, anomaly cancellation is
-automatic: A(16) = 0 for Spin(10).
+The real Clifford construction supplies two sixteen-dimensional irreducible
+complex chiral representations of `EuclideanSpin.Spin 10`. The standard real
+skew-matrix Lie algebra acts on these same subspaces. Its symmetric cubic trace
+vanishes for every triple, with the normalization checked against actual Spin
+rotation curves and a nonzero quadratic trace.
 
-This is even more elegant than SU(5): in SU(5), you need to
-check that 5̄ and 10 cancel; in Spin(10), a single irreducible
-representation is already anomaly-free.
-
-In this file the derivation of A(16) = 0 is not yet built: it is held
-by the named build-queue axiom `Spin10SpinorAnomalyFreeHolds.placeholder`
-(s647 audit), pending in-house Spin(2n) representation theory.
+The earlier opaque proposition is concretized below. This is an explicit
+specification refinement of its documented specific chiral cubic claim, not a
+formal equivalence to the old inaccessible opaque meaning. The suggested
+weights/no-invariant proof route was not a separate universal conclusion.
+No canonical manifold tangent identification, cancellation for every
+representation, branching rule or global anomaly statement is inferred.
 -/
 
-/-- Anomaly coefficient of the 16-dimensional chiral spinor representation
-    of Spin(10): the recorded standard-table value A(16) = 0.
-
-    This def RECORDS the literature value (like `anomaly_fundamental` and
-    `anomaly_antisymmetric` above); it does not derive it. The derivation —
-    Spin(10) is "anomaly-safe": for SO(N) with N ≠ 6 the Lie algebra admits
-    no totally symmetric cubic invariant d^{abc}, so EVERY representation
-    has vanishing cubic anomaly — is held by the named build-queue axiom
-    `Spin10SpinorAnomalyFreeHolds.placeholder` below (s647 audit: the old
-    theorem `anomaly_cancels_spin10_spinor : anomaly_spin10_spinor16.value = 0`
-    merely restated this definition, making the deep group-theoretic fact
-    true by construction).
-
-    Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29 -/
+/-- Recorded standard-table value A(16) = 0. This remains bookkeeping only;
+    the actual representation-theoretic result is proved separately below.
+    Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29. -/
 def anomaly_spin10_spinor16 : AnomalyCoefficient := ⟨0⟩
 
-/-- The recorded value unfolds as expected (bookkeeping only — this is true
-    by construction of `anomaly_spin10_spinor16`, not a derived fact). -/
+/-- The recorded value unfolds as expected; this is true by construction. -/
 example : anomaly_spin10_spinor16.value = 0 := rfl
 
-/-- **Anomaly safety of the Spin(10) chiral spinor** — the genuine
-    group-theoretic statement: the 16-dimensional chiral spinor
-    representation of Spin(10) has vanishing cubic gauge anomaly, A(16) = 0,
-    because 𝔰𝔬(10) admits no totally symmetric cubic invariant d^{abc}
-    (SO(N) is anomaly-safe for N ≠ 6).
+/-- The specific chiral cubic anomaly for the actual Clifford Spin(10) model.
+Both chiralities have proved complex dimension sixteen and actual group
+irreducibility. The cubic tensor uses their genuine standard real so(10) Lie
+homomorphisms in the constructed chiral bases; it is not a recorded coefficient.
+This explicitly refines the former opaque proposition. -/
+def Spin10SpinorAnomalyFreeHolds : Prop :=
+  ∀ b : Bool,
+    Module.finrank ℂ (EuclideanSpin10Spinor.chiral b) = 16 ∧
+    Representation.IsIrreducible (EuclideanSpin10Spinor.chiralRep b) ∧
+    ∀ A B C : EuclideanSpin10LieAction.So10,
+      Matrix.trace (EuclideanSpin10LieAction.chiralMatrixAction b A *
+        (EuclideanSpin10LieAction.chiralMatrixAction b B *
+          EuclideanSpin10LieAction.chiralMatrixAction b C +
+        EuclideanSpin10LieAction.chiralMatrixAction b C *
+          EuclideanSpin10LieAction.chiralMatrixAction b B)) = 0
 
-    Opaque Prop + named axiom per the project's build-queue idiom (cf.
-    `ElitzurTheoremHolds` in `SymmetryBreaking.lean`): the representation
-    theory of Spin groups needed to DERIVE this is not yet built in-house,
-    and the axiom makes that debt visible in `#print axioms` of every
-    downstream capstone instead of leaving it silently true by construction.
+/-- The actual sixteen-dimensional irreducible chiral spinors have zero cubic
+    gauge anomaly. Each conjunct is supplied by the constructed representation,
+    not by the table value `anomaly_spin10_spinor16`. -/
+theorem anomaly_cancels_spin10_spinor : Spin10SpinorAnomalyFreeHolds := by
+  intro b
+  exact ⟨EuclideanSpin10Spinor.chiral_dimension b,
+    EuclideanSpin10SpinorIrreducible.chiralRep_isIrreducible b,
+    EuclideanSpin10LieAction.chiralMatrixAction_cubic b⟩
 
-    Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29;
-    Bilal, *Lectures on Anomalies*, §5 (safe groups). -/
-opaque Spin10SpinorAnomalyFreeHolds : Prop
+/-- Compatibility theorem for the former named axiom. The public name and
+    proposition are retained, but the body is now the concrete proved result.
+    This declaration introduces no assumption. -/
+theorem Spin10SpinorAnomalyFreeHolds.placeholder : Spin10SpinorAnomalyFreeHolds :=
+  anomaly_cancels_spin10_spinor
 
-/-- Named placeholder axiom for `Spin10SpinorAnomalyFreeHolds`.
-    Registered in `PhysProof.Axioms.MathLibDebt.frontierResearchItems`
-    (Level 4 physics-extended), alongside its GUT siblings
-    `ElitzurTheoremHolds` and `PatiSalamSpinIsomorphismHolds`.
-    Retirement plan: in-house Spin(2n) representation theory (weights of the
-    chiral spinor + absence of a cubic symmetric invariant for 𝔰𝔬(10)). -/
-axiom Spin10SpinorAnomalyFreeHolds.placeholder : Spin10SpinorAnomalyFreeHolds
+/-- Nonzero normalized coordinate action: cubic vanishing is not a zero-action artifact. -/
+theorem spin10_anomaly_quadratic_control (b : Bool) (i j : Fin 10) (hij : i ≠ j) :
+    Matrix.trace (EuclideanSpin10LieAction.chiralMatrixAction b
+      (EuclideanSpin10LieAction.coordinateSkew i j) *
+      EuclideanSpin10LieAction.chiralMatrixAction b
+      (EuclideanSpin10LieAction.coordinateSkew i j)) = -4 :=
+  EuclideanSpin10LieAction.chiral_quadratic_control b i j hij
 
-/-- Anomaly cancellation is automatic for the spinor of Spin(10): A(16) = 0.
+open scoped Matrix.Norms.Operator
+attribute [local instance] EuclideanSpin10BivectorTrace.realComplex_isBoundedSMul
+  EuclideanSpin10BivectorTrace.chiralMatrix_normedSpace
+  EuclideanSpin10BivectorTrace.chiralMatrix_isBoundedSMul
 
-    Held by the named build-queue axiom (s647 audit honesty upgrade — the
-    previous statement `anomaly_spin10_spinor16.value = 0` was true by
-    construction of the def and carried no kernel content). -/
-theorem anomaly_cancels_spin10_spinor : Spin10SpinorAnomalyFreeHolds :=
-  Spin10SpinorAnomalyFreeHolds.placeholder
-  -- SORRY STATUS: Spin(10) spinor anomaly-freedom (axiom-held)
-  -- DIFFICULTY: Hard (needs in-house Spin(2n) representation theory)
-  -- REFERENCE: Georgi (1982) Ch. 29; Bilal arXiv:0802.0634 §5
+/-- The normalized standard generator is the derivative of the actual constructed
+    Spin rotation in this same chiral group representation. -/
+theorem spin10_anomaly_coordinate_derivative (b : Bool) (i j : Fin 10) (hij : i ≠ j) :
+    HasDerivAt (fun t : ℝ => EuclideanSpin10SpinorUnitary.chiralMatrix b
+      (EuclideanSpin10BivectorTrace.rotationSpin i j hij (t / 2)))
+      (EuclideanSpin10LieAction.chiralMatrixAction b
+        (EuclideanSpin10LieAction.coordinateSkew i j)) 0 :=
+  EuclideanSpin10LieAction.chiral_rotation_derivative b i j hij
+
+example : Module.finrank ℂ (EuclideanSpin10Spinor.chiral false) = 16 :=
+  (anomaly_cancels_spin10_spinor false).1
+example : Representation.IsIrreducible (EuclideanSpin10Spinor.chiralRep true) :=
+  (anomaly_cancels_spin10_spinor true).2.1
+example : Matrix.trace (EuclideanSpin10LieAction.chiralMatrixAction false
+    (EuclideanSpin10LieAction.coordinateSkew 0 1) *
+    EuclideanSpin10LieAction.chiralMatrixAction false
+    (EuclideanSpin10LieAction.coordinateSkew 0 1)) = -4 :=
+  spin10_anomaly_quadratic_control false 0 1 (by decide)
+example : Matrix.trace (EuclideanSpin10LieAction.chiralMatrixAction true
+    (EuclideanSpin10LieAction.coordinateSkew 0 1) *
+    EuclideanSpin10LieAction.chiralMatrixAction true
+    (EuclideanSpin10LieAction.coordinateSkew 0 1)) = -4 :=
+  spin10_anomaly_quadratic_control true 0 1 (by decide)
+
+assert_pure_kernel Spin10SpinorAnomalyFreeHolds
+assert_pure_kernel anomaly_cancels_spin10_spinor
+assert_pure_kernel Spin10SpinorAnomalyFreeHolds.placeholder
+assert_pure_kernel spin10_anomaly_quadratic_control
+assert_pure_kernel spin10_anomaly_coordinate_derivative
+#print axioms anomaly_cancels_spin10_spinor
+#print axioms Spin10SpinorAnomalyFreeHolds.placeholder
+#print axioms spin10_anomaly_coordinate_derivative
 
 /-- Three generations times 16 = 48 Weyl fermions total.
 

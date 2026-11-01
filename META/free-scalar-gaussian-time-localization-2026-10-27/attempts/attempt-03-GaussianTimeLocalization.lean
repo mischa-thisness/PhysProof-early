@@ -1,0 +1,111 @@
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Integral.MeanInequalities
+import PhysProof.Util.AssertPureKernel
+
+/-!
+# The locality lost by Gaussian time smoothing
+
+A normalized Gaussian preserves total weight while spreading every nonzero
+positive signal. The useful replacement for exact localization is an explicit
+exponentially small tail, and ultimately a separated-cutoff L² estimate. These
+are quantitative ingredients for a later unique-continuation estimate; Gaussian
+smoothing alone does not prove that estimate.
+-/
+
+noncomputable section
+open MeasureTheory Set Filter
+open scoped Topology
+
+namespace PhysProof.GaussianTimeLocalization
+
+/-- The actual normalized heat kernel with variance `2ε`. -/
+def kernel (ε : ℝ) (hε : 0 < ε) : ℝ → ℝ :=
+  ProbabilityTheory.gaussianPDFReal 0 ⟨2 * ε, by positivity⟩
+
+theorem kernel_apply (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
+    kernel ε hε s = (Real.sqrt (4 * Real.pi * ε))⁻¹ * Real.exp (-(s ^ 2) / (4 * ε)) := by
+  change (Real.sqrt (2 * Real.pi * (2 * ε)))⁻¹ *
+    Real.exp (-(s - 0) ^ 2 / (2 * (2 * ε))) = _
+  congr 3 <;> ring
+
+theorem kernel_pos (ε : ℝ) (hε : 0 < ε) (s : ℝ) : 0 < kernel ε hε s :=
+  by rw [kernel_apply]; positivity
+
+theorem kernel_nonneg (ε : ℝ) (hε : 0 < ε) (s : ℝ) : 0 ≤ kernel ε hε s :=
+  (kernel_pos ε hε s).le
+
+theorem continuous_kernel (ε : ℝ) (hε : 0 < ε) : Continuous (kernel ε hε) := by
+  simp_rw [show kernel ε hε = fun s =>
+    (Real.sqrt (4 * Real.pi * ε))⁻¹ * Real.exp (-(s ^ 2) / (4 * ε)) from
+      funext (kernel_apply ε hε)]
+  fun_prop
+
+theorem integrable_kernel (ε : ℝ) (hε : 0 < ε) : Integrable (kernel ε hε) :=
+  ProbabilityTheory.integrable_gaussianPDFReal _ _
+
+theorem integral_kernel (ε : ℝ) (hε : 0 < ε) : ∫ s, kernel ε hε s = 1 :=
+  ProbabilityTheory.integral_gaussianPDFReal_eq_one _ (by
+    intro h
+    have he := congrArg (fun v : ℝ≥0 => (v : ℝ)) h
+    change 2 * ε = 0 at he
+    linarith)
+
+/-- Splitting the exponent doubles the variance, with the exact normalization cost `√2`. -/
+theorem kernel_split (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
+    kernel ε hε s = Real.sqrt 2 * Real.exp (-(s ^ 2) / (8 * ε)) *
+      kernel (2 * ε) (by positivity) s := by
+  have hc : (Real.sqrt (4 * Real.pi * ε))⁻¹ =
+      Real.sqrt 2 * (Real.sqrt (4 * Real.pi * (2 * ε)))⁻¹ := by
+    rw [show 4 * Real.pi * (2 * ε) = 2 * (4 * Real.pi * ε) by ring,
+      Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
+    field_simp
+  rw [kernel_apply, kernel_apply, hc]
+  have he : -(s ^ 2) / (4 * ε) = -(s ^ 2) / (8 * ε) + -(s ^ 2) / (8 * ε) := by ring
+  rw [he, Real.exp_add]
+  rw [show 4 * (2 * ε) = 8 * ε by ring]
+  ring
+
+/-- Outside a gap of width `δ`, one half of the Gaussian pays an exponential penalty. -/
+theorem kernel_gap_bound (ε : ℝ) (hε : 0 < ε) {δ s : ℝ}
+    (hδ : 0 < δ) (hs : δ ≤ |s|) :
+    kernel ε hε s ≤ Real.sqrt 2 * Real.exp (-(δ ^ 2) / (8 * ε)) *
+      kernel (2 * ε) (by positivity) s := by
+  rw [kernel_split]
+  have hsq : δ ^ 2 ≤ s ^ 2 := by nlinarith [sq_abs s]
+  have hk := kernel_nonneg (2 * ε) (by positivity) s
+  gcongr
+
+/-- The Gaussian mass that can cross a gap, with an explicit rate and prefactor. -/
+theorem gaussian_tail_bound (ε : ℝ) (hε : 0 < ε) (δ : ℝ) (hδ : 0 < δ) :
+    ∫ s in {s : ℝ | δ ≤ |s|}, kernel ε hε s ≤
+      Real.sqrt 2 * Real.exp (-(δ ^ 2) / (8 * ε)) := by
+  let C := Real.sqrt 2 * Real.exp (-(δ ^ 2) / (8 * ε))
+  have hC : 0 ≤ C := by positivity
+  have hset : MeasurableSet {s : ℝ | δ ≤ |s|} :=
+    (isClosed_le continuous_const continuous_abs).measurableSet
+  calc
+    _ ≤ ∫ s in {s : ℝ | δ ≤ |s|}, C * kernel (2 * ε) (by positivity) s := by
+      apply integral_mono_ae (integrable_kernel ε hε).integrableOn
+        ((integrable_kernel (2 * ε) (by positivity)).const_mul C).integrableOn
+      filter_upwards [ae_restrict_mem hset] with s hs
+      exact kernel_gap_bound ε hε hδ hs
+    _ ≤ ∫ s, C * kernel (2 * ε) (by positivity) s :=
+      setIntegral_le_integral ((integrable_kernel (2 * ε) (by positivity)).const_mul C)
+        (Eventually.of_forall fun s => mul_nonneg hC (kernel_nonneg _ _ s))
+    _ = C := by rw [integral_const_mul, integral_kernel, mul_one]
+
+assert_pure_kernel kernel
+assert_pure_kernel kernel_apply
+assert_pure_kernel kernel_pos
+assert_pure_kernel kernel_nonneg
+assert_pure_kernel continuous_kernel
+assert_pure_kernel integrable_kernel
+assert_pure_kernel integral_kernel
+assert_pure_kernel kernel_split
+assert_pure_kernel kernel_gap_bound
+assert_pure_kernel gaussian_tail_bound
+#print axioms gaussian_tail_bound
+
+end PhysProof.GaussianTimeLocalization

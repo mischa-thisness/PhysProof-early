@@ -1,0 +1,1 @@
+Independent full source, API and immutable evidence review passed on 2026-10-26. The attached peer-review.json is copied verbatim, SHA256 bb6777ca477bf3104e9962c3403e6e64e9b3226b674111c11bb3b6549e82769a. The reviewed source, validation.json, report.md and outcome.json remain unchanged. Normal signed worker submission follows; canonical integration and publication remain separate.

@@ -1,0 +1,66 @@
+[8339/8339] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation (12s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean -o /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.olean -i /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.ilean -c /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.c --setup /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:119:0: PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.pointerEmbedding.{u_1, u_2, u_3} {ι : Type u_1}
+  {d : Type u_2} {e : Type u_3} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [Fintype e] [DecidableEq e]
+  (V : Matrix e d ℂ) (hV : Vᴴ * V = 1) (ρ : MState (ι × d)) : MState (ι × e)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:129:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.pointerConditional_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:130:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.dephasingGap_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:248:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.arbitrary_isometricSBS_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:249:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.arbitrary_isometricSBS_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:250:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.locally_fixed_isometricSBS_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:408:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.coherent_full_state_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:409:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.noisy_full_state_distance_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:480:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.inactive_full_state_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:481:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.inactive_fallback_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:483:0: PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.arbitrary_isometricSBS_distance.{u_1, u_4, u_5,
+    u_6, u_7, u_8, u_9}
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {a : Type u_4} {b : Type u_5} {c : Type u_6} {X : Type u_7} {Y : Type u_8}
+  {Z : Type u_9} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] [Fintype X]
+  [DecidableEq X] [Fintype Y] [DecidableEq Y] [Fintype Z] [DecidableEq Z] (ρ : MState (ι × a × b × c)) (ΛA : POVM X a)
+  (ΛB : POVM Y b) (ΛC : POVM Z c) :
+  have p := pointerPrior ρ;
+  have τ := pointerConditional ρ;
+  FixedPointerSBS3 p (decodedReference p τ ΛA ΛB ΛC) ∧
+    TrDistance (decodedJointEmbedding p τ ΛA ΛB ΛC ρ) (decodedReference p τ ΛA ΛB ΛC) ≤
+      TrDistance ρ (pointerDephase ρ) + √(quantumConditionalCorrelation p τ) + √(measurementDeficit p τ ΛA ΛB ΛC)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:484:0: PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.arbitrary_isometricSBS_approximation.{u_1, u_4,
+    u_5, u_6, u_7, u_8, u_9}
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {a : Type u_4} {b : Type u_5} {c : Type u_6} {X : Type u_7} {Y : Type u_8}
+  {Z : Type u_9} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] [Fintype X]
+  [DecidableEq X] [Fintype Y] [DecidableEq Y] [Fintype Z] [DecidableEq Z] (ρ : MState (ι × a × b × c)) (ΛA : POVM X a)
+  (ΛB : POVM Y b) (ΛC : POVM Z c) :
+  have p := pointerPrior ρ;
+  have τ := pointerConditional ρ;
+  FixedPointerSBS3 p (decodedReference p τ ΛA ΛB ΛC) ∧
+    TrDistance (decodedJointEmbedding p τ ΛA ΛB ΛC ρ) (decodedReference p τ ΛA ΛB ΛC) ≤
+      √(dephasingGap ρ) + √(quantumConditionalCorrelation p τ) + √(measurementDeficit p τ ΛA ΛB ΛC)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:485:0: PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.locally_fixed_isometricSBS_approximation.{u_1,
+    u_4, u_5, u_6, u_7, u_8, u_9}
+  {ι : Type u_1} [Fintype ι] [DecidableEq ι] {a : Type u_4} {b : Type u_5} {c : Type u_6} {X : Type u_7} {Y : Type u_8}
+  {Z : Type u_9} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] [Fintype X]
+  [DecidableEq X] [Fintype Y] [DecidableEq Y] [Fintype Z] [DecidableEq Z] (ρ : MState (ι × a × b × c))
+  (hf : LocalPointerFixed ρ) (ΛA : POVM X a) (ΛB : POVM Y b) (ΛC : POVM Z c) :
+  have p := pointerPrior ρ;
+  have τ := pointerConditional ρ;
+  FixedPointerSBS3 p (decodedReference p τ ΛA ΛB ΛC) ∧
+    TrDistance (decodedJointEmbedding p τ ΛA ΛB ΛC ρ) (decodedReference p τ ΛA ΛB ΛC) ≤
+      √(2 * conditionalTotalCorrelation ρ) + √(measurementDeficit p τ ΛA ΛB ΛC)
+Build completed successfully (8339 jobs).

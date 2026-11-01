@@ -1,0 +1,436 @@
+{
+  "scope": "Only the new leaf copied verbatim into private scan root. Heuristics do not replace full source review and strict declaration-closure guards; missing repository anchors in scoped scans are expected.",
+  "source_sha256": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean": "3d382158ac3c9e3612b037e0b0ac0b0d17b0a5316f8bfa3256d63adf7bb8ffdd",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean": "8d6e7eb44df220fc3b60581fe666f6448d6897eaf0e08c310dfd687ece782ffe"
+  },
+  "scans": {
+    "axiom-discharge": {
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T23:18:50.235148+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    "conditional-form": {
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T23:18:50.240069+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 22,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    "exfalso-vacuous": {
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T23:18:50.232544+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    "unused-hypothesis": {
+      "command": [
+        "python3",
+        "scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T23:18:50.233471+00:00",
+        "findings": [
+          {
+            "name": "center_mem_tube",
+            "file": "../../../.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input/FreeScalarFiniteTubeGeometry.lean",
+            "line": 57,
+            "unused": [
+              "hT"
+            ],
+            "total_hypotheses": 1,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   norm_num [tube, tubeCenter, Matrix.cons_val_two, Matrix.cons_val_three]   linarith"
+          },
+          {
+            "name": "center_not_mem_tube",
+            "file": "../../../.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input/FreeScalarFiniteTubeGeometry.lean",
+            "line": 148,
+            "unused": [
+              "hT"
+            ],
+            "total_hypotheses": 1,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   intro h   have hh := abs_lt.mp h.2.1   norm_num [separatedCenter] at hh   linarith"
+          },
+          {
+            "name": "diamond_margin",
+            "file": "../../../.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input/FreeScalarFiniteTubeGeometry.lean",
+            "line": 108,
+            "unused": [
+              "hT"
+            ],
+            "total_hypotheses": 2,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   have h0 := ha 0   have h1 := ha 1   have h2 := ha 2   have h3 := ha 3   norm_num [separatedCenter, Matrix.cons_val_two, Matrix.cons_val_three] at h0 h1 h2 "
+          },
+          {
+            "name": "endpoints_mem",
+            "file": "../../../.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input/FreeScalarFiniteTubeGeometry.lean",
+            "line": 71,
+            "unused": [
+              "hT"
+            ],
+            "total_hypotheses": 1,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   constructor   \u00b7 exact vertical_segment_mem \u27e8le_refl _, by linarith\u27e9   \u00b7 exact vertical_segment_mem \u27e8by linarith, le_refl _\u27e9"
+          },
+          {
+            "name": "no_bounded_estimate_of_tube_approximation",
+            "file": "../../../.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input/FreeScalarFiniteTubeCovarianceReduction.lean",
+            "line": 61,
+            "unused": [
+              "hC"
+            ],
+            "total_hypotheses": 10,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   intro hbounded   have happ (n : \u2115) := happrox n ((1 : \u211d) / (n + 1)) (by positivity)   choose Dn hDn hclose using happ   have heps : Tendsto (fun n : \u2115 => ("
+          },
+          {
+            "name": "tube_bounded",
+            "file": "../../../.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input/FreeScalarFiniteTubeGeometry.lean",
+            "line": 35,
+            "unused": [
+              "hT"
+            ],
+            "total_hypotheses": 1,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   apply (Metric.isBounded_ball (x := tubeCenter T) (r := T + 1)).subset   intro q hq   rw [mem_ball, dist_eq_norm, pi_norm_lt_iff (by linarith : 0 < T + 1)] "
+          },
+          {
+            "name": "tube_separation",
+            "file": "../../../.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input/FreeScalarFiniteTubeGeometry.lean",
+            "line": 78,
+            "unused": [
+              "hT"
+            ],
+            "total_hypotheses": 1,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   intro a ha q hq   have ha0 := abs_lt.mp (ha 0)   have ha1 := abs_lt.mp (ha 1)   have hq0 := abs_lt.mp hq.1   have hq1 := abs_lt.mp hq.2.1   have ht : (a 0 "
+          }
+        ],
+        "stats": {
+          "total_findings": 7,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 7,
+          "high_confidence_3plus": 0
+        }
+      }
+    },
+    "vacuous": {
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "total": 0,
+        "by_severity": {},
+        "by_pattern": {},
+        "findings": []
+      }
+    },
+    "kernel-trust-extension": {
+      "command": [
+        "python3",
+        "scripts/detect-kernel-trust-extension.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T23:18:50.246380+00:00",
+        "root": "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "escape_sites": [],
+        "findings": [],
+        "advisories": [],
+        "headline_blast_radius": [
+          {
+            "role": "AWARENESS capstone (declared grade)",
+            "module": "PhysProof.Foundations.Awareness.PhysProof",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS capstone (rich grade, s706)",
+            "module": "PhysProof.Foundations.Awareness.Rich",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS predicate core",
+            "module": "PhysProof.Foundations.Awareness.Core",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "ItFromBit capstone",
+            "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills target",
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills continuum limit",
+            "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 info-thermodynamic",
+            "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic",
+            "module": "PhysProof.Foundations.Holography.BekensteinBousso",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic (area theorem)",
+            "module": "PhysProof.Foundations.Holography.AreaTheorem",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 pregeometric",
+            "module": "PhysProof.Foundations.Pregeometry.Triangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75",
+            "module": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a74",
+            "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75-\u00a76",
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a78",
+            "module": "PhysProof.Foundations.Metatheory.HonestGaps",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Deepfake Medium (Chiang reply)",
+            "module": "PhysProof.Foundations.Metatheory.ChiangTest",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Compression Is Intelligence",
+            "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (Tao ICM 2026)",
+            "module": "PhysProof.Foundations.Metatheory.TaoICM",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (exposition channel)",
+            "module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 The Aware Sun",
+            "module": "PhysProof.Foundations.Awareness.Sun",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          }
+        ],
+        "module_tiers": {
+          "FreeScalarFiniteTubeCovarianceReduction": "kernel-pure",
+          "FreeScalarFiniteTubeGeometry": "kernel-pure"
+        },
+        "stats": {
+          "files_scanned": 2,
+          "modules": 2,
+          "import_edges": 2,
+          "escape_sites": 0,
+          "escape_sites_suppressed": 0,
+          "escapes_by_kind": {},
+          "disclosure_tiers": {},
+          "findings": 0,
+          "findings_by_severity": {},
+          "advisories": 0,
+          "module_tier_counts": {
+            "kernel-pure": 2,
+            "compiler-trusted-direct": 0,
+            "compiler-trusted-transitive": 0
+          },
+          "module_tier_pct": {
+            "kernel-pure": 100.0,
+            "compiler-trusted-direct": 0.0,
+            "compiler-trusted-transitive": 0.0
+          },
+          "headline_anchors": 19,
+          "headline_direct": 0,
+          "headline_transitive_possible": 0,
+          "headline_refuted_pure_kernel": 0,
+          "headline_clear": 0,
+          "headline_missing": 19
+        },
+        "methodology": {
+          "comment_and_string_stripping": true,
+          "attribution": "nearest preceding declaration header; `attribute [...] g` re-attributed to g",
+          "blast_radius_bound": "module-import closure is an OVER-approximation of proof dependency; `transitive-possible` means 'not ruled out by imports', never 'does depend'",
+          "not_covered": "sorry/sorryAx contagion (axiom-contagion.py), project-axiom stratification (axiom-stratification.py), `partial def` (kernel-opaque, deliberately excluded)",
+          "suppression": "compiler-trusted-by-design"
+        }
+      }
+    },
+    "degenerate-witness": {
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T23:18:50.235863+00:00",
+        "root": "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "registry": null,
+        "mode_a_findings": [],
+        "mode_b_findings": [],
+        "registry_violations": [],
+        "stats": {
+          "files_scanned": 2,
+          "done_theorems_scanned": 22,
+          "open_sorries_checked": 0,
+          "registry_entries": 0,
+          "registry_missing": true,
+          "sorry_db_loaded": false,
+          "stub_structures": [],
+          "stub_types_resolved": {},
+          "mode_a_count": 0,
+          "mode_b_count": 0,
+          "registry_violation_count": 0,
+          "mode_b_critical": 0
+        }
+      }
+    },
+    "construction-tautology": {
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T23:18:50.244166+00:00",
+        "root": "/home/mischa/.codex/free-scalar-finite-tube-covariance-reduction-2026-10-27-attempts/scan-input",
+        "undisclosed": [],
+        "disclosed": [],
+        "stats": {
+          "files_scanned": 2,
+          "proof_decls_scanned": 24,
+          "definitional_closures": 0,
+          "excluded_unfolding_lemma": 0,
+          "excluded_interface_lemma": 0,
+          "excluded_numeric_or_nonlocal": 0,
+          "excluded_low_locality": 0,
+          "suppressed": 0,
+          "by_closer": {},
+          "interface_lemma_examples": [],
+          "undisclosed_count": 0,
+          "disclosed_count": 0,
+          "total_findings": 0,
+          "disclosed_ratio": null,
+          "undisclosed_high": 0,
+          "undisclosed_by_scope_module_disclosed": 0,
+          "top_files": []
+        }
+      }
+    }
+  }
+}

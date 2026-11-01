@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-10-26T21:25:15.182232+00:00",
+  "base": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "checks": {
+    "HKTheory.hasMassGap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "HKTheory.hasMassGap",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  def HKTheory.hasMassGap: no recorded attempts\n",
+      "stderr": ""
+    },
+    "borchers_wightman_hk_gap_transfer": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'os_reconstruction_with_mass_gap_and_nontriviality_axiom'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  },
+  "scope": "Read-only named history queries. Missing or no-recorded-attempt entries do not establish absence of other historical investigation. This task builds a new actual joint continuation and does not discharge these original interfaces."
+}

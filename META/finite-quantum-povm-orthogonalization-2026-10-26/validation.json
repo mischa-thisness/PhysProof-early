@@ -1,0 +1,877 @@
+{
+  "schema_version": 1,
+  "task": "finite-quantum-povm-orthogonalization-2026-10-26",
+  "author": "Codex finite POVM orthogonalization worker",
+  "session": null,
+  "base_commit": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "dependency_tasks": [
+    "claude-finite-quantum-povm-decoding-2026-10-26"
+  ],
+  "branch": "codex/finite-quantum-povm-orthogonalization-2026-10-26",
+  "validated_at": "2026-10-26T20:46:16.493642+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+  "source_sha256": "5ec4f2c53a9447aa8e614a7c04addbe0ab72c9e316f18f7e78eb1d58cf376451",
+  "source_git_blob": "029d5dbb9c02267bb0770324c454f5bbfba10509",
+  "source_lines": 469,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex finite POVM orthogonalization worker",
+    "PHYSPROOF_INVESTIGATION_ID": "finite-quantum-povm-orthogonalization-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "18,19 inherited before each wrapper launch; environment alone is not claimed to cap internal threads.",
+  "exit_code": 0,
+  "jobs": 8337,
+  "new_module_seconds": 24.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "traceDistance_sq_le_factor_overlap",
+    "traceDistance_projected_le",
+    "pointerRecord",
+    "coordinateRecord_apply",
+    "pointerRecord_weighted",
+    "pointerRecord_zero",
+    "pointerRecord_gentle",
+    "pointerRecord_orthogonal",
+    "orthogonalRecord",
+    "embedded_prior",
+    "orthogonalRecord_gentle",
+    "orthogonalRecord_supports",
+    "orthogonalRecord_weighted_distance",
+    "mapLabelPOVM",
+    "decodedRecord",
+    "decodedRecord_supports",
+    "decodedRecord_weighted_distance",
+    "decodedRecord_cq_distance",
+    "decoded_shared_isometry",
+    "enlarged_dimension",
+    "zeroError_cq",
+    "coordinate_zero_error",
+    "halfZX_orthogonalization_control",
+    "inactive_orthogonalization_control",
+    "zeroBorn_control",
+    "coherent_sharp_control",
+    "finOne_no_orthogonal_pair",
+    "original_dimension_boundary"
+  ],
+  "all_public_declarations_guarded": true,
+  "private_helpers": "overlap_scalar is checked through transitive strict closures of public exports.",
+  "printed_axioms": {
+    "traceDistance_sq_le_factor_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceDistance_projected_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pointerRecord_gentle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "decoded_shared_isometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "decodedRecord_supports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "decodedRecord_cq_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zeroBorn_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coherent_sharp_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "original_dimension_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 26.58043122291565,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "2e8f3870a9dd01e219631023f2da512f4f3cc62d32b742037879608f57c0e4e3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-01.log",
+      "raw_sha256": "3111873132e652d949723aeca8dcbf0a235ed30f1b2034f29f2a9b90b1170638",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-01.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-01.json",
+      "attempt_receipt_sha256": "797e4cb5be50e33c8e69031fcd0a08117c0657d9e902ad198ca2c21b650faad8",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:43:51: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:47:51: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:61:52: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:63:52: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:74:39: failed to prove positivity/nonnegativity/nonzeroness",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:81:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_sq_le_factor_overlap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 42.40062475204468,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "3ce30426502201f6d4ef72e895e8ae947bd90c3b554ece3675e2c6f757287c25",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-02.log",
+      "raw_sha256": "84068206006d08642c33277a4d8395e29c4b06ca777f9b363e9a58480670a004",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-02.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-02.json",
+      "attempt_receipt_sha256": "f76f82e9e938cde996460bd2e23f7a9ab059d690fb08aa6e35081ed74ff34e9f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:46:4: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:51:4: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:28:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached"
+      ]
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 31.234648942947388,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "bd5572ebdcb32cfc379d973c2e4c568119002c76597058d65ad9c1a9d8b7f2e6",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-03.log",
+      "raw_sha256": "11ca7485b66b9503845df00450b7f1c601c5f26c0103119db81c059a0de1bee5",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-03.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-03.json",
+      "attempt_receipt_sha256": "0fd2b46a06d72983831c71abcb2c0a7e471b72fa40514f32c1f734a078d3f33a",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:28:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached"
+      ]
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 27.927727222442627,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "ee7ea3d3001ccddc378bf178bfe5d914a26c647ffa1b74cabc1e2a072b2cd009",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-04.log",
+      "raw_sha256": "6b7a9101aae8976162b51b343e24983ff2540ac7aa1abe18026265606c3f22c7",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-04.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-04.json",
+      "attempt_receipt_sha256": "b113a7ba6470225cab8ad1e31e50e6bfb6793f111f82ea849e3e44f6c7cf3a91",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:28:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:101:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:112:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:85:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_sq_le_factor_overlap'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:121:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le' depends on non-standard axiom(s) [PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 53.334232568740845,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "99df0789f98aaaf3382c7b70065e4d34a8583fa4c13df55dc0695ed679a09ad2",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-05.log",
+      "raw_sha256": "738b3b816fa535278aea6ae5ca22974e903035c2059e872a3aca163ce10b97aa",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-05.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-05.json",
+      "attempt_receipt_sha256": "5ffc87bcf25cbe5500a23d190cd2b32e9b5896be602b0f125242fcb413a4770e",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:28:73: unexpected token 'set_option'; expected 'lemma'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:30:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:104:31: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:86:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_sq_le_factor_overlap'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:123:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le' depends on non-standard axiom(s) [PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 39.587342977523804,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "06e3176da161bc6ec5d3e7fd4ba59bcf816b11908d0e325e58c1a52a546b9336",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-06.log",
+      "raw_sha256": "319bf770051063fbbce1bb0653241b7c72401213cd964d5c0af4c195bdd74ce8",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-06.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-06.json",
+      "attempt_receipt_sha256": "ec886457ea5e24b72231efe6b034a4cd9168d71e38182087fcdef8d523bd31a3",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:28:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:91:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_sq_le_factor_overlap'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:128:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le' depends on non-standard axiom(s) [PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 58.181058406829834,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "777195c982a331017f5df3aa7568266e653fc657e206b050ceaff74b9ad5e0ee",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-07.log",
+      "raw_sha256": "b867dfe68460e9291d6d43f42c2c73105d2231d36d82fa5cddb1f9be977c3c23",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-07.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-07.json",
+      "attempt_receipt_sha256": "272bbe2c65f562bb7583039c97472034d71e0ae98b9dc8154a54fb1f9d4c5b98",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:28:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:86:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_sq_le_factor_overlap'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:123:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le' depends on non-standard axiom(s) [PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 42.3782799243927,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "f8d2e9f68fbda1da2fd92ce2050d4f9a42f867fe93ec28fdc1c0393f9eff12e1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-08.log",
+      "raw_sha256": "fd1029ff3eba1b372c3002a9196384d5afd0dbf4cd349671b669a87d55687494",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-08.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-08.json",
+      "attempt_receipt_sha256": "caaf868bfa47d301e150a522e1b3e8aefc4a46da91cb182baf3b2dab1a5411ca",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:11: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:17: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:28: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:45: missing space in the source",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:35:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:89:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_sq_le_factor_overlap'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:126:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le' depends on non-standard axiom(s) [PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.traceDistance_projected_le] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 0,
+      "seconds": 25.840085744857788,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "8661efcde26ae594614b12ad6d1a25f7b35b16ac388f8e42cda086e22e862795",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-09.log",
+      "raw_sha256": "c6ea14efbc408bc24eaee36a6ef2e56723029d3507587503af4c093cef38a9ec",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-09.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-09.json",
+      "attempt_receipt_sha256": "cf0b940ddf0ee7ac5a18ab152b44b9717c6fdab294935da26f5eae4584e0f4f4",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:11: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:17: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:28: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:45: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:37:11: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:37:14: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:37:27: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:37:30: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:91:15: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:91:21: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:91:44: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:92:30: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:92:34: missing space in the source"
+      ]
+    },
+    {
+      "attempt": 10,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 18.491021156311035,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "7702865bcb4ed0b8a506c38cd1945ee32cae4e7a56caa82732f96b102b63b5ee",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-10.log",
+      "raw_sha256": "9c1767cb6fed4cc2234c4dbfb2e7dbb5f7b5c9a011d8efee5c0a27eb2b569dfe",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-10.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-10.json",
+      "attempt_receipt_sha256": "617311e9c2d23c9fc65516fa50b462f30e37f1c95b7a363a7b1439c87accf7cf",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:29:40: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:91:48: missing space in the source",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:132:67: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:220:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decodedRecord_supports`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:220:0: `decodedRecord_supports` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:243:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.coordinateRecord_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:244:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.pointerRecord_weighted' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:246:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.pointerRecord_gentle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:250:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.orthogonalRecord_gentle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:252:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.orthogonalRecord_weighted_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:256:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decodedRecord_weighted_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:257:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decodedRecord_cq_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 11,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 19.658820629119873,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "0027d6e92b3976bd4025bfb07eec7c03c2f7a402e98a8cfbec78245242b048e3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-11.log",
+      "raw_sha256": "df4d57c3c25bae9d4ed2949a4554094cbd02c18cb656bd7699c978ce6cc03738",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-11.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-11.json",
+      "attempt_receipt_sha256": "10f5da5a433ac4c27e91c2566281bffd92bf3504078f5cb4d2e3ae865f58ba9e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:242:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.decoded_shared_isometry`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:241:0: `decoded_shared_isometry` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:248:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.enlarged_dimension`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:247:0: `enlarged_dimension` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:247:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:284:4: Type mismatch",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:287:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:344:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.halfZX_orthogonalization_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 12,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 25.5788791179657,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "a8c3e700ea2e256bb60263216bcef05fc1448c05078728690dc1ee509b1a8777",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-12.log",
+      "raw_sha256": "dc1f913ad5a1b2333ace7154dd86cfa12ac97cb1643f3a303acd10d95657de0a",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-12.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-12.json",
+      "attempt_receipt_sha256": "00a5b801a156a5f1513f13427862b059d54f2c487a456b9759fdea117d38fff8",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:241:78: unexpected token 'omit'; expected 'lemma'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:248:77: unexpected token 'omit'; expected 'lemma'",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:278:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:280:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:283:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:335:48: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:345:23: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:363:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:422:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.coherent_sharp_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 13,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 1,
+      "seconds": 24.58698296546936,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "d847b4b60630d877d1a6fe080137ed889c23f71bc548084c7b6c064a1bd8d3da",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-13.log",
+      "raw_sha256": "1727c563a64058ebf3f10481479fc458e4440013e2499d4b1067cace9a1b38d3",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-13.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-13.json",
+      "attempt_receipt_sha256": "399287e803c6d19633a1f50b18dcee4e16a9015b68820184e6d058f0cb2b39cd",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:354:6: mod_cast has type",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean:427:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization.coherent_sharp_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 14,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization"
+      ],
+      "exit_code": 0,
+      "seconds": 30.16593074798584,
+      "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "source_sha256": "5ec4f2c53a9447aa8e614a7c04addbe0ab72c9e316f18f7e78eb1d58cf376451",
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-14.log",
+      "raw_sha256": "2a8bf4fe38201cca8079ef86f2dd831ec5159e8a3898f6935c2f29db13fe987b",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-14.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-14.json",
+      "attempt_receipt_sha256": "f967a80ec5b2243ecff1911966a1e8e2b0085638626f58fa1f19bc1591661944",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.ilean",
+      "sha256": "28f0180061bc3beaa48049b0f0c07751810f68d5d299b20266d12be1798b29d7",
+      "bytes": 107837
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.ilean.hash",
+      "sha256": "2d4d5270dcdfc12112035ffaa0af4375e01ef6525c0cf4ea648111bc116e38c7",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.olean",
+      "sha256": "06b180f0085f1c1ebf47494c60fec73d6344d7014e5d7aa7e338031c5c0977ff",
+      "bytes": 1352392
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.olean.hash",
+      "sha256": "7b86f5c4acd4fb8e55c6f35fa8b707cc4a4de92b420bc468a36b97eeafe70b0b",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.trace",
+      "sha256": "0482b82bec73ee86a88e22ee8c2b003c47db6fae964bfef4c0d1ebb17b6317bb",
+      "bytes": 8494
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.c",
+      "sha256": "115d55356d7f4c98a722d0277062303a8945c71949b3ea36f3422c317750bbf5",
+      "bytes": 1400
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.c.hash",
+      "sha256": "310596dabe5b2eaddd4e322e6ad51647c1ca95d6f62f1bfd8cd895f3dec2ec6b",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.setup.json",
+      "sha256": "e52e9997e6c85bf2a7b12afd24f4fb826cc0e44be0e9c3b0db34f422bdbd6b31",
+      "bytes": 6649999
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "sha256": "77ab95020de84e43bba8185c44b97f9e75c8d17e8499bce2b009b8493f4a01cb",
+      "bytes": 52552
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "228872e7ef72880ba1d284bc5384ca9af6bdf8bc07ce55b0be13b5eed1a42fb1",
+      "bytes": 35497
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+      "bytes": 38921
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+      "bytes": 27261
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+      "bytes": 25362
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+      "bytes": 16173
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+      "bytes": 23935
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+      "bytes": 21043
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+      "bytes": 31900
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+      "bytes": 26625
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01",
+      "bytes": 28201
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "75c2d2ebcabd43b6a4e15595d1aa73091893fc1dba50bb5bb2d48dfaa6511c73",
+      "bytes": 64280
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "f446608f60035bc76ac6aeaffab826345c86144024df108382ae42cfdd52a5ef",
+      "bytes": 7707
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Distance/TraceDistance.lean",
+      "sha256": "060bebe4b37f1f10d394961227493184ed2f0dc86e27e68a312fdd5c37bb665a",
+      "bytes": 1817
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+      "sha256": "ff9c8ae4a1ad80c2938c425e1bd076d1d4a0f28e32baacc60d555c0ff05c456b",
+      "bytes": 27518
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Sqrt.lean",
+      "sha256": "13290f0718956356c4d94f965a97d6ca54889c6086f66aa176f8b38382b73460",
+      "bytes": 2968
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Inner.lean",
+      "sha256": "a0a5ef7bcd4f3dd51a67c7fad7664c85d14007d9ae8cdd7c20fd6418091f4f67",
+      "bytes": 26959
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean",
+      "sha256": "2c4b61199e841877205b66fb29bf32e75c45060925e8f10f59ed861f56331fa9",
+      "bytes": 8733
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Order.lean",
+      "sha256": "645b642d55665b3400846a8f18d3c7913ea5288b1110b0204def3ef456439e47",
+      "bytes": 6089
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-14.log",
+    "sha256": "2a8bf4fe38201cca8079ef86f2dd831ec5159e8a3898f6935c2f29db13fe987b"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/run-build.py",
+    "sha256": "21d38e8aff6dc6abde24f0af4564e41046b7235db359ba8ba30e1cb8b8675606"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2658,
+      "tracked_lean": 2654,
+      "lean_under_PhysProof": 1058,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/baseline.json",
+    "sha256": "60b0ba35086e58b0698a78954a020ce80691a6b9fc0faabc32cb5e7e33fe231e",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 9563,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8337] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9629,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8337] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9694,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8337] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9764,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8337] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9834,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8337] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-povm-orthogonalization-2026-10-26/build-14.log",
+    "raw_sha256": "2a8bf4fe38201cca8079ef86f2dd831ec5159e8a3898f6935c2f29db13fe987b",
+    "new_leaf_panic_count": 0,
+    "warning_count": 99,
+    "sorry_diagnostic_count": 19,
+    "clean_dependency_replay": false
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "cache-seed.json",
+      "sha256": "76dec1527667734f023d11286b7e0e81d498ef20b53d1d8d5279fa3ef33a822c"
+    },
+    {
+      "path": "claim.json",
+      "sha256": "4306feffd4f90e36af00f300b19ba5c2c85787fd0c85fafcf153735a51733fa2"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "4c6f05da9de1c4c6ee9c9cca93efa02f603f7251a131879f90d37cc960998ef9"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "86fc597672279368e710374edb9abafd206f5dd9e16fdc4a453b9a98d990e464"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "868753ab4f7f2dc9d056525a7fc577881f5a64d888e15a6c7cb74076ce974307"
+    },
+    {
+      "path": "preserved-sources.json",
+      "sha256": "71b9cc76e1ae7a99c34196b99f43d53f98537f68d3bd8eee032ad218d73406b7"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "bc6af4ef9274437b4260012a31023786dcf95cc99b8bad9a3da4d4092f01630d"
+    },
+    {
+      "path": "report.md",
+      "sha256": "26254cb6a2b98cc7d7cc0ec5c19edf7ed6d946e1c3198280e7904317a7b2dfe9"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "a538488721e6151f4792805f9570c911709e14f1fa3276357bba552d9830960a"
+    },
+    {
+      "path": "scope.json",
+      "sha256": "5bb38bd07af448c9e8835d79613eb40aba36e55d73dfe6e49e46fba27c6cd45e"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "b6b963cf6d10cf6a2addac0f5ace7e7f7512479cb3ad86fbeedc5b9cc23e6a40"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "5e3e2e998f5ff37a1cfefecaf0adc72f8fa3325ab7a0839612ed2c31176f0a37"
+    }
+  ],
+  "independent_review": "Pending frozen external full source/evidence review before signed submission; no independent build claimed.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper build; no clean replay, external kernel verification, full-project validation, integration, deployment or public readback.",
+    "Five inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained; zero own warnings/errors/PANIC.",
+    "All tracked prior Lean/config sources match both observed baseline hashes and exact base Git blobs; all10 package tracked trees clean at pinned commits.",
+    "The same isometry acts on all labels, but the MAP-derived POVM can depend on the whole ensemble and prior.",
+    "Output environment is iota x (d x iota), dimension card(iota)^2*card(d); original fragment dimension is not preserved.",
+    "No admitted generic trace-norm triangle, fidelity bound or generic DPI used; strict named closure guards remain the evidence for export dependencies.",
+    "Half trace norm and natural logarithms retained; normalized projection estimate is sharp, weighted information-deficit estimate not claimed sharp.",
+    "Zero Born weights use an explicit normalized marginal fallback in their coordinate sector; zero prior states remain unrestricted.",
+    "No three-fragment assembly, global correlation transport, common-pointer discovery, or original opaque-interface migration.",
+    "Heuristic scans supplement mathematical/strict closure review; primary input list is not the complete transitive import graph."
+  ]
+}

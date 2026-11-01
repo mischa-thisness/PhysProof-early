@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean": [],
+    "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean": [
+      {
+        "line": 77,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      },
+      {
+        "line": 141,
+        "text": "set_option backward.isDefEq.respectTransparency false in"
+      }
+    ],
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean": []
+  },
+  "description": "Two theorem-local backward.isDefEq.respectTransparency false options affect only elaborator matching in the generic Segal proof. No trust or linter changes; default maxHeartbeats500000 unchanged. Three named local instances reuse existing CLM norm/module structures and are guarded. Historical attempts retain diagnostic trace and earlier matching experiments."
+}

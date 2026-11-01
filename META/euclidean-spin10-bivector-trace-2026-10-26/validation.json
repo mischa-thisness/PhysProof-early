@@ -1,0 +1,960 @@
+{
+  "schema_version": 1,
+  "task": "euclidean-spin10-bivector-trace-2026-10-26",
+  "author": "Codex Spin10 bivector trace worker",
+  "session": null,
+  "base_commit": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "branch": "codex/euclidean-spin10-bivector-trace-2026-10-26",
+  "validated_at": "2026-10-26T20:57:01.707111+00:00",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+  "source_sha256": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+  "source_git_blob": "abbf1db7c2d9aa78c60050de3e2af645e29b6145",
+  "source_lines": 592,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "16,17",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Spin10 bivector trace worker",
+    "PHYSPROOF_INVESTIGATION_ID": "euclidean-spin10-bivector-trace-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "16,17 inherited before each wrapper launch.",
+  "exit_code": 0,
+  "jobs": 8285,
+  "new_module_seconds": 26.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "realComplex_isBoundedSMul",
+    "chiralMatrix_normedSpace",
+    "chiralMatrix_isBoundedSMul",
+    "rotationAxis",
+    "rotationAxis_unit",
+    "rotationSpin",
+    "rotationSpin_zero",
+    "diracMatrix_rotationSpin",
+    "chiralMatrix_rotationSpin",
+    "chiralBivector_hasDerivAt",
+    "cubicTrace",
+    "cubicTrace_sum_left",
+    "cubicTrace_sum_middle",
+    "cubicTrace_sum_right",
+    "cubicTrace_smul_left",
+    "cubicTrace_smul_middle",
+    "cubicTrace_smul_right",
+    "BivectorIndex",
+    "bivectorIndex_card",
+    "chiralBivectorAction",
+    "chiralBivectorAction_cubic_zero",
+    "pairSpin_square",
+    "chiralBivector_square",
+    "chiralIndex_card",
+    "chiralBivector_quadratic_trace",
+    "chiralBivector_ne_zero",
+    "unused_axis",
+    "chiral_bivector_symmetric_cubic",
+    "pairSpin",
+    "diracMatrix_pairSpin",
+    "chiralBivector",
+    "trace_chiralMatrix",
+    "chiralTrace_add",
+    "chiral_matrix_symmetric_cubic",
+    "chiralTrace_split",
+    "chiralTrace_zero_of_commute",
+    "G_anticommute",
+    "G_commutes_bivector",
+    "gamma_single",
+    "gamma_sandwich_entry",
+    "G_square",
+    "diagonal_flip_of_commute",
+    "flipChiral",
+    "chiralTrace",
+    "chiralTrace_flip",
+    "C_mul_C_assoc",
+    "trace_C_conj",
+    "transpose_of_skew_charge",
+    "trace_triple_reverse",
+    "dirac_symmetric_cubic",
+    "flipAll",
+    "rawCharge",
+    "transposeSign",
+    "flipAll_square",
+    "flipAll_flip",
+    "rawCharge_square",
+    "rawCharge_gamma",
+    "rawPhase_flip_sign",
+    "charge",
+    "G",
+    "C",
+    "charge_square",
+    "C_square",
+    "gamma_transpose",
+    "charge_gamma",
+    "transpose_gamma_charge",
+    "bivector",
+    "bivector_transpose_charge"
+  ],
+  "all_named_declarations_guarded": true,
+  "printed_axioms": {
+    "chiralBivector_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiralBivectorAction_cubic_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiralBivector_quadratic_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiral_matrix_symmetric_cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiralTrace_flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dirac_symmetric_cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "charge_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bivector_transpose_charge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 34.26364707946777,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "0c792d8b771fa3d87c0f030bd50b4492b2de969dd2ad7cb554f44daa51ac44d1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-01.log",
+      "raw_sha256": "110a10c2b6169d95b08a03e9cc870e7b1e85f12e396ab7728c171be95ddcecde",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-01.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-01.json",
+      "attempt_receipt_sha256": "cbd0aca044a3b3a15c2df1f606b92c243a3a4d641c20ece6190602f40ea96dbf",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:67:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:119:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.gamma_transpose' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:121:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.transpose_gamma_charge' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:123:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.bivector_transpose_charge' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:126:0: Unexpected name `PhysProof.EuclideanSpin10BivectorTrace` after `end`: The current section is unnamed",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:127:0: unclosed sections or namespaces; expected: '"
+      ]
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 17.709744453430176,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "83516960f9b140f8c4c281098b75e76c05378ab1a38326182ea0d2f0e020fcb9",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-02.log",
+      "raw_sha256": "357831c0248bcc6c7d77d3686fff2d504bd574865d35bc3661a02f5a4c233608",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-02.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-02.json",
+      "attempt_receipt_sha256": "e7cd2fff2064fa9a2c4bf461b272686226ce1a9266a59d2c9f350fa431c68125",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:127:32: unsolved goals",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:128:31: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:145:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.trace_triple_reverse' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:146:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.dirac_symmetric_cubic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 19.50045394897461,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "be31b316667e3522a6c5e42352860c4b6f28c2cb7ab862caff1618e09547f98b",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-03.log",
+      "raw_sha256": "47a20d586482d2a1b83c2d7b1cd3c9b385a1634b101c96532040cfa1d56741ad",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-03.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-03.json",
+      "attempt_receipt_sha256": "a4b60a1ab211e587a9c057e8b0028b2a49bcdb4423ed8b46aaaab6143d2c58a8",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:143:30: failed to synthesize",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:154:8: declaration uses `sorry`",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:159:2: 'rw [gamma_single, map_smul]' tactic does nothing",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:160:2: 'change",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:162:2: 'rw [\u2190 mul_assoc, \u2190 map_mul GaussianInt.toComplex, rawPhase_square]' tactic does nothing",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:163:2: 'simp [matrixOf, LinearMap.toMatrixAlgEquiv'_apply]' tactic does nothing",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:160:2: this tactic is never executed",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:162:2: this tactic is never executed",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:163:2: this tactic is never executed",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:195:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.gamma_sandwich_entry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:197:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.diagonal_flip_of_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:200:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_flip' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 24.770220518112183,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "418739c86aa6f93ec71b3ccefb381672a1415f6d096d322e469b3bb9c380334e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-04.log",
+      "raw_sha256": "65f66e363fc5585ab7cb16a09bba90f3946a16da458e5078a174da150a550e6e",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-04.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-04.json",
+      "attempt_receipt_sha256": "4bb9b191c442a2c0e4dcc3721947fcf7f25dffe2ec1e9d2c789f2d25f3f18442",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:143:30: failed to synthesize",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:144:49: Application type mismatch: The argument",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:159:6: Unknown identifier `gamma_single`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:156:86: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:219:34: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:223:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_zero_of_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:225:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.G_commutes_bivector' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:226:19: Unknown constant `gamma_single`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:227:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.gamma_sandwich_entry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:229:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.diagonal_flip_of_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:232:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_flip' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 32.991214752197266,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "f24318d8700bf7cf217d638ced3b1671204b54b55325f8b048289c9a0cc6bfe8",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-05.log",
+      "raw_sha256": "3b02382634844c98349d3d4e2961aa970772104f193b565d37c5bf7f2104a9d3",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-05.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-05.json",
+      "attempt_receipt_sha256": "6a4bcb3e05e59c3f209115311b139b8786fc444b4064e02f8a1b665d8782ed68",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:147:2: unsolved goals",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:148:16: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:152:16: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:224:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_zero_of_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:227:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.gamma_single' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:228:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.gamma_sandwich_entry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:230:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.diagonal_flip_of_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:233:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_flip' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 33.96202611923218,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "13e75ba81cb72cb02b9f686ddabe8437f1b6ce90e9b2efca70606300aa52894f",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-06.log",
+      "raw_sha256": "64ff7165b87ad00bd62c6d160482b3238e904cd3f9144a1038f9286cce29f1af",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-06.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-06.json",
+      "attempt_receipt_sha256": "041c9fd810e2ae744fe54e17c2e8e8d33aa200f6d5e15e7f28f983176dec2734",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:151:8: Type mismatch",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:296:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiral_bivector_symmetric_cubic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:302:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiral_matrix_symmetric_cubic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:306:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_zero_of_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:309:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.gamma_single' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:310:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.gamma_sandwich_entry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:312:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.diagonal_flip_of_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:315:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralTrace_flip' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 0,
+      "seconds": 26.88656520843506,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "4f9b7a89559d9ba51bec2f8a82ee576730bb25853c00fff4232c20273473b458",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-07.log",
+      "raw_sha256": "bbf0f039d7955f7567566e8ffdb893c209330173ee5ac7e86b2c4752741cd512",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-07.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-07.json",
+      "attempt_receipt_sha256": "0c1067a18f3f2b4113fd2ce045ddb124018a70e4945e86539893cb4e55442de2",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 0,
+      "seconds": 22.710283279418945,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "8c214032ef4b7ede0b061d500b732109c8f047307b134672ab7ccc270d76c01c",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-08.log",
+      "raw_sha256": "141d2540e02b73b57d3944a9b2cf6207bec073849ec122c3fd8e72e0de24984b",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-08.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-08.json",
+      "attempt_receipt_sha256": "4c3a3fe3ee652691704fd5496aeb1442cef76f90af49cccd16955cc4ba74b077",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 38.06383752822876,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "a01aa814b0181ff500215906753f2ff2f109b04d71eec36f196d74f8f425f298",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-09.log",
+      "raw_sha256": "8a7ebf4e67376d7e9d5d13279da00aa27a0c5e16a498e41853aeb2b6fa906a31",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-09.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-09.json",
+      "attempt_receipt_sha256": "881229b2d22056d600128314d7f2cb9ddaa66e7514cfac15a4831da443e3246c",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:408:6: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?f (?x + ?y)`) in this equality",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:459:4: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:461:13: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:460:34: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:468:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.rotationAxis_unit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:469:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.rotationSpin' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:470:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.rotationSpin_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:471:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.diracMatrix_rotationSpin' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:472:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralMatrix_rotationSpin' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:473:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 10,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 28.5046443939209,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "2ffafb4dda4bed87adc22038f6f9fc995a89624b7dfb1ba526286b5d07aee5f3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-10.log",
+      "raw_sha256": "852033f1f2d13a01fe4393523e61d8cf7a53bda9b52461e7ddac62c315fd0679",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-10.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-10.json",
+      "attempt_receipt_sha256": "9f38ee27e7fb1648719c30e699e966461f2260ae56b77b10258b098c21e1044e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:411:13: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:411:23: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:409:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:462:4: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:464:13: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:463:34: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:476:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 11,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 29.527380228042603,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "2f5aab4180ccefeb15145d79ff5cbad6bd75899b58ca9925d6d88fd4f64b9ed0",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-11.log",
+      "raw_sha256": "bf9dd1411f05de74171f9d24173f9d6d596bea45cf088985014a637aa462d1f0",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-11.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-11.json",
+      "attempt_receipt_sha256": "c85a514ab5ca1e251d7acc4f54d3db9e5cf6460556767f15ed2c1b7be2e06790",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:467:4: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:469:13: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:468:34: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:481:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 12,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 29.47831630706787,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "2b2c9b1ed04afff28e9041f2ef84ff7b524c47cba01ef2298954efff92d03120",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-12.log",
+      "raw_sha256": "a3cf49d664ddcf105f4166645d5ee8d9e4d77d03e0493908b7c0675e3b0447f7",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-12.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-12.json",
+      "attempt_receipt_sha256": "49d90dd951564a23c78d2489fad1e60af86fc8c10d87a746f45366e2a6f07ec2",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:466:2: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:473:13: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:472:34: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:485:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 13,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 27.679097414016724,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "a5227c08acba8716e9806fe3a5508ff5ef724281d62116200facd7d43855e98b",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-13.log",
+      "raw_sha256": "265cd6f029282858c4d367a8b35c0d4d12c36e92413ec9867c9712d8df35fb21",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-13.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-13.json",
+      "attempt_receipt_sha256": "8ae0b46327d4258f3f4f3beec1608f396142941e0f625e75e338b70d495ed76d",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:471:2: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:478:13: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:477:34: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:490:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 14,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 32.85232996940613,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "18ea3011eff0f95b82b828de6e5998bba5cd03ec006dbf638e926dfd2ffdefec",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-14.log",
+      "raw_sha256": "ea0f5a9bf5ec016757391d6189886ea985e5db81336d233ff9823b6c6f71ca60",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-14.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-14.json",
+      "attempt_receipt_sha256": "c78854aeb54c75fa1de28439b38870e0d6b9ba4af9b15ece907db961234f2126",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:485:13: failed to synthesize instance of type class",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:482:34: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:497:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 15,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 1,
+      "seconds": 32.630022048950195,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "7d265029ef984680cb808cbac850449d99c5ac5e9d0a32b1eda17e4ec538e8d1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-15.log",
+      "raw_sha256": "20447a162f6125514f1536f9547e2e12064313f678b468fe3a2962e057797eba",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-15.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-15.json",
+      "attempt_receipt_sha256": "1e2b9812614c468db0fa726b72480bac6c41a0aa005b7dbffc94d3c7f211bbcf",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:484:2: Type mismatch: After simplification, term",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean:493:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_hasDerivAt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 16,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 0,
+      "seconds": 44.96364068984985,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "7511a385c78c9634307ea24821a03f5006dc57442cc38e320bc30fe07c8e129b",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-16.log",
+      "raw_sha256": "99311d12ea940a6b726a1fa2caa7122a7303938a4cf3b676e240bb6db9164b1e",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-16.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-16.json",
+      "attempt_receipt_sha256": "f9e673d99149b249cd5683c48cda61d50f7ee266544f89880bbc64d49f38f363",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 17,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 0,
+      "seconds": 29.82453489303589,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "435207da9718f05aad3bd4999716d4c11cc17b04f6639ca5d79cfd521262f904",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-17.log",
+      "raw_sha256": "e21e8da27fa02dfca8c67bbbf05fac1530a8006c06ffdb2fffc9d3a186ec10d2",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-17.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-17.json",
+      "attempt_receipt_sha256": "39fcee29506c537d489a1e3a96cdd88fb16ac0a4798a85e0532b37b890539fc4",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 18,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
+      ],
+      "exit_code": 0,
+      "seconds": 30.942500591278076,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "source_sha256": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-18.log",
+      "raw_sha256": "56a82e3a912b5e372f6adac6e6a3fab274832504332ce361ec11b1128a4f93e1",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-18.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-18.json",
+      "attempt_receipt_sha256": "1898a855af26b57638e77e0db00d373cddc5810ccf5f40951d41c7575813887a",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.ilean",
+      "sha256": "7cefa4dc46202e7bdabf180c1efd256efc2499076a2e7ad13782ff9b4789365a",
+      "bytes": 115655
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.ilean.hash",
+      "sha256": "87d1ec94ad56036484a15b658550a34e8cb63169ee9c69da1c606df62abdfcf2",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.olean",
+      "sha256": "acc7b83436c857ab57e35336ae58cfcf90dbede25e0a5a22bb9d8edac2cc4420",
+      "bytes": 788064
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.olean.hash",
+      "sha256": "3f8b50a89e40e622c6d05c4fcc9f4b2c434a5d88773bcc83cc8331ed036b74bc",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.trace",
+      "sha256": "d9e936308e96957fff396df4d5eb6422f030700e1bcf3eb6e41b3b072a69e007",
+      "bytes": 7458
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.c",
+      "sha256": "f041e2de9e26c1eb8fd66d49bbbdccc58671b3eb6811a30aec19c095f4ecd7d1",
+      "bytes": 18476
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.c.hash",
+      "sha256": "1a8af8f4651f265c05a4141c87003eef3078b56f925a7cc41b4eb1b8d8cdd80d",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.setup.json",
+      "sha256": "2d0a6eb42e975c3cea4eecd5163acfccba89375eb30db68fe9200b7ed5463d28",
+      "bytes": 6439525
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+      "sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+      "bytes": 15638
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+      "bytes": 17407
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+      "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+      "bytes": 10317
+    },
+    {
+      "path": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+      "bytes": 19121
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "8053b04dc1c67b3a7d14262acc43b574e521940085e031726947f3c2241b7a73",
+      "bytes": 8734
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/QuadraticForm/Basic.lean",
+      "sha256": "a76634a898adec1e5a9148f28a1a72ec5e2c8082c4ffe929fbc1ba8b4bdf5782",
+      "bytes": 52440
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Finset/Card.lean",
+      "sha256": "5566f2afb81cb80e2aa7349d8b04214f3667d84e4b81d965f85714ec5a8f0e27",
+      "bytes": 37547
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Matrix/Normed.lean",
+      "sha256": "33781a1c3291560109959d3df772f2008f11872d184ce6356ee260d78c55a8ec",
+      "bytes": 28312
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Basic.lean",
+      "sha256": "2233a892e4a9cbdc9250806652511d921b081773edf6f33e94e5652bb49f1b93",
+      "bytes": 27555
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+      "sha256": "8f43e7deca19d616824a91d97b5a6bbdeff47861b5b8c9303d8c296f287cd7f0",
+      "bytes": 27430
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean",
+      "sha256": "3e282052e94c1383e060478017dc0c2e3e50e0b6017a3e968b687bd111f91391",
+      "bytes": 27144
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-18.log",
+    "sha256": "56a82e3a912b5e372f6adac6e6a3fab274832504332ce361ec11b1128a4f93e1"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/run-build.py",
+    "sha256": "c1d9072bea4aa79a55cbd0bb2ac0907dc3db636829cd2ee865e7d36799cca845"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2658,
+      "tracked_lean": 2654,
+      "lean_under_PhysProof": 1058,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/baseline.json",
+    "sha256": "1f6550f96525845f4368bd4c3cc7c0b276bb7103282dafa3e9527e4915f66630",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 0,
+    "panics": [],
+    "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-bivector-trace/build-18.log",
+    "raw_sha256": "56a82e3a912b5e372f6adac6e6a3fab274832504332ce361ec11b1128a4f93e1",
+    "new_leaf_panic_count": 0,
+    "warning_count": 184,
+    "sorry_diagnostic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "claim.json",
+      "sha256": "c96d8fb49f257dbc87fe73fedb46301e5771b99bf3f67a0060ed9e8944b41bc2"
+    },
+    {
+      "path": "honesty-attempt17.json",
+      "sha256": "fa5aa4cad216cee04767fe3121376399c14e0102f17236e2634a637aaead4978"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "543043928e3c6c6f604b710989452586a93cc52ae93934e0c45354564f325ba2"
+    },
+    {
+      "path": "imported-diagnostics-attempt17.json",
+      "sha256": "7aec9259eaccaebb3544e42b22296c67fea7ffed50ca4b15ebb46e35afd41ef0"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "65e2e5d0ef9a71b63cb17686a31ea0483236b41e38a1feff96a38517096072b2"
+    },
+    {
+      "path": "outcome-attempt17.json",
+      "sha256": "32496f577f7c96b7f41f2a1dc08eb3da231fce3bfd827ca55071f90d2fcc102d"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "6d4829e30cb26ba02e335a4818a712fa7ffdaa7c7901497a97ae4bc0acafa744"
+    },
+    {
+      "path": "preserved-sources.json",
+      "sha256": "0704fff9267fb29452d54dd4e56a640896674c5cba4588dcd170749669e2766b"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "1346f086d10480230774ea3c242bc2e2ed9c0afcb96805e83489ee750f97d0ad"
+    },
+    {
+      "path": "report-attempt17.md",
+      "sha256": "ca46bed8b0c80a5eb1dd35d654b255d9f1047242669ebab174b3e6c7afc9c56a"
+    },
+    {
+      "path": "report.md",
+      "sha256": "ee4676badd55378ff7bffd8cec74d2479cb4600977908184565f1edade8014f2"
+    },
+    {
+      "path": "retention-manifest-attempt17.json",
+      "sha256": "16709c994d0d84c62cb5619b3c09cf5f051ab8efd1a32a47b672df13c182a0dc"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "ac4ef881b1a26307d819360b568c8e04cd1f7c0943a4595e6ed2f06b74ae28c0"
+    },
+    {
+      "path": "scan-adjudication.json",
+      "sha256": "60d0a96a5413e0745d2aa7720cdca25f6d6e974f4401c29b1df890c82d761e6a"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "f1803de53ed5de4ef313ce807028c8776772779179db5fac61f70eafe294e457"
+    },
+    {
+      "path": "validation-attempt17.json",
+      "sha256": "953282996ff139308c184b82ca9cd80e2ad6ecd4a01bf7c07e2c7a62ca271e5e"
+    },
+    {
+      "path": "validation-output-attempt17.txt",
+      "sha256": "4a27cb9b2e78789ebea0e458e064bda7cc279f3e581bc77dda2dd34559568e46"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "52dcf25bbf329b7c27668888683b8b689124eb09017736a6a5ffadc3a9426d95"
+    }
+  ],
+  "independent_review": "Pending independent frozen evidence binding; full source review already requested.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not clean replay or external kernel verification of the new leaf.",
+    "Actual representation-valued curve derivative, not a canonical Spin manifold derivative or proof that its full tangent is the bivector span.",
+    "No irreducibility, global anomaly statement, original opaque-interface migration or axiom retirement.",
+    "All2658 prior Lean/config sources preserved, including historical evidence. Canonical checkout and other claims unchanged.",
+    "Heuristic scoped scans supplement mathematical and strict closure review; findings require individual reading.",
+    "No full integration, canonical lifecycle, deployment or public readback is claimed."
+  ]
+}

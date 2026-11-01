@@ -1,0 +1,13 @@
+{
+  "author": "Codex three qutrit erasure code worker",
+  "session": null,
+  "task": "three-qutrit-erasure-code-2026-10-27",
+  "base": "1febc388aaad98ae5e5099ca52bc7dd030b1e9a1",
+  "source_sha256": "249e0ba7798903bc5ce003416b47919560c386fd9a94d960f44e149b193a30cd",
+  "title": "One qutrit reveals nothing; two recover everything",
+  "result": "The actual tensor encoder hides every logical input in each single share but any two shares recover the full state, including arbitrary finite-reference entanglement. Explicit decoders earn the joint density factorization; a Bell coherence stays1/3 while independent noise gives0. Two distinct inputs prove universal single-share recovery impossible.",
+  "reflection": "The useful bridge is the complementary pair of partial traces of the same actual encoded state: recovery and secrecy emerge together from reversible finite-field coordinates. This makes information held in correlations concrete without assuming a reconstruction theorem.",
+  "new_axioms": 0,
+  "old_axioms_removed": 0,
+  "next_decision": "Independent full source/API/evidence review before signed submission. A bounded operator-pushing theorem or a compositional recovery theorem may connect this code to actual tensor networks; original opaque HaPPY declarations remain open."
+}

@@ -1,0 +1,48 @@
+{
+  "reviewer": "Codex su4_kernel independent reviewer",
+  "reviewed_at": "2026-10-27T21:14:10.952956+00:00",
+  "result": "PASS",
+  "author_worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-diamond-transport-2026-10-26",
+  "no_foreign_writes_or_builds": true,
+  "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+  "source_sha256": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e",
+  "validation_sha256": "a7500f250bf90fd27f574e55248ee960e24559431cef398c2f16aede9f5251e7",
+  "report_sha256": "329f828e982ed6339151a62d0a1c7a783f1bd2b3a8f2eaa07939435fb438d0de",
+  "outcome_sha256": "f161aacb9603c9b3bbc9295c476ca00ab236d9ccc465f8e2f3f67444b0b4ebe3",
+  "final_raw_sha256": "12d5c93087653b562c401c440134b8b30b917f188bfbc2b3d95dd9810933b683",
+  "verified": {
+    "source_lines_read": 406,
+    "selected_inputs": 11,
+    "compiler_artifacts": 16,
+    "config_files": 4,
+    "evidence_documents": 10,
+    "exact_base_and_current_files": 2661,
+    "complete_attempts": 5,
+    "original_and_gzip_roundtrips": 15,
+    "clean_pinned_dependency_repositories": 10,
+    "strict_guards": 56,
+    "complete_raw_standard_closures": 7,
+    "final_jobs": 3317,
+    "final_errors_warnings_admissions_panics": 0,
+    "scans": 9,
+    "zero_scans": 8,
+    "adjudicated_conjunct_dependence": "Two weak overlaps connect the proved normalized-volume law to its proved nonzero/finite-volume consequences. The specification makes no independence claim."
+  },
+  "mathematical_review": [
+    "Read all 406 lines plus the previously independently reviewed unit-diamond source, finite product measure-preserving API, Haar linear Jacobian and translation-invariance APIs, and Bochner pushforward integral/integrability API.",
+    "Chronological separation of arbitrary real endpoints earns both strictly positive null widths. The explicit invertible null scaling and translation reach exactly their actual closed Alexandrov interval.",
+    "The actual pushforward law is proved to equal normalized restricted ordinary ambient Lebesgue measure. Total probability identifies the normalization; nonzero and finite region volume are then earned.",
+    "Actual causal and chronological comparisons are preserved by the positive null widths. Transport of product laws yields quarter directed chronology and half causal comparability in each actual diamond.",
+    "The finite sample lives on actual spacetime points with product normalized diamond law. The measure-preserving coordinate map and pointwise causal-count equality transfer the integrable fixed-n count expectation n(n-1)/4.",
+    "The conventional fraction expectation is 1/2 only for n>=2, with the correct actual denominator; alternate n-squared bias remains explicit.",
+    "Every diamond has transported realized fractions 1 and 0. The translated tilted unequal-width control is arithmetically correct, and chronological endpoints exclude degeneracy."
+  ],
+  "scope_limits": [
+    "All nondegenerate 1+1 Alexandrov diamonds with chronologically separated real endpoints; degenerate intervals excluded explicitly.",
+    "Fixed-n iid sampling; no Poisson conditioning, empirical convergence, generic-dimensional formula or deterministic half-fraction claim.",
+    "Selected input list is explicit, not a transitive manifest.",
+    "Private targeted incremental wrapper evidence; no independent rebuild, clean external-kernel replay, integration or publication claim.",
+    "Original opaque interfaces remain unchanged; this is the substantive construction needed before an explicit specification refinement."
+  ],
+  "requested_changes": []
+}

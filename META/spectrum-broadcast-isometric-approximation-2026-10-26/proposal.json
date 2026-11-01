@@ -1,0 +1,78 @@
+{
+  "status": "READ_ONLY_PROPOSAL_NO_CLAIM_OR_SOURCE_WRITES",
+  "created_at": "2026-10-26T21:02:25.960709+00:00",
+  "base_commit": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+  "task": "spectrum-broadcast-isometric-approximation-2026-10-26",
+  "proposed_scopes": [
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean",
+    "META/spectrum-broadcast-isometric-approximation-2026-10-26"
+  ],
+  "least_import": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization",
+  "session": null,
+  "assumptions": [
+    "Finite index types with decidable equality for pointer, three fragment spaces, and three measurement outcome spaces.",
+    "Actual prior p : ProbDistribution \u03b9, actual arbitrary conditional density matrices \u03c4 : \u03b9 \u2192 MState (a \u00d7 b \u00d7 c), and three actual finite POVMs \u039bA, \u039bB, \u039bC.",
+    "No full-rank, active support orthogonality, small error, conditional product, or sought approximation conclusion assumed."
+  ],
+  "notation": [
+    "\u03c4A i=(\u03c4 i).traceRight; \u03c4B i=(\u03c4 i).traceLeft.traceRight; \u03c4C i=(\u03c4 i).traceLeft.traceLeft.",
+    "\u0393j=mapLabelPOVM p \u03c4j \u039bj; Vj=povmDilation \u0393j; each Vj is shared by every input label.",
+    "W=VA kronecker (VB kronecker VC); Rj i=decodedRecord p \u03c4j \u039bj i.",
+    "R=cqState p (fun i => (RA i).prod ((RB i).prod (RC i))).",
+    "C=quantumConditionalCorrelation p \u03c4; \u0394j=H\u209b p-measuredInformation p \u03c4j \u039bj."
+  ],
+  "proposed_endpoints": [
+    {
+      "name": "traceDistance_embedState",
+      "statement": "For arbitrary rectangular V with V\u2020V=I and actual density states \u03c1,\u03c3, TrDistance (embedState V hV \u03c1) (embedState V hV \u03c3)=TrDistance \u03c1 \u03c3.",
+      "proof": "Let A=\u03c1.m\u2212\u03c3.m and B=VAV\u2020. Earn S=V sqrt(A\u2020A) V\u2020 nonnegative and S\u00b2=B\u2020B using V\u2020V=I. CFC.sqrt_unique then identifies sqrt(B\u2020B), and rectangular trace cyclicity preserves its trace. This is an earned square-root identity; no generic rectangular CFC transport or admitted trace-norm isometry theorem."
+    },
+    {
+      "name": "embedState_tensor_marginals",
+      "statement": "For rectangular local isometries U,V and actual bipartite \u03c1, the two marginals of embedState (U kronecker V) \u03c1 equal embedState U \u03c1.traceRight and embedState V \u03c1.traceLeft.",
+      "proof": "Matrix.ext_iff_trace_mul_right with actual partial-trace pairings, Kronecker multiplication and rectangular trace cyclicity; U\u2020U=I and V\u2020V=I eliminate the opposite factor."
+    },
+    {
+      "name": "localEmbedding_correlation",
+      "statement": "The actual three-factor W is an isometry, transports all three marginals, products, and the full cq state, preserves each totalCorrelation and the weighted quantumConditionalCorrelation exactly.",
+      "proof": "Tensor the isometries; recurse on the binary marginal identities; apply already proved embedState_entropy to joint and marginal states. Prove actual cq embedding equals embedState (I kronecker W)."
+    },
+    {
+      "name": "isometricReference_sbs",
+      "statement": "The explicit R above satisfies existing FixedPointerSBS3 p R on the three enlarged local spaces.",
+      "proof": "Use actual product block matrices and each decodedRecord_supports; zero-prior branches remain unrestricted by the SBS predicate."
+    },
+    {
+      "name": "isometricReference_distance",
+      "statement": "TrDistance (embedState (I kronecker W) h (cqState p \u03c4)) R \u2264 sqrt(C)+sqrt(\u0394A+\u0394B+\u0394C).",
+      "proof": "Actual embedded cq \u2192 product of its embedded marginals costs sqrt(C). Only on that PRODUCT intermediate tensor the local weighted projection identities; normalized product branch costs sqrt(1\u2212qA qB qC). Use the scalar union bound, weighted Cauchy, and the three actual MAP error \u2264 deficit bounds. Finish with earned state_traceDistance_triangle."
+    }
+  ],
+  "primary_apis": [
+    "Mathlib Matrix.ext_iff_trace_mul_right, trace_mul_comm, trace_mul_cycle, conjTranspose_kronecker, mul_kronecker_mul, one_kronecker_one.",
+    "QuantumInfo/ForMathlib/Matrix.lean trace_mul_kron_one_right and trace_mul_one_kron_right are proved directly.",
+    "CFC.sqrt_unique, CFC.sqrt_mul_sqrt_self, CFC.sqrt_nonneg, Matrix.nonneg_conjTranspose_mul_self, PosSemidef.mul_mul_conjTranspose_same; existing traceNorm is exactly Re Tr sqrt(A\u2020A).",
+    "FiniteQuantumPOVMInformation.embedState_entropy and povmDilation_isometry.",
+    "FiniteQuantumPOVMOrthogonalization.pointerRecord_weighted, traceDistance_projected_le, decodedRecord_supports, mapLabelPOVM.",
+    "SpectrumBroadcastQuantumApproximation.traceDistance_quantumProductReference_le and traceDistance_cq_le; SpectrumBroadcastPointerDephasing.state_traceDistance_triangle.",
+    "FiniteQuantumPOVMDecoding.mapPOVM_error_le_deficit; FiniteQuantumRecordDiscrimination.traceDistance_le_one."
+  ],
+  "controls": [
+    "Exact mixed orthogonal product records with actual perfect local measurements: all deficits and C vanish, so the actual embedded cq state equals the explicit SBS reference.",
+    "Parity conditional ensemble: all local measured deficits vanish, while C=(log 2)/2 remains positive after the same local isometries; the actual embedded state differs from the product reference. This tests the indispensable full-correlation term.",
+    "Noisy product records: C=0, but actual measured deficits are positive, and the same constructed reference is orthogonal in each enlarged fragment. Existing noisy readout or halfZX controls supply explicit probabilities.",
+    "Inactive prior and zero Born branches: tensor factors remain actual normalized states using the existing supported fallback; zero product probability is bounded by TrDistance\u22641 rather than division.",
+    "Rectangular isometry control with rank-deficient state and unused ambient coordinates demonstrates entropy/trace-distance invariance without a unitary/full-rank assumption.",
+    "Original-dimension Fin1 obstruction remains preserved and can be cited by exact predecessor theorem; no claim that the reference lies in the local isometry image."
+  ],
+  "boundaries": [
+    "Each enlarged local dimension is card(\u03b9)^2 times the original local dimension. The output is a genuine SBS approximation of the locally isometrically embedded cq state, not an original-fragment SBS theorem.",
+    "Never project arbitrary correlated \u03c4 and claim its conditional branch factorizes; the combined projector is applied only to the product of embedded marginals.",
+    "Natural logarithms and half trace norm retain the existing nonsharp sqrt(C) coefficient.",
+    "No optimized measurement, general arbitrary-state pointer coherence treatment, opaque StrongQD migration, original axiom retirement, or global lifecycle is included."
+  ],
+  "risks": [
+    "New load-bearing proof work is rectangular marginal covariance, square-root trace-distance invariance, product/cq Kronecker transport, and combined zero-safe gentle projection. No ready complete theorem was found; these require new standard-only proofs.",
+    "Potentially many type reassociations and instances, but right-associated a\u00d7b\u00d7c and explicit existing embeddings keep one coherent leaf feasible. If further source splitting is needed, report before expanding claimed paths."
+  ]
+}

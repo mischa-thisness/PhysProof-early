@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "author": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "session_id": null,
+  "task": "free-scalar-klein-gordon-regularization-2026-10-27",
+  "base_commit": "2132e69709b4f78715a55224b62e5290e3800f7f",
+  "dependency": "Exact independently reviewed, signed and submitted actual local-real-KG bridge 2132e69709b4f78715a55224b62e5290e3800f7f, explicitly authorized as the dependent predecessor.",
+  "branch": "codex/free-scalar-klein-gordon-regularization-2026-10-27",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-klein-gordon-regularization-2026-10-27",
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean": {
+      "sha256": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a",
+      "lines": 608
+    }
+  },
+  "build": {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "13",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+    "started_at": "2026-10-28T00:05:26.385561+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 14.040620046000186,
+    "source_sha256": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a",
+    "log_sha256": "f2849fdc853a944cb211a3c672eb669d42d69b7b0314bb00e728e6a623f6c056",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization"
+    ],
+    "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-13.log",
+    "tracked_log": "META/free-scalar-klein-gordon-regularization-2026-10-27/build-final.log",
+    "reported_jobs": 8415,
+    "source_snapshot_unchanged": true,
+    "compilation": "The sole complete source compiled at final text in attempt13; all thirteen complete attempted source/module snapshots and raw/terminal receipts are retained. Exact reviewed predecessor artifacts reused incrementally.",
+    "resource_limits": "Inherited actual CPU affinity 22-23 throughout. LEAN_NUM_THREADS=2 is an environment setting, not proof of a thread count. Affinity is a CPU cap, not an exclusive reservation. All failed/successful diagnostics and their complete source snapshots and terminal receipts are retained."
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex GPT-6 analytic proof worker",
+    "PHYSPROOF_SESSION_ID": null,
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-klein-gordon-regularization-2026-10-27",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_QUIET": "1"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "input_sha256": {
+    "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+    "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean": "26fd71b544df215afa49cf516f58ea7bbd991d58e3fcaece9085084083d23fe6",
+    "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean": "56fb7ac2f25e1ed5dafef13253c577dbc31d7f54e5361e8d47166dd9d1191aad",
+    "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean": "5df867da792ad96abbc800fd761829861f42bdc70e94de081c6c58fe99d83daa",
+    "PhysProof/Analysis/ComplexAnalysis/RealCenteredBallGluing.lean": "475b94dfb56d93f19bcb4e2ae3227bc12a8f3abb8a37592590df1d2a365aac29",
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean": "3d53fd5245016ebc98fcae29b7a8c74249059e2248babbab34e93cc7a0b6336f",
+    "PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean": "e5ba4e4f25e3772dcc642e424f43739c2bf868a2f84ebff73fec716307e2a39c",
+    "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+    "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean": "077e185f06fdf5c83a4ff55da1054a7c0f39bf58f1e574452fc09fc1276234d0",
+    "PhysProof/Analysis/Distribution/SchwartzSpace.lean": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+    "PhysProof/Analysis/Distribution/TemperedDistribution.lean": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": "3141188fc9ae6e34ff3f6d3ddb47e190bd120964da6fbc9a7b52aacf793f3e6d",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+    "PhysProof/Analysis/MargolusLevitinBound.lean": "9bcdaba17dd4d7306a6c747744aa7868705678323db19c0eede1a852cd45e49d",
+    "PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean": "33b0710b94fe09c869c96fbf70debcaeaa1ba27fdbe2c3916be892d0e73ccb08",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean": "b38a673dd20ee051cb7d85216e298467a3e918f19bf9506e3fb10ce97b1f219b",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4SubspaceInvariance.lean": "0f73f52eb2148b766d4f1c822898774b036562751f1b86389fd53836a7b3187d",
+    "PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean": "aefd4a83b55b40be98461d83429a141fbf1b4db04059e8ef9c865ce3d629f7c3",
+    "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+    "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean": "09b3bd420ee66fa6fffd93cc9da2105103a225914d694ce7e4a3ac83f90b48fe",
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelCalculus.lean": "8b3378827f4b7fc3d05959c4d71b7768c4e0fd0523cee18401c8809061c38708",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelPVM.lean": "c85072b9ae56696f7389c151eb0e0b8eaca493f193118ad9060584c33faa1938",
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean": "de994515d5c8028981f255aad4faab785ade24d454fcde8cfb7da01de8ddb2f8",
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": "6d7fa9fb669d833a4bf84e1094db69fe6f9738ed4cf4aa432abc85c18dcf65e7",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean": "9cc307e63a988c7e4ee30ec213eb245dcb9b0e2ad1ef5963cf35a6c466476f29",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    "PhysProof/Analysis/UnboundedOperator/Basic.lean": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": "ffc6151079c2ca7c8412008f82323a754af896d50f6315d64ae8a6a63677ffe2",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVMInvariantSubspace.lean": "06221fd56e8cda0f2a02ea2bead142d58aa0b438d29e18dd094ace9b7602af72",
+    "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+    "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean": "e3a3de1f09a50636de1abfcd57ea848309e02e4e0cd2ad6959afce2410b40b28",
+    "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean": "3518e661111fd7a7e09db0a60debbdd24420bcfbdb44be03e9a57f8b5a982025",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean": "d2b958022393c78735e74c3cf525a33bb99ec2b1c247111336c01a98e0c17b08",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean": "3774212232020d2d7bcab88db438acab36885aac51cc86433dec01e0d2f3217d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean": "35cb899c460a0f709e3e2ce77cfda441447be0a4396433ca21528011ca35a417",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean": "4417c7fd806cf11a696e68cb035ea0a691c868a6966e6a526985a0e20cf1d506",
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": "3dcc826795e3a5ffa7f1b260353a4a53690051e0f1e5b3355c4455657b070839",
+    "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": "487d553ec4d445776fe73fd29347c9201999a823f61988ba48a00ca34f18b7d6",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+    "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": "47fff8a9960e3437ddc393e0831a47d8bb71c24ceda6ad905b2cb94cefcb5e97",
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean": "ffce8f2422325c825ea673eda07584383d786f5bfcc7974120f37e185156e188",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": "01ba74aa3efb5908549709b044c53e6591ed34e9d427e9bdff90d3e7a4c04ed4",
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+    "PhysProof/Axioms/MathLibDebt.lean": "b6be1206fd54a9e988e65d2ea4df9d5b50e37bd6386b03e0949d15ce2e6564eb",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Foundations/PhysicalConstants.lean": "a3e5786505f92504b61913e7fefd2dd44f2c4c4bda9c043133c0993eb7de5ac2",
+    "PhysProof/Foundations/Units.lean": "98fa13e39e15d1f231f3805d86dd653530586469bbe95f69c3a3619b23d50bbc",
+    "PhysProof/Linter.lean": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+    "PhysProof/Mathlib/HilbertTensorProduct.lean": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+    "PhysProof/Mathlib/IteratedTensor.lean": "8b971b912e1c55af5da86449fe848c4a1dc9eb3605df4d3c3593dd4e899c440a",
+    "PhysProof/Mathlib/LpSeparable.lean": "c5546c8da903e15e6ec0588432ab9eb002e36d5165c5d2cf8a412827b04b53f7",
+    "PhysProof/Mathlib/PermanentPosSemidef.lean": "410ba0cb1adb2f1b7a17361bde33b8fc78631642d7cada6621d502ae76b2aea9",
+    "PhysProof/Mathlib/SymMapDescent.lean": "8590c7d359e460e614569cc94c7874993406b8add692746a5303772efc490abd",
+    "PhysProof/Mathlib/ULiftInnerProduct.lean": "6179984f2abf12100ba691153eb3cd47d2ae1429de3f99d6830dde28fec73fd0",
+    "PhysProof/Physics/QFT/Axioms/CausalStructure.lean": "956bb3f5fffc186a426398166cb2656abf42529fdc123f9309b1ba12dcb236f3",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": "fb6137f654fd1d846db839e6589ea5349a724000c8cde150f28eda11c13164ec",
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+    "PhysProof/Physics/QFT/FreeField/FockCyclicity.lean": "96187f60e4168872807435043ea960c0419f3af49baacbda9967263e99663b45",
+    "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean": "5b763781fc8e2cab43eb1780aa128ebb3736db822fea3733d4a9cb9d154bce8a",
+    "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean": "88ecb81fc416d804d461a0b345573a3f4b458b3729d4f9da907f2a42f065e58a",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+    "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean": "b4ea0da0153e39179ac90e7164c5617c96208e76f2a8ffeffa5feeac6e4fe522",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean": "0c4f9862fcbb2b5b78f08f1ccae862b9a8f652f5f8d685d8f16e018d2e8bebcb",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean": "fb4462fc0b6e5944e8111c5ecdc6aa8558b27766d19aa57570f6d83861eca9c4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean": "3c219d0992e2c69689e20923f9f278e2ebb4d17a94fa928684893242a75e15a0",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean": "3d382158ac3c9e3612b037e0b0ac0b0d17b0a5316f8bfa3256d63adf7bb8ffdd",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean": "7347b09719f7a593fedc5308346bfe5ca874843397c4808a5535044517d8e7cc",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean": "2272583ef6ba7ec933367b6b0bc33d3b75e9c381a62103b0ee138a8ae1575ce3",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean": "f68355c1c584b234c2217d9232e5988e7e75e2550b074d74828665eb415644eb",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean": "1cbeffa6da791bb4bc796c4b3af7b5b1e69c78753b8311a70d28cf80b1c9fc71",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean": "c5c846289d785d0e4c5d31b2f3cd99950f67871adec83660a6ee9ded26257cde",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean": "9941df318356158ddea26a00685837cc05ac1a397a1384f5007942cec7a4d898",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": "e5c911860c5988cd9f1268c49d5ba87541479535c666014bb512940fbad33ab6",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean": "bbc4cf6fc5b9a75f26dc92c0e0257a0193c0c262d05f2a2daeb0b3f9e047e9a9",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean": "e016a514c8c4d473ef75021d1206e1bb34e7ac5aba91997b0c32c22839b86806",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean": "2deab88e0f9bb81c6ac77223fa6c60922efde967d3cddb77b32ee4fbf934c818",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean": "c3af0668708529d12cab922abac064ff514706b5c4425189090f726c7821ee1f",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean": "f28f999c389eaa4e3ccfd0ce623171abd97a61a12df7295e9da5aa5c739a031d",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean": "f728e48e77bac2ccb1d31e41f9a848a65360f842d1919657ef6a9d7c0301faea",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean": "25de005c211962a64d77929ce47560c2ae8d7e0c37dcfee4cbe0e3efbbfc10ce",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean": "de2db85c6dbc544854c19cadc981b88afaff755fe2b09a1ca47e8c90b319a3c4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean": "48299ddd08cfefccae2b429f2da40d1df76a195d495f1134823755ccd160190c",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean": "2985334e1602a92a2564f4bb5133d7c7e0387db2b281db16eb4e1f22873b21bb",
+    "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+    "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean": "533dd74f37a34b6f380dc8e037d0686ba48d021f36021e4fdb6d5660481c5953",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean": "b163194c43657459395c33ea28cd8ce65c0a61417b6c16f1a70fce88e270528d",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean": "b27e36ebbebdb3a61d3a0098468b5ac181e1984c775ae54bd51c9213f7e33406",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean": "09aa2f290138e23a4f78866a00498fd15c598cf821f079664ff0136b1723f281",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean": "f399a5399e726e6baa360be37623def2727dd849538aae4b7f34ca95d08e757f",
+    "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean": "c0e26ab69f54e7a33628f26b35f029371df1608b7e99e10528f59df890e82761",
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+    "PhysProof/Util/AssertNotAxiom.lean": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Basic.lean": "5b95dccc6230b9251744b12292942814523bf36b7cb41bd50c31d00a99296f3e",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Laplacian.lean": "71514e153f8b99cf6f1ce177907898de85ae1fad0b03bf44f4dabd00b8111bda",
+    ".lake/packages/mathlib/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean": "d943c1e8def2367e1dbcef0781c31c9bcf8553edcfd6fa0136adca50d4d88bd4",
+    ".lake/packages/mathlib/Mathlib/Analysis/Fourier/FourierTransform.lean": "f6bdd15fbd5b97c6e6b474f07a4e9aed46af2a8a61a9e4c7275656d72b6f185f",
+    ".lake/packages/mathlib/Mathlib/Analysis/Fourier/FourierTransformDeriv.lean": "b31954a7605f4feb834944345e583ebd1fa1feaa215db4f3e9e4ec125b415541",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean": "181b3c19a99baa63419609ecf4260b0fcd1b6738cc9e349382d326c9428cfd2e",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Basic.lean": "c3da4bad51dbed2870e5a92284953176992b5a04bc959a4c3284f63411ad52d4",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/FTaylorSeries.lean": "1b5bb3b41cd80add89cf63d6ddfe3f703e22bff4915c64915792a0e554ea6b53",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/Basic.lean": "b1abfd5f8861ac0fde77577d6fbe1207b2bdc8f4410b07764a2a781d2b63726b",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/L2Space.lean": "e8b42a41614c048a74a5916a1f071ad129cdc4b35a3ac8721c8b30fab5464821",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean": "2eda0159075c46ae2a6df002e95cf42ef89ddcefe2fb1fa3ba53c5b3ec57e5fc",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Map.lean": "948b3bb9dca5b02de5cead153508ac68f24bf6c67f962a406548841414487416",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/PiLp.lean": "56d013276e1231acd6bd29fb8eb5113690f47b413c0ec46cbf5c70dbdb886980",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Support.lean": "db4442cb4705fec80f4604cb5ed90c1f0c6edf4fd5ca33f0ffab0f30d0eaf041",
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.olean": "91f44d172cfd5aed0ba3ed714cbf7ca704ae508b3d858280d8c31079396c4f55",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.ilean": "c1c53a31ca05fadf378d88821bceed5a319b5009cfc407d9275078f6bb67162a",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.c": "d578809438f3e44e03cae4311445c9fcdff2afd24df73355a0165ad126728d37"
+  },
+  "pure_kernel_guards": {
+    "FreeScalarKleinGordonRegularization.lean": [
+      "spacetime",
+      "regularizedCoefficient",
+      "representative",
+      "amplitude",
+      "stronglyMeasurable_amplitude",
+      "weightedRestriction",
+      "weightedRestriction_apply",
+      "shell_moment_integrable",
+      "amplitude_moment_integrable",
+      "coefficientFourier",
+      "contDiff_coefficientFourier",
+      "coefficientFourier_apply",
+      "spacetime_shell_inner",
+      "translated_restriction_ae",
+      "coefficientFourier_eq_inner",
+      "regularizedCoefficient_eq_re",
+      "contDiff_regularizedCoefficient",
+      "regularizedCoefficient_bound",
+      "coordinateDirection",
+      "pairing_coordinateDirection",
+      "ae_shell",
+      "coefficientFourier_first",
+      "coefficientFourier_second",
+      "regularizedCoefficient_second",
+      "deriv_deriv_regularizedCoefficient",
+      "slice_second",
+      "laplacian_regularizedCoefficient",
+      "regularizedCoefficient_kleinGordon_test",
+      "regularizedCoefficient_kleinGordon",
+      "erodedCylinder",
+      "translated_test_support",
+      "regularizedCoefficient_eq_zero_on_cylinder",
+      "closed_box_margin",
+      "target_tsupport_margin",
+      "erodedCylinder_nonempty",
+      "spacetime_zero",
+      "regularizedCoefficient_zero_parameter",
+      "positive_mode_control",
+      "zero_vector_control",
+      "support_not_tsupport_control"
+    ]
+  },
+  "guard_count": 40,
+  "anonymous_local_instance_count": 0,
+  "printed_axiom_closures": {
+    "PhysProof.FreeScalarKleinGordonRegularization.positive_mode_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarKleinGordonRegularization.support_not_tsupport_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarKleinGordonRegularization.target_tsupport_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarKleinGordonRegularization.regularizedCoefficient_eq_zero_on_cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarKleinGordonRegularization.coefficientFourier_eq_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarKleinGordonRegularization.regularizedCoefficient_kleinGordon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarKleinGordonRegularization.shell_moment_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarKleinGordonRegularization.contDiff_coefficientFourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "existing_tracked_lean_count": 2973,
+    "existing_PhysProof_lean_count": 1074,
+    "config_count": 4,
+    "changed": [],
+    "exact_base_git_blob_equality": true,
+    "baseline_path": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/baseline.json",
+    "baseline_sha256": "cc6859bc40adb45f841285a617592af9c7bc0785b25983b8b4a9b71220ffe968",
+    "tracked_baseline_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "d0456da85bfcc3fc2344f64d570db6fdd1d27a541b6d500a7395bcdc583abf0c"
+  },
+  "warnings": {
+    "own": [],
+    "inherited_count": 1067,
+    "inherited_sorry_warnings": [
+      "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+    ],
+    "panic_headers": []
+  },
+  "session_record_check": {
+    "status": "not_applicable",
+    "explanation": "Explicitly unassigned investigation. No session number borrowed, session record check/emitter/global lifecycle invoked, or canonical continuity written."
+  },
+  "attempts": [
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "01",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-27T23:49:11.343436+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 20.116085608000503,
+      "source_sha256": "62e0e61fc014a88f108ea6001815bbcaa114d7644ce908438f5a32238f6c620c",
+      "log_sha256": "39f9f5abd5a02b4a6daa931eaa5bf18cd7d43e0cbb58acdd039bcd6280076ef1",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-01.json",
+      "terminal_receipt_sha256": "57560ba6d01fbb0f4898530548e973c9f1cec6a23f624d63001b23ce3e5d16e7",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-01.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-01.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-01-FreeScalarKleinGordonRegularization.lean": "62e0e61fc014a88f108ea6001815bbcaa114d7644ce908438f5a32238f6c620c"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-01.json",
+      "tracked_terminal_receipt_sha256": "57560ba6d01fbb0f4898530548e973c9f1cec6a23f624d63001b23ce3e5d16e7",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-01-FreeScalarKleinGordonRegularization.lean": "62e0e61fc014a88f108ea6001815bbcaa114d7644ce908438f5a32238f6c620c"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-01.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-01.log.gz",
+      "tracked_raw_gzip_sha256": "258c727c4f6cb5e7004d1d33bd9aa428a8c91c17f21d42b6d3558ad1630a9615"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "02",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-27T23:50:35.753161+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 7.005965193999145,
+      "source_sha256": "19e4888be1fa88ac25fb04463386db21ce9936f40f63902eb825cee86047617a",
+      "log_sha256": "64865117e638f5c195e8ae220a7883575db06f55bb96bb5c5d897c02ad436458",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-02.json",
+      "terminal_receipt_sha256": "a257b8d1452e9fcdfa3cc05beb16a49bb5de35c0a38f23ea23d7934a211a427b",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-02.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-02.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-02-FreeScalarKleinGordonRegularization.lean": "19e4888be1fa88ac25fb04463386db21ce9936f40f63902eb825cee86047617a"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-02.json",
+      "tracked_terminal_receipt_sha256": "a257b8d1452e9fcdfa3cc05beb16a49bb5de35c0a38f23ea23d7934a211a427b",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-02-FreeScalarKleinGordonRegularization.lean": "19e4888be1fa88ac25fb04463386db21ce9936f40f63902eb825cee86047617a"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-02.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-02.log.gz",
+      "tracked_raw_gzip_sha256": "26eadf4d3b94b56ce2f7289079a77fe78e769c60d7f8c986c39dedf319cdc2a2"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "03",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-27T23:56:27.241191+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 16.23673911900005,
+      "source_sha256": "e589567b381a326dd6b4b245eaae468f9346245075bcfeea921eccb28e2ca45d",
+      "log_sha256": "6773a5ad17e530b22310ae0d63930c93d3a1dfc6398a4fa462bb7bdcc108e964",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-03.json",
+      "terminal_receipt_sha256": "604fb683312693da7ef549361e314b86809465a4e66611d1be3ab7b2742d0352",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-03.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-03.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-03-FreeScalarKleinGordonRegularization.lean": "e589567b381a326dd6b4b245eaae468f9346245075bcfeea921eccb28e2ca45d"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-03.json",
+      "tracked_terminal_receipt_sha256": "604fb683312693da7ef549361e314b86809465a4e66611d1be3ab7b2742d0352",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-03-FreeScalarKleinGordonRegularization.lean": "e589567b381a326dd6b4b245eaae468f9346245075bcfeea921eccb28e2ca45d"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-03.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-03.log.gz",
+      "tracked_raw_gzip_sha256": "b13a89ad033f17db78ac9066da8d6d94e32090510a363a3aff43a0d2ef1d9b1b"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "04",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-27T23:56:59.326999+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 6.052288777000285,
+      "source_sha256": "403d39a696985b1374b59f372636d7ba128cf95504dfe69cd7aa5b1f817a2dde",
+      "log_sha256": "e434dbc1a838e175b0473066b6a495f0e88d2973c21af6da5dead0180fb38acd",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-04.json",
+      "terminal_receipt_sha256": "e6673bcc1194823f166535f3047aa69b37de997b97749fc9a3999ced44432fa4",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-04.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-04.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-04-FreeScalarKleinGordonRegularization.lean": "403d39a696985b1374b59f372636d7ba128cf95504dfe69cd7aa5b1f817a2dde"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-04.json",
+      "tracked_terminal_receipt_sha256": "e6673bcc1194823f166535f3047aa69b37de997b97749fc9a3999ced44432fa4",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-04-FreeScalarKleinGordonRegularization.lean": "403d39a696985b1374b59f372636d7ba128cf95504dfe69cd7aa5b1f817a2dde"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-04.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-04.log.gz",
+      "tracked_raw_gzip_sha256": "f302eef34c16a29403bb374d6a4a06e447a600658ccd56f793cdd9f84b859c40"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "05",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-27T23:57:20.820850+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 6.019952075999754,
+      "source_sha256": "02848ab40af266ddf87f753817b786a4fb6e7e91bfe4587ae25f474ec2b1c1d9",
+      "log_sha256": "836c2c89b4095be3c1382140997348d2a315ccab61bdaf87fde275002aa896d1",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-05.json",
+      "terminal_receipt_sha256": "adb5bdae82be41cb12dcd6bd454aa1934d49ebb10eef993645c0ce82cd9f3001",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-05.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-05.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-05-FreeScalarKleinGordonRegularization.lean": "02848ab40af266ddf87f753817b786a4fb6e7e91bfe4587ae25f474ec2b1c1d9"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-05.json",
+      "tracked_terminal_receipt_sha256": "adb5bdae82be41cb12dcd6bd454aa1934d49ebb10eef993645c0ce82cd9f3001",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-05-FreeScalarKleinGordonRegularization.lean": "02848ab40af266ddf87f753817b786a4fb6e7e91bfe4587ae25f474ec2b1c1d9"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-05.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-05.log.gz",
+      "tracked_raw_gzip_sha256": "e6fcc4d281ae97d1979cf80eccb101e6afe9ebdab89162e1d38da577afac164f"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "06",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-27T23:57:57.900510+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 6.399381695000557,
+      "source_sha256": "f8b8678ee4bbe6540deceaa16d50fdd63adefbcf33c526c3a6d7f9b2191b3e71",
+      "log_sha256": "8b8ce353312b1a99f7b1ccafb32a378fb3918f58d788da36c21ba79d7c3bf1a8",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-06.json",
+      "terminal_receipt_sha256": "41b39155b4ed0a71033c2d28fcea9560efa1cb387e8d2ac06c84ea3b36b4dd81",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-06.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-06.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-06-FreeScalarKleinGordonRegularization.lean": "f8b8678ee4bbe6540deceaa16d50fdd63adefbcf33c526c3a6d7f9b2191b3e71"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-06.json",
+      "tracked_terminal_receipt_sha256": "41b39155b4ed0a71033c2d28fcea9560efa1cb387e8d2ac06c84ea3b36b4dd81",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-06-FreeScalarKleinGordonRegularization.lean": "f8b8678ee4bbe6540deceaa16d50fdd63adefbcf33c526c3a6d7f9b2191b3e71"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-06.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-06.log.gz",
+      "tracked_raw_gzip_sha256": "050678d31621126552f4f773796f9778d039baf04a6c6c878718f3a3bc272d9d"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "07",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-27T23:58:38.181099+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 6.614355634999811,
+      "source_sha256": "c83ac8bdfea391c60b997966419450dc32bbbd07fbb967469fe5b21c94aa1657",
+      "log_sha256": "9d20699a70c8393f39f4dfbb32db2a131b0accbd81b7d9a3fd890b0affbb4a54",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-07.json",
+      "terminal_receipt_sha256": "906afd5c8c15e58b59531441eb0ac225405621ebf2e3909272966c7b75f01326",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-07.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-07.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-07-FreeScalarKleinGordonRegularization.lean": "c83ac8bdfea391c60b997966419450dc32bbbd07fbb967469fe5b21c94aa1657"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-07.json",
+      "tracked_terminal_receipt_sha256": "906afd5c8c15e58b59531441eb0ac225405621ebf2e3909272966c7b75f01326",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-07-FreeScalarKleinGordonRegularization.lean": "c83ac8bdfea391c60b997966419450dc32bbbd07fbb967469fe5b21c94aa1657"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-07.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-07.log.gz",
+      "tracked_raw_gzip_sha256": "499b138331d292ba421d2e620ecc5eb38cb474551a636df11f56361c96af3215"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "08",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-28T00:00:06.073950+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 7.77002352800082,
+      "source_sha256": "afcc9b31e340256c62853b36fea6b2f7ec0400b3aae304e0645ea6fa200433c7",
+      "log_sha256": "6d3a4068f351a614fae913412e6b21439f53f7b2a902213e01d4a6b79e0d6db3",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-08.json",
+      "terminal_receipt_sha256": "ca0789d29b3e530a419ea4e44370471f0ac3815006529faa588e640f896843d6",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-08.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-08.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-08-FreeScalarKleinGordonRegularization.lean": "afcc9b31e340256c62853b36fea6b2f7ec0400b3aae304e0645ea6fa200433c7"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-08.json",
+      "tracked_terminal_receipt_sha256": "ca0789d29b3e530a419ea4e44370471f0ac3815006529faa588e640f896843d6",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-08-FreeScalarKleinGordonRegularization.lean": "afcc9b31e340256c62853b36fea6b2f7ec0400b3aae304e0645ea6fa200433c7"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-08.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-08.log.gz",
+      "tracked_raw_gzip_sha256": "f83e2254b056c3bd560446e2361aff7a7450a16cdb6352077c7c5b99edde3f1d"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "09",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-28T00:00:44.829044+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 7.816200615001435,
+      "source_sha256": "65e82c07737a301348a67733fe916baa2f4e5cb69367e4c8e056eb0abc9783b9",
+      "log_sha256": "01df3085a43c4a2e80efcdbe2933f1589b2eef6a8c04de8ecbe99df5c7415095",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-09.json",
+      "terminal_receipt_sha256": "977ade21a5fb613ab985c2216adebe84da7c7c2d546aaaab409d5aa98a6d4faf",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-09.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-09.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-09-FreeScalarKleinGordonRegularization.lean": "65e82c07737a301348a67733fe916baa2f4e5cb69367e4c8e056eb0abc9783b9"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-09.json",
+      "tracked_terminal_receipt_sha256": "977ade21a5fb613ab985c2216adebe84da7c7c2d546aaaab409d5aa98a6d4faf",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-09-FreeScalarKleinGordonRegularization.lean": "65e82c07737a301348a67733fe916baa2f4e5cb69367e4c8e056eb0abc9783b9"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-09.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-09.log.gz",
+      "tracked_raw_gzip_sha256": "7f0047b6e88a672024499a3adc6f32a150eb235a48e738d659bcb0dfa51b9b89"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "10",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-28T00:01:57.809725+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 9.871639454000615,
+      "source_sha256": "f8a6ca1e0961ef2d5ba538ed0b01df314f2eb0a6360c3941c7a21b5344cdc32b",
+      "log_sha256": "d85b47d031420a0cb93b23d1afa9f541a2e7ba240dec966ca37761e3e082a233",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-10.json",
+      "terminal_receipt_sha256": "544cd355fc8f07ea8d03ed06da5b454455174731b7b11efcd0f8d417fc2d8538",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-10.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-10.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-10-FreeScalarKleinGordonRegularization.lean": "f8a6ca1e0961ef2d5ba538ed0b01df314f2eb0a6360c3941c7a21b5344cdc32b"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-10.json",
+      "tracked_terminal_receipt_sha256": "544cd355fc8f07ea8d03ed06da5b454455174731b7b11efcd0f8d417fc2d8538",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-10-FreeScalarKleinGordonRegularization.lean": "f8a6ca1e0961ef2d5ba538ed0b01df314f2eb0a6360c3941c7a21b5344cdc32b"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-10.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-10.log.gz",
+      "tracked_raw_gzip_sha256": "b044bd1aec55354ecaa6d76c5b257c6d19b80dc5edbd9184f66710ed3c5df39f"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "11",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-28T00:03:25.366631+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 11.10915856399879,
+      "source_sha256": "81b484d62080010ec02ac950e281be675db3f454d5a9dce1a3a3653d8911a6ac",
+      "log_sha256": "503155bc8c1b760145c59659588453daa0218d2362086cdd7391a56e236183b5",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-11.json",
+      "terminal_receipt_sha256": "1c07dd66bd4e9d0426323a1474ae50b44bde4eea57efc12d1b5551aa5ee38b74",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-11.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-11.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-11-FreeScalarKleinGordonRegularization.lean": "81b484d62080010ec02ac950e281be675db3f454d5a9dce1a3a3653d8911a6ac"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-11.json",
+      "tracked_terminal_receipt_sha256": "1c07dd66bd4e9d0426323a1474ae50b44bde4eea57efc12d1b5551aa5ee38b74",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-11-FreeScalarKleinGordonRegularization.lean": "81b484d62080010ec02ac950e281be675db3f454d5a9dce1a3a3653d8911a6ac"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-11.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-11.log.gz",
+      "tracked_raw_gzip_sha256": "7b12afd3fc29375fd03df4047e5c455bf93bbe5ade94c948f92eb7665af28481"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "12",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-28T00:04:48.157046+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 11.423100436999448,
+      "source_sha256": "66286b0185d8fc31054b540ab534a799432680a0a113569ba44d050b5c0cd45a",
+      "log_sha256": "1ef0ce878f6f8bf88766804b5f5288c1155eb2d2de55066eb5f6e30a4d03b82e",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-12.json",
+      "terminal_receipt_sha256": "a7f0d4625b8de2a93b2377c44c7f921cbe86380f761b80c318f87d252178a7d7",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-12.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-12.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-12-FreeScalarKleinGordonRegularization.lean": "66286b0185d8fc31054b540ab534a799432680a0a113569ba44d050b5c0cd45a"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-12.json",
+      "tracked_terminal_receipt_sha256": "a7f0d4625b8de2a93b2377c44c7f921cbe86380f761b80c318f87d252178a7d7",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-12-FreeScalarKleinGordonRegularization.lean": "66286b0185d8fc31054b540ab534a799432680a0a113569ba44d050b5c0cd45a"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-12.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-12.log.gz",
+      "tracked_raw_gzip_sha256": "12dc4c1bf0b3b5943a80fcf4e3443f6054a063f3c22cc6d60ac3ddb0142d7233"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "13",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+      "started_at": "2026-10-28T00:05:26.385561+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 14.040620046000186,
+      "source_sha256": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a",
+      "log_sha256": "f2849fdc853a944cb211a3c672eb669d42d69b7b0314bb00e728e6a623f6c056",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-13.json",
+      "terminal_receipt_sha256": "acf64ca689a3c691dc3d070e26c361f85a59a82e3f082f5f1d42c41f4f61f6ed",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-13.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-13.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/attempt-13-FreeScalarKleinGordonRegularization.lean": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-13.json",
+      "tracked_terminal_receipt_sha256": "acf64ca689a3c691dc3d070e26c361f85a59a82e3f082f5f1d42c41f4f61f6ed",
+      "tracked_module_snapshots": {
+        "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-13-FreeScalarKleinGordonRegularization.lean": "ea081fb1db53cbc78b7487e66d27b3beb33e4ab1e62b0aa7485267eab716a39a"
+      },
+      "tracked_source_snapshot": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-13.lean",
+      "tracked_raw_gzip": "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts/attempt-13.log.gz",
+      "tracked_raw_gzip_sha256": "3ead4bda7cd1138ea11bf4c20a170bd70aaa460a0fc41a53c92de0dd907f113d"
+    }
+  ],
+  "evidence_sha256": {
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/setup.json": "d20d688f8c87f98178374655e915ca5c19d28ffd737055bbb68e1df4c26589ee",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/proposal.md": "42e267b63e021bd4b4d4bafa990334c0f3703e0c45ece72b44e2e1684c9d3fd4",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/report.md": "c7bae309e439f23378afaa6f899d10482b3fc26ceeae2a21a840d54270700c5b",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/next-step.md": "d4f9f27d18c3c1eebf3683051f8b29b28ea17177393ddef0456dfff4787052b4",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/outcome.json": "b354f90c729734c3200f0c5bb5eb5fcd3d5ef10f1c2f550d38239958f8d81da9",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/attempts.json": "3a369e218a32125f723bc3621c5e87aa522fd9d72686a05b5248e4b817ca6433",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/scans.json": "d77eb7c6e5ba35d8bb490a7cbf7f033dfa91dfc21e127921f933f4f8876f7f77",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/build-final.log": "f2849fdc853a944cb211a3c672eb669d42d69b7b0314bb00e728e6a623f6c056",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/history-check.json": "c5e80aba48e178e50c310253e52512140eabc117c590f32e26da1fa01a18ce0f",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/dependency-repositories.json": "0b54b28946f7973b870d9da90c0a58a2dc741e56cd774646322fa270f97963f0",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/resource-observation.json": "faf90c93d415012eed8f5614324acd0fd3a14d82fa17de8773f7278b4c1be942",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/option-sites.json": "c02493b82a7bfac27f27ac6a559ff9f6c69257855c933c4e2f7dcaa186e30cca",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/guard-coverage.json": "d7b60b482c81e6e3d79dcaed28f06af2ccb053a97281fd87195dc7e133b28aa2",
+    "META/free-scalar-klein-gordon-regularization-2026-10-27/conditional-contract.md": "66d8e7cf2b94911d9a5566c059cc4bc5b2c3eea236a353a836441ca144705f77"
+  },
+  "scope_limits": [
+    "All original sources, axioms and signatures preserved.",
+    "Actual arbitrary-v L2 pairings obtain every shell L1 moment from Schwartz multipliers, with no energy premise.",
+    "Actual public translated-test coefficient is identified by its positive phase and ae representatives, then proved jointly smooth and normalized KG.",
+    "Actual one-particle translation isometry earns the uniform real-parameter scalar bound.",
+    "Strict topological support earns the eroded cylinder; actual local annihilation earns vanishing only there.",
+    "The closed target-box margin is geometric and is not propagation or density.",
+    "Positive compact mode, zero vector, nonempty cylinder and actual support-vs-tsupport counterexample are earned.",
+    "Local Holmgren/Carleman uniqueness, cylinder propagation, finite partition reconstruction, real density and fixed-K operator approximation remain open.",
+    "No original HK/OS retirement, external theorem axiom, or norm-closed/von-Neumann equality claim.",
+    "Private incremental targeted wrapper build, not cache-free replay; named Claude integrator owns canonical integration/publication."
+  ],
+  "scanner_assessment": {
+    "status": "Seven scoped scans have zero findings. The unused-hypothesis scan has three low-confidence contextual-tactic findings, all adjudicated.",
+    "adjudications": [
+      {
+        "declaration": "erodedCylinder_nonempty",
+        "hypotheses": [
+          "hT",
+          "hr"
+        ],
+        "reason": "linarith consumes both bounds to establish each positive eroded radius at the explicit center."
+      },
+      {
+        "declaration": "closed_box_margin",
+        "hypotheses": [
+          "hT"
+        ],
+        "reason": "linarith consumes hT to prove 8 - T <= 0 for the exact absolute-value normalization."
+      },
+      {
+        "declaration": "target_tsupport_margin",
+        "hypotheses": [
+          "hr"
+        ],
+        "reason": "Final linarith combines hr with the earned T-2 bound to obtain the strict T-r margin."
+      }
+    ],
+    "limitations": "Source-scoped lexical heuristics; missing broad-repository anchors are expected. They do not replace full mathematical review or strict declaration-closure guards."
+  },
+  "manual_sha256": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "module_compilation": {
+    "FreeScalarKleinGordonRegularization": "Final complete source compiled in attempt13; all thirteen source/module snapshots and terminal logs retained."
+  },
+  "reproduction_helpers": {
+    "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/run.py": "02dc0c0e104c7f4bb1bab24741fc44948980291ab1b282900c6808d1533c6896",
+    "/home/mischa/.codex/free-scalar-klein-gordon-regularization-2026-10-27-attempts/package.py": "aae5821d275f7cecdf3bf69cf88ab232c292ff6f745fa2dd6ffa6ad3c015a112"
+  }
+}

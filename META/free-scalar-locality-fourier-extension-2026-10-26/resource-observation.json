@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-10-26T21:21:38.081660+00:00",
+  "worker_runner_affinity": [
+    22,
+    23
+  ],
+  "thread_environment": "LEAN_NUM_THREADS=2 is an environment setting, not evidence of an internal Lean thread cap. The runner inherits actual sched affinity 22-23, a CPU cap, not an exclusive reservation.",
+  "observations": [
+    {
+      "description": "Read-only shared-host observation while attempt20 was active. Multiple foreign Lean processes caused substantial memory pressure; no foreign process was changed. This is an instantaneous observation, not an attribution of proof failure.",
+      "ps_rss": [
+        "    PID    PPID   RSS     ELAPSED COMMAND",
+        "2460978 2280578 6482416     00:11 lean",
+        "2460982 2280578 6467288     00:11 lean",
+        "2461520 2280578 6295988     00:08 lean",
+        "2457467 2457081 6172464     00:34 lean",
+        "2455179 2454977 6170548     00:49 lean",
+        "2461159 2280578 3962472     00:10 lean",
+        "2396896 2389772 3787940     04:55 lean",
+        "2460255 2280578 3771504     00:15 lean",
+        "2461963 2280578 2881908     00:04 lean",
+        "2461953 2280578 2816036     00:04 lean",
+        "2461959 2280578 2795500     00:04 lean",
+        "2461957 2280578 2758968     00:04 lean",
+        "2461965 2280578 2756000     00:04 lean",
+        "2462015 2280578 2543972     00:04 lean",
+        "  16278   16123 1125372 9-18:57:38 language_server",
+        "2458625 2455608 939408      00:26 lean"
+      ],
+      "free": "               total        used        free      shared  buff/cache   available\nMem:            62Gi        31Gi       9.6Gi       180Mi        24Gi        30Gi\nSwap:          126Gi        60Gi        65Gi\n"
+    }
+  ]
+}

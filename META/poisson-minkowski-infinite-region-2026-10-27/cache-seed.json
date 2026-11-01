@@ -1,0 +1,25 @@
+{
+  "donor": "/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-finite-volume-law-2026-10-27",
+  "exact_source_match_count": 2662,
+  "method": "private reflink cp -a --reflink=always; no donor writes",
+  "checks": [
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "same_bytes": true,
+      "distinct_inode": true
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.olean",
+      "sha256": "4f9b8a6db5b5156c23d2e470beeacdd4de397ac56750baa0c97775799b830df7",
+      "same_bytes": true,
+      "distinct_inode": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Probability/Distributions/Poisson/Basic.lean",
+      "sha256": "5156e31584e22055ccca4e11023e18aa7abf8208776235854e3abfa955976660",
+      "same_bytes": true,
+      "distinct_inode": true
+    }
+  ]
+}

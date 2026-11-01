@@ -1,0 +1,31 @@
+# Actual real local Klein–Gordon annihilators
+
+The new leaf constructs a continuous real Schwartz functional from every vector of the actual free-scalar one-particle Hilbert space, proves its normalized Klein–Gordon equation, and identifies real local closure inclusion with the exact compact-test annihilator implication. It does not assert the missing finite-tube unique-continuation implication.
+
+## Actual construction and mathematical content
+
+`restrictionRealCLM` bundles the existing public mass-shell restriction using its earned additivity, real homogeneity and Schwartz-topology continuity. The named `realInner` abbreviation is registered only locally and uses `InnerProductSpace.rclikeToReal ℂ`; the original Hilbert norm, topology and completeness are retained. `real_inner_eq` states exactly that this real inner product is the real part of the complex inner product. The final implementation uses `innerSL ℝ` on that realification to define `realFunctional`; its application is definitionally Re⟪v,Rf⟫. This is equivalent to the proposal's complex-inner/re composition and avoids a scalar-compatibility elaboration issue without changing any intended statement.
+
+The previously proved pointwise shell equation for the actual operator ∂₀²−Σⱼ∂ⱼ²+(2πm)² is lifted through `MemLp.toLp_congr` to the public L² class. Consequently every actual `realFunctional` annihilates the same Klein–Gordon operator. No differential equation or restriction identity is assumed. These objects are continuous real Schwartz functionals. Mathlib's `TemperedDistribution` alias instead uses complex Schwartz tests and complex-linear pointwise-topologized maps; no identification with that alias is made.
+
+`testsIn O` is the real submodule of actual Schwartz functions whose function support lies in the original Minkowski region, through the existing `WithLp.ofLp` map. `localReal O` is its real-linear mass-shell image, with an exact single-real-test membership theorem. The real orthogonal complement is exactly the set of vectors whose functionals vanish on those tests. Existing compact cutoffs retain support and converge in Schwartz topology, so continuity earns equivalence with vanishing on compactly supported tests for arbitrary regions, including unbounded ones.
+
+Orthogonal antitonicity and the complete real Hilbert double-orthogonal theorem earn the exact closure/annihilator equivalence. Its specialization to `tubeSequence n` and `separatedBox` is an iff reduction: neither closure inclusion nor the corresponding unique-continuation implication is asserted. It is not an unconditional density theorem and discharges no original axiom.
+
+## Controls
+
+The actual compact cosine bump at a mass-shell point belongs to the unit-box test space. Its mass-shell vector is nonzero by the previously earned Fourier/L² argument. The new functional takes the strictly positive value ‖v‖² on that test. The same actual nonzero vector satisfies real orthogonality to I•v while its complex inner product with I•v is nonzero. This guards the scalar distinction: the existing unrestricted complex-span density cannot replace the localized real closure needed here. Empty-region tests and their real image are zero; the zero vector yields the zero functional.
+
+## Validation and scope
+
+The final complete 262-line source compiled in attempt03 using the unchanged targeted wrapper, `bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon`: PASS 8414 jobs, 7.541 seconds. All 24 named exports have active individual `assert_pure_kernel` guards, including the named local realification; nine complete raw printed closures contain only propext, Classical.choice and Quot.sound. One anonymous inline example instantiates the actual nonzero-mode control. No source-local options or trust/resource changes occur.
+
+There are zero own warnings, errors, admissions or PANIC headers. The raw output replays 1067 inherited warnings, including the unchanged Reconstruction.lean:2068 sorry. This is declaration-closure purity for the guarded exports, not whole-import-environment purity. The private incremental targeted build is not an independent cache-free replay. All 2966 preexisting tracked Lean files and four configuration/wrapper files are preserved byte-for-byte against the exact predecessor Git blobs. The 12 routed manuals and ten dependency repositories are checked against their pins. All eight scoped scans report zero findings; their lexical scope and missing whole-repository anchors are disclosed. The receipt binds 178 input files, 3 compiler artifacts and 14 evidence documents. Exact hashes are in validation.json.
+
+All three complete attempted sources, module snapshots, raw logs and terminal receipts are retained, with tracked gzip raw copies. Attempt01 diagnosed a scalar-compatibility instance and small proof elaboration issues; attempt02 left only the scalar type on the positive-mode control; attempt03 passed. No failed result is replaced or reported as successful. The actual inherited affinity is CPUs22–23; LEAN_NUM_THREADS=2 alone is not evidence of an internal thread cap. This unassigned investigation uses LAKE_NO_EMIT=1 and does not borrow a session number.
+
+The owned scope is one new leaf plus this META directory, based exactly on reviewed signed predecessor d94ef86eca0565f7b3fbabf2a032e09e4c9b3b2d. No old source, axiom, theorem signature, canonical report or lifecycle state is changed. Root independently reviews the frozen package before normal signed submission. Named Claude integrator owns canonical integration and publication; root coordinates proof reviews and submissions.
+
+## Remaining analytic obligation
+
+A genuine distributional unique-continuation proof must show that every actual real functional vanishing on compact tests in each finite tube also vanishes on compact tests in the fixed separated box. Chronological inclusion and the homogeneous KG equation do not establish that implication on their own. A later operator transfer must derive a fixed norm bound using actual real one-particle approximation and strong continuity of norm-one Segal unitaries within the actual norm-closed algebras. No real-density, fixed-K approximation, unconditional HK refutation, opaque Borchers identification or generic OS result is claimed here.

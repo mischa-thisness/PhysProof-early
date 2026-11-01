@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-26T22:27:35.155114+00:00",
+  "author": "Codex Spin10 anomaly refinement worker",
+  "historical_setup_sha256": "f9c04bfab49e6c153e0dfcf1b3d45b927c0e9a0bbe5c51b91ee737f3ee51461e",
+  "correction": "The setup limit referring to a legacy abstract Spin10 carrier was based on stale context. The immutable reviewed base already defines Spin10 as EuclideanSpin.Spin 10 in Spin10Model.lean:151, with inherited group and topology. No separate carrier equivalence is required. The final source/report and statement-refinement receipt use this checked identity. The historical setup record is preserved unchanged.",
+  "source": "PhysProof/Physics/GUT/Spin10Model.lean",
+  "source_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+  "remaining_limits": [
+    "No canonical tangent identification, all-representation anomaly theorem, global anomaly or branching theorem is asserted.",
+    "Concrete predicate is a reviewed semantic refinement of the old opaque proposition; no formal equivalence to its inaccessible meaning is asserted."
+  ]
+}

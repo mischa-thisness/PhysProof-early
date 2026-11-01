@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-10-27T22:25:57.274147+00:00",
+  "results": {
+    "borchers_wightman_hk_gap_transfer": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "borchers_wightman_hk_gap_transfer",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'borchers_wightman_hk_gap_transfer'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    "HKTheory.hasMassGap": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "HKTheory.hasMassGap",
+        "--show"
+      ],
+      "exit_code": 0,
+      "stdout": "  def HKTheory.hasMassGap: no recorded attempts\n",
+      "stderr": ""
+    },
+    "hasMassGap_of_bounded_estimate": {
+      "command": [
+        "python3",
+        "scripts/attempt-log.py",
+        "hasMassGap_of_bounded_estimate",
+        "--show"
+      ],
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'hasMassGap_of_bounded_estimate'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  },
+  "interpretation": "Missing catalogue entries are not evidence of no history. The exact norm-controlled predecessor and all earlier analytic constructions remain unchanged; every current source/raw/terminal attempt is retained separately."
+}

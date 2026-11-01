@@ -1,0 +1,45 @@
+[8333/8333] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion (4.3s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean -o /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.olean -i /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.ilean -c /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.c --setup /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-infinite-region-2026-10-27/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.setup.json --json
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:181:0: PhysProof.PoissonMinkowskiInfiniteRegion.extendedPoissonMeasure (r : ℝ≥0∞) : Measure ℝ≥0∞
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:336:0: PhysProof.PoissonMinkowskiInfiniteRegion.samplingLaw_region_count_law (ρ : ℝ≥0) (A : Set Spacetime)
+  (hA : MeasurableSet A) : Measure.map (fun ω ↦ (sampleMeasure ω) A) (samplingLaw ρ) = extendedPoissonMeasure (↑ρ * ℙ A)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:337:0: PhysProof.PoissonMinkowskiInfiniteRegion.samplingLaw_ae_infinite_region (ρ : ℝ≥0) (hρ : 0 < ρ) (A : Set Spacetime)
+  (hA : MeasurableSet A) (hv : ℙ A = ∞) :
+  ∀ᵐ (ω : Sample) ∂samplingLaw ρ, (sampleMeasure ω) A = ∞ ∧ (retainedLocations ω ∩ A).Infinite
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:366:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.bounded_count_lowerTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:367:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.exhaustion_volume_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:368:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.samplingLaw_ae_infinite_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:369:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.countingMeasureLaw_infinite_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:370:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.samplingLaw_region_count_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:371:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.extendedDistinctCount_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:372:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.region_count_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:373:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.adaptive_complement_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:374:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.simultaneous_all_regions_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:375:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.proper_infinite_region_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:376:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.zero_density_infinite_region_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean:377:0: 'PhysProof.PoissonMinkowskiInfiniteRegion.infinite_real_projection_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8333 jobs).

@@ -1,0 +1,389 @@
+{
+  "scope": "Only the final new leaf copied verbatim into a private scan root. Heuristics do not replace full source review and strict declaration-closure guards.",
+  "source_sha256": {
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean": "e9876a932629f8dd86bbdb95f0982d3bfd257d527a18ade9bd6a2eefaf5eacfc"
+  },
+  "scans": {
+    "axiom-discharge": {
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T21:47:04.175709+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    "conditional-form": {
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T21:47:04.172305+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 50,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    "exfalso-vacuous": {
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T21:47:04.166870+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    "unused-hypothesis": {
+      "command": [
+        "python3",
+        "scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T21:47:04.165682+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      }
+    },
+    "vacuous": {
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "total": 0,
+        "by_severity": {},
+        "by_pattern": {},
+        "findings": []
+      }
+    },
+    "kernel-trust-extension": {
+      "command": [
+        "python3",
+        "scripts/detect-kernel-trust-extension.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T21:47:04.216907+00:00",
+        "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "escape_sites": [],
+        "findings": [],
+        "advisories": [],
+        "headline_blast_radius": [
+          {
+            "role": "AWARENESS capstone (declared grade)",
+            "module": "PhysProof.Foundations.Awareness.PhysProof",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS capstone (rich grade, s706)",
+            "module": "PhysProof.Foundations.Awareness.Rich",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "AWARENESS predicate core",
+            "module": "PhysProof.Foundations.Awareness.Core",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "ItFromBit capstone",
+            "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills target",
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Yang-Mills continuum limit",
+            "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 info-thermodynamic",
+            "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic",
+            "module": "PhysProof.Foundations.Holography.BekensteinBousso",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 holographic (area theorem)",
+            "module": "PhysProof.Foundations.Holography.AreaTheorem",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "Triangle family \u2014 pregeometric",
+            "module": "PhysProof.Foundations.Pregeometry.Triangle",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75",
+            "module": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a74",
+            "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a75-\u00a76",
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 In-Verse Elephant \u00a78",
+            "module": "PhysProof.Foundations.Metatheory.HonestGaps",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Deepfake Medium (Chiang reply)",
+            "module": "PhysProof.Foundations.Metatheory.ChiangTest",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Compression Is Intelligence",
+            "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (Tao ICM 2026)",
+            "module": "PhysProof.Foundations.Metatheory.TaoICM",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 Proof Indigestion (exposition channel)",
+            "module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          },
+          {
+            "role": "paper anchor \u2014 The Aware Sun",
+            "module": "PhysProof.Foundations.Awareness.Sun",
+            "status": "anchor-missing",
+            "detail": "headline anchor module not found on disk \u2014 renamed or deleted without updating this detector's HEADLINE_ANCHORS table"
+          }
+        ],
+        "module_tiers": {
+          "SU2PolynomialRepresentation": "kernel-pure"
+        },
+        "stats": {
+          "files_scanned": 1,
+          "modules": 1,
+          "import_edges": 3,
+          "escape_sites": 0,
+          "escape_sites_suppressed": 0,
+          "escapes_by_kind": {},
+          "disclosure_tiers": {},
+          "findings": 0,
+          "findings_by_severity": {},
+          "advisories": 0,
+          "module_tier_counts": {
+            "kernel-pure": 1,
+            "compiler-trusted-direct": 0,
+            "compiler-trusted-transitive": 0
+          },
+          "module_tier_pct": {
+            "kernel-pure": 100.0,
+            "compiler-trusted-direct": 0.0,
+            "compiler-trusted-transitive": 0.0
+          },
+          "headline_anchors": 19,
+          "headline_direct": 0,
+          "headline_transitive_possible": 0,
+          "headline_refuted_pure_kernel": 0,
+          "headline_clear": 0,
+          "headline_missing": 19
+        },
+        "methodology": {
+          "comment_and_string_stripping": true,
+          "attribution": "nearest preceding declaration header; `attribute [...] g` re-attributed to g",
+          "blast_radius_bound": "module-import closure is an OVER-approximation of proof dependency; `transitive-possible` means 'not ruled out by imports', never 'does depend'",
+          "not_covered": "sorry/sorryAx contagion (axiom-contagion.py), project-axiom stratification (axiom-stratification.py), `partial def` (kernel-opaque, deliberately excluded)",
+          "suppression": "compiler-trusted-by-design"
+        }
+      }
+    },
+    "degenerate-witness": {
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T21:47:04.224679+00:00",
+        "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "registry": null,
+        "mode_a_findings": [],
+        "mode_b_findings": [],
+        "registry_violations": [],
+        "stats": {
+          "files_scanned": 1,
+          "done_theorems_scanned": 50,
+          "open_sorries_checked": 0,
+          "registry_entries": 0,
+          "registry_missing": true,
+          "sorry_db_loaded": false,
+          "stub_structures": [],
+          "stub_types_resolved": {},
+          "mode_a_count": 0,
+          "mode_b_count": 0,
+          "registry_violation_count": 0,
+          "mode_b_critical": 0
+        }
+      }
+    },
+    "construction-tautology": {
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "report": {
+        "generated": "2026-10-27T21:47:04.233347+00:00",
+        "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input",
+        "undisclosed": [],
+        "disclosed": [],
+        "stats": {
+          "files_scanned": 1,
+          "proof_decls_scanned": 50,
+          "definitional_closures": 7,
+          "excluded_unfolding_lemma": 1,
+          "excluded_interface_lemma": 6,
+          "excluded_numeric_or_nonlocal": 0,
+          "excluded_low_locality": 0,
+          "suppressed": 0,
+          "by_closer": {
+            "simp-local": 6,
+            "term-rfl": 1
+          },
+          "interface_lemma_examples": [
+            {
+              "name": "exponent_zero",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input/SU2PolynomialRepresentation.lean",
+              "line": 32,
+              "owner": "exponent"
+            },
+            {
+              "name": "exponent_one",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input/SU2PolynomialRepresentation.lean",
+              "line": 35,
+              "owner": "exponent"
+            },
+            {
+              "name": "substitute_X",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input/SU2PolynomialRepresentation.lean",
+              "line": 114,
+              "owner": "PhysProof.SU2PolynomialRepresentation.substitute"
+            },
+            {
+              "name": "encode_coe",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input/SU2PolynomialRepresentation.lean",
+              "line": 180,
+              "owner": "encode"
+            },
+            {
+              "name": "star_sqrtTwo",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input/SU2PolynomialRepresentation.lean",
+              "line": 319,
+              "owner": "PhysProof.SU2PolynomialRepresentation.sqrtTwo"
+            },
+            {
+              "name": "conj_sqrtTwo",
+              "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-representation-2026-10-27/scan-input/SU2PolynomialRepresentation.lean",
+              "line": 321,
+              "owner": "PhysProof.SU2PolynomialRepresentation.sqrtTwo"
+            }
+          ],
+          "undisclosed_count": 0,
+          "disclosed_count": 0,
+          "total_findings": 0,
+          "disclosed_ratio": null,
+          "undisclosed_high": 0,
+          "undisclosed_by_scope_module_disclosed": 0,
+          "top_files": []
+        }
+      }
+    }
+  }
+}
