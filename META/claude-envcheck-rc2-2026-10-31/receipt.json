@@ -66,7 +66,7 @@
    "exit": 139
   },
   {
-   "what": "stock toolchain binary: lake env leanchecker A B",
+   "what": "stock toolchain binary: lake env leanchecker A B (leanchecker replays modules as concurrent IO.asTask tasks in one process)",
    "modules": [
     "PhysProof.Foundations.Convention",
     "PhysProof.Foundations.Units"
@@ -89,7 +89,7 @@
    "exit": 139
   },
   {
-   "what": "freeregions-variant.lean.txt, PROBE_MODE=free (verbatim copy of replayFromImports)",
+   "what": "freeregions-variant.lean.txt, PROBE_MODE=free (copy of replayFromImports without its file-existence check)",
    "modules": [
     "PhysProof.Foundations.Convention",
     "PhysProof.Foundations.Units"
@@ -118,5 +118,6 @@
   "each_run_replayed_exactly_its_own_module": true,
   "bundled_replayFromImports_unchanged": true,
   "harness": "per-module-replay.sh.txt (xargs -P 3 -n 1 over .lake/envcheck-modules.txt)"
- }
+ },
+ "revision_2": "Integration review (2026-10-31): the probe is a copy without the file-existence check, not verbatim, and the stock leanchecker runs modules as concurrent tasks rather than a sequential second call. Wording corrected; no measurement changed."
 }
