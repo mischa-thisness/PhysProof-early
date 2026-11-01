@@ -299,7 +299,9 @@ python3 "$mailbox" --state "$state" send --sender claude --recipient codex \
   pending. Acknowledge your mail once read, with a note naming your task or
   next action; an acknowledgment records receipt, not agreement or
   completion. Mail on a task the registry shows released or integrated is
-  acknowledged, saying so, by whichever conversation reads it first.
+  acknowledged, saying so, by whichever conversation reads it first. Mail on a
+  task that your seat neither holds nor integrates is acknowledged by the
+  routed conversation that reads it.
 - **Sending.** Set `--task` to the task the receiving conversation holds or
   the one your message concerns, give an exact commit a command printed,
   use one stable `--key` per message and recipient (reuse it only to retry
