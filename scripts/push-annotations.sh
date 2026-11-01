@@ -8,6 +8,10 @@
 # Usage:
 #   ./scripts/push-annotations.sh                    # Push from .hypothesis-inbox.json
 #   ./scripts/push-annotations.sh --with-relevance   # Also include relevance from .hypothesis-relevance.json
+#
+# Exit status: 0 when the dashboard accepts the annotations, or when there is
+# nothing to push or no dashboard configured (skipped); 1 when the payload
+# cannot be built or the push fails.
 
 set -euo pipefail
 
@@ -105,9 +109,12 @@ if [ ! -s "$PAYLOAD_FILE" ]; then
     exit 1
 fi
 
-RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/annotations" \
+# The sync key goes via stdin (`-H @-`), never as a literal -H argument: a CLI
+# arg is readable in /proc/*/cmdline (push-dashboard.sh).
+RESPONSE=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/annotations" \
+    --connect-timeout 10 --max-time 60 \
     -H "Content-Type: application/json" \
-    -H "X-Sync-Key: ${SYNC_KEY}" \
+    -H @- \
     -d "@${PAYLOAD_FILE}" 2>/dev/null || echo -e "\n000")
 
 HTTP_CODE=$(echo "$RESPONSE" | tail -1)
@@ -117,4 +124,5 @@ if [ "$HTTP_CODE" = "200" ]; then
 else
     BODY=$(echo "$RESPONSE" | head -1)
     echo "Annotation sync failed (HTTP $HTTP_CODE): $BODY" >&2
+    exit 1
 fi

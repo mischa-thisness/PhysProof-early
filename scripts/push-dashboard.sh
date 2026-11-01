@@ -30,7 +30,8 @@
 # Exit codes: 0 synced (or skipped by configuration, or ordered in
 # DASHBOARD_ORDER_CHECK_ONLY mode); 3 live revision unreadable in that mode;
 # 1 refused or failed,
-# including "pushed but not live" from the fidelity check (P7); 64
+# including "pushed but not live" from the fidelity check (P7), a journal
+# chunk that did not land, or a newest journal the dashboard does not serve; 64
 # PUBLISH_LOCK_WAIT is not a non-negative integer; 75 another publish held
 # .dashboard-publish.lock for PUBLISH_LOCK_WAIT seconds.
 
@@ -657,16 +658,22 @@ if _compute_nature_meta is not None and os.path.isfile('Claude.Nature.md'):
 
 readme = ''
 if os.path.isfile('README.md'):
+    # The reference docs' cut. At 50,000 the live README ended mid-table
+    # (README.md was 67,837 characters on 2026-10-31);
+    # tests/push-dashboard-doc-cuts.py checks every tracked doc against its cut.
     with open('README.md') as f:
-        readme = f.read()[:50000]
+        readme = f.read()[:100000]
 
-# Reference docs for modal popups on dashboard
+# Reference docs for modal popups on dashboard. DASHBOARD-GUIDE.md reached
+# 99,988 characters of the old 100,000 cut on 2026-10-31; the cut guards the
+# sync payload, not the docs' length, and the doc-cut test fails before any
+# doc outgrows it.
 docs_payload = {}
 for doc_name in ['ARCHITECTURE', 'SESSION-PROTOCOL', 'BRIEFING-SYSTEM', 'PARALLEL-SESSIONS', 'AUDIT-PROTOCOL', 'DASHBOARD-GUIDE', 'GOTCHAS', 'FRONTIER-RESEARCH']:
     doc_path = os.path.join('docs', doc_name + '.md')
     if os.path.isfile(doc_path):
         with open(doc_path) as f:
-            docs_payload[doc_name] = f.read()[:100000]
+            docs_payload[doc_name] = f.read()[:150000]
 
 def _read_milestone(name):
     """Read milestone essay. Prefer docs/milestones/ (current location);
@@ -1817,7 +1824,9 @@ if [ -z "${SKIP_BRIDGE:-}" ]; then
     python3 scripts/bridge-journals.py 2>/dev/null 9>&- || true
 fi
 
-# Push ALL session journals with full markdown content (single bulk request)
+# Push the session journals whose content changed since this checkout last
+# uploaded them, plus the newest (deploy-09; the uploader below says how).
+# A chunk that does not land makes this push exit 1.
 # Skip if SKIP_JOURNALS is set (used by start-session.sh — journals haven't changed)
 if [ -n "${SKIP_JOURNALS:-}" ]; then
     echo "-> Skipping journal push (SKIP_JOURNALS set)"
@@ -1829,7 +1838,7 @@ echo "-> Pushing session journals..."
 PUSH_SCRIPT=$(umask 077 && mktemp /tmp/physproof-push-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $PUSH_SCRIPT"
 cat > "$PUSH_SCRIPT" << 'PUSH_PY'
-import json, glob, re, os, subprocess, sys
+import json, glob, hashlib, re, os, subprocess, sys
 
 files = sorted(glob.glob('JOURNAL/session-*.md'))
 if not files:
@@ -1967,6 +1976,101 @@ CURL_CAUSES = {
 def _curl_cause(rc):
     return CURL_CAUSES.get(rc, 'curl exit %d' % rc)
 
+# Incremental upload (deploy-09). Re-sending every journal cost ~22 MB and
+# ~1,000 KV writes on every deploy, `make sync` and `make end`. A session is
+# re-sent when its content differs from what this checkout last uploaded to
+# this dashboard, or when the live index does not show it as uploaded (a
+# cleared or different KV store, or another checkout's different goal or
+# count). The newest session always goes: its pushed_at is the client's
+# journal refresh signal, as it was when every push re-sent everything.
+#
+# The record lives in the git directory (`git rev-parse --git-path`):
+# untracked by construction, one per worktree, and absent from a fresh clone
+# or worktree, which therefore uploads everything once. Without git there is
+# no record and every journal goes; deleting it forces a full upload.
+#
+# The unit is the session id, not the file: session-920.md and
+# session-920-openai-math.md both post as id 920 and the Worker folds them in
+# order (the last wins; an empty svg keeps the previous one), so a change to
+# either re-sends every file of that id, in the same order. One number spelled
+# two ways (session-007.md, session-7-notes.md) is one session too, and there
+# the Worker keeps the longest spelling, whatever the order.
+RECORD_NAME = 'physproof-journal-push.json'
+dash_key = dash_url.rstrip('/')
+
+
+def _group_key(sid):
+    # The Worker's numNorm: "079" and "79" are one session.
+    return str(int(sid)) if re.fullmatch(r'[0-9]+', sid) else sid
+
+
+def _js_slice(s, n):
+    # String.prototype.slice counts UTF-16 code units (the index's goal cut).
+    return s.encode('utf-16-le', 'surrogatepass')[:2 * n].decode('utf-16-le', 'surrogatepass')
+
+
+groups = {}
+for e in entries:
+    groups.setdefault(_group_key(e['session_id']), []).append(e)
+digests = {k: hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest() for k, g in groups.items()}
+newest = _group_key(entries[-1]['session_id'])
+
+try:
+    r = subprocess.run(['git', 'rev-parse', '--git-path', RECORD_NAME], capture_output=True, text=True, timeout=10)
+    record_path = r.stdout.strip() if r.returncode == 0 else ''
+except Exception:
+    record_path = ''
+record = {}
+if record_path and os.path.isfile(record_path):
+    try:
+        with open(record_path) as f:
+            record = json.load(f)
+    except (OSError, ValueError):
+        record = {}
+if not isinstance(record, dict) or record.get('version') != 1 or not isinstance(record.get('destinations'), dict):
+    record = {'version': 1, 'destinations': {}}
+uploaded = record['destinations'].get(dash_key)
+if not isinstance(uploaded, dict):
+    uploaded = {}
+
+
+def _live_index():
+    """(normalized id -> index row, None) from GET /api/sessions, or (None, why)."""
+    try:
+        r = subprocess.run(['curl', '-s', '--connect-timeout', '10', '--max-time', '60',
+                            '-w', '\n%{http_code}', dash_url + '/api/sessions'],
+                           capture_output=True, timeout=90, text=True)
+    except Exception as e:
+        return None, str(e)
+    body, _, code = r.stdout.rpartition('\n')
+    if code != '200':
+        return None, ('HTTP 000 — ' + _curl_cause(r.returncode)) if code == '000' else 'HTTP ' + code
+    try:
+        return {_group_key(str(s['id'])): s for s in json.loads(body)['sessions']}, None
+    except (ValueError, KeyError, TypeError) as e:
+        return None, 'unreadable: %s' % e
+
+
+live, live_error = _live_index()
+if live is None:
+    print(f'  ⚠ Live journal index unreadable ({live_error}); sending every journal')
+elif not uploaded:
+    print('  No journal upload record for this dashboard in this checkout; sending every journal')
+
+
+def _unchanged(key):
+    if live is None or key == newest or uploaded.get(key) != digests[key]:
+        return False
+    # The entry the Worker kept: the last file of the longest spelling.
+    row, last = live.get(key), sorted(groups[key], key=lambda e: len(e['session_id']))[-1]
+    return (isinstance(row, dict) and (row.get('sorrys_proved') or 0) == (last['sorrys_proved'] or 0)
+            and (row.get('goal') or '') in (last['goal'], _js_slice(last['goal'], 180)))
+
+
+send = {k for k in groups if not _unchanged(k)}
+selected = [e for e in entries if _group_key(e['session_id']) in send]
+skipped = len(entries) - len(selected)
+
 CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
 # PARALLEL_WORKERS MUST be 1 (s576). The /api/session handler does a
 # read-modify-write on ONE shared KV key ("sessions"): get -> merge -> put.
@@ -1979,7 +2083,7 @@ CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
 # payload prep is cheap, the POSTs are what must be serialized. ~34 sequential
 # chunks at session-end is acceptable (~20-35s).
 PARALLEL_WORKERS = 1  # MUST stay 1 — single shared-key write, see note above
-chunks = [entries[i:i+CHUNK_SIZE] for i in range(0, len(entries), CHUNK_SIZE)]
+chunks = [selected[i:i+CHUNK_SIZE] for i in range(0, len(selected), CHUNK_SIZE)]
 total_pushed = 0
 total_failed = 0
 
@@ -2023,6 +2127,7 @@ def _push_one_chunk(ci_chunk):
 
 # Submit all chunks; results land as they complete (order-independent).
 chunk_count = len(chunks)
+failed_keys = set()
 with ThreadPoolExecutor(max_workers=min(PARALLEL_WORKERS, chunk_count)) as ex:
     futures = [ex.submit(_push_one_chunk, (ci, chunk)) for ci, chunk in enumerate(chunks)]
     for fut in as_completed(futures):
@@ -2031,14 +2136,38 @@ with ThreadPoolExecutor(max_workers=min(PARALLEL_WORKERS, chunk_count)) as ex:
             total_pushed += n
         else:
             total_failed += n
+            failed_keys.update(_group_key(e['session_id']) for e in chunks[ci])
             print(f'  ⚠ Chunk {ci+1}/{chunk_count} failed ({err})')
 
+# Record what landed. A session with any file in a failed chunk loses its
+# entry (the Worker may hold part of it), so the next push re-sends it.
+if record_path:
+    for key in send:
+        if key in failed_keys:
+            uploaded.pop(key, None)
+        else:
+            uploaded[key] = digests[key]
+    record['destinations'][dash_key] = uploaded
+    tmp = '%s.%d.tmp' % (record_path, os.getpid())
+    try:
+        with open(tmp, 'w') as f:
+            json.dump(record, f, indent=0, sort_keys=True)
+        os.replace(tmp, record_path)
+    except OSError as e:
+        print(f'  ⚠ Could not write the journal upload record {record_path} ({e}); the next push re-sends these journals')
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+
+skip_note = f'; {skipped} unchanged since the last upload' if skipped else ''
 if total_failed == 0:
-    print(f'  ✅ Pushed {total_pushed} session journals ({chunk_count} chunks, {PARALLEL_WORKERS}-way parallel)')
+    print(f'  ✅ Pushed {total_pushed} session journals ({chunk_count} chunks, {PARALLEL_WORKERS}-way parallel{skip_note})')
 else:
-    print(f'  ⚠ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed)')
+    print(f'  ❌ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed{skip_note})')
+    sys.exit(1)
 PUSH_PY
-python3 "$PUSH_SCRIPT" 9>&- || echo "  Session journal push failed"
+python3 "$PUSH_SCRIPT" 9>&- || { echo "  ❌ Session journal push failed (exit $?)"; PUSH_RC=1; }
 
 # Verify: check that the latest session journal made it to the dashboard
 # `grep -oP` is GNU-only: BSD grep rejects -P, so on macOS this returned
@@ -2065,6 +2194,7 @@ if [ -n "$LATEST_SESSION" ]; then
             echo "  ✅ Verified on retry: session $LATEST_SESSION present on dashboard"
         else
             echo "  ❌ Session $LATEST_SESSION NOT on dashboard after retry (HTTP $VERIFY2_CODE)"
+            PUSH_RC=1
         fi
     fi
 fi

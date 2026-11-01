@@ -163,11 +163,13 @@ def post_to_dashboard(payload: dict, dash_url: str, sync_key: str, dry: bool) ->
             "curl", "-sS", "-w", "\n%{http_code}",
             "-X", "POST",
             "-H", "Content-Type: application/json",
-            "-H", f"X-Sync-Key: {sync_key}",
+            # The key goes in on stdin, so it never shows in ps.
+            "-H", "@-",
             "-d", f"@{payload_path}",
             f"{dash_url.rstrip('/')}/api/annotations",
         ]
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        r = subprocess.run(cmd, input=f"X-Sync-Key: {sync_key}\n",
+                           capture_output=True, text=True, timeout=30)
         out = (r.stdout or "").strip().splitlines()
         http_code = out[-1] if out else "000"
         if http_code == "200":

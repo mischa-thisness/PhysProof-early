@@ -954,7 +954,13 @@ while :; do
         break
     fi
     if [ -s "$DASH_NONCE_FILE" ]; then
-        echo "  Dashboard data: ❌ published (HTTP 200, recorded) but NOT verified live (push-dashboard.sh exit $DASH_RC); not retried, see .dashboard-freshness.json"
+        # The main payload landed. A journal chunk that did not is re-sent by
+        # the next push, so say which part failed instead of blaming freshness.
+        if grep -qE 'Session journal push failed|NOT on dashboard after retry' "$TMPDIR_END/dashboard-sync" 2>/dev/null; then
+            echo "  Dashboard data: ❌ main payload published (HTTP 200, recorded) but the session journal upload failed (push-dashboard.sh exit $DASH_RC); the next push re-sends it, see the journal lines above"
+        else
+            echo "  Dashboard data: ❌ published (HTTP 200, recorded) but NOT verified live (push-dashboard.sh exit $DASH_RC); not retried, see .dashboard-freshness.json"
+        fi
         DASH_SYNC_OK=true
         break
     fi

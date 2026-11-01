@@ -20,6 +20,7 @@
 // PUPPETEER_EXECUTABLE_PATH, configured executable, version, or Firefox wins.
 
 const { spawn } = require('child_process');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -60,11 +61,17 @@ const contradictionScreenshotPath = path.join(__dirname, 'dashboard-contradictio
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** Poll a URL until it returns a 2xx response, or time out. */
-async function waitForServer(url, timeoutMs = 30000) {
+/**
+ * Poll a URL until it returns a 2xx response, or time out. `gone` (optional)
+ * returns a reason once the server we started has exited, so a wrangler that
+ * failed to bind fails here instead of leaving the port to whoever holds it.
+ */
+async function waitForServer(url, timeoutMs = 30000, gone = () => null) {
   const start = Date.now();
   const pollInterval = 500;
   while (Date.now() - start < timeoutMs) {
+    const reason = gone();
+    if (reason) throw new Error(reason);
     try {
       const resp = await fetch(url);
       if (resp.ok) return;
@@ -74,6 +81,28 @@ async function waitForServer(url, timeoutMs = 30000) {
     await new Promise(r => setTimeout(r, pollInterval));
   }
   throw new Error(`Server at ${url} did not become ready within ${timeoutMs / 1000}s`);
+}
+
+/**
+ * Prove the server at `url` is the wrangler dev this run started. It was
+ * given SYNC_KEY=token, so only it lets an authenticated DELETE of the
+ * session id `token` reach the handler, which answers 404 "Session not
+ * found" (no such session can exist, so nothing is deleted). Any other
+ * server answers 401 for the wrong key, or something else entirely.
+ */
+async function assertOwnServer(url, token) {
+  let status = 'no response';
+  try {
+    const resp = await fetch(`${url}/api/session/${token}`, {
+      method: 'DELETE', headers: { 'X-Sync-Key': token },
+    });
+    status = `HTTP ${resp.status}`;
+    if (resp.status === 404 && (await resp.text()).includes('Session not found')) return;
+  } catch (err) {
+    status = err.message;
+  }
+  throw new Error(`${url} is not the wrangler dev this run started (identity probe: ${status}); `
+    + 'another server holds the port. Stop it and re-run.');
 }
 
 /**
@@ -128,11 +157,20 @@ function setupRequestInterception(page) {
       // Use the lockfile-installed binary directly: npx may consult the network
       // before startup and consume the readiness timeout on an empty npm cache.
       const wranglerBin = path.join(dashboardDir, 'node_modules', '.bin', 'wrangler');
-      wranglerProc = spawn(wranglerBin, ['dev', '--port', '8787'], {
+      // --config is mandatory: wrangler 4.x walks up the tree and would
+      // otherwise pick up the repository root's wrangler.papers.jsonc (the
+      // Papers/ Pages config) instead of dashboard/wrangler.toml. The per-run
+      // SYNC_KEY is what assertOwnServer checks below; it is a throwaway
+      // local token, so its place in argv exposes nothing.
+      const runToken = 'smoke-' + crypto.randomBytes(16).toString('hex');
+      wranglerProc = spawn(wranglerBin, ['dev', '--config', './wrangler.toml', '--port', '8787',
+        '--var', `SYNC_KEY:${runToken}`], {
         cwd: dashboardDir,
         stdio: ['ignore', 'pipe', 'pipe'],
         detached: false,
       });
+      let wranglerExit = null;
+      wranglerProc.on('exit', (code, signal) => { wranglerExit = signal || `exit ${code}`; });
 
       // Forward wrangler stderr so startup errors are visible.
       wranglerProc.stderr.on('data', (chunk) => {
@@ -149,8 +187,10 @@ function setupRequestInterception(page) {
       });
 
       console.log(`Waiting for ${baseUrl} to be ready (max 30s) ...`);
-      await waitForServer(baseUrl, 30000);
-      console.log('Server is ready.');
+      await waitForServer(baseUrl, 30000,
+        () => wranglerExit && `wrangler dev stopped (${wranglerExit}) before ${baseUrl} was ready`);
+      await assertOwnServer(baseUrl, runToken);
+      console.log('Server is ready (identity confirmed).');
     } else if (!skipServer) {
       console.log(`Testing against external URL: ${baseUrl}`);
       console.log('Checking reachability ...');

@@ -22,7 +22,7 @@
 //       label renders. Coverage is then not limited to the pills today's data
 //       happens to show.
 //   progress --report F [--client DIR]      -> {text}
-//   roadmap  --roadmap F --continuity F [--client DIR] -> {tally, badges, summary}
+//   roadmap  --roadmap F --continuity F [--client DIR] -> {summary}
 //
 // Responses file: {"responses": {"/api/state?include=": {status, body}, ...},
 // "keys": {state, intelligence, progress, heartbeats, references, narratives}}.
@@ -355,12 +355,12 @@ function roadmapMode() {
   for (const name of ['esc', 'renderMd', 'inlineMd']) { const s = functionSource(name); if (s) vm.runInContext(s, ctx); }
   new vm.Script(ROADMAP_JS, { filename: 'roadmap-client.js' }).runInContext(ctx);
   target.__roadmap = roadmap; target.__continuity = continuity;
-  const html = vm.runInContext('renderRoadmap(__roadmap, __continuity, __continuity ? null : "unavailable")', ctx);
-  const tally = /<p class="rm-muted">[^<]*decisions? named in this roadmap:<\/p><ul class="rm-tally">[\s\S]*?<\/ul>/.exec(html);
-  const badges = {};
-  for (const m of html.matchAll(/data-roadmap-decision="([^"]+)" data-roadmap-status="([^"]+)"/g)) (badges[m[1]] = badges[m[1]] || []).push(m[2]);
-  for (const k of Object.keys(badges)) badges[k] = [...new Set(badges[k])].sort();
-  return { tally: tally ? text(tally[0]) : '', badges, summary: text(vm.runInContext('renderRoadmapSummary()', ctx)), missing: [...missing].sort() };
+  // The page is rendered first, though its HTML is not compared (the row's
+  // markdown and decision fields cover its inputs): the summary contract then
+  // sees any state renderRoadmap leaves behind, and `missing` names what the
+  // shipped page needs.
+  vm.runInContext('renderRoadmap(__roadmap, __continuity, __continuity ? null : "unavailable")', ctx);
+  return { summary: text(vm.runInContext('renderRoadmapSummary()', ctx)), missing: [...missing].sort() };
 }
 
 const mode = args._[0];
