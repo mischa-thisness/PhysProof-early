@@ -6,7 +6,9 @@ records that binary's path and SHA-256. Older toolchains use the helper pinned
 in `scripts/lean4checker-revision`, with its toolchain adjustment recorded.
 The public compatibility fork is
 [Lean-QuantumInfo](https://git.sr.ht/~thisness-us/Lean-QuantumInfo); the build
-uses its exact manifest revision, not a floating branch. The upstream project
+uses its exact manifest revision, not a floating branch. Each pinned revision is
+kept reachable on a stable fork branch (`physproof-lean-4.36` for the current
+pin, `physproof-lean-4.30` for the previous one). The upstream project
 is [Timeroot/Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo).
 
 On Linux, install Git, elan, make, C/C++ compilers, curl, zstd, ripgrep, Python
