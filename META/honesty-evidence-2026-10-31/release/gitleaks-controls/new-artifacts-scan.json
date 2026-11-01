@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "exit_code": 0,
+  "command": [
+    "gitleaks",
+    "protect",
+    "--staged",
+    "--redact",
+    "--verbose"
+  ],
+  "config_sha256": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+  "kind": "isolated-staged-new-artifact-scan",
+  "files_sha256": {
+    "META/honesty-evidence-2026-10-31/gitleaks-proof-evidence.toml": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/README.md": "f217e45c84624a5bd80398ac303781a2968b23fdcddaef888c18f52b30268a87",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/actual-staged-hook-scanner.redacted.log": "9786f70b19fd415098e347f53578794aa49259a92084eb019b13cfb01368b04f",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/changed-hash-same-path.redacted.log": "7f9428e50274ecac15041a0a5e3a180cef272dd9a3457fb563f2b4774d0ce0e8",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/changed-line-same-path.redacted.log": "e792f4d1f57840d4b54bede5c103b1c6534f62f681a94c1bebaf89c93edde0e0",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/check-scoped-config.py": "8413fae273429be2f9fa7af8fc70e4cb72169dc37d97aaeaca2e135fc72806a0",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/controls.json": "95db471e7e773f55cfbc303423e751fd55160c378550619b43fe76686e9fa0f9",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/custom-explicit-key-rule.redacted.log": "71f9be3ce0e36ccd8c1494952cd753537ed797b96feb5c1db7dd3ee82e2857a2",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/custom-private-config-rule.redacted.log": "8c6a389b9eb6bcb8848d34cb1007c76669ca70afebe8aa0219da98a867451dbf",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/initial-anchoring-failed-staged-scan.redacted.log": "4bfafef83b8999aba0c3dbdeeef5e74280937b4087ff31bab74e19c0d0ee455b",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/initial-config-attempt.toml": "a175a7c2660bd5a35176a8c281e5cebe79b3d37a9e7bfc943e28b916058d0645",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/same-line-outside-path.redacted.log": "5d4717c80bca2c22657f3dd63b0e42a6ffd2e73685e825a7a17ce847e58153d7",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/three-lines-existing-policy.redacted.log": "0d7f123f3e2fba49ef746c6af7d45deec1f5474f8e2875d9332c5ee895fecca1",
+    "META/honesty-evidence-2026-10-31/release/gitleaks-controls/three-lines-scoped-policy.redacted.log": "a65fd379d7cd9120ee88a0f6bdf2b6cbf9726f6f19ad5b3e95667a5272f1425e"
+  },
+  "log": "new-artifacts.redacted.log",
+  "log_sha256": "40573de32dc11c4a33b82caeba614c2e0e073a73914a14bd3dc84715158e731b",
+  "python_ast_parse": true,
+  "limitations": [
+    "Does not stage or commit the real project index",
+    "This receipt and its log were produced after the listed artifact snapshot; final normal commit hook remains required"
+  ]
+}

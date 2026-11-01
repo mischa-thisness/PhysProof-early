@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "seat": "codex",
+  "agent": "Codex bounded review",
+  "task": "honesty-evidence-2026-10-31-overlap-second",
+  "worktree": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+  "head": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "command": [
+    "/usr/bin/python3",
+    "-c",
+    "import json,time,os\npid=int(open('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-b5e8/child.pid').read())\ntry:\n    os.kill(pid,0)\n    alive=True\nexcept ProcessLookupError: alive=False\nwith open('/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-b5e8/trace.jsonl',\"a\") as f: f.write(json.dumps({\"actor\":\"second_start\",\"time\":time.monotonic(),\"first_child_exists\":alive})+\"\\n\")\ntime.sleep(.5)"
+  ],
+  "configured_workers": 1,
+  "workers_mode": "configured_advisory",
+  "actual_workers": null,
+  "timeout_seconds": 5,
+  "wait_timeout_seconds": 5,
+  "contended_at_entry": true,
+  "prior_holder": {
+    "pid": 3508226,
+    "seat": "codex",
+    "agent": "Codex bounded review",
+    "task": "honesty-evidence-2026-10-31-overlap-first",
+    "worktree": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+    "head": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+    "command": [
+      "/usr/bin/python3",
+      "-c",
+      "import subprocess,sys,time; subprocess.Popen([sys.executable,\"-c\",'import os,signal,time,json\\nfrom pathlib import Path\\nos.setsid()\\nsignal.signal(signal.SIGTERM,signal.SIG_IGN)\\nPath(\\'/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-b5e8/child.pid\\').write_text(str(os.getpid()))\\nend=time.monotonic()+4\\nwhile time.monotonic()<end:\\n    with open(\\'/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-b5e8/trace.jsonl\\',\"a\") as f: f.write(json.dumps({\"actor\":\"first_child\",\"time\":time.monotonic()})+\"\\\\n\")\\n    time.sleep(0.03)']); time.sleep(8)"
+    ],
+    "configured_workers": 1,
+    "workers_mode": "configured_advisory",
+    "actual_workers": null,
+    "timeout_seconds": 1,
+    "started_at": "2026-11-01T02:21:09.464400+00:00"
+  },
+  "queued_at": "2026-11-01T02:21:09.589512+00:00",
+  "started_at": "2026-11-01T02:21:10.846304+00:00",
+  "finished_at": "2026-11-01T02:21:11.454751+00:00",
+  "queue_wait_seconds": 1.257,
+  "run_duration_seconds": 0.608,
+  "exit_code": 0,
+  "timed_out": false,
+  "signal": null,
+  "startup_error": null
+}

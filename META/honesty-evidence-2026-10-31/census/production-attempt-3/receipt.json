@@ -1,0 +1,40 @@
+{
+ "after": {
+  "path": "META/honesty-evidence-2026-10-31/census/production-attempt-3/input-binding-after.json",
+  "sha256": "5c74ea77a8fada7a8c6d8576d39b03512dbffd353afb883421a13ab05a4756d1"
+ },
+ "before": {
+  "path": "META/honesty-evidence-2026-10-31/census/production-attempt-3/input-binding-before.json",
+  "sha256": "5c74ea77a8fada7a8c6d8576d39b03512dbffd353afb883421a13ab05a4756d1"
+ },
+ "census": {
+  "path": "META/honesty-evidence-2026-10-31/census/production-attempt-3/.axiom-closure-census.json",
+  "sha256": "e58961e41a2f8a256dd67d01f36cdc262323d9ab3a173c6c61482aa3afb9c0c4"
+ },
+ "declarations": 62475,
+ "finished_epoch": 1793497945.20592,
+ "impure_count": 574,
+ "modules": 1061,
+ "pure": {
+  "path": "META/honesty-evidence-2026-10-31/census/production-attempt-3/.axiom-closure-pure.json",
+  "sha256": "9f8f9fa4a0721dc9a611fdec19b6c2a15b9cf1e41dce0943091998afec360aa8"
+ },
+ "pure_count": 61901,
+ "purpose": "read-only full compiled census; no build/source correspondence claim",
+ "raw_query": {
+  "path": "META/honesty-evidence-2026-10-31/census/production-attempt-3/raw-query.json",
+  "sha256": "411f0c4461b8ccc024eadf67a317b04aef288e0096962ea3a9dc6684da3644b3"
+ },
+ "result": "passed-content-contract",
+ "runner_sha256": "54acb74453e7115b53b9dc5d69476de1486860e8fb35351e511f630709bb0c78",
+ "source_to_artifact_correspondence": "not-established-by-census",
+ "started_epoch": 1793497833.7700791,
+ "status": {
+  "path": "META/honesty-evidence-2026-10-31/census/production-attempt-3/status.json",
+  "sha256": "9bc33001179e173a209db8eea6fe5b477dff4b44cdc495cbb5865b23594b3b29"
+ },
+ "strict_current": false,
+ "strict_reasons": [
+  "1061 .lean newer than its .ilean, 0 missing .ileans"
+ ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "kind": "proof-contract-scope-review",
+  "source_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "source_tree": "c0d16b2de5edb9fd34270584a1b4c9bd9cdc61fe",
+  "report_sha256": "8de2bfd060f02e3a0ba98f4564a5573cc856b27523e7e62cd46c8eb74e1f7642",
+  "contracts_sha256": "e39e654d0c1a4f6fae5f2f90188ffa45b5cab64c5bed919cbb90c8e46dda4eff",
+  "selected_manifest_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+  "reviewer": "Codex root with scoped independent Codex source reviewers",
+  "decisions": [
+    {
+      "name": "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "b73188400060166ba0d509ef520df9a4a60f602074d0c68db7b36a24fe77e5a5",
+      "definition_closure_sha256": "257de45b481d21549bdc2ccf61115d7865bcb6a651ff79fbe295ed66e0bf2952",
+      "reason": "Evaluates analyticAlpha (3/4) (1/4) 2 = 7/19 in the defined rational trajectory. Boundary: This theorem alone establishes neither ODE uniqueness nor experimental agreement; empirical validation is not applicable to the exact arithmetic claim."
+    },
+    {
+      "name": "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "97ab2bf5ee6720b3e5cfb44161d8891d82c6edcc50439cf55a7df0c8cb538267",
+      "definition_closure_sha256": "d65e7e18c2b96a54ac40c4b49c97335e609858d44e6e636998e3c6880712989d",
+      "reason": "For a finite spectral model with nonnegative normalized populations and nonnegative energies, positive hbar, nonnegative time and zero actual complex overlap, pi*hbar/2 <= meanEnergy p E * t. Boundary: Finite fixed-spectrum isolated evolution only. No continuum or general QFT speed-limit claim or empirical calibration follows."
+    },
+    {
+      "name": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "6ff40f9d1c3ca3ef123bb7b898f4cde6d90b33a3f80d137d1d55b5d36c044c95",
+      "definition_closure_sha256": "148dcea8bad0184ab6803c43feb1dc0873a49f73d174489900435790e69ad777",
+      "reason": "The defined operational unassisted identity-qubit capacity equals one bit per qubit, allowing arbitrary block density states and collective POVMs with vanishing average decoding error. Boundary: The ideal identity-channel model only; no noisy-channel, entanglement-assisted or apparatus-performance claim."
+    },
+    {
+      "name": "PhysProof.SpecialUnitarySphere.firstColumn_surjective",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "d70c3f05d68f11adefbd3e8484204ba2a9a65c724355cacbdaddf5abd9c6dad3",
+      "definition_closure_sha256": "de3c48d431c06a163e6dbd5b3cd4a0f4fa3d86100b77083621a568ded61b2748",
+      "reason": "For every natural n, the first-column map from SU(n+2) to the unit sphere in complex dimension n+2 is surjective. Boundary: Pure finite-dimensional mathematics. It asserts neither the SU(1) case nor existence of a global continuous section; empirical validation is not applicable."
+    },
+    {
+      "name": "PhysProof.WilsonTransferL2.transfer_isPositive",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "678760dc3d675743ba654c35151b76d86c9ebf8ed4a3d07de5dc1fbaee590dc8",
+      "definition_closure_sha256": "f4f02a31d787274758a029e23eca491359b3ec2fac27eead4753ef6034ed1134",
+      "reason": "For natural N, reflection direction nu in Fin 4 and beta >= 0, the constructed unnormalized Wilson integral operator on complex L2 of half-link configurations with normalized product Haar measure on the four-dimensional side-four torus is positive in Mathlib's bounded-operator sense. Boundary: Finite lattice operator positivity only. No continuum or thermodynamic limit, physical time-evolution identification, uniform spectral gap or Yang-Mills mass-gap theorem is established."
+    },
+    {
+      "name": "PhysProof.WilsonTransferSquareRoot.doubledWeightEven_scalarPairing_eq_tsum_sq",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "adb74d407c83da9995b77384deb708cc9fe197a299af3cb8a58dcc15ca4938d4",
+      "definition_closure_sha256": "03131cc6227daba1cf8a5725dd3aead1dd41b4119926eef24d606efa26dc502a",
+      "reason": "For natural N,d,m with m nonzero, nu in Fin d, beta >= 0 and a real bounded measurable observable F on HalfConfigEven, the scalar self-pairing for doubledWeightEven on the side-2m finite torus equals the stated convergent infinite sum of squares of evenTorusReflectionFeatureCoeff. Boundary: This is a finite-torus link-reflection Gram factorization. It is not an operator square-root theorem, a continuum reconstruction or a positive mass-gap result."
+    },
+    {
+      "name": "PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "3f72ade1f0a88e5ecce689ddd8ec6d725d6ca28ce1295362206aafe29bd137cd",
+      "definition_closure_sha256": "5705388e0a97e73d8994a3a954fb37ae416eb33d06917ecb2bdf753bd856e8f4",
+      "reason": "For beta > 0, a site on the four-dimensional side-four torus, distinct coordinate directions and each rectangle extent in exactly {0,1,2,4}, the SU(2) Wilson rectangle expectation wilsonW is strictly positive. Boundary: Finite side-four SU(2) expectations only. This does not cover arbitrary dyadic extents, infinite volume, continuum limits, confinement or a mass gap. The zero-coupling counterexample and a positive-coupling concrete instance are present in the source."
+    },
+    {
+      "name": "PhysProof.Constructive.transferMatrix_kernel_real_pos",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "8dfc435659d4afa4947cd1a7e79f8c844ee4eb2f7387a8675d582c953bc281cc",
+      "definition_closure_sha256": "c70510f3f4a59487724239e6752522ecb8139548497a6df68a715e0ffba3a4b9",
+      "reason": "For any real beta, real-valued temporal action and finite configurations U,V of the stated type, Real.exp (-beta * temporalAction U V) is strictly positive. Boundary: Elementary pointwise positivity of a real exponential. It does not prove positivity of an integral operator, self-adjointness, a transfer semigroup or a spectral gap."
+    },
+    {
+      "name": "PhysProof.E8CartanGeometry.positive_definite",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "af01f94543c2d9ce23d8273edeefea6ab9c893a7d2b40b08f5442a5bd552d083",
+      "definition_closure_sha256": "8f1f17b8185e0c0d9c20ad30cd83bce4712b7a69759daeeba30e2fcd19afdbe5",
+      "reason": "The fixed 8-by-8 real matrix obtained by casting the actual integer Bourbaki E8 Cartan matrix is positive definite: it is Hermitian and its quadratic form is strictly positive on every nonzero real vector. Boundary: Finite real linear algebra only. This theorem alone constructs neither a 248-dimensional Lie algebra nor a compact E8 group and makes no physical gauge-symmetry or empirical claim."
+    },
+    {
+      "name": "PhysProof.E8GeckKillingForm.isSemisimple",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "de16d0d910c38244aac1b0a6451ee71466308c3363ea210bf2a32996fbfb97cf",
+      "definition_closure_sha256": "8f50453583a4f4c86b0834d8039e52c08ca70aebcef83f8c01283c7b4d1158fd",
+      "reason": "The particular real matrix Lie algebra E8GeckConstruction.Algebra generated by Geck construction from the proved E8 root system is semisimple. Mathlib IsSemisimple states that its atomic Lie ideals span the whole algebra, are independent and are nonabelian. Boundary: Pure algebra about the constructed split real matrix algebra. The theorem alone asserts neither the whole algebra dimension, a compact real form, a compact group nor any physical E8 identification."
+    },
+    {
+      "name": "PhysProof.E8GeckSimplicity.isSimple",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "d73bf25ad63421dd65e607ce3b1fe99cc91ba9bfeea49122f063fea553232bd8",
+      "definition_closure_sha256": "30534549ce83125cdc7dbc6d6b632fb078543effecbebf6327d9d91874f66157",
+      "reason": "The fixed split real Lie algebra E8GeckConstruction.Algebra is simple in Mathlib sense: every Lie ideal is bottom or top, and the Lie bracket is nonabelian. Boundary: Pure algebra concerning the actual split real construction. It is not a statement about a compact group, an arbitrary Lie algebra called E8, a physical unification model or experimental evidence."
+    },
+    {
+      "name": "PhysProof.E8GeckCompactSimple.normal_control",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "12a9c5da83d14cfb852aa047b2236d3e86be7f56aef0fbbaf3c38771a919ec5d",
+      "definition_closure_sha256": "81223e7cee55b98f2fa373a250c7a5be10932bb05e07c12a43042d80fe4bef3c",
+      "reason": "For every subgroup N of Carrier, if N is normal then N is bottom or top. Carrier is the identity component of the bracket-preserving continuous-linear automorphism group of the constructed compact real E8 algebra. No closedness or connectedness hypothesis on N is required. Boundary: Abstract subgroup simplicity of this explicitly constructed mathematical carrier. It makes no identification with the older opaque E8 or LieAlgebraOf placeholders and no claim about a physical gauge group or observations."
+    },
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_laplace",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "7aa852c107dfdebc3682df3ac55994a04396d6d2d644f3ae5459c4961747cc73",
+      "definition_closure_sha256": "9a49e0c3a045a1ec6f78fb2dfb8f4c5bbd847f651af7756af506025212e8d36e",
+      "reason": "For any measurable space X, probability placement measure mu, finite nonnegative intensity r, and measurable f : X -> R with f(x) >= 0, the expectation of exp(- integral f dnu) under the constructed random finite counting-measure law equals exp(r * (integral exp(-f) dmu - 1)). No boundedness or integrability premise on f under mu is required. Boundary: A transform identity for the constructed finite-count Poisson law. It does not identify arbitrary laws uniquely, construct an infinite-volume process, supply a geometric volume adapter, or establish experimental agreement."
+    },
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "1da75fa14debdf9b4c1042f2ed7e5efa1f1e93f683fd32c8edc4714a254e3b40",
+      "definition_closure_sha256": "af06e3ad82fbb0f1666bf2560a59b5803e37b917794324361a2175704623cb65",
+      "reason": "For a measurable space X with MeasurableEq X, a probability placement measure mu with zero singleton masses, and any r >= 0, almost every sample under spatialLaw r mu simultaneously satisfies sampleCountingMeasure omega {x} <= 1 for every x. Boundary: Simplicity of this finite-count sampling model on its sample space. The statement does not assume or prove measurability of the uncountable simplicity predicate on the whole Giry space, an arbitrary infinite-spacetime process, or curved-spacetime reconstruction."
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "e8d25bef1aed2a5d07940ddb5a7dc7d6c2be011d14a5c2d5f888d02832ac8417",
+      "definition_closure_sha256": "ec1b07f3311e4b6f8a787c7a929277c1f17cd821615a0573b881fc406362cfb2",
+      "reason": "For every rho : NNReal and every g in the defined PoincareGroup, pushing forward each measure by poincarePoint g and then pushing forward the whole-space countingMeasureLaw rho leaves that probability law unchanged. The point action is x -> a + Lambda x, with Lambda in the proper orthochronous restricted Lorentz group. Boundary: Law invariance of the constructed locally finite random measure on flat R^4 under the defined proper orthochronous affine action. It does not cover parity/time reversal, assert a causal-order embedding, identify the legacy opaque sprinkling interface, or establish a physical spacetime ontology."
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "0a7e87486176ff8c9a653761eba67ff3a8d5fbea1e424ee703d70eb8fdbcb081",
+      "definition_closure_sha256": "01eb6bd51d7ec967b9dd6d66f6112ca5f7c099b40e0b2dd9f16ea9c4789fa12d",
+      "reason": "For every rho : NNReal, almost surely under the constructed samplingLaw rho, both sampleMeasure count divided by volume and distinctCount divided by volume on growingCube n converge to rho as n tends to infinity. These are the fixed closed coordinate cubes [-(n+1), n+1]^4, with four-volume 16*(n+1)^4. Boundary: Density recovery for this flat four-dimensional Poisson model along this deterministic cube sequence. It does not establish limits for adaptive/random windows, arbitrary exhaustion sequences or curved manifolds, nor a measured physical sprinkling density."
+    },
+    {
+      "name": "PhysProof.Bridge.InformationMassGap.ofGap_correlationBound",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "52cd144ea6a01da7a5a13f7ca10fa40b4ff7ccb7f0b8d170d96882e4e65b07d5",
+      "definition_closure_sha256": "2ba725e8a633571a261edb22babd3676c0adafdc5370697ba076cc2b31a02daa",
+      "reason": "For real Delta and r, explicitly assuming hDelta : 0 < Delta, the constructor InformationMassGap.ofGap Delta hDelta chooses prefactor 1, and its defined correlationBound r equals Real.exp (-Delta * r). The variable r is an arbitrary real number; the theorem assumes no nonnegative-distance condition. Boundary: This is an identity for a chosen exponential envelope, not a correlation estimate for a physical system. The structure contains no Hamiltonian, Hilbert space, QFT or regional correlation observable. Positivity of Delta is supplied; neither a physical mass gap, exponential clustering nor an area law is derived."
+    },
+    {
+      "name": "PhysProof.it_from_bit",
+      "decision": "scope_approved_for_recorded_statement",
+      "type_sha256": "5e4beb618dd1651fb560332c0772530f5cae43f5ef5dfcbd5380c936dbf8ceca",
+      "definition_closure_sha256": "2ab458a1cbbab299cce6be520e83a85a0f0a3a7a18410819a2592b1d0b2f2f19",
+      "reason": "For spec : List Nat and fuel : Nat with (encodeUnary spec).length * 25 + 1200 <= fuel, existence of Delta : Nat satisfying FiniteSpectrumHasGap spec Delta is equivalent to bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]. The gap predicate requires 0 in the list, Delta >= 2, every listed energy either 0 or >= Delta, and at least one listed energy >= Delta. Boundary: Correctness of a concrete finite-list, unary-encoded gap detector in the formal Brainfuck interpreter. It establishes no gap for a Hamiltonian or quantum field theory, no decision procedure for infinite spectra, and no general claim that physical reality derives from information."
+    }
+  ],
+  "execution_review": "not_approved_by_this_record",
+  "release_admission": false,
+  "human_approval": false,
+  "scientific_truth_established": false,
+  "empirical_review": "not_established",
+  "limits": "This reviews statement scope in the recorded base8662 snapshot. It is not the final proof-release-review attestation, not six-checker acceptance of the 18-root portfolio, and not acceptance of later main or seven other inherited Gemini proof-source changes."
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--run",
+    "scripts/ExportProofDeclarations.lean",
+    "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/selected-attempt-1/declarations.raw.jsonl",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+    "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+    "PhysProof.Validation.TheoPhysEvalGPT6Test"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+  "elapsed_seconds": 18.454,
+  "exit_code": 0,
+  "log_sha256": "455d8ba9cb50d6f5f7ba0022132302844d18308e39e2cd2a057a77809abe67fa",
+  "timeout_seconds": 900
+}

@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "kind": "portfolio-contract-scope-review",
+  "task": "honesty-evidence-2026-10-31",
+  "reviewer": "Codex independent scope reviewer",
+  "fixed_gemini_commit": "474eab92ac3d4ba4454145e6c103da668c7b219d",
+  "source_baseline_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "snapshot": {
+    "path": "META/honesty-evidence-2026-10-31/declarations/full-production-attempt-1/snapshot.json",
+    "sha256": "fdd2a832cb88cb42ac2e5ad0118d94595dc2d2567929ba58cdb006df254f8899",
+    "raw_export": {
+      "path": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/full-production-attempt-1/declarations.raw.jsonl",
+      "sha256": "c572a4aad4ae9d79d0e6f5b760a346e502dae9e44066e544c31dc5a429cf2780"
+    }
+  },
+  "peer_portfolio": {
+    "path": "META/gemini-selected-theorems-portfolio-2026-10-31/portfolio-inventory.json",
+    "git_commit": "474eab92ac3d4ba4454145e6c103da668c7b219d",
+    "sha256": "0e6637a4d1de54cbd6779f9810ed49cd0f204f07907d9e5434370e7194d60c96"
+  },
+  "policy": "Proposed rows for the existing proof-contracts schema; mathematical scope and physical scope remain distinct. All six companion decisions concern only the stated scope, not broader project aspirations. No new Lean or external checker execution occurred.",
+  "contracts": [
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_laplace",
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+      "classification": "mathematical_theorem",
+      "mathematical_scope": "For any measurable space X, probability placement measure mu, finite nonnegative intensity r, and measurable f : X -> R with f(x) >= 0, the expectation of exp(- integral f dnu) under the constructed random finite counting-measure law equals exp(r * (integral exp(-f) dmu - 1)). No boundedness or integrability premise on f under mu is required.",
+      "physical_scope": "A transform identity for the constructed finite-count Poisson law. It does not identify arbitrary laws uniquely, construct an infinite-volume process, supply a geometric volume adapter, or establish experimental agreement.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct expectation theorem under explicit measure and mark hypotheses; no unproved physical conclusion is supplied as a premise and no broader capstone is claimed."
+    },
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple",
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+      "classification": "mathematical_theorem",
+      "mathematical_scope": "For a measurable space X with MeasurableEq X, a probability placement measure mu with zero singleton masses, and any r >= 0, almost every sample under spatialLaw r mu simultaneously satisfies sampleCountingMeasure omega {x} <= 1 for every x.",
+      "physical_scope": "Simplicity of this finite-count sampling model on its sample space. The statement does not assume or prove measurability of the uncountable simplicity predicate on the whole Giry space, an arbitrary infinite-spacetime process, or curved-spacetime reconstruction.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "A proved almost-sure property of the constructed samples under the explicit measurable-equality and zero-singleton-mass hypotheses; no unrestricted physical existence assertion is made."
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+      "classification": "model_theorem",
+      "mathematical_scope": "For every rho : NNReal and every g in the defined PoincareGroup, pushing forward each measure by poincarePoint g and then pushing forward the whole-space countingMeasureLaw rho leaves that probability law unchanged. The point action is x -> a + Lambda x, with Lambda in the proper orthochronous restricted Lorentz group.",
+      "physical_scope": "Law invariance of the constructed locally finite random measure on flat R^4 under the defined proper orthochronous affine action. It does not cover parity/time reversal, assert a causal-order embedding, identify the legacy opaque sprinkling interface, or establish a physical spacetime ontology.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct invariance theorem for the explicitly constructed probability law and group action; no assumed invariance or broad physical capstone needs an unconditional companion."
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+      "classification": "model_theorem",
+      "mathematical_scope": "For every rho : NNReal, almost surely under the constructed samplingLaw rho, both sampleMeasure count divided by volume and distinctCount divided by volume on growingCube n converge to rho as n tends to infinity. These are the fixed closed coordinate cubes [-(n+1), n+1]^4, with four-volume 16*(n+1)^4.",
+      "physical_scope": "Density recovery for this flat four-dimensional Poisson model along this deterministic cube sequence. It does not establish limits for adaptive/random windows, arbitrary exhaustion sequences or curved manifolds, nor a measured physical sprinkling density.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "The almost-sure certificate is proved from the model, not assumed as an input. The theorem asserts only this specified window sequence and has no missing broader-capstone companion obligation."
+    },
+    {
+      "name": "PhysProof.Bridge.InformationMassGap.ofGap_correlationBound",
+      "module": "PhysProof.Bridge.QuantumInfoBridge",
+      "classification": "exact_calculation",
+      "mathematical_scope": "For real Delta and r, explicitly assuming hDelta : 0 < Delta, the constructor InformationMassGap.ofGap Delta hDelta chooses prefactor 1, and its defined correlationBound r equals Real.exp (-Delta * r). The variable r is an arbitrary real number; the theorem assumes no nonnegative-distance condition.",
+      "physical_scope": "This is an identity for a chosen exponential envelope, not a correlation estimate for a physical system. The structure contains no Hamiltonian, Hilbert space, QFT or regional correlation observable. Positivity of Delta is supplied; neither a physical mass gap, exponential clustering nor an area law is derived.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct constructor evaluation with its positive-parameter premise retained. No unrestricted physical mass-gap result is claimed, so adding an unconditional physical companion to this identity would misstate its purpose."
+    },
+    {
+      "name": "PhysProof.it_from_bit",
+      "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+      "classification": "model_theorem",
+      "mathematical_scope": "For spec : List Nat and fuel : Nat with (encodeUnary spec).length * 25 + 1200 <= fuel, existence of Delta : Nat satisfying FiniteSpectrumHasGap spec Delta is equivalent to bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]. The gap predicate requires 0 in the list, Delta >= 2, every listed energy either 0 or >= Delta, and at least one listed energy >= Delta.",
+      "physical_scope": "Correctness of a concrete finite-list, unary-encoded gap detector in the formal Brainfuck interpreter. It establishes no gap for a Hamiltonian or quantum field theory, no decision procedure for infinite spectra, and no general claim that physical reality derives from information.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "A proved finite-model biconditional with an explicit sufficient fuel bound. Its gap condition is decided rather than supplied as a hypothesis; no unconstructed physical capstone is promised."
+    }
+  ],
+  "source_reviews": [
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_laplace",
+      "verdict": "scope-accurate with proposed explicit qualifications",
+      "statement": "theorem countingMeasureLaw_laplace (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ]\n    (f : X → ℝ) (hf : Measurable f) (hpos : ∀ x, 0 ≤ f x) :\n    (∫ ν : FiniteMeasure X, Real.exp (-(∫ x, f x ∂(ν : Measure X)))\n      ∂countingMeasureLaw r μ) =\n      Real.exp ((r : ℝ) * ((∫ x, Real.exp (-f x) ∂μ) - 1))",
+      "assumptions": [
+        "X : Type u with MeasurableSpace X.",
+        "r : NNReal (zero intensity is allowed).",
+        "mu : Measure X with IsProbabilityMeasure mu.",
+        "f : X -> R, Measurable f, and forall x, 0 <= f x.",
+        "The law is the pushforward of Poisson sample size times an independent iid placement sequence, retaining the first N positions with multiplicity."
+      ],
+      "source_refs": [
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+          "line_start": 197,
+          "line_end": 201,
+          "purpose": "exact theorem statement",
+          "sha256": "f35bbab68eb35cb6c95cdfbf2fc74534467df5605ffaaf26a6c6da72c6d40641"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+          "line_start": 58,
+          "line_end": 69,
+          "purpose": "iid placement and spatialLaw definitions",
+          "sha256": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean",
+          "line_start": 55,
+          "line_end": 56,
+          "purpose": "finite sum of Dirac measures",
+          "sha256": "842b49adf074837ac74dac36c37daa8d064952b59452193a943e10c704980ca2"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean",
+          "line_start": 120,
+          "line_end": 122,
+          "purpose": "finite-measure pushforward law",
+          "sha256": "842b49adf074837ac74dac36c37daa8d064952b59452193a943e10c704980ca2"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+          "line_start": 25,
+          "line_end": 38,
+          "purpose": "totalized integral and finite-sample integrability boundary",
+          "sha256": "f35bbab68eb35cb6c95cdfbf2fc74534467df5605ffaaf26a6c6da72c6d40641"
+        }
+      ],
+      "compiled_observation": {
+        "kind": "theorem",
+        "typeHash": "7aa852c107dfdebc3682df3ac55994a04396d6d2d644f3ae5459c4961747cc73",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonstandardAxioms": [],
+        "reachableSorry": false,
+        "unsafe": false,
+        "partial": false,
+        "rawOffset": 252987360
+      },
+      "raw_declaration_line_sha256": "10c432d22d80b17670ead6ffd14c1bb25c1afeb223b0082f18fe197ba5f578ab",
+      "gemini_type_hash_matches_snapshot": true,
+      "gemini_source_hash_matches_fixed_object": true,
+      "external_checker_acceptance": "not established by this scope review"
+    },
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple",
+      "verdict": "scope-accurate with proposed explicit qualifications",
+      "statement": "theorem spatialLaw_ae_simple (r : ℝ≥0) (μ : Measure X)\n    [IsProbabilityMeasure μ] [NullSingletonClass μ] :\n    ∀ᵐ ω ∂spatialLaw r μ, ∀ x, sampleCountingMeasure ω {x} ≤ 1",
+      "assumptions": [
+        "X : Type u with MeasurableSpace X and MeasurableEq X (measurable equality/diagonal).",
+        "r : NNReal.",
+        "mu : Measure X with IsProbabilityMeasure mu and NullSingletonClass mu.",
+        "The simultaneous forall x quantifier is inside the almost-everywhere sample assertion.",
+        "NullSingletonClass is the exact formal hypothesis; no stronger general measure-atom assumption is silently added."
+      ],
+      "source_refs": [
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+          "line_start": 113,
+          "line_end": 115,
+          "purpose": "exact theorem statement",
+          "sha256": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+          "line_start": 54,
+          "line_end": 58,
+          "purpose": "ambient measurable-equality typeclass and zero singleton masses",
+          "sha256": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean",
+          "line_start": 55,
+          "line_end": 56,
+          "purpose": "multiplicity-retaining counting measure",
+          "sha256": "842b49adf074837ac74dac36c37daa8d064952b59452193a943e10c704980ca2"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+          "line_start": 25,
+          "line_end": 33,
+          "purpose": "sample-space scope, no Giry simplicity measurability premise",
+          "sha256": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484"
+        }
+      ],
+      "compiled_observation": {
+        "kind": "theorem",
+        "typeHash": "1da75fa14debdf9b4c1042f2ed7e5efa1f1e93f683fd32c8edc4714a254e3b40",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonstandardAxioms": [],
+        "reachableSorry": false,
+        "unsafe": false,
+        "partial": false,
+        "rawOffset": 253334319
+      },
+      "raw_declaration_line_sha256": "98d7e1b7d2de3212472a87447a70c644c031be06bce4ddd1e80a7ea754e3fab4",
+      "gemini_type_hash_matches_snapshot": true,
+      "gemini_source_hash_matches_fixed_object": true,
+      "external_checker_acceptance": "not established by this scope review"
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+      "verdict": "scope-accurate with proposed explicit qualifications",
+      "statement": "theorem countingMeasureLaw_poincare (ρ : ℝ≥0) (g : PoincareGroup) :\n    (countingMeasureLaw ρ).map (fun ν : Measure Spacetime => ν.map (poincarePoint g)) =\n      countingMeasureLaw ρ",
+      "assumptions": [
+        "rho : NNReal, including rho = 0.",
+        "g : PoincareGroup = MinkowskiSpace x RestrictedLorentzGroup, with semidirect multiplication.",
+        "RestrictedLorentzGroup matrices preserve the Minkowski metric, have determinant 1, and satisfy Lambda(0,0) > 0.",
+        "Spacetime is EuclideanSpace R (Fin 4) as a measurable/topological carrier; its ordinary four-volume is preserved by this action.",
+        "countingMeasureLaw is the pushforward of the countable independent-shell sampling law under the sum of shell counting measures."
+      ],
+      "source_refs": [
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+          "line_start": 212,
+          "line_end": 214,
+          "purpose": "exact theorem statement",
+          "sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+          "line_start": 185,
+          "line_end": 209,
+          "purpose": "point action and earned volume preservation",
+          "sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+          "line_start": 124,
+          "line_end": 140,
+          "purpose": "Minkowski carrier and restricted Lorentz group definition",
+          "sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+          "line_start": 331,
+          "line_end": 336,
+          "purpose": "Poincare semidirect product",
+          "sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+          "line_start": 124,
+          "line_end": 143,
+          "purpose": "sampling law and measure sum",
+          "sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+          "line_start": 225,
+          "line_end": 226,
+          "purpose": "whole-space law",
+          "sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785"
+        }
+      ],
+      "compiled_observation": {
+        "kind": "theorem",
+        "typeHash": "e8d25bef1aed2a5d07940ddb5a7dc7d6c2be011d14a5c2d5f888d02832ac8417",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonstandardAxioms": [],
+        "reachableSorry": false,
+        "unsafe": false,
+        "partial": false,
+        "rawOffset": 134203766
+      },
+      "raw_declaration_line_sha256": "f93309c894fa85e5ce1124df13d8e5362e12daf8a1e9ea53b86ef31615b3a046",
+      "gemini_type_hash_matches_snapshot": true,
+      "gemini_source_hash_matches_fixed_object": true,
+      "external_checker_acceptance": "not established by this scope review"
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+      "verdict": "scope-accurate with proposed explicit qualifications",
+      "statement": "theorem samplingLaw_ae_cube_density_limit (ρ : ℝ≥0) :\n    ∀ᵐ ω ∂samplingLaw ρ,\n      Tendsto (fun n => (sampleMeasure ω).real (growingCube n) /\n        volume.real (growingCube n)) atTop (𝓝 (ρ : ℝ)) ∧\n      Tendsto (fun n => (distinctCount (growingCube n) ω : ℝ) /\n        volume.real (growingCube n)) atTop (𝓝 (ρ : ℝ))",
+      "assumptions": [
+        "rho : NNReal; no strict positivity premise is required.",
+        "Samples are drawn from the countable independent-shell samplingLaw rho.",
+        "The multiplicity count is the real evaluation of sampleMeasure; distinctCount counts retained distinct locations.",
+        "The window sequence is fixed in advance and has positive volume at every natural index.",
+        "Both convergence assertions hold jointly almost surely; independence of the overlapping growing windows is not a premise."
+      ],
+      "source_refs": [
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+          "line_start": 140,
+          "line_end": 145,
+          "purpose": "exact theorem statement",
+          "sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+          "line_start": 20,
+          "line_end": 32,
+          "purpose": "fixed-window and non-adaptive scope",
+          "sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+          "line_start": 126,
+          "line_end": 137,
+          "purpose": "joint all-tail bound used by the theorem",
+          "sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+          "line_start": 265,
+          "line_end": 272,
+          "purpose": "actual growing cube definition",
+          "sha256": "dcba41d7963280652f3941a77b8b7384be0e9d3fb8c0603cf1acc6a4027ae6f8"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+          "line_start": 305,
+          "line_end": 330,
+          "purpose": "volume and positivity",
+          "sha256": "dcba41d7963280652f3941a77b8b7384be0e9d3fb8c0603cf1acc6a4027ae6f8"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+          "line_start": 124,
+          "line_end": 143,
+          "purpose": "sampling law and sample measure",
+          "sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785"
+        }
+      ],
+      "compiled_observation": {
+        "kind": "theorem",
+        "typeHash": "0a7e87486176ff8c9a653761eba67ff3a8d5fbea1e424ee703d70eb8fdbcb081",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonstandardAxioms": [],
+        "reachableSorry": false,
+        "unsafe": false,
+        "partial": false,
+        "rawOffset": 133334557
+      },
+      "raw_declaration_line_sha256": "9098bcffb87ac491f531ed726e65355e83ddca6383e181ab429008a6c989f9fe",
+      "gemini_type_hash_matches_snapshot": true,
+      "gemini_source_hash_matches_fixed_object": true,
+      "external_checker_acceptance": "not established by this scope review"
+    },
+    {
+      "name": "PhysProof.Bridge.InformationMassGap.ofGap_correlationBound",
+      "verdict": "scope-accurate with proposed explicit qualifications",
+      "statement": "theorem InformationMassGap.ofGap_correlationBound (Δ : ℝ) (hΔ : 0 < Δ) (r : ℝ) :\n    (InformationMassGap.ofGap Δ hΔ).correlationBound r = Real.exp (-Δ * r)",
+      "assumptions": [
+        "Delta : R and an explicit proof hDelta : 0 < Delta.",
+        "r : R without any additional sign restriction.",
+        "InformationMassGap.ofGap sets gap = Delta and prefactor = 1.",
+        "correlationBound reads prefactor * exp(-gap*r); it does not use the separate decayRate field.",
+        "There is no HasMassGap H Delta hypothesis or conclusion and no field tying the numbers to a physical system."
+      ],
+      "source_refs": [
+        {
+          "path": "PhysProof/Bridge/QuantumInfoBridge.lean",
+          "line_start": 254,
+          "line_end": 255,
+          "purpose": "exact theorem statement",
+          "sha256": "62ae710d70379f958b78a7ccdcbfb4eb0428db96215cface69ae5c5980fe92d5"
+        },
+        {
+          "path": "PhysProof/Bridge/QuantumInfoBridge.lean",
+          "line_start": 200,
+          "line_end": 215,
+          "purpose": "structure and numerical exponential definition",
+          "sha256": "62ae710d70379f958b78a7ccdcbfb4eb0428db96215cface69ae5c5980fe92d5"
+        },
+        {
+          "path": "PhysProof/Bridge/QuantumInfoBridge.lean",
+          "line_start": 232,
+          "line_end": 248,
+          "purpose": "explicit inhabitation/scope warning and chosen unit prefactor",
+          "sha256": "62ae710d70379f958b78a7ccdcbfb4eb0428db96215cface69ae5c5980fe92d5"
+        }
+      ],
+      "compiled_observation": {
+        "kind": "theorem",
+        "typeHash": "52cd144ea6a01da7a5a13f7ca10fa40b4ff7ccb7f0b8d170d96882e4e65b07d5",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonstandardAxioms": [],
+        "reachableSorry": false,
+        "unsafe": false,
+        "partial": false,
+        "rawOffset": 214285462
+      },
+      "raw_declaration_line_sha256": "f466de2f08e4fe104169b131a28f82ccff234ceec2e09c3d0afad73ecdc65231",
+      "gemini_type_hash_matches_snapshot": true,
+      "gemini_source_hash_matches_fixed_object": true,
+      "external_checker_acceptance": "not established by this scope review"
+    },
+    {
+      "name": "PhysProof.it_from_bit",
+      "verdict": "scope-accurate with proposed explicit qualifications",
+      "statement": "theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)\n    (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel) :\n    (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔\n    bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =\n      some [1]",
+      "assumptions": [
+        "FiniteSpectrum is exactly List Nat, not an arbitrary operator spectrum.",
+        "fuel is a natural number satisfying the explicit linear bound in the unary input length.",
+        "encodeUnary represents presence/absence of each natural level through max(spec); the output is the one-byte list [1].",
+        "The propositional gap includes a ground level, a nontrivial integer gap Delta >= 2, and an excited level.",
+        "No physical Hamiltonian, continuum limit, apparatus measurement or empirical calibration occurs in the theorem type."
+      ],
+      "source_refs": [
+        {
+          "path": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+          "line_start": 322,
+          "line_end": 326,
+          "purpose": "exact theorem statement",
+          "sha256": "04e82b1519ea7bfaa1aa295f14093e31c9a8d25fa24c052ebd31af4148938dca"
+        },
+        {
+          "path": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+          "line_start": 172,
+          "line_end": 174,
+          "purpose": "finite spectrum type alias",
+          "sha256": "4305c71fc7e1ebadec512bfdde142760eca590c0e9b57c490e30aff6a9fdb34d"
+        },
+        {
+          "path": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+          "line_start": 196,
+          "line_end": 204,
+          "purpose": "Boolean finite-gap test",
+          "sha256": "4305c71fc7e1ebadec512bfdde142760eca590c0e9b57c490e30aff6a9fdb34d"
+        },
+        {
+          "path": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+          "line_start": 207,
+          "line_end": 221,
+          "purpose": "unary encoding",
+          "sha256": "4305c71fc7e1ebadec512bfdde142760eca590c0e9b57c490e30aff6a9fdb34d"
+        },
+        {
+          "path": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+          "line_start": 141,
+          "line_end": 154,
+          "purpose": "exact propositional finite-gap definition",
+          "sha256": "04e82b1519ea7bfaa1aa295f14093e31c9a8d25fa24c052ebd31af4148938dca"
+        }
+      ],
+      "compiled_observation": {
+        "kind": "theorem",
+        "typeHash": "5e4beb618dd1651fb560332c0772530f5cae43f5ef5dfcbd5380c936dbf8ceca",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonstandardAxioms": [],
+        "reachableSorry": false,
+        "unsafe": false,
+        "partial": false,
+        "rawOffset": 26085412
+      },
+      "raw_declaration_line_sha256": "9782f9617dc976a04872579fd1444ee465f34803a4bea509d12d6fd6b0ef92ff",
+      "gemini_type_hash_matches_snapshot": true,
+      "gemini_source_hash_matches_fixed_object": true,
+      "external_checker_acceptance": "not established by this scope review"
+    }
+  ],
+  "required_editorial_qualifications": [
+    "Use zero singleton masses (NullSingletonClass) as the exact noncollision hypothesis, rather than silently strengthening it to general nonatomicity.",
+    "The Poincare action is proper orthochronous, excluding parity and time reversal.",
+    "The exponential-envelope identity assumes a positive numerical parameter; it proves no physical gap or correlation law.",
+    "it_from_bit is finite-list program correctness with an explicit fuel bound, not an unrestricted physics thesis."
+  ]
+}

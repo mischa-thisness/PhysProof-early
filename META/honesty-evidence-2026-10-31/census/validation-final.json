@@ -1,0 +1,90 @@
+{
+  "all_passed": true,
+  "base_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/test-axiom-census-cache.py"
+      ],
+      "elapsed_seconds": 0.8959121704101562,
+      "exit_code": 0,
+      "log": "META/honesty-evidence-2026-10-31/census/final-cache.log",
+      "log_sha256": "0f6a10f15c2f5a91984c6a4a28461ad2c779f91d68b396c111e5aa743c416bba",
+      "name": "cache"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-honesty-evidence.py"
+      ],
+      "elapsed_seconds": 4.142839193344116,
+      "exit_code": 0,
+      "log": "META/honesty-evidence-2026-10-31/census/final-honesty.log",
+      "log_sha256": "01d90393cac2e9212f6e40d11791c325438e2861eb4261f82d225fe14ef59695",
+      "name": "honesty"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-census-contract-root-module.py"
+      ],
+      "elapsed_seconds": 0.20490384101867676,
+      "exit_code": 0,
+      "log": "META/honesty-evidence-2026-10-31/census/final-root-module.log",
+      "log_sha256": "c859a76eae3998c85702cebf412de42e10bebfa68353aeb50b753c823230b4a1",
+      "name": "root-module"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/axiom-closure-census.py",
+        "scripts/classify-proof-kind.py",
+        "scripts/genuine-closure-check.py",
+        "scripts/_honesty_binding.py",
+        "tests/test-axiom-census-cache.py",
+        "tests/test-census-contract-root-module.py",
+        "tests/test-honesty-evidence.py"
+      ],
+      "elapsed_seconds": 0.12052416801452637,
+      "exit_code": 0,
+      "log": "META/honesty-evidence-2026-10-31/census/final-syntax.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "syntax"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/axiom-closure-census.py",
+        "scripts/classify-proof-kind.py",
+        "scripts/genuine-closure-check.py",
+        "scripts/_honesty_binding.py",
+        "tests/test-axiom-census-cache.py",
+        "tests/test-census-contract-root-module.py",
+        "tests/test-honesty-evidence.py"
+      ],
+      "elapsed_seconds": 0.031517744064331055,
+      "exit_code": 0,
+      "log": "META/honesty-evidence-2026-10-31/census/final-diff-whitespace.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "diff-whitespace"
+    }
+  ],
+  "production_census_receipt": "META/honesty-evidence-2026-10-31/census/production-attempt-3/receipt.json",
+  "production_scope": "1,061 modules, 62,475 compiled declarations; stable content but unverified copied-cache source/ilean freshness; no independent source rebuild or kernel acceptance claimed",
+  "source_sha256": {
+    "scripts/_honesty_binding.py": "e6eb2ac3e55871aa053b3ac462a691445b853649abc8fec0a23dc6e92425c565",
+    "scripts/axiom-closure-census.py": "f04c00f57f0c40c8aead4ca3f7117002b04d204d074c00bf9116e29cf667d38a",
+    "scripts/classify-proof-kind.py": "441e8d626cca1b584fb547cf8b37a2ac8d48e3ab3584ae8bfec8eac21d7516cc",
+    "scripts/genuine-closure-check.py": "65ab4586f7d76c13e1d8a2532d95ee3f0bbf76c743af08c1f916e6650ed3d39a",
+    "tests/test-axiom-census-cache.py": "7295e20c57b0506248a19b7f8bb53b287edb35279695e95772c0d04338c15c9b",
+    "tests/test-census-contract-root-module.py": "cb729f92053e8af0f98d24e83b31c1f78b8c401579821cd621e03cdcfe17611a",
+    "tests/test-honesty-evidence.py": "011e6b8875f3867ac1b6c9d19d9a27c6cd71ef181c17a9b6ab84cd5c62ed43a1"
+  },
+  "task": "honesty-evidence-2026-10-31"
+}

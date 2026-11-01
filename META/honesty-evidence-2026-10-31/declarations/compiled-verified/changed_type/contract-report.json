@@ -1,0 +1,111 @@
+{
+  "baseline_required": false,
+  "comparison": {
+    "added": [],
+    "changes": [
+      {
+        "changes": {
+          "typeConstants": {
+            "new": [
+              "True",
+              "Eq",
+              "Nat",
+              "PhysProof.CompiledHonesty.bound"
+            ],
+            "old": [
+              "Eq",
+              "Nat",
+              "PhysProof.CompiledHonesty.bound"
+            ]
+          },
+          "typeHash": {
+            "new": "4e471b2b95dd51a0fb1fc8e4e7ccfb57de68d19a3b126a4cf4231ce983dd0db8",
+            "old": "ece2073b06ad34bea9d2b540ae46f838146d9733031ab5ee39efa6b90b1dcbc6"
+          },
+          "valueConstants": {
+            "new": [
+              "True",
+              "rfl",
+              "Nat",
+              "PhysProof.CompiledHonesty.bound"
+            ],
+            "old": [
+              "rfl",
+              "Nat",
+              "PhysProof.CompiledHonesty.bound"
+            ]
+          }
+        },
+        "name": "PhysProof.CompiledHonesty.surface"
+      }
+    ],
+    "definition_influence": {},
+    "external_definition_boundary": "Upstream definitions are not expanded; changed toolchain/dependency pins require review.",
+    "ledger_complete": true,
+    "ledger_rows": 5,
+    "new_count": 5,
+    "old_count": 5,
+    "paired": 5,
+    "public_review_candidates": [
+      "PhysProof.CompiledHonesty.surface"
+    ],
+    "public_review_scope": "Includes unrecognized generated public helpers; no heuristic exemption or claim of logical weakening.",
+    "raw_type_deltas": [
+      "PhysProof.CompiledHonesty.surface"
+    ],
+    "removed": []
+  },
+  "contracts": [
+    {
+      "axioms": [],
+      "classification": "mathematical_theorem",
+      "companion": "PhysProof.CompiledHonesty.surface_unconditional",
+      "companion_axioms": [],
+      "companion_required": true,
+      "companion_type_sha256": "8ade4b42196edc3a8db53b5e8dba2c0668dba56b9b3cb2627e72c7530bdea3ff",
+      "definition_closure": {
+        "external_constants": [
+          "Eq",
+          "Nat",
+          "OfNat.ofNat",
+          "True",
+          "instOfNatNat"
+        ],
+        "project_declarations": [
+          "PhysProof.CompiledHonesty.bound",
+          "PhysProof.CompiledHonesty.surface"
+        ],
+        "sha256": "4f84c984731e4cdead437da9173681688398a999e0e11ab54da87beed548e56a"
+      },
+      "definition_closure_sha256": "4f84c984731e4cdead437da9173681688398a999e0e11ab54da87beed548e56a",
+      "name": "PhysProof.CompiledHonesty.surface",
+      "semantic_review_needed": true,
+      "status": "review_required",
+      "type_sha256": "4e471b2b95dd51a0fb1fc8e4e7ccfb57de68d19a3b126a4cf4231ce983dd0db8",
+      "violations": []
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "declarations": 5
+  },
+  "human_approval": false,
+  "kind": "proof-declaration-audit",
+  "passed": false,
+  "schema_version": 1,
+  "scientific_truth_established": false,
+  "selected_theorems": [
+    "PhysProof.CompiledHonesty.surface"
+  ],
+  "semantic_review_needed": true,
+  "source": {
+    "fixture_only": true,
+    "input_sha256": "daffa7359a2d1454518105964980eade0eb5383559ccbe96a9fd791120e43737",
+    "manifest_sha256": null,
+    "toolchain_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "status": "review_required",
+  "trust_boundary": "Compiler-imported metadata, not kernel replay. Structural deltas require interpretation; scientific truth is not established.",
+  "unknown_reasons": [],
+  "violations": []
+}

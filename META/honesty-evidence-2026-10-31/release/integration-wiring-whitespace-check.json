@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "embedded-patch-source-whitespace-control",
+  "passed": true,
+  "base_commit": "6e341a1436d059a9c86ec545f910422becbad5ae",
+  "patch_sha256": "714492ba368b3462a2a43c8a0545a0f48ac050225d4798d11545d4ef3c65db0e",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "add",
+        "--",
+        "scripts/verify-checkout.py",
+        "Makefile",
+        ".build.yml"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/release/integration-wiring.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/release/integration-wiring.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/verify-checkout.py",
+        "Makefile",
+        ".build.yml"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "baseline_staged_in_fixture": true,
+  "proposed_source_sha256": {
+    "scripts/verify-checkout.py": "b96fa54ed57d1d6cada28b32c2dac3f77814db09d25df7dbd7f92ce112439eae",
+    "Makefile": "23383dd16d5e6d8575802ff3c4429e91db6681a56f198aeea2115ebabf4a88cb",
+    ".build.yml": "3892d4c5e4324f5f0c7d3fb540b2226fd32931158ce44f4c61d02bc0464c3e32"
+  },
+  "actual_owner_files_unchanged": true,
+  "original_patch_unchanged": true,
+  "frozen_validator_unchanged": true,
+  "scope": "Temporary extracted fixture only; checks actual proposed source additions against a staged exact-base index. No attributes suppress whitespace checks in the fixture.",
+  "builds_executed": false,
+  "finished_at": "2026-11-01T02:30:07.844403+00:00"
+}

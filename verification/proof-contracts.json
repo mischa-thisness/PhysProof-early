@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "policy": "Record mathematical scope without claiming empirical validation. Exact-name companions are required only when this contract says so. Structural changes require a separate hash-bound review; kernel acceptance is not that review.",
+  "contracts": [
+    {
+      "name": "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+      "module": "PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "classification": "exact_calculation",
+      "mathematical_scope": "Evaluates analyticAlpha (3/4) (1/4) 2 = 7/19 in the defined rational trajectory.",
+      "physical_scope": "This theorem alone establishes neither ODE uniqueness nor experimental agreement; empirical validation is not applicable to the exact arithmetic claim.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct exact evaluation; no supplied conclusion is being repackaged as an unconditional physical existence claim."
+    },
+    {
+      "name": "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+      "module": "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+      "classification": "model_conditional",
+      "mathematical_scope": "For a finite spectral model with nonnegative normalized populations and nonnegative energies, positive hbar, nonnegative time and zero actual complex overlap, pi*hbar/2 <= meanEnergy p E * t.",
+      "physical_scope": "Finite fixed-spectrum isolated evolution only. No continuum or general QFT speed-limit claim or empirical calibration follows.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "The normalized finite-spectrum and orthogonality premises define this explicitly conditional model theorem; the contract does not promise an unrestricted physical capstone."
+    },
+    {
+      "name": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+      "module": "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+      "classification": "model_theorem",
+      "mathematical_scope": "The defined operational unassisted identity-qubit capacity equals one bit per qubit, allowing arbitrary block density states and collective POVMs with vanishing average decoding error.",
+      "physical_scope": "The ideal identity-channel model only; no noisy-channel, entanglement-assisted or apparatus-performance claim.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "A proved capacity of the explicitly defined ideal model; no broader experimental or unconstructed channel claim is asserted."
+    },
+    {
+      "name": "PhysProof.SpecialUnitarySphere.firstColumn_surjective",
+      "module": "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+      "classification": "mathematical_theorem",
+      "mathematical_scope": "For every natural n, the first-column map from SU(n+2) to the unit sphere in complex dimension n+2 is surjective.",
+      "physical_scope": "Pure finite-dimensional mathematics. It asserts neither the SU(1) case nor existence of a global continuous section; empirical validation is not applicable.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct surjectivity theorem with its dimension stated; no conditional capstone projection or physical existence assertion."
+    },
+    {
+      "name": "PhysProof.WilsonTransferL2.transfer_isPositive",
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+      "classification": "model_theorem",
+      "mathematical_scope": "For natural N, reflection direction nu in Fin 4 and beta >= 0, the constructed unnormalized Wilson integral operator on complex L2 of half-link configurations with normalized product Haar measure on the four-dimensional side-four torus is positive in Mathlib's bounded-operator sense.",
+      "physical_scope": "Finite lattice operator positivity only. No continuum or thermodynamic limit, physical time-evolution identification, uniform spectral gap or Yang-Mills mass-gap theorem is established.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "The operator and its positivity are constructed from the finite Wilson model; positivity is not supplied as a premise. The explicit nonnegative-coupling restriction defines this model theorem."
+    },
+    {
+      "name": "PhysProof.WilsonTransferSquareRoot.doubledWeightEven_scalarPairing_eq_tsum_sq",
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+      "classification": "model_theorem",
+      "mathematical_scope": "For natural N,d,m with m nonzero, nu in Fin d, beta >= 0 and a real bounded measurable observable F on HalfConfigEven, the scalar self-pairing for doubledWeightEven on the side-2m finite torus equals the stated convergent infinite sum of squares of evenTorusReflectionFeatureCoeff.",
+      "physical_scope": "This is a finite-torus link-reflection Gram factorization. It is not an operator square-root theorem, a continuum reconstruction or a positive mass-gap result.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "The sum-of-squares identity is proved for the defined measure and kernel under bounded measurability; its conclusion is not assumed. No unrestricted physical capstone is promised."
+    },
+    {
+      "name": "PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos",
+      "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+      "classification": "model_theorem",
+      "mathematical_scope": "For beta > 0, a site on the four-dimensional side-four torus, distinct coordinate directions and each rectangle extent in exactly {0,1,2,4}, the SU(2) Wilson rectangle expectation wilsonW is strictly positive.",
+      "physical_scope": "Finite side-four SU(2) expectations only. This does not cover arbitrary dyadic extents, infinite volume, continuum limits, confinement or a mass gap. The zero-coupling counterexample and a positive-coupling concrete instance are present in the source.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "The actual finite Wilson measure supplies the reflection inequalities; positivity is not a supplied premise. The finite extent and positive-coupling restrictions are explicit."
+    },
+    {
+      "name": "PhysProof.Constructive.transferMatrix_kernel_real_pos",
+      "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+      "classification": "elementary_sanity_check",
+      "mathematical_scope": "For any real beta, real-valued temporal action and finite configurations U,V of the stated type, Real.exp (-beta * temporalAction U V) is strictly positive.",
+      "physical_scope": "Elementary pointwise positivity of a real exponential. It does not prove positivity of an integral operator, self-adjointness, a transfer semigroup or a spectral gap.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct application of Real.exp_pos; no conclusion is assumed. The narrowly stated arithmetic fact needs no unconditional companion and is not promoted to a physical construction."
+    },
+    {
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classification": "mathematical_theorem",
+      "companion": null,
+      "companion_reason": "Direct positivity of a fixed explicit matrix, not positivity assumed as a premise or a repackaged existence capstone.",
+      "companion_required": false,
+      "mathematical_scope": "The fixed 8-by-8 real matrix obtained by casting the actual integer Bourbaki E8 Cartan matrix is positive definite: it is Hermitian and its quadratic form is strictly positive on every nonzero real vector.",
+      "module": "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+      "name": "PhysProof.E8CartanGeometry.positive_definite",
+      "physical_scope": "Finite real linear algebra only. This theorem alone constructs neither a 248-dimensional Lie algebra nor a compact E8 group and makes no physical gauge-symmetry or empirical claim."
+    },
+    {
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classification": "mathematical_theorem",
+      "companion": null,
+      "companion_reason": "The concrete algebra earns semisimplicity from proved geometry and center results; no conclusion is assumed, so an unconditional companion is not required.",
+      "companion_required": false,
+      "mathematical_scope": "The particular real matrix Lie algebra E8GeckConstruction.Algebra generated by Geck construction from the proved E8 root system is semisimple. Mathlib IsSemisimple states that its atomic Lie ideals span the whole algebra, are independent and are nonabelian.",
+      "module": "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+      "name": "PhysProof.E8GeckKillingForm.isSemisimple",
+      "physical_scope": "Pure algebra about the constructed split real matrix algebra. The theorem alone asserts neither the whole algebra dimension, a compact real form, a compact group nor any physical E8 identification."
+    },
+    {
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classification": "mathematical_theorem",
+      "companion": null,
+      "companion_reason": "A proved simplicity theorem for a named concrete algebra, rather than a conditional projection from an assumed simplicity property.",
+      "companion_required": false,
+      "mathematical_scope": "The fixed split real Lie algebra E8GeckConstruction.Algebra is simple in Mathlib sense: every Lie ideal is bottom or top, and the Lie bracket is nonabelian.",
+      "module": "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
+      "name": "PhysProof.E8GeckSimplicity.isSimple",
+      "physical_scope": "Pure algebra concerning the actual split real construction. It is not a statement about a compact group, an arbitrary Lie algebra called E8, a physical unification model or experimental evidence."
+    },
+    {
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classification": "mathematical_theorem",
+      "companion": null,
+      "companion_reason": "Ordinary universal normal-subgroup theorem with normality explicitly stated. It neither promises a dichotomy for arbitrary nonnormal subgroups nor repackages an assumed dichotomy, so no unconditional companion is required.",
+      "companion_required": false,
+      "mathematical_scope": "For every subgroup N of Carrier, if N is normal then N is bottom or top. Carrier is the identity component of the bracket-preserving continuous-linear automorphism group of the constructed compact real E8 algebra. No closedness or connectedness hypothesis on N is required.",
+      "module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+      "name": "PhysProof.E8GeckCompactSimple.normal_control",
+      "physical_scope": "Abstract subgroup simplicity of this explicitly constructed mathematical carrier. It makes no identification with the older opaque E8 or LieAlgebraOf placeholders and no claim about a physical gauge group or observations."
+    },
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_laplace",
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+      "classification": "mathematical_theorem",
+      "mathematical_scope": "For any measurable space X, probability placement measure mu, finite nonnegative intensity r, and measurable f : X -> R with f(x) >= 0, the expectation of exp(- integral f dnu) under the constructed random finite counting-measure law equals exp(r * (integral exp(-f) dmu - 1)). No boundedness or integrability premise on f under mu is required.",
+      "physical_scope": "A transform identity for the constructed finite-count Poisson law. It does not identify arbitrary laws uniquely, construct an infinite-volume process, supply a geometric volume adapter, or establish experimental agreement.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct expectation theorem under explicit measure and mark hypotheses; no unproved physical conclusion is supplied as a premise and no broader capstone is claimed."
+    },
+    {
+      "name": "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple",
+      "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+      "classification": "mathematical_theorem",
+      "mathematical_scope": "For a measurable space X with MeasurableEq X, a probability placement measure mu with zero singleton masses, and any r >= 0, almost every sample under spatialLaw r mu simultaneously satisfies sampleCountingMeasure omega {x} <= 1 for every x.",
+      "physical_scope": "Simplicity of this finite-count sampling model on its sample space. The statement does not assume or prove measurability of the uncountable simplicity predicate on the whole Giry space, an arbitrary infinite-spacetime process, or curved-spacetime reconstruction.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "A proved almost-sure property of the constructed samples under the explicit measurable-equality and zero-singleton-mass hypotheses; no unrestricted physical existence assertion is made."
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+      "classification": "model_theorem",
+      "mathematical_scope": "For every rho : NNReal and every g in the defined PoincareGroup, pushing forward each measure by poincarePoint g and then pushing forward the whole-space countingMeasureLaw rho leaves that probability law unchanged. The point action is x -> a + Lambda x, with Lambda in the proper orthochronous restricted Lorentz group.",
+      "physical_scope": "Law invariance of the constructed locally finite random measure on flat R^4 under the defined proper orthochronous affine action. It does not cover parity/time reversal, assert a causal-order embedding, identify the legacy opaque sprinkling interface, or establish a physical spacetime ontology.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct invariance theorem for the explicitly constructed probability law and group action; no assumed invariance or broad physical capstone needs an unconditional companion."
+    },
+    {
+      "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+      "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+      "classification": "model_theorem",
+      "mathematical_scope": "For every rho : NNReal, almost surely under the constructed samplingLaw rho, both sampleMeasure count divided by volume and distinctCount divided by volume on growingCube n converge to rho as n tends to infinity. These are the fixed closed coordinate cubes [-(n+1), n+1]^4, with four-volume 16*(n+1)^4.",
+      "physical_scope": "Density recovery for this flat four-dimensional Poisson model along this deterministic cube sequence. It does not establish limits for adaptive/random windows, arbitrary exhaustion sequences or curved manifolds, nor a measured physical sprinkling density.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "The almost-sure certificate is proved from the model, not assumed as an input. The theorem asserts only this specified window sequence and has no missing broader-capstone companion obligation."
+    },
+    {
+      "name": "PhysProof.Bridge.InformationMassGap.ofGap_correlationBound",
+      "module": "PhysProof.Bridge.QuantumInfoBridge",
+      "classification": "exact_calculation",
+      "mathematical_scope": "For real Delta and r, explicitly assuming hDelta : 0 < Delta, the constructor InformationMassGap.ofGap Delta hDelta chooses prefactor 1, and its defined correlationBound r equals Real.exp (-Delta * r). The variable r is an arbitrary real number; the theorem assumes no nonnegative-distance condition.",
+      "physical_scope": "This is an identity for a chosen exponential envelope, not a correlation estimate for a physical system. The structure contains no Hamiltonian, Hilbert space, QFT or regional correlation observable. Positivity of Delta is supplied; neither a physical mass gap, exponential clustering nor an area law is derived.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "Direct constructor evaluation with its positive-parameter premise retained. No unrestricted physical mass-gap result is claimed, so adding an unconditional physical companion to this identity would misstate its purpose."
+    },
+    {
+      "name": "PhysProof.it_from_bit",
+      "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+      "classification": "model_theorem",
+      "mathematical_scope": "For spec : List Nat and fuel : Nat with (encodeUnary spec).length * 25 + 1200 <= fuel, existence of Delta : Nat satisfying FiniteSpectrumHasGap spec Delta is equivalent to bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]. The gap predicate requires 0 in the list, Delta >= 2, every listed energy either 0 or >= Delta, and at least one listed energy >= Delta.",
+      "physical_scope": "Correctness of a concrete finite-list, unary-encoded gap detector in the formal Brainfuck interpreter. It establishes no gap for a Hamiltonian or quantum field theory, no decision procedure for infinite spectra, and no general claim that physical reality derives from information.",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "companion_required": false,
+      "companion": null,
+      "companion_reason": "A proved finite-model biconditional with an explicit sufficient fuel bound. Its gap condition is decided rather than supplied as a hypothesis; no unconstructed physical capstone is promised."
+    }
+  ]
+}
