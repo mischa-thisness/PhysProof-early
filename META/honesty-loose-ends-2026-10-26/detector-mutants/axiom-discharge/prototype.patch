@@ -1,0 +1,682 @@
+--- a/scripts/detect-axiom-discharge.py
++++ b/scripts/detect-axiom-discharge.py
+@@ -17,14 +17,28 @@
+ 
+ Detection strategy
+ ------------------
+-1. Enumerate all axiom declarations in the project (both public and private).
+-2. For each theorem, extract the proof body.
+-3. If the proof's *first token* (first identifier-like word) is the name of
+-   a project axiom, tag the theorem as "axiom-discharged" and record the
+-   axiom name.
+-4. Also flag the `exact <axiom>` / `apply <axiom>` / `by exact <axiom>`
+-   patterns.
+-5. Skip Mathlib axioms — we only care about PhysProof's own axioms.
++1. Enumerate all axiom declarations in the project (public and private)
++   under namespace-qualified names. Comments AND string-literal contents
++   are blanked first, so prose never declares a phantom axiom.
++2. For each proof-bearing declaration (theorem / lemma; def / abbrev /
++   instance only when the declared type is syntactically a proposition;
++   Batteries `alias`) extract the proof body. The signature ends at the
++   first `:=` / `where` at bracket depth 0 (a default-argument binder
++   `(x : T := v)` does not end it) and never runs into the next
++   declaration; the body ends at the next word-bounded declaration keyword.
++3. Peel content-free wrappers: parentheses, type ascription, `show T from`,
++   `id`, `Iff.mp`-style prefix functions, `fun binders =>`, `@`, `.{u}`,
++   projection suffixes (`.mp`, `.1`, …); in tactic mode, leading
++   `intro`/`classical`, `have h := <axiom term>` and a terminal
++   `exact`/`apply`/`refine`/`exact_mod_cast`/`simpa using`.
++4. Flag when the remaining head resolves (Lean namespace/`open` rules, local
++   binders shadow) to a project axiom, or is an anonymous constructor /
++   `And.intro` / `Exists.intro` / structure instance / `where` body whose
++   components are all axiom terms or plain witnesses (literal, `_`, bound
++   variable) with at least one axiom.
++5. A declaration whose head resolves to an already-flagged declaration is
++   flagged too (alias laundering, `"via": "transitive"`), to a fixed point.
++6. Skip Mathlib axioms — we only care about PhysProof's own axioms.
+ 
+ Output: `.axiom-discharge-report.json`
+ 
+@@ -43,18 +57,44 @@
+ from pathlib import Path
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from _lean_decl_re import AXIOM_LINE_RE, DECL_PREFIX, decl_re  # noqa: E402
++from _lean_decl_re import ATTRS, NAME  # noqa: E402
+ 
+ PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
+ REPORT_PATH = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
+ 
+-IDENT_RE = re.compile(r"[A-Za-z_Ͱ-Ͽἀ-῿][\w.Ͱ-Ͽἀ-῿']*")
++IDENT_RE = re.compile(r"[A-Za-z_Ͱ-Ͽἀ-῿][\w.Ͱ-Ͽἀ-῿'!?]*")
+ 
+-# Proof-bearing declaration headers — canonical regex from _lean_decl_re
+-# (covers `private theorem` wrappers like SpectralTheorem.lean's
+-# tendsto_product_tfc, which the old in-file copy skipped).
+-THEOREM_DECL_RE = decl_re("theorem", "lemma")
++# Everything that may precede a declaration keyword on its line.
++_MODS = (r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local|"
++         r"nonrec)[ \t]+)*")
++_PRE = (r"(?:set_option[ \t]+\S+[ \t]+\S+[ \t]+in[ \t]+|"
++        r"open[ \t]+[^\n]*?[ \t]in[ \t]+)*" + ATTRS + _MODS)
++DECL_RE = re.compile(
++    r"^[ \t]*" + _PRE
++    + r"(?P<kind>theorem|lemma|def|abbrev|instance|alias|axiom|opaque|"
++    r"structure|class|inductive)\s+" + NAME)
++PROOF_KINDS = ("theorem", "lemma", "def", "abbrev", "instance", "alias")
++# Lines that end a signature or a proof body. Word-bounded: a body line
++# that begins `instanceP`, `lemmaQ` or `classical_x` does not end it.
++STOP_RE = re.compile(
++    r"^[ \t]*" + _PRE
++    + r"(?:(?:theorem|lemma|def|abbrev|axiom|instance|alias|class|structure|"
++    r"inductive|opaque|example|namespace|section|end|variable|universe|"
++    r"attribute|noncomputable|mutual|assert_no_sorry|assert_not_vacuous|"
++    r"assert_pure_kernel)\b|open\s(?![^\n]*\bin\b)|#\w|/-!|@\[)")
++
++OPEN_BR, CLOSE_BR = "([{⟨⦃", ")]}⟩⦄"
++PROJ_SUFFIX_RE = re.compile(
++    r"^(.+?)((?:\.(?:mp|mpr|symm|left|right|elim|out|val|"
++    r"choose|choose_spec|property|1|2))+)$")
++WRAPPER_FN_RE = re.compile(
++    r"^(?:id|Iff\.mp|Iff\.mpr|Iff\.symm|And\.left|And\.right|Eq\.symm|"
++    r"Ne\.symm)(?![\w.'])\s*(?:<\||\$)?\s*")
++CTOR_FN_RE = re.compile(r"^(?:And\.intro|Exists\.intro|Iff\.intro)(?![\w.'])")
++HEAD_RE = re.compile(r"@?[^\s()⟨⟩\[\]{},]+")
++PROP_HEADS = {"Fact", "Nonempty", "True", "False"}
++REL_RE = re.compile(r"(?<![:=<>])=(?![=>])|≠|≤|≥|↔|∧|∨|<(?![|-])|(?<![-=|])>")
+ 
+ 
+ def find_lean_files(root):
+@@ -67,174 +107,415 @@
+ 
+ 
+ def strip_comments(s):
+-    """Strip block (/- -/) and line (--) comments."""
+-    out = []
+-    depth = 0
+-    i = 0
+-    while i < len(s):
+-        if depth == 0 and s[i:i+2] == "/-":
+-            depth = 1
+-            i += 2
++    """Blank block (/- -/) and line (--) comments and string-literal
++    contents, keeping newlines. One pass, so a `/-` inside a line comment or
++    a string never opens a block comment, and `axiom x` inside a string is
++    never censused."""
++    out, depth, in_str, i, n = [], 0, False, 0, len(s)
++    while i < n:
++        c = s[i]
++        if in_str:
++            if c == "\\" and i + 1 < n:
++                out.append(" \n" if s[i + 1] == "\n" else "  ")
++                i += 2
++                continue
++            in_str = c != '"'
++            out.append(c if c in '"\n' else " ")
++            i += 1
+             continue
+-        if depth > 0 and s[i:i+2] == "/-":
++        if s.startswith("/-", i):
+             depth += 1
++            out.append("  ")
+             i += 2
+             continue
+-        if depth > 0 and s[i:i+2] == "-/":
+-            depth -= 1
+-            i += 2
++        if depth > 0:
++            if s.startswith("-/", i):
++                depth -= 1
++                out.append("  ")
++                i += 2
++            else:
++                out.append("\n" if c == "\n" else " ")
++                i += 1
+             continue
+-        if depth == 0:
+-            out.append(s[i])
+-        else:
+-            out.append("\n" if s[i] == "\n" else " ")
++        if s.startswith("--", i):
++            j = s.find("\n", i)
++            if j < 0:
++                break
++            i = j
++            continue
++        if c == '"' and not (s[i + 1:i + 2] == "'" and (
++                s[i - 1:i] == "'" or s[i - 2:i] == "'\\")):
++            in_str = True
++        out.append(c)
+         i += 1
+-    s = "".join(out)
+-    return re.sub(r"--.*$", "", s, flags=re.MULTILINE)
++    return "".join(out)
+ 
+ 
+-def collect_axioms(files, clean_cache=None):
+-    """Return dict: axiom_name → [file:line, ...]"""
+-    axioms = {}
+-    for fp in files:
+-        if clean_cache is not None and fp in clean_cache:
+-            clean = clean_cache[fp]
+-        else:
+-            try:
+-                with open(fp, "r", encoding="utf-8") as fh:
+-                    content = fh.read()
+-            except (OSError, UnicodeDecodeError):
++def _depth_scan(text):
++    d = 0
++    for i, c in enumerate(text):
++        if c in CLOSE_BR:
++            d = max(0, d - 1)
++        yield i, c, d
++        if c in OPEN_BR:
++            d += 1
++
++
++def _find_top(text, needle, word=False):
++    """Index of the first bracket-depth-0 occurrence of `needle`, or -1."""
++    for i, _c, d in _depth_scan(text):
++        if d == 0 and text.startswith(needle, i):
++            if word and (re.match(r"[\w.']", text[i - 1:i] or " ") or
++                         re.match(r"[\w.']", text[i + len(needle):i + len(needle) + 1] or " ")):
+                 continue
+-            clean = strip_comments(content)
+-            if clean_cache is not None:
+-                clean_cache[fp] = clean
+-        for i, line in enumerate(clean.split("\n"), 1):
+-            m = AXIOM_LINE_RE.match(line)
+-            if m:
+-                name = m.group("name")
+-                axioms.setdefault(name, []).append(
+-                    f"{os.path.relpath(fp, PROJECT_DIR)}:{i}"
+-                )
+-    return axioms
+-
+-
+-def extract_theorem_proofs(filepath, clean=None):
+-    """Yield {name, line, proof_text} for each theorem."""
+-    if clean is None:
+-        try:
+-            with open(filepath, "r", encoding="utf-8") as fh:
+-                content = fh.read()
+-        except (OSError, UnicodeDecodeError):
+-            return
+-        clean = strip_comments(content)
+-    lines = clean.split("\n")
++            return i
++    return -1
+ 
++
++def _split_top(text, seps):
++    parts, cur = [], []
++    for _i, c, d in _depth_scan(text):
++        if d == 0 and c in seps:
++            parts.append("".join(cur))
++            cur = []
++        else:
++            cur.append(c)
++    parts.append("".join(cur))
++    return [p.strip() for p in parts if p.strip()]
++
++
++def _binder_names(sig):
++    names = set()
++    for grp in re.findall(r"[(\[{⦃]\s*([^:()\[\]{}⦃⦄]+?)\s*:(?!=)", sig):
++        names.update(t for t in grp.split() if IDENT_RE.fullmatch(t))
++    return names
++
++
++class Scope:
++    """namespace / section / open context, fed line by line."""
++
++    def __init__(self):
++        self.stack = []   # [(is_namespace, name, opens)]
++        self.root_opens = []
++
++    @property
++    def ns(self):
++        return ".".join(n for is_ns, n, _o in self.stack if is_ns)
++
++    @property
++    def opens(self):
++        out = list(self.root_opens)
++        for _k, _n, o in self.stack:
++            out.extend(o)
++        return out
++
++    def feed(self, line):
++        s = line.strip()
++        if re.match(r"(?:noncomputable\s+)?section\b", s):
++            self.stack.append((False, "", []))
++        elif re.match(r"namespace\s+\S", s):
++            self.stack.append((True, s.split()[1], []))
++        elif re.match(r"end\b", s):
++            if self.stack:
++                self.stack.pop()
++        elif re.match(r"open\s(?!.*\bin\b)", s):
++            toks = []
++            for t in s.split()[1:]:
++                if t == "scoped":
++                    continue
++                if t in ("hiding", "renaming") or not IDENT_RE.fullmatch(t):
++                    break
++                toks.append(t)
++            (self.stack[-1][2] if self.stack else self.root_opens).extend(toks)
++
++
++def scan_file(clean, rel):
++    """One cleaned file -> (decls {full: kind}, axioms {full: (name, loc)},
++    proofs [dict], prop_formers {full})."""
++    lines = clean.split("\n")
++    decls, axioms, proofs, prop_formers = {}, {}, [], set()
++    sc = Scope()
++    open_in = []
+     i = 0
+     while i < len(lines):
+-        m = THEOREM_DECL_RE.match(lines[i])
++        line = lines[i]
++        m = DECL_RE.match(line)
+         if not m:
++            sc.feed(line)
++            mo = re.match(r"\s*open\s+(.*?)\s+in\s*$", line)
++            if mo:
++                open_in = [t for t in mo.group(1).split() if IDENT_RE.fullmatch(t)]
++            elif line.strip():
++                open_in = []
+             i += 1
+             continue
+-        name = m.group("name")
+-        thm_line = i + 1
+-
+-        sig_parts = [lines[i]]
+-        j = i + 1
+-        combined = lines[i]
+-        while ":=" not in combined and j < len(lines) and j < i + 200:
+-            sig_parts.append(lines[j])
+-            combined = "\n".join(sig_parts)
++        kind, name = m.group("kind"), m.group("name")
++        if name.endswith(".") and line[m.end("name"):].startswith("{"):
++            name = name[:-1]   # universe parameters: `axiom foo.{u} : …`
++        full = name[7:] if name.startswith("_root_.") else (
++            f"{sc.ns}.{name}" if sc.ns else name)
++        decls[full] = kind
++        opens = sc.opens + open_in + [
++            t for grp in re.findall(r"open[ \t]+([^\n]*?)[ \t]in[ \t]",
++                                    line[:m.start("kind")])
++            for t in grp.split() if IDENT_RE.fullmatch(t)]
++        open_in = []
++        # Signature: to the first depth-0 `:=` / `where` / `|` arm, never
++        # past the next declaration.
++        sig_lines, j = [line[m.end("name"):]], i + 1
++        mode = sig = body_first = None
++        while True:
++            text = "\n".join(sig_lines)
++            bar = re.search(r"\n[ \t]*\|", text)
++            cands = [(k, t) for k, t in ((_find_top(text, ":="), ":="),
++                                         (_find_top(text, "where", True), "where"),
++                                         (bar.start() if bar else -1, "|")) if k >= 0]
++            if cands:
++                k, mode = min(cands)
++                sig = text[:k]
++                body_first = text[k + {":=": 2, "where": 5, "|": 0}[mode]:]
++                break
++            if j >= len(lines) or j >= i + 200 or STOP_RE.match(lines[j]):
++                sig = text
++                break
++            sig_lines.append(lines[j])
+             j += 1
+-        if ":=" not in combined:
+-            i = j
++        kc = _find_top(sig, ":")
++        dtype = sig[kc + 1:].strip() if kc >= 0 else ""
++        if kind != "alias" and re.fullmatch(r"(?:.*(?:→|->)\s*)?Prop", dtype, re.S):
++            prop_formers.add(full)
++        if kind == "axiom":
++            axioms[full] = (name, f"{rel}:{i + 1}")
++        if mode in (None, "|"):
++            i = max(j, i + 1)
+             continue
+-        _, _, body_start = combined.partition(":=")
+-        body_parts = [body_start]
+         k = j
+-        while k < len(lines) and k < j + 300:
+-            stripped = lines[k].strip()
+-            if re.match(
+-                DECL_PREFIX +
+-                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s(?![^\n]*\bin\b)|assert_no_sorry|#check|#eval|#print|axiom\b)",
+-                stripped,
+-            ):
+-                break
+-            body_parts.append(lines[k])
++        body = [body_first]
++        while k < len(lines) and k < j + 300 and not STOP_RE.match(lines[k]):
++            body.append(lines[k])
+             k += 1
+-        proof_text = "\n".join(body_parts).strip()
+-        yield {
+-            "name": name,
+-            "file": os.path.relpath(filepath, PROJECT_DIR),
+-            "line": thm_line,
+-            "proof_text": proof_text,
+-        }
++        if kind in PROOF_KINDS:
++            proofs.append({
++                "name": name, "full": full, "kind": kind, "file": rel,
++                "line": i + 1, "mode": mode,
++                "proof_text": "\n".join(body).strip(),
++                "dtype": None if kind == "alias" else dtype,
++                "ns": sc.ns, "opens": opens,
++                "binders": _binder_names(sig[:kc] if kc >= 0 else sig),
++            })
+         i = k if k > i else i + 1
++    return decls, axioms, proofs, prop_formers
++
+ 
++def resolve(decls, tok, ns, opens):
++    """Lean-style: innermost namespace prefix first, then opened namespaces."""
++    if tok.startswith("_root_."):
++        return tok[7:] if tok[7:] in decls else None
++    parts = ns.split(".") if ns else []
++    for o in [None] + list(opens):
++        for n in range(len(parts), -1, -1):
++            cand = ".".join(parts[:n] + ([o] if o else []) + [tok])
++            if cand in decls:
++                return cand
++    return None
+ 
+-def classify_discharge(proof, axiom_names):
+-    """Return axiom_name if the proof is an axiom discharge; else None.
+ 
+-    Patterns (all yield the axiom invoked):
+-      - `axiom_name arg1 arg2 ...`           (direct term-mode)
+-      - `by exact axiom_name ...`             (tactic-mode exact)
+-      - `by apply axiom_name ...`             (tactic-mode apply)
+-      - `by\n  exact axiom_name ...`          (multi-line tactic)
+-      - `@axiom_name ... ...`                 (explicit-mode)
+-    """
+-    p = proof.strip()
+-    if not p:
++class Classifier:
++    def __init__(self, decls, axioms, flagged):
++        self.decls, self.axioms, self.flagged = decls, axioms, flagged
++
++    def head(self, tok, ctx, bound):
++        tok = tok.lstrip("@")
++        pm = PROJ_SUFFIX_RE.match(tok)
++        for cand in [tok] + ([pm.group(1)] if pm else []):
++            if cand.split(".")[0] in bound:
++                return None
++            full = resolve(self.decls, cand, ctx["ns"], ctx["opens"])
++            if full is None:
++                continue
++            if full in self.axioms:
++                return full
++            if full in self.flagged and full != ctx["full"]:
++                return self.flagged[full]
++            return None
+         return None
+ 
+-    # Try direct term-mode: first token is an identifier
+-    first_tokens = p.split(None, 3)
+-    if not first_tokens:
++    @staticmethod
++    def _group(t, c):
++        d = 0
++        for i, ch in enumerate(t):
++            d += (ch in OPEN_BR) - (ch in CLOSE_BR)
++            if d == 0:
++                return t[1:i] if i == len(t) - 1 and ch == c else None
+         return None
+-    first = first_tokens[0].lstrip("@")
+-    if first in axiom_names:
+-        return first
+-
+-    # Term-mode PROJECTION/ELIM discharge (audit 2026-06-16, #11): `AXIOM.mp h`,
+-    # `AXIOM.1`, `AXIOM.symm`, `AXIOM.choose` — the projection adds no content,
+-    # the axiom IS the proof. Only a FIXED set of known projection suffixes is
+-    # stripped, so a genuinely namespaced axiom `Ns.foo_axiom` (whose name simply
+-    # contains a dot) is NOT mis-split into a phantom projection.
+-    proj = re.match(
+-        r"@?(.+?)((?:\.(?:mp|mpr|symm|left|right|elim|out|val|"
+-        r"choose|choose_spec|property|1|2))+)$",
+-        first_tokens[0])
+-    if proj and proj.group(1).lstrip("@") in axiom_names:
+-        return proj.group(1).lstrip("@")
+-
+-    # Eta-wrapper discharge (audit 2026-06-16, #11): `fun x => AXIOM ...` — the
+-    # lambda adds no content; the post-arrow head is the axiom. Conservative:
+-    # the `[^=]*` binder scan stops at the first `=`, so a lambda binding an
+-    # equality hypothesis is simply not matched (a miss, never a false flag).
+-    eta = re.match(r"fun\b[^=]*=>\s*@?(\S+)", p)
+-    if eta and eta.group(1).lstrip("@") in axiom_names:
+-        return eta.group(1).lstrip("@")
+-
+-    # Match `by exact NAME ...` or `by apply NAME ...` (single line)
+-    m = re.match(r"by\s+(exact|apply)\s+@?(\S+)", p)
+-    if m and m.group(2) in axiom_names:
+-        return m.group(2)
+-
+-    # Multi-line `by` block: look at the first tactic line
+-    if p.startswith("by"):
+-        inner = p[2:].lstrip("\n ").lstrip()
+-        m = re.match(r"(exact|apply)\s+@?(\S+)", inner)
+-        if m and m.group(2) in axiom_names:
+-            return m.group(2)
+-        # `by  <newline>  exact NAME`
+-        for ln in inner.split("\n"):
+-            ls = ln.strip()
+-            if not ls:
++
++    def term(self, t, ctx, bound, depth=0):
++        t = re.sub(r"(?<=[\w'])\.\{[^}]*\}", "", t.strip())
++        if depth > 12 or not t:
++            return None
++        if t[0] == "(" and self._group(t, ")") is not None:
++            inner = self._group(t, ")")
++            k = _find_top(inner, ":")
++            return self.term(inner[:k] if k >= 0 else inner, ctx, bound, depth + 1)
++        if re.match(r"by(?![\w'])", t):
++            return self.tactic(t[2:], ctx, bound, depth + 1)
++        if re.match(r"show(?![\w'])", t):
++            k = _find_top(t, "from", True)
++            if k >= 0:
++                return self.term(t[k + 4:], ctx, bound, depth + 1)
++            k = _find_top(t, "by", True)
++            return self.tactic(t[k + 2:], ctx, bound, depth + 1) if k >= 0 else None
++        m = re.match(r"(?:fun|λ)(?![\w'])", t)
++        if m:
++            ks = [(k, w) for k, w in ((_find_top(t, "=>"), 2), (_find_top(t, "↦"), 1)) if k >= 0]
++            if not ks:
++                return None
++            k, w = min(ks)
++            b = t[m.end():k]
++            nb = set(bound) | _binder_names(b) | {x for x in b.split() if IDENT_RE.fullmatch(x)}
++            return self.term(t[k + w:], ctx, nb, depth + 1)
++        m = WRAPPER_FN_RE.match(t)
++        if m and m.end() < len(t):
++            return self.term(t[m.end():], ctx, bound, depth + 1)
++        if t[0] == "⟨":
++            inner = self._group(t, "⟩")
++            return None if inner is None else self.components(
++                _split_top(inner, ","), ctx, bound, depth)
++        if t[0] == "{":
++            inner = self._group(t, "}")
++            return None if inner is None else self.fields(inner, ctx, bound, depth)
++        m = CTOR_FN_RE.match(t)
++        if m:
++            return self.components(_split_top(t[m.end():], " \n\t"), ctx, bound, depth)
++        hm = HEAD_RE.match(t)
++        return self.head(hm.group(0), ctx, bound) if hm else None
++
++    def components(self, comps, ctx, bound, depth):
++        """All components axiom terms or plain witnesses; at least one axiom."""
++        found = None
++        for c in comps:
++            a = self.term(c, ctx, bound, depth + 1)
++            if a:
++                found = found or a
++            elif not (re.fullmatch(r"_|\d+(?:\.\d+)?", c) or c in bound):
++                return None
++        return found
++
++    def fields(self, text, ctx, bound, depth):
++        vals = []
++        for it in _split_top(text, ",\n"):
++            k = _find_top(it, ":=")
++            if k < 0:
++                return None
++            vals.append(it[k + 2:].strip())
++        return self.components(vals, ctx, bound, depth) if vals else None
++
++    def tactic(self, text, ctx, bound, depth):
++        lines = text.split("\n")
++        steps = _split_top(lines[0], ";") if lines[0].strip() else []
++        rest = [ln for ln in lines[1:] if ln.strip()]
++        if rest:
++            base = min(len(ln) - len(ln.lstrip()) for ln in rest)
++            for ln in rest:
++                if len(ln) - len(ln.lstrip()) == base or not steps:
++                    steps.extend(_split_top(ln, ";"))
++                else:
++                    steps[-1] += " " + ln.strip()
++        bound, haves = set(bound), {}
++        for idx, st in enumerate(steps):
++            last = idx == len(steps) - 1
++            if "<;>" in st or st.startswith(("·", ". ", "case ")):
++                return None
++            if not last:
++                m = re.match(r"(?:intro|intros|rintro)(?![\w'])(.*)$", st)
++                if m:
++                    bound |= set(re.findall(r"[A-Za-z_][\w']*", m.group(1)))
++                    continue
++                if st == "classical":
++                    continue
++                m = re.match(r"have\s+([A-Za-z_][\w']*)\s*(?::.*?)?:=\s*(.+)$", st, re.S)
++                a = m and self.term(m.group(2), ctx, bound, depth + 1)
++                if not a:
++                    return None
++                haves[m.group(1)] = a
++                bound.add(m.group(1))
+                 continue
+-            m = re.match(r"(exact|apply|refine)\s+@?(\S+)", ls)
+-            if m and m.group(2) in axiom_names:
+-                return m.group(2)
+-            break  # only look at the first non-empty tactic line
++            m = (re.match(r"(?:exact|apply|refine|exact_mod_cast)\s+(.+)$", st, re.S)
++                 or re.match(r"simpa\s+using\s+(.+)$", st, re.S))
++            if not m:
++                return None
++            tm = m.group(1).strip()
++            return haves[tm] if tm in haves else self.term(tm, ctx, bound, depth + 1)
++        return None
++
++
++def is_prop_type(dtype, p, decls, prop_formers):
++    """Syntactic: is the declared type a proposition (not data, not Prop)?"""
++    if dtype is None:
++        return True
++    t = dtype.strip()
++    while True:
++        m = re.match(r"(?:∀|Π)\s*.*?,\s*(.*)$", t, re.S)
++        if not m:
++            break
++        t = m.group(1).strip()
++    if t.startswith(("¬", "∃")):
++        return True
++    if not t or re.fullmatch(r"(?:Prop|Type\*?|Sort\*?)(?:\s+\S+)?", t):
++        return False
++    if REL_RE.search("".join(c if d == 0 else " " for _i, c, d in _depth_scan(t))):
++        return True
++    hm = HEAD_RE.match(t)
++    h = hm.group(0).lstrip("@") if hm else ""
++    return h in PROP_HEADS or resolve(decls, h, p["ns"], p["opens"]) in prop_formers
+ 
+-    return None
++
++def find_discharges(files):
++    decls, axioms, proofs, prop_formers = {}, {}, [], set()
++    for fp in files:
++        try:
++            with open(fp, "r", encoding="utf-8") as fh:
++                clean = strip_comments(fh.read())
++        except (OSError, UnicodeDecodeError):
++            continue
++        d, a, p, pf = scan_file(clean, os.path.relpath(fp, PROJECT_DIR))
++        decls.update(d)
++        for full, v in a.items():
++            axioms.setdefault(full, v)
++        proofs.extend(p)
++        prop_formers |= pf
++    proofs = [p for p in proofs if p["kind"] in ("theorem", "lemma", "alias")
++              or is_prop_type(p["dtype"], p, decls, prop_formers)]
++    flagged = {}   # full decl name -> (axiom full name, via)
++    for rnd in range(8):
++        clf = Classifier(decls, axioms, {k: v[0] for k, v in flagged.items()})
++        new = {}
++        for p in proofs:
++            if p["full"] in flagged:
++                continue
++            ctx = {"ns": p["ns"], "opens": p["opens"], "full": p["full"]}
++            ax = (clf.fields(p["proof_text"], ctx, p["binders"], 0)
++                  if p["mode"] == "where"
++                  else clf.term(p["proof_text"], ctx, p["binders"]))
++            if ax:
++                new[p["full"]] = (ax, "transitive" if rnd else None)
++        if not new:
++            break
++        flagged.update(new)
++    findings = []
++    for p in proofs:
++        if p["full"] in flagged:
++            ax, via = flagged[p["full"]]
++            f = {"theorem": p["name"], "file": p["file"], "line": p["line"],
++                 "axiom": axioms[ax][0], "axiom_full": ax,
++                 "axiom_location": axioms[ax][1],
++                 "proof_preview": p["proof_text"][:140].replace("\n", " ")}
++            if p["kind"] not in ("theorem", "lemma"):
++                f["decl_kind"] = p["kind"]
++            if via:
++                f["via"] = via
++            findings.append(f)
++    return axioms, findings
+ 
+ 
+ def main():
+@@ -254,33 +535,8 @@
+     scan_root = args.root if args.root else LEAN_DIR
+     skip_report_write = args.root is not None
+     files = find_lean_files(scan_root)
+-    clean_cache = {}
+-    axioms = collect_axioms(files, clean_cache=clean_cache)
+-    axiom_names = set(axioms.keys())
+-    # Also allow `Namespace.axiom_name` references to resolve to `axiom_name`
+-    short_to_full = {}
+-    for full in axiom_names:
+-        if "." in full:
+-            short_to_full.setdefault(full.split(".")[-1], []).append(full)
+-
+-    findings = []
+-    for fp in files:
+-        for thm in extract_theorem_proofs(fp, clean=clean_cache.get(fp)):
+-            axiom = classify_discharge(thm["proof_text"], axiom_names)
+-            # Also try short names (e.g., proof says `foo_axiom` but axiom is `Ns.foo_axiom`)
+-            if not axiom:
+-                first = thm["proof_text"].split(None, 1)[0].lstrip("@") if thm["proof_text"].strip() else ""
+-                if first in short_to_full and len(short_to_full[first]) == 1:
+-                    axiom = short_to_full[first][0]
+-            if axiom:
+-                findings.append({
+-                    "theorem": thm["name"],
+-                    "file": thm["file"],
+-                    "line": thm["line"],
+-                    "axiom": axiom,
+-                    "axiom_location": axioms.get(axiom, [None])[0],
+-                    "proof_preview": thm["proof_text"][:140].replace("\n", " "),
+-                })
++    axioms, findings = find_discharges(files)
++    axiom_names = set(axioms)
+ 
+     report = {
+         "generated": datetime.now(timezone.utc).isoformat(),

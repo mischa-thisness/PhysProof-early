@@ -5,8 +5,8 @@ phase: 0
 difficulty: medium
 blocks: fock
 blockedBy:
-desc: Hilbert tensor product via UniformSpace.Completion — the correct Hilbert-space structure for n-particle FockSpace sectors (Reed-Simon Vol. II, Ch. X.7). Supersedes the algebraic Sym[ℂ]^n h / ⋀[ℂ]^n h used by the current BosonNParticleSpace / FermionNParticleSpace.
-relevance: Provides infrastructure for the two open sorrys at FockSpace.lean:1418 and :2113. Generic: given any type with a UniformSpace instance (provided downstream by FockSpace via its InnerProductSpace.Core structure), UniformSpace.Completion yields CompleteSpace via inferInstance — no axioms required.
+desc: Hilbert tensor product via UniformSpace.Completion — the correct Hilbert-space structure for n-particle FockSpace sectors (Reed-Simon Vol. II, Ch. X.7). Since session 328, FockSpace's public BosonNParticleSpace / FermionNParticleSpace are defined as these completions of the algebraic BosonNParticleSpaceAlg (Sym[ℂ]^n h) / FermionNParticleSpaceAlg (⋀[ℂ]^n h).
+relevance: FockSpace.lean defines BosonNParticleSpace h n as HilbertSymmetricPower (BosonNParticleSpaceAlg h n) and FermionNParticleSpace h n as HilbertExteriorPower (FermionNParticleSpaceAlg h n) (session 328), and their CompleteSpace instances are inferInstanceAs over this module's. The two sorry'd instCompleteSpace instances this module once cited (FockSpace.lean:1418 and :2113) asserted completeness of the algebraic powers; session 329 deleted them as false statements, so they were removed, not proved. Generic: given any type with a UniformSpace instance (provided downstream by FockSpace via its InnerProductSpace.Core structure), UniformSpace.Completion yields CompleteSpace via inferInstance — no axioms required.
 diffRationale: Infrastructure module. Zero sorrys. Zero axioms. Pure re-export of UniformSpace.Completion under domain-specific names.
 ref: Reed & Simon Vol. II, Ch. X.7
 url: https://en.wikipedia.org/wiki/Tensor_product_of_Hilbert_spaces
@@ -25,8 +25,9 @@ The n-particle sectors of a Bose/Fermi Fock space are traditionally defined
 symmetric (resp. exterior) tensor power, equipped with the natural
 Gram-permanent (resp. Gram-determinant) inner product.
 
-The algebraic `Sym[ℂ]^n h` and `⋀[ℂ]^n h` currently used in
-`PhysProof/Physics/QFT/FreeField/FockSpace.lean` are NOT complete metric
+The algebraic `Sym[ℂ]^n h` and `⋀[ℂ]^n h` (used in
+`PhysProof/Physics/QFT/FreeField/FockSpace.lean` as `BosonNParticleSpaceAlg` /
+`FermionNParticleSpaceAlg`) are NOT complete metric
 spaces when `h` is infinite-dimensional (the canonical application:
 `h = L²(ℝ³, dΩ_m)` in `ScalarField.lean`). Completeness only holds in
 the Hilbert-completion sense.
@@ -41,31 +42,36 @@ the `InnerProductSpace.Core` constructed in `FockSpace.lean`; that
 
 ## Status
 
-This module provides INFRASTRUCTURE for a future refactor. The two open
-sorrys at
+The refactor this module was written for landed in sessions 328-329.
+`FockSpace.lean` defines
 
-- `FockSpace.lean:1418` (`BosonNParticleSpace.instCompleteSpace`)
-- `FockSpace.lean:2113` (`FermionNParticleSpace.instCompleteSpace`)
+- `BosonNParticleSpace h n := HilbertSymmetricPower (BosonNParticleSpaceAlg h n)`
+- `FermionNParticleSpace h n := HilbertExteriorPower (FermionNParticleSpaceAlg h n)`
 
-are NOT closed by this module alone, because the existing FockSpace
-consumers (`BoseFockSpace`, `ScalarFockSpace`, etc.) depend structurally
-on the algebraic `Sym[ℂ]^n h` definition. Closing the two sorrys requires
-a 500+-line refactor replacing `BosonNParticleSpace h n := Sym[ℂ]^n h`
-with `BosonNParticleSpace h n := HilbertSymmetricPower (Sym[ℂ]^n h)` and
-re-establishing downstream lemmas.
+where `BosonNParticleSpaceAlg h n` is `Sym[ℂ]^n h` and
+`FermionNParticleSpaceAlg h n` is `↥(⋀[ℂ]^n h)`. Their `CompleteSpace`
+instances (`BosonNParticleSpace.instCompleteSpace`,
+`FermionNParticleSpace.instCompleteSpace`) are `inferInstanceAs` over
+`HilbertSymmetricPower.instCompleteSpace` and
+`HilbertExteriorPower.instCompleteSpace` below.
 
-This module is the **honest entry point** for that refactor: its
-`CompleteSpace` instances are real proofs (not sorries, not axiom-
-discharges), and the type-level wrappers declared here make the
-architectural story explicit.
+The two sorry'd instances this section used to cite (`FockSpace.lean:1418`
+and `:2113`, then named `BosonNParticleSpace.instCompleteSpace` /
+`FermionNParticleSpace.instCompleteSpace`) asserted completeness of the
+algebraic powers. Session 328 renamed them to `*Alg.instCompleteSpace`, and
+session 329 (commit a737aaf76) deleted them as false statements; they were
+not proved. The current instances of the same names live on the completions.
+
+The `CompleteSpace` instances in this module are real proofs (not sorries,
+not axiom-discharges).
 -/
 
 /- NARRATIVE
-This module builds the correct mathematical home for the n-particle states of a quantum Fock space: when you have a quantum field with infinitely many possible modes, the naive algebraic tensor power of single-particle states is not a complete space, so limits of physically reasonable sequences can fall outside it; the standard cure, going back to Reed and Simon's Methods of Modern Mathematical Physics Vol. II Ch. X.7, is to take the Hilbert completion. The file introduces two type-level wrappers, HilbertSymmetricPower (bosonic) and HilbertExteriorPower (fermionic), each defined as UniformSpace.Completion of an arbitrary uniform space, and equips them with instances HilbertSymmetricPower.instCompleteSpace, instNormedAddCommGroup, and instInnerProductSpace (and the exterior analogues), every one delegated to a genuine Mathlib lemma such as UniformSpace.Completion.completeSpace via inferInstance. It follows Reed-Simon, Bratteli-Robinson Vol. II §5.2.1, and Folland §4.2. The empirical through-line is indirect: these completed sectors are the spaces on which the free scalar field L²(ℝ³, dΩ_m) and its Fock tower are eventually built, the arena of particle counting. Crucially, the file is honest about scope: it contains zero proof-term sorrys and zero axioms (the word "sorry" appears only in docstrings citing two unclosed instances in FockSpace.lean), and it explicitly states it does not yet close those sorrys, since doing so needs a 500-plus-line downstream refactor; it is the clean architectural entry point for that future work, not a completion of it.
+This module builds the correct mathematical home for the n-particle states of a quantum Fock space: when you have a quantum field with infinitely many possible modes, the naive algebraic tensor power of single-particle states is not a complete space, so limits of physically reasonable sequences can fall outside it; the standard cure, going back to Reed and Simon's Methods of Modern Mathematical Physics Vol. II Ch. X.7, is to take the Hilbert completion. The file introduces two type-level wrappers, HilbertSymmetricPower (bosonic) and HilbertExteriorPower (fermionic), each defined as UniformSpace.Completion of an arbitrary uniform space, and equips them with instances HilbertSymmetricPower.instCompleteSpace, instNormedAddCommGroup, and instInnerProductSpace (and the exterior analogues), every one delegated to a genuine Mathlib lemma such as UniformSpace.Completion.completeSpace via inferInstance. It follows Reed-Simon, Bratteli-Robinson Vol. II §5.2.1, and Folland §4.2. The empirical through-line is indirect: these completed sectors are the spaces on which the free scalar field L²(ℝ³, dΩ_m) and its Fock tower are eventually built, the arena of particle counting. On scope: the file contains zero proof-term sorrys and declares no axioms. Since sessions 328-329, FockSpace.lean defines its public n-particle sectors BosonNParticleSpace and FermionNParticleSpace as these completions and takes their CompleteSpace instances from this file; the earlier sorry'd instances, which asserted completeness of the algebraic powers, were deleted as false, not proved.
 -/
 
 /- PLAIN
-Think of the rational numbers as a ruler with invisible pinholes: you can write a sequence of fractions creeping toward the square root of two, yet that limit point itself is missing, so the ruler has gaps. This file does the same gap-filling for the space of many-particle quantum states, taking the rough algebraic version and forming its **completion** — adding the missing limit points so that every convergent sequence of states actually lands somewhere solid. It wraps that completed space under two names, one for boson-like and one for fermion-like states (the two filled tracks), and certifies each is now gap-free with off-the-shelf machinery. It only points at the two still-open completeness holes downstream (the two hollow circles); it does not yet fill them.
+Think of the rational numbers as a ruler with invisible pinholes: you can write a sequence of fractions creeping toward the square root of two, yet that limit point itself is missing, so the ruler has gaps. This file does the same gap-filling for the space of many-particle quantum states, taking the rough algebraic version and forming its **completion** — adding the missing limit points so that every convergent sequence of states actually lands somewhere solid. It wraps that completed space under two names, one for boson-like and one for fermion-like states (the two filled tracks), and certifies each is now gap-free with off-the-shelf machinery. Downstream, the Fock-space code now builds its many-particle sectors on exactly these completed spaces.
 confidence: 70
 breaks: The two tracks look identical, hiding the bosonic-symmetric versus fermionic-antisymmetric inner-product difference, and the ruler image drops that this module is only a wrapper certifying completeness, not the symmetry structure itself.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -79,9 +85,6 @@ breaks: The two tracks look identical, hiding the bosonic-symmetric versus fermi
   <circle cx="26" cy="40" r="1.6" stroke="var(--text2)"/>
   <circle cx="36" cy="40" r="1.2" stroke="var(--text2)"/>
   <circle cx="50" cy="40" r="3.4" fill="var(--green)" stroke="var(--green)"/>
-  <line x1="55" y1="31" x2="61" y2="55" stroke="var(--amber)" stroke-dasharray="3 3"/>
-  <circle cx="60" cy="62" r="3" stroke="var(--amber)"/>
-  <circle cx="70" cy="62" r="3" stroke="var(--amber)"/>
 </svg>
 -/
 
@@ -103,9 +106,9 @@ breaks: The two tracks look identical, hiding the bosonic-symmetric versus fermi
   5. `InnerProductSpace ℂ (Completion E)` — `Completion.innerProductSpace`
      (if `E` has `InnerProductSpace`).
 
-  All five are REAL Mathlib lemmas. The only remaining work is connecting
-  the FockSpace-side `InnerProductSpace.Core` on `Sym[ℂ]^n h` to this
-  machinery, which is the downstream refactor.
+  All five are REAL Mathlib lemmas. Since session 328, `FockSpace.lean`
+  connects its `InnerProductSpace.Core` on `Sym[ℂ]^n h` and `⋀[ℂ]^n h`
+  to this machinery.
 
   ## References
 
@@ -141,12 +144,13 @@ n-particle bosonic Hilbert sector. -/
     `InnerProductSpace ℂ` structure, the completion inherits one
     automatically via `UniformSpace.Completion.innerProductSpace`.
 
-    **Intended specialisation.** In `FockSpace.lean`, the type `Sym[ℂ]^n h`
-    carries a `NormedAddCommGroup` structure (from `bosonSectorCore.toCore`
-    via `InnerProductSpace.Core.toNormedAddCommGroup`), which induces a
-    `UniformSpace` instance. Then
-    `HilbertSymmetricPower (Sym[ℂ]^n h)` is the Reed-Simon n-particle
-    bosonic sector.
+    **Specialisation in FockSpace.** In `FockSpace.lean`,
+    `BosonNParticleSpaceAlg h n` (that is, `Sym[ℂ]^n h`) carries a
+    `NormedAddCommGroup` structure (from `bosonSectorCore h n` via
+    `InnerProductSpace.Core.toNormedAddCommGroup`), which induces a
+    `UniformSpace` instance, and `BosonNParticleSpace h n` is defined as
+    `HilbertSymmetricPower (BosonNParticleSpaceAlg h n)`, the Reed-Simon
+    n-particle bosonic sector.
 
     **Reference.** Reed & Simon Vol. II, Ch. X.7 (definition of
     `F_+^n(h)` as the completion of the algebraic symmetric tensor power). -/
@@ -160,8 +164,8 @@ instance HilbertSymmetricPower.instUniformSpace
 
 /-- **The main `CompleteSpace` instance.** Follows immediately from
     `UniformSpace.Completion.completeSpace`. Real Mathlib lemma, no sorry,
-    no axiom. This is the architectural analogue of the sorry'd
-    `BosonNParticleSpace.instCompleteSpace` in `FockSpace.lean:1418`. -/
+    no axiom. `BosonNParticleSpace.instCompleteSpace` in `FockSpace.lean`
+    is `inferInstanceAs` over this instance. -/
 instance HilbertSymmetricPower.instCompleteSpace
     (S : Type u) [UniformSpace S] :
     CompleteSpace (HilbertSymmetricPower S) :=
@@ -207,8 +211,8 @@ instance HilbertExteriorPower.instUniformSpace
   show UniformSpace (UniformSpace.Completion E) from inferInstance
 
 /-- **`CompleteSpace`** for the Hilbert exterior power. Real proof via
-    `UniformSpace.Completion.completeSpace`. Architectural analogue of the
-    sorry'd `FermionNParticleSpace.instCompleteSpace` in `FockSpace.lean:2113`. -/
+    `UniformSpace.Completion.completeSpace`. `FermionNParticleSpace.instCompleteSpace`
+    in `FockSpace.lean` is `inferInstanceAs` over this instance. -/
 instance HilbertExteriorPower.instCompleteSpace
     (E : Type u) [UniformSpace E] :
     CompleteSpace (HilbertExteriorPower E) :=

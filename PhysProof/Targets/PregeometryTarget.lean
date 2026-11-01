@@ -5,8 +5,8 @@ phase: 6
 difficulty: very-hard
 blocks:
 blockedBy: causal_set, causal_embedding, regge_calculus, tensor_network, lcqft, jacobson_derivation, wheeler_dewitt, holographic_entropy, dimensional_emergence, bell_theorem, digital_physics, benincasa_dowker, classical_sequential_growth, sprinkling, cdt, spin_network, spinfoam_model
-desc: Wheeler's full program formalized: spacetime emerges from information via causal sets + holography + Jacobson thermodynamics
-relevance: The thesis of the entire pregeometry phase in one typed sorry. If It from Bit is true, then spacetime (GR) and quantum fields (QFT) are both derived from information. The Lean kernel type-checking this proof is a physical process IN the emergent spacetime WHOSE EMERGENCE the proof establishes. The deepest self-referential loop in PhysProof.
+desc: Wheeler's program named by opaque, axiom-discharged placeholders: spacetime from information via causal sets + holography + Jacobson thermodynamics
+relevance: The thesis of the entire pregeometry phase as one opaque placeholder discharged by a named axiom (not proved). If It from Bit is true, then spacetime (GR) and quantum fields (QFT) are both derived from information. The intended loop: the Lean kernel type-checking a proof of emergence would be a physical process in the spacetime whose emergence it proves; no emergence is proved here. The deepest intended self-referential loop in PhysProof.
 diffRationale: Very hard. Requires connecting all pregeometry modules. The individual connections are each hard; the full thesis is beyond current physics.
 ref: Wheeler (1980, 1990), Jacobson (1995), Sorkin (2005)
 url: https://en.wikipedia.org/wiki/Pregeometry_(physics)
@@ -17,15 +17,19 @@ links:
 -/
 /- NARRATIVE
 This is the capstone of PhysProof's pregeometry phase: Wheeler's full "It from Bit" thesis
-stated as a single typed declaration. It imports all eleven pregeometry modules (causal
+named by a single typed declaration (an opaque placeholder). It imports all eleven pregeometry
+modules (causal
 sets, faithful embedding, Regge calculus, tensor networks, dimensional emergence,
 Benincasa-Dowker action, classical sequential growth, sprinkling, CDT, spin networks,
 spinfoams) plus LCQFT, Jacobson's derivation, Wheeler-DeWitt, holographic entropy, and
-the digital physics bootstrap. The bridge theorems trace the chain: bits (causal relations)
+the digital physics bootstrap. The bridge theorems name the chain: bits (causal relations)
 to geometry (faithful embedding) to gravity (Jacobson thermodynamics) to matter (LCQFT on
-emergent spacetime). The self-referential closure is that the Lean kernel type-checking
-this proof is itself a physical process in the emergent spacetime whose emergence the
-proof establishes -- Wheeler's participatory universe made formal.
+emergent spacetime). The intended self-referential closure is that the Lean kernel
+type-checking a proof of emergence would itself be a physical process in the spacetime
+it describes -- Wheeler's participatory universe. Nothing here proves that emergence:
+the headline thesis and bridge theorems are opaque placeholders discharged by named
+axioms; the s440 unconditional companions close only at floor witnesses, and the s859
+strengthened versions still build no smooth geometry.
 -/
 
 /- PLAIN
@@ -92,14 +96,20 @@ import Mathlib.Util.AssertNoSorry
 >  binary choices, bits."
 > — John Archibald Wheeler (1990)
 
-This file is the capstone of the pregeometry phase. It states the
-full thesis: spacetime geometry emerges from information, connecting
-all the pregeometry modules into a single typed statement.
+This file is the capstone of the pregeometry phase. It imports the
+pregeometry modules and names the full thesis (spacetime geometry
+emerges from information) as a single typed declaration,
+`pregeometry_thesis`, whose type is an opaque `Prop` assumed by an
+axiom; the thesis itself is not stated in Lean.
 
 ## The seven components
 
 1. **Causal sets** (CausalSet.lean): spacetime is a locally finite partial order
-2. **Faithful embedding** (FaithfulEmbedding.lean): causal order + volume → metric
+2. **Faithful embedding** (FaithfulEmbedding.lean): intended, causal order +
+   volume → metric; formalized, an injective map that preserves and reflects
+   the order into an axiomatized `LorentzianManifold` with no metric field,
+   plus the s859 `VolumeFaithfulEmbedding`, which adds a counting-density
+   condition
 3. **Regge calculus** (ReggeCalculus.lean): discrete GR on simplicial complexes
 4. **Tensor networks** (TensorNetwork.lean): holographic encoding of spacetime
 5. **LCQFT** (LCQFT.lean): background-independent quantum field theory
@@ -108,11 +118,19 @@ all the pregeometry modules into a single typed statement.
 
 ## The self-referential closure
 
-The Lean kernel checking this proof IS a physical process in the
-spacetime whose emergence the proof establishes. The bootstrap from
-DigitalPhysicsBootstrap.lean closes: the proof-checker is a computation
-(Layer 1) whose energy cost (Layer 2, Landauer) occurs in the spacetime
-(Layer 3) whose information-theoretic origin (this file) the proof establishes.
+The intended closure (Wheeler's participatory universe): the Lean kernel
+checking a proof is a physical process, and if this file proved
+spacetime emergence, that process would run in the spacetime the proof
+describes. The bootstrap from DigitalPhysicsBootstrap.lean would then
+close: the proof-checker is a computation (Layer 1) whose energy cost
+(Layer 2, Landauer) occurs in the spacetime (Layer 3) whose
+information-theoretic origin this file names.
+
+This file does not prove emergence. The six headline theorems below are
+opaque placeholders discharged by named axioms, and their
+`_unconditional` companions are closed only at floor witnesses. The
+s859 `_strong` versions are strengthened, but none builds a smooth
+Lorentzian manifold, a Sorkin sprinkling or an LCQFT functor.
 -/
 
 
@@ -150,8 +168,9 @@ opaque GravityToMatterHolds : Prop
 axiom GravityToMatterHolds.placeholder : GravityToMatterHolds
 
 /-- Opaque placeholder for Wheeler's participatory-universe bootstrap:
-    the Lean kernel checking this proof is a physical process in the
-    spacetime whose emergence the proof establishes. -/
+    the idea that the Lean kernel checking a proof of spacetime
+    emergence would be a physical process in that spacetime. No content
+    is stated. -/
 opaque BootstrapHolds : Prop
 axiom BootstrapHolds.placeholder : BootstrapHolds
 
@@ -164,9 +183,9 @@ axiom UniverseBitCountBoundHolds.placeholder : UniverseBitCountBoundHolds
 -- THE PREGEOMETRY THESIS
 -- ============================================================
 
-/-- **Wheeler's Pregeometry Thesis, Formalized.**
+/-- **Wheeler's pregeometry thesis (opaque placeholder, not formalized).**
 
-Under the Digital Physics Axioms + the Jacobson axioms + holographic entropy:
+Intended content (Wheeler's programme; this declaration's type states none of it):
 
 1. Spacetime is a causal set (discrete, locally finite partial order)
 2. The causal set determines the metric (Malament + volume counting)
@@ -174,13 +193,21 @@ Under the Digital Physics Axioms + the Jacobson axioms + holographic entropy:
 4. The holographic principle bounds information content (Bekenstein)
 5. Background-independent QFT (LCQFT) gives the matter content
 6. The mass gap is a property of the emergent spacetime (Yang-Mills)
-7. The bootstrap closes: the proof establishing 1-6 is a computation
-   IN the spacetime whose emergence it establishes
+7. A proof of 1-6 would itself be a computation in the spacetime it
+   describes
 
 This is Wheeler's dream: It from Bit, all the way down to gravity.
 
+`PregeometryThesisHolds` is an opaque `Prop` with no stated content; it
+is assumed by the axiom `PregeometryThesisHolds.placeholder`, which the
+body applies. This declaration proves none of 1-7. The axiom is listed
+in `frontierResearchItems` (open research, not Mathlib debt). For what
+is proved without the opaque wrapper, see
+`pregeometry_thesis_unconditional` and
+`pregeometry_thesis_unconditional_strong` below.
+
 Upgraded (session 243) from `True` to the opaque predicate
-`PregeometryThesisHolds`, making the Mathlib debt visible in
+`PregeometryThesisHolds`, which keeps the axiom visible in
 `#print axioms`. -/
 theorem pregeometry_thesis : PregeometryThesisHolds :=
   PregeometryThesisHolds.placeholder
@@ -192,11 +219,18 @@ theorem pregeometry_thesis : PregeometryThesisHolds :=
 -- BRIDGE THEOREMS (connecting components)
 -- ============================================================
 
-/-- **Bits → Geometry**: causal relations (bits) determine spacetime (geometry).
+/-- **Bits → Geometry (opaque placeholder)**: intended content, causal
+relations (bits) determine spacetime (geometry).
 
 Chain: CausalSet → LocallyFiniteOrder → FaithfulEmbedding → LorentzianManifold
-Each step is formalized. The causal set provides the bits (order relations),
-and the faithful embedding provides the geometry (Lorentzian metric).
+The structures in this chain are defined, but `LorentzianManifold`
+carries no metric field, and the claim that the causal set determines
+the geometry is not proved (`hauptvermutung` and `malament_theorem` are
+axiom-discharged placeholders).
+
+`BitsToGeometryHolds` is an opaque `Prop` with no stated content; it is
+assumed by the axiom `BitsToGeometryHolds.placeholder`, which the body
+applies. The axiom is listed in `frontierResearchItems`.
 
 Upgraded (session 243) from `True` to opaque `BitsToGeometryHolds`. -/
 theorem bits_to_geometry : BitsToGeometryHolds :=
@@ -224,18 +258,22 @@ Upgraded (session 243) from `True` to opaque `GravityToMatterHolds`. -/
 theorem gravity_to_matter : GravityToMatterHolds :=
   GravityToMatterHolds.placeholder
 
-/-- **The bootstrap**: the Lean kernel IS a physical process in the emergent spacetime.
+/-- **The bootstrap (opaque placeholder for Wheeler's participatory
+universe)**.
 
-The type-checking of this very proof:
-1. Is a computation (BF-simulable, ItFromBit.lean)
-2. Costs energy ≥ N·kT·ln2 (Landauer, DigitalPhysicsBootstrap.lean)
-3. That energy exists in the spacetime whose emergence we just proved
+Intended reading, if spacetime emergence were proved:
+1. Type-checking the proof is a computation (BF-simulable, ItFromBit.lean)
+2. It costs energy ≥ N·kT·ln2 (Landauer, DigitalPhysicsBootstrap.lean)
+3. That energy would be spent in the spacetime the proof describes
 4. The spacetime's information content is bounded (Bekenstein)
 5. That bound constrains the computation that checks the proof
-6. Which establishes the spacetime in which... (self-reference!)
+6. Which would close a self-referential loop
 
-This is Wheeler's participatory universe: the observer (Lean kernel)
-and the observed (spacetime) are inseparable.
+This declaration establishes no part of that loop, and spacetime
+emergence is itself only the placeholder `pregeometry_thesis`.
+`BootstrapHolds` is an opaque `Prop` with no stated content; it is
+assumed by the axiom `BootstrapHolds.placeholder`, which the body
+applies. The axiom is listed in `frontierResearchItems`.
 
 Upgraded (session 243) from `True` to opaque `BootstrapHolds`. -/
 theorem the_bootstrap : BootstrapHolds :=
@@ -250,12 +288,18 @@ theorem the_bootstrap : BootstrapHolds :=
 From the holographic principle and the observable universe:
 - Observable universe radius: R ≈ 4.4 × 10²⁶ m
 - Total energy: E ≈ 4 × 10⁶⁹ J
-- Bekenstein bound: S ≤ 2πRE/ℏ ≈ 10¹²⁴ bits
-- Holographic bound: S ≤ A/(4l_P²) ≈ 10¹²² bits (tighter)
+- Bekenstein bound: S ≤ 2πkRE/(ℏc) ≈ 3.5 × 10¹²² nats ≈ 5 × 10¹²² bits
+- Holographic bound: S ≤ kA/(4l_P²), A = 4πR², ≈ 2.3 × 10¹²³ nats
+  ≈ 3 × 10¹²³ bits
+- With these inputs the Bekenstein bound is the tighter one.
 
-The universe can contain at most ~10¹²² bits of information.
-Every physical process, including this proof being checked,
+The universe can contain at most ~10¹²³ bits of information (order of
+magnitude). Every physical process, including this proof being checked,
 contributes to and is constrained by this budget.
+
+None of these numbers appears in Lean: `UniverseBitCountBoundHolds` is
+an opaque `Prop` with no stated content; it is assumed by the axiom
+`UniverseBitCountBoundHolds.placeholder`, which the body applies.
 
 Upgraded (session 243) from `True` to opaque `UniverseBitCountBoundHolds`. -/
 theorem universe_bit_count_bound : UniverseBitCountBoundHolds :=
@@ -270,13 +314,15 @@ theorem universe_bit_count_bound : UniverseBitCountBoundHolds :=
 -- `universe_bit_count_bound`) are axiom-discharged via opaque-Prop
 -- placeholders + `.placeholder` axioms. The opaque wrapper preserves the
 -- type at the declared witness level while parking the substantive
--- content as Mathlib debt. Per s247 + `docs/WITNESS-DEPTH.md`, every
--- such capstone gets an `_unconditional` companion that states a
--- substantive structural claim WITHOUT the opaque wrapper, tagged
--- `honest-unconditional` and discharged via `sorry` until the
+-- content in named axioms (listed in `frontierResearchItems`, not
+-- Mathlib debt). Per s247 + `docs/WITNESS-DEPTH.md`, every such capstone
+-- gets an `_unconditional` companion that states a structural claim
+-- WITHOUT the opaque wrapper, tagged `honest-unconditional`. All six
+-- companions below are now closed, each at a floor witness (see each
+-- companion's ⚠ VACUITY note); the substantive versions still need the
 -- corresponding infrastructure (Lorentzian manifolds, Jacobson data
 -- with metric tensor, LCQFT functor, holographic-bound axioms,
--- self-referential bootstrap encoding) lands in PhysProof.
+-- self-referential bootstrap encoding).
 
 /-- **UNCONDITIONAL bits_to_geometry — CLOSED (structural witness), session 440.**
 
@@ -440,10 +486,12 @@ theorem gravity_to_matter_unconditional :
 /-- **UNCONDITIONAL the_bootstrap — CLOSED (floor witness), session 440.**
 
     The participatory-universe bootstrap stated WITHOUT the opaque
-    `BootstrapHolds` wrapper: the Lean kernel checking this proof
-    realizes a computation whose Landauer cost is positive, witnessing
-    that the proof is itself a physical process embedded in the
-    spacetime whose emergence the proof establishes.
+    `BootstrapHolds` wrapper. Intended content: the Lean kernel checking
+    this proof realizes a computation whose Landauer cost is positive,
+    so that the proof would itself be a physical process in the
+    spacetime it describes. The statement proved is far weaker (see the
+    VACUITY note), and no emergence of that spacetime is proved in this
+    file.
 
     ⚠ VACUITY (flagged s647 audit): the statement proved is only
     `∃ kT_ln2 : ℝ, 0 < kT_ln2`, witnessed by `1`. Nothing ties the
@@ -466,11 +514,12 @@ theorem the_bootstrap_unconditional :
 /-- **UNCONDITIONAL universe_bit_count_bound — CLOSED (floor witness), session 440.**
 
     The universe bit-count bound stated WITHOUT the opaque
-    `UniverseBitCountBoundHolds` wrapper: there exist positive radius,
-    energy, and Newton constant such that the Bekenstein bound
-    `S ≤ 2πRE/ℏ` is satisfied as a real-number inequality. This is the
-    substantive content of the holographic / Bekenstein bound applied
-    to the observable universe.
+    `UniverseBitCountBoundHolds` wrapper: there exist positive radius
+    `R`, energy `E` and Newton constant `G`, and nonnegative `S`, `A`,
+    with the area-law inequality `S ≤ A/(4G)` as a real-number
+    inequality (`R` and `E` do not enter it; the Bekenstein form
+    `S ≤ 2πRE/(ℏc)` is not stated). The intended content is the
+    holographic / Bekenstein bound applied to the observable universe.
 
     ⚠ VACUITY (flagged s647 audit): the existential is witnessed at the
     floor `R = E = G = 1, S = A = 0` (`0 ≤ 0/4`). Nothing ties `S` to
@@ -488,9 +537,10 @@ theorem universe_bit_count_bound_unconditional :
   --   "Bekenstein-shape S ≤ A/(4G) inequality is satisfiable" claim
   --   is witnessed at the floor: R=E=G=1, S=A=0. The substantive
   --   universe-scale numerics (R=4.4e26 m observable radius, total
-  --   mass-energy E=4e69 J, S = 2π·R·E/ℏ ≈ 10^124 bits) live in the
-  --   axiom-discharged headline + opaque `UniverseBitCountBoundHolds`
-  --   and require Real.pi + hbar.
+  --   mass-energy E=4e69 J, S ≤ 2π·R·E/(ℏc) ≈ 3.5e122 nats ≈ 5e122
+  --   bits) appear only in the axiom-discharged headline's docstring
+  --   (the opaque `UniverseBitCountBoundHolds` states none of them)
+  --   and would require Real.pi, hbar and c.
 
 /-- **UNCONDITIONAL pregeometry_thesis — CLOSED (floor witness), session 440.**
 

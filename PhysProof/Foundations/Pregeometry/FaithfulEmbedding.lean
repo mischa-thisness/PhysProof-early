@@ -107,8 +107,11 @@ Mathlib does not have Lorentzian geometry, so we axiomatize the
 properties needed for causal set embedding. This structure captures:
 - A carrier type (spacetime points)
 - A dimension
-- A causal order (from the Lorentzian metric)
-- A volume measure (from the metric determinant) -/
+- A causal order (a stand-in for the order a Lorentzian metric would
+  induce; the structure has no metric field, so the order is a bare
+  partial order)
+- A volume function on subsets (nonnegative, not derived from any
+  metric) -/
 structure LorentzianManifold where
   /-- The underlying set of spacetime points -/
   carrier : Type*
@@ -129,10 +132,15 @@ structure LorentzianManifold where
 
 /-- A faithful embedding of a causal set into a Lorentzian manifold.
 
-This captures the two conditions for a causal set to approximate
+Causal set theory requires two conditions for a causal set to approximate
 a continuum spacetime:
 1. The embedding preserves causal order
-2. The density of embedded points matches the spacetime volume -/
+2. The density of embedded points matches the spacetime volume
+
+Only condition 1 is encoded here: the fields are `map`, `injective`
+and `order_preserving` (the map preserves and reflects the causal
+order). Condition 2 is not a field of this structure;
+`VolumeFaithfulEmbedding` below adds it. -/
 structure FaithfulEmbedding (C : Type*) [CausalSet C] (M : LorentzianManifold) where
   /-- The embedding map -/
   map : C → M.carrier
@@ -151,13 +159,20 @@ opaque HauptvermutungHolds (C : Type*) [CausalSet C]
 axiom HauptvermutungHolds.placeholder (C : Type*) [CausalSet C]
     (M₁ M₂ : LorentzianManifold) : HauptvermutungHolds C M₁ M₂
 
-/-- **The Hauptvermutung** (main conjecture of causal set theory).
+/-- **Hauptvermutung placeholder** (main conjecture of causal set
+theory; open, not proved).
 
-If a causal set C faithfully embeds in two spacetimes M₁ and M₂,
-then M₁ and M₂ are approximately isometric at scales much larger
-than the Planck scale.
+Intended content: if a causal set C faithfully embeds in two spacetimes
+M₁ and M₂, then M₁ and M₂ are approximately isometric at scales much
+larger than the Planck scale, i.e. the causal set determines the
+spacetime.
 
-This is the foundational conjecture: the causal set DETERMINES the spacetime.
+The Lean statement does not encode this. `HauptvermutungHolds C M₁ M₂`
+is an opaque `Prop` with no stated content; it is assumed for every
+`C`, `M₁`, `M₂` by the axiom `HauptvermutungHolds.placeholder`, which
+the body applies. The embedding arguments `_e₁` and `_e₂` are unused,
+so the theorem is not conditional on them. The axiom is listed in
+`frontierResearchItems`.
 
 Upgraded (session 243) from `True := by trivial` to opaque
 `HauptvermutungHolds`. -/
@@ -176,14 +191,20 @@ opaque MalamentTheoremHolds (M₁ M₂ : LorentzianManifold)
 axiom MalamentTheoremHolds.placeholder (M₁ M₂ : LorentzianManifold)
     (f : M₁.carrier → M₂.carrier) : MalamentTheoremHolds M₁ M₂ f
 
-/-- **Malament's theorem** (1977): A causal isomorphism between
-distinguishing spacetimes is a conformal isometry.
+/-- **Malament's theorem placeholder** (Malament 1977; not proved here).
 
-If f : M₁ → M₂ preserves causal order in both directions, then f
-is a conformal isometry (preserves the metric up to a scalar factor).
+Intended content: a causal isomorphism between distinguishing
+spacetimes is a conformal isometry. If f : M₁ → M₂ preserves causal
+order in both directions, then f pulls the metric back to a positive
+conformal factor (a function) times the original metric, so causal
+structure alone determines conformal structure.
 
-This is the mathematical foundation for "order determines geometry":
-causal structure alone determines conformal structure.
+The Lean statement does not encode this (`LorentzianManifold` has no
+metric field). `MalamentTheoremHolds M₁ M₂ f` is an opaque `Prop` with
+no stated content; it is assumed for every map `f` by the axiom
+`MalamentTheoremHolds.placeholder`, which the body applies. The
+hypotheses `_hbij` and `_hord` are unused, so the theorem is not
+conditional on them. The axiom is listed in `frontierResearchItems`.
 
 Upgraded (session 243) from `True := by trivial` to opaque
 `MalamentTheoremHolds`. -/
@@ -202,14 +223,20 @@ theorem malament_theorem (M₁ M₂ : LorentzianManifold)
 opaque KleitmanRothschildHolds (n : ℕ) : Prop
 axiom KleitmanRothschildHolds.placeholder (n : ℕ) : KleitmanRothschildHolds n
 
-/-- **Kleitman-Rothschild theorem**: most finite partial orders are
-"flat" — they have height at most 3 (three layers).
+/-- **Kleitman-Rothschild placeholder** (Kleitman & Rothschild 1975;
+not proved here).
 
-This has deep implications for causal set theory: a random partial
-order does NOT look like a spacetime. Only a measure-zero subset
-of partial orders are "manifold-like." This means the dynamics
-of causal sets (the action that selects physical causets) must
+Intended content: most finite partial orders are "flat" — they have
+height at most 3 (three layers). Background: for causal set theory this
+means a random partial order does not look like a spacetime, so the
+dynamics of causal sets (the action that selects physical causets) must
 strongly favor manifold-like orders.
+
+The Lean statement does not encode this. `KleitmanRothschildHolds n` is
+an opaque `Prop` with no stated content; it is assumed for every `n`,
+including `n = 0`, by the axiom `KleitmanRothschildHolds.placeholder`,
+which the body applies. The hypothesis `_hn` is unused. The axiom is
+listed in `frontierResearchItems`.
 
 Upgraded (session 243) from `True := by trivial` to opaque
 `KleitmanRothschildHolds`. -/
@@ -238,7 +265,7 @@ theorem faithful_order_reflecting {C : Type*} [CausalSet C]
 
 /-! ### Order + number = geometry
 
-Three places in this file promise a volume condition — the module
+Three places in this file name a volume condition — the module
 docstring ("2. Volume-preserving: |C ∩ region| ≈ Vol(region) / l_P^d"),
 the `@dashboard` relevance line ("with element density matching spacetime
 volume"), and the `FaithfulEmbedding` docstring's own clause 2. The

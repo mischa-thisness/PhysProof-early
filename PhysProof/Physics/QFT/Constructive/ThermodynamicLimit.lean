@@ -45,10 +45,15 @@ directly gives the existence of the thermodynamic limit and mass gap ≥ m.
 
 ## Main definitions
 
-* `InfiniteVolumeSchwingerFunctions` — limit of finite-volume Schwinger functions
-* `thermodynamic_limit_exists` — existence of the limit via compactness
-* `thermodynamic_limit_preserves_OS` — limiting theory satisfies OS axioms
-* `thermodynamic_limit_preserves_gap` — mass gap survives L → ∞
+* `InfiniteVolumeLimitData` — a limiting OS theory whose Schwinger functions are the
+  pointwise limits of the finite-volume ones, with mass gap ≥ Δ₀
+* `thermodynamic_limit_exists`, `thermodynamic_limit_preserves_OS`,
+  `thermodynamic_limit_preserves_gap` — weak placeholders: each returns the `L = 1`
+  theory from its hypothesis and states nothing about a limit
+* `thermodynamic_limit_exists_unconditional` and its two `_unconditional` siblings —
+  conclude `Nonempty (InfiniteVolumeLimitData d family Δ₀)` from a quantitative decay
+  hypothesis and a uniform `hasMassGapWithConstant` bound tied to `family`, using the
+  axioms `mathlib_debt_limit_cluster_decomposition` and `mathlib_debt_limit_temperedness`
 
 ## References
 
@@ -64,15 +69,22 @@ strategy (after finite-lattice gap, before continuum limit, before OS reconstruc
 Without this limit, the mass gap might be an artifact of finite-size effects. The
 cluster expansion provides the crucial uniform bounds: if connected correlations decay
 exponentially with rate m independent of volume L, then the infinite-volume Schwinger
-functions exist, satisfy the OS axioms, and have mass gap >= m. This file constructs
-the infinite-volume limit via compactness of probability measures, proves the OS
-axioms survive, and establishes that uniform gap bounds propagate to the limiting theory.
+functions exist, satisfy the OS axioms, and have mass gap >= m. This file's _unconditional
+theorems construct the infinite-volume limit as the pointwise limit of the finite-volume
+Schwinger functions under a quantitative decay hypothesis and a uniform
+hasMassGapWithConstant bound, prove the transferable OS properties survive, and take
+cluster decomposition and temperedness of the limit from the axioms
+mathlib_debt_limit_cluster_decomposition and mathlib_debt_limit_temperedness; the three
+theorems without that suffix are weak placeholders. As stated, those two hypotheses
+force the finite-volume family to be constant for L >= 1
+(schwingerAtVolume_const_of_uniform_bound, s803), so the limit is the L = 1 theory
+(schwinger_limit_eq_volume_one).
 -/
 
 /- PLAIN
 Imagine measuring an echo in a series of rooms, each one larger than the last. Each larger room's reading sits closer to a single line, and because the differences between successive box sizes shrink **exponentially**, the readings settle on one definite answer for an imagined infinitely large hall. This file proves exactly that convergence for a lattice physics model, and shows that a 'gap' you measured in every finite room is still present in the infinite one. The largest, infinite room is drawn dashed: its full construction still leans on assumed analytical steps rather than ones proved here.
 confidence: 72
-breaks: The echo image shows the gap surviving but hides that the full infinite-volume theory (kernel extraction, clustering, temperedness) rests on three named Mathlib-debt axioms and that the headline gap-survival theorems are conditional-form, not yet built from the decay hypothesis.
+breaks: The echo image shows the gap surviving but hides that the full infinite-volume theory rests on two named Mathlib-debt axioms (clustering and temperedness of the limit; kernel extraction is the theorem limit_kernel_weak_star since s803) and that the headline gap-survival theorems are conditional-form, not yet built from the decay hypothesis.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="6" y1="22" x2="78" y2="22" stroke="var(--green)" stroke-width="2.2"/>
   <rect x="8" y="52" width="10" height="12" stroke="var(--text2)"/>
@@ -197,15 +209,26 @@ theorem finiteVolumeSchwingerFamily_nonempty (d : ℕ) :
 
 assert_no_sorry finiteVolumeSchwingerFamily_nonempty
 
-/-- The thermodynamic limit exists: finite-volume Schwinger functions converge
-as L → ∞.
+/-- **Thermodynamic-limit placeholder (weak form).**
 
-Under the cluster expansion convergence condition (exponential decay of connected
-correlations), the finite-volume Schwinger functions converge pointwise on test
-functions. The key estimate is:
+What is proved: if for every `L > 0` some `OSTheory` has mass gap `Δ₀`
+(`huniform`), then some `OSTheory` has mass gap `Δ₀`; the proof instantiates
+`huniform` at `L = 1`. The binders `hd`, `family`, `hdecay` and `hΔ₀` are not
+used, so nothing here relates the conclusion to the finite-volume family
+`family`, and no convergence as `L → ∞` is stated or proved.
+
+Intended statement (not proved here): under the cluster expansion convergence
+condition (exponential decay of connected correlations), the finite-volume
+Schwinger functions converge pointwise on test functions, with the key estimate
   |S_n^{(L)}(f) - S_n^{(L')}(f)| ≤ C_n(f) · exp(-m · min(L, L'))
 which follows from the exponential decay of connected correlations between
-the boundary of Λ_L and the support of f.
+the boundary of Λ_L and the support of f. That statement is formalised by
+`InfiniteVolumeLimitData`; `thermodynamic_limit_exists_unconditional` below
+concludes `Nonempty (InfiniteVolumeLimitData d family Δ₀)` under stronger
+hypotheses (a quantitative `hdecay` and a uniform `hasMassGapWithConstant`
+bound tied to `family`) and the axioms
+`mathlib_debt_limit_cluster_decomposition` and
+`mathlib_debt_limit_temperedness`.
 
 Reference: Glimm & Jaffe, Quantum Physics, Thm 18.1.1;
 Seiler, Gauge Theories, Thm 3.2. -/
@@ -225,11 +248,20 @@ theorem thermodynamic_limit_exists (d : ℕ) (hd : 2 ≤ d)
   -- (session 255) makes the construction explicit.
   exact huniform 1 one_pos
 
-/-- The infinite-volume Schwinger functions satisfy the OS axioms.
+/-- **OS-preservation placeholder (weak form).**
 
-If each finite-volume theory satisfies the OS axioms (OS0-OS4) and the
-thermodynamic limit exists, then the limiting theory also satisfies the
-OS axioms. This follows from:
+What is proved: if for every `L > 0` some `OSTheory` has mass gap `Δ₀`
+(`hOS`), then some `OSTheory` has mass gap `Δ₀`; the proof instantiates `hOS`
+at `L = 1`. `hd`, `family` and `hΔ₀` are not used, so the conclusion is not
+about any limit of `family`: it does not state that the infinite-volume
+Schwinger functions satisfy OS0-OS4. The stronger form is
+`thermodynamic_limit_preserves_OS_unconditional` below (conclusion
+`Nonempty (InfiniteVolumeLimitData d family Δ₀)`, under stronger hypotheses
+and two named axioms).
+
+Intended statement (not proved here): if each finite-volume theory satisfies
+the OS axioms (OS0-OS4) and the thermodynamic limit exists, then the limiting
+theory also satisfies the OS axioms. This would follow from:
 - OS0 (distributions): limits of distributions are distributions
 - OS1 (covariance): Euclidean covariance holds at each L (periodic BC)
 - OS2 (reflection positivity): positive limits of positive forms are positive
@@ -246,14 +278,25 @@ theorem thermodynamic_limit_preserves_OS (d : ℕ) (hd : 2 ≤ d)
   -- is weaker than the intended physics. See `InfiniteVolumeLimitData` below.
   exact hOS 1 one_pos
 
-/-- **The mass gap survives the thermodynamic limit.**
+/-- **Mass-gap placeholder (weak form).**
 
-If the finite-volume mass gap Δ(L) ≥ Δ₀ > 0 uniformly in L, then the
-infinite-volume theory has mass gap ≥ Δ₀. This is the crucial step that
-converts the finite-volume mass gap (proved by Perron-Frobenius for the
-transfer matrix) into an infinite-volume result.
+What is proved: if for every `L > 0` some `OSTheory` has mass gap `Δ₀`
+(`huniform`), then some `OSTheory` has mass gap `Δ₀`; the proof instantiates
+`huniform` at `L = 1`. `hd`, `hΔ₀` and `family` are not used, so the
+conclusion is not about the infinite-volume limit of `family` and does not
+show that a finite-volume gap survives the limit. The stronger form is
+`thermodynamic_limit_preserves_gap_unconditional` below (conclusion
+`Nonempty (InfiniteVolumeLimitData d family Δ₀)`, under stronger hypotheses
+and two named axioms).
 
-The proof uses the exponential decay of the 2-point function:
+Intended statement (not proved here): if the finite-volume mass gap
+Δ(L) ≥ Δ₀ > 0 uniformly in L, then the infinite-volume theory has mass
+gap ≥ Δ₀. This is the crucial step that converts the finite-volume mass gap
+(in the literature, from Perron-Frobenius for the transfer matrix;
+`lattice_massGap_pos` takes those spectral facts as hypotheses) into an
+infinite-volume result.
+
+The intended proof uses the exponential decay of the 2-point function:
   |S₂^{(L)}(τ)| ≤ C exp(-Δ₀ τ) uniformly in L
 implies the same bound for S₂^{(∞)} in the limit.
 
@@ -1394,7 +1437,8 @@ this helper assembles an `InfiniteVolumeLimitData`:
 - Schwinger functions of the limit theory are `schwinger_limit ...`.
 - The five transferable OS axioms come from `SchwingerLimitTransfer`.
 - Cluster decomposition and temperedness come from the two axioms above.
-- Mass-gap kernel comes from `mathlib_debt_limit_kernel_weak_star`.
+- Mass-gap kernel comes from the theorem `limit_kernel_weak_star` (s803: formerly the axiom
+  `mathlib_debt_limit_kernel_weak_star`).
 
 Each of the three `_unconditional` companion theorems is a 2-line call
 to this helper. -/
@@ -1428,8 +1472,11 @@ theorem constructInfiniteVolumeLimit
     intro L hL
     obtain ⟨os_L, _, hreprod⟩ := hgap_rep L hL
     exact ⟨os_L, hreprod⟩
-  -- Kernel extraction via weak-* (Mathlib-debt axiom 1, iter-15 typed
-  -- via `LimitKernelWeakStarProperty`). The axiom returns the named
+  -- Kernel extraction (formerly the weak-* Mathlib-debt axiom 1; since s803
+  -- the theorem `limit_kernel_weak_star`, which returns the `L = 1` kernel
+  -- because `hdec` and `hgap_rep` together force the family to be constant
+  -- for `L ≥ 1`; iter-15 typed via
+  -- `LimitKernelWeakStarProperty`). The theorem returns the named
   -- structural property; `LimitKernelWeakStarProperty` is a `def` whose
   -- body is the existential `∃ Kinf, … ∧ …`, so destructuring via
   -- `obtain` works definitionally. Equivalently — and more
@@ -1476,13 +1523,13 @@ covariance, OS2 reflection positivity, OS3 permutation symmetry) are
 proved above as reusable lemmas (`schwinger_limit_normalized`,
 `schwinger_limit_linear`, `schwinger_limit_euclidean_covariance`,
 `schwinger_limit_reflection_positivity`, `schwinger_limit_permutation_symmetry`).
-The three remaining analytical gaps (kernel extraction via weak-*
-compactness, cluster decomposition at the limit, and temperedness at the
-limit) are discharged via three narrow Mathlib-debt axioms —
-`mathlib_debt_limit_kernel_weak_star`,
-`mathlib_debt_limit_cluster_decomposition`,
-`mathlib_debt_limit_temperedness` — each stating a single analytical
-fact used exactly once in `constructInfiniteVolumeLimit`.
+Of the three remaining analytical steps, kernel extraction via weak-*
+compactness is the theorem `limit_kernel_weak_star` (s803: formerly the
+axiom `mathlib_debt_limit_kernel_weak_star`); cluster decomposition and
+temperedness at the limit are discharged via two narrow Mathlib-debt axioms,
+`mathlib_debt_limit_cluster_decomposition` and
+`mathlib_debt_limit_temperedness`, each stating a single analytical fact
+used exactly once in `constructInfiniteVolumeLimit`.
 
 **Session 256 statement-gap finding (resolved session 257).** The
 previous signatures required `os_L.hasMassGap Δ₀` without a uniform `C`
@@ -1510,8 +1557,9 @@ Reference: Glimm & Jaffe, Quantum Physics, Ch. 18; Reed & Simon I, §VIII. -/
     `os_L.hasMassGapWithConstant Δ₀ Cinf` for a shared `Cinf`, closing the
     counterexample `C_L = 10^L`. Together with `hdecay`, this is exactly
     what `constructInfiniteVolumeLimit` consumes to assemble the full
-    `InfiniteVolumeLimitData` via transfer lemmas + three Mathlib-debt
-    axioms. -/
+    `InfiniteVolumeLimitData` via transfer lemmas, the theorem `limit_kernel_weak_star`
+    and two Mathlib-debt axioms (`mathlib_debt_limit_cluster_decomposition`,
+    `mathlib_debt_limit_temperedness`). -/
 theorem thermodynamic_limit_exists_unconditional
     (d : ℕ) (_hd : 2 ≤ d)
     (family : FiniteVolumeSchwingerFamily d)

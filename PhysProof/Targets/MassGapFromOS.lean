@@ -57,7 +57,9 @@ The [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Sch
 ## Key theorems
 
 * `PhysProof.ym_exponential_decay` -- exponential decay of S_2 (**key unsolved step**)
-* `PhysProof.ym_wightman_from_os` -- OS reconstruction gives Wightman QFT with mass gap
+* `PhysProof.ym_wightman_from_os` -- conditional form: the Wightman QFT, its nontriviality and its
+  mass gap are hypotheses, passed through `os_reconstruction_with_mass_gap`; nothing is derived from
+  the Yang-Mills OS theory
 
 ## Connection to Yang-Mills
 
@@ -537,19 +539,27 @@ theorem ym_os_has_mass_gap {G : Type*}
     simp only [abs_zero, one_mul]
     exact le_of_lt (Real.exp_pos _)
 
-/-- **Step 2: OS reconstruction produces a Wightman theory from an OS theory.**
+/-- **Step 2: OS reconstruction with mass gap, stated in conditional form.**
 
-    Given an OSTheory satisfying all OS axioms, the OS reconstruction theorem
-    (Osterwalder & Schrader, 1973/1975) constructs:
+    Background (not formalized here): given an OSTheory satisfying all OS
+    axioms, the OS reconstruction theorem (Osterwalder & Schrader, 1973/1975)
+    constructs:
     1. A Hilbert space H (from reflection positivity)
     2. A vacuum vector Ω ∈ H
     3. Field operators φ(f) on H (from analytic continuation)
     4. A unitary representation of the Poincaré group
     These together form a WightmanTheory.
 
-    This helper states the abstract reconstruction step. The proof requires
-    the full machinery of OS reconstruction (analytic continuation from
-    Euclidean to Minkowski time, Hille-Yosida for the Hamiltonian, etc.).
+    This helper is conditional form (specification, not proof): the Hilbert
+    space, Wightman theory, nontriviality and mass gap are hypotheses and the
+    proof returns them. The conclusion does not mention `_os`, `_Δ` or
+    `_hgap`, so it states no relation between the OS theory and the Wightman
+    theory. `os_reconstruction_with_mass_gap_unconditional` obtains the
+    conclusion from the axiom
+    `os_reconstruction_with_mass_gap_and_nontriviality_axiom`. A real proof
+    would require the full machinery of OS reconstruction (analytic
+    continuation from Euclidean to Minkowski time, Hille-Yosida for the
+    Hamiltonian, etc.).
 
     REFERENCE: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975), Thm 4.3;
     Glimm & Jaffe, Quantum Physics, Ch. 6. -/
@@ -642,23 +652,30 @@ theorem os_reconstruction_with_mass_gap_unconditional {G : Type*}
   -- REFERENCE: Osterwalder & Schrader (1973/1975), Thm 4.3;
   --   Glimm & Jaffe, Quantum Physics, Ch. 6-7.
 
-/-- **Main theorem: Using OS reconstruction, the Yang-Mills theory gives
-    a Wightman QFT with a mass gap.**
+/-- **Main theorem (conditional form): a Wightman QFT with a mass gap, routed
+    through OS reconstruction.**
+
+    Conditional form (specification, not proof): the Wightman theory `qft`,
+    its nontriviality `h_nt` and its mass gap `hgap` are hypotheses, and the
+    conclusion is obtained by passing them through
+    `os_reconstruction_with_mass_gap`. Nothing here derives a Wightman theory
+    from the Yang-Mills OS theory.
 
     The proof decomposes into two steps:
     1. `ym_os_has_mass_gap`: The OS theory has exponential decay (trivially
        for the trivial vacuum, which is the current placeholder)
-    2. `os_reconstruction_with_mass_gap`: OS reconstruction transfers the
-       Euclidean mass gap to a spectral gap of the Hamiltonian and produces
-       a non-trivial Wightman theory
+    2. `os_reconstruction_with_mass_gap`: conditional form; the Wightman
+       theory, its nontriviality and its mass gap are hypotheses, passed
+       through unchanged. No Euclidean-to-Minkowski gap transfer is proved.
 
     **Note on nontriviality:** Previously there was a standalone
     `ym_os_nontrivial` theorem claiming ANY Wightman theory over
     `yangMillsFieldContent` is nontrivial. This was a statement bug:
     the zero-field theory is a counterexample. Nontriviality is now
-    correctly folded into `os_reconstruction_with_mass_gap`, since it
-    comes from the OS theory (non-zero Schwinger functions), not from
-    the abstract Wightman structure.
+    a hypothesis (`h_nt`) passed to `os_reconstruction_with_mass_gap`; in
+    the intended theory it would come from the OS theory (non-zero
+    Schwinger functions), but `ymOSTheory` is the trivial vacuum, so
+    nothing here derives it.
 
     REFERENCE: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975);
     Glimm & Jaffe, Quantum Physics, Ch. 6-8. -/

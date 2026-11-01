@@ -1,0 +1,261 @@
+diff --git a/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean b/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean
+index 0b04c2f9b..1d7ef912f 100644
+--- a/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean
++++ b/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean
+@@ -6,7 +6,7 @@ difficulty: hard
+ blocks: prediction_equiv
+ blockedBy: certified_approx, neural_verification
+ desc: Neural networks as certified function approximators — extending the BF gap detector from discrete to continuous spectra
+-relevance: The BF gap detector works on finite spectra. Neural networks extend this to continuous spectra with certified error bounds. This bridges Layer 1 (discrete computation) to Layer 3 (continuous spectral theory) via learnable function approximation.
++relevance: The BF gap detector works on finite spectra. Neural networks with certified error bounds are the intended route to continuous spectra: neural_certified_gap_detection proves the elementary transfer step (for a certificate on all inputs, network output above twice the certified error at an input implies the target is positive at that input) for an arbitrary target function. The Layer 1 (discrete computation) to Layer 3 (continuous spectral theory) bridge is motivation, not a theorem of this file.
+ diffRationale: Structures are easy. The UAT and IBP connection theorems are hard — they depend on NeuralVerification.lean's scalar UAT universal_approximation_scalar_unconditional (proved s249) and end-to-end IBP propagation; the multivariate shallow-ReLU lift was a Mathlib-debt axiom from s346 until s919 proved it here (Stone-Weierstrass on ridge cosines).
+ ref: Cybenko, Approximation by Superpositions of a Sigmoidal Function (1989)
+ url: https://en.wikipedia.org/wiki/Universal_approximation_theorem
+@@ -28,32 +28,41 @@ CertifiedApprox certificates for continuous spectral computations.
+ ## Main definitions
+ 
+ - `CertifiedNeuralApprox`             : network + proven error bound
+-- `neural_certified_gap_detection`     : IBP certificate → true gap > 0
++- `neural_certified_gap_detection`     : network output > 2ε → target value > 0 (any target)
+ - `universal_approximation_certified`  : UAT with error bound
+-- `neural_extends_bf_gap_detector`     : continuous extension of BF detector
++- `neural_extends_bf_gap_detector`     : placeholder only (zero target function; no extension of the BF detector is stated)
+ 
+-## Philosophy: from 95 characters to certified approximation
++## Philosophy: from 102 characters to certified approximation
+ 
+ The BF gap detector is a 102-character program that decides gaps in
+-FINITE spectra exactly. A neural network is a smooth function that
+-approximates gap detection in CONTINUOUS spectra approximately. The
++FINITE spectra exactly. A ReLU network is a continuous, piecewise-linear
++function that would approximate gap detection in CONTINUOUS spectra. The
+ CertifiedNeuralApprox structure makes the approximation PROVABLY
+-good enough: if the IBP-certified lower bound exceeds the UAT error,
+-the continuous gap is certified positive.
++good enough: for a certificate on all inputs (`Set.univ`), if the
++network's output exceeds twice the certified error,
++the approximated function is positive there
++(`neural_certified_gap_detection`). That theorem is stated for an
++arbitrary target function; reading the target as a continuous spectral
++gap is the intended application, not part of the theorem.
+ -/
+ 
+ /- NARRATIVE
+-This file extends the BF gap detector from discrete to continuous spectra using neural
+-networks as certified function approximators. The core structure CertifiedNeuralApprox
+-packages a ReLU MLP together with a uniform error bound on a compact domain, making the
++This file sets up neural networks as certified function approximators, aiming to extend the
++BF gap detector from discrete to continuous spectra (an aim, not a theorem of this file; see
++below). The core structure CertifiedNeuralApprox
++packages a ReLU MLP together with a uniform error bound on a given domain (any set of
++inputs; the structure does not require compactness), making the
+ Universal Approximation Theorem actionable: not just "there exists a network" but "here is
+-a specific network AND its error certificate." The key theorem neural_certified_gap_detection
+-combines interval bound propagation (IBP) from NeuralVerification.lean with the UAT error
+-bound to certify that a continuous spectral gap is positive: if the IBP-certified lower bound
+-on the network output exceeds the UAT approximation error, the true gap is provably positive.
+-This bridges Layer 1 (discrete BF computation on finite spectra) to Layer 3 (continuous
+-spectral theory on infinite-dimensional operators), with learnable function approximation as
+-the interpolation mechanism. The file depends on CertifiedApproximation.lean for the error
++a specific network AND its error certificate." The theorem neural_certified_gap_detection is
++the elementary transfer step: for any target function with a uniform approximant certified
++on all inputs (Set.univ),
++a network output exceeding twice the certified error at an input forces the target's value
++there to be positive. It is stated for an arbitrary target function; no spectral-gap
++function, operator or IBP certificate appears in it. Reading the target as a spectral-gap
++function is the intended bridge from Layer 1 (discrete BF computation on finite spectra)
++toward Layer 3 (continuous spectral theory), with learnable function approximation as the
++interpolation mechanism; that bridge is motivation, not a theorem of this file. The file
++depends on CertifiedApproximation.lean for the error
+ certificate type and FiniteDimSpectral.lean for the computable eigenvalue infrastructure.
+ -/
+ 
+@@ -98,7 +107,8 @@ namespace PhysProof
+ /-! ### Certified neural approximation -/
+ 
+ /-- A certified neural approximator: a ReLU MLP together with a
+-    proven uniform error bound on a compact domain.
++    proven uniform error bound on a given domain (any `Set`; the structure
++    does not require compactness).
+ 
+     This packages the Universal Approximation Theorem into actionable
+     form: not just "there exists a network" but "HERE is a network
+@@ -1373,8 +1383,11 @@ theorem coordPolynomialFunction_uniform_relu_approximable_affine_subcase
+ 
+ /-! ### Phase C — Yarotsky's squaring construction (session 346, Stream C iter 3)
+ 
+-The genuinely-nonlinear sub-case of the residual axiom
+-`coordPolynomialFunction_uniform_relu_approximable` is the **squaring** sub-case:
++The genuinely-nonlinear sub-case of
++`coordPolynomialFunction_uniform_relu_approximable` (the residual axiom when this
++phase was written; a theorem since s346 iter 10 and axiom-free since s919, its
++axioms now being propext, Classical.choice, Quot.sound)
++is the **squaring** sub-case:
+ ReLU MLPs that approximate `x ↦ x²` on a bounded interval to any desired
+ precision. This is the load-bearing piece of Yarotsky's 2017 construction;
+ once squaring is approximable, products `x·y = ((x+y)² − (x−y)²)/4` are too,
+@@ -1392,11 +1405,16 @@ This phase defines the core Yarotsky infrastructure:
+   approximant `f_m(x) = x − Σ_{s=1}^m toothIter s x / 4^s`. Yarotsky's
+   Proposition 2 shows `|f_m(x) − x²| ≤ 4^{−m}` on `[0, 1]`.
+ 
+-* `relu_squaring_of_yarotsky` — the headline theorem: an explicit ReLU MLP
+-  approximates `x²` on `[−M, M]` to error `2^{−2k}·M²`. Stated as a
+-  signature for future iteration; the explicit MLP encoding and error
+-  bound are deferred to a named-referent sub-target. The infrastructure
+-  `tooth`, `toothIter`, `yarotskyApprox` is genuinely proved here.
++* `relu_squaring_of_yarotsky` — the headline theorem: some
++  single-hidden-layer ReLU MLP approximates `x²` on `[−M, M]` to error
++  `2^{−2k}·M²` (the statement is existential; the proof's witness is the
++  explicit `yarotskyMLP_W₁`/`_b₁`/`_W₂`/`_b₂` network with `2 · 2^k`
++  hidden units). It is proved further down this file
++  (no `sorryAx`) by composing `yarotskyMLP_apply_eq_uniformPLApprox`,
++  `uniformPLApprox_eq_yarotskyApprox_on_unit_interval` and
++  `Yarotsky.yarotskyApprox_error_bound_scaled`. The infrastructure
++  `tooth`, `toothIter`, `yarotskyApprox` is defined here, with its lemmas
++  proved.
+ 
+ Reference: Yarotsky, *Neural Networks* 94 (2017) 103–114, Proposition 2.
+ -/
+@@ -1626,9 +1644,9 @@ approximant `yarotskyApprox 0 x = x` differs from `x²` by at most `1 = 4^0`.
+ **Proof:** for `x ∈ [0, 1]`, `x² ≤ x` (since `x ≤ 1`), and both lie in
+ `[0, 1]`, so `|x − x²| = x − x² ≤ x ≤ 1`.
+ 
+-This base case is the only `m`-level we prove unconditionally in this
+-iteration. The inductive step `(m + 1)` is the deep Yarotsky content
+-(`yarotskyApprox_error_bound` named referent, deferred). -/
++The inductive step `(m + 1)` is the deep Yarotsky content. It is proved
++below: `yarotskyApprox_error_bound` (all `m`, no `sorryAx`) uses this base
++case through `yarotskyApprox_error_bound_zero_zpow`. -/
+ lemma yarotskyApprox_error_bound_zero_simple (x : ℝ)
+     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+     |yarotskyApprox 0 x - x^2| ≤ 1 := by
+@@ -1974,7 +1992,8 @@ lemma yarotskyApprox_at_half (m : ℕ) (hm : 1 ≤ m) :
+     `yarotskyApprox m (1 / 2^m) = (1 / 2^m)² = 1 / 4^m`.
+ 
+     This is a clean, fully proved instance of the *interpolation property*
+-    that the (deferred) full PL-interpolant identity asserts: at each
++    that the full knot identity `yarotskyApprox_at_knot` (proved below)
++    asserts: at each
+     knot `k / 2^m` for `k = 0, …, 2^m`, `yarotskyApprox m` evaluates
+     exactly to `(k / 2^m)²`. We prove the boundary knot `k = 1`
+     (matching `1/2^m`) — the cleanest non-trivial witness.
+@@ -2625,10 +2644,12 @@ lemma uniformPLApprox_three_eq (y : ℝ) :
+     and every threshold `(j+1)/2^K` is positive, so each
+     `relu(0 - (j+1)/2^K) = 0`.
+ 
+-    Companion to `yarotskyApprox_at_zero` (line 1506) on the Path A ladder
+-    toward `uniformPLApprox K = yarotskyApprox K` on `[0, 1]` —
+-    once that equality is proved, the variable-`K` error bound for
+-    `relu_squaring_of_yarotsky` inherits from `yarotskyApprox_error_bound`.
++    Companion to `yarotskyApprox_at_zero` on the Path A ladder toward
++    `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`. That equality is
++    now proved (`uniformPLApprox_eq_yarotskyApprox_on_unit_interval`), and
++    `relu_squaring_of_yarotsky` takes its variable-`K` error bound from
++    `Yarotsky.yarotskyApprox_error_bound_scaled` (which applies
++    `yarotskyApprox_error_bound`) through it.
+     Companion: `uniformPLApprox_at_one`. -/
+ @[simp] lemma uniformPLApprox_at_zero (k : ℕ) : uniformPLApprox k 0 = 0 := by
+   -- Inline the proof — `yarotskyTerms` is defined later in the file (line ~2537).
+@@ -4109,8 +4130,9 @@ theorem uniformPLApprox_eq_yarotskyApprox_on_subinterval
+     `uniformPLApprox_scaled_pos_neg`) and the recursive Yarotsky
+     approximant (`yarotskyApprox K`, used by
+     `yarotskyApprox_error_bound_scaled`). The headline
+-    `relu_squaring_of_yarotsky` retires by composition once both
+-    sides of this equation can be invoked. -/
++    `relu_squaring_of_yarotsky` is proved by composing this equation
++    with `yarotskyMLP_apply_eq_uniformPLApprox` and
++    `Yarotsky.yarotskyApprox_error_bound_scaled`. -/
+ theorem uniformPLApprox_eq_yarotskyApprox_on_unit_interval
+     (K : ℕ) (y : ℝ) (h0 : 0 ≤ y) (h1 : y ≤ 1) :
+     Yarotsky.uniformPLApprox K y = Yarotsky.yarotskyApprox K y := by
+@@ -6224,19 +6246,30 @@ where
+ 
+ /-! ### Neural gap detection -/
+ 
+-/-- **Neural certified gap detection.**
+-
+-    If a neural network approximates the spectral gap function to within ε,
+-    and the network's output (certified via interval bound propagation)
+-    exceeds 2ε on a specific input, then the true spectral gap is positive.
+-
+-    This extends the BF gap detector from finite spectra (exactly decidable)
+-    to continuous spectra (approximately certifiable). The gap between
+-    "exactly decidable" and "approximately certifiable" is precisely where
+-    Cubitt-Perez-Garcia-Wolf undecidability lives. -/
++/-- **Neural certified gap detection: certified lower-bound transfer
++    (arbitrary target function).**
++
++    What is proved: for any function
++    `gap_fn : (Fin (n * n) → ℝ) → (Fin 1 → ℝ)` and any
++    `CertifiedNeuralApprox` of it on `Set.univ` whose error satisfies
++    `_cert.ε ≤ ε`, if every output coordinate of the network at `x` exceeds
++    `2ε` (`_hx`), then `gap_fn x 0 > 0`, by
++    `gap_fn x 0 ≥ net(x)₀ - _cert.ε > 2ε - ε > 0`.
++
++    Nothing in the statement ties `gap_fn` to a spectral gap or a
++    Hamiltonian, and `_hx` is a hypothesis on the network's exact output,
++    not an interval-bound-propagation certificate. `hn : 2 ≤ n` is not
++    used; the result holds for every `n`.
++
++    Motivation, not content of this theorem: reading `gap_fn` as the
++    spectral-gap function of an `n × n` Hamiltonian would extend the BF gap
++    detector from finite spectra (exactly decidable) to continuous spectra
++    (approximately certifiable). The gap between "exactly decidable" and
++    "approximately certifiable" is where Cubitt-Perez-Garcia-Wolf
++    undecidability lives. -/
+ theorem neural_certified_gap_detection
+     (n : ℕ) (hn : 2 ≤ n)
+-    -- A neural network approximating the spectral gap to within ε
++    -- A certified network for an arbitrary target `gap_fn` (a spectral gap only as motivation)
+     (ε : ℝ) (hε : 0 < ε)
+     (gap_fn : (Fin (n * n) → ℝ) → (Fin 1 → ℝ))
+     -- The network's approximation certificate
+@@ -6244,7 +6277,7 @@ theorem neural_certified_gap_detection
+     (_hcert : _cert.ε ≤ ε)
+     -- The network output on a specific input exceeds 2ε
+     (x : Fin (n * n) → ℝ) (_hx : ∀ i, reluMLP _cert.W₁ _cert.b₁ _cert.W₂ _cert.b₂ x i > 2 * ε) :
+-    -- Then the true gap function is positive
++    -- Then the target `gap_fn` is positive at x (coordinate 0)
+     gap_fn x 0 > 0 := by
+   -- From the approximation certificate: |network(x)_0 - gap_fn(x)_0| ≤ cert.ε
+   have h_approx := _cert.approx_bound x (Set.mem_univ x) 0
+@@ -6260,8 +6293,8 @@ theorem neural_certified_gap_detection
+ /-- **Neural extension of BF gap detector.**
+ 
+     The BF gap detector (`hasGap` from GapDetector.lean) decides spectral
+-    gaps for finite spectra exactly. A neural network extends this
+-    decision to continuous spectra:
++    gaps for finite spectra exactly. The plan is for a neural network to
++    extend this decision to continuous spectra:
+ 
+     1. The BF program provides training data (correct decisions on
+        finite spectra encoded as fixed-length vectors)
+@@ -6269,11 +6302,14 @@ theorem neural_certified_gap_detection
+     3. The UAT guarantees the network can achieve arbitrary accuracy
+     4. IBP provides formal certificates on specific inputs
+ 
+-    This theorem states the existence of such an extension. -/
++    What is proved is only a placeholder: for the zero target function
++    `fun _ _ => 0` on `Set.univ`, the all-zero network is a certificate
++    with error `ε`, so `net.ε ≤ ε`. No gap-indicator target appears;
++    steps 1-4 above are the plan, not content of this theorem. -/
+ theorem neural_extends_bf_gap_detector
+     (max_dim : ℕ) (ε : ℝ) (hε : 0 < ε) :
+-    -- There exists a neural network that extends the BF gap detector
+-    -- from discrete to continuous spectra within ε accuracy
++    -- There exists a certified network within ε for the zero placeholder
++    -- target below (no BF gap-detector content is stated)
+     ∃ (net : CertifiedNeuralApprox max_dim 1
+         (fun _x => fun _i => (0 : ℝ)) -- placeholder target function
+         Set.univ),
+@@ -6347,7 +6383,9 @@ theorem neural_output_computable_on_rationals
+ -- Yarotsky infrastructure (`tooth`, `toothIter`, `yarotskyApprox`) and the
+ -- m=0 unit-interval error bound are genuinely proved (no `sorryAx`). The
+ -- general `yarotskyApprox_error_bound` and the headline
+--- `relu_squaring_of_yarotsky` carry deferred sorrys with named referents.
++-- `relu_squaring_of_yarotsky` are sorry-free too (axioms: propext,
++-- Classical.choice, Quot.sound); see their `assert_no_sorry` guards at the
++-- end of this file.
+ #check @Yarotsky.tooth
+ #check @Yarotsky.tooth_eq_left
+ #check @Yarotsky.tooth_eq_right

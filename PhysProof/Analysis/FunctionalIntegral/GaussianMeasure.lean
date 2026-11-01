@@ -165,7 +165,7 @@ PAPER: [Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-6
 -/
 
 /- NARRATIVE
-This file formalizes Gaussian measures on real Hilbert spaces and the Cameron-Martin theorem, the mathematical bedrock for making sense of the path integrals of quantum field theory, where the free-field Euclidean measure is a Gaussian with covariance C = (-Delta + m^2)^{-1}. Following Bogachev's Gaussian Measures (AMS 1998) and the original Cameron-Martin paper (1944), the structure GaussianMeasure bundles a mean, a positive self-adjoint covariance operator, an underlying probability measure, a concrete characteristic-function field charFunction (the predicate GaussianCharFunctionHolds, asserting Mathlib's charFun equals exp(i⟪ξ,m⟫ - ⟪ξ,Cξ⟫/2)), and an mgf identity. That predicate is genuinely discharged in two regimes: dirac_zero_covariance for the degenerate Dirac case and, notably, GaussianCharFunctionHolds.placeholder_unconditional, which on finite-dimensional H constructs an honest witness by pulling Mathlib's multivariateGaussian back along an orthonormal basis (covarianceMatrix, its isHermitian/posSemidef lemmas, gaussianMeasureOnH, charFun_multivariateGaussian). The Cameron-Martin space (Set.range covariance) is proved a subspace; cameronMartinDensity is proved measurable and proved to integrate to 1 via the MGF. Physically this density governs how external source insertions translate the field measure. Formalization status: the file has zero sorry proof-terms and no local axiom; every theorem carries a real proof. The measure-level identity μ(·+Ck) = μ.withDensity(ρ_k), carried from session 239 to 2026-10-16 as the private axiom cameron_martin_withDensity_axiom, is now a private theorem of the same name and statement: the mgf field gives the real moment generating function of the linear functional ⟪ξ,·⟫ under the reweighted measure (mgf_inner_withDensity, integrableExpSet_inner_withDensity), Mathlib's eqOn_complexMGF_of_mgf' continues it to the complex plane where it is the Gaussian complexMGF_id_gaussianReal, evaluation at i gives the characteristic function of the reweighted measure (charFun_withDensity), the charFunction field plus charFun_map_add_const give the same characteristic function for the translate (charFun_map_translate), and Measure.ext_of_charFun identifies the two measures; cameron_martin_withDensity and the corollary cameron_martin are pure-kernel. Since session 919 all three are stated for separable H only (SecondCountableTopology H): a non-separable countermodel showed that the unrestricted statement forbids real-valued-measurable cardinals, so ZFC does not prove it if measurable cardinals are consistent; separability is genuinely consumed by Measure.ext_of_charFun in the proof.
+This file formalizes Gaussian measures on real Hilbert spaces and the Cameron-Martin theorem, the mathematical bedrock for making sense of the path integrals of quantum field theory, where the free-field Euclidean measure is a Gaussian with covariance C = (-Delta + m^2)^{-1}. Following Bogachev's Gaussian Measures (AMS 1998) and the original Cameron-Martin paper (1944), the structure GaussianMeasure bundles a mean, a positive self-adjoint covariance operator, an underlying probability measure, a concrete characteristic-function field charFunction (the predicate GaussianCharFunctionHolds, asserting Mathlib's charFun equals exp(i⟪ξ,m⟫ - ⟪ξ,Cξ⟫/2)), and an mgf identity. That predicate is genuinely discharged in two regimes: dirac_zero_covariance for the degenerate Dirac case and, notably, GaussianCharFunctionHolds.placeholder_unconditional, which on finite-dimensional H (with BorelSpace H and a positive, self-adjoint covariance) constructs an honest witness by pulling Mathlib's multivariateGaussian back along an orthonormal basis (covarianceMatrix, its isHermitian/posSemidef lemmas, gaussianMeasureOnH, charFun_multivariateGaussian). The Cameron-Martin space (Set.range covariance) is proved a subspace; cameronMartinDensity is proved measurable and proved to integrate to 1 via the MGF. Physically this density governs how external source insertions translate the field measure. Formalization status: the file has zero sorry proof-terms and no local axiom; every theorem carries a real proof. The measure-level identity μ(·+Ck) = μ.withDensity(ρ_k), carried from session 239 to 2026-10-16 as the private axiom cameron_martin_withDensity_axiom, is now a private theorem of the same name and statement: the mgf field gives the real moment generating function of the linear functional ⟪ξ,·⟫ under the reweighted measure (mgf_inner_withDensity, integrableExpSet_inner_withDensity), Mathlib's eqOn_complexMGF_of_mgf' continues it to the complex plane where it is the Gaussian complexMGF_id_gaussianReal, evaluation at i gives the characteristic function of the reweighted measure (charFun_withDensity), the charFunction field plus charFun_map_add_const give the same characteristic function for the translate (charFun_map_translate), and Measure.ext_of_charFun identifies the two measures; cameron_martin_withDensity and the corollary cameron_martin are pure-kernel. Since session 919 all three are stated for separable H only (SecondCountableTopology H): a non-separable countermodel showed that the unrestricted statement forbids real-valued-measurable cardinals, so ZFC does not prove it if measurable cardinals are consistent; separability is genuinely consumed by Measure.ext_of_charFun in the proof.
 -/
 
 noncomputable section
@@ -206,10 +206,13 @@ open MeasureTheory
     `GaussianCharFunctionHolds.dirac_zero_covariance` for the degenerate
     Dirac case (`μ = δ_m`, `C = 0`),
     `GaussianCharFunctionHolds.of_charFun_eq` for any explicit pointwise
-    bound. The honest sorry'd companion
-    `GaussianCharFunctionHolds.placeholder_unconditional` keys the open
-    case to Mathlib's `IsGaussian.charFun_eq` plus the bridge from
-    PhysProof's `(mean, covariance)` data to `(μ[id], covarianceBilin μ)`. -/
+    `charFun` identity. The proved existence theorem
+    `GaussianCharFunctionHolds.placeholder_unconditional` assumes
+    `[FiniteDimensional ℝ H]`, `[BorelSpace H]` and a positive,
+    self-adjoint covariance. It returns a probability measure satisfying
+    this predicate, namely Mathlib's `multivariateGaussian` mapped to `H`
+    along `(stdOrthonormalBasis ℝ H).repr.symm`. It does not cover
+    infinite-dimensional `H`. -/
 def GaussianCharFunctionHolds
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace H]
@@ -274,9 +277,9 @@ The two structural hypotheses on `covariance` translate cleanly:
 `∀ x y, ⟪x, cov y⟫ = ⟪cov x, y⟫`  produces `Matrix.IsHermitian`, and
 `∀ x, 0 ≤ ⟪x, cov x⟫` produces the dot-product positivity of
 `Matrix.PosSemidef` via the lifted vector
-`v := ∑ i, x i • b i ∈ H`. Both helpers below are sorry-free and
-will be reused in the next-iteration pickup of
-`GaussianCharFunctionHolds.placeholder_unconditional`.
+`v := ∑ i, x i • b i ∈ H`. Both helpers below are sorry-free; the
+proof of `GaussianCharFunctionHolds.placeholder_unconditional` uses
+them.
 
 Index variables are kept as `{ι : Type*} [Fintype ι]` so that any
 finite index (in particular `Fin (finrank ℝ H)` from
@@ -417,13 +420,14 @@ theorem covarianceMatrix_quadratic_eq
   ring
 
 open Matrix in
-/-- **UNCONDITIONAL Gaussian characteristic function — closed session 347 iter 4.**
+/-- **Gaussian characteristic function: finite-dimensional existence (closed session 347 iter 4).**
 
     Existence of a Gaussian probability measure with prescribed mean
     and PSD-self-adjoint covariance, on a finite-dimensional real
-    Hilbert space `H`. Realised by pulling back Mathlib's
-    `multivariateGaussian` from coordinate space along the orthonormal
-    basis isometry `b.repr.symm`.
+    Hilbert space `H` with `[BorelSpace H]`. Realised by pushing
+    Mathlib's `multivariateGaussian` forward from coordinate space along
+    the orthonormal basis isometry `b.repr.symm`. Infinite-dimensional
+    `H` is not covered.
 
     Decomposition (session 347):
     * `covarianceMatrix b covariance` reads off the matrix entries
@@ -433,7 +437,9 @@ open Matrix in
       `Matrix.PosSemidef`, using a lifted-vector argument.
     * `gaussianMeasureOnH b m S := (multivariateGaussian m S).map b.repr.symm`
       produces the measure on `H` itself; its `IsProbabilityMeasure`
-      instance follows from `Measure.isProbabilityMeasure_map`.
+      instance `gaussianMeasureOnH_isProbabilityMeasure` is proved by
+      unfolding and `infer_instance`, which finds Mathlib's
+      `MeasureTheory.instIsProbabilityMeasureMap`.
     * The `charFun` identity follows from `integral_map` plus the
       isometry inner-product flip (`LinearIsometryEquiv.inner_map_eq_flip`,
       `…inner_map_map`) plus
@@ -442,8 +448,9 @@ open Matrix in
       quadratic at the lifted vector, applied at `b.repr ξ` so that
       `b.sum_repr ξ` gives back `ξ`).
 
-    Companion to the conditional-form discharges
-    `dirac_zero_covariance` and `of_charFun_eq` above (session 346 iter 18). -/
+    Companion to the Tier-1 discharges above (session 346 iter 18):
+    `dirac_zero_covariance` (the Dirac case, proved outright) and the
+    conditional adapter `of_charFun_eq`. -/
 theorem GaussianCharFunctionHolds.placeholder_unconditional
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace H] [BorelSpace H]
@@ -507,19 +514,15 @@ theorem GaussianCharFunctionHolds.placeholder_unconditional
   congr 1
   push_cast
   rw [h_mean, h_cov]
-  -- NOTE: honest companion added session 346 iter 18 (Stream C).
+  -- History: added session 346 iter 18 (Stream C) as a sorry'd companion.
   -- The hypotheses are the structural data (positive self-adjoint
-  -- covariance) — *not* a closed-form charFun witness. The body needs to
-  -- *construct* the Gaussian measure with these moments. Mathlib v4.30
-  -- supplies `multivariateGaussian μ S` in
-  -- `Mathlib.Probability.Distributions.Gaussian.Multivariate` for
-  -- `EuclideanSpace ℝ ι` plus `S : Matrix ι ι ℝ` with `S.PosSemidef`,
-  -- and `charFun_multivariateGaussian` discharges the identity. The
-  -- bridge from PhysProof's `(mean : H, covariance : H →L[ℝ] H)` data
-  -- to `(EuclideanSpace ℝ ι × Matrix ι ι ℝ)` via a finite orthonormal
-  -- basis is the missing infrastructure step (~150-300 LOC). For
-  -- general infinite-dim Hilbert spaces, Bogachev's Kolmogorov-extension
-  -- Thm 2.2.4 is the next upstream step.
+  -- covariance), not a closed-form charFun witness, so the body has to
+  -- construct the measure. The proof above (closed session 347 iter 4)
+  -- is the finite-orthonormal-basis bridge from PhysProof's
+  -- `(mean : H, covariance : H →L[ℝ] H)` data to Mathlib's
+  -- `multivariateGaussian` and `charFun_multivariateGaussian`.
+  -- Infinite-dimensional `H` is not covered; the earlier note pointed to
+  -- Bogachev's Kolmogorov-extension Thm 2.2.4 for that case.
 
 /-- **Backward-compatible alias for the placeholder.**
 
@@ -589,9 +592,12 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
   Mathlib `charFun μ ξ = …` identity. Constructors must supply a real
   witness — typically via `GaussianCharFunctionHolds.dirac_zero_covariance`
   for the degenerate Dirac case, or `GaussianCharFunctionHolds.of_charFun_eq`
-  for any explicit pointwise bound. The honest sorry'd companion
-  `GaussianCharFunctionHolds.placeholder_unconditional` keys the open
-  bridge to Mathlib's `IsGaussian.charFun_eq`.
+  for any explicit pointwise `charFun` identity. For finite-dimensional `H`
+  with `[BorelSpace H]`, the proved existence theorem
+  `GaussianCharFunctionHolds.placeholder_unconditional` takes hypotheses of
+  the same form as `covariance_pos` and `covariance_symm`. It returns some
+  probability measure together with this witness, but it does not supply
+  the `mgf` field.
 
   **Session 346 iter 18:** the previous opaque-as-Prop antipattern (a
   bare default `GaussianCharFunctionHolds.placeholder _ _ _` against
@@ -1155,6 +1161,5 @@ assert_no_sorry GaussianCharFunctionHolds.dirac_zero_covariance
 assert_no_sorry GaussianCharFunctionHolds.of_charFun_eq
 assert_no_sorry GaussianCharFunctionHolds.placeholder
 assert_no_sorry GaussianCharFunctionHolds.placeholder_unconditional
--- skip: honest sorry'd companion (session 346 iter 18 retirement)
 end PhysProof
 -- ============================================================

@@ -8,15 +8,18 @@ blockedBy: bf_interpreter, bf_turing_complete
 desc: Bridge between abstract BF computation and physical hardware execution.
 relevance: Closes the loop in Wheeler's "It from Bit" — if the abstract BF gap detector
   computes hasGap correctly (proved in GapCorrectness.lean), and if the physical hardware
-  faithfully executes BF programs (this file), then the physical silicon IS computing the
-  mass gap. The Lean kernel checking this proof is itself running on that silicon.
+  faithfully executes BF programs (the hypothesis HardwareSpec, stated in this file; no
+  concrete hardware is proved to satisfy it), then the physical silicon IS computing the
+  gap verdict hasGap. (Motivation, not content: the Lean kernel checking this proof itself
+  runs on silicon, which is not proved to satisfy HardwareSpec.)
 ref: Wheeler 1990, Information, Physics, Quantum: The Search for Links; Landauer 1991, Information is Physical (Physics Today 44(5) 23)
 ---
 # Verified Hardware-in-the-Loop for Digital Physics
 
 This module connects Wheeler's abstract "It from Bit" thesis to physical computation.
-It provides the scaffolding to prove that the Brainfuck gap detector behaves
-identically on verified hardware as it does in abstract Lean semantics.
+It provides the scaffolding: if hardware meets `HardwareSpec`, every output the
+abstract Lean semantics produces is also the hardware's output. This runs one way
+only; nothing is said about runs that do not halt in the abstract semantics.
 
 ## Main definitions
 
@@ -29,30 +32,34 @@ identically on verified hardware as it does in abstract Lean semantics.
 The key claim of digital physics is that physical computation IS physics — not
 just a metaphor. If a BF program running on silicon computes `hasGap = true`,
 and we prove that the BF program correctly decides `hasGap` (GapCorrectness.lean),
-and we prove that the hardware faithfully runs the BF program (this file), then
-the physical device IS a proof witness of the mass gap.
+and the hardware faithfully runs the BF program (`HardwareSpec`, a hypothesis in
+this file: no concrete hardware is proved to satisfy it), then the physical device
+IS a proof witness of the gap verdict `hasGap`.
 
 ## Connection to the bootstrap
 
 The Lean kernel checking this very proof is running on silicon whose behavior
 is governed by QCD (the strong force binds the quarks in the CPU's atoms).
-The mass gap of QCD IS the theorem being checked. This self-reference is the
-heart of the "It from Bit" bootstrap.
+This self-reference is the heart of the "It from Bit" bootstrap picture. It is
+motivation, not content: no theorem in this file concerns the QCD mass gap; the
+theorem checked here is `hardware_preserves_gap_detection`.
 -/
 
 /- NARRATIVE
 This file closes the loop in Wheeler's "It from Bit" by bridging abstract BF computation and
-physical hardware execution. The HardwareSpec structure defines what it means for a physical
-device to faithfully execute a BF program: for every program and input, the hardware produces
-the same output as the abstract bfRunOnInput interpreter at some sufficient fuel level. The
+physical hardware execution. The HardwareSpec predicate defines what it means for a physical
+device to faithfully execute a BF program: for every program, input and fuel at which the
+abstract bfRunOnInput interpreter returns some output, the hardware returns that same output. The
 theorem hardware_preserves_gap_detection then shows that if the abstract BF gap detector
 returns "gap detected" (output [1]) and the hardware satisfies HardwareSpec, the physical
-device also returns "gap detected." This is not a metaphor -- the Lean kernel checking this
-proof runs on silicon whose atoms are bound by QCD, the very theory whose mass gap is being
-computed. The formulation is axiom-free: HardwareSpec is a Prop that must be proved for any
-concrete hardware model, avoiding kernel axioms about physical systems. The one remaining sorry
-requires proving fuel monotonicity of bfRun (if the interpreter produces output at fuel n, it
-produces the same output at any fuel >= n), a standard interpreter property.
+device also returns "gap detected." As motivation, not content: the Lean kernel checking
+this proof runs on silicon whose atoms are bound by QCD, but nothing here computes or proves
+anything about the QCD mass gap; the detector's hasGap takes a finite spectrum. The
+formulation is axiom-free: HardwareSpec is a Prop that must be proved for any
+concrete hardware model, avoiding kernel axioms about physical systems. The file contains no
+sorry: hardware_preserves_gap_detection follows directly from HardwareSpec, which already
+quantifies over every fuel, so fuel monotonicity of bfRun is not needed (it is proved
+separately as bfRun_fuel_mono in GapCorrectnessComputation.lean).
 -/
 
 /- PLAIN
