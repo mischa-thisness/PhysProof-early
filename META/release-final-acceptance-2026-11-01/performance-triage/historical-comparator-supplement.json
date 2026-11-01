@@ -1,0 +1,24 @@
+{
+  "kind": "historical-comparator-qualification",
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "historical_commit": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+  "whole_module_byte_identical": false,
+  "two_diff_hunks": "Only proof-tactic compatibility edits in bfExecOne_noInput_preserves_inputBuf and scanBodyPrefix_run. The expensive Boolean loop definitions and native_decide sites in the five checked ranges are byte-identical.",
+  "checked_expensive_ranges_equal": {
+    "cell10_checks": true,
+    "full_state_checks": true,
+    "tape_checks": true,
+    "wide_tape_checks": true,
+    "phases14_full_tape_check": true
+  },
+  "diff_command": [
+    "git",
+    "diff",
+    "--unified=2",
+    "52e2b95502ea4ed8d87783169da5fb2cf707469a..a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+    "--",
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean"
+  ],
+  "diff_sha256": "506089b992a324ad1d2d2f09ab3e38537a0e725b81acdd54b92f827ae2797f79",
+  "limit": "The compiler differs, and this is not a current timing bound or a current build receipt."
+}

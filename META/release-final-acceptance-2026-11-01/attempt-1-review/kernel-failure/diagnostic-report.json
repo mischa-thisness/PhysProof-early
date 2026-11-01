@@ -1,0 +1,395 @@
+{
+  "kind": "failed-selected-kernel-attempt-diagnosis",
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "source_tree": "6fe396e1d6f4697a4e88696025889737a698510d",
+  "primary_classification": "fresh-private-source-rebuild-timeout-before-export-or-checker",
+  "checker_rejection_observed": false,
+  "checker_execution_started": false,
+  "checker_acceptance": "not run; none established",
+  "full_build": {
+    "name": "build",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh"
+    ],
+    "started_at": "2026-11-01T19:54:51.311409+00:00",
+    "finished_at": "2026-11-01T21:45:14.459418+00:00",
+    "exit_code": 0,
+    "log": "build.log",
+    "log_sha256": "bc65bdd336ea70ede0b4efee8926ab8e14628fc02df0c365c2da82000f99aa81"
+  },
+  "top_level_selected_kernel_phase": {
+    "name": "selected-kernels",
+    "command": [
+      "python3",
+      "scripts/verify-kernels.py",
+      "--manifest",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/checkout/verification/selected-theorems.json",
+      "--output",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels"
+    ],
+    "started_at": "2026-11-01T21:45:14.531911+00:00",
+    "finished_at": "2026-11-01T23:45:32.146038+00:00",
+    "exit_code": 1,
+    "log": "selected-kernels.log",
+    "log_sha256": "401655550b5cf115f2eff5724da47febe1b0f028108d48989ad64c1d7588938d"
+  },
+  "failed_rebuild": {
+    "name": "rebuild",
+    "command": [
+      "/usr/bin/bwrap",
+      "--ro-bind",
+      "/",
+      "/",
+      "--tmpfs",
+      "/home",
+      "--tmpfs",
+      "/root",
+      "--tmpfs",
+      "/run",
+      "--tmpfs",
+      "/var",
+      "--tmpfs",
+      "/tmp",
+      "--dir",
+      "/tmp/home",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--clearenv",
+      "--ro-bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild",
+      "--ro-bind",
+      "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2",
+      "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake",
+      "--ro-bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/quantumInfo/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/quantumInfo/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/mathlib/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/mathlib/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/plausible/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/plausible/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/LeanSearchClient/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/LeanSearchClient/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/importGraph/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/importGraph/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/proofwidgets/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/proofwidgets/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/aesop/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/aesop/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/Qq/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/Qq/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/batteries/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/batteries/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/Cli/.lake",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/Cli/.lake",
+      "--bind",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/proofwidgets/widget/package-lock.json.hash",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/.lake/packages/proofwidgets/widget/package-lock.json.hash",
+      "--setenv",
+      "PATH",
+      "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin:/usr/bin:/bin",
+      "--setenv",
+      "HOME",
+      "/tmp/home",
+      "--setenv",
+      "LANG",
+      "C.UTF-8",
+      "--setenv",
+      "LEAN_ABORT_ON_PANIC",
+      "1",
+      "--setenv",
+      "COMPARATOR_BWRAP",
+      "/usr/bin/bwrap",
+      "--setenv",
+      "LAKE_ARTIFACT_CACHE",
+      "false",
+      "--setenv",
+      "LAKE_NO_CACHE",
+      "1",
+      "--setenv",
+      "LEAN_NUM_THREADS",
+      "2",
+      "--setenv",
+      "LAKE_NO_LOCK",
+      "1",
+      "--setenv",
+      "LAKE_NO_EMIT",
+      "1",
+      "--setenv",
+      "LAKE_QUIET",
+      "1",
+      "--setenv",
+      "LAKE_BUILD_LOG",
+      "/tmp/rebuild.log",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--chdir",
+      "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild",
+      "--",
+      "/bin/bash",
+      "scripts/lake-build.sh",
+      "--offline",
+      "--no-cache",
+      "--packages=.kernel-packages.json",
+      "PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+      "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+      "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+      "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+      "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+      "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+      "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+      "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+      "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+      "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+      "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+      "PhysProof.Bridge.QuantumInfoBridge",
+      "PhysProof.Foundations.ItFromBit.ItFromBit"
+    ],
+    "started_at": "2026-11-01T21:45:32.035174+00:00",
+    "timed_out": true,
+    "log": "rebuild.log",
+    "exit_code": 124,
+    "finished_at": "2026-11-01T23:45:32.036805+00:00",
+    "elapsed_seconds": 7200.002,
+    "log_sha256": "400aaff3a056ccfcf24a8124eddac696fd060223a8aa5fe53ad19bef365fbbb1"
+  },
+  "resources": {
+    "subprocess_timeout_seconds": 7200,
+    "lean_num_threads": 2,
+    "lock_timeout_seconds": 600,
+    "network": false,
+    "artifact_cache": false
+  },
+  "kernel_errors": [
+    "ValueError: rebuild failed (exit 124); see rebuild.log"
+  ],
+  "top_level_errors": [
+    "Proof evidence was not prepared because an earlier verification phase failed."
+  ],
+  "manifest_name_count": 18,
+  "manifest_module_count": 18,
+  "manifest_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+  "all_six_required_checker_names": {
+    "Lean paranoid": "leanchecker-paranoid",
+    "lean4lean": "lean4lean",
+    "nanoda": "nanoda_bin",
+    "con-leche": "con-leche",
+    "con-ron": "con-ron",
+    "Lean default": "leanchecker"
+  },
+  "initial_commit_bound": true,
+  "final_inputs_unchanged_not_established": true,
+  "artifact_snapshot_after_rebuild_not_reached": true,
+  "selected_export_and_checker_log_existence": {
+    "selected.ndjson": false,
+    "export.log": false,
+    "paranoid.log": false,
+    "default.log": false
+  },
+  "rebuild_log_observations": {
+    "line_count": 30641,
+    "explicit_error_diagnostics": [],
+    "failed_job_lines": [],
+    "last_progress": [
+      {
+        "line": 30022,
+        "text": "⚠ [18518/18535] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary (2.7s)"
+      },
+      {
+        "line": 30098,
+        "text": "⚠ [18520/18535] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration (3.0s)"
+      },
+      {
+        "line": 30191,
+        "text": "⚠ [18521/18535] Ran PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration:irArts"
+      },
+      {
+        "line": 30194,
+        "text": "⚠ [18522/18535] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw (2.7s)"
+      },
+      {
+        "line": 30289,
+        "text": "⚠ [18523/18535] Ran PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw:irArts"
+      },
+      {
+        "line": 30292,
+        "text": "⚠ [18524/18535] Built PhysProof.Foundations.ItFromBit.GapCorrectnessFrames (23s)"
+      },
+      {
+        "line": 30416,
+        "text": "⚠ [18526/18535] Built PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative (320s)"
+      },
+      {
+        "line": 30640,
+        "text": "⚠ [18527/18535] Ran PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative:irArts"
+      }
+    ],
+    "scanchecks_completion_lines": []
+  },
+  "same_attempt_successful_full_build_scan_timings": [
+    {
+      "line": 88430,
+      "text": "⚠ [19638/20519] Built PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative (355s)"
+    },
+    {
+      "line": 116621,
+      "text": "⚠ [20361/20519] Built PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks (4262s)"
+    }
+  ],
+  "full_build_elapsed_seconds": 6623.148009,
+  "cost_interpretation": "The earlier full build succeeded, with ScanChecks recorded at 4262 seconds. The selected verifier deliberately copies source without project/dependency build caches and rebuilds all 18 root import closures at two Lean threads. Its 7200-second per-stage default covers dependency compilation plus project compilation, including costly scan checks. Budget exhaustion is observed; the last active theorem/process at timeout is not established by this log.",
+  "secondary_nonfatal_issue": {
+    "classification": "build telemetry assumes Git metadata absent from private source copy",
+    "log_lines": [
+      {
+        "line": 1,
+        "text": "fatal: not a git repository (or any parent up to mount point /home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels)"
+      },
+      {
+        "line": 2,
+        "text": "Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set)."
+      },
+      {
+        "line": 3,
+        "text": "Traceback (most recent call last):"
+      },
+      {
+        "line": 4,
+        "text": "  File \"/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild/scripts/build-status.py\", line 19, in <module>"
+      },
+      {
+        "line": 5,
+        "text": "    revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()"
+      },
+      {
+        "line": 6,
+        "text": "             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      },
+      {
+        "line": 7,
+        "text": "  File \"/usr/lib/python3.14/subprocess.py\", line 473, in check_output"
+      },
+      {
+        "line": 8,
+        "text": "    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,"
+      },
+      {
+        "line": 9,
+        "text": "           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      },
+      {
+        "line": 10,
+        "text": "               **kwargs).stdout"
+      },
+      {
+        "line": 11,
+        "text": "               ^^^^^^^^^"
+      },
+      {
+        "line": 12,
+        "text": "  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run"
+      },
+      {
+        "line": 13,
+        "text": "    raise CalledProcessError(retcode, process.args,"
+      },
+      {
+        "line": 14,
+        "text": "                             output=stdout, stderr=stderr)"
+      },
+      {
+        "line": 15,
+        "text": "subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+      }
+    ],
+    "source": [
+      {
+        "path": "scripts/build-status.py",
+        "line": 19
+      },
+      {
+        "path": "scripts/lake-build.sh",
+        "line": 92
+      }
+    ],
+    "consequence": "The wrapper explicitly ignores this telemetry failure with || true and continued thousands of compilation jobs. It is not a checker rejection or the primary phase failure. Private rebuild freshness is governed by verify-kernels receipts, not this missing telemetry record."
+  },
+  "minimum_repair_recommendation": [
+    "Preserve attempt 1, its receipt, logs and source snapshot unchanged.",
+    "For a new isolated output on exact source a45, provide a larger explicit finite verify-kernels --timeout (for example 21600 seconds after checking the enclosing job budget). The option already exists at source a45; this does not require changing theorem sources, scopes or checker policy.",
+    "Ensure the producer/launch record actually passes that timeout through; this attempt invoked verify-kernels without --timeout and therefore used its 7200-second default. The scheduler deadline must cover the whole fresh rebuild and subsequent export/checking phases.",
+    "Retain the same 18 theorem roots, all six checker acceptances, sandbox, no-network and fresh project/dependency build policy. A successful ordinary build does not replace that obligation. Do not reuse the partial private build as a claimed new cold replay.",
+    "Only after the new rebuild completes can export, all six checker verdicts and final input/source checks establish acceptance; remaining release evidence and review must then be completed against their actual artifacts.",
+    "Treat Git-dependent build-status telemetry separately in a bounded future fix: skip optional local telemetry or make its source-only limitation explicit in archive builds. Do not invent a Git identity or weaken verification to silence the traceback."
+  ],
+  "limits": [
+    "No Lean command, new verification job, cleanup, process signal or source mutation was performed by this diagnosis.",
+    "No recursive inspection of retained META copies was performed.",
+    "No current proof refutation or checker defect was established; no success or release admission is claimed.",
+    "A larger finite timeout is a resource recommendation, not a guarantee of success or an ETA."
+  ],
+  "fixed_source_files": [
+    {
+      "path": "scripts/verify-kernels.py",
+      "sha256": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    },
+    {
+      "path": "scripts/build-status.py",
+      "sha256": "4fcb4fc8004770923fb6c9e307daddd7bd5353fceba4c2105f06162cc2268384"
+    }
+  ],
+  "source_references": [
+    {
+      "path": "scripts/verify-kernels.py",
+      "start": 210,
+      "end": 242,
+      "purpose": "Fresh private sources without build caches"
+    },
+    {
+      "path": "scripts/verify-kernels.py",
+      "start": 324,
+      "end": 351,
+      "purpose": "Timeout maps to timed_out=true and exit124"
+    },
+    {
+      "path": "scripts/verify-kernels.py",
+      "start": 428,
+      "end": 451,
+      "purpose": "Rebuild must succeed before export and paranoid checker phase"
+    },
+    {
+      "path": "scripts/verify-kernels.py",
+      "start": 493,
+      "end": 509,
+      "purpose": "Existing configurable finite per-stage timeout"
+    }
+  ]
+}

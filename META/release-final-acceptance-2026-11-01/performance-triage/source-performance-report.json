@@ -1,0 +1,226 @@
+{
+  "kind": "source-only-performance-triage",
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "current_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "sources": [
+    {
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+      "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+      "direct_import_lines": [
+        "import PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
+        "import Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+      "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9",
+      "direct_import_lines": [
+        "import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+        "import PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+        "import Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "sha256": "f919ce72f56a7fca91fc4d0952db9a8496086b51cc7880158555fa0a796eca18",
+      "direct_import_lines": [
+        "import PhysProof.Foundations.ItFromBit.Brainfuck",
+        "import PhysProof.Foundations.ItFromBit.Interpreter",
+        "import Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+      "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "sha256": "50cdac2388f8a3aa404bdaadd5a4c52430e6b19309d2fb39b0b02c2e26298f9e",
+      "direct_import_lines": [
+        "import Mathlib.Util.AssertNoSorry"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+      "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "sha256": "d4bbd044086dddb8aeb2c4104eb672938d23bc10f3836c700690ba8e0a10c300",
+      "direct_import_lines": [
+        "import PhysProof.Foundations.ItFromBit.Brainfuck",
+        "import PhysProof.Util.AssertPureKernel"
+      ]
+    }
+  ],
+  "native_decide_executable_site_count": 19,
+  "native_decide_source_lines": [
+    153,
+    156,
+    159,
+    162,
+    211,
+    212,
+    213,
+    214,
+    255,
+    256,
+    257,
+    258,
+    295,
+    297,
+    299,
+    301,
+    800,
+    1008,
+    1062
+  ],
+  "workload": {
+    "each_four_case_scan_family_runs_if_checks_succeed": 63488,
+    "scan_body_fuel_upper_bound_per_run": 600,
+    "four_wide_tape_checks_requested_tape_reads_if_checks_succeed": 75741184,
+    "phases14_full_tape_requested_tape_reads_if_checks_succeed": 10752768,
+    "phases14_interpreter_fuel_upper_bound_per_input": 21000
+  },
+  "workload_limit": "Static loop bounds, conditional on successful checks; not measured executed instruction counts or a profile. Fuel is an upper bound and early halt/short-circuit behavior exists.",
+  "likely_cost_mechanism": "BFState.tape is Int -> UInt8 and BFState.write creates a function falling back to the previous tape. Looking up far untouched cells can traverse a chain of past writes; the wide/full tape loops multiply those reads. This is a source-supported explanation, not identification of the current program counter.",
+  "source_refs": [
+    {
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+      "start": 272,
+      "end": 301,
+      "purpose": "Four wide-tape native checks"
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+      "start": 780,
+      "end": 800,
+      "purpose": "Full tape enumeration after phases 1-4"
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+      "start": 257,
+      "end": 276,
+      "purpose": "Function-valued tape and nested write fallback"
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+      "start": 137,
+      "end": 175,
+      "purpose": "Small-step execution and fuel-bounded run"
+    }
+  ],
+  "historical_comparator": {
+    "source_commit": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+    "module_source_equal_current": false,
+    "module_source_sha256": "af1c5073432f98e9469ab0f761684307f3abba2b0605d5541adecd34120356c6",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "build_exit_code": 0,
+    "full_build_started_at": "2026-10-31T20:15:34.664086+00:00",
+    "full_build_finished_at": "2026-10-31T21:57:05.027891+00:00",
+    "module_build_line": "⚠ [9300/9379] Built PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks (4729s)",
+    "module_duration_seconds": 4729,
+    "full_build_duration_seconds": 6090.363805,
+    "receipts": [
+      {
+        "path": "/home/mischa/.codex/worktrees/rc2-adversarial-audit-2026-10-31/PhysProof/META/codex-rc2-audit-2026-10-31/statements/baseline-project-cold-full-build.command.json",
+        "sha256": "11660884238e7604118e8a87d96b1e7bfb736a4cc545edc4668b6eb258d0e390"
+      },
+      {
+        "path": "/home/mischa/.codex/worktrees/rc2-adversarial-audit-2026-10-31/PhysProof/META/codex-rc2-audit-2026-10-31/statements/baseline-project-cold-receipt.json",
+        "sha256": "c932448d971b53b47f2b4472b658e815a845917eb0e1855d5fa57bcd95de0da0"
+      },
+      {
+        "path": "/home/mischa/.codex/worktrees/rc2-adversarial-audit-2026-10-31/PhysProof/META/codex-rc2-audit-2026-10-31/statements/baseline-project-cold-full-build.log",
+        "sha256": "10e141dfd97cee7e46402b84ec03505fa39d6721981b641130f8ab11785c809e"
+      }
+    ],
+    "timing_limit": "Completed older compiler run, not a prediction, bound, or current RC2 acceptance receipt."
+  },
+  "live_observation_source": "Parent supplied PID 2818456, about 36 minutes CPU-active, about one CPU and 1.7 GiB RSS, 20360/20519 jobs and no error lines. This child did not inspect or signal the live process or access the anonymous-clone attempt.",
+  "recommendation": "Preserve the running exact-source attempt and existing guard. Continue lightweight observation; CPU activity with no errors at 36 minutes is consistent with this workload and shorter than the retained 4729-second successful comparator. Do not restart, edit source, substitute caches or convert proof tactics mid-attempt. Reassess on a concrete error, resource failure or the guard deadline, preserving the attempt if it fails. No reliable remaining-time estimate is available.",
+  "execution_performed_by_this_review": false,
+  "profiling_performed": false,
+  "current_build_success_claimed": false,
+  "selected_kernel_acceptance_claimed": false,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:scripts/_lean_comments.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "52e2b95502ea4ed8d87783169da5fb2cf707469a:PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "af1c5073432f98e9469ab0f761684307f3abba2b0605d5541adecd34120356c6"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Foundations/ItFromBit/GapDetector.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f919ce72f56a7fca91fc4d0952db9a8496086b51cc7880158555fa0a796eca18"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Foundations/ItFromBit/Brainfuck.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "50cdac2388f8a3aa404bdaadd5a4c52430e6b19309d2fb39b0b02c2e26298f9e"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:PhysProof/Foundations/ItFromBit/Interpreter.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d4bbd044086dddb8aeb2c4104eb672938d23bc10f3836c700690ba8e0a10c300"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "52e2b95502ea4ed8d87783169da5fb2cf707469a:lean-toolchain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:lean-toolchain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    }
+  ]
+}

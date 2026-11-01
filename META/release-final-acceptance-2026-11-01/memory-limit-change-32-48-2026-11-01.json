@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "runtime-resource-limit-change",
+  "task": "release-final-acceptance-2026-11-01",
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "authorization": "User: Upgrade the memory 32/48",
+  "started_at": "2026-11-01T20:28:17.181714+00:00",
+  "finished_at": "2026-11-01T20:28:17.196137+00:00",
+  "argv": [
+    "systemctl",
+    "--user",
+    "set-property",
+    "--runtime",
+    "physproof-acceptance-a45df3cc-20261101-1.scope",
+    "MemoryHigh=32G",
+    "MemoryMax=48G"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "before": {
+    "properties": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/physproof-acceptance-a45df3cc-20261101-1.scope",
+      "MemoryCurrent": "6981447680",
+      "MemoryPeak": "25770065920",
+      "MemoryHigh": "25769803776",
+      "MemoryMax": "30064771072"
+    },
+    "kernel": {
+      "memory.high": "25769803776",
+      "memory.max": "30064771072",
+      "memory.events": "low 0\nhigh 961\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    }
+  },
+  "after": {
+    "properties": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/physproof-acceptance-a45df3cc-20261101-1.scope",
+      "MemoryCurrent": "6981148672",
+      "MemoryPeak": "25770065920",
+      "MemoryHigh": "34359738368",
+      "MemoryMax": "51539607552"
+    },
+    "kernel": {
+      "memory.high": "34359738368",
+      "memory.max": "51539607552",
+      "memory.events": "low 0\nhigh 961\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    }
+  },
+  "verified": true,
+  "boundary": "Runtime change to this existing scope only. Initial 24G/28G observation is preserved; source and validation criteria unchanged."
+}

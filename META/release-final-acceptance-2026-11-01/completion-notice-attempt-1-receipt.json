@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "one-attempt-completion-notice",
+  "started_at": "2026-11-01T19:45:18.829205+00:00",
+  "observed_at": "2026-11-01T23:45:59.062453+00:00",
+  "task": "release-final-acceptance-2026-11-01",
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "observation": {
+    "status": "finish_observed",
+    "exit_code": 1,
+    "finish_receipt_sha256": "76ae6732d363bbd772e2df33719cc3852e42cdbc16faed7f5f73317f52779e85"
+  },
+  "argv": [
+    "python3",
+    "/home/mischa/.local/share/physproof-agent-mailbox/agent-mailbox.py",
+    "--state",
+    "/home/mischa/projects/PhysProof/.git/physproof-agent-mailbox",
+    "send",
+    "--sender",
+    "codex",
+    "--recipient",
+    "codex",
+    "--subject",
+    "Final acceptance attempt needs receipt review",
+    "--body-file",
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/completion-notice-attempt-1.txt",
+    "--task",
+    "release-final-acceptance-2026-11-01",
+    "--sha",
+    "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+    "--key",
+    "codex-a45-attempt1-completion-notice-2026-11-01"
+  ],
+  "admission_established": false,
+  "send_exit_code": 0,
+  "stdout": "{\n  \"id\": \"78e2bf45-7a83-4ac5-80dd-62d22a2a19db\",\n  \"sender\": \"codex\",\n  \"recipient\": \"codex\",\n  \"subject\": \"Final acceptance attempt needs receipt review\",\n  \"body\": \"Completion observation for task release-final-acceptance-2026-11-01, fixed source a45df3cc18b83246bf5fa7a4647ba3ddd7583acd.\\nStatus: finish_observed; observed process exit: 1.\\nLauncher receipt: /home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/launch-attempt-1-finish.json\\nAttempt bundle: /home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1\\nRead the actual capture, scheduler, checkout and phase receipts before judging the result. Raw exit 3 means review-required preparation only; it is not admission. Missing/malformed receipts or deadline expiry are not success. This relay ran no build, cleanup, retry, scientific review, integration or deployment. It sends this one notice through the installed mailbox to the existing Codex chat.\\n\",\n  \"task\": \"release-final-acceptance-2026-11-01\",\n  \"sha\": \"a45df3cc18b83246bf5fa7a4647ba3ddd7583acd\",\n  \"dedup_key\": \"codex-a45-attempt1-completion-notice-2026-11-01\",\n  \"created_at\": 1793576759.1000736,\n  \"offered_at\": null,\n  \"offer_count\": 0,\n  \"acked_at\": null,\n  \"ack_note\": null,\n  \"wake\": {\n    \"id\": \"982271b4-1549-45d9-ac62-a0544b9c0721\",\n    \"message_id\": \"78e2bf45-7a83-4ac5-80dd-62d22a2a19db\",\n    \"route\": \"01a15497-1230-73d2-b2db-06a1643fb8f3\",\n    \"attempt_key\": \"send\",\n    \"started_at\": 1793576759.1034994,\n    \"finished_at\": 1793576759.320381,\n    \"status\": \"queue_accepted\",\n    \"exit_code\": 0,\n    \"error_kind\": null,\n    \"executable\": \"/usr/lib/chatgpt/resources/codex\",\n    \"timeout_seconds\": 3.0,\n    \"pointer_sha256\": \"ba6ec5555cf6d2775a49352ad737987842959baf0923c21b33320b391f0d5948\"\n  }\n}\n",
+  "stderr": "",
+  "finished_at": "2026-11-01T23:45:59.341490+00:00"
+}

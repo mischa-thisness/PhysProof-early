@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-11-01T20:23:19.933245+00:00",
+  "reason": "User asked why the28GiB ceiling and whether more would help",
+  "argv": [
+    "systemctl",
+    "--user",
+    "show",
+    "physproof-acceptance-a45df3cc-20261101-1.scope",
+    "--property=ControlGroup",
+    "--property=MemoryCurrent",
+    "--property=MemoryPeak",
+    "--property=MemoryHigh",
+    "--property=MemoryMax",
+    "--property=MemorySwapCurrent",
+    "--property=ActiveState"
+  ],
+  "exit_code": 0,
+  "properties": {
+    "ActiveState": "active",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/physproof-acceptance-a45df3cc-20261101-1.scope",
+    "MemoryCurrent": "6902943744",
+    "MemoryPeak": "25770065920",
+    "MemorySwapCurrent": "133779456",
+    "MemoryHigh": "25769803776",
+    "MemoryMax": "30064771072"
+  },
+  "memory_events": "low 0\nhigh 961\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+  "memory_pressure": "some avg10=0.94 avg60=1.60 avg300=1.76 total=35182982\nfull avg10=0.94 avg60=1.60 avg300=1.76 total=35133028\n",
+  "host_meminfo": {
+    "MemTotal": "65244504 kB",
+    "MemFree": "19947240 kB",
+    "MemAvailable": "36960160 kB",
+    "SwapTotal": "132353016 kB",
+    "SwapFree": "65019460 kB"
+  },
+  "limits_changed": false
+}

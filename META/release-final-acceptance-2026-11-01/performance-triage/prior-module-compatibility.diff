@@ -1,0 +1,24 @@
+diff --git a/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean b/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean
+index b2a1e455b..4c76721e2 100644
+--- a/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean
++++ b/PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean
+@@ -549,6 +549,6 @@ private theorem bfExecOne_noInput_preserves_inputBuf
+   | input => exact absurd hInstr (by simp [BFInstruction.noInput])
+   | loop body =>
+-    simp only [bfExecOne, BFState.current] at hexec
+-    split at hexec <;> simp at hexec <;> rw [← hexec.2]
++    cases hzero : s.current == 0 <;>
++      simp [bfExecOne, hzero] at hexec <;> rw [← hexec.2]
+ 
+ /-- Running a no-input program preserves inputBuf. -/
+@@ -631,8 +631,8 @@ theorem scanBodyPrefix_run (c8 c9 c10 counter : UInt8) (v : UInt8)
+   · -- tape: nested writes at 12, 13 over mkBitmapScanState
+     funext j
+-    simp only [BFState.write, BFState.current, mkBitmapScanState]
++    simp only [BFState.write, BFState.current, mkBitmapScanState, beq_iff_eq]
+     -- The computed tape has writes at 12, 13 wrapping the original;
+     -- the expected tape has a flat if-chain. Both agree pointwise.
+-    split_ifs <;> simp_all [beq_iff_eq]
++    split_ifs <;> simp_all
+   · -- pointer = 12
+     simp [BFState.write, mkBitmapScanState]

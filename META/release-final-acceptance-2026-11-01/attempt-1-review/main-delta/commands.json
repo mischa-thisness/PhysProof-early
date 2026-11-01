@@ -1,0 +1,332 @@
+[
+  {
+    "argv": [
+      "git",
+      "cat-file",
+      "-t",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "50836eee574ecff79dea3b4fd40673d7d000f7a5f177d8a6a3000b59c78383b8",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "new-object.stdout.txt",
+    "stderr": "new-object.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "--format=%H %P %s",
+      "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd..022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "174f8a258204e00352e5671ea1a383c61c9dc6f15f44b6408267488adf0d52e9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "history.stdout.txt",
+    "stderr": "history.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--name-status",
+      "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "85c821064e049d2aced0e8cb0076a0c84f4c42a7860eb0db2836da5dedda6ae2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "name-status.stdout.txt",
+    "stderr": "name-status.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--numstat",
+      "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "813e936406af80c77c556c8b67d911c10e0297449338703cc9060d74d87bc92d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "numstat.stdout.txt",
+    "stderr": "numstat.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+      "--",
+      "scripts/build-decl-index.py"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "1ab59b94178a427c55b0f120a882a6b53b0511a8766488a4f9314ff2b5fb7a9c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "indexer-diff.stdout.txt",
+    "stderr": "indexer-diff.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "-s",
+      "--format=%H%n%T%n%P%n%s",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "6a0c7349b6b1aeb7e0f518b8edf7727e59c517437166f998050b418deaad0771",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "new-metadata.stdout.txt",
+    "stderr": "new-metadata.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "verify-commit",
+      "--raw",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "31ce58dd7efa45a8e433359576abd82ebf3a66ffa9e91c180cc9fa448df92cc4",
+    "stdout": "signature-022dc74eaf0f.stdout.txt",
+    "stderr": "signature-022dc74eaf0f.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "verify-commit",
+      "--raw",
+      "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "14d21b321110e3a52c61f434799bbfc339e1caf64662cf52cbbce54dcf947e3c",
+    "stdout": "signature-a45df3cc18b8.stdout.txt",
+    "stderr": "signature-a45df3cc18b8.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "verify-commit",
+      "--raw",
+      "3929751f3800954f386b13250a42d1890d2b30f3"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "ad767d22f834ece73b600dc0d4fd2f614463cf39c942303d4c7b84bd1218c05f",
+    "stdout": "signature-3929751f3800.stdout.txt",
+    "stderr": "signature-3929751f3800.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "verify-commit",
+      "--raw",
+      "a217bdb0b343ac4f4cbed016e720096808629af4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "6f0b81094c5c8ebe83dc0aac2bc4c58b59537f8614658f90e9eb7855b674fcca",
+    "stdout": "signature-a217bdb0b343.stdout.txt",
+    "stderr": "signature-a217bdb0b343.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "verify-commit",
+      "--raw",
+      "888e99b28bd166effae7c560c191aa72d476dfa8"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "5686d066e83f7b6e72c2662aa87c48534890e85e67a43a2f1cb6b4abb182af9f",
+    "stdout": "signature-888e99b28bd1.stdout.txt",
+    "stderr": "signature-888e99b28bd1.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "verify-commit",
+      "--raw",
+      "507760a23ec56f8270b92c9e068c6d8857aab645"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "0cb67cea980c5b1e7dd2abbfd093afd0eb69198dedc1764186a175602729c2a2",
+    "stdout": "signature-507760a23ec5.stdout.txt",
+    "stderr": "signature-507760a23ec5.stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "ls-tree",
+      "-rz",
+      "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "3aacf8cfa00716baf9fd817fa3edbb8a72fd4b9d86b592e651f7151e697dd471",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "ls-tree",
+      "-rz",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "9402680709121f85f2739bea2830e854b8990450175601948483a9b6784fa5e1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4:verification/selected-theorems.json"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "4d06cb8c49c62848a205f164ac807deb4f7aee53d6f8bccc60ec082fe103e279",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4:META/gemini-source-dashboard-integration-2026-11-01/receipt.json"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "d74a0d98e40377e164289a54ca46f282b7e7f9ac54b0cd8ce214c0e6f7bbc481",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4:META/gemini-source-dashboard-integration-2026-11-01/validation-build.json"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "cb55e34d6c6e388f940db6b4ebc22ef97fd09aa87fae6bba098cb55d9ea08433",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4:META/gemini-source-dashboard-integration-2026-11-01/build-tail.log"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "4c8797ea58eb09bf2023ef40704276dc4608979bf400976ad83efdbe8d28a7bc",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "python3",
+      "scripts/coordination.py",
+      "status"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "a6e5728c8721524dd92831afaf1988f602fb66fca295a3e14fee2e0ca6630160",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "888e99b28bd166effae7c560c191aa72d476dfa8",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "888e99b28bd166effae7c560c191aa72d476dfa8",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "a217bdb0b343ac4f4cbed016e720096808629af4",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "507760a23ec56f8270b92c9e068c6d8857aab645",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "3929751f3800954f386b13250a42d1890d2b30f3",
+      "022dc74eaf0f4d0a2f78606fe618ca364761ddd4"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

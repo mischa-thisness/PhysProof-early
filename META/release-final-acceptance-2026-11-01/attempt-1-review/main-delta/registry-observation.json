@@ -1,0 +1,180 @@
+{
+  "observed_at": "2026-11-01T23:48:52.122454+00:00",
+  "tasks": [
+    {
+      "task": "atlas-frontier-glossary-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "888e99b28bd166effae7c560c191aa72d476dfa8",
+      "tree": "743a64076e5239385e291da74e44dac3fa54640c",
+      "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "branch": "codex/atlas-frontier-truthfulness-2026-11-01",
+      "owner": "Codex Atlas frontier truthfulness worker",
+      "scopes": [
+        "dashboard/src/data/glossary-entries.json",
+        "dashboard/src/html/glossary.js",
+        "dashboard/src/lib/glossary-index.js",
+        "docs/generated/dashboard-glossary.md",
+        "tests/atlas-render.mjs"
+      ],
+      "released_at": "2026-11-01T23:34:11.626991+00:00",
+      "terminal_history_metadata": [
+        {
+          "at": "2026-11-01T23:01:50.931151+00:00",
+          "action": "submit",
+          "head": "888e99b28bd166effae7c560c191aa72d476dfa8"
+        },
+        {
+          "at": "2026-11-01T23:34:11.626991+00:00",
+          "action": "release",
+          "head": "888e99b28bd166effae7c560c191aa72d476dfa8",
+          "origin_main": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+          "disposition": "integrated"
+        }
+      ],
+      "fixed_head_ancestor_of_new": true
+    },
+    {
+      "task": "atlas-frontier-truthfulness-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "888e99b28bd166effae7c560c191aa72d476dfa8",
+      "tree": "743a64076e5239385e291da74e44dac3fa54640c",
+      "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "branch": "codex/atlas-frontier-truthfulness-2026-11-01",
+      "owner": "Codex Atlas frontier truthfulness worker",
+      "scopes": [
+        "META/atlas-frontier-truthfulness-2026-11-01",
+        "dashboard/src/atlas/README.md",
+        "dashboard/src/atlas/graph/traverse.js",
+        "dashboard/src/atlas/ui/guide.js",
+        "dashboard/src/atlas/ui/inspect.js",
+        "dashboard/src/atlas/ui/legend.js",
+        "dashboard/src/atlas/ui/margin.js",
+        "tests/atlas-frontier.mjs",
+        "tests/atlas-navigation.mjs"
+      ],
+      "released_at": "2026-11-01T23:34:11.388007+00:00",
+      "terminal_history_metadata": [
+        {
+          "at": "2026-11-01T23:01:50.621718+00:00",
+          "action": "submit",
+          "head": "888e99b28bd166effae7c560c191aa72d476dfa8"
+        },
+        {
+          "at": "2026-11-01T23:34:11.388007+00:00",
+          "action": "release",
+          "head": "888e99b28bd166effae7c560c191aa72d476dfa8",
+          "origin_main": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+          "disposition": "integrated"
+        }
+      ],
+      "fixed_head_ancestor_of_new": true
+    },
+    {
+      "task": "decl-index-unicode-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "a217bdb0b343ac4f4cbed016e720096808629af4",
+      "tree": "698bf20a93f848b76cea287901231933a85ac2cb",
+      "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "branch": "codex/decl-index-unicode-2026-11-01",
+      "owner": "Codex declaration index Unicode worker",
+      "scopes": [
+        "META/decl-index-unicode-2026-11-01",
+        "scripts/build-decl-index.py",
+        "tests/decl-index.py"
+      ],
+      "released_at": "2026-11-01T23:34:11.167451+00:00",
+      "terminal_history_metadata": [
+        {
+          "at": "2026-11-01T22:56:46.697461+00:00",
+          "action": "submit",
+          "head": "a217bdb0b343ac4f4cbed016e720096808629af4"
+        },
+        {
+          "at": "2026-11-01T23:34:11.167451+00:00",
+          "action": "release",
+          "head": "a217bdb0b343ac4f4cbed016e720096808629af4",
+          "origin_main": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+          "disposition": "integrated"
+        }
+      ],
+      "fixed_head_ancestor_of_new": true
+    },
+    {
+      "task": "live-graph-truthfulness-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "507760a23ec56f8270b92c9e068c6d8857aab645",
+      "tree": "51bbe5e95d26a79019db809af4c1fc0914a65c90",
+      "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "branch": "codex/live-graph-truthfulness-2026-11-01",
+      "owner": "Codex Live Graph Truthfulness worker",
+      "scopes": [
+        "META/live-graph-truthfulness-2026-11-01",
+        "dashboard/src/html/client-app.js",
+        "tests/live-graph-truthfulness.mjs"
+      ],
+      "released_at": "2026-11-01T23:34:11.858289+00:00",
+      "terminal_history_metadata": [
+        {
+          "at": "2026-11-01T23:06:07.515375+00:00",
+          "action": "submit",
+          "head": "507760a23ec56f8270b92c9e068c6d8857aab645"
+        },
+        {
+          "at": "2026-11-01T23:34:11.858289+00:00",
+          "action": "release",
+          "head": "507760a23ec56f8270b92c9e068c6d8857aab645",
+          "origin_main": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+          "disposition": "integrated"
+        }
+      ],
+      "fixed_head_ancestor_of_new": true
+    },
+    {
+      "task": "release-final-acceptance-2026-11-01",
+      "state": "active",
+      "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "branch": "codex/release-final-acceptance-2026-11-01",
+      "owner": "Codex final acceptance worker",
+      "scopes": [
+        "META/release-final-acceptance-2026-11-01"
+      ],
+      "terminal_history_metadata": []
+    },
+    {
+      "task": "source-dashboard-audit-2026-11-01",
+      "state": "released",
+      "disposition": "integrated",
+      "head": "3929751f3800954f386b13250a42d1890d2b30f3",
+      "tree": "aa4e00587d5924b52b1318d1e098e618152e5a28",
+      "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+      "branch": "codex/source-dashboard-audit-2026-11-01",
+      "owner": "Codex source-dashboard auditor",
+      "scopes": [
+        "META/source-dashboard-audit-2026-11-01"
+      ],
+      "released_at": "2026-11-01T23:34:10.973480+00:00",
+      "terminal_history_metadata": [
+        {
+          "at": "2026-11-01T23:08:05.398124+00:00",
+          "action": "submit",
+          "head": "3929751f3800954f386b13250a42d1890d2b30f3"
+        },
+        {
+          "at": "2026-11-01T23:34:10.973480+00:00",
+          "action": "release",
+          "head": "3929751f3800954f386b13250a42d1890d2b30f3",
+          "origin_main": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+          "disposition": "integrated"
+        }
+      ],
+      "fixed_head_ancestor_of_new": true
+    }
+  ],
+  "requested_absent": [
+    "gemini-source-dashboard-integration-2026-11-01"
+  ]
+}

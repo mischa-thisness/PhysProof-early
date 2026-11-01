@@ -1,0 +1,59 @@
+{
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "evidence": [
+    {
+      "path": "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/receipt.json",
+      "bytes": 14132512,
+      "sha256": "5a23eb0f6d222fb348559a208052e23ece02f10aaf68329b6be165f547260ad4"
+    },
+    {
+      "path": "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/receipt.json",
+      "bytes": 8527468,
+      "sha256": "c230a70ad12c8e0f717e66481d2bb328f330bd53c0261040ffe24446bda9013e"
+    },
+    {
+      "path": "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels.log",
+      "bytes": 339,
+      "sha256": "401655550b5cf115f2eff5724da47febe1b0f028108d48989ad64c1d7588938d"
+    },
+    {
+      "path": "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/selected-kernels/rebuild.log",
+      "bytes": 2237371,
+      "sha256": "400aaff3a056ccfcf24a8124eddac696fd060223a8aa5fe53ad19bef365fbbb1"
+    },
+    {
+      "path": "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/bundle/build.log",
+      "bytes": 10325279,
+      "sha256": "bc65bdd336ea70ede0b4efee8926ab8e14628fc02df0c365c2da82000f99aa81"
+    }
+  ],
+  "git_commands": [
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:scripts/verify-kernels.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:scripts/lake-build.sh"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd:scripts/build-status.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4fcb4fc8004770923fb6c9e307daddd7bd5353fceba4c2105f06162cc2268384"
+    }
+  ]
+}

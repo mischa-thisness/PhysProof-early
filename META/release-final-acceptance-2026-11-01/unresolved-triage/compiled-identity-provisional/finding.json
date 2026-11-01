@@ -1,0 +1,94 @@
+{
+  "acceptance_criteria_changed": false,
+  "after": {
+    "head": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+    "observed_at": "2026-11-01T21:11:42.421029+00:00",
+    "sha256": {
+      "artifact": "4f237881960c42693c25b1ee8d0f926d62e4f93b2a17f3144ee0b29dc3e49b67",
+      "comments": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc",
+      "helper": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+      "source": "2db23e52bcbd65e686050e71a77706b5d7d92224ffefabc4991137e55d904b07"
+    }
+  },
+  "artifact_bytes": 197522,
+  "artifact_path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/MatrixLieGroup.ilean",
+  "axiom_closure": null,
+  "before": {
+    "head": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+    "observed_at": "2026-11-01T21:11:42.398943+00:00",
+    "sha256": {
+      "artifact": "4f237881960c42693c25b1ee8d0f926d62e4f93b2a17f3144ee0b29dc3e49b67",
+      "comments": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc",
+      "helper": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+      "source": "2db23e52bcbd65e686050e71a77706b5d7d92224ffefabc4991137e55d904b07"
+    }
+  },
+  "build_or_replay_run_by_this_lane": false,
+  "catalogue_line": 420,
+  "catalogue_name": "instance inst_CompactSpace",
+  "census_available_or_invoked": false,
+  "classification_changed": false,
+  "clone": "/home/mischa/.codex/verification-runs/a45df3cc18b8-2026-11-01-attempt-1/checkout",
+  "command": [
+    "python3",
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/unresolved-triage/compiled-identity-provisional/capture.py"
+  ],
+  "compiled_name_observed": "PhysProof.SpecialUnitaryGroup.instCompactSpace",
+  "computed_header": "",
+  "counts_changed": false,
+  "current_header_check_accepts": false,
+  "diagnostic_prefix_through_name_end": "instance",
+  "diagnostic_prefix_through_name_end_accepts": true,
+  "exact_resolver_header_expression": "strip_comments_and_strings(source.decode()).splitlines()[span[4]][:span[5]]",
+  "execution_approved": false,
+  "finding": "The anonymous name range starts at the instance keyword. The existing resolver inspects only the empty prefix before it and rejects this otherwise matching declaration range.",
+  "full_build_receipt_reviewed": false,
+  "future_fix_scope": "Owner may review a range-aware anonymous-instance header check and regression using this real span. Preserve exact source/artifact hashes, same-module membership and uniqueness. Do not loosen to fuzzy or nearest-line identity.",
+  "helper_source_lines": [
+    {
+      "line": 330,
+      "text": "                        or not span[0] <= line - 1 <= span[2]):"
+    },
+    {
+      "line": 339,
+      "text": "                    header = strip_comments_and_strings(source.decode()).splitlines()[span[4]][:span[5]]"
+    },
+    {
+      "line": 340,
+      "text": "                    if not re.match(r\"^\\s*(?:(?:noncomputable|private|protected)\\s+)*instance(?:\\s|$)\", header):"
+    },
+    {
+      "line": 342,
+      "text": "                candidates.append(name)"
+    }
+  ],
+  "instance_regex": "^\\s*(?:(?:noncomputable|private|protected)\\s+)*instance(?:\\s|$)",
+  "kind": "provisional-compiled-declaration-identity",
+  "limits": [
+    "Parent reported full build still running; this is a stable bounded observation of one existing metadata file.",
+    "No call to resolve_entry with invented census membership; only its exact source-header predicate was evaluated.",
+    "Metadata presence and hash matching do not independently establish full compiler derivation or completed build provenance.",
+    "The original report-producing artifact was not inspected; this fresh artifact reproduces the concrete source-level failure mechanism."
+  ],
+  "metadata_version": 5,
+  "module": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+  "new_gate": false,
+  "own_worktree": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+  "purity": "not_assessed",
+  "schema_version": 1,
+  "source_and_instruments_match_committed_blobs": true,
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "source_line": "instance (n : \u2115) : CompactSpace (SpecialUnitaryGroup n) := by",
+  "span": [
+    414,
+    0,
+    447,
+    48,
+    419,
+    0,
+    419,
+    8
+  ],
+  "span_interpretation": "Zero-based declaration [414,0]-[447,48]; name range [419,0]-[419,8] covers instance keyword.",
+  "stable_reads": true
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "terminal-receipt-review-artifacts",
+  "source_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "review_passed": true,
+  "attempt_prepared": false,
+  "attempt_admitted": false,
+  "review_command": [
+    "python3",
+    "-B",
+    "META/release-final-acceptance-2026-11-01/attempt-1-review/terminal-receipts/review.py"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+  "review_exit_code": 0,
+  "artifacts": {
+    "review.py": {
+      "sha256": "f00b06ed839b052345a13a806b6e23fd320d7a07f86862f0e6d695503c0cc29c",
+      "bytes": 9902
+    },
+    "review.json": {
+      "sha256": "fb4ad88fb472435fc5c2585a79c7263ff958f8f9496e47edaac7351678ce73e1",
+      "bytes": 5129902
+    },
+    "README.md": {
+      "sha256": "5335df188b80f561ac87031c3e3ef78a88ba43674689aa4ef91485898c567aa7",
+      "bytes": 4084
+    }
+  }
+}

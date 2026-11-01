@@ -1,0 +1,780 @@
+{
+  "schema_version": 1,
+  "kind": "fixed-main-delta-review",
+  "observed_at": "2026-11-01T23:48:52.122857+00:00",
+  "attempt_source": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "new_commit": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+  "new_tree": "eadcf7c5d675da8b6095e196a3959ce8c75f749a",
+  "parents": [
+    "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+    "3929751f3800954f386b13250a42d1890d2b30f3",
+    "a217bdb0b343ac4f4cbed016e720096808629af4",
+    "888e99b28bd166effae7c560c191aa72d476dfa8",
+    "507760a23ec56f8270b92c9e068c6d8857aab645"
+  ],
+  "attempt_source_is_ancestor": true,
+  "changed_path_count": 161,
+  "changed_paths": [
+    {
+      "status": "M",
+      "path": ".axiom-closure-census.json"
+    },
+    {
+      "status": "M",
+      "path": ".axiom-dependency-matrix.json"
+    },
+    {
+      "status": "M",
+      "path": ".axiom-discharge-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".axiom-stratification.json"
+    },
+    {
+      "status": "M",
+      "path": ".conclusion-defeq-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".conditional-form-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".conjunct-independence-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".construction-tautology-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".dimensional-consistency-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".effort-summary.json"
+    },
+    {
+      "status": "M",
+      "path": ".emission-analytics.json"
+    },
+    {
+      "status": "M",
+      "path": ".empirical-slack-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".exfalso-vacuous-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".honesty-self-test.json"
+    },
+    {
+      "status": "M",
+      "path": ".kernel-trust-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".measurement-hygiene-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".module-import-graph.json"
+    },
+    {
+      "status": "M",
+      "path": ".orphan-premise-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".phantom-enforcement-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".progress-observatory.json"
+    },
+    {
+      "status": "M",
+      "path": ".proof-kind-summary.json"
+    },
+    {
+      "status": "M",
+      "path": ".references-db"
+    },
+    {
+      "status": "M",
+      "path": ".rigor-suite.json"
+    },
+    {
+      "status": "M",
+      "path": ".session-continuity.json"
+    },
+    {
+      "status": "M",
+      "path": ".signature-drift.json"
+    },
+    {
+      "status": "M",
+      "path": ".signature-registry"
+    },
+    {
+      "status": "M",
+      "path": ".sorry-db"
+    },
+    {
+      "status": "M",
+      "path": ".trust-weighted.json"
+    },
+    {
+      "status": "M",
+      "path": ".unfalsifiable-prediction-report.json"
+    },
+    {
+      "status": "M",
+      "path": ".validation-axiom-evidence.json"
+    },
+    {
+      "status": "M",
+      "path": ".warrant-empty-report.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/.gitignore"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/atlas-frontier-review-final.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/atlas-frontier-review.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/audit-public.mjs"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/baseline-smoke.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/final-glossary-commit.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/frontier-delta.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/frontier-tests.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-commit-retry.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-commit.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-coverage-baseline.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-coverage-baseline.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-coverage-final.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-coverage-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-coverage.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-coverage.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-generation-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-generation.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-semantic-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/glossary-semantic.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/js-validation-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/js-validation.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/local-smoke-8793.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/local-smoke-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/local-smoke.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/navigation-tests.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/phone-inspector.png"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/public-artifacts.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/public-atlas/manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/render-fixture.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/render-public-workspace-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/render-public-workspace.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/render-public.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/report.md"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/review-fix-commit.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/scanner-peer-review.json"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/source-commit.log"
+    },
+    {
+      "status": "A",
+      "path": "META/atlas-frontier-truthfulness-2026-11-01/validation.json"
+    },
+    {
+      "status": "A",
+      "path": "META/decl-index-unicode-2026-11-01/audit-source.py"
+    },
+    {
+      "status": "A",
+      "path": "META/decl-index-unicode-2026-11-01/index-diff.json"
+    },
+    {
+      "status": "A",
+      "path": "META/decl-index-unicode-2026-11-01/report.md"
+    },
+    {
+      "status": "A",
+      "path": "META/decl-index-unicode-2026-11-01/signature-scan.json"
+    },
+    {
+      "status": "A",
+      "path": "META/decl-index-unicode-2026-11-01/source-audit.json"
+    },
+    {
+      "status": "A",
+      "path": "META/gemini-source-dashboard-integration-2026-11-01/build-tail.log"
+    },
+    {
+      "status": "A",
+      "path": "META/gemini-source-dashboard-integration-2026-11-01/receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "META/gemini-source-dashboard-integration-2026-11-01/validation-build.json"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/bundle-final-v2.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/bundle-final-v3.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/bundle-final-v4.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/bundle-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/bundle-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/commit-verification.json"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime-frozen/desktop.png"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime-frozen/phone.png"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime-frozen/report.json"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime/desktop.png"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime/phone.png"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/graph-runtime/report.json"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/hook-generated-fingerprint.patch"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/lean-refs-resolution.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/lean-viewer-fixture.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/lean-viewer-second.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/lean-viewer.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/manifest-final.json"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/report.md"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/smoke-after-final-v3.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/smoke-after-final-v4.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/smoke-after-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/smoke-after.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/smoke-before-local.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/smoke-before.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/smoke-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/syntax-final-v2.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/syntax-final-v3.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/syntax-final-v4.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/syntax-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/syntax-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/syntax.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-browser-final-v3.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-browser-final-v4.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-browser-final-v5.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-browser-final.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-browser-first.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-browser-second.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-first.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/targeted-frozen.log"
+    },
+    {
+      "status": "A",
+      "path": "META/live-graph-truthfulness-2026-11-01/validation.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/.gitignore"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/closing-observation.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/dashboard-tests-baseline.log"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/findings.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/freshness.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/freshness.log"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/handoff.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/public-capture.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/public-summary.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/readback-source.py"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/report.md"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/screenshots/atlas.png"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/screenshots/graph.png"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/screenshots/live.png"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/screenshots/proposal-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/screenshots/proposal-research-desk.png"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/source-public-readback-rerun.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/source-public-readback.json"
+    },
+    {
+      "status": "A",
+      "path": "META/source-dashboard-audit-2026-11-01/validation.json"
+    },
+    {
+      "status": "M",
+      "path": "ROADMAP.md"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/atlas/README.md"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/atlas/graph/traverse.js"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/atlas/ui/guide.js"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/atlas/ui/inspect.js"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/atlas/ui/legend.js"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/atlas/ui/margin.js"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/data/glossary-entries.json"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/data/unified-validation.json"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/html/client-app.js"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/html/glossary.js"
+    },
+    {
+      "status": "M",
+      "path": "dashboard/src/lib/glossary-index.js"
+    },
+    {
+      "status": "M",
+      "path": "data/experiment-benchmark.json"
+    },
+    {
+      "status": "M",
+      "path": "data/validation-build-receipts.json"
+    },
+    {
+      "status": "M",
+      "path": "docs/generated/dashboard-glossary.md"
+    },
+    {
+      "status": "M",
+      "path": "scripts/build-decl-index.py"
+    },
+    {
+      "status": "A",
+      "path": "tests/atlas-frontier.mjs"
+    },
+    {
+      "status": "A",
+      "path": "tests/atlas-navigation.mjs"
+    },
+    {
+      "status": "M",
+      "path": "tests/atlas-render.mjs"
+    },
+    {
+      "status": "A",
+      "path": "tests/decl-index.py"
+    },
+    {
+      "status": "A",
+      "path": "tests/live-graph-truthfulness.mjs"
+    }
+  ],
+  "category_counts": {
+    "meta": 109,
+    "dashboard": 11,
+    "tests": 5,
+    "scripts": 1,
+    "hidden_root": 31
+  },
+  "signatures": {
+    "022dc74eaf0f4d0a2f78606fe618ca364761ddd4": {
+      "exit_code": 0,
+      "validsig": [
+        "[GNUPG:] VALIDSIG BF1D15B97643FB92777EABF40603BC876BB7E4B0 2026-11-01 1793575968 0 4 0 1 10 00 8D357AFBEA94CD48BC1982CCBDDE13F749C6CF8A"
+      ]
+    },
+    "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd": {
+      "exit_code": 0,
+      "validsig": [
+        "[GNUPG:] VALIDSIG BF1D15B97643FB92777EABF40603BC876BB7E4B0 2026-11-01 1793560899 0 4 0 1 10 00 8D357AFBEA94CD48BC1982CCBDDE13F749C6CF8A"
+      ]
+    },
+    "3929751f3800954f386b13250a42d1890d2b30f3": {
+      "exit_code": 0,
+      "validsig": [
+        "[GNUPG:] VALIDSIG BF1D15B97643FB92777EABF40603BC876BB7E4B0 2026-11-01 1793574471 0 4 0 1 10 00 8D357AFBEA94CD48BC1982CCBDDE13F749C6CF8A"
+      ]
+    },
+    "a217bdb0b343ac4f4cbed016e720096808629af4": {
+      "exit_code": 0,
+      "validsig": [
+        "[GNUPG:] VALIDSIG BF1D15B97643FB92777EABF40603BC876BB7E4B0 2026-11-01 1793573801 0 4 0 1 10 00 8D357AFBEA94CD48BC1982CCBDDE13F749C6CF8A"
+      ]
+    },
+    "888e99b28bd166effae7c560c191aa72d476dfa8": {
+      "exit_code": 0,
+      "validsig": [
+        "[GNUPG:] VALIDSIG BF1D15B97643FB92777EABF40603BC876BB7E4B0 2026-11-01 1793574096 0 4 0 1 10 00 8D357AFBEA94CD48BC1982CCBDDE13F749C6CF8A"
+      ]
+    },
+    "507760a23ec56f8270b92c9e068c6d8857aab645": {
+      "exit_code": 0,
+      "validsig": [
+        "[GNUPG:] VALIDSIG BF1D15B97643FB92777EABF40603BC876BB7E4B0 2026-11-01 1793574356 0 4 0 1 10 00 8D357AFBEA94CD48BC1982CCBDDE13F749C6CF8A"
+      ]
+    }
+  },
+  "input_comparisons": {
+    "production_lean": {
+      "count": 1117,
+      "equal": true,
+      "changed": [],
+      "inventory": "production_lean-inventory.json"
+    },
+    "all_lean_outside_meta": {
+      "count": 1177,
+      "equal": true,
+      "changed": [],
+      "inventory": "all_lean_outside_meta-inventory.json"
+    },
+    "lean_and_dependency_pins": {
+      "count": 3,
+      "equal": true,
+      "changed": [],
+      "inventory": "lean_and_dependency_pins-inventory.json"
+    },
+    "verification_scope_and_contracts": {
+      "count": 2,
+      "equal": true,
+      "changed": [],
+      "inventory": "verification_scope_and_contracts-inventory.json"
+    },
+    "build_release_configuration": {
+      "count": 6,
+      "equal": true,
+      "changed": [],
+      "inventory": "build_release_configuration-inventory.json"
+    },
+    "all_scripts": {
+      "count": 395,
+      "equal": false,
+      "changed": [
+        "scripts/build-decl-index.py"
+      ],
+      "inventory": "all_scripts-inventory.json"
+    }
+  },
+  "integration_evidence": {
+    "META/gemini-source-dashboard-integration-2026-11-01/receipt.json": {
+      "sha256": "d74a0d98e40377e164289a54ca46f282b7e7f9ac54b0cd8ce214c0e6f7bbc481",
+      "retained_as": "integration-receipt.json"
+    },
+    "META/gemini-source-dashboard-integration-2026-11-01/validation-build.json": {
+      "sha256": "cb55e34d6c6e388f940db6b4ebc22ef97fd09aa87fae6bba098cb55d9ea08433",
+      "retained_as": "integration-validation-build.json"
+    },
+    "META/gemini-source-dashboard-integration-2026-11-01/build-tail.log": {
+      "sha256": "4c8797ea58eb09bf2023ef40704276dc4608979bf400976ad83efdbe8d28a7bc",
+      "retained_as": "integration-build-tail.log"
+    }
+  },
+  "retained_build_tail_matches_receipt": true,
+  "retained_build_source_revision": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "full_build_log_not_retained_in_this_object": true,
+  "judgment": {
+    "old_attempt_invalidated_as_an_attempt_of_old_commit": false,
+    "old_attempt_certifies_new_exact_commit": false,
+    "lean_source_or_dependency_pin_change_found": false,
+    "selected_scope_or_contract_change_found": false,
+    "release_tooling_and_dashboard_tree_changed": true,
+    "can_claim_same_tree": false,
+    "requires_new_release_binding_and_changed_surface_validation": true
+  },
+  "limits": [
+    "Read-only local fixed-object and cooperative registry review; no fetch, build or test execution.",
+    "No independent public-ref or deployment readback in this review.",
+    "Matching Lean and pin blobs are content observations, not authorization to relabel receipts or bypass exact-commit gates.",
+    "Existing source-bound attempt should finish and retain its own receipts; how to validate a later source is a separate parent decision."
+  ]
+}
