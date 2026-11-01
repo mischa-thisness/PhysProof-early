@@ -1,0 +1,96 @@
+#!/bin/bash
+# Pre-commit hook to scan for secrets using gitleaks
+
+echo "🔍 Scanning for secrets with gitleaks..."
+
+# Run gitleaks on staged files. --redact keeps a found secret out of the
+# output, which seats often save into META/*/source-commit.log files.
+if ! gitleaks protect --staged --redact --verbose; then
+    echo ""
+    echo "❌ COMMIT BLOCKED: Secrets detected!"
+    echo ""
+    echo "Gitleaks found potential secrets in your staged files."
+    echo ""
+    echo "To fix:"
+    echo "  1. Remove the secret from the file"
+    echo "  2. Use environment variables or secret management instead"
+    echo "  3. Add the file to .gitignore if it should never be committed"
+    echo ""
+    echo "To bypass this check (NOT RECOMMENDED):"
+    echo "  git commit --no-verify"
+    echo ""
+    exit 1
+fi
+
+echo "✅ No secrets detected"
+
+# ── Bound-widening prevention (PhysProof validation-as-proof) ──────────────
+# Fails the commit when a TestablePrediction interval bound is WIDENED
+# (relaxed) in a staged PhysProof/Validation/*.lean file. Tightening,
+# additions and removals all pass. See docs/VALIDATION-AS-PROOF.md and
+# scripts/check-bound-widening.py.
+#
+# Emergency bypass (use sparingly, only for a genuinely intentional change):
+#   SKIP_BOUND_CHECK=1 git commit ...
+if [ "${SKIP_BOUND_CHECK:-0}" != "1" ]; then
+    REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+    if [ -n "$REPO_ROOT" ] && [ -f "$REPO_ROOT/scripts/check-bound-widening.py" ]; then
+        echo ""
+        echo "🔍 Checking validation bounds for widening..."
+        if ! python3 "$REPO_ROOT/scripts/check-bound-widening.py" --base HEAD --target index; then
+            echo ""
+            echo "❌ COMMIT BLOCKED: a validation bound was widened (or could not be verified)."
+            echo ""
+            echo "A consistency bound is a pre-registered claim — the width PhysProof is"
+            echo "willing to defend. Tighten the bound; do not relax it to fit new data."
+            echo ""
+            echo "If the change is genuinely intentional, bypass with:"
+            echo "  SKIP_BOUND_CHECK=1 git commit ..."
+            echo ""
+            exit 1
+        fi
+    fi
+fi
+
+# ── .sorry-db consistency guard (QW-11, s469) ─────────────────────────────
+# Warns if staged .lean changes would make .sorry-db stale. Default
+# behaviour is WARN (exit 0); set STRICT=1 in the environment to escalate
+# to BLOCK. Bypass: SKIP_SORRY_DB_GUARD=1 or --no-verify.
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -n "$REPO_ROOT" ] && [ -x "$REPO_ROOT/scripts/sorry-db-guard.sh" ]; then
+    bash "$REPO_ROOT/scripts/sorry-db-guard.sh" || exit $?
+fi
+
+# ── Dashboard build gate (session 576) ────────────────────────────────────
+# When dashboard/src/ is staged, validate + REALLY BUILD the bundle so a
+# build-breaking edit (e.g. a backtick in shell.js, which lives inside the
+# HTML template literal) is caught at commit time, not at deploy.
+# Bypass: SKIP_DASHBOARD_CHECK=1.
+if [ -n "$REPO_ROOT" ] && [ -x "$REPO_ROOT/scripts/check-dashboard-build.sh" ]; then
+    bash "$REPO_ROOT/scripts/check-dashboard-build.sh" || exit $?
+fi
+
+# ── Doc-freshness guard (session 646) ──────────────────────────────────────
+# When a JOURNAL/session-NNN.md is staged (close-out signature), self-heal
+# AUTO-STATE regions, then BLOCK if CLAUDE.md/README/docs carry stale counts
+# or a stale session number. Catches hand-crafted close-out commits that
+# bypass end-session.sh (the s614-645 33-session drift).
+# Bypass: SKIP_DOC_FRESHNESS=1.
+if [ -n "$REPO_ROOT" ] && [ -x "$REPO_ROOT/scripts/doc-freshness-guard.sh" ]; then
+    bash "$REPO_ROOT/scripts/doc-freshness-guard.sh" || exit $?
+fi
+
+# ── Close-out build guard (audit 2026-07-28) ──────────────────────────────
+# When a JOURNAL/session-NNN.md is staged, prove three things the assembly
+# above never checked: no scratch/probe modules inside the built library, no
+# source-less .lake artifacts (a stale .olean failed `make envcheck` with a
+# kernel error for at least a session), and a .build-clean-stamp newer than
+# every .lean/lakefile/toolchain file. Uses the cached-stamp logic — it never
+# triggers a build itself.
+# Bypass: SKIP_CLOSEOUT_BUILD_GUARD=1.
+if [ -n "$REPO_ROOT" ] && [ -x "$REPO_ROOT/scripts/closeout-build-guard.sh" ]; then
+    bash "$REPO_ROOT/scripts/closeout-build-guard.sh" || exit $?
+fi
+
+echo "✅ Pre-commit checks passed - proceeding with commit"
+exit 0

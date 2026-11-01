@@ -38,7 +38,9 @@ module: the parser refuses it. Module and declaration totals are checked again
 against both sibling payloads before publication.
 
 Sibling `.axiom-closure-pure.json` (gitignored):
-{query_scope, lean_max_mtime, pure_names, pure_modules, binding_sha256, census_id}.
+{query_scope, lean_max_mtime, pure_names, pure_modules, binding, binding_sha256, census_id}.
+The full portable inventory lives in this gitignored sibling. The tracked census
+retains its content digest, not local paths or a multi-megabyte inventory.
 The names remain a flat list;
 genuine-closure-check.py and build-proof-atlas.py read it. Both files carry
 query_scope = "declaring-module-v2-all-constants", invalidating older scans.
@@ -51,9 +53,12 @@ constants, including private and generated internal names. The imported module s
 must equal the complete project source-module set; row/module counts and sibling
 records must agree. A missing, malformed, old-schema or partial pair is unverified.
 Both cache hits and queries re-inventory inputs before returning; queries refuse a
-held build lock or stale/missing ileans. Mtimes remain diagnostic fields only.
+held build lock or stale/missing ileans. Mtimes are not content identity, but
+stale/missing ileans remain a conservative refusal; a timestamp is not provenance.
 `--status` is read-only; `--output-dir` supports owned evidence directories.
 
+Root paths, HEAD/tree and executable locations are diagnostics excluded from the
+portable digest. Metadata-only commits and exact copies can reuse an observation.
 The inventory establishes stable content, NOT source-to-artifact correspondence.
 A separate private rebuild receipt and selected external-kernel receipts are
 required for release certification. Raw proof-form classifications stay distinct.
@@ -79,7 +84,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _honesty_binding import (capture_binding, digest_json, expected_modules,
-                              pair_id, sha256_file, declaration_evidence)
+                              pair_id, sha256_file, declaration_evidence, binding_content, binding_digest)
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
@@ -529,9 +534,9 @@ def content_pair_reasons(census, pure, binding) -> list[str]:
     try:
         if not binding.get("complete"):
             reasons.extend(binding.get("errors") or ["incomplete input inventory"])
-        recorded = census.get("binding")
-        if (not isinstance(recorded, dict) or recorded != binding
-                or census.get("binding_sha256") != digest_json(binding)
+        recorded = pure.get("binding", census.get("binding"))
+        if (not isinstance(recorded, dict) or binding_content(recorded) != binding_content(binding)
+                or census.get("binding_sha256") != binding_digest(binding)
                 or pure.get("binding_sha256") != census.get("binding_sha256")):
             reasons.append("source/pins/dependencies/toolchain/artifact content binding differs or is absent")
         # The legacy check is retained for defensive schema/sum checks only.
@@ -575,7 +580,7 @@ def content_pair_reasons(census, pure, binding) -> list[str]:
 _UNSET = object()
 
 
-def census_status(census=_UNSET, pure=_UNSET, *, root=None) -> dict:
+def census_status(census=_UNSET, pure=_UNSET, *, root=None, toolchain_prefix=None, command_env=None) -> dict:
     """Read-only strict evidence status. No cache generation, repair or build.
 
     `current` means stable, content-bound and complete compiled census coverage.
@@ -598,8 +603,9 @@ def census_status(census=_UNSET, pure=_UNSET, *, root=None) -> dict:
     if pure_from_disk:
         pure, pure_hash = read(pure_path)
     # Missing evidence is cheap to reject; no full artifact walk is necessary.
-    binding = (capture_binding(root) if isinstance(census, dict) and isinstance(pure, dict)
-               and isinstance(census.get("binding"), dict) else {})
+    capture_kwargs = {"toolchain_prefix": toolchain_prefix, "command_env": command_env}
+    binding = (capture_binding(root, **capture_kwargs) if isinstance(census, dict) and isinstance(pure, dict)
+               and isinstance(pure.get("binding", census.get("binding")), dict) else {})
     reasons = content_pair_reasons(census, pure, binding)
     if build_lock_held(root / ".lake-build.lock"):
         reasons.append("build lock is held")
@@ -607,8 +613,8 @@ def census_status(census=_UNSET, pure=_UNSET, *, root=None) -> dict:
     if stale or missing:
         reasons.append(f"{len(stale)} .lean newer than its .ilean, {len(missing)} missing .ileans")
     if not reasons:
-        after = capture_binding(root)
-        if after != binding or build_lock_held(root / ".lake-build.lock"):
+        after = capture_binding(root, **capture_kwargs)
+        if binding_content(after) != binding_content(binding) or build_lock_held(root / ".lake-build.lock"):
             reasons.append("inputs changed while census validity was checked")
     def file_hash(path):
         try:
@@ -621,7 +627,7 @@ def census_status(census=_UNSET, pure=_UNSET, *, root=None) -> dict:
     return {"current": not reasons, "status": "unverified" if reasons else "current",
             "reasons": reasons,
             "generated": census.get("generated") if isinstance(census, dict) else None,
-            "binding": binding, "binding_sha256": digest_json(binding),
+            "binding": binding, "binding_sha256": binding_digest(binding),
             "coverage": census.get("coverage") if isinstance(census, dict) and not reasons else {"complete": False},
             "census_path": str(census_path) if census_from_disk else None,
             "census_sha256": census_hash,
@@ -754,7 +760,7 @@ def main() -> int:
         return refuse(".lake-build.lock is held: a build is rewriting artifacts")
     pair_ok = not content_pair_reasons(census, None if args.force else load_pure(), binding0)
     if pair_ok and not unbuilt:
-        if capture_binding(Path(PROJECT_DIR)) != binding0 or build_lock_held():
+        if binding_content(capture_binding(Path(PROJECT_DIR))) != binding_content(binding0) or build_lock_held():
             return refuse("inputs changed while cached census was checked")
         src = "cached"
     else:
@@ -776,7 +782,7 @@ def main() -> int:
             moved.append("an olean was rewritten")
         if any(ilean_freshness()):
             moved.append("an .ilean went stale")
-        if capture_binding(Path(PROJECT_DIR)) != binding0:
+        if binding_content(capture_binding(Path(PROJECT_DIR))) != binding_content(binding0):
             moved.append("content-bound inputs changed")
         if build_lock_held():
             moved.append("a build started")
@@ -786,12 +792,14 @@ def main() -> int:
         census["olean_max_mtime"] = olean0
         pure_names = census.pop("_pure_names", [])
         pure_modules = census.pop("_pure_modules", {})
-        census["binding"] = binding0
-        census["binding_sha256"] = digest_json(binding0)
+        census.pop("binding", None)
+        census["binding_storage"] = "pure-sibling-v1"
+        census["binding_sha256"] = binding_digest(binding0)
         census.setdefault("coverage", {})["complete"] = True
         pure_payload = {"query_scope": census["query_scope"],
                         "lean_max_mtime": census["lean_max_mtime"],
                         "pure_names": pure_names, "pure_modules": pure_modules,
+                        "binding": binding_content(binding0),
                         "binding_sha256": census["binding_sha256"]}
         census["census_id"] = pure_payload["census_id"] = pair_id(census, pure_payload)
         invalid = content_pair_reasons(census, pure_payload, binding0)

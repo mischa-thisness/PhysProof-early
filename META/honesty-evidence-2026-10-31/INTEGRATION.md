@@ -1,7 +1,8 @@
 # Integration requirements
 
 This is a worker handoff, not an assertion that canonical publication has passed.
-Claude remains the named integrator. Gemini owns the selected-theorem manifest,
+Mischa's November 1 handoff assigns Gemini the unfinished integration lanes.
+Gemini owns the selected-theorem manifest,
 ordinary-replay wrapper corrections and bounded heavy-job wrapper. Codex owns the
 census, declaration-contract controls and standalone receipt admission tool.
 
@@ -48,6 +49,17 @@ The content census measures the source, toolchain, dependency and existing proof
 artifact bytes. It does not prove that those artifacts came from those sources.
 The separate source-only selected rebuild establishes that correspondence for
 its declared theorem closures.
+
+The November 1 six-lens followup supersedes the earlier owner-wiring proposal.
+Use `six-lens-followup/README.md` and its hash-bound patches extracted from the
+new signed submission, not mutable files in a worker checkout. The revised
+preparation pipeline runs declaration export before one census query and one
+forced ordinary replay, copies that census for downstream classification, and
+leaves semantic review and release admission explicit. The exact accepted
+Gemini dependency is `eec1b41d584939991471d2bfcc40d119d7af1134`: its envcheck
+fingerprint/worker/timeout interface is required; the old wrapper cannot admit
+a release. Makefile, CI, reproducibility and root secret-policy proposals remain
+owner-reviewed changes, not writes made by this worker.
 
 ## Adversarial controls
 

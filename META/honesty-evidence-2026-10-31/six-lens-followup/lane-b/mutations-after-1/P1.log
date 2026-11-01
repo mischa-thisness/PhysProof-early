@@ -1,0 +1,38 @@
+test_axiom_violation_cannot_be_overridden_by_matching_baseline (tests_P1.DeclarationTests.test_axiom_violation_cannot_be_overridden_by_matching_baseline) ... ok
+test_binder_universe_and_bound_variables_preserved (tests_P1.DeclarationTests.test_binder_universe_and_bound_variables_preserved) ... ok
+test_cli_partial_snapshot_writes_unknown_and_exits_two (tests_P1.DeclarationTests.test_cli_partial_snapshot_writes_unknown_and_exits_two) ... ok
+test_commit_match_uses_bytes_not_index_status (tests_P1.DeclarationTests.test_commit_match_uses_bytes_not_index_status) ... ok
+test_companion_only_when_explicitly_required (tests_P1.DeclarationTests.test_companion_only_when_explicitly_required) ... ok
+test_constructor_change_seeds_parent_structure (tests_P1.DeclarationTests.test_constructor_change_seeds_parent_structure) ... ok
+test_definition_closure_hash_changes_without_type_change (tests_P1.DeclarationTests.test_definition_closure_hash_changes_without_type_change) ... ok
+test_definition_semantics_with_unchanged_theorem_type (tests_P1.DeclarationTests.test_definition_semantics_with_unchanged_theorem_type) ... ok
+test_dependency_source_change_needs_review_with_identical_pins_and_rows (tests_P1.DeclarationTests.test_dependency_source_change_needs_review_with_identical_pins_and_rows) ... ok
+test_dirty_production_source_cannot_pass (tests_P1.DeclarationTests.test_dirty_production_source_cannot_pass) ... ok
+test_duplicate_incomplete_and_missing_binding_rejected (tests_P1.DeclarationTests.test_duplicate_incomplete_and_missing_binding_rejected) ... ok
+test_export_snapshot_binds_exact_export_command_record_without_running_lean (tests_P1.DeclarationTests.test_export_snapshot_binds_exact_export_command_record_without_running_lean) ... ok
+test_full_and_selected_scopes_cannot_be_confused (tests_P1.DeclarationTests.test_full_and_selected_scopes_cannot_be_confused) ... ok
+test_initial_requires_review_then_identical_snapshot_passes (tests_P1.DeclarationTests.test_initial_requires_review_then_identical_snapshot_passes) ... ok
+test_malformed_dag_fields_and_bool_indices_rejected (tests_P1.DeclarationTests.test_malformed_dag_fields_and_bool_indices_rejected) ... ok
+test_missing_contract_root_fails_even_with_a_complete_nonempty_snapshot (tests_P1.DeclarationTests.test_missing_contract_root_fails_even_with_a_complete_nonempty_snapshot) ... ok
+test_outside_contract_public_change_still_requires_review (tests_P1.DeclarationTests.test_outside_contract_public_change_still_requires_review) ... ok
+test_partial_export_missing_footer_is_unknown (tests_P1.DeclarationTests.test_partial_export_missing_footer_is_unknown) ... ok
+test_private_generated_names_and_removed_rows_conserved (tests_P1.DeclarationTests.test_private_generated_names_and_removed_rows_conserved) ... ok
+test_private_helper_body_change_propagates_through_public_definition (tests_P1.DeclarationTests.test_private_helper_body_change_propagates_through_public_definition) ... ok
+test_raw_type_delta_never_dropped (tests_P1.DeclarationTests.test_raw_type_delta_never_dropped) ... ok
+test_read_export_rejects_each_incomplete_or_foreign_coverage (tests_P1.DeclarationTests.test_read_export_rejects_each_incomplete_or_foreign_coverage) ... 
+  test_read_export_rejects_each_incomplete_or_foreign_coverage (tests_P1.DeclarationTests.test_read_export_rejects_each_incomplete_or_foreign_coverage) (case='missing_module') ... FAIL
+test_upstream_pin_change_needs_review (tests_P1.DeclarationTests.test_upstream_pin_change_needs_review) ... ok
+
+======================================================================
+FAIL: test_read_export_rejects_each_incomplete_or_foreign_coverage (tests_P1.DeclarationTests.test_read_export_rejects_each_incomplete_or_foreign_coverage) (case='missing_module')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/tests/test-proof-declaration-audit.py", line 168, in test_read_export_rejects_each_incomplete_or_foreign_coverage
+    with self.subTest(case=label), self.assertRaisesRegex(ValueError, error):
+                                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.048s
+
+FAILED (failures=1)

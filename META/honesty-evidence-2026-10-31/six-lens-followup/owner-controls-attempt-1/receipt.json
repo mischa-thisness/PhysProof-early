@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "kind": "owner-proposal-controls",
+  "base_commit": "6e341a1436d059a9c86ec545f910422becbad5ae",
+  "started_at": "2026-11-01T15:51:09.304404+00:00",
+  "patch_sha256": {
+    "wiring/owner-wiring.patch": "0f15afb1888ef20124dc0b1811b041987af072c90877a6169e863d586e4c263d",
+    "hygiene/owner-gitleaks.patch": "9485e6aee21b56a19f23ff64c3053ac4376e1c7136059b835468472c57be2a93"
+  },
+  "driver_sha256": "f6440fb65f3d99ea84d6c0d3787ce850fcd71a2af00ad3a35dd55848e40adec4",
+  "steps": [
+    {
+      "name": "git-init",
+      "command": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "git-init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "apply-check-0",
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/wiring/owner-wiring.patch"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "apply-check-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "apply-0",
+      "command": [
+        "git",
+        "apply",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/wiring/owner-wiring.patch"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "apply-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "apply-check-1",
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/hygiene/owner-gitleaks.patch"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "apply-check-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "apply-1",
+      "command": [
+        "git",
+        "apply",
+        "--whitespace=error-all",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/hygiene/owner-gitleaks.patch"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "apply-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wiring-tests",
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-proof-evidence-wiring.py",
+        "-v"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "wiring-tests.log",
+      "log_sha256": "37634fc78331cd195b12847fa7c71e9ad9d7829c9662c950ef30ba998ccc5ab8"
+    },
+    {
+      "name": "root-secret-policy-tests",
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-gitleaks-config.py",
+        "-v"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "root-secret-policy-tests.log",
+      "log_sha256": "13c554b962dba4af9564adc661274fbbac5610c18eb5830bd1d24d60399e97fd"
+    },
+    {
+      "name": "make-offline-dry-run",
+      "command": [
+        "make",
+        "-n",
+        "test-proof-evidence"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "make-offline-dry-run.log",
+      "log_sha256": "7cacfcd9f0a2d79a344968a3acc63be382d8458a82dd880d284d6df2b95996bc"
+    },
+    {
+      "name": "make-preparation-dry-run",
+      "command": [
+        "make",
+        "-n",
+        "proof-evidence-prepare",
+        "PROOF_EVIDENCE_OUTPUT=/external/new-evidence"
+      ],
+      "cwd_scope": "extracted fixture",
+      "exit_code": 0,
+      "log": "make-preparation-dry-run.log",
+      "log_sha256": "02a01afac8bbfe4ad1efd0f4aee65d6cc40974c4a121ea80f0c0f9dd49e303cb"
+    }
+  ],
+  "scope": "Extracted fixture application, real offline tests and CI-shell routing; no Lean build, kernel replay, integration or publication.",
+  "proposed_source_sha256": {
+    "scripts/verify-checkout.py": "d2c1d166751267428f798a2bd6f345b5495a801c68f46c6b09c797e38fac18fe",
+    "scripts/repo_state.py": "3e7dd372ab82b300a265d059d97edef00c408efe1783c83bfe2e94cfca21d460",
+    "Makefile": "813c0261fde97d328a8da62042a18400b3d5812c77d83561e5d6ecdf316a31e9",
+    ".build.yml": "f7710a391733dd09df122e87a6cb11201dbb0a6237c1b1aa66e78f9a4f120ab9",
+    "docs/REPRODUCIBILITY.md": "d409ccda31156d2eb2cad6668769ac4c5b138c92c112980f9618b985f99c810f",
+    ".gitleaks.toml": "57b629c2297510ee3b05d9e9a97d6f372bf5251dddedea86d866f759e955c36f",
+    "tests/test-gitleaks-config.py": "20c0880512fd33d85e019d399a2a71594f0ae6755b4507315bf6d0f68b56c2f7",
+    ".githooks/pre-commit": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+    "tests/test-proof-evidence-wiring.py": "e8d3017f05fe819cfdcce27ffadbe987b9a2f27cb0b2ebb6f4d9296378f65dd5"
+  },
+  "owner_files_unchanged": true,
+  "passed": true,
+  "finished_at": "2026-11-01T15:51:11.696025+00:00"
+}

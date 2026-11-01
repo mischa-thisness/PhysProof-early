@@ -100,7 +100,7 @@ class ContentEvidenceTests(unittest.TestCase):
              "impure": {"Fixture.open": {"module": "PhysProof.A", "axioms": ["sorryAx"]}},
              "carriers": {"sorryAx": ["Fixture.open"]},
              "module_totals": {"PhysProof.A": {"pure": 1, "impure": 1}},
-             "binding": copy.deepcopy(inputs), "binding_sha256": binding.digest_json(inputs),
+             "binding": copy.deepcopy(inputs), "binding_sha256": binding.binding_digest(inputs),
              "coverage": {"complete": True, "query_scope": census.QUERY_SCOPE,
                           "modules": binding.expected_modules(inputs), "declarations": 2}}
         p = {"query_scope": census.QUERY_SCOPE, "lean_max_mtime": 1.0,
@@ -263,6 +263,162 @@ class ContentEvidenceTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 census.parse_query_output(bad)
 
+    def test_metadata_only_commit_and_census_commit_preserve_content_observation(self):
+        before = binding.binding_digest(self.before)
+        write(self.root, ".axiom-closure-census.json", json.dumps(self.c))
+        git(self.root, "add", ".axiom-closure-census.json")
+        git(self.root, "commit", "--quiet", "-m", "retained census only")
+        after = binding.capture_binding(self.root)
+        self.assertNotEqual(after["source"]["commit"], self.before["source"]["commit"])
+        self.assertEqual(binding.binding_digest(after), before)
+        self.assertTrue(self.status()["current"])
+
+    def test_identical_copy_is_portable_observation_not_source_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copied = Path(tmp) / "checkout"
+            shutil.copytree(self.root, copied)
+            status = census.census_status(self.c, self.p, root=copied)
+            self.assertTrue(status["current"], status["reasons"])
+            self.assertEqual(status["source_to_artifact_correspondence"], "not-established-by-census")
+            self.same_mtime_edit(copied / ".lake/build/lib/lean/PhysProof/A.olean")
+            status = census.census_status(self.c, self.p, root=copied)
+            self.assertFalse(status["current"])
+
+    def test_paths_are_diagnostic_but_binary_content_remains_identity(self):
+        after = copy.deepcopy(self.before)
+        after["toolchain"]["prefix"] = "/another/prefix"
+        after["toolchain"]["executables"]["lean"]["path"] = "/another/prefix/bin/lean"
+        self.assertEqual(binding.binding_digest(after), binding.binding_digest(self.before))
+        after["toolchain"]["executables"]["lean"]["sha256"] = "changed"
+        self.assertNotEqual(binding.binding_digest(after), binding.binding_digest(self.before))
+
+    def test_ambient_search_path_is_rejected(self):
+        with patch.dict(os.environ, {"LEAN_PATH": "/unbound/artifacts"}):
+            result = binding.capture_binding(self.root)
+        self.assertFalse(result["complete"])
+        self.assertIn("ambient LEAN_PATH", " ".join(result["errors"]))
+
+    def test_explicit_execution_environment_does_not_inherit_lean_path(self):
+        with patch.dict(os.environ, {"LEAN_PATH": "/ambient"}):
+            result = binding.capture_binding(self.root, command_env={"PATH": os.environ["PATH"]})
+        self.assertTrue(result["complete"], result["errors"])
+
+    def test_missing_artifact_remains_invalid_even_with_new_binding(self):
+        (self.root / ".lake/build/lib/lean/PhysProof/A.olean").unlink()
+        now = binding.capture_binding(self.root)
+        self.c, self.p = self.make_pair(now)
+        self.assertFalse(now["complete"])
+        self.assert_unknown()
+
+    def test_current_status_rejects_held_build_lock(self):
+        with patch.object(census, "build_lock_held", return_value=True):
+            self.assert_unknown()
+
+    def test_sibling_changed_while_read_is_rejected(self):
+        cp = write(self.root, ".axiom-closure-census.json", json.dumps(self.c))
+        write(self.root, ".axiom-closure-pure.json", json.dumps(self.p))
+        original = census.capture_binding
+        def capture(*args, **kwargs):
+            cp.write_text(cp.read_text() + " ")
+            return original(*args, **kwargs)
+        with patch.object(census, "capture_binding", side_effect=capture):
+            status = census.census_status(root=self.root)
+        self.assertFalse(status["current"])
+        self.assertIn("census sibling files changed while read", status["reasons"])
+
+    def range_fixture(self, anonymous=False):
+        src = "namespace First\ntheorem same : True := True.intro\nend First\nnamespace Second\n" + (
+            "instance : Inhabited Nat := inferInstance\n" if anonymous else "theorem same : True := True.intro\n") + "end Second\n"
+        write(self.root, "PhysProof/A.lean", src)
+        name = "Second.instInhabitedNat" if anonymous else "Second.same"
+        data = {"version": 5, "module": "PhysProof.A", "decls": {
+            "First.same": [1, 0, 1, 34, 1, 8, 1, 12],
+            name: [4, 0, 4, 40, 4, 9 if anonymous else 8, 4, 20]}}
+        write(self.root, ".lake/build/lib/lean/PhysProof/A.ilean", json.dumps(data))
+        inputs = binding.capture_binding(self.root)
+        c = {"impure": {}, "binding": inputs}
+        p = {"pure_modules": {"First.same": "PhysProof.A", name: "PhysProof.A"}}
+        e = {"file": "PhysProof/A.lean", "line": 5, "kind": "instance" if anonymous else "theorem",
+             "decl_name": "inst_Inhabited_Nat_L5" if anonymous else "same"}
+        return e, c, p, name
+
+    def test_bound_compiled_range_disambiguates_same_module_names(self):
+        e, c, p, name = self.range_fixture()
+        result = binding.resolve_entry(e, c, p, root=self.root)
+        self.assertEqual(result["name"], name)
+        self.assertEqual(result["resolution"], "bound-ilean-declaration-range")
+
+    def test_bound_compiled_range_maps_actual_anonymous_instance(self):
+        e, c, p, name = self.range_fixture(anonymous=True)
+        self.assertEqual(binding.resolve_entry(e, c, p, root=self.root)["name"], name)
+
+    def test_synthetic_instance_name_cannot_select_a_theorem_at_old_line(self):
+        e, c, p, _ = self.range_fixture()
+        e.update(kind="instance", decl_name="inst_Inhabited_Nat_L5")
+        self.assertEqual(binding.resolve_entry(e, c, p, root=self.root)["status"], "unknown")
+
+    def test_comment_instance_word_cannot_map_synthetic_name_to_theorem(self):
+        e, c, p, _ = self.range_fixture()
+        e.update(kind="instance", decl_name="inst_Inhabited_Nat_L5")
+        source = self.root / "PhysProof/A.lean"
+        source.write_text(source.read_text().replace("theorem same", "/- instance -/ theorem same"))
+        artifact = self.root / ".lake/build/lib/lean/PhysProof/A.ilean"
+        d = json.loads(artifact.read_text());d["decls"]["Second.same"][5] = 23
+        artifact.write_text(json.dumps(d));c["binding"] = binding.capture_binding(self.root)
+        self.assertEqual(binding.resolve_entry(e, c, p, root=self.root)["status"], "unknown")
+
+    def test_range_cannot_use_changed_ilean_or_source(self):
+        for file in ("PhysProof/A.lean", ".lake/build/lib/lean/PhysProof/A.ilean"):
+            e, c, p, _ = self.range_fixture()
+            self.same_mtime_edit(self.root / file)
+            self.assertEqual(binding.resolve_entry(e, c, p, root=self.root)["status"], "unknown")
+
+    def test_range_rejects_wrong_module_and_nonunique_ranges(self):
+        e, c, p, _ = self.range_fixture()
+        p["pure_modules"] = {"First.same": "PhysProof.B", "Second.same": "PhysProof.B"}
+        self.assertEqual(binding.resolve_entry(e, c, p, root=self.root)["status"], "unknown")
+        e, c, p, _ = self.range_fixture()
+        artifact = self.root / ".lake/build/lib/lean/PhysProof/A.ilean"
+        d = json.loads(artifact.read_text());d["decls"]["First.same"] = d["decls"]["Second.same"]
+        artifact.write_text(json.dumps(d));c["binding"] = binding.capture_binding(self.root)
+        self.assertEqual(binding.resolve_entry(e, c, p, root=self.root)["status"], "unknown")
+
+
+class ToolchainDiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        write(self.root, "lean-toolchain", "leanprover/lean4:v4.36.0-rc2")
+        self.prefix = self.root / "toolchain"
+        lean = write(self.prefix, "bin/lean", "#!/bin/sh\nprintf '%s\\n' 'Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit " + "a" * 40 + ", Release)'\n")
+        lean.chmod(0o755)
+        write(self.prefix, "bin/lake", "fixture")
+        write(self.prefix, "lib/lean/Init.olean", "fixture proof")
+        elan = write(self.root, "bin/elan", "#!/bin/sh\nprintf '%s\\n' '" + str(lean) + "'\n")
+        elan.chmod(0o755)
+        self.env = {"PATH": str(self.root / "bin") + ":/usr/bin:/bin"}
+
+    def test_effective_toolchain_pin_matches(self):
+        result = binding.toolchain_inventory(self.root, command_env=self.env)
+        self.assertEqual(result["lean"]["version"], "4.36.0-rc2")
+        self.assertIn("Init.olean", result["proof_artifacts"])
+
+    def test_effective_toolchain_pin_mismatch_rejected(self):
+        write(self.root, "lean-toolchain", "leanprover/lean4:v4.35.0")
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            binding.toolchain_inventory(self.root, command_env=self.env)
+
+    def test_missing_toolchain_proof_artifacts_rejected(self):
+        (self.prefix / "lib/lean/Init.olean").unlink()
+        with self.assertRaisesRegex(ValueError, "missing toolchain proof"):
+            binding.toolchain_inventory(self.root, command_env=self.env)
+
+    def test_explicit_prefix_never_invokes_ambient_elan(self):
+        write(self.root, "bin/elan", "#!/bin/sh\nexit 93\n")
+        result = binding.toolchain_inventory(self.root, toolchain_prefix=self.prefix, command_env=self.env)
+        self.assertEqual(result["lean"]["version"], "4.36.0-rc2")
+
 
 class ConsumerUnknownTests(unittest.TestCase):
     def setUp(self):
@@ -288,15 +444,131 @@ class ConsumerUnknownTests(unittest.TestCase):
         summary = json.loads(report.read_text())
         persisted = json.loads(dbpath.read_text())
         self.assertEqual(summary["proof_form_counts"]["genuine"], 1)
-        self.assertEqual(summary["honest_genuine_count"], 0)
-        self.assertEqual(summary["headline_done"], 0)
+        self.assertEqual(summary["honest_genuine_count"], 1)
+        self.assertEqual(summary["headline_done"], 1)
         self.assertEqual(summary["unverified_done_count"], 1)
         self.assertIsNone(summary["confirmed_headline_done"])
         self.assertIsNone(summary["confirmed_genuine_count"])
         self.assertFalse(summary["counts_complete"])
+        self.assertEqual(persisted["stats"]["done"], 1)
         self.assertEqual(persisted["sorrys"][0]["status"], "done")
         self.assertEqual(persisted["sorrys"][0]["proof_form_kind"], "genuine")
         self.assertEqual(persisted["sorrys"][0]["proof_evidence_status"], "unverified")
+
+    def classify_fixture(self, entries, c, p, current=True, failures=None):
+        mod = load_script("classify-proof-kind")
+        dbpath = write(self.root, ".sorry-db", json.dumps({"sorrys": entries, "stats": {"done": len(entries)}}))
+        output = self.root / "summary.json"
+        sets = {"specified_headline_set": set(), "axiom_discharged_set": set(),
+                "vacuous_set": set(), "vacuous_by_source": {}}
+        with patch.object(mod, "SORRY_DB", str(dbpath)), patch.object(mod, "SUMMARY_PATH", str(output)), \
+                patch.object(mod, "ensure_fresh_reports", return_value=failures or []), \
+                patch.object(mod, "build_classifier", return_value=(lambda e: e["fixture_kind"], sets)), \
+                patch.object(mod, "_load_census_evidence", return_value=(c, p, {"current": current})), \
+                patch("sys.argv", ["classifier", "--summary"]), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(mod.main(), 0)
+        return json.loads(output.read_text()), json.loads(dbpath.read_text())
+
+    def fixture_rows(self):
+        entries = [{"name": "theorem " + name, "file": "PhysProof/A.lean", "line": i + 1,
+                    "status": "done", "fixture_kind": kind}
+                   for i, (name, kind) in enumerate([
+                       ("good", "genuine"), ("assumed", "genuine"),
+                       ("open", "axiom_discharged"), ("conditional", "specified")])]
+        c = {"impure": {"N.assumed": {"module": "PhysProof.A", "axioms": ["Research.postulate"]},
+                         "N.open": {"module": "PhysProof.A", "axioms": ["sorryAx"]}}}
+        p = {"pure_modules": {"N.good": "PhysProof.A", "N.conditional": "PhysProof.A"}}
+        return entries, c, p
+
+    def test_current_census_qualified_counts_are_separate_from_legacy_arithmetic(self):
+        rows, c, p = self.fixture_rows()
+        summary, db = self.classify_fixture(rows, c, p)
+        self.assertEqual(summary["headline_done"], 4)
+        self.assertEqual(summary["honest_genuine_count"], 2)
+        self.assertEqual(summary["headline_done"], sum(summary["counts"][k] for k in ("genuine", "specified", "axiom_discharged")))
+        self.assertEqual(db["stats"]["done"], 4)
+        self.assertEqual(summary["confirmed_headline_done"], 3)
+        self.assertEqual(summary["confirmed_genuine_count"], 1)
+        self.assertEqual(summary["incomplete_done_count"], 1)
+        self.assertEqual(summary["census_impure_genuine_count"], 1)
+        self.assertTrue(summary["counts_complete"])
+        self.assertEqual(summary["evidence_status"], "current-census")
+
+    def test_one_unknown_entry_withholds_complete_qualified_counts(self):
+        rows, c, p = self.fixture_rows()
+        p["pure_modules"].pop("N.conditional")
+        summary, db = self.classify_fixture(rows, c, p)
+        self.assertEqual((summary["headline_done"], db["stats"]["done"]), (4, 4))
+        self.assertIsNone(summary["confirmed_headline_done"])
+        self.assertIsNone(summary["confirmed_genuine_count"])
+        self.assertFalse(summary["counts_complete"])
+        self.assertEqual(summary["unverified_done_count"], 1)
+        self.assertEqual(summary["evidence_status"], "partially-unverified")
+
+    def test_stale_populated_census_supplies_no_entry_evidence(self):
+        rows, c, p = self.fixture_rows()
+        summary, db = self.classify_fixture(rows, c, p, current=False)
+        self.assertEqual(summary["unverified_done_count"], 4)
+        self.assertEqual(summary["headline_done"], 4)
+        self.assertIsNone(summary["confirmed_headline_done"])
+        self.assertTrue(all(e["proof_evidence_status"] == "unverified" for e in db["sorrys"]))
+
+    def test_detector_failures_withhold_entry_and_count_evidence(self):
+        rows, c, p = self.fixture_rows()
+        summary, db = self.classify_fixture(rows, c, p, failures=[{"script": "fixture", "report": str(write(self.root, "prior-report.json", "{}")), "returncode": 1}])
+        self.assertEqual(summary["unverified_done_count"], 4)
+        self.assertFalse(summary["counts_complete"])
+        self.assertIsNone(summary["confirmed_genuine_count"])
+        self.assertEqual(summary["evidence_status"], "unverified")
+        self.assertTrue(all(e["proof_evidence_status"] == "unverified" for e in db["sorrys"]))
+
+    def test_corrupt_census_or_pure_sibling_is_unknown_not_a_refresh_exception(self):
+        mod = load_script("classify-proof-kind")
+        for bad_name in (".axiom-closure-census.json", ".axiom-closure-pure.json"):
+            write(self.root, ".axiom-closure-census.json", "{}")
+            write(self.root, ".axiom-closure-pure.json", "{}")
+            write(self.root, bad_name, "{broken")
+            with patch.object(mod, "PROJECT_DIR", str(self.root)), \
+                    patch.object(mod, "AXIOM_CENSUS_PATH", str(self.root / ".axiom-closure-census.json")):
+                c, p, status = mod._load_census_evidence()
+                self.assertFalse(status["current"])
+                self.assertTrue(status["reasons"])
+                self.assertEqual(mod._sorry_transitive_names(), set())
+                self.assertEqual(mod._warrant_empty_names(), set())
+
+    def test_explicit_compiled_name_cannot_relabel_an_unrelated_entry(self):
+        e = {"decl_name": "unrelated", "compiled_name": "N.good", "file": "PhysProof/A.lean"}
+        result = binding.resolve_entry(e, {"impure": {}}, {"pure_modules": {"N.good": "PhysProof.A"}}, root=self.root)
+        self.assertEqual(result["status"], "unknown")
+        e["decl_name"] = "good"
+        self.assertEqual(binding.resolve_entry(e, {"impure": {}}, {"pure_modules": {"N.good": "PhysProof.A"}}, root=self.root)["name"], "N.good")
+
+    def test_current_genuine_checker_rejects_cross_module_and_ambiguous_matches(self):
+        mod = load_script("genuine-closure-check")
+        write(self.root, ".sorry-db", json.dumps({"sorrys": [
+            {"proof_kind": "genuine", "status": "done", "name": "theorem " + n,
+             "file": "PhysProof/A.lean"} for n in ("good", "ambiguous", "exact")]}))
+        write(self.root, ".axiom-closure-census.json", json.dumps({"impure": {
+            "One.ambiguous": {"module": "PhysProof.A", "axioms": ["sorryAx"]},
+            "Two.ambiguous": {"module": "PhysProof.A", "axioms": ["Research.postulate"]}}}))
+        write(self.root, ".axiom-closure-pure.json", json.dumps({"pure_names": ["Other.good", "N.exact"],
+            "pure_modules": {"Other.good": "PhysProof.B", "N.exact": "PhysProof.A"}}))
+        # A tiny local status adapter exercises the actual checker main/resolve
+        # path; the positive status is synthetic, never a real census receipt.
+        write(self.root, "scripts/axiom-closure-census.py", "def census_status(*args, **kwargs): return {'current': True}\n")
+        with contextlib.ExitStack() as stack:
+            for attr, value in (("PROJECT_DIR", str(self.root)), ("SORRY_DB", str(self.root / ".sorry-db")),
+                                ("CENSUS", str(self.root / ".axiom-closure-census.json")),
+                                ("PURE", str(self.root / ".axiom-closure-pure.json")), ("REPORT", str(self.root / "report.json"))):
+                stack.enter_context(patch.object(mod, attr, value))
+            stack.enter_context(patch("sys.argv", ["genuine-closure-check", "--summary"]))
+            stack.enter_context(contextlib.redirect_stderr(io.StringIO()))
+            self.assertEqual(mod.main(), 0)
+        report = json.loads((self.root / "report.json").read_text())
+        self.assertEqual((report["pure"], report["impure"], report["unresolved"]), (1, 0, 2))
+        self.assertEqual(report["evidence_status"], "partially-unverified")
+        self.assertIsNone(report["confirmed_pure_count"])
 
     def test_unique_module_lookup_keeps_custom_axioms_and_rejects_missing_or_ambiguous_names(self):
         mod = load_script("classify-proof-kind")

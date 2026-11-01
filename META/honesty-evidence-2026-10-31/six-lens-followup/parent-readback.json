@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "parent-followup-readback",
+  "checked_at": "2026-11-01T15:58:52.037184+00:00",
+  "base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "passed": true,
+  "indexed_receipts": 9,
+  "current_instrument_files": 15,
+  "combined_test_count": 190,
+  "source_detector_groups": 10,
+  "owner_fixture_passed": true,
+  "owned_claim_current": true,
+  "production_lean_and_pins_unchanged": true,
+  "artifacts": {
+    "combined-controls-attempt-1/receipt.json": "de447d1b1aee25475e028028a73dbf8c19db91dc6d472d5ce5fe065e4bdd3841",
+    "owner-controls-attempt-1/receipt.json": "d73ebc04f09bfc023d1d57e3e3eb8700a1b4a75afb593935f51da4f397a88ca2",
+    "finding-dispositions.json": "acffb8aff25754a87efc7df00760c449d5b7a86b0ee7384f3a6dfe518bb3f20c",
+    "evidence-index.json": "bcfc7eac560672161f0b8671a1dc2089c42dc19b26c92ad36977e07c8450f7f3",
+    "hygiene/historical-selected-export-retention.json": "cf57d2e932dc5ce749ec314593697b24bfd2b30561d8bd6593f8e19d02e9becb",
+    "lane-a/corpus-retention.json": "fc944a74f18ab842ce9c4fa291236b1656ac21df7fc0777a5d308f37555a4565"
+  },
+  "limits": [
+    "No combined-candidate build, production export, replay, kernel run or admission.",
+    "Owner proposals await claimed integration and retesting.",
+    "Five historical instance identities remain explicitly unknown.",
+    "Consumer adoption and genuine off-LAN fetch remain outstanding."
+  ]
+}

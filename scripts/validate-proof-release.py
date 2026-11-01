@@ -2,8 +2,10 @@
 """Admit retained proof evidence; never build, replay, regenerate or publish.
 
 Evidence paths are relative to --bundle; --manifest is relative to --root.
-The explicitly supplied checkout, toolchain prefix and bubblewrap executable are
-the only external read roots. A successful admission checks consistency and
+Evidence is read from the explicit roots. The running Python interpreter, its
+libraries and host /usr/bin and /bin utilities remain trusted; this is not an OS
+sandbox. Subprocesses receive a minimal environment, and Lean is selected only
+from the hash-checked explicit toolchain prefix. A successful admission checks consistency and
 freshness of trusted execution/review records, not their authors' identity or
 the truth of a physical interpretation. It is not a new kernel execution.
 """
@@ -102,11 +104,18 @@ class Reads:
             require(sha(path) == expected, f"Input changed during admission: {path}")
 
 
+def execution_environment():
+    """No caller PATH, shell hooks, elan overrides or dynamic-loader settings."""
+    return {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC",
+            "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1",
+            "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1",
+            "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.fsmonitor", "GIT_CONFIG_VALUE_0": "false"}
+
+
 def git(root, *args):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    env.update(GIT_OPTIONAL_LOCKS="0", GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
-    return subprocess.check_output(["git", "-c", "core.fsmonitor=false", *args], cwd=root,
-                                   env=env, text=True, stderr=subprocess.PIPE).rstrip("\n")
+    return subprocess.check_output(["/usr/bin/git", "-c", "core.fsmonitor=false", *args], cwd=root,
+                                   env=execution_environment(), text=True, stderr=subprocess.PIPE).rstrip("\n")
 
 
 def snapshot(root, reads):
@@ -548,9 +557,10 @@ def instruments_check(root, reads):
         reads.hash(installed, reads.hash(relative(root, "scripts/" + filename)))
 
 
-def census_check(root, census_path, pure_path, selected, reads):
+def census_check(root, census_path, pure_path, selected, reads, prefix):
     census = reads.json(census_path); pure = reads.json(pure_path)
-    status = local_module("axiom-closure-census.py").census_status(census, pure, root=root)
+    status = local_module("axiom-closure-census.py").census_status(
+        census, pure, root=root, toolchain_prefix=prefix, command_env=execution_environment())
     require(status.get("current") is True and status.get("coverage", {}).get("complete") is True,
             f"Census incomplete/stale: {status.get('reasons')}")
     for name in selected:
@@ -619,7 +629,9 @@ def contract_check(root, report_path, review_path, manifest_sha, selected, curre
     require(snap.get("source") == source and snap.get("coverage") == r.get("coverage")
             and snap.get("complete") is True, "Contract snapshot binding/coverage mismatch")
     bound = reads.json(retained(r.get("source_artifact_binding")))
-    require(bound == binding, "Contract and census compiled-input bindings differ")
+    binding_api = local_module("_honesty_binding.py")
+    require(binding_api.binding_digest(bound) == binding_api.binding_digest(binding),
+            "Contract and census compiled-input bindings differ")
     require(snap.get("source_artifact_binding") == r.get("source_artifact_binding"), "Contract snapshot/report artifact descriptors differ")
     require(r["source_artifact_binding"].get("content_sha256") == hashlib.sha256(
         json.dumps(bound, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest(), "Contract binding content hash mismatch")
@@ -659,6 +671,9 @@ def contract_check(root, report_path, review_path, manifest_sha, selected, curre
             and snap.get("audit_script_sha256") == recorded["scripts/proof-declaration-audit.py"], "Contract instrument aliases mismatch")
     for label in ("build", "export"):
         command = reads.json(relative(report_path.parent, label + ".command.json"))
+        require(command == snap.get(label), f"Contract {label} command differs from reviewed snapshot")
+        require(isinstance(command.get("cwd"), str) and Path(command["cwd"]).is_absolute()
+                and command["cwd"] == bound.get("root"), "Contract command cwd differs from recorded input root")
         require(type(command.get("exit_code")) is int and command["exit_code"] == 0
                 and command.get("timed_out", False) is False, "Contract command failed or timed out")
         reads.hash(relative(report_path.parent, label + ".log"), command.get("log_sha256"))
@@ -719,11 +734,15 @@ def validate(args):
     try:
         root = args.root.resolve(); bundle = args.bundle.resolve(); prefix = args.toolchain_root.resolve()
         require(root.is_dir() and bundle.is_dir() and prefix.is_dir(), "Missing explicit input directory")
-        require(bundle != root and root not in bundle.parents, "Evidence bundle must be outside the release checkout")
+        require(bundle != root and root not in bundle.parents and bundle not in root.parents,
+                "Evidence bundle and release checkout must be disjoint")
         bwrap = args.bubblewrap.resolve(); require(bwrap.is_file(), "Missing explicitly selected bubblewrap executable")
         current = snapshot(root, reads); result["source_commit"] = current["commit"]; result["source_tree"] = current["tree"]
         instruments_check(root, reads)
-        manifest_path = relative(root, args.manifest); manifest = reads.json(manifest_path); manifest_check(manifest)
+        manifest_path = relative(root, args.manifest)
+        require(args.manifest in current["files"] and isinstance(current["files"][args.manifest], str),
+                "Selected manifest must be a committed regular file")
+        manifest = reads.json(manifest_path); manifest_check(manifest)
         manifest_sha = reads.hash(manifest_path)
         contract_preview = reads.json(relative(bundle, args.contracts))
         requested = set(manifest["theorems"])
@@ -734,7 +753,7 @@ def validate(args):
         receipt, result["selected_certification"] = kernel_check(root, bundle, relative(bundle, args.kernel_receipt),
             manifest, manifest_sha, current, prefix, bwrap, reads, requested)
         census_path = relative(bundle, args.census); pure_path = relative(bundle, args.pure_census)
-        result["compiled_census"], binding = census_check(root, census_path, pure_path, manifest["theorems"], reads)
+        result["compiled_census"], binding = census_check(root, census_path, pure_path, manifest["theorems"], reads, prefix)
         require(binding.get("toolchain", {}).get("lean") == receipt["toolchain"]["lean"]
                 and Path(binding["toolchain"]["prefix"]).resolve() == prefix, "Census/kernel effective toolchain identity mismatch")
         evidence_hashes = {"kernel_receipt": reads.hash(relative(bundle, args.kernel_receipt)),
@@ -749,11 +768,16 @@ def validate(args):
             relative(bundle, args.baseline_snapshot) if getattr(args, "baseline_snapshot", None) else None)
         if args.claim == "release" or args.checkout_receipt:
             release_check(args, root, bundle, current, receipt, prefix, bwrap, reads, result)
-        _, end_binding = census_check(root, census_path, pure_path, manifest["theorems"], reads)
+        _, end_binding = census_check(root, census_path, pure_path, manifest["theorems"], reads, prefix)
         require(end_binding == binding, "Compiled census inputs changed during admission")
         require(snapshot(root, reads) == current, "Release checkout changed during admission")
         reads.stable()
         result["passed"] = True
+        result["execution_environment"] = {"path": "/usr/bin:/bin", "ambient_environment_inherited": False,
+            "scope": "validator subprocesses; the host Python interpreter and libraries remain trusted",
+            "toolchain_prefix": str(prefix), "elan_lookup": False,
+            "fingerprint_selector": "reviewed shell function supports only elan which lean; explicit prefix passed as argv",
+            "host_utilities_and_python_trusted": True}
     except Exception as exc:
         result["errors"].append(f"{type(exc).__name__}: {exc}")
     result["checked_input_sha256"] = {str(p): v for p, v in reads.files.items()}
@@ -765,13 +789,27 @@ def envcheck_fingerprint(root, prefix, reads, replay):
     """Invoke the reviewed wrapper's bounded read-only fingerprint API only."""
     wrapper = relative(root, "scripts/envcheck.sh")
     reads.hash(wrapper)
-    env = {k: v for k, v in os.environ.items()
-           if not k.startswith(("LEAN_", "LAKE_", "GIT_", "ENVCHECK_")) and k not in ("LD_PRELOAD", "PYTHONPATH")}
+    env = execution_environment()
     workers, timeout = replay.get("workers"), replay.get("timeout_seconds")
     require(type(workers) is int and 1 <= workers <= 64 and type(timeout) is int and timeout > 0,
             "Replay receipt omits exact bounded resource configuration")
     env.update(ENVCHECK_WORKERS=str(workers), ENVCHECK_TIMEOUT=str(timeout))
-    process = subprocess.run(["bash", str(wrapper), "--fingerprint-json"], cwd=root,
+    # The reviewed wrapper asks elan only for `which lean`. Resolve that exact
+    # request without invoking ambient elan or its configuration. All other
+    # requests fail; no untrusted string is interpolated into shell source.
+    selector = '''admission_lean=$1; shift
+elan() {
+    if [ "$#" -eq 2 ] && [ "$1" = which ] && [ "$2" = lean ]; then
+        printf '%s\\n' "$admission_lean"
+    else
+        return 64
+    fi
+}
+source "$@"
+'''
+    process = subprocess.run(["/bin/bash", "--noprofile", "--norc", "-c", selector,
+                              "proof-release-fingerprint", str(relative(prefix, "bin/lean")),
+                              str(wrapper), "--fingerprint-json"], cwd=root,
                              env=env, text=True, capture_output=True, timeout=60)
     require(process.returncode == 0, "Read-only envcheck fingerprint API failed")
     data = decode(process.stdout)

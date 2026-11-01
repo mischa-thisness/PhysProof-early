@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fast runner error-classification tests. Actual Lean tests are opt-in separately."""
 import importlib.util
+import copy
 from pathlib import Path
 import sys
 import unittest
@@ -12,6 +13,13 @@ spec.loader.exec_module(c)
 
 
 class Controls(unittest.TestCase):
+    def test_accept_control_requires_actual_success_without_timeout(self):
+        self.assertTrue(c.assess_build({'exit_code': 0, 'timed_out': False}, 'clean build'))
+        for receipt in ({'exit_code': 1}, {'exit_code': 37}, {'exit_code': -15},
+                        {'exit_code': None}, {'exit_code': 0, 'timed_out': True}, {}):
+            with self.subTest(receipt=receipt):
+                self.assertFalse(c.assess_build(receipt, ''))
+
     def test_arbitrary_failure_is_not_a_guard_success(self):
         for log in ('error: unknown identifier sorryAx', 'error: import failed', ''):
             self.assertFalse(c.assess_build({'exit_code': 1}, log, 'sorryAx'))
@@ -30,6 +38,57 @@ class Controls(unittest.TestCase):
         contract = c.fixture_contract('conditionalGap', 'conditional_specification')
         self.assertFalse(contract['companion_required'])
         self.assertEqual(contract['classification'], 'conditional_specification')
+
+    def test_semantic_expected_statuses_reject_wrong_or_unknown_verdicts(self):
+        for label, expected in [('semantic_base', 'pass'), ('changed_type', 'review_required'),
+                                ('missing_companion', 'fail')]:
+            self.assertTrue(c.assess_semantic_control(label, {'status': expected}))
+            for status in ('pass', 'review_required', 'fail', 'unknown', None):
+                if status != expected:
+                    with self.subTest(case=label, status=status):
+                        self.assertFalse(c.assess_semantic_control(label, {'status': status}))
+        self.assertFalse(c.assess_semantic_control('invented_case', {'status': 'pass'}))
+
+    def test_changed_definition_requires_unchanged_present_type_and_influence(self):
+        root = c.PREFIX + 'surface'
+        baseline = {'declarations': [{'name': root, 'typeHash': 'same-type'}]}
+        candidate = copy.deepcopy(baseline)
+        report = {'status': 'review_required', 'comparison': {'definition_influence': {root: ['helper']}}}
+        self.assertTrue(c.assess_semantic_control('changed_definition', report, candidate, baseline))
+        candidate['declarations'][0]['typeHash'] = 'changed-type'
+        self.assertFalse(c.assess_semantic_control('changed_definition', report, candidate, baseline))
+        for missing in ({'declarations': []}, {'declarations': [{'name': root, 'typeHash': None}]}, None):
+            self.assertFalse(c.assess_semantic_control('changed_definition', report, missing, baseline))
+        candidate = copy.deepcopy(baseline)
+        for wrong in ({'status': 'pass', 'comparison': report['comparison']},
+                      {'status': 'review_required', 'comparison': {'definition_influence': {}}}):
+            self.assertFalse(c.assess_semantic_control('changed_definition', wrong, candidate, baseline))
+
+    def test_pure_logic_boundary_requires_both_exact_conditional_contracts(self):
+        contracts = [c.fixture_contract('conditionalGap', 'conditional_specification'),
+                     c.fixture_contract('impossiblePremise', 'conditional_impossible_premise')]
+        good = {'status': 'review_required', 'contracts': contracts}
+        self.assertTrue(c.assess_semantic_control('pure_logic_boundary', good))
+        wrong = copy.deepcopy(good); wrong['contracts'][1]['classification'] = 'mathematical_theorem'
+        self.assertFalse(c.assess_semantic_control('pure_logic_boundary', wrong))
+        for bad in ({'status': 'pass', 'contracts': contracts},
+                    {'status': 'review_required', 'contracts': []},
+                    {'status': 'review_required', 'contracts': [contracts[0], contracts[0]]}):
+            self.assertFalse(c.assess_semantic_control('pure_logic_boundary', bad))
+
+    def test_complete_run_requires_all_controls_and_stable_inputs(self):
+        builds = [{'case': name, 'passed': True} for name in sorted(c.BUILD_CASES)]
+        semantic = [{'case': name, 'passed': True} for name in sorted(c.SEMANTIC_EXPECTATIONS)]
+        self.assertTrue(c.assess_complete_run(builds, semantic, True))
+        for unchanged in (False, None, 'true'):
+            self.assertFalse(c.assess_complete_run(builds, semantic, unchanged))
+        self.assertFalse(c.assess_complete_run(builds[:-1], semantic, True))
+        self.assertFalse(c.assess_complete_run(builds, semantic[:-1], True))
+        self.assertFalse(c.assess_complete_run([], [], True))
+        failed = copy.deepcopy(semantic); failed[0]['passed'] = False
+        self.assertFalse(c.assess_complete_run(builds, failed, True))
+        duplicate = builds[:-1] + [builds[0]]
+        self.assertFalse(c.assess_complete_run(duplicate, semantic, True))
 
 
 if __name__ == '__main__':

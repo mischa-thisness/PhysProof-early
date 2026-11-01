@@ -1,3 +1,9 @@
+> November 1 followup: this document retains the earlier implementation attempt.
+> Current count/binding semantics and owner-application commands are in
+> `../six-lens-followup/README.md` and `../six-lens-followup/lane-a/API.md`.
+> Extract owner proposals from the new fixed signed submission and verify their
+> recorded hashes. Do not use mutable worker-checkout paths in the old commands.
+
 # Census evidence hardening (lane A)
 
 Task: `honesty-evidence-2026-10-31`, Codex worker, isolated worktree based on

@@ -128,7 +128,7 @@ class Fixture:
 
     def initialize_evidence(self):
         self.current = v.snapshot(self.root, v.Reads())
-        self.binding = b.capture_binding(self.root)
+        self.binding = b.capture_binding(self.root, toolchain_prefix=self.prefix, command_env=v.execution_environment())
         if not self.binding['complete']: raise AssertionError(self.binding['errors'])
         self.write_export(records())
         self.kernel = {'schema_version': 2, 'passed': True, 'commit_bound': True, 'inputs_unchanged': True,
@@ -160,11 +160,12 @@ class Fixture:
         self.refresh_kernel()
         self.census = {'query_scope': c.QUERY_SCOPE, 'lean_max_mtime': 0, 'olean_max_mtime': 0,
             'scanned': 1, 'pure': 1, 'impure_count': 0, 'impure': {}, 'carriers': {},
-            'module_totals': {MODULE: {'pure': 1, 'impure': 0}}, 'binding': self.binding,
-            'binding_sha256': b.digest_json(self.binding),
+            'module_totals': {MODULE: {'pure': 1, 'impure': 0}}, 'binding_storage': 'pure-sibling-v1',
+            'binding_sha256': b.binding_digest(self.binding),
             'coverage': {'complete': True, 'query_scope': c.QUERY_SCOPE, 'modules': ['PhysProof', MODULE], 'declarations': 1}}
         self.pure = {'query_scope': c.QUERY_SCOPE, 'lean_max_mtime': 0, 'pure_names': [NAME],
-                     'pure_modules': {NAME: MODULE}, 'binding_sha256': b.digest_json(self.binding)}
+                     'pure_modules': {NAME: MODULE}, 'binding': b.binding_content(self.binding),
+                     'binding_sha256': b.binding_digest(self.binding)}
         self.refresh_census()
         self.contracts()
         self.refresh_review()
@@ -214,7 +215,7 @@ class Fixture:
         self.snap = {'schema_version': 1, 'complete': True, 'source': source,
             'coverage': {'complete': True, 'mode': 'selected', 'requested_modules': [MODULE], 'exported_modules': [MODULE], 'declarations': 1},
             'raw_export': {'path': str(raw), 'sha256': v.sha(raw)}, 'declarations': [rows[NAME]],
-            'source_artifact_binding': descriptor, 'build': command_rows['build'],
+            'source_artifact_binding': descriptor, 'build': command_rows['build'], 'export': command_rows['export'],
             'instrument_sha256': {p: v.sha(self.root / p) for p in INSTRUMENTS},
             'exporter_sha256': v.sha(self.root / 'scripts/ExportProofDeclarations.lean'),
             'audit_script_sha256': v.sha(self.root / 'scripts/proof-declaration-audit.py')}
@@ -388,6 +389,91 @@ class AdmissionTests(unittest.TestCase):
         write(self.f.root / 'PhysProof/Orphan.lean', 'theorem orphan : True := True.intro\n')
         self.rejected('Untracked/ignored production Lean input')
 
+    def test_ignored_uncommitted_selected_manifest_is_rejected(self):
+        write(self.f.root / '.lake/alt-manifest.json', self.f.manifest)
+        self.f.args.manifest = '.lake/alt-manifest.json'
+        self.assertEqual(command(self.f.root, 'git', 'status', '--porcelain'), '')
+        self.rejected('manifest must be a committed regular file')
+
+    def test_bundle_cannot_contain_release_checkout(self):
+        self.f.args.bundle = self.f.base
+        for key in ('kernel_receipt', 'census', 'pure_census', 'contracts', 'review'):
+            setattr(self.f.args, key, 'bundle/' + getattr(self.f.args, key))
+        self.rejected('must be disjoint')
+
+    def test_bundle_cannot_equal_or_live_inside_checkout(self):
+        for folder in (self.f.root, self.f.root / '.lake'):
+            with self.subTest(folder=folder):
+                self.f.args.bundle = folder
+                self.rejected('must be disjoint')
+
+    def test_unreviewed_contract_export_command_and_log_are_rejected(self):
+        folder = self.f.bundle / 'contracts'
+        write(folder / 'export.log', 'Replaced after review.\n')
+        record = json.loads((folder / 'export.command.json').read_text())
+        record.update(log_sha256=v.sha(folder / 'export.log'), cwd='/different/unreviewed/root', extra='new')
+        write(folder / 'export.command.json', record)
+        self.rejected('export command differs from reviewed snapshot')
+
+    def test_unreviewed_export_log_cannot_rebind_its_own_hash(self):
+        folder = self.f.bundle / 'contracts'
+        write(folder / 'export.log', 'Warnings removed after review.\n')
+        record = json.loads((folder / 'export.command.json').read_text())
+        record['log_sha256'] = v.sha(folder / 'export.log')
+        write(folder / 'export.command.json', record)
+        self.rejected('export command differs from reviewed snapshot')
+
+    def test_historical_snapshot_without_export_command_binding_is_rejected(self):
+        del self.f.snap['export']
+        write(self.f.bundle / 'contracts/snapshot.json', self.f.snap)
+        self.f.report['snapshot']['sha256'] = v.sha(self.f.bundle / 'contracts/snapshot.json')
+        write(self.f.bundle / 'contracts/report.json', self.f.report)
+        self.f.refresh_review()
+        self.rejected('export command differs from reviewed snapshot')
+
+    def test_release_does_not_execute_ambient_hooks_or_path_programs(self):
+        self.f.release()
+        marker = self.f.base / 'ambient-execution'
+        hook = write(self.f.base / 'ambient.sh', 'printf bad >> ' + shlex.quote(str(marker)) + '\n')
+        for name in ('git', 'bash', 'elan', 'lean', 'python3'):
+            p = write(self.f.bin / name, '#!/bin/sh\nprintf bad >> ' + shlex.quote(str(marker)) + '\nexit 93\n')
+            p.chmod(0o755)
+        with patch.dict(os.environ, {'BASH_ENV': str(hook), 'ENV': str(hook),
+                                     'ELAN_TOOLCHAIN': 'unexpected', 'ELAN_HOME': str(self.f.base / 'unknown-elan'),
+                                     'LEAN_SYSROOT': str(self.f.base / 'unknown-prefix'),
+                                     'PYTHONPATH': str(self.f.base / 'unknown-python')}):
+            result = self.accepted()
+        self.assertFalse(marker.exists())
+        self.assertFalse(result['execution_environment']['elan_lookup'])
+        self.assertFalse(result['execution_environment']['ambient_environment_inherited'])
+
+    def test_unverified_explicit_toolchain_is_rejected_before_execution(self):
+        alternative = self.f.base / 'unverified-toolchain'
+        shutil.copytree(self.f.prefix, alternative)
+        marker = self.f.base / 'unverified-lean-executed'
+        write(alternative / 'bin/lean', '#!/bin/sh\nprintf bad > ' + shlex.quote(str(marker)) + '\nexit 96\n')
+        self.f.args.toolchain_root = alternative
+        self.rejected('Hash mismatch')
+        self.assertFalse(marker.exists())
+
+    def test_portable_census_does_not_authorize_a_later_commit(self):
+        write(self.f.root / 'release-note.txt', 'Metadata-only commit; production inputs unchanged.\n')
+        command(self.f.root, '/usr/bin/git', 'add', 'release-note.txt')
+        command(self.f.root, '/usr/bin/git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'Later metadata')
+        status = c.census_status(self.f.census, self.f.pure, root=self.f.root,
+                                toolchain_prefix=self.f.prefix, command_env=v.execution_environment())
+        self.assertTrue(status['current'], status['reasons'])
+        self.rejected('Kernel source snapshot does not match clean release commit')
+
+    def test_fingerprint_selector_rejects_every_other_elan_request(self):
+        wrapper = self.f.root / 'scripts/envcheck.sh'
+        for request in ('which lake', 'which lean extra', 'install forbidden', 'which'):
+            with self.subTest(request=request):
+                write(wrapper, '#!/bin/bash\nelan ' + request + '\n')
+                with self.assertRaisesRegex(v.Invalid, 'fingerprint API failed'):
+                    v.envcheck_fingerprint(self.f.root, self.f.prefix, v.Reads(), {'workers': 2, 'timeout_seconds': 3600})
+
     def test_stale_kernel_source_commit_fails(self):
         self.f.kernel['source_before']['commit'] = '0' * 40; self.f.save_kernel(); self.rejected('source snapshot')
 
@@ -509,6 +595,34 @@ class AdmissionTests(unittest.TestCase):
     def test_contract_raw_export_tamper_fails(self):
         p = self.f.bundle / 'contracts/declarations.raw.jsonl'; p.write_text(p.read_text().replace('True.intro', 'False.elim'))
         self.rejected('Hash mismatch')
+
+    def rebound_raw_export(self, change):
+        raw = self.f.bundle / 'contracts/declarations.raw.jsonl'
+        rows = [json.loads(line) for line in raw.read_text().splitlines()]
+        change(rows)
+        write(raw, ''.join(json.dumps(row) + '\n' for row in rows))
+        # Rebind descriptors and review to reach the parser's coverage guard,
+        # rather than merely failing the outer file-hash check.
+        self.f.snap['raw_export']['sha256'] = v.sha(raw)
+        write(self.f.bundle / 'contracts/snapshot.json', self.f.snap)
+        self.f.report['snapshot']['sha256'] = v.sha(self.f.bundle / 'contracts/snapshot.json')
+        write(self.f.bundle / 'contracts/report.json', self.f.report)
+        self.f.refresh_review()
+
+    def test_release_rejects_export_header_module_omission(self):
+        self.f.release()
+        self.rebound_raw_export(lambda rows: rows[0].update(projectModules=[]))
+        self.rejected('source/compiler module coverage mismatch')
+
+    def test_release_rejects_export_footer_count_mismatch(self):
+        self.f.release()
+        self.rebound_raw_export(lambda rows: rows[-1].update(declarations=2))
+        self.rejected('empty or incomplete export')
+
+    def test_release_rejects_export_foreign_owning_module(self):
+        self.f.release()
+        self.rebound_raw_export(lambda rows: rows[1].update(module='Mathlib.Foo'))
+        self.rejected('unexpected owning module')
 
     def test_explicit_baseline_snapshot_avoids_common_basename_collision(self):
         old = copy.deepcopy(self.f.snap)

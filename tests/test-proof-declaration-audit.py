@@ -35,6 +35,17 @@ CONTRACT = {'name': 'PhysProof.Fixture.root', 'module': 'PhysProof.Fixture',
             'companion_required': False, 'companion': None}
 
 
+def raw_export_records():
+    """Small valid compiler-format export; mutations below change one guard input."""
+    declaration = dict(row(), record='declaration', userName=CONTRACT['name'],
+                       private=False, internal=False, typeNodes=[['const', 'True', []]],
+                       typeRoot=0, valueNodes=[['const', 'True.intro', []]], valueRoot=0,
+                       dataNodes=[], dataRoot=0, dataError=None)
+    return [{'record': 'header', 'schema': a.SCHEMA, 'leanVersion': 'fixture',
+             'imports': ['PhysProof.Fixture'], 'projectModules': ['PhysProof.Fixture']},
+            declaration, {'record': 'footer', 'declarations': 1}]
+
+
 class DeclarationTests(unittest.TestCase):
     def test_binder_universe_and_bound_variables_preserved(self):
         nodes = [['sort', ['param', 0]], ['bvar', 0], ['forall', 'explicit', 0, 1]]
@@ -81,6 +92,30 @@ class DeclarationTests(unittest.TestCase):
         self.assertEqual(result['comparison']['raw_type_deltas'], [])
         self.assertEqual(result['comparison']['definition_influence'][r['name']], [d['name']])
 
+    def test_private_helper_body_change_propagates_through_public_definition(self):
+        theorem = row()
+        surface = row('PhysProof.Fixture.surface', 'definition')
+        leaf = row('_private.PhysProof.Fixture.0.helper', 'definition', private=True, internal=True)
+        theorem['typeConstants'] = [surface['name']]
+        surface['valueConstants'] = [leaf['name']]
+        surface['dataHash'], leaf['dataHash'] = 'reference-to-private-helper', 'one'
+        old = snapshot([theorem, surface, leaf]); new = copy.deepcopy(old)
+        new['declarations'][2]['dataHash'] = 'two'
+        self.assertEqual(a.audit(old, [CONTRACT], old)['status'], 'pass')
+        result = a.audit(new, [CONTRACT], old)
+        self.assertEqual(result['status'], 'review_required')
+        self.assertEqual(result['contracts'][0]['status'], 'review_required')
+        self.assertEqual(result['comparison']['raw_type_deltas'], [])
+        self.assertEqual(result['comparison']['definition_influence'][theorem['name']], [leaf['name']])
+
+    def test_missing_contract_root_fails_even_with_a_complete_nonempty_snapshot(self):
+        old = snapshot([row(), row('PhysProof.Fixture.other')])
+        new = snapshot([row('PhysProof.Fixture.other')])
+        result = a.audit(new, [CONTRACT], old)
+        self.assertEqual(result['status'], 'fail')
+        self.assertEqual(result['contracts'][0]['status'], 'fail')
+        self.assertIn({'name': CONTRACT['name'], 'reason': 'required declaration missing'}, result['violations'])
+
     def test_constructor_change_seeds_parent_structure(self):
         root, parent, ctor = row(), row('PhysProof.Fixture.Model', 'inductive'), row('PhysProof.Fixture.Model.mk', 'constructor')
         root['typeConstants'] = [parent['name']]
@@ -114,6 +149,25 @@ class DeclarationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 a.read_export(p, ['PhysProof.Fixture'], ['PhysProof.Fixture'])
 
+    def test_read_export_rejects_each_incomplete_or_foreign_coverage(self):
+        cases = [('missing_module', ['PhysProof.Fixture', 'PhysProof.Other'],
+                  lambda records: None, 'source/compiler module coverage mismatch'),
+                 ('footer_count', ['PhysProof.Fixture'],
+                  lambda records: records[-1].update(declarations=2), 'empty or incomplete export'),
+                 ('foreign_owner', ['PhysProof.Fixture'],
+                  lambda records: records[1].update(module='Mathlib.Foo'), 'unexpected owning module')]
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / 'raw.jsonl'
+            def write(records):
+                p.write_text(''.join(json.dumps(r) + '\n' for r in records))
+            write(raw_export_records())
+            _, rows = a.read_export(p, ['PhysProof.Fixture'], ['PhysProof.Fixture'])
+            self.assertEqual(list(rows), [CONTRACT['name']])
+            for label, expected, mutate, error in cases:
+                records = raw_export_records(); mutate(records); write(records)
+                with self.subTest(case=label), self.assertRaisesRegex(ValueError, error):
+                    a.read_export(p, expected, ['PhysProof.Fixture'])
+
     def test_private_generated_names_and_removed_rows_conserved(self):
         old = {n: row(n) for n in ('_private.PhysProof.Fixture.0.helper', 'PhysProof.Fixture.root')}
         new = {n: row(n) for n in ('_private.PhysProof.Fixture.1.helper', 'PhysProof.Fixture.root', 'PhysProof.Fixture.Model.ctorIdx._impl')}
@@ -125,6 +179,45 @@ class DeclarationTests(unittest.TestCase):
         old = snapshot([row()]); new = copy.deepcopy(old)
         new['source']['manifest_sha256'] = 'new-mathlib'
         self.assertEqual(a.audit(new, [CONTRACT], old)['status'], 'review_required')
+
+    def test_dependency_source_change_needs_review_with_identical_pins_and_rows(self):
+        old = snapshot([row()]); old['source']['dependency_source_sha256'] = 'old-source'
+        new = copy.deepcopy(old); new['source']['dependency_source_sha256'] = 'patched-source'
+        result = a.audit(new, [CONTRACT], old)
+        self.assertEqual(result['status'], 'review_required')
+        self.assertEqual(result['contracts'][0]['status'], 'review_required')
+        self.assertEqual(result['comparison']['changes'], [])
+        self.assertEqual(result['violations'], [])
+
+    def test_export_snapshot_binds_exact_export_command_record_without_running_lean(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'root'; output = Path(directory) / 'output'
+            root.mkdir(); output.mkdir()
+            for name in ('ExportProofDeclarations.lean', 'proof-declaration-audit.py', 'lake-build.sh',
+                         'build-status.py', '_honesty_binding.py', '_lean_comments.py'):
+                path = root / 'scripts' / name; path.parent.mkdir(exist_ok=True)
+                path.write_text('fixture instrument\n')
+            commands = {}
+            def command(argv, cwd, out, label, timeout, env=None):
+                (out / (label + '.log')).write_text(label + ' fixture log\n')
+                if label == 'export':
+                    (out / 'declarations.raw.jsonl').write_text('fixture raw export\n')
+                result = {'command': argv, 'cwd': str(cwd), 'exit_code': 0,
+                          'timeout_seconds': timeout, 'elapsed_seconds': 0.125,
+                          'log_sha256': a.digest(out / (label + '.log')), 'fixture_marker': label}
+                commands[label] = result
+                return result
+            source = {'input_sha256': 'source', 'production_sources_match_commit': True}
+            artifacts = {'complete': True, 'dependencies': {}}
+            with mock.patch.object(a, 'project_modules', return_value=['PhysProof.Fixture']), \
+                 mock.patch.object(a, 'input_binding', return_value=source), \
+                 mock.patch.object(a, 'run_command', side_effect=command), \
+                 mock.patch.object(a, 'read_export', return_value=({'leanVersion': 'fixture'}, {CONTRACT['name']: row()})), \
+                 mock.patch('_honesty_binding.capture_binding', return_value=artifacts):
+                result = a.export_snapshot(root, output, [CONTRACT], 5)
+            self.assertEqual(result['build'], commands['build'])
+            self.assertEqual(result['export'], commands['export'])
+            self.assertEqual(result['export']['log_sha256'], a.digest(output / 'export.log'))
 
     def test_outside_contract_public_change_still_requires_review(self):
         old = snapshot([row(), row('PhysProof.Fixture.other')]); new = copy.deepcopy(old)
@@ -168,7 +261,7 @@ class DeclarationTests(unittest.TestCase):
                     return 'sha1\n'
                 return '0' * 40 + '\n'
             with mock.patch.object(a.subprocess, 'check_output', side_effect=git), \
-                 mock.patch('_honesty_binding._command', side_effect=lambda root, *cmd: git(list(cmd)).strip()):
+                 mock.patch('_honesty_binding._command', side_effect=lambda root, *cmd, **kw: git(list(cmd)).strip()):
                 self.assertTrue(a.input_binding(root)['production_sources_match_commit'])
                 source.write_bytes(b'theorem test : False := sorry\n')
                 self.assertFalse(a.input_binding(root)['production_sources_match_commit'])

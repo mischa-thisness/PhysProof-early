@@ -182,7 +182,10 @@ def _warrant_empty_names():
     sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
     from _warrant_lib import actionable_short_names
     registry = load_json(REFUTED_AXIOMS_PATH, {"axioms": []})
-    census = load_json(AXIOM_CENSUS_PATH, {})
+    try:
+        census = load_json(AXIOM_CENSUS_PATH, {})
+    except (OSError, ValueError):
+        census = {}
     return actionable_short_names(registry, census)
 
 
@@ -229,7 +232,10 @@ def _sorry_transitive_names():
     instead of trusting the count. `_warrant_empty_names` above still joins
     on bare short names and has the same latent hazard.
     """
-    census = load_json(AXIOM_CENSUS_PATH, {})
+    try:
+        census = load_json(AXIOM_CENSUS_PATH, {})
+    except (OSError, ValueError):
+        return set()
     if not isinstance(census, dict) or not isinstance(census.get("impure", {}), dict):
         return set()
     impure = census.get("impure", {}) or {}
@@ -240,10 +246,12 @@ def _sorry_transitive_names():
 
 def _load_census_evidence():
     """Load one pair and validate those exact objects; never trust old flags."""
-    census = load_json(AXIOM_CENSUS_PATH, {})
-    pure = load_json(os.path.join(PROJECT_DIR, ".axiom-closure-pure.json"), {})
-    generated = census.get("generated") if isinstance(census, dict) else None
+    census = pure = None
+    generated = None
     try:
+        census = load_json(AXIOM_CENSUS_PATH, None)
+        pure = load_json(os.path.join(PROJECT_DIR, ".axiom-closure-pure.json"), None)
+        generated = census.get("generated") if isinstance(census, dict) else None
         spec = importlib.util.spec_from_file_location(
             "axiom_closure_census", os.path.join(PROJECT_DIR, "scripts", "axiom-closure-census.py"))
         mod = importlib.util.module_from_spec(spec)
@@ -269,18 +277,11 @@ def _entry_closure(entry, census, pure, current):
     """Module-qualified unique lookup. Missing or ambiguous means unverified."""
     if not current:
         return "unverified", None
-    name = entry.get("decl_name") or entry.get("name", "")
-    short = name.split()[-1] if name else ""
-    module = _module_of_file(entry.get("file"))
-    if not short or not module:
+    from _honesty_binding import resolve_entry
+    result = resolve_entry(entry, census, pure, root=PROJECT_DIR)
+    if result["status"] == "unknown":
         return "unverified", None
-    hits = [(full, []) for full, mod in pure.get("pure_modules", {}).items()
-            if mod == module and (full == short or full.endswith("." + short))]
-    hits += [(full, rec["axioms"]) for full, rec in census.get("impure", {}).items()
-             if rec["module"] == module and (full == short or full.endswith("." + short))]
-    if len(hits) != 1:
-        return "unverified", None
-    return ("non-kernel-axioms" if hits[0][1] else "pure-kernel-census"), hits[0][1]
+    return ("non-kernel-axioms" if result["status"] == "impure" else "pure-kernel-census"), result["extra_axioms"]
 
 
 def _module_of_file(path):
@@ -672,15 +673,17 @@ def main():
         "counts_complete": evidence_complete,
         "confirmed_headline_done": qualified_headline if evidence_complete else None,
         "confirmed_genuine_count": qualified_genuine if evidence_complete else None,
-        "headline_done_scope": "Current-census, admission-free work tracking; nonstandard axioms are permitted except sorryAx. This is not selected-kernel or reviewed scientific certification.",
-        "honest_genuine_count_scope": "Source-form genuine with no extra axioms beyond the three standard axioms in the current compiled census; not independent kernel replay.",
+        "headline_done_scope": "Legacy raw proof-form work tracking: genuine + specified + axiom_discharged; not compiled evidence or certification.",
+        "confirmed_headline_done_scope": "Current-census admission-free subset; permits disclosed nonstandard axioms except sorryAx. Not selected-kernel or scientific certification.",
+        "honest_genuine_count_scope": "Legacy raw source-form genuine residual; not an axiom-free or kernel-verified claim.",
+        "confirmed_genuine_count_scope": "Source-form genuine with only standard axioms in the current compiled census; not independent replay.",
         "kernel_certification": "not-assessed-by-classifier",
         "unverified_done_count": unknown_done,
         "incomplete_done_count": incomplete_done,
         "census_impure_genuine_count": impure_genuine,
         "source_to_artifact_correspondence": "not-established-by-census",
         "total_declarations": sum(counts.values()),
-        "honest_genuine_count": qualified_genuine,
+        "honest_genuine_count": counts["genuine"],
         # Headline "done" = live done entries that removed a real sorry: genuine +
         # specified + axiom_discharged. Excludes vacuous (exfalso/True) AND stale
         # (provenance vanished/missing/axiomatized) AND, since s888 (D3 of
@@ -689,7 +692,7 @@ def main():
         # — all reported separately. The s888 landing dropped the headline by
         # the measured 13 + 7; that fall is the point (the honest direction, as
         # with the s837 684→682 correction).
-        "headline_done": qualified_headline,
+        "headline_done": proof_form_headline,
         "warrant_empty_excluded": counts["warrant_empty"],
         "inhabitation_only_excluded": counts["inhabitation_only"],
         "warrant_empty_detail": sorted(bucketed["warrant_empty"]),
@@ -779,7 +782,7 @@ def main():
             db.setdefault("stats", {})["done_scanner_raw"] = stats_done
     if not args.no_write and isinstance(db.get("stats"), dict):
         db["stats"]["done"] = summary["headline_done"]
-        db["stats"]["done_source"] = "classify-proof-kind.py (content-bound census qualification)"
+        db["stats"]["done_source"] = "classify-proof-kind.py (legacy proof-form headline)"
         db["stats"]["done_proof_form_raw"] = proof_form_headline
         db["stats"]["done_evidence_status"] = summary["evidence_status"]
 

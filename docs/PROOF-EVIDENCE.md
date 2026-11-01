@@ -18,8 +18,13 @@ The compiled axiom census is the source of transitive admission facts. Its
 content binding covers source, dependencies, toolchain and proof artifacts,
 with a complete declaration/module census and consistent pure-name sibling.
 Missing, corrupt, stale or partial inputs establish an unverified status.
-Modification times may accelerate a local check but do not establish portable
-source identity. A matching content inventory is local measurement evidence;
+Stale or missing ileans conservatively refuse freshness; timestamps do not
+establish source identity or compiler provenance. The portable content digest
+excludes checkout paths and HEAD/tree diagnostics, while binding actual source,
+dependency, toolchain, instrument and proof-artifact bytes. Its full inventory
+lives in the gitignored pure sibling; the tracked census carries the digest.
+A metadata-only commit or content-identical copy can reuse this observation.
+A matching content inventory is measurement evidence;
 it does not prove that arbitrary existing oleans were produced by the sources.
 Strict source correspondence requires the selected verifier's private rebuild.
 
@@ -32,10 +37,15 @@ Open research and intentional admissions are retained under their actual status.
 
 Display consumers use `confirmed_headline_done`, `confirmed_genuine_count`,
 `counts_complete` and `evidence_status`. An incomplete census produces null
-confirmed counts and an unknown display. The older numeric fields remain
-qualified subsets for compatibility; they do not establish that the true count
-is zero. `headline_done` tracks admission-free work and still permits disclosed
-project axioms. Strict kernel certification has its own named scope and policy.
+confirmed counts and an unknown display. The older numeric fields preserve
+their raw proof-form arithmetic: `headline_done` and `.sorry-db.stats.done` equal
+genuine + specified + axiom-discharged, and `honest_genuine_count` equals the raw
+genuine bucket. These compatibility fields make no compiled-purity claim.
+`confirmed_headline_done` excludes reachable sorry while permitting disclosed
+other nonstandard axioms; `confirmed_genuine_count` requires only standard axioms.
+Exact compiled names or bound declaration ranges resolve namespace ambiguities.
+Obsolete scanner-generated identities remain unknown rather than guessed.
+Strict kernel certification has its own named scope and policy.
 
 ## Changes to statements and meaning
 
@@ -71,7 +81,8 @@ A stale receipt or altered export must fail evidence admission. Positive control
 protect against a detector that rejects everything.
 
 A detector pass is meaningful only when coverage is nonempty, every expected
-case is accounted for and the relevant negative controls remain accepted.
+case is accounted for, valid controls pass, and invalid controls fail for the
+expected reason.
 Timeout, failed compilation, unsupported case or incomplete export is unknown,
 not absence of findings. Preserve failed attempt logs alongside corrected runs.
 
@@ -99,15 +110,27 @@ separate reviewed contract attestation. Missing evidence is an explicit refusal.
 It also compares the reviewed project definition cone with the fresh selected
 export, since matching only a root type hash would leave referenced definitions
 unbound. Byte equality with the committed Git objects is checked directly;
-index flags and clean-looking status output are insufficient.
+index flags and clean-looking status output are insufficient. The selected
+manifest must be a committed regular file. Both declaration command records and
+logs are bound through the reviewed snapshot. Evidence and checkout trees must
+be disjoint, including neither being an ancestor of the other.
+
+Read-only subprocesses receive a minimal environment, with an explicit verified
+toolchain prefix instead of ambient elan configuration. The compatible replay
+wrapper's `elan which lean` request is handled by a fixed selector for that
+prefix; other elan requests fail. The host Python runtime and /usr/bin and /bin
+utilities remain trusted. This reader is not an operating-system sandbox.
 
 Selected-certification admission and full release admission have different scope.
 Full release also requires the declared full-build, ordinary replay and public-clone
 receipts. Public clone/host execution is not inferred from a local network fetch.
 An external runner must actually fetch the exact QuantumInfo pin without LAN-only
 aliases or credentials. Hosted service availability and operating-system images
-are separate from a theorem certificate. Never turn a failed job green merely to
-make the provider retain its artifacts.
+are separate from a theorem certificate. Failed evidence generation stays
+failed. An explicitly complete `review_required` preparation may make an
+artifact-transport job succeed while its unchanged receipt retains exit 3 and
+`publication_admitted=false`. That job is not release admission. Missing review
+or acceptance continues to block the release validator.
 
 The integrator wires these results into the existing publication path and records
 actual public readback. Keep the bundle outside the source tree to avoid circular

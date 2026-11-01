@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "tests/test-validate-proof-release.py",
+    "AdmissionTests.test_release_does_not_execute_ambient_hooks_or_path_programs",
+    "AdmissionTests.test_unverified_explicit_toolchain_is_rejected_before_execution",
+    "AdmissionTests.test_portable_census_does_not_authorize_a_later_commit",
+    "AdmissionTests.test_fingerprint_selector_rejects_every_other_elan_request"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.32349301599606406,
+  "source_sha256": {
+    "scripts/_honesty_binding.py": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5"
+  },
+  "log_sha256": "8446de9e69a8e2e2a9f5bf70c127c4f325e091ab1d98b3489fdd8b8d2d912b19",
+  "scope": "Independent bounded read-only source review and four synthetic controls. Not a release certificate."
+}

@@ -22,6 +22,11 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = 'PhysProof.CompiledHonesty'
 PREFIX = MODULE + '.'
+BUILD_CASES = {'clean', 'sorry', 'custom_axiom', 'native', 'conditional',
+               'semantic_base', 'changed_type', 'changed_definition', 'missing_companion'}
+SEMANTIC_EXPECTATIONS = {'semantic_base': 'pass', 'changed_type': 'review_required',
+                         'changed_definition': 'review_required', 'missing_companion': 'fail',
+                         'pure_logic_boundary': 'review_required'}
 spec = importlib.util.spec_from_file_location('proof_declaration_audit', ROOT / 'scripts/proof-declaration-audit.py')
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
@@ -55,6 +60,39 @@ def assess_build(receipt, log, forbidden=None):
     dependencies = re.findall(
         r'error:[^\n]*assert_pure_kernel failed:[^\n]*depends on non-standard axiom\(s\) \[([^\]]*)\]', text)
     return receipt['exit_code'] != 0 and any(re.search(forbidden, deps) for deps in dependencies)
+
+
+def assess_semantic_control(label, report, candidate=None, baseline=None):
+    """Judge fixture expectations without invoking Lean or claiming scientific truth."""
+    expected = SEMANTIC_EXPECTATIONS.get(label)
+    if expected is None or report.get('status') != expected:
+        return False
+    if label == 'changed_definition':
+        root = PREFIX + 'surface'
+        def root_type(snapshot):
+            rows = [r for r in (snapshot or {}).get('declarations', []) if r['name'] == root]
+            return rows[0].get('typeHash') if len(rows) == 1 else None
+        old_type, new_type = root_type(baseline), root_type(candidate)
+        # This control must demonstrate a definition-only change, not succeed
+        # because the theorem type changed independently or disappeared.
+        return bool(old_type and old_type == new_type and
+                    root in (report.get('comparison') or {}).get('definition_influence', {}))
+    if label == 'pure_logic_boundary':
+        expected_classes = {PREFIX + 'conditionalGap': 'conditional_specification',
+                            PREFIX + 'impossiblePremise': 'conditional_impossible_premise'}
+        contracts = report.get('contracts', [])
+        return (len(contracts) == len(expected_classes) and
+                {c['name']: c['classification'] for c in contracts} == expected_classes)
+    return True
+
+
+def assess_complete_run(results, semantic, inputs_unchanged):
+    """Require every named control, literal success, and unchanged test inputs."""
+    def complete(rows, expected):
+        return (len(rows) == len(expected) and {r['case'] for r in rows} == set(expected)
+                and all(r.get('passed') is True for r in rows))
+    return (inputs_unchanged is True and complete(results, BUILD_CASES)
+            and complete(semantic, SEMANTIC_EXPECTATIONS))
 
 
 def fixture_contract(name, classification='mathematical_theorem', companion=False):
@@ -140,13 +178,8 @@ def execute(output, timeout=120):
                 semantic.append({'case': label, 'passed': False, 'error': 'missing complete snapshot'})
                 continue
             report = audit.audit(snapshots[label], contract, baseline)
-            expected = 'fail' if label == 'missing_companion' else 'pass' if label == 'semantic_base' else 'review_required'
-            ok = report['status'] == expected
-            if label == 'changed_definition':
-                # Must catch this even when the theorem's kernel type is unchanged.
-                row = next(r for r in snapshots[label]['declarations'] if r['name'] == PREFIX + 'surface')
-                old = next(r for r in baseline['declarations'] if r['name'] == PREFIX + 'surface')
-                ok = ok and row['typeHash'] == old['typeHash'] and PREFIX + 'surface' in report['comparison']['definition_influence']
+            expected = SEMANTIC_EXPECTATIONS[label]
+            ok = assess_semantic_control(label, report, snapshots[label], baseline)
             audit.write_json(output / label / 'contract-report.json', report)
             semantic.append({'case': label, 'passed': bool(ok), 'expected': expected, 'observed': report['status']})
     else:
@@ -154,7 +187,7 @@ def execute(output, timeout=120):
     if 'conditional' in snapshots:
         report = audit.audit(snapshots['conditional'], [fixture_contract('conditionalGap', 'conditional_specification'),
                                                        fixture_contract('impossiblePremise', 'conditional_impossible_premise')])
-        ok = report['status'] == 'review_required' and all(c['classification'].startswith('conditional') for c in report['contracts'])
+        ok = assess_semantic_control('pure_logic_boundary', report)
         audit.write_json(output / 'conditional/contract-report.json', report)
         semantic.append({'case': 'pure_logic_boundary', 'passed': ok,
                          'classification_source': 'explicit fixture contracts, not automatic scientific judgment',
@@ -163,7 +196,7 @@ def execute(output, timeout=120):
         semantic.append({'case': 'pure_logic_boundary', 'passed': False, 'error': 'missing snapshot'})
     unchanged = all(audit.digest(ROOT / name) == sha for name, sha in source_hashes.items())
     report = {'schema_version': 1, 'kind': 'compiled-honesty-controls',
-              'passed': all(r['passed'] for r in results + semantic) and unchanged,
+              'passed': assess_complete_run(results, semantic, unchanged),
               'source_hashes': source_hashes, 'inputs_unchanged': unchanged,
               'cases': results, 'semantic_controls': semantic,
               'scope': 'isolated fixture packages; exact copied guard; no production theorem validation or external kernel replay'}

@@ -6,10 +6,14 @@ release-admission improvements in the claimed isolated task
 `8662eb646037bcf304b973d225dbe65f7fb7b19a`. Production Lean sources, dependency
 pins, permanent admissions and the canonical checkout are unchanged by this task.
 
-The implementation and its development checks are ready for integrator review.
+The November 1 six-lens followup addresses reproduced defects in the submitted
+implementation and supplies tested owner patches for integration. See
+[six-lens-followup/README.md](six-lens-followup/README.md) for current results,
+all 42 reported-finding dispositions, and remaining consumer adoption.
 This is **not** final combined-candidate kernel acceptance, canonical integration
-or publication. The final source will include other submitted work and needs its
-own exact-commit evidence. The named Claude integrator retains that workflow.
+or publication. The final source includes other submitted work and needs its
+own exact-commit evidence. Mischa assigned the unfinished integration lanes to
+Gemini on November 1.
 
 ## Changes
 
@@ -38,7 +42,7 @@ Detailed interfaces and trust limits are in `docs/PROOF-EVIDENCE.md`,
 `INTEGRATION.md`, and the three lane READMEs in `census/`, `declarations/` and
 `release/`.
 
-## Observed development checks
+## Original development checks through f18d0011 (historical instruments)
 
 | Check | Observed result | Limit |
 |---|---|---|
@@ -49,11 +53,15 @@ Detailed interfaces and trust limits are in `docs/PROOF-EVIDENCE.md`,
 | Actual compiled fixture tier | 9 fixture builds and 5 semantic controls pass | Isolated fixtures; no production proof certificate |
 | PhysProof root wrapper build | 20,407 jobs, exit 0 | Incremental private cache, not a cold rebuild |
 | Full declaration export | 62,475 declarations in all 1,061 modules | Stable inspected artifacts; initial baseline remains review-required |
-| Real retained kernel-export cross-check | Four root types and 28 project-cone declarations matched | Parser/binding check of an earlier export; no kernel rerun |
+| Historical kernel-export cross-check | Four root types and 28 project-cone declarations matched | Earlier export; all five original input hashes now preserved in the neutral local archive listed by `six-lens-followup/hygiene/historical-selected-export-retention.json`; no kernel rerun |
 | Expanded portfolio contract audit | 18 roots, zero violations or unknown reasons | Scope review of the recorded worker snapshot; no new six-checker acceptance |
 
-The final Python/CLI suites total **138 controls**. Exact commands, code hashes,
-exit codes and log hashes are retained in:
+The original Python/CLI suites totaled **138 controls**. The following records
+retain commands, exits and log hashes; most also bind their instruments. The
+old `declarations/verified-controls-receipt.json` did not bind its three Python
+test/scanner source files, so it must not be cited as doing so. The November 1
+combined followup receipt binds the current instruments and test files.
+Historical records:
 
 - `census/validation-final.json`
 - `declarations/verified-controls-receipt.json`
@@ -71,6 +79,11 @@ because all checked-out sources were newer than their copied ileans. It also
 predated the final HEAD-byte helper. B's later build changed artifact identities.
 None of these records is relabeled as a current release census. No timestamps
 were modified to manufacture freshness.
+
+The additive `six-lens-followup/evidence-index.json` identifies one exact receipt
+per current or explicitly historical claim and its SHA-256. Earlier receipts
+retain their attempt-specific verdicts; a filename containing `final` gives no
+current authority.
 
 The first parent readback selected an older receipt whose directory name contained
 `final`; its runner hash correctly failed. The failed readback and its script are

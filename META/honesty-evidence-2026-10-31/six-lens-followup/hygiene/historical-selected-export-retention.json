@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "historical-selected-export-retention",
+  "created_at": "2026-11-01T15:42:43.896929+00:00",
+  "bundle_id": "historical-selected-f3f5a99fc4a8",
+  "archive": "historical-selected-export.tar.gz",
+  "archive_sha256": "e35f7e4dd903ce7e917857de93d43fcb47a493f3cac7078d09fd9cb1fff76884",
+  "archive_bytes": 46563257,
+  "files": [
+    {
+      "path": "receipt.json",
+      "bytes": 11637067,
+      "sha256": "deadc042a4ccf399e9dfe0259850891ec3237b7a1136c732046f1180cf6486fb"
+    },
+    {
+      "path": "selected.ndjson",
+      "bytes": 278454862,
+      "sha256": "f1442b274c912176af06366105702e820b91c6eab22d698d7ff96292e8b7afbe"
+    },
+    {
+      "path": "rebuild.log",
+      "bytes": 264609,
+      "sha256": "92e38cbddcd8f60af4996a6e144047f261ef4129dddc58db566afb7aabc053ea"
+    },
+    {
+      "path": "export.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "paranoid.log",
+      "bytes": 956,
+      "sha256": "85ca0ff7620fbbecd08c830ebd92b79b6d292ffd9999d650934a527ec0e22cfe"
+    }
+  ],
+  "reference_control": "release/retained-export-control-3.json",
+  "reference_control_sha256": "9d85574d3ca7255168ed0e3a663d96868a7f99719d8e7472a6ef1ca9e0734af4",
+  "matches_all_five_historical_input_hashes": true,
+  "fresh_kernel_execution": false,
+  "final_candidate_acceptance": false,
+  "retention": "Local archive kept outside tracked source. Original private execution paths remain only in immutable historical records/archive; new handoff uses neutral bundle names."
+}

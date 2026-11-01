@@ -1,0 +1,26 @@
+test_current_genuine_checker_rejects_cross_module_and_ambiguous_matches (__main__.ConsumerUnknownTests.test_current_genuine_checker_rejects_cross_module_and_ambiguous_matches) ... FAIL
+
+======================================================================
+FAIL: test_current_genuine_checker_rejects_cross_module_and_ambiguous_matches (__main__.ConsumerUnknownTests.test_current_genuine_checker_rejects_cross_module_and_ambiguous_matches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-dsu66uno/tests/test-honesty-evidence.py", line 569, in test_current_genuine_checker_rejects_cross_module_and_ambiguous_matches
+    self.assertEqual((report["pure"], report["impure"], report["unresolved"]), (1, 0, 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 0, 1) != (1, 0, 2)
+
+First differing element 0:
+2
+1
+
+- (2, 0, 1)
+?  ^     ^
+
++ (1, 0, 2)
+?  ^     ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)

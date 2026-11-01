@@ -48,7 +48,7 @@ CENSUS = {
 BINDING = {"complete": True, "errors": [], "source": {"files": {
     "PhysProof.lean": "root", "PhysProof/M.lean": "module"}}}
 CENSUS.update({"olean_max_mtime": OLEAN, "binding": BINDING,
-               "binding_sha256": census_tool.digest_json(BINDING),
+               "binding_sha256": census_tool.binding_digest(BINDING),
                "coverage": {"complete": True, "query_scope": census_tool.QUERY_SCOPE,
                             "modules": ["PhysProof", "PhysProof.M"], "declarations": 3}})
 PURE = {"query_scope": census_tool.QUERY_SCOPE, "lean_max_mtime": MTIME,
@@ -205,19 +205,57 @@ class CachePairTests(unittest.TestCase):
         self.assert_rebuilt()
         self.assertEqual(json.loads(self.census_path.read_text())["olean_max_mtime"], OLEAN)
 
-    def test_recorded_olean_key_must_match_the_build_on_disk(self):
+    def test_older_olean_mtime_alone_keeps_identical_content_pair(self):
         self.write_pair(census=dict(CENSUS, olean_max_mtime=OLEAN))
         before = self.snapshot()
         result, stdout, _ = self.run_main(query_ok=False)
         self.assertEqual((result, self.query_calls), (0, 0))
         self.assertIn("(cached)", stdout)
         self.assertEqual(self.snapshot(), before)
-        # A rebuild, even one that leaves the newest olean OLDER than the
-        # census `generated` (restored mtimes), changes the key.
+        # Mtime restoration alone changes no bytes. Content identity, not
+        # the diagnostic olean timestamp, determines reuse.
         self.olean.return_value = OLEAN - 60
         result, stdout, _ = self.run_main(query_ok=False)
         self.assertEqual(result, 0)
         self.assertIn("(cached)", stdout)
+
+    def test_fresh_query_omitting_bound_module_refuses_and_preserves_files(self):
+        self.publish_mode()
+        self.write_pair(pure=dict(PURE, lean_max_mtime=MTIME - 1))
+        self.binding.return_value["source"]["files"]["PhysProof/Omitted.lean"] = "omitted"
+        before = self.snapshot()
+        result, _, stderr = self.run_main()
+        self.assertEqual((result, self.query_calls), (4, 1))
+        self.assertIn("incomplete compiled declaration/module coverage", stderr)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_cache_hit_content_change_refuses_without_writes(self):
+        before = self.snapshot()
+        self.binding.side_effect = [copy.deepcopy(BINDING), dict(BINDING, mutated=True)]
+        result, _, stderr = self.run_main(query_ok=False)
+        self.assertEqual((result, self.query_calls), (2, 0))
+        self.assertIn("inputs changed", stderr)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_query_content_change_refuses_without_writes(self):
+        self.publish_mode()
+        self.write_pair(pure=dict(PURE, lean_max_mtime=MTIME - 1))
+        before = self.snapshot()
+        self.binding.side_effect = [copy.deepcopy(BINDING), dict(BINDING, mutated=True)]
+        result, _, stderr = self.run_main()
+        self.assertEqual((result, self.query_calls), (4, 1))
+        self.assertIn("content-bound inputs changed", stderr)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_fresh_pair_keeps_inventory_only_in_untracked_sibling(self):
+        self.pure_path.unlink()
+        self.assert_rebuilt()
+        c = json.loads(self.census_path.read_text())
+        p = json.loads(self.pure_path.read_text())
+        self.assertNotIn("binding", c)
+        self.assertEqual(c["binding_storage"], "pure-sibling-v1")
+        self.assertEqual(p["binding"], census_tool.binding_content(BINDING))
+        self.assertEqual(c["binding_sha256"], census_tool.binding_digest(BINDING))
 
     def test_stale_or_missing_ilean_refuses_without_query(self):
         for ileans in ((["PhysProof/A.lean"], []), ([], ["PhysProof/B.lean"])):
