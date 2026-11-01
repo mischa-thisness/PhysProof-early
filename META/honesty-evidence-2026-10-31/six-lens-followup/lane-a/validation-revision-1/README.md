@@ -1,0 +1,11 @@
+# Census and proof-form review corrections
+
+Codex Lane A corrected the public-count regression and census portability defects at submitted base `f18d00115603592a5d23ff82bf362d40da826ff4`. Work stayed in the claimed honesty-evidence worktree, in the four owned scripts and their tests. Historical receipts and canonical stores were preserved.
+
+The retained real-corpus control reproduces the submitted behavior of headline **638**, genuine **491**, and **12** unresolved done entries. The corrected implementation restores the legacy headline **650** and genuine **565**, with the full raw taxonomy identical to baseline. Seven namespace ambiguities now resolve through content-bound compiler declaration ranges. Five obsolete scanner-generated instance records remain unknown; their historical locations do not safely identify current declarations. The control uses a synthetic current flag only to test aggregation and resolution against recorded data. It is not a current-census or source-rebuild receipt.
+
+Portable content identity no longer incorporates checkout location or Git metadata. The tracked census stores a digest; the full path-free inventory moves to the existing gitignored pure sibling. Exact-copy reuse explicitly certifies neither source/artifact correspondence nor independent replay. Changed bytes, missing siblings/modules/artifacts, wrong pins, unsupported ambient search paths, and input races remain refusals.
+
+Validation: **51** honesty-evidence tests, **37** cache tests and **7** root-module tests pass. **16** seeded faulty variants are all killed by assertions. Syntax and whitespace checks pass. `validation-receipt.json` retains exact commands, source hashes, log hashes and observed exit codes. These are Python fixtures and retained-data controls, with no new Lean build or census export.
+
+Use `finding-dispositions.json` for all 20 assigned review numbers, including duplicate findings, partial identity repairs and out-of-lane consumer handoffs. `API.md` states the exact consumer contract. The five unresolved records are listed in `real-corpus-results.json`; owner reconciliation is still required before complete qualified totals can become non-null. Consumer review #6/#10/#11 remains with the parent/Gemini handoff.

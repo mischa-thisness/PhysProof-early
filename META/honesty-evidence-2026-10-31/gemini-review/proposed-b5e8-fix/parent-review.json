@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "supplemental-owner-patch-review",
+  "reviewed_at": "2026-11-01T02:49:50.294491+00:00",
+  "implementation_submission": "3948091ab23d92c6d33cce3e7c3efbfefcbae8da",
+  "target_base_commit": "b5e8f4e233acba2e375b6e40d98f6714d1e9d1d9",
+  "patch_sha256": "d4b9c59275eb884e6f8ce70621be39afcb34b99115c680e70cd8ba955840bd6d",
+  "artifact_checks": [
+    {
+      "path": "heavy-job-guard.patch",
+      "matches": true
+    },
+    {
+      "path": "extraction.json",
+      "matches": true
+    },
+    {
+      "path": "controls-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "independent-controls.json",
+      "matches": true
+    },
+    {
+      "path": "run-review-controls.py",
+      "matches": true
+    },
+    {
+      "path": "independent-controls.py",
+      "matches": true
+    },
+    {
+      "path": "patched/scripts/heavy-job-guard.sh",
+      "matches": true
+    },
+    {
+      "path": "patched/tests/test-heavy-job-guard.py",
+      "matches": true
+    },
+    {
+      "path": "old-interleaving-expected-failure.stderr",
+      "matches": true
+    },
+    {
+      "path": "patched-owner-suite.stderr",
+      "matches": true
+    },
+    {
+      "path": "patch-apply-check.command.json",
+      "matches": true
+    },
+    {
+      "path": "patch-applied-diff-check.command.json",
+      "matches": true
+    }
+  ],
+  "all_passed": true,
+  "independent_source_review": {
+    "reviewer": "Codex subagent /root/review_e8_b3_final_receipts",
+    "scope": "Read-only AST and exact-base review of the proposed wait-status ownership; no runtime execution by this reviewer.",
+    "finding": "Generic waitpid(-1) occurs only after Popen recorded the direct child exit. No new material exit-status bug found. Adopted zombies defer until leader exit; pre-existing cleanup limits remain."
+  },
+  "runtime_control_scope": "Retained synthetic process/lock controls by /root/triage_rc2_algebra_failures; no production job or shared lock.",
+  "production_applied": false,
+  "gemini_owner_submission_updated": false,
+  "new_lean_build_or_kernel_acceptance": false,
+  "core_implementation_changed": false
+}

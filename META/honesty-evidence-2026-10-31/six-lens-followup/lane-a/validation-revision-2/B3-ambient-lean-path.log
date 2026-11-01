@@ -1,0 +1,15 @@
+test_ambient_search_path_is_rejected (__main__.ContentEvidenceTests.test_ambient_search_path_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_ambient_search_path_is_rejected (__main__.ContentEvidenceTests.test_ambient_search_path_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-a/mutant-gkrvbtwb/tests/test-honesty-evidence.py", line 298, in test_ambient_search_path_is_rejected
+    self.assertFalse(result["complete"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+FAILED (failures=1)

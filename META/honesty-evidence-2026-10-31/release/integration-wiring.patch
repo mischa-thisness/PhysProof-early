@@ -1,0 +1,204 @@
+--- a/scripts/verify-checkout.py
++++ b/scripts/verify-checkout.py
+@@ -111,6 +111,8 @@
+     return steps + [
+         ("statement-regressions", ["python3", "scripts/statement-repairs.py", "--build"]),
+         ("catalogue-scan", ["bash", "scripts/sorry-scan.sh"]),
++        # The strict classifier requires current compiled evidence, not an mtime cache.
++        ("compiled-census", ["python3", "scripts/axiom-closure-census.py", "--force", "--publish-mode", "--timeout", "1800"]),
+         ("catalogue-classification", ["python3", "scripts/classify-proof-kind.py"]),
+         ("integrity", ["make", "integrity"]),
+         ("tooling-tests", ["python3", "tests/test-repository-maintenance.py"]),
+@@ -119,6 +121,7 @@
+         ("bundled-replay-wrapper-tests", ["python3", "tests/lean436-envcheck-regression.py"]),
+         ("native-trust-scanner-tests", ["python3", "tests/lean436-trust-scan.py"]),
+         ("kernel-wrapper-tests", ["python3", "tests/test-verify-kernels.py"]),
++        ("proof-evidence-tests", ["make", "test-proof-evidence"]),
+         ("docs-verifier", ["python3", "scripts/verify-docs-read.py", "--self-test"]),
+         ("state-policy", ["python3", "scripts/repo_state.py", "--check"]),
+         ("dashboard-build", ["npm", "run", "build", "--prefix", "dashboard"]),
+@@ -128,12 +131,81 @@
+     ]
+ 
+ 
++def prepare_proof_evidence(output, env):
++    """Produce external evidence, preserving semantic review as a separate gate.
++
++    Exit 3 from the declaration producer means complete extraction awaiting
++    review. Keep that actual exit code in this separate phase; it is neither a
++    failed Lean build nor semantic approval. The caller returns 3 while review
++    remains pending, even when its legacy build/tooling receipt is green.
++    """
++    evidence = {"requested": True, "generation_passed": False,
++                "semantic_review_status": "review_required", "release_admitted": False,
++                "steps": [], "artifacts": {}, "errors": [],
++                "claim": "Compiled metadata and test evidence; explicit release admission and trusted review are separate."}
++    declarations = output / "declarations"
++    census = output / "census"
++    commands = [
++        ("compiled-honesty-controls", ["python3", "scripts/compiled-honesty-check.py",
++                                      "--output", str(output / "compiled-honesty")]),
++        ("declaration-audit", ["python3", "scripts/proof-declaration-audit.py", "export",
++                               "--root", str(ROOT), "--all-modules",
++                               "--contracts", str(ROOT / "verification/proof-contracts.json"),
++                               "--output", str(declarations), "--timeout", "7200"]),
++        ("release-census", ["python3", "scripts/axiom-closure-census.py", "--force",
++                            "--output-dir", str(census), "--timeout", "1800"]),
++        ("release-census-status", ["python3", "scripts/axiom-closure-census.py", "--status",
++                                   "--output-dir", str(census)]),
++        ("ordinary-envcheck", ["bash", "scripts/envcheck.sh", "--force"]),
++    ]
++    for name, command in commands:
++        evidence["steps"].append(run_step(name, command, ROOT, output, env))
++    by_name = {row["name"]: row for row in evidence["steps"]}
++    try:
++        report = json.loads((declarations / "report.json").read_text())
++        status = report.get("status")
++        evidence["declaration_policy_status"] = status
++        evidence["semantic_review_needed"] = report.get("semantic_review_needed")
++        evidence["declaration_report_exit_code"] = by_name["declaration-audit"]["exit_code"]
++        policy_code = {"pass": 0, "review_required": 3}.get(status)
++        extraction_complete = (policy_code is not None and by_name["declaration-audit"]["exit_code"] == policy_code
++                               and report.get("coverage", {}).get("complete") is True
++                               and report.get("violations") == [] and report.get("unknown_reasons") == [])
++        if not extraction_complete:
++            evidence["errors"].append("Declaration extraction/policy failed or is incomplete/unknown.")
++        if not all(row["exit_code"] == 0 for name, row in by_name.items() if name != "declaration-audit"):
++            evidence["errors"].append("A production census, replay or compiled-control phase failed.")
++        if not evidence["errors"]:
++            replay = output / "envcheck"
++            replay.mkdir()
++            shutil.copyfile(ROOT / ".lake/envcheck-coverage.json", replay / "coverage.json")
++            shutil.copyfile(ROOT / ".envcheck-result", replay / "result.txt")
++            required = [declarations / "report.json", declarations / "snapshot.json",
++                        declarations / "declarations.raw.jsonl", declarations / "source-artifact-binding.json",
++                        declarations / "build.command.json", declarations / "export.command.json",
++                        declarations / "build.log", declarations / "export.log",
++                        census / ".axiom-closure-census.json", census / ".axiom-closure-pure.json",
++                        output / "compiled-honesty/receipt.json", replay / "coverage.json", replay / "result.txt"]
++            required += [output / row["log"] for row in evidence["steps"]]
++            evidence["artifacts"] = {str(path.relative_to(output)): sha(path) for path in required}
++            evidence["generation_passed"] = True
++    except (OSError, ValueError, TypeError, KeyError) as error:
++        evidence["errors"].append(f"Incomplete retained proof evidence: {type(error).__name__}: {error}")
++    # Never mint an approval or convert an initial review_required report to pass.
++    # Even a later unchanged-baseline report needs an external reviewed attestation.
++    return evidence
++
++
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__)
+     ap.add_argument("--output", type=Path, required=True, help="new directory, preferably outside the clone")
+     ap.add_argument("--skip-bootstrap", action="store_true", help="local rerun only; receipt records reuse")
+     ap.add_argument("--kernel-manifest", type=Path, help="also certify these selected theorem closures with all bundled kernels")
++    ap.add_argument("--proof-evidence", action="store_true",
++                    help="prepare production census, declarations, compiled controls and ordinary replay; exits 3 pending explicit review")
+     args = ap.parse_args()
++    if args.proof_evidence and args.kernel_manifest is None:
++        ap.error("--proof-evidence requires --kernel-manifest; selected certification remains separate")
+     out = args.output.resolve()
+     if out == ROOT or ROOT in out.parents:
+         ap.error("receipt output must be outside the verified checkout")
+@@ -153,9 +225,11 @@
+                "claim": "Commands and exact source/dependency identity; not independent kernel replay. Integrity includes existing advisory checks."}
+     receipt["selected_kernel_verification"] = {"requested": args.kernel_manifest is not None,
+         "claim": "Separate optional receipt; acceptance covers only named theorem closures, never the whole project."}
++    receipt["proof_evidence"] = {"requested": args.proof_evidence, "generation_passed": False,
++                                 "semantic_review_status": "not_established", "release_admitted": False}
+     env = os.environ.copy()
+     env.update(LAKE_NO_EMIT="1", LAKE_QUIET="1", GIT_TERMINAL_PROMPT="0",
+-               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
++               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1", PYTHONDONTWRITEBYTECODE="1")
+     # Bootstrap gets an empty public download cache, not the operator's old cache.
+     if not args.skip_bootstrap:
+         env.update(MATHLIB_CACHE_DIR=str(out / "mathlib-cache"),
+@@ -184,6 +258,13 @@
+                     result=json.loads(kernel_receipt.read_text()))
+             if not all(p["matches_pin"] for p in receipt["dependencies"]):
+                 receipt["errors"].append("Missing, dirty or mismatched dependency checkout.")
++            if args.proof_evidence:
++                if receipt["errors"] or not all(step["exit_code"] == 0 for step in receipt["steps"]):
++                    receipt["errors"].append("Proof evidence was not prepared because an earlier verification phase failed.")
++                else:
++                    receipt["proof_evidence"] = prepare_proof_evidence(out, env)
++                    if not receipt["proof_evidence"]["generation_passed"]:
++                        receipt["errors"].extend(receipt["proof_evidence"]["errors"])
+         except Exception as exc:
+             receipt["errors"].append(f"Verification interrupted: {type(exc).__name__}: {exc}")
+     after = inputs()
+@@ -204,11 +285,16 @@
+     receipt["snapshot_claim"] = "Observed report bytes after the listed commands; individual cache freshness is not inferred."
+     receipt["finished_at"] = utc()
+     receipt["passed"] = not receipt["errors"] and bool(receipt["steps"]) and all(s["exit_code"] == 0 for s in receipt["steps"])
++    # "passed" retains its existing build/tooling meaning; publication is not admitted here.
++    receipt["publication_admitted"] = False
++    receipt["overall_status"] = ("failed" if not receipt["passed"] else
++                                 "review_required" if args.proof_evidence else "build_tooling_passed")
++    receipt["exit_code"] = 1 if not receipt["passed"] else 3 if args.proof_evidence else 0
+     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+     (out / "receipt.sha256").write_text(sha(out / "receipt.json") + "  receipt.json\n")
+     print(json.dumps({k: receipt[k] for k in ("commit", "passed", "errors")}, indent=2))
+     print(f"Receipt: {out / 'receipt.json'}")
+-    return 0 if receipt["passed"] else 1
++    return receipt["exit_code"]
+ 
+ 
+ if __name__ == "__main__":
+--- a/Makefile
++++ b/Makefile
+@@ -25,7 +25,7 @@
+ # Validation bound-widening guard (validation-as-proof methodology)
+ .PHONY: check-bounds
+ # Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
+-.PHONY: test test-dashboard test-bound-widening honesty-self-test install-hooks
++.PHONY: test test-dashboard test-bound-widening honesty-self-test install-hooks test-proof-evidence proof-evidence-prepare
+ .PHONY: audit-session test-session
+ # Audit 2026-06: recipe-only targets that were missing from .PHONY. A root
+ # `research/` directory (hyperresearch tooling) made `make research` a silent
+@@ -532,7 +532,7 @@
+ # test-dashboard runs after the gate self-tests and before the end-session,
+ # emission, build and browser steps; it needs no build or network (its
+ # validator also scans dashboard/dist when one exists).
+-test: test-bound-widening honesty-self-test
++test: test-bound-widening honesty-self-test test-proof-evidence
+ 	@python3 tests/test-session-daemons.py
+ 	@python3 tests/test-session-make-boundaries.py
+ 	@python3 tests/test-session-process-audit.py
+@@ -624,6 +624,23 @@
+ # browser, a build or dashboard/dist; the validator scans dist only if one
+ # exists. The round-trip's per-check ok lines are dropped, its FAIL lines and
+ # verdict are not. Browser, Worker and build tests stay in `test`.
++# Fast offline proof-evidence controls. Compiled Lean mutation controls run
++# separately in the explicit disposable-checkout preparation pipeline below.
++test-proof-evidence:
++	@python3 -B tests/test-honesty-evidence.py
++	@python3 -B tests/test-axiom-census-cache.py
++	@python3 -B tests/test-census-contract-root-module.py
++	@python3 -B tests/test-proof-declaration-audit.py
++	@python3 -B tests/test-compiled-honesty.py
++	@python3 -B tests/test-validate-proof-release.py
++
++# Full verification in a clean disposable clone, with external retained outputs.
++# Exit 3 means evidence is available but explicit review/admission remains pending.
++proof-evidence-prepare:
++	@test -n "$(PROOF_EVIDENCE_OUTPUT)" || { echo "Set PROOF_EVIDENCE_OUTPUT to a new directory outside this clone" >&2; exit 2; }
++	@python3 -B scripts/verify-checkout.py --output "$(PROOF_EVIDENCE_OUTPUT)" \
++	  --kernel-manifest verification/selected-theorems.json --proof-evidence
++
+ test-dashboard:
+ 	@node scripts/validate-dashboard-js.js
+ 	@node tests/atlas-budget-agreement.mjs
+--- a/.build.yml
++++ b/.build.yml
+@@ -29,7 +29,10 @@
+       cd PhysProof-alpha
+       rc=0
+       python3 scripts/verify-checkout.py --output ../verification \
+-        --kernel-manifest verification/selected-theorems.json || rc=$?
++        --kernel-manifest verification/selected-theorems.json --proof-evidence || rc=$?
++      # Exit 3 preserves the explicit semantic-review boundary. This job does
++      # not mint an approval, admit a release, or publish. Retained evidence
++      # is consumed by the named publisher after an external review record.
+       # SourceHut uploads artifacts only for successful jobs. A failed job keeps
+       # the receipt in its console; never turn a failing check into a green job.
+       if test -f ../verification/receipt.json; then cat ../verification/receipt.json; fi

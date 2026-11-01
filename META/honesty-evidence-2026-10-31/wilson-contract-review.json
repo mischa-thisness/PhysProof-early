@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "reviewed_manifest_commit": "474eab92ac3d4ba4454145e6c103da668c7b219d",
+  "scope": "Independent statement/scope review against base8662 sources; final combined candidate requires its own binding and acceptance.",
+  "entries": [
+    {
+      "contract": {
+        "name": "PhysProof.WilsonTransferL2.transfer_isPositive",
+        "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+        "classification": "model_theorem",
+        "mathematical_scope": "For natural N, reflection direction nu in Fin 4 and beta >= 0, the constructed unnormalized Wilson integral operator on complex L2 of half-link configurations with normalized product Haar measure on the four-dimensional side-four torus is positive in Mathlib's bounded-operator sense.",
+        "physical_scope": "Finite lattice operator positivity only. No continuum or thermodynamic limit, physical time-evolution identification, uniform spectral gap or Yang-Mills mass-gap theorem is established.",
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "companion_required": false,
+        "companion": null,
+        "companion_reason": "The operator and its positivity are constructed from the finite Wilson model; positivity is not supplied as a premise. The explicit nonnegative-coupling restriction defines this model theorem."
+      },
+      "source_review": {
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean",
+        "line": 279,
+        "sha256": "8dc9a6dcc34dac04ed2ba07cc7bf1bc047d616596d4c83c3b599dc2dbec3ec07",
+        "reviewer": "Codex root",
+        "source_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a"
+      }
+    },
+    {
+      "contract": {
+        "name": "PhysProof.WilsonTransferSquareRoot.doubledWeightEven_scalarPairing_eq_tsum_sq",
+        "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+        "classification": "model_theorem",
+        "mathematical_scope": "For natural N,d,m with m nonzero, nu in Fin d, beta >= 0 and a real bounded measurable observable F on HalfConfigEven, the scalar self-pairing for doubledWeightEven on the side-2m finite torus equals the stated convergent infinite sum of squares of evenTorusReflectionFeatureCoeff.",
+        "physical_scope": "This is a finite-torus link-reflection Gram factorization. It is not an operator square-root theorem, a continuum reconstruction or a positive mass-gap result.",
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "companion_required": false,
+        "companion": null,
+        "companion_reason": "The sum-of-squares identity is proved for the defined measure and kernel under bounded measurability; its conclusion is not assumed. No unrestricted physical capstone is promised."
+      },
+      "source_review": {
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+        "line": 799,
+        "sha256": "d0c784f1c1eac9ddaaae2a302052614914df50a75aa0d4c1e254d2c72f5707bb",
+        "reviewer": "Codex root",
+        "source_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a"
+      }
+    },
+    {
+      "contract": {
+        "name": "PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos",
+        "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+        "classification": "model_theorem",
+        "mathematical_scope": "For beta > 0, a site on the four-dimensional side-four torus, distinct coordinate directions and each rectangle extent in exactly {0,1,2,4}, the SU(2) Wilson rectangle expectation wilsonW is strictly positive.",
+        "physical_scope": "Finite side-four SU(2) expectations only. This does not cover arbitrary dyadic extents, infinite volume, continuum limits, confinement or a mass gap. The zero-coupling counterexample and a positive-coupling concrete instance are present in the source.",
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "companion_required": false,
+        "companion": null,
+        "companion_reason": "The actual finite Wilson measure supplies the reflection inequalities; positivity is not a supplied premise. The finite extent and positive-coupling restrictions are explicit."
+      },
+      "source_review": {
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean",
+        "line": 150,
+        "sha256": "e8d03e150f1cf254db15f265cefbdb1055db1c0d545747a8d6fcea941c7b887f",
+        "reviewer": "Codex root",
+        "source_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a"
+      }
+    },
+    {
+      "contract": {
+        "name": "PhysProof.Constructive.transferMatrix_kernel_real_pos",
+        "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+        "classification": "elementary_sanity_check",
+        "mathematical_scope": "For any real beta, real-valued temporal action and finite configurations U,V of the stated type, Real.exp (-beta * temporalAction U V) is strictly positive.",
+        "physical_scope": "Elementary pointwise positivity of a real exponential. It does not prove positivity of an integral operator, self-adjointness, a transfer semigroup or a spectral gap.",
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "companion_required": false,
+        "companion": null,
+        "companion_reason": "Direct application of Real.exp_pos; no conclusion is assumed. The narrowly stated arithmetic fact needs no unconditional companion and is not promoted to a physical construction."
+      },
+      "source_review": {
+        "path": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "line": 250,
+        "sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+        "reviewer": "Codex root",
+        "source_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a"
+      }
+    }
+  ]
+}

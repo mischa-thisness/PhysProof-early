@@ -1,0 +1,149 @@
+{
+  "scope": "Seeded regression controls in temporary fixture copies; no Lean/build or live stores. Not exhaustive mutation analysis.",
+  "results": [
+    {
+      "name": "C1-sorry-carrier-counted",
+      "file": "classify-proof-kind.py",
+      "test": "ConsumerUnknownTests.test_current_census_qualified_counts_are_separate_from_legacy_arithmetic",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "C1-sorry-carrier-counted.log",
+      "log_sha256": "2a1e5361586036efe8de88279cefb9ccbfaa55234518c32043b01de5f15aca7b"
+    },
+    {
+      "name": "C2-partial-count-called-complete",
+      "file": "classify-proof-kind.py",
+      "test": "ConsumerUnknownTests.test_one_unknown_entry_withholds_complete_qualified_counts",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "C2-partial-count-called-complete.log",
+      "log_sha256": "eed352aed4942d95eda10aa342e2e3028d96a93616e8a86d0f5bac9deb556b1d"
+    },
+    {
+      "name": "C3-stale-entry-evidence",
+      "file": "classify-proof-kind.py",
+      "test": "ConsumerUnknownTests.test_stale_populated_census_supplies_no_entry_evidence",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "C3-stale-entry-evidence.log",
+      "log_sha256": "5c8f3f78ae18c0adf248376482f9c04b279518d2a45b71f2029ae26694863b6d"
+    },
+    {
+      "name": "C4-impure-genuine-qualified",
+      "file": "classify-proof-kind.py",
+      "test": "ConsumerUnknownTests.test_current_census_qualified_counts_are_separate_from_legacy_arithmetic",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "C4-impure-genuine-qualified.log",
+      "log_sha256": "98582077d17eb2fbafa9a28481f09cf66ee2b0f3fd8e6993809682c6a553a496"
+    },
+    {
+      "name": "C5-ignore-detector-failure",
+      "file": "classify-proof-kind.py",
+      "test": "ConsumerUnknownTests.test_detector_failures_withhold_entry_and_count_evidence",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "C5-ignore-detector-failure.log",
+      "log_sha256": "5772218a762fed26006edf680b661a11693192aefa285243bb899b65d181f6f3"
+    },
+    {
+      "name": "K8-ignore-fresh-coverage",
+      "file": "axiom-closure-census.py",
+      "test": "CachePairTests.test_fresh_query_omitting_bound_module_refuses_and_preserves_files",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "K8-ignore-fresh-coverage.log",
+      "log_sha256": "797039406434f5b3f9fe5b92b6cf12dbf0c7f828b466070212229b3c8c40f3cf"
+    },
+    {
+      "name": "K9-query-binding-race",
+      "file": "axiom-closure-census.py",
+      "test": "CachePairTests.test_query_content_change_refuses_without_writes",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "K9-query-binding-race.log",
+      "log_sha256": "ae8d1cfdcb174cb3cf6742447af28715ef747c2ac6c33e1727dc4a4874ae51e0"
+    },
+    {
+      "name": "K10-cache-binding-race",
+      "file": "axiom-closure-census.py",
+      "test": "CachePairTests.test_cache_hit_content_change_refuses_without_writes",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "K10-cache-binding-race.log",
+      "log_sha256": "0544a83751418990b494c664da56b8c380a80429051d86ceb0a95e1e5a488296"
+    },
+    {
+      "name": "K11-sibling-race",
+      "file": "axiom-closure-census.py",
+      "test": "ContentEvidenceTests.test_sibling_changed_while_read_is_rejected",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "K11-sibling-race.log",
+      "log_sha256": "35d89c5b8729af34f176447d58574dce3bae74dd5814d47c94a8e1d47861b3c1"
+    },
+    {
+      "name": "B3-ambient-lean-path",
+      "file": "_honesty_binding.py",
+      "test": "ContentEvidenceTests.test_ambient_search_path_is_rejected",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "B3-ambient-lean-path.log",
+      "log_sha256": "5c8661bea5c063f662ad273248a3bc100da7f587a4b673bac153f27465da6fa6"
+    },
+    {
+      "name": "B4-toolchain-pin-mismatch",
+      "file": "_honesty_binding.py",
+      "test": "ToolchainDiscoveryTests.test_effective_toolchain_pin_mismatch_rejected",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "B4-toolchain-pin-mismatch.log",
+      "log_sha256": "99da5e8c60914b73e554b7772854d566a4e1fd24e7985a7aad1822db489ada49"
+    },
+    {
+      "name": "B8-missing-toolchain-proofs",
+      "file": "_honesty_binding.py",
+      "test": "ToolchainDiscoveryTests.test_missing_toolchain_proof_artifacts_rejected",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "B8-missing-toolchain-proofs.log",
+      "log_sha256": "b7ecf02626e98e03733002f97283b93ce40ee5bab5e7d6ffad1877ac3f8c5266"
+    },
+    {
+      "name": "B2-missing-project-artifact",
+      "file": "_honesty_binding.py",
+      "test": "ContentEvidenceTests.test_missing_artifact_remains_invalid_even_with_new_binding",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "B2-missing-project-artifact.log",
+      "log_sha256": "8b12bd23813599733b18f5f0ff87d83da2e65a2a5010fc4f274b223bd9bbf7ba"
+    },
+    {
+      "name": "G1-cross-module-resolution",
+      "file": "_honesty_binding.py",
+      "test": "ConsumerUnknownTests.test_current_genuine_checker_rejects_cross_module_and_ambiguous_matches",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "G1-cross-module-resolution.log",
+      "log_sha256": "dd8000797e3f7f3dedba593216ec2c553cea927bc5be9307aeb8f4ba465e43aa"
+    },
+    {
+      "name": "G2-first-ambiguous-resolution",
+      "file": "_honesty_binding.py",
+      "test": "ContentEvidenceTests.test_range_rejects_wrong_module_and_nonunique_ranges",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "G2-first-ambiguous-resolution.log",
+      "log_sha256": "c994532743eee131e1601ac5a3e95d1467374ae676ba6433c0f13880c07bf1cc"
+    },
+    {
+      "name": "P1-commit-in-content-identity",
+      "file": "_honesty_binding.py",
+      "test": "ContentEvidenceTests.test_metadata_only_commit_and_census_commit_preserve_content_observation",
+      "exit_code": 1,
+      "killed_by_assertion": true,
+      "log": "P1-commit-in-content-identity.log",
+      "log_sha256": "d638eda793ec66b672104fa97910d2b396a3bfc2a410c97ec7ee1bcdf8f91b72"
+    }
+  ]
+}

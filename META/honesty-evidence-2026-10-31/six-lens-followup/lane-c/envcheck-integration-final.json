@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "kind": "real-wrapper-read-only-integration-control",
+  "required_dependency": "eec1b41d584939991471d2bfcc40d119d7af1134",
+  "records": [
+    {
+      "wrapper_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+      "wrapper_sha256": "e5d1bf4083622cafabdda86725d7925e24bdba1ac1e90f94cab7f5598e4e5da5",
+      "fingerprint_api_supported": false,
+      "error": "Read-only envcheck fingerprint API failed",
+      "api": null,
+      "ambient_hook_or_PATH_program_executed": false,
+      "calls": [
+        {
+          "command": [
+            "/bin/bash",
+            "--noprofile",
+            "--norc",
+            "-c",
+            "admission_lean=$1; shift\nelan() {\n    if [ \"$#\" -eq 2 ] && [ \"$1\" = which ] && [ \"$2\" = lean ]; then\n        printf '%s\\n' \"$admission_lean\"\n    else\n        return 64\n    fi\n}\nsource \"$@\"\n",
+            "proof-release-fingerprint",
+            "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/fingerprint-6bwzgu62/toolchain/bin/lean",
+            "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/fingerprint-6bwzgu62/checkout/scripts/envcheck.sh",
+            "--fingerprint-json"
+          ],
+          "exit_code": 2,
+          "environment": {
+            "PATH": "/usr/bin:/bin",
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
+            "TZ": "UTC",
+            "PYTHONNOUSERSITE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_NO_REPLACE_OBJECTS": "1",
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.fsmonitor",
+            "GIT_CONFIG_VALUE_0": "false",
+            "ENVCHECK_WORKERS": "2",
+            "ENVCHECK_TIMEOUT": "3600"
+          },
+          "stdout": "",
+          "stderr": "ERROR: unknown envcheck argument: --fingerprint-json\n"
+        }
+      ],
+      "synthetic_release_admitted": false,
+      "real_release_admitted": false,
+      "compiler_or_kernel_execution": false
+    },
+    {
+      "wrapper_commit": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "wrapper_sha256": "84c3bb5b8a668b3039f13c8f670368aed824ced716acd234a9601c37deb94e7d",
+      "fingerprint_api_supported": true,
+      "error": null,
+      "api": {
+        "schema_version": 1,
+        "fingerprint_algorithm": "envcheck-fingerprint-v5-bundled-complete-parts",
+        "fingerprint": "d902d4ad2b86c0b18a2b8847fa70a6461409d88eed4013f0143ba581af59a7b4",
+        "checker_mode": "bundled",
+        "checker_revision": "bundled:leanprover/lean4:v4.36.0-rc2",
+        "toolchain": "leanprover/lean4:v4.36.0-rc2",
+        "workers": 2,
+        "timeout_seconds": 3600,
+        "scope": {
+          "project_artifacts": {
+            "root": ".lake/build/lib/lean",
+            "hash_mode": "content_sha256",
+            "parts": [
+              ".olean",
+              ".olean.server",
+              ".olean.private"
+            ]
+          },
+          "dependency_artifacts": {
+            "root": ".lake/packages",
+            "hash_mode": "metadata_size_mtime_ctime",
+            "parts": [
+              ".olean",
+              ".olean.server",
+              ".olean.private"
+            ]
+          },
+          "source_and_config_inputs": [
+            "lean-toolchain",
+            "lakefile.toml",
+            "lake-manifest.json",
+            "scripts/envcheck.sh",
+            "scripts/EnvcheckCoverage.lean",
+            "PhysProof.lean",
+            "PhysProof/**/*.lean"
+          ],
+          "read_only": true,
+          "strict_multi_kernel_certification": false
+        }
+      },
+      "ambient_hook_or_PATH_program_executed": false,
+      "calls": [
+        {
+          "command": [
+            "/bin/bash",
+            "--noprofile",
+            "--norc",
+            "-c",
+            "admission_lean=$1; shift\nelan() {\n    if [ \"$#\" -eq 2 ] && [ \"$1\" = which ] && [ \"$2\" = lean ]; then\n        printf '%s\\n' \"$admission_lean\"\n    else\n        return 64\n    fi\n}\nsource \"$@\"\n",
+            "proof-release-fingerprint",
+            "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/fingerprint-pkt0eg68/toolchain/bin/lean",
+            "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/lane-c/fingerprint-pkt0eg68/checkout/scripts/envcheck.sh",
+            "--fingerprint-json"
+          ],
+          "exit_code": 0,
+          "environment": {
+            "PATH": "/usr/bin:/bin",
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
+            "TZ": "UTC",
+            "PYTHONNOUSERSITE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_NO_REPLACE_OBJECTS": "1",
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.fsmonitor",
+            "GIT_CONFIG_VALUE_0": "false",
+            "ENVCHECK_WORKERS": "2",
+            "ENVCHECK_TIMEOUT": "3600"
+          },
+          "stdout": "{\n  \"schema_version\": 1,\n  \"fingerprint_algorithm\": \"envcheck-fingerprint-v5-bundled-complete-parts\",\n  \"fingerprint\": \"d902d4ad2b86c0b18a2b8847fa70a6461409d88eed4013f0143ba581af59a7b4\",\n  \"checker_mode\": \"bundled\",\n  \"checker_revision\": \"bundled:leanprover/lean4:v4.36.0-rc2\",\n  \"toolchain\": \"leanprover/lean4:v4.36.0-rc2\",\n  \"workers\": 2,\n  \"timeout_seconds\": 3600,\n  \"scope\": {\n    \"project_artifacts\": {\n      \"root\": \".lake/build/lib/lean\",\n      \"hash_mode\": \"content_sha256\",\n      \"parts\": [\n        \".olean\",\n        \".olean.server\",\n        \".olean.private\"\n      ]\n    },\n    \"dependency_artifacts\": {\n      \"root\": \".lake/packages\",\n      \"hash_mode\": \"metadata_size_mtime_ctime\",\n      \"parts\": [\n        \".olean\",\n        \".olean.server\",\n        \".olean.private\"\n      ]\n    },\n    \"source_and_config_inputs\": [\n      \"lean-toolchain\",\n      \"lakefile.toml\",\n      \"lake-manifest.json\",\n      \"scripts/envcheck.sh\",\n      \"scripts/EnvcheckCoverage.lean\",\n      \"PhysProof.lean\",\n      \"PhysProof/**/*.lean\"\n    ],\n    \"read_only\": true,\n    \"strict_multi_kernel_certification\": false\n  }\n}\n",
+          "stderr": ""
+        }
+      ],
+      "synthetic_release_admitted": true,
+      "real_release_admitted": false,
+      "compiler_or_kernel_execution": false
+    }
+  ],
+  "limits": "Exact wrapper bytes with small synthetic source/artifact trees; fingerprint only, no build or replay. The end-to-end positive release uses fabricated fixture receipts and is not production acceptance."
+}

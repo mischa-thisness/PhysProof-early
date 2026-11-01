@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "integration-wiring-patch-controls",
+  "passed": true,
+  "base_commit": "6e341a1436d059a9c86ec545f910422becbad5ae",
+  "patch_sha256": "714492ba368b3462a2a43c8a0545a0f48ac050225d4798d11545d4ef3c65db0e",
+  "checks": [
+    "patch applies to exact base and Python parses",
+    "CI YAML and shell parse; exit status retained",
+    "Make targets route all six offline tests and external preparation",
+    "selected runner preserved; compiled census precedes classifier",
+    "both initial review_required and structural pass retain external review requirement",
+    "eight malformed/incomplete/failed generation cases refuse readiness",
+    "CLI returns 3 while preserving legacy build receipt and raw declaration exit 3",
+    "CLI returns 1 on actual proof-evidence generation failure"
+  ],
+  "routing_cases": 12,
+  "actual_owner_files_unchanged": {
+    "scripts/verify-checkout.py": "30728c5ce4d131aeea0e910a21416f53eba7583112a540e13111d75dc72fb5c1",
+    "Makefile": "bbc52ef1e28a162275df52ae5f004fa6ca106a599fdf305ee117651dad1e62e9",
+    ".build.yml": "b30c615aeceadd24c606d325de0a08cf7764410c70ff72d6558463f9bc950f4b"
+  },
+  "frozen_validator_sha256": "ce694cb70681bbcd334b576f41ef39b2445616f4db5f928152ea93cd4467e730",
+  "scope": "Extracted fixture patch application, syntax and mocked routing controls only.",
+  "lean_build_executed": false,
+  "integration_executed": false,
+  "publication_executed": false
+}

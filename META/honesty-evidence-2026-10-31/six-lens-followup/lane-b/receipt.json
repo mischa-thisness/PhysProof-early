@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "status": "lane_complete_not_committed_or_integrated",
+  "passed": true,
+  "findings": [
+    {
+      "id": 17,
+      "disposition": "producer_fixed_and_consumer_coordinated",
+      "change": "export_snapshot retains exact export run_command row as snapshot['export'], parallel to build; its log hash is retained transitively.",
+      "verification": "New no-Lean producer control verifies exact row preservation. C reports 59 consumer tests passing including record equality/cwd/log binding; C owns that independent receipt.",
+      "compatibility": "Prior snapshot artifacts remain unchanged; a missing export row cannot satisfy the revised admission contract."
+    },
+    {
+      "id": 23,
+      "disposition": "test_gap_reproduced_and_closed",
+      "mutants": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "change": "Add a valid compiler-format control and precise rejection tests for missing header module, wrong footer declaration count, and foreign owning module. Existing production guards preserved.",
+      "consumer": "C independently added release-admission cases with re-bound descriptors/reviews so they reach the actual read_export checks."
+    },
+    {
+      "id": 24,
+      "disposition": "test_gap_reproduced_and_closed",
+      "mutants": [
+        "P4",
+        "P7",
+        "P12"
+      ],
+      "change": "Add review tests for a private helper reached through a public definition body with unchanged root type, a missing required contract declaration in a complete nonempty snapshot, and changed dependency source with identical pins/declarations. Existing triggers preserved."
+    },
+    {
+      "id": 29,
+      "disposition": "test_gap_reproduced_and_verdict_logic_tested",
+      "mutants": [
+        "A1"
+      ],
+      "change": "Add accept-path nonzero/signal/timeout controls; factor semantic fixture expectations and complete-run checks into pure functions used by execute. Test unchanged theorem type plus definition influence, exact conditional labels, expected statuses, full named control inventory, and stable inputs. No new Lean build performed."
+    }
+  ],
+  "mutation_summary": {
+    "baseline": "mutations-before-2/receipt.json",
+    "after": "mutations-after-1/receipt.json",
+    "reported_mutants": 7,
+    "all_survived_original_suites": true,
+    "all_killed_by_matching_new_assertions": true,
+    "syntax_or_import_errors_counted_as_kills": false
+  },
+  "validation": {
+    "declaration_tests": 23,
+    "compiled_runner_python_tests": 9,
+    "source_whitespace_exit_code": 0,
+    "command_receipt": "validation.json",
+    "heavy_lean_runs": 0
+  },
+  "retained_attempts": {
+    "mutations-before/receipt.json": "Unsuccessful first replay mixed exact baseline instrument/tests with concurrently modified helper; all declaration variants hit unrelated command_env mock error. Preserved, not counted as baseline survival or mutation kills.",
+    "mutations-before-2/receipt.json": "Successful replay binds exact f18d001 helper copies.",
+    "current_test_adapter": "Existing mocked _honesty_binding._command now accepts keyword arguments required by lane A interface."
+  },
+  "source_sha256": {
+    "scripts/proof-declaration-audit.py": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+    "scripts/compiled-honesty-check.py": "00d18320a65faaf0f30ce2314f2e54eb7d3246487c048aef8d4e4225f9ef5d32",
+    "tests/test-proof-declaration-audit.py": "654caa27fe4261336f0397244153d9af512889574e3c25a90ae17f1f603cf47e",
+    "tests/test-compiled-honesty.py": "32f897b193b37b3ae4da32d46f67c769dc13fd7c8409cf95b8cb7c8d53b4cd01"
+  },
+  "evidence_sha256": {
+    "baseline.json": "c6a90a8fa1145241be21c37a0eb9fc31965a0ee6ce1ac14cb515bce77789db8f",
+    "baseline-dependencies.json": "31f96927caa226e4bc3ac0c285a75622e6602dc847c735d6482d22ef5318e071",
+    "run-mutations.py": "94e8930cc064575c3563cc494bf2efd685b05ccc494d7dcb23ee76b540a368c6",
+    "mutations-before/receipt.json": "0772d704aca34f82341bb8bbe18832f5355c120c0c6e5b9e9b570f2df20f698d",
+    "mutations-before-2/receipt.json": "d19d92bb656537a2998792f1ebe9dfb8cc699fe6f313cf504efa6835049d8c13",
+    "mutations-after-1/receipt.json": "9bd18f89d574a46c2c55c6496274b9ad59f1cacec42852449d8adb46a1136d72",
+    "validation.json": "79bfc81794c5ee3034bb10037400e5731d5b942467f703784d2ce59b6952fb06"
+  },
+  "scope": "Only lane-owned Python sources/tests and new lane-b evidence. Mutation instruments execute in memory; no production source mutation by the mutation harness. No Lean, registry, mailbox, main, foreign checkout, commit or prior receipt edits. Tests establish the named regression boundaries, not exhaustive tool correctness or production proof certification."
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "modules": [
+    "PhysProof.Validation.TheoPhysEvalGPT6Test",
+    "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+    "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+    "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+    "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+    "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+    "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+    "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
+    "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+    "PhysProof.Bridge.QuantumInfoBridge",
+    "PhysProof.Foundations.ItFromBit.ItFromBit"
+  ],
+  "theorems": [
+    "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+    "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+    "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+    "PhysProof.SpecialUnitarySphere.firstColumn_surjective",
+    "PhysProof.WilsonTransferL2.transfer_isPositive",
+    "PhysProof.WilsonTransferSquareRoot.doubledWeightEven_scalarPairing_eq_tsum_sq",
+    "PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos",
+    "PhysProof.Constructive.transferMatrix_kernel_real_pos",
+    "PhysProof.E8CartanGeometry.positive_definite",
+    "PhysProof.E8GeckKillingForm.isSemisimple",
+    "PhysProof.E8GeckSimplicity.isSimple",
+    "PhysProof.E8GeckCompactSimple.normal_control",
+    "PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_laplace",
+    "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple",
+    "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+    "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+    "PhysProof.Bridge.InformationMassGap.ofGap_correlationBound",
+    "PhysProof.it_from_bit"
+  ]
+}

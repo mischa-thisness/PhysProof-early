@@ -109,6 +109,20 @@ class CensusContractRootModule(unittest.TestCase):
         self.assertFalse(ok, detail)
         self.assertFalse(detail["olean_ok"])
 
+    def test_legacy_dashboard_mtime_success_is_not_a_strict_census_certificate(self):
+        # The dashboard owner still has to adopt census_status. Its legacy
+        # visual freshness predicate must never be mistaken for release evidence.
+        self.census(self.T0, self.T0 + 20)
+        self.assertTrue(self.derive()[0])
+        spec = importlib.util.spec_from_file_location(
+            "strict_census_contract", ROOT / "scripts/axiom-closure-census.py")
+        strict = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(strict)
+        status = strict.census_status(root=self.root)
+        self.assertFalse(status["current"])
+        self.assertEqual(status["status"], "unverified")
+
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

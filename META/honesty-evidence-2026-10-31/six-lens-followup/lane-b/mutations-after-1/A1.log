@@ -1,0 +1,44 @@
+test_accept_control_requires_actual_success_without_timeout (tests_A1.Controls.test_accept_control_requires_actual_success_without_timeout) ... 
+  test_accept_control_requires_actual_success_without_timeout (tests_A1.Controls.test_accept_control_requires_actual_success_without_timeout) (receipt={'exit_code': 1}) ... FAIL
+  test_accept_control_requires_actual_success_without_timeout (tests_A1.Controls.test_accept_control_requires_actual_success_without_timeout) (receipt={'exit_code': 37}) ... FAIL
+  test_accept_control_requires_actual_success_without_timeout (tests_A1.Controls.test_accept_control_requires_actual_success_without_timeout) (receipt={'exit_code': -15}) ... FAIL
+test_arbitrary_failure_is_not_a_guard_success (tests_A1.Controls.test_arbitrary_failure_is_not_a_guard_success) ... ok
+test_boundary_is_explicitly_conditional (tests_A1.Controls.test_boundary_is_explicitly_conditional) ... ok
+test_changed_definition_requires_unchanged_present_type_and_influence (tests_A1.Controls.test_changed_definition_requires_unchanged_present_type_and_influence) ... ok
+test_complete_run_requires_all_controls_and_stable_inputs (tests_A1.Controls.test_complete_run_requires_all_controls_and_stable_inputs) ... ok
+test_other_axiom_does_not_satisfy_expected_rejection (tests_A1.Controls.test_other_axiom_does_not_satisfy_expected_rejection) ... ok
+test_pure_logic_boundary_requires_both_exact_conditional_contracts (tests_A1.Controls.test_pure_logic_boundary_requires_both_exact_conditional_contracts) ... ok
+test_semantic_expected_statuses_reject_wrong_or_unknown_verdicts (tests_A1.Controls.test_semantic_expected_statuses_reject_wrong_or_unknown_verdicts) ... ok
+test_timeout_or_success_cannot_pass_negative_control (tests_A1.Controls.test_timeout_or_success_cannot_pass_negative_control) ... ok
+
+======================================================================
+FAIL: test_accept_control_requires_actual_success_without_timeout (tests_A1.Controls.test_accept_control_requires_actual_success_without_timeout) (receipt={'exit_code': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/tests/test-compiled-honesty.py", line 21, in test_accept_control_requires_actual_success_without_timeout
+    self.assertFalse(c.assess_build(receipt, ''))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_accept_control_requires_actual_success_without_timeout (tests_A1.Controls.test_accept_control_requires_actual_success_without_timeout) (receipt={'exit_code': 37})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/tests/test-compiled-honesty.py", line 21, in test_accept_control_requires_actual_success_without_timeout
+    self.assertFalse(c.assess_build(receipt, ''))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_accept_control_requires_actual_success_without_timeout (tests_A1.Controls.test_accept_control_requires_actual_success_without_timeout) (receipt={'exit_code': -15})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/tests/test-compiled-honesty.py", line 21, in test_accept_control_requires_actual_success_without_timeout
+    self.assertFalse(c.assess_build(receipt, ''))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+FAILED (failures=3)

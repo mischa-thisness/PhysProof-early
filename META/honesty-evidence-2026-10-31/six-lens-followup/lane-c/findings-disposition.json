@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "lane-c-six-lens-finding-dispositions",
+  "source_base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "survivor_input": {
+    "path": "/home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/six-lens-survivors.json",
+    "sha256": "d0a92fab9c481fbca7f4c7ca20443fb2500529f920031a327d8da34157f62fe3",
+    "numbering": "one-based"
+  },
+  "final_receipt": {
+    "path": "validation-revision-2/validation-receipt.json",
+    "sha256": "ae8b7cdbdd2209cfed31d6c2ea6ff11ee6d2a1a1c1c147bb7076e83193cf2fbf"
+  },
+  "source_sha256": {
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5"
+  },
+  "findings": [
+    {
+      "number": 16,
+      "status": "reproduced-and-fixed",
+      "behavior": "Selected manifest must be a committed regular file in actual byte-checked release snapshot."
+    },
+    {
+      "number": 17,
+      "status": "reproduced-and-fixed",
+      "behavior": "Build and export command rows equal reviewed snapshot rows; log hashes and retained cwd are bound; historical snapshots lacking export binding reject."
+    },
+    {
+      "number": 18,
+      "status": "reproduced-and-fixed",
+      "behavior": "Evidence bundle and checkout must be disjoint in both containment directions."
+    },
+    {
+      "number": 19,
+      "status": "reproduced-and-fixed",
+      "behavior": "All subprocess environments explicit; explicit toolchain prefix hashed before census execution; exact elan selector bypasses ambient discovery."
+    },
+    {
+      "number": 23,
+      "status": "consumer-test-gap-fixed",
+      "behavior": "Existing header/footer/ownership guards now reached by admission tests with outer bindings refreshed."
+    },
+    {
+      "number": 15,
+      "status": "required-integration-dependency",
+      "commit": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "behavior": "Actual fingerprint API fixture passes; old base wrapper unsupported. Requires integration and current replay receipts."
+    },
+    {
+      "number": 32,
+      "status": "required-integration-dependency",
+      "commit": "eec1b41d584939991471d2bfcc40d119d7af1134",
+      "behavior": "Compatible fingerprint/timeout schema is required; no legacy acceptance waiver."
+    }
+  ],
+  "independent_reviews": [
+    {
+      "lane": "A",
+      "path": "../lane-a/c-api-boundary-review.json",
+      "sha256": "e09952a10250dfa34cb62bba149d91bcf07dda72899625fe9ea027f60a982567",
+      "outcome": "no blocker in bounded environment/prefix/portable binding review"
+    },
+    {
+      "lane": "B",
+      "record": "agent-channel review of #17 and #23",
+      "outcome": "no blocker; producer and consumer row formats agree",
+      "artifact_claim": false
+    }
+  ],
+  "limits": {
+    "lean_build_executed": false,
+    "kernel_replay_executed": false,
+    "production_release_admitted": false,
+    "authenticated_execution": false,
+    "os_sandbox_claimed": false,
+    "host_python_and_system_tools_trusted": true,
+    "portable_census_is_source_artifact_proof": false
+  },
+  "remaining_owner_actions": [
+    "Integrate the accepted compatible envcheck wrapper and new producer/helper interfaces.",
+    "Regenerate current source-bound build, replay, census, declaration and selected-kernel evidence; preserve historical attempts.",
+    "Bind explicit semantic review and trusted execution evidence to the final candidate before publication."
+  ]
+}

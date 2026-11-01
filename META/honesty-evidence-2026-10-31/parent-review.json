@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "kind": "worker-evidence-reconciliation",
+  "passed": true,
+  "checks": [
+    {
+      "check": "census/validation-final.json: success",
+      "passed": true
+    },
+    {
+      "check": "census/validation-final.json: scripts/_honesty_binding.py",
+      "passed": true
+    },
+    {
+      "check": "census/validation-final.json: scripts/axiom-closure-census.py",
+      "passed": true
+    },
+    {
+      "check": "census/validation-final.json: scripts/classify-proof-kind.py",
+      "passed": true
+    },
+    {
+      "check": "census/validation-final.json: scripts/genuine-closure-check.py",
+      "passed": true
+    },
+    {
+      "check": "census/validation-final.json: tests/test-axiom-census-cache.py",
+      "passed": true
+    },
+    {
+      "check": "census/validation-final.json: tests/test-census-contract-root-module.py",
+      "passed": true
+    },
+    {
+      "check": "census/validation-final.json: tests/test-honesty-evidence.py",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: success",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: PhysProof/Util/AssertPureKernel.lean",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: lean-toolchain",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: scripts/ExportProofDeclarations.lean",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: scripts/build-status.py",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: scripts/compiled-honesty-check.py",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: scripts/lake-build.sh",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: scripts/proof-declaration-audit.py",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: tests/compiled-honesty/Clean.lean",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: tests/compiled-honesty/Conditional.lean",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: tests/compiled-honesty/CustomAxiom.lean",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: tests/compiled-honesty/Native.lean",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: tests/compiled-honesty/SemanticBase.lean",
+      "passed": true
+    },
+    {
+      "check": "declarations/compiled-verified/receipt.json: tests/compiled-honesty/Sorry.lean",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: success",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: scripts/validate-proof-release.py",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: tests/test-validate-proof-release.py",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: scripts/axiom-closure-census.py",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: scripts/_honesty_binding.py",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: scripts/proof-declaration-audit.py",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: scripts/_lean_comments.py",
+      "passed": true
+    },
+    {
+      "check": "release/python-controls-final-2-receipt.json: scripts/verify-kernels.py",
+      "passed": true
+    },
+    {
+      "check": "successful command: python3 tests/test-axiom-census-cache.py",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/census/final-cache.log",
+      "passed": true
+    },
+    {
+      "check": "successful command: python3 tests/test-honesty-evidence.py",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/census/final-honesty.log",
+      "passed": true
+    },
+    {
+      "check": "successful command: python3 tests/test-census-contract-root-module.py",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/census/final-root-module.log",
+      "passed": true
+    },
+    {
+      "check": "successful command: python3 -m py_compile scripts/axiom-closure-census.py scripts/classify-proof-kind.py scripts/genuine-closure-check.py scripts/_honesty_binding.py tests/test-axiom-census-cache.py tests/test-census-contract-root-module.py tests/test-honesty-evidence.py",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/census/final-syntax.log",
+      "passed": true
+    },
+    {
+      "check": "successful command: git diff --check -- scripts/axiom-closure-census.py scripts/classify-proof-kind.py scripts/genuine-closure-check.py scripts/_honesty_binding.py tests/test-axiom-census-cache.py tests/test-census-contract-root-module.py tests/test-honesty-evidence.py",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/census/final-diff-whitespace.log",
+      "passed": true
+    },
+    {
+      "check": "successful command: python3 tests/test-proof-declaration-audit.py -v",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/declarations/verified-controls-0.log",
+      "passed": true
+    },
+    {
+      "check": "successful command: python3 tests/test-compiled-honesty.py -v",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/declarations/verified-controls-1.log",
+      "passed": true
+    },
+    {
+      "check": "successful command: python3 scripts/test-honesty-detectors.py --compiled --compiled-output META/honesty-evidence-2026-10-31/declarations/compiled-verified --output META/honesty-evidence-2026-10-31/declarations/compiled-harness-verified.json --json",
+      "passed": true
+    },
+    {
+      "check": "retained log: META/honesty-evidence-2026-10-31/declarations/verified-controls-2.log",
+      "passed": true
+    },
+    {
+      "check": "release controls log",
+      "passed": true
+    },
+    {
+      "check": "full coverage",
+      "passed": true
+    },
+    {
+      "check": "full report explicitly needs review",
+      "passed": true
+    },
+    {
+      "check": "current export instrument: scripts/ExportProofDeclarations.lean",
+      "passed": true
+    },
+    {
+      "check": "current export instrument: scripts/_honesty_binding.py",
+      "passed": true
+    },
+    {
+      "check": "current export instrument: scripts/_lean_comments.py",
+      "passed": true
+    },
+    {
+      "check": "current export instrument: scripts/build-status.py",
+      "passed": true
+    },
+    {
+      "check": "current export instrument: scripts/lake-build.sh",
+      "passed": true
+    },
+    {
+      "check": "current export instrument: scripts/proof-declaration-audit.py",
+      "passed": true
+    },
+    {
+      "check": "18 matching roots",
+      "passed": true
+    },
+    {
+      "check": "portfolio has no admission/policy failure",
+      "passed": true
+    },
+    {
+      "check": "portfolio contract bytes",
+      "passed": true
+    },
+    {
+      "check": "scope review is bound, not release approval",
+      "passed": true
+    },
+    {
+      "check": "no production Lean or pin changes by worker",
+      "passed": true
+    },
+    {
+      "check": "whitespace",
+      "passed": true
+    },
+    {
+      "check": "local archive bytes",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-1/input-binding-before.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-1/input-binding-before.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-2/input-binding-before.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-2/input-binding-before.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-3/.axiom-closure-census.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-3/.axiom-closure-census.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-3/.axiom-closure-pure.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-3/.axiom-closure-pure.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-3/input-binding-after.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-3/input-binding-after.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-3/input-binding-before.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-3/input-binding-before.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-3/raw-query.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-3/raw-query.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-attempt-3/status.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-attempt-3/status.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: census/production-query-debug-2/stdout.log",
+      "passed": true
+    },
+    {
+      "check": "archive hash: census/production-query-debug-2/stdout.log",
+      "passed": true
+    },
+    {
+      "check": "archive member: declarations/full-production-attempt-1/build.log",
+      "passed": true
+    },
+    {
+      "check": "archive hash: declarations/full-production-attempt-1/build.log",
+      "passed": true
+    },
+    {
+      "check": "archive member: declarations/full-production-attempt-1/declarations.raw.jsonl",
+      "passed": true
+    },
+    {
+      "check": "archive hash: declarations/full-production-attempt-1/declarations.raw.jsonl",
+      "passed": true
+    },
+    {
+      "check": "archive member: declarations/full-production-attempt-1/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: declarations/full-production-attempt-1/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: declarations/full-production-attempt-1/source-artifact-binding.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: declarations/full-production-attempt-1/source-artifact-binding.json",
+      "passed": true
+    },
+    {
+      "check": "archive member: declarations/selected-attempt-1/build.log",
+      "passed": true
+    },
+    {
+      "check": "archive hash: declarations/selected-attempt-1/build.log",
+      "passed": true
+    },
+    {
+      "check": "archive member: declarations/selected-attempt-1/declarations.raw.jsonl",
+      "passed": true
+    },
+    {
+      "check": "archive hash: declarations/selected-attempt-1/declarations.raw.jsonl",
+      "passed": true
+    },
+    {
+      "check": "archive member: declarations/selected-attempt-1/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "archive hash: declarations/selected-attempt-1/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "archive complete",
+      "passed": true
+    },
+    {
+      "check": "Python AST parsing",
+      "passed": true
+    }
+  ],
+  "input_receipt_sha256": {
+    "census/validation-final.json": "27116cd31454acd5b0740db3a5a0ef5b27d3b8c18d54b3b86f153a7736148238",
+    "declarations/compiled-verified/receipt.json": "e702e2be31646bf50884f7025c4dae012e8f244489a4cd4042d5204068ee06f5",
+    "release/python-controls-final-2-receipt.json": "929b388f60076f31c0f1eb4312e945aad224b5d3b37b7e23ce465762250c2122",
+    "full_report": "a94dac4dcb4f50ecc96c3e3df0119ff22452c3f0e739415233a404b53e3141da"
+  },
+  "verifier_sha256": "3f0858b7fa31e64c81648a0bf77a186b4b4b5f4e04bd694afc47af420eac1f4c",
+  "production_base": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "source_root": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof",
+  "new_kernel_execution": false,
+  "release_admitted": false,
+  "public_artifact_transport_established": false,
+  "scope": "Readback of retained worker controls, source hashes, complete export, scope review and local archive. Not acceptance of later main or combined candidate."
+}

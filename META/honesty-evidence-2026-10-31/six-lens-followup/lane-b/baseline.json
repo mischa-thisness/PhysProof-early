@@ -1,0 +1,109 @@
+{
+  "base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "review_source": "/home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/six-lens-survivors.json",
+  "review_sha256": "d0a92fab9c481fbca7f4c7ca20443fb2500529f920031a327d8da34157f62fe3",
+  "findings": {
+    "17": {
+      "lens": "validator",
+      "finding": {
+        "title": "The contract export command record and its log are not bound to the reviewed evidence and can be edited after review",
+        "severity": "low",
+        "file": "scripts/validate-proof-release.py",
+        "line": 660,
+        "claim": "For label 'build', the command JSON must equal snap['build'], which binds it through the report's snapshot hash. For label 'export', only the argv shape and exit_code are checked, and the log is compared only against the log_sha256 inside that same unbound JSON. The producer's snapshot has no 'export' entry, and neither the report nor review.evidence_sha256 binds export.command.json. The README nevertheless lists both files as required retained artifacts.",
+        "evidence": "Probe P2: after an accepted run, replaced contracts/export.log with different text and rewrote export.command.json with a new log_sha256, a different cwd and an extra field. validate() still returned passed=True with no errors.",
+        "failure_scenario": "Someone with write access to the retained bundle swaps in a different export log and command record (for example, hiding warnings from the original export run, or a different cwd) after the reviewer endorsed the bundle. Admission still passes and reports the reviewed evidence as unchanged.",
+        "suggested_fix": "Record the export command row in the producer snapshot and require `command == snap['export']`, as is already done for build. Alternatively, add export.command.json and export.log to the hashes that review.evidence_sha256 must endorse."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this finding on the extracted 3948091ab tree. Extracted tree: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-validator-2-0. Probe: /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-validator-2-0-probe/probe_export_cmd.py, run with TMPDIR inside the scratch dir.\n\nCode facts:\n- scripts/validate-proof-release.py lines 660-670 treat the two labels differently. For 'build' the validator requires `command == snap.get(\"build\")`, and the snapshot is bound through report.snapshot.sha256, which review.contract_report_sha256 bind",
+        "UPHOLD: I reproduced this finding. scripts/validate-proof-release.py is a new file in 3948091ab: it does not exist at the parent 8662eb646, so the problem is neither pre-existing nor in an immutable record.\n\nWhat the code does at lines 660-670:\n- For \"build\" (line 667), it requires `command == snap.get(\"build\")`. The snapshot is bound through report.snapshot.sha256, the report is bound through review.contract_report_sha256, and build.log is bound through the log_sha256 inside that command record.\n- For \"export\" (lines 668-670), it checks only the argv shape, exit_code and timed_out. export.log is comp",
+        "UPHOLD: I reproduced this. scripts/validate-proof-release.py is a new file in 3948091ab (it does not exist in parent 8662eb646), so the gap is not pre-existing.\n\nWhat the code does, in contract_check, lines 660-670:\n- For label 'build', it requires `command == snap.get(\"build\")`. The snapshot is bound by the report's snapshot descriptor hash, and review.contract_report_sha256 binds the report, so the build record cannot be edited without detection.\n- For label 'export', it checks only exit_code == 0, timed_out, the argv shape, and that export.log matches the log_sha256 written inside export.command.js"
+      ]
+    },
+    "23": {
+      "lens": "controls",
+      "finding": {
+        "title": "read_export coverage guards used by release admission are untested (P1, P2, P3 survive both suites)",
+        "severity": "medium",
+        "file": "scripts/proof-declaration-audit.py",
+        "line": 230,
+        "claim": "read_export is the only place that checks three things: the compiler-reported project module set against the source import census (line 230), the footer declaration count against the rows read (line 228), and each row's owning module against the expected set (line 216). validate-proof-release.py:650 relies on read_export for the raw export, yet neither test-proof-declaration-audit nor test-validate-proof-release kills any of these mutants.",
+        "evidence": "demo_pda.py, pristine: a header missing PhysProof.Other is rejected ('source/compiler module coverage mismatch'); footer 2 with 1 row is rejected; a row owned by Mathlib.Foo is rejected. Mutants P1, P2 and P3 accept each case, and the P and V suites stay green.",
+        "failure_scenario": "A regression drops or weakens one of these checks. The admission checker then admits a release whose compiler export omitted a module, was truncated, or carried rows from a foreign module, and every test stays green.",
+        "suggested_fix": "Add read_export tests for header projectModules != expected, footer count != rows, and a foreign-module row. Add one validate-proof-release case that reaches each."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: Reproduced at 3948091ab, extracted to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-3-0. scripts/proof-declaration-audit.py, tests/test-proof-declaration-audit.py and tests/test-validate-proof-release.py are all new in this commit, so the gap is not pre-existing.\n\nWhere the three guards sit in read_export:\n- line 217: rejects a row whose owning module is outside the expected set ('unexpected owning module').\n- line 228-229: rejects an export whose footer declaration count differs from the rows read ('empty or incomplete export').\n- line 230-231: rejec",
+        "UPHOLD: Reproduced. I extracted 3948091ab into the scratch dir verify-controls-3-1. scripts/proof-declaration-audit.py is a new file in this commit (579 added lines), so the gap is new and not pre-existing. read_export() has three guards, and the line numbers in the finding are right:\n- line 216: `row['module'] not in expected_modules` raises 'unexpected owning module'\n- line 228: `footer['declarations'] != len(rows)` raises 'empty or incomplete export'\n- line 230: `sorted(header['projectModules']) != sorted(expected_modules)` raises 'source/compiler module coverage mismatch'\n\nvalidate-proof-release.p",
+        "UPHOLD: I reproduced this in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-3-2, extracted from 3948091ab. It is not pre-existing: scripts/proof-declaration-audit.py and both test files are new in 3948091ab (diff against 8662eb646).\n\nWhat the code does:\n- read_export (proof-declaration-audit.py lines 199-232) is the only code that checks three things:\n  - each row's owning module is in the expected set (L216-217)\n  - footer['declarations'] equals the number of rows read (L228)\n  - header['projectModules'] matches the source import census (L230-231)\n- validate-"
+      ]
+    },
+    "24": {
+      "lens": "controls",
+      "finding": {
+        "title": "Semantic-review triggers in audit() have no killing test (P4, P7, P12 survive)",
+        "severity": "medium",
+        "file": "scripts/proof-declaration-audit.py",
+        "line": 291,
+        "claim": "Three review triggers in audit() are unguarded: propagation through definition bodies in the reverse graph (lines 291-292), the 'required declaration missing' violation (lines 384-385), and review on a dependency_source_sha256 change (line 378). No test in test-proof-declaration-audit or test-validate-proof-release kills these mutants. The compiled changed_definition fixture only covers a direct type dependency.",
+        "evidence": "demo_pda.py. Theorem root : surface = surface, with def surface := private helper, and the helper's dataHash changed. Pristine gives review_required with definition_influence {root: [helper]}. P4 gives 'pass'. A contract theorem deleted with a baseline present: pristine gives 'fail' ('required declaration missing'); P7 gives an overall review_required and a contract status 'pass' with no violations. P12, where a dependency-source change triggers no review, also passes both suites.",
+        "failure_scenario": "A future edit stops propagating changes through definition bodies, stops failing on a missing contract theorem, or stops reviewing patched dependency sources. A changed private helper behind a public definition then passes contract review with exit 0, and a deleted contract theorem exits 3 instead of 1, all with green tests.",
+        "suggested_fix": "Add tests for a two-hop definition chain with a private leaf, for a contract name absent from the snapshot (expect fail), and for a dependency_source_sha256 change (expect review_required)."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "medium",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced all three surviving mutants. I extracted 3948091ab into the scratch dir verify-controls-4-0 and built the three mutants there.\n- P4 deletes the two lines (291-292) that add definition and opaque valueConstants to the reverse graph.\n- P7 replaces `problems.append('required declaration missing')` at line 385 with `pass`.\n- P12 drops 'dependency_source_sha256' from the context_changed tuple at line 378.\n\nThe suites pass unchanged on every mutant: test-proof-declaration-audit.py (18 OK), test-validate-proof-release.py (49 OK) and test-compiled-honesty.py (OK). The pristine tree passes",
+        "UPHOLD: I reproduced all three surviving mutants. I extracted 3948091ab (scripts, tests, verification) into the scratch directory verify-controls-4-1 and ran everything with TMPDIR pointed there, not /tmp.\n\nNot pre-existing: scripts/proof-declaration-audit.py does not exist in the parent 8662eb646. It is new in the submission.\n\nBaseline: on the unmutated tree, tests/test-proof-declaration-audit.py passes 18/18 and tests/test-validate-proof-release.py passes 49/49.\n\nMutants, each applied to its own copy of the tree with mutate.py:\n- P4 deletes lines 291-292, so definition valueConstants are no longer a",
+        "UPHOLD: I reproduced the finding. scripts/proof-declaration-audit.py does not exist at the parent commit 8662eb646, so the gap is new in 3948091ab and not pre-existing. I extracted the 3948091ab tree to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-4-2 and built three mutants under mut/:\n- P4 deletes lines 291-292, the definition/opaque valueConstants edges in the reverse graph.\n- P7 replaces line 385, `problems.append('required declaration missing')`, with `pass`.\n- P12 drops 'dependency_source_sha256' from the context_changed tuple at line 378.\n\nThe pristin"
+      ]
+    },
+    "29": {
+      "lens": "controls",
+      "finding": {
+        "title": "Compiled-tier verdict logic is only guarded by opt-in Lean runs; accept-path mutant survives",
+        "severity": "low",
+        "file": "scripts/compiled-honesty-check.py",
+        "line": 53,
+        "claim": "tests/test-compiled-honesty.py covers only the rejection branch of assess_build and fixture_contract. The accept branch, and execute()'s expected statuses, inputs_unchanged and changed_definition typeHash conditions, have no non-Lean control. test-honesty-detectors.py --compiled trusts only the exit code.",
+        "evidence": "Mutant A1 (line 53 'return receipt[\"exit_code\"] == 0' \u2192 'return True') passes test-compiled-honesty. execute() lines 138-166 are untested without lake.",
+        "failure_scenario": "A regression in the accept path, or in the semantic expectations, goes unnoticed until someone runs the opt-in compiled tier. The effect is limited because a failed build also fails the export step.",
+        "suggested_fix": "Add assess_build accept-path cases (exit 1 or a timeout with forbidden=None \u2192 False). Factor the semantic-control expectations into a pure function tested with synthetic snapshots."
+      },
+      "upheld": 3,
+      "sev": [
+        "low",
+        "low",
+        "low"
+      ],
+      "reasons": [
+        "UPHOLD: I reproduced this at 3948091ab, extracted into /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-0/full. It is not pre-existing: scripts/compiled-honesty-check.py and tests/test-compiled-honesty.py do not exist in parent 8662eb646, and the commit adds them.\n\n1. In tests/test-compiled-honesty.py, every assess_build call passes forbidden='sorryAx' (lines 17, 21-23, 27). Nothing calls it with forbidden=None, so line 53 (`return receipt['exit_code'] == 0`) is never run. No other non-META file calls assess_build or fixture_contract.\n\n2. I applied mutant A1 (",
+        "UPHOLD: I reproduced the finding. I extracted 3948091ab's scripts/ and tests/ to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-1. In that tree, `python3 -I tests/test-compiled-honesty.py` passes 4/4 tests. I then copied the tree to /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-1-mutA1 and changed line 53 of scripts/compiled-honesty-check.py from `return receipt['exit_code'] == 0` to `return True`. All 4 tests still pass, so mutant A1 survives.\n\nEvery test calls `assess_build` with forbidden='sorryAx', so the acce",
+        "UPHOLD: I reproduced this in /home/mischa/projects/PhysProof-scratch/claude-review-honesty-2026-11-01/verify-controls-9-2, using a tree extracted with git archive from 3948091ab. scripts/compiled-honesty-check.py does not exist at the parent 8662eb646, so this code is new in the submission and the finding is not pre-existing.\n\nBaseline: tests/test-compiled-honesty.py passes all 4 tests. Every call it makes to assess_build passes forbidden='sorryAx', so the forbidden=None accept branch at line 53 is never called. The one fixture_contract test covers only the conditional_specification case.\n\nI applied e"
+      ]
+    }
+  },
+  "baseline_sha256": {
+    "scripts/proof-declaration-audit.py": "9a686d09cc7a5db2b117aaffa0d94384447c317cd0e904a49e15609c6ad0700f",
+    "scripts/compiled-honesty-check.py": "20d1f694f745e3687f3016f14e572d1772555f468bee224dd808508672bcea00",
+    "tests/test-proof-declaration-audit.py": "34aafebcad911d51eaaa90ec9025b45ff1d76099f9150df0ca29b9570a0c659e",
+    "tests/test-compiled-honesty.py": "9a88257d0c3e2845acc7d3dac36a5d0c21310280cd6ccff2399b57dd3d375712"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "combined-followup-offline-controls",
+  "base_commit": "f18d00115603592a5d23ff82bf362d40da826ff4",
+  "source_sha256": {
+    "scripts/_honesty_binding.py": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749",
+    "scripts/axiom-closure-census.py": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3",
+    "scripts/classify-proof-kind.py": "98482ded832866400f7aa2fe01beb148dbd911420ece5459f1c27dad6e7bd834",
+    "scripts/genuine-closure-check.py": "f9407aec168f3f1bdbb7207f4b97e471e66d4aff0a53507e650303e9a5acb359",
+    "scripts/proof-declaration-audit.py": "aecf3f57dfa75d5a6a296d6284e474791afae536f3a0119c4bf05b9b32000aae",
+    "scripts/compiled-honesty-check.py": "00d18320a65faaf0f30ce2314f2e54eb7d3246487c048aef8d4e4225f9ef5d32",
+    "scripts/validate-proof-release.py": "791784000352f0b26219c8e0a58ce4fb06245fc2674c1fce7a847e5f02ba5532",
+    "scripts/test-honesty-detectors.py": "f04e60ae4dfa20b6b370a7f2d678befcde82bd32f58f0db6b770a7c161c80e4e",
+    "scripts/ExportProofDeclarations.lean": "9b6b96090fc53c47b5c03ff662b3b3001c63c8247583fde41bff786658001b98",
+    "tests/test-honesty-evidence.py": "0f7f4589477ed53fb09897b07449295c4675df40750a0f47f07f5a23e4d8374c",
+    "tests/test-axiom-census-cache.py": "bf206664052ccff2ca8b4e34ec52d2ed21865a201b1fc14d711207523a550fd1",
+    "tests/test-census-contract-root-module.py": "cb729f92053e8af0f98d24e83b31c1f78b8c401579821cd621e03cdcfe17611a",
+    "tests/test-proof-declaration-audit.py": "654caa27fe4261336f0397244153d9af512889574e3c25a90ae17f1f603cf47e",
+    "tests/test-compiled-honesty.py": "32f897b193b37b3ae4da32d46f67c769dc13fd7c8409cf95b8cb7c8d53b4cd01",
+    "tests/test-validate-proof-release.py": "556bf8e7a63e3190872142218c76e5ec11a39c32a96ddce9cf46c9f23517d3e5"
+  },
+  "inputs_unchanged": true,
+  "steps": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-honesty-evidence.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-11-01T15:52:27.435987+00:00",
+      "log": "00.log",
+      "log_sha256": "a2c200d237f532aac9415a4943c10d1aad3ac6350d8069f2aaa2ac0c35abc820",
+      "tests": 52
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-axiom-census-cache.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-11-01T15:52:27.436138+00:00",
+      "log": "01.log",
+      "log_sha256": "02b84596e04013fdc1feb9b660918b057b7b6e4d2b14c59705032ca43dc3ed80",
+      "tests": 37
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-census-contract-root-module.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-11-01T15:52:27.436260+00:00",
+      "log": "02.log",
+      "log_sha256": "9833766b2981eecc325299cdc0138bb1ad2fd5bc2770a6da6a29da2adb7248ef",
+      "tests": 7
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-proof-declaration-audit.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-11-01T15:52:27.623367+00:00",
+      "log": "03.log",
+      "log_sha256": "fd23ee4e4eb1b84ed238e44a365a4b222961876d211d4ff5348bceb65ef485b5",
+      "tests": 23
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-compiled-honesty.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-11-01T15:52:33.735219+00:00",
+      "log": "04.log",
+      "log_sha256": "4e2037f5492e78745570e4265628a7c09db36af08bbfdc327a703421e9b2dd23",
+      "tests": 9
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tests/test-validate-proof-release.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-11-01T15:52:33.849475+00:00",
+      "log": "05.log",
+      "log_sha256": "bbb8363a5d01d8fc489ebc1b49beb7fb46aae16a10eb48a7e5da749ff2338428",
+      "tests": 62
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/test-honesty-detectors.py",
+        "--output",
+        "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/six-lens-followup/combined-controls-attempt-1/scanner-controls.json"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-11-01T15:52:33.853351+00:00",
+      "log": "06.log",
+      "log_sha256": "0c6af3ec27f8c5f9fc1b4b9128264ab67e8489284bb202a8f55a9451cd60257b",
+      "tests": null
+    }
+  ],
+  "test_count": 190,
+  "lean_build": false,
+  "kernel_execution": false,
+  "scope": "Offline fixture/mutation reader controls and existing source-pattern detectors; no combined production evidence admission.",
+  "passed": true
+}

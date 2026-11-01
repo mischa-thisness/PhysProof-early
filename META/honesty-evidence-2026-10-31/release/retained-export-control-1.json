@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "kind": "retained-export-parser-and-binding-control",
+  "passed": true,
+  "kernel_source_commit": "f3f5a99fc4a8668c28effdeffdadf22759811178",
+  "snapshot_source_commit": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+  "fresh_kernel_execution": false,
+  "production_release_admitted": false,
+  "authenticated_execution": false,
+  "scope": "Parse existing six-checker export/logs and compare selected contract project definition cones against an existing compiler metadata export.",
+  "selected_theorems": [
+    "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+    "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+    "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+    "PhysProof.SpecialUnitarySphere.firstColumn_surjective"
+  ],
+  "type_sha256": {
+    "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer": "b73188400060166ba0d509ef520df9a4a60f602074d0c68db7b36a24fe77e5a5",
+    "PhysProof.Quantum.MargolusLevitinFinite.action_bound": "97ab2bf5ee6720b3e5cfb44161d8891d82c6edcc50439cf55a7df0c8cb538267",
+    "PhysProof.Quantum.IdentityChannel.capacity_eq_one": "6ff40f9d1c3ca3ef123bb7b898f4cde6d90b33a3f80d137d1d55b5d36c044c95",
+    "PhysProof.SpecialUnitarySphere.firstColumn_surjective": "d70c3f05d68f11adefbd3e8484204ba2a9a65c724355cacbdaddf5abd9c6dad3"
+  },
+  "project_definition_declarations": 28,
+  "binder_presentation_differences": [
+    {
+      "name": "PhysProof.SpecialUnitarySphere.pole._proof_1",
+      "snapshot_type_sha256": "cb8ec87ea02261214f140e3043d83c7338022dd829d1a0cb0e832f6381473aa3",
+      "export_type_sha256": "c68c5e042c231a96b1f22cc8df1b0ee12581e6b3115090148f36072ad730d874",
+      "exact_names_binder_erased_sha256": "92029c34ddd675efa0f4573afecf69410b1e275f4b50872ebec6427b975f2acb",
+      "classification": "exporter binder-annotation loss; exact names and remaining structure preserved"
+    }
+  ],
+  "exploratory_snapshot_offset_format_migration": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "command_binding": "exact schema-2 producer argv matched",
+  "declaration_identities": {
+    "PhysProof.Quantum.IdentityChannel.Achievable": {
+      "kind": "definition",
+      "typeHash": "9d13ac6239857caf98a26bacd6159875289611ffbd65063c9cefc0ae004f3f4e",
+      "valueHash": "f3833130c907d0e08df04ad6e05767ada1da435caa54d7d3446cbaa36fa91be3",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "824a361cc6faacfeb8c1b1ac6b7d6c2d24a356186d5d5331eb72e64276b6673e",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.Achievable"
+        ],
+        "hints": [
+          "regular",
+          31
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.Achievable._proof_1": {
+      "kind": "theorem",
+      "typeHash": "48e04de476196ac562ab4d214a72b0bcfaad43bab4c7ff5e69c90c423740775f",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "48e04de476196ac562ab4d214a72b0bcfaad43bab4c7ff5e69c90c423740775f",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.Achievable._proof_1"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.Code": {
+      "kind": "inductive",
+      "typeHash": "a36d31ba427c26b616ae4e9ea222edaa0b660bee13a1e82c520ab0e0eb192f1b",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "80aaec2e39b0137f9abf3d478e36e9e6f4ed0729820afc8557a4c579db4209cf",
+      "declarationMetadata": {
+        "numParams": 1,
+        "numIndices": 0,
+        "numNested": 0,
+        "isRec": false,
+        "isReflexive": false,
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.Code"
+        ],
+        "constructors": [
+          "PhysProof.Quantum.IdentityChannel.Code.mk"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.Code.decoding": {
+      "kind": "definition",
+      "typeHash": "393be8f454c6f87b36b434fa77b6cb7438c6ff054c4e0bdaec6e9bb27e94a761",
+      "valueHash": "ff183945a7707b92028c145c1415a47085a9d88a1d767a9506b9867e61dcc477",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "db40da0a2e306a3754f0069d9f438428c0715a7bb05797e8267dd9f756a64dce",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.Code.decoding"
+        ],
+        "hints": "abbrev",
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.Code.encoding": {
+      "kind": "definition",
+      "typeHash": "393be8f454c6f87b36b434fa77b6cb7438c6ff054c4e0bdaec6e9bb27e94a761",
+      "valueHash": "791a3f92a95adbcfd56713ec068fe703659ab043ecb64192fda310eeef16fb45",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "db40da0a2e306a3754f0069d9f438428c0715a7bb05797e8267dd9f756a64dce",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.Code.encoding"
+        ],
+        "hints": "abbrev",
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.Code.messages": {
+      "kind": "definition",
+      "typeHash": "742167655e8fa96c6def4424ddc2dcaf2460bdeb40a8675f95bc780f45264fb0",
+      "valueHash": "b036e6e40b0c0eb8b72655b8c8f5e9cf24d119fa90e855cfa140ded7c864545d",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "0da6628c40806f099423cbd7391ff1308774ac64d17a48a58afacf0deba8c7f9",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.Code.messages"
+        ],
+        "hints": "abbrev",
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.Code.mk": {
+      "kind": "constructor",
+      "typeHash": "aed0f948b56be0a29cd9b9f01161085e16b1a6da2d80a0f62f0ee19fd0a86167",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "96c3ebe744100f7ce704496a23729ce726b72427872c748179527282b0d42189",
+      "declarationMetadata": {
+        "inductive": "PhysProof.Quantum.IdentityChannel.Code",
+        "constructorIndex": 0,
+        "numParams": 1,
+        "numFields": 7
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.IsState": {
+      "kind": "definition",
+      "typeHash": "c1218fc26a30253e74a8440ae56ebf7c8f76cb35781903a69fc82741ecd9ba05",
+      "valueHash": "99d80beb1190713e44062aaba743401e4c953643a09e67662044e729ba7b65fb",
+      "universeCount": 1,
+      "typeExactNamesBinderErasedHash": "944c2740a4d087f90c456cda15f56c5e88d8a3cc697483c9e90cb28eec2a00be",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.IsState"
+        ],
+        "hints": [
+          "regular",
+          30
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.QMatrix": {
+      "kind": "definition",
+      "typeHash": "a36d31ba427c26b616ae4e9ea222edaa0b660bee13a1e82c520ab0e0eb192f1b",
+      "valueHash": "946ad75520d8fe1db6550a6f9cd1400234a65aadbd55861755fcfc1b0c0d0777",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "80aaec2e39b0137f9abf3d478e36e9e6f4ed0729820afc8557a4c579db4209cf",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.QMatrix"
+        ],
+        "hints": "abbrev",
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.averageError": {
+      "kind": "definition",
+      "typeHash": "904bdef20126995fe40c86a0327b2f3c170c51a89cdfab99098e6b855b99b39a",
+      "valueHash": "46261907865998471d1557320a5f285c98b1de7b21c7ad6158e83032a3cad5fa",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "e0b43e6cb6a77859d3690d8aed6e4208ea618ea3f43426f13144a0203bbdade5",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.averageError"
+        ],
+        "hints": [
+          "regular",
+          30
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.capacity": {
+      "kind": "definition",
+      "typeHash": "1d68e06247213f0806d9e0f4de9da396b8e33c4ca2df79aec759102e0d8a911d",
+      "valueHash": "0bb1e22b54a6396f2c458c9cc5d0b5536cb3e45304e13b1f50457326e57e8fd2",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "1d68e06247213f0806d9e0f4de9da396b8e33c4ca2df79aec759102e0d8a911d",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.capacity"
+        ],
+        "hints": [
+          "regular",
+          32
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.IdentityChannel.capacity_eq_one": {
+      "kind": "theorem",
+      "typeHash": "6ff40f9d1c3ca3ef123bb7b898f4cde6d90b33a3f80d137d1d55b5d36c044c95",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "6ff40f9d1c3ca3ef123bb7b898f4cde6d90b33a3f80d137d1d55b5d36c044c95",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.IdentityChannel.capacity_eq_one"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.MargolusLevitinFinite.action_bound": {
+      "kind": "theorem",
+      "typeHash": "97ab2bf5ee6720b3e5cfb44161d8891d82c6edcc50439cf55a7df0c8cb538267",
+      "valueHash": null,
+      "universeCount": 1,
+      "typeExactNamesBinderErasedHash": "51ab28d247318024202b4dc163d16d2a22bf53c57a4537c7092f1af6fe62f32d",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.MargolusLevitinFinite.action_bound"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.MargolusLevitinFinite.meanEnergy": {
+      "kind": "definition",
+      "typeHash": "aa72f3f0845f1a55de27ccee281c2d35d4c73d23d924e506245bc443b2287942",
+      "valueHash": "1ed29a6797e588cc2cc63139e4afc8b9eafb46ce03a71d7241654d7e9274ebc4",
+      "universeCount": 1,
+      "typeExactNamesBinderErasedHash": "128b66b31eb7d274ed9ac08860b3c7dd5e9520b7a46c3fec6d9a334f7e2f5d13",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.MargolusLevitinFinite.meanEnergy"
+        ],
+        "hints": [
+          "regular",
+          25
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.Quantum.MargolusLevitinFinite.overlap": {
+      "kind": "definition",
+      "typeHash": "fe24dc60726d65f76eb3c5b93553e6ee266b396bd8ea9212eedd27bb319662c4",
+      "valueHash": "92ec8262d122a58d688a4a6169140550592697c64329c887a381fb98700290cb",
+      "universeCount": 1,
+      "typeExactNamesBinderErasedHash": "e90d8aa38d7d555bddc06d58b8ef9e825fc04adb4d5d6ed95713d725141587ca",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.Quantum.MargolusLevitinFinite.overlap"
+        ],
+        "hints": [
+          "regular",
+          30
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.SU": {
+      "kind": "definition",
+      "typeHash": "a36d31ba427c26b616ae4e9ea222edaa0b660bee13a1e82c520ab0e0eb192f1b",
+      "valueHash": "bcb7f7b4394cb3bba7271eb1f0182969292cda77d3d7fd2597c3d25164832b44",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "80aaec2e39b0137f9abf3d478e36e9e6f4ed0729820afc8557a4c579db4209cf",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.SU"
+        ],
+        "hints": "abbrev",
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.Sphere": {
+      "kind": "definition",
+      "typeHash": "a36d31ba427c26b616ae4e9ea222edaa0b660bee13a1e82c520ab0e0eb192f1b",
+      "valueHash": "09a4a84a4a7e60e50a731ea6cea12065dac2f810af49df525a388e775484b32f",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "80aaec2e39b0137f9abf3d478e36e9e6f4ed0729820afc8557a4c579db4209cf",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.Sphere"
+        ],
+        "hints": "abbrev",
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.Vec": {
+      "kind": "definition",
+      "typeHash": "a36d31ba427c26b616ae4e9ea222edaa0b660bee13a1e82c520ab0e0eb192f1b",
+      "valueHash": "277a8ba5c0a99715f24006eab13153c5fc81b00cceaebfbf33e4dea7ebcfdb70",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "80aaec2e39b0137f9abf3d478e36e9e6f4ed0729820afc8557a4c579db4209cf",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.Vec"
+        ],
+        "hints": "abbrev",
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.firstColumn": {
+      "kind": "definition",
+      "typeHash": "8f8fe2116288368cbfe5d1e331c473341491568b2d704a24bb43586d206c5b07",
+      "valueHash": "6d632d5ee4eb5df7dfa2bdf1a9a94b4dbeb9a10e25e6b978578b71dbbac05dc6",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "498fa49ae22aad254225e51dd58f92baa37af3a03cacffd406f065e5163df601",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.firstColumn"
+        ],
+        "hints": [
+          "regular",
+          32
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.firstColumn._proof_1": {
+      "kind": "theorem",
+      "typeHash": "48e04de476196ac562ab4d214a72b0bcfaad43bab4c7ff5e69c90c423740775f",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "48e04de476196ac562ab4d214a72b0bcfaad43bab4c7ff5e69c90c423740775f",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.firstColumn._proof_1"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.firstColumn._proof_2": {
+      "kind": "theorem",
+      "typeHash": "130e3179f0cbb205235aaeec767b8b81344813b4d7716e9fa1bfafbfba8873d4",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "bf2f10e9851f684c5189837e5a296873e1c880689456b644de7afc2a9384c11f",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.firstColumn._proof_2"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.firstColumn_surjective": {
+      "kind": "theorem",
+      "typeHash": "d70c3f05d68f11adefbd3e8484204ba2a9a65c724355cacbdaddf5abd9c6dad3",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "50e55777a453f657c2573ee1e68661aae143c8f8c6e4eb0ff01e6dd9bfe43b5d",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.firstColumn_surjective"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.SpecialUnitarySphere.pole._proof_1": {
+      "kind": "theorem",
+      "typeHash": "c68c5e042c231a96b1f22cc8df1b0ee12581e6b3115090148f36072ad730d874",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "92029c34ddd675efa0f4573afecf69410b1e275f4b50872ebec6427b975f2acb",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.SpecialUnitarySphere.pole._proof_1"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer": {
+      "kind": "theorem",
+      "typeHash": "b73188400060166ba0d509ef520df9a4a60f602074d0c68db7b36a24fe77e5a5",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "b73188400060166ba0d509ef520df9a4a60f602074d0c68db7b36a24fe77e5a5",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.TheoPhysEvalGPT6.analyticAlpha": {
+      "kind": "definition",
+      "typeHash": "365f950c965fc5ce23686043baefeb4c81e20e6d13f17bf6f1d35a77e1e7de47",
+      "valueHash": "bca692d9e2d0e6989d693ef5830cd71a77f0d1a3698c893dde2ea3b775025788",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "aaa5e3fddde6f44c5804ebe9b665a77e546b87b6675ab83529a6e1b1412092ff",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.TheoPhysEvalGPT6.analyticAlpha"
+        ],
+        "hints": [
+          "regular",
+          27
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.TheoPhysEvalGPT6.initialBeta": {
+      "kind": "definition",
+      "typeHash": "c0df23e5ea21f184f00f682368e852ef87f6920aadc2125195d98c47277775b4",
+      "valueHash": "af5a2481584aaaaa70ab2603d0af4e3db4a2c9639b240d195e8aa25e6b7fb431",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "025871a8ae642c1ea9db8d14d2c10beac6ac6569fd4f10ba0ae9a736004f52d6",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.TheoPhysEvalGPT6.initialBeta"
+        ],
+        "hints": [
+          "regular",
+          25
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.TheoPhysEvalGPT6.initialBeta._proof_1": {
+      "kind": "theorem",
+      "typeHash": "48e04de476196ac562ab4d214a72b0bcfaad43bab4c7ff5e69c90c423740775f",
+      "valueHash": null,
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "48e04de476196ac562ab4d214a72b0bcfaad43bab4c7ff5e69c90c423740775f",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.TheoPhysEvalGPT6.initialBeta._proof_1"
+        ]
+      },
+      "unsafe": false,
+      "partial": false
+    },
+    "PhysProof.TheoPhysEvalGPT6.thermostatDenominator": {
+      "kind": "definition",
+      "typeHash": "365f950c965fc5ce23686043baefeb4c81e20e6d13f17bf6f1d35a77e1e7de47",
+      "valueHash": "d911c18be4a067a5365b2b860701c0efc100eb5168ea48588ee8d5d0f0b324fd",
+      "universeCount": 0,
+      "typeExactNamesBinderErasedHash": "aaa5e3fddde6f44c5804ebe9b665a77e546b87b6675ab83529a6e1b1412092ff",
+      "declarationMetadata": {
+        "mutual": [
+          "PhysProof.TheoPhysEvalGPT6.thermostatDenominator"
+        ],
+        "hints": [
+          "regular",
+          26
+        ],
+        "safety": "Lean.DefinitionSafety.safe"
+      },
+      "unsafe": false,
+      "partial": false
+    }
+  },
+  "instrument_sha256": {
+    "scripts/validate-proof-release.py": "c6af75baad66ed5809b24eaeb75e593aed6dda141ced96a29af77846f3a11853",
+    "scripts/proof-declaration-audit.py": "9a686d09cc7a5db2b117aaffa0d94384447c317cd0e904a49e15609c6ad0700f"
+  },
+  "input_sha256": {
+    "META/honesty-evidence-2026-10-31/declarations/selected-attempt-1/snapshot.json": "a12d7032e13f767d802a2e2a4320087f010f2012c6762219f3d5d8d7894db5b9",
+    "META/honesty-evidence-2026-10-31/declarations/selected-attempt-1/declarations.raw.jsonl": "a387f2c3ddcde3c393d388d96bcb7aca7e79ae67805fe86bfd9b67e15155817b",
+    "/home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8/receipt.json": "deadc042a4ccf399e9dfe0259850891ec3237b7a1136c732046f1180cf6486fb",
+    "/home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8/selected.ndjson": "f1442b274c912176af06366105702e820b91c6eab22d698d7ff96292e8b7afbe",
+    "/home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8/rebuild.log": "92e38cbddcd8f60af4996a6e144047f261ef4129dddc58db566afb7aabc053ea",
+    "/home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8/export.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/mischa/.gemini/antigravity/brain/51ff6104-1ba5-4649-9c03-9ae227b46429/scratch/verify-kernels-rc2-f3f5a99fc4a8/paranoid.log": "85ca0ff7620fbbecd08c830ebd92b79b6d292ffd9999d650934a527ec0e22cfe",
+    "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/validate-proof-release.py": "c6af75baad66ed5809b24eaeb75e593aed6dda141ced96a29af77846f3a11853",
+    "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/proof-declaration-audit.py": "9a686d09cc7a5db2b117aaffa0d94384447c317cd0e904a49e15609c6ad0700f"
+  },
+  "elapsed_seconds": 40.317,
+  "finished_at": "2026-11-01T02:02:51.756664+00:00"
+}

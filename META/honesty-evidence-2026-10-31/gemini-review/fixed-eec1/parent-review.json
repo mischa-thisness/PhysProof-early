@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "owner-submission-review",
+  "reviewed_commit": "eec1b41d584939991471d2bfcc40d119d7af1134",
+  "observed_at": "2026-11-01T02:56:46.206237+00:00",
+  "signature_and_origin_readback_verified": true,
+  "both_registry_submissions_verified": true,
+  "recommendation": "accept_for_tested_cooperative_linux_scope",
+  "artifact_checks": [
+    {
+      "path": "direct-37-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "direct-signal-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "direct-timeout-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "direct-zero-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "extraction.json",
+      "matches": true
+    },
+    {
+      "path": "fixture/scripts/heavy-job-guard.sh",
+      "matches": true
+    },
+    {
+      "path": "fixture/tests/test-heavy-job-guard.py",
+      "matches": true
+    },
+    {
+      "path": "independent-controls.json",
+      "matches": true
+    },
+    {
+      "path": "independent-controls.py",
+      "matches": true
+    },
+    {
+      "path": "original-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "overlap-first-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "overlap-second-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "owner-suite.command.json",
+      "matches": true
+    },
+    {
+      "path": "owner-suite.stderr",
+      "matches": true
+    },
+    {
+      "path": "owner-suite.stdout",
+      "matches": true
+    },
+    {
+      "path": "pgid-residual-blocked-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "pgid-residual-released-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "pid-residual-blocked-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "pid-residual-released-receipt.json",
+      "matches": true
+    },
+    {
+      "path": "status-residual-controls.json",
+      "matches": true
+    },
+    {
+      "path": "status-residual-controls.py",
+      "matches": true
+    },
+    {
+      "path": "trace.jsonl",
+      "matches": true
+    }
+  ],
+  "scope_qualification": "Correct direct-child exit status and known residual exclusion with healthy, persisted local metadata; no universal containment/resource enforcement guarantee.",
+  "nonblocking_followup": {
+    "issue": "Unreadable/malformed existing holder JSON is treated as no residuals, and holder write failures are swallowed.",
+    "impact": "Residual exclusion is not fail-closed against local metadata corruption or persistence failure.",
+    "suggestion": "Owner may harden refusal on unreadable existing metadata separately; this does not invalidate the reproduced direct-status repair."
+  },
+  "prior_codex_proposal": "Preserved as reviewed fallback history; do not apply it over this independent Gemini correction.",
+  "independent_code_reviewer": "Codex subagent /root/review_e8_b3_final_receipts",
+  "runtime_reviewer": "Codex subagent /root/triage_rc2_algebra_failures",
+  "new_lean_build_or_kernel_acceptance": false,
+  "canonical_landing_performed": false
+}

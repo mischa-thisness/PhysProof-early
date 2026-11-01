@@ -1,0 +1,339 @@
+{
+  "cases": [
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/clean",
+        "elapsed_seconds": 0.816,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/clean/build.log",
+        "log_sha256": "ef3106cbdab73d1afa6191be0f8032f5249755284892b3aede3b7da899c170ff",
+        "timed_out": false
+      },
+      "case": "clean",
+      "expected_kernel_guard": "accept",
+      "export": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--run",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/ExportProofDeclarations.lean",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/clean/declarations.raw.jsonl",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/clean",
+        "elapsed_seconds": 2.821,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/clean/export.log",
+        "log_sha256": "b2cb9c139f79b99c29d6e9e7505edaa89de4c48412444e54d17fd9bc2134a540",
+        "timed_out": false
+      },
+      "forbidden_axiom_pattern": null,
+      "passed": true,
+      "source_sha256": "74ad1620ab742ca715a89297f15786e4dd34799b3d183646abdb50f5f4f5d6ed"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/sorry",
+        "elapsed_seconds": 0.816,
+        "exit_code": 1,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/sorry/build.log",
+        "log_sha256": "7b1749500578b106a446003fa83ad164e6b6b2ef0a8a6c3098083a8adee60817",
+        "timed_out": false
+      },
+      "case": "sorry",
+      "expected_kernel_guard": "reject_forbidden_axiom",
+      "forbidden_axiom_pattern": "\\bsorryAx\\b",
+      "passed": true,
+      "source_sha256": "368d2789d421380677086c5c9544d440c203b0ee32252222fc9c8693c0271f96"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/custom_axiom",
+        "elapsed_seconds": 0.816,
+        "exit_code": 1,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/custom_axiom/build.log",
+        "log_sha256": "a07cf6e8169a5b077fcb191120cdb6d6fc2d5583d166ad20a9b0884ac40875b0",
+        "timed_out": false
+      },
+      "case": "custom_axiom",
+      "expected_kernel_guard": "reject_forbidden_axiom",
+      "forbidden_axiom_pattern": "PhysProof\\.CompiledHonesty\\.inventedGap",
+      "passed": true,
+      "source_sha256": "0fc55ea0be2a316080ee304528283879ab0d7d22eaf98f8399592108bc9177a6"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/native",
+        "elapsed_seconds": 1.116,
+        "exit_code": 1,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/native/build.log",
+        "log_sha256": "5d5dfe8f1ae48a2503f0194cce64707b6862dc9da57127f73afc33b8f1477abb",
+        "timed_out": false
+      },
+      "case": "native",
+      "expected_kernel_guard": "reject_forbidden_axiom",
+      "forbidden_axiom_pattern": "Lean\\.(?:ofReduceBool|ofReduceNat|trustCompiler)|_native\\.native_decide",
+      "passed": true,
+      "source_sha256": "d2960201c8c27911daddd2cf56eef255bc14c765dba394b5edc089ebab3b5808"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/conditional",
+        "elapsed_seconds": 0.916,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/conditional/build.log",
+        "log_sha256": "d044bfcbc5aed0c92ac1f665be0626f1b8ffbade3fbc226d9975c84614b7c04e",
+        "timed_out": false
+      },
+      "case": "conditional",
+      "expected_kernel_guard": "accept",
+      "export": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--run",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/ExportProofDeclarations.lean",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/conditional/declarations.raw.jsonl",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/conditional",
+        "elapsed_seconds": 3.071,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/conditional/export.log",
+        "log_sha256": "b2cb9c139f79b99c29d6e9e7505edaa89de4c48412444e54d17fd9bc2134a540",
+        "timed_out": false
+      },
+      "forbidden_axiom_pattern": null,
+      "passed": true,
+      "source_sha256": "6d8e83359319661a27add9e96391c5524219b672d27e4423e091dbfc2d8933ef"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/semantic_base",
+        "elapsed_seconds": 0.818,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/semantic_base/build.log",
+        "log_sha256": "00efd3acead747b00b46fb0580b32faa7767523574c297a590ad400f447724c6",
+        "timed_out": false
+      },
+      "case": "semantic_base",
+      "expected_kernel_guard": "accept",
+      "export": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--run",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/ExportProofDeclarations.lean",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/semantic_base/declarations.raw.jsonl",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/semantic_base",
+        "elapsed_seconds": 2.721,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/semantic_base/export.log",
+        "log_sha256": "60308729f026148a99c99b75e7210e3efbead48a735d362e5922487a2c98a81e",
+        "timed_out": false
+      },
+      "forbidden_axiom_pattern": null,
+      "passed": true,
+      "source_sha256": "45160f8fcf3479ff2358273e89b27d5efe3e18fcd8b2e6e9360d4466750a8f26"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type",
+        "elapsed_seconds": 0.716,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/build.log",
+        "log_sha256": "d6debf6e06aaa892e998d8f3d54551e2116bc834ba1a5b715da56eaaedc08ca6",
+        "timed_out": false
+      },
+      "case": "changed_type",
+      "expected_kernel_guard": "accept",
+      "export": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--run",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/ExportProofDeclarations.lean",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/declarations.raw.jsonl",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type",
+        "elapsed_seconds": 3.572,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_type/export.log",
+        "log_sha256": "60308729f026148a99c99b75e7210e3efbead48a735d362e5922487a2c98a81e",
+        "timed_out": false
+      },
+      "forbidden_axiom_pattern": null,
+      "passed": true,
+      "source_sha256": "daffa7359a2d1454518105964980eade0eb5383559ccbe96a9fd791120e43737"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_definition",
+        "elapsed_seconds": 1.017,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_definition/build.log",
+        "log_sha256": "36a5e580ff161a87ff166971caf5f7382490b2232d0f3bb3a28a3f4d8d77bbaa",
+        "timed_out": false
+      },
+      "case": "changed_definition",
+      "expected_kernel_guard": "accept",
+      "export": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--run",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/ExportProofDeclarations.lean",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_definition/declarations.raw.jsonl",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_definition",
+        "elapsed_seconds": 3.773,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/changed_definition/export.log",
+        "log_sha256": "60308729f026148a99c99b75e7210e3efbead48a735d362e5922487a2c98a81e",
+        "timed_out": false
+      },
+      "forbidden_axiom_pattern": null,
+      "passed": true,
+      "source_sha256": "7a1ccbbcb6f2db23c2fc791b81a8df93907112f74686b59f031a4010c17a4a6e"
+    },
+    {
+      "build": {
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/missing_companion",
+        "elapsed_seconds": 1.267,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/missing_companion/build.log",
+        "log_sha256": "54527cbe0f690bc94ada4daa31ac381a35d1112abede955af5d56385e03b01f5",
+        "timed_out": false
+      },
+      "case": "missing_companion",
+      "expected_kernel_guard": "accept",
+      "export": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--run",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/scripts/ExportProofDeclarations.lean",
+          "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/missing_companion/declarations.raw.jsonl",
+          "PhysProof.CompiledHonesty"
+        ],
+        "cwd": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/missing_companion",
+        "elapsed_seconds": 3.773,
+        "exit_code": 0,
+        "log": "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/declarations/compiled-final/missing_companion/export.log",
+        "log_sha256": "b2cb9c139f79b99c29d6e9e7505edaa89de4c48412444e54d17fd9bc2134a540",
+        "timed_out": false
+      },
+      "forbidden_axiom_pattern": null,
+      "passed": true,
+      "source_sha256": "8a8e9d0701bd7430987d9363e0c332bf8942489b01b645a0ae09176dc06e91bf"
+    }
+  ],
+  "inputs_unchanged": true,
+  "kind": "compiled-honesty-controls",
+  "passed": true,
+  "schema_version": 1,
+  "scope": "isolated fixture packages; exact copied guard; no production theorem validation or external kernel replay",
+  "semantic_controls": [
+    {
+      "case": "semantic_base",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true
+    },
+    {
+      "case": "changed_type",
+      "expected": "review_required",
+      "observed": "review_required",
+      "passed": true
+    },
+    {
+      "case": "changed_definition",
+      "expected": "review_required",
+      "observed": "review_required",
+      "passed": true
+    },
+    {
+      "case": "missing_companion",
+      "expected": "fail",
+      "observed": "fail",
+      "passed": true
+    },
+    {
+      "case": "pure_logic_boundary",
+      "classification_source": "explicit fixture contracts, not automatic scientific judgment",
+      "observed": "review_required",
+      "passed": true,
+      "unconditional_claim_certified": false
+    }
+  ],
+  "source_hashes": {
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "scripts/ExportProofDeclarations.lean": "9b6b96090fc53c47b5c03ff662b3b3001c63c8247583fde41bff786658001b98",
+    "scripts/build-status.py": "4fcb4fc8004770923fb6c9e307daddd7bd5353fceba4c2105f06162cc2268384",
+    "scripts/compiled-honesty-check.py": "94d50bb7ebf6e1f855d3891d1ebc1cc610347f0e3b0c4b4cacdd0f6f10cd238a",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "scripts/proof-declaration-audit.py": "30740c5239c5d5bf26cfc456ad683de34ec041212911de1a29d30c0592b41e04",
+    "tests/compiled-honesty/Clean.lean": "74ad1620ab742ca715a89297f15786e4dd34799b3d183646abdb50f5f4f5d6ed",
+    "tests/compiled-honesty/Conditional.lean": "6d8e83359319661a27add9e96391c5524219b672d27e4423e091dbfc2d8933ef",
+    "tests/compiled-honesty/CustomAxiom.lean": "0fc55ea0be2a316080ee304528283879ab0d7d22eaf98f8399592108bc9177a6",
+    "tests/compiled-honesty/Native.lean": "d2960201c8c27911daddd2cf56eef255bc14c765dba394b5edc089ebab3b5808",
+    "tests/compiled-honesty/SemanticBase.lean": "45160f8fcf3479ff2358273e89b27d5efe3e18fcd8b2e6e9360d4466750a8f26",
+    "tests/compiled-honesty/Sorry.lean": "368d2789d421380677086c5c9544d440c203b0ee32252222fc9c8693c0271f96"
+  }
+}

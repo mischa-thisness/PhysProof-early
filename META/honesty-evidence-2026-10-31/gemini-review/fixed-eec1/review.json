@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "reviewed_commit": "eec1b41d584939991471d2bfcc40d119d7af1134",
+  "recommendation": "accept_with_explicit_scope",
+  "passed": true,
+  "material_failures": [],
+  "source_review": {
+    "direct_child_status": "One reaper routes waitpid status for proc.pid through os.waitstatus_to_exitcode into proc.returncode. Calls with None do not reap. The outer monitor uses only this reaper; its fallback Popen.poll sees either an already retained status or can reap an exit occurring after waitpid returned zero. No observed path discards the direct child status.",
+    "cleanup_and_budget": "TERM then KILL cleanup retains the lock through its configured wait. Discovered residual live PIDs are returned, included in receipts, and persisted in the holder; a subsequent guard checks them even after acquiring flock. Successful-job cleanup failure becomes nonzero 125. Existing timeout/signal failures remain nonzero with additional cleanup fields."
+  },
+  "validation": {
+    "owner_tests": 7,
+    "owner_tests_exit_code": 0,
+    "actual_child_interleavings": [
+      {
+        "initial_poll": null,
+        "reap_none": null,
+        "expected": 37,
+        "reap_proc": 37,
+        "subsequent_poll": 37
+      },
+      {
+        "initial_poll": null,
+        "reap_none": null,
+        "expected": -15,
+        "reap_proc": -15,
+        "subsequent_poll": -15
+      }
+    ],
+    "direct_statuses": {
+      "direct-zero": {
+        "exit_code": 0,
+        "status": "ok",
+        "signal": null,
+        "cleanup_complete": true,
+        "residual_pids": [],
+        "subreaper_enabled": true,
+        "proc_discovery_errors": 0
+      },
+      "direct-37": {
+        "exit_code": 37,
+        "status": "failed",
+        "signal": null,
+        "cleanup_complete": true,
+        "residual_pids": [],
+        "subreaper_enabled": true,
+        "proc_discovery_errors": 0
+      },
+      "direct-signal": {
+        "exit_code": 143,
+        "status": "interrupted",
+        "signal": "SIGTERM",
+        "cleanup_complete": true,
+        "residual_pids": [],
+        "subreaper_enabled": true,
+        "proc_discovery_errors": 0
+      },
+      "direct-timeout": {
+        "exit_code": 124,
+        "status": "timeout",
+        "signal": null,
+        "cleanup_complete": true,
+        "residual_pids": [],
+        "subreaper_enabled": true,
+        "proc_discovery_errors": 0
+      }
+    },
+    "original_delayed_marker_absent": true,
+    "escaped_term_ignoring_child_gone_before_second_job": true,
+    "overlapping_child_events": 0,
+    "known_residual_gating": [
+      {
+        "mode": "pid",
+        "status_while_alive": "busy_residual",
+        "blocked_exit": 125,
+        "command_not_started_while_residual_alive": true,
+        "status_after_exit": "free",
+        "later_job_started": true
+      },
+      {
+        "mode": "pgid",
+        "status_while_alive": "busy_residual",
+        "blocked_exit": 125,
+        "command_not_started_while_residual_alive": true,
+        "status_after_exit": "free",
+        "later_job_started": true
+      }
+    ]
+  },
+  "limits": [
+    "These controls ran on Linux with successful subreaper setup, readable /proc, zero recorded discovery errors and writable private holder/receipt files. They do not certify unsupported-platform or subreaper-failure behavior.",
+    "cleanup_complete means no live PIDs were discovered at completion; discovery errors are recorded but do not themselves make that flag false. Unknown or unobservable descendants are not certified absent.",
+    "Residual budget gating was tested with seeded known-live PID and PGID records, not an actual unkillable descendant. The bounded cleanup deadline and kernel handling of uninterruptible processes remain relevant.",
+    "PID and PGID identities are not bound to process start times, so reuse can cause stale-identity false positives or discovery/signal races.",
+    "Residual exclusion depends on successfully persisting the holder record; the existing code catches holder write failures. The tests do not establish gating during filesystem/persistence failure.",
+    "No unconditional no-live-descendant guarantee, resource limit enforcement, or scheduler-wide guarantee is claimed."
+  ],
+  "scope": "Exact Git source/tests extracted into owned META fixture; only synthetic children and private lock directories. No Lean/heavy build, production source edit, shared heavy-job lock, foreign checkout, registry or mailbox mutation. The prior proposed patch and its receipts were untouched.",
+  "commands": {
+    "owner_suite": [
+      "python3",
+      "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/fixture/tests/test-heavy-job-guard.py",
+      "-v"
+    ],
+    "independent_controls": [
+      "python3",
+      "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/independent-controls.py"
+    ],
+    "status_residual_controls": [
+      "python3",
+      "/home/mischa/.codex/worktrees/honesty-evidence-2026-10-31/PhysProof/META/honesty-evidence-2026-10-31/gemini-review/fixed-eec1/status-residual-controls.py"
+    ]
+  },
+  "artifacts_sha256": {
+    "direct-37-receipt.json": "b38388c19b147b2d675bdafb4472542f75473dc29e8ed0fac408e841c5cfa6e2",
+    "direct-signal-receipt.json": "baae53a60c23251b01db0e7e5c1291bb53560c3880e230024332629a32211998",
+    "direct-timeout-receipt.json": "d1eea3248d954e78ac283b415438bd9e5d470b1b9f07f2a4ad93f6dedf2b5fe7",
+    "direct-zero-receipt.json": "ef6be5630a02c64b36ccd57c0cdb4a64643209532ba69833837c590c0350463a",
+    "extraction.json": "ede70febec2617cf3d9d5393e26f7733b2e665a840f7f4f0f1e2e2d727255375",
+    "fixture/scripts/heavy-job-guard.sh": "bb084519749bc21cd49953c17e20363310bc497c34be5b066e4c09cf93a18d11",
+    "fixture/tests/test-heavy-job-guard.py": "590a5451eec6193ed177ce1a2157061c9825fe8d9be52911a000b02a69c08814",
+    "independent-controls.json": "1b440c7502e31769d8cf66ad2641bd444f8a069d00bbb5012a545974034c6aaa",
+    "independent-controls.py": "fcfb91813042146e38e524af1bab5c75a8ef5b8286139d8dad6ca59b2e1cee32",
+    "original-receipt.json": "31c83d246fcea9fdc4eeaf2e1212bfb718542ac2630f52d0026436a937f50525",
+    "overlap-first-receipt.json": "d305d3685509520f46d9e1c41bef34f5a3f9e5f52793857d0f3ca3eeebb7e15e",
+    "overlap-second-receipt.json": "baf75ce0e3672df963b7d741e77d0970d6e5d83a4e54215527863a3efcad0300",
+    "owner-suite.command.json": "7f36211646d4803caeb1d34218e73bc98c3b3cb9803745704a0d1d6428f90002",
+    "owner-suite.stderr": "a2b144ff13dfc3da4d1bae958df87ccf610b82178634cea8a1db5856763c8cbd",
+    "owner-suite.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pgid-residual-blocked-receipt.json": "d4bf5bebc2ec80f3fdc7ca172fea19fafa9d867b906fd0ca1031a6e8f5972dac",
+    "pgid-residual-released-receipt.json": "a736695c6b7745e6b9892b063c8243c65f3fb1da2deeae50a7c6a3703b60f21b",
+    "pid-residual-blocked-receipt.json": "8ea15cb959fcb45ce7d5e5378450977c16388718bedd995940ba1c33cf7e4ad6",
+    "pid-residual-released-receipt.json": "48d3ba6ac3ec496945a18a6b012eace926e29a50f9a4b05aae4f6bf35ec09886",
+    "status-residual-controls.json": "243ab8bcaa946e4dffbe4db357c0260cf77ebc0155258f887b7a1521b4418087",
+    "status-residual-controls.py": "0b1c9c035d855f418fa27ac45df3042e42cc30a897afea310beb59c95f8b7298",
+    "trace.jsonl": "0ac3d85ccb18abaa15704dcdd7f73ff0fce4f9ae5b9c2bea318025be5e4abcc9"
+  }
+}

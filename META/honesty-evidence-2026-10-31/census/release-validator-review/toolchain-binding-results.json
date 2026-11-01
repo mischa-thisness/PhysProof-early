@@ -1,0 +1,15 @@
+{
+  "baseline_passed": true,
+  "mutated_passed": false,
+  "errors": [
+    "Invalid: Census/kernel effective toolchain identity mismatch"
+  ],
+  "census_toolchain_identity": {
+    "version": "4.36.0-rc2",
+    "githash": "1111111111111111111111111111111111111111"
+  },
+  "kernel_receipt_toolchain_identity": {
+    "version": "4.36.0-rc2",
+    "githash": "2222222222222222222222222222222222222222"
+  }
+}

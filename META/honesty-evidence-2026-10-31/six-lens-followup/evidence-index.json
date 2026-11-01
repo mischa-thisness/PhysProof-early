@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "proof-evidence-claim-index",
+  "policy": "Select exact claim/path/hash, never filename final or passed:true alone. Original receipts are not rewritten. Final candidate execution is absent here.",
+  "entries": [
+    {
+      "claim": "current-offline-controls",
+      "path": "combined-controls-attempt-1/receipt.json",
+      "sha256": "de447d1b1aee25475e028028a73dbf8c19db91dc6d472d5ce5fe065e4bdd3841",
+      "scope": "190 Python controls and ten source detector groups, no new Lean execution",
+      "status": "current-followup-evidence"
+    },
+    {
+      "claim": "current-census-mutations",
+      "path": "lane-a/validation-revision-2/validation-receipt.json",
+      "sha256": "16087b3d689834a1cb8be2b9db9d1adb28bcd2114265aa87ab8265aaa12c76ea",
+      "scope": "96 lane tests and 16 seeded mutations",
+      "status": "current-followup-evidence"
+    },
+    {
+      "claim": "current-declaration-mutations",
+      "path": "lane-b/receipt.json",
+      "sha256": "eb3cdce440efa3db36ecbfbeb9854c7979f7fd706f264726e77a6c33f41b87e5",
+      "scope": "23 declaration + 9 runner tests; seven seeded mutations",
+      "status": "current-followup-evidence"
+    },
+    {
+      "claim": "current-release-reader",
+      "path": "lane-c/validation-revision-2/validation-receipt.json",
+      "sha256": "ae8b7cdbdd2209cfed31d6c2ea6ff11ee6d2a1a1c1c147bb7076e83193cf2fbf",
+      "scope": "62 tests, reproduced attacks and exact dependency wrapper fixture",
+      "status": "current-followup-evidence"
+    },
+    {
+      "claim": "owner-proposals",
+      "path": "owner-controls-attempt-1/receipt.json",
+      "sha256": "d73ebc04f09bfc023d1d57e3e3eb8700a1b4a75afb593935f51da4f397a88ca2",
+      "scope": "20 wiring +11 root-secret-policy tests in extracted fixture",
+      "status": "current-followup-evidence"
+    },
+    {
+      "claim": "historical-selected-retention",
+      "path": "hygiene/historical-selected-export-retention.json",
+      "sha256": "cf57d2e932dc5ce749ec314593697b24bfd2b30561d8bd6593f8e19d02e9becb",
+      "scope": "Five matching historical input hashes; no replay",
+      "status": "current-followup-evidence"
+    },
+    {
+      "claim": "historical-compiled-fixtures",
+      "path": "../declarations/compiled-verified/receipt.json",
+      "sha256": "e702e2be31646bf50884f7025c4dae012e8f244489a4cd4042d5204068ee06f5",
+      "status": "historical-attempt-not-current-instrument",
+      "scope": "Original run only; keep its source, execution and trust limits."
+    },
+    {
+      "claim": "historical-declaration-controls",
+      "path": "../declarations/verified-controls-receipt.json",
+      "sha256": "6d425a7ddd5cec20887c169b43ebd5457cbbf6b2c97a47565cab5ecbacf1491a",
+      "status": "historical-attempt-not-current-instrument",
+      "scope": "Original run only; keep its source, execution and trust limits."
+    },
+    {
+      "claim": "historical-parser-crosscheck",
+      "path": "../release/retained-export-control-3.json",
+      "sha256": "9d85574d3ca7255168ed0e3a663d96868a7f99719d8e7472a6ef1ca9e0734af4",
+      "status": "historical-attempt-not-current-instrument",
+      "scope": "Original run only; keep its source, execution and trust limits."
+    }
+  ],
+  "superseded_for_current_code": [
+    "lane-a/validation-receipt.json",
+    "lane-a/validation-revision-1/validation-receipt.json",
+    "lane-c/validation-receipt.json"
+  ],
+  "historical_receipt_selection": {
+    "declarations/compiled-final/receipt.json": "../declarations/compiled-verified/receipt.json",
+    "declarations/compiled-bound-final/receipt.json": "../declarations/compiled-verified/receipt.json",
+    "declarations/compiled-harness-final.json": "../declarations/compiled-verified/receipt.json",
+    "declarations/final-controls-receipt.json": "../declarations/verified-controls-receipt.json"
+  }
+}

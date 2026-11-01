@@ -1,0 +1,50 @@
+[
+  {
+    "case": "control",
+    "passed": true,
+    "errors": [],
+    "mutated_command": null
+  },
+  {
+    "case": "other-export-file",
+    "passed": true,
+    "errors": [],
+    "mutated_command": [
+      "lake",
+      "check",
+      "--paranoid",
+      "--from-export=not-the-retained-export.ndjson"
+    ]
+  },
+  {
+    "case": "wrong-checker-entrypoint",
+    "passed": true,
+    "errors": [],
+    "mutated_command": [
+      "/bin/echo",
+      "check",
+      "--paranoid",
+      "--from-export=selected.ndjson"
+    ]
+  },
+  {
+    "case": "no-rebuild-command",
+    "passed": true,
+    "errors": [],
+    "mutated_command": [
+      "echo",
+      "--offline",
+      "--no-cache",
+      "--unshare-all"
+    ]
+  },
+  {
+    "case": "no-export-command",
+    "passed": true,
+    "errors": [],
+    "mutated_command": [
+      "echo",
+      "not-an-export"
+    ]
+  }
+]
