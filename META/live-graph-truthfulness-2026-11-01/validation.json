@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "task": "live-graph-truthfulness-2026-11-01",
+  "author": "Codex Live Graph Truthfulness worker (GPT-6 Astra)",
+  "base": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "branch": "codex/live-graph-truthfulness-2026-11-01",
+  "created_at": "2026-11-01T22:56:14.928469+00:00",
+  "source_sha256": {
+    "dashboard/src/html/client-app.js": "acd7830c54f168abf680365a88fadd66640a102b96cf001eaa2cd02992ac58ac",
+    "tests/live-graph-truthfulness.mjs": "31ed06a83432dd57087171de3c3ac1ff354beef872f5638bd8193f845180de56"
+  },
+  "checks": {
+    "baseline_smoke": {
+      "result": "passed",
+      "assertions": 16,
+      "log": "smoke-before-local.log"
+    },
+    "syntax": {
+      "result": "passed",
+      "log": "syntax-frozen.log"
+    },
+    "targeted_truthfulness": {
+      "result": "passed",
+      "unit_checks": 18,
+      "browser": "desktop and phone passed",
+      "log": "targeted-frozen.log"
+    },
+    "existing_session_continuity_rendering": {
+      "result": "passed"
+    },
+    "existing_session_vitals_ui": {
+      "result": "passed",
+      "checks": 15
+    },
+    "existing_spa_client_regressions": {
+      "result": "passed",
+      "groups": 5
+    },
+    "graph_runtime": {
+      "result": "passed",
+      "checks": 23,
+      "report": "graph-runtime-frozen/report.json"
+    },
+    "source_reference_resolution": {
+      "result": "passed",
+      "log": "lean-refs-resolution.log"
+    },
+    "source_viewer": {
+      "result": "passed",
+      "checks": 20,
+      "log": "lean-viewer-second.log",
+      "fixture": "private ignored declaration index generated from pinned source"
+    },
+    "final_smoke": {
+      "result": "passed",
+      "assertions": 16,
+      "log": "smoke-frozen.log"
+    },
+    "visual_inspection": {
+      "result": "reviewed desktop and phone screenshots",
+      "artifacts": [
+        "graph-runtime-frozen/desktop.png",
+        "graph-runtime-frozen/phone.png"
+      ],
+      "limits": "local fixture has no intelligence inventory; coverage unavailable state is expected"
+    }
+  },
+  "limitations": [
+    "No Lean source changed; no Lean build or independent kernel verification performed",
+    "No main merge, deployment or production readback of this worker change",
+    "Local smoke bundle uses SKIP_PREBUILD=1; not deployable",
+    "Full dashboard suite and final freshness delegated to parent/integrator",
+    "Prior failed setup/baseline/browser attempts retained, not presented as passes"
+  ],
+  "preservation": {
+    "lean_sources": "unchanged",
+    "counts_and_taxonomy": "unchanged",
+    "canonical_generated_state": "unchanged",
+    "permanent_admissions": "unchanged"
+  }
+}
