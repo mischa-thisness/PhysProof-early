@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex triage_other independent reviewer",
+  "reviewed_at": "2026-10-26T22:30:31.123108+00:00",
+  "status": "PASS",
+  "changes_requested": [],
+  "task": "spin10-anomaly-concrete-refinement-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/spin10-anomaly-concrete-refinement-2026-10-26",
+  "base_commit": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+  "observed_head": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+  "source": {
+    "path": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+    "lines": 431
+  },
+  "validation_sha256": "30efcba44d42b98aab967049b2b2924fcaacdaf6c0a5146bbfc33c03c4dd0f41",
+  "report_sha256": "43963cdef3eda1ae5fc8138170bda7e66a36c121a0741cf711cf862ccdd5395e",
+  "outcome_sha256": "6529681b6c2c339fb404441dceafcd8fcc7ec36158105d21f1d62dc8af11c3cc",
+  "setup_followup_sha256": "11b60fed16b57995a37e24b6742ec48baf3f5df14ac5695a15a94200e2a1b382",
+  "review_method": [
+    "Read complete original and candidate module and exact source diff; read revised report, statement-refinement, outcome, scoped honesty results and build receipts.",
+    "Reviewed all mathematical source/API dependencies in the separately completed full 492-line Lie-action review and earlier spinor/irreducibility reviews; rechecked the actual current Spin10Model definition and unchanged GrandUnification consumer.",
+    "Read final raw output sections and complete printed closures; independently checked final source/proof-token equality across the comment correction.",
+    "Delegated exhaustive current/base-blob/config/pin/artifact/retention hashing to the read-only helper, reviewed its separate final receipt and bound it below. No source edits or builds in the author worktree."
+  ],
+  "mathematical_findings": [
+    "The explicit proposition quantifies both chiralities, actual complex dimension16, actual group Representation.IsIrreducible and the universal standard-real-so10 symmetric cubic trace. Its proof uses constructed declarations, not a recorded anomaly coefficient.",
+    "The former placeholder name is a theorem alias of the proved result and adds no premise or circular assumption. All original non-Spin declarations and proof bodies and the complete later tail remain byte-identical.",
+    "Actual normalized coordinate generators have quadratic trace -4 in both chiralities and are derivatives of actual chiral Spin rotation curves at t/2, excluding a zero-action or arbitrary disconnected Lie-action interpretation.",
+    "The scientific target is the documented specific chiral cubic anomaly. Replacing an inaccessible opaque proposition by these explicit data is a reviewed specification refinement, not a formal Lean equivalence to its former meaning. Names and syntactic theorem signatures are preserved while the proposition meaning becomes concrete.",
+    "The old documentation suggested weights/absence-of-cubic-invariant as a proof route. No theorem for every representation or global anomalies is claimed by the new specific chiral statement.",
+    "Correction independently verified: Spin10Model.lean:151 already defines `Spin10 : Type := EuclideanSpin.Spin 10`, with inherited reducible group/topology. No separate carrier-identification gap remains. Earlier reviewer/author caveat was stale and is explicitly superseded, not silently retained."
+  ],
+  "scope_limits": [
+    "No full canonical Spin manifold/tangent identification, branching theorem, all-representations anomaly safety or global-anomaly theorem is inferred.",
+    "GrandUnification recompilation verifies application compatibility and removes this named placeholder from that printed closure, but its other listed axioms remain. It is not a certificate of whole-consumer purity.",
+    "The public table coefficient and SU5 arithmetic remain bookkeeping, separately disclosed by the source and two informational scan findings.",
+    "Local candidate source replaces one named axiom declaration; no canonical remaining-count, integration, publication or exact-commit clean-replay claim is made."
+  ],
+  "evidence_verified": {
+    "baseline_base_blobs": 2661,
+    "unchanged_current_and_base_files": 2660,
+    "config_guard_files": 5,
+    "primary_inputs": 11,
+    "compiler_artifacts": 24,
+    "evidence_files": 13,
+    "clean_dependency_pins": 10,
+    "retained_attempts": 4,
+    "deterministic_gzip_roundtrips": 12,
+    "strict_guards": [
+      "Spin10SpinorAnomalyFreeHolds",
+      "anomaly_cancels_spin10_spinor",
+      "Spin10SpinorAnomalyFreeHolds.placeholder",
+      "spin10_anomaly_quadratic_control",
+      "spin10_anomaly_coordinate_derivative"
+    ],
+    "printed_closures": {
+      "anomaly_cancels_spin10_spinor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spin10SpinorAnomalyFreeHolds.placeholder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "spin10_anomaly_coordinate_derivative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "final_builds": [
+      {
+        "attempt": 3,
+        "jobs": 8308,
+        "seconds": 17.548,
+        "raw_sha256": "4b1a28e4ff705585594e408095583c897f4f16530ac22815b4e263019221d54e"
+      },
+      {
+        "attempt": 4,
+        "jobs": 8420,
+        "seconds": 52.345,
+        "raw_sha256": "10c36a905db8d29a09681ab2e86a08dd91f219a5df544852014ae2ea745b1d99"
+      }
+    ]
+  },
+  "diagnostic_limits": [
+    "Seven source line-length warnings in each log; no owned proof errors or PANIC.",
+    "Each final log retains five inherited native compiler PANIC messages from GeorgiGlashow; anomaly target has two Connection admission diagnostics, consumer has four including Soundness/Reconstruction. Exact raw attribution verified.",
+    "Five named closures are guarded strict standard-only; this does not erase inherited environment diagnostics or certify their unrelated native artifacts.",
+    "Both final targets are incremental private-cache wrapper builds on CPUs16-17 with noemit; not cache-free replay or external kernel verification."
+  ],
+  "scan_adjudication": [
+    "Two existing disclosed bookkeeping construction items; no undisclosed construction finding.",
+    "Other eight scans zero findings; conjunction independence is explicitly unaudited and not claimed."
+  ],
+  "preserved_history": [
+    "Attempts01/02 and their original source remain retained.",
+    "Initial setup remains historical and its current hash-bound setup-followup corrects the carrier caveat.",
+    "Earlier in-flight reviewer evidence remains separately preserved as superseded, not a final failure or acceptance."
+  ],
+  "supplementary_verification": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/spin10-refinement-review/supplementary-verification-final.json",
+    "sha256": "0444fcf9228090b7dbd0e203a23407d73af0ee23848b4d1715160c907ec4a464"
+  },
+  "following_steps": [
+    "Normal signed commit and fixed-SHA submission are separate author steps.",
+    "Integrator-owned full build, root guard and catalogue/downstream prose reconciliation remain explicit; preserve foreign ownership."
+  ]
+}

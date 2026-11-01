@@ -1,0 +1,315 @@
+{
+  "conditional-form": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.119647+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 9,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "stderr": ""
+  },
+  "axiom-discharge": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.127114+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.128711+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.091394+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "stderr": ""
+  },
+  "construction-tautology": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.249257+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/scan-input",
+      "undisclosed": [],
+      "disclosed": [
+        {
+          "name": "anomaly_cancels_su5",
+          "kind": "theorem",
+          "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/scan-input/AnomalyCancellation.lean",
+          "line": 239,
+          "closer": "simp-local",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 3,
+          "same_file_symbols": [
+            "anomaly_antifundamental.value",
+            "anomaly_antisymmetric",
+            "value"
+          ],
+          "same_dir_symbols": [],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 0,
+          "stipulation_span": 42,
+          "stipulation_symbol": "PhysProof.anomaly_antisymmetric",
+          "disclosed": true,
+          "disclosure_scope": "decl",
+          "disclosure_terms": [
+            "definitional",
+            "tautolog"
+          ],
+          "severity": "informational",
+          "opaque_computation": false,
+          "note": null,
+          "statement_preview": "anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0",
+          "proof_preview": "by simp [anomaly_antifundamental, anomaly_antisymmetric]",
+          "recommendation": "informational \u2014 disclosure already present"
+        },
+        {
+          "name": "example@328",
+          "kind": "example",
+          "file": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/scan-input/AnomalyCancellation.lean",
+          "line": 328,
+          "closer": "term-rfl",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 1,
+          "same_file_symbols": [
+            "anomaly_spin10_spinor16.value"
+          ],
+          "same_dir_symbols": [],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 0,
+          "stipulation_span": 3,
+          "stipulation_symbol": "PhysProof.anomaly_spin10_spinor16",
+          "disclosed": true,
+          "disclosure_scope": "decl",
+          "disclosure_terms": [
+            "by construction"
+          ],
+          "severity": "informational",
+          "opaque_computation": false,
+          "note": null,
+          "statement_preview": "anomaly_spin10_spinor16.value = 0",
+          "proof_preview": "rfl",
+          "recommendation": "informational \u2014 disclosure already present"
+        }
+      ],
+      "stats": {
+        "files_scanned": 1,
+        "proof_decls_scanned": 14,
+        "definitional_closures": 2,
+        "excluded_unfolding_lemma": 0,
+        "excluded_interface_lemma": 0,
+        "excluded_numeric_or_nonlocal": 0,
+        "excluded_low_locality": 0,
+        "suppressed": 0,
+        "by_closer": {
+          "simp-local": 1,
+          "term-rfl": 1
+        },
+        "interface_lemma_examples": [],
+        "undisclosed_count": 0,
+        "disclosed_count": 2,
+        "total_findings": 2,
+        "disclosed_ratio": 1.0,
+        "undisclosed_high": 0,
+        "undisclosed_by_scope_module_disclosed": 0,
+        "top_files": []
+      }
+    },
+    "stderr": ""
+  },
+  "phantom-enforcement": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.298696+00:00",
+      "root": "../../../.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/scan-input",
+      "findings": [],
+      "decorative_type_formers": [],
+      "stats": {
+        "files_scanned": 1,
+        "type_formers_found": 1,
+        "decorative_type_formers": 0,
+        "enforcement_claims_found": 0,
+        "claims_corroborated_by_rigid_type": 0,
+        "claims_unresolvable": 0,
+        "parse_failures": 0,
+        "parse_failures_typelike": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "informational": 0
+      }
+    },
+    "stderr": ""
+  },
+  "orphan-premise": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.350600+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/scan-input",
+      "findings": [],
+      "orphan_symbols": [],
+      "skipped_external": {
+        "distinct_symbols": 2,
+        "total_occurrences": 4,
+        "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
+        "top": [
+          [
+            "Bool",
+            2
+          ],
+          [
+            "Fin",
+            2
+          ]
+        ]
+      },
+      "data_alias_premises": {
+        "distinct_symbols": 0,
+        "total_occurrences": 0,
+        "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
+        "top": []
+      },
+      "placeholder_only_symbols": {
+        "count": 0,
+        "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
+        "symbols": []
+      },
+      "stats": {
+        "files_scanned": 1,
+        "declarations_parsed": 21,
+        "prop_valued_defs": 1,
+        "prop_def_unfoldings": 1,
+        "definition_sites": 7,
+        "producer_symbols": 4,
+        "theorems_with_premises": 2,
+        "suppressed_declarations": 0,
+        "data_alias_premises_skipped": 0,
+        "placeholder_only_symbols": 0,
+        "sorry_db_loaded": true,
+        "findings_total": 0,
+        "by_tier": {},
+        "by_severity": {},
+        "closed_unreachable": 0,
+        "done_and_unreachable": 0
+      }
+    },
+    "stderr": ""
+  },
+  "conjunct-dependence": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-26T22:26:22.340588+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-anomaly-refinement/scan-input",
+      "reading_guide": {
+        "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
+        "absence_note": "A conjunct with no independence witness is UNAUDITED, not redundant. Absence of a countermodel is not evidence of dependence.",
+        "gate_policy": "Advisory only. --gate fails closed on an empty scan and never on findings."
+      },
+      "predicates": [
+        {
+          "name": "Spin10SpinorAnomalyFreeHolds",
+          "file": "AnomalyCancellation.lean",
+          "line": 335,
+          "kind": "prop-def",
+          "advertised_arity": 3,
+          "top_level_arity": 3,
+          "binders_stripped": 1,
+          "conjunct_heads": [
+            "Module.finrank",
+            "Representation.IsIrreducible",
+            "Matrix.trace"
+          ],
+          "conjuncts": [
+            "Module.finrank \u2102 (EuclideanSpin10Spinor.chiral b) = 16",
+            "Representation.IsIrreducible (EuclideanSpin10Spinor.chiralRep b)",
+            "\u2200 A B C : EuclideanSpin10LieAction.So10, Matrix.trace (EuclideanSpin10LieAction.chiralMatrixAction b A * (EuclideanSpin10LieAction.chiralMatrixAction b B * Eucl"
+          ],
+          "independence_witnesses_found": [
+            {
+              "conjunct": 0,
+              "head": "Module.finrank",
+              "grade": "none",
+              "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+              "witness": null
+            },
+            {
+              "conjunct": 1,
+              "head": "Representation.IsIrreducible",
+              "grade": "none",
+              "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+              "witness": null
+            },
+            {
+              "conjunct": 2,
+              "head": "Matrix.trace",
+              "grade": "none",
+              "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+              "witness": null
+            }
+          ],
+          "witness_score": {
+            "all_but_one": 0,
+            "any_negation": 0,
+            "searchable_conjuncts": 3,
+            "not_applicable": 0,
+            "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+          },
+          "suspicious_pairs": [],
+          "evidence_strength": "weak"
+        }
+      ],
+      "theorem_conjunctions": [],
+      "instance_duplicates": [],
+      "stats": {
+        "files_scanned": 1,
+        "declarations_scanned": 16,
+        "predicates_with_arity_ge_3": 1,
+        "arity_earned": 0,
+        "arity_partially_earned": 0,
+        "arity_unaudited": 1,
+        "predicates_with_suspicious_pairs": 0,
+        "theorem_conjunctions_seen": 1,
+        "theorem_conjunctions_flagged": 0,
+        "instance_duplicate_components": 0,
+        "total_findings": 0
+      }
+    },
+    "stderr": ""
+  },
+  "conclusion-defeq-axiom": {
+    "findings": [],
+    "scanned": 9,
+    "axiom_count": 0
+  }
+}
