@@ -75,19 +75,30 @@ def strict_json(data):
         raise Failure('mismatch', 'malformed JSON: ' + str(exc)) from exc
 
 
-def bundle_hasher():
+def contract_module(name, script):
     # Reuse the producer's contract; importing does not run its main/build.
     # Suppress import bytecode writes outside this verifier's output directory.
     old = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
     try:
-        spec = importlib.util.spec_from_file_location('atlas_publication_contract',
-                                                     ROOT / 'scripts/build-proof-atlas.py')
+        spec = importlib.util.spec_from_file_location(name, ROOT / 'scripts' / script)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        return module.atlas_bundle_hash
+        return module
     finally:
         sys.dont_write_bytecode = old
+
+
+def bundle_hasher():
+    return contract_module('atlas_publication_contract', 'build-proof-atlas.py').atlas_bundle_hash
+
+
+def manifest_path():
+    # Only the v2 manifest is served; the unversioned v1 endpoint was retired on
+    # 2026-10-31, so a v1 reference has nothing left to verify against. The
+    # route comes from the contract mirror, which tests/atlas-format-roundtrip.mjs
+    # holds to dashboard/src/atlas/data/format.js.
+    return contract_module('atlas_format_contract', 'atlas_format.py').MANIFEST_PATH
 
 
 def manifest_contract(m):
@@ -95,7 +106,7 @@ def manifest_contract(m):
     if m.get('published') is False:
         raise Failure('missing', 'Atlas manifest is not published')
     require(m.get('schema') == 'proof-atlas-v1' and type(m.get('version')) is int
-            and m['version'] in (1, 2), 'unsupported manifest schema/version')
+            and m['version'] == 2, 'unsupported manifest schema/version')
     h = m.get('hash')
     require(isinstance(h, str) and re.fullmatch('[0-9a-f]{12}', h), 'invalid bundle hash')
     counts = m.get('counts')
@@ -277,7 +288,7 @@ def verify(directory, url, timeout=10, budget=90):
     def issue(path, status, message):
         receipt['issues'].append({'status': status, 'asset': path, 'message': message})
 
-    path = '/api/atlas/manifest' + ('/v2' if expected['version'] == 2 else '')
+    path = manifest_path()
     raw = get(path, MAX_MANIFEST, fresh=True)
     if raw is None:
         return finish(receipt)

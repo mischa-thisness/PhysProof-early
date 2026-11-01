@@ -20,6 +20,8 @@ SPEC = importlib.util.spec_from_file_location('atlas_publication', ROOT / 'scrip
 check = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(check)
 HASHER = check.bundle_hasher()
+MANIFEST = '/api/atlas/manifest/v2'
+RETIRED = '/api/atlas/manifest'  # the v1 endpoint, retired 2026-10-31
 
 
 class Publication(unittest.TestCase):
@@ -46,7 +48,7 @@ class Publication(unittest.TestCase):
             self.routes[path] = (200, {}, data)
             details.append({'region': s['region'], 'shard': 'd' + str(s['region']),
                             'url': path, 'bytes': len(data)})
-        self.manifest = {'schema': 'proof-atlas-v1', 'version': 1, 'hash': self.h,
+        self.manifest = {'schema': 'proof-atlas-v1', 'version': 2, 'hash': self.h,
                          'counts': {'regions': 2}, 'regions': [{'id': 0}, {'id': 1}],
                          'bin': {'url': '/api/atlas/bin/' + self.h, 'bytes': len(self.binary)},
                          'detail': details, 'sources': {'gitHead': 'fixture'}}
@@ -63,12 +65,12 @@ class Publication(unittest.TestCase):
             def do_GET(self):
                 path = self.path.split('?')[0]
                 case.requests.append((self.command, self.path, dict(self.headers)))
-                if path in ('/api/atlas/manifest', '/api/atlas/manifest/v2'):
+                if path == MANIFEST:
                     case.manifest_reads += 1
                 if case.delay:
                     time.sleep(case.delay)
                 status, headers, data = case.routes.get(path, (404, {}, b'absent'))
-                if case.final_manifest is not None and case.manifest_reads > 1 and path in ('/api/atlas/manifest', '/api/atlas/manifest/v2'):
+                if case.final_manifest is not None and case.manifest_reads > 1 and path == MANIFEST:
                     data = check.canonical(case.final_manifest)
                 self.send_response(status)
                 for key, value in headers.items():
@@ -91,7 +93,7 @@ class Publication(unittest.TestCase):
         self.url = 'http://127.0.0.1:' + str(self.server.server_port)
 
     def set_manifest(self, manifest):
-        self.routes['/api/atlas/manifest'] = (200, {}, check.canonical(manifest))
+        self.routes[MANIFEST] = (200, {}, check.canonical(manifest))
 
     def probe(self, status='mismatch', **kwargs):
         r = check.verify(self.directory, self.url, **kwargs)
@@ -106,27 +108,32 @@ class Publication(unittest.TestCase):
         self.assertTrue(all(len(p['sha256']) == 64 for p in r['verifierSources']))
         self.assertEqual(len(r['assets']), 5)
         self.assertEqual({x[0] for x in self.requests}, {'GET'})
-        manifests = [x for x in self.requests if x[1].startswith('/api/atlas/manifest')]
+        manifests = [x for x in self.requests if x[1].split('?')[0] == MANIFEST]
         self.assertEqual(len(manifests), 2)
         self.assertNotEqual(manifests[0][1], manifests[1][1])
         self.assertTrue(all(x[2]['Cache-Control'] == 'no-cache, no-store' for x in self.requests))
 
-    def test_v2_reference_uses_only_explicit_v2_manifest_endpoint(self):
-        self.manifest['version'] = 2
-        data = check.canonical(self.manifest)
-        (self.directory / 'manifest.json').write_bytes(data)
-        self.routes['/api/atlas/manifest/v2'] = (200, {}, data)
-        self.routes['/api/atlas/manifest'] = (200, {}, b'legacy endpoint must not be read')
+    def test_retired_v1_endpoint_is_never_read(self):
+        self.routes[RETIRED] = (200, {}, b'retired endpoint must not be read')
         self.probe('verified')
         paths = [r[1].split('?')[0] for r in self.requests]
-        self.assertEqual(paths.count('/api/atlas/manifest/v2'), 2)
-        self.assertNotIn('/api/atlas/manifest', paths)
+        self.assertEqual(paths.count(MANIFEST), 2)
+        self.assertNotIn(RETIRED, paths)
 
-    def test_unknown_reference_version_rejected_before_network(self):
-        self.manifest['version'] = 3
-        (self.directory / 'manifest.json').write_bytes(check.canonical(self.manifest))
-        self.probe('invalid_reference')
-        self.assertEqual(self.requests, [])
+    def test_v1_or_unknown_reference_version_rejected_before_network(self):
+        # Only v2 is served; a v1 reference has no endpoint left to match.
+        for version in (1, 3):
+            with self.subTest(version=version):
+                self.manifest['version'] = version
+                (self.directory / 'manifest.json').write_bytes(check.canonical(self.manifest))
+                self.probe('invalid_reference')
+                self.assertEqual(self.requests, [])
+
+    def test_v1_manifest_on_the_v2_endpoint_is_a_mismatch(self):
+        m = copy.deepcopy(self.manifest)
+        m['version'] = 1
+        self.set_manifest(m)
+        self.probe()
 
     def test_identity_and_gzipped_json_responses(self):
         self.routes[self.bin_path] = (200, {}, self.binary)
@@ -197,7 +204,7 @@ class Publication(unittest.TestCase):
                 m['detail'][1]['url'] = url
                 self.set_manifest(m)
                 self.probe()
-        self.assertTrue(all(p.startswith('/api/atlas/manifest') for _, p, _ in self.requests))
+        self.assertTrue(all(p.split('?')[0] == MANIFEST for _, p, _ in self.requests))
 
     def test_wrong_detail_label_or_region_or_schema(self):
         d = self.manifest['detail'][0]
@@ -211,7 +218,7 @@ class Publication(unittest.TestCase):
     def test_malformed_duplicate_key_nonfinite_and_nonobject_json(self):
         for data in (b'{', b'[]', b'{"hash":"a","hash":"b"}', b'{"n":NaN}', b'{"n":1e999}', b'\xff'):
             with self.subTest(data=data):
-                self.routes['/api/atlas/manifest'] = (200, {}, data)
+                self.routes[MANIFEST] = (200, {}, data)
                 self.probe()
 
     def test_gzip_corruption_truncation_trailer_and_unsupported_encoding(self):
@@ -267,7 +274,7 @@ class Publication(unittest.TestCase):
         fetch = check.Fetcher(self.url)
         fetch.total = check.MAX_TOTAL
         with self.assertRaisesRegex(check.Failure, 'total encoded'):
-            fetch.get('/api/atlas/manifest', check.MAX_MANIFEST)
+            fetch.get(MANIFEST, check.MAX_MANIFEST)
 
     def test_output_cannot_create_missing_reference_manifest(self):
         manifest = self.directory / 'manifest.json'
