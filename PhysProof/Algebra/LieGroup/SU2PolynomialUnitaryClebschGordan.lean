@@ -100,7 +100,7 @@ theorem coordinateInjection_equivariant (n m : ℕ) (r : Component n m) (U : SU2
     coordinateInjection n m r (normalizedAction (componentDegree n m r) U v) =
       (productMatrix n m U).mulVec (coordinateInjection n m r v) := by
   change productCoordinates n m (injection n m r _ _ (normalizedAction _ U v)) = _
-  rw [injection_equivariant]
+  rw [injection_equivariant n m r (component_le_left n m r) (component_le_right n m r) U v]
   exact productCoordinates_action n m U _
 
 /-- The actual rectangular injection intertwines both native action matrices. -/
@@ -124,7 +124,6 @@ theorem componentMatrix_adjoint_equivariant (n m : ℕ) (r : Component n m) (U :
   simp only [Matrix.conjTranspose_mul] at h
   have he := congrArg (fun A => normalizedMatrix (componentDegree n m r) U * A *
     productMatrix n m U) h
-  dsimp only at he
   rw [← Matrix.mul_assoc (normalizedMatrix (componentDegree n m r) U),
     normalizedMatrix_mul_conjTranspose, Matrix.one_mul] at he
   simpa only [Matrix.mul_assoc, productMatrix_conjTranspose_mul, Matrix.mul_one] using he
@@ -188,7 +187,7 @@ theorem selfGram_scalar (n m : ℕ) (r : Component n m) :
   intro v
   have he := congrArg (fun f => f.toLinearMap v) hc
   simpa [Representation.IntertwiningMap.algebraMap_apply,
-    Representation.IntertwiningMap.smul_apply, Matrix.toLin'_apply] using he.symm
+    Representation.IntertwiningMap.smul_apply, Matrix.toLin'_apply] using! he.symm
 
 /-- Every coefficient is the actual image of the specified normalized monomial vector. -/
 theorem componentMatrix_apply (n m : ℕ) (r : Component n m)
@@ -220,7 +219,7 @@ theorem componentGramScalar_pos (n m : ℕ) (r : Component n m) :
   apply SU2PolynomialIrreducibility.basisVector_ne_zero (componentDegree n m r) 0
   apply componentInjection_injective n m r
   apply (productCoordinates n m).injective
-  simpa only [map_zero] using he
+  simpa only [map_zero] using! he
 
 /-- The self-Gram scalar is the explicit positive real squared norm, not an arbitrary eigenvalue. -/
 theorem selfGram_eq (n m : ℕ) (r : Component n m) :
@@ -596,13 +595,12 @@ theorem right_scalar_coeff (n : ℕ) (i k : Fin (n + 1)) :
 
 /-- The zero-degree unit vector remains the nonzero scalar tensor with coefficient one. -/
 theorem zero_degree_coeff : cgMatrix 0 0 (0, 0) ⟨0, 0⟩ = 1 := by
-  simp [right_scalar_coeff]
+  exact (right_scalar_coeff 0 0 0).trans (by simp)
 
 /-- Raw triplet injection is not isometric: its highest column has squared norm four. -/
 theorem raw_triplet_not_isometric : crossGram 1 1 0 0 ≠ 1 := by
   intro h
   have he := congrArg (fun A => A 0 0) h
-  dsimp only at he
   rw [selfGram_zero_entry, fundamental_triplet_gram] at he
   norm_num at he
 
