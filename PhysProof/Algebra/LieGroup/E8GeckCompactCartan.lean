@@ -41,10 +41,10 @@ def embedding : Cartan →ₗ⁅ℝ⁆ Compact where
   toFun h := element 0 h skewAlgebra.zero_mem (cartan_dagger_fixed h.property)
   map_add' h k := by
     apply Subtype.ext
-    simpa only [zero_add] using block_add 0 h 0 k
+    simpa only [zero_add] using! block_add 0 h 0 k
   map_smul' t h := by
     apply Subtype.ext
-    simpa only [smul_zero] using block_smul t 0 h
+    simpa only [smul_zero] using! block_smul t 0 h
   map_lie' {h k} := by
     have hz : ⁅h,k⁆ = 0 := trivial_lie_zero Cartan Cartan h k
     apply Subtype.ext
@@ -254,7 +254,7 @@ theorem continuous_cartanExp : Continuous cartanExp := by
       (innerEquiv (cartanLinear a))))
     simp only [continuousOperator_inner]
     exact NormedSpace.exp_continuous.comp
-      ((adjointOperator.continuous.comp cartanContinuous.continuous).const_smul (-1))
+      ((adjointOperator.continuous.comp cartanContinuous.continuous).fun_const_smul (-1))
 
 /-- A faithful eight-dimensional infinitesimal family in the actual operator space. -/
 def infinitesimal : (Fin 8 → ℝ) →L[ℝ] Space →L[ℝ] Space :=
@@ -296,7 +296,7 @@ theorem cartanExp_derivative :
   have he : (fun a => (cartanExp a).val.val.val) =
       fun a => NormedSpace.exp (infinitesimal a) := funext cartanExp_operator
   rw [he]
-  simpa only [map_zero] using h
+  simpa only [map_zero] using! h
 
 theorem infinitesimal_dimension : Module.finrank ℝ infinitesimal.toLinearMap.range = 8 := by
   rw [LinearMap.finrank_range_of_inj infinitesimal_injective]
@@ -327,7 +327,7 @@ private theorem exponential_rotation (D : Derivation) (x y : Space) (a : ℝ)
       (fun r => Real.cos (a*r) • x + Real.sin (a*r) • y)
       (D (Real.cos (a*s) • x + Real.sin (a*s) • y)) s := by
     have ha := (hasDerivAt_id s).const_mul a
-    convert (ha.cos.smul_const x).add (ha.sin.smul_const y) using 1
+    convert! (ha.cos.smul_const x).add (ha.sin.smul_const y) using 1
     rw [map_add, map_smul, map_smul, hx, hy]
     simp only [id_eq, mul_one]
     module
@@ -354,7 +354,7 @@ theorem rotation_skew (i j : base.support) (t : ℝ) :
     rw [innerEquiv_apply]
     rw [← toCompact.symm.map_lie, bracket_symmetric, map_smul]
   have h := congrArg toCompact (exponential_rotation D _ _ _ hx hy t)
-  simpa only [map_add, map_smul, toCompact.apply_symm_apply] using h
+  simpa only [map_add, map_smul, toCompact.apply_symm_apply] using! h
 
 
 theorem rotation_symmetric (i j : base.support) (t : ℝ) :
@@ -375,7 +375,7 @@ theorem rotation_symmetric (i j : base.support) (t : ℝ) :
     rw [lie_neg, ← toCompact.symm.map_lie, bracket_skew, map_smul, neg_smul]
   have h := congrArg toCompact (exponential_rotation D _ _ _ hx hy t)
   simpa only [map_add, map_smul, map_neg, toCompact.apply_symm_apply, smul_neg,
-    sub_eq_add_neg] using h
+    sub_eq_add_neg] using! h
 
 /-- Every actual Cartan vector is fixed by every Cartan exponential. -/
 theorem cartanAction_fixes (h k : Cartan) (t : ℝ) :
@@ -437,7 +437,7 @@ theorem orthogonal_plane_control (t : ℝ) :
     cartanAction (generators.h' (baseIndex 1)) t
       (compactSkewGenerator (baseIndex 0)) = compactSkewGenerator (baseIndex 0) := by
   rw [rotation_skew, actual_cartan_matrix]
-  norm_num [CartanMatrix.E₈]
+  norm_num [CartanMatrix.E_eight_eq]
 
 #check embedding
 #check compactCartan_isCartan
