@@ -16,6 +16,9 @@
 #   "paper_count": 42,
 #   "markdown": "# Full report markdown..."
 # }
+#
+# Exit status: 0 when the dashboard accepts the reports or when the dashboard
+# is not configured (skipped); 1 when the push fails.
 
 set -euo pipefail
 
@@ -60,7 +63,11 @@ fi
 echo "-> Pushing ${#FILES[@]} report(s) to dashboard..."
 
 # Build bulk payload (replace mode: dashboard index will match local docs/reports/)
-PAYLOAD=$(python3 -c "
+# into an owner-only file: as a single curl argument it failed with E2BIG
+# once it passed 128 KiB.
+PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-reports-XXXXXX)
+trap "rm -f '$PAYLOAD_FILE'" EXIT
+python3 -c "
 import json, sys
 
 reports = []
@@ -75,13 +82,16 @@ for path in sys.argv[1:]:
         print(f'  Warning: skipping {path}: {e}', file=sys.stderr)
 
 print(json.dumps({'reports': reports, 'replace': True}))
-" "${FILES[@]}")
+" "${FILES[@]}" > "$PAYLOAD_FILE"
 
-# Push
-RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/reports" \
+# Push. The sync key goes via stdin (`-H @-`), never as a literal -H argument
+# (push-dashboard.sh); the timeouts keep a wedged connection from hanging
+# `make docs`.
+RESPONSE=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/reports" \
+    --connect-timeout 10 --max-time 60 \
     -H "Content-Type: application/json" \
-    -H "X-Sync-Key: ${SYNC_KEY}" \
-    -d "$PAYLOAD" 2>/dev/null || echo -e "\n000")
+    -H @- \
+    -d "@${PAYLOAD_FILE}" 2>/dev/null || echo -e "\n000")
 
 HTTP_CODE=$(echo "$RESPONSE" | tail -1)
 
@@ -89,5 +99,6 @@ if [ "$HTTP_CODE" = "200" ]; then
     echo "  ✅ Pushed ${#FILES[@]} report(s) to dashboard"
 else
     BODY=$(echo "$RESPONSE" | head -1)
-    echo "  ❌ Report push failed (HTTP $HTTP_CODE): $BODY"
+    echo "  ❌ Report push failed (HTTP $HTTP_CODE): $BODY" >&2
+    exit 1
 fi

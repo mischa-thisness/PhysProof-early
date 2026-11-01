@@ -969,14 +969,6 @@ class Checker:
                 vals.append(p["confidence"])
         return {"mean": (sum(vals) / len(vals)) if vals else None, "n": len(vals)}
 
-    def derive_roadmap_inputs(self):
-        if not self.fresh:
-            raise Instrument("roadmap_inputs needs the fresh sandbox")
-        md = self.fresh.text("ROADMAP.md")
-        return {"roadmap": {"schema_version": 1, "source": "sync", "markdown": md, "revision": self.head,
-                            "uncommitted": None, "synced_at": None},
-                "continuity": self.fresh.store(".session-continuity.json")}
-
     # ── transforms ──
     def transform(self, name, value):
         if value is MISSING or name in (None, "identity"):
@@ -1023,11 +1015,6 @@ class Checker:
             if not isinstance(value, dict):
                 return MISSING
             return self.render_progress(value)
-        if name == "roadmap_tally":
-            if not isinstance(value, dict) or any(v is MISSING for v in value.values()):
-                return MISSING
-            r = self.render_roadmap(value["roadmap"], value["continuity"])
-            return {"tally": r["tally"], "badges": r["badges"]}
         raise Instrument(f"manifest names unknown transform '{name}'")
 
     def render_progress(self, report):
