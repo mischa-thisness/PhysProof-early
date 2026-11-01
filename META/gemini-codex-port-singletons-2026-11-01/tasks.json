@@ -1,0 +1,43 @@
+{
+ "read_at_utc": "2026-11-01T03:33:11Z",
+ "source": "python3 scripts/coordination.py status",
+ "codex_tasks": [
+  {
+   "task": "page-wootters-finite-hamiltonian-2026-10-26",
+   "owner": "Codex finite Page-Wootters worker",
+   "state": "submitted",
+   "branch": "codex/page-wootters-finite-hamiltonian-2026-10-26",
+   "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+   "head": "bf6c021dd14de71fdeee775505fb11263f5a3c7c",
+   "tree": "240079d6ac98245af41675bd35de9d96fdd80bb0",
+   "scopes": [
+    "META/page-wootters-finite-hamiltonian-2026-10-26",
+    "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26",
+   "evidence_paths": [
+    "META/page-wootters-finite-hamiltonian-2026-10-26/validation.json"
+   ]
+  },
+  {
+   "task": "wilson-gauge-averaging-2026-10-26",
+   "owner": "Codex Wilson gauge averaging worker",
+   "state": "submitted",
+   "branch": "codex/wilson-gauge-averaging-2026-10-26",
+   "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+   "head": "f1746134dca2283ec8248ad49f6fa678ac219d52",
+   "tree": "8bf90bb1cd8a7e41528abdd8f0a923d8b4cd880e",
+   "scopes": [
+    "META/wilson-gauge-averaging-2026-10-26",
+    "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean"
+   ],
+   "dependencies": [],
+   "worktree": "/home/mischa/projects/PhysProof-worktrees/wilson-gauge-averaging-2026-10-26",
+   "evidence_paths": [
+    "META/wilson-gauge-averaging-2026-10-26/validation.json",
+    "META/wilson-gauge-averaging-2026-10-26/peer-review.json"
+   ]
+  }
+ ]
+}

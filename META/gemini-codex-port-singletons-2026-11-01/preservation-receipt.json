@@ -1,0 +1,172 @@
+{
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/objective-visvesvaraya-a9b761",
+ "original_revision": "5bbe7080f75e11a36e0f605ca915124c7639a4f1",
+ "ported_dump": "dump-rc2-ported.jsonl",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "modules": {
+  "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging": {
+   "source_sha256": "85b2d35586f3fb545622ca01a3e551a9b4cbbcb08f590e6dab450ae32658695b",
+   "original_sha256": "37e2cbdf905ce8dabf51b35c24908f589a3f181a2dd4f2eda7334f6058b8cf16",
+   "source_identical": false,
+   "declarations": {
+    "ported": 28,
+    "rc2_original": 28,
+    "v430": 28,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.WilsonGaugeAveraging.continuous_gaugeAverage"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 26,
+   "header_diffs": [],
+   "guards": {
+    "original": 26,
+    "ported": 26,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  },
+  "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian": {
+   "source_sha256": "f16c0f25d117e1c265bb5bf96417928b9fda7ec923645de994f63546738f7f16",
+   "original_sha256": "b55a2a230bb496da6e30bc42ff23e0e443565f4b574118805ca17cc192d65418",
+   "source_identical": false,
+   "declarations": {
+    "ported": 69,
+    "rc2_original": 69,
+    "v430": 69,
+    "main": 0
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "data_value_changed_vs_rc2_original": [],
+   "data_changed_beyond_proofs": [],
+   "data_changed_where_rc2_original_value_had_sorry": [],
+   "rc2_original_value_had_sorry": [
+    "PhysProof.Quantum.PageWoottersFiniteHamiltonian.evolution_unitary"
+   ],
+   "ported_value_has_sorry": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "added_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "main_declarations_missing": [],
+   "main_type_hash_changed": [],
+   "main_kind_or_value_changed": [],
+   "main_declarations_added": [],
+   "declaration_headers_identical": true,
+   "declaration_header_count": 53,
+   "header_diffs": [],
+   "guards": {
+    "original": 53,
+    "ported": 53,
+    "same_set": true,
+    "lines_byte_identical": true
+   },
+   "print_axioms": {
+    "original": 13,
+    "ported": 13,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "opaque": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "skipKernelTC": [
+     0,
+     0
+    ],
+    "maxHeartbeats": [
+     0,
+     0
+    ]
+   },
+   "v430_dump_available": true,
+   "pp_types_identical_to_v430": true,
+   "preserved": true
+  }
+ },
+ "all_preserved": true
+}

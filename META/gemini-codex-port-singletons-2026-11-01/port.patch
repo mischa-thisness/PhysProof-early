@@ -1,0 +1,45 @@
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean b/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean
+index 26b189a1d..c94d21db5 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean
+@@ -81,7 +81,7 @@ theorem continuous_gaugeAverage {F : ConfigSpace N (Edge d L) → ℝ}
+       exact (((continuous_apply e.1).comp continuous_snd).mul
+         ((continuous_apply e).comp continuous_fst)).mul
+           (((continuous_apply (shift e.1 e.2)).comp continuous_snd).inv)
+-  simpa only [gaugeAverage, Measure.restrict_univ] using
++  simpa only [gaugeAverage, Measure.restrict_univ] using!
+     (continuous_parametric_integral_of_continuous
+       (μ := configMeasure N (Site d L)) hc isCompact_univ)
+ 
+diff --git a/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean b/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean
+index ea7129f41..bd3ffbc56 100644
+--- a/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean
++++ b/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean
+@@ -92,9 +92,15 @@ theorem evolution_unitary (H : Matrix C C ℂ) (hH : H.IsHermitian) (t : ℝ) :
+     rw [Matrix.conjTranspose_smul, hH.eq]
+     simp only [neg_mul, star_neg, star_mul', RCLike.star_def, conj_ofReal, conj_I,
+       mul_neg, neg_neg, neg_smul]
+-    ext i j
+-    simp
+-  exact Unitary.mem_iff.mp (NormedSpace.exp_mem_unitary_of_mem_skewAdjoint hskew)
++  have hX : ((-(t : ℂ) * Complex.I) • H)ᴴ = -((-(t : ℂ) * Complex.I) • H) :=
++    skewAdjoint.mem_iff.mp hskew
++  have hc : Commute ((-(t : ℂ) * Complex.I) • H) ((-(t : ℂ) * Complex.I) • H) :=
++    Commute.refl _
++  unfold evolution
++  rw [← Matrix.exp_conjTranspose, hX, ← Matrix.exp_add_of_commute _ _ hc.neg_left,
++    ← Matrix.exp_add_of_commute _ _ hc.neg_right, neg_add_cancel, add_neg_cancel,
++    NormedSpace.exp_zero]
++  exact ⟨rfl, rfl⟩
+ 
+ /-- The clock bra changes the exponential sign before the constraint transfers
+ it to the system ket. System Hermiticity is not needed for this algebraic identity. -/
+@@ -370,8 +376,6 @@ theorem example_total_generator_nonzero :
+   have he := congrArg (fun f => f (!![0, 0; 0, 0; 1, 0] : Matrix (Fin 3) (Fin 2) ℂ) 2 0) h
+   norm_num [exampleClockH, exampleSystemH, Matrix.diagonal_transpose,
+     Matrix.vecMul, dotProduct, Fin.sum_univ_succ] at he
+-  change (0 : ℂ) * 1 + 1 = 0 at he
+-  norm_num at he
+ 
+ /-- Initial conditioning has probability one half, with no normalized-state premise. -/
+ theorem example_conditioned_zero : conditioned exampleState exampleClock = ![1/2, 1/2] := by

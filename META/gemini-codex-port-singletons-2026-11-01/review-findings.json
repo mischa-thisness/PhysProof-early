@@ -1,0 +1,37 @@
+{
+ "port_edits": [
+  {
+   "module": "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
+   "declaration": "evolution_unitary",
+   "edit": "Inside `hskew`: deleted the trailing `ext i j` / `simp`, because the existing `simp only [...]` now closes the goal. Replaced the final `exact Unitary.mem_iff.mp (NormedSpace.exp_mem_unitary_of_mem_skewAdjoint hskew)` with a direct computation: `have hX := skewAdjoint.mem_iff.mp hskew`, `have hc : Commute X X := Commute.refl _`, `unfold evolution`, then `rw [← Matrix.exp_conjTranspose, hX, ← Matrix.exp_add_of_commute _ _ hc.neg_left, ← Matrix.exp_add_of_commute _ _ hc.neg_right, neg_add_cancel, add_neg_cancel, NormedSpace.exp_zero]` and `exact ⟨rfl, rfl⟩`.",
+   "cause": "(1) 'No goals to be solved' at `ext i j`: RC2 simp closes the skew-adjointness goal with the existing lemma set. (2) 'failed to synthesize ContinuousStar (Matrix C C ℂ)'. The file has `open scoped Matrix.Norms.Operator`, so `NormedSpace.exp_mem_unitary_of_mem_skewAdjoint` (Mathlib/Analysis/Normed/Algebra/Exponential.lean:540) takes its topology from the linfty-operator NormedRing (Mathlib/Analysis/Matrix/Normed.lean:497-509). The only Matrix ContinuousStar instance is for the product topology (Mathlib/Topology/Instances/Matrix.lean:127), and RC2 no longer unifies the two at instance transparency. Mathlib's own Matrix exp lemmas now need `set_option backward.isDefEq.respectTransparency false` (Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean:127-177); I did not use that option. `evolution` itself is elaborated with the product topology `instTopologicalSpaceMatrix` (checked with pp.explicit). So the new proof uses the product-topology lemmas Matrix.exp_conjTranspose (MatrixExponential.lean:93) and Matrix.exp_add_of_commute (MatrixExponential.lean:128).",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
+   "declaration": "example_total_generator_nonzero",
+   "edit": "Deleted the last two lines `change (0 : ℂ) * 1 + 1 = 0 at he` and `norm_num at he`",
+   "cause": "'No goals to be solved' at the `change`. On RC2 the preceding `norm_num [exampleClockH, exampleSystemH, ...] at he` already reduces `he` to False and closes the goal.",
+   "header_touched": false
+  },
+  {
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging",
+   "declaration": "continuous_gaugeAverage",
+   "edit": "`simpa only [gaugeAverage, Measure.restrict_univ] using (...)` -> `... using! (...)` (simp set and term unchanged)",
+   "cause": "The RC2 reducible-transparency simpa close (Init/Tactics.lean:816-831). The goal `Continuous (gaugeAverage F)` (unapplied def, not unfolded by simp only) differs from the term's `Continuous fun x ↦ ∫ y, F (siteGauge y x) ∂configMeasure N (Site d L)` only by delta.",
+   "header_touched": false
+  }
+ ],
+ "codex_original_audit_findings": [
+  {
+   "severity": "minor",
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean",
+   "line": 248,
+   "declaration": "control_affine_noninvariant",
+   "task": "wilson-gauge-averaging-2026-10-26",
+   "summary": "The report says this leaf 'directly corrects' the overbroad Elitzur docstring in SymmetryBreaking.lean, but that docstring is unchanged and still asserts the false claim.",
+   "evidence": "In `git show 5bbe7080f:PhysProof/Physics/GUT/SymmetryBreaking.lean`, lines 37-38 and 672-677 still say 'the expectation value of any gauge-non-invariant operator is ... exactly zero'. control_affine_noninvariant (and the earlier WilsonOpenPathSelection) formally refutes that informal sentence: 1+openPathTrace is gauge-dependent and has mean 1. The report's 'No original declaration ... was changed' is accurate. 'Directly corrects' is not: the false docstring remains in the tree, and the file's owner needs to edit it separately."
+  }
+ ],
+ "port_verifier_findings": []
+}
