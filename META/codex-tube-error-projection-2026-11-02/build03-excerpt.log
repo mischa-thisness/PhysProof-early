@@ -1,0 +1,55 @@
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:37:0: PhysProof.FreeScalarTubeErrorProjection.feasibleImages (m : ℝ) (hm : 0 < m) (K : ℝ) (n : ℕ) : Set (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:243:0: PhysProof.FreeScalarTubeErrorProjection.bestError_eq_infDist (m : ℝ) (hm : 0 < m) (D : Op m hm) (K : ℝ) (hK : 0 ≤ K)
+  (n : ℕ) : bestError m hm D K n = Metric.infDist (D (vacuum (OneParticleSpace m hm))) (feasibleImages m hm K n)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:244:0: PhysProof.FreeScalarTubeErrorProjection.existsUnique_closest_vacuum_image (m : ℝ) (hm : 0 < m) (D : Op m hm) (K : ℝ)
+  (hK : 0 ≤ K) (n : ℕ) :
+  ∃! v, v ∈ closure (feasibleImages m hm K n) ∧ ‖v - D (vacuum (OneParticleSpace m hm))‖ = bestError m hm D K n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:245:0: PhysProof.FreeScalarTubeErrorProjection.closest_vacuum_image_pythagorean (m : ℝ) (hm : 0 < m) (D : Op m hm) (K : ℝ)
+  (hK : 0 ≤ K) (n : ℕ) {p v : ScalarFockSpace m hm} (hp_mem : p ∈ closure (feasibleImages m hm K n))
+  (hv : v ∈ closure (feasibleImages m hm K n)) (hp : ‖p - D (vacuum (OneParticleSpace m hm))‖ = bestError m hm D K n) :
+  bestError m hm D K n ^ 2 + ‖v - p‖ ^ 2 ≤ ‖v - D (vacuum (OneParticleSpace m hm))‖ ^ 2
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:246:0: PhysProof.FreeScalarTubeErrorProjection.bestError_eq_zero_iff_vacuum_mem_closure (m : ℝ) (hm : 0 < m) (D : Op m hm)
+  (K : ℝ) (hK : 0 ≤ K) (n : ℕ) :
+  bestError m hm D K n = 0 ↔ D (vacuum (OneParticleSpace m hm)) ∈ closure (feasibleImages m hm K n)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:285:0: 'PhysProof.FreeScalarTubeErrorProjection.feasibleImages' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:286:0: 'PhysProof.FreeScalarTubeErrorProjection.zero_mem_feasibleImages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:287:0: 'PhysProof.FreeScalarTubeErrorProjection.feasibleImages_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:288:0: 'PhysProof.FreeScalarTubeErrorProjection.feasibleImages_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:289:0: 'PhysProof.FreeScalarTubeErrorProjection.errorSet_eq_dist_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:290:0: 'PhysProof.FreeScalarTubeErrorProjection.bestError_eq_infDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:291:0: 'PhysProof.FreeScalarTubeErrorProjection.existsUnique_closest_vacuum_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:292:0: 'PhysProof.FreeScalarTubeErrorProjection.closest_vacuum_image_pythagorean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:293:0: 'PhysProof.FreeScalarTubeErrorProjection.bestError_eq_zero_iff_vacuum_mem_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:294:0: 'PhysProof.FreeScalarTubeErrorProjection.feasibleImages_zero_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:295:0: 'PhysProof.FreeScalarTubeErrorProjection.zero_budget_closest_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:296:0: 'PhysProof.FreeScalarTubeErrorProjection.zero_target_closest_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:297:0: 'PhysProof.FreeScalarTubeErrorProjection.vacuum_mem_feasibleImages_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean:298:0: 'PhysProof.FreeScalarTubeErrorProjection.identity_closest_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18485/18485] Ran PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection:irArts
+Build completed successfully (18485 jobs).
