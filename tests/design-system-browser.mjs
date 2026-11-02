@@ -131,6 +131,8 @@ try {
     await page.waitForSelector('#cmdk-input', { visible:true });
     await page.keyboard.press('Escape');
     await page.waitForSelector('#cmdk-input', { hidden:true });
+    await page.click('#graph-options-toggle');
+    check(await page.$eval('#graph-options-toggle', e => e.getAttribute('aria-expanded') === 'true'), 'Graph Options disclosure state not exposed');
     await page.click('.graph-controls button[onclick*="onlyFrontier"]');
     check(await page.$eval('.graph-controls button[onclick*="onlyFrontier"]',e=>e.getAttribute('aria-pressed')==='true'),'Graph filter state not exposed');
     await page.setViewport({ width:390, height:844 });

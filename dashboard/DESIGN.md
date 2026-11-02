@@ -91,13 +91,17 @@ after fonts load. Keep those invalidation rules explicit when adding effects.
 
 ## Layout and interactions
 
-The header has an identity/navigation row and a full-width evidence strip.
-Desktop keeps the complete metric set in four labeled groups: Proof & evidence,
-Structure & resources, Integrity, and Research record. Phone and tablet use an
-explicit “more” disclosure; its expanded metrics scroll within a bounded panel.
-Phone keeps the five navigation destinations. The compact Progress summary
-still states when a review is stale or a refresh failed; its accessible name
-retains the full account.
+The masthead places Progress latest between the brand/alffa mark and primary
+navigation. It combines the latest recorded Pulse and session outcome, with a
+recorded timestamp and visible evidence warnings; its accessible name retains
+the full account, snapshot time and proof-review status. A recent event does not
+renew an older review. Phone keeps the five navigation destinations.
+
+The full-width evidence strip occupies at most two metric lines when collapsed.
+Lower-priority metrics hide as space narrows; short landscape uses one line.
+**All stats** opens a bounded, scrolling popover without growing the header. The
+complete set remains available in four labelled groups: Proof & evidence,
+Structure & resources, Integrity, and Research record.
 
 At 599px and below, bottom navigation and a single-column reading layout
 apply. At 600–1023px, tablet navigation and the Live segmented control apply.
@@ -107,6 +111,22 @@ screen. Short landscape viewports retain the compact header rules.
 #content is the one scrolling container on phone and tablet. Desktop panels
 retain min-height: 0 so scrollable content can shrink inside the workspace.
 Dialogs and drawers contain their own scrolling.
+
+Live starts with full-width telemetry above its journal, recorded activity,
+Context and heartbeat frames. Four instruments show observed Lean builds, CPU,
+available RAM and drive I/O, with time-scaled history and a details disclosure.
+The retained history is the latest 60 observations: show the actual window and
+missing-data gaps, never a fabricated fixed duration. Stale observations remain
+historical, and compiler activity does not establish a completed build. Drive
+capacity describes the project's filesystem and appears only when an adopted
+collector supplies it; host-wide I/O does not imply capacity. Responsive layouts
+compress secondary notes and charts to keep the research frames usable.
+
+The standalone Pulse banner, default session/investigation toolbar, reader-focus
+button, journal focus buttons and Live Art Gallery buttons are removed. Existing
+session/investigation/reader links retain their context and a **Show all
+activity** reset. Inline authored artwork and RSS remain available; the Graph
+gallery remains a separate entry point.
 
 The primary navigation has outlined controls. Search is one button opening the
 shared declaration/file/route palette, with trapped keyboard focus and return
@@ -119,8 +139,9 @@ One Escape closes one layer, the one opened last (the palette included),
 whatever the DOM order. Focus returns to the trigger, or into the dialog left
 open when the trigger lies outside it. Rebuilding the header, the evidence
 strip or the footer (data refreshes, back/forward navigation, tier changes)
-keeps keyboard focus where it was, and an open phone “more” panel stays open. The evidence strip is a labelled group, not a live region, so
-refreshes are not announced. The alffa mark, the Strachey “···” and the footer
+keeps keyboard focus where it was, and the All stats disclosure stays open.
+The evidence strip is a labelled group, not a live region, so refreshes are not
+announced. The alffa mark, the Strachey “···” and the footer
 Wheeler quote are keyboard buttons with aria-expanded; Escape closes the
 Strachey quote. The artwork gallery is a modal dialog: focus moves in, Tab
 wraps inside it, and Escape returns focus to the control that opened it.
@@ -130,8 +151,17 @@ essays, milestone proof stories, and reading tools. Counts and descriptions
 derive from the shared navigation catalogs; a story already in the essay
 collection is not repeated. Section anchors survive reload and receive focus.
 
-Every selected graph lens/filter exposes aria-pressed; route links expose
-aria-current where appropriate. Keyboard focus uses a visible teal outline.
+Graph and compact List share labelled Group/Color selects, search and a count
+from the same lens inventory and matching predicates. Options discloses
+secondary filters and overlays; its button exposes aria-expanded, and toggles
+expose aria-pressed. Search and all active filters combine: unmatched SVG cards
+fade and unmatched List rows are omitted. Reset filters preserves grouping and
+overlays; filter/search state survives shared URLs. Graph-only options hide in
+compact List mode. The empty inspector keeps Surprise Me and curated paths in
+a vertical layout without the fox/hedgehog graphic or decorative Stickbug button.
+
+Route links expose aria-current where appropriate. Keyboard focus uses a
+visible teal outline.
 Reduced-motion preferences shorten transitions and stop decorative animation.
 Touch controls use the existing 44px tier rules. Disabled, missing, stale,
 failed, and unknown evidence remain separate states. The document dialogs
@@ -149,6 +179,10 @@ Run `node scripts/validate-dashboard-js.js` (the source gate; no build
 needed), build, then run the existing smoke, header-metric, Progress, Roadmap,
 and Live continuity checks. Inspect actual screenshots; a successful build
 does not establish a usable layout.
+
+`node tests/graph-controls-audit.mjs --integrated` checks shared filter/search
+semantics and control wiring; `node tests/graph-permalink.mjs` checks navigation
+and permalink behavior. Keep both SVG and compact List in responsive reviews.
 
     node tests/design-system-browser.mjs --url URL --all
 

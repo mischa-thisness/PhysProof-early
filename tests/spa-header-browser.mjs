@@ -65,7 +65,8 @@ try {
   assert.deepEqual(await documentListeners(), before, '20 header re-renders add no document listeners');
 
   const strachey = () => page.evaluate(() => ({ shown: !!document.querySelector('#strachey-tooltip.visible'), flag: stracheyVisible }));
-  await page.click('.strachey-dots');
+  assert.equal(await page.$eval('.pp-subtitle', e => getComputedStyle(e).display), 'none', 'compact masthead hides its secondary subtitle');
+  await page.evaluate(() => document.querySelector('.strachey-dots').click());
   assert.deepEqual(await strachey(), { shown: true, flag: true }, 'the Strachey quote opens');
   await page.mouse.click(700, 650);
   assert.deepEqual(await strachey(), { shown: false, flag: false }, 'a click elsewhere closes it');
@@ -78,7 +79,12 @@ try {
   await page.click('#footer .wheeler-quote-wrap');
   assert.equal(await wheeler(), false, 'after a header re-render the quote still closes it');
 
-  await page.click('#heartbeats-panel button[title*="Artwork Gallery"]');
+  assert.equal(await page.$('.sc-live button[title*="Artwork Gallery"]'), null, 'Live gallery buttons stay removed');
+  await page.evaluate(() => navigateTo('graph'));
+  await page.waitForSelector('.living-lighthouse button[onclick="openSessionArtGallery()"]');
+  const galleryTrigger = '.living-lighthouse button[onclick="openSessionArtGallery()"]';
+  const triggerTitle = await page.$eval(galleryTrigger, e => e.getAttribute('title'));
+  await page.click(galleryTrigger);
   await page.waitForSelector('#art-lightbox-backdrop .art-lightbox-stage svg', { timeout: 15000 });
   const gallery = await page.evaluate(() => {
     const b = document.getElementById('art-lightbox-backdrop');
@@ -104,7 +110,7 @@ try {
     return { inGallery: !!a.closest('#art-lightbox-backdrop'), control: a.id || a.getAttribute('onclick') || a.tagName,
       counter: ((document.getElementById('art-lightbox-backdrop') || { textContent: '' }).textContent.match(/\((\d+) \/ \d+\)/) || [])[1] }; });
   await page.evaluate(() => closeSessionArtGallery());
-  await page.focus('#heartbeats-panel button[title*="Artwork Gallery"]');
+  await page.focus(galleryTrigger);
   await page.keyboard.press('Enter');
   await page.waitForSelector('#art-lightbox-backdrop .art-lightbox-stage svg');
   assert.deepEqual(await where(), { inGallery: true, control: 'stepSessionArtGallery(-1)', counter: '1' }, 'opening the gallery moves focus into it');
@@ -117,9 +123,10 @@ try {
   assert.equal((await where()).control, 'stepSessionArtGallery(-1)', 'and Tab from the last wraps to the first');
   await page.keyboard.press('Escape');
   assert.deepEqual(await page.evaluate(() => ({ open: !!document.getElementById('art-lightbox-backdrop'), focus: document.activeElement.getAttribute('title') })),
-    { open: false, focus: 'Open Session & Heartbeat Artwork Gallery' }, 'Escape closes it and focus returns to its trigger');
+    { open: false, focus: triggerTitle }, 'Escape closes it and focus returns to its trigger');
 
   // An older journal's artwork, fetched with the journal when it is expanded.
+  await page.evaluate(() => navigateTo('live'));
   await page.waitForSelector('#je-900', { timeout: 20000 });
   await page.evaluate(() => { if (!document.getElementById('je-900').classList.contains('open')) toggleJournal('900'); });
   await page.waitForSelector('#je-900 .sc-journal-artwork-stage', { visible: true, timeout: 20000 });

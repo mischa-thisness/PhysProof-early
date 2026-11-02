@@ -1624,6 +1624,8 @@ function _readGraphStateFromURL() {
     if (p.get('contagion') === '1') GRAPH_OVERLAYS.contagion = true;
     if (p.get('imp') === '1') GRAPH_OVERLAYS.imports = true;
     if (p.get('timeline') === '1') showTimeline = true;
+    ['hideProved','onlyFrontier','axiomOnly'].forEach(function(key) { GRAPH_FILTERS[key] = p.get(key) === '1'; });
+    GRAPH_SEARCH = p.get('graph-search') || '';
     var nid = p.get('node'); if (nid) window._urlSelectedNodeId = nid;
   } catch(_e) {}
 }
@@ -1639,6 +1641,10 @@ function _writeGraphStateToURL() {
     if (GRAPH_OVERLAYS.contagion) url.searchParams.set('contagion', '1'); else url.searchParams.delete('contagion');
     if (GRAPH_OVERLAYS.imports) url.searchParams.set('imp', '1'); else url.searchParams.delete('imp');
     if (showTimeline) url.searchParams.set('timeline', '1'); else url.searchParams.delete('timeline');
+    ['hideProved','onlyFrontier','axiomOnly'].forEach(function(key) {
+      if (GRAPH_FILTERS[key]) url.searchParams.set(key, '1'); else url.searchParams.delete(key);
+    });
+    if (GRAPH_SEARCH.trim()) url.searchParams.set('graph-search', GRAPH_SEARCH.trim()); else url.searchParams.delete('graph-search');
     if (selectedNode && selectedNode.id) url.searchParams.set('node', selectedNode.id); else url.searchParams.delete('node');
     history.replaceState(null, '', url.toString());
   } catch(_e) {}
@@ -1759,13 +1765,13 @@ function _bandKeyForLens(lens, node) {
   if (lens === 'frontier') {
     // 'ready' is the attackable pool — it IS the frontier (s764; without
     // intel loaded isFrontier is unset and the ready nodes vanished here).
-    if (node.status === 'open' || node.status === 'stuck' || node.status === 'ready' || node.isFrontier) return 0;
+    if (graphNodeIsFrontier(node)) return 0;
     // 1-hop context: at least one neighbor is open/stuck/ready/frontier
     var adj = ADJ && ADJ[node.id] ? Object.keys(ADJ[node.id]) : [];
     var ctx = false;
     for (var i = 0; i < adj.length; i++) {
       var nb = NODE_MAP[adj[i]];
-      if (nb && (nb.status === 'open' || nb.status === 'stuck' || nb.status === 'ready' || nb.isFrontier)) { ctx = true; break; }
+      if (graphNodeIsFrontier(nb)) { ctx = true; break; }
     }
     return ctx ? 1 : -1; // -1 = exclude from frontier lens
   }
@@ -6574,6 +6580,7 @@ function renderHeaderHtml(navHtml) {
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" role="button" tabindex="0" aria-expanded="false" aria-controls="alffa-video-popup" aria-label="alffa video" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
     + '</div>'
     + '</div>'
+    + '<div class="pp-header-progress"><div id="progress-summary">' + renderProgressSummary() + '</div><div id="roadmap-summary">' + renderRoadmapSummary() + '</div></div>'
     + '<nav aria-label="Primary navigation" class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-86px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="/openai-math" title="New: a live proof workshop, verified milestone celebrations and the OpenAI math integration audit" class="stickbug-speech">New: the proof workshop &rarr;</a>'
@@ -7222,11 +7229,16 @@ function renderStats() {
   var _emThrough = emAnalytics && emAnalytics.trends && emAnalytics.trends.max_session;
 
   html += '</div>';
-  // Stats toggle button (visible on phone only via CSS)
-  html += '<button class="pp-stats-toggle" id="stats-toggle-btn" aria-expanded="false">more</button>';
+  // The disclosure also includes primary metrics that narrower screens conceal.
+  var expandedProofHtml = html.slice(html.indexOf('<div class="pp-metric-group'))
+    .replace('pp-metric-proof', 'pp-metric-proof-expanded')
+    .replace('pp-metric-heading', 'pp-stat-grouplabel')
+    .replace('id="hardnow-chip"', 'data-hardnow-expanded="true"');
+  // The metric disclosure floats above the workspace without growing the header.
+  html += '<button type="button" class="pp-stats-toggle" id="stats-toggle-btn" aria-expanded="false" aria-controls="stats-secondary" title="Show all project metrics">All stats</button>';
 
   // Extra stats wrapped for phone collapse
-  var extraHtml = '<div class="pp-stats-extra"><div class="pp-metric-group pp-metric-physics" role="group" aria-label="Structure and resources">';
+  var extraHtml = '<div class="pp-stats-extra" id="stats-secondary">' + expandedProofHtml + '<div class="pp-metric-group pp-metric-physics" role="group" aria-label="Structure and resources">';
   extraHtml += renderPhysicsStats(appData && appData.universeMetrics);
 
   extraHtml += '</div><div class="pp-metric-group pp-metric-integrity" role="group" aria-label="Integrity"><span class="pp-stat-grouplabel" title="Self-policing: a self-test that audits the fraud detectors, the live compile status, and a freshness clock. These are the checks that keep every other number on this page honest.">integrity</span>';
@@ -7368,7 +7380,7 @@ function renderStats() {
       if (extra) {
         extra.classList.toggle('expanded');
         var isExpanded = extra.classList.contains('expanded');
-        statsToggle.textContent = isExpanded ? 'less' : 'more';
+        statsToggle.textContent = isExpanded ? 'Close stats' : 'All stats';
         statsToggle.setAttribute('aria-expanded', String(isExpanded));
       }
     });
@@ -7376,7 +7388,7 @@ function renderStats() {
   if (wasExpanded) {
     var extra = document.querySelector('.pp-stats-extra');
     if (extra) extra.classList.add('expanded');
-    if (statsToggle) { statsToggle.textContent = 'less'; statsToggle.setAttribute('aria-expanded', 'true'); }
+    if (statsToggle) { statsToggle.textContent = 'Close stats'; statsToggle.setAttribute('aria-expanded', 'true'); }
   }
   if (refocus) ppRefocus(refocus);
 }
@@ -7589,26 +7601,11 @@ function renderListView() {
   if (!NODES || NODES.length === 0) {
     return '<div class="graph-list-view"><div id="list-coverage"></div><div id="list-node-link-notice"></div><div class="graph-list-empty">No nodes loaded</div></div>';
   }
-  var q = (GRAPH_SEARCH || '').trim().toLowerCase();
-  var filtered = NODES.filter(function(n) {
-    if (GRAPH_FILTERS && GRAPH_FILTERS.hideProved && n.status === 'done' && !(n.sorry > 0)) return false;
-    if (GRAPH_FILTERS && GRAPH_FILTERS.onlyFrontier && !n.is_frontier && n.status !== 'open' && n.status !== 'ready' && n.status !== 'stuck' && !(n.sorry > 0)) return false;
-    if (GRAPH_FILTERS && GRAPH_FILTERS.axiomOnly && !(n.axiom_count > 0)) return false;
-    if (q) {
-      var hay = ((n.label || '') + ' ' + (n.id || '') + ' ' + (n.file || '') + ' ' + (n.cluster || '')).toLowerCase();
-      if (hay.indexOf(q) < 0) return false;
-    }
-    return true;
-  });
+  var filtered = graphLensNodes().filter(graphNodeMatchesControls);
   var groups = {};
   var lens = GRAPH_LENS || 'phase';
   filtered.forEach(function(n) {
-    var k = lens === 'layer' ? (n.layer || 1)
-          : lens === 'track' ? (n.track || 'UNASSIGNED')
-          : lens === 'pillar' ? (n.pillar || 'UNASSIGNED')
-          : lens === 'cluster' ? (n.cluster || 'Misc')
-          : lens === 'frontier' ? ((n.is_frontier || n.status === 'open' || n.status === 'ready' || n.status === 'stuck' || n.sorry > 0) ? 'Active Frontier' : 'Context / Proved')
-          : (n.phase || 0);
+    var k = _bandKeyForLens(lens, n);
     if (!groups[k]) groups[k] = [];
     groups[k].push(n);
   });
@@ -7618,11 +7615,7 @@ function renderListView() {
     if (!isNaN(na) && !isNaN(nb)) return na - nb;
     return String(a).localeCompare(String(b));
   }).forEach(function(p) {
-    var grpLabel = lens === 'phase' ? ('Phase ' + p + ': ' + esc(PHASE_NAMES[p] || ''))
-                 : lens === 'layer' ? ('Layer ' + p)
-                 : lens === 'track' ? ('Track ' + esc(p))
-                 : lens === 'pillar' ? ('Pillar: ' + esc(p))
-                 : esc(String(p));
+    var grpLabel = esc(_bandLabel(Number(p), lens));
     html += '<div class="graph-list-phase">'
       + grpLabel + ' <span style="font-weight:400">(' + groups[p].length + ')</span></div>';
     groups[p].forEach(function(n) {
@@ -7824,12 +7817,10 @@ function initDrawer() {
 
 function renderDetailEmptyState() {
   return '<div class="detail-empty">'
-    + '<img src="/mascot.svg" alt="The Fox and the Hedgehog" class="detail-empty-mascot" width="96" height="60" loading="lazy">'
-    + '<div style="font-size:12px;font-weight:600;color:var(--text-bright)">Click a node to inspect</div>'
-    + '<div style="font-size:10px;color:var(--text3);max-width:250px;line-height:1.45">Explore Lean 4 declarations, cognitive strategy journals, and dependency chains — or launch an interactive expedition:</div>'
+    + '<strong>Follow a proof</strong>'
+    + '<p>Select a node to read its Lean source, assumptions, and research history.</p>'
     + '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px">'
     + '<button type="button" class="oracle-dice-btn" onclick="if(window.rollProofOracle)rollProofOracle()" title="Jump to a high-drama proof node with rich cognitive history">🎲 Surprise Me</button>'
-    + '<button type="button" class="oracle-dice-btn" onclick="if(window.toggleStickbug)toggleStickbug()" title="Toggle the dancing stickbug companion" style="border-color:color-mix(in srgb,var(--cyan) 40%,var(--border));color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,var(--bg2))">🕹️ Stickbug</button>'
     + '</div>'
     + '<div style="width:100%;max-width:260px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);text-align:left">'
     + '<div style="font-size:8px;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin-bottom:5px;text-align:center">⟡ Trace curated connections</div>'
@@ -7866,11 +7857,11 @@ function renderGraphView() {
   var content = document.getElementById('content');
 
   var html = renderGraphModeToggleHtml()
+    + '<div id="graph-controls" class="graph-controls"></div>'
     + '<div class="main-3col">'
     + '<div class="graph-wrap">'
     + '<div id="graph-coverage"></div>'
     + '<div id="graph-node-link-notice"></div>'
-    + '<div id="graph-controls" class="graph-controls"></div>'
     + '<div id="living-lighthouse-slot"></div>'
     + '<div id="graph-bootstrap-slot"></div>'
     + '<div id="graph-geodesic-strip"></div>'
@@ -13463,9 +13454,9 @@ function renderLegend() {
     html += _legShape('hexagon',  'var(--amber)',  'structure/class', 'Structure + class declarations. Hexagon glyph.');
     html += _legSw('var(--text3)',  'other',           'Unclassified kinds.');
   } else if (_mode === 'trust') {
-    html += _legSw('var(--green)', 'pristine',      'trust 0: no non-Mathlib-debt axioms.');
-    html += _legSw('var(--cyan)',  'mathlib-debt',  'trust 1-2: principled Mathlib-debt only.');
-    html += _legSw('var(--amber)', 'physics-axiom', 'trust 3-5: physics / placeholder axioms.');
+    html += _legSw('var(--green)', 'pristine',      'Recorded trust levels 0-1: kernel / Mathlib-derived.');
+    html += _legSw('var(--cyan)',  'mathlib-debt',  'Recorded trust levels 2-3: Mathlib-debt axioms.');
+    html += _legSw('var(--amber)', 'physics-axiom', 'Recorded trust levels 4-5: physics / placeholder axioms.');
     html += _legSw('var(--coral)', 'open-sorry',    'trust 6: transitive closure still has an open sorry.');
     html += _legSw('var(--text3)', 'unknown',       'Awaiting /api/intelligence trust data.');
   } else if (_mode === 'heat') {
@@ -13475,13 +13466,13 @@ function renderLegend() {
     html += _legSw('var(--coral)', 'hot (8+)',    'Unblocks 8+ downstream nodes: critical hub.');
   } else if (_mode === 'recency') {
     html += _legSw('var(--green)', '<3 sessions',    'Hot edge of active work.');
-    html += _legSw('var(--cyan)',  '3-10 sessions',  'Recently proved.');
-    html += _legSw('var(--amber)', '10-30 sessions', 'Older work.');
+    html += _legSw('var(--cyan)',  '3-9 sessions',  'Recently proved.');
+    html += _legSw('var(--amber)', '10-29 sessions', 'Older work.');
     html += _legSw('var(--text3)', 'older / unknown','Long ago or never recorded.');
   } else if (_mode === 'grounding') {
-    html += _legSw('var(--green)', 'validated exp',  'Direct experimental validation (PDG / CODATA / Bell / Lattice benchmark).');
-    html += _legSw('var(--cyan)',  'benchmarked',    'Coupled to empirical benchmark or testable prediction.');
-    html += _legSw('var(--text3)', 'pure formalism', 'Mathematical infrastructure without direct experiment.');
+    html += _legSw('var(--green)', 'passing record',  'Linked record marked validated/proved or a passing bundled comparison; not a fresh experimental run.');
+    html += _legSw('var(--cyan)',  'linked record',    'Linked benchmark or testable prediction, with no passing flag in these records.');
+    html += _legSw('var(--text3)', 'no linked record', 'No benchmark link found in the loaded records; this is not evidence that none exists.');
   }
   // Structural indicators, always shown.
   html += '<span style="display:inline-block;width:1px;height:14px;background:var(--border);margin:0 6px;vertical-align:middle"></span>';
@@ -13514,101 +13505,7 @@ function renderLegend() {
 // Renders into #graph-controls (above the SVG) so primary navigation is
 // front-and-center; the legend below shows only status icons + edge meanings.
 function renderGraphControls() {
-  var el = document.getElementById('graph-controls');
-  if (!el) return;
-  // Compact controls wrap together across the available graph width.
-  var groupStyle = 'display:flex;gap:3px;align-items:center;padding:2px 7px 2px 5px;border-radius:5px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
-  var labelStyle = 'font-size:10px;color:var(--text2);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
-  var btnStyle = 'font-size:10px;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;line-height:1.3;transition:background 120ms,border-color 120ms;';
-  var html = '';
-  // --- Lens selector (primary control - amber) ---
-  var lensChoices = [
-    {k:'phase',    label:'Phase',    title:'Group by formalization phase (0–9). The dependency pipeline top-down.'},
-    {k:'layer',    label:'Layer',    title:'Three Wheeler layers: Computation / Information Bridge / Physics.'},
-    {k:'track',    label:'Track',    title:'Parallel build tracks A–H. One per independent work-stream.'},
-    {k:'pillar',   label:'Pillar',   title:'The four attack pillars: Yang-Mills, GUT, Bootstrap, Riemann.'},
-    {k:'cluster',  label:'Cluster',  title:'~30 fine-grained topic clusters from Lean file paths.'},
-    {k:'frontier', label:'Frontier', title:'Only open/stuck nodes + 1-hop context. Active surface, no noise.'}
-  ];
-  html += '<div class="graph-controls-row">'
-       + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped"><span style="' + labelStyle + '">Lens</span>';
-  lensChoices.forEach(function(c) {
-    var act = GRAPH_LENS === c.k;
-    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
-  });
-  html += '</div>';
-  // --- Color scheme ---
-  var colorChoices = [
-    {k:'status',    label:'Status',    title:'Proof status: open, stuck, done, planned (default)'},
-    {k:'kind',      label:'Kind',      title:'Declaration kind: theorem/lemma (green), def/opaque (cyan), instance (purple), axiom (coral), structure/class (amber)'},
-    {k:'trust',     label:'Trust',     title:'Axiomatic trust level: pristine proof (green), mathlib-debt (cyan), physics-axiom (amber), has open sorry (coral)'},
-    {k:'heat',      label:'Heat',      title:'Hub importance by blocks-count: leaves gray, 1-3 cyan, 4-7 amber, 8+ coral (red). Identifies bottleneck nodes.'},
-    {k:'recency',   label:'Recency',   title:'How recently proved: <3 sessions green, <10 cyan, <30 amber, older gray. Shows the moving edge of active work.'},
-    {k:'grounding', label:'Grounding', title:'Experimental grounding: green = validated experiment, cyan = benchmarked, gray = pure formalism.'}
-  ];
-  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Color</span>';
-  colorChoices.forEach(function(c) {
-    var act = GRAPH_COLOR_MODE === c.k;
-    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
-  });
-  html += '</div>';
-  // --- Filter chips ---
-  var filterChoices = [
-    {k:'hideProved',   label:'Hide proved',   title:'Fade fully-proved nodes (status=done AND zero remaining sorry tokens) to ~12% opacity. De-emphasizes completed work so the remaining proof surface stands out. Nodes stay in place so edges keep reading.'},
-    {k:'onlyFrontier', label:'Frontier only', title:'Highlight nodes on the active frontier — is_frontier, or status open/ready/stuck. Everything else fades to ~12% opacity. Fastest view to find what needs work right now.'},
-    {k:'axiomOnly',    label:'Axioms only',   title:'Highlight nodes whose file declares one or more axioms (axiom_count > 0); everything else fades. Useful for auditing what the entire proof rests on — principled axioms, mathlib-debt, physics axioms.'}
-  ];
-  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Filter</span>';
-  filterChoices.forEach(function(c) {
-    var act = !!GRAPH_FILTERS[c.k];
-    html += '<button data-graph-filter="'+c.k+'" data-label="'+c.label+'" aria-pressed="' + act + '" title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
-  });
-  html += '</div>';
-  // --- Overlay toggles ---
-  // Session 308 redesign: Critical and Contagion are now real toggles (were dead URL flags).
-  // They control persistent "always-on" overlays independent of node selection.
-  var overlayChoices = [
-    {k:'criticalPath', label:'Critical',  color:'var(--edge-critical)', title:'Three CURATED milestone storylines (Yang-Mills spectral chain, Wheeler bootstrap loop, Riemann spectral bridge) — author-chosen narrative spines, not a computed critical path. Most nodes on them are already proved.'},
-    {k:'contagion',    label:'Contagion', color:'var(--red)',           title:'Red dashed edges from audit-tainted nodes to their DIRECT (one-hop) curated neighbours — not a transitive closure. Currently 0 nodes are tainted, so this overlay is empty; see the Audit panel for live findings.'},
-    {k:'sorryDeps',    label:'Deps',      color:'var(--purple)',        title:'Curated "blocks" tags from /- @dashboard -/ comment blocks (hand-authored conceptual adjacencies, not extracted import dependencies). For the real Lean import DAG, use the Imports overlay.'},
-    {k:'imports',      label:'Imports',   color:'var(--cyan)',          title:'The REAL Lean import DAG — solid cyan edges extracted from actual import statements in the .lean files, distinct from the curated conceptual edges. This is the genuine mechanical dependency structure; the edge count ships with the data and tracks the live module graph.'}
-  ];
-  html += '<div style="' + groupStyle + '" title="Additive overlays — toggle on to show extra edges or highlights"><span style="' + labelStyle + '">Overlay</span>';
-  overlayChoices.forEach(function(c) {
-    var act = !!GRAPH_OVERLAYS[c.k];
-    var handler = 'toggle' + c.k.charAt(0).toUpperCase() + c.k.slice(1) + '()';
-    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="'+handler+'" style="' + btnStyle + 'border:1px solid ' + (act ? c.color : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, ' + c.color + ' 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? c.color : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
-  });
-  var spineOn = !!window._bootstrapSpineOpen;
-  html += '<button aria-pressed="' + spineOn + '" title="Toggle the 12-stage It-from-Bit to Yang-Mills Bootstrap Chain bar" onclick="toggleBootstrapSpine()" style="' + btnStyle + 'border:1px solid ' + (spineOn ? 'var(--amber)' : 'var(--border)') + ';background:' + (spineOn ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (spineOn ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (spineOn ? '700' : '500') + '">' + (spineOn ? '✦ Spine ✓' : '✦ Spine') + '</button>';
-  var geoOn = !!window._activeGeodesic;
-  html += '<button aria-pressed="' + geoOn + '" title="Toggle Causal Geodesic Pathfinder between any two formal modules" onclick="toggleGeodesicBar()" style="' + btnStyle + 'border:1px solid ' + (geoOn ? 'var(--cyan)' : 'var(--border)') + ';background:' + (geoOn ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (geoOn ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (geoOn ? '700' : '500') + '">' + (geoOn ? '⟡ Geodesic ✓' : '⟡ Geodesic') + '</button>';
-  html += '<button aria-pressed="' + showTimeline + '" title="Show proof timeline panel below the graph" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
-  html += '<button aria-pressed="' + GRAPH_MOTION + '" title="Animate the dependency edges (flowing lines) and node pulses. Off by default — continuous SVG animation is CPU-heavy and causes flicker on this many nodes. Your choice is remembered." onclick="toggleGraphMotion()" style="' + btnStyle + 'border:1px solid ' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--border)') + ';background:' + (GRAPH_MOTION ? 'color-mix(in srgb, var(--coral) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--text2)') + ';font-weight:' + (GRAPH_MOTION ? '700' : '500') + '">' + (GRAPH_MOTION ? 'Motion ✓' : 'Motion') + '</button>';
-  // Proof Atlas (s851): the declaration-level GPU map lives on its own page —
-  // this chip is the hand-off from the module-level graph.
-  html += '<a href="/atlas" title="Open the Proof Atlas: every module AND every declaration of the Lean source on one GPU-rendered polar map (radius = dependency depth above Mathlib, colour = honest-count status)." style="' + btnStyle + 'text-decoration:none;display:inline-block;border:1px solid var(--purple);background:color-mix(in srgb, var(--purple) 14%, var(--bg2));color:var(--purple);font-weight:600">Atlas ↗</a>';
-  html += '</div>';
-  // --- Pathway dropdown ---
-  var selectStyle = 'font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);line-height:1.3;';
-  var pwSelect = '<select aria-label="Graph story pathway" onchange="setGraphPathway(this.value)" style="' + selectStyle + '">';
-  pwSelect += '<option value="">Story: — none —</option>';
-  NAMED_PATHWAYS.forEach(function(p) {
-    var sel = (GRAPH_OVERLAYS.pathway === p.id) ? ' selected' : '';
-    pwSelect += '<option value="'+p.id+'"'+sel+'>'+esc(p.label)+'</option>';
-  });
-  pwSelect += '</select>';
-  html += pwSelect;
-  // Search input — sits next to the Story dropdown so it shares the controls row
-  html += '<input id="graph-search" type="search" placeholder="Search nodes — name, file, cluster…" '
-    + 'value="' + esc(GRAPH_SEARCH || '') + '" '
-    + 'oninput="onGraphSearchInput(this.value)" '
-    + 'aria-label="Filter graph nodes by search" '
-    + 'style="flex:1;min-width:140px;font-family:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);line-height:1.4"/>';
-  html += '<span id="graph-search-count" style="font-size:10px;color:var(--text3);white-space:nowrap"></span>';
-  html += '<button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>';
-  html += '</div>'; // close single row
-  el.innerHTML = html;
+  renderCompactGraphControls();
 }
 
 function setGraphLens(lens) {
@@ -13618,8 +13515,7 @@ function setGraphLens(lens) {
   _writeGraphStateToURL();
   renderGraph();
   renderLegend();
-  var lv = document.querySelector('.graph-list-view');
-  if (lv && typeof renderListView === 'function') { lv.outerHTML = renderListView(); bindListViewHandlers(); }
+  refreshGraphList();
 }
 function setGraphColorMode(mode) {
   if (['status','kind','trust','heat','recency','grounding'].indexOf(mode) < 0) return;
@@ -13629,15 +13525,16 @@ function setGraphColorMode(mode) {
   _writeGraphStateToURL();
   renderGraph();
   renderLegend();
-  var lv = document.querySelector('.graph-list-view');
-  if (lv && typeof renderListView === 'function') { lv.outerHTML = renderListView(); bindListViewHandlers(); }
+  refreshGraphList();
 }
 function setGraphPathway(pid) {
   GRAPH_OVERLAYS.pathway = pid || null;
   _writeGraphStateToURL();
   renderGraph();
+  updateGraphControlCount();
 }
 function toggleGraphFilter(key) {
+  if (['hideProved','onlyFrontier','axiomOnly'].indexOf(key) < 0) return;
   GRAPH_FILTERS[key] = !GRAPH_FILTERS[key];
   _writeGraphStateToURL();
   document.querySelectorAll('[data-graph-filter]').forEach(function(b) {
@@ -13651,6 +13548,7 @@ function toggleGraphFilter(key) {
     if (b.textContent !== label) b.textContent = label;
   });
   _applyGraphFilterOpacity();
+  refreshGraphList();
 }
 // Session 308: per-node dimming via <g data-id="..."> wrappers at shell.js:5996.
 // Matches the active filter set AND the search query AND the hover focus state.
@@ -13658,6 +13556,7 @@ function toggleGraphFilter(key) {
 // everything else dims to 0.12. Filter/search wins over focus (dimmed nodes stay dim).
 var _graphHoverFocusId = null;
 function _applyGraphFilterOpacity() {
+  updateGraphControlCount();
   var root = document.getElementById('graph-svg');
   if (!root || typeof NODES === 'undefined') return;
   var anyFilter = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
@@ -13665,19 +13564,7 @@ function _applyGraphFilterOpacity() {
   var anySearch = q.length > 0;
   var matches = {};
   NODES.forEach(function(n) {
-    var pass = true;
-    if (GRAPH_FILTERS.hideProved && n.status === 'done' && (!n.sorry || n.sorry === 0)) pass = false;
-    // 'ready' is frontier too — without intel loaded, isFrontier is unset and
-    // ready nodes (the attackable pool) would fade out of their own filter.
-    if (GRAPH_FILTERS.onlyFrontier && !(n.isFrontier || n.status === 'open' || n.status === 'stuck' || n.status === 'ready')) pass = false;
-    // Session 764: keyed on axiom_count, not n.kind. n.kind is the majority
-    // sorry-record kind and 'axiom' never occurs there, so the old predicate
-    // (n.kind === 'axiom') matched ZERO nodes — a dead filter since it shipped.
-    if (GRAPH_FILTERS.axiomOnly && !(n.axiom_count > 0)) pass = false;
-    if (pass && anySearch) {
-      var hay = ((n.label || '') + ' ' + (n.id || '') + ' ' + (n.file || '') + ' ' + (n.cluster || '') + ' ' + (n.ref || '')).toLowerCase();
-      if (hay.indexOf(q) < 0) pass = false;
-    }
+    var pass = graphNodeMatchesControls(n);
     if (pass) matches[n.id] = true;
   });
   // Compute hover focus set (1-hop + 2-hop BFS). Restrict to matches-only to
@@ -13723,17 +13610,7 @@ function _applyGraphFilterOpacity() {
     graphNodeStyle(entry, 'opacity', op);
     graphNodeStyle(entry, 'pointerEvents', pe);
   });
-  // Update the search count pill.
-  var countEl = document.getElementById('graph-search-count');
-  if (countEl) {
-    if (anySearch) {
-      var matchCount = Object.keys(matches).length;
-      var countText = matchCount + ' of ' + NODES.length;
-      if (countEl.textContent !== countText) countEl.textContent = countText;
-    } else {
-      if (countEl.textContent) countEl.textContent = '';
-    }
-  }
+
 }
 
 // Session 308: search-as-filter debounced input handler.
@@ -13742,14 +13619,19 @@ function onGraphSearchInput(v) {
   GRAPH_SEARCH = v || '';
   if (_graphSearchTimer) clearTimeout(_graphSearchTimer);
   _graphSearchTimer = setTimeout(function() {
+    _writeGraphStateToURL();
     _applyGraphFilterOpacity();
+    refreshGraphList();
   }, 90);
 }
 function clearGraphSearch() {
   GRAPH_SEARCH = '';
+  if (_graphSearchTimer) clearTimeout(_graphSearchTimer);
   var inp = document.getElementById('graph-search');
   if (inp) inp.value = '';
+  _writeGraphStateToURL();
   _applyGraphFilterOpacity();
+  refreshGraphList();
 }
 
 function toggleSorryDeps() {
@@ -13785,6 +13667,7 @@ function toggleImports() {
 
 function toggleTimeline() {
   showTimeline = !showTimeline;
+  _writeGraphStateToURL();
   var timelineEl = document.getElementById('proof-timeline');
   if (showTimeline) {
     renderProofTimeline();
@@ -15004,7 +14887,6 @@ function renderHeartbeatsPanel() {
     + '<div class="hb-header">'
     + '<span class="hb-title">Heartbeats</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
-    + '<button type="button" onclick="if(window.openSessionArtGallery)openSessionArtGallery()" title="Open Session &amp; Heartbeat Artwork Gallery" style="background:color-mix(in srgb,var(--amber) 12%,var(--bg2));border:1px solid color-mix(in srgb,var(--amber) 35%,var(--border));color:var(--amber);font-family:var(--font-mono);font-size:9px;padding:2px 7px;border-radius:4px;cursor:pointer;margin-left:auto">✦ Art Gallery</button>'
     + '<div class="feed-header-sep">|</div>'
     + '<a href="/heartbeats.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="hb-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
     + '</div>'
@@ -15019,7 +14901,7 @@ function hydrateHeartbeatsPanel(d) {
   var entries = scFilterHeartbeats((d && d.entries) || []);
   if (lastEl) {
     var latest = entries[0];
-    lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n)
+    lastEl.textContent = latest ? ('latest #' + esc(String(latest.label || latest.n))
       + (latest.date ? ' · ' + esc(latest.date) : '')
       + (latest.time ? ' · ' + esc(latest.time) : '')) : '';
   }
@@ -15533,20 +15415,12 @@ function renderLiveView() {
   try { if (typeof intelData === 'undefined' || !intelData) loadIntelData(); } catch (_) {}
 
   var content = document.getElementById('content');
-  var liveNarrative = '';
-  try { if (typeof generateNarrative === 'function') liveNarrative = generateNarrative(db, sessions, events) || ''; } catch (_) {}
   var html = '<div class="live-container sc-live' + (SC.reader ? ' sc-reader-focus' : '') + '">';
   html += '<div class="live-status-bar">'
     + '<div id="host-status-slot">' + renderTelemetryHeader() + '</div>'
-    + '<div class="pp-summary-links"><div id="progress-summary">' + renderProgressSummary() + '</div>'
-    + '<div id="roadmap-summary">' + renderRoadmapSummary() + '</div></div>'
     + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>';
-  if (liveNarrative) {
-    html += '<div class="live-narrative-banner" style="padding:5px 14px;font-size:11px;color:var(--text2);background:color-mix(in srgb,var(--cyan) 5%,var(--bg1));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">'
-      + '<span style="color:var(--cyan);font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:0.6px;font-weight:700;flex-shrink:0">Pulse</span>'
-      + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + liveNarrative + '</span>'
-      + '</div>';
-  }
+  var progressSlot = document.getElementById('progress-summary');
+  if (progressSlot) progressSlot.innerHTML = renderProgressSummary();
   html += scControls(sessions, events);
   // (s851) Tablet segmented control for the three Live panels. The phone drives
   // the same body.mobile-view-* state from the bottom tab bar; the tablet tier
@@ -15566,7 +15440,6 @@ function renderLiveView() {
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
     + '<span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px">'
-    + '<button type="button" onclick="if(window.openSessionArtGallery)openSessionArtGallery()" title="Open Session &amp; Heartbeat Artwork Gallery" style="background:color-mix(in srgb,var(--amber) 12%,var(--bg2));border:1px solid color-mix(in srgb,var(--amber) 35%,var(--border));color:var(--amber);font-family:var(--font-mono);font-size:9px;padding:2px 7px;border-radius:4px;cursor:pointer">✦ Art Gallery</button>'
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
     + '</span></div>'
 ;
@@ -15623,7 +15496,6 @@ function renderLiveView() {
         + '<span class="journal-id">#' + sid + '</span>'
         + '<span class="journal-goal-short">' + esc(scJournalTitle(s)) + '</span>'
         + '<span class="journal-meta">'
-        + '<span role="button" tabindex="0" title="Lock all Live frames to session #' + sid + '" data-focus-sess="' + sid + '" onclick="event.stopPropagation();scSelectSession(this.getAttribute(&#39;data-focus-sess&#39;))" style="color:var(--cyan);font-size:8.5px;margin-right:6px;padding:1px 5px;border-radius:3px;border:1px solid color-mix(in srgb,var(--cyan) 35%,transparent)">&#8857; focus</span>'
         + '<span>' + relTime(s.timestamp) + '</span>'
         + '</span>'
         + '</div>'
@@ -18295,7 +18167,7 @@ async function fetchData(retries) {
     // Lite bodies only, as for the early return above: a full body under an
     // unchanged lastSync (the 80 ms refetch, a settle refetch) carries the
     // state it was fetched for, and this path returns before applying it.
-    if (appData && newData.lite && eventsChanged && !syncChanged && !sessionsChanged && currentView === 'live' && !document.getElementById('session-continuity-controls')) {
+    if (appData && newData.lite && eventsChanged && !syncChanged && !sessionsChanged && currentView === 'live' && !document.querySelector('.sc-live')) {
       var eventList = document.getElementById('event-list');
       if (eventList && oldEvts.length > 0 && newEvts.length > 0) {
         var oldLatest = oldEvts[oldEvts.length - 1].timestamp || oldEvts[oldEvts.length - 1].received_at;

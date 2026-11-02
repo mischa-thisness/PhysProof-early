@@ -1,0 +1,43 @@
+{
+  "kind": "local-worker-validation",
+  "checked_at": "2026-11-02T22:44:47.014417+00:00",
+  "branch": "codex/dashboard-observatory-2026-11-02",
+  "base": "2cb0de8a1f2fc27161648c3535d7a540ce60d19c",
+  "implementation_sha256": {
+    "dashboard/src/html/client-app.js": "30cf493713af74716f908b65c1afc95dcefa9b18b7b9e8aa836e3129886a2652",
+    "dashboard/src/html/progress.js": "f7072055b88decdf818dcbf4a95ff67b43fe664a43bba718025c78c4b483c792",
+    "dashboard/src/html/session-continuity.js": "17c2628b8105b6a1419a3a933a7c65c9412e47b9327b247b11f4614850c54c8f",
+    "dashboard/src/styles/design-system.js": "7a1591c7381791c8b2abfc8ea7a13257768ec23e3149c5097faef6ad22e92d57",
+    "dashboard/src/html/graph-runtime.js": "86769877849b78df226850cc8399705f4e3f76889c41467e6a716e39dcd54b87",
+    "dashboard/src/html/surface-refresh.js": "f3c851151cbf4e13efb8569ee52273f888cc468a9d98605bfdfc477d2ee4629a",
+    "scripts/emit-sysmetrics.py": "31bd3ccd5200375d94a8204d88b6441eb8131345faf924d3c0d67548ac34e8a6",
+    "scripts/dashboard-freshness/render_header.mjs": "94267d18ad78247d820629d39140d68435491f60ca644edd49a9da8c9284c9fe"
+  },
+  "built_worker_sha256": "df95c484156f0da708b576f5a847e674add88b360555d31ed77c3d4d98a07294",
+  "uncommitted_generated_input_sha256": {
+    "dashboard/src/data/unified-validation.json": "531fcad0121ee78bdca9559e4d39f152f2911abd350288bbf23993406b52c5c2"
+  },
+  "graph_submission": "4badc99143c2b4072a38192afecd67cb84c841d7",
+  "telemetry_submission": "16999fbfd4fd2af3b16949fcb9b81360f899d567",
+  "limits": [
+    "Local UI validation, not a Lean/kernel verification or exact-tree clean replay.",
+    "Worker-generated unified-validation.json is not submitted; canonical integrator regenerates reports.",
+    "Browser design90/continuity/a11y/header runs precede final overflow/z-index and fractional caption corrections; targeted occlusion/telemetry tests cover those corrections.",
+    "Screenshots use explicit fixtures, not public telemetry measurements.",
+    "No public deployment/readback or collector restart."
+  ],
+  "browser_commands": [
+    "LAKE_NO_EMIT=1 CONTINUITY_TEST_PORT=18792 node tests/session-continuity-browser.js",
+    "LAKE_NO_EMIT=1 CONTINUITY_TEST_PORT=18792 CONTINUITY_CAPSULE_ONLY=1 node tests/session-continuity-browser.js",
+    "LAKE_NO_EMIT=1 node tests/spa-header-browser.mjs",
+    "LAKE_NO_EMIT=1 node tests/spa-a11y-browser.mjs",
+    "LAKE_NO_EMIT=1 node tests/design-system-browser.mjs --url http://localhost:18793 --out /tmp/physproof-observatory-design",
+    "node tests/dashboard-observatory.mjs",
+    "node tests/dashboard-smoke.js"
+  ],
+  "design_cases": 90,
+  "observatory_layouts": 12,
+  "local_build": "pass",
+  "javascript_validator": "pass",
+  "smoke": "all assertions passed"
+}

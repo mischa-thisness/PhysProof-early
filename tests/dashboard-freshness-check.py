@@ -1169,14 +1169,14 @@ class CoverageMarkup(Base):
         code, rep = self.coverage(self.fixture(), client)
         self.assertEqual(code, 2, self.explain(code, rep))
         self.assertIn('Progress', rep['coverage']['rows_without_rendered_pill'])
-        self.assertIn('Progress link did not render in the Live status row', rep['coverage']['summary_location_issues'])
+        self.assertIn('Progress link did not render in the masthead', rep['coverage']['summary_location_issues'])
 
     def test_empty_roadmap_container_is_instrument(self):
         client = self.client_copy(lambda s: s.replace("+ renderRoadmapSummary() +", "+ '' +"))
         code, rep = self.coverage(self.fixture(), client)
         self.assertEqual(code, 2, self.explain(code, rep))
         self.assertIn('Roadmap', rep['coverage']['rows_without_rendered_pill'])
-        self.assertIn('Roadmap link did not render in the Live status row', rep['coverage']['summary_location_issues'])
+        self.assertIn('Roadmap link did not render in the masthead', rep['coverage']['summary_location_issues'])
 
     def test_duplicate_shared_header_summary_is_instrument(self):
         client = self.client_copy(lambda s: s.replace(
@@ -1185,7 +1185,7 @@ class CoverageMarkup(Base):
             "  var target = document.getElementById('stats-inline')"))
         code, rep = self.coverage(self.fixture(), client)
         self.assertEqual(code, 2, self.explain(code, rep))
-        self.assertIn('Progress still renders in the shared header', rep['coverage']['summary_location_issues'])
+        self.assertIn('Progress is duplicated in the metric strip', rep['coverage']['summary_location_issues'])
 
     def test_attribute_order_and_tag_do_not_hide_a_pill(self):
         f = self.fixture()

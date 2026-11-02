@@ -240,7 +240,7 @@ test('C1: an open phone "more" panel stays open across the repaint', async () =>
   h.context.fetch = async () => ({ ok: true, json: async () => ({ effort: { counts: { total_attackable: 2, total_open: 7, yellow: 2 } } }) });
   await vm.runInContext('loadIntelData()', h.context);
   assert.ok(extra.classList.contains('expanded'));
-  assert.equal(btn.textContent, 'less');
+  assert.equal(btn.textContent, 'Close stats');
   assert.match(h.elements.get('stats-inline').innerHTML, />2<span[^>]*>\/<\/span>7</, 'the work reads the measured 2/7');
 });
 test('C2: a failed intel fetch is retried once after 5 s, then not again', async () => {
