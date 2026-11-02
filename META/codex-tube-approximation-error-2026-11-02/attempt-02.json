@@ -1,0 +1,14 @@
+{
+  "attempt": 2,
+  "started_utc": "2026-11-02T20:58:15.274342+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+  "source_sha256": "a5e552830a0ee0f83004a200b175269e7335c58ac6273f52791b2cdfda47c4d6",
+  "base_commit": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "command": "LAKE_NO_EMIT=1 PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_AGENT='Codex tube approximation error worker' PHYSPROOF_INVESTIGATION_ID=codex-tube-approximation-error-2026-11-02 PHYSPROOF_SESSION_ID=1028 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+  "scope": "targeted incremental wrapper build with private seeded .lake; no full build, strict replay, integration or publication",
+  "exit_code": 1,
+  "result": "Same two bridge issues isolated to polymorphic inner_sub_right matching and transparent norm/order instance normalization. Infimum controls still elaborated. No successful whole-module build.",
+  "log": "build-02.log",
+  "log_sha256": "d6866e0d86aa87602a439ea11dcaafc2a565931137852bce366a6015cb310e19"
+}

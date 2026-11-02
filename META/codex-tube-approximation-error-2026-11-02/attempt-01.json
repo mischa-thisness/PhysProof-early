@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "started_utc": "2026-11-02T20:56:58.056886+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+  "source_sha256": "130c7717df51182fe71145cbd33d400eecf4b56095a9b39ebdc671b51226dec6",
+  "base_commit": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "command": "LAKE_NO_EMIT=1 PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_AGENT='Codex tube approximation error worker' PHYSPROOF_INVESTIGATION_ID=codex-tube-approximation-error-2026-11-02 PHYSPROOF_SESSION_ID=1028 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+  "scope": "targeted incremental wrapper build with private seeded .lake; no full build, strict replay, integration or publication",
+  "exit_code": 1,
+  "result": "Infimum API and zero controls elaborated; centered covariance identity and operator norm bound failed from scalar-Fock alias normalization. Dependent purity guards failed; no successful whole-module build.",
+  "log": "build-01.log",
+  "log_sha256": "9e28f56cbabc44aed55dde773ec8a1f9ee89f4e919cf0a263cf75c3984483f0e"
+}
