@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-11-02T22:36:57.135631+00:00",
+  "reviewer": "Codex independent source reviewer and parent",
+  "result": "No findings or required changes",
+  "base": "2cb0de8a1f2fc27161648c3535d7a540ce60d19c",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean",
+  "source_sha256": "6698e1d71d35c4e87a161d22f7931c183f742f8fbdc4f839e612adb283322af7",
+  "final_receipt_sha256": "146ad489508dce968b0eb452611d8c17a527e3668170c2c8d4f4dca2ad847e10",
+  "build04_log_sha256": "3b8c35689d93f2eda1ac4b4d2b439f231d9f9e2b2597b55dc4c6a99f5dfed3ed",
+  "author_build_exit": 0,
+  "reported_jobs": 18485,
+  "guards": 8,
+  "inline_examples": 3,
+  "verified_properties": [
+    "Actual locality collar yields covariance decay for arbitrary local B, not only a fixed translated observable",
+    "Eventual threshold uniform over every norm-budgeted B",
+    "No BoundedCovarianceEstimate premise",
+    "Actual nonzero separated pair at budget norm(D)+1; operator and vacuum-image norms strictly fit",
+    "Finite-distance norm cost derived with explicit accuracy premise and positive denominator",
+    "No approximant existence, optimal rate or energy interpretation",
+    "Nonnegative fixed budget excludes empty feasible classes",
+    "Zero and identity controls exact at every translation"
+  ],
+  "failed_helper_boundary": "Attempt01 omitted hm and failed. The intended main physical statement is preserved; include hm in corrected the helper premise, explicitly printed in subsequent successful logs.",
+  "reviewer_rebuilt": false,
+  "limits": "Targeted seeded-cache local build and independent source/receipt review; translated bounded boxes only; no thin-tube premise, all-region uniform clustering, new mass gap, full build, clean replay, external kernel acceptance, canonical integration or publication."
+}

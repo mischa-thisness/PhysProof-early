@@ -1,0 +1,52 @@
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:181:0: PhysProof.FreeScalarRemoteBoxApproximationObstruction.translated_box_covariance_le_norms (m : ℝ) (hm : 0 < m)
+  (A : ↥(regionAlgebra m hm box)) {L : ℝ} (hL : 4 < L) (B : ↥(regionAlgebra m hm (translatedBox L))) :
+  ‖vacuumCovariance m hm ↑A ↑B‖ ≤ ‖↑A‖ * ‖↑B‖ * Real.exp (-(2 * Real.pi * m) * (L - 4))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:182:0: PhysProof.FreeScalarRemoteBoxApproximationObstruction.translated_box_rate_tendsto_zero (m : ℝ) (hm : 0 < m) :
+  Tendsto (fun L ↦ Real.exp (-(2 * Real.pi * m) * (L - 4))) atTop (𝓝 0)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:183:0: PhysProof.FreeScalarRemoteBoxApproximationObstruction.eventually_remote_box_error_floor (m : ℝ) (hm : 0 < m)
+  (A : ↥(regionAlgebra m hm box)) (D : Op m hm) (hne : vacuumCovariance m hm (↑A) D ≠ 0) (K : ℝ) (_hK : 0 ≤ K) :
+  0 < ‖vacuumCovariance m hm (↑A) D‖ / (2 * ‖↑A‖) ∧
+    ∀ᶠ (L : ℝ) in atTop,
+      ∀ (B : ↥(regionAlgebra m hm (translatedBox L))),
+        ‖↑B‖ ≤ K → ‖vacuumCovariance m hm (↑A) D‖ / (2 * ‖↑A‖) ≤ ‖(↑B - D) (vacuum (OneParticleSpace m hm))‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:184:0: PhysProof.FreeScalarRemoteBoxApproximationObstruction.remote_box_norm_cost_lower_bound (m : ℝ) (hm : 0 < m)
+  (A : ↥(regionAlgebra m hm box)) (D : Op m hm) (hne : vacuumCovariance m hm (↑A) D ≠ 0) {L : ℝ} (hL : 4 < L)
+  (B : ↥(regionAlgebra m hm (translatedBox L)))
+  (herr : ‖(↑B - D) (vacuum (OneParticleSpace m hm))‖ ≤ ‖vacuumCovariance m hm (↑A) D‖ / (2 * ‖↑A‖)) :
+  ‖vacuumCovariance m hm (↑A) D‖ / (2 * ‖↑A‖) * Real.exp (2 * Real.pi * m * (L - 4)) ≤ ‖↑B‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:185:0: PhysProof.FreeScalarRemoteBoxApproximationObstruction.actual_pair_generous_budget_control (m : ℝ) (hm : 0 < m) :
+  ∃ A D,
+    vacuumCovariance m hm ↑A ↑D ≠ 0 ∧
+      ‖↑D‖ < ‖↑D‖ + 1 ∧
+        ‖↑D (vacuum (OneParticleSpace m hm))‖ < ‖↑D‖ + 1 ∧
+          0 < ‖vacuumCovariance m hm ↑A ↑D‖ / (2 * ‖↑A‖) ∧
+            ∀ᶠ (L : ℝ) in atTop,
+              ∀ (B : ↥(regionAlgebra m hm (translatedBox L))),
+                ‖↑B‖ ≤ ‖↑D‖ + 1 →
+                  ‖vacuumCovariance m hm ↑A ↑D‖ / (2 * ‖↑A‖) ≤ ‖(↑B - ↑D) (vacuum (OneParticleSpace m hm))‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:215:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.translated_box_covariance_le_norms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:216:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.covariance_norm_le_remote_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:217:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.remote_box_norm_cost_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:218:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.translated_box_rate_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:219:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.eventually_remote_box_error_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:220:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.actual_pair_generous_budget_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:221:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.zero_target_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean:222:0: 'PhysProof.FreeScalarRemoteBoxApproximationObstruction.identity_target_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18485/18485] Ran PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction:irArts
+Build completed successfully (18485 jobs).
