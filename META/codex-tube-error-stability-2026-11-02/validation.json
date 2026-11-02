@@ -1,0 +1,241 @@
+{
+  "validated_at": "2026-11-02T21:46:43.363171+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean",
+  "source_sha256": "8b7bafc9ee944461859cb6dac40549ff6e15bc19342652acbe35427974369119",
+  "base_commit": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+  "dependency_source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+  "dependency_source_sha256": "fae91ad55d5d0ddae09dd9b8eb8a6280503af5b0a22d32af92b4d9dffb17ddce",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+  ],
+  "final_attempt": "06",
+  "final_exit_code": 0,
+  "build_log": "build-06.log",
+  "build_log_sha256": "286cc349ee5877e2fe854789b963746f50dc784c679cbef692f21065508a4386",
+  "source_snapshot": "attempt-06.lean",
+  "exports": [
+    "trial_error_le",
+    "bestError_sub_le",
+    "abs_bestError_sub_le",
+    "bestError_eq_of_vacuum_image_eq",
+    "abs_bestError_sub_le_opNorm",
+    "bestError_lower_bound_of_target_perturbation",
+    "bestError_positive_floor_of_target_perturbation",
+    "eventually_bestError_positive_floor_of_target_perturbation",
+    "bestError_antitone_budget",
+    "bestError_budget_difference",
+    "abs_bestError_sub_le_budget",
+    "abs_bestError_sub_le_target_budget",
+    "zero_budget_stability_sharp"
+  ],
+  "assert_pure_kernel_count": 13,
+  "axioms": {
+    "trial_error_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "abs_bestError_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_eq_of_vacuum_image_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "abs_bestError_sub_le_opNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_lower_bound_of_target_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_positive_floor_of_target_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "eventually_bestError_positive_floor_of_target_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_antitone_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_budget_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "abs_bestError_sub_le_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "abs_bestError_sub_le_target_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_budget_stability_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_warning_or_error_messages": [],
+  "inline_examples": 4,
+  "whitespace_check": {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--check",
+      "/dev/null",
+      "/home/mischa/.codex/worktrees/tube-error-stability-2026-11-02/PhysProof/PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean"
+    ],
+    "exit_code": 1,
+    "diagnostics": "",
+    "interpretation": "Exit 1 represents the new-file difference; no whitespace diagnostics. Explicit trailing-whitespace and EOF checks also passed."
+  },
+  "attempts": [
+    {
+      "timestamp": "2026-11-02T21:39:43.115862+00:00",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+      ],
+      "exit_code": 1,
+      "seconds": 21.46079338900745,
+      "source_sha256": "397655c2dc7213f49689cce87da7f63806bcbb2272826c6fe40ce5177a8948af",
+      "base": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "log": "build-01.log",
+      "source_snapshot": "attempt-01.lean",
+      "scope": "Targeted wrapper build using private copied cache; not independent clean replay.",
+      "receipt_file": "attempt-01.json",
+      "receipt_sha256": "5ce077107d5ab639aeff0dd792eeaae83a409fe322967a0c7f4768668fbb5cd0",
+      "build_log_sha256": "b8b2599d226a7c3ece882893776284b966b8e678e7ccf0effcf7058873ccb98d"
+    },
+    {
+      "timestamp": "2026-11-02T21:42:32.780657+00:00",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+      ],
+      "exit_code": 1,
+      "seconds": 10.335406703001354,
+      "source_sha256": "3bf1b93d6d54945ca57743334364426ce99edf0bd55c6314551057e05bda5432",
+      "base": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "log": "build-02.log",
+      "source_snapshot": "attempt-02.lean",
+      "scope": "Targeted wrapper build using private copied cache; not independent clean replay.",
+      "receipt_file": "attempt-02.json",
+      "receipt_sha256": "b9a481abefa8d7a763d54f48efbfaed3254f5649729b41ca16f4dc8bbdec3915",
+      "build_log_sha256": "e44978e634f293269b5736cb6758aa24a24dd0c6570cbff096a793990f6a3fbc"
+    },
+    {
+      "timestamp": "2026-11-02T21:43:10.151963+00:00",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+      ],
+      "exit_code": 0,
+      "seconds": 11.731155496003339,
+      "source_sha256": "e1c10e3fe60e818cecc2b7e6f7003fc302866f59b8fdb47399d05cf43d533912",
+      "base": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "log": "build-03.log",
+      "source_snapshot": "attempt-03.lean",
+      "scope": "Targeted wrapper build using private copied cache; not independent clean replay.",
+      "receipt_file": "attempt-03.json",
+      "receipt_sha256": "b4ad24d11690e99b708e65f7fd10bc9f42625af07370e3ecddbe64dcccf41219",
+      "build_log_sha256": "bec1add8952012a6639926117250fd705184ff60e3178114b8d0d0561df0b9f8"
+    },
+    {
+      "timestamp": "2026-11-02T21:44:17.195083+00:00",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+      ],
+      "exit_code": 0,
+      "seconds": 13.675697950995527,
+      "source_sha256": "8c1b345a104a56b75281c1704a1c9be69486944ff6d60afc90dc7b0a32e6b225",
+      "base": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "log": "build-04.log",
+      "source_snapshot": "attempt-04.lean",
+      "scope": "Targeted wrapper build using private copied cache; not independent clean replay.",
+      "receipt_file": "attempt-04.json",
+      "receipt_sha256": "7dd5b9450354ba355c4bc35df866df52ef0966e8cbd7ce634239892f23028f2d",
+      "build_log_sha256": "36438e4858fd895f46119a7d8c56d35d467f4e53ee341e0d0aa1480e558f189b"
+    },
+    {
+      "timestamp": "2026-11-02T21:45:11.927735+00:00",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+      ],
+      "exit_code": 1,
+      "seconds": 12.464040668011876,
+      "source_sha256": "2b025af6017460d015e9952a09262b8a5e04d429cde93d201c8e9c69ec376606",
+      "base": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "log": "build-05.log",
+      "source_snapshot": "attempt-05.lean",
+      "scope": "Targeted wrapper build using private copied cache; not independent clean replay.",
+      "receipt_file": "attempt-05.json",
+      "receipt_sha256": "4ef2c7a43ca9ca7153ba915857f78ccfe71e73c88e56e5b8af2ed8c7021b9d46",
+      "build_log_sha256": "b3ae6f2aaa0d164648a85ed3dd36c48efd8ba7c53308d276c72a5527fa894690"
+    },
+    {
+      "timestamp": "2026-11-02T21:45:52.004958+00:00",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+      ],
+      "exit_code": 0,
+      "seconds": 12.387010036996799,
+      "source_sha256": "8b7bafc9ee944461859cb6dac40549ff6e15bc19342652acbe35427974369119",
+      "base": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "log": "build-06.log",
+      "source_snapshot": "attempt-06.lean",
+      "scope": "Targeted wrapper build using private copied cache; not independent clean replay.",
+      "receipt_file": "attempt-06.json",
+      "receipt_sha256": "c66e71c28b90d5292b48e68e3ee0d7898d1e3ba5e28b072259ff87a4bb1691bd",
+      "build_log_sha256": "286cc349ee5877e2fe854789b963746f50dc784c679cbef692f21065508a4386"
+    }
+  ],
+  "scope": [
+    "Targeted local Lean wrapper build from a private copied cache.",
+    "All 13 named exports have standard-axiom-only transitive closures under assert_pure_kernel.",
+    "Four concrete inline examples compile, including sharp identity controls for target and budget.",
+    "No clustering or optimizer premise in the stability theorems. Positive floor transfer is conditional on the supplied floor.",
+    "All bounds compare a fixed tube index; no monotonicity in tube index is claimed.",
+    "No full repository build, independent clean replay, external-kernel verification, integration, or publication is claimed."
+  ]
+}
