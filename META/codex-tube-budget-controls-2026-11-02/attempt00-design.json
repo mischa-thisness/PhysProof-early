@@ -1,0 +1,21 @@
+{
+  "status": "candidate_source_only_not_built",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean",
+  "source_sha256": "88abbd835074cae8937c4a9c62aaccbc6088b5b99344469665bab7af17a47b62",
+  "base": "cc0fa62001c238a73b5b5c8a8cf21a374d0a7968",
+  "dependency_task": "codex-tube-approximation-error-2026-11-02",
+  "statement": "For every complex c, nonnegative K, and tube index n, bestError(c \u2022 identity,K,n)=max(norm(c)-K,0), with an explicit admissible scalar optimizer.",
+  "verification": {
+    "nonempty": "K >= 0 admits zero; scalar optimizer supplies an actual feasible local witness. Inline c=0, K=0, K=1/2, c=I, c=-2, and K=norm(c) controls await compilation.",
+    "noncircular": "Lower bound uses reverse triangle inequality, unit vacuum norm, and operator norm; upper bound constructs radial clipping. No convergence, clustering, or minimizing hypothesis.",
+    "types": "The budget is a real operator-norm bound; all substantive infimum claims assume K>=0. Scalar c is complex.",
+    "limits": "Scalar identities are local in every unital algebra and have zero connected covariance. No separation/energy/mass-gap interpretation or uniqueness claim."
+  },
+  "mathlib_search": [
+    "Analysis/Normed/Module/Basic.lean: norm_smul",
+    "Analysis/Normed/Group/Basic.lean: norm_sub_norm_le",
+    "Analysis/Normed/Operator/Basic.lean: le_opNorm and norm_id"
+  ],
+  "docs": "Core/routed manuals were previously read in this child; git diff 4cee15d68151a8a7290cf94b5095858c4ecca05b HEAD over all core/routed paths is empty. Current attempted bulk rereads were output-truncated and are not claimed as new full reading evidence. Relevant proof/coordination/architecture/honesty sections were inspected again.",
+  "cache_state": "Awaiting parent cache-ready notification; no build run."
+}

@@ -1,0 +1,35 @@
+
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:32:0: PhysProof.FreeScalarTubeBudgetControls.clippedScalar (c : ℂ) (K : ℝ) : ℂ
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:101:0: PhysProof.FreeScalarTubeBudgetControls.scalarOptimizer (m : ℝ) (hm : 0 < m) (c : ℂ) (K : ℝ) (n : ℕ) :
+  ↥(regionAlgebra m hm (tubeSequence n))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:195:0: PhysProof.FreeScalarTubeBudgetControls.bestError_scalar (m : ℝ) (hm : 0 < m) (c : ℂ) (K : ℝ) (hK : 0 ≤ K) (n : ℕ) :
+  bestError m hm (c • 1) K n = max (‖c‖ - K) 0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:196:0: PhysProof.FreeScalarTubeBudgetControls.scalarOptimizer_attains (m : ℝ) (hm : 0 < m) (c : ℂ) (K : ℝ) (hK : 0 ≤ K)
+  (n : ℕ) :
+  ‖↑(scalarOptimizer m hm c K n)‖ ≤ K ∧
+    ‖(↑(scalarOptimizer m hm c K n) - c • 1) (vacuum (OneParticleSpace m hm))‖ = bestError m hm (c • 1) K n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:197:0: PhysProof.FreeScalarTubeBudgetControls.scalar_covariance_zero (m : ℝ) (hm : 0 < m) (A : Op m hm) (c : ℂ) :
+  vacuumCovariance m hm A (c • 1) = 0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:213:0: 'PhysProof.FreeScalarTubeBudgetControls.clippedScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:214:0: 'PhysProof.FreeScalarTubeBudgetControls.norm_clippedScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:215:0: 'PhysProof.FreeScalarTubeBudgetControls.clippedScalar_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:216:0: 'PhysProof.FreeScalarTubeBudgetControls.bestError_ge_vacuum_norm_sub_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:217:0: 'PhysProof.FreeScalarTubeBudgetControls.scalar_vacuum_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:218:0: 'PhysProof.FreeScalarTubeBudgetControls.scalar_vacuum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:219:0: 'PhysProof.FreeScalarTubeBudgetControls.scalarOptimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:220:0: 'PhysProof.FreeScalarTubeBudgetControls.scalarOptimizer_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:221:0: 'PhysProof.FreeScalarTubeBudgetControls.scalarOptimizer_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:222:0: 'PhysProof.FreeScalarTubeBudgetControls.bestError_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:223:0: 'PhysProof.FreeScalarTubeBudgetControls.scalarOptimizer_attains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:224:0: 'PhysProof.FreeScalarTubeBudgetControls.bestError_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean:225:0: 'PhysProof.FreeScalarTubeBudgetControls.scalar_covariance_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18485/18485] Ran PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls:irArts
+Build completed successfully (18485 jobs).
