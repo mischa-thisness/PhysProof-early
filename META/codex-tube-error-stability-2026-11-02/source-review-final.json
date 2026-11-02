@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-11-02T21:48:30.611032+00:00",
+  "reviewer": "Codex independent source reviewer and parent",
+  "result": "No findings or required changes",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean",
+  "source_sha256": "8b7bafc9ee944461859cb6dac40549ff6e15bc19342652acbe35427974369119",
+  "validation_receipt_sha256": "34aa295103e308b0463a152bc2b8335759844eb6efb55b8e222aaf024b192625",
+  "build06_log_sha256": "286cc349ee5877e2fe854789b963746f50dc784c679cbef692f21065508a4386",
+  "build_exit": 0,
+  "guarded_exports": 13,
+  "inline_examples": 4,
+  "verified_properties": [
+    "Target comparison uses every feasible operator and infimum order",
+    "Scaled budget trial remains in the same actual local algebra",
+    "L=0 is handled separately before division",
+    "Joint estimate combines target and budget bounds",
+    "Earlier target declarations preserved",
+    "Finite/eventual floor transfer remains explicitly conditional",
+    "Both coefficient-one sharpness controls compile",
+    "No sibling control dependency or optimizer premise"
+  ],
+  "source_only_attainment_audit": {
+    "conclusion": "Concrete bounded vacuum-orbit closedness is not established by this investigation",
+    "actual_algebra": "operator-norm closure",
+    "available_generic_interface": "VonNeumannAlgebra plus separating vector",
+    "older_theorem_transitive_purity": "unverified in this investigation",
+    "counterexample_status": "unformalized generic sanity check; not an actual free-scalar nonattainment result"
+  },
+  "reviewer_rebuilt": false,
+  "limits": "Targeted local incremental author build plus independent source/receipt audit, not full build, clean replay, external kernel verification, integration, or publication."
+}

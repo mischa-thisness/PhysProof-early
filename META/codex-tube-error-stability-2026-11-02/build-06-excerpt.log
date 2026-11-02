@@ -1,0 +1,53 @@
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:259:0: PhysProof.FreeScalarTubeErrorStability.abs_bestError_sub_le (m : ℝ) (hm : 0 < m) (D E : Op m hm) (K : ℝ) (hK : 0 ≤ K)
+  (n : ℕ) : |bestError m hm D K n - bestError m hm E K n| ≤ ‖(D - E) (vacuum (OneParticleSpace m hm))‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:260:0: PhysProof.FreeScalarTubeErrorStability.bestError_eq_of_vacuum_image_eq (m : ℝ) (hm : 0 < m) (D E : Op m hm)
+  (hDE : D (vacuum (OneParticleSpace m hm)) = E (vacuum (OneParticleSpace m hm))) (K : ℝ) (hK : 0 ≤ K) (n : ℕ) :
+  bestError m hm D K n = bestError m hm E K n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:261:0: PhysProof.FreeScalarTubeErrorStability.eventually_bestError_positive_floor_of_target_perturbation (m : ℝ) (hm : 0 < m)
+  (D E : Op m hm) (K : ℕ → ℝ) (hK : ∀ (n : ℕ), 0 ≤ K n) (a δ : ℝ)
+  (hfloor : ∀ᶠ (n : ℕ) in atTop, a ≤ bestError m hm D (K n) n)
+  (hperturb : ‖(D - E) (vacuum (OneParticleSpace m hm))‖ ≤ δ) (hsmall : δ < a) :
+  0 < a - δ ∧ ∀ᶠ (n : ℕ) in atTop, a - δ ≤ bestError m hm E (K n) n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:262:0: PhysProof.FreeScalarTubeErrorStability.bestError_antitone_budget (m : ℝ) (hm : 0 < m) (D : Op m hm) (K₁ K₂ : ℝ)
+  (hK₁ : 0 ≤ K₁) (hK : K₁ ≤ K₂) (n : ℕ) : bestError m hm D K₂ n ≤ bestError m hm D K₁ n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:263:0: PhysProof.FreeScalarTubeErrorStability.bestError_budget_difference (m : ℝ) (hm : 0 < m) (D : Op m hm) (K L : ℝ)
+  (hK : 0 ≤ K) (hKL : K ≤ L) (n : ℕ) :
+  0 ≤ bestError m hm D K n - bestError m hm D L n ∧ bestError m hm D K n - bestError m hm D L n ≤ L - K
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:264:0: PhysProof.FreeScalarTubeErrorStability.abs_bestError_sub_le_target_budget (m : ℝ) (hm : 0 < m) (D E : Op m hm) (K L : ℝ)
+  (hK : 0 ≤ K) (hL : 0 ≤ L) (n : ℕ) :
+  |bestError m hm D K n - bestError m hm E L n| ≤ ‖(D - E) (vacuum (OneParticleSpace m hm))‖ + |K - L|
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:280:0: 'PhysProof.FreeScalarTubeErrorStability.trial_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:281:0: 'PhysProof.FreeScalarTubeErrorStability.bestError_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:282:0: 'PhysProof.FreeScalarTubeErrorStability.abs_bestError_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:283:0: 'PhysProof.FreeScalarTubeErrorStability.bestError_eq_of_vacuum_image_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:284:0: 'PhysProof.FreeScalarTubeErrorStability.abs_bestError_sub_le_opNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:285:0: 'PhysProof.FreeScalarTubeErrorStability.bestError_lower_bound_of_target_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:286:0: 'PhysProof.FreeScalarTubeErrorStability.bestError_positive_floor_of_target_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:287:0: 'PhysProof.FreeScalarTubeErrorStability.eventually_bestError_positive_floor_of_target_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:288:0: 'PhysProof.FreeScalarTubeErrorStability.bestError_antitone_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:289:0: 'PhysProof.FreeScalarTubeErrorStability.bestError_budget_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:290:0: 'PhysProof.FreeScalarTubeErrorStability.abs_bestError_sub_le_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:291:0: 'PhysProof.FreeScalarTubeErrorStability.abs_bestError_sub_le_target_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean:292:0: 'PhysProof.FreeScalarTubeErrorStability.zero_budget_stability_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18485/18485] Ran PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability:irArts
+Build completed successfully (18485 jobs).
