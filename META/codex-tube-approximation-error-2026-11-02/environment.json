@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "task": "codex-tube-approximation-error-2026-11-02",
+  "author": "Codex tube approximation error worker",
+  "recorded_at": "2026-11-02T20:55:37.836812+00:00",
+  "session_id": "1028",
+  "worktree": "/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof",
+  "branch": "codex/tube-approximation-error-2026-11-02",
+  "base": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "base_reason": "Fresh fetched origin/main, including the integrated approximation-cost leaf and Gemini pointwise norm bounds.",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "cache": {
+    "private_directory": true,
+    "method": "setup-worktree.sh reflink copy; incremental validation, not a clean independent replay"
+  },
+  "source_inputs": {
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "lake-manifest.json": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean": "9c3b0a88e58298f05376022ff822f48185fa669f5bc474bf3fce8fceafd9f5a7",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean": "f11d28088f92a3213fb66a4f275c74314aec9fd98bd7e762c538cfe65d8dd2d0",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean": "cae2cfb48268a7bd2299f9603b33e0729fc7b54ca18ac8f521980deaf45d9ff7"
+  },
+  "packages": {
+    "mathlib": {
+      "head": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "status": ""
+    },
+    "quantumInfo": {
+      "head": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "status": ""
+    }
+  }
+}

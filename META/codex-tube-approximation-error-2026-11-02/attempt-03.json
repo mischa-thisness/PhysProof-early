@@ -1,0 +1,130 @@
+{
+  "attempt": 3,
+  "started_utc": "2026-11-02T20:59:01.194647+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+  "source_sha256": "fae91ad55d5d0ddae09dd9b8eb8a6280503af5b0a22d32af92b4d9dffb17ddce",
+  "base_commit": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "command": "LAKE_NO_EMIT=1 PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_AGENT='Codex tube approximation error worker' PHYSPROOF_INVESTIGATION_ID=codex-tube-approximation-error-2026-11-02 PHYSPROOF_SESSION_ID=1028 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+  "scope": "targeted incremental wrapper build with private seeded .lake; no full build, strict replay, integration or publication",
+  "receipt_finalized_utc": "2026-11-02T20:59:54.810103+00:00",
+  "exit_code": 0,
+  "result": "Successful targeted wrapper build; all 17 pure-kernel guards, 17 axiom printouts, and two inline controls passed. No diagnostics on new file.",
+  "source_lines": 282,
+  "guard_count": 17,
+  "printed_axiom_sets": {
+    "PhysProof.FreeScalarTubeApproximationError.covariance_difference_eq_connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.covariance_error_le_centered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.covariance_error_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.errorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.bestError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.zero_operator_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.errorSet_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.errorSet_bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.bestError_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.bestError_le_zero_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.bestError_zero_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.bestError_zero_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.covariance_norm_le_vacuum_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.positive_norms_of_nonzero_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.bestError_lower_bound_of_bounded_estimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.eventually_bestError_pos_of_weighted_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarTubeApproximationError.actual_pair_zero_budget_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "log": "META/codex-tube-approximation-error-2026-11-02/build-03.log",
+  "log_sha256": "acad387407b1f927ce737acfb39f5ffe535fdfe274283f203bf600021ece38da",
+  "log_bytes": 2901975,
+  "target_excerpt": "META/codex-tube-approximation-error-2026-11-02/build-03-target.log",
+  "target_excerpt_sha256": "b6dfa6f0b1ea2ac20d150e4b669e3d961738363d1acd961245294106cef79cde",
+  "source_unchanged_after_build": true,
+  "isolation": {
+    ".lake": {
+      "is_symlink": false,
+      "resolved_path": "/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake"
+    },
+    ".lake/packages/mathlib": {
+      "is_symlink": false,
+      "resolved_path": "/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/mathlib"
+    },
+    ".lake/packages/mathlib/.lake": {
+      "is_symlink": false,
+      "resolved_path": "/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/mathlib/.lake"
+    },
+    ".lake/packages/quantumInfo": {
+      "is_symlink": false,
+      "resolved_path": "/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/quantumInfo"
+    },
+    ".lake/packages/quantumInfo/.lake": {
+      "is_symlink": false,
+      "resolved_path": "/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/quantumInfo/.lake"
+    }
+  }
+}

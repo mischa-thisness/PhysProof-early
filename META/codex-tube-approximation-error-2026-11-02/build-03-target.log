@@ -1,0 +1,63 @@
+ℹ [18482/18483] Built PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError (5.7s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean -o /home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.olean -i /home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.ilean -c /home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.c --setup /home/mischa/.codex/worktrees/tube-approximation-error-2026-11-02/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.setup.json --json
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:91:0: PhysProof.FreeScalarTubeApproximationError.errorSet (m : ℝ) (hm : 0 < m) (D : Op m hm) (K : ℝ) (n : ℕ) : Set ℝ
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:92:0: PhysProof.FreeScalarTubeApproximationError.bestError (m : ℝ) (hm : 0 < m) (D : Op m hm) (K : ℝ) (n : ℕ) : ℝ
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:242:0: PhysProof.FreeScalarTubeApproximationError.bestError_lower_bound_of_bounded_estimate (m : ℝ) (hm : 0 < m)
+  (A : ↥(regionAlgebra m hm box)) (D : Op m hm) (hA : 0 < ‖↑A‖) (K : ℝ) (hK : 0 ≤ K) (Δ C : ℝ) (hC : 0 ≤ C)
+  (hbounded : BoundedCovarianceEstimate m hm Δ C) (n : ℕ) :
+  (‖vacuumCovariance m hm (↑A) D‖ - C * ‖↑A‖ * K * Real.exp (-Δ * separation n)) / ‖↑A‖ ≤ bestError m hm D K n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:243:0: PhysProof.FreeScalarTubeApproximationError.eventually_bestError_pos_of_weighted_budget (m : ℝ) (hm : 0 < m)
+  (A : ↥(regionAlgebra m hm box)) (D : Op m hm) (hne : vacuumCovariance m hm (↑A) D ≠ 0) (K : ℕ → ℝ)
+  (hK : ∀ (n : ℕ), 0 ≤ K n) (Δ C : ℝ) (hC : 0 ≤ C) (hbounded : BoundedCovarianceEstimate m hm Δ C)
+  (hbudget : Tendsto (fun n ↦ K n * Real.exp (-Δ * separation n)) atTop (𝓝 0)) :
+  0 < ‖vacuumCovariance m hm (↑A) D‖ / (2 * ‖↑A‖) ∧
+    ∀ᶠ (n : ℕ) in atTop, ‖vacuumCovariance m hm (↑A) D‖ / (2 * ‖↑A‖) ≤ bestError m hm D (K n) n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:244:0: PhysProof.FreeScalarTubeApproximationError.actual_pair_zero_budget_control (m : ℝ) (hm : 0 < m) :
+  ∃ A D, vacuumCovariance m hm ↑A ↑D ≠ 0 ∧ ∀ (n : ℕ), 0 < bestError m hm (↑D) 0 n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:264:0: 'PhysProof.FreeScalarTubeApproximationError.covariance_difference_eq_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:265:0: 'PhysProof.FreeScalarTubeApproximationError.covariance_error_le_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:266:0: 'PhysProof.FreeScalarTubeApproximationError.covariance_error_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:267:0: 'PhysProof.FreeScalarTubeApproximationError.errorSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:268:0: 'PhysProof.FreeScalarTubeApproximationError.bestError' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:269:0: 'PhysProof.FreeScalarTubeApproximationError.zero_operator_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:270:0: 'PhysProof.FreeScalarTubeApproximationError.errorSet_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:271:0: 'PhysProof.FreeScalarTubeApproximationError.errorSet_bddBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:272:0: 'PhysProof.FreeScalarTubeApproximationError.bestError_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:273:0: 'PhysProof.FreeScalarTubeApproximationError.bestError_le_zero_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:274:0: 'PhysProof.FreeScalarTubeApproximationError.bestError_zero_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:275:0: 'PhysProof.FreeScalarTubeApproximationError.bestError_zero_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:276:0: 'PhysProof.FreeScalarTubeApproximationError.covariance_norm_le_vacuum_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:277:0: 'PhysProof.FreeScalarTubeApproximationError.positive_norms_of_nonzero_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:278:0: 'PhysProof.FreeScalarTubeApproximationError.bestError_lower_bound_of_bounded_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:279:0: 'PhysProof.FreeScalarTubeApproximationError.eventually_bestError_pos_of_weighted_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean:280:0: 'PhysProof.FreeScalarTubeApproximationError.actual_pair_zero_budget_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18483/18483] Ran PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError:irArts
+Build completed successfully (18483 jobs).
