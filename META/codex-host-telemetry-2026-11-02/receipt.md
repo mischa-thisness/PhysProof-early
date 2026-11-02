@@ -47,13 +47,18 @@ No Lean source, API schema requirement, proof count, registry or source data cha
 - `node tests/dashboard-surfaces.mjs` passed: legacy freshness/zero/null/gaps
   contract and the broader existing surface unit suite.
 - `node scripts/validate-dashboard-js.js` passed source checks, V8 syntax of four
-  SPA scripts and all 21 stylesheet/12 script exports. Built-worker scan was
-  explicitly inconclusive because this worker did not build `dashboard/dist`.
+  SPA scripts and all 21 stylesheet/12 script exports. The first built-worker scan
+  was explicitly inconclusive before the normal commit hook built `dashboard/dist`.
 - `python3 -m py_compile scripts/emit-sysmetrics.py` passed.
 - In-process read-only collector probe mocked `psutil.disk_usage` to a 3/7/10 GiB
   filesystem and checked all four fields, then raised `OSError` and checked nulls.
   No emission or daemon launch occurred.
 - `git diff --check` passed.
+- The normal signed commit hook built the dashboard successfully and passed its
+  source/prose gates. After that build, the complete JS validator passed,
+  including the built-worker bad-pattern scan. Hook-regenerated
+  `dashboard/src/data/unified-validation.json` was left unstaged, outside this
+  task's owned source changes; dependency links likewise remain untracked.
 
 Combined dashboard build, smoke and responsive browser inspection belong to the
 parent worker's integrated change. Canonical integration, collector adoption,
