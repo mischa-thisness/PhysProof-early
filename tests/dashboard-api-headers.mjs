@@ -48,6 +48,15 @@ await jsonError(await request('/api/session/zz-not-a-session', { method: 'DELETE
 await jsonError(await request('/api/annotations', { method: 'POST', body: '{"nope":1}' }), 400, { error: 'Expected { annotations: [...] }' });
 ok('session 404s and the annotations 400 are application/json with CORS');
 
+// Event APIs cannot silently fall back to an eventually consistent ring.
+for (const path of ['/api/events', '/api/state?include=events', '/api/state?include=events&lite=1']) {
+  await jsonError(await request(path), 503, { error: 'Live event storage is unavailable; retry this request.' });
+}
+await jsonError(await request('/api/event', { method: 'POST', body: JSON.stringify({ type: 'note', message: 'unavailable' }) }),
+  503, { error: 'Live event storage is unavailable; retry this request.' });
+assert.equal(stored.has('events'), false);
+ok('unavailable live event storage returns JSON 503 with CORS and no cache');
+
 // 3. /api/paper: the archived and current-inputs documents carry the site
 // security headers (CSP, frame and sniffing protection); the JSON 404 stays
 // as it was.

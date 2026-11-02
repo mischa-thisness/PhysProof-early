@@ -2,6 +2,7 @@ import { ASTRA_NATURE_MD } from './html/astra-nature-text.js';
 // PhysProof Dashboard — Cloudflare Worker entry point
 // Modular ES build: source files in src/, bundled to dist/index.js by esbuild
 import { handleApiRequest } from './api/routes.js';
+export { PhysProofEventStore } from './api/event-store.js';
 import { buildSpaHtml } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';

@@ -1,0 +1,27 @@
+(node:570798) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/src/lib/glossary-tooltips.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "base": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "routes_sha256": "f777ce5133a339034b7fdf76d4a8354f391a5b4e65b51772990ed7dc9aede64a",
+  "distinct": {
+    "statuses": [
+      200,
+      200
+    ],
+    "retained_ids": [
+      "distinct-b"
+    ]
+  },
+  "conflict": {
+    "statuses": [
+      200,
+      200
+    ],
+    "retained_messages": [
+      "changed"
+    ]
+  },
+  "result": "Reproduced: both accepted, only one retained; conflicting identities both accepted."
+}

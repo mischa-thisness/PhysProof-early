@@ -1,0 +1,93 @@
+$ python3 tests/live-event-metadata.py
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.635s
+
+OK
+
+exit=0
+$ bash -n scripts/deploy-dashboard.sh
+
+exit=0
+$ node --check dashboard/src/index.js
+
+exit=0
+$ node --check dashboard/esbuild.config.mjs
+
+exit=0
+$ python3 tests/deploy-verdict.py
+test_a_clean_push_leaves_no_data_failure (__main__.DataPush.test_a_clean_push_leaves_no_data_failure) ... ok
+test_a_journal_only_failure_ends_on_the_data_verdict (__main__.DataPush.test_a_journal_only_failure_ends_on_the_data_verdict) ... ok
+test_each_cause_the_push_records_is_named (__main__.DataPush.test_each_cause_the_push_records_is_named) ... ok
+test_failed_kv_puts_are_a_data_failure (__main__.DataPush.test_failed_kv_puts_are_a_data_failure) ... ok
+test_it_reads_every_word_push_dashboard_writes (__main__.DataPush.test_it_reads_every_word_push_dashboard_writes) ... ok
+test_the_code_checks_before_the_push_are_kept_apart (__main__.DataPush.test_the_code_checks_before_the_push_are_kept_apart) ... ok
+test_the_deploy_push_sends_every_journal (__main__.DataPush.test_the_deploy_push_sends_every_journal) ... ok
+test_a_data_only_failure_is_named_without_rollback_advice (__main__.FinalVerdict.test_a_data_only_failure_is_named_without_rollback_advice) ... ok
+test_a_failed_code_check_keeps_the_rollback_advice_and_names_the_data_too (__main__.FinalVerdict.test_a_failed_code_check_keeps_the_rollback_advice_and_names_the_data_too) ... ok
+test_a_failed_verification_still_exits_2 (__main__.FinalVerdict.test_a_failed_verification_still_exits_2) ... ok
+test_all_warnings_are_listed_together (__main__.FinalVerdict.test_all_warnings_are_listed_together) ... FAIL
+test_clean_deploy_prints_the_plain_verdict (__main__.FinalVerdict.test_clean_deploy_prints_the_plain_verdict) ... ok
+test_each_warn_only_failure_is_named_and_the_exit_stays_zero (__main__.FinalVerdict.test_each_warn_only_failure_is_named_and_the_exit_stays_zero) ... 
+  test_each_warn_only_failure_is_named_and_the_exit_stays_zero (__main__.FinalVerdict.test_each_warn_only_failure_is_named_and_the_exit_stays_zero) (field='extra_failed') ... FAIL
+test_unset_stage_variables_do_not_trip_set_u (__main__.FinalVerdict.test_unset_stage_variables_do_not_trip_set_u) ... ok
+test_a_missing_checker_is_not_ok (__main__.HeaderFreshnessFlag.test_a_missing_checker_is_not_ok) ... ok
+test_only_exit_0_keeps_layer5_ok (__main__.HeaderFreshnessFlag.test_only_exit_0_keeps_layer5_ok) ... ok
+test_a_newest_journal_not_served_is_a_data_failure (__main__.LatestJournalProbe.test_a_newest_journal_not_served_is_a_data_failure) ... ok
+test_a_served_journal_adds_nothing (__main__.LatestJournalProbe.test_a_served_journal_adds_nothing) ... ok
+test_another_layer4_failure_stays_a_route_failure (__main__.LatestJournalProbe.test_another_layer4_failure_stays_a_route_failure) ... ok
+test_the_push_reporting_it_first_is_not_repeated (__main__.LatestJournalProbe.test_the_push_reporting_it_first_is_not_repeated) ... ok
+test_no_journal_leaves_it_empty_instead_of_killing_the_deploy (__main__.NewestJournalLookup.test_no_journal_leaves_it_empty_instead_of_killing_the_deploy) ... ok
+test_picks_the_highest_number_not_the_last_name (__main__.NewestJournalLookup.test_picks_the_highest_number_not_the_last_name) ... ok
+test_a_checked_client_js_adds_no_warning (__main__.WarnOnlyRecording.test_a_checked_client_js_adds_no_warning) ... ok
+test_a_failed_search_index_rebuild_is_named (__main__.WarnOnlyRecording.test_a_failed_search_index_rebuild_is_named) ... ok
+test_a_layer2_that_could_not_extract_the_client_js_is_named (__main__.WarnOnlyRecording.test_a_layer2_that_could_not_extract_the_client_js_is_named) ... ok
+test_a_missing_primary_argon_shell_is_named (__main__.WarnOnlyRecording.test_a_missing_primary_argon_shell_is_named) ... ok
+test_a_worker_whose_upload_failed_is_named_once (__main__.WarnOnlyRecording.test_a_worker_whose_upload_failed_is_named_once) ... FAIL
+test_each_skipped_declaration_index_is_named (__main__.WarnOnlyRecording.test_each_skipped_declaration_index_is_named) ... ok
+test_one_and_two_failing_extra_hosts_reach_the_verdict (__main__.WarnOnlyRecording.test_one_and_two_failing_extra_hosts_reach_the_verdict) ... ok
+test_the_probe_list_starts_empty (__main__.WarnOnlyRecording.test_the_probe_list_starts_empty) ... ok
+test_the_upload_loop_records_each_refused_or_unreachable_worker (__main__.WarnOnlyRecording.test_the_upload_loop_records_each_refused_or_unreachable_worker) ... FAIL
+
+======================================================================
+FAIL: test_all_warnings_are_listed_together (__main__.FinalVerdict.test_all_warnings_are_listed_together)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/tests/deploy-verdict.py", line 147, in test_all_warnings_are_listed_together
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_each_warn_only_failure_is_named_and_the_exit_stays_zero (__main__.FinalVerdict.test_each_warn_only_failure_is_named_and_the_exit_stays_zero) (field='extra_failed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/tests/deploy-verdict.py", line 140, in test_each_warn_only_failure_is_named_and_the_exit_stays_zero
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_a_worker_whose_upload_failed_is_named_once (__main__.WarnOnlyRecording.test_a_worker_whose_upload_failed_is_named_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/tests/deploy-verdict.py", line 220, in test_a_worker_whose_upload_failed_is_named_once
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_the_upload_loop_records_each_refused_or_unreachable_worker (__main__.WarnOnlyRecording.test_the_upload_loop_records_each_refused_or_unreachable_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/tests/deploy-verdict.py", line 205, in test_the_upload_loop_records_each_refused_or_unreachable_worker
+    self.assertIn("failed=[ bad1 down1]", r.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed=[ bad1 down1]' not found in '-> Deploying the same bundle to extra Worker good1...\n   ❌ good1 upload failed (live-event namespace cutover incomplete):\n[\n  {\n    "message": "curl exit 1"\n  }\n]\n-> Deploying the same bundle to extra Worker bad1...\n   ❌ bad1 upload failed (live-event namespace cutover incomplete):\n[\n  {\n    "message": "curl exit 1"\n  }\n]\n-> Deploying the same bundle to extra Worker down1...\n   ❌ down1 upload failed (live-event namespace cutover incomplete):\n[\n  {\n    "message": "curl exit 1"\n  }\n]\nfailed=[ good1 bad1 down1]\n'
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.396s
+
+FAILED (failures=4)
+
+exit=1

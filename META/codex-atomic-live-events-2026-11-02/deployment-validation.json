@@ -1,0 +1,100 @@
+{
+  "scope": "offline metadata and deployment regression controls; syntax checks; not deployment or public readback",
+  "base": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "source_sha256": {
+    "dashboard/src/index.js": "1a1e46dc4ca88f772b8c2d855c2ce30f739ddbefa0ee6933d171ea2ecf498c7f",
+    "dashboard/esbuild.config.mjs": "1766e7910c24d22354f97bfb61f1785809b8f4bd669088c67ecaad4ed8838893",
+    "dashboard/wrangler.toml": "dabd96e525be06360314e5643b7fca0eb7d3718b60ca97500fe5a5187b87ef27",
+    "scripts/dashboard-worker-metadata.py": "1e88aa1c43dae8fd21d8ad0563ebb6ba5003260ae4234e6f5f403a73a530503c",
+    "scripts/deploy-dashboard.sh": "b55c4672d11bc0979fd281a4b49f5aa6c2413aa36874997a26279a169fcd3a69",
+    "tests/live-event-metadata.py": "59c07ca7eb9270e327e73087839fd26e6b01ca3bb5fc004e7aeb1a5508554395",
+    "tests/deploy-verdict.py": "f57bf519a42d620c9acc5ca26ec3949adb86d615413153f697fc47eb72eca096"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tests/live-event-metadata.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/deploy-verdict.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/deploy-dashboard.sh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/index.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/esbuild.config.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "log": "META/codex-atomic-live-events-2026-11-02/deployment-validation.log",
+  "log_sha256": "18dc95ddbdfa7bf49318dbe6913c3b51e712426eecac5de080c84928aaaa5098",
+  "tools": {
+    "python": "Python 3.14.8",
+    "node": "v26.12.1",
+    "wrangler": "4.85.0"
+  },
+  "primary_sources": [
+    "https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/",
+    "https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/script_and_version_settings/methods/get/",
+    "https://github.com/cloudflare/workers-sdk/blob/main/packages/wrangler/src/durable.ts"
+  ],
+  "limits": [
+    "No remote API call or production deployment was executed.",
+    "Migration metadata is for adding the first Durable Object to existing Worker services; missing services and malformed responses fail closed.",
+    "Sequential API uploads do not establish atomic rollout: integrator must quiesce old writers during first cutover and reconcile any events written to legacy KV after initialization.",
+    "Full bundle and runtime tests are owned by the runtime agent."
+  ],
+  "additional_checks": [
+    {
+      "command": [
+        "python3",
+        "tests/deploy-smoke-teardown.py"
+      ],
+      "exit_code": 0,
+      "tests": 9
+    },
+    {
+      "command": [
+        "python3",
+        "tests/deploy-browser-gate.py"
+      ],
+      "exit_code": 0,
+      "tests": 15
+    }
+  ],
+  "additional_log": "META/codex-atomic-live-events-2026-11-02/deployment-regressions.log",
+  "additional_log_sha256": "02d8334ccd577e84b0c7bb215b376c55067f678f0e7ff0a8856bbd8c4f38948d",
+  "additional_log_provenance": "Exact stdout/stderr reconstructed from exec/write_stdin tool output; commands ran in this worktree."
+}

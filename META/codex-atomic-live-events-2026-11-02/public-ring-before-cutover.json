@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-11-02T21:11:17.146439+00:00",
+  "url": "https://physproof.thisness.us/api/events?limit=1000",
+  "response_bytes": 707879,
+  "returned_events": 1000,
+  "serialized_event_bytes": 706878,
+  "largest_event_bytes": 4716,
+  "evidence_limit": "Public GET observes current returned ring only, not KV contents atomically, in-flight writes, or complete historical archives.",
+  "authored_events": [
+    {
+      "event_id": "ddbd2ffa-68a2-47e1-bf1b-2e7a6e144042",
+      "target": "finite_tube_error_floor",
+      "session_id": "1028"
+    },
+    {
+      "event_id": "283bf0b8-76d2-4e58-bc06-32df11ba31e0",
+      "target": "best_approximation_error",
+      "session_id": "1028"
+    },
+    {
+      "event_id": "d6862e8c-167e-4d51-8283-5b2777f275c5",
+      "target": "concurrent_feed_delivery",
+      "session_id": "1028"
+    },
+    {
+      "event_id": "1134e645-7ec1-48fd-8918-591b5e500bac",
+      "target": "zero_budget_controls",
+      "session_id": "1028"
+    },
+    {
+      "event_id": "ceb253c6-b276-4968-8371-7662ce45dccd",
+      "target": "uniform_tube_error_floor",
+      "session_id": "1028"
+    },
+    {
+      "event_id": "8e8721cc-d27d-4cc7-a682-c60e19284041",
+      "target": "event_snapshot_revision",
+      "session_id": "1028"
+    }
+  ]
+}

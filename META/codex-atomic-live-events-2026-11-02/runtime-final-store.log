@@ -1,0 +1,22 @@
+(node:614133) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS concurrent distinct IDs all survive their successful acknowledgements
+PASS concurrent exact retries commit once and preserve revision
+PASS concurrent conflicting identities reject the loser without replacing the winner
+PASS concurrent legacy text retries retain one row without rewriting KV
+PASS identified and legacy rows with matching text stay distinct; legacy retries deduplicate
+PASS authentication, identity validation, attribution and transformations precede storage
+PASS explanation, channel, SVG message and structured body survive authoritative readback
+PASS full and lite state tags use the committed event revision even with stale or failing KV
+PASS one coherent snapshot supplies both the state body and its event revision
+PASS SQL rows retain 1000 events above 128 KiB; public tails and filters remain compatible
+PASS legacy migration preserves payloads, deduplicates IDs, and runs once across runtime restart
+PASS conflicting legacy identities fail closed without choosing or erasing evidence
+PASS legacy dedup window counts all rows and preserves the exact 499/500 boundary
+PASS 1000 maximum-sized records remain readable; oversized records get atomic 413 and valid replacements always fit
+PASS oversized legacy bootstrap fails closed and preserves the original KV snapshot
+PASS legacy numeric expansion cannot bypass the serialized ring capacity invariant
+PASS missing or unreachable bindings fail closed while unrelated state and gauges remain available
+PASS live event store: 17 cases using production SQLite storage in Miniflare

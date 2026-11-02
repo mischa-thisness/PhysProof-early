@@ -1,0 +1,12 @@
+(node:626473) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  palette: 36 queries identical, 35 with glossary rows
+  state pairing: a full body whose stamps agree hydrates the client and polls go lite
+  state pairing: a full body whose state or history is behind lastSync is refetched once, ~65 s later, past the HTTP cache
+  state pairing: refetches are bounded per lastSync and the give-up is reported
+  state pairing: a new publication replaces a pending refetch with an immediate full fetch
+  state pairing: a full body under an unchanged lastSync is applied on the Live view, not swallowed by the incremental feed path
+  state pairing: end to end: a second visitor's read before a sync no longer pins the old state under the new stamp
+PASS spa client regressions (5 groups): artwork gallery data and sanitizer, heartbeat revalidation, palette glossary projection and active descendant, markdown modal loader, /api/state pairing across a sync

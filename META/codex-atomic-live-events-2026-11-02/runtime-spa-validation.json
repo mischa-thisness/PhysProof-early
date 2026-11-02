@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-11-02T21:22:16.381178+00:00",
+  "task": "codex-atomic-live-events-spa-regression-2026-11-02",
+  "source": "tests/spa-client-regressions.mjs",
+  "sha256": "db0cc409300670b5bd9f171446597e2e87b5d04d26c02fc9b92904aff0d718ca",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "tests/spa-client-regressions.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 2.59,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-spa-regressions.log",
+      "log_sha256": "6fdd8b4df5842aaa14566cc81ee5be4851fcad585f9746458bd0ddbbc69da9dc"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/spa-client-regressions.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.033,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-spa-syntax.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tests/spa-client-regressions.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.012,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-spa-diff.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "prior_runtime_source_unchanged": true,
+  "prior_failure_log_preserved": "META/codex-atomic-live-events-2026-11-02/dashboard-suite.log",
+  "scope": "Supply the real live-event DO fixture to existing end-to-end SPA API harness; preserve production client and all original assertions; dispose fixture in finally."
+}

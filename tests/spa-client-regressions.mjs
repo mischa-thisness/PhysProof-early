@@ -32,6 +32,7 @@ import vm from 'node:vm';
 const { CLIENT_APP_JS } = await import(process.env.PHYSPROOF_CLIENT_MODULE || '../dashboard/src/html/client-app.js');
 import { GLOSSARY_INDEX } from '../dashboard/src/lib/glossary-index.js';
 import { handleApiRequest } from '../dashboard/src/api/routes.js';
+import { createLiveEventFixture } from './live-event-store.mjs';
 
 function functionSource(name) {
   let start = CLIENT_APP_JS.indexOf('\nfunction ' + name + '(');
@@ -443,10 +444,14 @@ let passed = 0;
       }
       return { ok: true, status: 200, json: async () => JSON.parse(text) };
     }
-    c = client(browserFetch);
+    // Live events have their own authoritative store; only the remaining KV
+    // keys participate in this fixture's simulated propagation lag.
+    const liveEvents = await createLiveEventFixture(JSON.parse(central.get('events')));
     const realNow = Date.now;
-    Date.now = clock;
     try {
+      env.LIVE_EVENTS = liveEvents.namespace;
+      c = client(browserFetch);
+      Date.now = clock;
       await c.poll();
       await c.run(100000);
       if (secondVisitor) assert.equal((await worker('/api/state?include=sessions,events,sysmetrics')).status, 200);
@@ -460,6 +465,7 @@ let passed = 0;
       return { c, seen, statuses, SYNC };
     } finally {
       Date.now = realNow;
+      await liveEvents.dispose();
     }
   }
   {
