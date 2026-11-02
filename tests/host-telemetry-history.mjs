@@ -33,6 +33,8 @@ assert.match(path,/M2\.0,36\.0 M100\.7,20\.0 M298\.0,4\.0/,'missing values and l
 assert.doesNotMatch(path,/(?:NaN|Infinity)/);
 assert.match(ctx.telemetrySpark([sample(0,{cpu_avg:null})],lines,100,'CPU'),/History unavailable/);
 assert.match(ctx.telemetrySpark([sample(0,{cpu_avg:0})],lines,100,'CPU'),/M150\.0,36\.0/,'a single observation is a point');
+assert.match(ctx.telemetryChart([{lean_rss_gb:5.2}],'lean_rss_gb','Lean RAM · GiB'),/0–5\.2<\/figcaption>/,'a fractional scale ceiling retains its measured precision');
+assert.match(ctx.telemetryChart([{cpu_avg:42}],'cpu_avg','CPU %',100),/0–100<\/figcaption>/,'integer scale ceilings remain compact');
 
 ctx.appData={sysmetrics:[sample(30,{cpu_avg:0,mem_avail_gb:20,disk_read_mbs:0,disk_write_mbs:0}),sample(0,{
   cpu_avg:40,cpu_count:16,mem_avail_gb:18,mem_total_gb:64,disk_read_mbs:10,disk_write_mbs:2,

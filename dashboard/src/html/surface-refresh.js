@@ -168,7 +168,7 @@ function telemetryChart(samples, key, label, max) {
     commands.push((drawing ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1));
     points.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="1.6" fill="currentColor"/>'); drawing = true;
   });
-  return '<figure class="host-chart"><figcaption>' + surfaceEsc(label) + ' · 0–' + ceiling.toFixed(0) + '</figcaption><svg viewBox="0 0 300 54" role="img" aria-label="' + surfaceEsc(label) + '; missing samples leave gaps"><path d="' + commands.join(' ') + '" fill="none" stroke="currentColor" stroke-width="2"/>' + points.join('') + '</svg></figure>';
+  return '<figure class="host-chart"><figcaption>' + surfaceEsc(label) + ' · 0–' + String(ceiling) + '</figcaption><svg viewBox="0 0 300 54" role="img" aria-label="' + surfaceEsc(label) + '; missing samples leave gaps"><path d="' + commands.join(' ') + '" fill="none" stroke="currentColor" stroke-width="2"/>' + points.join('') + '</svg></figure>';
 }
 function renderTelemetryDetails() {
   var samples = telemetrySamples(appData && appData.sysmetrics, Date.now()), t = telemetryState(samples, Date.now()), s = t.sample;
