@@ -1,0 +1,152 @@
+{
+  "status": "passed-source-frozen",
+  "task": "codex-remote-box-growing-budget-2026-11-02",
+  "base_sha": "3af6e10de080af6071ec96bf9838450251dd0a97",
+  "dependency_reason": "Explicit reviewed submitted remote-box floor leaf supplies the actual collar-based covariance/error inequality.",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean",
+  "source_sha256": "e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c",
+  "source_lines": 175,
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget"
+  ],
+  "env": {
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_AGENT": "Codex remote box growing budget worker",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-remote-box-growing-budget-2026-11-02",
+    "PHYSPROOF_SESSION_ID": "1030"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "successful_attempt": "attempt02.json",
+  "successful_attempt_sha256": "a2c095dd2132561acfd4b9dabaf3058853fed63eb87d2f5e2395c8a174f486e9",
+  "log_path": "META/codex-remote-box-growing-budget-2026-11-02/build02.log",
+  "log_sha256": "3c74073aa1e2e2011d72d07df0bae0455e1fa7caecb437ca90d88374221c0181",
+  "exit_code": 0,
+  "elapsed_seconds": 9.971,
+  "build_summary": "Build completed successfully (18487 jobs).",
+  "guarded_export_count": 8,
+  "printed_axioms": {
+    "eventually_remote_box_error_floor_of_weighted_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exponentialBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exponentialBudget_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "subcritical_budget_weighted_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "eventually_remote_box_error_floor_of_subcritical_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exponentialBudget_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "critical_budget_weighted_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "critical_budget_not_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "printed_type_evidence": {
+    "exponentialBudget": {
+      "log_line": 36737,
+      "text": "info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean:133:0: PhysProof.FreeScalarRemoteBoxGrowingBudget.exponentialBudget (K\u2080 \u03b1 L : \u211d) : \u211d"
+    },
+    "eventually_remote_box_error_floor_of_weighted_budget": {
+      "log_line": 36738,
+      "text": "info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean:134:0: PhysProof.FreeScalarRemoteBoxGrowingBudget.eventually_remote_box_error_floor_of_weighted_budget (m : \u211d) (hm : 0 < m)\n  (A : \u21a5(regionAlgebra m hm box)) (D : Op m hm) (hne : vacuumCovariance m hm (\u2191A) D \u2260 0) (K : \u211d \u2192 \u211d)\n  (_hK : \u2200 (L : \u211d), 0 \u2264 K L) (hbudget : Tendsto (fun L \u21a6 K L * Real.exp (-(2 * Real.pi * m) * (L - 4))) atTop (\ud835\udcdd 0)) :\n  0 < \u2016vacuumCovariance m hm (\u2191A) D\u2016 / (2 * \u2016\u2191A\u2016) \u2227\n    \u2200\u1da0 (L : \u211d) in atTop,\n      \u2200 (B : \u21a5(regionAlgebra m hm (translatedBox L))),\n        \u2016\u2191B\u2016 \u2264 K L \u2192 \u2016vacuumCovariance m hm (\u2191A) D\u2016 / (2 * \u2016\u2191A\u2016) \u2264 \u2016(\u2191B - D) (vacuum (OneParticleSpace m hm))\u2016"
+    },
+    "subcritical_budget_weighted_tendsto_zero": {
+      "log_line": 36745,
+      "text": "info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean:135:0: PhysProof.FreeScalarRemoteBoxGrowingBudget.subcritical_budget_weighted_tendsto_zero (m K\u2080 \u03b1 : \u211d)\n  (h\u03b1 : \u03b1 < 2 * Real.pi * m) :\n  Tendsto (fun L \u21a6 exponentialBudget K\u2080 \u03b1 L * Real.exp (-(2 * Real.pi * m) * (L - 4))) atTop (\ud835\udcdd 0)"
+    },
+    "eventually_remote_box_error_floor_of_subcritical_budget": {
+      "log_line": 36748,
+      "text": "info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean:136:0: PhysProof.FreeScalarRemoteBoxGrowingBudget.eventually_remote_box_error_floor_of_subcritical_budget (m : \u211d) (hm : 0 < m)\n  (A : \u21a5(regionAlgebra m hm box)) (D : Op m hm) (hne : vacuumCovariance m hm (\u2191A) D \u2260 0) (K\u2080 : \u211d) (hK\u2080 : 0 \u2264 K\u2080) (\u03b1 : \u211d)\n  (h\u03b1 : \u03b1 < 2 * Real.pi * m) :\n  0 < \u2016vacuumCovariance m hm (\u2191A) D\u2016 / (2 * \u2016\u2191A\u2016) \u2227\n    \u2200\u1da0 (L : \u211d) in atTop,\n      \u2200 (B : \u21a5(regionAlgebra m hm (translatedBox L))),\n        \u2016\u2191B\u2016 \u2264 exponentialBudget K\u2080 \u03b1 L \u2192\n          \u2016vacuumCovariance m hm (\u2191A) D\u2016 / (2 * \u2016\u2191A\u2016) \u2264 \u2016(\u2191B - D) (vacuum (OneParticleSpace m hm))\u2016"
+    },
+    "exponentialBudget_tendsto_atTop": {
+      "log_line": 36756,
+      "text": "info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean:137:0: PhysProof.FreeScalarRemoteBoxGrowingBudget.exponentialBudget_tendsto_atTop (K\u2080 : \u211d) (hK\u2080 : 0 < K\u2080) (\u03b1 : \u211d)\n  (h\u03b1 : 0 < \u03b1) : Tendsto (exponentialBudget K\u2080 \u03b1) atTop atTop"
+    },
+    "critical_budget_weighted_eq": {
+      "log_line": 36758,
+      "text": "info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean:138:0: PhysProof.FreeScalarRemoteBoxGrowingBudget.critical_budget_weighted_eq (m K\u2080 L : \u211d) :\n  exponentialBudget K\u2080 (2 * Real.pi * m) L * Real.exp (-(2 * Real.pi * m) * (L - 4)) = K\u2080"
+    },
+    "critical_budget_not_tendsto_zero": {
+      "log_line": 36760,
+      "text": "info: PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean:139:0: PhysProof.FreeScalarRemoteBoxGrowingBudget.critical_budget_not_tendsto_zero (m K\u2080 : \u211d) (hK\u2080 : 0 < K\u2080) :\n  \u00acTendsto (fun L \u21a6 exponentialBudget K\u2080 (2 * Real.pi * m) L * Real.exp (-(2 * Real.pi * m) * (L - 4))) atTop (\ud835\udcdd 0)"
+    }
+  },
+  "inline_examples": 3,
+  "leaf_diagnostics": [],
+  "diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "private_cache": {
+    ".lake": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/mathlib": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/quantumInfo": {
+      "exists": true,
+      "is_symlink": false
+    }
+  },
+  "failed_attempts": [],
+  "previous_successful_checkpoint": {
+    "receipt": "attempt01.json",
+    "receipt_sha256": "6cccac613372481de4a82b7988218592c0f95e451c58b4fd2c97e928efa0121f",
+    "source_snapshot_retained": true,
+    "log": "build01.log",
+    "log_sha256": "97c751b472f7f4e8589731d6dbc75a93d56b815cb455ef24d0e1c8881610949e",
+    "subsequent_change": "Header wording corrected to require both positive prefactor and positive exponent for unbounded growth; theorem/proof bodies unchanged."
+  },
+  "preservation": {
+    "existing_source_files_edited": false,
+    "existing_physical_and_geometric_statements_unchanged": true,
+    "only_import": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction"
+  },
+  "scope": [
+    "Nonnegative K(L) with weighted budget K(L)*exp(-(2*pi*m)*(L-4)) tending to0 gives the same positive eventual error floor uniformly for all actual local B in each translatedBox L.",
+    "ExponentialBudget(K0,alpha,L)=K0*exp(alpha*(L-4)); for alpha<2*pi*m its weighted cost tends to0.",
+    "The physical exponential-budget corollary assumes K0>=0 and actual nonzero covariance.",
+    "Positive K0 and alpha give a genuinely unbounded budget; the half-rate alpha=pi*m example also satisfies weighted decay.",
+    "At critical alpha=2*pi*m, weighted cost is exactly K0, and cannot tend to0 when K0>0; K0=0 is explicitly controlled."
+  ],
+  "limits": [
+    "Critical or supercritical growth is not proved sufficient for approximation.",
+    "No local approximant existence, optimizer, cyclicity, or approximation sequence is assumed or asserted.",
+    "Physical scope is translated bounded boxes, not original thin tubes or an all-region clustering interface.",
+    "No energy-budget or optimal-exponent claim.",
+    "Scalar subcritical decay needs alpha<2*pi*m, not a separate positive-mass binder; all physical theorems retain m>0.",
+    "Targeted local wrapper build with private seeded cache; not independent clean replay or external-kernel verification.",
+    "No commit, submission, integration, deployment, mailbox, or live emission by this worker."
+  ]
+}
