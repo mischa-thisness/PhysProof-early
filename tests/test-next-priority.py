@@ -340,7 +340,8 @@ class RealCorpus(unittest.TestCase):
 
     def test_codex_loop_journals_yield_their_next_steps(self):
         expected = {940: 'Carry-forward', 949: 'The next question',
-                    950: 'What this leaves open', 951: 'What remains'}
+                    950: 'What this leaves open', 951: 'What remains',
+                    1027: 'Next Priorities', 1029: 'Next session priorities'}
         for session, heading in expected.items():
             path = ROOT / 'JOURNAL' / f'session-{session}.md'
             if not path.exists():
