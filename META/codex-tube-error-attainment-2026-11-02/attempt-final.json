@@ -1,0 +1,122 @@
+{
+  "status": "passed-source-frozen",
+  "task": "codex-tube-error-attainment-2026-11-02",
+  "base_sha": "06b88cc9f53d7c40fe810c05301e5f1fb6cf18a5",
+  "dependency_reason": "Explicit reviewed signed/pushed/submitted projection leaf provides closure-vector minimizer and zero-error characterization.",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean",
+  "source_sha256": "ad15c00163aeb64632a61fcf120d78aa99d4df9e68a8dc50e8231992847d41ba",
+  "source_lines": 151,
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment"
+  ],
+  "env": {
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_AGENT": "Codex tube error attainment worker",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-tube-error-attainment-2026-11-02",
+    "PHYSPROOF_SESSION_ID": "1030"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "successful_attempt": "attempt02.json",
+  "successful_attempt_sha256": "b038f1f839a82889d24a0999e4722ef7fa8543821ec1e333c11bc7d3eade7888",
+  "log_path": "META/codex-tube-error-attainment-2026-11-02/build02.log",
+  "log_sha256": "d2b94baca91140dab28f5e4370575e44c3a0f622b4b3499714a008700b34e1b5",
+  "exit_code": 0,
+  "elapsed_seconds": 14.718,
+  "build_summary": "Build completed successfully (18487 jobs).",
+  "guarded_export_count": 8,
+  "printed_axioms": {
+    "HasLocalMinimizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rankOne_vacuum_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "hasLocalMinimizer_of_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "isClosed_of_all_targets_have_local_minimizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "all_targets_have_local_minimizer_iff_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_budget_hasLocalMinimizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_budget_feasibleImages_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_target_hasLocalMinimizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "inline_examples": 3,
+  "leaf_diagnostics": [],
+  "diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "private_cache": {
+    ".lake": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/mathlib": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/quantumInfo": {
+      "exists": true,
+      "is_symlink": false
+    }
+  },
+  "failed_attempts": [
+    {
+      "receipt": "attempt01.json",
+      "receipt_sha256": "8f49ecb127cfd55fae8185ac55cc10542b077029387d4348c3ea83b1f86fe56e",
+      "source_snapshot_retained": true,
+      "log": "build01.log",
+      "log_sha256": "dcefb539c71fc0eae9706d077f7a49d3a0a3e4b188e7a1b2a359da960a720eea",
+      "failure": "Explicit zero-operator error rewrite missing in zero-target control; whole target failed."
+    }
+  ],
+  "preservation": {
+    "existing_source_files_edited": false,
+    "original_errorSet_bestError_feasibleImages_and_regionAlgebra_unchanged": true,
+    "only_import": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection"
+  },
+  "scope": [
+    "Defines the actual local minimizer predicate with original operator norm budget and bestError.",
+    "Rank-one ambient targets realize every vacuum target vector.",
+    "For fixed n and K>=0, universal ambient-target actual local attainment is equivalent to vector-norm closedness of original feasibleImages.",
+    "Closedness gives each target an actual local witness; conversely universal attainment forces all closure points into original feasibleImages.",
+    "Zero budget and zero target have explicit actual zero-operator minimizers; the zero-budget feasibleImages singleton is closed."
+  ],
+  "limits": [
+    "No assertion that feasibleImages is closed for positive budgets.",
+    "No assertion of universal positive-budget attainment for the concrete local algebra.",
+    "No substitution of a closed algebra or closure image set for the actual feasible set.",
+    "No claim of unique optimizing operator, physical clustering, mass gap, or quantitative approximation rate.",
+    "Targeted local wrapper build with private seeded cache; not an independent clean replay or external-kernel verification.",
+    "No commit, submission, integration, deployment, mailbox, or live emission by this worker."
+  ]
+}

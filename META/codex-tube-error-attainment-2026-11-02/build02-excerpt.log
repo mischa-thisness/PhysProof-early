@@ -1,0 +1,31 @@
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:36:0: PhysProof.FreeScalarTubeErrorAttainment.HasLocalMinimizer (m : ℝ) (hm : 0 < m) (D : Op m hm) (K : ℝ) (n : ℕ) : Prop
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:119:0: PhysProof.FreeScalarTubeErrorAttainment.rankOne_vacuum_image (m : ℝ) (hm : 0 < m) (v : ScalarFockSpace m hm) :
+  (((InnerProductSpace.rankOne ℂ) v) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm)) = v
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:120:0: PhysProof.FreeScalarTubeErrorAttainment.hasLocalMinimizer_of_isClosed (m : ℝ) (hm : 0 < m) (D : Op m hm) (K : ℝ)
+  (hK : 0 ≤ K) (n : ℕ) (hclosed : IsClosed (feasibleImages m hm K n)) : HasLocalMinimizer m hm D K n
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:121:0: PhysProof.FreeScalarTubeErrorAttainment.all_targets_have_local_minimizer_iff_isClosed (m : ℝ) (hm : 0 < m) (K : ℝ)
+  (hK : 0 ≤ K) (n : ℕ) : (∀ (D : Op m hm), HasLocalMinimizer m hm D K n) ↔ IsClosed (feasibleImages m hm K n)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:142:0: 'PhysProof.FreeScalarTubeErrorAttainment.HasLocalMinimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:143:0: 'PhysProof.FreeScalarTubeErrorAttainment.rankOne_vacuum_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:144:0: 'PhysProof.FreeScalarTubeErrorAttainment.hasLocalMinimizer_of_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:145:0: 'PhysProof.FreeScalarTubeErrorAttainment.isClosed_of_all_targets_have_local_minimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:146:0: 'PhysProof.FreeScalarTubeErrorAttainment.all_targets_have_local_minimizer_iff_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:147:0: 'PhysProof.FreeScalarTubeErrorAttainment.zero_budget_hasLocalMinimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:148:0: 'PhysProof.FreeScalarTubeErrorAttainment.zero_budget_feasibleImages_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean:149:0: 'PhysProof.FreeScalarTubeErrorAttainment.zero_target_hasLocalMinimizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18487/18487] Ran PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment:irArts
+Build completed successfully (18487 jobs).
