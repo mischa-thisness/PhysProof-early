@@ -1,0 +1,31 @@
+{
+  "review": "Independent read-only source and receipt audit by Codex insight_review subagent",
+  "findings": [],
+  "base": "3af6e10de080af6071ec96bf9838450251dd0a97",
+  "source_sha256": "e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c",
+  "source_lines": 175,
+  "final_receipt_sha256": "a1ef1c29ccfb5ea6a1403fe2375295a27323601b9572e6cfa339988b6653d7d8",
+  "build02_log_sha256": "3c74073aa1e2e2011d72d07df0bae0455e1fa7caecb437ca90d88374221c0181",
+  "author_build": {
+    "exit_code": 0,
+    "reported_jobs": 18487,
+    "elapsed_seconds": 9.971,
+    "purity_guards": 8,
+    "printed_axiom_sets": 8,
+    "standard_axioms_only": true,
+    "inline_examples": 3,
+    "target_diagnostics": []
+  },
+  "reviewer_ran_build": false,
+  "preserved_predecessor_source_sha256": "6698e1d71d35c4e87a161d22f7931c183f742f8fbdc4f839e612adb283322af7",
+  "reviewed_properties": [
+    "Uniform eventual threshold before every local operator",
+    "Nonnegative budgets exclude empty feasible classes",
+    "Physical theorems preserve positive mass",
+    "Scalar helper hypotheses match their exact needs",
+    "Positive prefactor and exponent required for growth",
+    "Critical zero-prefactor exception retained",
+    "No sufficiency, approximant existence, energy cost or thin-tube claim"
+  ],
+  "resolved_finding": "Header positive-prefactor qualifier; documentation-only change between passing builds 01 and 02"
+}
