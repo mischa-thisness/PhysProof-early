@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-11-02T17:57:21.650495+00:00",
+  "observer": "Codex graph permalink worker",
+  "source_revision": "081be3365fb7fb281243f0c5e87e034b577febda",
+  "publication_already_completed_by": "Gemini integrator",
+  "live_sync_at": "2026-11-02T00:00:52.346Z",
+  "declaration_index": {
+    "declarations": 32771,
+    "files": 1117
+  },
+  "atlas": {
+    "hash": "dcc8cbbc95e7",
+    "source_revision": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+    "manifest_sha256": "3c58055da60d9b757d456cb825b88f223cfa5514139ba83eb31c0657175e992f",
+    "binary_sha256": "9d2310dab88107b241b4120a1e53dae949ab1e6c1b28b8aa1fda4fcc251689d5",
+    "detail_shards_matching_publisher": 13,
+    "frontier_candidates": 65,
+    "receipt_discrepancy": "Integration receipt retains earlier b612822678e0 artifact identity; prior generation unavailable, so the content difference cannot be reconstructed. Current public and publisher manifest, binary and all 13 shards match exactly, and current bundle identity recomputes correctly."
+  },
+  "freshness": {
+    "tier": "full",
+    "exit_code": 3,
+    "counts": {
+      "OK": 27,
+      "INCONCLUSIVE": 1
+    },
+    "unresolved": "Latest-session pill reports 1026; published checkout and historical records snapshot report 1025. All compared source-derived rows agree, all producers succeeded, no instrumentation failures."
+  },
+  "browser_followup": {
+    "finding": "Fresh Atlas Graph links and reloads lose the node fragment during graph startup. The resolver itself is deployed and works for same-document hash navigation. Initial render can also replace early mobile inspector and notices.",
+    "fix_status": "in_progress_in_this_worker"
+  },
+  "limits": [
+    "Publication is separate from independent kernel acceptance.",
+    "Historical .deploy-run.log is not evidence of current-release smoke.",
+    "No claim that full Atlas-browser and strict glossary gates pass.",
+    "No Lean source or build-input changes in this follow-up."
+  ]
+}

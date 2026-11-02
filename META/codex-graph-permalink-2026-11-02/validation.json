@@ -1,0 +1,86 @@
+{
+  "author": "Codex graph permalink worker",
+  "base": "081be3365fb7fb281243f0c5e87e034b577febda",
+  "recorded_at": "2026-11-02T18:06:43.151708+00:00",
+  "files": {
+    "dashboard/src/html/client-app.js": "fc5202b83672380780737a2ba9a605a270209ab630893a0d44a6df7956f9f6a6",
+    "tests/live-graph-truthfulness.mjs": "a8827a63ed3ba310e00298871c70e08c77c5cef357f0c1407eeadb879035e89d",
+    "tests/graph-permalink.mjs": "43e4347b9096508297c8da986e24bc5011c83f95ae76ee9f3dd7232039b92a47"
+  },
+  "checks": [
+    {
+      "command": "node tests/graph-permalink.mjs (before source fix)",
+      "exit_code": 1,
+      "expected": "regression reproduced: URL lost both query and fragment",
+      "log": "permalink-before.log"
+    },
+    {
+      "command": "node tests/graph-permalink.mjs",
+      "exit_code": 0,
+      "passed": 36,
+      "log": "permalink-after-01.log"
+    },
+    {
+      "command": "node tests/graph-permalink.mjs (independent reviewer)",
+      "exit_code": 0,
+      "passed": 36,
+      "reviewer": "Codex lean_audit subagent; read-only review found no blocking defects"
+    },
+    {
+      "command": "node tests/live-graph-truthfulness.mjs --browser",
+      "exit_code": 0,
+      "unit_passed": 19,
+      "browser": "passed",
+      "log": "live-graph-after.log"
+    },
+    {
+      "command": "node scripts/validate-dashboard-js.js",
+      "exit_code": 0,
+      "log": "syntax-after.log"
+    },
+    {
+      "command": "make test-dashboard",
+      "exit_code": 0,
+      "log": "offline-dashboard.log"
+    },
+    {
+      "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "jobs": 20519,
+      "scope": "Incremental full-target local wrapper check using private copied cache. Not a clean replay or external-kernel acceptance.",
+      "log": "incremental-build.log.gz"
+    },
+    {
+      "command": "npm run build (dashboard, SKIP_PREBUILD unset)",
+      "exit_code": 0,
+      "log": "normal-build.log"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (initial iteration bundle)",
+      "exit_code": 0,
+      "passed": 16,
+      "log": "smoke-after.log",
+      "scope": "Local iteration bundle built with SKIP_PREBUILD=1; not deployment evidence"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (normal prebuild bundle)",
+      "exit_code": 0,
+      "passed": 16,
+      "log": "normal-bundle-smoke.log",
+      "scope": "Local Worker/SPA smoke, not public deployment or full Atlas data/render acceptance."
+    }
+  ],
+  "unchanged": [
+    "Lean source",
+    "theorem signatures",
+    "admissions",
+    "build inputs",
+    "resolver identity rules"
+  ],
+  "limits": [
+    "Query-only node selection is verified; automatic mobile drawer opening for that older URL form is not asserted.",
+    "Existing compact full-refresh open-drawer preservation and general back/forward graph-option restoration remain outside this patch.",
+    "Full public source freshness is 27 OK and 1 INCONCLUSIVE, retained in pre-fix-freshness.json.",
+    "Follow-up integration and deployment are not established by worker tests."
+  ]
+}
