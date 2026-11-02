@@ -1,0 +1,47 @@
+{
+  "task": "gemini-source-dashboard-integration-2026-11-01",
+  "owner": "Gemini 4 Argon (Antigravity integrator)",
+  "timestamp": "2026-11-01T23:57:16.202842+00:00",
+  "base_commit": "a45df3cc18b83246bf5fa7a4647ba3ddd7583acd",
+  "merged_commits": {
+    "source-dashboard-audit-2026-11-01": "3929751f3800954f386b13250a42d1890d2b30f3",
+    "decl-index-unicode-2026-11-01": "a217bdb0b343ac4f4cbed016e720096808629af4",
+    "atlas-frontier-truthfulness-2026-11-01": "888e99b28bd166effae7c560c191aa72d476dfa8",
+    "atlas-frontier-glossary-2026-11-01": "888e99b28bd166effae7c560c191aa72d476dfa8",
+    "live-graph-truthfulness-2026-11-01": "507760a23ec56f8270b92c9e068c6d8857aab645",
+    "kernel-timeout-control-2026-11-01": "8eb23decc0c8bbe38374fa69028b6e57e495c259"
+  },
+  "regenerated_stores": {
+    "decl_index": {
+      "declarations": 32771,
+      "files": 1117
+    },
+    "proof_atlas": {
+      "hash": "b612822678e0",
+      "nodes": 33534
+    },
+    "unified_validation": {
+      "rows": 365,
+      "registered": 261,
+      "reviewed": 365,
+      "source_audited": 10,
+      "local_build": true
+    },
+    "validation_build_receipt": "META/gemini-source-dashboard-integration-2026-11-01/validation-build.json"
+  },
+  "validation": {
+    "decl_index_tests": "10/10 passed",
+    "atlas_frontier_tests": "99/99 passed",
+    "atlas_navigation_tests": "6/6 passed",
+    "live_graph_truthfulness_tests": "18/18 unit + browser suite passed",
+    "make_test_dashboard": "passed (0 failures)",
+    "repository_maintenance_tests": "24/24 passed",
+    "verify_kernels_tests": "33/33 passed",
+    "proof_evidence_wiring_tests": "20/20 passed"
+  },
+  "explicit_dispositions": {
+    "atlas_full_public_render": "Full public-payload render in tests/atlas-render.mjs stopped at a Puppeteer Promise-collected error during book/camera synchronization; 27/27 public-payload workspace browser checks and 62 fixture render checks passed.",
+    "glossary_coverage_gate": "Inherited repository-wide glossary coverage count remains 249 hard / 346 advisory findings, unchanged by the single-entry atlas-frontier correction; glossary generation determinism and semantic link checks passed.",
+    "local_build_attribution": "Local 20,519-job wrapper build receipt (META/gemini-source-dashboard-integration-2026-11-01/validation-build.json) was compiled at revision a45df3cc18b83246bf5fa7a4647ba3ddd7583acd and shares the identical Lean source_fingerprint 9cb562ad8e5f9dc7de4a197e2b137195f6251cef9291e2d2701e0a240db999b6 (zero .lean, lakefile, lake-manifest.json, or lean-toolchain changes since a45df3cc18b8); independent clean-clone acceptance of this cutoff is tracked separately under release-final-acceptance-2026-11-01."
+  }
+}

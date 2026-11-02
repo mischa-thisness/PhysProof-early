@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "read-only-attempt2-launch-review",
+  "reviewed_at": "2026-11-02T00:01:05.781227+00:00",
+  "source_commit": "081be3365fb7fb281243f0c5e87e034b577febda",
+  "worktree": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+  "passed": true,
+  "material_blockers": [],
+  "checks": {
+    "syntax_valid": true,
+    "launcher_root_path_correct": true,
+    "exact_source_constants": true,
+    "exact_task_constants": true,
+    "attempt_constant": true,
+    "wrapper_hash": true,
+    "attempt1_wrapper_immutable": true,
+    "new_attempt_not_present_at_review": true,
+    "exact_actual_launch_argv": true,
+    "notice_finite_14h_and_10s_poll": true,
+    "one_stable_self_notice": true,
+    "notice_no_admission": true,
+    "notice_same_attempt_path": true,
+    "target_producer_has_explicit_timeout_option": true,
+    "reviewed_scripts_stable": true
+  },
+  "actual_launch_argv": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "--unit=physproof-acceptance-081be336-20261101-2",
+    "--property=MemoryAccounting=yes",
+    "--property=MemoryHigh=32G",
+    "--property=MemoryMax=48G",
+    "--",
+    "python3",
+    "-B",
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/preflight-attempt-2/prepare-public-attempt.py",
+    "--commit",
+    "081be3365fb7fb281243f0c5e87e034b577febda",
+    "--branch",
+    "main",
+    "--attempt-root",
+    "/home/mischa/.codex/verification-runs/081be3365fb7-2026-11-01-attempt-2",
+    "--toolchain-root",
+    "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2",
+    "--heavy-lock-dir",
+    "/home/mischa/projects/PhysProof/.git/physproof-coordination",
+    "--chrome",
+    "/usr/bin/google-chrome-stable",
+    "--task",
+    "release-final-acceptance-2026-11-01",
+    "--workers",
+    "2",
+    "--kernel-timeout",
+    "21600",
+    "--envcheck-timeout",
+    "7200",
+    "--total-timeout",
+    "43200",
+    "--queue-timeout",
+    "1800"
+  ],
+  "artifact_sha256": {
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/launch-attempt-2.py": "f85905a764f806903a319aa3381c5b75f140d2c470b9cbb024b8af6c62f823b7",
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/notify-attempt-2-finished.py": "b13b3754ff1b8dbbafb3278973f62fa1411124c13a42663b1f7090d61d67ec5b",
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/preflight-attempt-2/prepare-public-attempt.py": "89098199d25da42df8ce502731af5ea488ff1a93c049745d46d5a2effddc0971",
+    "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof/META/release-final-acceptance-2026-11-01/preflight/prepare-public-attempt.py": "18ffc3baf753856c93b90b093563333678724fbc0929a29d70a6c1a8841a35a1"
+  },
+  "target_producer_source_sha256": "bf87abf8290561136d85ec6a4c7d0f0d3afebea0f4d21b12fe710e0f80f3de8b",
+  "read_command": {
+    "argv": [
+      "git",
+      "show",
+      "081be3365fb7fb281243f0c5e87e034b577febda:scripts/verify-checkout.py"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/release-final-acceptance-2026-11-01/PhysProof",
+    "exit_code": 0
+  },
+  "review_method": "Static source/AST/constant/path/hash inspection only; no launcher or notifier execution.",
+  "nonblocking_observations": [
+    {
+      "code": "non-atomic-terminal-json-notice-race",
+      "detail": "Launcher writes finish JSON directly; notifier may observe an incomplete write and send invalid_finish_receipt once. This still requests review, never admission, and is not a launch blocker."
+    }
+  ],
+  "limits": [
+    "No clone, producer, build, kernel replay, scope creation or mailbox send occurred.",
+    "Requested MemoryHigh/MemoryMax and scheduler budgets require actual runtime receipts after launch.",
+    "Exact public main equality is enforced later by frozen wrapper; this review did not re-fetch public refs.",
+    "A notifier timeout/malformed receipt is explicitly non-success; raw exit 3 is preparation pending review only.",
+    "No new approval or release acceptance is supplied."
+  ]
+}

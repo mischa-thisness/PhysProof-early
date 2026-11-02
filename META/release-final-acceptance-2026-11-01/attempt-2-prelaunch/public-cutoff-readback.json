@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-02T00:00:35.711179+00:00",
+  "source_commit": "081be3365fb7fb281243f0c5e87e034b577febda",
+  "source_tree": "67731fe3a9dadc4c4bf82debd4681fc374dc1b9d",
+  "checks": [
+    {
+      "name": "origin",
+      "argv": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout": "081be3365fb7fb281243f0c5e87e034b577febda\trefs/heads/main\n",
+      "stderr": ""
+    },
+    {
+      "name": "anonymous_sourcehut",
+      "argv": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "ls-remote",
+        "https://git.sr.ht/~thisness-us/PhysProof-alpha",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout": "081be3365fb7fb281243f0c5e87e034b577febda\trefs/heads/main\n",
+      "stderr": ""
+    }
+  ],
+  "mailbox_message": "845a3b0f-f43b-40ad-9f51-41ee1cc9b2c2",
+  "message_read_and_acknowledged": true,
+  "verified_registry_disposition": "kernel-timeout-control-2026-11-01 released/integrated at081",
+  "source_review_sha256": "a277b426c1f490a9095042e07bd528a8a629657a051492595dbca712483a7cad",
+  "limits": "Fixed current public refs; not future freshness, completed execution or release admission."
+}

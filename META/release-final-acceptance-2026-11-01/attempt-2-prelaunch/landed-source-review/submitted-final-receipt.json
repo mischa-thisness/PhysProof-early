@@ -1,0 +1,54 @@
+{
+  "task": "kernel-timeout-control-2026-11-01",
+  "author": "Codex worker",
+  "base_commit": "022dc74eaf0f4d0a2f78606fe618ca364761ddd4",
+  "created_at": "2026-11-01T23:53:12.412294+00:00",
+  "source_hashes": {
+    "scripts/verify-checkout.py": "bf87abf8290561136d85ec6a4c7d0f0d3afebea0f4d21b12fe710e0f80f3de8b",
+    "tests/test-repository-maintenance.py": "c7c3ed9f77151ae7b5bb146820fbaadb31ff7d096e17fb00671726db755005ca",
+    "docs/REPRODUCIBILITY.md": "c187b42f4e3cd4a3c1cc474c5472e5b3e53145b72237f3826effce8fbfa8a0ac"
+  },
+  "tests": [
+    {
+      "path": "META/kernel-timeout-control-2026-11-01/test-proof-evidence-wiring.receipt.json",
+      "sha256": "ed1390ee71e63fc3ed85c4e23349e4df801e33fa450a01497c7b20c35b4b0084",
+      "log_path": "META/kernel-timeout-control-2026-11-01/test-proof-evidence-wiring.log",
+      "log_sha256": "257f528696031d80fd39c2377bc13cae9151a7de2052301e0943ffa3bd237564",
+      "exit_code": 0
+    },
+    {
+      "path": "META/kernel-timeout-control-2026-11-01/test-repository-maintenance.receipt.json",
+      "sha256": "e7d9c483ca783c8454d8995b9c37e83a99455618a2618ba1b99de9c05c8c2228",
+      "log_path": "META/kernel-timeout-control-2026-11-01/test-repository-maintenance.log",
+      "log_sha256": "ebd811dbc333299ed5de531ed6341f55d2ad2dd1733034caeb199a857bad9e37",
+      "exit_code": 0
+    },
+    {
+      "path": "META/kernel-timeout-control-2026-11-01/test-verify-kernels.receipt.json",
+      "sha256": "dbc715a9676fa9053da9f5f377b0f6b08cbeb996923c927d274e48cb4e4adaee",
+      "log_path": "META/kernel-timeout-control-2026-11-01/test-verify-kernels.log",
+      "log_sha256": "51cf008f680aaee9bdefb92f6c9217a8644d373a2d0caed1ec7dbf553b704ce0",
+      "exit_code": 0
+    }
+  ],
+  "test_counts": {
+    "repository_maintenance": 24,
+    "verify_kernels": 33,
+    "proof_evidence_wiring": 20,
+    "total": 77
+  },
+  "whitespace_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "readme_sha256": "cd4194449943ee1410dc5e45e4154d1cdea9872c9b815c3ee4ce4d54d74943c0",
+  "lean_or_heavy_execution": false,
+  "acceptance_or_publication_claimed": false,
+  "git_commit_or_push_performed": false
+}

@@ -1,0 +1,47 @@
+{
+  "resource_scope_absent": {
+    "argv": [
+      "systemctl",
+      "--user",
+      "show",
+      "physproof-acceptance-081be336-20261101-2.scope",
+      "-p",
+      "LoadState",
+      "-p",
+      "ActiveState"
+    ],
+    "exit_code": 0,
+    "stdout": "LoadState=not-found\nActiveState=inactive\n",
+    "stderr": ""
+  },
+  "filesystem": {
+    "argv": [
+      "df",
+      "-B1",
+      "/home/mischa/.codex/verification-runs"
+    ],
+    "exit_code": 0,
+    "stdout": "Filesystem         1B-blocks         Used    Available Use% Mounted on\n/dev/nvme0n1p2 1022060990464 743324819456 257124818944  75% /home\n",
+    "stderr": ""
+  },
+  "memory": {
+    "argv": [
+      "free",
+      "-b"
+    ],
+    "exit_code": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:     66810372096 20875747328 29426282496   391127040 19579154432 45934624768\nSwap:    135529488384 21226962944 114302525440\n",
+    "stderr": ""
+  },
+  "remotes": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/main"
+    ],
+    "exit_code": 0,
+    "stdout": "081be3365fb7fb281243f0c5e87e034b577febda\trefs/heads/main\n",
+    "stderr": ""
+  }
+}
