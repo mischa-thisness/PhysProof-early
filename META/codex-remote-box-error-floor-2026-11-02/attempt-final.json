@@ -1,0 +1,119 @@
+{
+  "status": "passed-source-frozen",
+  "task": "codex-remote-box-error-floor-2026-11-02",
+  "base_sha": "2cb0de8a1f2fc27161648c3535d7a540ce60d19c",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean",
+  "source_sha256": "74ea91d470116f36cffc00ed976c4ce741e07307cc98fc86d1a8d7627f964ecb",
+  "source_lines": 181,
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction"
+  ],
+  "env": {
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_AGENT": "Codex remote box error floor worker",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-remote-box-error-floor-2026-11-02",
+    "PHYSPROOF_SESSION_ID": "1030"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "successful_attempt": "attempt02.json",
+  "successful_attempt_sha256": "2b15db54ba905835f712cb86b498de82152211332519c562136803ccef07085f",
+  "log_path": "META/codex-remote-box-error-floor-2026-11-02/build02.log",
+  "log_sha256": "899173a9c4000634964eebf5a0adb19a830837dadf4c18b095fabb7d629f6081",
+  "exit_code": 0,
+  "elapsed_seconds": 11.774,
+  "build_summary": "Build completed successfully (18485 jobs).",
+  "guarded_export_count": 7,
+  "printed_axioms": {
+    "translated_box_covariance_le_norms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "covariance_norm_le_remote_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "translated_box_rate_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "eventually_remote_box_error_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_pair_generous_budget_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_target_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "identity_target_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "inline_examples": 2,
+  "leaf_diagnostics": [],
+  "diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "private_cache": {
+    ".lake": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/mathlib": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/quantumInfo": {
+      "exists": true,
+      "is_symlink": false
+    }
+  },
+  "failed_attempts": [
+    {
+      "receipt": "attempt01.json",
+      "receipt_sha256": "64c9ef8ef70c36fd938c95ccf706fc3ced4c9cba8a86ca99506d559d2715bbce",
+      "source_snapshot_retained": true,
+      "log": "build01.log",
+      "log_sha256": "a3f26c40bd4d16ea0152c231f42c80db5160a0a8ab0fb8d9d4499bd69f19380d",
+      "failure": "Positive-mass section binder omitted from standalone scalar-rate lemma; explicit include hm and id_eq normalization were required. Whole target failed."
+    }
+  ],
+  "preservation": {
+    "existing_source_files_edited": false,
+    "original_algebras_geometry_and_error_statements_unchanged": true,
+    "imports": [
+      "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering"
+    ]
+  },
+  "scope": [
+    "For positive m, arbitrary local B in translatedBox L satisfies the actual collar covariance bound with rate2*pi*m and collar L-4.",
+    "For A local in box and ambient D with nonzero covariance, every fixed nonnegative budget has eventual positive error floor norm(cov(A,D))/(2*norm(A)), uniform over all B in each translated box.",
+    "Decay is discharged using translatedBox_time_collar and FreeScalarLocalityDecay.vacuum_covariance_le_norms; no BoundedCovarianceEstimate premise.",
+    "An earned actual separated nonzero pair satisfies the floor at budget norm(D)+1, strictly above both norm(D) and norm(D\u03a9).",
+    "Zero and identity targets admit exact local controls at every translation."
+  ],
+  "limits": [
+    "Translated bounded boxes only; no original thin-tube approximation or all-region uniform clustering conclusion.",
+    "No cyclicity, optimizing operator, approximation sequence, or approximant-existence premise.",
+    "No nonzero covariance asserted at a prescribed translation such as L=5.",
+    "No energy-budget interpretation or independent new mass-gap theorem.",
+    "Targeted local wrapper build with private seeded cache; not independent clean replay or external-kernel verification.",
+    "No commit, submission, integration, deployment, mailbox, or live emission by this worker."
+  ]
+}
