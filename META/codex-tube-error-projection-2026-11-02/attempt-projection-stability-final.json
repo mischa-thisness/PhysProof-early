@@ -1,0 +1,156 @@
+{
+  "status": "passed-core-and-approved-pythagorean-extension-source-frozen",
+  "task": "codex-tube-error-projection-2026-11-02",
+  "base_sha": "2cb0de8a1f2fc27161648c3535d7a540ce60d19c",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean",
+  "source_sha256": "ee3c1ede4f8b18e4a93234c6ddf4d4caa4473bd6e8b792f6855bee2d7257abeb",
+  "source_lines": 300,
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection"
+  ],
+  "env": {
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_AGENT": "Codex tube error projection worker",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-tube-error-projection-2026-11-02",
+    "PHYSPROOF_SESSION_ID": "1030"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "log_path": "META/codex-tube-error-projection-2026-11-02/build03.log",
+  "log_sha256": "16a64d1496763d5e1e32d7fe527d742539e2950a546f3542e5b53766a2f1e0b4",
+  "exit_code": 0,
+  "elapsed_seconds": 14.987,
+  "build_summary": "Build completed successfully (18485 jobs).",
+  "guarded_export_count": 14,
+  "printed_axioms": {
+    "feasibleImages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_mem_feasibleImages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "feasibleImages_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "feasibleImages_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "errorSet_eq_dist_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_eq_infDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "existsUnique_closest_vacuum_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "closest_vacuum_image_pythagorean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bestError_eq_zero_iff_vacuum_mem_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "feasibleImages_zero_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_budget_closest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_target_closest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "vacuum_mem_feasibleImages_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "identity_closest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "inline_examples": 4,
+  "diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "private_cache": {
+    ".lake": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/mathlib": {
+      "exists": true,
+      "is_symlink": false
+    },
+    ".lake/packages/quantumInfo": {
+      "exists": true,
+      "is_symlink": false
+    }
+  },
+  "failed_attempts": [
+    {
+      "receipt": "attempt01.json",
+      "receipt_sha256": "2026dd54c688297af8827ec148845e48bdd687a459538941cccd6252a0f1dbac",
+      "source_snapshot_retained": true,
+      "log": "build01.log",
+      "log_sha256": "d9cf68f633b26d1bb762765ab34126de6b981f8bb0a0b7dfe904ee8f620eba8b"
+    }
+  ],
+  "preservation": {
+    "existing_source_files_edited": false,
+    "original_errorSet_bestError_and_regionAlgebra_unchanged": true,
+    "only_import": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError"
+  },
+  "scope": [
+    "Nonnegative budget feasible vacuum images are nonempty and convex.",
+    "Original bestError equals metric infDist to actual feasible vacuum images.",
+    "A unique closest vector in the vector-norm closure realizes the same bestError.",
+    "bestError=0 iff the target vacuum image lies in the closure.",
+    "Zero budget, zero target, and unit-budget identity controls are checked.",
+    "For a closest closure vector p and every candidate v in the closure, bestError^2 + norm(v-p)^2 <= norm(v-D\u03a9)^2; an inline example applies it to an actual feasible local operator image."
+  ],
+  "limits": [
+    "No original feasible-image closedness assertion.",
+    "No actual local operator minimizer claimed.",
+    "No physical clustering estimate, approximation density, mass gap, or separation effect claimed.",
+    "Targeted local wrapper build using private seeded cache; not independent clean replay or external-kernel verification.",
+    "No commit, submission, canonical integration, deployment, mailbox, or emission by this worker."
+  ],
+  "successful_attempt": "attempt03.json",
+  "successful_attempt_sha256": "d8137e039cbf5f272ad3be1da85cec2f61da85b03796b2f3eea5a4f69c96117c",
+  "leaf_diagnostics": [],
+  "core_checkpoint": {
+    "receipt": "attempt-final.json",
+    "sha256": "faeef790113e060045095eba2a8c89f890e3324aca1202c6043b2155ad480ce0",
+    "source_sha256": "b7f41fe3a5cd3a730510be728e85d7b45588feb8c636345b16e7893647f79b39",
+    "extension_validated_by_core_checkpoint": false
+  }
+}
