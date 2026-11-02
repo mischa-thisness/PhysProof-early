@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "started_utc": "2026-11-02T19:28:37.383413+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+  "source_sha256": "a7c03e132cbc126499bd872a2d7a84a7314215f1fa086530f326124feea3ea2a",
+  "base_commit": "4b8163d34e3db36b167b42fda68aac01ec3b9d10",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "command": "LAKE_NO_EMIT=1 PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_AGENT='Codex tube approximation cost worker' PHYSPROOF_INVESTIGATION_ID=codex-tube-approximation-cost-2026-11-02 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost",
+  "scope": "targeted incremental build with private seeded .lake; no full build, strict replay, integration or publication",
+  "exit_code": 1,
+  "result": "Core and scalar theorems elaborated; zero sequence control and constant-operator example failed on zero-operator application normalization. Guard rejected failed zero control. No successful whole-module build.",
+  "log": "build-01.log",
+  "log_sha256": "a52d30932513159264462fb5ce16d848aafcfb752525dea171ba9e1149ccd550"
+}

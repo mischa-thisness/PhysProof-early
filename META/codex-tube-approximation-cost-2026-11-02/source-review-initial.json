@@ -1,0 +1,24 @@
+{
+  "reviewed_at": "2026-11-02T19:30:14.901097+00:00",
+  "author": "Codex independent source reviewer (insight_review subagent)",
+  "mode": "read-only mathematical and scope review; no build or replay",
+  "predecessor": "4b8163d34e3db36b167b42fda68aac01ec3b9d10",
+  "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+  "source_sha256": "a7c03e132cbc126499bd872a2d7a84a7314215f1fa086530f326124feea3ea2a",
+  "findings": [],
+  "checked": [
+    "forward-vacuum error gives covariance convergence",
+    "actual weighted norm decay and nonzero limiting covariance contradict the original bounded-region estimate",
+    "norm-budget comparison first squeezes actual weighted norm, so no separate sign conditions on Delta or C are needed",
+    "half-rate exponential budget is unbounded and has vanishing weighted cost for positive Delta",
+    "full-rate exponential budget has weighted cost one and fails the vanishing premise",
+    "zero control and actual-pair conditional control preserve distinct inhabitation boundaries",
+    "diagonal convergence is weaker than the old per-tube arbitrary-accuracy premise",
+    "only one predecessor import; existing source and umbrella unchanged"
+  ],
+  "limitations": [
+    "Candidate review predates the zero-control elaboration repair; final source delta requires review.",
+    "No proof of existence of nonzero tube approximants or their rate budget.",
+    "No completed-region estimate, mass-gap proof, independent kernel replay, or integration/publication claim."
+  ]
+}

@@ -1,0 +1,53 @@
+ℹ [18480/18481] Built PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost (20s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean -o /home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.olean -i /home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.ilean -c /home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.c --setup /home/mischa/.codex/worktrees/tube-approximation-cost-2026-11-02/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.setup.json --json
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:173:0: PhysProof.FreeScalarTubeApproximationCost.covariance_tendsto_of_forward_vacuum_error (m : ℝ) (hm : 0 < m)
+  (A D : Op m hm) (Dn : ℕ → Op m hm)
+  (herror : Tendsto (fun n ↦ ‖(Dn n - D) (vacuum (OneParticleSpace m hm))‖) atTop (𝓝 0)) :
+  Tendsto (fun n ↦ vacuumCovariance m hm A (Dn n)) atTop (𝓝 (vacuumCovariance m hm A D))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:174:0: PhysProof.FreeScalarTubeApproximationCost.no_bounded_estimate_of_weighted_norm_tendsto_zero (m : ℝ) (hm : 0 < m)
+  (A : ↥(regionAlgebra m hm box)) (D : Op m hm) (Dn : (n : ℕ) → ↥(regionAlgebra m hm (tubeSequence n)))
+  (hne : vacuumCovariance m hm (↑A) D ≠ 0)
+  (herror : Tendsto (fun n ↦ ‖(↑(Dn n) - D) (vacuum (OneParticleSpace m hm))‖) atTop (𝓝 0)) (Δ C : ℝ)
+  (hcost : Tendsto (fun n ↦ ‖↑(Dn n)‖ * Real.exp (-Δ * separation n)) atTop (𝓝 0)) : ¬BoundedCovarianceEstimate m hm Δ C
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:175:0: PhysProof.FreeScalarTubeApproximationCost.no_bounded_estimate_of_norm_budget (m : ℝ) (hm : 0 < m)
+  (A : ↥(regionAlgebra m hm box)) (D : Op m hm) (Dn : (n : ℕ) → ↥(regionAlgebra m hm (tubeSequence n)))
+  (hne : vacuumCovariance m hm (↑A) D ≠ 0)
+  (herror : Tendsto (fun n ↦ ‖(↑(Dn n) - D) (vacuum (OneParticleSpace m hm))‖) atTop (𝓝 0)) (K : ℕ → ℝ)
+  (hK : ∀ (n : ℕ), ‖↑(Dn n)‖ ≤ K n) (Δ C : ℝ)
+  (hbudget : Tendsto (fun n ↦ K n * Real.exp (-Δ * separation n)) atTop (𝓝 0)) : ¬BoundedCovarianceEstimate m hm Δ C
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:176:0: PhysProof.FreeScalarTubeApproximationCost.actual_pair_budget_incompatibility_control (m : ℝ) (hm : 0 < m) :
+  ∃ A D,
+    vacuumCovariance m hm ↑A ↑D ≠ 0 ∧
+      ∀ (Dn : (n : ℕ) → ↥(regionAlgebra m hm (tubeSequence n))) (K : ℕ → ℝ) (Δ C : ℝ),
+        Tendsto (fun n ↦ ‖(↑(Dn n) - ↑D) (vacuum (OneParticleSpace m hm))‖) atTop (𝓝 0) →
+          (∀ (n : ℕ), ‖↑(Dn n)‖ ≤ K n) →
+            Tendsto (fun n ↦ K n * Real.exp (-Δ * separation n)) atTop (𝓝 0) → ¬BoundedCovarianceEstimate m hm Δ C
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:212:0: 'PhysProof.FreeScalarTubeApproximationCost.covariance_tendsto_of_forward_vacuum_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:213:0: 'PhysProof.FreeScalarTubeApproximationCost.no_bounded_estimate_of_weighted_norm_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:214:0: 'PhysProof.FreeScalarTubeApproximationCost.no_bounded_estimate_of_norm_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:215:0: 'PhysProof.FreeScalarTubeApproximationCost.half_rate_budget_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:216:0: 'PhysProof.FreeScalarTubeApproximationCost.half_rate_budget_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:217:0: 'PhysProof.FreeScalarTubeApproximationCost.full_rate_budget_cost_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:218:0: 'PhysProof.FreeScalarTubeApproximationCost.full_rate_budget_not_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:219:0: 'PhysProof.FreeScalarTubeApproximationCost.zero_sequence_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean:220:0: 'PhysProof.FreeScalarTubeApproximationCost.actual_pair_budget_incompatibility_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18481/18481] Ran PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost:irArts
+Build completed successfully (18481 jobs).
