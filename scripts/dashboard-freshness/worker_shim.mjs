@@ -57,7 +57,44 @@ function makeKv() {
     async delete(key) { store.delete(key); },
     async list() { return { keys: [...store.keys()].map(name => ({ name })), list_complete: true }; },
   };
-  return { store, stage, kv };
+  let revision = 0;
+  const liveEvents = {
+    idFromName(name) { return String(name); },
+    get() {
+      return {
+        async fetch(input, init) {
+          const url = new URL(typeof input === 'string' ? input : input.url);
+          if (url.pathname === '/snapshot') {
+            const raw = await kv.get('events', 'json');
+            const events = Array.isArray(raw) ? raw.slice(-1000) : [];
+            const lastActivity = (await kv.get('last_activity'))
+              || (events.length && typeof events[events.length - 1]?.timestamp === 'string'
+                ? events[events.length - 1].timestamp : null);
+            return Response.json({ events, revision, lastActivity });
+          }
+          if (url.pathname === '/append' && (init?.method || 'POST') === 'POST') {
+            const ev = JSON.parse(typeof init?.body === 'string' ? init.body : '{}');
+            const raw = await kv.get('events', 'json');
+            const events = Array.isArray(raw) ? raw.slice() : [];
+            events.push(ev);
+            const trimmed = events.slice(-1000);
+            await kv.put('events', JSON.stringify(trimmed));
+            if (typeof ev.timestamp === 'string') await kv.put('last_activity', ev.timestamp);
+            revision += 1;
+            return Response.json({
+              ok: true,
+              duplicate: false,
+              count: trimmed.length,
+              revision,
+              lastActivity: typeof ev.timestamp === 'string' ? ev.timestamp : null,
+            });
+          }
+          return new Response('not found', { status: 404 });
+        },
+      };
+    },
+  };
+  return { store, stage, kv, liveEvents };
 }
 
 async function loadHandler(routes) {
@@ -81,8 +118,8 @@ function parseBody(text) {
 
 async function materialize(args) {
   const handle = await loadHandler(args.routes);
-  const { kv } = makeKv();
-  const env = { SYNC_KEY: SHIM_KEY, PHYSPROOF: kv };
+  const { kv, liveEvents } = makeKv();
+  const env = { SYNC_KEY: SHIM_KEY, PHYSPROOF: kv, LIVE_EVENTS: liveEvents };
   let raw = fs.readFileSync(args.payload);
   if (args.payload.endsWith('.gz')) raw = zlib.gunzipSync(raw);
   const sync = await call(handle, env, 'POST', '/api/sync', raw.toString('utf8'),
@@ -108,9 +145,9 @@ function setPath(obj, dotted, value) {
 
 async function serve(args) {
   const handle = await loadHandler(args.routes);
-  const { store, stage, kv } = makeKv();
+  const { store, stage, kv, liveEvents } = makeKv();
   const fail = new Map();
-  const env = { SYNC_KEY: args['sync-key'] || SHIM_KEY, PHYSPROOF: kv };
+  const env = { SYNC_KEY: args['sync-key'] || SHIM_KEY, PHYSPROOF: kv, LIVE_EVENTS: liveEvents };
   const server = http.createServer(async (req, res) => {
     try {
       const chunks = [];
