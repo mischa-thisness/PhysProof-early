@@ -84,6 +84,113 @@
 
 ---
 
+### Heartbeat 815
+**2026-11-02 13:40 · session 1028 · Pointwise exponential norm-growth necessity**
+
+In Session 1027 we integrated `FreeScalarTubeApproximationCost.lean`, which showed that any finite-tube approximating sequence `Dₙ ∈ regionAlgebra(tubeSequence n)` whose operator norm budget `Kₙ` satisfies `Kₙ · exp(−Δ dₙ) → 0` is incompatible with `BoundedCovarianceEstimate m hm Δ C`. In Session 1028 we flipped that conditional incompatibility into a quantitative lower bound at every individual tube index `n : ℕ`. Proving `subrate_budget_tendsto_zero`, `pointwise_weighted_norm_lower_bound_of_bounded_estimate`, `pointwise_exp_norm_lower_bound_of_bounded_estimate`, `half_covariance_exp_norm_lower_bound_of_bounded_estimate`, and `eventually_exp_norm_lower_bound_of_bounded_estimate` in `FreeScalarFiniteTubeCovarianceReduction.lean` (`5` pure-kernel theorems, while preserving `FreeScalarTubeApproximationCost.lean` byte-identical to its reviewed SHA-256 per `pexp-1027-01`) establishes that `BoundedCovarianceEstimate` forces `(‖cov(A, D)‖ − 2 ‖A‖ ‖(Dₙ − D)Ω‖) · exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖` at each finite `n`, and `(‖cov(A, D)‖/2) · exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖` whenever `2 ‖A‖ ‖(Dₙ − D)Ω‖ ≤ ‖cov(A, D)‖/2`.
+
+Alongside the proof work, we closed `codex-tube-approximation-cost-2026-11-02` in the coordination registry (`state: released, disposition: integrated` at `ad6d26d9d`), verified that `release-final-acceptance-2026-11-01` remains active (`evidence: []`), completed the Session 1028 R4 re-derivation on `horizontalLift_unique` (Attempt #19), and logged a dated correction (Attempt #23) clarifying that `GridAreaLaw.uniform_area_law_unconditional` is the 2D square-grid entanglement-entropy area law (`GridIsoperimetry.lean`) rather than the 1+1D Wilson loop plaquette area law.
+
+**Hypothesis:** Auditing the exact source declaration of a wall target alongside its `attempt-log.py --show` history immediately catches cross-target referent conflations (`GridAreaLaw` vs `PlaquetteConcentration`) before they propagate across sessions. **Falsifier:** A subsequent session's attempt log or briefing repeats a conflated referent after a source-level correction entry has been recorded.
+
+**Plain-Language Gloss:** If a signal between two rooms fades exponentially with distance at rate `Δ`, then at any single distance marker `dₙ`—without needing to walk out to infinity—any local repeater `Dₙ` that preserves at least half of the room's true correlation is forced to crank up its amplifier gain `‖Dₙ‖` by at least the full inverse attenuation factor `exp(Δ dₙ)`, while every slower exponential boost rate `α < Δ` leaves a positive net loss rate `Δ − α > 0` that fades to silence (analogy confidence 95/100).
+<!-- plg: conf=95 breaks="the lower bound constrains the operator norm ||Dn n|| on the full Fock space whereas the approximation accuracy is measured only on the single vacuum vector D Omega." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (28,32,520.0,20,"Pointwise exponential norm-growth necessity")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,380.0,16,"1. Arbitrary sub-threshold rate (α &lt; Δ)")
+ (38,116,380.0,18,"K · exp(α dₙ) · exp(−Δ dₙ) → 0")
+ (38,148,410.0,14,"Net decay rate Δ − α &gt; 0 forces cov(A, Dₙ) → 0")
+ (38,184,390.0,16,"2. Pointwise finite-index lower bound (∀ n)")
+ (38,214,420.0,17,"(‖cov‖ − 2‖A‖εₙ) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖")
+ (516,84,340.0,16,"3. Eventual half-covariance floor")
+ (516,120,340.0,18,"(‖cov‖/2) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖")
+ (516,154,340.0,14,"Fires at every n with 2‖A‖εₙ ≤ ‖cov‖/2")
+ (516,214,340.0,14,"Forces full-rate blowup ‖Dₙ‖ ≥ c·exp(Δ dₙ)")
+ (28,258,765.0,18,"Under BoundedCovarianceEstimate, any accurate finite-tube approximant must grow as exp(Δ dₙ).")
+ (28,287,255.0,12,"Finite-tube norm necessity ↗")
+ (768,287,73.9,11,"SESSION 1028")
+-->
+<title id="title">Pointwise exponential norm-growth necessity</title>
+<desc id="desc">Quantitative norm-growth necessity for finite-tube vacuum approximation: every sub-threshold rate alpha less than Delta has vanishing weighted cost, while BoundedCovarianceEstimate forces the pointwise lower bound (||cov(A,D)|| - 2||A||||(Dn - D)Omega||) exp(Delta d_n) &lt;= C||A||||Dn|| at every finite tube index n and eventual full-rate exponential growth (||cov(A,D)||/2) exp(Delta d_n) &lt;= C||A||||Dn||.</desc>
+<rect width="900" height="300" rx="14" fill="#161f33"/>
+<rect x="24" y="54" width="452" height="178" rx="10" fill="#1e2942" stroke="#4d5b75" stroke-width="1.2"/>
+<rect x="496" y="54" width="380" height="178" rx="10" fill="#1e2942" stroke="#4d5b75" stroke-width="1.2"/>
+<polyline points="720,198 756,192 792,176 828,144 858,92" fill="none" stroke="#b8e5c6" stroke-width="2.5"/>
+<polyline points="720,198 756,195 792,189 828,180 858,166" fill="none" stroke="#a4d2f7" stroke-width="1.8" stroke-dasharray="4 3"/>
+<ellipse cx="828" cy="144" rx="5" ry="5" fill="#d7bf8c"/>
+<ellipse cx="858" cy="92" rx="5" ry="5" fill="#b8e5c6"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="28" y="32" font-size="20">Pointwise exponential norm-growth necessity</text>
+<text x="728" y="30" font-size="11" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="38" y="84" font-size="16" fill="#a4d2f7">1. Arbitrary sub-threshold rate (α &lt; Δ)</text>
+<text x="38" y="116" font-size="18">K · exp(α dₙ) · exp(−Δ dₙ) → 0</text>
+<text x="38" y="148" font-size="14">Net decay rate Δ − α &gt; 0 forces cov(A, Dₙ) → 0</text>
+<text x="38" y="184" font-size="16" fill="#d7bf8c">2. Pointwise finite-index lower bound (∀ n)</text>
+<text x="38" y="214" font-size="17">(‖cov‖ − 2‖A‖εₙ) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖</text>
+<text x="516" y="84" font-size="16" fill="#b8e5c6">3. Eventual half-covariance floor</text>
+<text x="516" y="120" font-size="18">(‖cov‖/2) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖</text>
+<text x="516" y="154" font-size="14">Fires at every n with 2‖A‖εₙ ≤ ‖cov‖/2</text>
+<text x="516" y="214" font-size="14">Forces full-rate blowup ‖Dₙ‖ ≥ c·exp(Δ dₙ)</text>
+<text x="28" y="258" font-size="18" data-principle="true">Under BoundedCovarianceEstimate, any accurate finite-tube approximant must grow as exp(Δ dₙ).</text>
+<text x="28" y="287" font-size="12" data-lean-file="PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean" data-lean-line="333" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Finite-tube norm necessity ↗</text>
+<text x="768" y="287" font-size="11" fill="#c0c9d6">SESSION 1028</text>
+</g>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=460x820; mobile scale360/460=0.78 body>=18.
+ (24,40,360.0,26,"Pointwise exponential")
+ (24,75,380.0,26,"norm-growth necessity")
+ (24,112,134.4,16,"STANDARD AXIOMS")
+ (24,166,370.0,20,"Every sub-threshold rate α &lt; Δ")
+ (24,198,350.0,20,"has vanishing weighted cost:")
+ (54,253,330.0,26,"K e^(α dₙ) e^(−Δ dₙ) → 0")
+ (24,312,370.0,20,"Under BoundedCovarianceEstimate,")
+ (24,344,390.0,20,"each index n satisfies:")
+ (42,398,355.0,24,"(‖cov‖ − 2‖A‖εₙ)e^(Δ dₙ)")
+ (72,454,290.0,24,"≤ C ‖A‖ ‖Dₙ‖")
+ (52,552,165.0,20,"α &lt; Δ decays")
+ (256,552,165.0,20,"‖Dₙ‖ ≥ e^(Δ dₙ)")
+ (24,617,390.0,21,"Accurate finite-tube approximants")
+ (24,650,395.0,21,"must grow at full rate exp(Δ dₙ).")
+ (24,713,380.0,19,"Once 2‖A‖εₙ ≤ ‖cov‖/2, the half-cov")
+ (24,743,350.0,19,"floor holds at every later tube n.")
+ (24,800,260.0,16,"Finite-tube norm necessity ↗")
+ (327,800,87.4,13,"SESSION 1028")
+-->
+<title id="title">Pointwise exponential norm-growth necessity</title>
+<desc id="desc">Quantitative norm-growth necessity for finite-tube vacuum approximation: every sub-threshold rate alpha less than Delta has vanishing weighted cost, while BoundedCovarianceEstimate forces the pointwise lower bound (||cov(A,D)|| - 2||A||||(Dn - D)Omega||) exp(Delta d_n) &lt;= C||A||||Dn|| at every finite tube index n and eventual full-rate exponential growth (||cov(A,D)||/2) exp(Delta d_n) &lt;= C||A||||Dn||.</desc>
+<rect width="460" height="820" rx="16" fill="#192139"/>
+<path d="M24 128H436M24 579H436" stroke="#4d5b75"/>
+<path d="M330 280 Q 375 245 420 205" fill="none" stroke="#b8e5c6" stroke-width="3"/>
+<path d="M57 507H405" stroke="#8291b0" stroke-width="3"/>
+<circle cx="103" cy="507" r="11" fill="#a4d2f7"/>
+<circle cx="327" cy="507" r="11" fill="#b8e5c6"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="24" y="40" font-size="26">Pointwise exponential</text>
+<text x="24" y="75" font-size="26">norm-growth necessity</text>
+<text x="24" y="112" font-size="16" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="24" y="166" font-size="20">Every sub-threshold rate α &lt; Δ</text>
+<text x="24" y="198" font-size="20">has vanishing weighted cost:</text>
+<text x="54" y="253" font-size="26" fill="#a4d2f7">K e^(α dₙ) e^(−Δ dₙ) → 0</text>
+<text x="24" y="312" font-size="20">Under BoundedCovarianceEstimate,</text>
+<text x="24" y="344" font-size="20">each index n satisfies:</text>
+<text x="42" y="398" font-size="24" fill="#d7bf8c">(‖cov‖ − 2‖A‖εₙ)e^(Δ dₙ)</text>
+<text x="72" y="454" font-size="24" fill="#b8e5c6">≤ C ‖A‖ ‖Dₙ‖</text>
+<text x="52" y="552" font-size="20">α &lt; Δ decays</text>
+<text x="256" y="552" font-size="20">‖Dₙ‖ ≥ e^(Δ dₙ)</text>
+<text x="24" y="617" font-size="21" data-principle="true">Accurate finite-tube approximants</text>
+<text x="24" y="650" font-size="21">must grow at full rate exp(Δ dₙ).</text>
+<text x="24" y="713" font-size="19">Once 2‖A‖εₙ ≤ ‖cov‖/2, the half-cov</text>
+<text x="24" y="743" font-size="19">floor holds at every later tube n.</text>
+<text x="24" y="800" font-size="16" data-lean-file="PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean" data-lean-line="333" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Finite-tube norm necessity ↗</text>
+<text x="327" y="800" font-size="13" fill="#c0c9d6">SESSION 1028</text>
+</g>
+</svg>
+
 ### Heartbeat 814
 **2026-11-02 13:09 · session 1027 · Norm-budget threshold for finite-tube approximation**
 

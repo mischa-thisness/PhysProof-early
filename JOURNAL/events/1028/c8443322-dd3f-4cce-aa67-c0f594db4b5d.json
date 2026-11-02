@@ -1,0 +1,16 @@
+{
+  "type": "figure",
+  "target": "pointwise_exp_norm_lower_bound_of_bounded_estimate",
+  "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 70\"><rect width=\"900\" height=\"70\" rx=\"6\" fill=\"#0d1117\"/><rect x=\"12\" y=\"12\" width=\"275\" height=\"46\" rx=\"5\" fill=\"#161b22\" stroke=\"#58a6ff\" stroke-width=\"1.5\"/><text x=\"24\" y=\"31\" fill=\"#58a6ff\" font-family=\"monospace\" font-size=\"11\" font-weight=\"bold\">SUB-RATE BUDGETS (α &lt; Δ)</text><text x=\"24\" y=\"48\" fill=\"#e6edf3\" font-family=\"monospace\" font-size=\"11\">K e^(α d_n) e^(-Δ d_n) -&gt; 0</text><path d=\"M287 35 L316 35\" stroke=\"#8b949e\" stroke-width=\"1.5\"/><rect x=\"316\" y=\"12\" width=\"284\" height=\"46\" rx=\"5\" fill=\"#161b22\" stroke=\"#d29922\" stroke-width=\"1.5\"/><text x=\"328\" y=\"31\" fill=\"#d29922\" font-family=\"monospace\" font-size=\"11\" font-weight=\"bold\">POINTWISE NORM LOWER BOUND</text><text x=\"328\" y=\"48\" fill=\"#e6edf3\" font-family=\"monospace\" font-size=\"11\">(‖cov‖ - 2‖A‖ε_n) e^(Δ d_n) &lt;= C‖A‖‖D_n‖</text><path d=\"M600 35 L628 35\" stroke=\"#8b949e\" stroke-width=\"1.5\"/><rect x=\"628\" y=\"12\" width=\"260\" height=\"46\" rx=\"5\" fill=\"#161b22\" stroke=\"#3fb950\" stroke-width=\"1.5\"/><text x=\"640\" y=\"31\" fill=\"#3fb950\" font-family=\"monospace\" font-size=\"11\" font-weight=\"bold\">EVENTUAL FULL-RATE GROWTH</text><text x=\"640\" y=\"48\" fill=\"#e6edf3\" font-family=\"monospace\" font-size=\"11\">(‖cov‖/2) e^(Δ d_n) &lt;= C‖A‖‖D_n‖</text></svg>",
+  "timestamp": "2026-11-02T20:37:22.936149+00:00",
+  "git_hash": "ad6d26d9d",
+  "branch": "main",
+  "channel": "figure",
+  "depth": 2,
+  "analogy": "Left: every sub-threshold rate alpha < Delta has vanishing weighted cost. Center: pointwise finite-index lower bound on ||Dn n|| under BoundedCovarianceEstimate. Right: eventual full-rate exponential lower bound once forward-vacuum error drops below ||cov(A,D)|| / (4 ||A||).",
+  "analogy_conf": 95,
+  "event_id": "c8443322-dd3f-4cce-aa67-c0f594db4b5d",
+  "session_id": "1028",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "subrate_budget_tendsto_zero",
+  "message": "Proved subrate_budget_tendsto_zero (K * exp(alpha * separation n) * exp(-Delta * separation n) -> 0 for all alpha < Delta) in pure kernel [propext, Classical.choice, Quot.sound].",
+  "timestamp": "2026-11-02T20:37:14.479945+00:00",
+  "git_hash": "ad6d26d9d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Any amplifier boost rate alpha strictly smaller than the path-loss rate Delta leaves a positive net attenuation rate Delta - alpha > 0, so the weighted signal still decays exponentially to zero.",
+  "analogy_conf": 96,
+  "event_id": "631d7ff4-259c-44ef-9cd9-1377a12f4120",
+  "session_id": "1028",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

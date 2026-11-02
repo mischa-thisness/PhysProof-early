@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (28,32,520.0,20,"Pointwise exponential norm-growth necessity")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,380.0,16,"1. Arbitrary sub-threshold rate (α &lt; Δ)")
+ (38,116,380.0,18,"K · exp(α dₙ) · exp(−Δ dₙ) → 0")
+ (38,148,410.0,14,"Net decay rate Δ − α &gt; 0 forces cov(A, Dₙ) → 0")
+ (38,184,390.0,16,"2. Pointwise finite-index lower bound (∀ n)")
+ (38,214,420.0,17,"(‖cov‖ − 2‖A‖εₙ) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖")
+ (516,84,340.0,16,"3. Eventual half-covariance floor")
+ (516,120,340.0,18,"(‖cov‖/2) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖")
+ (516,154,340.0,14,"Fires at every n with 2‖A‖εₙ ≤ ‖cov‖/2")
+ (516,214,340.0,14,"Forces full-rate blowup ‖Dₙ‖ ≥ c·exp(Δ dₙ)")
+ (28,258,765.0,18,"Under BoundedCovarianceEstimate, any accurate finite-tube approximant must grow as exp(Δ dₙ).")
+ (28,287,255.0,12,"Finite-tube norm necessity ↗")
+ (768,287,73.9,11,"SESSION 1028")
+-->
+<title id="title">Pointwise exponential norm-growth necessity</title>
+<desc id="desc">Quantitative norm-growth necessity for finite-tube vacuum approximation: every sub-threshold rate alpha less than Delta has vanishing weighted cost, while BoundedCovarianceEstimate forces the pointwise lower bound (||cov(A,D)|| - 2||A||||(Dn - D)Omega||) exp(Delta d_n) &lt;= C||A||||Dn|| at every finite tube index n and eventual full-rate exponential growth (||cov(A,D)||/2) exp(Delta d_n) &lt;= C||A||||Dn||.</desc>
+<rect width="900" height="300" rx="14" fill="#161f33"/>
+<rect x="24" y="54" width="452" height="178" rx="10" fill="#1e2942" stroke="#4d5b75" stroke-width="1.2"/>
+<rect x="496" y="54" width="380" height="178" rx="10" fill="#1e2942" stroke="#4d5b75" stroke-width="1.2"/>
+<polyline points="720,198 756,192 792,176 828,144 858,92" fill="none" stroke="#b8e5c6" stroke-width="2.5"/>
+<polyline points="720,198 756,195 792,189 828,180 858,166" fill="none" stroke="#a4d2f7" stroke-width="1.8" stroke-dasharray="4 3"/>
+<ellipse cx="828" cy="144" rx="5" ry="5" fill="#d7bf8c"/>
+<ellipse cx="858" cy="92" rx="5" ry="5" fill="#b8e5c6"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="28" y="32" font-size="20">Pointwise exponential norm-growth necessity</text>
+<text x="728" y="30" font-size="11" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="38" y="84" font-size="16" fill="#a4d2f7">1. Arbitrary sub-threshold rate (α &lt; Δ)</text>
+<text x="38" y="116" font-size="18">K · exp(α dₙ) · exp(−Δ dₙ) → 0</text>
+<text x="38" y="148" font-size="14">Net decay rate Δ − α &gt; 0 forces cov(A, Dₙ) → 0</text>
+<text x="38" y="184" font-size="16" fill="#d7bf8c">2. Pointwise finite-index lower bound (∀ n)</text>
+<text x="38" y="214" font-size="17">(‖cov‖ − 2‖A‖εₙ) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖</text>
+<text x="516" y="84" font-size="16" fill="#b8e5c6">3. Eventual half-covariance floor</text>
+<text x="516" y="120" font-size="18">(‖cov‖/2) exp(Δ dₙ) ≤ C ‖A‖ ‖Dₙ‖</text>
+<text x="516" y="154" font-size="14">Fires at every n with 2‖A‖εₙ ≤ ‖cov‖/2</text>
+<text x="516" y="214" font-size="14">Forces full-rate blowup ‖Dₙ‖ ≥ c·exp(Δ dₙ)</text>
+<text x="28" y="258" font-size="18" data-principle="true">Under BoundedCovarianceEstimate, any accurate finite-tube approximant must grow as exp(Δ dₙ).</text>
+<text x="28" y="287" font-size="12" data-lean-file="PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean" data-lean-line="333" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Finite-tube norm necessity ↗</text>
+<text x="768" y="287" font-size="11" fill="#c0c9d6">SESSION 1028</text>
+</g>
+</svg>

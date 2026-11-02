@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-02T13:16:44-07:00 -->
+<!-- Last updated: 2026-11-02T13:45:23-07:00 -->
 
 ## Current Project State
 
@@ -50,13 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1027 sessions
+       1028 sessions
 
 ### Next Priority
-From `JOURNAL/session-1027.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-1028.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
 
-1. **Close out `codex-tube-approximation-cost-2026-11-02` in the coordination registry:** After `session-loop.sh resume` pushes the merged commit `daddf304a7ab8ab6cc5e4872bf7b457fc8ab7d05` to `origin/main`, run `coordination.py integrate --task codex-tube-approximation-cost-2026-11-02` and notify `codex` via the seat mailbox.
+1. **Extend the 2D grid isoperimetry / entanglement boundary toolkit (`GridIsoperimetry.lean` / `GridCircuitBoundary.lean`):** Build an axiom-clean lemma on the `GridAreaLaw` / `GridIsoperimetry` road (such as explicit strip/rectangle boundary-to-volume ratios or product-state circuit depth bounds) that strengthens the in-tree infrastructure around `UniformAreaLaw`.
 - …(truncated — see the journal)
 
-No open decision is recorded for session 1027 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1028 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

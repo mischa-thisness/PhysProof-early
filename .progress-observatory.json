@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-02T19:55:43.721382+00:00",
-  "source_revision": "4b8163d34e3db36b167b42fda68aac01ec3b9d10",
+  "generated_at": "2026-11-02T20:30:06.191266+00:00",
+  "source_revision": "ad6d26d9d977d392e66512489fe46038fbbe4017",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1026-causal-completion-and-bridge",
-        "session_id": "1026",
-        "title": "Session 1026 — Causal completion traps the remote box and RC2/permalink integration bridge",
-        "outcome": "Proved 6 pure-kernel theorems in FreeScalarFiniteTubeCovarianceReduction.lean establishing that separatedBox lies in causalCompletion (tube T) for all T >= 8 and that the fixed pair (0, separatedCenter) at Lorentz interval 576 refutes the growing separation hypothesis d_n^2 = n + 8 on causalCompletion box x causalCompletion (tubeSequence n) for all n >= 569. Bridged 149 post-s1025 RC2 and honesty-split commits into session continuity (650 headline done = 567 genuine + 21 specified + 62 axiom-discharged, 8 open, 32 permanent), restored 25 missing event archives for sessions 1025-1026, integrated and deployed codex-graph-permalink-2026-11-02 (a64229b49, 28/28 live freshness checks OK), and logged Attempt #63 R4 re-derivation on horizontalLift_exists_unconditional.",
+        "id": "session-1027-tube-budget-and-closure-idempotence",
+        "session_id": "1027",
+        "title": "Session 1027 — Variable norm-budget threshold for finite-tube approximation and closure idempotence bridge",
+        "outcome": "Integrated codex-tube-approximation-cost-2026-11-02 (daddf304a7ab8ab6cc5e4872bf7b457fc8ab7d05) adding FreeScalarTubeApproximationCost.lean (9 pure-kernel theorems establishing the variable norm-budget incompatibility criterion K_n * exp(-Delta * separation n) -> 0 and half-rate vs full-rate exponential controls), wired it into PhysProof.lean, and proved 4 new pure-kernel theorems in FreeScalarFiniteTubeCovarianceReduction.lean (causalComplement_tube_subset_causalComplement_separatedBox, causalCompletion_separatedBox_subset_causalCompletion_tube, causalCompletion_separatedBox_subset_causalCompletion_tubeSequence, and tube_approximation_yields_diagonal_sequence). Completed R4 blocker re-derivation on uniform_area_law_unconditional (GridAreaLaw.lean:60, Attempt #22), repaired NEXT_STEP_HEADINGS in scripts/journal_utils.py (34/34 unit tests passing), and replayed remote live-feed event 4650368d-0fc2-40a9-98e4-acf95920b6ff.json.",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-02T19:02:49.771971Z",
-        "record_path": "JOURNAL/continuity/session-1026-causal-completion-and-bridge.json",
-        "investigation_id": "s1026-causal-completion-and-bridge-2026-11-02",
+        "recorded_at": "2026-11-02T20:08:40.087467Z",
+        "record_path": "JOURNAL/continuity/session-1027-tube-budget-and-closure-idempotence.json",
+        "investigation_id": "s1027-tube-budget-and-closure-idempotence-2026-11-02",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1026",
+    "latest_session": "1027",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "4b8163d34e3db36b167b42fda68aac01ec3b9d10",
+      "to_revision": "ad6d26d9d977d392e66512489fe46038fbbe4017",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "4b8163d34e3db36b167b42fda68aac01ec3b9d10",
+          "to_revision": "ad6d26d9d977d392e66512489fe46038fbbe4017",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "4b8163d34e3db36b167b42fda68aac01ec3b9d10",
+      "revision": "ad6d26d9d977d392e66512489fe46038fbbe4017",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "6408d9d4ef9021737b54ba8e6824ed5735186cf2ff07a26d44152674291cd9bc"
+      "fingerprint": "2c58923465ebd7177b61cecb2c8f8e96ccc16ed2832bac4280818bb551e349ac"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-02T18:38:04Z",
-      "detail": "Environment replay: CLEAN (1117 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint 9a8724a36476, current 7b2d8bde64ba).",
+      "detail": "Environment replay: CLEAN (1117 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint 9a8724a36476, current 2b63ed614c78).",
       "fingerprint": "9a8724a364760194ba72d9b1b8d00b8673d754c16d3a639f042a115fdd846294",
-      "current_fingerprint": "7b2d8bde64ba1bcafbc5d6c3195b111a593ad1f07892142ec3203c5b9094b4dc"
+      "current_fingerprint": "2b63ed614c780ee92dc00d556636c6e18a7fb650a15d9ca94a27acfefae20251"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-02T19:48:40.341670+00:00",
+      "recorded_at": "2026-11-02T20:22:14.428484+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1597,11 +1597,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1117,
+      "modules_measured": 1118,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15532
+      "excluded_unresolved_consumers": 15550
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1617,
+    "review_lag_commits": 1620,
     "fingerprints": {
-      "lean_sources": "6408d9d4ef9021737b54ba8e6824ed5735186cf2ff07a26d44152674291cd9bc",
-      "census": "345a7bcad95af2aea66a9358b9db1fdca2e1832cb799a960bc37b6975646bb42",
+      "lean_sources": "2c58923465ebd7177b61cecb2c8f8e96ccc16ed2832bac4280818bb551e349ac",
+      "census": "0ccaadf393224160ff85ce29bce40636a13d777661dd02b9386e792676944fcc",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

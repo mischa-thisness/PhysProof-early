@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "eventually_exp_norm_lower_bound_of_bounded_estimate",
+  "message": "Proved half_covariance_exp_norm_lower_bound_of_bounded_estimate and eventually_exp_norm_lower_bound_of_bounded_estimate in pure kernel: if BoundedCovarianceEstimate holds and ||(Dn n - D) Omega|| -> 0 for cov(A, D) != 0, then eventually (||cov(A, D)|| / 2) * exp(Delta * separation n) <= C * ||A|| * ||Dn n||.",
+  "timestamp": "2026-11-02T20:37:16.837382+00:00",
+  "git_hash": "ad6d26d9d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Once the repeater sequence is accurate enough to capture at least half the true correlation, its operator norm is forced to grow at the full exponential rate exp(Delta * d_n) at every subsequent tube.",
+  "analogy_conf": 95,
+  "event_id": "9f0c955a-45ec-4ee8-b8d8-e3b182429640",
+  "session_id": "1028",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

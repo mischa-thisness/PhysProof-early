@@ -284,6 +284,126 @@ theorem tube_approximation_yields_diagonal_sequence
   exact squeeze_zero (fun _ => norm_nonneg _) (fun n => (hclose n).le)
     tendsto_one_div_add_atTop_nhds_zero_nat
 
+/-- Any exponential norm-growth budget `K * exp(α * separation n)` with growth
+rate `α` strictly below the clustering rate `Δ` (`α < Δ`) still has vanishing
+weighted cost after multiplication by `exp(-Δ * separation n)`. -/
+theorem subrate_budget_tendsto_zero (K α Δ : ℝ) (hαΔ : α < Δ) :
+    Tendsto (fun n => (K * Real.exp (α * separation n)) *
+      Real.exp (-Δ * separation n)) atTop (𝓝 0) := by
+  have heq (n : ℕ) : (K * Real.exp (α * separation n)) *
+      Real.exp (-Δ * separation n) = K * Real.exp (-(Δ - α) * separation n) := by
+    rw [mul_assoc, ← Real.exp_add]
+    congr 1
+    ring
+  simp_rw [heq]
+  simpa only [mul_zero] using (rate_tendsto_zero (sub_pos.mpr hαΔ)).const_mul K
+
+/-- Pointwise finite-index lower bound under `BoundedCovarianceEstimate`: at
+every tube index `n`, the target covariance norm minus the forward-vacuum
+approximation error `2 * ‖A‖ * ‖(Dn n - D) Ω‖` is bounded above by the
+clustering majorant `C * ‖A‖ * ‖Dn n‖ * exp(-Δ * separation n)`. -/
+theorem pointwise_weighted_norm_lower_bound_of_bounded_estimate
+    (A : regionAlgebra m hm box) (D : Op m hm)
+    (Dn : ∀ n : ℕ, regionAlgebra m hm (tubeSequence n))
+    (Δ C : ℝ) (hbounded : BoundedCovarianceEstimate m hm Δ C) (n : ℕ) :
+    ‖vacuumCovariance m hm A D‖ -
+        2 * ‖(A : Op m hm)‖ *
+          ‖((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖ ≤
+      C * ‖(A : Op m hm)‖ * ‖(Dn n : Op m hm)‖ *
+        Real.exp (-Δ * separation n) := by
+  have hn : 8 ≤ (n : ℝ) + 8 := by
+    have := Nat.cast_nonneg (α := ℝ) n
+    linarith
+  have hmaj := hbounded box (tubeSequence n) box_bounded (tube_bounded hn)
+    A (Dn n) (tube_locality hn) (separation n) (separation_pos n) (sequence_separation n)
+  have herr := covariance_error_le m hm A (Dn n) D
+  have htri : ‖vacuumCovariance m hm A D‖ -
+      ‖vacuumCovariance m hm A (Dn n) - vacuumCovariance m hm A D‖ ≤
+      ‖vacuumCovariance m hm A (Dn n)‖ := by
+    have h := norm_sub_le (vacuumCovariance m hm A (Dn n))
+      (vacuumCovariance m hm A (Dn n) - vacuumCovariance m hm A D)
+    rw [sub_sub_cancel] at h
+    linarith
+  linarith
+
+/-- Pointwise exponential norm-growth necessity under `BoundedCovarianceEstimate`:
+multiplying `pointwise_weighted_norm_lower_bound_of_bounded_estimate` by
+`exp(Δ * separation n)` shows that at every tube index `n`, `C * ‖A‖ * ‖Dn n‖`
+is at least `(‖cov(A, D)‖ - 2 ‖A‖ ‖(Dn n - D) Ω‖) * exp(Δ * separation n)`. -/
+theorem pointwise_exp_norm_lower_bound_of_bounded_estimate
+    (A : regionAlgebra m hm box) (D : Op m hm)
+    (Dn : ∀ n : ℕ, regionAlgebra m hm (tubeSequence n))
+    (Δ C : ℝ) (hbounded : BoundedCovarianceEstimate m hm Δ C) (n : ℕ) :
+    (‖vacuumCovariance m hm A D‖ -
+        2 * ‖(A : Op m hm)‖ *
+          ‖((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖) *
+      Real.exp (Δ * separation n) ≤
+      C * ‖(A : Op m hm)‖ * ‖(Dn n : Op m hm)‖ := by
+  have hw := pointwise_weighted_norm_lower_bound_of_bounded_estimate
+    m hm A D Dn Δ C hbounded n
+  have hmul := mul_le_mul_of_nonneg_right hw (Real.exp_nonneg (Δ * separation n))
+  have hexp : Real.exp (-Δ * separation n) * Real.exp (Δ * separation n) = 1 := by
+    rw [← Real.exp_add]
+    convert Real.exp_zero using 1
+    ring
+  calc
+    (‖vacuumCovariance m hm A D‖ -
+        2 * ‖(A : Op m hm)‖ *
+          ‖((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖) *
+      Real.exp (Δ * separation n)
+      ≤ (C * ‖(A : Op m hm)‖ * ‖(Dn n : Op m hm)‖ *
+          Real.exp (-Δ * separation n)) * Real.exp (Δ * separation n) := hmul
+    _ = C * ‖(A : Op m hm)‖ * ‖(Dn n : Op m hm)‖ *
+          (Real.exp (-Δ * separation n) * Real.exp (Δ * separation n)) := by ring
+    _ = C * ‖(A : Op m hm)‖ * ‖(Dn n : Op m hm)‖ := by rw [hexp, mul_one]
+
+/-- Finite-index half-covariance threshold: at any tube index `n` where the
+forward-vacuum approximation error satisfies
+`2 * ‖A‖ * ‖(Dn n - D) Ω‖ ≤ ‖cov(A, D)‖ / 2`, `BoundedCovarianceEstimate m hm Δ C`
+forces the full-rate exponential lower bound
+`(‖cov(A, D)‖ / 2) * exp(Δ * separation n) ≤ C * ‖A‖ * ‖Dn n‖`. -/
+theorem half_covariance_exp_norm_lower_bound_of_bounded_estimate
+    (A : regionAlgebra m hm box) (D : Op m hm)
+    (Dn : ∀ n : ℕ, regionAlgebra m hm (tubeSequence n))
+    (Δ C : ℝ) (hbounded : BoundedCovarianceEstimate m hm Δ C) (n : ℕ)
+    (htol : 2 * ‖(A : Op m hm)‖ *
+      ‖((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖ ≤
+        ‖vacuumCovariance m hm A D‖ / 2) :
+    (‖vacuumCovariance m hm A D‖ / 2) * Real.exp (Δ * separation n) ≤
+      C * ‖(A : Op m hm)‖ * ‖(Dn n : Op m hm)‖ := by
+  have hp := pointwise_exp_norm_lower_bound_of_bounded_estimate
+    m hm A D Dn Δ C hbounded n
+  have hdiff : ‖vacuumCovariance m hm A D‖ / 2 ≤
+      ‖vacuumCovariance m hm A D‖ -
+        2 * ‖(A : Op m hm)‖ *
+          ‖((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖ := by linarith
+  exact (mul_le_mul_of_nonneg_right hdiff (Real.exp_nonneg _)).trans hp
+
+/-- Eventual full-rate exponential norm lower bound: if `BoundedCovarianceEstimate m hm Δ C`
+holds for a pair `(A, D)` with `vacuumCovariance m hm A D ≠ 0`, then any sequence
+`Dn : ∀ n, regionAlgebra m hm (tubeSequence n)` whose forward vacuum image
+converges to `D Ω` must eventually satisfy the full-rate exponential norm lower
+bound `(‖cov(A, D)‖ / 2) * exp(Δ * separation n) ≤ C * ‖A‖ * ‖Dn n‖`. -/
+theorem eventually_exp_norm_lower_bound_of_bounded_estimate
+    (A : regionAlgebra m hm box) (D : Op m hm)
+    (Dn : ∀ n : ℕ, regionAlgebra m hm (tubeSequence n))
+    (hne : vacuumCovariance m hm A D ≠ 0)
+    (herror : Tendsto
+      (fun n => ‖((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖)
+      atTop (𝓝 0))
+    (Δ C : ℝ) (hbounded : BoundedCovarianceEstimate m hm Δ C) :
+    ∀ᶠ n in atTop,
+      (‖vacuumCovariance m hm A D‖ / 2) * Real.exp (Δ * separation n) ≤
+        C * ‖(A : Op m hm)‖ * ‖(Dn n : Op m hm)‖ := by
+  have hpos : 0 < ‖vacuumCovariance m hm A D‖ / 2 :=
+    half_pos (norm_pos_iff.mpr hne)
+  have hscaled : Tendsto (fun n => 2 * ‖(A : Op m hm)‖ *
+      ‖((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖) atTop (𝓝 0) := by
+    simpa only [mul_zero] using herror.const_mul (2 * ‖(A : Op m hm)‖)
+  filter_upwards [hscaled.eventually (gt_mem_nhds hpos)] with n hn
+  exact half_covariance_exp_norm_lower_bound_of_bounded_estimate
+    m hm A D Dn Δ C hbounded n (le_of_lt hn)
+
 #check covariance_error_le
 #check TubeVacuumApproximation
 #check actual_pair_incompatibility_control
@@ -296,6 +416,11 @@ theorem tube_approximation_yields_diagonal_sequence
 #check causalCompletion_separatedBox_subset_causalCompletion_tube
 #check causalCompletion_separatedBox_subset_causalCompletion_tubeSequence
 #check tube_approximation_yields_diagonal_sequence
+#check subrate_budget_tendsto_zero
+#check pointwise_weighted_norm_lower_bound_of_bounded_estimate
+#check pointwise_exp_norm_lower_bound_of_bounded_estimate
+#check half_covariance_exp_norm_lower_bound_of_bounded_estimate
+#check eventually_exp_norm_lower_bound_of_bounded_estimate
 example : separatedCenter ∈ causalCompletion (tubeSequence 0) :=
   (causalCompletion_tubeSequence_fixed_pair_576 0).2.1
 example : ¬ (∀ x ∈ causalCompletion box, ∀ y ∈ causalCompletion (tubeSequence 569),
@@ -303,6 +428,9 @@ example : ¬ (∀ x ∈ causalCompletion box, ∀ y ∈ causalCompletion (tubeSe
   not_causalCompletion_sequence_separation (le_refl 569)
 example : causalCompletion separatedBox ⊆ causalCompletion (tubeSequence 0) :=
   causalCompletion_separatedBox_subset_causalCompletion_tubeSequence 0
+example : Tendsto (fun n => (3 * Real.exp ((1 : ℝ) * separation n)) *
+    Real.exp (-(2 : ℝ) * separation n)) atTop (𝓝 0) :=
+  subrate_budget_tendsto_zero 3 1 2 (by norm_num)
 
 assert_pure_kernel covariance_error_le
 assert_pure_kernel TubeVacuumApproximation
@@ -320,6 +448,11 @@ assert_pure_kernel causalComplement_tube_subset_causalComplement_separatedBox
 assert_pure_kernel causalCompletion_separatedBox_subset_causalCompletion_tube
 assert_pure_kernel causalCompletion_separatedBox_subset_causalCompletion_tubeSequence
 assert_pure_kernel tube_approximation_yields_diagonal_sequence
+assert_pure_kernel subrate_budget_tendsto_zero
+assert_pure_kernel pointwise_weighted_norm_lower_bound_of_bounded_estimate
+assert_pure_kernel pointwise_exp_norm_lower_bound_of_bounded_estimate
+assert_pure_kernel half_covariance_exp_norm_lower_bound_of_bounded_estimate
+assert_pure_kernel eventually_exp_norm_lower_bound_of_bounded_estimate
 #print axioms covariance_error_le
 #print axioms no_bounded_estimate_of_tube_approximation
 #print axioms zero_approximation_control
@@ -333,4 +466,9 @@ assert_pure_kernel tube_approximation_yields_diagonal_sequence
 #print axioms causalCompletion_separatedBox_subset_causalCompletion_tube
 #print axioms causalCompletion_separatedBox_subset_causalCompletion_tubeSequence
 #print axioms tube_approximation_yields_diagonal_sequence
+#print axioms subrate_budget_tendsto_zero
+#print axioms pointwise_weighted_norm_lower_bound_of_bounded_estimate
+#print axioms pointwise_exp_norm_lower_bound_of_bounded_estimate
+#print axioms half_covariance_exp_norm_lower_bound_of_bounded_estimate
+#print axioms eventually_exp_norm_lower_bound_of_bounded_estimate
 end PhysProof.FreeScalarFiniteTubeCovarianceReduction

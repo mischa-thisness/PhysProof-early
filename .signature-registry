@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T13:14:35.963529",
+  "generated": "2026-11-02T13:41:14.295619",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -240238,6 +240238,61 @@
       "signature": "theorem tube_approximation_yields_diagonal_sequence (D : Op m hm) (K : \u211d) (happrox : TubeVacuumApproximation m hm D K) : \u2203 Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n), (\u2200 n, \u2016(Dn n : Op m hm)\u2016 \u2264 K) \u2227 Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0)",
       "hash": "c13edb01007f09e3",
       "length": 294,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::subrate_budget_tendsto_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 290,
+      "name": "subrate_budget_tendsto_zero",
+      "kind": "theorem",
+      "signature": "theorem subrate_budget_tendsto_zero (K \u03b1 \u0394 : \u211d) (h\u03b1\u0394 : \u03b1 < \u0394) : Tendsto (fun n => (K * Real.exp (\u03b1 * separation n)) * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0)",
+      "hash": "28fce3a6321d45c6",
+      "length": 159,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::pointwise_weighted_norm_lower_bound_of_bounded_estimate": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 305,
+      "name": "pointwise_weighted_norm_lower_bound_of_bounded_estimate",
+      "kind": "theorem",
+      "signature": "theorem pointwise_weighted_norm_lower_bound_of_bounded_estimate (A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : \u2016vacuumCovariance m hm A D\u2016 - 2 * \u2016(A : Op m hm)\u2016 * \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016 \u2264 C * \u2016(A : Op m hm)\u2016 * \u2016(Dn n : Op m hm)\u2016 * Real.exp (-\u0394 * separation n)",
+      "hash": "35632dd2967be051",
+      "length": 410,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::pointwise_exp_norm_lower_bound_of_bounded_estimate": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 333,
+      "name": "pointwise_exp_norm_lower_bound_of_bounded_estimate",
+      "kind": "theorem",
+      "signature": "theorem pointwise_exp_norm_lower_bound_of_bounded_estimate (A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : (\u2016vacuumCovariance m hm A D\u2016 - 2 * \u2016(A : Op m hm)\u2016 * \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) * Real.exp (\u0394 * separation n) \u2264 C * \u2016(A : Op m hm)\u2016 * \u2016(Dn n : Op m hm)\u2016",
+      "hash": "538b6e5367593bbf",
+      "length": 406,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::half_covariance_exp_norm_lower_bound_of_bounded_estimate": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 365,
+      "name": "half_covariance_exp_norm_lower_bound_of_bounded_estimate",
+      "kind": "theorem",
+      "signature": "theorem half_covariance_exp_norm_lower_bound_of_bounded_estimate (A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) (htol : 2 * \u2016(A : Op m hm)\u2016 * \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016 \u2264 \u2016vacuumCovariance m hm A D\u2016 / 2) : (\u2016vacuumCovariance m hm A D\u2016 / 2) * Real.exp (\u0394 * separation n) \u2264 C * \u2016(A : Op m hm)\u2016 * \u2016(Dn n : Op m hm)\u2016",
+      "hash": "6b91880903a5ac4a",
+      "length": 457,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::eventually_exp_norm_lower_bound_of_bounded_estimate": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 387,
+      "name": "eventually_exp_norm_lower_bound_of_bounded_estimate",
+      "kind": "theorem",
+      "signature": "theorem eventually_exp_norm_lower_bound_of_bounded_estimate (A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (hne : vacuumCovariance m hm A D \u2260 0) (herror : Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : \u2200\u1da0 n in atTop, (\u2016vacuumCovariance m hm A D\u2016 / 2) * Real.exp (\u0394 * separation n) \u2264 C * \u2016(A : Op m hm)\u2016 * \u2016(Dn n : Op m hm)\u2016",
+      "hash": "f7c72589b0c4d2ec",
+      "length": 474,
       "truncated": false,
       "reached_body": true
     },

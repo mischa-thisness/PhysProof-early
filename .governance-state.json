@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "generated_at": "2026-11-02T20:16:43Z",
+  "generated_at": "2026-11-02T20:45:22Z",
   "temporal": {
     "date": "2026-11-02",
     "day_of_week": "Monday",
-    "captured_at": "2026-11-02T20:16:43Z",
-    "last_session_end": "2026-11-02T19:13:35Z",
-    "last_session_end_source": "JOURNAL/events/1026/e4e46b8c-56f1-4816-9eb0-b5cb8a5463bc.json",
-    "hours_since_last_session": 1.05,
-    "gap_class": "warm",
-    "session_number": 1027
+    "captured_at": "2026-11-02T20:45:21Z",
+    "last_session_end": "2026-11-02T20:17:43Z",
+    "last_session_end_source": "JOURNAL/events/1027/0dff03c4-d48e-4100-b574-2d454f4f016a.json",
+    "hours_since_last_session": 0.46,
+    "gap_class": "active",
+    "session_number": 1028
   },
   "budget": {
     "used_pct": 0,
     "secs_remaining": 0,
     "source": "live-activity-log",
-    "data_age_seconds": 10
+    "data_age_seconds": 38
   },
   "regime": {
     "kind": "PROOF",
@@ -41,12 +41,20 @@
     "last_review_session": 1011,
     "last_review_date": "2026-10-23T14:16:28Z",
     "next_due_session": 1031,
-    "sessions_until_due": 4,
+    "sessions_until_due": 3,
     "next_due_date": "2026-11-22T14:16:28Z",
     "due": false
   },
   "honest_count": {
-    "available": false
+    "available": true,
+    "genuine": 567,
+    "specified": 21,
+    "axiom_discharged": 62,
+    "vacuous": 3,
+    "warrant_empty": 0,
+    "inhabitation_only": 7,
+    "open": 8,
+    "silent": 0
   },
   "anchors": {
     "yang_mills": "0 open sorry records (path heuristic; not kernel health)",
