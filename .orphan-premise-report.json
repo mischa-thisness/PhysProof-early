@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T18:14:54.620708+00:00",
+  "generated": "2026-11-02T19:17:17.117039+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -873,6 +873,35 @@
       "signature_preview": "(\u03bd : Fin 4) (p : TorusPlaq 4 4) (hp : BoundaryPlaq \u03bd p) (i : Fin 4) : Boundary \u03bd (plaqTuple p i).1 := by rcases hp with \u27e8hd, hx\u27e9 have hd1 : p.2.1.1 \u2260 \u03bd := fun h => hd (Or.inl h) have hd2 : p.2.1.2 \u2260 \u03bd := fun h => hd (Or."
     },
     {
+      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 140,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C := by intro O V hO hV A B hlocal d hd hsep exact hbounded O V hO hV A B hlocal d hd fun x hx y hy => hsep x ("
+    },
+    {
       "name": "PhysProof.FreeScalarUniformCovarianceTransfer.uniform_covariance_of_bounded",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
       "line": 164,
@@ -958,93 +987,6 @@
         }
       ],
       "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (h\u0394 : 0 < \u0394) (hC : 0 < C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : (theory m hm).hasMassGap \u0394 := by refine \u27e8h\u0394, 16 * C, mul_pos (by norm_num) hC, ?_\u27e9 exact fun O V A B hlocal d hd "
-    },
-    {
-      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.causallyComplete_uniform_covariance_of_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
-      "line": 242,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
-          "base": "CausallyCompleteBoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : regionAlgebra m hm O) (B : regionAlgebra m hm V) (hlocal : V \u2286 causalComplement "
-    },
-    {
-      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.public_causallyComplete_uniform_covariance_of_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
-      "line": 275,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
-          "base": "CausallyCompleteBoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : (theory m hm).net.algebra O) (B : (theory m hm).net.algebra V) (hlocal : V \u2286 cau"
-    },
-    {
-      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.hasCausallyCompleteMassGap_of_bounded_estimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
-      "line": 296,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
-          "base": "CausallyCompleteBoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (h\u0394 : 0 < \u0394) (hC : 0 < C) (hbounded : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C) : (theory m hm).hasCausallyCompleteMassGap \u0394 := by refine \u27e8h\u0394, 16 * C, mul_pos (by norm_num) hC, ?_"
     },
     {
       "name": "PhysProof.CoulombDirac.finiteLaguerre_equation",
@@ -5252,6 +5194,16 @@
       "is_opaque_prop": false
     },
     {
+      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+      "base": "BoundedCovarianceEstimate",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+      "consumer_count": 4,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
       "symbol": "PhysProof.UnboundedOperator.IsGroundState",
       "base": "IsGroundState",
       "state": "unsuppliable",
@@ -5268,26 +5220,6 @@
       "defined_kind": "def",
       "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:382",
       "consumer_count": 4,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
-      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-      "base": "BoundedCovarianceEstimate",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-      "consumer_count": 3,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
-      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.CausallyCompleteBoundedCovarianceEstimate",
-      "base": "CausallyCompleteBoundedCovarianceEstimate",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:228",
-      "consumer_count": 3,
       "producer_count": 0,
       "is_opaque_prop": false
     },
@@ -5781,7 +5713,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8292,
+    "total_occurrences": 8293,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5818,7 +5750,7 @@
       ],
       [
         "MinkowskiSpace",
-        174
+        175
       ],
       [
         "regionAlgebra",
@@ -5964,28 +5896,28 @@
   },
   "stats": {
     "files_scanned": 1116,
-    "declarations_parsed": 35336,
+    "declarations_parsed": 35344,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
     "definition_sites": 7320,
-    "producer_symbols": 1995,
-    "theorems_with_premises": 14044,
+    "producer_symbols": 1996,
+    "theorems_with_premises": 14046,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8292,
+    "data_alias_premises_skipped": 8293,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
-    "findings_total": 130,
+    "findings_total": 128,
     "by_tier": {
-      "unreachable_theorem": 41,
+      "unreachable_theorem": 39,
       "premise_currently_unsuppliable": 67,
       "instance_premise_no_instance": 22
     },
     "by_severity": {
-      "high": 41,
+      "high": 39,
       "medium": 67,
       "low": 22
     },
-    "closed_unreachable": 41,
+    "closed_unreachable": 39,
     "done_and_unreachable": 6
   }
 }

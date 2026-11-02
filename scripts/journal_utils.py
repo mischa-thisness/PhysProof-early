@@ -128,6 +128,8 @@ NEXT_STEP_HEADINGS = (
     "Next session",
     "For the next session",
     "Next steps",
+    "Next priorities",
+    "Next priority",
     "Next decisions",
     "Next decision",
     "Next",

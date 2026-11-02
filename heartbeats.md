@@ -84,6 +84,120 @@
 
 ---
 
+### Heartbeat 814
+**2026-11-02 13:09 · session 1027 · Norm-budget threshold for finite-tube approximation**
+
+In Session 1026 we proved that the fixed-norm finite-tube vacuum approximation premise is incompatible with uncompleted exponential clustering while completed-region clustering traps `separatedBox` inside `(tube T)′′`. That left a natural quantitative question on the uncompleted side: if the tube approximants `Dₙ ∈ regionAlgebra(tubeSequence n)` are allowed to have growing operator norms `‖Dₙ‖ ≤ Kₙ` as the tube retreats to `x¹ = n + 24`, how fast must `Kₙ` grow before the incompatibility with `BoundedCovarianceEstimate` disappears? Integrating `FreeScalarTubeApproximationCost.lean` (`9` pure-kernel theorems from `codex-tube-approximation-cost-2026-11-02`) and proving `tube_approximation_yields_diagonal_sequence`, `causalComplement_tube_subset_causalComplement_separatedBox`, and `causalCompletion_separatedBox_subset_causalCompletion_tube` in `FreeScalarFiniteTubeCovarianceReduction.lean` (`4` pure-kernel theorems) gives the sharp threshold: any sequence `Dₙ` whose forward vacuum error `‖(Dₙ − D)Ω‖` tends to zero and whose norm budget satisfies `Kₙ · exp(−Δ dₙ) → 0` still forces vanishing covariance and refutes `BoundedCovarianceEstimate m hm Δ C`.
+
+The scalar controls make the boundary concrete. A half-rate exponential budget `Kₙ = exp((Δ/2) dₙ)` diverges to `+∞` for every `Δ > 0`, yet `Kₙ · exp(−Δ dₙ) = exp(−(Δ/2) dₙ) → 0`, so sub-exponential or half-rate exponential norm blowup cannot rescue the uncompleted estimate; only full-rate exponential growth `Kₙ = exp(Δ dₙ)` reaches the unit-cost boundary `Kₙ · exp(−Δ dₙ) = 1`. Meanwhile, on the causal-completion side, applying `causalComplement_antitone` and `causalCompletion_idempotent` lifts `separatedBox ⊆ (tube T)′′` (`8 ≤ T`) to full closure inclusion `separatedBox′′ ⊆ (tube T)′′` and complement inclusion `(tube T)′ ⊆ separatedBox′`.
+
+**Hypothesis:** Keeping reviewed worker modules (`FreeScalarTubeApproximationCost.lean`) byte-identical to their submitted SHA-256 while placing integrator bridge lemmas (`tube_approximation_yields_diagonal_sequence`, `causalCompletion_separatedBox_subset_causalCompletion_tube`) in the upstream reduction module eliminates merge conflicts and preserves exact worker provenance receipts. **Falsifier:** A worker submission fails `coordination.py integrate` or SHA-256 receipt verification due to integrator edits in the submitted file.
+
+**Plain-Language Gloss:** If a radio signal between two rooms loses 10 decibels per mile of separation (`exp(−Δ dₙ)`), cranking up a repeater's amplifier gain by 5 decibels per mile (`Kₙ = exp((Δ/2) dₙ) → ∞`) still leaves a net 5 decibel-per-mile loss that fades to silence at infinity (`Kₙ · exp(−Δ dₙ) → 0`); only a full 10 decibel-per-mile amplifier boost (`Kₙ = exp(Δ dₙ)`) offsets the path loss at every distance (analogy confidence 94/100).
+<!-- plg: conf=94 breaks="Dn n is a bounded operator in the local C*-algebra regionAlgebra m hm (tubeSequence n) approximating only the single vector state D Omega in Fock space rather than amplifying all input states uniformly." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (24,30,520.0,20,"Norm-budget threshold for finite-tube approximation")
+ (730,28,92.4,11,"STANDARD AXIOMS")
+ (30,78,248.0,15,"Diagonal vacuum error")
+ (30,114,250.0,20,"‖(Dₙ − D)Ω‖ → 0")
+ (30,152,258.0,14,"Forward image controls cov(A, Dₙ)")
+ (30,182,258.0,14,"εₙ = 1/(n+1) extracts diagonal Dₙ")
+ (346,78,256.0,15,"Sub-threshold norm budget")
+ (346,114,252.0,18,"Kₙ · exp(−Δ dₙ) → 0")
+ (346,152,256.0,14,"Half-rate Kₙ = exp((Δ/2)dₙ) → ∞")
+ (346,182,256.0,16,"Still refutes BoundedEstimate")
+ (646,78,230.0,15,"Boundary &amp; closure lift")
+ (646,114,225.0,19,"exp(Δ dₙ)·exp(−Δ dₙ) = 1")
+ (646,152,230.0,14,"Full-rate growth cancels decay")
+ (646,182,230.0,14,"sepBox′′ ⊆ (tube T)′′ (8 ≤ T)")
+ (24,220,765.0,15,"Sub-exponential or half-rate norm growth Kₙ cannot rescue uncompleted clustering when Kₙ exp(−Δ dₙ) → 0.")
+ (24,257,680.0,20,"Only full-rate norm growth Kₙ ≥ exp(Δ dₙ) matches the clustering factor.")
+ (24,287,255.0,12,"Tube approximation cost ↗")
+ (770,287,73.9,11,"SESSION 1027")
+-->
+<title id="title">Norm-budget threshold for finite-tube approximation</title>
+<desc id="desc">Comparison of variable operator-norm budgets K_n along the retreating finite tubes tubeSequence n: any budget with K_n exp(-Delta d_n) tending to zero, including the unbounded half-rate budget exp((Delta/2) d_n), forces vanishing covariance under BoundedCovarianceEstimate, while the full-rate budget exp(Delta d_n) sits on the unit-cost boundary and causal-completion idempotence lifts separatedBox inclusion to full closure inclusion.</desc>
+<rect width="900" height="300" rx="16" fill="#192139"/>
+<path d="M24 43H876M24 233H876" stroke="#4d5b75"/>
+<path d="M322 58V196M624 58V196" stroke="#4d5b75" stroke-dasharray="3 5"/>
+<path d="M540 176 Q 572 170 606 116" fill="none" stroke="#d7bf8c" stroke-width="2.5"/>
+<path d="M540 124 Q 572 162 606 182" fill="none" stroke="#a4d2f7" stroke-width="2.5"/>
+<line x1="646" y1="128" x2="860" y2="128" stroke="#c797a8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="24" y="30" font-size="20">Norm-budget threshold for finite-tube approximation</text>
+<text x="730" y="28" font-size="11" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="30" y="78" font-size="15" fill="#a4d2f7">Diagonal vacuum error</text>
+<text x="30" y="114" font-size="20">‖(Dₙ − D)Ω‖ → 0</text>
+<text x="30" y="152" font-size="14">Forward image controls cov(A, Dₙ)</text>
+<text x="30" y="182" font-size="14">εₙ = 1/(n+1) extracts diagonal Dₙ</text>
+<text x="346" y="78" font-size="15" fill="#d7bf8c">Sub-threshold norm budget</text>
+<text x="346" y="114" font-size="18">Kₙ · exp(−Δ dₙ) → 0</text>
+<text x="346" y="152" font-size="14">Half-rate Kₙ = exp((Δ/2)dₙ) → ∞</text>
+<text x="346" y="182" font-size="16" fill="#b8e5c6">Still refutes BoundedEstimate</text>
+<text x="646" y="78" font-size="15" fill="#c797a8">Boundary &amp; closure lift</text>
+<text x="646" y="114" font-size="19">exp(Δ dₙ)·exp(−Δ dₙ) = 1</text>
+<text x="646" y="152" font-size="14">Full-rate growth cancels decay</text>
+<text x="646" y="182" font-size="14">sepBox′′ ⊆ (tube T)′′ (8 ≤ T)</text>
+<text x="24" y="220" font-size="15" data-principle="true">Sub-exponential or half-rate norm growth Kₙ cannot rescue uncompleted clustering when Kₙ exp(−Δ dₙ) → 0.</text>
+<text x="24" y="257" font-size="20">Only full-rate norm growth Kₙ ≥ exp(Δ dₙ) matches the clustering factor.</text>
+<text x="24" y="287" font-size="12" data-lean-file="PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean" data-lean-line="84" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Tube approximation cost ↗</text>
+<text x="770" y="287" font-size="11" fill="#c0c9d6">SESSION 1027</text>
+</g>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=460x820; mobile scale360/460=0.78 body>=18.
+ (24,40,360.0,26,"Norm-budget threshold")
+ (24,75,380.0,26,"for tube approximation")
+ (24,112,134.4,16,"STANDARD AXIOMS")
+ (24,166,370.0,20,"One forward vacuum image controls")
+ (24,198,350.0,20,"the covariance limit cov(A, Dₙ):")
+ (72,253,260.0,28,"‖(Dₙ − D)Ω‖ → 0")
+ (24,312,370.0,20,"Any norm budget Kₙ ≥ ‖Dₙ‖ with")
+ (24,344,390.0,20,"vanishing weighted cost refutes")
+ (54,398,320.0,26,"Kₙ · exp(−Δ dₙ) → 0")
+ (72,454,290.0,24,"Kₙ = exp((Δ/2)dₙ) → ∞")
+ (52,552,165.0,20,"half-rate → 0")
+ (256,552,155.0,20,"full-rate = 1")
+ (24,617,390.0,21,"Sub-threshold norm growth still")
+ (24,650,395.0,21,"kills uncompleted clustering.")
+ (24,713,380.0,19,"Closure idempotence also lifts")
+ (24,743,350.0,19,"sepBox′′ ⊆ (tube T)′′ for 8 ≤ T.")
+ (24,800,260.0,16,"Tube approximation cost ↗")
+ (327,800,87.4,13,"SESSION 1027")
+-->
+<title id="title">Norm-budget threshold for finite-tube approximation</title>
+<desc id="desc">Comparison of variable operator-norm budgets K_n along the retreating finite tubes tubeSequence n: any budget with K_n exp(-Delta d_n) tending to zero, including the unbounded half-rate budget exp((Delta/2) d_n), forces vanishing covariance under BoundedCovarianceEstimate, while the full-rate budget exp(Delta d_n) sits on the unit-cost boundary and causal-completion idempotence lifts separatedBox inclusion to full closure inclusion.</desc>
+<rect width="460" height="820" rx="16" fill="#192139"/>
+<path d="M24 128H436M24 579H436" stroke="#4d5b75"/>
+<path d="M330 220 Q 375 250 420 278" fill="none" stroke="#a4d2f7" stroke-width="3"/>
+<path d="M57 507H405" stroke="#8291b0" stroke-width="3"/>
+<circle cx="103" cy="507" r="11" fill="#b8e5c6"/>
+<circle cx="327" cy="507" r="11" fill="#c797a8"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="24" y="40" font-size="26">Norm-budget threshold</text>
+<text x="24" y="75" font-size="26">for tube approximation</text>
+<text x="24" y="112" font-size="16" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="24" y="166" font-size="20">One forward vacuum image controls</text>
+<text x="24" y="198" font-size="20">the covariance limit cov(A, Dₙ):</text>
+<text x="72" y="253" font-size="28">‖(Dₙ − D)Ω‖ → 0</text>
+<text x="24" y="312" font-size="20">Any norm budget Kₙ ≥ ‖Dₙ‖ with</text>
+<text x="24" y="344" font-size="20">vanishing weighted cost refutes</text>
+<text x="54" y="398" font-size="26" fill="#a4d2f7">Kₙ · exp(−Δ dₙ) → 0</text>
+<text x="72" y="454" font-size="24" fill="#b8e5c6">Kₙ = exp((Δ/2)dₙ) → ∞</text>
+<text x="52" y="552" font-size="20">half-rate → 0</text>
+<text x="256" y="552" font-size="20">full-rate = 1</text>
+<text x="24" y="617" font-size="21" data-principle="true">Sub-threshold norm growth still</text>
+<text x="24" y="650" font-size="21">kills uncompleted clustering.</text>
+<text x="24" y="713" font-size="19">Closure idempotence also lifts</text>
+<text x="24" y="743" font-size="19">sepBox′′ ⊆ (tube T)′′ for 8 ≤ T.</text>
+<text x="24" y="800" font-size="16" data-lean-file="PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean" data-lean-line="84" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Tube approximation cost ↗</text>
+<text x="327" y="800" font-size="13" fill="#c0c9d6">SESSION 1027</text>
+</g>
+</svg>
+
 ### Heartbeat 813
 **2026-11-02 12:04 · session 1026 · Causal completion traps the remote box**
 

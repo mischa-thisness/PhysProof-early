@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (24,30,520.0,20,"Norm-budget threshold for finite-tube approximation")
+ (730,28,92.4,11,"STANDARD AXIOMS")
+ (30,78,248.0,15,"Diagonal vacuum error")
+ (30,114,250.0,20,"‖(Dₙ − D)Ω‖ → 0")
+ (30,152,258.0,14,"Forward image controls cov(A, Dₙ)")
+ (30,182,258.0,14,"εₙ = 1/(n+1) extracts diagonal Dₙ")
+ (346,78,256.0,15,"Sub-threshold norm budget")
+ (346,114,252.0,18,"Kₙ · exp(−Δ dₙ) → 0")
+ (346,152,256.0,14,"Half-rate Kₙ = exp((Δ/2)dₙ) → ∞")
+ (346,182,256.0,16,"Still refutes BoundedEstimate")
+ (646,78,230.0,15,"Boundary &amp; closure lift")
+ (646,114,225.0,19,"exp(Δ dₙ)·exp(−Δ dₙ) = 1")
+ (646,152,230.0,14,"Full-rate growth cancels decay")
+ (646,182,230.0,14,"sepBox′′ ⊆ (tube T)′′ (8 ≤ T)")
+ (24,220,765.0,15,"Sub-exponential or half-rate norm growth Kₙ cannot rescue uncompleted clustering when Kₙ exp(−Δ dₙ) → 0.")
+ (24,257,680.0,20,"Only full-rate norm growth Kₙ ≥ exp(Δ dₙ) matches the clustering factor.")
+ (24,287,255.0,12,"Tube approximation cost ↗")
+ (770,287,73.9,11,"SESSION 1027")
+-->
+<title id="title">Norm-budget threshold for finite-tube approximation</title>
+<desc id="desc">Comparison of variable operator-norm budgets K_n along the retreating finite tubes tubeSequence n: any budget with K_n exp(-Delta d_n) tending to zero, including the unbounded half-rate budget exp((Delta/2) d_n), forces vanishing covariance under BoundedCovarianceEstimate, while the full-rate budget exp(Delta d_n) sits on the unit-cost boundary and causal-completion idempotence lifts separatedBox inclusion to full closure inclusion.</desc>
+<rect width="900" height="300" rx="16" fill="#192139"/>
+<path d="M24 43H876M24 233H876" stroke="#4d5b75"/>
+<path d="M322 58V196M624 58V196" stroke="#4d5b75" stroke-dasharray="3 5"/>
+<path d="M540 176 Q 572 170 606 116" fill="none" stroke="#d7bf8c" stroke-width="2.5"/>
+<path d="M540 124 Q 572 162 606 182" fill="none" stroke="#a4d2f7" stroke-width="2.5"/>
+<line x1="646" y1="128" x2="860" y2="128" stroke="#c797a8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="24" y="30" font-size="20">Norm-budget threshold for finite-tube approximation</text>
+<text x="730" y="28" font-size="11" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="30" y="78" font-size="15" fill="#a4d2f7">Diagonal vacuum error</text>
+<text x="30" y="114" font-size="20">‖(Dₙ − D)Ω‖ → 0</text>
+<text x="30" y="152" font-size="14">Forward image controls cov(A, Dₙ)</text>
+<text x="30" y="182" font-size="14">εₙ = 1/(n+1) extracts diagonal Dₙ</text>
+<text x="346" y="78" font-size="15" fill="#d7bf8c">Sub-threshold norm budget</text>
+<text x="346" y="114" font-size="18">Kₙ · exp(−Δ dₙ) → 0</text>
+<text x="346" y="152" font-size="14">Half-rate Kₙ = exp((Δ/2)dₙ) → ∞</text>
+<text x="346" y="182" font-size="16" fill="#b8e5c6">Still refutes BoundedEstimate</text>
+<text x="646" y="78" font-size="15" fill="#c797a8">Boundary &amp; closure lift</text>
+<text x="646" y="114" font-size="19">exp(Δ dₙ)·exp(−Δ dₙ) = 1</text>
+<text x="646" y="152" font-size="14">Full-rate growth cancels decay</text>
+<text x="646" y="182" font-size="14">sepBox′′ ⊆ (tube T)′′ (8 ≤ T)</text>
+<text x="24" y="220" font-size="15" data-principle="true">Sub-exponential or half-rate norm growth Kₙ cannot rescue uncompleted clustering when Kₙ exp(−Δ dₙ) → 0.</text>
+<text x="24" y="257" font-size="20">Only full-rate norm growth Kₙ ≥ exp(Δ dₙ) matches the clustering factor.</text>
+<text x="24" y="287" font-size="12" data-lean-file="PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean" data-lean-line="84" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Tube approximation cost ↗</text>
+<text x="770" y="287" font-size="11" fill="#c0c9d6">SESSION 1027</text>
+</g>
+</svg>

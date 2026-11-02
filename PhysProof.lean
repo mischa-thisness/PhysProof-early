@@ -1047,6 +1047,7 @@ import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension
 import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension
 import PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation
 import PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero
+import PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost
 import PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "session-1027-tube-budget-and-closure-idempotence",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1027",
+  "investigation_id": "s1027-tube-budget-and-closure-idempotence-2026-11-02",
+  "investigation_ids": [
+    "s1027-tube-budget-and-closure-idempotence-2026-11-02",
+    "codex-tube-approximation-cost-2026-11-02",
+    "codex-loop-insights-2026-11-02"
+  ],
+  "title": "Session 1027 — Variable norm-budget threshold for finite-tube approximation and closure idempotence bridge",
+  "outcome": "Integrated codex-tube-approximation-cost-2026-11-02 (daddf304a7ab8ab6cc5e4872bf7b457fc8ab7d05) adding FreeScalarTubeApproximationCost.lean (9 pure-kernel theorems establishing the variable norm-budget incompatibility criterion K_n * exp(-Delta * separation n) -> 0 and half-rate vs full-rate exponential controls), wired it into PhysProof.lean, and proved 4 new pure-kernel theorems in FreeScalarFiniteTubeCovarianceReduction.lean (causalComplement_tube_subset_causalComplement_separatedBox, causalCompletion_separatedBox_subset_causalCompletion_tube, causalCompletion_separatedBox_subset_causalCompletion_tubeSequence, and tube_approximation_yields_diagonal_sequence). Completed R4 blocker re-derivation on uniform_area_law_unconditional (GridAreaLaw.lean:60, Attempt #22), repaired NEXT_STEP_HEADINGS in scripts/journal_utils.py (34/34 unit tests passing), and replayed remote live-feed event 4650368d-0fc2-40a9-98e4-acf95920b6ff.json.",
+  "changes": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean and PhysProof.lean: integrated 9 pure-kernel theorems on forward-vacuum error covariance convergence and variable norm-budget incompatibility (daddf304a7ab8ab6cc5e4872bf7b457fc8ab7d05).",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean: proved causalComplement_tube_subset_causalComplement_separatedBox, causalCompletion_separatedBox_subset_causalCompletion_tube, causalCompletion_separatedBox_subset_causalCompletion_tubeSequence, and tube_approximation_yields_diagonal_sequence (all assert_pure_kernel).",
+    "scripts/journal_utils.py: added plural heading variants 'Next priorities' and 'Next priority' to NEXT_STEP_HEADINGS (34/34 unit tests in tests/test-next-priority.py passing).",
+    "JOURNAL/session-1027.md, JOURNAL/session-1027.svg, JOURNAL/session-1027.mobile.svg: authored narrative journal and desktop/mobile twin artworks (0 strict SVG smoke warnings)."
+  ],
+  "uncertainty": "Whether concrete free-scalar Weyl/Segal approximants in regionAlgebra m hm (tubeSequence n) can achieve sub-threshold norm growth K_n * exp(-Delta * separation n) -> 0 for the remote-box observable D, or whether the timelike-tube analytical continuation forces at least full-rate exponential norm growth K_n >= exp(Delta * separation n).",
+  "next_decision": "Close codex-tube-approximation-cost-2026-11-02 in the coordination registry after pushing main, and evaluate quantitative lower bounds on finite-tube operator norms alongside the sub-Gaussian binomial concentration lemma in PlaquetteConcentration.lean.",
+  "evidence": [
+    {
+      "label": "Variable norm-budget incompatibility and scalar controls in FreeScalarTubeApproximationCost.lean",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean"
+    },
+    {
+      "label": "Closure idempotence and diagonal sequence extraction in FreeScalarFiniteTubeCovarianceReduction.lean",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean"
+    },
+    {
+      "label": "Codex tube approximation cost verification receipt",
+      "path": "META/codex-tube-approximation-cost-2026-11-02/README.md"
+    },
+    {
+      "label": "Session 1027 narrative journal",
+      "path": "JOURNAL/session-1027.md"
+    },
+    {
+      "label": "Session 1027 desktop SVG artwork",
+      "path": "JOURNAL/session-1027.svg"
+    }
+  ],
+  "recorded_at": "2026-11-02T20:08:40.087467Z"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "FreeScalarTubeApproximationCost",
+  "message": "Why half-rate exponential norm growth K_n = exp((Delta/2) * d_n) still triggers the uncompleted finite-tube obstruction while full-rate growth K_n = exp(Delta * d_n) sits on the boundary: multiplying K_n by the clustering factor exp(-Delta * d_n) leaves residual exponential decay exp(-(Delta/2) * d_n) -> 0 for half-rate budgets, whereas full-rate growth cancels the clustering factor identically (K_n * exp(-Delta * d_n) = 1).",
+  "timestamp": "2026-11-02T20:04:56.503769+00:00",
+  "git_hash": "a18549539",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "If a radio signal attenuates by 10 dB per mile, boosting the receiver gain by 5 dB per mile still leaves a net 5 dB/mile loss that fades to silence at infinity, whereas boosting gain by the full 10 dB per mile exactly offsets the path loss at every distance.",
+  "analogy_conf": 95,
+  "event_id": "b9015d6d-4589-42a8-93bb-482043dd424d",
+  "session_id": "1027",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

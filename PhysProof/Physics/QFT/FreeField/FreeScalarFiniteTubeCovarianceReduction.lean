@@ -243,6 +243,47 @@ theorem not_causalCompletion_sequence_separation {n : ℕ} (hn : 569 ≤ n) :
   have hn' : (569 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
   linarith
 
+/-- Antitonicity of `causalComplement` plus `(O'')' = O'` implies that every
+point spacelike separated from `tube T` (`8 ≤ T`) is automatically spacelike
+separated from `separatedBox`. -/
+theorem causalComplement_tube_subset_causalComplement_separatedBox {T : ℝ} (hT : 8 ≤ T) :
+    causalComplement (tube T) ⊆ causalComplement separatedBox := by
+  simpa only [causalComplement_causalCompletion] using
+    causalComplement_antitone (separatedBox_subset_causalCompletion_tube hT)
+
+/-- Monotonicity and idempotence of `causalCompletion` lift
+`separatedBox ⊆ causalCompletion (tube T)` to full causal-completion inclusion
+`causalCompletion separatedBox ⊆ causalCompletion (tube T)` for `8 ≤ T`. -/
+theorem causalCompletion_separatedBox_subset_causalCompletion_tube {T : ℝ} (hT : 8 ≤ T) :
+    causalCompletion separatedBox ⊆ causalCompletion (tube T) := by
+  simpa only [causalCompletion_idempotent] using
+    causalCompletion_mono (separatedBox_subset_causalCompletion_tube hT)
+
+/-- For every tube index `n`, the causal completion of `separatedBox` is
+contained in the causal completion of `tubeSequence n`. -/
+theorem causalCompletion_separatedBox_subset_causalCompletion_tubeSequence (n : ℕ) :
+    causalCompletion separatedBox ⊆ causalCompletion (tubeSequence n) := by
+  have hn : 8 ≤ (n : ℝ) + 8 := by
+    have := Nat.cast_nonneg (α := ℝ) n
+    linarith
+  exact causalCompletion_separatedBox_subset_causalCompletion_tube hn
+
+/-- Diagonal extraction from `TubeVacuumApproximation`: evaluating the uniform
+tolerance quantifier at `ε_n = 1 / (n + 1)` yields a single diagonal sequence
+`Dn : ∀ n, regionAlgebra m hm (tubeSequence n)` with uniform norm bound `K`
+and vanishing forward-vacuum approximation error. -/
+theorem tube_approximation_yields_diagonal_sequence
+    (D : Op m hm) (K : ℝ) (happrox : TubeVacuumApproximation m hm D K) :
+    ∃ Dn : ∀ n : ℕ, regionAlgebra m hm (tubeSequence n),
+      (∀ n, ‖(Dn n : Op m hm)‖ ≤ K) ∧
+      Tendsto (fun n => ‖((Dn n : Op m hm) - D)
+        (vacuum (OneParticleSpace m hm))‖) atTop (𝓝 0) := by
+  have happ (n : ℕ) := happrox n ((1 : ℝ) / (n + 1)) (by positivity)
+  choose Dn hDn hclose using happ
+  refine ⟨Dn, hDn, ?_⟩
+  exact squeeze_zero (fun _ => norm_nonneg _) (fun n => (hclose n).le)
+    tendsto_one_div_add_atTop_nhds_zero_nat
+
 #check covariance_error_le
 #check TubeVacuumApproximation
 #check actual_pair_incompatibility_control
@@ -251,11 +292,17 @@ theorem not_causalCompletion_sequence_separation {n : ℕ} (hn : 569 ≤ n) :
 #check separatedBox_subset_causalCompletion_tubeSequence
 #check causalCompletion_tubeSequence_fixed_pair_576
 #check not_causalCompletion_sequence_separation
+#check causalComplement_tube_subset_causalComplement_separatedBox
+#check causalCompletion_separatedBox_subset_causalCompletion_tube
+#check causalCompletion_separatedBox_subset_causalCompletion_tubeSequence
+#check tube_approximation_yields_diagonal_sequence
 example : separatedCenter ∈ causalCompletion (tubeSequence 0) :=
   (causalCompletion_tubeSequence_fixed_pair_576 0).2.1
 example : ¬ (∀ x ∈ causalCompletion box, ∀ y ∈ causalCompletion (tubeSequence 569),
     separation 569 ^ 2 ≤ lorentzInner (x - y) (x - y)) :=
   not_causalCompletion_sequence_separation (le_refl 569)
+example : causalCompletion separatedBox ⊆ causalCompletion (tubeSequence 0) :=
+  causalCompletion_separatedBox_subset_causalCompletion_tubeSequence 0
 
 assert_pure_kernel covariance_error_le
 assert_pure_kernel TubeVacuumApproximation
@@ -269,6 +316,10 @@ assert_pure_kernel separatedBox_subset_causalCompletion_tube
 assert_pure_kernel separatedBox_subset_causalCompletion_tubeSequence
 assert_pure_kernel causalCompletion_tubeSequence_fixed_pair_576
 assert_pure_kernel not_causalCompletion_sequence_separation
+assert_pure_kernel causalComplement_tube_subset_causalComplement_separatedBox
+assert_pure_kernel causalCompletion_separatedBox_subset_causalCompletion_tube
+assert_pure_kernel causalCompletion_separatedBox_subset_causalCompletion_tubeSequence
+assert_pure_kernel tube_approximation_yields_diagonal_sequence
 #print axioms covariance_error_le
 #print axioms no_bounded_estimate_of_tube_approximation
 #print axioms zero_approximation_control
@@ -278,4 +329,8 @@ assert_pure_kernel not_causalCompletion_sequence_separation
 #print axioms separatedBox_subset_causalCompletion_tube
 #print axioms causalCompletion_tubeSequence_fixed_pair_576
 #print axioms not_causalCompletion_sequence_separation
+#print axioms causalComplement_tube_subset_causalComplement_separatedBox
+#print axioms causalCompletion_separatedBox_subset_causalCompletion_tube
+#print axioms causalCompletion_separatedBox_subset_causalCompletion_tubeSequence
+#print axioms tube_approximation_yields_diagonal_sequence
 end PhysProof.FreeScalarFiniteTubeCovarianceReduction

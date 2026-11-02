@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T12:05:36.008069",
+  "generated": "2026-11-02T13:14:35.963529",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -240197,6 +240197,50 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::causalComplement_tube_subset_causalComplement_separatedBox": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 249,
+      "name": "causalComplement_tube_subset_causalComplement_separatedBox",
+      "kind": "theorem",
+      "signature": "theorem causalComplement_tube_subset_causalComplement_separatedBox {T : \u211d} (hT : 8 \u2264 T) : causalComplement (tube T) \u2286 causalComplement separatedBox",
+      "hash": "241f743bceffd9d4",
+      "length": 147,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::causalCompletion_separatedBox_subset_causalCompletion_tube": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 257,
+      "name": "causalCompletion_separatedBox_subset_causalCompletion_tube",
+      "kind": "theorem",
+      "signature": "theorem causalCompletion_separatedBox_subset_causalCompletion_tube {T : \u211d} (hT : 8 \u2264 T) : causalCompletion separatedBox \u2286 causalCompletion (tube T)",
+      "hash": "22f39f4a1c356dd9",
+      "length": 147,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::causalCompletion_separatedBox_subset_causalCompletion_tubeSequence": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 264,
+      "name": "causalCompletion_separatedBox_subset_causalCompletion_tubeSequence",
+      "kind": "theorem",
+      "signature": "theorem causalCompletion_separatedBox_subset_causalCompletion_tubeSequence (n : \u2115) : causalCompletion separatedBox \u2286 causalCompletion (tubeSequence n)",
+      "hash": "177c0a65aef3ba93",
+      "length": 150,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::tube_approximation_yields_diagonal_sequence": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 275,
+      "name": "tube_approximation_yields_diagonal_sequence",
+      "kind": "theorem",
+      "signature": "theorem tube_approximation_yields_diagonal_sequence (D : Op m hm) (K : \u211d) (happrox : TubeVacuumApproximation m hm D K) : \u2203 Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n), (\u2200 n, \u2016(Dn n : Op m hm)\u2016 \u2264 K) \u2227 Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0)",
+      "hash": "c13edb01007f09e3",
+      "length": 294,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean::tube": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
       "line": 20,
@@ -247443,6 +247487,105 @@
       "signature": "theorem temporal_motion_control : 0 < 1 / (2 * m) \u2227 \u2203 \u03a8 : ScalarFockSpace m hm, \u03a8 \u2260 0 \u2227 \u03a8 \u2208 finiteParticle (OneParticleSpace m hm) \u2227 poincare m hm ((Pi.single 0 (1 / (2 * m)) : MinkowskiSpace), (1 : SL2C)) \u03a8 \u2260 \u03a8 \u2227 ((momentumPVM m hm).marginalPVMB 0).expOp (1 / (2 * m)) \u03a8 \u2260 \u03a8",
       "hash": "ebe76efb35538d37",
       "length": 275,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::covariance_tendsto_of_forward_vacuum_error": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 36,
+      "name": "covariance_tendsto_of_forward_vacuum_error",
+      "kind": "theorem",
+      "signature": "theorem covariance_tendsto_of_forward_vacuum_error (A D : Op m hm) (Dn : \u2115 \u2192 Op m hm) (herror : Tendsto (fun n => \u2016(Dn n - D) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0)) : Tendsto (fun n => vacuumCovariance m hm A (Dn n)) atTop (\ud835\udcdd (vacuumCovariance m hm A D))",
+      "hash": "ee99eaa4c3597ca5",
+      "length": 263,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::no_bounded_estimate_of_weighted_norm_tendsto_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 53,
+      "name": "no_bounded_estimate_of_weighted_norm_tendsto_zero",
+      "kind": "theorem",
+      "signature": "theorem no_bounded_estimate_of_weighted_norm_tendsto_zero (A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (hne : vacuumCovariance m hm A D \u2260 0) (herror : Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0)) (\u0394 C : \u211d) (hcost : Tendsto (fun n => \u2016(Dn n : Op m hm)\u2016 * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0)) : \u00ac BoundedCovarianceEstimate m hm \u0394 C",
+      "hash": "8f8b4ce17895fff8",
+      "length": 430,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::no_bounded_estimate_of_norm_budget": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 84,
+      "name": "no_bounded_estimate_of_norm_budget",
+      "kind": "theorem",
+      "signature": "theorem no_bounded_estimate_of_norm_budget (A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (hne : vacuumCovariance m hm A D \u2260 0) (herror : Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0)) (K : \u2115 \u2192 \u211d) (hK : \u2200 n, \u2016(Dn n : Op m hm)\u2016 \u2264 K n) (\u0394 C : \u211d) (hbudget : Tendsto (fun n => K n * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0)) : \u00ac BoundedCovarianceEstimate m hm \u0394 C",
+      "hash": "8ba57e868ab4ffa6",
+      "length": 451,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::half_rate_budget_tendsto_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 103,
+      "name": "half_rate_budget_tendsto_zero",
+      "kind": "theorem",
+      "signature": "theorem half_rate_budget_tendsto_zero (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : Tendsto (fun n => Real.exp ((\u0394 / 2) * separation n) * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0)",
+      "hash": "a57a34055bb0d960",
+      "length": 156,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::half_rate_budget_tendsto_atTop": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 116,
+      "name": "half_rate_budget_tendsto_atTop",
+      "kind": "theorem",
+      "signature": "theorem half_rate_budget_tendsto_atTop (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : Tendsto (fun n => Real.exp ((\u0394 / 2) * separation n)) atTop atTop",
+      "hash": "c3904dbae64fbf3e",
+      "length": 126,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::full_rate_budget_cost_eq_one": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 122,
+      "name": "full_rate_budget_cost_eq_one",
+      "kind": "theorem",
+      "signature": "theorem full_rate_budget_cost_eq_one (\u0394 : \u211d) (n : \u2115) : Real.exp (\u0394 * separation n) * Real.exp (-\u0394 * separation n) = 1",
+      "hash": "f5336b4487b8585a",
+      "length": 117,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::full_rate_budget_not_tendsto_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 131,
+      "name": "full_rate_budget_not_tendsto_zero",
+      "kind": "theorem",
+      "signature": "theorem full_rate_budget_not_tendsto_zero (\u0394 : \u211d) : \u00ac Tendsto (fun n => Real.exp (\u0394 * separation n) * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0)",
+      "hash": "6565002012d1387d",
+      "length": 143,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::zero_sequence_control": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 142,
+      "name": "zero_sequence_control",
+      "kind": "theorem",
+      "signature": "theorem zero_sequence_control (A : Op m hm) (\u0394 : \u211d) : Tendsto (fun n : \u2115 => \u2016(((0 : regionAlgebra m hm (tubeSequence n)) : Op m hm) - 0) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0) \u2227 Tendsto (fun n : \u2115 => \u2016((0 : regionAlgebra m hm (tubeSequence n)) : Op m hm)\u2016 * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0) \u2227 vacuumCovariance m hm A 0 = 0",
+      "hash": "866e3e99aa0fe0f7",
+      "length": 339,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean::actual_pair_budget_incompatibility_control": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "line": 160,
+      "name": "actual_pair_budget_incompatibility_control",
+      "kind": "theorem",
+      "signature": "theorem actual_pair_budget_incompatibility_control : \u2203 A : regionAlgebra m hm box, \u2203 D : regionAlgebra m hm separatedBox, vacuumCovariance m hm A D \u2260 0 \u2227 \u2200 (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (K : \u2115 \u2192 \u211d) (\u0394 C : \u211d), Tendsto (fun n => \u2016((Dn n : Op m hm) - (D : Op m hm)) (vacuum (OneParticleSpace m hm))\u2016) atTop (\ud835\udcdd 0) \u2192 (\u2200 n, \u2016(Dn n : Op m hm)\u2016 \u2264 K n) \u2192 Tendsto (fun n => K n * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0) \u2192 \u00ac BoundedCovarianceEstimate m hm \u0394 C",
+      "hash": "09af6bec1ab5ab41",
+      "length": 472,
       "truncated": false,
       "reached_body": true
     },
