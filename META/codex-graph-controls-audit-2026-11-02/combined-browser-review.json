@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-11-02T22:33:46.467261+00:00",
+  "author": "Codex graph controls worker",
+  "module_commit": "90dd48a4fa9444f4eaae15df9616656fcfaee350",
+  "combined_checkout": "/home/mischa/.codex/worktrees/dashboard-observatory-2026-11-02/PhysProof",
+  "scope": "Combined parent checkout with uncommitted client and stylesheet integration; not an immutable-commit verification receipt.",
+  "graph_permalink": {
+    "command": "node tests/graph-permalink.mjs",
+    "checks_passed": 36,
+    "exit_code": 0
+  },
+  "node_graph_performance": {
+    "command": "node tests/node-graph-performance.cjs --out <worker META>/performance-review",
+    "checks_passed": 23,
+    "exit_code": 0,
+    "report": "performance-review/report.json"
+  },
+  "module_validation": {
+    "command": "node scripts/validate-dashboard-js.js",
+    "result": "All checks passed including built Worker after normal pre-commit bundle build."
+  },
+  "limits": "Local fixture browser checks, separate from canonical integration, production data and live publication. Parent continues responsive QA on the final combination."
+}
