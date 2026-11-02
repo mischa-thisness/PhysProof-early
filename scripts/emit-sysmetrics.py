@@ -287,6 +287,13 @@ def collect_metrics():
     # Memory
     mem = psutil.virtual_memory()
     swap = psutil.swap_memory()
+    # Capacity belongs to the filesystem holding the project, separately from
+    # the host-wide I/O counters below. Missing measurements remain unknown.
+    drive = None
+    try:
+        drive = psutil.disk_usage(PROJECT_DIR)
+    except (OSError, psutil.Error):
+        pass
     global _prev_swap, _prev_swap_time
     swap_now = time.monotonic()
     swap_in = swap_out = None
@@ -451,6 +458,10 @@ def collect_metrics():
         "swap_total_gb": round(swap.total / 1073741824, 1),
         "disk_read_mbs": disk_read_mbs,
         "disk_write_mbs": disk_write_mbs,
+        "disk_used_gb": round(drive.used / 1073741824, 2) if drive else None,
+        "disk_free_gb": round(drive.free / 1073741824, 2) if drive else None,
+        "disk_total_gb": round(drive.total / 1073741824, 2) if drive else None,
+        "disk_pct": round(drive.percent, 1) if drive else None,
         "lean_count": len(lean_procs),
         "lean_rss_gb": round(total_lean_rss / 1073741824, 2),
         "lean_procs": lean_procs[:8],  # cap to avoid oversized payloads
