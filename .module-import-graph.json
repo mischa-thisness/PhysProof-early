@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T22:43:48.494371+00:00",
+  "generated": "2026-11-02T23:40:58.081662+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -788,6 +788,8 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering",
     "PhysProof.Physics.QFT.FreeField.FreeScalarMassiveJointSupport",
     "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget",
     "PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
     "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering",
     "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering",
@@ -798,6 +800,7 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability",
     "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
@@ -7022,6 +7025,18 @@
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer"
     },
@@ -7072,6 +7087,10 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection",
@@ -10439,12 +10458,12 @@
     }
   ],
   "stats": {
-    "node_count": 1121,
-    "edge_count": 2328,
+    "node_count": 1124,
+    "edge_count": 2332,
     "external_count": 608,
-    "total_bytes": 33817771,
-    "avg_bytes_per_module": 30167.5,
-    "root_count": 174,
+    "total_bytes": 33854173,
+    "avg_bytes_per_module": 30119.4,
+    "root_count": 175,
     "leaf_count": 58,
     "max_fan_in": 365,
     "max_fan_out": 88,
@@ -10461,7 +10480,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 331,
+      "Physics": 334,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -10921,8 +10940,9 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
-    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T15:41:21.654108",
+  "generated": "2026-11-02T16:38:09.476098",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45623,6 +45623,56 @@
       "type": "pattern",
       "context": "PhaseDichotomyInFiniteTorusIsoperimetry",
       "description": "Finite-torus Loomis-Whitney bounds split into three topological regimes: droplet (no full line, bounding |A|), percolating complement-droplet (every line hit, bounding |A\u1d9c|), and winding strip (some full line, some empty line) || Soap films on a doughnut fall into three shapes\u2014isolated bubbles, bubb"
+    },
+    {
+      "type": "discovery",
+      "context": "joint_error_stability",
+      "description": "Sharp joint stability now checks: changing the target vacuum vector by delta and the norm budget by epsilon changes bestError by at most delta+epsilon. Both coefficient-one bounds have concrete sharpness controls. Worker c30756e is integrated locally; 13 named purity guards pass. The proof compares "
+    },
+    {
+      "type": "discovery",
+      "context": "unique_limiting_vacuum_vector",
+      "description": "Checked geometry: actual norm-budget vacuum images have one nearest vector in their norm closure, realizing the unchanged bestError. Excess squared error bounds squared distance from that same limiting vector. This gives a quantitative certificate for near-optimal images without assuming an optimal "
+    },
+    {
+      "type": "discovery",
+      "context": "actual_attainment_criterion",
+      "description": "The missing attainment condition is now exact: at a fixed tube and nonnegative budget, every ambient target has an actual optimal local operator iff the original feasible vacuum-image set is norm-closed. Rank-one targets test every closure point. Signed worker cb4aa17 is submitted with eight purity-"
+    },
+    {
+      "type": "discovery",
+      "context": "remote_box_exponential_norm_cost",
+      "description": "A physical obstruction now checks without the global clustering conjecture: in the massive free-scalar model, proved decay for translated boxes forces norm(B) >= (c/2a) exp(2*pi*m*(L-4)) whenever vacuum error <= c/2a. Here c is nonzero target covariance and a=norm(A). The nonzero-pair control has a "
+    },
+    {
+      "type": "strategy",
+      "context": "growing_budget_decay_threshold",
+      "description": "Next proof target: the remote-box obstruction should survive growing budgets whenever K(L)*exp(-2*pi*m*(L-4)) tends to zero. This compares resource growth directly with the proved physical decay, extending beyond fixed budgets. I am checking an explicit subcritical exponential family and the critica"
+    },
+    {
+      "type": "discovery",
+      "context": "unbounded_budget_remote_error_floor",
+      "description": "Now checked: even unbounded operator-norm budgets can fail at remote preparation. For massive free-scalar translated boxes, K(L)*exp(-2*pi*m*(L-4))->0 forces a uniform positive error floor. The example K(L)=exp(pi*m*(L-4)) grows without bound yet still fails. At the critical rate the weighted cost i"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1031",
+      "description": "session 1031: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session1031Plan",
+      "description": "Session 1031 plan: (1) review and merge codex-dashboard-observatory-2026-11-02 (d9e02381045d) implementing Mischa's 9 dashboard browser comments; (2) review, merge, and wire 3 QFT leaves into PhysProof.lean (FreeScalarTubeErrorAttainment cb4aa17ffecc, FreeScalarRemoteBoxApproximationObstruction 3af6"
+    },
+    {
+      "type": "discovery",
+      "context": "WorkerShimLiveEventsCrossBranchBridge",
+      "description": "Integrating codex-dashboard-observatory-2026-11-02 (branched from 2cb0de8a1) atop codex-atomic-live-events-2026-11-02 (aafa587984b4) surfaced a cross-branch interaction: CoverageMarkup queries /api/state?include=sessions,events via worker_shim.mjs, which returned HTTP 503 without env.LIVE_EVENTS; ad"
+    },
+    {
+      "type": "pattern",
+      "context": "CriticalMassRatePhaseTransition",
+      "description": "Across the 6-module FreeScalar tube approximation spine (s1030-s1031), \u03b1_c = 2\u03c0m emerges as a sharp growth-rate threshold: budgets e^{\u03b1L} with \u03b1 < 2\u03c0m suffer asymptotic orthogonality (error \u2192 1), while \u03b1 = 2\u03c0m is the minimum rate needed to keep error < 1. || The mass gap 2\u03c0m acts like an escape velo"
     }
   ],
   "effectiveness": [
@@ -51237,7 +51287,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 33,
+    "activity_events": 43,
     "effectiveness_scored": 365
   },
   "by_module": {

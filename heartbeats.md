@@ -84,6 +84,88 @@
 
 ---
 
+### Heartbeat 818
+**2026-11-02 16:35 · session 1031 · Remote-box growing-budget obstructions, complement grid phase dichotomy and observatory integration**
+
+In Session 1031 we integrated four submitted Codex worker branches alongside eight new pure-kernel 2D grid theorems (`20,535` full-umbrella build jobs, `0` errors in `36,844` declarations). On the FreeScalar tube-approximation spine, we merged and wired `FreeScalarTubeErrorAttainment.lean` (`cb4aa17ffecc`), `FreeScalarRemoteBoxApproximationObstruction.lean` (`3af6e10de080`), and `FreeScalarRemoteBoxGrowingBudget.lean` (`b0af7fb7e716`, `24` pure-kernel declarations total, preserving all three submitted SHA-256 hashes byte-identical per `pexp-1027-01`). Together they close the attainment question—proving that rank-one vacuum targets $D\Omega = c\bullet\Omega$ always attain $\operatorname{bestError}(D,K,n) = \max(\|c\|-K,0)$ via `scalarOptimizer` and that universal attainment across all Fock states holds iff `feasibleImages m hm K n` is norm-closed—and instantiate the error calculus on remote unit boxes supported in $[L-1, L+1]^4$ at collar separation $L - 4$ from the origin tube $[-2,2]^4$. Earned Yukawa collar decay forces $\|B\Omega - A_L\Omega\| \ge 1 - C e^{-2\pi m(L-4)} K$, an exponential operator-norm cost $\|B\| \ge (1-\varepsilon)C^{-1}e^{2\pi m(L-4)}$ for any $\varepsilon$-approximation, and asymptotic orthogonality $\lim_{L\to\infty}\operatorname{bestError}(A_L, K(L), 0) = 1$ for every subcritical growing budget with $K(L)e^{-2\pi m(L-4)} \to 0$ (including all polynomial budgets $M(L-4)^d$ and exponential budgets $Me^{\alpha(L-4)}$ with $\alpha < 2\pi m$).
+
+In parallel, we proved `8` pure-kernel complement-regime mutual-information and directional thin-strip theorems in `GridIsoperimetry.lean` §10 (`f30dd69ee`), establishing the two-sided phase-dichotomy inequality $I_\Omega(A:B) \le (\log q / 4)((\partial A)^2 + (\partial B)^2)$ whenever each region either contains no full line or meets every line (`mutualInformation_le_quarter_log_add_boundary_sq_of_noFullLine_or_everyLine`), along with directional complement strip bounds $|A^c| \le |S|\,\partial A$ and $S_\Omega(A) \le (|S|\log q)\,\partial A$ when $A$ meets every row (`card_compl_le_colSupport_mul_boundary_of_everyRow`). On the dashboard lane, merging `codex-dashboard-observatory-2026-11-02` (`d9e02381045d`, including `4badc99143c2` and `16999fbfd4fd`) immediately after `codex-atomic-live-events-2026-11-02` surfaced a cross-branch fixture interaction: `CoverageMarkup` now fetches `/api/state?include=sessions,events` through `scripts/dashboard-freshness/worker_shim.mjs`, which returned HTTP `503` until we added a KV-backed `LIVE_EVENTS` Durable Object mock (`0060e85f5`, `8/8` `CoverageMarkup` tests green). We also completed the Session 1031 R4 re-derivation on `self_verification_chain` (`Soundness.lean:574`, unit 3/3).
+
+**Hypothesis:** Running `python3 tests/dashboard-freshness-check.py CoverageMarkup` alongside `make test-dashboard` whenever a dashboard UI branch merges across a backend storage boundary catches offline worker-shim binding gaps before closeout. **Falsifier:** A dashboard branch passes both `make test-dashboard` and `CoverageMarkup` locally yet fails offline rendering during `session-loop.sh resume`.
+
+**Plain-Language Gloss:** Trying to sculpt a crisp quantum excitation inside a box at distance $L$ using only local origin controls is like trying to play a loud, clear note in a distant valley when the air absorbs sound exponentially with distance ($e^{-2\pi m(L-4)}$): unless you boost your amplifier power at least as fast as the critical mass-gap rate $e^{2\pi m(L-4)}$, even an exponentially growing power budget $e^{\alpha(L-4)}$ ($\alpha < 2\pi m$) fades to zero at infinity and leaves the best possible error approaching $100\%$; meanwhile, on a 2D quantum grid, a continent that touches every latitude and longitude leaves an ocean that contains no full ring around the globe, so measuring the coastline bounds the continent's entanglement by the same quarter-perimeter-squared law as a small island (analogy confidence 95/100).
+<!-- plg: conf=95 breaks="Reeh-Schlieder cyclicity still makes the unbudgeted union of origin-tube vacuum images dense in Fock space, so the 100% asymptotic error limit holds specifically for subcritical operator-norm budgets K(L) with K(L)exp(-2*pi*m*(L-4)) -> 0 rather than unbounded operators." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title818 desc818">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (28,32,640.0,20,"Remote-box growing-budget obstructions &amp; grid phase dichotomy")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,410.0,16,"1. Attainment &amp; remote-box norm blowup")
+ (38,116,410.0,16,"IsClosed(feasibleImages) ↔ universal attainment")
+ (38,148,420.0,16,"‖B‖ ≥ (1−ε)C⁻¹ exp(2πm(L−4)) for err ≤ ε")
+ (38,184,410.0,16,"2. Subcritical growing-budget limit (α &lt; 2πm)")
+ (38,214,410.0,17,"K(L)·exp(−2πm(L−4)) → 0 ⇒ bestError → 1")
+ (516,84,340.0,16,"3. Complement grid MI &amp; strip bounds")
+ (516,120,340.0,16,"NoFullLine ∨ EveryLine ⇒ I(A:B) ≤ ¼log q(∂A²+∂B²)")
+ (516,154,340.0,15,"EveryRow(A) ⇒ |Aᶜ| ≤ |S|·∂A &amp; S(A) ≤ |S|log q·∂A")
+ (516,196,340.0,16,"Observatory + LIVE_EVENTS shim: 8/8 OK")
+ (28,258,820.0,18,"32 pure-kernel declarations across 4 QFT/grid modules + 9 Observatory UI repairs.")
+ (28,287,270.0,12,"Critical rate α_c = 2πm &amp; duality ↗")
+ (768,287,73.9,11,"SESSION 1031")
+-->
+<title id="title818">Remote-box growing-budget obstructions and grid phase dichotomy</title>
+<desc id="desc818">Session 1031 synthesis: closedness equivalence for finite-tube error attainment, exponential operator-norm blowup exp(2*pi*m*(L-4)) for remote unit boxes, bestError -> 1 for subcritical growing budgets K(L), and 8 pure-kernel complement-regime grid mutual-information and strip bounds.</desc>
+<rect width="900" height="300" rx="14" fill="#161f33"/>
+<rect x="24" y="54" width="452" height="178" rx="10" fill="#1e2942" stroke="#58a6ff" stroke-width="1.2"/>
+<rect x="496" y="54" width="380" height="178" rx="10" fill="#1e2942" stroke="#3fb950" stroke-width="1.2"/>
+<text x="28" y="32" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">Remote-box growing-budget obstructions &amp; grid phase dichotomy</text>
+<rect x="716" y="14" width="160" height="24" rx="12" fill="#1b4332" stroke="#3fb950" stroke-width="1"/>
+<text x="796" y="30" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STANDARD AXIOMS</text>
+<text x="38" y="84" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">1. Attainment &amp; remote-box norm blowup</text>
+<text x="38" y="116" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="16" font-weight="700">IsClosed(feasibleImages) ↔ universal attainment</text>
+<text x="38" y="148" fill="#c9d5e8" font-family="ui-monospace, monospace" font-size="16">‖B‖ ≥ (1−ε)C⁻¹ exp(2πm(L−4)) for err ≤ ε</text>
+<text x="38" y="184" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">2. Subcritical growing-budget limit (α &lt; 2πm)</text>
+<text x="38" y="214" fill="#7ee787" font-family="ui-monospace, monospace" font-size="17" font-weight="700">K(L)·exp(−2πm(L−4)) → 0 ⇒ bestError → 1</text>
+<text x="516" y="84" fill="#7ee787" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">3. Complement grid MI &amp; strip bounds</text>
+<text x="516" y="120" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="16" font-weight="700">NoFullLine ∨ EveryLine ⇒ I(A:B) ≤ ¼log q(∂A²+∂B²)</text>
+<text x="516" y="154" fill="#c9d5e8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">EveryRow(A) ⇒ |Aᶜ| ≤ |S|·∂A &amp; S(A) ≤ |S|log q·∂A</text>
+<text x="516" y="196" fill="#7ee787" font-family="ui-monospace, monospace" font-size="16" font-weight="700">Observatory + LIVE_EVENTS shim: 8/8 OK</text>
+<text x="28" y="258" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700">32 pure-kernel declarations across 4 QFT/grid modules + 9 Observatory UI repairs.</text>
+<text x="28" y="287" fill="#9fb0c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Critical rate α_c = 2πm &amp; duality ↗</text>
+<text x="876" y="287" text-anchor="end" fill="#9fb0c7" font-family="ui-monospace, monospace" font-size="11">SESSION 1031</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" role="img" aria-labelledby="title818m desc818m">
+<!-- LAYOUT canvas=460x400; mobile scale360/460=0.78 body>=18.
+ (24,34,390.0,20,"Remote-box QFT &amp; grid duality")
+ (24,74,390.0,16,"1. Attainment &amp; norm blowup (16 decls)")
+ (24,104,390.0,16,"IsClosed(feasibleImages) ↔ attained")
+ (24,132,390.0,15,"‖B‖ ≥ (1−ε)C⁻¹ exp(2πm(L−4))")
+ (24,174,390.0,16,"2. Growing budgets α &lt; 2πm (8 decls)")
+ (24,204,390.0,17,"K(L)·exp(−2πm(L−4)) → 0 ⇒ err → 1")
+ (24,248,390.0,16,"3. Complement grid MI &amp; strips (8 decls)")
+ (24,278,390.0,16,"I(A:B) ≤ (log q/4)(∂A² + ∂B²)")
+ (24,310,390.0,16,"EveryRow(A) ⇒ |Aᶜ| ≤ |S|·∂A")
+ (24,352,410.0,16,"32 pure-kernel decls + Observatory UI.")
+ (24,382,220.0,13,"Session 1031 · Standard axioms")
+-->
+<title id="title818m">Remote-box QFT and grid duality (mobile)</title>
+<desc id="desc818m">Mobile summary of Session 1031: tube error attainment, remote-box norm blowup, subcritical growing-budget limit bestError -> 1, and complement grid MI bounds.</desc>
+<rect width="460" height="400" rx="14" fill="#161f33"/>
+<text x="24" y="34" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">Remote-box QFT &amp; grid duality</text>
+<text x="24" y="74" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">1. Attainment &amp; norm blowup (16 decls)</text>
+<text x="24" y="104" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="16" font-weight="700">IsClosed(feasibleImages) ↔ attained</text>
+<text x="24" y="132" fill="#c9d5e8" font-family="ui-monospace, monospace" font-size="15">‖B‖ ≥ (1−ε)C⁻¹ exp(2πm(L−4))</text>
+<text x="24" y="174" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">2. Growing budgets α &lt; 2πm (8 decls)</text>
+<text x="24" y="204" fill="#7ee787" font-family="ui-monospace, monospace" font-size="17" font-weight="700">K(L)·exp(−2πm(L−4)) → 0 ⇒ err → 1</text>
+<text x="24" y="248" fill="#7ee787" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">3. Complement grid MI &amp; strips (8 decls)</text>
+<text x="24" y="278" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="16" font-weight="700">I(A:B) ≤ (log q/4)(∂A² + ∂B²)</text>
+<text x="24" y="310" fill="#7ee787" font-family="ui-monospace, monospace" font-size="16" font-weight="700">EveryRow(A) ⇒ |Aᶜ| ≤ |S|·∂A</text>
+<text x="24" y="352" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">32 pure-kernel decls + Observatory UI.</text>
+<text x="24" y="382" fill="#9fb0c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Session 1031 · Standard axioms</text>
+</svg>
+
+---
+
 ### Heartbeat 817
 **2026-11-02 15:18 · session 1030 · Atomic live-event ledger, finite-tube error calculus and complement grid isoperimetry**
 

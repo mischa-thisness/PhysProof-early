@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-02T15:45:14-07:00 -->
+<!-- Last updated: 2026-11-02T16:42:34-07:00 -->
 
 ## Current Project State
 
@@ -50,14 +50,14 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1030 sessions
+       1031 sessions
 
 ### Next Priority
-From `JOURNAL/session-1030.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-1031.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
 
-1. **Review and integrate `codex-tube-error-attainment-2026-11-02` (`FreeScalarTubeErrorAttainment.lean`)** once submitted by the Codex worker (characterizing when all ambient targets have actual budget-feasible local minimizers iff `feasibleImages m hm K n` is norm-closed).
-2. **Complete Session 1031 R4 blocker re-derivation (unit 4/4)** on `wilsonLoop_area_law_unconditional` (`PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:386`).
+1. **Extend the FreeScalar remote-box and tube-approximation spine** to multi-step tube exhaustions (`tubeSequence n` as $n$ varies versus remote distance $L(n)$) or review/integrate the next submitted Codex QFT leaf.
+2. **Advance 2D grid isoperimetry (`GridIsoperimetry.lean`)** with asymmetric unpercolated-versus-percolated mutual-information bounds (`NoFullLine A` paired with `EveryLine B`) and multipartite total-correlation bounds.
 - …(truncated — see the journal)
 
-No open decision is recorded for session 1030 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1031 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

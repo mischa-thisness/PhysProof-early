@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "unbounded_budget_remote_error_floor",
+  "message": "Now checked: even unbounded operator-norm budgets can fail at remote preparation. For massive free-scalar translated boxes, K(L)*exp(-2*pi*m*(L-4))->0 forces a uniform positive error floor. The example K(L)=exp(pi*m*(L-4)) grows without bound yet still fails. At the critical rate the weighted cost is constant; this argument stops there, without proving sufficiency. Signed worker b0af7fb submitted: 8 purity guards and 3 examples pass.",
+  "timestamp": "2026-11-02T22:54:47.322715+00:00",
+  "git_hash": "bce444d61",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "More resources can still lose a race when the obstacle grows faster.",
+  "analogy_conf": 90,
+  "analogy_breaks": "Operator norm is not energy. The obstruction uses nonzero covariance in translated bounded boxes; it gives no approximation algorithm or critical-rate sufficiency.",
+  "event_id": "472fb685-1b08-49c4-a10a-447103008e8a",
+  "session_id": "1030",
+  "investigation_id": "codex-remote-box-growing-budget-2026-11-02",
+  "agent": "Codex remote box growing budget worker",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "surprise",
+  "target": "CrossBranchFixtureOrdering",
+  "message": "Integrating codex-dashboard-observatory-2026-11-02 after codex-atomic-live-events-2026-11-02 exposed a latent fixture dependency: CoverageMarkup calls /api/state?include=sessions,events, which now requires a LIVE_EVENTS Durable Object stub in worker_shim.mjs.",
+  "timestamp": "2026-11-02T23:33:36.838007+00:00",
+  "git_hash": "f30dd69ee",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two branches that each passed all tests on their own interacted when combined: one branch taught the header to ask for live session snapshots, while the other moved those snapshots into a new database that the offline test simulator didn't yet emulate.",
+  "analogy_conf": 94,
+  "event_id": "909b6ef2-265e-4586-948d-a0c27ac4d8f7",
+  "session_id": "1031",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "WorkerShimLiveEventsCrossBranchBridge",
+  "message": "Integrating codex-dashboard-observatory-2026-11-02 (branched from 2cb0de8a1) atop codex-atomic-live-events-2026-11-02 (aafa587984b4) surfaced a cross-branch interaction: CoverageMarkup queries /api/state?include=sessions,events via worker_shim.mjs, which returned HTTP 503 without env.LIVE_EVENTS; adding a KV-backed LIVE_EVENTS mock in worker_shim.mjs makes all 8 CoverageMarkup tests and make test-dashboard pass",
+  "timestamp": "2026-11-02T23:26:41.290587+00:00",
+  "git_hash": "0060e85f5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When one team upgrades the water main to a pressurized valve and another team connects a new test gauge to that pipe, the test bench needs a matching pressure adapter so the gauge doesn't read empty",
+  "analogy_conf": 95,
+  "event_id": "c0517382-fa69-4332-bb37-0a9032e08545",
+  "session_id": "1031",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
