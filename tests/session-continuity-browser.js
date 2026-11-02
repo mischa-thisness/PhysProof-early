@@ -53,8 +53,12 @@ async function ready() {
   throw new Error('Worker not ready');
 }
 async function settled() {
-  await page.waitForFunction(() => typeof SC !== 'undefined' && SC.phase === 'ready' && document.querySelector('#sc-session-select'));
+  await page.waitForFunction(() => typeof SC !== 'undefined' && SC.phase === 'ready' && document.querySelector('.sc-live'));
   await page.waitForFunction(() => document.querySelectorAll('#hb-scroll .hb-card').length || document.querySelector('#hb-scroll .sc-panel-empty'));
+}
+async function selectScope(session, investigation = '', reader = false) {
+  await page.evaluate((session, investigation, reader) => scNavigate(session, investigation, reader ? 'journals' : window._mobileSubView, reader), session, investigation, reader);
+  await settled();
 }
 async function main() {
   try {
@@ -103,14 +107,15 @@ async function main() {
     await page.goto(base + '/live?session=914&panel=journals', { waitUntil: 'domcontentloaded' });
     await settled();
     assert.ok(await page.$$eval('#hb-scroll .hb-card', es => es.length > 0), 'cold load renders actual heartbeat cards');
-    assert.ok(await page.$eval('#host-status-slot', e => {
-      const next = e.parentElement.nextElementSibling?.nextElementSibling;
-      return e.parentElement.classList.contains('live-status-bar') && (next?.id === 'session-continuity-controls' || (next?.classList.contains('live-narrative-banner') && next.nextElementSibling?.id === 'session-continuity-controls'));
-    }), 'telemetry and progress share the row above Live controls');
+    assert.ok(await page.$eval('#host-status-slot', e => e.parentElement.classList.contains('live-status-bar')), 'telemetry has its own full-width Live row');
     assert.equal(await page.$('#header #host-status-slot'), null, 'shared header contains no telemetry');
-    assert.equal(await page.$('#header .pp-summary-links'), null, 'shared header contains no Progress/Roadmap summary');
-    assert.ok(await page.$('.live-status-bar #progress-summary a[href="/progress"]'), 'Progress is beside telemetry');
-    assert.ok(await page.$('.live-status-bar #roadmap-summary a[href="/roadmap"]'), 'Roadmap is beside telemetry');
+    assert.equal(await page.$('#session-continuity-controls'), null, 'removed record toolbar does not return on deep links');
+    assert.equal(await page.$('.live-narrative-banner'), null, 'Pulse is consolidated into the masthead');
+    assert.ok(await page.$('#header #progress-summary a[href="/progress"]'), 'Progress is in the masthead');
+    assert.ok(await page.$('#header #roadmap-summary a[href="/roadmap"]'), 'Roadmap remains reachable beside Progress');
+    assert.equal(await page.$('.live-status-bar #progress-summary'), null, 'Progress has no duplicate below the header');
+    assert.equal(await page.$('.journal-meta [data-focus-sess]'), null, 'ambiguous journal focus pill stays removed');
+    assert.equal(await page.$('.sc-live button[title*="Artwork Gallery"]'), null, 'Live panel gallery buttons stay removed');
     assert.equal(await page.$('.journal-header .journal-limits'), null, 'journal header omits account usage limits');
     const extraLinks = await page.$$eval('#nav-more-popover .more-section:not(.more-section-actions) a', es => es.map(e => e.getAttribute('href')));
     for (const href of ['/papers','/progress','/atlas','/glossary','/paper-manifests']) assert.ok(!extraLinks.includes(href), 'Explore excludes primary/gallery destination '+href);
@@ -127,10 +132,10 @@ async function main() {
         'The independent tooling check passed.', 'fixture-geometry', 'fixture-tooling']) assert.ok(accounts.includes(text), text);
       assert.ok(!accounts.includes('Conflicting capsule records'));
       assert.ok(!await page.$eval('#sc-current', e => e.innerText.includes('independent tooling check')), 'context must not choose the latest capsule author');
-      await page.select('#sc-investigation-select', 'fixture-geometry'); await settled();
+      await selectScope('', 'fixture-geometry');
       assert.match(await page.$eval('#sc-current', e => e.innerText), /The derivative is verified/);
       assert.ok(!await page.$eval('#sc-current', e => e.innerText.includes('independent tooling check')));
-      await page.select('#sc-investigation-select', 'fixture-tooling'); await settled();
+      await selectScope('', 'fixture-tooling');
       assert.match(await page.$eval('#sc-current', e => e.innerText), /The independent tooling check passed/);
       assert.deepEqual(errors, [], 'shared accounts have no uncaught browser errors');
       await page.screenshot({ path: path.join(shots, 'shared-capsules.png') });
@@ -145,12 +150,12 @@ async function main() {
     // Frame layout: the Context frame is a grid cell, never a banner that squeezes the others.
     const frames = () => page.evaluate(() => {
       const box = s => { const e = document.querySelector('.main > ' + s); if (!e) return null; const b = e.getBoundingClientRect(); return { top: Math.round(b.top), left: Math.round(b.left), bottom: Math.round(b.bottom), w: Math.round(b.width), h: Math.round(b.height), display: getComputedStyle(e).display }; };
-      return { mainBox: (() => { const b = document.querySelector('.main').getBoundingClientRect(); return { top: Math.round(b.top), h: Math.round(b.height) }; })(), toolbar: Math.round(document.querySelector('#session-continuity-controls').getBoundingClientRect().height), context: box('.sc-context'), journal: box('.journal-panel'), feed: box('.feed'), heartbeats: box('.heartbeats-panel') };
+      return { mainBox: (() => { const b = document.querySelector('.main').getBoundingClientRect(); return { top: Math.round(b.top), h: Math.round(b.height) }; })(), selection: Math.round(document.querySelector('.sc-selection')?.getBoundingClientRect().height || 0), context: box('.sc-context'), journal: box('.journal-panel'), feed: box('.feed'), heartbeats: box('.heartbeats-panel') };
     });
     for (const [width, height] of [[1440, 1000], [1280, 720], [1920, 1080]]) {
       await page.setViewport({ width, height });
       const f = await frames();
-      assert.ok(f.toolbar <= 80, `toolbar is one row at ${width}x${height}: ${f.toolbar}px`);
+      assert.ok(f.selection <= 56, `deep-link selection stays compact at ${width}x${height}: ${f.selection}px`);
       assert.ok(f.journal.left < f.feed.left && f.feed.left < f.context.left, `three columns at ${width}x${height}: ${JSON.stringify(f)}`);
       assert.equal(f.context.left, f.heartbeats.left, 'Context sits over Heartbeats in the third column');
       assert.ok(f.heartbeats.top >= f.context.bottom, 'Heartbeats below Context');
@@ -164,12 +169,13 @@ async function main() {
       assert.ok(f.journal.left === f.heartbeats.left && f.context.left === f.feed.left && f.journal.left < f.context.left, `quadrants at 1100x800: ${JSON.stringify(f)}`);
       assert.ok(f.heartbeats.top > f.journal.bottom - 2 && f.feed.top > f.context.bottom - 2, 'Journal over Heartbeats, Context over Recorded activity');
       assert.ok(f.feed.h >= 200 && f.journal.h >= 200 && f.heartbeats.h >= 120, `no frame squeezed at 1100x800: ${JSON.stringify(f)}`);
-      assert.equal(await page.$eval('.pp-stats-extra', e => getComputedStyle(e).display), 'none', 'narrow Live header starts compact');
+      assert.equal(await page.$eval('#stats-toggle-btn', e => e.getAttribute('aria-expanded')), 'false', 'narrow Live header starts compact');
+      assert.ok(await page.$eval('#stats-inline', e => e.getBoundingClientRect().height <= 65), 'collapsed metrics use at most two lines');
       await page.click('#stats-toggle-btn');
       assert.equal(await page.$eval('#stats-toggle-btn', e => e.getAttribute('aria-expanded')), 'true');
       assert.notEqual(await page.$eval('.pp-stats-extra', e => getComputedStyle(e).display), 'none', 'all statistics remain available');
       await page.click('#stats-toggle-btn');
-      assert.equal(await page.$eval('.pp-stats-extra', e => getComputedStyle(e).display), 'none');
+      assert.equal(await page.$eval('#stats-toggle-btn', e => e.getAttribute('aria-expanded')), 'false');
       await page.screenshot({ path: path.join(shots, 'narrow-live-header.png') });
     }
     await page.setViewport({ width: 1440, height: 1000 });
@@ -189,7 +195,7 @@ async function main() {
     assert.equal(await page.$eval('.sc-journal-technical', e => e.open), true, 'keyboard opens the actual record');
     assert.match(await page.$eval('.sc-technical-body', e => e.innerText), /What we proved/);
     assert.ok(!await page.$eval('.sc-journal-reader', e => e.innerText.includes('sorrys_proved:')));
-    await page.select('#sc-session-select', '915'); await settled();
+    await selectScope('915');
     assert.equal(new URL(page.url()).searchParams.get('session'), '915');
     assert.deepEqual(await page.$$eval('.journal-entry', es => es.map(e => e.id)), ['je-915']);
     assert.equal(await page.$eval('.journal-goal-short', e => e.textContent), report.sessions['915'].title, 'collapsed journal header uses the authored title instead of a truncated goal');
@@ -201,25 +207,25 @@ async function main() {
     assert.match(heartbeatText, /yesterday/i); assert.match(heartbeatText, /Date correction/);
     assert.match(heartbeatText, /Prefixed heartbeat-678 subject matched/);
     assert.match(await page.$eval('#sc-current', e => e.innerText), /worker state unknown/);
-    await page.goBack(); await page.waitForFunction(() => document.querySelector('#sc-session-select').value === '914');
+    await page.goBack(); await page.waitForFunction(() => SC.session === '914' && document.querySelector('#je-914'));
     assert.equal(await page.$eval('.sc-journal-technical', e => e.open), true, 'history preserves expanded reading state');
-    await page.goForward(); await page.waitForFunction(() => document.querySelector('#sc-session-select').value === '915');
-    await page.select('#sc-investigation-select', 'stone-correspondence'); await settled();
-    assert.equal(await page.$eval('#sc-session-select', e => e.value), '');
+    await page.goForward(); await page.waitForFunction(() => SC.session === '915' && document.querySelector('#je-915'));
+    await selectScope('', 'stone-correspondence');
+    assert.equal(await page.evaluate(() => SC.session), '');
     assert.equal(await page.$$eval('[data-sc-investigation="stone-correspondence"]', es => es.length), 1);
     assert.ok(!await page.$eval('#event-list', e => e.innerText.includes('An unrelated session')));
     await page.click('.sc-investigation-events summary');
     assert.match(await page.$eval('#event-list', e => e.innerText), /Uniqueness is established/);
-    await page.select('#sc-investigation-select', ''); await page.select('#sc-session-select', '915');
+    await selectScope('915');
     await page.click('[data-lens="build"]');
     assert.match(await page.$eval('#event-list', e => e.innerText), /Controlled build receipt/);
     assert.ok(!await page.$eval('#event-list', e => e.innerText.includes('Original editorial warning')));
     await page.click('[data-lens="cognition"]');
     assert.match(await page.$eval('#event-list', e => e.innerText), /Original editorial warning/);
-    await page.locator('#sc-reader-focus').click();
-    assert.equal(await page.$eval('#sc-reader-focus', e => e.getAttribute('aria-pressed')), 'true');
+    await selectScope('915', '', true);
+    assert.ok(await page.$('.sc-reader-focus'), 'reader deep links still select journal reading mode');
     assert.equal(await page.$eval('.feed', e => getComputedStyle(e).display), 'none');
-    assert.equal(await page.$('.main > .sc-context'), null, 'reader focus keeps its context in the toolbar, not a frame');
+    assert.equal(await page.$('.main > .sc-context'), null, 'reader focus keeps context in its disclosure, not a frame');
     assert.equal(new URL(page.url()).searchParams.get('reader'), '1');
     await page.click('.sc-journal-technical summary');
     const typography = await page.$eval('.sc-technical-body', e => ({ prose: getComputedStyle(e.querySelector('p')).fontFamily, code: getComputedStyle(e.querySelector('code')).fontFamily }));
@@ -228,20 +234,21 @@ async function main() {
       await page.setViewport({ width, height: width < 600 ? 900 : 1000 });
       await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), theme);
       await page.$eval('#content', e => { e.scrollTop = 0; });
-      // Reader settings are intentionally collapsed. Measure their controls
-      // while visible; a hidden select has a zero layout box.
-      await page.locator('[data-sc-detail="reader-settings"] > summary').click();
+      const context = '.sc-reader-context > summary';
+      await page.locator(context).click();
       const dims = await page.$eval('.sc-live', e => ({ width: e.clientWidth, scroll: e.scrollWidth, right: e.getBoundingClientRect().right }));
       assert.ok(dims.scroll <= dims.width + 1 && dims.right <= width + 1, `overflow at ${width}/${theme}: ${JSON.stringify(dims)}`);
-      assert.ok(await page.$eval('#sc-session-select', e => e.getBoundingClientRect().height >= 44));
-      await page.locator('[data-sc-detail="reader-settings"] > summary').click();
+      assert.ok(await page.$eval('[data-sc-reset]', e => e.getBoundingClientRect().height > 0), 'reader keeps a visible route back to all activity');
+      assert.ok(await page.$eval('.sc-reader-context', e => e.innerText.includes('Continuity snapshot')), 'reader retains context and record notes');
+      await page.locator(context).click();
       await page.screenshot({ path: path.join(shots, `reader-${width}-${theme}.png`) });
     }
     await page.setViewport({ width: 320, height: 900 });
-    await page.locator('[data-sc-detail="reader-settings"] > summary').click();
-    await page.select('#sc-session-select', '913');
+    await selectScope('913', '', true);
     assert.equal(await page.$eval('.sc-journal-reader', e => e.dataset.scSession), '913', 'phone selection changes real content');
-    await page.locator('#sc-reader-focus').click();
+    await page.locator('[data-sc-reset]').click();
+    assert.equal(new URL(page.url()).searchParams.get('reader'), null, 'visible reset exits reader mode');
+    await selectScope('913');
     await page.locator('[data-nav="heartbeats"]').click();
     assert.equal(new URL(page.url()).searchParams.get('panel'), 'heartbeats');
     assert.ok(await page.$eval('.heartbeats-panel', e => getComputedStyle(e).display !== 'none'));
@@ -253,14 +260,14 @@ async function main() {
     });
     assert.equal(await page.$eval('.sc-live', e => getComputedStyle(e).animationName), 'none');
     await page.setViewport({ width: 1440, height: 1000 });
-    await page.select('#sc-session-select', '915');
-    mode = 'failed'; await page.locator('#sc-refresh').click();
+    await selectScope('915');
+    mode = 'failed'; await page.evaluate(() => scEnsureContinuity(true));
     await page.waitForFunction(() => document.querySelector('#sc-continuity-notice')?.innerText.includes('previous snapshot'));
     assert.ok(await page.$('.journal-entry'), 'failed report does not erase journal access');
     mode = 'legacy'; await page.locator('#sc-refresh').click();
     await page.waitForFunction(() => document.querySelector('.sc-session-capsule')?.innerText.includes('No authored reader capsule'));
     assert.match(await page.$eval('.sc-technical-body', e => e.innerText), /What we advanced/);
-    mode = 'normal'; await page.locator('#sc-refresh').click(); await settled();
+    mode = 'normal'; await page.evaluate(() => scEnsureContinuity(true)); await settled();
     assert.ok(reportCalls < 12, 'no recursive fetch storm');
     assert.deepEqual(errors, [], 'no uncaught browser errors');
     console.log('PASS session continuity browser: direct link, three coordinated collections, history, linked investigations, original warnings/heartbeat + dated followup, lenses, reader focus, keyboard, 320/390/1440 dark/light, reduced motion, failed/legacy records');

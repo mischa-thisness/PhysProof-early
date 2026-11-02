@@ -336,23 +336,17 @@ function scSessionOptions(sessions) {
   return Object.keys(map).sort(function(a,b){return b.localeCompare(a,undefined,{numeric:true});}).map(function(id){var s=map[id];return '<option value="'+scEsc(id)+'"'+(SC.session===id?' selected':'')+'>Session '+scEsc(id)+(s.title||s.goal?' — '+scEsc(s.title||s.goal):'')+'</option>';}).join('');
 }
 function scControls(sessions,events) {
-  var invs=Object.create(null),notice='';scInvestigations().forEach(function(r){if(scId(r.investigation_id))invs[r.investigation_id]=r.title||r.investigation_id;});
-  Object.values(SC.data&&SC.data.sessions||{}).forEach(function(c){scCapsuleRows(c).forEach(function(r){scCapsuleScopes(r).forEach(function(id){if(scId(id)&&!invs[id])invs[id]=id;});});});
-  SC.allEvents.forEach(function(e){if(scId(e.investigation_id)&&!invs[e.investigation_id])invs[e.investigation_id]=e.investigation_id;});
-  if(SC.investigation&&!invs[SC.investigation])invs[SC.investigation]=SC.investigation+' (record unavailable)';
-  if(SC.error)notice='Continuity records unavailable: '+SC.error+(SC.data?' The previous snapshot remains; its links are not a fresh verification.':' Original journals, heartbeats and available activity remain readable.');
-  else if(!SC.data)notice=SC.phase==='loading'?'Loading continuity records. Original records remain available.':'No continuity report loaded. Legacy records remain available.';
-  var warnings=scArray(SC.data&&SC.data.warnings);
-  var selectors='<label for="sc-session-select">Session<select id="sc-session-select"><option value="">'+(SC.investigation?'All linked sessions':'All sessions')+'</option>'+scSessionOptions(sessions)+'</select></label><label for="sc-investigation-select">Investigation<select id="sc-investigation-select"><option value="">All investigations</option>'+Object.keys(invs).map(function(id){return '<option value="'+scEsc(id)+'"'+(SC.investigation===id?' selected':'')+'>'+scEsc(invs[id])+'</option>';}).join('')+'</select></label>';
-  var focus='<button type="button" class="sc-button" id="sc-reader-focus" aria-pressed="'+SC.reader+'"'+(SC.reader?' aria-label="Exit reader focus"':'')+'>'+(SC.reader?'Exit focus':'Reader focus')+'</button>';
-  var refresh='<button type="button" class="sc-button" id="sc-refresh"'+(SC.phase==='loading'?' disabled':'')+'>'+(SC.phase==='loading'?'Loading…':'Refresh records')+'</button>';
-  var controls=SC.reader?'<div class="sc-focus-bar"><span>'+scEsc(SC.session?'Session '+SC.session:SC.investigation?'Linked session journals':'Session journals')+'</span>'+focus+'</div><details data-sc-detail="reader-settings"><summary>Change session or investigation</summary><div class="sc-controls-row">'+selectors+refresh+'</div></details>':'<div class="sc-controls-row">'+selectors+focus+refresh+'</div>';
-  // Outside reader focus the context is its own frame in the Live grid
-  // (scContextPanel); this toolbar stays one row so it cannot squeeze the frames.
-  return '<section class="sc-controls" id="session-continuity-controls" aria-label="Connected research records">'+controls+(notice?'<p class="sc-notice'+(SC.error?' sc-warning':'')+'" id="sc-continuity-notice" role="status">'+scEsc(notice)+'</p>':'')+(warnings.length?'<details data-sc-detail="record-warnings"><summary>Record warnings · '+warnings.length+'</summary><ul>'+warnings.map(function(w){return '<li>'+scEsc(w.message||w)+'</li>';}).join('')+'</ul></details>':'')+(SC.reader?'<details data-sc-detail="reader-context"><summary>Investigation context and pending check</summary><div class="sc-reader-context-body">'+scContextBody(events)+'</div></details>':'')+'</section>';
+  // Default Live has no toolbar. Deep links keep a clear way back to all work.
+  var selected=SC.session||SC.investigation||SC.reader;
+  var selection=selected?'<div class="sc-selection"><span>'+scEsc(SC.session?'Session '+SC.session:SC.investigation||'Journal reader')+'</span><a href="/live" data-sc-reset="true">Show all activity</a></div>':'';
+  var notice=SC.error?'<p class="sc-notice sc-warning" id="sc-continuity-notice" role="status">Continuity records unavailable. '+scEsc(SC.error)+(SC.data?' The previous snapshot remains.':' Original records remain readable.')+' <button type="button" class="sc-button" id="sc-refresh">Retry</button></p>':'';
+  var readerContext=SC.reader?'<details class="sc-reader-context"><summary>Context and record notes</summary><div class="sc-reader-context-body">'+scContextBody(events)+'</div></details>':'';
+  return selection+notice+readerContext;
 }
 function scContextBody(events) {
   var reportAge=SC.data?'<p class="sc-notice">Continuity snapshot: '+scEsc(scDate(SC.data.generated_at))+' · '+scFreshness(SC.data.generated_at).status+'. Authored records and activity are separate evidence.</p>':'';
+  var warnings=scArray(SC.data&&SC.data.warnings);
+  if(warnings.length) reportAge+='<details data-sc-detail="record-warnings"><summary>Record notes · '+warnings.length+'</summary><ul>'+warnings.map(function(w){return '<li>'+scEsc(w.message||w)+'</li>';}).join('')+'</ul></details>';
   return scContextHTML(events)+scDecisionTrail()+reportAge;
 }
 var scContextPref=Object.create(null);
@@ -382,9 +376,10 @@ function scBind() {
   document.addEventListener('click',function(e){
     if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     var summary=e.target.closest&&e.target.closest('summary');if(summary&&summary.parentElement.hasAttribute('data-sc-auto-open'))summary.parentElement.removeAttribute('data-sc-auto-open');
-    var target=e.target.closest&&e.target.closest('[data-sc-follow],[data-sc-session-link],[data-sc-source],#sc-reader-focus,#sc-refresh,#sc-context-toggle');if(!target)return;
+    var target=e.target.closest&&e.target.closest('[data-sc-reset],[data-sc-follow],[data-sc-session-link],[data-sc-source],#sc-reader-focus,#sc-refresh,#sc-context-toggle');if(!target)return;
     if(target.id==='sc-context-toggle'){e.preventDefault();scSetContextOpen(target.getAttribute('aria-expanded')!=='true');}
     else if(target.id==='sc-refresh'){e.preventDefault();scEnsureContinuity(true);}
+    else if(target.hasAttribute('data-sc-reset')){e.preventDefault();scNavigate('','',window._mobileSubView,false);}
     else if(target.id==='sc-reader-focus'){e.preventDefault();scNavigate(SC.session,SC.investigation,SC.reader?window._mobileSubView:'journals',!SC.reader);}
     else if(target.hasAttribute('data-sc-follow')){e.preventDefault();scNavigate('',target.getAttribute('data-sc-follow'));}
     else if(target.hasAttribute('data-sc-session-link')){e.preventDefault();scNavigate(target.getAttribute('data-sc-session-link'),SC.investigation);}

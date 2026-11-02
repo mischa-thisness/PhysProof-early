@@ -212,20 +212,28 @@ function renderLiveStatus(ctx, target, elements, headerHtml) {
     renderTelemetryHeader: () => '', renderHeartbeatsPanel: () => '', scRenderEventGroups: () => '',
     bindLiveSubnav() {}, _isCompact: () => false, ensureHeartbeats() {}, scRestoreReading() {}, scEnsureContinuity() {},
   });
+  elements.set('progress-summary',{innerHTML:''});
   vm.runInContext('renderLiveView()', ctx);
   const liveHtml = elements.get('content').innerHTML;
   if (!liveHtml) throw new Error('renderLiveView wrote nothing into #content');
-  const row = elementsWithClass(liveHtml, 'live-status-bar')[0];
-  const rowHtml = row ? innerOf(liveHtml, row) : '';
-  const issues = row ? [] : ['Live status row did not render'];
-  const summaries = {};
-  for (const [id, label, href] of [['progress-summary', 'Progress', '/progress'], ['roadmap-summary', 'Roadmap', '/roadmap']]) {
-    if (elementById(headerHtml, id)) issues.push(label + ' still renders in the shared header');
-    const container = elementById(rowHtml, id);
-    const html = container ? innerOf(rowHtml, container) : '';
-    const linked = elementsWithClass(html, 'pp-observatory-summary').some(e => e.tag === 'a' && attr(e.attrs, 'href') === href);
-    if (!linked) issues.push(label + ' link did not render in the Live status row');
-    summaries[id] = linked ? text(html) : null;
+  // Exercise the real masthead: links belong between identity and navigation.
+  target.renderMoreMenuHtml=()=>'';
+  const masthead=vm.runInContext('renderHeaderHtml("")',ctx);
+  const issues=[];
+  const summaries={};
+  for (const [id,label,href] of [['progress-summary','Progress','/progress'],['roadmap-summary','Roadmap','/roadmap']]) {
+    if(elementById(headerHtml,id)) issues.push(label+' is duplicated in the metric strip');
+    if(elementById(liveHtml,id)) issues.push(label+' is duplicated below the header');
+    START_TAG.lastIndex=0;
+    let occurrences=0, match;
+    while((match=START_TAG.exec(masthead))) if(attr(match[2],'id')===id) occurrences++;
+    if(occurrences>1) issues.push(label+' is duplicated in the masthead');
+    const container=elementById(masthead,id);
+    const html=container?innerOf(masthead,container):'';
+    const linked=elementsWithClass(html,'pp-observatory-summary').some(e=>e.tag==='a'&&attr(e.attrs,'href')===href);
+    if(!linked) issues.push(label+' link did not render in the masthead');
+    if(id==='progress-summary'&&!elements.get(id).innerHTML) issues.push('Progress refresh did not update the masthead slot');
+    summaries[id]=linked?text(html):null;
   }
   return { summaries, issues };
 }
@@ -340,7 +348,7 @@ function renderStatsMode() {
 
 function progressMode() {
   const report = readJson(args.report);
-  const { ctx, target, missing } = makeContext({});
+  const { ctx, target, missing } = makeContext({appData:null});
   new vm.Script(PROGRESS_JS, { filename: 'progress-client.js' }).runInContext(ctx);
   vm.runInContext('PP_PROGRESS.phase = "ready"; PP_PROGRESS.error = null;', ctx);
   target.__report = report;

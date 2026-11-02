@@ -11,8 +11,8 @@ Live at **https://physproof.thisness.us/**
 
 | Route | Nav button | Description |
 |-------|-----------|-------------|
-| `/` (also `/classic`) | **Graph** | Interactive dependency graph of every `.sorry-db` node (read the count from `.sorry-db`, not from this guide). Click to inspect. Above the graph sits the collapsible **Living Proof** banner (`window.renderLighthouse` in `client-app.js`): the latest recorded breakthrough plus five buttons, Bit → Mass Gap and Self-Ref → AWARENESS (geodesic traces), Cascade Ripple, Surprise Me and Art Gallery (full-screen session and heartbeat artwork in a keyboard-modal dialog that fetches `/api/heartbeats`, and a missing session's `/api/session/<n>`, itself; the Live journal and Heartbeats panels carry the same button). Its collapsed state is kept in `sessionStorage['pp_lighthouse_collapsed']`. |
-| `/live` | **Live** | Real-time session activity feed with event filtering, the Pulse line, session context, journals (with each session's SVG inline) and heartbeats. |
+| `/` (also `/classic`) | **Graph** | Interactive dependency graph of every `.sorry-db` node (read the count from `.sorry-db`, not from this guide). Click to inspect. Above the graph sits the collapsible **Living Proof** banner (`window.renderLighthouse` in `client-app.js`): the latest recorded breakthrough plus five buttons, Bit → Mass Gap and Self-Ref → AWARENESS (geodesic traces), Cascade Ripple, Surprise Me and Art Gallery (full-screen session and heartbeat artwork in a keyboard-modal dialog that fetches `/api/heartbeats`, and a missing session's `/api/session/<n>`, itself). Its collapsed state is kept in `sessionStorage['pp_lighthouse_collapsed']`. |
+| `/live` | **Live** | Recorded session activity with event filtering, full-width host telemetry, session context, journals (with each session's SVG inline) and heartbeats. The latest recorded Pulse is combined with Progress in the shared masthead. |
 | `/papers` | **Papers** (primary navigation / phone More) | Companion papers, pillar papers, first-person essays, proof stories and reading tools. |
 | `/validation` | **Unified Validation** (Explore menu / phone More / Cmd-K) | Registered benchmark comparisons, reviewed derivation trails, aggregate theorems and separately graded build evidence. |
 | `/sorrys` | **Sorrys** (Explore menu / phone More sheet) | **Wall of Open Sorrys** (audit F2): a masonry grid of every open/stuck sorry with priority, cascade and triage badges, filtered by pillar, difficulty and status. The **Good-First-Sorrys** chip keeps trivial/easy, non-poisoned, non-vacuous sorrys, excluding any whose sketch is under 30% complete (a missing sketch does not exclude). A card opens the graph detail panel. |
@@ -25,8 +25,8 @@ Live at **https://physproof.thisness.us/**
 | `/lessons` | (Explore menu / phone More) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
 | `/honest-history` | (Explore menu / phone More) | **Honest-count history (F6).** Raw and trust-weighted counts by recorded snapshot, with gaps at missing values and every snapshot in a table; see **Honest Ledger reader contract**. |
 | `/axiom-simulator` | (Explore menu / phone More) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
-| `/progress` | **Progress** (Live status row / Explore / phone More) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
-| `/roadmap` | **Roadmap** (Live status row / Cmd-K) | `ROADMAP.md` rendered with `renderMd`. Beside each decision id written as ``(`decision-id` …)`` in a list item it shows that decision's status from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". `push-dashboard.sh` sends the file (with its last commit and an uncommitted flag); before the first sync after a deploy, `/api/roadmap` serves the copy bundled at build time, labelled "Not yet synced". Code: `html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
+| `/progress` | **Progress** (masthead / Explore / phone More) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
+| `/roadmap` | **Roadmap** (masthead / Cmd-K) | `ROADMAP.md` rendered with `renderMd`. Beside each decision id written as ``(`decision-id` …)`` in a list item it shows that decision's status from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". `push-dashboard.sh` sends the file (with its last commit and an uncommitted flag); before the first sync after a deploy, `/api/roadmap` serves the copy bundled at build time, labelled "Not yet synced". Code: `html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
 | `/chsh`, `/darwinism`, `/growth`, `/paper-manifests`, `/explain/spectral-gap` | (`/chsh`, `/darwinism`, `/explain/spectral-gap`: Explore and the Papers gallery reading tools; `/growth`: Explore only; `/paper-manifests`: gallery only; all in Cmd-K) | Standalone explorers and reference pages with the shared satellite chrome: the CHSH and Quantum Darwinism explorers, the library time-lapse, per-paper honest-debt manifests and the four-level spectral-gap explainer. Registered in `dashboard/src/lib/site-registry.js`; menu entries come from `PP_MORE_ROUTES`. |
 | `/story/<key>` | (Papers gallery proof stories) | Milestone proof stories rendered from KV markdown. The key must be registered in `site-registry.js` (for example `/story/fun100`); `/story/wheeler` redirects to `/wheeler-universe`, and an unknown or unsynced key answers `404`. |
 | `/astra-nature` | (Papers gallery essays) | The GPT-6 Astra · Nature companion essay; see the end of this guide. |
@@ -49,9 +49,9 @@ First-visit orientation card on the graph view. One paragraph of value prop and 
 
 ### Header IA & navigation
 
-`renderHeader()` defines the primary links **Graph / Live / Papers / Atlas** in `navLinks`, alongside Search and **Explore**. The phone bottom-tab bar has **Graph / Live / Journals / Heartbeats / More**; Journals and Heartbeats are subviews of `/live`.
+`renderHeader()` defines the primary links **Graph / Live / Papers / Atlas** in `navLinks`, alongside Search and **Explore**. **Progress latest** and Roadmap occupy the masthead between the brand/alffa mark and primary navigation. Progress combines the newest recorded activity with the latest session outcome, its timestamp and evidence warnings; see **Progress latest and recorded Pulse** below. The phone bottom-tab bar has **Graph / Live / Journals / Heartbeats / More**; Journals and Heartbeats are subviews of `/live`.
 
-The desktop/tablet Explore popover (`#nav-more-btn`) and phone More sheet (`#tab-more-toggle`) use `renderMoreMenuHtml()` in `client-app.js`. Its Pages section supplies Papers, Atlas, Progress, Analytics and Privacy; the grouped entries come from `PP_MORE_ROUTES`, minus a fixed list in `renderMoreMenuHtml()` (`/paper-manifests`, `/glossary`, `/atlas`, `/progress`, `/roadmap`, `/feed.xml`), and the Docs section from `PP_DOCS`. `PP_READING_TOOL_HREFS` feeds only the Papers gallery's reading-tools section; Roadmap and RSS keep their Live links. Papers and proof stories are catalogued by `PP_PAPERS`, `PP_PILLARS`, `PP_FIRST_PERSON` and `PP_ESSAYS`, not copied into the menu. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo`. Phone, tablet and desktop share this one builder; do not hand-maintain a second menu list. Both renderings are disclosures, not ARIA menus: each section is a `role="group"` named by its `.more-label` (label ids prefixed `nav-more` / `tab-more`).
+The desktop/tablet Explore popover (`#nav-more-btn`) and phone More sheet (`#tab-more-toggle`) use `renderMoreMenuHtml()` in `client-app.js`. Its Pages section supplies Papers, Atlas, Progress, Analytics and Privacy; the grouped entries come from `PP_MORE_ROUTES`, minus a fixed list in `renderMoreMenuHtml()` (`/paper-manifests`, `/glossary`, `/atlas`, `/progress`, `/roadmap`, `/feed.xml`), and the Docs section from `PP_DOCS`. `PP_READING_TOOL_HREFS` feeds only the Papers gallery's reading-tools section; Roadmap is in the masthead and RSS remains in the Live panels. Papers and proof stories are catalogued by `PP_PAPERS`, `PP_PILLARS`, `PP_FIRST_PERSON` and `PP_ESSAYS`, not copied into the menu. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo`. Phone, tablet and desktop share this one builder; do not hand-maintain a second menu list. Both renderings are disclosures, not ARIA menus: each section is a `role="group"` named by its `.more-label` (label ids prefixed `nav-more` / `tab-more`).
 
 **Keyboard and focus** rules are under "Layout and interactions" in [dashboard/DESIGN.md](../dashboard/DESIGN.md). In `client-app.js`: `topOpenModal()` and `focusAfterModal()` (one Escape per layer, the palette included), `ppFocusKey()` / `ppRefocus()` (focus kept across `renderHeader()`, `renderStats()` and `renderFooter()`), and the bound-once document listeners.
 
@@ -69,22 +69,26 @@ Three tiers, defined in `dashboard/src/styles/responsive.js` (`RESPONSIVE_CSS`) 
 Load-bearing invariants:
 
 - **`#content` is the ONE scroll container at ≤1023.** Everything inside it flows; nothing else may clip. `renderCurrentView()` writes inline `overflow`/`padding` only on desktop.
-- **Live frames are grid cells, never banners.** `/live` has a one-row toolbar (`#session-continuity-controls`: Session / Investigation / Reader focus / Refresh) and four frames that are direct children of `.main`, placed by `grid-area` in `styles/base.js`: `.journal-panel`, `.feed`, `.heartbeats-panel` and the session-continuity **Context** frame (`.sc-context`: target, latest finding, pending check, decision history). Context's row is `fit-content(50%)` at ≥ 1280 and `fit-content(35%)` in the quadrants and scrolls inside; its header button (`#sc-context-toggle`) collapses it, remembered per tier in `localStorage['physproof.live.context.{wide,compact}']` (open on desktop, collapsed on compact by default). A banner above the grid would grow and squeeze the frames. Reader focus keeps its context in a toolbar `<details>` capped at 45vh. `tests/session-continuity-browser.js` asserts the geometry at 1440×1000, 1280×720, 1920×1080 and 1100×800.
+- **Live frames remain grid cells below full-width telemetry.** `/live` places the host observatory above four frames that are direct children of `.main`, placed by `grid-area` in `styles/base.js`: `.journal-panel`, `.feed`, `.heartbeats-panel` and the session-continuity **Context** frame (`.sc-context`: target, latest finding, pending check, decision history). Context's row is `fit-content(50%)` at ≥ 1280 and `fit-content(35%)` in the quadrants and scrolls inside; its header button (`#sc-context-toggle`) collapses it, remembered per tier in `localStorage['physproof.live.context.{wide,compact}']` (open on desktop, collapsed on compact by default). The default Session / Investigation / Reader focus / Refresh toolbar and separate Pulse banner are removed. Existing session, investigation and `?reader=1` links still work: active selections show a **Show all activity** reset, and reader context uses a bounded `<details>`. Journal focus and Live Art Gallery buttons are removed; inline artwork and RSS remain. `tests/session-continuity-browser.js` covers the responsive frame geometry.
 - **Sub-views** are `body.mobile-view-{live,journals,heartbeats}`, set by `navigateTo` whenever `_isCompact()`. Two controls write the same state and `_syncSubviewControls()` keeps both marked.
 - **Graph mode** is `body.graph-svg-mode` + `localStorage['physproof.graph.mode']`. `renderGraph()` gates on `_svgGraphActive()`, so a phone that never opts in still builds no SVG, and switching back to List frees it.
 - **Type floors**: 11 px labels / 12 px prose at ≤1023, one step larger on phone, as two grouped blocks in `responsive.js`. Two documented exceptions stay small: micro-labels printed inside 14–16 px bars, and SVG text (artwork legibility is the portrait mobile twin — `docs/SVG-PROTOCOL.md`). The inline-size catch-all carries `:not(svg *)` for that reason: SVG text is sized by a font-size *attribute* in viewBox units, and forcing CSS px on it breaks the composed layout rather than enlarging anything.
 
 - **A flex child will not shrink below its content without `min-height: 0`.** The default `auto` caused overlap (tablet `/live` panels painting over each other) and clipping (an `/atlas` guide card that never scrolled). An `overflow: auto` element in a bounded flex column needs `min-height: 0` (or `min-width: 0` in a row) on every ancestor in that flex chain, or it silently never scrolls.
 - **A probe that measures absent chrome reports a passing number.** A standalone page such as `/atlas` has no `#header`, so the header-budget gate once read 0 px there and passed. Assert that the measured subject exists (or that the route declares it has none) before trusting the number.
-- **Landscape is a tier the width breakpoints cannot express.** A rotated phone matches the tablet width while its header can fill most of the screen. Height problems need `@media (max-width: 1023px) and (max-height: 500px)`; the CSS, the JS (`isCompactViewport()`) and the audit harness (`short` flag) share that 500 px threshold on purpose, so a disagreement between them is a real signal. On a short viewport give up **content** (subtitle, identity chips, expanded stats, all still in More → Docs), never **reach**: the 44 px tap target holds at every tier.
+- **Landscape is a tier the width breakpoints cannot express.** A rotated phone matches the tablet width while its header can fill most of the screen. Height problems need `@media (max-width: 1023px) and (max-height: 500px)`; the CSS, the JS (`isCompactViewport()`) and the audit harness (`short` flag) share that 500 px threshold on purpose, so a disagreement between them is a real signal. On a short viewport compress secondary content while retaining access: metrics remain in **All stats**, documents in **More → Docs**, and the 44 px tap target holds at every tier.
 
 **Verify with `make mobile-audit`** (working-tree shell + live production data, no deploy) and `make mobile-audit-prod` (what is actually live, `--gate`). `--widths` accepts `WxH` pairs as well as bare widths, and the default sweep ships three landscape phones (844x390, 740x360, 932x430) — a width-only sweep certifies only the axis it varies. A green build does not prove a stylesheet survived (the s584 incident below, now Check 9); only a render proves the layout.
 
 ### Status Bar
 
-The header shows project-wide metrics (hover for explanations) in four groups:
-proof & evidence, structure & resources, integrity, and the research record.
-Compact layouts expose the additional groups through **more**.
+The collapsed header uses at most two metric lines: proof & evidence above a
+compact secondary line. Lower-priority metrics hide as space narrows. **All stats**
+opens a bounded, scrollable popover below the strip without growing the header;
+it retains the complete metric set in four groups: proof & evidence, structure &
+resources, integrity, and the research record. Short landscape viewports collapse
+to one metric line. Explanations remain available on the metric controls, and
+the disclosure's open state and keyboard focus survive refreshes.
 
 **Structure & resources (s928 audit).** `html/physics-metrics.js` renders five
 literal observations/scenarios and their shared, keyboard-accessible report:
@@ -167,15 +171,24 @@ derived and axioms pills carry inline micro-viz; all five open a report modal:
 
 The headline includes genuine, specified and axiom-discharged counts; the other four kinds are excluded. Any difference between the headline and classification-ledger totals is displayed. Data source: `.proof-kind-summary.json`, produced by `scripts/classify-proof-kind.py` in the metrics refresh pipeline, sent as `intelligence.proof_kind` through `/api/intelligence`. The modal also lists source findings that are not tracked in `.sorry-db`.
 
-### Live narrative banner (Pulse)
+### Progress latest and recorded Pulse
 
-`renderLiveView()` shows a one-line **Pulse** banner directly below the Live status row and above the session controls. `generateNarrative()` in `client-app.js` builds the text client-side from `appData.events` and the sorry-db stats; it ignores the arguments it is passed. Example shapes:
+`renderProgressSummary()` in `html/progress.js` renders one **Progress latest**
+link in the shared masthead, between the brand/alffa mark and navigation. The
+former Live Pulse banner is folded into it. The newest eligible timestamped
+activity event supplies a short contextual label, such as **Recorded · Next move**,
+**Finding**, **Route changed** or **Closure record**, and its message. A newer
+authored session outcome takes precedence over an older event; the reviewed
+comparison summary remains the fallback when no outcome is available.
 
-- **Live session**: "3 proofs this session. Latest: spectral_gap. 2 pivots along the way."
-- **Stuck**: "Stuck on transferMatrix_contraction. 5 strategies explored so far."
-- **Idle** (no event for 5 minutes; four phrasings rotate each minute): "Resting. N sorrys remain. The mountain is P% climbed."
-
-The idle count reads `stats.total`, which includes orphaned records, so it can be one higher than the header's open count. `tests/session-continuity-browser.js` allows the banner between the status row and `#session-continuity-controls`.
+The displayed timestamp includes the recorded date and time, with the timezone
+in the full form; the compact form retains the full timestamp in its title.
+Missing times stay explicit. Event time, authored outcome time and report
+generation time are distinct. The full accessible description retains the
+latest outcome, snapshot time and proof-review detail, while a visible warning
+marks refresh failure, conflicting accounts, missing evidence or pending/unknown
+review. Recorded activity does not establish a current agent, completed build or
+verified theorem. Opening the link reveals the evidence in `/progress`.
 
 ### Mathematical progress observatory
 
@@ -216,20 +229,31 @@ tests; the existing smoke test mocks API responses and cannot verify live data.
 
 The footer (`WHEELER_QUOTE`) shows the Wheeler quote and a line with the Glossary, Analytics and Privacy links; `renderSelfRefFooter()` returns an empty string. A 30 s `setInterval` refreshes every `.event-time` relative timestamp via `relTime()` so "2 minutes ago" labels do not go stale during long viewing sessions.
 
-### Graph Controls (Lens · Color · Filter · Overlay)
+### Graph Controls (Group · Color · Options)
 
-The top strip of the graph view exposes four axes of rearrangement:
+The graph and compact List view share a control strip with labelled **Group**
+and **Color** selects, search, a matching-node count, **Options** and **Reset
+filters**. Options discloses secondary controls instead of adding permanent
+rows above the graph. Search matches node name, ID, file, cluster and reference.
 
 | Axis | Choices | Effect |
 |------|---------|--------|
-| **Lens** | Phase · Layer · Track · **Pillar** · Cluster · Frontier | Band grouping of nodes. `setGraphLens(key)` → `_bandKeyForLens` at render time. Track bands cover A–H **and V (Validation)**; a separate "Unassigned" band renders anything with no track. `graph-audit.py` checks `_TRACK_KEYS`. |
-| **Color** | Status · Kind · Trust · Heat · Recency · Grounding | Per-node fill/stroke scheme. `setGraphColorMode(key)` → read in `getNodeStyle`. |
-| **Filter** | Hide proved · Frontier only · Axioms only | Fades non-matching nodes to ~12% opacity (keeps layout intact so edges still read). State in `GRAPH_FILTERS`; applied post-render by `_applyGraphFilterOpacity()`. "Axioms only" keys on `axiom_count > 0`; "Frontier only" includes status `ready`. |
-| **Overlay** | Critical · Contagion · Deps · Imports, then ✦ Spine · ⟡ Geodesic · Timeline · Motion · Atlas ↗, plus the Story dropdown | `Critical` = curated milestone storylines (rendered in the `--edge-critical` lavender/purple, NOT blue); `Contagion` = one-hop edges from audit-tainted nodes; `Deps` = curated sorry-level conceptual edges (`?deps=1`); `Imports` = the REAL Lean import DAG in cyan, plus the computed longest-spine critical path in amber. `Spine` shows the It-from-Bit → Yang-Mills chain bar; `Geodesic` finds a path between two modules; `Timeline` adds a `#proof-timeline` panel; `Motion` animates edges (remembered); Story picks a `NAMED_PATHWAYS` arc (`?pathway=<id>`). Only the first four come from `overlayChoices`. |
+| **Group** | Phase · Layer · Track · **Pillar** · Cluster · Frontier + context | Band grouping via `_bandKeyForLens` in both SVG and List. Track bands cover A–H **and V (Validation)**, with "Unassigned" for missing tracks. Frontier includes open, ready, stuck and frontier-tagged records plus one-hop context. `graph-audit.py` checks `_TRACK_KEYS`. |
+| **Color** | Status · Declaration kind · Axiom dependence · Curated dependents · Proof recency · Benchmark links | Per-node fill/stroke via `getNodeStyle`. Labels distinguish local classifications and linked benchmark records from independent verification. |
+| **Focus** (Options) | Fade completed · Frontier · Declares axioms | `GRAPH_FILTERS` combines completion, frontier and local `axiom_count > 0` predicates. Completed means `done` with no local sorry tokens; it does not mean axiom-free. Frontier excludes the extra context nodes unless they themselves match. |
+| **Edges** (Options) | Milestones · Audit propagation · Curated links · Lean imports | Author-curated milestone storylines are lavender/purple; audit propagation uses recorded transitive results when available, otherwise one-hop neighbours. Curated links are conceptual tags. Cyan Lean imports are extracted module edges within this map's coverage, with the computed longest spine in amber. |
+| **Explore / Story** (Options) | Bootstrap chain · Trace a path · Timeline · Motion · Proof Atlas ↗ · Story | The chain shows It-from-Bit → Yang-Mills; path tracing follows curated connections; Timeline shows recorded proof events; Motion animates edges subject to reduced-motion preferences. Story selects a `NAMED_PATHWAYS` arc. Graph-only controls are hidden while compact List mode is active. |
 
-**Filters are additive** — a node fades if it fails any active filter. Selected nodes (pinned via click) are exempt from the fade so you can always see what you're inspecting.
+**Shared matching rules.** `html/graph-runtime.js` supplies the predicates and
+lens inventory used by both presentations. A node must match search and every
+active filter. Unmatched SVG cards fade while preserving layout; unmatched List
+rows are omitted. Selecting a node does not override its filter result. The
+count uses the current lens's inventory, including its context nodes. **Reset
+filters** clears search and node filters while preserving grouping and overlays.
+Toggles expose `aria-pressed`; Options exposes `aria-expanded` and preserves its
+open state and focused control across re-renders.
 
-**URL persistence** — `?lens`, `?color`, `?deps=1`, `?cpath=1`, `?contagion=1`, `?imp=1`, `?timeline=1`, `?pathway=<id>` and `?node=<id>` are written by `_writeGraphStateToURL()` and re-read by `_readGraphStateFromURL()` on load. Filter state (`GRAPH_FILTERS`) is runtime-only — a fresh page load starts with all filters off.
+**URL persistence** — `?lens`, `?color`, `?deps=1`, `?cpath=1`, `?contagion=1`, `?imp=1`, `?timeline=1`, `?pathway=<id>`, `?node=<id>`, the filter keys `hideProved`, `onlyFrontier`, `axiomOnly`, and `graph-search` are written by `_writeGraphStateToURL()` and re-read by `_readGraphStateFromURL()` on load. Regression coverage: `node tests/graph-controls-audit.mjs --integrated` and `node tests/graph-permalink.mjs`.
 
 **Pillar lens — how nodes land in a pillar.** The Pillar lens groups nodes under one of four attack pillars: `yang_mills` (Yang-Mills Mass Gap), `gut` (Grand Unified Proof), `bootstrap` (Bootstrap / It From Bit), `riemann` (Riemann Spectral Bridge). Assignment is by file-path regex in `SEMANTIC_PATH_RULES` (`dashboard/src/html/client-app.js`). Order matters — most specific first. In outline: **yang_mills** takes most of `Analysis/`, `Geometry/`, `Physics/QFT/`, most of `Physics/Quantum/`, `Axioms/`, the `Mathlib/` backports and the QCD, spectral and condensed-matter validation tests; **gut** `Algebra/`, `Physics/GUT/`, `Targets/GrandUnification` and the Standard-Model validation tests; **bootstrap** `Foundations/`, `Computable/`, `Bridge/`, the Bekenstein, Bell and Jacobson/Wheeler–DeWitt files in `Physics/Quantum/`, most other validation tests, `Interactive/`, `Linter*` and `Audit/`; **riemann** `Analysis/ComplexAnalysis/` and `Targets/RiemannHypothesis`. The final catch-all `/.*/` assigns no pillar (the UNASSIGNED band). Read the rules for the exact mapping.
 
@@ -240,6 +264,11 @@ To add a pillar for a new cluster of files: add a regex rule *before* the catch-
 ### Node Inspect Panel
 
 Clicking a graph node opens a detail panel. `DETAIL_SECTIONS` in `client-app.js` is the ordered list of section renderers (`sec_*`); the tables below describe the main ones.
+
+Before selection, the inspector stacks its short guidance, **Surprise Me** and
+curated route links vertically. The fox/hedgehog graphic and **Stickbug** button
+are removed from this empty state; Stickbug was a decorative dancing companion,
+not a graph filter or proof feature.
 
 **Header row** (`sec_header`, always visible):
 
@@ -688,6 +717,33 @@ Preserve every hand-crafted SVG file; check whether the file was manually create
 
 The live feed receives two classes of data: **activity events** (session work, emitted by attributed agents) and **metrics** (system telemetry, emitted automatically by daemons).
 
+### Host observatory
+
+`html/surface-refresh.js` renders the full-width telemetry surface above the
+Live research frames. Four instruments show observed Lean build activity, CPU
+utilization, available RAM, and drive read/write throughput. Build details use
+reported target, current module, process count, elapsed time and completed/total
+jobs where available; missing progress stays unavailable rather than becoming a
+percentage. A running compiler is activity evidence, not a completed build
+receipt or evidence of a particular agent's activity.
+
+The server retains the latest **60 observations**, not a fixed duration. Charts
+use sample timestamps, disclose the actual start/end window and count, and leave
+missing samples and gaps visible. A single observation is labelled as such.
+**Details & history** expands CPU, available RAM, Lean process memory, drive I/O,
+optional filesystem free-space and CPU package power histories, plus recorded
+processes and build evidence. Samples older than 60 seconds are stale; after
+five minutes current activity is unavailable, while the last observation remains
+historical. Responsive layouts compress secondary notes and charts to preserve
+space for the research frames.
+
+Drive throughput is host-wide; capacity belongs to the filesystem containing
+the project. Updated `emit-sysmetrics.py` collectors optionally report
+`disk_used_gb`, `disk_free_gb` and `disk_total_gb`. Capacity and its trend appear
+only after that collector is adopted and supplies observations; older or failed
+collectors show **capacity not reported**. A dashboard deployment alone does not
+restart the collector or establish a capacity history.
+
 ### Architecture
 
 ```
@@ -719,7 +775,7 @@ make end
 | Script | Purpose | Trigger |
 |--------|---------|---------|
 | `emit.sh` | Unified CLI for activity events and the subcommands below | All emission |
-| `emit-sysmetrics.py` | System metrics daemon: CPU, memory, disk I/O, RAPL energy, Lean/lake processes, agents | Background (30s interval from `start-daemons.sh`) |
+| `emit-sysmetrics.py` | System metrics daemon: CPU, memory, disk I/O, optional project-filesystem capacity, RAPL energy, Lean/lake processes, agents | Background (30s interval from `start-daemons.sh`) |
 | `push-inverter.sh` | Inverter telemetry polling | Background (60s interval from `start-daemons.sh`) |
 | `start-daemons.sh` | Reuse healthy daemons; verify identity, startup and termination | `make session`, metrics and recovery callers |
 | `session-vitals.py` | Session metrics: proofs, agents, sorry trajectory, build status, token efficiency | Called by `emit.sh --stats` |
@@ -892,13 +948,14 @@ new successful scoped build is recorded. Host freshness uses collector UTC
 sample time. Explicit agent phase reports expire, and observed host activity
 is separate from attributed agent liveness.
 
-### Reader freshness and navigation (2026-10-09)
+### Reader freshness and navigation
 
-Host telemetry, the latest-session Progress summary and the Roadmap link appear
-only in the Live status row, above the session controls; account usage limits
-are omitted. The freshness coverage instrument executes both the shared stats
-renderer and the Live view, requires working Progress/Roadmap anchors in the
-Live status row and rejects duplicates in the shared header.
+Progress latest and Roadmap appear once in the shared masthead; host telemetry
+spans the Live view above its research frames. The separate Live progress row,
+Pulse banner and default session-controls toolbar are removed; account usage
+limits are omitted. Freshness coverage exercises the shared header and Live
+view, including working Progress/Roadmap anchors and the absence of duplicate
+summaries.
 Heartbeat state is initialized on cold load; concurrent readers share a request,
 requests time out after 15 seconds, and failures offer a retry while retaining
 previous reflections. The regular dashboard poll refreshes expired heartbeat
@@ -918,10 +975,12 @@ index on entry; these publication triggers belong to the polling SPA.
 Regressions: `node tests/dashboard-reader-freshness.mjs --browser` and
 `node tests/header-stats-regression.mjs`.
 
-The Live Progress summary leads with the latest authored session capsule, with
-every account from that session, its recorded time and the report's generation
-time, rebuilt on each publish from immutable continuity records. A new session
-account does not renew the separately curated proof review in
+The masthead Progress summary combines the latest recorded Pulse with the
+latest authored session capsule, preferring a newer capsule over an older event.
+Every account from that session, its recorded time and the report's generation
+time remain available in the progress report, rebuilt on each publish from
+immutable continuity records. A new event or session account does not renew
+the separately curated proof review in
 `data/progress-evidence.json`; stale review and receipt warnings stay visible.
 The freshness verifier's inputs include the capsule sources and their
 evidence paths.

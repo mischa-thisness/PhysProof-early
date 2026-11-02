@@ -10,9 +10,9 @@
 //     included, whatever the DOM order;
 //   - a data push (fetchData's full path) keeps keyboard focus where it was,
 //     and keeps the phone stats panel open;
-//   - the header and footer easter eggs are in the Tab order, open with Enter
-//     or Space and report aria-expanded, also after the header or footer is
-//     redrawn (which keeps focus on them); Escape closes the Strachey quote;
+//   - the visible header/footer easter eggs are in the Tab order, open with
+//     Enter and report aria-expanded after redraws; the secondary subtitle
+//     and its Strachey trigger stay hidden in the compact masthead;
 //   - the stats row is a named group, not a live region, and its phone
 //     toggle's name is its visible text;
 //   - the palette's arrow-key selection is the input's aria-activedescendant;
@@ -162,7 +162,7 @@ try {
     await push(phone);
     assert.deepEqual(await phone.evaluate(() => ({ focus: document.activeElement.id, open: !!document.querySelector('.pp-stats-extra.expanded'),
       text: document.getElementById('stats-toggle-btn').textContent, expanded: document.getElementById('stats-toggle-btn').getAttribute('aria-expanded') })),
-    { focus: 'stats-toggle-btn', open: true, text: 'less', expanded: 'true' }, 'the phone stats panel stays open and focused across a push');
+    { focus: 'stats-toggle-btn', open: true, text: 'Close stats', expanded: 'true' }, 'the phone stats panel stays open and focused across a push');
     await phone.close();
   }
 
@@ -187,14 +187,7 @@ try {
     assert.deepEqual(await page.evaluate(() => ({ expanded: document.getElementById('alffa-wrap').getAttribute('aria-expanded'), focus: document.activeElement.id })),
       { expanded: 'true', focus: 'alffa-wrap' }, 'a header redraw keeps the open state and the focus');
     assert.deepEqual(await egg('#alffa-wrap', 'Enter', '#alffa-video-popup'), { open: false, expanded: 'false' }, 'and closes it');
-    const quote = () => page.evaluate(() => ({ open: document.getElementById('strachey-tooltip').classList.contains('visible'), focus: document.activeElement.id,
-      expanded: document.getElementById('strachey-dots').getAttribute('aria-expanded') }));
-    assert.deepEqual(await egg('#strachey-dots', ' ', '#strachey-tooltip'), { open: true, expanded: 'true' }, 'Space opens the Strachey quote');
-    await page.focus('#strachey-tooltip-close'); await page.keyboard.press('Enter');
-    assert.deepEqual(await quote(), { open: false, focus: 'strachey-dots', expanded: 'false' }, 'its close button hands focus back');
-    await egg('#strachey-dots', ' ', '#strachey-tooltip');
-    await page.focus('#strachey-tooltip-close'); await page.keyboard.press('Escape');
-    assert.deepEqual(await quote(), { open: false, focus: 'strachey-dots', expanded: 'false' }, 'Escape closes it and hands focus back too');
+    assert.equal(await page.$eval('.pp-subtitle', e => getComputedStyle(e).display), 'none', 'secondary subtitle and its quote trigger are hidden in the compact masthead');
     assert.deepEqual(await egg('#footer .wheeler-quote-wrap', 'Enter', '#wheeler-video-popup'), { open: true, expanded: 'true' }, 'Enter opens the Wheeler video');
     await page.evaluate(() => renderFooter());
     assert.deepEqual(await page.evaluate(() => ({ expanded: document.querySelector('#footer .wheeler-quote-wrap').getAttribute('aria-expanded'), focus: document.activeElement.id })),
@@ -208,7 +201,7 @@ try {
     const page = await open('/live', { width: 375, height: 812 });
     assert.deepEqual(await page.evaluate(() => { var r = document.getElementById('stats-inline'); return [r.getAttribute('role'), r.getAttribute('aria-live'), r.getAttribute('aria-label')]; }),
       ['group', null, 'Project metrics'], 'the stats row is a named group, not a live region');
-    for (const state of ['more', 'less']) {
+    for (const state of ['All stats', 'Close stats']) {
       const ax = await page.accessibility.snapshot({ root: await page.$('#stats-toggle-btn'), interestingOnly: false });
       const text = await page.evaluate(() => document.getElementById('stats-toggle-btn').textContent);
       assert.equal(text, state);
@@ -259,7 +252,7 @@ try {
     await phone.close();
   }
   assert.deepEqual(errors, [], 'no page errors');
-  console.log('PASS spa a11y: contrast (footer, separator, ' + cognitive.length + ' feed rows, full palette, both themes), one Escape per modal (also from <body>), focus across a push, keyboard easter eggs (across redraws, Escape), stats group and toggle name, palette active descendant, menus without menu roles');
+  console.log('PASS spa a11y: contrast (footer, separator, ' + cognitive.length + ' feed rows, full palette, both themes), one Escape per modal (also from <body>), focus across a push, visible keyboard easter eggs (across redraws), stats group and toggle name, palette active descendant, menus without menu roles');
 } finally {
   await browser.close();
 }

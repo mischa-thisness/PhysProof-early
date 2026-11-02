@@ -294,7 +294,32 @@ function renderProgressSummary(data) {
     else if(review && review.annotation_status==='stale') { text+=' · proof review needs updating'; compact+=' · review pending'; }
   }
   var stamp=data && data.generated_at ? 'Snapshot updated '+poDate(data.generated_at) : 'Snapshot time unavailable';
-  return '<a class="pp-observatory-summary" href="/progress" data-progress-route="true" title="'+poEsc(stamp+' · '+detail)+'" aria-label="Progress: '+poEsc(text+' · '+stamp)+'"><strong>Progress</strong><span class="pp-summary-full">· '+poEsc(text)+'</span><span class="pp-summary-compact" aria-hidden="true">· '+poEsc(compact)+'</span></a>';
+  var events=typeof appData!=='undefined'&&appData?poArray(appData.events):[];
+  var types={strategy:'Next move',discovery:'Finding',insight:'Insight',pivot:'Route changed',counterexample:'Counterexample',stuck:'Open obstacle',milestone:'Milestone record',proved:'Closure record',calibration:'Reassessment',connection:'Connection',session_start:'Session opened',session_end:'Session recorded',build:'Build record',error:'Build report'};
+  var pulse=events.filter(function(e){return e&&types[e.type]&&!/<svg[\s>]/i.test(poText(e.message))&&Number.isFinite(Date.parse(e.timestamp||e.received_at))&&Date.parse(e.timestamp||e.received_at)<=Date.now()+30000;}).sort(function(a,b){return Date.parse(b.timestamp||b.received_at)-Date.parse(a.timestamp||a.received_at);})[0];
+  if(pulse&&latestRecord&&Date.parse(latestRecord.recorded_at)>Date.parse(pulse.timestamp||pulse.received_at)) pulse=null;
+  var pulseTime=pulse&&(pulse.timestamp||pulse.received_at);
+  var pulseText=pulse?poText(pulse.message||pulse.target).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').replace(/^Session\s+\d+\s*(?:strategy)?\s*[:—-]\s*/i,'').trim():'';
+  var label=pulse?'Recorded · '+types[pulse.type]:'Latest recorded';
+  var headline=pulseText||text;
+  var when=pulseTime||(latestRecord&&latestRecord.recorded_at);
+  var time=when&&Number.isFinite(Date.parse(when))?new Date(when):null;
+  var clock=time?time.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'}):'Time unavailable';
+  var shortClock=time?time.toLocaleString(undefined,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'No time';
+  var sid=pulse&&(pulse.session_id||pulse._scSession);
+  var outcome=latestRecord?'Outcome s'+poText(latestRecord.session_id)+' · '+poText(latestRecord.title):detail;
+  if(review&&review.annotation_status==='stale') outcome+=' · review pending';
+  if(PP_PROGRESS.error) outcome+=' · refresh failed';
+  var warnings=[];
+  if(PP_PROGRESS.error) warnings.push('Refresh failed');
+  if(latestRecord&&latestRecord.conflict) warnings.push('Conflicting accounts');
+  if(latestRecord&&latestRecord.evidence_valid===false) warnings.push('Evidence missing');
+  if(review&&review.annotation_status==='stale') warnings.push('Review pending');
+  else if(review&&review.annotation_status==='unavailable') warnings.push('Review status unknown');
+  if(!data&&PP_PROGRESS.phase!=='loading') warnings.push('Evidence unavailable');
+  var warning=warnings.length?'<span class="pp-latest-warning" title="'+poEsc(warnings.join(' · '))+'">'+poEsc(warnings[0])+(warnings.length>1?' +'+(warnings.length-1):'')+'</span>':'';
+  var full=label+(sid?' · s'+sid:'')+' · '+clock+' · '+headline+' · '+text+' · '+stamp+' · '+detail;
+  return '<div class="pp-progress-latest"><a class="pp-observatory-summary" href="/progress" data-progress-route="true" title="'+poEsc(full)+'" aria-label="Progress: '+poEsc(full)+'"><span class="pp-latest-meta"><strong>Progress latest</strong><span>'+poEsc(label+(sid?' · s'+sid:''))+'</span><time datetime="'+poEsc(time?time.toISOString():'')+'" title="'+poEsc(clock)+'"><span class="pp-time-full">'+poEsc(clock)+'</span><span class="pp-time-short">'+poEsc(shortClock)+'</span></time></span><span class="pp-latest-story"><span class="pp-latest-headline">'+poEsc(headline)+'</span>'+warning+'</span><span class="surface-sr-only">'+poEsc(outcome)+'</span></a></div>';
 }
 function poSessionActivity(data) {
   var items=poArray(data && data.session_activity && data.session_activity.items);
