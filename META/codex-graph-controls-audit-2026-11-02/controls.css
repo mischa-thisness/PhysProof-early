@@ -1,0 +1,24 @@
+/* Append after existing graph/responsive design rules. The parent owns the
+   shared stylesheet; this file is the integration recommendation. */
+.graph-controls { flex-direction:column; align-items:stretch; gap:6px; padding:6px 8px; flex:0 0 auto; }
+.graph-controls .graph-controls-primary { display:flex; align-items:center; flex-wrap:wrap; overflow:visible; gap:6px; width:100%; }
+.graph-control-select { display:flex; align-items:center; gap:5px; min-width:0; color:var(--text2); font-size:11px; }
+.graph-control-select > span,.graph-control-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--text3); }
+.graph-controls .graph-controls-primary > #graph-search { flex:1 1 150px!important; min-width:100px!important; width:0; padding:5px 8px; border:1px solid var(--border); border-radius:5px; background:var(--bg2); color:var(--text); }
+.graph-controls select { max-width:165px; padding:4px 6px; background:var(--bg2); color:var(--text); border:1px solid var(--border); }
+.graph-controls button { min-height:30px; white-space:nowrap; font:inherit; background:var(--bg2); color:var(--text2); border:1px solid var(--border); }
+.graph-controls-options[hidden] { display:none!important; }
+.graph-controls-options { display:flex; flex-wrap:wrap; gap:8px; padding-top:7px; border-top:1px solid var(--border); max-height:35vh; overflow-y:auto; }
+.graph-control-group { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.graph-control-note { font-size:11px; color:var(--text3); }
+.graph-controls #graph-search-count { font-size:11px; color:var(--text3); white-space:nowrap; }
+.graph-controls a { color:var(--cyan); padding:5px; font-size:12px; }
+@media (max-width:1023px) {
+  .graph-controls :is(button,select,input) { min-height:44px!important; }
+  .graph-controls .graph-controls-primary { gap:5px; }
+  .graph-controls-options { max-height:none; }
+  .graph-control-select { flex:1 1 auto!important; }
+  .graph-control-select select { flex:1; max-width:none; min-width:0; }
+  .graph-controls .graph-controls-primary > #graph-search { flex:1 1 calc(100% - 120px)!important; order:3; }
+  .graph-controls #graph-search-count { order:4; }
+}
