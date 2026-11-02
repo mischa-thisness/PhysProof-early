@@ -127,6 +127,19 @@ check('encoded Atlas links open the exact source node and unresolved links clear
   assert.match(slots.get('graph-node-link-notice').innerHTML, /not represented.*&lt;script>.*\/atlas/s);
 });
 
+check('background link resolution refreshes notices without replacing a newer selection', () => {
+  context.location.hash = '#node:Shared';
+  context.selectedNode = nodes[2];
+  context._tryOpenNodeFromHash(false);
+  assert.equal(context.selectedNode.id, 'c');
+  assert.match(slots.get('graph-node-link-notice').innerHTML, /several curated nodes/);
+  context.NODES = [nodes[0], nodes[2]];
+  context._tryOpenNodeFromHash(false);
+  assert.equal(context.selectedNode.id, 'c');
+  assert.equal(slots.get('graph-node-link-notice').innerHTML, '');
+  context.NODES = nodes;
+});
+
 check('coverage reports unique source modules, omitted modules and omitted import edges', () => {
   const graph = { modules: ['PhysProof.One.Shared', 'PhysProof.Two.Shared', 'PhysProof.Elsewhere.Hidden'], edges: [
     { from: 'PhysProof.One.Shared', to: 'PhysProof.Two.Shared' },
