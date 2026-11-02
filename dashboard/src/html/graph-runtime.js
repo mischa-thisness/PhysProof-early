@@ -1,6 +1,127 @@
 // Small, disposable indexes for the current SVG. Rebuilt only with the SVG,
 // so interaction never keeps references to an earlier layout or route.
 export const GRAPH_RUNTIME_JS = String.raw`
+// The SVG and compact list use one predicate and one lens inventory. A
+// filter dims cards in the SVG and removes rows from the list; the matching
+// set and count are identical in both representations.
+function graphNodeIsFrontier(node) {
+  return !!(node && (node.isFrontier || node.is_frontier || node.status === 'open' || node.status === 'ready' || node.status === 'stuck'));
+}
+function graphNodeMatchesControls(node) {
+  var filters = GRAPH_FILTERS || {};
+  if (filters.hideProved && node.status === 'done' && !(node.sorry > 0)) return false;
+  if (filters.onlyFrontier && !graphNodeIsFrontier(node)) return false;
+  if (filters.axiomOnly && !(node.axiom_count > 0)) return false;
+  var query = (GRAPH_SEARCH || '').trim().toLowerCase();
+  if (!query) return true;
+  return [node.label, node.id, node.file, node.cluster, node.ref].join(' ').toLowerCase().indexOf(query) >= 0;
+}
+function graphLensNodes() {
+  return (NODES || []).filter(function(node) { return _bandKeyForLens(GRAPH_LENS || 'phase', node) >= 0; });
+}
+function graphControlCounts() {
+  var nodes = graphLensNodes();
+  return { total: nodes.length, matches: nodes.filter(graphNodeMatchesControls).length };
+}
+function updateGraphControlCount() {
+  var el = document.getElementById('graph-search-count');
+  if (!el) return;
+  var counts = graphControlCounts();
+  var text = counts.matches + ' / ' + counts.total + ' nodes';
+  if (el.textContent !== text) el.textContent = text;
+  var options = document.getElementById('graph-options-toggle');
+  if (options) {
+    var enabled = ['hideProved','onlyFrontier','axiomOnly'].filter(function(k) { return !!GRAPH_FILTERS[k]; }).length
+      + ['criticalPath','contagion','sorryDeps','imports','pathway'].filter(function(k) { return !!GRAPH_OVERLAYS[k]; }).length;
+    options.textContent = 'Options' + (enabled ? ' · ' + enabled : '');
+  }
+}
+function refreshGraphList() {
+  var list = document.querySelector('.graph-list-view');
+  if (!list) return;
+  list.outerHTML = renderListView();
+  bindListViewHandlers();
+  renderGraphCoverage();
+  renderGraphNodeLinkNotice();
+}
+var _graphControlsOptionsOpen = false;
+function toggleGraphOptions() {
+  _graphControlsOptionsOpen = !_graphControlsOptionsOpen;
+  var panel = document.getElementById('graph-controls-options');
+  var button = document.getElementById('graph-options-toggle');
+  if (panel) panel.hidden = !_graphControlsOptionsOpen;
+  if (button) button.setAttribute('aria-expanded', String(_graphControlsOptionsOpen));
+}
+function resetGraphFilters() {
+  GRAPH_FILTERS = {};
+  GRAPH_SEARCH = '';
+  if (typeof _graphSearchTimer !== 'undefined' && _graphSearchTimer) clearTimeout(_graphSearchTimer);
+  _writeGraphStateToURL();
+  renderGraphControls();
+  _applyGraphFilterOpacity();
+  refreshGraphList();
+}
+function renderCompactGraphControls() {
+  var el = document.getElementById('graph-controls');
+  if (!el) return;
+  var active = document.activeElement;
+  var focusId = active && el.contains(active) ? active.id : '';
+  var selection = focusId === 'graph-search' ? [active.selectionStart, active.selectionEnd] : null;
+  function select(id, label, value, choices, handler) {
+    return '<label class="graph-control-select" for="' + id + '"><span>' + label + '</span><select id="' + id + '" onchange="' + handler + '(this.value)">'
+      + choices.map(function(choice) { return '<option value="' + choice[0] + '"' + (choice[0] === value ? ' selected' : '') + '>' + esc(choice[1]) + '</option>'; }).join('') + '</select></label>';
+  }
+  function toggle(id, label, on, action, title, extra) {
+    return '<button type="button" id="' + id + '" aria-pressed="' + !!on + '" onclick="' + action + '" title="' + esc(title) + '"' + (extra || '') + '>' + label + '</button>';
+  }
+  var lensChoices = [['phase','Phase'],['layer','Layer'],['track','Track'],['pillar','Pillar'],['cluster','Cluster'],['frontier','Frontier + context']];
+  var colorChoices = [['status','Status'],['kind','Declaration kind'],['trust','Axiom dependence'],['heat','Curated dependents'],['recency','Proof recency'],['grounding','Benchmark links']];
+  var html = '<div class="graph-controls-primary graph-controls-row">'
+    + select('graph-lens', 'Group', GRAPH_LENS, lensChoices, 'setGraphLens')
+    + select('graph-color', 'Color', GRAPH_COLOR_MODE, colorChoices, 'setGraphColorMode')
+    + '<input id="graph-search" type="search" placeholder="Search nodes, files, topics…" aria-label="Search graph nodes" value="' + esc(GRAPH_SEARCH || '') + '" oninput="onGraphSearchInput(this.value)">'
+    + '<span id="graph-search-count" role="status" aria-live="polite"></span>'
+    + '<button type="button" id="graph-options-toggle" aria-expanded="' + _graphControlsOptionsOpen + '" aria-controls="graph-controls-options" onclick="toggleGraphOptions()">Options</button>'
+    + '<button type="button" id="graph-filter-reset" onclick="resetGraphFilters()" title="Clear search and all node filters">Reset filters</button></div>'
+    + '<div id="graph-controls-options" class="graph-controls-options"' + (_graphControlsOptionsOpen ? '' : ' hidden') + '>'
+    + '<div class="graph-control-group" role="group" aria-label="Node filters"><span class="graph-control-label">Focus</span>';
+  var filters = [
+    ['hideProved','Fade completed','Fade records marked done with no local sorry tokens. This does not certify an axiom-free theorem.'],
+    ['onlyFrontier','Frontier','Show open, ready, stuck, and frontier-tagged records. Other SVG cards fade; list rows are filtered.'],
+    ['axiomOnly','Declares axioms','Show files declaring at least one axiom. This is local declaration data, not the full transitive axiom closure.']
+  ];
+  filters.forEach(function(f) {
+    html += toggle('graph-filter-' + f[0], f[1], GRAPH_FILTERS[f[0]], 'toggleGraphFilter(&#39;' + f[0] + '&#39;)', f[2], ' data-graph-filter="' + f[0] + '" data-label="' + f[1] + '"');
+  });
+  html += '<span class="graph-control-note">Filters combine; unmatched graph cards fade.</span></div>'
+    + '<div class="graph-control-group" role="group" aria-label="Connection overlays"><span class="graph-control-label">Edges</span>';
+  [
+    ['criticalPath','Milestones','toggleCriticalPath','Author-curated milestone storylines, not a computed critical path.'],
+    ['contagion','Audit propagation','toggleContagion','Recorded transitive audit propagation when available; otherwise one-hop curated neighbours. An empty overlay has no mapped affected edges.'],
+    ['sorryDeps','Curated links','toggleSorryDeps','Hand-authored conceptual blocks tags. These are not extracted Lean imports.'],
+    ['imports','Lean imports','toggleImports','Extracted Lean imports between represented modules. Coverage excludes source modules absent from this curated map.']
+  ].forEach(function(o) { html += toggle('graph-overlay-' + o[0], o[1], GRAPH_OVERLAYS[o[0]], o[2] + '()', o[3]); });
+  html += '</div><div class="graph-control-group" role="group" aria-label="Graph exploration"><span class="graph-control-label">Explore</span>'
+    + toggle('graph-spine-toggle','Bootstrap chain',window._bootstrapSpineOpen,'toggleBootstrapSpine()','Show the curated It-from-Bit to Yang-Mills chain.')
+    + toggle('graph-path-toggle','Trace a path',window._activeGeodesic,'toggleGeodesicBar()','Find a route through curated conceptual connections, with its direction and limits shown.')
+    + toggle('graph-timeline-toggle','Timeline',showTimeline,'toggleTimeline()','Show recorded proof events by session.')
+    + toggle('graph-motion-toggle','Motion',GRAPH_MOTION,'toggleGraphMotion()','Animate graph edges when visible. Reduced-motion preferences take precedence.')
+    + '<a href="/atlas">Proof Atlas ↗</a></div>';
+  html += select('graph-story', 'Story', GRAPH_OVERLAYS.pathway || '', [['','None']].concat(NAMED_PATHWAYS.map(function(p) { return [p.id,p.label]; })), 'setGraphPathway');
+  html += '</div>';
+  el.innerHTML = html;
+  updateGraphControlCount();
+  if (focusId) {
+    var next = document.getElementById(focusId);
+    if (next) {
+      next.focus({ preventScroll: true });
+      if (selection && typeof next.setSelectionRange === 'function' && selection[0] !== null) {
+        try { next.setSelectionRange(selection[0], selection[1]); } catch (_) {}
+      }
+    }
+  }
+}
+
 var _graphRuntime = null;
 var _graphMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
