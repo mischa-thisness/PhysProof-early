@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T15:41:19.997586",
+  "generated": "2026-11-02T16:16:32.648152",
   "stats": {
     "total": 9,
     "open": 8,
@@ -17079,9 +17079,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 28,
-      "last_attempt": "2026-10-20T14:00:28.193882",
-      "last_attempt_notes": "[partial] verification:rederivation: R4 re-derivation from Soundness.lean:574-675: self_verification_chain remains an honest sorry; its literal conclusion is degenerately satisfiable by bfEcho [BFInstruction.input, BFInstruction.output] (kernel-checked in self_verification_chain_conclusion_degenerate at line 667) because inp is existentially quantified inside the universal quantifier. Honest closure requires strengthening the statement to pin inp to godelEncode(env, decl, fuel) once finite-VEnv environments and RM simulation-correctness land.",
+      "attempts": 29,
+      "last_attempt": "2026-11-02T16:31:22.672599",
+      "last_attempt_notes": "[partial] verification:rederivation: Session 1031 R4 blocker re-derivation (unit 3/3): re-verified Soundness.lean:574-750 (self_verification_chain, bfEcho, bf_echo_reproduces_byte, self_verification_chain_conclusion_degenerate, no_injective_venv_byte_encoder). Both s803/s904/s920 degeneracies remain kernel-checked: (1) typeCheck is the constant .outOfFuel stub; (2) the inner existential \u2203 inp : List UInt8 allows bfEcho = [input, output] to reproduce any verdictByte uniformly (self_verification_chain_conclusion_degenerate, zero axioms); and (3) VEnv.defeqs : VDefEq -> Prop embeds Set (List UInt8) so no injective encoder VEnv -> List UInt8 exists at the current type (no_injective_venv_byte_encoder). Honest restatement requires RQ-3 (countable finite-VEnv environment type + real checker).",
       "tags": [
         "likely-bug"
       ],
@@ -17290,6 +17290,13 @@
           "result": "partial",
           "reason": "R4 re-derivation from Soundness.lean:574-675: self_verification_chain remains an honest sorry; its literal conclusion is degenerately satisfiable by bfEcho [BFInstruction.input, BFInstruction.output] (kernel-checked in self_verification_chain_conclusion_degenerate at line 667) because inp is existentially quantified inside the universal quantifier. Honest closure requires strengthening the statement to pin inp to godelEncode(env, decl, fuel) once finite-VEnv environments and RM simulation-correctness land.",
           "timestamp": "2026-10-20T14:00:28.193882"
+        },
+        {
+          "session": 1031,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "Session 1031 R4 blocker re-derivation (unit 3/3): re-verified Soundness.lean:574-750 (self_verification_chain, bfEcho, bf_echo_reproduces_byte, self_verification_chain_conclusion_degenerate, no_injective_venv_byte_encoder). Both s803/s904/s920 degeneracies remain kernel-checked: (1) typeCheck is the constant .outOfFuel stub; (2) the inner existential \u2203 inp : List UInt8 allows bfEcho = [input, output] to reproduce any verdictByte uniformly (self_verification_chain_conclusion_degenerate, zero axioms); and (3) VEnv.defeqs : VDefEq -> Prop embeds Set (List UInt8) so no injective encoder VEnv -> List UInt8 exists at the current type (no_injective_venv_byte_encoder). Honest restatement requires RQ-3 (countable finite-VEnv environment type + real checker).",
+          "timestamp": "2026-11-02T16:31:22.672599"
         }
       ],
       "proof_kind": "open",
@@ -17298,7 +17305,8 @@
       "proof_evidence_extra_axioms": [
         "PhysProof.Metatheory.IsDefEq",
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1031
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
@@ -38166,9 +38174,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 25,
-      "last_attempt": "2026-11-02T15:13:36.547501",
-      "last_attempt_notes": "[partial] Proved 8 pure-kernel complement-bulk and mutual-information theorems in Section 10 of GridIsoperimetry.lean (four_mul_card_compl_le_boundary_sq_of_everyLine, vonNeumannEntropy_le_quarter_log_boundary_sq_of_everyLine, four_mul_min_card_le_boundary_sq_of_noFullLine_or_everyLine, vonNeumannEntropy_le_quarter_log_boundary_sq_of_noFullLine_or_everyLine, mutualInformation_le_quarter_log_add_boundary_sq_of_noFullLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_noFullLine, mutualInformation_compl_right_le_two_colSupport_mul_log_boundary_of_noFullRow, mutualInformation_compl_right_le_two_rowSupport_mul_log_boundary_of_noFullCol): All 8 theorems proved sorry-free and assert_pure_kernel in GridIsoperimetry.lean; extends the factor-of-2 sharper quarter-log boundary-squared bound to regions meeting every row and column and to bipartite/complementary mutual information",
+      "attempts": 26,
+      "last_attempt": "2026-11-02T16:31:22.828264",
+      "last_attempt_notes": "[partial] decomposition: Session 1031 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-regime and phase-dichotomy theorems (mutualInformation_le_quarter_log_add_boundary_sq_of_everyLine, mutualInformation_le_quarter_log_add_boundary_sq_of_noFullLine_or_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_noFullLine_or_everyLine, card_compl_le_colSupport_mul_boundary_of_everyRow, vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow, card_compl_le_rowSupport_mul_boundary_of_everyCol, vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol). Named referent for uniform_area_law_unconditional remains s937-area-law-port-route (2D frustrated global-gap AGSP).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38390,6 +38398,13 @@
           "timestamp": "2026-11-02T15:13:36.547501",
           "lines_written": 125,
           "key_error": "Open target uniform_area_law_unconditional still requires 2D ground-state AGSP / approximate Markov / local-cut dilution for arbitrary regions beyond thin strips"
+        },
+        {
+          "session": 1031,
+          "strategy": "decomposition",
+          "result": "partial",
+          "reason": "Session 1031 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-regime and phase-dichotomy theorems (mutualInformation_le_quarter_log_add_boundary_sq_of_everyLine, mutualInformation_le_quarter_log_add_boundary_sq_of_noFullLine_or_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_noFullLine_or_everyLine, card_compl_le_colSupport_mul_boundary_of_everyRow, vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow, card_compl_le_rowSupport_mul_boundary_of_everyCol, vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol). Named referent for uniform_area_law_unconditional remains s937-area-law-port-route (2D frustrated global-gap AGSP).",
+          "timestamp": "2026-11-02T16:31:22.828264"
         }
       ],
       "proof_kind": "open",
@@ -38397,7 +38412,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1031,
+      "last_real_attempt_session": 1031
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

@@ -1047,9 +1047,12 @@ import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension
 import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension
 import PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation
 import PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero
+import PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction
+import PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget
 import PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost
 import PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError
 import PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls
+import PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment
 import PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection
 import PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability
 import PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer
