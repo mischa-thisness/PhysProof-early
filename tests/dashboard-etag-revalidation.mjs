@@ -3,11 +3,12 @@
 // so each route must answer a weak match with a 304. A 304 is only safe if
 // the ETag changes whenever the body could: for /api/state that means every
 // writer of a key it serves, including the sysmetrics ticks that deliberately
-// do not bump last-activity. Runs the real handlers over an in-memory KV.
-// No network.
+// do not bump last-activity. Uses an in-memory KV for dashboard data and the
+// production SQLite Durable Object in local Miniflare for live events.
 import assert from 'node:assert/strict';
 import { etagMatches } from '../dashboard/src/lib/http.js';
 import { handleApiRequest } from '../dashboard/src/api/routes.js';
+import { createLiveEventFixture } from './live-event-store.mjs';
 
 let passed = 0;
 function ok(name) { passed++; console.log('PASS ' + name); }
@@ -129,6 +130,9 @@ const seed = {
   'lean-file-index': JSON.stringify({ f: 1 }),
 };
 for (const [k, v] of Object.entries(seed)) stored.set(k, v);
+const liveEvents = await createLiveEventFixture(JSON.parse(seed.events));
+env.LIVE_EVENTS = liveEvents.namespace;
+try {
 const LIVE = '/api/state?include=sessions,events,sysmetrics';
 const LITE = LIVE + '&lite=1';
 async function stateTag(path) {
@@ -138,7 +142,8 @@ async function stateTag(path) {
 }
 
 // 3a. An unchanged state is a 304 for the weak tag, in both modes, and the
-// 304 reads only the stamps and the telemetry keys, never the bodies.
+// 304 reads the authoritative event snapshot and only small KV stamps and
+// telemetry keys, never the heavy dashboard bodies.
 for (const path of [LIVE, LITE]) {
   const { etag } = await stateTag(path);
   reads.length = 0;
@@ -221,8 +226,8 @@ await rotates('a universe-metrics push', async () => assert.equal((await request
 await rotates('a sync', async () => assert.equal((await request('/api/sync', { body: { sorry_db: { stats: { done: 651, total: 7 } }, git_hash: 'abcdef1' } })).status, 200));
 ok('/api/state: events, gauges, sysmetrics, sessions, universe-metrics and syncs all rotate the tag');
 
-// 3d. Each version stamp is written after the data it versions, so a reader
-// that sees the new stamp at the writing location sees the new data too.
+// 3d. Each compatibility stamp is written after the data it versions. KV's
+// propagation can still lag; live event versions now come from the DO.
 function after(stamp, keys) {
   // The first write of the stamp: an extra, earlier one is the bug.
   const at = puts.indexOf(stamp);
@@ -234,7 +239,8 @@ await request('/api/sync', { body: { sorry_db: { stats: { done: 652, total: 6 } 
 after('last-sync', ['current-state', 'history', 'universe-metrics', 'mathlib-imports', 'lean-file-index']);
 puts.length = 0;
 await request('/api/event', { body: ev('insight', 'another thought') });
-after('last-activity', ['events']);
+assert.deepEqual(puts, ['last-activity'], 'feed commits only a compatibility activity stamp to KV');
+assert.ok((await (await request('/api/events')).json()).some(e => e.message === 'another thought'));
 puts.length = 0;
 await request('/api/session', { body: { session_id: '1027', goal: 'g' } });
 after('last-activity', ['sessions']);
@@ -306,7 +312,7 @@ ok('/api/sync: a failed history append or data write still moves last-sync and r
 // stay valid indefinitely, or idle polls would lose their 304s.
 const realNow = Date.now;
 try {
-  const W = Date.parse('2026-11-01T00:00:00.000Z');
+  const W = realNow() + 86400000; // newer than the DO's real event timestamps
   stored.set('last-sync', T0);
   stored.set('last-activity', new Date(W).toISOString());
   const at = ms => { Date.now = () => W + ms; };
@@ -335,3 +341,4 @@ try {
 ok('/api/state: tags minted while the stamps settle expire 5 minutes after the write; settled tags do not');
 
 console.log('PASS dashboard ETag revalidation: ' + passed + ' cases');
+} finally { await liveEvents.dispose(); }

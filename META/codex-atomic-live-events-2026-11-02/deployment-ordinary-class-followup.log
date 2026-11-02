@@ -1,0 +1,10 @@
+$ node --check dashboard/esbuild.config.mjs
+exit=0
+$ node --check tests/dashboard-worker-memos.mjs
+exit=0
+$ node --check dashboard/src/index.js
+exit=0
+$ bash -n scripts/deploy-dashboard.sh
+exit=0
+$ git diff --check
+exit=0

@@ -1,0 +1,80 @@
+{
+  "created_at": "2026-11-02T21:26:23.622750+00:00",
+  "base": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "checks": [
+    {
+      "name": "bundle",
+      "command": "npm --prefix dashboard run build",
+      "exit_code": 0,
+      "log": "META/codex-atomic-live-events-2026-11-02/bundle-build.log",
+      "log_sha256": "09a170b0736dc10ec59613d3c78d97b1108c890800dd623f7aaab22e0ecead40"
+    },
+    {
+      "name": "memos",
+      "command": "node tests/dashboard-worker-memos.mjs",
+      "exit_code": 0,
+      "log": "META/codex-atomic-live-events-2026-11-02/bundle-memos.log",
+      "log_sha256": "e0bad58b2b057d3937305e744e57d4776a7a1dde2107722f0f45262ded7a044d"
+    },
+    {
+      "name": "local_browser",
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "log": "META/codex-atomic-live-events-2026-11-02/browser-local-final.log",
+      "log_sha256": "805625966cfe775054eb527ec93bb513e5a4efb071b06ca84b56b7296056e2fb"
+    },
+    {
+      "name": "production_baseline",
+      "command": "node tests/dashboard-smoke.js --url https://physproof.thisness.us --skip-server",
+      "exit_code": 0,
+      "log": "META/codex-atomic-live-events-2026-11-02/browser-production-baseline.log",
+      "log_sha256": "369b058922883eb2e5f54fe27f6cfac84258aa5df95d8032ef723bf4753b331c"
+    },
+    {
+      "name": "dashboard_suite",
+      "command": "make test-dashboard",
+      "exit_code": 0,
+      "log": "META/codex-atomic-live-events-2026-11-02/dashboard-suite-final.log",
+      "log_sha256": "d9e2deefa5cd038caee1c79be1b32bb28384b71471825a088fd4d266dccdf6cf"
+    }
+  ],
+  "bundle_sha256": "f7bea80d05db77a820dbf846c3293a1dd1ad69d4e7941575e229d147a70c3a55",
+  "bundle_bytes": 18595584,
+  "dependency_locks": {
+    "dashboard/package-lock.json": "9d2778c3b89ba2e0f58ca30f01c8863914606506774326e7253bd096e032e424",
+    "tests/package-lock.json": "cf054271f2160c6d1e2d2d85546ff4de76ebe97e7525ab76a056a69f9cab5e4d"
+  },
+  "actual_dependencies": {
+    "wrangler": "4.94.0",
+    "miniflare": "4.20260521.0",
+    "esbuild": "0.25.12",
+    "puppeteer": "23.11.1",
+    "node": "v26.12.1"
+  },
+  "installed_matches_lock": true,
+  "sources": {
+    "dashboard/src/api/event-store.js": "df5ee7c0763f3cbe647b46679a4a05c8a082aedf85107815dd1f32dfc475edd1",
+    "dashboard/src/api/event-client.js": "ca64bf666433c943ce4cbb3386aee23552fc1b0b5e2d9595fc2248302e13679f",
+    "dashboard/src/api/routes.js": "dc3f2548adfc3aa54001d7fef48b15e2082fb39623b3f569bcb56aba17406018",
+    "dashboard/src/index.js": "1a1e46dc4ca88f772b8c2d855c2ce30f739ddbefa0ee6933d171ea2ecf498c7f",
+    "dashboard/wrangler.toml": "dabd96e525be06360314e5643b7fca0eb7d3718b60ca97500fe5a5187b87ef27",
+    "scripts/dashboard-worker-metadata.py": "1e88aa1c43dae8fd21d8ad0563ebb6ba5003260ae4234e6f5f403a73a530503c",
+    "scripts/deploy-dashboard.sh": "b55c4672d11bc0979fd281a4b49f5aa6c2413aa36874997a26279a169fcd3a69",
+    "tests/live-event-store.mjs": "a2ba16bf002e098a06b2e429b100940f90f4b822364aac99c668e1d2e504b026",
+    "tests/live-event-metadata.py": "59c07ca7eb9270e327e73087839fd26e6b01ca3bb5fc004e7aeb1a5508554395",
+    "tests/session-continuity-api.mjs": "41e8a2b137f5642ec81ecffff539ad59fc6b9715e1be760030707b52c2d6d465",
+    "tests/dashboard-etag-revalidation.mjs": "09eb5972421f7ef7d63ac4649e281784a3525061cc63e26ac870c3ac31c3bcf9",
+    "tests/dashboard-api-headers.mjs": "d1a04cbf46ca17cb74c322935059a050c2618373776d96dc10c4e8aeeb50fa20",
+    "tests/deploy-verdict.py": "f57bf519a42d620c9acc5ca26ec3949adb86d615413153f697fc47eb72eca096",
+    "tests/spa-client-regressions.mjs": "db0cc409300670b5bd9f171446597e2e87b5d04d26c02fc9b92904aff0d718ca"
+  },
+  "limits": [
+    "Local Worker build used normal prebuild, with no deploy bypass.",
+    "Browser smoke uses mocked API/CDN responses and does not certify production data or event durability.",
+    "Real Durable Object tests are separately bound in runtime-final-validation.json.",
+    "Original broad suite failure retained in dashboard-suite.log; final suite passes after configuring its actual API fixture.",
+    "Pre-edit local browser baseline was not captured; the retained production baseline is a separate public shell observation.",
+    "Canonical generated source fingerprint is not included in the worker commit; see generated-input-disposition.json.",
+    "No clean Lean replay, production deployment, multi-Worker cutover or public durability assertion."
+  ]
+}

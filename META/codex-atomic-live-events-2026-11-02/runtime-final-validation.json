@@ -1,0 +1,200 @@
+{
+  "created_at": "2026-11-02T21:18:10.508080+00:00",
+  "base": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "cwd": "/home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof",
+  "node": "v26.12.1",
+  "installed_dependencies": {
+    "wrangler": "4.94.0",
+    "miniflare": "4.20260521.0",
+    "esbuild": "0.25.12"
+  },
+  "dependency_install": "Parent ran npm ci from dashboard/package-lock.json before these checks; earlier exploratory runs used Wrangler 4.85.0 and Miniflare 4.20260424.0 and are not lock-exact evidence.",
+  "source_sha256": {
+    "dashboard/src/api/event-store.js": "df5ee7c0763f3cbe647b46679a4a05c8a082aedf85107815dd1f32dfc475edd1",
+    "dashboard/src/api/event-client.js": "ca64bf666433c943ce4cbb3386aee23552fc1b0b5e2d9595fc2248302e13679f",
+    "dashboard/src/api/routes.js": "dc3f2548adfc3aa54001d7fef48b15e2082fb39623b3f569bcb56aba17406018",
+    "tests/live-event-store.mjs": "a2ba16bf002e098a06b2e429b100940f90f4b822364aac99c668e1d2e504b026",
+    "tests/session-continuity-api.mjs": "41e8a2b137f5642ec81ecffff539ad59fc6b9715e1be760030707b52c2d6d465",
+    "tests/dashboard-etag-revalidation.mjs": "09eb5972421f7ef7d63ac4649e281784a3525061cc63e26ac870c3ac31c3bcf9",
+    "tests/dashboard-api-headers.mjs": "d1a04cbf46ca17cb74c322935059a050c2618373776d96dc10c4e8aeeb50fa20",
+    "META/codex-atomic-live-events-2026-11-02/runtime-race-reproduction.mjs": "9aaf6a89c60d1ce075841fe8b780dcbcc4c213182d63cb8cd594d891841d91a5"
+  },
+  "checks": [
+    {
+      "name": "store",
+      "command": [
+        "node",
+        "tests/live-event-store.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 12.096,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-store.log",
+      "log_sha256": "8e0b5f6ae95c52d7658462557739fac4a1ed3c4a61b3f0b979b30d7f4c4c7243"
+    },
+    {
+      "name": "continuity",
+      "command": [
+        "node",
+        "tests/session-continuity-api.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 2.247,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-continuity.log",
+      "log_sha256": "e22c58da4d619861d85daccac69a76f0e806c47f0d46693607e410d6c97e3151"
+    },
+    {
+      "name": "etag",
+      "command": [
+        "node",
+        "tests/dashboard-etag-revalidation.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 3.528,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-etag.log",
+      "log_sha256": "2a5b0ed2e5f3ed7df414099b60346d78518d4669551dc0ae8e48006276bb4fd0"
+    },
+    {
+      "name": "headers",
+      "command": [
+        "node",
+        "tests/dashboard-api-headers.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.277,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-headers.log",
+      "log_sha256": "46e91cb7f2a646a9aa52729258b81d9af08bf6afef532f2a22bb91ebebecccf9"
+    },
+    {
+      "name": "race-before",
+      "command": [
+        "node",
+        "META/codex-atomic-live-events-2026-11-02/runtime-race-reproduction.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.193,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-race-before.log",
+      "log_sha256": "a5b088b6437a02d4e5936d43253953c9a9c0b0829c2e4cbfabbbf22d6ed5ccb3"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "dashboard/src/api/event-store.js",
+        "dashboard/src/api/event-client.js",
+        "dashboard/src/api/routes.js",
+        "tests/live-event-store.mjs",
+        "tests/session-continuity-api.mjs",
+        "tests/dashboard-etag-revalidation.mjs",
+        "tests/dashboard-api-headers.mjs",
+        "META/codex-atomic-live-events-2026-11-02/runtime-race-reproduction.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.021,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-diff-check.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-0",
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/api/event-store.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.046,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-1",
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/api/event-client.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.064,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-2",
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/api/routes.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.067,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-3",
+      "command": [
+        "node",
+        "--check",
+        "tests/live-event-store.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-3.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-4",
+      "command": [
+        "node",
+        "--check",
+        "tests/session-continuity-api.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.043,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-4.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-5",
+      "command": [
+        "node",
+        "--check",
+        "tests/dashboard-etag-revalidation.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.049,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-5.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-6",
+      "command": [
+        "node",
+        "--check",
+        "tests/dashboard-api-headers.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.056,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-6.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "syntax-7",
+      "command": [
+        "node",
+        "--check",
+        "META/codex-atomic-live-events-2026-11-02/runtime-race-reproduction.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.056,
+      "log": "META/codex-atomic-live-events-2026-11-02/runtime-final-syntax-7.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_unchanged_during_checks": true,
+  "evidence_scope": "Local production Durable Object SQLite runtime and API behavior only. No deployment, distributed cutover, live durability or recovery of a historical missing event is claimed.",
+  "architecture": "Plain exported HTTP-only Durable Object class receives ctx explicitly; no cloudflare:workers import or RPC base class. This preserves existing Node imports of the built Worker. Final test fixture bundles the production class without externals.",
+  "prior_attempt": "runtime-validation.json is the passing modern-base-class attempt on lock-exact dependencies, retained as historical evidence. This receipt reruns after the minimal HTTP class change."
+}

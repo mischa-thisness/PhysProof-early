@@ -1,0 +1,29 @@
+{
+  "file": "tests/dashboard-worker-memos.mjs",
+  "source_sha256": "d379b95a437e716bcf12a889a56dfe693fea9bcb2c9e693bc954696ca2d0d358",
+  "base": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/dashboard-worker-memos.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tests/dashboard-worker-memos.mjs"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "log": "META/codex-atomic-live-events-2026-11-02/deployment-memo-fixture.log",
+  "log_sha256": "35379c26f2fdd6a3bde75bac94c4bd629cbe3a875125598e9ff6f5428c33bde3",
+  "scope": "Node memoization fixture compatibility only. Rebundles the actual built Worker using esbuild; an exact-module plugin substitutes only cloudflare:workers DurableObject base class. Stub throws if instantiated. Original four memo assertion groups preserved. Production bundle is not regex-rewritten.",
+  "validation_limit": "Only syntax and diff checks performed here; parent will execute this fixture against the completed bundle after dependency installation. Durable Object storage behavior belongs to separate real Miniflare tests."
+}

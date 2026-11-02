@@ -1,0 +1,9 @@
+(node:570766) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/atomic-live-events-2026-11-02/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS oversized writes get one JSON 413 shape, with CORS, on every capped route
+PASS session 404s and the annotations 400 are application/json with CORS
+PASS unavailable live event storage returns JSON 503 with CORS and no cache
+PASS /api/paper HTML carries the site security headers; its JSON 404 is unchanged
+PASS dashboard API headers: 4 cases

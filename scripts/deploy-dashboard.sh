@@ -195,10 +195,20 @@ SMOKE_PORT="${PHYSPROOF_SMOKE_PORT:-8788}"
 SMOKE_WRANGLER_PID=""
 CF_HEADERS_FILE=""
 PROBE_BODY=""
+WORKER_METADATA_DIR=""
 deploy_cleanup() {
     if [ -n "$SMOKE_WRANGLER_PID" ]; then kill "$SMOKE_WRANGLER_PID" 2>/dev/null || true; fi
     if [ -n "$CF_HEADERS_FILE" ]; then rm -f "$CF_HEADERS_FILE"; fi
     if [ -n "$PROBE_BODY" ]; then rm -f "$PROBE_BODY"; fi
+    if [ -n "$WORKER_METADATA_DIR" ]; then
+        local metadata_target_dir
+        for metadata_target_dir in "$WORKER_METADATA_DIR"/*; do
+            [ -d "$metadata_target_dir" ] || continue
+            rm -f "$metadata_target_dir/settings.json" "$metadata_target_dir/service.json" "$metadata_target_dir/metadata.json"
+            rmdir "$metadata_target_dir" 2>/dev/null || true
+        done
+        rmdir "$WORKER_METADATA_DIR" 2>/dev/null || true
+    fi
 }
 trap deploy_cleanup EXIT
 
@@ -568,6 +578,46 @@ if ! echo "$PREFLIGHT" | python3 -c "import json,sys; d=json.load(sys.stdin); sy
     echo "  If it came from the cache file, update or delete it so 1Password is re-read: $CRED_FILE"
     exit 1
 fi
+
+# Read deployment state before any upload. /settings carries the bindings;
+# service metadata carries the applied migration tag (the /settings schema
+# does not). A failed/malformed read is never interpreted as an empty tag.
+# Keep response bodies and the secret-bearing multipart metadata off stdout.
+WORKER_METADATA_DIR=$(umask 077 && mktemp -d /tmp/physproof-worker-metadata-XXXXXX)
+prepare_worker_metadata() {
+    local target="$1"
+    case "$target" in
+        ""|*[!a-zA-Z0-9_-]*) echo "  ❌ Invalid Worker deployment target"; return 1 ;;
+    esac
+    local target_dir="$WORKER_METADATA_DIR/$target"
+    mkdir -p "$target_dir" || return 1
+    if ! curl -fsS --connect-timeout 10 --max-time 30 -H @"$CF_HEADERS_FILE" \
+        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${target}/settings" \
+        -o "$target_dir/settings.json"; then
+        echo "  ❌ Could not read Worker settings; upload blocked"
+        return 1
+    fi
+    if ! curl -fsS --connect-timeout 10 --max-time 30 -H @"$CF_HEADERS_FILE" \
+        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/services/${target}" \
+        -o "$target_dir/service.json"; then
+        echo "  ❌ Could not read Worker migration state; upload blocked"
+        return 1
+    fi
+    CF_ANALYTICS_TOKEN="$CF_ANALYTICS_TOKEN" python3 "$PROJECT_DIR/scripts/dashboard-worker-metadata.py" \
+        --worker "$target" --primary "$WORKER_NAME" --kv-namespace "$KV_NAMESPACE_ID" \
+        --compatibility-date "2025-12-01" \
+        --settings "$target_dir/settings.json" --service "$target_dir/service.json" \
+        --output "$target_dir/metadata.json"
+}
+# Validate every public writer before the first upload. Keep each result so
+# neither primary nor extra uploads can accidentally use another target's state.
+for PREFLIGHT_WORKER in "$WORKER_NAME" ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
+    if ! prepare_worker_metadata "$PREFLIGHT_WORKER"; then
+        echo "  ❌ Worker metadata preflight failed — nothing uploaded."
+        exit 1
+    fi
+done
+
 kv_put_file() {
     local key="$1"
     local file="$2"
@@ -668,32 +718,13 @@ echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 # "--http1.1 --limit-rate 400k" in .env on a link that resets a 7 MB burst
 # (the Mac satellite: exit 56/92 at 0 bytes unpaced, 200 OK paced). Empty by
 # default, so legion is unchanged. Word-split on purpose.
-# Optional analytics secret binding, built here rather than inline: a
-# `${CF_ANALYTICS_TOKEN:+...}` expansion inside the heredoc ended at the
-# binding object's own closing brace, so an EMPTY token left a stray `}` and the
-# API answered 10021 "invalid character '}' after array element" (s902; never
-# seen on legion, where the token is always present).
-ANALYTICS_BINDING_JSON=""
-if [ -n "$CF_ANALYTICS_TOKEN" ]; then
-    ANALYTICS_BINDING_JSON=",{\"name\":\"CF_ANALYTICS_TOKEN\",\"type\":\"secret_text\",\"text\":\"${CF_ANALYTICS_TOKEN}\"}"
-fi
+# The structured helper preserves existing bindings/secrets and adds the
+# primary SQLite namespace only when its validated migration tag is absent.
 DEPLOY_RESPONSE=$(curl -s ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
     "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${WORKER_NAME}" \
     -H @"$CF_HEADERS_FILE" \
-    -F "metadata=@-;type=application/json;filename=metadata.json" <<METADATA \
+    -F "metadata=@${WORKER_METADATA_DIR}/${WORKER_NAME}/metadata.json;type=application/json;filename=metadata.json" \
     -F "script=@${WORKER_FILE};type=application/javascript+module;filename=index.js"
-{
-  "main_module": "index.js",
-  "bindings": [
-    {
-      "name": "PHYSPROOF",
-      "type": "kv_namespace",
-      "namespace_id": "${KV_NAMESPACE_ID}"
-    }${ANALYTICS_BINDING_JSON}
-  ],
-  "compatibility_date": "2025-12-01"
-}
-METADATA
 )
 
 if echo "$DEPLOY_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)" 2>/dev/null; then
@@ -711,39 +742,30 @@ fi
 # directive) because nothing here re-uploaded it. The merged Worker already
 # dispatches on that hostname (isArgonHost in src/index.js), so the same
 # script and bindings are pushed to every name in PHYSPROOF_EXTRA_WORKERS.
-# A failure here is reported, not fatal: the primary site is already live.
+# A failure here is recorded while the remaining verification continues, then
+# makes the final verdict fail: an old event writer cannot complete the cutover.
 EXTRA_WORKERS_FAILED=""
 for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
     [ -n "$EXTRA_WORKER" ] || continue
+    # One namespace owns all events. An extra Worker gets an external binding
+    # to WORKER_NAME, never a local SQLite creation migration.
     echo "-> Deploying the same bundle to extra Worker $EXTRA_WORKER..."
     # The `|| ...` after the command substitution is load-bearing: under
     # `set -e` a curl transport failure (exit 7/28/56/92; the s902 comment above
     # documents 56/92 on this very upload from the Mac satellite) would otherwise
     # abort the script here, after the primary Worker is live and before the KV
     # data sync and the verification layers. A transport failure must take the
-    # warning branch below like an HTTP-level failure does.
+    # recorded-failure branch below like an HTTP-level failure does.
     EXTRA_RESPONSE=$(curl -sS ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
         "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${EXTRA_WORKER}" \
         -H @"$CF_HEADERS_FILE" \
-        -F "metadata=@-;type=application/json;filename=metadata.json" <<EXTRA_METADATA \
+        -F "metadata=@${WORKER_METADATA_DIR}/${EXTRA_WORKER}/metadata.json;type=application/json;filename=metadata.json" \
         -F "script=@${WORKER_FILE};type=application/javascript+module;filename=index.js"
-{
-  "main_module": "index.js",
-  "bindings": [
-    {
-      "name": "PHYSPROOF",
-      "type": "kv_namespace",
-      "namespace_id": "${KV_NAMESPACE_ID}"
-    }${ANALYTICS_BINDING_JSON}
-  ],
-  "compatibility_date": "2025-12-01"
-}
-EXTRA_METADATA
 ) || EXTRA_RESPONSE="{\"success\":false,\"errors\":[{\"message\":\"curl exit $?\"}]}"
     if echo "$EXTRA_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)" 2>/dev/null; then
         echo "   ✅ $EXTRA_WORKER updated"
     else
-        echo "   ⚠ $EXTRA_WORKER upload failed (primary deploy unaffected):"
+        echo "   ❌ $EXTRA_WORKER upload failed (live-event namespace cutover incomplete):"
         echo "$EXTRA_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get('errors',[]),indent=2))" 2>/dev/null | head -5 || echo "$EXTRA_RESPONSE" | head -c 300
         EXTRA_WORKERS_FAILED="$EXTRA_WORKERS_FAILED $EXTRA_WORKER"
     fi
@@ -1348,8 +1370,9 @@ fi
 # END HEADER FRESHNESS GATE
 
 # ── Final verdict — gates the exit code ──
-# These only warn (a stale index, a side hostname or a skipped syntax check is
-# not a broken site), but a clean "verified and live" line used to hide them.
+# A stale index, missing shell or skipped syntax check only warns, but a clean
+# "verified and live" line used to hide them. An extra Worker upload failure
+# is a hard failure: an old event writer may still use KV instead of the DO.
 # Name them on the verdict line itself. Layer 1 stays off it by design: its
 # misses are expected during edge propagation, and Layer 3 checks the same
 # markers and gates.
@@ -1367,7 +1390,13 @@ DEPLOY_WARNINGS=""
 SITE_CHECKS_OK=true
 [ "${CODE_CHECKS_OK:-true}" = true ] && [ "${LAYER4_ROUTES_OK:-true}" = true ] && [ "${LAYER5_OK:-true}" = true ] \
     || SITE_CHECKS_OK=false
-if [ "$PROD_OK" = true ] && [ -n "$DEPLOY_WARNINGS" ]; then
+if [ -n "${EXTRA_WORKERS_FAILED:-}" ]; then
+    echo "-> ❌ POST-DEPLOY VERIFICATION FAILED: live-event namespace cutover incomplete"
+    echo "   Extra Worker upload failed:${EXTRA_WORKERS_FAILED}. An old writer may still use the legacy store."
+    echo "   Quiesce event writers, repair the extra upload, then reconcile any legacy-only events before resuming."
+    [ -z "${DATA_FAILURES:-}" ] || echo "   Data publication failed too: ${DATA_FAILURES#; }"
+    exit 2
+elif [ "$PROD_OK" = true ] && [ -n "$DEPLOY_WARNINGS" ]; then
     echo "-> ⚠ Dashboard verified and live at https://${DOMAIN}/, with warnings: ${DEPLOY_WARNINGS#; }"
 elif [ "$PROD_OK" = true ]; then
     echo "-> ✅ Dashboard verified and live at https://${DOMAIN}/"

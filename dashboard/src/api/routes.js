@@ -5,6 +5,7 @@ import { corsHeaders, checkAuth } from './cors.js';
 import { defaultState } from '../lib/constants.js';
 import { handleAtlasApi } from './atlas.js';
 import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from '../lib/http.js';
+import { appendLiveEvent, readLiveEventSnapshot, eventIdentityFingerprint, liveEventsUnavailable } from './event-client.js';
 
 // A body served with a content ETag, or a 304 when the client already holds
 // it. headers must carry the ETag. etagMatches compares weakly: Cloudflare
@@ -247,18 +248,6 @@ function supportedContinuity(report) {
     && (report.events === undefined || (Array.isArray(report.events) && report.events.length <= 4000 && report.events.every(e => continuityEvent(e))))
     && Array.isArray(report.warnings) && report.warnings.every(w => continuityObject(w) && continuityText(w.code) && continuityText(w.message) && Array.isArray(w.record_ids) && w.record_ids.every(continuityId));
 }
-function eventIdentityValue(event) {
-  const canonical = value => Array.isArray(value) ? value.map(canonical) : continuityObject(value)
-    ? Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical(value[k])])) : value;
-  const original = Object.fromEntries(Object.entries(event).filter(([key]) => !['received_at', '_identity_sha256'].includes(key)));
-  return JSON.stringify(canonical(original));
-}
-async function eventIdentityFingerprint(event) {
-  const bytes = new TextEncoder().encode(eventIdentityValue(event));
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-}
-
 // Read-only data endpoints can be cached briefly. The dashboard polls every 5-30 s
 // and data only changes when push-dashboard.sh writes to KV; a 10 s public cache
 // with stale-while-revalidate keeps repeat fetches cheap without staleness ever
@@ -330,6 +319,13 @@ export async function handleApiRequest(request, env, path, url) {
         const wantSessions = include.includes("sessions");
         const wantEvents = include.includes("events");
         const wantSysmetrics = include.includes("sysmetrics");
+        // Read one coherent snapshot before the conditional request check.
+        // A KV last-activity stamp cannot version strongly consistent events.
+        let eventSnapshot = null;
+        if (wantEvents) {
+          try { eventSnapshot = await readLiveEventSnapshot(env); }
+          catch { return liveEventsUnavailable(apiHeaders); }
+        }
         // LITE poll mode (mobile-audit perf): the high-frequency poll loop only
         // needs the things that change on event/telemetry cadence — the event
         // stream + gauges. The heavy, sync-cadence blobs (state.sorry_db ~2 MB,
@@ -347,8 +343,8 @@ export async function handleApiRequest(request, env, path, url) {
         // - Version stamps. last-sync covers every key /api/sync writes
         //   (state, history, universe-metrics, mathlib-imports,
         //   lean-file-index) and is written after them. last-activity covers
-        //   events, sessions and POSTed universe-metrics; each of those
-        //   handlers bumps it after its own write (audit 2026-06-10).
+        //   sessions and POSTed universe-metrics. Events have a revision from
+        //   the same DO transaction as their snapshot, independent of KV.
         // - Content. The telemetry keys (context-usage, usage-limits,
         //   sysmetrics, session-vitals, inverter-state) are served in both
         //   modes and are small (the 60-sample sysmetrics ring is ~80 KB), and
@@ -358,8 +354,8 @@ export async function handleApiRequest(request, env, path, url) {
         //   badge, which ages the newest sysmetrics sample against the client
         //   clock, shows what a 200 would have shown.
         // include= and the lite flag are folded in so selections don't collide.
-        // Only these keys are read before the If-None-Match check: a 304 must
-        // not pay for the events, sessions or ~3 MB state it never builds.
+        // The event snapshot and these small keys precede the conditional
+        // check; a 304 still avoids sessions and the ~3 MB state payload.
         // Stamps have millisecond resolution, and KV propagates keys
         // independently (an edge caches a value for about a minute), so a
         // second write in the same millisecond, or a distant edge pairing a
@@ -373,7 +369,7 @@ export async function handleApiRequest(request, env, path, url) {
         // after the last write. The mark bounds the HTTP cache only: a client
         // that keeps a mixed body in memory and polls lite never sees it, so
         // the SPA checks the full body's stamps itself (fetchData).
-        const [lastSync, lastActivity, ...telemetryText] = await Promise.all([
+        const [lastSync, kvLastActivity, ...telemetryText] = await Promise.all([
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
           env.PHYSPROOF.get("context-usage", "text"),
@@ -382,11 +378,15 @@ export async function handleApiRequest(request, env, path, url) {
           env.PHYSPROOF.get("session-vitals", "text"),
           env.PHYSPROOF.get("inverter-state", "text"),
         ]);
+        const eventActivity = eventSnapshot?.lastActivity;
+        const lastActivity = eventActivity && (!Number.isFinite(Date.parse(kvLastActivity)) || Date.parse(eventActivity) > Date.parse(kvLastActivity))
+          ? eventActivity : kvLastActivity;
         // A missing or unparseable stamp is NaN, which counts as long settled.
         const newestStamp = Math.max(Date.parse(lastSync) || 0, Date.parse(lastActivity) || 0);
         const settling = Date.now() - newestStamp < 300000;
         // Length-prefixed, so no two telemetry tuples share an ETag input.
         const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include + (lite ? '|lite' : '')
+          + (eventSnapshot ? '|event-revision:' + eventSnapshot.revision : '')
           + (settling ? '|settling' : '')
           + telemetryText.map(t => t === null ? '|' : '|' + t.length + ':' + t).join('');
         const etag = '"s' + (etagBase.length) + '-' + fnv1aHex(etagBase) + '"';
@@ -401,7 +401,7 @@ export async function handleApiRequest(request, env, path, url) {
           // Lite body: only the fast-changing data + a sessions signature so the
           // client can detect a new session push and trigger a full refetch.
           const [events, sessionsMeta] = await Promise.all([
-            wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
+            Promise.resolve(eventSnapshot?.events || null),
             env.PHYSPROOF.get("sessions", "json"),
           ]);
           const safeEvents = events || [];
@@ -425,7 +425,7 @@ export async function handleApiRequest(request, env, path, url) {
           env.PHYSPROOF.get("current-state", "json"),
           wantSessions ? env.PHYSPROOF.get("sessions", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("history", "json"),
-          wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
+          Promise.resolve(eventSnapshot?.events || null),
           env.PHYSPROOF.get("universe-metrics", "json"),
           env.PHYSPROOF.get("mathlib-imports", "json"),
           env.PHYSPROOF.get("lean-file-index", "json"),
@@ -585,42 +585,23 @@ export async function handleApiRequest(request, env, path, url) {
           } catch (e) { /* ignore parse errors */ }
           return Response.json({ ok: true }, { headers: apiHeaders });
         }
-        // Normal events: dedup via hash set (O(1) lookup instead of O(n) scan)
-        // Session 614: ring raised 500 → 1000 so the thinking-stream isn't
-        // aged out by lakebuild/pipeline_step volume (at the old 66% scaffold
-        // ratio a 500-event ring held only ~150 cognitive events).
-        //
-        // KNOWN LIMITATION (audit 2026-06-10): this get → push → put on a
-        // shared KV key is a non-atomic read-modify-write. Workers KV has no
-        // transactions and is last-write-wins, so two emits landing inside
-        // the same window each read the same ring and one overwrites the
-        // other's append — under exactly the parallel-session load the
-        // 120/min budget was raised for, feed events can be silently lost.
-        // The same lost-update class affects the "sysmetrics" ring above and
-        // the /api/sync "history" append below. A real fix means serializing
-        // appends in a Durable Object (or per-event keys + a list-based
-        // reader); until then treat the feed as best-effort and prefer
-        // batching client-side emits.
-        const events = await env.PHYSPROOF.get("events", "json") || [];
-        if (event.event_id) {
-          const existing = events.find(e => e.event_id === event.event_id);
-          if (existing) {
-            const originalFingerprint = existing._identity_sha256 || await eventIdentityFingerprint(existing);
-            if (originalFingerprint !== event._identity_sha256) return Response.json({ error: "event_id already identifies different content" }, { status: 409, headers: apiHeaders });
-            return Response.json({ ok: true, duplicate: true }, { headers: apiHeaders });
-          }
+        // The DO commits identity checks, append, retention and revision in
+        // one transaction. KV is not a fallback writer when the binding fails.
+        let result;
+        try { result = await appendLiveEvent(env, event); }
+        catch { return liveEventsUnavailable(apiHeaders); }
+        if (result.status === 200 && !result.body.duplicate) {
+          // Compatibility stamp for readers not requesting events. Event-bearing
+          // responses use the DO's own timestamp/revision even if this fails.
+          try { await env.PHYSPROOF.put("last-activity", event.received_at); } catch { /* event is already durably committed */ }
         }
-        const eventKey = e => e.event_id ? 'id:' + e.event_id : 'legacy:' + (e.session_id || '') + '|' + e.type + '|' + e.target + '|' + e.message;
-        const dedupKey = eventKey(event);
-        const recentKeys = new Set(events.slice(-500).map(eventKey));
-        if (!recentKeys.has(dedupKey)) events.push(event);
-        await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-1000)));
-        await env.PHYSPROOF.put("last-activity", event.received_at);
-        return Response.json({ ok: true }, { headers: apiHeaders });
+        return Response.json(result.body, { status: result.status, headers: apiHeaders });
       }
 
       if (path === "/api/events") {
-        const events = await env.PHYSPROOF.get("events", "json") || [];
+        let events;
+        try { events = (await readLiveEventSnapshot(env)).events; }
+        catch { return liveEventsUnavailable(apiHeaders); }
         // clampInt: a non-numeric limit used to yield slice(NaN) → slice(0),
         // returning the ENTIRE ring instead of the default 50.
         const limit = clampInt(url.searchParams.get("limit"), 50, 1, 1000);

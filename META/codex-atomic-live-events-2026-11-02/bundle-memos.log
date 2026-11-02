@@ -1,0 +1,5 @@
+PASS og:description parses current-state once per sync (300 s bound), and failures memoise nothing
+PASS /atlas and /story hash once per memo and revalidate weak tags to 304
+PASS bundled validation and openai-math JSON are served byte-identical on every request
+PASS paper download routes are unchanged and unknown paths under them still 404
+PASS dashboard worker memos: 4 cases

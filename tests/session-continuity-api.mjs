@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import { handleApiRequest } from '../dashboard/src/api/routes.js';
+import { createLiveEventFixture } from './live-event-store.mjs';
 
 const stored = new Map(); let writes = 0;
 const env = { SYNC_KEY: 'test-only', PHYSPROOF: {
   async put(k, v) { writes++; stored.set(k, v); },
   async get(k, type) { const v = stored.get(k); return type === 'json' && v ? JSON.parse(v) : v || null; },
 } };
+const liveEvents = await createLiveEventFixture();
+env.LIVE_EVENTS = liveEvents.namespace;
+try {
 async function request(path, body, key = 'test-only') {
   const url = new URL(path, 'https://example.test');
   const init = body === undefined ? {} : { method: 'POST', headers: { 'X-Sync-Key': key }, body: JSON.stringify(body) };
@@ -36,9 +40,9 @@ stored.set('session-continuity','{corrupt');assert.equal((await request('/api/se
 const event={event_id:'event-one',session_id:'916',investigation_id:'continuity',agent:'codex',type:'note',target:'same',message:'Observed state',timestamp:'2026-10-04T21:00:00Z'};
 assert.equal((await request('/api/event',event)).status,200);
 assert.equal((await request('/api/event',event)).status,200);
-assert.equal(JSON.parse(stored.get('events')).length,1,'retry keeps one event by stable ID');
+assert.equal((await (await request('/api/events')).json()).length,1,'retry keeps one event by stable ID');
 assert.equal((await request('/api/event',{...event,event_id:'event-two',session_id:'917'})).status,200);
-assert.equal(JSON.parse(stored.get('events')).length,2,'same text in different explicit events is not deduplicated');
+assert.equal((await (await request('/api/events')).json()).length,2,'same text in different explicit events is not deduplicated');
 const before=writes;assert.equal((await request('/api/event',{...event,message:'Different content'})).status,409);
 assert.equal(writes,before,'identity conflict never overwrites an event');
 for (const [label, original, changed] of [
@@ -64,3 +68,4 @@ for(const bad of [{...event,event_id:'invalid-number',message:42},{...event,even
   assert.equal(writes,before);
 }
 console.log('PASS continuity API: missing/invalid reports, nested safe evidence, pre-write validation, legacy preservation, stable IDs and identity conflicts');
+} finally { await liveEvents.dispose(); }
