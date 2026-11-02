@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:48:48.166044+00:00",
+  "generated": "2026-11-02T22:16:06.060033+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2345,7 +2345,11 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarTimeWidthClustering": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity": "kernel-pure",
@@ -2671,9 +2675,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1117,
-    "modules": 1117,
-    "import_edges": 2323,
+    "files_scanned": 1121,
+    "modules": 1121,
+    "import_edges": 2328,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2692,7 +2696,7 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1034,
+      "kernel-pure": 1038,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },

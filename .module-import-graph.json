@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T21:41:55.661527+00:00",
+  "generated": "2026-11-02T22:43:48.494371+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -797,6 +797,9 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability",
     "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
@@ -7067,6 +7070,18 @@
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation"
     },
@@ -10424,12 +10439,12 @@
     }
   ],
   "stats": {
-    "node_count": 1118,
-    "edge_count": 2325,
+    "node_count": 1121,
+    "edge_count": 2328,
     "external_count": 608,
-    "total_bytes": 33770585,
-    "avg_bytes_per_module": 30206.2,
-    "root_count": 172,
+    "total_bytes": 33817771,
+    "avg_bytes_per_module": 30167.5,
+    "root_count": 174,
     "leaf_count": 58,
     "max_fan_in": 365,
     "max_fan_out": 88,
@@ -10446,7 +10461,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 328,
+      "Physics": 331,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -10906,7 +10921,9 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
-    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T21:42:05.587584+00:00",
+  "generated": "2026-11-02T22:43:57.413988+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2115,6 +2115,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply le_csInf (errorSet_nonempty m hm D K hK n)   rintro e \u27e8B, hB, rfl\u27e9   apply (div_le_iff\u2080 hA).mpr   have hn : 8 \u2264 (n : \u211d) + 8 := by     have := Nat.cas"
+    },
+    {
+      "name": "bestError_lower_bound_of_target_perturbation",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean",
+      "line": 93,
+      "unused": [
+        "hfloor"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := bestError_sub_le m hm D E K hK n   linarith"
     },
     {
       "name": "bfMultiStep_bfMoveL",
@@ -6318,10 +6330,10 @@
     }
   ],
   "stats": {
-    "total_findings": 513,
+    "total_findings": 514,
     "findings_with_3plus": 22,
     "high_confidence": 18,
-    "low_confidence": 495,
+    "low_confidence": 496,
     "high_confidence_3plus": 3
   }
 }

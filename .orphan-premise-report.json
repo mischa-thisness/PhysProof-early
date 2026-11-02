@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:48:47.448716+00:00",
+  "generated": "2026-11-02T22:16:02.455962+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -1016,6 +1016,64 @@
         }
       ],
       "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (hne : vacuumCovariance m hm A D \u2260 0) (herror : Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) "
+    },
+    {
+      "name": "PhysProof.FreeScalarTubeApproximationError.bestError_lower_bound_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 172,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (hA : 0 < \u2016(A : Op m hm)\u2016) (K : \u211d) (hK : 0 \u2264 K) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : (\u2016vacuumCovariance m hm A D\u2016 - C * \u2016(A : Op m hm"
+    },
+    {
+      "name": "PhysProof.FreeScalarTubeApproximationError.eventually_bestError_pos_of_weighted_budget",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 200,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (hne : vacuumCovariance m hm A D \u2260 0) (K : \u2115 \u2192 \u211d) (hK : \u2200 n, 0 \u2264 K n) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (hbudget : Tendsto (fun n => K n * R"
     },
     {
       "name": "PhysProof.FreeScalarUniformCovarianceTransfer.uniform_covariance_of_bounded",
@@ -5260,22 +5318,22 @@
       "is_opaque_prop": false
     },
     {
+      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+      "base": "BoundedCovarianceEstimate",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+      "consumer_count": 10,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
       "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
       "base": "HorizontalLiftOdeExistenceProperty",
       "state": "unsuppliable",
       "defined_kind": "def",
       "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1029",
       "consumer_count": 9,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
-      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-      "base": "BoundedCovarianceEstimate",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-      "consumer_count": 8,
       "producer_count": 0,
       "is_opaque_prop": false
     },
@@ -5702,7 +5760,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 15790,
+    "total_occurrences": 15819,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -5711,11 +5769,11 @@
       ],
       [
         "Set",
-        984
+        985
       ],
       [
         "Finset",
-        877
+        901
       ],
       [
         "List",
@@ -5747,7 +5805,7 @@
       ],
       [
         "NormedAddCommGroup",
-        377
+        378
       ],
       [
         "EuclideanSpace",
@@ -5759,7 +5817,7 @@
       ],
       [
         "InnerProductSpace",
-        339
+        340
       ],
       [
         "Measure",
@@ -5829,12 +5887,12 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8316,
+    "total_occurrences": 8369,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1225
+        1226
       ],
       [
         "E",
@@ -5846,7 +5904,7 @@
       ],
       [
         "State",
-        253
+        262
       ],
       [
         "Site",
@@ -5870,7 +5928,7 @@
       ],
       [
         "regionAlgebra",
-        160
+        163
       ],
       [
         "Space",
@@ -5941,16 +5999,16 @@
         72
       ],
       [
+        "ScalarFockSpace",
+        69
+      ],
+      [
         "OneParticleSpace",
         68
       ],
       [
         "SpecialUnitaryGroup",
         67
-      ],
-      [
-        "S2",
-        64
       ]
     ]
   },
@@ -6011,29 +6069,29 @@
     ]
   },
   "stats": {
-    "files_scanned": 1117,
-    "declarations_parsed": 35367,
+    "files_scanned": 1121,
+    "declarations_parsed": 35461,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7320,
+    "definition_sites": 7325,
     "producer_symbols": 1996,
-    "theorems_with_premises": 14056,
+    "theorems_with_premises": 14110,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8316,
+    "data_alias_premises_skipped": 8369,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
-    "findings_total": 132,
+    "findings_total": 134,
     "by_tier": {
-      "unreachable_theorem": 43,
+      "unreachable_theorem": 45,
       "premise_currently_unsuppliable": 67,
       "instance_premise_no_instance": 22
     },
     "by_severity": {
-      "high": 43,
+      "high": 45,
       "medium": 67,
       "low": 22
     },
-    "closed_unreachable": 43,
+    "closed_unreachable": 45,
     "done_and_unreachable": 6
   }
 }

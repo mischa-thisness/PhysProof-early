@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "infimum_without_optimizer",
+  "message": "Source audit found a real interface gap: the actual local algebra uses operator-norm closure, while available closed bounded-orbit machinery needs a von Neumann algebra and a separating vector. No concrete bridge is established here. Our stability proof works directly with every feasible trial and the infimum, so it needs neither an attained optimum nor a silent change of algebra.",
+  "timestamp": "2026-11-02T21:46:19.335152+00:00",
+  "git_hash": "2cb0de8a1",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Continuous ramps can approach a discontinuous step in mean-square error without a continuous function attaining that zero error.",
+  "analogy_conf": 87,
+  "analogy_breaks": "The ramp example illustrates the generic closure distinction; it is not a proved nonattainment claim for the actual free-scalar local algebra.",
+  "event_id": "68c11920-c404-4c85-9c92-e495e3f2fe55",
+  "session_id": "1029",
+  "investigation_id": "codex-tube-error-stability-2026-11-02",
+  "agent": "Codex tube error stability worker",
+  "attribution": "explicit"
+}

@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-02T20:44:24.549530+00:00",
- "lean_max_mtime": 1793651763.7000813,
- "scanned": 65769,
- "pure": 65199,
+ "generated": "2026-11-02T22:14:35.917417+00:00",
+ "lean_max_mtime": 1793657533.8348653,
+ "scanned": 65885,
+ "pure": 65315,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -802,7 +802,11 @@
    "PhysProof.Physics.QFT.FreeField.FreeScalarTimeWidthClustering",
    "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost",
+   "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing",
+   "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
+   "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection",
+   "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability",
    "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
    "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
    "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
@@ -1127,7 +1131,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 65769,
+  "declarations": 65885,
   "complete": true
  },
  "impure": {
@@ -9353,8 +9357,24 @@
    "pure": 9,
    "impure": 0
   },
+  "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError": {
+   "pure": 28,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing": {
    "pure": 84,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls": {
+   "pure": 25,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection": {
+   "pure": 32,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability": {
+   "pure": 13,
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer": {
@@ -9962,7 +9982,7 @@
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 161,
+   "pure": 179,
    "impure": 0
   },
   "PhysProof.Targets.HolographicEntropy": {
@@ -10646,8 +10666,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793651794.4471612,
+ "olean_max_mtime": 1793657601.2304752,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "6e0c303d9b74f3aac1a5a941d2c5ff3dbb71a9ef850dd3f767870c134ab408d4",
- "census_id": "258962e8028f1e10f0adfa6c8e57ef78b1b6e3dd73928daaec3984afe06c895d"
+ "binding_sha256": "bf0949f1aa83f67792d9a2a129409eda1851806145ebe8902b4273a7c3e772ea",
+ "census_id": "23c8a26b3af3c143c72621b34193ac11eaaca94509366e99bf828e68c50fb3dd"
 }

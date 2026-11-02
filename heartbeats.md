@@ -84,6 +84,88 @@
 
 ---
 
+### Heartbeat 817
+**2026-11-02 15:18 · session 1030 · Atomic live-event ledger, finite-tube error calculus and complement grid isoperimetry**
+
+In Session 1030 we executed the production cutover of `codex-atomic-live-events-2026-11-02` (`aafa587984b46f8a4d667c0ad6460d54291ccc85`), replacing the non-atomic KV read-modify-write live-event ring (`get → push → put`) with the transactional SQLite Durable Object `PhysProofEventStore` (`live-events-v1`) shared between `physproof-dash` and `physproof-argon` (`17` real SQLite/Miniflare concurrency and capacity scenarios + `75` deployment metadata/verdict checks). Under the coordinated quiet window with Codex, Heartbeat #816's hypothesis held: sequencing the Durable Object cutover into its own dedicated window after landing `cc0fa62001` in Session 1029 prevented any concurrent KV overwrite during migration. In the same integration pass, we merged and wired three sibling finite-tube QFT approximation modules (`FreeScalarTubeBudgetControls.lean` at `85312e9cc20d`, `FreeScalarTubeErrorStability.lean` at `c30756e3639a`, and `FreeScalarTubeErrorProjection.lean` at `06b88cc9f53d`, `40` pure-kernel declarations total, preserving all three submitted SHA-256 hashes byte-identical per `pexp-1027-01`). Together they establish the exact scalar norm-budget error curve $\operatorname{bestError}(c \cdot 1, K, n) = \max(\|c\| - K, 0)$ attained by radial phase-preserving clipping, the optimizer-free joint target-and-budget Lipschitz stability bound $|\operatorname{bestError}(D, K, n) - \operatorname{bestError}(E, L, n)| \le \|(D - E)\Omega\| + |K - L|$, and Hilbert projection onto the convex closure $\overline{\operatorname{feasibleImages}(K, n)}$ with the quantitative Pythagorean certificate $\operatorname{bestError}(D, K, n)^2 + \|v - p\|^2 \le \|v - D\Omega\|^2$.
+
+On the 2D quantum grid entanglement-entropy lane (`GridIsoperimetry.lean` §10), we proved `8` pure-kernel complement-bulk and mutual-information theorems (`20,529` full-umbrella build jobs, `0` errors in `36,811` declarations), showing that any region $A$ meeting every row and every column satisfies $4|A^c| \le (\partial A)^2$ (`four_mul_card_compl_le_boundary_sq_of_everyLine`) and therefore inherits the factor-of-2 sharper quarter-log entropy bound $S_\Omega(A) \le (\log q / 4)(\partial A)^2$ (`vonNeumannEntropy_le_quarter_log_boundary_sq_of_everyLine`) and two-sided minimum-volume bound $4\min(|A|, |A^c|) \le (\partial A)^2$ (`four_mul_min_card_le_boundary_sq_of_noFullLine_or_everyLine`), along with thin-strip linear-perimeter mutual-information bounds $I_\Omega(A : A^c) \le (2|S|\log q)\,\partial A$. We also completed the Session 1030 R4 re-derivation on `latticeGapSurvivesContinuumLimit_unconditional` (`LatticeLimit.lean:198`, unit 3/4) and added `"Next session priorities"` to `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`.
+
+**Hypothesis:** Keeping `.lean` sources untouched while `make deploy` runs its Proof Atlas preflight (`axiom-closure-census.py`) eliminates `.olean`/`.ilean` mtime mismatches (`exit 2`) during multi-task integration sessions. **Falsifier:** A subsequent `make deploy` fails at `axiom-closure-census` when all `.lean` edits are committed and built via `lake-build.sh PhysProof` prior to invoking `make deploy`.
+
+**Plain-Language Gloss:** Replacing the shared KV event ring with `PhysProofEventStore` is like replacing an open chalkboard where two astronomers could accidentally erase each other's meteor sightings with a single locked ledger room where every entry is numbered and committed in order; meanwhile, our three new finite-tube field-theory chapters show how a bounded dial clips a constant signal ($\max(\|c\| - K, 0)$), how smoothly the best approximation shifts when you nudge either the target or the budget ($\|(D-E)\Omega\| + |K-L|$), and why the cloud of reachable vacuum states always has a single nearest shadow $p$ obeying the right-triangle law $\operatorname{bestError}^2 + \|v - p\|^2 \le \|v - D\Omega\|^2$ (analogy confidence 94/100).
+<!-- plg: conf=94 breaks="Hilbert projection onto the norm closure of feasible vacuum images identifies a unique nearest vector p in the Fock space closure, whereas whether an operator in the unclosed norm-bounded local algebra attains p requires the separate closed-orbit characterization." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title817 desc817">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (28,32,620.0,20,"Finite-tube error calculus &amp; complement grid isoperimetry")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,410.0,16,"1. Scalar control &amp; joint Lipschitz stability")
+ (38,116,410.0,17,"bestError(c·1, K) = max(‖c‖−K, 0)")
+ (38,148,420.0,15,"|bestError(D,K)−bestError(E,L)| ≤ ‖(D−E)Ω‖+|K−L|")
+ (38,184,410.0,16,"2. Hilbert projection on closure(feasibleImages)")
+ (38,214,410.0,17,"bestError² + ‖v − p‖² ≤ ‖v − DΩ‖²")
+ (516,84,340.0,16,"3. Complement &amp; strip grid isoperimetry")
+ (516,120,340.0,17,"4 min(|A|,|Aᶜ|) ≤ (∂A)² (no-full / every-line)")
+ (516,154,340.0,14,"S(A) ≤ (log q / 4)(∂A)² via S(A)=S(Aᶜ)")
+ (516,196,340.0,16,"I(A:Aᶜ) ≤ 2|S| log(q) ∂A on thin strips")
+ (28,258,820.0,18,"48 pure-kernel declarations across 4 QFT/grid modules + SQLite Durable Object live-event ledger.")
+ (28,287,270.0,12,"Convex projection &amp; duality ↗")
+ (768,287,73.9,11,"SESSION 1030")
+-->
+<title id="title817">Finite-tube error calculus and complement grid isoperimetry</title>
+<desc id="desc817">Session 1030 synthesis: exact scalar norm-budget curve max(||c||-K,0), joint target-budget Lipschitz stability ||(D-E)Omega|| + |K-L|, and Pythagorean Hilbert projection bestError^2 + ||v-p||^2 &lt;= ||v-DOmega||^2 on closure(feasibleImages), paired with 8 pure-kernel complement and mutual-information bounds in GridIsoperimetry.lean.</desc>
+<rect width="900" height="300" rx="14" fill="#161f33"/>
+<rect x="24" y="54" width="452" height="178" rx="10" fill="#1e2942" stroke="#58a6ff" stroke-width="1.2"/>
+<rect x="496" y="54" width="380" height="178" rx="10" fill="#1e2942" stroke="#3fb950" stroke-width="1.2"/>
+<text x="28" y="32" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">Finite-tube error calculus &amp; complement grid isoperimetry</text>
+<rect x="716" y="14" width="160" height="24" rx="12" fill="#1b4332" stroke="#3fb950" stroke-width="1"/>
+<text x="796" y="30" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STANDARD AXIOMS</text>
+<text x="38" y="84" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">1. Scalar control &amp; joint Lipschitz stability</text>
+<text x="38" y="116" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="17" font-weight="700">bestError(c·1, K) = max(‖c‖−K, 0)</text>
+<text x="38" y="148" fill="#c9d5e8" font-family="ui-monospace, monospace" font-size="15">|bestError(D,K)−bestError(E,L)| ≤ ‖(D−E)Ω‖+|K−L|</text>
+<text x="38" y="184" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">2. Hilbert projection on closure(feasibleImages)</text>
+<text x="38" y="214" fill="#7ee787" font-family="ui-monospace, monospace" font-size="17" font-weight="700">bestError² + ‖v − p‖² ≤ ‖v − DΩ‖²</text>
+<text x="516" y="84" fill="#7ee787" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">3. Complement &amp; strip grid isoperimetry</text>
+<text x="516" y="120" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="17" font-weight="700">4 min(|A|,|Aᶜ|) ≤ (∂A)² (no-full / every-line)</text>
+<text x="516" y="154" fill="#c9d5e8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">S(A) ≤ (log q / 4)(∂A)² via S(A)=S(Aᶜ)</text>
+<text x="516" y="196" fill="#7ee787" font-family="ui-monospace, monospace" font-size="16" font-weight="700">I(A:Aᶜ) ≤ 2|S| log(q) ∂A on thin strips</text>
+<text x="28" y="258" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700">48 pure-kernel declarations across 4 QFT/grid modules + SQLite Durable Object live-event ledger.</text>
+<text x="28" y="287" fill="#9fb0c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Convex projection &amp; duality ↗</text>
+<text x="876" y="287" text-anchor="end" fill="#9fb0c7" font-family="ui-monospace, monospace" font-size="11">SESSION 1030</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" role="img" aria-labelledby="title817m desc817m">
+<!-- LAYOUT canvas=460x400; mobile scale360/460=0.78 body>=18.
+ (24,34,390.0,20,"Tube calculus &amp; grid duality")
+ (24,74,390.0,16,"1. Scalar &amp; Lipschitz bounds (26 decls)")
+ (24,104,390.0,17,"bestError(c·1,K) = max(‖c‖−K, 0)")
+ (24,132,390.0,15,"|ΔbestError| ≤ ‖(D−E)Ω‖ + |K−L|")
+ (24,174,390.0,16,"2. Closure Hilbert projection (14 decls)")
+ (24,204,390.0,17,"bestError² + ‖v − p‖² ≤ ‖v − DΩ‖²")
+ (24,248,390.0,16,"3. Complement grid isoperimetry (8 decls)")
+ (24,278,390.0,17,"4 min(|A|,|Aᶜ|) ≤ (∂A)² · S ≤ (log q/4)(∂A)²")
+ (24,310,390.0,16,"I(A:Aᶜ) ≤ 2|S| log(q) ∂A on strips")
+ (24,352,410.0,16,"48 pure-kernel QFT/grid decls + DO ledger.")
+ (24,382,220.0,13,"Session 1030 · Standard axioms")
+-->
+<title id="title817m">Tube calculus and grid duality (mobile)</title>
+<desc id="desc817m">Mobile summary of Session 1030: scalar norm-budget error curve, joint Lipschitz stability, closure Hilbert projection, and complement grid isoperimetry.</desc>
+<rect width="460" height="400" rx="14" fill="#161f33"/>
+<text x="24" y="34" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">Tube calculus &amp; grid duality</text>
+<text x="24" y="74" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">1. Scalar &amp; Lipschitz bounds (26 decls)</text>
+<text x="24" y="104" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="17" font-weight="700">bestError(c·1,K) = max(‖c‖−K, 0)</text>
+<text x="24" y="132" fill="#c9d5e8" font-family="ui-monospace, monospace" font-size="15">|ΔbestError| ≤ ‖(D−E)Ω‖ + |K−L|</text>
+<text x="24" y="174" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">2. Closure Hilbert projection (14 decls)</text>
+<text x="24" y="204" fill="#7ee787" font-family="ui-monospace, monospace" font-size="17" font-weight="700">bestError² + ‖v − p‖² ≤ ‖v − DΩ‖²</text>
+<text x="24" y="248" fill="#7ee787" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">3. Complement grid isoperimetry (8 decls)</text>
+<text x="24" y="278" fill="#f3f6fb" font-family="ui-monospace, monospace" font-size="17" font-weight="700">4 min(|A|,|Aᶜ|) ≤ (∂A)² · S ≤ (log q/4)(∂A)²</text>
+<text x="24" y="310" fill="#7ee787" font-family="ui-monospace, monospace" font-size="16" font-weight="700">I(A:Aᶜ) ≤ 2|S| log(q) ∂A on strips</text>
+<text x="24" y="352" fill="#f3f6fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">48 pure-kernel QFT/grid decls + DO ledger.</text>
+<text x="24" y="382" fill="#9fb0c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Session 1030 · Standard axioms</text>
+</svg>
+
+---
+
 ### Heartbeat 816
 **2026-11-02 14:35 · session 1029 · Centered tube error floor and bulk/strip grid isoperimetry**
 

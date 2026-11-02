@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-02T21:24:18.153173+00:00",
-  "source_revision": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+  "generated_at": "2026-11-02T22:28:17.490056+00:00",
+  "source_revision": "90212e185b870a658ecffa44623209dac5aa2a69",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1028-tube-norm-necessity-and-registry-closeout",
-        "session_id": "1028",
-        "title": "Session 1028 — Pointwise exponential norm-growth necessity and registry close-out",
-        "outcome": "Closed codex-tube-approximation-cost-2026-11-02 in the coordination registry (state: released, disposition: integrated at origin_main: ad6d26d9d) and notified codex via seat mailbox; verified release-final-acceptance-2026-11-01 remains active (evidence: []). Proved 5 new pure-kernel theorems in FreeScalarFiniteTubeCovarianceReduction.lean (subrate_budget_tendsto_zero, pointwise_weighted_norm_lower_bound_of_bounded_estimate, pointwise_exp_norm_lower_bound_of_bounded_estimate, half_covariance_exp_norm_lower_bound_of_bounded_estimate, and eventually_exp_norm_lower_bound_of_bounded_estimate) while preserving FreeScalarTubeApproximationCost.lean byte-identical (SHA-256 cae2cfb48268a7bd2299f9603b33e0729fc7b54ca18ac8f521980deaf45d9ff7). Completed Session 1028 R4 blocker re-derivation on horizontalLift_unique (Connection.lean:1620, Attempt #19) and logged a source-verification correction (Attempt #23) clarifying that GridAreaLaw.uniform_area_law_unconditional is the 2D square-grid quantum entanglement-entropy area law (with quadratic boundary law proved in GridIsoperimetry.lean).",
+        "id": "session-1030-atomic-live-events-and-tube-error-calculus",
+        "session_id": "1030",
+        "title": "Session 1030 — Atomic live-event Durable Object cutover, finite-tube error calculus (budget controls, stability, Hilbert projection) and complement grid isoperimetry",
+        "outcome": "Integrated and deployed codex-atomic-live-events-2026-11-02 (aafa587984b46f8a4d667c0ad6460d54291ccc85, SQLite Durable Object PhysProofEventStore across physproof-dash and physproof-argon), merged and wired three finite-tube QFT approximation modules (FreeScalarTubeBudgetControls.lean at 85312e9cc20d, FreeScalarTubeErrorStability.lean at c30756e3639a, and FreeScalarTubeErrorProjection.lean at 06b88cc9f53d, 40 pure-kernel declarations, all 3 SHA-256 hashes preserved byte-identical per pexp-1027-01), proved 8 pure-kernel complement-bulk and mutual-information theorems in GridIsoperimetry.lean (Section 10, Attempt #25 on uniform_area_law_unconditional), added 'Next session priorities' to NEXT_STEP_HEADINGS in scripts/journal_utils.py, and completed the Session 1030 R4 re-derivation on latticeGapSurvivesContinuumLimit_unconditional (LatticeLimit.lean:198, Attempt #35).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-02T20:40:18.583835Z",
-        "record_path": "JOURNAL/continuity/session-1028-tube-norm-necessity-and-registry-closeout.json",
-        "investigation_id": "s1028-tube-norm-necessity-and-registry-closeout-2026-11-02",
+        "recorded_at": "2026-11-02T22:17:30Z",
+        "record_path": "JOURNAL/continuity/session-1030-atomic-live-events-and-tube-error-calculus.json",
+        "investigation_id": "codex-atomic-live-events-2026-11-02",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1028",
+    "latest_session": "1030",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+      "to_revision": "90212e185b870a658ecffa44623209dac5aa2a69",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+          "to_revision": "90212e185b870a658ecffa44623209dac5aa2a69",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "4cee15d68151a8a7290cf94b5095858c4ecca05b",
+      "revision": "90212e185b870a658ecffa44623209dac5aa2a69",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "562a5f3912cf2c8ff6394e10e84d6eafd975f21474ae62b6e1f043376034e52d"
+      "fingerprint": "3c744e141536cffdb782bd721c854a1c32fe03510fe0a05803477ead045126ed"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-02T18:38:04Z",
-      "detail": "Environment replay: CLEAN (1117 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint 9a8724a36476, current ad927cbfa124).",
+      "detail": "Environment replay: CLEAN (1117 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint 9a8724a36476, current 76e0256b27be).",
       "fingerprint": "9a8724a364760194ba72d9b1b8d00b8673d754c16d3a639f042a115fdd846294",
-      "current_fingerprint": "ad927cbfa124095e2f882e5524631a6a6ebb43b6b49b488761bec062e521b46b"
+      "current_fingerprint": "76e0256b27be8f0b02713556606469948ca40a0ed6d9aa34b13612a27679e4be"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-02T21:16:45.262446+00:00",
+      "recorded_at": "2026-11-02T22:13:22.226484+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1597,11 +1597,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1118,
+      "modules_measured": 1122,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15556
+      "excluded_unresolved_consumers": 15634
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1621,
+    "review_lag_commits": 1634,
     "fingerprints": {
-      "lean_sources": "562a5f3912cf2c8ff6394e10e84d6eafd975f21474ae62b6e1f043376034e52d",
-      "census": "1b4dc5e9b370ef616c44eff4843b1563ae21978d19b2111f9e59772169c92f2e",
+      "lean_sources": "3c744e141536cffdb782bd721c854a1c32fe03510fe0a05803477ead045126ed",
+      "census": "9ce99bd1400e788b6d4496854f0221c5fb824a116ba77c5377c5ccbbe794ed94",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

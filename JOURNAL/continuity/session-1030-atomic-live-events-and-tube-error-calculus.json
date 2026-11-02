@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "session-1030-atomic-live-events-and-tube-error-calculus",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1030",
+  "investigation_id": "codex-atomic-live-events-2026-11-02",
+  "investigation_ids": [
+    "codex-atomic-live-events-2026-11-02",
+    "codex-tube-budget-controls-2026-11-02",
+    "codex-tube-error-stability-2026-11-02",
+    "codex-tube-error-projection-2026-11-02",
+    "gemini-grid-isoperimetry-complement-mi-2026-11-02"
+  ],
+  "title": "Session 1030 — Atomic live-event Durable Object cutover, finite-tube error calculus (budget controls, stability, Hilbert projection) and complement grid isoperimetry",
+  "outcome": "Integrated and deployed codex-atomic-live-events-2026-11-02 (aafa587984b46f8a4d667c0ad6460d54291ccc85, SQLite Durable Object PhysProofEventStore across physproof-dash and physproof-argon), merged and wired three finite-tube QFT approximation modules (FreeScalarTubeBudgetControls.lean at 85312e9cc20d, FreeScalarTubeErrorStability.lean at c30756e3639a, and FreeScalarTubeErrorProjection.lean at 06b88cc9f53d, 40 pure-kernel declarations, all 3 SHA-256 hashes preserved byte-identical per pexp-1027-01), proved 8 pure-kernel complement-bulk and mutual-information theorems in GridIsoperimetry.lean (Section 10, Attempt #25 on uniform_area_law_unconditional), added 'Next session priorities' to NEXT_STEP_HEADINGS in scripts/journal_utils.py, and completed the Session 1030 R4 re-derivation on latticeGapSurvivesContinuumLimit_unconditional (LatticeLimit.lean:198, Attempt #35).",
+  "changes": [
+    "dashboard/src/api/event-store.js, dashboard/src/api/event-client.js, dashboard/src/api/routes.js, scripts/dashboard-worker-metadata.py, scripts/deploy-dashboard.sh + META/codex-atomic-live-events-2026-11-02/: merged aafa587984b46f8a4d667c0ad6460d54291ccc85 and deployed the shared SQLite Durable Object namespace across physproof-dash and physproof-argon.",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean, FreeScalarTubeErrorStability.lean, FreeScalarTubeErrorProjection.lean + PhysProof.lean: merged 85312e9cc20df06929c47e68a04c47d1457bd83b, c30756e3639a0f19755452d66efd54fd02fdd748, and 06b88cc9f53d7c40fe810c05301e5f1fb6cf18a5 (40 pure-kernel declarations total) and wired all three into PhysProof.lean (20,529 build jobs, 0 errors).",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved four_mul_card_compl_le_boundary_sq_of_everyLine, vonNeumannEntropy_le_quarter_log_boundary_sq_of_everyLine, four_mul_min_card_le_boundary_sq_of_noFullLine_or_everyLine, vonNeumannEntropy_le_quarter_log_boundary_sq_of_noFullLine_or_everyLine, mutualInformation_le_quarter_log_add_boundary_sq_of_noFullLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_noFullLine, mutualInformation_compl_right_le_two_colSupport_mul_log_boundary_of_noFullRow, and mutualInformation_compl_right_le_two_rowSupport_mul_log_boundary_of_noFullCol (all assert_pure_kernel).",
+    "scripts/journal_utils.py, tests/test-next-priority.py: added 'Next session priorities' and 'Next session's priorities' to NEXT_STEP_HEADINGS and verified sessions 1027 and 1029 in RealCorpus.",
+    "JOURNAL/session-1030.md, JOURNAL/session-1030.svg, JOURNAL/session-1030.mobile.svg, heartbeats.md: authored Session 1030 journal, desktop/mobile SVGs (0 strict warnings), and Heartbeat #817."
+  ],
+  "uncertainty": "Whether the feasible vacuum-image set feasibleImages m hm K n is already norm-closed in ScalarFockSpace m hm for finite-tube Segal algebras, or requires the explicitly conditional attainment equivalence in codex-tube-error-attainment-2026-11-02.",
+  "next_decision": "Review and integrate codex-tube-error-attainment-2026-11-02 (FreeScalarTubeErrorAttainment.lean) in Session 1031, complete R4 re-derivation unit 4/4 on wilsonLoop_area_law_unconditional, and extend the finite-tube projection/stability bridge.",
+  "evidence": [
+    {
+      "label": "SQLite Durable Object live-event store implementation",
+      "path": "dashboard/src/api/event-store.js"
+    },
+    {
+      "label": "Exact scalar norm-budget error curve and phase-preserving radial optimizer",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean"
+    },
+    {
+      "label": "Joint target and budget Lipschitz stability of bestError",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean"
+    },
+    {
+      "label": "Hilbert projection and Pythagorean stability bound on closure(feasibleImages)",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean"
+    },
+    {
+      "label": "Complement every-line and mutual-information bounds in GridIsoperimetry.lean",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1030 narrative journal",
+      "path": "JOURNAL/session-1030.md"
+    }
+  ],
+  "recorded_at": "2026-11-02T22:17:30Z"
+}

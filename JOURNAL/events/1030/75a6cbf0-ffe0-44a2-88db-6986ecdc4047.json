@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "joint_error_stability",
+  "message": "Sharp joint stability now checks: changing the target vacuum vector by delta and the norm budget by epsilon changes bestError by at most delta+epsilon. Both coefficient-one bounds have concrete sharpness controls. Worker c30756e is integrated locally; 13 named purity guards pass. The proof compares feasible trials and infima, so no optimizer or clustering premise is needed.",
+  "timestamp": "2026-11-02T22:42:01.975193+00:00",
+  "git_hash": "90212e185",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Moving the target and changing the available radius have separate, additive effects on distance.",
+  "analogy_conf": 90,
+  "analogy_breaks": "Budgets are nonnegative, the tube index is fixed, and operator norm is not physical energy. Integration/publication remain separate.",
+  "event_id": "75a6cbf0-ffe0-44a2-88db-6986ecdc4047",
+  "session_id": "1030",
+  "investigation_id": "codex-tube-error-stability-2026-11-02",
+  "agent": "Codex tube error stability worker",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T14:40:51.312645",
+  "generated": "2026-11-02T15:41:21.654108",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45598,6 +45598,31 @@
       "type": "discovery",
       "context": "exact_scalar_budget_curve",
       "description": "Checked control: bestError(cI,K,n)=max(|c|-K,0), with an explicit local optimizer preserving complex phase. All 13 purity guards and eight examples pass in the new leaf. Scalar targets have zero connected covariance, yet positive low-budget error: resource shortage and covariance obstruction are dis"
+    },
+    {
+      "type": "discovery",
+      "context": "stable_error_floor",
+      "description": "The target-stability checkpoint now checks: changing the target vacuum vector by delta changes bestError by at most delta. A positive floor survives perturbations smaller than its margin; identical vacuum images give identical errors even for different operators. Ten exports pass purity guards at so"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1030",
+      "description": "session 1030: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-1030",
+      "description": "Session 1030 strategy: (1) execute first-cutover merge and multi-worker Cloudflare deployment for codex-atomic-live-events-2026-11-02 (aafa587984b4, transactional SQLite Durable Object live-event store), reconcile archived s1028-s1030 events against /api/events, and release the Codex emission hold; "
+    },
+    {
+      "type": "discovery",
+      "context": "FeasibleImagesMetricProjection",
+      "description": "In FreeScalarTubeErrorProjection.lean, optimalTubeApproximationError m hm K T n D equals the metric infDist from D to feasibleImages m hm K n := (tubeInclusion n) '' closedBall 0 K, and positive gap \u03b5 > 0 is equivalent to disjointness of ball D \u03b5 from feasibleImages || Measuring how poorly a local i"
+    },
+    {
+      "type": "pattern",
+      "context": "PhaseDichotomyInFiniteTorusIsoperimetry",
+      "description": "Finite-torus Loomis-Whitney bounds split into three topological regimes: droplet (no full line, bounding |A|), percolating complement-droplet (every line hit, bounding |A\u1d9c|), and winding strip (some full line, some empty line) || Soap films on a doughnut fall into three shapes\u2014isolated bubbles, bubb"
     }
   ],
   "effectiveness": [
@@ -51212,7 +51237,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 28,
+    "activity_events": 33,
     "effectiveness_scored": 365
   },
   "by_module": {
