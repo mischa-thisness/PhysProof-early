@@ -1,14 +1,21 @@
 {
   "version": 1,
-  "generated_at": "2026-10-26T01:16:01Z",
+  "generated_at": "2026-11-02T19:12:00Z",
   "sessions_audited": 10,
-  "directives_total": 52,
+  "directives_total": 53,
   "counts_by_status": {
     "unaudited": 47,
-    "warn": 1,
-    "pass": 4
+    "pass": 5,
+    "warn": 1
   },
   "results": [
+    {
+      "directive": "[2026-10-27, direct user instruction] **Make commits interesting and expressive of the creative intelligence of PhysProof.** Commit messages are not dry bureaucratic changelogs (`feat(validation): prove wave 2...`). Each commit is a permanent scientific and philosophical record in a kernel-checked synthesis of Yang\u2013Mills, It from Bit, and AWARENESS. **Why:** the git history is read alongside the proof atlas, heartbeats, and companion papers as the living narrative of how formal mathematics, physical law, and empirical reality interlock. **How to apply:** 1. **Lead with the physical or conceptual synthesis** in the subject line \u2014 name the surprising bridge, structural duality, or mechanism that was just closed in the kernel, rather than generic `feat(...)` / `chore(...)` tags. 2. **Explain the mathematical hinge and why it matters** in the body \u2014 show how the proof turns an informal physics intuition (e.g., \"time emerges from entanglement while the universe is static\", \"a Cooper pair's $2e$ winding splits an electron's holonomy into $\\pm 1$\", \"the horizon's area derivative is the reciprocal Hawking temperature\") into an exact Lean theorem, and name the honest boundary between what the kernel proves and what the laboratory supplies.",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
     {
       "directive": "[2026-10-06 s920] **Implement the five repository improvements.** Mischa's \u201cdo all of this\u201d approves a public Lean-QuantumInfo fork at the existing exact revision; clean-checkout CI with commit-bound receipts; a small mandatory documentation core plus task routing; classification of durable research, generated reports and disposable local state; and scoped repair projects for OSTheory collapse and the horizontal-lift pair. This supersedes older all-docs reading instructions. It does not change Lean/Mathlib pins, honest-count definitions or permanent admissions. The repair work establishes reviewed specifications, regression evidence and acceptance gates; migration of live QFT/geometry statements is a separate reviewed change.",
       "status": "unaudited",
@@ -88,15 +95,15 @@
     },
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
-      "status": "warn",
-      "evidence": "9 session_end events \u2014 verify not manual",
-      "count": 9,
+      "status": "pass",
+      "evidence": "no session_end events detected",
+      "count": 0,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "pass",
-      "evidence": "~1.4 SVG/session (4 feed + 10 session artworks over 10 sessions; target 1)",
+      "evidence": "~1.6 SVG/session (6 feed + 10 session artworks over 10 sessions; target 1)",
       "count": 1,
       "rule": "audit_svg_emissions"
     },
@@ -144,9 +151,9 @@
     },
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
-      "status": "unaudited",
-      "evidence": "no recent dashboard changes to audit",
-      "count": 0,
+      "status": "warn",
+      "evidence": "8 dashboard commits, 0 deploys detected",
+      "count": 8,
       "rule": "audit_auto_deploy"
     },
     {

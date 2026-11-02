@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "decision-s1026-hasmassgap-causally-complete-disposition",
+  "kind": "decision",
+  "decision_id": "s1026-hasmassgap-causally-complete-disposition",
+  "recorded_at": "2026-11-02T19:02:49.771971Z",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1026",
+  "investigation_id": "s1026-causal-completion-and-bridge-2026-11-02",
+  "status": "resolved",
+  "text": "Preserve the original uncompleted HaagKastlerNet.hasMassGap interface byte-identically as a specification audit record while maintaining HaagKastlerNet.hasCausallyCompleteMassGap in parallel, backed by the pure-kernel theorems separatedBox_subset_causalCompletion_tube and not_causalCompletion_sequence_separation in FreeScalarFiniteTubeCovarianceReduction.lean proving that causalCompletion (tubeSequence n) contains separatedBox and caps completed separation from box at 576 for all n >= 569.",
+  "falsifier": "A family of bounded regions O_n, V_n with V_n subset causalComplement O_n whose double causal complements causalCompletion O_n and causalCompletion V_n have growing all-pairs Lorentz separation d_n -> infinity while still enclosing a fixed separated box supporting a nonzero covariance pair.",
+  "evidence": [
+    {
+      "label": "FreeScalarFiniteTubeCovarianceReduction causal completion theorems",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean"
+    },
+    {
+      "label": "HaagKastlerNet.hasMassGap and hasCausallyCompleteMassGap",
+      "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+    }
+  ]
+}

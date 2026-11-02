@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-01T16:24:11.015349",
+  "generated": "2026-11-02T12:05:36.008069",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -240067,7 +240067,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::covariance_error_le": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 25,
+      "line": 26,
       "name": "covariance_error_le",
       "kind": "theorem",
       "signature": "theorem covariance_error_le (A B D : Op m hm) : \u2016vacuumCovariance m hm A B - vacuumCovariance m hm A D\u2016 \u2264 2 * \u2016A\u2016 * \u2016(B - D) (vacuum (OneParticleSpace m hm))\u2016",
@@ -240078,7 +240078,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::TubeVacuumApproximation": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 57,
+      "line": 58,
       "name": "TubeVacuumApproximation",
       "kind": "def",
       "signature": "def TubeVacuumApproximation (D : Op m hm) (K : \u211d) : Prop",
@@ -240089,7 +240089,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::no_bounded_estimate_of_tube_approximation": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 64,
+      "line": 65,
       "name": "no_bounded_estimate_of_tube_approximation",
       "kind": "theorem",
       "signature": "theorem no_bounded_estimate_of_tube_approximation (A : regionAlgebra m hm box) (D : regionAlgebra m hm separatedBox) (hne : vacuumCovariance m hm A D \u2260 0) (K : \u211d) (hK : 0 \u2264 K) (happrox : TubeVacuumApproximation m hm D K) (\u0394 C : \u211d) (h\u0394 : 0 < \u0394) (hC : 0 \u2264 C) : \u00ac BoundedCovarianceEstimate m hm \u0394 C",
@@ -240100,7 +240100,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::zero_approximation_control": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 104,
+      "line": 105,
       "name": "zero_approximation_control",
       "kind": "theorem",
       "signature": "theorem zero_approximation_control : TubeVacuumApproximation m hm 0 0",
@@ -240111,7 +240111,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::zero_control": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 116,
+      "line": 117,
       "name": "zero_control",
       "kind": "theorem",
       "signature": "theorem zero_control (A : Op m hm) : TubeVacuumApproximation m hm 0 0 \u2227 vacuumCovariance m hm A 0 = 0",
@@ -240122,12 +240122,78 @@
     },
     "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::actual_pair_incompatibility_control": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 123,
+      "line": 124,
       "name": "actual_pair_incompatibility_control",
       "kind": "theorem",
       "signature": "theorem actual_pair_incompatibility_control : \u2203 A : regionAlgebra m hm box, \u2203 D : regionAlgebra m hm separatedBox, vacuumCovariance m hm A D \u2260 0 \u2227 \u2200 K : \u211d, 0 \u2264 K \u2192 TubeVacuumApproximation m hm D K \u2192 \u2200 \u0394 C : \u211d, 0 < \u0394 \u2192 0 \u2264 C \u2192 \u00ac BoundedCovarianceEstimate m hm \u0394 C",
       "hash": "42933ee0104addca",
       "length": 262,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 140,
+      "name": "causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate",
+      "kind": "theorem",
+      "signature": "theorem causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C",
+      "hash": "d852a00e42e717ee",
+      "length": 189,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::lorentz_eq_spatial_norm_sq": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 149,
+      "name": "lorentz_eq_spatial_norm_sq",
+      "kind": "theorem",
+      "signature": "theorem lorentz_eq_spatial_norm_sq (q : MinkowskiSpace) : lorentzInner q q = -(q 0) ^ 2 + \u2016spatialPart q\u2016 ^ 2",
+      "hash": "d7bc9bc9d7d9fb42",
+      "length": 109,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::separatedBox_subset_causalCompletion_tube": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 162,
+      "name": "separatedBox_subset_causalCompletion_tube",
+      "kind": "theorem",
+      "signature": "theorem separatedBox_subset_causalCompletion_tube {T : \u211d} (hT : 8 \u2264 T) : separatedBox \u2286 causalCompletion (tube T)",
+      "hash": "360f221b26f599cf",
+      "length": 113,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::separatedBox_subset_causalCompletion_tubeSequence": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 204,
+      "name": "separatedBox_subset_causalCompletion_tubeSequence",
+      "kind": "theorem",
+      "signature": "theorem separatedBox_subset_causalCompletion_tubeSequence (n : \u2115) : separatedBox \u2286 causalCompletion (tubeSequence n)",
+      "hash": "7ff254790826db46",
+      "length": 116,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::causalCompletion_tubeSequence_fixed_pair_576": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 216,
+      "name": "causalCompletion_tubeSequence_fixed_pair_576",
+      "kind": "theorem",
+      "signature": "theorem causalCompletion_tubeSequence_fixed_pair_576 (n : \u2115) : (0 : MinkowskiSpace) \u2208 causalCompletion box \u2227 separatedCenter \u2208 causalCompletion (tubeSequence n) \u2227 lorentzInner ((0 : MinkowskiSpace) - separatedCenter) ((0 : MinkowskiSpace) - separatedCenter) = 576",
+      "hash": "37769756ece007d9",
+      "length": 263,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean::not_causalCompletion_sequence_separation": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 236,
+      "name": "not_causalCompletion_sequence_separation",
+      "kind": "theorem",
+      "signature": "theorem not_causalCompletion_sequence_separation {n : \u2115} (hn : 569 \u2264 n) : \u00ac (\u2200 x \u2208 causalCompletion box, \u2200 y \u2208 causalCompletion (tubeSequence n), separation n ^ 2 \u2264 lorentzInner (x - y) (x - y))",
+      "hash": "bba5ad39fb3d2f0d",
+      "length": 194,
       "truncated": false,
       "reached_body": true
     },

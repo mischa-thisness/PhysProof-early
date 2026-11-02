@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "FreeScalarFiniteTubeCovarianceReduction.separatedBox_subset_causalCompletion_tube",
+  "message": "Why does separatedBox subset causalCompletion (tube T) follow from elementary Minkowski geometry without any PDE or operator-algebra axioms? Because any point z in causalComplement (tube T) must be spacelike separated from both vertical endpoints pastEndpoint T = (-(T-1), T+16, 0, 0) and futureEndpoint T = (T-1, T+16, 0, 0). Since max(|z0 + (T-1)|, |z0 - (T-1)|) = |z0| + (T-1), spacelike separation from both endpoints forces ||spatialPart (z - tubeCenter T)|| > |z0| + (T-1). Combining this with diamond_margin (|a0| + ||spatialPart (a - tubeCenter T)|| < T - 1 for a in separatedBox) and the rev",
+  "timestamp": "2026-11-02T18:50:24.920886+00:00",
+  "git_hash": "a64229b49",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "If an observer is too far away for a light signal to either leave the bottom of a tower and reach them, or leave them and reach the top of the tower, then by the triangle inequality they are also too far away to exchange light signals with any room inside the tower's double-cone shadow.",
+  "analogy_conf": 95,
+  "event_id": "549e8d78-be53-4d98-98c1-59395d958ca1",
+  "session_id": "1026",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "calibration",
+  "target": "integrity.nolint_and_doc_freshness",
+  "message": "Resolved both housekeeping drift signals surfaced in the Session 1026 briefing: (1) updated .nolint-registry for the 3-line and 6-line RC2 docstring shifts in GaussianMeasure.lean:560 and MassGapFromLattice.lean:816 (13/13 registered, 0 new suppressions), and (2) annotated the historical prototype delta (565 -> 564 genuine) in docs/RIGOR-DETECTORS.md:721 so all 27/27 always-loaded documentation and dashboard surfaces pass check-doc-freshness.py with zero drift.",
+  "timestamp": "2026-11-02T18:47:01.900692+00:00",
+  "git_hash": "a64229b49",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Recalibrating two sensor gauges on the observatory wall that had shifted by a few millimeters when the manuals were re-typeset, restoring a clean 27-for-27 instrument panel.",
+  "analogy_conf": 90,
+  "event_id": "751b7d18-61c4-42d7-b429-3a5d8d34147f",
+  "session_id": "1026",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

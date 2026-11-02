@@ -1,8 +1,8 @@
 {
-  "generated": "2026-10-25T18:11:05.746609",
+  "generated": "2026-11-02T11:08:06.499062",
   "stats": {
     "active_gaps": 7,
-    "total_file_mentions": 15,
+    "total_file_mentions": 13,
     "total_blocked_sorrys": 5
   },
   "gaps": {
@@ -13,13 +13,8 @@
       "file_mentions": [
         {
           "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-          "line": 2209,
+          "line": 2234,
           "comment": "-- Mathlib gap. Stale guard introduced by auto session-update, re-added by"
-        },
-        {
-          "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-          "line": 467,
-          "comment": "-- which is sorry'd (Mathlib gap). Stale guard introduced by auto session-update,"
         }
       ],
       "blocked_sorrys": [],
@@ -124,27 +119,27 @@
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 345,
+          "line": 356,
           "comment": "-- Ingredient D's Mathlib gap; iter-7's def captures the"
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 352,
+          "line": 363,
           "comment": "-- witness for -I in LorentzGroupC. Mathlib gap on SO(4, \u2102)"
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 735,
+          "line": 759,
           "comment": "-- | -- Mathlib gap: no notion of analytic vector for an unbounded"
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 1435,
+          "line": 1459,
           "comment": "-- LCQFT framework not yet in Mathlib)"
         },
         {
           "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-          "line": 6138,
+          "line": 6160,
           "comment": "--   Not in Mathlib v4.30 as of this session. Full proof:"
         },
         {
@@ -154,13 +149,8 @@
         },
         {
           "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-          "line": 553,
+          "line": 563,
           "comment": "--     The Mathlib gap: distribution-valued holomorphy is not yet"
-        },
-        {
-          "file": "PhysProof/Targets/MassGapFromLattice.lean",
-          "line": 10,
-          "comment": "diffRationale: Hard. 8 sorry locations (9 sorry tokens). transferMatrix_memLp has kernel norm bound proved (hkernel_le), needs AEStronglyMeasurable + integral bound connection. 4 spectral sorrys block"
         }
       ],
       "blocked_sorrys": [

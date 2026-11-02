@@ -718,7 +718,7 @@ branch and on its parked sibling (see `META/honesty-loose-ends-2026-10-26/`).
    of passing silently.
 2. **Short-term regex patches with the measured deltas.**
    - conditional-form (+321/−22): moves `lattice_massGap_uniform` from
-     genuine to specified (565 → 564 genuine). Two adjustments before
+     genuine to specified (565 → 564 genuine). Two adjustments before <!-- freshness-ok: historical prototype delta -->
      landing: treat `_` binders as holes, and make the disclosure match
      reject negations such as "not conditional-form", which appear at
      `ItFromBitUAT.lean:233` and `PolyTime.lean:323`.

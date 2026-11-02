@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (24,30,492.0,20,"Causal completion traps the remote box")
+ (730,28,92.4,11,"STANDARD AXIOMS")
+ (30,78,248.0,15,"Uncompleted tubes (hasMassGap)")
+ (30,114,235.0,21,"dₙ² = n + 8 → ∞")
+ (30,152,258.0,14,"Thin tube retreats to x¹ = n + 24")
+ (30,182,258.0,14,"Endpoint diamond still covers c = 24")
+ (346,78,256.0,15,"Endpoint cone trapping (8 ≤ T)")
+ (346,114,252.0,18,"|z₀| + (T−1) < ‖z⃗ − c⃗_T‖")
+ (346,152,256.0,14,"z ∈ (tube T)′ spacelike to p±(T)")
+ (346,182,256.0,16,"separatedBox ⊆ (tube T)′′")
+ (646,78,230.0,15,"Completed regions (n ≥ 569)")
+ (646,114,210.0,21,"η(0 − c) = 576")
+ (646,152,230.0,14,"(0, c) ∈ box′′ × (tubeₙ)′′")
+ (646,182,230.0,14,"Refutes dₙ² ≤ inf η on O′′ × V′′")
+ (24,220,760.0,15,"Double causal complement (tubeₙ)′′ swallows its endpoint diamond, anchoring separation to box′′ at 24² = 576.")
+ (24,257,680.0,20,"Completed-region separation resists the thin-tube sequence.")
+ (24,287,255.0,12,"Finite-tube causal completion ↗")
+ (770,287,73.9,11,"SESSION 1026")
+-->
+<title id="title">Causal completion traps the remote box</title>
+<desc id="desc">In Minkowski space, the thin finite tube sequence retreats to infinity with uncompleted separation n + 8, but every tube's double causal complement contains the fixed remote box around c = (0,24,0,0), capping completed separation from the origin box at 576 and refuting the growing separation bound for all n at least 569.</desc>
+<rect width="900" height="300" rx="16" fill="#192139"/>
+<path d="M24 43H876M24 233H876" stroke="#4d5b75"/>
+<path d="M322 58V196M624 58V196" stroke="#4d5b75" stroke-dasharray="3 5"/>
+<polygon points="578,72 612,130 578,188 544,130" fill="#1e3a5f" fill-opacity="0.45" stroke="#a4d2f7" stroke-width="1.5" stroke-dasharray="3 2"/>
+<line x1="578" y1="74" x2="578" y2="186" stroke="#d7bf8c" stroke-width="3"/>
+<circle cx="578" cy="76" r="4" fill="#d7bf8c"/>
+<circle cx="578" cy="184" r="4" fill="#d7bf8c"/>
+<circle cx="560" cy="130" r="5" fill="#b8e5c6"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="24" y="30" font-size="20">Causal completion traps the remote box</text>
+<text x="730" y="28" font-size="11" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="30" y="78" font-size="15" fill="#c797a8">Uncompleted tubes (hasMassGap)</text>
+<text x="30" y="114" font-size="21">dₙ² = n + 8 → ∞</text>
+<text x="30" y="152" font-size="14">Thin tube retreats to x¹ = n + 24</text>
+<text x="30" y="182" font-size="14">Endpoint diamond still covers c = 24</text>
+<text x="346" y="78" font-size="15" fill="#d7bf8c">Endpoint cone trapping (8 ≤ T)</text>
+<text x="346" y="114" font-size="18">|z₀| + (T−1) &lt; ‖z⃗ − c⃗_T‖</text>
+<text x="346" y="152" font-size="14">z ∈ (tube T)′ spacelike to p±(T)</text>
+<text x="346" y="182" font-size="16" fill="#a4d2f7">separatedBox ⊆ (tube T)′′</text>
+<text x="646" y="78" font-size="15" fill="#b8e5c6">Completed regions (n ≥ 569)</text>
+<text x="646" y="114" font-size="21">η(0 − c) = 576</text>
+<text x="646" y="152" font-size="14">(0, c) ∈ box′′ × (tubeₙ)′′</text>
+<text x="646" y="182" font-size="14">Refutes dₙ² ≤ inf η on O′′ × V′′</text>
+<text x="24" y="220" font-size="15" data-principle="true">Double causal complement (tubeₙ)′′ swallows its endpoint diamond, anchoring separation to box′′ at 24² = 576.</text>
+<text x="24" y="257" font-size="20">Completed-region separation resists the thin-tube sequence.</text>
+<text x="24" y="287" font-size="12" data-lean-file="PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean" data-lean-line="162" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Finite-tube causal completion ↗</text>
+<text x="770" y="287" font-size="11" fill="#c0c9d6">SESSION 1026</text>
+</g>
+</svg>

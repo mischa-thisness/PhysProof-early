@@ -15,12 +15,12 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-25T19:16:08-06:00 -->
+<!-- Last updated: 2026-11-02T12:12:02-07:00 -->
 
 ## Current Project State
 
 ### Recorded build report
-Build completed successfully.
+Build not verified at session end (build inputs changed after the last verified clean build — run `lake build`).
 
 This is a lifecycle report at snapshot generation time, not an exact-commit verification receipt.
 
@@ -28,8 +28,8 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 40 (= open + permanent)
-- Done: 650 — 565 genuine · 64 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 823 — 159 excluded as stale: 134 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
+- Done: 650 — 567 genuine · 62 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 822 — 158 excluded as stale: 133 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 8
 - Blocked: 0
@@ -50,10 +50,10 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1025 sessions
+       1026 sessions
 
 ### Next Priority
-`JOURNAL/session-1025.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
+`JOURNAL/session-1026.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
 
-No open decision is recorded for session 1025 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1026 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

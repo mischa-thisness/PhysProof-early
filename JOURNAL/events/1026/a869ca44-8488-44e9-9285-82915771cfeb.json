@@ -1,0 +1,18 @@
+{
+  "type": "calibration",
+  "target": "localization_cost_gloss_correction",
+  "message": "Correction to the analogy in event 4650368d-0fc2-40a9-98e4-acf95920b6ff: a growing budget fitting inside a shrinking allowance was the wrong picture. The proposed condition concerns a product tending to zero. A better picture is rising amplifier gain applied to a faster-fading signal. The mathematical candidate K_n exp(-Δ sqrt(n+8)) → 0 is unchanged and remains unformalized.",
+  "timestamp": "2026-11-02T19:04:25.421311+00:00",
+  "git_hash": "a64229b49",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "An amplifier can become more powerful while its output fades, if the incoming signal fades faster than the gain grows.",
+  "analogy_conf": 90,
+  "analogy_breaks": "The amplifier models a product of rates; operator norm is not a literal electronic gain.",
+  "event_id": "a869ca44-8488-44e9-9285-82915771cfeb",
+  "session_id": "1026",
+  "investigation_id": "codex-loop-insights-2026-11-02",
+  "agent": "Codex source-review worker",
+  "attribution": "explicit"
+}

@@ -17,6 +17,7 @@ namespace PhysProof.FreeScalarFiniteTubeCovarianceReduction
 open BoseFockSpace FreeScalarVacuumAlgebraNet FreeScalarNormControlledApproximation
 open FreeScalarUniformCovarianceTransfer FreeScalarFiniteTubeGeometry
 open FreeScalarCompactLocalMode FreeScalarSeparatedCovarianceNonzero
+open FreeScalarMassiveJointSupport FreeScalarLocalityBoundaryMatching
 
 variable (m : ℝ) (hm : 0 < m)
 
@@ -131,18 +132,150 @@ theorem actual_pair_incompatibility_control :
   exact ⟨star C, D, hn, fun K hK happ Δ C₀ hΔ hC =>
     no_bounded_estimate_of_tube_approximation m hm (star C) D hn K hK happ Δ C₀ hΔ hC⟩
 
+/-- Every uncompleted `BoundedCovarianceEstimate` implies its completed-region
+counterpart `CausallyCompleteBoundedCovarianceEstimate` at the same exponential
+rate `Δ` and prefactor `C`, because `O ⊆ causalCompletion O` and
+`V ⊆ causalCompletion V` make the completed separation hypothesis at least as
+strong as the uncompleted one. -/
+theorem causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate
+    (Δ C : ℝ) (hbounded : BoundedCovarianceEstimate m hm Δ C) :
+    CausallyCompleteBoundedCovarianceEstimate m hm Δ C := by
+  intro O V hO hV A B hlocal d hd hsep
+  exact hbounded O V hO hV A B hlocal d hd fun x hx y hy =>
+    hsep x (subset_causalCompletion O hx) y (subset_causalCompletion V hy)
+
+/-- The Lorentz interval equals minus the squared time component plus the
+squared Euclidean spatial norm. -/
+theorem lorentz_eq_spatial_norm_sq (q : MinkowskiSpace) :
+    lorentzInner q q = -(q 0) ^ 2 + ‖spatialPart q‖ ^ 2 := by
+  have hs : ‖spatialPart q‖ ^ 2 = (q 1) ^ 2 + (q 2) ^ 2 + (q 3) ^ 2 := by
+    simpa [spatialPart, Fin.sum_univ_three] using EuclideanSpace.real_norm_sq_eq (spatialPart q)
+  rw [lorentz_square]
+  linarith
+
+/-- Every point of the fixed remote box `separatedBox` lies in the double causal
+complement `causalCompletion (tube T)` of every finite tube with `8 ≤ T`. Any
+point spacelike separated from `tube T` is spacelike separated from both
+`pastEndpoint T` and `futureEndpoint T`, forcing its spatial distance from
+`tubeCenter T` to exceed `|z 0| + (T - 1)` and hence to remain spacelike
+separated from every point inside the endpoint diamond margin `separatedBox`. -/
+theorem separatedBox_subset_causalCompletion_tube {T : ℝ} (hT : 8 ≤ T) :
+    separatedBox ⊆ causalCompletion (tube T) := by
+  intro a ha z hz
+  have hp : 0 < lorentzInner (z - pastEndpoint T) (z - pastEndpoint T) :=
+    hz (pastEndpoint T) (endpoints_mem hT).1
+  have hf : 0 < lorentzInner (z - futureEndpoint T) (z - futureEndpoint T) :=
+    hz (futureEndpoint T) (endpoints_mem hT).2
+  have hsp_past : spatialPart (z - pastEndpoint T) = spatialPart (z - tubeCenter T) := by
+    ext i; fin_cases i <;> simp [spatialPart, pastEndpoint, tubeCenter]
+  have hsp_fut : spatialPart (z - futureEndpoint T) = spatialPart (z - tubeCenter T) := by
+    ext i; fin_cases i <;> simp [spatialPart, futureEndpoint, tubeCenter]
+  have ht_past : (z - pastEndpoint T) 0 = z 0 + (T - 1) := by
+    simp [pastEndpoint]; ring
+  have ht_fut : (z - futureEndpoint T) 0 = z 0 - (T - 1) := by
+    simp [futureEndpoint]
+  rw [lorentz_eq_spatial_norm_sq, hsp_past, ht_past] at hp
+  rw [lorentz_eq_spatial_norm_sq, hsp_fut, ht_fut] at hf
+  have hR_nonneg : 0 ≤ ‖spatialPart (z - tubeCenter T)‖ := norm_nonneg _
+  have hz_pos : z 0 + (T - 1) < ‖spatialPart (z - tubeCenter T)‖ := by nlinarith
+  have hz_neg : -z 0 + (T - 1) < ‖spatialPart (z - tubeCenter T)‖ := by nlinarith
+  have hmargin := diamond_margin hT ha
+  have ha_pos : a 0 ≤ |a 0| := le_abs_self (a 0)
+  have ha_neg : -a 0 ≤ |a 0| := neg_le_abs (a 0)
+  have hsp_decomp : spatialPart (z - tubeCenter T) =
+      spatialPart (a - tubeCenter T) - spatialPart (a - z) := by
+    ext i; simp [spatialPart]
+  have htri : ‖spatialPart (z - tubeCenter T)‖ ≤
+      ‖spatialPart (a - tubeCenter T)‖ + ‖spatialPart (a - z)‖ := by
+    rw [hsp_decomp]
+    exact norm_sub_le _ _
+  have hdiff_pos : (a - z) 0 < ‖spatialPart (a - z)‖ := by
+    change a 0 - z 0 < ‖spatialPart (a - z)‖
+    linarith
+  have hdiff_neg : -((a - z) 0) < ‖spatialPart (a - z)‖ := by
+    change -(a 0 - z 0) < ‖spatialPart (a - z)‖
+    linarith
+  change 0 < lorentzInner (a - z) (a - z)
+  rw [lorentz_eq_spatial_norm_sq]
+  nlinarith
+
+/-- For every tube index `n`, the fixed remote box `separatedBox` is contained
+in the causal completion `causalCompletion (tubeSequence n)`. -/
+theorem separatedBox_subset_causalCompletion_tubeSequence (n : ℕ) :
+    separatedBox ⊆ causalCompletion (tubeSequence n) := by
+  have hn : 8 ≤ (n : ℝ) + 8 := by
+    have := Nat.cast_nonneg (α := ℝ) n
+    linarith
+  exact separatedBox_subset_causalCompletion_tube hn
+
+/-- Whereas the uncompleted regions `box` and `tubeSequence n` have growing
+all-pairs Lorentz separation `separation n ^ 2 = n + 8`, their causal
+completions `causalCompletion box` and `causalCompletion (tubeSequence n)`
+always contain the fixed pair `(0, separatedCenter)` at invariant squared
+separation `576 = 24 ^ 2`. -/
+theorem causalCompletion_tubeSequence_fixed_pair_576 (n : ℕ) :
+    (0 : MinkowskiSpace) ∈ causalCompletion box ∧
+      separatedCenter ∈ causalCompletion (tubeSequence n) ∧
+      lorentzInner ((0 : MinkowskiSpace) - separatedCenter)
+        ((0 : MinkowskiSpace) - separatedCenter) = 576 := by
+  refine ⟨subset_causalCompletion box zero_mem_box, ?_, ?_⟩
+  · apply separatedBox_subset_causalCompletion_tubeSequence n
+    rw [separatedBox_eq_ball]
+    exact Metric.mem_ball_self (by norm_num)
+  · rw [lorentz_square]
+    norm_num [separatedCenter, Matrix.cons_val_two, Matrix.cons_val_three]
+
+/-- Because `(0, separatedCenter)` belongs to
+`causalCompletion box × causalCompletion (tubeSequence n)` with invariant
+squared separation `576` for every `n`, the completed-region separation
+condition `separation n ^ 2 ≤ lorentzInner (x - y) (x - y)` fails on
+`causalCompletion box` and `causalCompletion (tubeSequence n)` for all
+`n ≥ 569` (`separation n ^ 2 = n + 8 ≥ 577 > 576`). Thus `tubeSequence n` does
+not trigger the separation hypothesis of `CausallyCompleteBoundedCovarianceEstimate`
+with growing `separation n`. -/
+theorem not_causalCompletion_sequence_separation {n : ℕ} (hn : 569 ≤ n) :
+    ¬ (∀ x ∈ causalCompletion box, ∀ y ∈ causalCompletion (tubeSequence n),
+        separation n ^ 2 ≤ lorentzInner (x - y) (x - y)) := by
+  intro hsep
+  obtain ⟨h0, hsc, h576⟩ := causalCompletion_tubeSequence_fixed_pair_576 n
+  have hle := hsep 0 h0 separatedCenter hsc
+  rw [separation_sq, h576] at hle
+  have hn' : (569 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  linarith
+
 #check covariance_error_le
 #check TubeVacuumApproximation
 #check actual_pair_incompatibility_control
+#check causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate
+#check separatedBox_subset_causalCompletion_tube
+#check separatedBox_subset_causalCompletion_tubeSequence
+#check causalCompletion_tubeSequence_fixed_pair_576
+#check not_causalCompletion_sequence_separation
+example : separatedCenter ∈ causalCompletion (tubeSequence 0) :=
+  (causalCompletion_tubeSequence_fixed_pair_576 0).2.1
+example : ¬ (∀ x ∈ causalCompletion box, ∀ y ∈ causalCompletion (tubeSequence 569),
+    separation 569 ^ 2 ≤ lorentzInner (x - y) (x - y)) :=
+  not_causalCompletion_sequence_separation (le_refl 569)
+
 assert_pure_kernel covariance_error_le
 assert_pure_kernel TubeVacuumApproximation
 assert_pure_kernel no_bounded_estimate_of_tube_approximation
 assert_pure_kernel zero_approximation_control
 assert_pure_kernel zero_control
 assert_pure_kernel actual_pair_incompatibility_control
+assert_pure_kernel causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate
+assert_pure_kernel lorentz_eq_spatial_norm_sq
+assert_pure_kernel separatedBox_subset_causalCompletion_tube
+assert_pure_kernel separatedBox_subset_causalCompletion_tubeSequence
+assert_pure_kernel causalCompletion_tubeSequence_fixed_pair_576
+assert_pure_kernel not_causalCompletion_sequence_separation
 #print axioms covariance_error_le
 #print axioms no_bounded_estimate_of_tube_approximation
 #print axioms zero_approximation_control
 #print axioms zero_control
 #print axioms actual_pair_incompatibility_control
+#print axioms causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate
+#print axioms separatedBox_subset_causalCompletion_tube
+#print axioms causalCompletion_tubeSequence_fixed_pair_576
+#print axioms not_causalCompletion_sequence_separation
 end PhysProof.FreeScalarFiniteTubeCovarianceReduction

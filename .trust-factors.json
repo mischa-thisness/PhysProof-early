@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-26T01:15:47.107071+00:00",
+  "generated": "2026-11-02T19:11:43.759759+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -6038,9 +6038,9 @@
       "name": "myrheimMeyer_2d",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 40.0,
-      "base_reason": "axiom_discharged\u2192MyrheimMeyer2dHolds.placeholder@L4",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -6049,7 +6049,7 @@
         }
       ],
       "bonus": [],
-      "score": 16.0,
+      "score": 40.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -8896,9 +8896,9 @@
       "name": "anomaly_cancels_spin10_spinor",
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 40.0,
-      "base_reason": "axiom_discharged\u2192Spin10SpinorAnomalyFreeHolds.placeholder@L4",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -8907,7 +8907,7 @@
         }
       ],
       "bonus": [],
-      "score": 6.0,
+      "score": 15.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -9585,6 +9585,25 @@
       "cross_reports": []
     },
     {
+      "name": "HKTheory",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: borchers_wightman_hk_net"
+        }
+      ],
+      "bonus": [],
+      "score": 85.0,
+      "dominant_factor": "axiom_closure_min_level",
+      "cross_reports": []
+    },
+    {
       "name": "causalComplement",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "status": "done",
@@ -9605,25 +9624,6 @@
         }
       ],
       "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "HKTheory",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: borchers_wightman_hk_net"
-        }
-      ],
-      "bonus": [],
-      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -15677,13 +15677,13 @@
   ],
   "stats": {
     "count": 708,
-    "excluded_stale": 159,
+    "excluded_stale": 158,
     "decile_histogram": [
-      81,
+      80,
       113,
       70,
       6,
-      33,
+      34,
       0,
       14,
       17,
@@ -15691,7 +15691,7 @@
       346
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 61.83,
+    "mean": 61.88,
     "median": 85.0,
     "count_below_50": 303,
     "done_count_below_50": 262,
@@ -15749,8 +15749,8 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-26T00:12:12.628888+00:00",
-    "prev_mean": 61.83,
+    "prev_generated": "2026-11-02T18:09:45.947482+00:00",
+    "prev_mean": 61.88,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],

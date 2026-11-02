@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "session-1026-causal-completion-and-bridge",
+  "kind": "session",
+  "recorded_at": "2026-11-02T19:02:49.771971Z",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1026",
+  "investigation_id": "s1026-causal-completion-and-bridge-2026-11-02",
+  "investigation_ids": [
+    "s1026-causal-completion-and-bridge-2026-11-02",
+    "codex-graph-permalink-2026-11-02"
+  ],
+  "title": "Session 1026 — Causal completion traps the remote box and RC2/permalink integration bridge",
+  "outcome": "Proved 6 pure-kernel theorems in FreeScalarFiniteTubeCovarianceReduction.lean establishing that separatedBox lies in causalCompletion (tube T) for all T >= 8 and that the fixed pair (0, separatedCenter) at Lorentz interval 576 refutes the growing separation hypothesis d_n^2 = n + 8 on causalCompletion box x causalCompletion (tubeSequence n) for all n >= 569. Bridged 149 post-s1025 RC2 and honesty-split commits into session continuity (650 headline done = 567 genuine + 21 specified + 62 axiom-discharged, 8 open, 32 permanent), restored 25 missing event archives for sessions 1025-1026, integrated and deployed codex-graph-permalink-2026-11-02 (a64229b49, 28/28 live freshness checks OK), and logged Attempt #63 R4 re-derivation on horizontalLift_exists_unconditional.",
+  "changes": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean: proved causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate, lorentz_eq_spatial_norm_sq, separatedBox_subset_causalCompletion_tube, separatedBox_subset_causalCompletion_tubeSequence, causalCompletion_tubeSequence_fixed_pair_576, and not_causalCompletion_sequence_separation (all assert_pure_kernel).",
+    "dashboard/index.html, tests/graph-permalink.mjs, META/codex-graph-permalink-2026-11-02/: integrated and deployed URL-addressable #node:<lean_file> permalinks (a64229b49) with 36/36 unit assertions and 28/28 live freshness checks passing.",
+    "JOURNAL/events/1025/ and JOURNAL/events/1026/: restored 25 missing event archives (d2679297f).",
+    "docs/RIGOR-DETECTORS.md and .nolint-registry: resolved doc-freshness finding (27/27 fresh) and refreshed nolint line-number snapshot (13/13 registered).",
+    "JOURNAL/session-1026.md, JOURNAL/session-1026.svg, JOURNAL/session-1026.mobile.svg: authored bridge journal and desktop/mobile twin artworks (0 strict SVG smoke warnings)."
+  ],
+  "uncertainty": "Whether a variable-norm sequence K_n with K_n * exp(-Delta * separation n) -> 0 can be achieved by concrete free-scalar Weyl/Segal approximants in regionAlgebra m hm (tubeSequence n), and whether strict future-tube analyticity yields a direct double-cone covariance bound without an unproved uniform bounded-region premise.",
+  "next_decision": "Review and integrate release-final-acceptance-2026-11-01 when submitted by the Claude worker, and prove the variable-norm sequence trade-off for TubeVacuumApproximation in Session 1027.",
+  "evidence": [
+    {
+      "label": "Pure-kernel causal-completion theorems in FreeScalarFiniteTubeCovarianceReduction.lean",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean"
+    },
+    {
+      "label": "Haag-Kastler causalCompletion and hasCausallyCompleteMassGap definitions",
+      "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+    },
+    {
+      "label": "Codex graph permalink verification report",
+      "path": "META/codex-graph-permalink-2026-11-02/report.md"
+    },
+    {
+      "label": "Session 1026 narrative journal",
+      "path": "JOURNAL/session-1026.md"
+    },
+    {
+      "label": "Session 1026 desktop SVG artwork",
+      "path": "JOURNAL/session-1026.svg"
+    }
+  ]
+}

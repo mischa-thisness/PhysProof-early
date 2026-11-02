@@ -1,40 +1,39 @@
 {
   "version": 1,
-  "generated_at": "2026-10-26T01:16:01Z",
+  "generated_at": "2026-11-02T19:12:01Z",
   "temporal": {
-    "date": "2026-10-25",
-    "day_of_week": "Sunday",
-    "captured_at": "2026-10-26T01:16:01Z",
-    "last_session_end": "2026-10-25T23:45:07Z",
-    "last_session_end_source": "JOURNAL/events/1024/aa71e91f-8130-4d5a-b5d6-d1c579fd1467.json",
-    "hours_since_last_session": 1.52,
-    "gap_class": "warm",
-    "session_number": 1025
+    "date": "2026-11-02",
+    "day_of_week": "Monday",
+    "captured_at": "2026-11-02T19:12:00Z",
+    "last_session_end": "2026-10-26T01:17:19Z",
+    "last_session_end_source": "JOURNAL/events/1025/687483e8-d8f7-4f7d-a98d-f00adf3768da.json",
+    "hours_since_last_session": 185.91,
+    "gap_class": "long-gap",
+    "session_number": 1026
   },
   "budget": {
-    "used_pct": 3,
-    "secs_remaining": 3845,
+    "used_pct": 0,
+    "secs_remaining": 0,
     "source": "live-activity-log",
-    "data_age_seconds": 7
+    "data_age_seconds": 33
   },
   "regime": {
     "kind": "PROOF",
     "reason": "all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann"
   },
-  "directives_active": 52,
+  "directives_active": 53,
   "proposals": {
     "available": true,
-    "open": 2,
+    "open": 1,
     "open_ids": [
-      "prop-2026-09-26-001",
       "prop-2026-10-07-001"
     ],
     "by_status": {
       "approved": 83,
       "withdrawn": 15,
-      "expired": 49,
+      "expired": 50,
       "rejected": 3,
-      "open": 2
+      "open": 1
     }
   },
   "meta_review": {
@@ -42,15 +41,15 @@
     "last_review_session": 1011,
     "last_review_date": "2026-10-23T14:16:28Z",
     "next_due_session": 1031,
-    "sessions_until_due": 6,
+    "sessions_until_due": 5,
     "next_due_date": "2026-11-22T14:16:28Z",
     "due": false
   },
   "honest_count": {
     "available": true,
-    "genuine": 565,
+    "genuine": 567,
     "specified": 21,
-    "axiom_discharged": 64,
+    "axiom_discharged": 62,
     "vacuous": 3,
     "warrant_empty": 0,
     "inhabitation_only": 7,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T18:11:39.000908",
+  "generated": "2026-11-02T11:08:41.508623",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 1033,
+    "files_audited": 1116,
     "files_with_findings": 15,
-    "files_clean": 1018,
+    "files_clean": 1101,
     "integrity_avg": 98
   },
   "findings": [
@@ -17,7 +17,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1865,
+      "line": 1900,
       "declaration": "polyFun"
     },
     {
@@ -80,63 +80,63 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 510,
+      "line": 509,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 512,
+      "line": 511,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 514,
+      "line": 513,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 516,
+      "line": 515,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 518,
+      "line": 517,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 616,
+      "line": 627,
       "declaration": "first_moment_constant_bracket"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 618,
+      "line": 629,
       "declaration": "first_moment_constant_bracket"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 620,
+      "line": 631,
       "declaration": "first_moment_constant_bracket"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 622,
+      "line": 633,
       "declaration": "first_moment_constant_bracket"
     },
     {
@@ -153,132 +153,132 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 256,
+      "line": 265,
       "declaration": "gauge_invariance_is_exact"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 283,
+      "line": 292,
       "declaration": "wilsonAction_classical_limit"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 505,
+      "line": 514,
       "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
       "type": "axiom-trace:",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3175,
+      "line": 3215,
       "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
     },
     {
       "type": "axiom-trace:",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3179,
+      "line": 3219,
       "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
     },
     {
       "type": "axiom-trace:",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3183,
+      "line": 3223,
       "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
     },
     {
       "type": "axiom-trace",
       "axioms": "kernel",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
-      "line": 998,
+      "line": 1017,
       "declaration": "repaired_oneParticle_energy_pos"
     },
     {
       "type": "axiom-trace",
       "axioms": "kernel",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
-      "line": 1001,
+      "line": 1020,
       "declaration": "repaired_oneParticle_energy_pos"
     },
     {
       "type": "axiom-trace",
       "axioms": "kernel",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
-      "line": 1003,
+      "line": 1022,
       "declaration": "repaired_oneParticle_energy_pos"
     },
     {
       "session": "197",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 401,
+      "line": 438,
       "declaration": "coulombPotential"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "axioms": "propext,Quot.sound,Classical.choice,compact_simple_classification",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 587,
+      "line": 611,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "axioms": "propext,Quot.sound,Classical.choice,compact_simple_classification,inclPS_Spin10,inclSU5_Spin10,baez_huerta_commutative_axiom,Spin10SpinorAnomalyFreeHolds.placeholder",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 589,
+      "line": 613,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
+      "axioms": "propext,Quot.sound,Classical.choice,compact_simple_classification",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 591,
+      "line": 615,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,BekensteinVerificationBoundHolds.placeholder",
+      "axioms": "propext,Quot.sound,Classical.choice,compact_simple_classification,BekensteinVerificationBoundHolds.placeholder",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 593,
+      "line": 617,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "axioms": "propext,Quot.sound,Classical.choice,compact_simple_classification",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1745,
+      "line": 1765,
       "declaration": "lattice_to_wightman_unconditional"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 706,
+      "line": 723,
       "declaration": "ym_wightman_from_os"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 932,
+      "line": 966,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 934,
+      "line": 968,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 937,
+      "line": 971,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 939,
+      "line": 973,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     }
   ],
@@ -1974,7 +1974,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-10-25"
+      "auditDate": "2026-11-02"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -2209,6 +2209,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+      "id": "sprinkling_expected_count_boundary",
+      "label": "Legacy volume and random-count additivity",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
       "id": "tensor_network",
       "label": "Tensor Networks",
@@ -2430,9 +2439,45 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "id": "finite_quantum_povm_decoding",
+      "label": "Actual finite POVM decoding",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "id": "finite_quantum_povm_information",
+      "label": "Actual finite POVM information",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "id": "finite_quantum_povm_orthogonalization",
+      "label": "Actual finite POVM orthogonalization",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
       "id": "finite_quantum_perfect_records",
       "label": "Orthogonal quantum records and perfect readout",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "id": "finite_quantum_projective_discord",
+      "label": "Actual optimized projective discord",
       "phase": 6,
       "integrity": 100,
       "findings": 0,
@@ -2525,6 +2570,24 @@
       "auditDate": "2026-03-20"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+      "id": "spectrum_broadcast_common_pointer",
+      "label": "Actual common pointer criterion",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "id": "spectrum_broadcast_conditional_independence",
+      "label": "Original-state quantum conditional independence",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
       "id": "qd_spectrum_broadcast_diagonal_approximation",
       "label": "Quantitative Diagonal Spectrum Broadcast Approximation",
@@ -2552,6 +2615,15 @@
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
       "id": "spectrum_broadcast_information_loss",
       "label": "Actual quantum information loss",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+      "id": "spectrum_broadcast_pointer_algebra",
+      "label": "Common pointer operator algebra",
       "phase": 6,
       "integrity": 100,
       "findings": 0,
@@ -3332,6 +3404,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/Gravity/PhotonSphere.lean",
+      "id": "photon_sphere_geodesic",
+      "label": "Schwarzschild Null Geodesic Photon Sphere & Critical Shadow Radius",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "id": "cpt_theorem",
       "label": "CPT Theorem",
@@ -3838,6 +3919,31 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+      "id": "poisson_minkowski_finite_volume_law",
+      "label": "Finite-Volume Joint Poisson Laws",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+      "id": "poisson_minkowski_first_moment",
+      "label": "All-Region Poisson First Moment",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean",
+      "id": "poisson_minkowski_infinite_region",
+      "label": "Actual infinite-volume regional Poisson counts",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
       "id": "poisson_minkowski_infinite_total",
       "label": "Almost surely infinitely many Minkowski events",
@@ -4023,6 +4129,15 @@
       "phase": 6,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CasimirModeSum.lean",
+      "id": "casimir_mode_sum",
+      "label": "Casimir Vacuum Mode Sum & Zeta Regularization",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/ClassicalHOM.lean",
@@ -4253,6 +4368,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+      "id": "page_wootters_finite_hamiltonian",
+      "label": "Finite Hamiltonian relational dynamics",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
       "id": "page_wootters_finite_window",
       "label": "Finite phase windows for a sequential clock instrument",
@@ -4415,7 +4538,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-25"
+      "auditDate": "2026-11-02"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -4528,7 +4651,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-25"
+      "auditDate": "2026-11-02"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

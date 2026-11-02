@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-01T16:22:27.825409",
+  "generated": "2026-11-02T12:05:54.712859",
   "stats": {
     "total": 9,
     "open": 8,
@@ -21512,9 +21512,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 62,
-      "last_attempt": "2026-10-20T16:47:44.855880",
-      "last_attempt_notes": "[partial] verification:rederivation: s982 R4 re-derivation (unit 1/2): inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean. Confirmed live statement remains choice-dependent over pathVelocity_coords (Exists.choose of PathVelocityCoordsProperty), true at the zero velocity assignment (exists_true_at_zero) and false at Vstar (exists_false_at_Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Genuine derivative-model existence on compact intervals is proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per s920-horizontal-lift-restatement.",
+      "attempts": 63,
+      "last_attempt": "2026-11-02T11:45:43.214730",
+      "last_attempt_notes": "[partial] verification:rederivation: STATEMENT: CHOICE_DEPENDENT as typed (s1026 R4 re-derivation, unit 3/8). Inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean:1-465. Confirmed live statement is equivalent to ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), where liveV = pathVelocity_coords = Classical.choose (pathVelocity_coords_property P). True at the zero velocity assignment V0 (exists_true_at_zero, pure kernel) and false at Vstar (exists_false_at_Vstar, counterexample on idBundle Z2), and jointly unsatisfiable with horizontalLift_unique for every witness-valid V (pair_unsat / live_pair_unsat). Genuine derivative-model existence and uniqueness on compact intervals are proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per decision s920-horizontal-lift-restatement.",
       "tags": [
         "likely-bug"
       ],
@@ -21963,6 +21963,13 @@
           "result": "partial",
           "reason": "s982 R4 re-derivation (unit 1/2): inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean. Confirmed live statement remains choice-dependent over pathVelocity_coords (Exists.choose of PathVelocityCoordsProperty), true at the zero velocity assignment (exists_true_at_zero) and false at Vstar (exists_false_at_Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Genuine derivative-model existence on compact intervals is proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per s920-horizontal-lift-restatement.",
           "timestamp": "2026-10-20T16:47:44.855880"
+        },
+        {
+          "session": 1026,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "STATEMENT: CHOICE_DEPENDENT as typed (s1026 R4 re-derivation, unit 3/8). Inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean:1-465. Confirmed live statement is equivalent to ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), where liveV = pathVelocity_coords = Classical.choose (pathVelocity_coords_property P). True at the zero velocity assignment V0 (exists_true_at_zero, pure kernel) and false at Vstar (exists_false_at_Vstar, counterexample on idBundle Z2), and jointly unsatisfiable with horizontalLift_unique for every witness-valid V (pair_unsat / live_pair_unsat). Genuine derivative-model existence and uniqueness on compact intervals are proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per decision s920-horizontal-lift-restatement.",
+          "timestamp": "2026-11-02T11:45:43.214730"
         }
       ],
       "proof_kind": "open",

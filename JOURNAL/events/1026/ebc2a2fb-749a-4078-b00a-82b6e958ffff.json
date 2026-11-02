@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "horizontalLift_exists_unconditional",
+  "message": "R4 re-derivation of horizontalLift_exists_unconditional (Connection.lean:1598) reveals a deep metamathematical duality proved in HorizontalLiftChoice.lean: because pathVelocity_coords is defined via Classical.choose on a predicate that constrains only constant paths (IsVelWitness), existence and uniqueness of horizontal lifts become dual schemas over the chosen velocity family V. At V0 (identically zero velocity), every path is horizontal so existence holds trivially (exists_true_at_zero) while uniqueness fails on Z/2 -> Unit (schema_false_at_zero); at Vstar (zero only on constant paths), uniq",
+  "timestamp": "2026-11-02T18:45:16.522122+00:00",
+  "git_hash": "a64229b49",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Imagine defining 'driving straight' by a rulebook that only specifies what happens when a car is parked: if 'straight' means 'any motion at all,' you can reach any destination (existence) but there isn't a single unique path (no uniqueness); if 'straight' means 'never moving,' your path is unique (staying parked) but you can never reach a moving shadow (no existence). Only a real speedometer—a true derivative—makes both existence and uniqueness true together.",
+  "analogy_conf": 94,
+  "event_id": "ebc2a2fb-749a-4078-b00a-82b6e958ffff",
+  "session_id": "1026",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

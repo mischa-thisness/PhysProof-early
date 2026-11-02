@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-01T01:10:22.821505+00:00",
+  "generated": "2026-11-02T19:09:49.701423+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -140,6 +140,18 @@
       "confidence": "high",
       "self_annotated": false,
       "proof_preview": "by   subst B   exact eigenvalues\u2080_real_smul hA hc i"
+    },
+    {
+      "name": "encode_cast",
+      "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+      "line": 617,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "by   subst m   rfl"
     },
     {
       "name": "envariance_equal_coefficients",
@@ -862,6 +874,19 @@
       "proof_preview": "by   constructor   \u00b7 simp only [coefficients, Matrix.cons_val_zero, norm_div, div_pow]     rw [GHZFidelityWitness.norm_real_sqrt_sq (by linarith)]     norm_num "
     },
     {
+      "name": "component_choose_pos",
+      "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+      "line": 415,
+      "unused": [
+        "hn",
+        "hm"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply Nat.choose_pos   unfold degree   omega"
+    },
+    {
       "name": "contamination_yield_lt_stock",
       "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
       "line": 906,
@@ -979,6 +1004,19 @@
       "proof_preview": "by   rw [Nat.even_iff, Nat.even_iff]   omega"
     },
     {
+      "name": "erodedCylinder_nonempty",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+      "line": 496,
+      "unused": [
+        "hT",
+        "hr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine \u27e8(0, WithLp.toLp 2 ![T + 16, 0, 0]), ?_\u27e9   change |(0 : \u211d)| < T - r \u2227 |(T + 16) - (T + 16)| < 1 / 4 - r \u2227     |(0 : \u211d)| < 1 / 4 - r \u2227 |(0 : \u211d)| < 1 "
+    },
+    {
       "name": "event_probability_valid",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
       "line": 153,
@@ -1042,6 +1080,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply Real.exp_le_exp.mpr   apply div_le_div_of_nonneg_right _ (by positivity)   have hsq : r^2 \u2264 s^2 := by nlinarith [sq_abs r,abs_nonneg r]   linarith"
+    },
+    {
+      "name": "gaussian_cylinder_leakage_scaled",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+      "line": 340,
+      "unused": [
+        "h\u03b7",
+        "h\u03c4"
+      ],
+      "total_hypotheses": 14,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have he : -(\u03b4 ^ 2) / (8 * (\u03b7 / (2 * \u03c4))) = -(\u03b4 ^ 2) * \u03c4 / (4 * \u03b7) := by     field_simp     ring   simpa only [he] using gaussian_cylinder_leakage m hm (\u03b7 /"
     },
     {
       "name": "gradient_difference",
@@ -1133,6 +1184,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hb : \u2200 k, ((initList tm (pref ++ certificate)).stk k).length \u2264 S := by     intro k     dsimp [initList]     split_ifs with hk     \u00b7 subst k; change (p"
+    },
+    {
+      "name": "kernel_gap_bound",
+      "file": "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+      "line": 72,
+      "unused": [
+        "h\u03b4",
+        "hs"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [kernel_split]   have hsq : \u03b4 ^ 2 \u2264 s ^ 2 := by nlinarith [sq_abs s]   have hk := kernel_nonneg (2 * \u03b5) (by positivity) s   gcongr"
     },
     {
       "name": "laughlin_pumped_charge",
@@ -1289,6 +1353,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hpz : p.coeff (N + 1) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)   have hqz : q.coeff (N + 1) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)   h"
+    },
+    {
+      "name": "rawPolynomialMap_mem",
+      "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+      "line": 327,
+      "unused": [
+        "hn",
+        "hm"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := bi_mul (bi_pow delta_mem r)     (polarization_mem (degree n m r) (m-r) (encode (degree n m r) v))   have h1 : 1*r + (degree n m r-(m-r)) = n := b"
     },
     {
       "name": "rectangle_in_convex",
@@ -1458,6 +1535,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold secantGradient torque   field_simp   ring"
+    },
+    {
+      "name": "series_bound",
+      "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+      "line": 110,
+      "unused": [
+        "hf",
+        "ht"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hr : 0 \u2264 uniformRadius R := (uniformRadius_pos hR).le   have hb := iteratedSegalField_norm_le f N h\u03a8 n   have hcr : (2 * (R + 1)) * uniformRadius R = "
     },
     {
       "name": "singleRail_uniform_geometry_not_binding",
@@ -2195,6 +2285,18 @@
       "proof_preview": "by   convert paddingTrace bound certificate using 1   omega  example : Trace machine.step 15 (initList machine (inputBits (3, [false, true])))     (haltList mac"
     },
     {
+      "name": "bounded_operator_approximation",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+      "line": 144,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   let S := FreeScalarLocalAlgebras.algebra m hm O   letI : IsClosed (S : Set (Op m hm)) := segalLocalAlgebra_closed _   obtain \u27e8c, h, hrep, hc\u27e9 :"
+    },
+    {
       "name": "box_pair_lower",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
       "line": 46,
@@ -2315,6 +2417,42 @@
       "proof_preview": "by   have hS : 0 < vonNeumannEntropy mixedQubit := mixedQubit_entropy_pos   have hN0 : 0 < N := hN   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN0    "
     },
     {
+      "name": "causallyComplete_uniform_covariance_of_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 242,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 13,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8On, An, hAn, ha, has\u27e9 := vacuum_approximation_sequence m hm O A A.property   obtain \u27e8Vn, Bn, hBn, hb, _\u27e9 := vacuum_approximation_sequence m hm V B "
+    },
+    {
+      "name": "center_mem_tube",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "line": 57,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   norm_num [tube, tubeCenter, Matrix.cons_val_two, Matrix.cons_val_three]   linarith"
+    },
+    {
+      "name": "center_not_mem_tube",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "line": 148,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro h   have hh := abs_lt.mp h.2.1   norm_num [separatedCenter] at hh   linarith"
+    },
+    {
       "name": "closedBall_subset_collarDomain",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
       "line": 237,
@@ -2337,6 +2475,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   intro h hh   change poincareActOnRegion (translationElement h) V \u2286 causalComplement O   rw [translationElement, translation_region]   rintro _ \u27e8y, hy, rfl\u27e9"
+    },
+    {
+      "name": "closed_box_margin",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+      "line": 443,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hi (i : Fin 4) :       |a i - FreeScalarSeparatedCovarianceNonzero.separatedCenter i| \u2264 3 / 2 := by     have hs : FreeScalarSeparatedCovarianceNonzero"
     },
     {
       "name": "cluster_expansion_exponentialDecay",
@@ -2723,6 +2873,18 @@
       "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
     },
     {
+      "name": "diamond_margin",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "line": 108,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h0 := ha 0   have h1 := ha 1   have h2 := ha 2   have h3 := ha 3   norm_num [separatedCenter, Matrix.cons_val_two, Matrix.cons_val_three] at h0 h1 h2 "
+    },
+    {
       "name": "dilution_iff_triage_binding",
       "file": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
       "line": 491,
@@ -2855,6 +3017,18 @@
       "proof_preview": "by            refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_      show Module.finrank \u2102 H - 1 - k \u2264 Module.f"
     },
     {
+      "name": "endpoints_mem",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "line": 71,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   constructor   \u00b7 exact vertical_segment_mem \u27e8le_refl _, by linarith\u27e9   \u00b7 exact vertical_segment_mem \u27e8by linarith, le_refl _\u27e9"
+    },
+    {
       "name": "energy_contDiff",
       "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
       "line": 43,
@@ -2901,6 +3075,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   field_simp"
+    },
+    {
+      "name": "eqOn_smallStrip_of_real",
+      "file": "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+      "line": 531,
+      "unused": [
+        "h\u03c3"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   have hind : \u2200 s : Finset (Fin 4), \u2200 z \u2208 smallStrip \u03c3,       (\u2200 i \u2209 s, (z i).im = 0) \u2192 H z = K z := by     intro s     induction s using Finset."
     },
     {
       "name": "eq_top_of_all_range_le",
@@ -3143,6 +3329,18 @@
       "proof_preview": "by   let q := activationBound (2 * \u03b2)   have hq : q \u2264 1 / 40 := by     have h := activationBound_le_two_mul (2 * \u03b2)     dsimp [q]     linarith   have hden : 0 <"
     },
     {
+      "name": "fraction_small",
+      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "line": 166,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hn : \u03c9.1 = 0 \u2228 \u03c9.1 = 1 := by omega   rcases hn with hn | hn <;> simp [fraction,causalFraction,hn]"
+    },
+    {
       "name": "frequency_error_to_gradient",
       "file": "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean",
       "line": 42,
@@ -3249,6 +3447,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold particleAlpha   field_simp   ring"
+    },
+    {
+      "name": "gaussian_cylinder_leakage",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+      "line": 317,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 12,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hc := (contDiff_regularizedCoefficient m hm v f).continuous   apply (tail_leakage_bound \u03b5 h\u03b5 \u03b4 h\u03b4     (fun s => regularizedCoefficient m hm v f (t - s"
     },
     {
       "name": "generic_quantum_darwinism",
@@ -3513,6 +3723,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold higgsMass higgsMassSq   rw [mul_pow, Real.sq_sqrt (by linarith)]"
+    },
+    {
+      "name": "highestProjection_image",
+      "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+      "line": 504,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [rawPolynomialMap_highest]   simp [highestProjection, delta, pair, Algebra.smul_def, monomialVector_coe]   ring"
     },
     {
       "name": "hille_yosida_reverse",
@@ -3839,6 +4061,30 @@
       "proof_preview": "by   have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring   rw [h_eq]   calc |t * (yR - fx) + (1 - t) * (yL - fx)|       \u2264 |t"
     },
     {
+      "name": "logRatio_hasDeriv",
+      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "line": 64,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 := (gammaLog_differentiable (by linarith : 0 < d+1)).hasDerivAt.comp d     ((hasDerivAt_id d).add_const 1)   have h2 := (gammaLog_differentiable (b"
+    },
+    {
+      "name": "logSlope_le",
+      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "line": 77,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hd0 : 0 < d := by linarith   have h1 := gammaLog_deriv_monotone (by linarith : 0 < d+1)     (by linarith : 0 < 3*d/2) (by linarith : d+1 \u2264 3*d/2)   ha"
+    },
+    {
       "name": "log_gibbs_ratio",
       "file": "PhysProof/Foundations/InformationThermodynamics/CanonicalFeedback.lean",
       "line": 122,
@@ -4137,6 +4383,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "lt_min one_pos (div_pos (pow_pos hd 2) (by positivity))"
+    },
+    {
+      "name": "no_bounded_estimate_of_tube_approximation",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 65,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro hbounded   have happ (n : \u2115) := happrox n ((1 : \u211d) / (n + 1)) (by positivity)   choose Dn hDn hclose using happ   have heps : Tendsto (fun n : \u2115 => ("
     },
     {
       "name": "no_broadcast_superposition",
@@ -4489,7 +4747,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1215,
+      "line": 1630,
       "unused": [
         "hm"
       ],
@@ -4847,6 +5105,18 @@
       "proof_preview": "by   set b := betaCoefficient_SUN N with hbdef   have hb : 0 < b := betaCoefficient_SUN_pos N (by omega)   refine \u27e81, one_pos, fun g hg _ => ?_\u27e9   have hstart :"
     },
     {
+      "name": "ratio_eq_exp_logRatio",
+      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "line": 99,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold ratio logRatio gammaLog   rw [Real.exp_sub,Real.exp_sub,Real.exp_add]   rw [Real.exp_log (Real.Gamma_pos_of_pos (by linarith)),     Real.exp_log (Re"
+    },
+    {
       "name": "ratio_mem_of_bounded_offset",
       "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
       "line": 214,
@@ -4857,6 +5127,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rcases hobs with \u27e8hl, hh\u27e9   rcases abs_le.mp hoffset with \u27e8hel, heh\u27e9   constructor <;> linarith"
+    },
+    {
+      "name": "ratio_pos",
+      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "line": 91,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold ratio   apply div_pos   \u00b7 exact mul_pos (Real.Gamma_pos_of_pos (by linarith))       (Real.Gamma_pos_of_pos (by linarith))   \u00b7 exact mul_pos (by norm"
     },
     {
       "name": "rectangleBorder_subset_punctured_rect",
@@ -4917,6 +5199,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply (contDiff_id.norm_sq \u211d |>.add contDiff_const).sqrt   intro x   positivity"
+    },
+    {
+      "name": "relatedPairs_small",
+      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "line": 442,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold relatedPairs   apply Finset.sum_eq_zero   intro ij hij   have hne := (Finset.mem_offDiag.mp hij).2.2   have he : ij.1 = ij.2 := by apply Fin.ext; om"
     },
     {
       "name": "reluMLP_cybenko_eq",
@@ -5025,6 +5319,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   obtain \u27e8hlo, hhi\u27e9 := h   intro t ht   by_cases hcase : t < \u03b5   \u00b7 exact hlo t ht.1 hcase   \u00b7 exact hhi t (by linarith [not_lt.mp hcase]) ht.2"
+    },
+    {
+      "name": "rightWedge_leftWedge_neg_separated",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 492,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [causalCompletion_rightWedge, causalCompletion_leftWedge]   refine \u27e8?_, ?_\u27e9   \u00b7 intro y hy x hx     rw [lorentzInner_self_eq]     simp only [Pi.sub_appl"
     },
     {
       "name": "robust_preference",
@@ -5229,6 +5535,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hH : 0 < H uniformTwo := by rw [H_uniformTwo]; exact Real.log_pos (by norm_num)   rw [casBroadcastH_redundancy N hN _ hH 0 le_rfl (by norm_num), singl"
+    },
+    {
+      "name": "slice_mem_ambient_ball",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+      "line": 312,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [mem_ball_zero_iff] at hw \u22a2   have hh := norm_slice_le x u w   have hm := mul_le_of_le_one_right (norm_nonneg w) hu   have hp := ambientRadius_pos hd hM"
     },
     {
       "name": "sorted_potential_stability",
@@ -5519,6 +5837,18 @@
       "proof_preview": "by   obtain \u27e8k, _, rfl\u27e9 := List.mem_map.mp heb   have ha012 : a = 0 \u2228 a = 1 \u2228 a = 2 := by omega   rcases ha012 with rfl | rfl | rfl <;>     simp [ClosedPositive"
     },
     {
+      "name": "target_tsupport_margin",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+      "line": 474,
+      "unused": [
+        "hr"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro y hy   have hclosed : IsClosed (WithLp.ofLp \u207b\u00b9'       closure FreeScalarSeparatedCovarianceNonzero.separatedBox : Set Position) :=     isClosed_closu"
+    },
+    {
       "name": "temp_put",
       "file": "PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean",
       "line": 79,
@@ -5529,6 +5859,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply (h.temp j d hjd).put (L.fresh+k) v   \u00b7 change L.fresh+k < L.fresh+d; omega   \u00b7 change L.input \u2260 L.fresh+k; have := L.input_lt; omega   \u00b7 intro i; cha"
+    },
+    {
+      "name": "tendsto_apply_of_bound",
+      "file": "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+      "line": 23,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply Metric.tendsto_nhds.mpr   intro \u03b5 h\u03b5   have hp : 0 < C + 1 := by positivity   filter_upwards [Metric.tendsto_nhds.mp hv (\u03b5 / (2 * (C + 1))) (by posit"
     },
     {
       "name": "tendsto_apply_of_tendsto_xi",
@@ -5687,6 +6029,30 @@
       "proof_preview": "by   unfold triageYield   rw [min_eq_right h]   field_simp"
     },
     {
+      "name": "tube_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "line": 35,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply (Metric.isBounded_ball (x := tubeCenter T) (r := T + 1)).subset   intro q hq   rw [mem_ball, dist_eq_norm, pi_norm_lt_iff (by linarith : 0 < T + 1)] "
+    },
+    {
+      "name": "tube_separation",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "line": 78,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro a ha q hq   have ha0 := abs_lt.mp (ha 0)   have ha1 := abs_lt.mp (ha 1)   have hq0 := abs_lt.mp hq.1   have hq1 := abs_lt.mp hq.2.1   have ht : (a 0 "
+    },
+    {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 3672,
@@ -5733,6 +6099,42 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [uniformPLApprox_zero_eq]         have hMne : M \u2260 0 := ne_of_gt hM   have h_simp : M ^ 2 * (|x| / M) = M * |x| := by     field_simp   rw [h_simp]       "
+    },
+    {
+      "name": "uniformRadius_le",
+      "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+      "line": 103,
+      "unused": [
+        "hf"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold uniformRadius segalAnalyticRadius   apply inv_anti\u2080 (by positivity)   linarith"
+    },
+    {
+      "name": "uniformRadius_pos",
+      "file": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+      "line": 98,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold uniformRadius   positivity  omit [InnerProductSpace \u2102 h] [CompleteSpace h] in"
+    },
+    {
+      "name": "uniform_covariance_of_bounded",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "line": 164,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 13,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8On, An, hAn, ha, has\u27e9 := vacuum_approximation_sequence m hm O A A.property   obtain \u27e8Vn, Bn, hBn, hb, _\u27e9 := vacuum_approximation_sequence m hm V B "
     },
     {
       "name": "unionActivity_le_bound",
@@ -5904,10 +6306,10 @@
     }
   ],
   "stats": {
-    "total_findings": 479,
+    "total_findings": 512,
     "findings_with_3plus": 22,
-    "high_confidence": 17,
-    "low_confidence": 462,
+    "high_confidence": 18,
+    "low_confidence": 494,
     "high_confidence_3plus": 3
   }
 }
