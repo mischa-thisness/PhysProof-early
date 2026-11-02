@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "best_approximation_error",
+  "message": "The new error-floor leaf optimizes over every tube-local operator within a norm budget, rather than assuming an approximating sequence. A key control is exact: at zero budget only the zero operator is admissible, so the best error should be ||D Omega||. Independent review also found a centering argument that may sharpen the covariance sensitivity from 2||A|| to ||A||; this sharpening is being checked in Lean.",
+  "timestamp": "2026-11-02T20:54:41.871710+00:00",
+  "git_hash": "4cee15d68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of judging one reconstruction, ask how well any reconstruction could do with the same budget; the zero-budget case anchors the scale.",
+  "analogy_conf": 90,
+  "analogy_breaks": "The best error is an infimum and need not be attained. The positive asymptotic floor will remain conditional on the original clustering estimate.",
+  "event_id": "283bf0b8-76d2-4e58-bc06-32df11ba31e0",
+  "session_id": "1028",
+  "investigation_id": "codex-tube-approximation-error-2026-11-02",
+  "agent": "Codex tube approximation error worker",
+  "attribution": "explicit"
+}

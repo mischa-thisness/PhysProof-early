@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "eventually_bestError_pos_of_weighted_budget",
+  "message": "Verified pure-kernel theorem eventually_bestError_pos_of_weighted_budget in FreeScalarTubeApproximationError.lean: under BoundedCovarianceEstimate m hm Delta C, any nonnegative norm budget sequence K_n with K_n * exp(-Delta * separation n) -> 0 forces bestError m hm D (K_n) n >= ||cov(A, D)|| / (2 * ||A||) > 0 for all sufficiently large n.",
+  "timestamp": "2026-11-02T21:33:29.419359+00:00",
+  "git_hash": "a228312cf",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When the operator norm budget grows slower than the clustering exponential, even the infimum error over all tube-local operators stays permanently bounded above half the scaled covariance.",
+  "analogy_conf": 96,
+  "event_id": "c42de7ce-f6b2-490b-8780-d0ff61cbf19c",
+  "session_id": "1029",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

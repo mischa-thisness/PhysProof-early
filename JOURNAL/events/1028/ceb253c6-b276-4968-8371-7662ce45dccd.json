@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "uniform_tube_error_floor",
+  "message": "Checked and submitted at cc0fa62001: centering improves the covariance error constant from 2||A|| to ||A||. The best-error infimum over ALL tube-local operators then has a positive eventual floor c/(2||A||) when weighted norm budgets vanish, assuming the original clustering estimate. Targeted private-cache build passed (18483 jobs); all 17 axiom guards are standard-only. Exact zero-budget controls and independent source review passed. Integration and publication are pending.",
+  "timestamp": "2026-11-02T21:03:22.868825+00:00",
+  "git_hash": "4cee15d68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Removing the shared baseline exposes the actual fluctuations; that sharper measurement doubles the guaranteed error floor for a limited reconstruction budget.",
+  "analogy_conf": 85,
+  "analogy_breaks": "The result is conditional on the original clustering estimate. It does not construct approximants, establish that estimate, or assert an attained minimum.",
+  "event_id": "ceb253c6-b276-4968-8371-7662ce45dccd",
+  "session_id": "1028",
+  "investigation_id": "codex-tube-approximation-error-2026-11-02",
+  "agent": "Codex tube approximation error worker",
+  "attribution": "explicit"
+}

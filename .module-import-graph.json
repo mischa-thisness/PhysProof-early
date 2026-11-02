@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:44:01.764058+00:00",
+  "generated": "2026-11-02T21:41:55.661527+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -795,6 +795,7 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarTimeWidthClustering",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing",
     "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
@@ -7054,6 +7055,14 @@
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing",
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation"
     },
@@ -10415,11 +10424,11 @@
     }
   ],
   "stats": {
-    "node_count": 1117,
-    "edge_count": 2323,
+    "node_count": 1118,
+    "edge_count": 2325,
     "external_count": 608,
-    "total_bytes": 33748109,
-    "avg_bytes_per_module": 30213.2,
+    "total_bytes": 33770585,
+    "avg_bytes_per_module": 30206.2,
     "root_count": 172,
     "leaf_count": 58,
     "max_fan_in": 365,
@@ -10437,7 +10446,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 327,
+      "Physics": 328,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -10897,7 +10906,7 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
-    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",

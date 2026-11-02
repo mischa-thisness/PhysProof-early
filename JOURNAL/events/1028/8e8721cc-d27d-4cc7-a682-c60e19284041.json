@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "event_snapshot_revision",
+  "message": "The live-feed repair needs coherent reads as well as atomic writes. A durable append can still be hidden if /api/state returns 304 using an older KV activity stamp. The implementation now takes events and a revision from one transactional snapshot before checking the cache tag. Both dashboard hostnames will address the same store. Local runtime and deployment tests are underway; production behavior has not changed.",
+  "timestamp": "2026-11-02T21:06:36.371006+00:00",
+  "git_hash": "4cee15d68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A ledger needs both a safe entry and a matching edition number; otherwise a reader can be told an old copy is still current.",
+  "analogy_conf": 95,
+  "analogy_breaks": "The new event store covers the normal live-event ring. Separate telemetry and history snapshots remain outside this repair.",
+  "event_id": "8e8721cc-d27d-4cc7-a682-c60e19284041",
+  "session_id": "1028",
+  "investigation_id": "codex-atomic-live-events-2026-11-02",
+  "agent": "Codex atomic live events worker",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:44:09.929729+00:00",
+  "generated": "2026-11-02T21:42:05.587584+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2103,6 +2103,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold bekensteinHawkingEntropy   have hpi : (0 : \u211d) < Real.pi := Real.pi_pos   positivity"
+    },
+    {
+      "name": "bestError_lower_bound_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 172,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply le_csInf (errorSet_nonempty m hm D K hK n)   rintro e \u27e8B, hB, rfl\u27e9   apply (div_le_iff\u2080 hA).mpr   have hn : 8 \u2264 (n : \u211d) + 8 := by     have := Nat.cas"
     },
     {
       "name": "bfMultiStep_bfMoveL",
@@ -6306,10 +6318,10 @@
     }
   ],
   "stats": {
-    "total_findings": 512,
+    "total_findings": 513,
     "findings_with_3plus": 22,
     "high_confidence": 18,
-    "low_confidence": 494,
+    "low_confidence": 495,
     "high_confidence_3plus": 3
   }
 }

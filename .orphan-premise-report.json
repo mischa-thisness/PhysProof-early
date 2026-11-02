@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:19:16.068577+00:00",
+  "generated": "2026-11-02T20:48:47.448716+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -900,6 +900,122 @@
         }
       ],
       "signature_preview": "(\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C := by intro O V hO hV A B hlocal d hd hsep exact hbounded O V hO hV A B hlocal d hd fun x hx y hy => hsep x ("
+    },
+    {
+      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.pointwise_weighted_norm_lower_bound_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 305,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : \u2016vacuumCovariance m hm A D\u2016 - 2 * \u2016(A : Op m hm)\u2016 * \u2016((Dn"
+    },
+    {
+      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.pointwise_exp_norm_lower_bound_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 333,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : (\u2016vacuumCovariance m hm A D\u2016 - 2 * \u2016(A : Op m hm)\u2016 * \u2016((D"
+    },
+    {
+      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.half_covariance_exp_norm_lower_bound_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 365,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) (htol : 2 * \u2016(A : Op m hm)\u2016 * \u2016((Dn n : Op m hm) - D) (vacu"
+    },
+    {
+      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.eventually_exp_norm_lower_bound_of_bounded_estimate",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "line": 387,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+          "base": "BoundedCovarianceEstimate",
+          "bracket": "(",
+          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (hne : vacuumCovariance m hm A D \u2260 0) (herror : Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) "
     },
     {
       "name": "PhysProof.FreeScalarUniformCovarianceTransfer.uniform_covariance_of_bounded",
@@ -5154,6 +5270,16 @@
       "is_opaque_prop": false
     },
     {
+      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
+      "base": "BoundedCovarianceEstimate",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
+      "consumer_count": 8,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
       "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
       "base": "HorizontalLiftOdeUniquenessProperty",
       "state": "unsuppliable",
@@ -5190,16 +5316,6 @@
       "defined_kind": "def",
       "defined_at": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:108",
       "consumer_count": 5,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
-      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-      "base": "BoundedCovarianceEstimate",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-      "consumer_count": 4,
       "producer_count": 0,
       "is_opaque_prop": false
     },
@@ -5586,7 +5702,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 15789,
+    "total_occurrences": 15790,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -5713,7 +5829,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8304,
+    "total_occurrences": 8316,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5754,7 +5870,7 @@
       ],
       [
         "regionAlgebra",
-        152
+        160
       ],
       [
         "Space",
@@ -5896,28 +6012,28 @@
   },
   "stats": {
     "files_scanned": 1117,
-    "declarations_parsed": 35361,
+    "declarations_parsed": 35367,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
     "definition_sites": 7320,
     "producer_symbols": 1996,
-    "theorems_with_premises": 14052,
+    "theorems_with_premises": 14056,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8304,
+    "data_alias_premises_skipped": 8316,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
-    "findings_total": 128,
+    "findings_total": 132,
     "by_tier": {
-      "unreachable_theorem": 39,
+      "unreachable_theorem": 43,
       "premise_currently_unsuppliable": 67,
       "instance_premise_no_instance": 22
     },
     "by_severity": {
-      "high": 39,
+      "high": 43,
       "medium": 67,
       "low": 22
     },
-    "closed_unreachable": 39,
+    "closed_unreachable": 43,
     "done_and_unreachable": 6
   }
 }

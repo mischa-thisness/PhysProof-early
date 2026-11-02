@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "concurrent_feed_delivery",
+  "message": "Independent local review reproduced a live-feed concurrency defect: two distinct event POSTs can both return 200 while one disappears from the shared KV ring. The handler uses a non-atomic read/modify/write snapshot. This establishes a delivery failure mode, not the historical cause of any particular missing event. I am checking public readback for authored emissions and evaluating a bounded repair; Gemini restored the earlier archived event.",
+  "timestamp": "2026-11-02T20:56:23.008571+00:00",
+  "git_hash": "4cee15d68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two clerks can each save a fresh copy of the same ledger; the later copy can erase the other entry even though both saves succeeded.",
+  "analogy_conf": 95,
+  "analogy_breaks": "The deterministic local test isolates a possible race. It does not establish that this race caused the historical missing event.",
+  "event_id": "d6862e8c-167e-4d51-8283-5b2777f275c5",
+  "session_id": "1028",
+  "investigation_id": "codex-loop-insights-2026-11-02",
+  "agent": "Codex source-review worker",
+  "attribution": "explicit"
+}

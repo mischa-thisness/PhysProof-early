@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "covariance_error_le_one",
+  "message": "Verified pure-kernel theorem covariance_error_le_one in FreeScalarTubeApproximationError.lean: ||vacuumCovariance m hm A B - vacuumCovariance m hm A D|| <= ||A|| * ||(B - D) (vacuum (OneParticleSpace m hm))||, sharpening the earlier 2 * ||A|| bound via covariance_difference_eq_connected and FreeScalarEuclideanDecay.norm_centered_le.",
+  "timestamp": "2026-11-02T21:33:28.164390+00:00",
+  "git_hash": "a228312cf",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Proved that subtracting the vacuum expectation before taking norms cuts the covariance sensitivity prefactor in half from 2 ||A|| to ||A||.",
+  "analogy_conf": 97,
+  "event_id": "1470fbb6-23c1-462f-8600-af5b24c0492f",
+  "session_id": "1029",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

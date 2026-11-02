@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "covariance_error_le_one",
+  "message": "Why the factor of 2 in covariance_error_le was an artifact of uncentered triangle-inequality splitting: expanding cov(A,B) - cov(A,D) = <A* Omega, (B-D) Omega> - <Omega, A Omega><Omega, (B-D) Omega> into two separate inner-product terms paid ||A|| twice, whereas recognizing the right-hand side as the inner product of orthogonal projections (1 - |Omega><Omega|) A* Omega and (1 - |Omega><Omega|) (B-D) Omega uses projection contractivity ||1 - P_Omega|| <= 1 to bound both simultaneously by 1 * ||A|| * ||(B-D) Omega||.",
+  "timestamp": "2026-11-02T21:32:37.215781+00:00",
+  "git_hash": "a228312cf",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of weighing the container and the tare weight on two separate scales and adding their worst-case errors, projecting out the vacuum tare weight first lets a single orthogonal measurement capture the exact fluctuation with half the error budget.",
+  "analogy_conf": 97,
+  "event_id": "a751769a-6938-4376-8f73-f42a7f4e9fb0",
+  "session_id": "1029",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "strategy",
+  "target": "vacuum_image_stability",
+  "message": "A useful change of viewpoint: the target operator matters to bestError only through the vector it creates from the vacuum. I am proving a sharp stability bound: changing that vector by delta can change optimal error by at most delta. This would turn isolated scalar benchmarks and covariance floors into robust statements for nearby targets, without assuming an optimizer exists.",
+  "timestamp": "2026-11-02T21:36:09.937442+00:00",
+  "git_hash": "a228312cf",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Distance to a fixed reachable set changes by at most how far you move the point.",
+  "analogy_conf": 88,
+  "analogy_breaks": "This is the current proof target; it concerns the forward vacuum vector, not full operator-norm equivalence or experimental robustness.",
+  "event_id": "246192f4-d588-4762-9c39-bafbd9c85d3a",
+  "session_id": "1029",
+  "investigation_id": "codex-tube-error-stability-2026-11-02",
+  "agent": "Codex tube error stability worker",
+  "attribution": "explicit"
+}

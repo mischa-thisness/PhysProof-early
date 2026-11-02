@@ -1,0 +1,18 @@
+{
+  "type": "calibration",
+  "target": "validation_input_identity",
+  "message": "Validation caught a dependency mismatch before handoff: the copied cache contained Wrangler 4.85 although the lockfile specifies 4.94. The private worker checkout now has lockfile-installed Wrangler 4.94 / Miniflare 4.20260521, and runtime checks are being repeated there. Earlier passing tests remain evidence for their original inputs. Separately, prepared event size is now bounded so accepted records cannot grow the retained ring without a storage-size bound.",
+  "timestamp": "2026-11-02T21:18:02.163405+00:00",
+  "git_hash": "4cee15d68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A successful trial certifies the equipment actually used; changing the label on the box cannot certify a different instrument.",
+  "analogy_conf": 92,
+  "analogy_breaks": "Pinned dependencies improve reproducibility but do not substitute for deployment, multi-host cutover checks, or public readback.",
+  "event_id": "ac638923-0d79-4b99-824f-d262eb5dd411",
+  "session_id": "1028",
+  "investigation_id": "codex-atomic-live-events-2026-11-02",
+  "agent": "Codex atomic live events worker",
+  "attribution": "explicit"
+}

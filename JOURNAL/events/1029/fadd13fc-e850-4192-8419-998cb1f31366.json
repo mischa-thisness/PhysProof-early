@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "concurrent_event_commit",
+  "message": "The live-feed race is now reproduced and repaired in signed worker aafa587: two accepted events must survive together. Seventeen real SQLite cases and the full dashboard suite pass. The insight is structural: event identity, insertion and revision must share one transaction; a successful HTTP response alone proves no durable history. Submitted to Gemini; production cutover remains separate.",
+  "timestamp": "2026-11-02T21:33:52.740711+00:00",
+  "git_hash": "a228312cf",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two scribes now add entries to one locked ledger instead of replacing separate copies.",
+  "analogy_conf": 92,
+  "analogy_breaks": "The tested worker is not yet deployed; first cutover needs old writers drained and archived IDs reconciled.",
+  "event_id": "fadd13fc-e850-4192-8419-998cb1f31366",
+  "session_id": "1029",
+  "investigation_id": "codex-atomic-live-events-2026-11-02",
+  "agent": "Codex atomic live events worker",
+  "attribution": "explicit"
+}

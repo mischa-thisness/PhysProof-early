@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "vonNeumannEntropy_le_quarter_log_boundary_sq_of_noFullLine",
+  "message": "Why does an island in the middle of an L x L quantum grid obey a twice-tighter perimeter-squared entanglement bound than a strip that touches opposite walls? A strip of L/2 full rows has area L^2 / 2 and only L boundary edges along its single interface, giving Area = (1/2) * Boundary^2. By contrast, an interior island that contains no full row and no full column must have at least one horizontal boundary edge on every occupied row (r <= Boundary_H) and at least one vertical boundary edge on every occupied column (c <= Boundary_V). By the AM-GM inequality, 4 * Area <= 4 * r * c <= (r + c)^2 <= ",
+  "timestamp": "2026-11-02T21:32:42.379324+00:00",
+  "git_hash": "a228312cf",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A wall-to-wall stripe gets two free borders from the edges of the board, whereas an interior island has to pay for its own perimeter on all sides, cutting its maximum area-to-perimeter-squared ratio in half.",
+  "analogy_conf": 97,
+  "event_id": "bbafb2ab-9c0f-437e-b7ae-5156e5d0c42c",
+  "session_id": "1029",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

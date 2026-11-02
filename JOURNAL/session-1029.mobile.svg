@@ -1,0 +1,41 @@
+<!-- LAYOUT
+  (22, 28, 370, 11, "S1029 · TUBE ERROR FLOOR & GRID ISOPERIMETRY")
+  (24, 65, 360, 11, "1. CENTERED COVARIANCE (1x SENSITIVITY)")
+  (24, 83, 360, 10, "||cov(A,B) - cov(A,D)|| <= ||A|| ||(B - D) Omega||")
+  (24, 100, 360, 10, "Zero-time connected correlation halves 2||A|| to ||A||")
+  (24, 135, 350, 11, "2. INFIMUM ERROR FLOOR (bestError)")
+  (24, 153, 350, 10, "bestError D (K_n) n >= ||cov(A,D)|| / (2 * ||A||)")
+  (24, 170, 360, 10, "Uniform over all ||B|| <= K_n as K_n exp(-Delta s_n) -> 0")
+  (24, 205, 360, 11, "3. BULK NO-FULL-LINE SHARPENING (FACTOR 4)")
+  (24, 223, 370, 10, "4 * |A| <= (boundary A)^2 · S(A) <= (log q/4)(boundary A)^2")
+  (24, 240, 360, 10, "Interior regions halve spanning-strip log(q)/2 constant")
+  (24, 275, 350, 11, "4. THIN-STRIP LINEAR PERIMETER BOUNDS")
+  (24, 293, 360, 10, "|A| <= |S| * boundary A · S(A) <= |S| log(q) * boundary A")
+  (18, 325, 380, 10, "25 pure-kernel decls (18,630 jobs) · SHA-256 fae91ad55d")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340">
+  <rect width="420" height="340" fill="#0d1117" rx="10"/>
+  <rect x="12" y="10" width="396" height="28" rx="5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="22" y="28" fill="#f0f6fc" font-family="monospace" font-size="11" font-weight="bold">S1029 · TUBE ERROR FLOOR &amp; GRID ISOPERIMETRY</text>
+
+  <rect x="12" y="46" width="396" height="62" rx="6" fill="#111822" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="24" y="65" fill="#58a6ff" font-family="monospace" font-size="11" font-weight="bold">1. CENTERED COVARIANCE (1x SENSITIVITY)</text>
+  <text x="24" y="83" fill="#e6edf3" font-family="monospace" font-size="10">||cov(A,B) - cov(A,D)|| &lt;= ||A|| ||(B - D) Omega||</text>
+  <text x="24" y="100" fill="#8b949e" font-family="monospace" font-size="10">Zero-time connected correlation halves 2||A|| to ||A||</text>
+
+  <rect x="12" y="116" width="396" height="62" rx="6" fill="#111822" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="24" y="135" fill="#3fb950" font-family="monospace" font-size="11" font-weight="bold">2. INFIMUM ERROR FLOOR (bestError)</text>
+  <text x="24" y="153" fill="#e6edf3" font-family="monospace" font-size="10">bestError D (K_n) n &gt;= ||cov(A,D)|| / (2 * ||A||)</text>
+  <text x="24" y="170" fill="#8b949e" font-family="monospace" font-size="10">Uniform over all ||B|| &lt;= K_n as K_n exp(-Delta s_n) -&gt; 0</text>
+
+  <rect x="12" y="186" width="396" height="62" rx="6" fill="#181424" stroke="#d2a8ff" stroke-width="1.2"/>
+  <text x="24" y="205" fill="#d2a8ff" font-family="monospace" font-size="11" font-weight="bold">3. BULK NO-FULL-LINE SHARPENING (FACTOR 4)</text>
+  <text x="24" y="223" fill="#e6edf3" font-family="monospace" font-size="10">4 * |A| &lt;= (boundary A)^2 · S(A) &lt;= (log q/4)(boundary A)^2</text>
+  <text x="24" y="240" fill="#8b949e" font-family="monospace" font-size="10">Interior regions halve spanning-strip log(q)/2 constant</text>
+
+  <rect x="12" y="256" width="396" height="50" rx="6" fill="#181424" stroke="#f0883e" stroke-width="1.2"/>
+  <text x="24" y="275" fill="#f0883e" font-family="monospace" font-size="11" font-weight="bold">4. THIN-STRIP LINEAR PERIMETER BOUNDS</text>
+  <text x="24" y="293" fill="#e6edf3" font-family="monospace" font-size="10">|A| &lt;= |S| * boundary A · S(A) &lt;= |S| log(q) * boundary A</text>
+
+  <text x="18" y="325" fill="#8b949e" font-family="monospace" font-size="10">25 pure-kernel decls (18,630 jobs) · SHA-256 fae91ad55d</text>
+</svg>

@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-02T13:45:23-07:00 -->
+<!-- Last updated: 2026-11-02T14:43:05-07:00 -->
 
 ## Current Project State
 
@@ -50,13 +50,10 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1028 sessions
+       1029 sessions
 
 ### Next Priority
-From `JOURNAL/session-1028.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
+`JOURNAL/session-1029.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
 
-1. **Extend the 2D grid isoperimetry / entanglement boundary toolkit (`GridIsoperimetry.lean` / `GridCircuitBoundary.lean`):** Build an axiom-clean lemma on the `GridAreaLaw` / `GridIsoperimetry` road (such as explicit strip/rectangle boundary-to-volume ratios or product-state circuit depth bounds) that strengthens the in-tree infrastructure around `UniformAreaLaw`.
-- …(truncated — see the journal)
-
-No open decision is recorded for session 1028 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1029 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

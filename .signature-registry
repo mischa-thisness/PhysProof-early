@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T13:41:14.295619",
+  "generated": "2026-11-02T14:40:29.588260",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -247644,6 +247644,193 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::covariance_difference_eq_connected": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 35,
+      "name": "covariance_difference_eq_connected",
+      "kind": "theorem",
+      "signature": "theorem covariance_difference_eq_connected (A B D : Op m hm) : vacuumCovariance m hm A B - vacuumCovariance m hm A D = FreeScalarEuclideanDecay.connected m hm (star A (vacuum (OneParticleSpace m hm))) ((B - D) (vacuum (OneParticleSpace m hm))) 0 (le_refl 0)",
+      "hash": "da64747c2644b4b0",
+      "length": 257,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::covariance_error_le_centered": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 56,
+      "name": "covariance_error_le_centered",
+      "kind": "theorem",
+      "signature": "theorem covariance_error_le_centered (A B D : Op m hm) : \u2016vacuumCovariance m hm A B - vacuumCovariance m hm A D\u2016 \u2264 \u2016FreeScalarEuclideanDecay.centered m hm (star A (vacuum (OneParticleSpace m hm)))\u2016 * \u2016FreeScalarEuclideanDecay.centered m hm ((B - D) (vacuum (OneParticleSpace m hm)))\u2016",
+      "hash": "f1ce2b3ed37fb030",
+      "length": 283,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::covariance_error_le_one": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 68,
+      "name": "covariance_error_le_one",
+      "kind": "theorem",
+      "signature": "theorem covariance_error_le_one (A B D : Op m hm) : \u2016vacuumCovariance m hm A B - vacuumCovariance m hm A D\u2016 \u2264 \u2016A\u2016 * \u2016(B - D) (vacuum (OneParticleSpace m hm))\u2016",
+      "hash": "2a0075601df4d7ca",
+      "length": 158,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::errorSet": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 83,
+      "name": "errorSet",
+      "kind": "def",
+      "signature": "def errorSet (D : Op m hm) (K : \u211d) (n : \u2115) : Set \u211d",
+      "hash": "39280dce3a7b02a3",
+      "length": 50,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::bestError": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 89,
+      "name": "bestError",
+      "kind": "def",
+      "signature": "def bestError (D : Op m hm) (K : \u211d) (n : \u2115) : \u211d",
+      "hash": "b5c38e9ab82e5ff6",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::zero_operator_error": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 95,
+      "name": "zero_operator_error",
+      "kind": "theorem",
+      "signature": "theorem zero_operator_error (D : Op m hm) : \u2016((0 : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016 = \u2016D (vacuum (OneParticleSpace m hm))\u2016",
+      "hash": "98df25c75e2d73a6",
+      "length": 137,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::errorSet_nonempty": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 103,
+      "name": "errorSet_nonempty",
+      "kind": "theorem",
+      "signature": "theorem errorSet_nonempty (D : Op m hm) (K : \u211d) (hK : 0 \u2264 K) (n : \u2115) : (errorSet m hm D K n).Nonempty",
+      "hash": "4d0d3e7ccb840f06",
+      "length": 101,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::errorSet_bddBelow": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 112,
+      "name": "errorSet_bddBelow",
+      "kind": "theorem",
+      "signature": "theorem errorSet_bddBelow (D : Op m hm) (K : \u211d) (n : \u2115) : BddBelow (errorSet m hm D K n)",
+      "hash": "bc3ce4e5134aba1b",
+      "length": 88,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::bestError_nonneg": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 119,
+      "name": "bestError_nonneg",
+      "kind": "theorem",
+      "signature": "theorem bestError_nonneg (D : Op m hm) (K : \u211d) (hK : 0 \u2264 K) (n : \u2115) : 0 \u2264 bestError m hm D K n",
+      "hash": "3c3c9889276bf276",
+      "length": 94,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::bestError_le_zero_error": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 126,
+      "name": "bestError_le_zero_error",
+      "kind": "theorem",
+      "signature": "theorem bestError_le_zero_error (D : Op m hm) (K : \u211d) (hK : 0 \u2264 K) (n : \u2115) : bestError m hm D K n \u2264 \u2016D (vacuum (OneParticleSpace m hm))\u2016",
+      "hash": "913e703292ad101f",
+      "length": 136,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::bestError_zero_budget": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 136,
+      "name": "bestError_zero_budget",
+      "kind": "theorem",
+      "signature": "theorem bestError_zero_budget (D : Op m hm) (n : \u2115) : bestError m hm D 0 n = \u2016D (vacuum (OneParticleSpace m hm))\u2016",
+      "hash": "fb62c230d4589532",
+      "length": 113,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::bestError_zero_target": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 145,
+      "name": "bestError_zero_target",
+      "kind": "theorem",
+      "signature": "theorem bestError_zero_target (K : \u211d) (hK : 0 \u2264 K) (n : \u2115) : bestError m hm 0 K n = 0",
+      "hash": "991a22d56ba26c11",
+      "length": 85,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::covariance_norm_le_vacuum_image": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 153,
+      "name": "covariance_norm_le_vacuum_image",
+      "kind": "theorem",
+      "signature": "theorem covariance_norm_le_vacuum_image (A D : Op m hm) : \u2016vacuumCovariance m hm A D\u2016 \u2264 \u2016A\u2016 * \u2016D (vacuum (OneParticleSpace m hm))\u2016",
+      "hash": "8015dc0723cf425c",
+      "length": 130,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::positive_norms_of_nonzero_covariance": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 162,
+      "name": "positive_norms_of_nonzero_covariance",
+      "kind": "theorem",
+      "signature": "theorem positive_norms_of_nonzero_covariance (A D : Op m hm) (hne : vacuumCovariance m hm A D \u2260 0) : 0 < \u2016A\u2016 \u2227 0 < \u2016D (vacuum (OneParticleSpace m hm))\u2016",
+      "hash": "22afbb1431d33d19",
+      "length": 151,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::bestError_lower_bound_of_bounded_estimate": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 172,
+      "name": "bestError_lower_bound_of_bounded_estimate",
+      "kind": "theorem",
+      "signature": "theorem bestError_lower_bound_of_bounded_estimate (A : regionAlgebra m hm box) (D : Op m hm) (hA : 0 < \u2016(A : Op m hm)\u2016) (K : \u211d) (hK : 0 \u2264 K) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : (\u2016vacuumCovariance m hm A D\u2016 - C * \u2016(A : Op m hm)\u2016 * K * Real.exp (-\u0394 * separation n)) / \u2016(A : Op m hm)\u2016 \u2264 bestError m hm D K n",
+      "hash": "eacc4219d12c8512",
+      "length": 349,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::eventually_bestError_pos_of_weighted_budget": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 200,
+      "name": "eventually_bestError_pos_of_weighted_budget",
+      "kind": "theorem",
+      "signature": "theorem eventually_bestError_pos_of_weighted_budget (A : regionAlgebra m hm box) (D : Op m hm) (hne : vacuumCovariance m hm A D \u2260 0) (K : \u2115 \u2192 \u211d) (hK : \u2200 n, 0 \u2264 K n) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (hbudget : Tendsto (fun n => K n * Real.exp (-\u0394 * separation n)) atTop (\ud835\udcdd 0)) : 0 < \u2016vacuumCovariance m hm A D\u2016 / (2 * \u2016(A : Op m hm)\u2016) \u2227 \u2200\u1da0 n in atTop, \u2016vacuumCovariance m hm A D\u2016 / (2 * \u2016(A : Op m hm)\u2016) \u2264 bestError m hm D (K n) n",
+      "hash": "2f6d46e7b910cd51",
+      "length": 467,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean::actual_pair_zero_budget_control": {
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "line": 226,
+      "name": "actual_pair_zero_budget_control",
+      "kind": "theorem",
+      "signature": "theorem actual_pair_zero_budget_control : \u2203 A : regionAlgebra m hm box, \u2203 D : regionAlgebra m hm separatedBox, vacuumCovariance m hm A D \u2260 0 \u2227 \u2200 n, 0 < bestError m hm D 0 n",
+      "hash": "89d7e82aa849331b",
+      "length": 172,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean::pastTube": {
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean",
       "line": 21,
@@ -287607,9 +287794,97 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Targets/GridIsoperimetry.lean::four_mul_card_le_boundary_sq_of_noFullLine": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1157,
+      "name": "four_mul_card_le_boundary_sq_of_noFullLine",
+      "kind": "theorem",
+      "signature": "theorem four_mul_card_le_boundary_sq_of_noFullLine (A : Finset (Vertex L)) (hrow : \u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) (hcol : \u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) : (4 * A.card : \u211d) \u2264 boundary A ^ 2",
+      "hash": "760da876f15e4c20",
+      "length": 186,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_le_quarter_log_boundary_sq_of_noFullLine": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1166,
+      "name": "vonNeumannEntropy_le_quarter_log_boundary_sq_of_noFullLine",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_le_quarter_log_boundary_sq_of_noFullLine {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A : Finset (Vertex L)) (hrow : \u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) (hcol : \u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) : vonNeumannEntropy \u03a9 A \u2264 (Real.log q / 4) * boundary A ^ 2",
+      "hash": "4f2a8953f452edad",
+      "length": 265,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::card_le_card_rowsCrossing_mul_colSupport_of_noFullRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1178,
+      "name": "card_le_card_rowsCrossing_mul_colSupport_of_noFullRow",
+      "kind": "theorem",
+      "signature": "theorem card_le_card_rowsCrossing_mul_colSupport_of_noFullRow (A : Finset (Vertex L)) (S : Finset (Fin L)) (hrow : \u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) (hS : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S) : A.card \u2264 (rowsCrossing A).card * S.card",
+      "hash": "e67f6ea994f82e23",
+      "length": 227,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::card_le_colSupport_mul_boundary_of_noFullRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1192,
+      "name": "card_le_colSupport_mul_boundary_of_noFullRow",
+      "kind": "theorem",
+      "signature": "theorem card_le_colSupport_mul_boundary_of_noFullRow (A : Finset (Vertex L)) (S : Finset (Fin L)) (hrow : \u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) (hS : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S) : (A.card : \u211d) \u2264 (S.card : \u211d) * boundary A",
+      "hash": "33a96f0e6958990a",
+      "length": 219,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1210,
+      "name": "vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A : Finset (Vertex L)) (S : Finset (Fin L)) (hrow : \u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) (hS : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S) : vonNeumannEntropy \u03a9 A \u2264 ((S.card : \u211d) * Real.log q) * boundary A",
+      "hash": "107630900ddd8aa6",
+      "length": 299,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::card_le_rowSupport_mul_card_colsCrossing_of_noFullCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1223,
+      "name": "card_le_rowSupport_mul_card_colsCrossing_of_noFullCol",
+      "kind": "theorem",
+      "signature": "theorem card_le_rowSupport_mul_card_colsCrossing_of_noFullCol (A : Finset (Vertex L)) (R : Finset (Fin L)) (hcol : \u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) (hR : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R) : A.card \u2264 R.card * (colsCrossing A).card",
+      "hash": "f35aab485a6bf9a0",
+      "length": 227,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::card_le_rowSupport_mul_boundary_of_noFullCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1237,
+      "name": "card_le_rowSupport_mul_boundary_of_noFullCol",
+      "kind": "theorem",
+      "signature": "theorem card_le_rowSupport_mul_boundary_of_noFullCol (A : Finset (Vertex L)) (R : Finset (Fin L)) (hcol : \u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) (hR : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R) : (A.card : \u211d) \u2264 (R.card : \u211d) * boundary A",
+      "hash": "feda71618a46930c",
+      "length": 219,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1253,
+      "name": "vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A : Finset (Vertex L)) (R : Finset (Fin L)) (hcol : \u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) (hR : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R) : vonNeumannEntropy \u03a9 A \u2264 ((R.card : \u211d) * Real.log q) * boundary A",
+      "hash": "67d14a3ca01f6ddc",
+      "length": 299,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Targets/GridIsoperimetry.lean::isoperimetry_equality_two_by_two": {
       "file": "PhysProof/Targets/GridIsoperimetry.lean",
-      "line": 1146,
+      "line": 1268,
       "name": "isoperimetry_equality_two_by_two",
       "kind": "theorem",
       "signature": "theorem isoperimetry_equality_two_by_two : boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) = 2 \u2227 (2 * min ({(0, 0), (0, 1)} : Finset (Vertex 2)).card ({(0, 0), (0, 1)} : Finset (Vertex 2))\u1d9c.card : \u211d) = boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) ^ 2",
