@@ -1,0 +1,25 @@
+(node:4144455) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/graph-permalink-2026-11-02/PhysProof/dashboard/src/html/shell.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/graph-permalink-2026-11-02/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 1400px permalink_alpha fresh navigation: URL preserved
++ actual - expected
+
++ 'https://physproof.test/'
+- 'https://physproof.test/?lens=layer&color=kind&imp=1#node:PhysProof%2FPermalinkFixture%2FAlpha%2FDuplicate.lean'
+
+    at check (file:///home/mischa/.codex/worktrees/graph-permalink-2026-11-02/PhysProof/tests/graph-permalink.mjs:69:16)
+    at async file:///home/mischa/.codex/worktrees/graph-permalink-2026-11-02/PhysProof/tests/graph-permalink.mjs:96:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'https://physproof.test/',
+  expected: 'https://physproof.test/?lens=layer&color=kind&imp=1#node:PhysProof%2FPermalinkFixture%2FAlpha%2FDuplicate.lean',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.12.1

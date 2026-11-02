@@ -17998,13 +17998,16 @@ function renderGraphNodeLinkNotice() {
   ['graph-node-link-notice', 'list-node-link-notice'].forEach(function(id) { var slot = document.getElementById(id); if (slot) slot.innerHTML = html; });
 }
 
-function _tryOpenNodeFromHash() {
+function _tryOpenNodeFromHash(reveal) {
   var h = location.hash || '';
   if (h.indexOf('#node:') !== 0) return;
   var target = h.slice(6);
   try { target = decodeURIComponent(target); } catch (_) {}
   var resolution = resolveGraphNodeReference(target, NODES);
   _graphNodeLinkResolution = resolution;
+  // Background publications refresh link notices without overriding a reader's
+  // newer selection or reopening an inspector they deliberately dismissed.
+  if (reveal === false) { renderGraphNodeLinkNotice(); return; }
   selectedNode = resolution.node;
   if (currentView !== 'graph') navigateTo('graph');
   renderDetail();
@@ -18365,9 +18368,6 @@ async function fetchData(retries) {
     var sdb = (appData && appData.state && appData.state.sorry_db) || {};
     buildNodes(sdb.nodes || [], sdb.sorrys || []);
 
-    // Permalink support: open inspect panel for node referenced in URL hash (session 253).
-    try { _tryOpenNodeFromHash(); } catch (_e) {}
-
     // Preserve scroll positions and open journal entries across data refreshes
     var openEntries = {};
     document.querySelectorAll('.journal-entry.open').forEach(function(el) {
@@ -18426,6 +18426,10 @@ async function fetchData(retries) {
     } else {
       renderCurrentView();
     }
+    // Resolve after the initial shell exists: a later full render would replace
+    // the phone drawer and missing/ambiguous notices. Subsequent publications
+    // keep those notices current without replaying the initial navigation.
+    try { _tryOpenNodeFromHash(isFirstLoad); } catch (_e) {}
     if (isFirstLoad) updateToggleIcon();
     // Restore open journal entries — and re-trigger lazy markdown render.
     // Re-rendering resets non-first entries to data-lazy Loading... stubs;
@@ -18962,8 +18966,10 @@ if (currentView === 'live' && _isCompact()) {
   document.body.classList.add('mobile-view-' + (window._mobileSubView || 'live'));
 }
 
-// Replace initial history state so popstate works correctly
-history.replaceState({ view: currentView }, '', window.location.pathname + (currentView === 'live' || currentView === 'papers' ? window.location.search + window.location.hash : ''));
+// Preserve graph permalinks and lens/overlay query options until their readers
+// run below and after the initial data render. Replacing history must not erase
+// the identity supplied by an Atlas link or a bookmarked graph view.
+history.replaceState({ view: currentView }, '', window.location.pathname + (currentView === 'graph' || currentView === 'live' || currentView === 'papers' ? window.location.search + window.location.hash : ''));
 
 // Initial render with loading state
 renderHeader();

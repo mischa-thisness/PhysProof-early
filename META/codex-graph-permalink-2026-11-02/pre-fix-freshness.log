@@ -1,0 +1,32 @@
+Dashboard freshness (full tier) against https://physproof.thisness.us
+stat                      live                                shipped                             fresh                               verdict      
+publish nonce                                                                                                                         OK           
+closed (trust-weighted)   raw=650 weighted=601.9 ratio=0.92…  raw=650 weighted=601.9 ratio=0.92…  raw=650 weighted=601.9 ratio=0.92…  OK           
+closed (tracked)          done=650 open=8 total=9             done=650 open=8 total=9             done=650 open=8 total=9             OK           
+the work                  attackable=1 open=8 red=0 yellow=0  attackable=1 open=8 red=0 yellow=0  attackable=1 open=8 red=0 yellow=0  OK           
+blocked / in progress     blocked=0 in_progress=0             blocked=0 in_progress=0             blocked=0 in_progress=0             OK           
+pillars                   [6]#4e082ea4                        [6]#4e082ea4                        [6]#4e082ea4                        OK           
+empirical                 total=365 pass=358 fail=6 domains…  total=365 pass=358 fail=6 domains…  total=365 pass=358 fail=6 domains…  OK           
+derived                   count=2389 files_with=139 files_t…  count=2389 files_with=139 files_t…  count=2389 files_with=139 files_t…  OK           
+axioms                    [2]#0b0fc0e4                        [2]#0b0fc0e4                        [2]#0b0fc0e4                        OK           
+connections               components=46 isolated=39 cuts=12…  components=46 isolated=39 cuts=12…  components=46 isolated=39 cuts=12…  OK           
+spectral spread           effective_modes=332.56 entropy=8.…  effective_modes=332.56 entropy=8.…  effective_modes=332.56 entropy=8.…  OK           
+dependents                five_plus=40 nodes=627 histogram=…  five_plus=40 nodes=627 histogram=…  five_plus=40 nodes=627 histogram=…  OK           
+compression               raw_bytes=33575210 gzip_bytes=861…  raw_bytes=33575210 gzip_bytes=861…  raw_bytes=33575210 gzip_bytes=861…  OK           
+energy scenario           measurement=unmetered assumed_pow…  measurement=unmetered assumed_pow…  measurement=unmetered assumed_pow…  OK           
+honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    OK           
+rigor                     actionable=140 detectors=9 total_…  actionable=140 detectors=9 total_…  actionable=140 detectors=9 total_…  OK           
+build                     clean                               clean                               clean                               OK           
+revision                  git_hash=081be3365 history_tail=0…  git_hash=081be3365 history_tail=0…                                      OK           
+⧖ sync                    synced_at=2026-11-02T00… last_syn…                                                                          OK           
+sources                   distinct=471 citations=716          distinct=471 citations=716          distinct=471 citations=716          OK           
+heartbeats                count=836 svg_count=204 latest_la…  count=836 svg_count=204 latest_la…  count=836 svg_count=204 latest_la…  OK           
+plain-lang                mean=82.979518 n=830                mean=82.979518 n=830                mean=82.979518 n=830                OK           
+latest session            session=1025 pill=1026 trend_tail…  session=1025 trend_tail_session=1…  session=1025 pill=1025 trend_tail…  INCONCLUSIVE 
+      INCONCLUSIVE: pill: live 1026 is ahead of fresh 1025 (the pill names a session this tree's .session-number has not reached: another seat's session_start, or a ghost id within the client's +2 cap)
+emission tooltip          max_session=1025 sessions_analyze…  max_session=1025 sessions_analyze…  max_session=1025 sessions_analyze…  OK           
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  rendered=Progress· Lat… build_evi…  OK           
+Roadmap page              markdown_sha256=65718d88d22c9… de…  markdown_sha256=65718d88d22c9… de…  markdown_sha256=65718d88d22c9… de…  OK           
+header coverage                                                                                                                       OK           
+regeneration funnel                                                                                                                   OK           
+exit 3 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 1 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 1.39 s)
