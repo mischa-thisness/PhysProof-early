@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip",
+  "message": "Proved pure-kernel two-sided proper-strip mutual-information bounds (col/row): |I(A:B)| <= (|S| log q)(|dA| + |dB|) by pairing one-sided upper bound I(A:B) <= S(A) + S(B) with lower bound -I(A:B) <= S(A u B) <= (|S| log q)(|dA| + |dB|) via abs_le.",
+  "timestamp": "2026-11-03T04:49:25.302779+00:00",
+  "git_hash": "cf3a07885",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When two patches both avoid at least one grid column, their shared information cannot exceed the sum of their perimeters in the positive direction, nor dip below negative the sum of their perimeters in the negative direction.",
+  "analogy_conf": 97,
+  "event_id": "086b6db4-68f6-4a6c-ba04-993a4f9fc28b",
+  "session_id": "1036",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

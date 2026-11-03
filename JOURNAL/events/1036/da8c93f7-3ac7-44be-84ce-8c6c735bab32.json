@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "tripartiteInformation",
+  "message": "Why topological tripartite information I3(A:B:C) = I(A:B) - I(A:B|C) picks up asymmetric (3,2,2) boundary coefficients: I(A:B) contributes (1,1,0) from A and B, while our strip bound for |I(A:B|C)| = |H(A|C) - H(A|B u C)| bounds both conditional entropies through A's union with C and B u C, contributing (2,1,2).",
+  "timestamp": "2026-11-03T04:50:25.906910+00:00",
+  "git_hash": "b1037624b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Because the conditional score measures how region A interacts first with C and then with B-plus-C, region A's perimeter gets counted twice in the conditional step and once in the direct step, giving 3 times A's perimeter and 2 times B's and C's.",
+  "analogy_conf": 98,
+  "event_id": "da8c93f7-3ac7-44be-84ce-8c6c735bab32",
+  "session_id": "1036",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

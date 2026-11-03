@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "abs_tripartiteInfo_le_colSupport_mul_log_bdry_of_properColStrip",
+  "message": "Proved pure-kernel two-sided proper-strip tripartite-information bounds (col/row): when A, B, C all lie in a proper strip S (or R), |I3(A:B:C)| <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) by combining |I(A:B)| <= (|S| log q)(|dA| + |dB|) with |I(A:B|C)| <= 2(|S| log q)(|dA| + |dB| + |dC|) via abs_sub.",
+  "timestamp": "2026-11-03T04:50:23.376706+00:00",
+  "git_hash": "b1037624b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When three regions all avoid at least one column, neither their pairwise shared information nor their conditioned shared information can swing past their perimeter budgets in either direction, locking the three-way topological balance inside the (3,2,2) perimeter envelope.",
+  "analogy_conf": 98,
+  "event_id": "c25d0a9f-b7c7-4029-bce1-dea9b735aa06",
+  "session_id": "1036",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

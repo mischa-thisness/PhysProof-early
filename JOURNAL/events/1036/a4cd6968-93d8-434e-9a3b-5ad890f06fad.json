@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "TwoSidedMutualInfoWithoutSubadditivity",
+  "message": "Even without invoking quantum subadditivity I(A:B) >= 0, pure-kernel nonnegativity of single-region entropies S(A) >= 0 and S(B) >= 0 implies -I(A:B) = S(A union B) - S(A) - S(B) <= S(A union B) (neg_mutualInformation_le_vonNeumannEntropy_union), so both proper-strip union heredity and percolating complement-strip union heredity yield two-sided bounds |I(A:B)| <= (|S| log q)(boundary A + boundary B) and |I3(A:B:C)| <= (|S| log q)(3*boundary A + 2*boundary B + 2*boundary C).",
+  "timestamp": "2026-11-03T04:45:51.212305+00:00",
+  "git_hash": "cf3a07885",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because individual region entropies S(A) and S(B) are never negative, the mutual information I(A:B) = S(A) + S(B) - S(A union B) can never drop below -S(A union B), letting our union-entropy bounds act as an automatic floor.",
+  "analogy_conf": 98,
+  "event_id": "a4cd6968-93d8-434e-9a3b-5ad890f06fad",
+  "session_id": "1036",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

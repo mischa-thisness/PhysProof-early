@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 30,
-      "last_attempt": "2026-11-02T21:01:00.451927",
-      "last_attempt_notes": "[partial] decomposition: Proved 12 pure-kernel proper-strip volume, entropy, union-entropy, conditional-entropy, and three-region conditional-mutual-information bounds in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (card_le_colSupport_mul_boundary_of_properColStrip, card_le_rowSupport_mul_boundary_of_properRowStrip, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip, vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip, vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip, abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip, abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond, abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond), confirming Heartbeat #821 proper-strip union-heredity hypothesis; 184 assert_pure_kernel guards pass",
+      "attempts": 31,
+      "last_attempt": "2026-11-02T21:50:23.195315",
+      "last_attempt_notes": "[partial] Prove 13 pure-kernel two-sided mutual-information, three-region union-MI, and tripartite-information (I3(A:B:C)) strip-projection and strip-dichotomy bounds in PhysProof/Targets/GridIsoperimetry.lean (197 assert_pure_kernel guards): Tested Heartbeat #822 falsifier: one-sided MI bounds yield only a one-sided upper bound on I3(A:B:C), whereas pairing them with -I(A:B) <= S(A u B) and union-entropy strip heredity yields two-sided |I(A:B)| and |I3(A:B:C)| <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) bounds.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38449,6 +38449,14 @@
           "reason": "Proved 12 pure-kernel proper-strip volume, entropy, union-entropy, conditional-entropy, and three-region conditional-mutual-information bounds in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (card_le_colSupport_mul_boundary_of_properColStrip, card_le_rowSupport_mul_boundary_of_properRowStrip, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip, vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip, vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip, abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip, abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond, abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond), confirming Heartbeat #821 proper-strip union-heredity hypothesis; 184 assert_pure_kernel guards pass",
           "timestamp": "2026-11-02T21:01:00.451927",
           "lines_written": 298
+        },
+        {
+          "session": 1036,
+          "strategy": "Prove 13 pure-kernel two-sided mutual-information, three-region union-MI, and tripartite-information (I3(A:B:C)) strip-projection and strip-dichotomy bounds in PhysProof/Targets/GridIsoperimetry.lean (197 assert_pure_kernel guards)",
+          "result": "partial",
+          "reason": "Tested Heartbeat #822 falsifier: one-sided MI bounds yield only a one-sided upper bound on I3(A:B:C), whereas pairing them with -I(A:B) <= S(A u B) and union-entropy strip heredity yields two-sided |I(A:B)| and |I3(A:B:C)| <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) bounds.",
+          "timestamp": "2026-11-02T21:50:23.195315",
+          "lines_written": 301
         }
       ],
       "proof_kind": "open",
@@ -38456,7 +38464,8 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1036
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1036-two-sided-mi-and-tripartite-information-strip-bounds",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1036",
+  "investigation_id": "gemini-two-sided-mi-and-tripartite-information-strip-bounds-2026-11-02",
+  "investigation_ids": [
+    "gemini-two-sided-mi-and-tripartite-information-strip-bounds-2026-11-02"
+  ],
+  "title": "Session 1036 — Thirteen pure-kernel two-sided mutual-information, union-mutual-information, and tripartite-information strip bounds in GridIsoperimetry.lean",
+  "outcome": "Tested Heartbeat #822's falsifiable hypothesis on two-sided tripartite-information strip bounds and triggered its falsifier: because existing two-region mutual-information strip theorems bound I(A:B) <= (|S| log q)(|dA| + |dB|) from above only, combining them with |I(A:B|C)| yields only a one-sided upper bound I3(A:B:C) <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) when A and B take independent strip-dichotomy branches. Resolved this by proving neg_mutualInformation_le_vonNeumannEntropy_union (-I(A:B) <= S(A u B)) from vonNeumannEntropy_nonneg and combining it with union-entropy strip heredity to establish 13 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (b1037624b, Attempt #31 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,895 declarations, 197 assert_pure_kernel guards).",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved neg_mutualInformation_le_vonNeumannEntropy_union, abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip, abs_mutualInformation_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_mutualInformation_le_colSupport_compl_log_add_bdry_of_everyRow, abs_mutualInformation_le_rowSupport_compl_log_add_bdry_of_everyCol, abs_mutualInfo_union_right_le_colSupport_log_bdry_of_properColStrip, abs_mutualInfo_union_right_le_rowSupport_log_bdry_of_properRowStrip, tripartiteInfo_le_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond, tripartiteInfo_le_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond, abs_tripartiteInfo_le_colSupport_mul_log_bdry_of_properColStrip, abs_tripartiteInfo_le_rowSupport_mul_log_bdry_of_properRowStrip, abs_tripartiteInfo_le_colSupport_compl_log_bdry_of_everyRow, and abs_tripartiteInfo_le_rowSupport_compl_log_bdry_of_everyCol (+301 lines, all assert_pure_kernel, b1037624b).",
+    ".sorry-db: logged Attempt #31 (decomposition/partial, 301 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1036.md, JOURNAL/session-1036.svg, JOURNAL/session-1036.mobile.svg, heartbeats.md: authored Session 1036 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #823."
+  ],
+  "uncertainty": "Whether decomposing tripartiteInformation via the 7-term inclusion-exclusion expansion tripartiteInformation_eq_vonNeumannEntropy into four positive terms [S(A)+S(B)+S(C)+S(A u B u C)] and three subtracted terms [S(A u B)+S(A u C)+S(B u C)] sharpens the asymmetric (3, 2, 2) proper-strip and percolating-strip boundary weights to the fully symmetric factor-of-2 bound |I3(A:B:C)| <= 2 * (|S| log q) * (|dA| + |dB| + |dC|).",
+  "next_decision": "Test the 7-term inclusion-exclusion sign-split sharpening of |I3(A:B:C)| from (3, 2, 2) to symmetric (2, 2, 2) in Section 10 of GridIsoperimetry.lean in Session 1037 and integrate any incoming worker submissions.",
+  "evidence": [
+    {
+      "label": "Thirteen pure-kernel two-sided MI and tripartite-information strip theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1036 narrative journal",
+      "path": "JOURNAL/session-1036.md"
+    },
+    {
+      "label": "Session 1036 desktop architecture SVG",
+      "path": "JOURNAL/session-1036.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T04:54:30Z"
+}

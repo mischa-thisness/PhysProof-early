@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "abs_mutualInfo_union_right_le_colSupport_log_bdry_of_properColStrip",
+  "message": "Proved pure-kernel three-region union-mutual-information bounds (col/row): |I(A : B u C)| <= (|S| log q)(|dA| + |dB| + |dC|) by applying proper-strip union heredity to B u C and subadditivity of boundary(B u C) <= |dB| + |dC|.",
+  "timestamp": "2026-11-03T04:49:27.641638+00:00",
+  "git_hash": "cf3a07885",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Grouping two target patches into a single composite patch inside a proper strip keeps the absolute information shared with a third patch bounded by the sum of all three perimeters.",
+  "analogy_conf": 97,
+  "event_id": "fcb8c1de-ae32-4f9d-a70d-baab4a4b9ff3",
+  "session_id": "1036",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

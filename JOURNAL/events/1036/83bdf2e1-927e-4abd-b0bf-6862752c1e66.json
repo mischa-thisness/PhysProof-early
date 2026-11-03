@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "neg_mutualInformation_le_vonNeumannEntropy_union",
+  "message": "Negated mutual information lower bound: because mutualInformation A B = S(A) + S(B) - S(A u B) and both S(A) >= 0 and S(B) >= 0 by vonNeumannEntropy_nonneg, -I(A:B) = S(A u B) - S(A) - S(B) <= S(A u B) holds unconditionally without any norm or strip hypothesis.",
+  "timestamp": "2026-11-03T04:49:24.420090+00:00",
+  "git_hash": "cf3a07885",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because the uncertainty of each part is never negative, subtracting two individual uncertainties from the combined uncertainty can never produce a number larger than the combined uncertainty itself.",
+  "analogy_conf": 98,
+  "event_id": "83bdf2e1-927e-4abd-b0bf-6862752c1e66",
+  "session_id": "1036",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

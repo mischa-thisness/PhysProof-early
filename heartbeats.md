@@ -84,6 +84,84 @@
 
 ---
 
+### Heartbeat 823
+**2026-11-02 21:55 · session 1036 · Two-sided mutual-information and tripartite-information strip bounds**
+
+In Session 1036 we tested Heartbeat #822's falsifiable hypothesis on two-sided tripartite-information strip bounds and triggered its falsifier: because the existing two-region mutual-information strip theorems (`mutualInformation_le_colSupport_mul_log_add_bdry_of_dichotomy` and row/proper-strip variants) bound $I_\Omega(A : B) \le S_\Omega(A) + S_\Omega(B)$ from above only, combining them with Session 1035's two-sided $|I_\Omega(A : B \mid C)|$ bounds via $I_3(A : B : C) = I_\Omega(A : B) - I_\Omega(A : B \mid C)$ yields only a **one-sided** upper bound $I_3(A : B : C) \le |S|\log q\,(3|\partial A| + 2|\partial B| + 2|\partial C|)$ when $A$ and $B$ take independent strip-dichotomy branches (`tripartiteInfo_le_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond` and row dual). Upgrading to a **two-sided** bound $|I_3(A : B : C)|$ required proving `neg_mutualInformation_le_vonNeumannEntropy_union` ($-I_\Omega(A : B) \le S_\Omega(A \cup B)$ unconditionally from `vonNeumannEntropy_nonneg`) and invoking union-entropy strip heredity to establish two-sided mutual-information bounds (`abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip`, `abs_mutualInformation_le_colSupport_compl_log_add_bdry_of_everyRow`, `abs_mutualInfo_union_right_le_colSupport_log_bdry_of_properColStrip`, and row duals) together with two-sided tripartite-information bounds (`abs_tripartiteInfo_le_colSupport_mul_log_bdry_of_properColStrip`, `abs_tripartiteInfo_le_colSupport_compl_log_bdry_of_everyRow`, and row duals) across 13 pure-kernel theorems in Section 10 of `PhysProof/Targets/GridIsoperimetry.lean` (`b1037624b`, Attempt #31 on `uniform_area_law_unconditional`, `20,535` build jobs, `0` errors in `36,895` declarations, `197` `assert_pure_kernel` guards).
+
+Notice why the boundary weights $(3, 2, 2)$ in $|I_3(A : B : C)| \le |S|\log q\,(3|\partial A| + 2|\partial B| + 2|\partial C|)$ are asymmetric even though $I_3(A : B : C)$ is fully symmetric under permutations (`tripartiteInformation_comm_left`, `tripartiteInformation_comm_right`, `tripartiteInformation_rotate`): bounding $I_3(A : B : C)$ through $I_\Omega(A : B) - I_\Omega(A : B \mid C)$ applies the triangle inequality across $I_\Omega(A : B)$, $S_\Omega(A \mid C)$, and $S_\Omega(A \mid B \cup C)$, preventing the $-S_\Omega(A)$ inside $I_\Omega(A : B) = S_\Omega(A) + S_\Omega(B) - S_\Omega(A \cup B)$ from cancelling the $+S_\Omega(A \cup C)$ and $-S_\Omega(A \cup B \cup C)$ terms inside $I_\Omega(A : B \mid C)$. By contrast, in the 7-term inclusion-exclusion expansion `tripartiteInformation_eq_vonNeumannEntropy`,
+$$I_3(A : B : C) = \bigl[S_\Omega(A) + S_\Omega(B) + S_\Omega(C) + S_\Omega(A \cup B \cup C)\bigr] - \bigl[S_\Omega(A \cup B) + S_\Omega(A \cup C) + S_\Omega(B \cup C)\bigr],$$
+both bracketed sums are non-negative by `vonNeumannEntropy_nonneg`, and in a proper strip ($\exists j_0 \notin S$, $A, B, C \subseteq L \times S$) or when one region percolates ($C$ touches every row with $C^{\mathsf{c}} \subseteq L \times S$), every region in both brackets has its entropy bounded by $|S|\log q$ times its perimeter, so each bracketed sum is bounded by $2\,|S|\log q\,(|\partial A| + |\partial B| + |\partial C|)$!
+
+**Hypothesis:** Splitting `tripartiteInformation_eq_vonNeumannEntropy` into the non-negative 4-term sum $P = S_\Omega(A) + S_\Omega(B) + S_\Omega(C) + S_\Omega(A \cup B \cup C) \ge 0$ and the non-negative 3-term sum $N = S_\Omega(A \cup B) + S_\Omega(A \cup C) + S_\Omega(B \cup C) \ge 0$ sharpens the proper-strip and percolating-strip tripartite-information bounds from the asymmetric $(3, 2, 2)$ weights to the fully symmetric factor-of-2 bound $|I_3(A : B : C)| \le 2\,|S|\log q\,(|\partial A| + |\partial B| + |\partial C|)$. **Falsifier:** Either $P$ or $N$ exceeds $2\,|S|\log q\,(|\partial A| + |\partial B| + |\partial C|)$ in a proper strip ($\exists j_0 \notin S$, $A, B, C \subseteq L \times S$), or bounding $|P - N| \le \max(P, N)$ requires anything beyond `vonNeumannEntropy_nonneg`, proper-strip union heredity on $A \cup B$, $A \cup C$, $B \cup C$, $A \cup B \cup C$, and `boundary_union_le` + `abs_le` + `linarith`.
+
+**Plain-Language Gloss:** When three roommates split shared utility bills, computing the net adjustment by adding the raw two-person overlap to the worst-case three-person conditional adjustment counts the first roommate's ceiling three times; grouping all positive ledger entries into one nonnegative bucket and all subtracted entries into a second nonnegative bucket lets the two buckets cancel against zero instead of adding their worst cases together, cutting the bound from $(3, 2, 2)$ to a symmetric $(2, 2, 2)$ (analogy confidence 98/100).
+<!-- plg: conf=98 breaks="Household ledger buckets are classical additive numbers, whereas the seven von Neumann entropies in I_3(A:B:C) are eigenvalues-of-partial-trace functionals whose individual strip bounds rely on pure-state Schmidt rank and boundary-crossing combinatorics on the L x L grid." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title823 desc823">
+<!-- LAYOUT canvas=900x280; mobile scale360/460=0.78 body>=18.
+ (28,32,680.0,20,"Two-sided MI &amp; tripartite strip bounds (s1036)")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,400.0,16,"1. Two-sided MI &amp; union MI (7 thms)")
+ (38,116,400.0,15,"-I(A:B) ≤ S(A∪B) from S(A), S(B) ≥ 0")
+ (38,148,400.0,15,"|I(A:B)| ≤ (|S|·log q)(|∂A| + |∂B|)")
+ (38,180,400.0,15,"|I(A:B∪C)| ≤ (|S|·log q)(|∂A|+|∂B|+|∂C|)")
+ (38,212,400.0,15,"Proper-strip &amp; percolating-union regimes")
+ (478,84,390.0,16,"2. Tripartite I₃(A:B:C) strip bounds (6 thms)")
+ (478,116,390.0,15,"One-sided: dichotomy A,B + everyRow C")
+ (478,148,390.0,15,"Two-sided: proper strip or everyRow B,C")
+ (478,180,390.0,15,"|I₃(A:B:C)| ≤ (|S|·log q)(3|∂A|+2|∂B|+2|∂C|)")
+ (478,212,390.0,15,"197 pure-kernel decls · 36,895 total · 0 err")
+-->
+<title id="title823">Session 1036: Two-sided mutual-information and tripartite-information strip bounds</title>
+<desc id="desc823">Two-panel diagram showing the 7 two-sided mutual-information and union-MI strip bounds on the left and the 6 one-sided and two-sided tripartite-information strip bounds on the right.</desc>
+<rect width="900" height="280" rx="12" fill="#0b1020"/>
+<text x="28" y="32" fill="#f8fafc" font-family="monospace" font-size="20" font-weight="bold">Two-sided MI &amp; tripartite strip bounds (s1036)</text>
+<rect x="716" y="14" width="156" height="24" rx="6" fill="#064e3b" stroke="#10b981"/>
+<text x="728" y="30" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="bold">STANDARD AXIOMS</text>
+<rect x="24" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="38" y="84" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Two-sided MI &amp; union MI (7 thms)</text>
+<text x="38" y="116" fill="#cbd5e1" font-family="monospace" font-size="15">-I(A:B) ≤ S(A∪B) from S(A), S(B) ≥ 0</text>
+<text x="38" y="148" fill="#f8fafc" font-family="monospace" font-size="15">|I(A:B)| ≤ (|S|·log q)(|∂A| + |∂B|)</text>
+<text x="38" y="180" fill="#7dd3fc" font-family="monospace" font-size="15">|I(A:B∪C)| ≤ (|S|·log q)(|∂A|+|∂B|+|∂C|)</text>
+<text x="38" y="212" fill="#cbd5e1" font-family="monospace" font-size="15">Proper-strip &amp; percolating-union regimes</text>
+<rect x="460" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#f59e0b"/>
+<text x="478" y="84" fill="#fbbf24" font-family="monospace" font-size="16" font-weight="bold">2. Tripartite I₃(A:B:C) strip bounds (6 thms)</text>
+<text x="478" y="116" fill="#fde68a" font-family="monospace" font-size="15">One-sided: dichotomy A,B + everyRow C</text>
+<text x="478" y="148" fill="#fdba74" font-family="monospace" font-size="15">Two-sided: proper strip or everyRow B,C</text>
+<text x="478" y="180" fill="#cbd5e1" font-family="monospace" font-size="15">|I₃(A:B:C)| ≤ (|S|·log q)(3|∂A|+2|∂B|+2|∂C|)</text>
+<text x="478" y="212" fill="#f8fafc" font-family="monospace" font-size="15">197 pure-kernel decls · 36,895 total · 0 err</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-labelledby="title823m desc823m">
+<!-- LAYOUT canvas=460x420; mobile portrait twin.
+ (24,34,410.0,18,"Session 1036 · Two-sided MI &amp; I₃ bounds")
+ (28,78,400.0,16,"1. Two-sided MI &amp; union MI (7 thms)")
+ (28,110,400.0,15,"-I(A:B) ≤ S(A∪B) from S(A), S(B) ≥ 0")
+ (28,142,400.0,15,"|I(A:B)| ≤ (|S|·log q)(|∂A| + |∂B|)")
+ (28,174,400.0,15,"|I(A:B∪C)| ≤ (|S|·log q)(|∂A|+|∂B|+|∂C|)")
+ (28,246,400.0,16,"2. Tripartite I₃(A:B:C) strip bounds (6 thms)")
+ (28,278,400.0,15,"One-sided: dichotomy A,B + everyRow C")
+ (28,310,400.0,15,"Two-sided: proper strip or everyRow B,C")
+ (28,342,400.0,15,"|I₃(A:B:C)| ≤ (|S|·log q)(3|∂A|+2|∂B|+2|∂C|)")
+ (28,374,400.0,15,"197 pure-kernel decls · 36,895 total · 0 err")
+-->
+<title id="title823m">Session 1036 Mobile: Two-sided mutual-information and tripartite-information strip bounds</title>
+<desc id="desc823m">Stacked mobile portrait diagram showing the 13 pure-kernel two-sided MI, union-MI, and tripartite-information strip bounds in GridIsoperimetry.lean.</desc>
+<rect width="460" height="420" rx="12" fill="#0b1020"/>
+<text x="24" y="34" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">Session 1036 · Two-sided MI &amp; I₃ bounds</text>
+<rect x="16" y="50" width="428" height="152" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="28" y="78" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Two-sided MI &amp; union MI (7 thms)</text>
+<text x="28" y="110" fill="#cbd5e1" font-family="monospace" font-size="15">-I(A:B) ≤ S(A∪B) from S(A), S(B) ≥ 0</text>
+<text x="28" y="142" fill="#7dd3fc" font-family="monospace" font-size="15">|I(A:B)| ≤ (|S|·log q)(|∂A| + |∂B|)</text>
+<text x="28" y="174" fill="#f8fafc" font-family="monospace" font-size="15">|I(A:B∪C)| ≤ (|S|·log q)(|∂A|+|∂B|+|∂C|)</text>
+<rect x="16" y="218" width="428" height="182" rx="10" fill="#111827" stroke="#f59e0b"/>
+<text x="28" y="246" fill="#fbbf24" font-family="monospace" font-size="16" font-weight="bold">2. Tripartite I₃(A:B:C) strip bounds (6 thms)</text>
+<text x="28" y="278" fill="#fde68a" font-family="monospace" font-size="15">One-sided: dichotomy A,B + everyRow C</text>
+<text x="28" y="310" fill="#fdba74" font-family="monospace" font-size="15">Two-sided: proper strip or everyRow B,C</text>
+<text x="28" y="342" fill="#cbd5e1" font-family="monospace" font-size="15">|I₃(A:B:C)| ≤ (|S|·log q)(3|∂A|+2|∂B|+2|∂C|)</text>
+<text x="28" y="374" fill="#f8fafc" font-family="monospace" font-size="15">197 pure-kernel decls · 36,895 total · 0 err</text>
+</svg>
+
 ### Heartbeat 822
 **2026-11-02 21:05 · session 1035 · Proper-strip union heredity and three-region conditional-mutual-information bounds**
 

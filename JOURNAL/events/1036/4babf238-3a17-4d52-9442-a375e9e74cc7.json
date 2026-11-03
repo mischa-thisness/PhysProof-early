@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "Heartbeat822FalsifierTriggered",
+  "message": "Testing Heartbeat #822's hypothesis on |tripartiteInformation Omega A B C| triggered its falsifier: because the existing two-region mutual-information strip theorems (mutualInformation_le_...) are one-sided upper bounds I(A:B) <= (|S| log q)(boundary A + boundary B), combining them with |I(A:B|C)| proves the one-sided upper bound I3(A:B:C) <= (|S| log q)(3*boundary A + 2*boundary B + 2*boundary C), whereas proving the two-sided bound |I3(A:B:C)| additionally requires the lower bound -I(A:B) <= S(A union B) (neg_mutualInformation_le_vonNeumannEntropy_union) and union-entropy heredity.",
+  "timestamp": "2026-11-03T04:45:50.656030+00:00",
+  "git_hash": "cf3a07885",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "To bound the absolute difference between two measurements |I(A:B) - I(A:B|C)|, knowing only a ceiling on I(A:B) is enough to cap how high the difference can rise, but preventing the difference from plunging deeply negative also requires a floor on I(A:B) via the union entropy S(A union B).",
+  "analogy_conf": 98,
+  "event_id": "4babf238-3a17-4d52-9442-a375e9e74cc7",
+  "session_id": "1036",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
