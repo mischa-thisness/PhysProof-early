@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-half-cut-2026-11-03",
+  "author": "Codex grid sharpness worker",
+  "recorded_at": "2026-11-03T16:17:04.404375+00:00",
+  "session_id": null,
+  "base_commit": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+  "source_commit": "64f935901e5b79f18bd748da6d9645fc8d684e3d",
+  "branch": "codex/grid-half-cut-2026-11-03",
+  "source_path": "PhysProof/Targets/GridHalfCut.lean",
+  "source_sha256": "6e91bbd84bb4a4750d424ddb40684b3c01dfda8e9e40aba79ce0e5bb0a12f20d",
+  "build": {
+    "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridHalfCut",
+    "exit_code": 0,
+    "jobs_reported": 18328,
+    "leaf_elapsed_seconds": 13,
+    "leaf_diagnostics": [],
+    "log": "META/codex-grid-half-cut-2026-11-03/build-final.log",
+    "log_sha256": "45db7f0a28356f69c113bb595b45f9f905bba59e54d4d8642a867b8d9dc7da5f",
+    "classification": "targeted incremental local elaboration from private reflink-seeded cache",
+    "pure_kernel_guards": 8,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inline_controls": [
+      "n=0 empty cardinality",
+      "n=1 cardinality 2",
+      "n=2 complement cardinality 8",
+      "n=2 boundary 4",
+      "n=2 rejects coefficient-one linear volume estimate"
+    ]
+  },
+  "inputs": {
+    "toolchain": "leanprover/lean4:v4.36.0-rc2",
+    "mathlib_revision": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "quantumInfo_revision": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "mathlib_and_quantumInfo_tracked_sources_clean": true,
+    "lean_toolchain_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+    "lakefile_sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab"
+  },
+  "cache": {
+    "private_directory": true,
+    "seed_command": "flock -s /home/mischa/projects/PhysProof/.lake-build.lock bash scripts/setup-worktree.sh",
+    "lake_inode": 255639775,
+    "canonical_lake_inode": 1091549,
+    "shared_writable_symlinks_observed": false,
+    "limitation": "Seeded from existing canonical cache under cooperative shared wrapper lock, not an independent clean build. Source and manifest rechecked by Lake."
+  },
+  "unchanged": [
+    "PhysProof/Targets/GridAreaLaw.lean",
+    "uniform_area_law_unconditional statement",
+    "PhysProof/Targets/GridIsoperimetry.lean",
+    "PhysProof.lean root imports",
+    "canonical generated stores"
+  ],
+  "limits": [
+    "No entropy state construction in this leaf.",
+    "No Hamiltonian, ground-state, spectral-gap or uniform gapped area-law result.",
+    "No full repository build, strict external-kernel replay, integration or publication performed by worker."
+  ],
+  "integration_request": "Review the fixed submitted SHA and add import PhysProof.Targets.GridHalfCut through the named integrator; run combined/full gates and preserve canonical stores."
+}
