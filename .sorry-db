@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T08:15:07.400845",
+  "generated": "2026-11-03T08:50:39.355568",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 32,
-      "last_attempt": "2026-11-02T22:41:45.028206",
-      "last_attempt_notes": "[partial] decomposition: Proved 12 pure-kernel 7-term inclusion-exclusion sign-split, 3-region union-entropy S(A u B u C), and symmetric factor-of-2 tripartite-information bounds 2(|S| log q)(|bdry A| + |bdry B| + |bdry C|) in GridIsoperimetry.lean (209 assert_pure_kernel guards); closing uniform_area_law_unconditional still requires dynamical spectral-gap input from H.IsGapped Delta.",
+      "attempts": 33,
+      "last_attempt": "2026-11-03T09:01:48.134863",
+      "last_attempt_notes": "[partial] decomposition: 2D rectangular-box min(|S|,|R|) volume, entropy, CMI, and 2x tripartite-information bounds via le_total + min_eq_left/min_eq_right: Proved 14 pure-kernel 2D rectangular-box min(|S|,|R|) volume, entropy, union-entropy, conditional-entropy, mutual-information, 3-region union-entropy, conditional-mutual-information, and symmetric 2x tripartite-information theorems across proper-box and percolating-complement-box (everyLine) regimes (223 assert_pure_kernel guards). Kinematic bounds hold for every unit state ||Omega||=1; uniform_area_law_unconditional still requires gapped ground-state AGSP.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38465,6 +38465,14 @@
           "reason": "Proved 12 pure-kernel 7-term inclusion-exclusion sign-split, 3-region union-entropy S(A u B u C), and symmetric factor-of-2 tripartite-information bounds 2(|S| log q)(|bdry A| + |bdry B| + |bdry C|) in GridIsoperimetry.lean (209 assert_pure_kernel guards); closing uniform_area_law_unconditional still requires dynamical spectral-gap input from H.IsGapped Delta.",
           "timestamp": "2026-11-02T22:41:45.028206",
           "lines_written": 330
+        },
+        {
+          "session": 1038,
+          "strategy": "decomposition: 2D rectangular-box min(|S|,|R|) volume, entropy, CMI, and 2x tripartite-information bounds via le_total + min_eq_left/min_eq_right",
+          "result": "partial",
+          "reason": "Proved 14 pure-kernel 2D rectangular-box min(|S|,|R|) volume, entropy, union-entropy, conditional-entropy, mutual-information, 3-region union-entropy, conditional-mutual-information, and symmetric 2x tripartite-information theorems across proper-box and percolating-complement-box (everyLine) regimes (223 assert_pure_kernel guards). Kinematic bounds hold for every unit state ||Omega||=1; uniform_area_law_unconditional still requires gapped ground-state AGSP.",
+          "timestamp": "2026-11-03T09:01:48.134863",
+          "lines_written": 338
         }
       ],
       "proof_kind": "open",
@@ -38472,7 +38480,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1038,
+      "last_real_attempt_session": 1038
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

@@ -2746,6 +2746,316 @@ theorem abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol {q : ℕ
   rw [abs_le]
   constructor <;> linarith
 
+/-- **Proper 2D rectangular-box volume bound:**
+If `S` is a proper column strip (`∃ j₀, j₀ ∉ S`), `R` is a proper row strip (`∃ i₀, i₀ ∉ R`),
+and `A` is supported in the 2D box `R × S`, then
+`|A| ≤ min(|S|, |R|) * boundary A`. -/
+theorem card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+    (A : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R) :
+    (A.card : ℝ) ≤ min (S.card : ℝ) (R.card : ℝ) * boundary A := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact card_le_colSupport_mul_boundary_of_properColStrip A S hproperS hSA
+  · rw [min_eq_right hRS]
+    exact card_le_rowSupport_mul_boundary_of_properRowStrip A R hproperR hRA
+
+/-- **Proper 2D rectangular-box von Neumann entropy bound:**
+If `S` is a proper column strip, `R` is a proper row strip, and `A` is supported in `R × S`,
+then `vonNeumannEntropy Ω A ≤ (min(|S|, |R|) * log q) * boundary A`. -/
+theorem vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R) :
+    vonNeumannEntropy Ω A ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary A := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+      Ω hΩ A S hproperS hSA
+  · rw [min_eq_right hRS]
+    exact vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+      Ω hΩ A R hproperR hRA
+
+/-- **Proper 2D rectangular-box two-region union-entropy bound:**
+If `S` is a proper column strip, `R` is a proper row strip, and `A, B` are supported in `R × S`,
+then `vonNeumannEntropy Ω (A ∪ B) ≤ (min(|S|, |R|) * log q) * (boundary A + boundary B)`. -/
+theorem vonNeumannEntropy_union_le_min_colSupport_rowSupport_log_add_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B) ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+      Ω hΩ A B S hproperS hSA hSB
+  · rw [min_eq_right hRS]
+    exact vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+      Ω hΩ A B R hproperR hRA hRB
+
+/-- **Proper 2D rectangular-box two-sided conditional-entropy bound:**
+If `S` is a proper column strip, `R` is a proper row strip, and `A, B` are supported in `R × S`,
+then `|conditionalEntropy Ω A B| ≤ (min(|S|, |R|) * log q) * (boundary A + boundary B)`. -/
+theorem abs_conditionalEntropy_le_min_colSupport_rowSupport_log_add_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R) :
+    |conditionalEntropy Ω A B| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip
+      Ω hΩ A B S hproperS hSA hSB
+  · rw [min_eq_right hRS]
+    exact abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+      Ω hΩ A B R hproperR hRA hRB
+
+/-- **Proper 2D rectangular-box two-sided mutual-information bound:**
+If `S` is a proper column strip, `R` is a proper row strip, and `A, B` are supported in `R × S`,
+then `|mutualInformation Ω A B| ≤ (min(|S|, |R|) * log q) * (boundary A + boundary B)`. -/
+theorem abs_mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R) :
+    |mutualInformation Ω A B| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip
+      Ω hΩ A B S hproperS hSA hSB
+  · rw [min_eq_right hRS]
+    exact abs_mutualInformation_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+      Ω hΩ A B R hproperR hRA hRB
+
+/-- **Proper 2D rectangular-box three-region union-entropy bound:**
+If `S` is a proper column strip, `R` is a proper row strip, and `A, B, C` are supported in
+`R × S`, then
+`vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+  (min(|S|, |R|) * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_log_add_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact vonNeumannEntropy_union₃_le_colSupport_mul_log_add_bdry_of_properColStrip
+      Ω hΩ A B C S hproperS hSA hSB hSC
+  · rw [min_eq_right hRS]
+    exact vonNeumannEntropy_union₃_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+      Ω hΩ A B C R hproperR hRA hRB hRC
+
+/-- **Proper 2D rectangular-box three-region conditional-mutual-information bound:**
+If `S` is a proper column strip, `R` is a proper row strip, and `A, B, C` are supported in
+`R × S`, then
+`|conditionalMutualInformation Ω A B C| ≤
+  (min(|S|, |R|) * log q) * (2 * boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_min_colSupport_rowSupport_log_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (2 * boundary A + boundary B + 2 * boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip
+      Ω hΩ A B C S hproperS hSA hSB hSC
+  · rw [min_eq_right hRS]
+    exact abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
+      Ω hΩ A B C R hproperR hRA hRB hRC
+
+/-- **Symmetric factor-of-2 proper 2D rectangular-box two-sided tripartite-information bound:**
+If `S` is a proper column strip, `R` is a proper row strip, and `A, B, C` are supported in
+`R × S`, then
+`|tripartiteInformation Ω A B C| ≤
+  2 * (min(|S|, |R|) * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |tripartiteInformation Ω A B C| ≤
+      2 * (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_tripartiteInfo_le_two_colSupport_mul_log_bdry_of_properColStrip
+      Ω hΩ A B C S hproperS hSA hSB hSC
+  · rw [min_eq_right hRS]
+    exact abs_tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_properRowStrip
+      Ω hΩ A B C R hproperR hRA hRB hRC
+
+/-- **Percolating complement-box von Neumann entropy bound:**
+If `A` meets every row and every column, and `Aᶜ` is supported in the 2D box `R × S`, then
+`vonNeumannEntropy Ω A ≤ (min(|S|, |R|) * log q) * boundary A`. -/
+theorem vonNeumannEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hrowA : ∀ i : Fin L, ∃ j, (i, j) ∈ A)
+    (hcolA : ∀ j : Fin L, ∃ i, (i, j) ∈ A)
+    (hSA : ∀ i j : Fin L, (i, j) ∉ A → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∉ A → i ∈ R) :
+    vonNeumannEntropy Ω A ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary A := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow
+      Ω hΩ A S hrowA hSA
+  · rw [min_eq_right hRS]
+    exact vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol
+      Ω hΩ A R hcolA hRA
+
+/-- **Percolating complement-box two-region union-entropy bound:**
+If `B` meets every row and every column, and `Bᶜ` is supported in the 2D box `R × S`, then for
+*every* region `A` (with zero strip hypotheses on `A`),
+`vonNeumannEntropy Ω (A ∪ B) ≤ (min(|S|, |R|) * log q) * (boundary A + boundary B)`. -/
+theorem vonNeumannEntropy_union_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B) ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+      Ω hΩ A B S hrowB hSB
+  · rw [min_eq_right hRS]
+    exact vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+      Ω hΩ A B R hcolB hRB
+
+/-- **Percolating complement-box two-sided conditional-entropy bound:**
+If `B` meets every row and every column, and `Bᶜ` is supported in `R × S`, then for *every*
+region `A` (with zero strip hypotheses on `A`),
+`|conditionalEntropy Ω A B| ≤ (min(|S|, |R|) * log q) * (boundary A + boundary B)`. -/
+theorem abs_conditionalEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R) :
+    |conditionalEntropy Ω A B| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow
+      Ω hΩ A B S hrowB hSB
+  · rw [min_eq_right hRS]
+    exact abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol
+      Ω hΩ A B R hcolB hRB
+
+/-- **Percolating complement-box three-region union-entropy bound:**
+If `C` meets every row and every column, and `Cᶜ` is supported in `R × S`, then for *any*
+regions `A, B` (with zero strip hypotheses on `A` or `B`),
+`vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+  (min(|S|, |R|) * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right
+      Ω hΩ A B C S hrowC hSC
+  · rw [min_eq_right hRS]
+    exact vonNeumannEntropy_union₃_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+      Ω hΩ A B C R hcolC hRC
+
+/-- **Percolating complement-box three-region conditional-mutual-information bound:**
+If `C` meets every row and every column, and `Cᶜ` is supported in `R × S`, then for *any*
+regions `A, B` (with zero strip hypotheses on `A` or `B`),
+`|conditionalMutualInformation Ω A B C| ≤
+  (min(|S|, |R|) * log q) * (2 * boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine_cond
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (2 * boundary A + boundary B + 2 * boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond
+      Ω hΩ A B C S hrowC hSC
+  · rw [min_eq_right hRS]
+    exact abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond
+      Ω hΩ A B C R hcolC hRC
+
+/-- **Symmetric factor-of-2 percolating complement-box two-sided tripartite-information bound:**
+If `A` satisfies both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`, and
+`B` and `C` both meet every row and every column with `Bᶜ, Cᶜ` supported in `R × S`, then
+`|tripartiteInformation Ω A B C| ≤
+  2 * (min(|S|, |R|) * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_tripartiteInfo_le_two_min_colSupport_rowSupport_compl_log_bdry_of_everyLine {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R)
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    |tripartiteInformation Ω A B C| ≤
+      2 * (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_tripartiteInfo_le_two_colSupport_compl_log_bdry_of_everyRow
+      Ω hΩ A B C S hAS hrowB hSB hrowC hSC
+  · rw [min_eq_right hRS]
+    exact abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol
+      Ω hΩ A B C R hAR hcolB hRB hcolC hRC
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -3004,6 +3314,20 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check abs_tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_properRowStrip
 #check abs_tripartiteInfo_le_two_colSupport_compl_log_bdry_of_everyRow
 #check abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol
+#check card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+#check vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+#check vonNeumannEntropy_union_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+#check abs_conditionalEntropy_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+#check abs_mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+#check vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+#check abs_condMutualInfo_le_min_colSupport_rowSupport_log_bdry_of_properBox
+#check abs_tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_properBox
+#check vonNeumannEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+#check vonNeumannEntropy_union_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+#check abs_conditionalEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+#check vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+#check abs_condMutualInfo_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine_cond
+#check abs_tripartiteInfo_le_two_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -3204,5 +3528,19 @@ assert_pure_kernel abs_tripartiteInfo_le_two_colSupport_mul_log_bdry_of_properCo
 assert_pure_kernel abs_tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_properRowStrip
 assert_pure_kernel abs_tripartiteInfo_le_two_colSupport_compl_log_bdry_of_everyRow
 assert_pure_kernel abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol
+assert_pure_kernel card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+assert_pure_kernel vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+assert_pure_kernel vonNeumannEntropy_union_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+assert_pure_kernel abs_conditionalEntropy_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+assert_pure_kernel abs_mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+assert_pure_kernel vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+assert_pure_kernel abs_condMutualInfo_le_min_colSupport_rowSupport_log_bdry_of_properBox
+assert_pure_kernel abs_tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_properBox
+assert_pure_kernel vonNeumannEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+assert_pure_kernel vonNeumannEntropy_union_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+assert_pure_kernel abs_conditionalEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+assert_pure_kernel vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+assert_pure_kernel abs_condMutualInfo_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine_cond
+assert_pure_kernel abs_tripartiteInfo_le_two_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
