@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T17:34:59.274312+00:00",
-  "source_revision": "088903d270011396887e898cd430e5d0d4716733",
+  "generated_at": "2026-11-03T18:28:56.113366+00:00",
+  "source_revision": "895bab91e7bce7c74b15161643ead55227343369",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1039-grid-sharpness-circuit-depth-and-2d-box-dichotomy",
-        "session_id": "1039",
-        "title": "Session 1039 — Four Codex grid-sharpness and circuit-depth modules integrated + twelve pure-kernel mixed-dichotomy 2D rectangular-box min(|S|,|R|) bounds in GridIsoperimetry.lean",
-        "outcome": "Integrated 4 Codex worker modules byte-for-byte (GridMaximalCut.lean, GridHalfCut.lean, GridAllStateAreaObstruction.lean, GridCircuitDepthLowerBound.lean: 29 pure-kernel declarations establishing exact half-grid equality |A|=2|boundary A|^2, maximal-cut entropy S_Omega(halfGrid) = (|boundary halfGrid|^2/2) log q, all-state linear area-law obstruction, and linear circuit-depth lower bound L >= n/4) and confirmed Heartbeat #825's hypothesis by proving 12 pure-kernel mixed-dichotomy 2D rectangular-box min(|S|,|R|) theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean covering min(|A|,|A^c|), S(A), I(A:A^c), |S(A|A^c)|, -S(A|B), I(A:B), decoupled-box I(A:B) and I(A:B|(AuB)^c), |I(A:B)| under everyLine B, |I(A:BuC)| under properBox BuC, and 3,3,4 plus symmetric 2x one-sided I3(A:B:C) under everyLine C (4e1d14e61, Attempt #34 on uniform_area_law_unconditional, 20,543 full-umbrella build jobs, 0 errors across 36,970 declarations, 235 assert_pure_kernel guards in GridIsoperimetry.lean).",
+        "id": "session-1040-symmetric-cmi-and-edge-circuit-area-law-hierarchy",
+        "session_id": "1040",
+        "title": "Session 1040 — Seventeen pure-kernel symmetric (1,1,2) CMI sign-split and D-bounded-use edge-circuit linear area-law hierarchy theorems in GridIsoperimetry.lean",
+        "outcome": "Closed the 4 integrated Codex tasks in the coordination registry at origin/main = 088903d27 and confirmed Heartbeat #826's hypothesis and falsifier by proving 17 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (2026a521c, Attempt #35 on uniform_area_law_unconditional, 20,543 full-umbrella build jobs, 0 errors across 36,987 declarations, 252 assert_pure_kernel guards in GridIsoperimetry.lean): 4 symmetric (1,1,2) conditional-mutual-information bounds via the 4-term CMI sign split I(A:B|C) = [S(AuC)+S(BuC)] - [S(AuBuC)+S(C)] and 13 D-bounded-use nearest-neighbor edge-circuit linear area-law theorems covering S(AuB), S(s.biUnion f), S(AuBuC), I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B|(AuB)^c)|, |I(A:B|C)|, |I3(A:B:C)|, and the joint dynamical-geometric minimum bound S(A) <= (min(2D, min(|S|,|R|)) * log q) * |boundary A|.",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-03T17:01:00Z",
-        "record_path": "JOURNAL/continuity/session-1039-grid-sharpness-circuit-depth-and-2d-box-dichotomy.json",
-        "investigation_id": "gemini-grid-sharpness-circuit-depth-and-2d-box-dichotomy-2026-11-03",
+        "recorded_at": "2026-11-03T17:54:30Z",
+        "record_path": "JOURNAL/continuity/session-1040-symmetric-cmi-and-edge-circuit-area-law-hierarchy.json",
+        "investigation_id": "gemini-symmetric-cmi-and-edge-circuit-area-law-hierarchy-2026-11-03",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1039",
+    "latest_session": "1040",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "088903d270011396887e898cd430e5d0d4716733",
+      "to_revision": "895bab91e7bce7c74b15161643ead55227343369",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "088903d270011396887e898cd430e5d0d4716733",
+          "to_revision": "895bab91e7bce7c74b15161643ead55227343369",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "088903d270011396887e898cd430e5d0d4716733",
+      "revision": "895bab91e7bce7c74b15161643ead55227343369",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "bf708bd9ae14785b790cb79ce085b007a8b670072496917e0e1a2e368468084e"
+      "fingerprint": "e605bc25ead180d1a3e0e569713ff80cb9cc55e26a4c0204467c615b8b617841"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 61ec0f77bb4d).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 537ab171cde8).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "61ec0f77bb4da9365dabb28fe073f04d3501a50657b881e67039b5a6d5a28995"
+      "current_fingerprint": "537ab171cde8acae9a5340eb78d625b93fbbdfc4fdd6f103d6b7cb621b215351"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-03T16:57:37.819524+00:00",
+      "recorded_at": "2026-11-03T17:50:13.370871+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1601,7 +1601,7 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15798
+      "excluded_unresolved_consumers": 15815
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1699,
+    "review_lag_commits": 1702,
     "fingerprints": {
-      "lean_sources": "bf708bd9ae14785b790cb79ce085b007a8b670072496917e0e1a2e368468084e",
-      "census": "b21f7ebee5fd37b85a5a772855e71574e72d1be549ec110da0ff2fa674a96a61",
+      "lean_sources": "e605bc25ead180d1a3e0e569713ff80cb9cc55e26a4c0204467c615b8b617841",
+      "census": "46ea16a93d0ea39c12388f918ec54842d2195e185cfc552fdab2b649cd93d6da",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

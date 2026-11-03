@@ -1,0 +1,16 @@
+{
+  "type": "connection",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Cross-regime hybrid mutual-information decomposition (mutualInformation_edge_circuit_le_add_min_depth_dichotomy): when region A has bounding box (SA, RA) and region B has bounding box (SB, RB), invoking vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy on A and B separately gives I(A:B) <= (min(2*D, min(|SA|,|RA|)) log q)|dA| + (min(2*D, min(|SB|,|RB|)) log q)|dB| — so a wide region A (where 2*D < min(|SA|,|RA|)) uses the dynamical light-cone bound 2*D while a thin region B (where min(|SB|,|RB|) < 2*D) simultaneously uses its geometric strip width.",
+  "timestamp": "2026-11-03T18:38:15.067484+00:00",
+  "git_hash": "895bab91e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When two regions have different shapes—say A is a wide block and B is a narrow ribbon—our hybrid mutual-information bound automatically caps A by the circuit depth 2D and caps B by its narrow ribbon width in the very same inequality.",
+  "analogy_conf": 96,
+  "event_id": "cd7569b0-4de2-4cf6-9b98-403490aa1b3d",
+  "session_id": "1041",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

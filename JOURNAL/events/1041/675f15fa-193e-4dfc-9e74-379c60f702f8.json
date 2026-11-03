@@ -1,0 +1,16 @@
+{
+  "type": "pivot",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "In mutualInformation_edge_circuit_le_add_min_depth_dichotomy, rather than case-splitting on le_total for (2*D vs min(|SA|,|RA|)) and (2*D vs min(|SB|,|RB|)) (which would require 4 branches), we dispatched directly through the single-region joint theorem vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy on A and B and closed in 3 lines with linarith.",
+  "timestamp": "2026-11-03T18:38:16.326951+00:00",
+  "git_hash": "895bab91e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of splitting into four cases for whether circuit depth or box width wins on region A and on region B, we apply the combined single-region theorem to A and B separately and add the results in one step.",
+  "analogy_conf": 95,
+  "event_id": "675f15fa-193e-4dfc-9e74-379c60f702f8",
+  "session_id": "1041",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

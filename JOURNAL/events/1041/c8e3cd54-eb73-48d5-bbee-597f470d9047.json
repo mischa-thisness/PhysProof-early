@@ -1,0 +1,16 @@
+{
+  "type": "calibration",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Calibrated Heartbeat #827's falsifier against live source (lines 2837 and 3228 of GridIsoperimetry.lean): abs_mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_properBox and abs_mutualInformation_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine already carry the sharp 1x prefactor (min(|S|,|R|) * log q) * (|dA| + |dB|) with no factor-of-2 slack, matching abs_mutualInformation_edge_circuit_le_add_boundary's (2*D*log q)*(|dA| + |dB|).",
+  "timestamp": "2026-11-03T18:38:15.716387+00:00",
+  "git_hash": "895bab91e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Checking the existing 2D box mutual-information theorems confirmed they already had the sharp 1x prefactor rather than 2x, so the dynamical and geometric bounds match directly without needing a separate factor-of-2 repair.",
+  "analogy_conf": 95,
+  "event_id": "c8e3cd54-eb73-48d5-bbee-597f470d9047",
+  "session_id": "1041",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

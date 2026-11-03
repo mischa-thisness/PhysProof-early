@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T10:56:46.005284",
+  "generated": "2026-11-03T11:44:50.338026",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45893,6 +45893,31 @@
       "type": "pattern",
       "context": "PhysProof/Targets/GridIsoperimetry.lean",
       "description": "TwoPanSignSplitForCMIAndI3: both conditional mutual information I(A:B|C) = [S(AuC)+S(BuC)] - [S(AuBuC)+S(C)] and tripartite information I3(A:B:C) = [S(A)+S(B)+S(C)+S(AuBuC)] - [S(AuB)+S(AuC)+S(BuC)] decompose into a difference of non-negative union-entropy sums whose boundary subadditivity totals ma"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1041",
+      "description": "session 1041: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Test Heartbeat #827 hypothesis in PhysProof/Targets/GridIsoperimetry.lean by proving the complete 19-theorem joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q area-law hierarchy across mixed-dichotomy, properBox, and everyLine regimes, plus the missing three-region union mutual-information "
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Confirmed Heartbeat #827 hypothesis with falsifier untriggered: every multi-region functional in the D-bounded-use edge-circuit hierarchy (S(A u B), |S(A|B)|, I(A:B), |I(A:B)|, S(A u B u C), |I(A:B u C)|, symmetric (1,1,2) |I(A:B|C)|, and symmetric 2x |I3(A:B:C)|) shares the exact same boundary poly"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Discovered that in |mutualInformation Omega A (B u C)| <= (min(|S|,|R|) * log q) * (boundary A + boundary B + boundary C) under the percolating-complement (everyLine) regime, region B requires ZERO geometric hypotheses: because B appears only inside S(B u C) on the positive pan and S(A u B u C) on t"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "JointDynamicalGeometricMinDispatch: because every single-, two-, and three-region entanglement functional in the D-bounded-use edge-circuit hierarchy shares the exact boundary polynomial of its 2D properBox and everyLine counterparts, splitting on rcases le_total (2 * (D : R)) (min (S.card : R) (R.c"
     }
   ],
   "effectiveness": [
@@ -51507,7 +51532,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 87,
+    "activity_events": 92,
     "effectiveness_scored": 365
   },
   "by_module": {

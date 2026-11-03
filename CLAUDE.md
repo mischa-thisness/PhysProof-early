@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-03T10:59:59-07:00 -->
+<!-- Last updated: 2026-11-03T11:48:22-07:00 -->
 
 ## Current Project State
 
@@ -50,10 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1040 sessions
+       1041 sessions
 
 ### Next Priority
-`JOURNAL/session-1040.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
+From `JOURNAL/session-1041.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
 
-No open decision is recorded for session 1040 in `JOURNAL/continuity/`.
+1. **Asymmetric cross-regime two-sided bounds for $D$-bounded-use edge circuits:** Investigate whether two-sided $|I_\Omega(A : B)|$, $|S_\Omega(A \mid B)|$, and $|I_\Omega(A : B \mid C)|$ admit asymmetric hybrid bounds where unconstrained regions pay the dynamical cost $2D \log q$ on the positive pan while percolating or proper-box regions pay $\min(2D, \min(|S|, |R|))\log q$ on the negative pan.
+- …(truncated — see the journal)
+
+No open decision is recorded for session 1041 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

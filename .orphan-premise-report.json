@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T17:08:36.122301+00:00",
+  "generated": "2026-11-03T18:02:26.296422+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,7 +5760,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 16035,
+    "total_occurrences": 16070,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -5769,7 +5769,7 @@
       ],
       [
         "Finset",
-        1096
+        1117
       ],
       [
         "Set",
@@ -5777,7 +5777,7 @@
       ],
       [
         "List",
-        871
+        884
       ],
       [
         "Measurable",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8495,
+    "total_occurrences": 8512,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5904,7 +5904,7 @@
       ],
       [
         "State",
-        352
+        356
       ],
       [
         "Site",
@@ -5959,6 +5959,10 @@
         94
       ],
       [
+        "Configuration",
+        94
+      ],
+      [
         "Stmt",
         90
       ],
@@ -5976,10 +5980,6 @@
       ],
       [
         "Vec",
-        81
-      ],
-      [
-        "Configuration",
         81
       ],
       [
@@ -6070,14 +6070,14 @@
   },
   "stats": {
     "files_scanned": 1128,
-    "declarations_parsed": 35639,
+    "declarations_parsed": 35656,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
     "definition_sites": 7335,
     "producer_symbols": 1999,
-    "theorems_with_premises": 14238,
+    "theorems_with_premises": 14255,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8495,
+    "data_alias_premises_skipped": 8512,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,
