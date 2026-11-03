@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1041-joint-dynamical-geometric-area-law-hierarchy",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1041",
+  "investigation_id": "gemini-joint-dynamical-geometric-area-law-hierarchy-2026-11-03",
+  "investigation_ids": [
+    "gemini-joint-dynamical-geometric-area-law-hierarchy-2026-11-03"
+  ],
+  "title": "Session 1041 — Twenty-two pure-kernel joint dynamical-and-geometric min(2D, min(|S|,|R|)) area-law hierarchy theorems in GridIsoperimetry.lean",
+  "outcome": "Confirmed Heartbeat #827's hypothesis (with its falsifier untriggered, since lines 2837 and 3228 of GridIsoperimetry.lean already carry the sharp 1x prefactor min(|S|,|R|)*log q) by proving 22 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (1d782135d, Attempt #36 on uniform_area_law_unconditional, 20,543 full-umbrella build jobs, 0 errors across 37,009 declarations, 274 assert_pure_kernel guards in GridIsoperimetry.lean): 2 foundational three-region union mutual-information bounds (abs_mutualInfo_union_right_le_min_colRow_compl_log_bdry_of_everyLine with B unconstrained and abs_mutualInfo_union_right_edge_circuit_le_add_boundary) and 20 joint dynamical-and-geometric minimum theorems with prefactor min(2D, min(|S|,|R|)) * log q across mixed-dichotomy (including independent-box asymmetric I(A:B) and I(A:B|(AuB)^c)), properBox, and everyLine regimes.",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved abs_mutualInfo_union_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_mutualInfo_union_right_edge_circuit_le_add_boundary, mutualInfo_compl_right_edge_circuit_le_two_min_depth_dichotomy, abs_condEntropy_compl_right_edge_circuit_le_min_depth_dichotomy, neg_conditionalEntropy_edge_circuit_le_min_depth_dichotomy, mutualInformation_edge_circuit_le_min_depth_dichotomy, mutualInformation_edge_circuit_le_add_min_depth_dichotomy, condMutualInfo_compl_union_edge_circuit_le_add_min_depth_dichotomy, vonNeumannEntropy_union_edge_circuit_le_min_depth_properBox, abs_conditionalEntropy_edge_circuit_le_min_depth_properBox, abs_mutualInformation_edge_circuit_le_min_depth_properBox, vonNeumannEntropy_union₃_edge_circuit_le_min_depth_properBox, abs_mutualInfo_union_right_edge_circuit_le_min_depth_properBox, abs_condMutualInfo_edge_circuit_le_symm_min_depth_properBox, abs_tripartiteInfo_edge_circuit_le_two_min_depth_properBox, vonNeumannEntropy_union_edge_circuit_le_min_depth_everyLine, abs_conditionalEntropy_edge_circuit_le_min_depth_everyLine, abs_mutualInformation_edge_circuit_le_min_depth_everyLine, vonNeumannEntropy_union₃_edge_circuit_le_min_depth_everyLine, abs_mutualInfo_union_right_edge_circuit_le_min_depth_everyLine, abs_condMutualInfo_edge_circuit_le_symm_min_depth_everyLine, and abs_tripartiteInfo_edge_circuit_le_two_min_depth_everyLine (+649 lines, 274 assert_pure_kernel guards total, 1d782135d).",
+    ".sorry-db: logged Attempt #36 (decomposition/partial, 649 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1041.md, JOURNAL/session-1041.svg, JOURNAL/session-1041.mobile.svg, heartbeats.md: authored Session 1041 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #828."
+  ],
+  "uncertainty": "Whether finite-family indexed unions s.biUnion f in a proper 2D box (where every f i is supported in R x S) or a percolating complement box (where some i0 in s meets every row and column with (f i0)^c supported in R x S) admit linear sum-of-boundaries area-law bounds S_Omega(s.biUnion f) <= (min(|S|,|R|) * log q) * sum_{i in s} |boundary (f i)| and the corresponding joint dynamical-geometric minimum min(2D, min(|S|,|R|)) * log q.",
+  "next_decision": "Prove finite-family indexed-union (Finset.biUnion) linear boundary bounds for properColStrip, properRowStrip, properBox, and everyLine regimes and their joint min(2D, min(|S|,|R|)) * log q edge-circuit minimum in Section 10 of GridIsoperimetry.lean in Session 1042.",
+  "evidence": [
+    {
+      "label": "Twenty-two pure-kernel joint dynamical-and-geometric area-law hierarchy theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1041 narrative journal",
+      "path": "JOURNAL/session-1041.md"
+    },
+    {
+      "label": "Session 1041 desktop architecture SVG",
+      "path": "JOURNAL/session-1041.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T18:43:30Z"
+}

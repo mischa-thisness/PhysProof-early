@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" width="420" height="520">
+  <!-- LAYOUT
+  (28, 42, 234, 13, "SESSION 1041 · JOINT HIERARCHY")
+  (28, 64, 224, 11, "M = min(2D, min(|S|, |R|)) * log q")
+  (28, 122, 180, 12, "1. Dichotomy & Hybrid (8)")
+  (28, 144, 270, 11, "I(A:A^c) <= 2M |dA|, |S(A|A^c)| <= M |dA|")
+  (28, 164, 191, 11, "I(A:B) <= M_A |dA| + M_B |dB|")
+  (28, 184, 257, 11, "Each region picks min(2D, min(|S|,|R|))")
+  (28, 204, 237, 11, "+ |I(A : B u C)| everyLine & circuit")
+  (28, 260, 144, 12, "2. Proper 2D Box (7)")
+  (28, 282, 290, 11, "S(A u B), |S(A|B)|, |I(A:B)| <= M(|dA|+|dB|)")
+  (28, 302, 257, 11, "S(A u B u C), |I(A:B u C)| <= M sum |d|")
+  (28, 322, 211, 11, "|I(A:B|C)| <= M(|dA|+|dB|+2|dC|)")
+  (28, 342, 217, 11, "|I3(A:B:C)| <= 2M(|dA|+|dB|+|dC|)")
+  (28, 398, 201, 12, "3. Percolating everyLine (7)")
+  (28, 420, 257, 11, "B or C percolates, complement in R x S:")
+  (28, 440, 231, 11, "S(A u B), |S(A|B)|: A unconstrained")
+  (28, 460, 231, 11, "S(A u B u C), |I(A:B|C)|: A, B free")
+  (28, 484, 231, 11, "22 theorems · 274 pure-kernel decls")
+  -->
+  <rect width="420" height="520" rx="14" fill="#0f172a"/>
+  <rect x="16" y="16" width="388" height="68" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="28" y="42" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">SESSION 1041 · JOINT HIERARCHY</text>
+  <text x="28" y="64" fill="#cbd5e1" font-family="monospace" font-size="11">M = min(2D, min(|S|, |R|)) * log q</text>
+
+  <rect x="16" y="98" width="388" height="124" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="28" y="122" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">1. Dichotomy &amp; Hybrid (8)</text>
+  <text x="28" y="144" fill="#e2e8f0" font-family="monospace" font-size="11">I(A:A^c) &lt;= 2M |dA|, |S(A|A^c)| &lt;= M |dA|</text>
+  <text x="28" y="164" fill="#34d399" font-family="monospace" font-size="11">I(A:B) &lt;= M_A |dA| + M_B |dB|</text>
+  <text x="28" y="184" fill="#cbd5e1" font-family="monospace" font-size="11">Each region picks min(2D, min(|S|,|R|))</text>
+  <text x="28" y="204" fill="#94a3b8" font-family="monospace" font-size="11">+ |I(A : B u C)| everyLine &amp; circuit</text>
+
+  <rect x="16" y="236" width="388" height="124" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="28" y="260" fill="#a855f7" font-family="monospace" font-size="12" font-weight="bold">2. Proper 2D Box (7)</text>
+  <text x="28" y="282" fill="#e2e8f0" font-family="monospace" font-size="11">S(A u B), |S(A|B)|, |I(A:B)| &lt;= M(|dA|+|dB|)</text>
+  <text x="28" y="302" fill="#e2e8f0" font-family="monospace" font-size="11">S(A u B u C), |I(A:B u C)| &lt;= M sum |d|</text>
+  <text x="28" y="322" fill="#34d399" font-family="monospace" font-size="11">|I(A:B|C)| &lt;= M(|dA|+|dB|+2|dC|)</text>
+  <text x="28" y="342" fill="#cbd5e1" font-family="monospace" font-size="11">|I3(A:B:C)| &lt;= 2M(|dA|+|dB|+|dC|)</text>
+
+  <rect x="16" y="374" width="388" height="130" rx="10" fill="#0b1f33" stroke="#10b981" stroke-width="1.5"/>
+  <text x="28" y="398" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold">3. Percolating everyLine (7)</text>
+  <text x="28" y="420" fill="#e2e8f0" font-family="monospace" font-size="11">B or C percolates, complement in R x S:</text>
+  <text x="28" y="440" fill="#cbd5e1" font-family="monospace" font-size="11">S(A u B), |S(A|B)|: A unconstrained</text>
+  <text x="28" y="460" fill="#cbd5e1" font-family="monospace" font-size="11">S(A u B u C), |I(A:B|C)|: A, B free</text>
+  <text x="28" y="484" fill="#38bdf8" font-family="monospace" font-size="11">22 theorems · 274 pure-kernel decls</text>
+</svg>
