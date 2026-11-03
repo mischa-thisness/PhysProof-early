@@ -2440,6 +2440,312 @@ theorem abs_tripartiteInfo_le_rowSupport_compl_log_bdry_of_everyCol {q : ℕ}
   have htri := abs_sub (mutualInformation Ω A B) (conditionalMutualInformation Ω A B C)
   linarith
 
+/-- **Upper bound on `tripartiteInformation` via non-negativity of pairwise union entropies:**
+Since `S_Ω(A ∪ B) ≥ 0`, `S_Ω(A ∪ C) ≥ 0`, and `S_Ω(B ∪ C) ≥ 0`, the 7-term inclusion–exclusion
+identity `tripartiteInformation_eq_vonNeumannEntropy` gives
+`I₃(A : B : C) ≤ S_Ω(A) + S_Ω(B) + S_Ω(C) + S_Ω(A ∪ B ∪ C)` for every normalized state `Ω`. -/
+theorem tripartiteInformation_le_add_vonNeumannEntropy_union {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) :
+    tripartiteInformation Ω A B C ≤
+      vonNeumannEntropy Ω A + vonNeumannEntropy Ω B +
+        vonNeumannEntropy Ω C + vonNeumannEntropy Ω (A ∪ B ∪ C) := by
+  rw [tripartiteInformation_eq_vonNeumannEntropy]
+  have hAB : 0 ≤ vonNeumannEntropy Ω (A ∪ B) := vonNeumannEntropy_nonneg Ω hΩ (A ∪ B)
+  have hAC : 0 ≤ vonNeumannEntropy Ω (A ∪ C) := vonNeumannEntropy_nonneg Ω hΩ (A ∪ C)
+  have hBC : 0 ≤ vonNeumannEntropy Ω (B ∪ C) := vonNeumannEntropy_nonneg Ω hΩ (B ∪ C)
+  linarith
+
+/-- **Lower bound on `tripartiteInformation` via non-negativity of single and triple entropies:**
+Since `S_Ω(A) ≥ 0`, `S_Ω(B) ≥ 0`, `S_Ω(C) ≥ 0`, and `S_Ω(A ∪ B ∪ C) ≥ 0`, the 7-term
+inclusion–exclusion identity `tripartiteInformation_eq_vonNeumannEntropy` gives
+`-I₃(A : B : C) ≤ S_Ω(A ∪ B) + S_Ω(A ∪ C) + S_Ω(B ∪ C)` for every normalized state `Ω`. -/
+theorem neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) :
+    -tripartiteInformation Ω A B C ≤
+      vonNeumannEntropy Ω (A ∪ B) + vonNeumannEntropy Ω (A ∪ C) +
+        vonNeumannEntropy Ω (B ∪ C) := by
+  rw [tripartiteInformation_eq_vonNeumannEntropy]
+  have hA : 0 ≤ vonNeumannEntropy Ω A := vonNeumannEntropy_nonneg Ω hΩ A
+  have hB : 0 ≤ vonNeumannEntropy Ω B := vonNeumannEntropy_nonneg Ω hΩ B
+  have hC : 0 ≤ vonNeumannEntropy Ω C := vonNeumannEntropy_nonneg Ω hΩ C
+  have hABC : 0 ≤ vonNeumannEntropy Ω (A ∪ B ∪ C) := vonNeumannEntropy_nonneg Ω hΩ (A ∪ B ∪ C)
+  linarith
+
+/-- **Proper column-strip three-region union-entropy bound:**
+If `S` is a proper column strip (`∃ j₀, j₀ ∉ S`) and `A, B, C` are column-supported in `S`, then
+`vonNeumannEntropy Ω (A ∪ B ∪ C) ≤ (|S| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem vonNeumannEntropy_union₃_le_colSupport_mul_log_add_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S) :
+    vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+  have hSAB : ∀ i j : Fin L, (i, j) ∈ A ∪ B → j ∈ S := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hA | hB
+    · exact hSA i j hA
+    · exact hSB i j hB
+  have h1 := vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ (A ∪ B) C S hproper hSAB hSC
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hS0 : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h2 : ((S.card : ℝ) * Real.log q) * (boundary (A ∪ B) + boundary C) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) :=
+    mul_le_mul_of_nonneg_left (by linarith) hS0
+  linarith
+
+/-- **Proper row-strip three-region union-entropy bound:**
+If `R` is a proper row strip (`∃ i₀, i₀ ∉ R`) and `A, B, C` are row-supported in `R`, then
+`vonNeumannEntropy Ω (A ∪ B ∪ C) ≤ (|R| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem vonNeumannEntropy_union₃_le_rowSupport_mul_log_add_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+  have hRAB : ∀ i j : Fin L, (i, j) ∈ A ∪ B → i ∈ R := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hA | hB
+    · exact hRA i j hA
+    · exact hRB i j hB
+  have h1 := vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ (A ∪ B) C R hproper hRAB hRC
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hR0 : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h2 : ((R.card : ℝ) * Real.log q) * (boundary (A ∪ B) + boundary C) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) :=
+    mul_le_mul_of_nonneg_left (by linarith) hR0
+  linarith
+
+/-- **Percolating complement-strip three-region union-entropy bound (columns):**
+If `C` meets every row (`∀ i, ∃ j, (i, j) ∈ C`) and `Cᶜ` is column-supported in `S`, then for
+*any* regions `A, B` (with zero strip hypotheses on `A` or `B`),
+`vonNeumannEntropy Ω (A ∪ B ∪ C) ≤ (|S| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S) :
+    vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+  have h1 := vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+    Ω hΩ (A ∪ B) C S hrowC hSC
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hS0 : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h2 : ((S.card : ℝ) * Real.log q) * (boundary (A ∪ B) + boundary C) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) :=
+    mul_le_mul_of_nonneg_left (by linarith) hS0
+  linarith
+
+/-- **Percolating complement-strip three-region union-entropy bound (rows):**
+If `C` meets every column (`∀ j, ∃ i, (i, j) ∈ C`) and `Cᶜ` is row-supported in `R`, then for
+*any* regions `A, B` (with zero strip hypotheses on `A` or `B`),
+`vonNeumannEntropy Ω (A ∪ B ∪ C) ≤ (|R| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem vonNeumannEntropy_union₃_le_rowSupport_compl_log_add_bdry_of_everyCol_right {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B ∪ C) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+  have h1 := vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+    Ω hΩ (A ∪ B) C R hcolC hRC
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hR0 : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h2 : ((R.card : ℝ) * Real.log q) * (boundary (A ∪ B) + boundary C) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) :=
+    mul_le_mul_of_nonneg_left (by linarith) hR0
+  linarith
+
+/-- **Symmetric factor-of-2 one-sided tripartite-information bound under strip dichotomy and
+percolating conditioner (columns):**
+If `A` and `B` each satisfy the two-sided column-strip dichotomy on `S` and `C` meets every row
+with `Cᶜ` column-supported in `S`, then `tripartiteInformation_le_add_vonNeumannEntropy_union`
+sharpens the `(3, 2, 2)` bound to the symmetric factor-of-2 bound
+`tripartiteInformation Ω A B C ≤ 2 * (|S| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem tripartiteInfo_le_two_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hA : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hB : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S)))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S) :
+    tripartiteInformation Ω A B C ≤
+      2 * ((S.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  have hP := tripartiteInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hSA := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow
+    Ω hΩ A S hA
+  have hSB := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow
+    Ω hΩ B S hB
+  have hSC' := vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow
+    Ω hΩ C S hrowC hSC
+  have hSABC := vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right
+    Ω hΩ A B C S hrowC hSC
+  linarith
+
+/-- **Symmetric factor-of-2 one-sided tripartite-information bound under strip dichotomy and
+percolating conditioner (rows):**
+If `A` and `B` each satisfy the two-sided row-strip dichotomy on `R` and `C` meets every column
+with `Cᶜ` row-supported in `R`, then
+`tripartiteInformation Ω A B C ≤ 2 * (|R| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hA : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hB : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R)))
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    tripartiteInformation Ω A B C ≤
+      2 * ((R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  have hP := tripartiteInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hRA := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol
+    Ω hΩ A R hA
+  have hRB := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol
+    Ω hΩ B R hB
+  have hRC' := vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol
+    Ω hΩ C R hcolC hRC
+  have hRABC := vonNeumannEntropy_union₃_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+    Ω hΩ A B C R hcolC hRC
+  linarith
+
+/-- **Symmetric factor-of-2 proper column-strip two-sided tripartite-information bound:**
+If `S` is a proper column strip (`∃ j₀, j₀ ∉ S`) and `A, B, C` are column-supported in `S`, then
+splitting `tripartiteInformation_eq_vonNeumannEntropy` into its non-negative 4-term and 3-term
+sums sharpens the `(3, 2, 2)` bound to the fully symmetric bound
+`|tripartiteInformation Ω A B C| ≤ 2 * (|S| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_tripartiteInfo_le_two_colSupport_mul_log_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S) :
+    |tripartiteInformation Ω A B C| ≤
+      2 * ((S.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  have hP := tripartiteInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hN := neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union Ω hΩ A B C
+  have hA := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+    Ω hΩ A S hproper hSA
+  have hB := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+    Ω hΩ B S hproper hSB
+  have hC := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+    Ω hΩ C S hproper hSC
+  have hABC := vonNeumannEntropy_union₃_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ A B C S hproper hSA hSB hSC
+  have hAB := vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ A B S hproper hSA hSB
+  have hAC := vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ A C S hproper hSA hSC
+  have hBC := vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ B C S hproper hSB hSC
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Symmetric factor-of-2 proper row-strip two-sided tripartite-information bound:**
+If `R` is a proper row strip (`∃ i₀, i₀ ∉ R`) and `A, B, C` are row-supported in `R`, then
+`|tripartiteInformation Ω A B C| ≤ 2 * (|R| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |tripartiteInformation Ω A B C| ≤
+      2 * ((R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  have hP := tripartiteInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hN := neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union Ω hΩ A B C
+  have hA := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+    Ω hΩ A R hproper hRA
+  have hB := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+    Ω hΩ B R hproper hRB
+  have hC := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+    Ω hΩ C R hproper hRC
+  have hABC := vonNeumannEntropy_union₃_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ A B C R hproper hRA hRB hRC
+  have hAB := vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ A B R hproper hRA hRB
+  have hAC := vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ A C R hproper hRA hRC
+  have hBC := vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ B C R hproper hRB hRC
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Symmetric factor-of-2 percolating complement-strip two-sided tripartite-information bound
+(columns):**
+If `A` satisfies the two-sided column-strip dichotomy on `S`, and `B` and `C` both meet every
+row with `Bᶜ, Cᶜ` column-supported in `S`, then
+`|tripartiteInformation Ω A B C| ≤
+  2 * (|S| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_tripartiteInfo_le_two_colSupport_compl_log_bdry_of_everyRow {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hA : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S)
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S) :
+    |tripartiteInformation Ω A B C| ≤
+      2 * ((S.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  have hB : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S)) :=
+    Or.inr ⟨hrowB, hSB⟩
+  have hupper := tripartiteInfo_le_two_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond
+    Ω hΩ A B C S hA hB hrowC hSC
+  have hN := neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union Ω hΩ A B C
+  have hAB := vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+    Ω hΩ A B S hrowB hSB
+  have hAC := vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+    Ω hΩ A C S hrowC hSC
+  have hBC := vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+    Ω hΩ B C S hrowC hSC
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Symmetric factor-of-2 percolating complement-strip two-sided tripartite-information bound
+(rows):**
+If `A` satisfies the two-sided row-strip dichotomy on `R`, and `B` and `C` both meet every
+column with `Bᶜ, Cᶜ` row-supported in `R`, then
+`|tripartiteInformation Ω A B C| ≤
+  2 * (|R| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hA : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    |tripartiteInformation Ω A B C| ≤
+      2 * ((R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  have hB : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R)) :=
+    Or.inr ⟨hcolB, hRB⟩
+  have hupper := tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
+    Ω hΩ A B C R hA hB hcolC hRC
+  have hN := neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union Ω hΩ A B C
+  have hAB := vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+    Ω hΩ A B R hcolB hRB
+  have hAC := vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+    Ω hΩ A C R hcolC hRC
+  have hBC := vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+    Ω hΩ B C R hcolC hRC
+  rw [abs_le]
+  constructor <;> linarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -2686,6 +2992,18 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check abs_tripartiteInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
 #check abs_tripartiteInfo_le_colSupport_compl_log_bdry_of_everyRow
 #check abs_tripartiteInfo_le_rowSupport_compl_log_bdry_of_everyCol
+#check tripartiteInformation_le_add_vonNeumannEntropy_union
+#check neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union
+#check vonNeumannEntropy_union₃_le_colSupport_mul_log_add_bdry_of_properColStrip
+#check vonNeumannEntropy_union₃_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+#check vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right
+#check vonNeumannEntropy_union₃_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+#check tripartiteInfo_le_two_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond
+#check tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
+#check abs_tripartiteInfo_le_two_colSupport_mul_log_bdry_of_properColStrip
+#check abs_tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_properRowStrip
+#check abs_tripartiteInfo_le_two_colSupport_compl_log_bdry_of_everyRow
+#check abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -2874,5 +3192,17 @@ assert_pure_kernel abs_tripartiteInfo_le_colSupport_mul_log_bdry_of_properColStr
 assert_pure_kernel abs_tripartiteInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
 assert_pure_kernel abs_tripartiteInfo_le_colSupport_compl_log_bdry_of_everyRow
 assert_pure_kernel abs_tripartiteInfo_le_rowSupport_compl_log_bdry_of_everyCol
+assert_pure_kernel tripartiteInformation_le_add_vonNeumannEntropy_union
+assert_pure_kernel neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union
+assert_pure_kernel vonNeumannEntropy_union₃_le_colSupport_mul_log_add_bdry_of_properColStrip
+assert_pure_kernel vonNeumannEntropy_union₃_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+assert_pure_kernel vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right
+assert_pure_kernel vonNeumannEntropy_union₃_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+assert_pure_kernel tripartiteInfo_le_two_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond
+assert_pure_kernel tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
+assert_pure_kernel abs_tripartiteInfo_le_two_colSupport_mul_log_bdry_of_properColStrip
+assert_pure_kernel abs_tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_properRowStrip
+assert_pure_kernel abs_tripartiteInfo_le_two_colSupport_compl_log_bdry_of_everyRow
+assert_pure_kernel abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

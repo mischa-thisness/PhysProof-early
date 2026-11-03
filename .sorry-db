@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T21:56:26.787035",
+  "generated": "2026-11-02T22:29:42.630137",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 31,
-      "last_attempt": "2026-11-02T21:50:23.195315",
-      "last_attempt_notes": "[partial] Prove 13 pure-kernel two-sided mutual-information, three-region union-MI, and tripartite-information (I3(A:B:C)) strip-projection and strip-dichotomy bounds in PhysProof/Targets/GridIsoperimetry.lean (197 assert_pure_kernel guards): Tested Heartbeat #822 falsifier: one-sided MI bounds yield only a one-sided upper bound on I3(A:B:C), whereas pairing them with -I(A:B) <= S(A u B) and union-entropy strip heredity yields two-sided |I(A:B)| and |I3(A:B:C)| <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) bounds.",
+      "attempts": 32,
+      "last_attempt": "2026-11-02T22:41:45.028206",
+      "last_attempt_notes": "[partial] decomposition: Proved 12 pure-kernel 7-term inclusion-exclusion sign-split, 3-region union-entropy S(A u B u C), and symmetric factor-of-2 tripartite-information bounds 2(|S| log q)(|bdry A| + |bdry B| + |bdry C|) in GridIsoperimetry.lean (209 assert_pure_kernel guards); closing uniform_area_law_unconditional still requires dynamical spectral-gap input from H.IsGapped Delta.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38457,6 +38457,14 @@
           "reason": "Tested Heartbeat #822 falsifier: one-sided MI bounds yield only a one-sided upper bound on I3(A:B:C), whereas pairing them with -I(A:B) <= S(A u B) and union-entropy strip heredity yields two-sided |I(A:B)| and |I3(A:B:C)| <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) bounds.",
           "timestamp": "2026-11-02T21:50:23.195315",
           "lines_written": 301
+        },
+        {
+          "session": 1037,
+          "strategy": "decomposition",
+          "result": "partial",
+          "reason": "Proved 12 pure-kernel 7-term inclusion-exclusion sign-split, 3-region union-entropy S(A u B u C), and symmetric factor-of-2 tripartite-information bounds 2(|S| log q)(|bdry A| + |bdry B| + |bdry C|) in GridIsoperimetry.lean (209 assert_pure_kernel guards); closing uniform_area_law_unconditional still requires dynamical spectral-gap input from H.IsGapped Delta.",
+          "timestamp": "2026-11-02T22:41:45.028206",
+          "lines_written": 330
         }
       ],
       "proof_kind": "open",
@@ -38464,7 +38472,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1037,
+      "last_real_attempt_session": 1037
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
