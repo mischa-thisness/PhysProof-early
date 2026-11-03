@@ -1,0 +1,30 @@
+{
+  "source_sha256": "f7efce79fb3feb262ea8a61c311ec3af4687be7a45d11e865e58fcd1854bb788",
+  "reviews": [
+    {
+      "reviewer": "Codex half-cut worker (/root/half_cut)",
+      "result": "PASS; no actionable findings",
+      "checks": [
+        "Positional List.Pairwise support disjointness excludes repeated edge occurrences in one layer.",
+        "Flattened counting proves per-edge multiplicity at most depth.",
+        "Actual pure tensor reduction gives zero input entropy; normalized maximalCutState supplies exact target entropy.",
+        "Positive n/log2 cancellation and both lower-bound constants are correct.",
+        "Bell execution, duplicate rejection and n=3 depth control are substantive.",
+        "Scope accurately excludes preparation existence, schedule equivalence, approximation and gap claims."
+      ],
+      "observed_build": "Final author wrapper log: 18,332 jobs; leaf3.1s; ten guards; headline standard axiom trio."
+    },
+    {
+      "reviewer": "Codex combined-obstruction worker (/root/loop_review)",
+      "result": "PASS; no actionable findings",
+      "checks": [
+        "Re-read entire source and actual EdgeGate/runLocalGates/regionProductState/reduction dependencies.",
+        "Pairwise supports imply positional edge Nodup and count<=depth.",
+        "Actual input tensors and normalized MES witness genuinely entail crossing count>=n\u00b2 and n<=2*depth.",
+        "Three model controls are substantive and physical scope is honest."
+      ],
+      "observed_build": "Final author wrapper log: 18,332 jobs; leaf3.1s; no leaf diagnostics; ten guards; headline standard axiom trio."
+    }
+  ],
+  "evidence_limit": "Independent source reviews plus observed author targeted build; no independent compiler replay, full integration or publication."
+}
