@@ -1,0 +1,24 @@
+{
+  "route_command": "python3 scripts/mandatory_docs.py --topic proof --path PhysProof/Targets/GridTwoLayerSharpness.lean",
+  "reading_basis": "All routed manuals were fully read earlier in the same ongoing worker session; exact hashes rechecked in this actual worktree before the first write and unchanged.",
+  "documents": {
+    "AGENTS.md": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+    "DIRECTIVES.md": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+    "docs/AUDIT-PROTOCOL.md": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+    "docs/WITNESS-DEPTH.md": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+    "docs/COORDINATION.md": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+    "docs/ARCHITECTURE.md": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "imports": [
+    "PhysProof.Targets.GridSwapBoundary",
+    "PhysProof.Targets.GridBellLayer"
+  ],
+  "architecture": "Targets imports Targets; no Physics-to-Targets reverse dependency or root import edit.",
+  "duplicate_search": "Searched whole PhysProof for local-column action, Bell-layer amplitude/whole-vector and edgeBell product APIs. Existing edgeBellGate_prepares handles the global basis input; bellLayerState_reduction provides only density matrices. No exact multiple-edge positive-phase preparation bridge found. Reused coefficientMatrix_liftLocal, bellPairGate_zero_column, runEdgeLayers_append, entropy_edge_circuit_le_boundary and the fixed L4 output/geometry theorems."
+}
