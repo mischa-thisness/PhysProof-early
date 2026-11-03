@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "investigation_id": "codex-grid-circuit-depth-2026-11-03",
+  "author": "Codex grid sharpness worker",
+  "recorded_at": "2026-11-03T16:26:33.261795+00:00",
+  "base": "bb6ab8edce4fe424410d94844f24aa230dfc6e0a",
+  "dependency_tips": {
+    "maximal_cut": "d91e739ce21f80cb1f775202916170b9bdbec3ce",
+    "half_cut": "9a55a3eca76cec9495568085cc87b36c97d5cdab"
+  },
+  "dependency_merge_commits": [
+    "0fccb62b1e4b8b307f75454cd55623e411f321cc",
+    "31ba915c09463737210257d264852e7f01fb1cd7"
+  ],
+  "source": {
+    "path": "PhysProof/Targets/GridCircuitDepthLowerBound.lean",
+    "sha256": "f7efce79fb3feb262ea8a61c311ec3af4687be7a45d11e865e58fcd1854bb788"
+  },
+  "build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex grid sharpness worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-circuit-depth-2026-11-03 LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridCircuitDepthLowerBound",
+    "exit_code": 0,
+    "jobs_reported": 18332,
+    "leaf_seconds": 3.1,
+    "leaf_warnings": 0,
+    "pure_kernel_guards": 10,
+    "printed_headline_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "META/codex-grid-circuit-depth-2026-11-03/build-final.log",
+    "log_sha256": "d56be31c89143546d0f0045ca6e650c9b3f6e9a35001621c7280db2dfb1cb6ee"
+  },
+  "attempts": [
+    {
+      "log": "build-attempt-1.log",
+      "sha256": "2942ca385f77f78113e6dad77a3d69ab26dc94205d1d458786efe950f1920b40",
+      "exit_code": 1,
+      "result": "Substantive helpers and crossing/depth bounds elaborated. Final existential entropy equality left Nat.cast 2 versus real 2. The incomplete declaration then failed pure-kernel guard with sorryAx. Fixed by numeral normalization; no source sorry was introduced. Failed exact source snapshot not retained."
+    },
+    {
+      "log": "build-attempt-2.log",
+      "sha256": "9913b08d12e2cfcc13e71cc160f3d8798d418c23270fa536f90a578b39148afa",
+      "source_sha256": "e7b42dd3792b18f9d0ff484808744b4c7e5b883e93b841bdcc492cb5f37d39c6",
+      "exit_code": 0,
+      "result": "18,332 jobs, leaf3.4s, zero leaf warnings; nine guards. Added data-type guard and precise empty-layer/order prose before final pass."
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "dependencies": {
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+  },
+  "cache": {
+    "seed": "/home/mischa/projects/PhysProof-worktrees/codex-grid-maximal-cut-2026-11-03/.lake",
+    "seed_method": "cp -a --reflink=auto under shared source .lake-build.lock; then bash scripts/setup-worktree.sh found private cache present",
+    "source_was_stable": true,
+    "lake_is_symlink": false,
+    "inode_samples": [
+      {
+        "path": ".lake",
+        "source_inode": 255326882,
+        "worker_inode": 256362078
+      },
+      {
+        "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropy.olean",
+        "source_inode": 255634593,
+        "worker_inode": 256669771
+      },
+      {
+        "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Entanglement.lean",
+        "source_inode": 255478506,
+        "worker_inode": 256513684
+      }
+    ],
+    "grade": "Incremental private-cache targeted build, not clean independent replay"
+  },
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "unchanged_from_previously_read_maximal_cut_worktree": true
+    }
+  ],
+  "scope": {
+    "only_authored_paths": [
+      "PhysProof/Targets/GridCircuitDepthLowerBound.lean",
+      "META/codex-grid-circuit-depth-2026-11-03"
+    ],
+    "preserved_existing_statements": true,
+    "root_imports_unchanged": true,
+    "physical_claim": "Exact nearest-neighbor layered unitary preparation lower bound from arbitrary pure tensor factors across the half-grid cut",
+    "not_claimed": [
+      "preparation existence or algorithm",
+      "approximate preparation bound",
+      "local Hamiltonian or spectral gap for target states",
+      "full repository build",
+      "independent clean replay",
+      "external kernel replay",
+      "canonical integration",
+      "publication"
+    ]
+  }
+}
