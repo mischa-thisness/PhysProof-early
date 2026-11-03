@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "identity": {
+    "agent": "Codex pure marginal worker",
+    "investigation_id": "codex-pure-marginal-2026-11-03",
+    "coordination_role": "worker",
+    "session_id": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot": "META/codex-pure-marginal-2026-11-03/source-attempt-1.lean.txt",
+      "source_sha256": "7c14ebd1ce7c15e296ee799738855fece80952755f38f82044f4ca103bac82b6",
+      "log": "META/codex-pure-marginal-2026-11-03/build-attempt-1.log.gz",
+      "log_sha256": "aa350fb3439ef2aec2e1de19696814d1a12c599b5e688180136a4ae6e9342fd7",
+      "log_bytes": 1492430,
+      "exit_code": 1,
+      "exit_receipt": "META/codex-pure-marginal-2026-11-03/build-attempt-1.exit",
+      "outcome": "failed: swapped normalization simp recursion, two sum-order goals, redundant tactic; first factorization guard passed",
+      "log_original_path": "META/codex-pure-marginal-2026-11-03/build-attempt-1.log",
+      "stored_log_sha256": "a9bd51fc972296dfec4d69f87ae98c9dbd738dbb553891768ca557fa3582e5c5",
+      "stored_log_bytes": 171795,
+      "compression": "gzip, mtime=0; roundtrip byte equality verified"
+    },
+    {
+      "attempt": 2,
+      "source_snapshot": "META/codex-pure-marginal-2026-11-03/source-attempt-2.lean.txt",
+      "source_sha256": "0dcad902bf060bad7e1d62b1891d98a0a87e1731d240bbc9cf9deda2ebb0e0dd",
+      "log": "META/codex-pure-marginal-2026-11-03/build-attempt-2.log.gz",
+      "log_sha256": "adfc32ab3716db817581ac4fdf1aefb723b30b8627e24ffefc868ba9edf44bb4",
+      "log_bytes": 1490246,
+      "exit_code": 0,
+      "exit_receipt": "META/codex-pure-marginal-2026-11-03/build-attempt-2.exit",
+      "outcome": "passed: 18282 jobs; own leaf 7.8s; four guards and four standard-trio reports; zero own diagnostics",
+      "log_original_path": "META/codex-pure-marginal-2026-11-03/build-attempt-2.log",
+      "stored_log_sha256": "fbd7577ea2d6d2943cc9a94d7f511b535081ce2ca6d12b08b4f543650e408040",
+      "stored_log_bytes": 171371,
+      "compression": "gzip, mtime=0; roundtrip byte equality verified"
+    }
+  ]
+}
