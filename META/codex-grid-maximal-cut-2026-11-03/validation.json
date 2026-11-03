@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-maximal-cut-2026-11-03",
+  "author": "Codex grid sharpness worker",
+  "recorded_at": "2026-11-03T16:16:05.543461+00:00",
+  "session_id": null,
+  "branch": "codex/grid-maximal-cut-2026-11-03",
+  "base_commit": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+  "source": {
+    "path": "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+    "sha256": "a456452d398853b79f9c9d2243a3820c2a16827c297cb5df8698ff2e4cda3f31",
+    "lines": 132
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "dependencies": {
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+  },
+  "build": {
+    "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridMaximalCut",
+    "exit_code": 0,
+    "job_count": 18304,
+    "leaf_compile_seconds": 11,
+    "log": "META/codex-grid-maximal-cut-2026-11-03/final-build.log",
+    "source_changed_after_build": false,
+    "new_leaf_warnings": 0
+  },
+  "guards": [
+    "traceRight_pure_reindexKet",
+    "balancedCutConfigurationEquiv",
+    "maximalCutState",
+    "maximalCutState_norm",
+    "splitKet_maximalCutState",
+    "reducedMState_maximalCutState",
+    "vonNeumannEntropy_maximalCutState",
+    "exists_maximalCut_state"
+  ],
+  "guard_policy": "assert_pure_kernel: only propext, Classical.choice, Quot.sound permitted in transitive declaration closure",
+  "controls": [
+    "L=2, q=2, two-site region and two-site complement: unit vector, entropy = 2 log 2, strictly positive entropy",
+    "L=0, q=1, empty cut: unit vector and entropy zero"
+  ],
+  "attempts": [
+    {
+      "strategy": "decomposition: configuration equivalence, MES embedding, right partial trace, uniform entropy",
+      "result": "pass",
+      "log": "first-build.log",
+      "notes": "First compile passed with two style warnings; no failed compile attempts."
+    },
+    {
+      "strategy": "hygiene and positive control",
+      "result": "pass",
+      "log": "final-build.log",
+      "notes": "Removed redundant simp argument, used local let instance, refined physical scope wording and added positive entropy to concrete example."
+    }
+  ],
+  "cache": {
+    "kind": "private copy-on-write incremental seed",
+    "seed_source": "/home/mischa/projects/PhysProof/.lake",
+    "seed_command": "flock -s /home/mischa/projects/PhysProof/.lake-build.lock bash scripts/setup-worktree.sh",
+    "seed_observation": "No lake-build wrapper writer active; envcheck read process active. Shared lock held through copy.",
+    "checked_distinct_inodes": [
+      ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropy.olean",
+      ".lake/packages/quantumInfo/QuantumInfo/Finite/Entanglement.lean"
+    ],
+    "shared_writable_build_symlinks": false
+  },
+  "logs": {
+    "first-build.log": {
+      "sha256": "95889cbc95e15f1c221b82f28ae48c517884856fa49a28d3d1537d03427c0f6d",
+      "bytes": 153479
+    },
+    "final-build.log": {
+      "sha256": "9766b08083123281b7e46bca4bf4080b189df23367d97af65d91360e2d4edc67",
+      "bytes": 152825
+    }
+  },
+  "limitations": [
+    "Targeted incremental elaboration and declaration axiom-closure guards only; no clean checkout replay or bundled-kernel certification.",
+    "Inherited dependency warnings include existing QuantumInfo admissions; guarded new declarations do not depend on them.",
+    "No Hamiltonian, gap, local preparation circuit, or sitewise Bell-pair factorization is constructed.",
+    "Canonical root import, full combined build, integration and publication are integrator work and are not claimed."
+  ],
+  "independent_source_review": {
+    "reviewer": "Codex loop_review subagent",
+    "source_sha256": "a456452d398853b79f9c9d2243a3820c2a16827c297cb5df8698ff2e4cda3f31",
+    "result": "PASS; no actionable findings",
+    "scope": "Independent source review plus observation of final local build log; not an independent compiler run."
+  }
+}
