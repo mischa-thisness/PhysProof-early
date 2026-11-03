@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot": "META/codex-grid-bell-gap-2026-11-03/source-attempt-1.lean.txt",
+      "source_sha256": "d7945078cb1c665b1f5f4de4604932fa20d16bbdea9859fa94b69158457e4638",
+      "wrapper_exit_code": 1,
+      "exit_code_provenance": "Captured shell rc returned in tool output for this wrapper invocation; no .exit sidecar was written.",
+      "log": "META/codex-grid-bell-gap-2026-11-03/build-attempt-1.log.gz",
+      "log_encoding": "gzip (lossless, mtime=0)",
+      "uncompressed_log_sha256": "50d97ec4be43fa8ee2d6aaac010a2a555470b4fe47f7b4801256b44e7c517c28",
+      "stored_log_sha256": "69b4caf6df1b507094b2aee9993df7598d1e1caedc8d50abdb7db64bab151cfe",
+      "uncompressed_bytes": 1549318,
+      "stored_bytes": 176594,
+      "result": "failed elaboration and consequential kernel guards",
+      "detail": "Four standalone ForwardAdjacent nonadjacency decide calls lacked a Decidable instance; fixed by explicit norm_num [ForwardAdjacent]. The failed elaboration generated sorryAx dependencies in downstream guards. No source sorry/admission was introduced. Unused simp arguments and one long line were also cleaned."
+    },
+    {
+      "attempt": 2,
+      "source_snapshot": "META/codex-grid-bell-gap-2026-11-03/source-attempt-2.lean.txt",
+      "source_sha256": "ffadcd4bb3a5f03132f4ff4422a3c2a4e176142d8829e01a523b2b0f7769da96",
+      "wrapper_exit_code": 0,
+      "exit_code_provenance": "Captured shell rc returned in tool output for this wrapper invocation; no .exit sidecar was written.",
+      "log": "META/codex-grid-bell-gap-2026-11-03/build-attempt-2.log.gz",
+      "log_encoding": "gzip (lossless, mtime=0)",
+      "uncompressed_log_sha256": "eb9fcc72612bb61dd1386c4093c3049735332b193a2423f1576809730301fc9c",
+      "stored_log_sha256": "477c8ac425543a6af16c66e6fd938e660fc1658165c96ce1e276fdf0cf431a9f",
+      "uncompressed_bytes": 1544956,
+      "stored_bytes": 176167,
+      "result": "passed targeted local build",
+      "detail": "18,314 jobs; new leaf 15s; zero own diagnostics; all eight named-export guards; three explicit reports contain only propext, Classical.choice, Quot.sound."
+    }
+  ]
+}

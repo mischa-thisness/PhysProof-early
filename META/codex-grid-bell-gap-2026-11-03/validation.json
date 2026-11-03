@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "investigation_id": "codex-grid-bell-gap-2026-11-03",
+  "author": "Codex Bell gap worker",
+  "role": "worker",
+  "session_id": null,
+  "recorded_at_utc": "2026-11-03T21:43:50.941406+00:00",
+  "branch": "codex/grid-bell-gap-2026-11-03",
+  "base_commit": "fc991da3ce60b9bd871752c2dfaccbf5c4c74030",
+  "dependency_task": "codex-grid-locality-witness-2026-11-03",
+  "dependency_reason": "The exact reviewed, signed and submitted predecessor provides the actual Bell state, public exact superposition identity and generic local forbidden-entry theorem.",
+  "source_commit": "5a7ce51f374160fc553bd1877c7d4c2469316cb5",
+  "source_commit_signature_status": "G",
+  "source_file": "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+  "source_sha256": "ffadcd4bb3a5f03132f4ff4422a3c2a4e176142d8829e01a523b2b0f7769da96",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+    "META/codex-grid-bell-gap-2026-11-03/"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "toolchain_file_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "locality_source_sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+  "validation_command": "unset PHYSPROOF_SESSION_ID; PHYSPROOF_AGENT=\"Codex Bell gap worker\" PHYSPROOF_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-bell-gap-2026-11-03 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridBellGapObstruction",
+  "final_attempt": 2,
+  "wrapper_exit_code": 0,
+  "build_jobs": 18314,
+  "leaf_seconds": 15,
+  "own_diagnostics": [],
+  "guarded_exports": [
+    "oppositeCornerBellMinus",
+    "oppositeCornerBellMinus_norm",
+    "oppositeCornerBell_inner_minus",
+    "oppositeCornerBell_ne_minus",
+    "oppositeCornerBell_energy_eq_minus",
+    "oppositeCornerBell_expectation_eq_minus",
+    "oppositeCornerBell_gap_nonpos",
+    "oppositeCornerBell_no_positive_gap_local_ground"
+  ],
+  "explicit_axiom_reports": [
+    "oppositeCornerBell_energy_eq_minus",
+    "oppositeCornerBell_gap_nonpos",
+    "oppositeCornerBell_no_positive_gap_local_ground"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "wrapper_record": {
+    "state": "passed",
+    "target": "PhysProof.Physics.Quantum.GridBellGapObstruction",
+    "revision": "fc991da3ce60b9bd871752c2dfaccbf5c4c74030",
+    "source_fingerprint": "b3b489013753d434bf0efa407dae27a26d72d6efdf4a1c4549d8489e7e2249ff",
+    "sources_clean": false,
+    "inputs_unchanged": true,
+    "exit_code": 0,
+    "started_at": "2026-11-03T21:40:43.013263+00:00",
+    "finished_at": "2026-11-03T21:41:04.390450+00:00"
+  },
+  "cache": "Private .lake, not a symlink; parent seeded by reflink from stable locality predecessor under its build lock, inspected separate inode and ran setup-worktree. Seeded-cache targeted build, not a clean replay.",
+  "manuals": "The 12 routed core/proof/coordination manuals are byte-identical to the earlier fully read 28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a manuals; scoped definitions, APIs and architecture rechecked. No prior matching sorry attempt found.",
+  "evidence_grade": "Source-hash-bound targeted local wrapper build plus three source reviews; not full integration build, independent clean replay, external-kernel validation, deployment or publication.",
+  "remaining_work": "Parent registry submission and named Gemini integration, canonical full-build/freshness and any publication validation.",
+  "attempts": "META/codex-grid-bell-gap-2026-11-03/attempts.json",
+  "reviews": "META/codex-grid-bell-gap-2026-11-03/review.json"
+}
