@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Confirmed Heartbeat #828 falsifier and asymmetric absorption property: for properColStrip/properRowStrip/properBox, s.biUnion f inherits support in S (or R x S) for EVERY s : Finset iota (including s = empty, where s.biUnion f = empty vacuously satisfies (i,j) in empty -> j in S), whereas for everyRow/everyCol/everyLine an empty union cannot meet every row; supplying a single witness k0 in s whose region f k0 percolates with (f k0)^c in R x S makes s.biUnion f (and A union s.biUnion f) percolate with complement in R x S while leaving all other regions f k (k != k0) and A completely unconstrain",
+  "timestamp": "2026-11-03T19:22:42.827889+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Think of a drainage network vs. a fenced yard: an empty collection of yards still fits inside a bounding box (0 <= 0), so properBox needs no non-emptiness hypothesis on the index set s; by contrast, to guarantee that a union of regions spans every street from north to south, at least one anchor region f k0 in the family must span the grid—and once that single anchor is present, any number of arbitrary satellite parcels f k can be unioned onto it without ever enlarging the complement outside the anchor's complement.",
+  "analogy_conf": 95,
+  "event_id": "339608d1-9681-4919-9707-ae4b0187ffb0",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

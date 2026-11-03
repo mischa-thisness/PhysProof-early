@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T18:47:10.167307+00:00",
+  "generated": "2026-11-03T19:37:42.231090+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -9,7 +9,7 @@
       "family": "physics",
       "asks": "Are units homogeneous, and do Measurement tags match reality?",
       "present": true,
-      "generated": "2026-11-03T18:02:19.950653+00:00",
+      "generated": "2026-11-03T18:50:45.609747+00:00",
       "counts": {
         "critical": 0,
         "high": 68,
@@ -34,7 +34,7 @@
       "family": "physics",
       "asks": "Is the experimental data metrologically coherent?",
       "present": true,
-      "generated": "2026-11-03T18:02:10.383480+00:00",
+      "generated": "2026-11-03T18:50:35.780531+00:00",
       "counts": {
         "critical": 3,
         "high": 8,
@@ -56,7 +56,7 @@
       "family": "physics",
       "asks": "How many decades of room did this test have before it failed?",
       "present": true,
-      "generated": "2026-11-03T18:02:27.525041+00:00",
+      "generated": "2026-11-03T18:50:52.959953+00:00",
       "counts": {
         "critical": 0,
         "high": 0,
@@ -96,7 +96,7 @@
       "family": "physics",
       "asks": "Could any experimental outcome trigger this falsifier?",
       "present": true,
-      "generated": "2026-11-03T18:02:20.978237+00:00",
+      "generated": "2026-11-03T18:50:46.476937+00:00",
       "counts": {
         "critical": 0,
         "high": 2,
@@ -121,7 +121,7 @@
       "family": "honesty",
       "asks": "Was the correspondence proved, or stipulated and read back?",
       "present": true,
-      "generated": "2026-11-03T18:02:21.670095+00:00",
+      "generated": "2026-11-03T18:50:47.294911+00:00",
       "counts": {
         "critical": 0,
         "high": 16,
@@ -146,7 +146,7 @@
       "family": "honesty",
       "asks": "Machine-checked, or kernel-checked?",
       "present": true,
-      "generated": "2026-11-03T18:02:29.095568+00:00",
+      "generated": "2026-11-03T18:50:54.610729+00:00",
       "counts": {
         "critical": 0,
         "high": 1,
@@ -171,7 +171,7 @@
       "family": "honesty",
       "asks": "Has an n-condition predicate earned its advertised arity?",
       "present": true,
-      "generated": "2026-11-03T18:02:15.501151+00:00",
+      "generated": "2026-11-03T18:50:41.129358+00:00",
       "counts": {
         "critical": 0,
         "high": 0,
@@ -208,7 +208,7 @@
       "family": "honesty",
       "asks": "Can anything in the corpus supply this hypothesis?",
       "present": true,
-      "generated": "2026-11-03T18:02:26.296422+00:00",
+      "generated": "2026-11-03T18:50:51.876054+00:00",
       "counts": {
         "critical": 0,
         "high": 45,
@@ -233,7 +233,7 @@
       "family": "honesty",
       "asks": "Does \"the type system enforces this\" have a mechanism behind it?",
       "present": true,
-      "generated": "2026-11-03T18:02:19.000812+00:00",
+      "generated": "2026-11-03T18:50:44.528251+00:00",
       "counts": {
         "critical": 0,
         "high": 1,
@@ -274,12 +274,12 @@
     "conjunct-independence"
   ],
   "inputs": {
-    "oldest_generated": "2026-11-03T18:02:10.383480+00:00",
-    "newest_generated": "2026-11-03T18:02:29.095568+00:00",
+    "oldest_generated": "2026-11-03T18:50:35.780531+00:00",
+    "newest_generated": "2026-11-03T18:50:54.610729+00:00",
     "files_scanned_min": 1128,
     "files_scanned_max": 1128,
     "live_lean_files": 1128,
-    "newest_lean_mtime": "2026-11-03T18:37:14.626714+00:00",
+    "newest_lean_mtime": "2026-11-03T19:27:04.212898+00:00",
     "stale_detectors": [
       "conjunct-independence",
       "construction-tautology",
@@ -326,40 +326,40 @@
   "refresh": {
     "detectors": {
       "dimensional-homogeneity": {
-        "inputs_fingerprint": "2f10e8ab0b84cf7d2d880a2acc66aec3a310e2aafd4a51f3e8ba6202626f8eb2",
-        "report_sha256": "7e54bb394aa311a7abab0d3bf97fcefa5a76940deb2b0183ee858ecbe209f932"
+        "inputs_fingerprint": "c798f90c119588a649d061113e42a353fa89b91e5604336bb38158b0ae771303",
+        "report_sha256": "90078e3286ac1e6166fbb2211d2eba66c5c44fdded3d58f186320272aa59f7ec"
       },
       "measurement-hygiene": {
-        "inputs_fingerprint": "032dac258ed21ce068f33e7d654ad02c7696d99d0e3d6315c149b4a42e04ab78",
-        "report_sha256": "ac7ca14481fc399f9d6416cc3b218d82ca1d437e5d19fb3563dd90b4405e0a60"
+        "inputs_fingerprint": "5f10f5784d4db62f13d45a653b5f5fc371ba70f3db9a4b54302d494badc738da",
+        "report_sha256": "64333643ed3aaa5f4ef68feb2b78481355d5a211521514fc8dbad1b0b3b4b3de"
       },
       "empirical-slack": {
-        "inputs_fingerprint": "9494c3fc3af936955079eb0f5f1992d542007b2e703b8d4a638f04854aeebf25",
-        "report_sha256": "bab9a4170142c49b3629b73731190396ac036cab95603c209fdaaf6a29cecb09"
+        "inputs_fingerprint": "662f6a5ebf3386315b00542c911faafa8e6d25ee2a606e7f8e7504e659128782",
+        "report_sha256": "b82d2c3af133bafe71d4a344e16a0cb2c5e866138b2dfab4fc617353cb7bf3db"
       },
       "unfalsifiable-prediction": {
-        "inputs_fingerprint": "6f445e48acf24ab5463d9d9b7a07b3b378656284653af8d944eaf561fa8d9be2",
-        "report_sha256": "d6f87ba22ee540a29f39f68e0d2c815d9290aaf912019439cc01002c872a7220"
+        "inputs_fingerprint": "899d2678249124165af7f72a2867abc4ca9e49640fbc2b0df4c64dae76be9400",
+        "report_sha256": "e4fa72467283960350c1683798b0723c16c510611a2414fe0a86ddc60965ed0b"
       },
       "construction-tautology": {
-        "inputs_fingerprint": "f2e6c134b5ae93a1c2f1e9fa124b43e75ed3aed7de85ec4715ea291c86d5a948",
-        "report_sha256": "31bf865ea7b73ace1f1dad6eb7afad572754bf5efe10564b8c971efd8b8fa6b1"
+        "inputs_fingerprint": "e845adc61bd408a90b64ee1ebb605853950523e542484137ec86e01cd889c75e",
+        "report_sha256": "68f3aee623bcbe37c5e601ea373d70ea9b7207f788ed08cb50d76ca9e928a3e5"
       },
       "kernel-trust": {
-        "inputs_fingerprint": "138a3fc4a6b875f454a0ea282797fd51081d3c0857509c5258ad5670f3974fa5",
-        "report_sha256": "088b6b46b2bde6c0ee581e48000673aae02e2da247df17c0d460e4641bf391d5"
+        "inputs_fingerprint": "f83003eb8eac87c8e3815873c020938a866bb0262c696b35850a7867253f52bc",
+        "report_sha256": "dd9ef7f0608a34d3814d4aeab6c6b9449d6fcd67fb7b934d875936d9a4c0ab58"
       },
       "conjunct-independence": {
-        "inputs_fingerprint": "925767faf2e42c75635077772990bc721b1063f1fb5b2a88fe3448d7a57af00f",
-        "report_sha256": "29a75685fc79b96ca505efada17f05119f172ac98b2e608b2ef94c51a50fafff"
+        "inputs_fingerprint": "63136158ad5f8a0820643e62e088e641388e5c8914decc03f784f502c22accf1",
+        "report_sha256": "64ab99b8b1ceac6a42d8fda16769e390b8d774e136344978e1763d6460c771ec"
       },
       "orphan-premise": {
-        "inputs_fingerprint": "6db767581d792a91ab27c6c36361eedb8b5774727447fe2a2196537f56d26f26",
-        "report_sha256": "181f0a09ce92c31fc3e9336131adf79ac6e19d5a973adce8b28eb320965af93f"
+        "inputs_fingerprint": "8358e29d7a62214146a62c2b0332fd6d7df43c14366a155bbec3bf615a3cd48f",
+        "report_sha256": "191d56343989aabbe324d363b3c7c676894468758e9263cf4c13b4faff182df8"
       },
       "phantom-enforcement": {
-        "inputs_fingerprint": "d220693e28e0ce664cd4926b9e5fda24aaeb79991aca6846320fa1be63190ee6",
-        "report_sha256": "85d8f939286e53053ef7fdd91901f9f8a3a3e4d8fc5a21d33416e84e9e6dc21a"
+        "inputs_fingerprint": "b3b7d8425269885b1c3bb3bb765abc6c0f47462e2c97c851a6bb08ee1f818cb3",
+        "report_sha256": "011c5adf39ac75de1ab4d23d2dc5580b59db10400c86e2dcf2b32c7ac736a7ba"
       }
     }
   }

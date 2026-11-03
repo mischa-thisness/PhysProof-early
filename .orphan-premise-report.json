@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T18:02:26.296422+00:00",
+  "generated": "2026-11-03T18:50:51.876054+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,7 +5760,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 16070,
+    "total_occurrences": 16135,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -5769,7 +5769,7 @@
       ],
       [
         "Finset",
-        1117
+        1160
       ],
       [
         "Set",
@@ -5777,7 +5777,7 @@
       ],
       [
         "List",
-        884
+        905
       ],
       [
         "Measurable",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8512,
+    "total_occurrences": 8534,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5904,7 +5904,7 @@
       ],
       [
         "State",
-        356
+        357
       ],
       [
         "Site",
@@ -5947,6 +5947,10 @@
         140
       ],
       [
+        "Configuration",
+        115
+      ],
+      [
         "F",
         104
       ],
@@ -5956,10 +5960,6 @@
       ],
       [
         "SpinLabel",
-        94
-      ],
-      [
-        "Configuration",
         94
       ],
       [
@@ -6070,14 +6070,14 @@
   },
   "stats": {
     "files_scanned": 1128,
-    "declarations_parsed": 35656,
+    "declarations_parsed": 35678,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
     "definition_sites": 7335,
     "producer_symbols": 1999,
-    "theorems_with_premises": 14255,
+    "theorems_with_premises": 14277,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8512,
+    "data_alias_premises_skipped": 8534,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Why does a single percolating anchor region f k0 (k0 in s) allow an indexed union s.biUnion f to absorb arbitrary satellite regions f k (k != k0) without any geometric constraints on those satellites? Because complementation reverses inclusion: (s.biUnion f)^c subset (f k0)^c. When f k0 already spans every row and every column of the L x L grid and its complement (f k0)^c fits inside the 2D box R x S, unioning any additional regions f k onto f k0 can only shrink the complement further inside R x S while preserving row/column spanning; by contrast, the perimeter boundary(s.biUnion f) is subaddi",
+  "timestamp": "2026-11-03T19:27:53.038949+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Imagine a city-wide park system where one central greenway f k0 already stretches from the northern border to the southern border and from east to west, leaving only a small downtown district R x S unpaved. Adding any number of pocket parks f k anywhere in the city can only shrink the unpaved area inside R x S, so the complement stays trapped in R x S regardless of where the pocket parks sit.",
+  "analogy_conf": 95,
+  "event_id": "7ecb1104-2a61-4233-91d4-a7a878d45f0a",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "proof_complete",
+  "target": "vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_everyLine",
+  "message": "PhysProof/Targets/GridIsoperimetry.lean — Proved the 7-theorem percolating-anchor (everyRow / everyCol / everyLine) indexed-union entropy hierarchy with witness k0 in s: vonNeumannEntropy_biUnion_le_colSupport_compl_log_sum_bdry_of_everyRow, vonNeumannEntropy_biUnion_le_rowSupport_compl_log_sum_bdry_of_everyCol, vonNeumannEntropy_biUnion_le_min_colRow_compl_log_sum_bdry_of_everyLine, vonNeumannEntropy_union_biUnion_le_min_colRow_compl_log_bdry_of_everyLine, vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_everyLine, and vonNeumannEntropy_union_biUnion_edge_circuit_le_min_depth_everyLine",
+  "timestamp": "2026-11-03T19:29:01.911211+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Proves that if even a single anchor region f k0 in the finite family spans every row and column with complement in R x S, then the union s.biUnion f (and A union s.biUnion f) obeys the min(2*D, min(|S|,|R|))*log q linear sum-of-perimeters bound with zero geometric hypotheses on any other region f k (k != k0) or A.",
+  "analogy_conf": 95,
+  "event_id": "60903e88-f604-46e9-a361-ad874a83e567",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

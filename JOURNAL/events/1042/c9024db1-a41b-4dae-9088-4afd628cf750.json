@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "vonNeumannEntropy_union_biUnion_le_min_colRow_log_bdry_of_properBox",
+  "message": "Two-step Finset.biUnion perimeter composition: bound S(A u s.biUnion f) by instantiating the two-region theorem at B := s.biUnion f to obtain (c * log q) * (boundary A + boundary (s.biUnion f)), then apply mul_le_mul_of_nonneg_left (boundary_biUnion_le s f) to replace boundary(s.biUnion f) with sum_{k in s} boundary(f k) in a single linarith step",
+  "timestamp": "2026-11-03T19:29:55.545272+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Treat the entire multi-building campus s.biUnion f as a single composite parcel B when interacting with A, and then expand B's perimeter into the sum of its individual building perimeters at the final step.",
+  "analogy_conf": 94,
+  "event_id": "c9024db1-a41b-4dae-9088-4afd628cf750",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

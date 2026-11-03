@@ -1,0 +1,16 @@
+{
+  "type": "proof_complete",
+  "target": "abs_condMutualInfo_biUnion_cond_edge_circuit_le_symm_min_depth_everyLine",
+  "message": "PhysProof/Targets/GridIsoperimetry.lean — Proved the 5-theorem symmetric (1,1,2) conditional-mutual-information hierarchy conditioned on an indexed union (|I(A : B | s.biUnion f)|): abs_condMutualInfo_biUnion_cond_le_symm_min_colRow_log_bdry_of_properBox, abs_condMutualInfo_biUnion_cond_le_symm_min_colRow_compl_log_bdry_of_everyLine, abs_condMutualInfo_biUnion_cond_edge_circuit_le_add_sum_boundary, abs_condMutualInfo_biUnion_cond_edge_circuit_le_symm_min_depth_properBox, and abs_condMutualInfo_biUnion_cond_edge_circuit_le_symm_min_depth_everyLine",
+  "timestamp": "2026-11-03T19:29:05.230985+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Establishes the symmetric (1, 1, 2) conditional mutual information bound |I(A : B | s.biUnion f)| <= min(2*D, min(|S|,|R|))*log q * (boundary A + boundary B + 2 * sum_{k in s} boundary(f k)) across properBox, everyLine, and D-bounded-use edge circuit regimes.",
+  "analogy_conf": 95,
+  "event_id": "d3792f9f-7db2-4b9b-901d-cd4eb95dc9b7",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

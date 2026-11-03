@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "abs_mutualInfo_biUnion_right_le_min_colRow_compl_log_bdry_of_everyLine",
+  "message": "Asymmetry between |S(A | s.biUnion f)| and |I(A : s.biUnion f)| in the percolating-anchor (everyLine) regime: because S(A | U f_k) = S(A u U f_k) - S(U f_k) involves A only inside A u U f_k (which inherits percolation from k0 in s), A requires ZERO geometric hypotheses in abs_condEntropy_biUnion_right_le_min_colRow_compl_log_bdry_of_everyLine; whereas I(A : U f_k) = S(A) + S(U f_k) - S(A u U f_k) contains the standalone S(A) term, so A satisfies the 2D dichotomy while all satellites f k (k != k0) remain unconstrained",
+  "timestamp": "2026-11-03T19:29:54.908415+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When measuring conditional entropy S(A | U f_k) given a grid-spanning campus U f_k, the external building A never appears alone in the formula—only merged with the campus—so A needs no bounding box at all; when measuring mutual information I(A : U f_k), A appears by itself in S(A), so A needs its own 2D dichotomy while all satellite buildings f k (k != k0) in the campus remain unconstrained.",
+  "analogy_conf": 96,
+  "event_id": "8f1bde11-ca66-48b2-9406-6d0789a66511",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

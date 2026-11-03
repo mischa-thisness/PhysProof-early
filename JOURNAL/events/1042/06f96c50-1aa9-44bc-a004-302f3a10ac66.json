@@ -1,0 +1,16 @@
+{
+  "type": "proof_complete",
+  "target": "vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_properBox",
+  "message": "PhysProof/Targets/GridIsoperimetry.lean — Proved the 7-theorem proper-strip / proper-box indexed-union (s.biUnion f) entropy hierarchy: vonNeumannEntropy_biUnion_le_colSupport_mul_log_sum_bdry_of_properColStrip, vonNeumannEntropy_biUnion_le_rowSupport_mul_log_sum_bdry_of_properRowStrip, vonNeumannEntropy_biUnion_le_min_colSupport_rowSupport_log_sum_bdry_of_properBox, vonNeumannEntropy_union_biUnion_le_min_colRow_log_bdry_of_properBox, vonNeumannEntropy_union_biUnion_edge_circuit_le_add_sum_boundary, vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_properBox, and vonNeumannEntropy_union_biUn",
+  "timestamp": "2026-11-03T19:29:01.115454+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Proves that for any finite family of regions f k contained in a proper 2D box R x S (including an empty family s = empty), the entropy of their union s.biUnion f (and of A union s.biUnion f) is bounded by min(2*D, min(|S|,|R|))*log q times the sum of their individual perimeters.",
+  "analogy_conf": 95,
+  "event_id": "06f96c50-1aa9-44bc-a004-302f3a10ac66",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

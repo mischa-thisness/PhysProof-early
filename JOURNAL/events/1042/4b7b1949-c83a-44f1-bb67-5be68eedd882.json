@@ -1,0 +1,16 @@
+{
+  "type": "calibration",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Line-3441 audit: vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary is already proved in GridIsoperimetry.lean:3441 for single indexed unions s.biUnion f under D-bounded-use edge circuits; what is missing on the dynamical side is the composite union vonNeumannEntropy_union_biUnion_edge_circuit_le_add_sum_boundary for A union s.biUnion f, which unlocks two-sided conditional entropy |S(A | s.biUnion f)|, mutual information |I(A : s.biUnion f)|, and symmetric (1,1,2) conditional mutual information |I(A : B | s.biUnion f)|",
+  "timestamp": "2026-11-03T19:22:43.541635+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like discovering that the foundation for a multi-building campus (s.biUnion f) is already poured, and we only need the bridge beam connecting an external building A to the campus (A union s.biUnion f) in order to bound conditional entropy, mutual information, and conditional mutual information against the entire campus.",
+  "analogy_conf": 93,
+  "event_id": "4b7b1949-c83a-44f1-bb67-5be68eedd882",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

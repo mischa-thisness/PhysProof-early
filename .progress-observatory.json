@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T18:28:56.113366+00:00",
-  "source_revision": "895bab91e7bce7c74b15161643ead55227343369",
+  "generated_at": "2026-11-03T19:17:41.590037+00:00",
+  "source_revision": "f81784fb01aecffee461c85c2a9eadc4714ce136",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1040-symmetric-cmi-and-edge-circuit-area-law-hierarchy",
-        "session_id": "1040",
-        "title": "Session 1040 — Seventeen pure-kernel symmetric (1,1,2) CMI sign-split and D-bounded-use edge-circuit linear area-law hierarchy theorems in GridIsoperimetry.lean",
-        "outcome": "Closed the 4 integrated Codex tasks in the coordination registry at origin/main = 088903d27 and confirmed Heartbeat #826's hypothesis and falsifier by proving 17 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (2026a521c, Attempt #35 on uniform_area_law_unconditional, 20,543 full-umbrella build jobs, 0 errors across 36,987 declarations, 252 assert_pure_kernel guards in GridIsoperimetry.lean): 4 symmetric (1,1,2) conditional-mutual-information bounds via the 4-term CMI sign split I(A:B|C) = [S(AuC)+S(BuC)] - [S(AuBuC)+S(C)] and 13 D-bounded-use nearest-neighbor edge-circuit linear area-law theorems covering S(AuB), S(s.biUnion f), S(AuBuC), I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B|(AuB)^c)|, |I(A:B|C)|, |I3(A:B:C)|, and the joint dynamical-geometric minimum bound S(A) <= (min(2D, min(|S|,|R|)) * log q) * |boundary A|.",
+        "id": "session-1041-joint-dynamical-geometric-area-law-hierarchy",
+        "session_id": "1041",
+        "title": "Session 1041 — Twenty-two pure-kernel joint dynamical-and-geometric min(2D, min(|S|,|R|)) area-law hierarchy theorems in GridIsoperimetry.lean",
+        "outcome": "Confirmed Heartbeat #827's hypothesis (with its falsifier untriggered, since lines 2837 and 3228 of GridIsoperimetry.lean already carry the sharp 1x prefactor min(|S|,|R|)*log q) by proving 22 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (1d782135d, Attempt #36 on uniform_area_law_unconditional, 20,543 full-umbrella build jobs, 0 errors across 37,009 declarations, 274 assert_pure_kernel guards in GridIsoperimetry.lean): 2 foundational three-region union mutual-information bounds (abs_mutualInfo_union_right_le_min_colRow_compl_log_bdry_of_everyLine with B unconstrained and abs_mutualInfo_union_right_edge_circuit_le_add_boundary) and 20 joint dynamical-and-geometric minimum theorems with prefactor min(2D, min(|S|,|R|)) * log q across mixed-dichotomy (including independent-box asymmetric I(A:B) and I(A:B|(AuB)^c)), properBox, and everyLine regimes.",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-03T17:54:30Z",
-        "record_path": "JOURNAL/continuity/session-1040-symmetric-cmi-and-edge-circuit-area-law-hierarchy.json",
-        "investigation_id": "gemini-symmetric-cmi-and-edge-circuit-area-law-hierarchy-2026-11-03",
+        "recorded_at": "2026-11-03T18:43:30Z",
+        "record_path": "JOURNAL/continuity/session-1041-joint-dynamical-geometric-area-law-hierarchy.json",
+        "investigation_id": "gemini-joint-dynamical-geometric-area-law-hierarchy-2026-11-03",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1040",
+    "latest_session": "1041",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "895bab91e7bce7c74b15161643ead55227343369",
+      "to_revision": "f81784fb01aecffee461c85c2a9eadc4714ce136",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "895bab91e7bce7c74b15161643ead55227343369",
+          "to_revision": "f81784fb01aecffee461c85c2a9eadc4714ce136",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "895bab91e7bce7c74b15161643ead55227343369",
+      "revision": "f81784fb01aecffee461c85c2a9eadc4714ce136",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "e605bc25ead180d1a3e0e569713ff80cb9cc55e26a4c0204467c615b8b617841"
+      "fingerprint": "ef5a02c23b0c97c9201055ea4149c90b6ce833aff3b7af94d27d32f6d91fe1ad"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 537ab171cde8).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current b48a9f38570a).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "537ab171cde8acae9a5340eb78d625b93fbbdfc4fdd6f103d6b7cb621b215351"
+      "current_fingerprint": "b48a9f38570aae30a98b3f6c6396d32a19ac5258c10fac75812fb01710affbc0"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-03T17:50:13.370871+00:00",
+      "recorded_at": "2026-11-03T18:39:14.230641+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1601,7 +1601,7 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15815
+      "excluded_unresolved_consumers": 15837
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1702,
+    "review_lag_commits": 1705,
     "fingerprints": {
-      "lean_sources": "e605bc25ead180d1a3e0e569713ff80cb9cc55e26a4c0204467c615b8b617841",
-      "census": "46ea16a93d0ea39c12388f918ec54842d2195e185cfc552fdab2b649cd93d6da",
+      "lean_sources": "ef5a02c23b0c97c9201055ea4149c90b6ce833aff3b7af94d27d32f6d91fe1ad",
+      "census": "31d35ae10ff0e853f29dabb42571fd65e68e1c54c495d0cbd39f77dcaf89b991",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

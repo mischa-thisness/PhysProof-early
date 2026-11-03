@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "What distinguishes the 28 indexed-union (s.biUnion f) linear area-law theorems in GridIsoperimetry.lean from the open conjecture uniform_area_law_unconditional (GridAreaLaw.lean:60)? Our theorems establish linear sum-of-boundaries scaling (min(2*D, min(|S|,|R|))*log q) * sum_{k in s} boundary(f k) for D-bounded-use edge circuits and 2D proper-box / percolating-complement families, whereas uniform_area_law_unconditional asks for a state-independent constant C(q, J, Delta) for ground states of arbitrary frustrated 2D local Hamiltonians with global spectral gap Delta > 0 and no circuit-depth or s",
+  "timestamp": "2026-11-03T19:27:53.838623+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Like proving that heat loss across an arbitrary archipelago of buildings scales with the sum of their perimeters whenever either the wall insulation is bounded-depth (2*D) or the archipelago's bounding box/complement is narrow (min(|S|,|R|)), while openly noting that the general conjecture for arbitrary gapped frustrated 2D materials without geometric or circuit-depth bounds remains open.",
+  "analogy_conf": 94,
+  "event_id": "059015c1-c7fd-4114-be96-10f27ff27222",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

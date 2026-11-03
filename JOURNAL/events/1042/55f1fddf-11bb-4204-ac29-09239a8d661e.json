@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "abs_condMutualInfo_biUnion_cond_edge_circuit_le_symm_min_depth_everyLine",
+  "message": "In |I(A : B | s.biUnion f)| <= min(2*D, min(|S|,|R|))*log q * (boundary A + boundary B + 2 * sum_{k in s} boundary(f k)), when k0 in s percolates with (f k0)^c in R x S, NEITHER A, NOR B, NOR any satellite f k (k != k0) requires any geometric support hypothesis at all. <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 180\"><rect width=\"600\" height=\"180\" rx=\"10\" fill=\"#0f172a\"/><text x=\"20\" y=\"28\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"13\" font-weight=\"bold\">Symmetric (1, 1, 2) Indexed-Conditioner CMI: Unconstrained A, B, and Satellites</text><rect x=\"20\" y=\"44\" width=\"560\" height=\"118\" rx=\"8\" fill=\"#1e293b\" stroke=\"#818cf8\" stroke-width=\"1.5\"/><text x=\"34\" y=\"68\" fill=\"#f8fafc\" font-family=\"monospace\" font-size=\"11\">|I_Omega(A : B | s.biUnion f)| &lt;= min(2D, min(|S|,|R|)) log q * (dA + dB + 2 sum_{k in s} d(f_k))</text><text x=\"34\" y=\"94\" fill=\"#86efac\" font-family=\"monospace\" font-size=\"11\">Positive pan: S(A u U f_k) + S(B u U f_k)  [both contain f_{k0} =&gt; percolate]</text><text x=\"34\" y=\"116\" fill=\"#fde047\" font-family=\"monospace\" font-size=\"11\">Negative pan: S(A u B u U f_k) + S(U f_k)  [both contain f_{k0} =&gt; percolate]</text><text x=\"34\" y=\"140\" fill=\"#f472b6\" font-family=\"monospace\" font-size=\"11\">Result: Only k0 in s needs (f k0)^c subset R x S; A, B, and all k != k0 are free!</text></svg>",
+  "timestamp": "2026-11-03T19:29:26.814671+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because all four terms in the conditional mutual information expansion I(A : B | U f_k) = S(A u U f_k) + S(B u U f_k) - S(A u B u U f_k) - S(U f_k) contain the union U f_k, a single grid-spanning anchor f k0 inside U f_k traps the complement of all four terms inside R x S simultaneously—leaving A, B, and every other region f k completely unconstrained.",
+  "analogy_conf": 96,
+  "event_id": "55f1fddf-11bb-4204-ac29-09239a8d661e",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

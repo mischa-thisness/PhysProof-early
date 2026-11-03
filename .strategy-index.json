@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T11:44:50.338026",
+  "generated": "2026-11-03T12:35:22.303719",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45918,6 +45918,41 @@
       "type": "pattern",
       "context": "PhysProof/Targets/GridIsoperimetry.lean",
       "description": "JointDynamicalGeometricMinDispatch: because every single-, two-, and three-region entanglement functional in the D-bounded-use edge-circuit hierarchy shares the exact boundary polynomial of its 2D properBox and everyLine counterparts, splitting on rcases le_total (2 * (D : R)) (min (S.card : R) (R.c"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1042",
+      "description": "session 1042: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Session 1042 strategy (testing Heartbeat #828): Formalize the 22-theorem finite-family indexed-union (s.biUnion f) linear area-law hierarchy across (1) proper strips and 2D proper boxes (properColStrip, properRowStrip, properBox), (2) upward-closed percolating complements with a single percolating w"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Confirmed Heartbeat #828 falsifier and asymmetric absorption property: for properColStrip/properRowStrip/properBox, s.biUnion f inherits support in S (or R x S) for EVERY s : Finset iota (including s = empty, where s.biUnion f = empty vacuously satisfies (i,j) in empty -> j in S), whereas for everyR"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Predicate-closure + subadditive-perimeter lifting pattern: rather than re-proving positive/negative entropy-pan decompositions for s.biUnion f, establish that properBox (universal over k in s) and everyLine (existential from a single k0 in s) are closed under s.biUnion f, apply the existing single-a"
+    },
+    {
+      "type": "discovery",
+      "context": "vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_everyLine",
+      "description": "Verified pure-kernel compilation of all 28 indexed-union (s.biUnion f) linear area-law theorems in GridIsoperimetry.lean (lines 4248-5100, 302 assert_pure_kernel guards): single-anchor upward closure (k0 in s) and universal downward box closure (forall k in s) both lift 1-, 2-, and 3-region entropy,"
+    },
+    {
+      "type": "discovery",
+      "context": "abs_mutualInfo_biUnion_right_le_min_colRow_compl_log_bdry_of_everyLine",
+      "description": "Asymmetry between |S(A | s.biUnion f)| and |I(A : s.biUnion f)| in the percolating-anchor (everyLine) regime: because S(A | U f_k) = S(A u U f_k) - S(U f_k) involves A only inside A u U f_k (which inherits percolation from k0 in s), A requires ZERO geometric hypotheses in abs_condEntropy_biUnion_rig"
+    },
+    {
+      "type": "pattern",
+      "context": "vonNeumannEntropy_union_biUnion_le_min_colRow_log_bdry_of_properBox",
+      "description": "Two-step Finset.biUnion perimeter composition: bound S(A u s.biUnion f) by instantiating the two-region theorem at B := s.biUnion f to obtain (c * log q) * (boundary A + boundary (s.biUnion f)), then apply mul_le_mul_of_nonneg_left (boundary_biUnion_le s f) to replace boundary(s.biUnion f) with sum_"
     }
   ],
   "effectiveness": [
@@ -51532,7 +51567,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 92,
+    "activity_events": 99,
     "effectiveness_scored": 365
   },
   "by_module": {

@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Predicate-closure + subadditive-perimeter lifting pattern: rather than re-proving positive/negative entropy-pan decompositions for s.biUnion f, establish that properBox (universal over k in s) and everyLine (existential from a single k0 in s) are closed under s.biUnion f, apply the existing single-argument theorems at C := s.biUnion f, and compose with boundary_biUnion_le s f via mul_le_mul_of_nonneg_left",
+  "timestamp": "2026-11-03T19:23:49.792844+00:00",
+  "git_hash": "f81784fb0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of re-inspecting every room inside a multi-building campus whenever we compute heat or information exchange with an outside building A, we certify once that the campus footprint s.biUnion f satisfies the same bounding-box or grid-spanning rule as a single building C, and then plug the campus perimeter bound boundary(s.biUnion f) <= sum_{k in s} boundary(f k) directly into the single-building formulas.",
+  "analogy_conf": 95,
+  "event_id": "c6ccea95-96cf-48fb-8f06-14b599e77795",
+  "session_id": "1042",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
