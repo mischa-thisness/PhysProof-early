@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Why does a 2D rectangular box R × S give a min(|S|, |R|) log q prefactor while a general noFullLine region gives (log q / 4) * |∂A|^2? In a general bulk droplet, both projections can be as wide as |∂A|/2, making the volume quadratic in |∂A|; in a box R × S, the narrower projection is capped at min(|S|, |R|), keeping the volume linear in |∂A| with slope min(|S|, |R|).",
+  "timestamp": "2026-11-03T15:58:18.306175+00:00",
+  "git_hash": "28f1b8a6d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "An unconstrained soap bubble can grow wide in both directions at once so its area scales with the square of its perimeter, whereas a bubble trapped inside a narrow rectangular picture frame can never exceed the narrower frame width times its perimeter.",
+  "analogy_conf": 99,
+  "event_id": "a92143a7-d6a4-4173-b00c-92ccad5e9b3d",
+  "session_id": "1038",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

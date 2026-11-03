@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "LeTotalMinRewritePattern: splitting on rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS followed by rw [min_eq_left hSR] or rw [min_eq_right hRS] lifts any pair of column-strip and row-strip inequalities of arbitrary algebraic shape into a 2D rectangular-box min(|S|, |R|) inequality with zero nlinarith overhead.",
+  "timestamp": "2026-11-03T15:54:52.460919+00:00",
+  "git_hash": "28f1b8a6d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A two-way switch that picks whichever ruler—horizontal or vertical—gives the smaller reading lets us reuse every single-axis blueprint verbatim for two-dimensional boxes.",
+  "analogy_conf": 99,
+  "event_id": "a63c657b-bc96-4f96-8da1-40f3524e8618",
+  "session_id": "1038",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

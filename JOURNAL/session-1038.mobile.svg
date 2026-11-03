@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1060" width="600" height="1060">
+  <!-- LAYOUT
+    (40, 52, 416, 18, "SESSION 1038 · 2D BOX min(|S|, |R|) BOUNDS")
+    (40, 76, 343, 13, "14 Pure-Kernel Theorems in GridIsoperimetry.lean")
+    (40, 98, 310, 12, "Attempt #33 · 223 pure-kernel guards · 0 errors")
+    (40, 172, 346, 15, "1. PROPER 2D BOX VOLUME & BIPARTITE BOUNDS")
+    (40, 198, 337, 12, "card_le_... / vonNeumannEntropy_le_..._of_properBox")
+    (40, 222, 284, 12, "|A| <= min(|S|, |R|) |dA|,   S(A) <= M |dA|")
+    (40, 248, 330, 12, "vonNeumannEntropy_union / abs_condEntropy / abs_MI")
+    (40, 272, 396, 12, "S(AuB), |S(A|B)| <= M(|dA|+|dB|),  |I(A:B)| <= 2M(|dA|+|dB|)")
+    (40, 298, 369, 11, "where M = min(|S|, |R|) log q for proper R, S != Finset.univ")
+    (40, 320, 345, 11, "proved via le_total |S| |R| + min_eq_left / min_eq_right.")
+    (40, 404, 314, 15, "2. PROPER 2D BOX 3-REGION, CMI & 2x I3")
+    (40, 430, 389, 12, "vonNeumannEntropy_union3 / abs_condMutualInfo_..._properBox")
+    (40, 454, 376, 12, "S(A u B u C) <= M(|dA|+|dB|+|dC|), |I(A:B|C)| <= M(2,2,3)")
+    (40, 482, 304, 12, "abs_tripartiteInfo_le_two_min_..._of_properBox")
+    (40, 506, 389, 12, "|I3(A : B : C)| <= 2 (min(|S|, |R|) log q) (|dA|+|dB|+|dC|)")
+    (40, 532, 345, 11, "Combines symmetric 2x inclusion-exclusion sign split with")
+    (40, 552, 369, 11, "2D aspect-ratio min(|S|, |R|) scaling in 4 lines per theorem")
+    (40, 626, 363, 15, "3. PERCOLATING-COMPLEMENT 2D BOX (everyLine)")
+    (40, 652, 376, 12, "vonNeumannEntropy / union / union3 / CMI_..._of_everyLine")
+    (40, 676, 376, 12, "Percolating C (C^c in R x S) bounds S(AuBuC) & |I(A:B|C)|")
+    (40, 704, 403, 12, "abs_tripartiteInfo_le_two_min_..._compl_log_bdry_of_everyLin")
+    (40, 728, 389, 12, "|I3(A : B : C)| <= 2 (min(|S|, |R|) log q) (|dA|+|dB|+|dC|)")
+    (40, 754, 327, 11, "Requires no box hypotheses on A, B for union3 and CMI;")
+    (40, 778, 357, 11, "all 14 theorems verified by assert_pure_kernel (223 total).")
+    (40, 858, 305, 15, "4. HEARTBEAT #825 & KINEMATIC HONESTY")
+    (40, 884, 290, 12, "Next: Mixed-Dichotomy 2D Box & Subadditivity")
+    (40, 908, 363, 11, "Unifying properBox and everyLine into mixed-dichotomy 2D box")
+    (40, 932, 409, 12, "bounds where each region satisfies box or everyLine dichotom")
+    (40, 962, 363, 12, "Honesty: kinematic bounds hold for every ||Omega|| = 1;")
+    (40, 986, 387, 11, "uniform_area_law_unconditional remains open (needs gapped AG")
+  -->
+  <defs>
+    <linearGradient id="bgGradM1038" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <linearGradient id="cardBlueM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardTealM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardAmberM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardPurpleM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="600" height="1060" fill="url(#bgGradM1038)"/>
+
+  <!-- Header -->
+  <rect x="20" y="20" width="560" height="105" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="40" y="52" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">SESSION 1038 · 2D BOX min(|S|, |R|) BOUNDS</text>
+  <text x="40" y="76" fill="#94a3b8" font-family="sans-serif" font-size="13">14 Pure-Kernel Theorems in GridIsoperimetry.lean</text>
+  <text x="40" y="98" fill="#34d399" font-family="monospace" font-size="12">Attempt #33 · 223 pure-kernel guards · 0 errors</text>
+
+  <!-- Card 1: Proper 2D Box Volume & Bipartite -->
+  <rect x="20" y="142" width="560" height="215" rx="12" fill="url(#cardBlueM)" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="40" y="172" fill="#93c5fd" font-family="monospace" font-size="15" font-weight="bold">1. PROPER 2D BOX VOLUME &amp; BIPARTITE BOUNDS</text>
+  <text x="40" y="198" fill="#60a5fa" font-family="monospace" font-size="12">card_le_... / vonNeumannEntropy_le_..._of_properBox</text>
+  <text x="40" y="222" fill="#e2e8f0" font-family="monospace" font-size="12">|A| &lt;= min(|S|, |R|) |dA|,   S(A) &lt;= M |dA|</text>
+  <text x="40" y="248" fill="#7dd3fc" font-family="monospace" font-size="12">vonNeumannEntropy_union / abs_condEntropy / abs_MI</text>
+  <text x="40" y="272" fill="#cbd5e1" font-family="monospace" font-size="12">S(AuB), |S(A|B)| &lt;= M(|dA|+|dB|),  |I(A:B)| &lt;= 2M(|dA|+|dB|)</text>
+  <text x="40" y="298" fill="#94a3b8" font-family="sans-serif" font-size="11">where M = min(|S|, |R|) log q for proper R, S != Finset.univ;</text>
+  <text x="40" y="320" fill="#6ee7b7" font-family="monospace" font-size="11">proved via le_total |S| |R| + min_eq_left / min_eq_right.</text>
+
+  <!-- Card 2: Proper 2D Box Tripartite & CMI -->
+  <rect x="20" y="374" width="560" height="205" rx="12" fill="url(#cardTealM)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="40" y="404" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="bold">2. PROPER 2D BOX 3-REGION, CMI &amp; 2x I3</text>
+  <text x="40" y="430" fill="#34d399" font-family="monospace" font-size="12">vonNeumannEntropy_union3 / abs_condMutualInfo_..._properBox</text>
+  <text x="40" y="454" fill="#cbd5e1" font-family="monospace" font-size="12">S(A u B u C) &lt;= M(|dA|+|dB|+|dC|), |I(A:B|C)| &lt;= M(2,2,3)</text>
+  <text x="40" y="482" fill="#5eead4" font-family="monospace" font-size="12">abs_tripartiteInfo_le_two_min_..._of_properBox</text>
+  <text x="40" y="506" fill="#cbd5e1" font-family="monospace" font-size="12">|I3(A : B : C)| &lt;= 2 (min(|S|, |R|) log q) (|dA|+|dB|+|dC|)</text>
+  <text x="40" y="532" fill="#fcd34d" font-family="sans-serif" font-size="11">Combines symmetric 2x inclusion-exclusion sign split with</text>
+  <text x="40" y="552" fill="#94a3b8" font-family="sans-serif" font-size="11">2D aspect-ratio min(|S|, |R|) scaling in 4 lines per theorem.</text>
+
+  <!-- Card 3: Percolating-Complement 2D Box -->
+  <rect x="20" y="596" width="560" height="215" rx="12" fill="url(#cardAmberM)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="40" y="626" fill="#fcd34d" font-family="monospace" font-size="15" font-weight="bold">3. PERCOLATING-COMPLEMENT 2D BOX (everyLine)</text>
+  <text x="40" y="652" fill="#fbbf24" font-family="monospace" font-size="12">vonNeumannEntropy / union / union3 / CMI_..._of_everyLine</text>
+  <text x="40" y="676" fill="#fde68a" font-family="monospace" font-size="12">Percolating C (C^c in R x S) bounds S(AuBuC) &amp; |I(A:B|C)|</text>
+  <text x="40" y="704" fill="#fdba74" font-family="monospace" font-size="12">abs_tripartiteInfo_le_two_min_..._compl_log_bdry_of_everyLine</text>
+  <text x="40" y="728" fill="#fde68a" font-family="monospace" font-size="12">|I3(A : B : C)| &lt;= 2 (min(|S|, |R|) log q) (|dA|+|dB|+|dC|)</text>
+  <text x="40" y="754" fill="#cbd5e1" font-family="sans-serif" font-size="11">Requires no box hypotheses on A, B for union3 and CMI;</text>
+  <text x="40" y="778" fill="#6ee7b7" font-family="monospace" font-size="11">all 14 theorems verified by assert_pure_kernel (223 total).</text>
+
+  <!-- Card 4: Next Hypothesis & Honesty -->
+  <rect x="20" y="828" width="560" height="205" rx="12" fill="url(#cardPurpleM)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="40" y="858" fill="#d8b4fe" font-family="monospace" font-size="15" font-weight="bold">4. HEARTBEAT #825 &amp; KINEMATIC HONESTY</text>
+  <text x="40" y="884" fill="#e9d5ff" font-family="monospace" font-size="12">Next: Mixed-Dichotomy 2D Box &amp; Subadditivity</text>
+  <text x="40" y="908" fill="#cbd5e1" font-family="sans-serif" font-size="11">Unifying properBox and everyLine into mixed-dichotomy 2D box</text>
+  <text x="40" y="932" fill="#cbd5e1" font-family="sans-serif" font-size="12">bounds where each region satisfies box or everyLine dichotomy.</text>
+  <text x="40" y="962" fill="#fda4af" font-family="monospace" font-size="12">Honesty: kinematic bounds hold for every ||Omega|| = 1;</text>
+  <text x="40" y="986" fill="#94a3b8" font-family="sans-serif" font-size="11">uniform_area_law_unconditional remains open (needs gapped AGSP).</text>
+</svg>

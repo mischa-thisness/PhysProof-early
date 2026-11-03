@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1038-rectangular-box-entropy-cmi-and-tripartite-bounds",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1038",
+  "investigation_id": "gemini-rectangular-box-entropy-cmi-and-tripartite-bounds-2026-11-03",
+  "investigation_ids": [
+    "gemini-rectangular-box-entropy-cmi-and-tripartite-bounds-2026-11-03"
+  ],
+  "title": "Session 1038 — Fourteen pure-kernel 2D rectangular-box min(|S|,|R|) volume, entropy, CMI, and symmetric 2x tripartite-information bounds in GridIsoperimetry.lean",
+  "outcome": "Confirmed Heartbeat #824's hypothesis across the full single-region, bipartite, and tripartite entropic hierarchy: by splitting on le_total (S.card : ℝ) (R.card : ℝ) and rewriting min (S.card : ℝ) (R.card : ℝ) via min_eq_left / min_eq_right to dispatch directly to the column-strip (S) and row-strip (R) bounds, proved 14 pure-kernel 2D rectangular-box min(|S|,|R|) theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean covering volume |A|, single-region entropy S(A), union entropy S(A u B), conditional entropy |S(A | B)|, mutual information |I(A : B)|, three-region union entropy S(A u B u C), conditional mutual information |I(A : B | C)|, and symmetric 2x tripartite information |I3(A : B : C)| across both proper-box (A, B, C subset R x S) and percolating-complement-box (everyLine: B^c, C^c subset R x S) regimes (ab98c1728, Attempt #33 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,921 declarations, 223 assert_pure_kernel guards).",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved card_le_min_colSupport_rowSupport_mul_boundary_of_properBox, vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox, vonNeumannEntropy_union_le_min_colSupport_rowSupport_log_add_bdry_of_properBox, abs_conditionalEntropy_le_min_colSupport_rowSupport_log_add_bdry_of_properBox, abs_mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_properBox, vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_log_add_bdry_of_properBox, abs_condMutualInfo_le_min_colSupport_rowSupport_log_bdry_of_properBox, abs_tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_properBox, vonNeumannEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine, vonNeumannEntropy_union_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine, abs_conditionalEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine, vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine, abs_condMutualInfo_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine_cond, and abs_tripartiteInfo_le_two_min_colSupport_rowSupport_compl_log_bdry_of_everyLine (+338 lines, all assert_pure_kernel, ab98c1728).",
+    ".sorry-db: logged Attempt #33 (decomposition/partial, 338 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1038.md, JOURNAL/session-1038.svg, JOURNAL/session-1038.mobile.svg, heartbeats.md: authored Session 1038 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #825."
+  ],
+  "uncertainty": "Whether the proper-box (properBox) and percolating-complement-box (everyLine) branches can be unified into mixed-dichotomy 2D rectangular-box min(|S|,|R|) log q bounds on S(A), S(A u B), |S(A | B)|, |I(A : B)|, and one-sided I3(A : B : C) when each region satisfies both column-strip (S) and row-strip (R) dichotomies independently.",
+  "next_decision": "Prove pure-kernel mixed-dichotomy 2D rectangular-box min(|S|,|R|) log q bounds on single-region entropy, union entropy, conditional entropy, mutual information, and one-sided tripartite information in Section 10 of GridIsoperimetry.lean in Session 1039.",
+  "evidence": [
+    {
+      "label": "Fourteen pure-kernel 2D rectangular-box min(|S|,|R|) volume, entropy, CMI, and 2x tripartite-information theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1038 narrative journal",
+      "path": "JOURNAL/session-1038.md"
+    },
+    {
+      "label": "Session 1038 desktop architecture SVG",
+      "path": "JOURNAL/session-1038.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T16:02:30Z"
+}
