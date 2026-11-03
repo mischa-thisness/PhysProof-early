@@ -112,3 +112,8 @@ hashes; details are retained in `reviews.md`. Normal source commit hooks
 passed, with the expected advisory catalogue-drift warning and no mutation
 of the canonical catalogue. Registry handoff, integration and publication
 remain parent/integrator work.
+
+A third independent final review from Codex half_cut arrived immediately after
+the evidence commit and is retained as an additive signed followup. It passed
+at the same frozen source hashes and distinguished the earlier physics compile
+from the final replay. No source bytes changed.
