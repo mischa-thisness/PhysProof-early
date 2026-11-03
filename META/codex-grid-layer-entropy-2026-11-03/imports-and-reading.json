@@ -1,0 +1,102 @@
+{
+  "documentation": {
+    "previously_read_base": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+    "receipt": "All routed manuals byte-identical to the manuals already read in this continuous worker session. No new full reread claim.",
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+      },
+      {
+        "path": "DIRECTIVES.md",
+        "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+      },
+      {
+        "path": "AUTONOMY.md",
+        "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+      },
+      {
+        "path": "docs/SESSION-CONTINUITY.md",
+        "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+      },
+      {
+        "path": "PROTOCOLS.md",
+        "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+      },
+      {
+        "path": "docs/EFFORT-PROTOCOL.md",
+        "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+      },
+      {
+        "path": "docs/GOTCHAS.md",
+        "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+      },
+      {
+        "path": "docs/AUDIT-PROTOCOL.md",
+        "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+      },
+      {
+        "path": "docs/WITNESS-DEPTH.md",
+        "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+      },
+      {
+        "path": "docs/COORDINATION.md",
+        "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+      },
+      {
+        "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+        "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+      }
+    ]
+  },
+  "scope_search": "Searched existing GridLayerEntropy/gateProductKet/crossing-count declarations and existing actual executor, column and pure-region APIs before authoring; no duplicate new result found.",
+  "dependencies": [
+    {
+      "path": "PhysProof/Targets/GridBellLayerEntropy.lean",
+      "base": "b3f89c70961a1f344d6088c83b23eded0ae24cd9",
+      "sha256": "baee209444b2cc711a4a9a0686ba005fbbdd229860b1aeabcc1ba55488a8bdec",
+      "byte_identical": true
+    },
+    {
+      "path": "PhysProof/Targets/GridBellLayer.lean",
+      "base": "b3f89c70961a1f344d6088c83b23eded0ae24cd9",
+      "sha256": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521",
+      "byte_identical": true
+    },
+    {
+      "path": "PhysProof/Targets/GridLayerGround.lean",
+      "base": "b3f89c70961a1f344d6088c83b23eded0ae24cd9",
+      "sha256": "118ebe6e3bb116d91ec5d0657f79bc0e7e3eb203bf3e363338025b81cc667f9e",
+      "byte_identical": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridPureRegion.lean",
+      "base": "b3f89c70961a1f344d6088c83b23eded0ae24cd9",
+      "sha256": "cc7944b1665c9c1f81ea15eec809c4b73cf093675d0d37146fae44250e879498",
+      "byte_identical": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGate.lean",
+      "base": "b3f89c70961a1f344d6088c83b23eded0ae24cd9",
+      "sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+      "byte_identical": true
+    }
+  ],
+  "reused_apis": [
+    "Matrix.unitaryGroup_row_norm",
+    "liftLocal_productGround_of_column",
+    "reducedMState_regionProductState",
+    "vonNeumannEntropy_eq_add_of_pure_region",
+    "vonNeumannEntropy_le_volume",
+    "EdgeLayer.run_eq_of_perm",
+    "EdgeLayer.edges_nodup",
+    "crossingCount_le_edge_uses",
+    "card_crossingEdge",
+    "layerDressed_isGrid",
+    "layerDressed_ground_gap"
+  ]
+}

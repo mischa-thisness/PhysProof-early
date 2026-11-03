@@ -1,0 +1,28 @@
+ℹ [18375/18376] Built PhysProof.Targets.GridLayerEntropy (40s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/PhysProof/Targets/GridLayerEntropy.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridLayerEntropy.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridLayerEntropy.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/build/ir/PhysProof/Targets/GridLayerEntropy.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-layer-entropy-2026-11-03/.lake/build/ir/PhysProof/Targets/GridLayerEntropy.setup.json --json
+info: PhysProof/Targets/GridLayerEntropy.lean:299:0: PhysProof.GridAreaLaw.gateProductKet {L q : ℕ} (g : EdgeGate L q) (c : Configuration L q) :
+  Ket (RegionConfiguration q (EdgeSites g.edge))
+info: PhysProof/Targets/GridLayerEntropy.lean:300:0: PhysProof.GridAreaLaw.layerProductState_reduction {L q : ℕ} (layer : EdgeLayer L q) (c : Configuration L q)
+  (g : EdgeGate L q) (hg : g ∈ layer.gates) :
+  reducedMState (layerProductState layer c) ⋯ (EdgeSites g.edge) = MState.pure (gateProductKet g c)
+info: PhysProof/Targets/GridLayerEntropy.lean:301:0: PhysProof.GridAreaLaw.layerProductState_entropy_le_crossingCount {L q : ℕ} (layer : EdgeLayer L q)
+  (c : Configuration L q) (A : Finset (Vertex L)) :
+  vonNeumannEntropy (layerProductState layer c) A ≤ Real.log ↑q * ↑(edgeCrossingCount layer.gates A)
+info: PhysProof/Targets/GridLayerEntropy.lean:302:0: PhysProof.GridAreaLaw.layerProductState_local_ground_entropy {L q : ℕ} (layer : EdgeLayer L q) (c : Configuration L q) :
+  IsGridHamiltonian 2 (layerDressedOnsite layer c) (layerDressedInteraction layer c) ∧
+    UniqueGround (Hamiltonian (layerDressedOnsite layer c) (layerDressedInteraction layer c))
+        (layerProductState layer c) 0 ∧
+      FullSystemGap (Hamiltonian (layerDressedOnsite layer c) (layerDressedInteraction layer c))
+          (layerProductState layer c) 0 1 ∧
+        ∀ (A : Finset (Vertex L)),
+          vonNeumannEntropy (layerProductState layer c) A ≤ Real.log ↑q * ↑(edgeCrossingCount layer.gates A) ∧
+            vonNeumannEntropy (layerProductState layer c) A ≤ Real.log ↑q * boundary A
+info: PhysProof/Targets/GridLayerEntropy.lean:311:0: 'PhysProof.GridAreaLaw.layerProductState_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridLayerEntropy.lean:312:0: 'PhysProof.GridAreaLaw.layerProductState_entropy_le_crossingCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridLayerEntropy.lean:313:0: 'PhysProof.GridAreaLaw.layerProductState_local_ground_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18376/18376] Ran PhysProof.Targets.GridLayerEntropy:irArts
+Build completed successfully (18376 jobs).
