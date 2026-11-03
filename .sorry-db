@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T10:56:44.792345",
+  "generated": "2026-11-03T11:27:10.270910",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 35,
-      "last_attempt": "2026-11-03T10:50:53.391252",
-      "last_attempt_notes": "[partial] decomposition: prove 17 pure-kernel symmetric (1,1,2) CMI sign-split bounds and D-bounded-use edge-circuit linear area-law hierarchy theorems in GridIsoperimetry.lean: Proved 17 pure-kernel theorems in Section 10 of GridIsoperimetry.lean (252 assert_pure_kernel guards total): 4 symmetric (1,1,2) CMI bounds via the 4-term CMI sign split and 13 D-bounded-use edge-circuit linear area-law theorems (union, biUnion, union3, I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B|(AuB)^c)|, |I(A:B|C)|, |I3(A:B:C)|, and joint dynamical-geometric min(2D, min(|S|,|R|)) entropy bound); uniform_area_law_unconditional remains open pending dynamic ground-state AGSP/adiabatic reduction",
+      "attempts": 36,
+      "last_attempt": "2026-11-03T11:39:39.684932",
+      "last_attempt_notes": "[partial] decomposition: prove 22 pure-kernel theorems completing the multi-region joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q area-law hierarchy across mixed-dichotomy, properBox, and everyLine regimes (+649 lines, 274 assert_pure_kernel decls in GridIsoperimetry.lean): Proved 22 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (abs_mutualInfo_union_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_mutualInfo_union_right_edge_circuit_le_add_boundary, and 20 joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q theorems across mixed-dichotomy, properBox, and everyLine regimes); full frustrated 2D global-gap area-law conjecture (Anshu-Arad-Gosset STOC 2022, s937-area-law-port-route) remains open.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38489,6 +38489,13 @@
           "reason": "Proved 17 pure-kernel theorems in Section 10 of GridIsoperimetry.lean (252 assert_pure_kernel guards total): 4 symmetric (1,1,2) CMI bounds via the 4-term CMI sign split and 13 D-bounded-use edge-circuit linear area-law theorems (union, biUnion, union3, I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B|(AuB)^c)|, |I(A:B|C)|, |I3(A:B:C)|, and joint dynamical-geometric min(2D, min(|S|,|R|)) entropy bound); uniform_area_law_unconditional remains open pending dynamic ground-state AGSP/adiabatic reduction",
           "timestamp": "2026-11-03T10:50:53.391252",
           "lines_written": 343
+        },
+        {
+          "session": 1041,
+          "strategy": "decomposition: prove 22 pure-kernel theorems completing the multi-region joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q area-law hierarchy across mixed-dichotomy, properBox, and everyLine regimes (+649 lines, 274 assert_pure_kernel decls in GridIsoperimetry.lean)",
+          "result": "partial",
+          "reason": "Proved 22 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (abs_mutualInfo_union_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_mutualInfo_union_right_edge_circuit_le_add_boundary, and 20 joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q theorems across mixed-dichotomy, properBox, and everyLine regimes); full frustrated 2D global-gap area-law conjecture (Anshu-Arad-Gosset STOC 2022, s937-area-law-port-route) remains open.",
+          "timestamp": "2026-11-03T11:39:39.684932"
         }
       ],
       "proof_kind": "open",
@@ -38496,7 +38503,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1041,
+      "last_real_attempt_session": 1041
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
