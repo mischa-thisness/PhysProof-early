@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T18:39:28.885850",
+  "generated": "2026-11-02T19:29:02.731671",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -288872,9 +288872,97 @@
       "truncated": false,
       "reached_body": true
     },
-    "PhysProof/Targets/GridIsoperimetry.lean::isoperimetry_equality_two_by_two": {
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow": {
       "file": "PhysProof/Targets/GridIsoperimetry.lean",
       "line": 1602,
+      "name": "mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L)) (hrowA : \u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) (hSA : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S) (hrowB : \u2200 i : Fin L, \u2203 j, (i, j) \u2209 B) (hSB : \u2200 i j : Fin L, (i, j) \u2208 B \u2192 j \u2208 S) : mutualInformation \u03a9 A B \u2264 ((S.card : \u211d) * Real.log q) * (boundary A + boundary B)",
+      "hash": "ed8ba55b675b3bad",
+      "length": 405,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1616,
+      "name": "mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L)) (hcolA : \u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) (hRA : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R) (hcolB : \u2200 j : Fin L, \u2203 i, (i, j) \u2209 B) (hRB : \u2200 i j : Fin L, (i, j) \u2208 B \u2192 i \u2208 R) : mutualInformation \u03a9 A B \u2264 ((R.card : \u211d) * Real.log q) * (boundary A + boundary B)",
+      "hash": "1c3dfd244d5cbf10",
+      "length": 405,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1630,
+      "name": "mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L)) (hrowA : \u2200 i : Fin L, \u2203 j, (i, j) \u2208 A) (hSA : \u2200 i j : Fin L, (i, j) \u2209 A \u2192 j \u2208 S) (hrowB : \u2200 i : Fin L, \u2203 j, (i, j) \u2208 B) (hSB : \u2200 i j : Fin L, (i, j) \u2209 B \u2192 j \u2208 S) : mutualInformation \u03a9 A B \u2264 ((S.card : \u211d) * Real.log q) * (boundary A + boundary B)",
+      "hash": "d520f8c30a10eb7d",
+      "length": 410,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1644,
+      "name": "mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L)) (hcolA : \u2200 j : Fin L, \u2203 i, (i, j) \u2208 A) (hRA : \u2200 i j : Fin L, (i, j) \u2209 A \u2192 i \u2208 R) (hcolB : \u2200 j : Fin L, \u2203 i, (i, j) \u2208 B) (hRB : \u2200 i j : Fin L, (i, j) \u2209 B \u2192 i \u2208 R) : mutualInformation \u03a9 A B \u2264 ((R.card : \u211d) * Real.log q) * (boundary A + boundary B)",
+      "hash": "6a2830bee4ecc1e2",
+      "length": 410,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1658,
+      "name": "mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L)) (hA : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 j \u2208 S))) (hB : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 j \u2208 S)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 j \u2208 S))) : mutualInformation \u03a9 A B \u2264 ((",
+      "hash": "49e42d96485e52f5",
+      "length": 553,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1674,
+      "name": "mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L)) (hA : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 i \u2208 R))) (hB : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 i \u2208 R)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 i \u2208 R))) : mutualInformation \u03a9 A B \u2264 ((",
+      "hash": "0556494d3794fe79",
+      "length": 553,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1690,
+      "name": "mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (SA SB : Finset (Fin L)) (hA : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 SA)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 j \u2208 SA))) (hB : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 j \u2208 SB)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 j \u2208 SB))) : mutualInformation \u03a9 ",
+      "hash": "e79b6b56fdce2188",
+      "length": 591,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1707,
+      "name": "mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (RA RB : Finset (Fin L)) (hA : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 RA)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 i \u2208 RA))) (hB : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 i \u2208 RB)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 i \u2208 RB))) : mutualInformation \u03a9 ",
+      "hash": "1ba2387910d92baa",
+      "length": 591,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::isoperimetry_equality_two_by_two": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1724,
       "name": "isoperimetry_equality_two_by_two",
       "kind": "theorem",
       "signature": "theorem isoperimetry_equality_two_by_two : boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) = 2 \u2227 (2 * min ({(0, 0), (0, 1)} : Finset (Vertex 2)).card ({(0, 0), (0, 1)} : Finset (Vertex 2))\u1d9c.card : \u211d) = boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) ^ 2",

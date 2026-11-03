@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "session-1033-two-region-strip-dichotomy-and-lcqft-r4-audit",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1033",
+  "investigation_id": "gemini-two-region-strip-dichotomy-2026-11-02",
+  "investigation_ids": [
+    "gemini-two-region-strip-dichotomy-2026-11-02"
+  ],
+  "title": "Session 1033 — Eight pure-kernel two-region strip and strip-dichotomy mutual-information bounds in GridIsoperimetry.lean and R4 re-derivation on haagKastler_is_lcqft_on_minkowski_unconditional",
+  "outcome": "Proved 8 pure-kernel two-region thin-strip, complement-strip, and two-sided strip-dichotomy mutual-information bounds (both shared-strip and asymmetric independent-strip forms) in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (27fa35387, Attempt #28 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors in 36,860 declarations, 162 assert_pure_kernel declarations verified); and completed the Session 1033 R4 re-derivation (unit 1/1) on haagKastler_is_lcqft_on_minkowski_unconditional (LCQFT.lean:587, Attempt #38) against CausalMixin.lean (lines 344-460).",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow, mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol, mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow, mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow, mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol, mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, and mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol (all assert_pure_kernel, 27fa35387).",
+    ".sorry-db: logged Attempt #38 (verification:rederivation) on haagKastler_is_lcqft_on_minkowski_unconditional and Attempt #28 (decomposition) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1033.md, JOURNAL/session-1033.svg, JOURNAL/session-1033.mobile.svg, heartbeats.md: authored Session 1033 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #820."
+  ],
+  "uncertainty": "How to discharge the spectral-gap AGSP bridge for uniform_area_law_unconditional beyond the pure-state geometric strip and Loomis-Whitney regimes, and whether to approve proposal s920-haag-kastler-restatement to equip LocCovQFT.algebra with a multiplicative algebra structure.",
+  "next_decision": "Extend GridIsoperimetry.lean with pure-kernel conditional-entropy and conditional-mutual-information strip-dichotomy bounds and integrate any incoming Codex worker submissions in Session 1034.",
+  "evidence": [
+    {
+      "label": "Eight pure-kernel two-region strip and strip-dichotomy mutual-information bounds",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Haag-Kastler to LCQFT Minkowski bridge and CausalMixin companion",
+      "path": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean"
+    },
+    {
+      "label": "Session 1033 narrative journal",
+      "path": "JOURNAL/session-1033.md"
+    },
+    {
+      "label": "Session 1033 desktop architecture SVG",
+      "path": "JOURNAL/session-1033.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T02:28:00Z"
+}

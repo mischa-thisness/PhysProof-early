@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "theorem mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow {q : ℕ}\\n    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (SA SB : Finset (Fin L))\\n    (hA : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ SA)) ∨\\n      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ SA)))\\n    (hB : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ SB)) ∨\\n      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ SB))) :\\n    mutualInformation Ω A B ≤\\n      ((SA.card : ℝ) * Real.log q) * boundary A +\\n        ",
+  "timestamp": "2026-11-03T02:24:52.483076+00:00",
+  "git_hash": "f60d4674b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A 3-line linarith proof composes two-region subadditivity I(A:B) ≤ S(A) + S(B) with independent two-sided strip-dichotomy entropy bounds for A and B.",
+  "analogy_conf": 98,
+  "event_id": "ded9bda9-8a72-4fe3-90e8-3216f9cfd1ac",
+  "session_id": "1033",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

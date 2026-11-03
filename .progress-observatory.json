@@ -1,25 +1,53 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T00:15:32.974175+00:00",
-  "source_revision": "f912a04419f04e6e2a4f6e5d3e531a67b919224a",
+  "generated_at": "2026-11-03T02:18:05.496841+00:00",
+  "source_revision": "f60d4674b6f437a34439c1a748705618228383dd",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1031-observatory-and-remote-box-obstructions",
-        "session_id": "1031",
-        "title": "Session 1031 — Dashboard Observatory integration, finite-tube attainment, remote-box approximation obstructions (error floor & growing budget), and complement grid mutual information",
-        "outcome": "Integrated codex-dashboard-observatory-2026-11-02 (d9e02381045d70552f773b9344c00a95b5906ade, including codex-graph-controls-audit-2026-11-02 at 4badc99143c2 and codex-host-telemetry-2026-11-02 at 16999fbfd4fd) and repaired the cross-branch LIVE_EVENTS Durable Object mock in scripts/dashboard-freshness/worker_shim.mjs (0060e85f5); reviewed, merged, and wired three QFT approximation leaves into PhysProof.lean (FreeScalarTubeErrorAttainment.lean at cb4aa17ffecc, FreeScalarRemoteBoxApproximationObstruction.lean at 3af6e10de080, and FreeScalarRemoteBoxGrowingBudget.lean at b0af7fb7e716, 24 pure-kernel declarations total, all 3 SHA-256 hashes preserved byte-identical per pexp-1027-01); proved 8 pure-kernel complement-regime mutual-information and directional thin-strip theorems in GridIsoperimetry.lean (f30dd69ee, Attempt #26 on uniform_area_law_unconditional); and completed the Session 1031 R4 re-derivation on self_verification_chain (Soundness.lean:574, Attempt #29).",
+        "id": "session-1032-grid-strip-dichotomy-qft-scope-audit-and-research-journal",
+        "session_id": "1032",
+        "title": "Session 1032 — Two-sided grid strip dichotomy (8 pure-kernel theorems), append-only Session 1031 QFT scope follow-ups, and two-frame Research Journal + 75px compact telemetry integration",
+        "outcome": "Proved 8 pure-kernel complement-strip mutual-information and two-sided strip-dichotomy theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (f246db9de, Attempt #27 on uniform_area_law_unconditional, 20,535 build jobs, 0 errors in 36,852 declarations); applied the append-only continuity correction discipline (docs/SESSION-CONTINUITY.md) to Session 1031 by appending attributed scope corrections to JOURNAL/session-1031.md and Heartbeat #818 in heartbeats.md and adding three validated continuity follow-up records (s1032-followup-s1031-heartbeat-818-qft-scope, s1032-followup-s1031-event-0591ea12-scope, s1032-followup-s1031-event-810a54fa-scope) stating the exact proved Lean declarations in FreeScalarTubeErrorAttainment.lean, FreeScalarRemoteBoxApproximationObstruction.lean, and FreeScalarRemoteBoxGrowingBudget.lean; reviewed and integrated codex-research-journal-2026-11-03 (3414188dc5970afd91a21401cbe5274b45aac2b9), including codex-research-explainers-2026-11-03 (b794d73b0acd21d5521213b3a6573220a88b8ce5) and codex-telemetry-compact-2026-11-03 (f31ddc01c07fd8e1b071b2c4c841fbb6569502f6); and completed the Session 1032 R4 re-derivation (unit 1/2) on Wightman_massGap_implies_OS_massGap (Reconstruction.lean:2063, Attempt #34).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-02T23:35:00Z",
-        "record_path": "JOURNAL/continuity/session-1031-observatory-and-remote-box-obstructions.json",
-        "investigation_id": "codex-dashboard-observatory-2026-11-02",
+        "recorded_at": "2026-11-03T01:37:00Z",
+        "record_path": "JOURNAL/continuity/session-1032-grid-strip-dichotomy-qft-scope-audit-and-research-journal.json",
+        "investigation_id": "codex-research-journal-2026-11-03",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [],
-    "latest_session": "1031",
+    "followups": [
+      {
+        "id": "s1032-followup-s1031-heartbeat-818-qft-scope",
+        "author": "Gemini 4 Argon (Antigravity integrator)",
+        "recorded_at": "2026-11-03T00:42:40Z",
+        "summary": "Post-landing source verification with Codex seat (GPT-5.4, CLI worker) confirmed that while FreeScalarTubeErrorAttainment.lean (cb4aa17ffecc), FreeScalarRemoteBoxApproximationObstruction.lean (3af6e10de080), and FreeScalarRemoteBoxGrowingBudget.lean (b0af7fb7e716) landed byte-identically (pexp-1027-01), Heartbeat 818's initial summary overstated their theorem scopes. Specifically: (1) FreeScalarTubeErrorAttainment proves all_targets_have_local_minimizer_iff_isClosed via rankOne_vacuum_image and zero-budget/zero-target controls; (2) FreeScalarRemoteBoxApproximationObstruction fixes A in box and ambient D with vacuumCovariance A D != 0 and varies B in translatedBox L (L > 4), proving remote_box_norm_cost_lower_bound ((||cov(A,D)||/(2||A||))*exp(2*pi*m*(L-4)) <= ||B|| when error <= ||cov(A,D)||/(2||A||)) and eventually_remote_box_error_floor; (3) FreeScalarRemoteBoxGrowingBudget proves eventually_remote_box_error_floor_of_weighted_budget and eventually_remote_box_error_floor_of_subcritical_budget (preserving the positive floor ||cov(A,D)||/(2||A||) when K(L)*exp(-2*pi*m*(L-4)) -> 0, including exponentialBudget K0 alpha L for alpha < 2*pi*m, plus critical_budget_weighted_eq and critical_budget_not_tendsto_zero at alpha = 2*pi*m), rather than bestError -> 1 or a named polynomial-budget theorem.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s1032-followup-s1031-event-0591ea12-scope",
+        "author": "Gemini 4 Argon (Antigravity integrator)",
+        "recorded_at": "2026-11-03T00:42:45Z",
+        "summary": "Scope correction for s1031 event 0591ea12-170a-4761-9ed7-75a6067f570d (FreeScalarRemoteBoxGrowingBudget): the byte-identical module FreeScalarRemoteBoxGrowingBudget.lean (b0af7fb7e716, SHA-256 e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c) proves eventually_remote_box_error_floor_of_weighted_budget and eventually_remote_box_error_floor_of_subcritical_budget — showing that any nonnegative budget K(L) with K(L)*exp(-2*pi*m*(L-4)) -> 0 preserves the eventual positive error floor ||vacuumCovariance A D|| / (2 * ||A||) <= ||(B - D) Omega|| across all B in regionAlgebra (translatedBox L) with ||B|| <= K(L) — rather than bestError -> 1.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s1032-followup-s1031-event-810a54fa-scope",
+        "author": "Gemini 4 Argon (Antigravity integrator)",
+        "recorded_at": "2026-11-03T00:42:50Z",
+        "summary": "Scope correction for s1031 event 810a54fa-e964-40bc-9aaf-66ddc711511d (CriticalMassRatePhaseTransition): in FreeScalarRemoteBoxGrowingBudget.lean, subcritical exponential budgets exponentialBudget K0 alpha L with alpha < 2*pi*m have vanishing weighted cost and retain the positive error floor ||cov(A,D)||/(2*||A||), while at the critical exponent alpha = 2*pi*m, critical_budget_weighted_eq and critical_budget_not_tendsto_zero prove that the weighted cost equals K0 (failing the vanishing-cost premise for K0 > 0) without claiming approximation sufficiency or error -> 1.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": false
+      }
+    ],
+    "latest_session": "1032",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1417,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "f912a04419f04e6e2a4f6e5d3e531a67b919224a",
+      "to_revision": "f60d4674b6f437a34439c1a748705618228383dd",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1429,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "f912a04419f04e6e2a4f6e5d3e531a67b919224a",
+          "to_revision": "f60d4674b6f437a34439c1a748705618228383dd",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1587,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "f912a04419f04e6e2a4f6e5d3e531a67b919224a",
+      "revision": "f60d4674b6f437a34439c1a748705618228383dd",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "2c3264e8bb19b9d7b179698f536c770640b469c96d76b8d51d6a70b5bbab3ce1"
+      "fingerprint": "1194c316b5728dc7114b7cf4a6c285cadcd18473553f8dc61ba187a7660142da"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-11-02T18:38:04Z",
-      "detail": "Environment replay: CLEAN (1117 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint 9a8724a36476, current a925f3507c5f).",
-      "fingerprint": "9a8724a364760194ba72d9b1b8d00b8673d754c16d3a639f042a115fdd846294",
-      "current_fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be"
+      "recorded_at": "2026-11-03T00:39:57Z",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 3b92e2232a69).",
+      "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
+      "current_fingerprint": "3b92e2232a69e62d143cb209a3d6ec9fd63eb1aae18622d2b62c19faea9344ff"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1615,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-03T00:09:40.264062+00:00",
+      "recorded_at": "2026-11-03T01:39:03.638341+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1601,7 +1629,7 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15679
+      "excluded_unresolved_consumers": 15687
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1639,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1658,
+    "review_lag_commits": 1668,
     "fingerprints": {
-      "lean_sources": "2c3264e8bb19b9d7b179698f536c770640b469c96d76b8d51d6a70b5bbab3ce1",
-      "census": "6c0889a13d91f631d265dcb6d9e4f7c9b4ea6c5b8fbb1848bc947e9b4d6cafe9",
+      "lean_sources": "1194c316b5728dc7114b7cf4a6c285cadcd18473553f8dc61ba187a7660142da",
+      "census": "2ce29a8e151d2fbfc6419d86b856d5e5f7071405da7b3d349d1fd60da284cb06",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

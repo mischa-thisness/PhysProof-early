@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T18:39:47.870240",
+  "generated": "2026-11-02T19:29:24.783829",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45698,6 +45698,26 @@
       "type": "pattern",
       "context": "RemoteBoxExponentialNormCostToSubcriticalFloor",
       "description": "Across FreeScalarRemoteBoxApproximationObstruction.lean (3af6e10de080) and FreeScalarRemoteBoxGrowingBudget.lean (b0af7fb7e716), a single quantitative inequality drives both finite-distance and asymptotic obstructions: covariance_norm_le_remote_error bounds |cov(A,D)| <= |cov(A,B)| + 2*||A||*||(B-D)"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1033",
+      "description": "session 1033: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session1033Plan",
+      "description": "Session 1033 plan: (1) Re-derive the exact blocker on haagKastler_is_lcqft_on_minkowski_unconditional (PhysProof/Physics/QFT/Axioms/LCQFT.lean:587) against haagKastler_is_lcqft_on_minkowski_causal and LocCovQFT.algebra (R4 unit 1/1); (2) prove 8 pure-kernel two-region strip and two-sided strip-dicho"
+    },
+    {
+      "type": "discovery",
+      "context": "HaagKastlerLCQFTR4Audit",
+      "description": "Session 1033 R4 re-derivation (#38) on haagKastler_is_lcqft_on_minkowski_unconditional (LCQFT.lean:587): verified against CausalMixin.lean (lines 344-460) that haagKastler_is_lcqft_on_minkowski_causal proves isotony-as-law (canonicalIncl_refl, canonicalIncl_trans, canonicalEmbed_incl), separation-gr"
+    },
+    {
+      "type": "pattern",
+      "context": "TwoRegionEntropyToMIPipeline",
+      "description": "In PhysProof/Targets/GridIsoperimetry.lean, every single-region entropy envelope S(A) \u2264 f(A)*boundary A automatically lifts to three mutual-information envelopes: (1) complementary-cut I(A:A^c) \u2264 2*f(A)*boundary A via mutualInformation_compl_right, (2) symmetric two-region I(A:B) \u2264 f*(boundary A + b"
     }
   ],
   "effectiveness": [
@@ -51312,7 +51332,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 48,
+    "activity_events": 52,
     "effectiveness_scored": 365
   },
   "by_module": {

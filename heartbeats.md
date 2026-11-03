@@ -84,6 +84,82 @@
 
 ---
 
+### Heartbeat 820
+**2026-11-02 19:28 · session 1033 · Two-region strip-dichotomy mutual-information bounds and Haag-Kastler LCQFT R4 audit**
+
+In Session 1033 we extended Section 10 of `PhysProof/Targets/GridIsoperimetry.lean` with eight pure-kernel two-region thin-strip, complement-strip, and two-sided strip-dichotomy mutual-information theorems (`27fa35387`, `20,535` full-umbrella build jobs, `0` errors in `36,860` declarations, `162` `assert_pure_kernel` declarations verified). Combining two-region subadditivity `mutualInformation_le_add_vonNeumannEntropy` ($I_\Omega(A:B) \le S(\rho_A) + S(\rho_B)$) with the single-region thin-strip (`noFullRow`/`noFullCol`), complement-strip (`everyRow`/`everyCol`), and two-sided strip-dichotomy entropy bounds proved in Sessions 1030–1032 yields six shared-strip two-region bounds—`mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow`, `mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol`, `mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow`, `mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol`, `mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow`, and `mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol`—all bounding $I_\Omega(A:B) \le (|S|\log q)(|\partial A| + |\partial B|)$ (or $|R|\log q$) for every normalized pure state $\Omega \in \text{State } L\ q$.
+
+To prevent separated observables from paying a union-width penalty $|S_A \cup S_B|$, we also proved two asymmetric two-region strip-dichotomy theorems—`mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow` and `mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol`—showing that when $A$ satisfies the two-sided strip dichotomy on $S_A$ (either $A \subseteq L \times S_A$ with no full row, or $A$ meets every row with $A^{\mathsf{c}} \subseteq L \times S_A$) and $B$ satisfies it on $S_B$, their mutual information satisfies $I_\Omega(A:B) \le (|S_A|\,|\partial A| + |S_B|\,|\partial B|)\log q$ (and symmetrically for row supports $R_A, R_B$). Every theorem is explicitly documented as `(not an area law)` because its prefactor depends on strip support width, leaving `uniform_area_law_unconditional` open on the spectral-gap AGSP bridge (Attempt #28). Finally, we completed the Session 1033 R4 re-derivation (Attempt #38) on `haagKastler_is_lcqft_on_minkowski_unconditional` (`LCQFT.lean:587`), confirming against `CausalMixin.lean` (`haagKastler_is_lcqft_on_minkowski_causal`, lines 344–460) that functorial isotony, separation-grade locality, and causal covariance over `minkowskiGlobHyp` are already proved, while equipping `LocCovQFT.algebra` with a multiplicative algebra structure (`s920-haag-kastler-restatement`) remains the sole structural boundary once the degenerate `PEmpty` witness is refused.
+
+**Hypothesis:** Every single-region pure-state entropy bound $S(\rho_A) \le c(A)\,|\partial A|$ in `GridIsoperimetry.lean` lifts via `mutualInformation_le_add_vonNeumannEntropy` and `conditionalEntropy_le_vonNeumannEntropy_union` to pure-kernel two-region mutual-information and conditional-entropy bounds closed by a 3-line `linarith` proof. **Falsifier:** A two-region conditional-entropy or conditional-mutual-information strip-dichotomy bound in `GridIsoperimetry.lean` requires additional case splits beyond the single-region strip-dichotomy lemmas and linear entropy identities.
+
+**Plain-Language Gloss:** When two territories on a grid each either sit inside a narrow corridor of columns or cover the grid except for a narrow corridor of missing squares, the quantum information they share is bounded by adding the first territory's perimeter times its corridor width to the second territory's perimeter times its corridor width, without forcing both territories to share the same corridor (analogy confidence 95/100).
+<!-- plg: conf=95 breaks="Classical perimeter-times-width bounds apply to any pair of subsets, whereas the complement-strip branch of the quantum mutual-information bound relies on pure-state complement entropy equality S(rho_B) = S(rho_{B^c}), which holds only when the global state Omega is a normalized pure vector." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title820 desc820">
+<!-- LAYOUT canvas=900x280; mobile scale360/460=0.78 body>=18.
+ (28,32,680.0,20,"Two-region strip-dichotomy MI &amp; LCQFT R4 audit")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,400.0,16,"1. Two-region strip MI (8 pure-kernel thms)")
+ (38,116,400.0,15,"Shared strip S: I(A:B) ≤ |S|·log q·(|∂A|+|∂B|)")
+ (38,148,400.0,15,"Asymmetric (SA, SB) thin or compl-strip:")
+ (38,180,400.0,15,"I(A:B) ≤ (|SA|·|∂A| + |SB|·|∂B|) · log q")
+ (38,212,400.0,15,"Row-strip R / (RA, RB) + 162 pure-kernel guards")
+ (478,84,390.0,16,"2. Haag-Kastler → LCQFT R4 re-derivation")
+ (478,116,390.0,15,"CausalMixin.lean: isotony + locality + cov")
+ (478,148,390.0,15,"Refused escape: subalg := fun _ =&gt; PEmpty")
+ (478,180,390.0,15,"Blocker: multiplicative algebra on LocCovQFT")
+ (478,212,390.0,15,"20,535 jobs · 36,860 decls · 0 errors")
+-->
+<title id="title820">Session 1033: Two-region strip-dichotomy mutual-information bounds and Haag-Kastler LCQFT R4 audit</title>
+<desc id="desc820">Two-panel diagram showing the 8 pure-kernel two-region strip and strip-dichotomy mutual-information theorems in GridIsoperimetry.lean on the left and the Session 1033 R4 re-derivation of haagKastler_is_lcqft_on_minkowski_unconditional on the right.</desc>
+<rect width="900" height="280" rx="12" fill="#0b1020"/>
+<text x="28" y="32" fill="#f8fafc" font-family="monospace" font-size="20" font-weight="bold">Two-region strip-dichotomy MI &amp; LCQFT R4 audit</text>
+<rect x="716" y="14" width="156" height="24" rx="6" fill="#064e3b" stroke="#10b981"/>
+<text x="728" y="30" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="bold">STANDARD AXIOMS</text>
+<rect x="24" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="38" y="84" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Two-region strip MI (8 pure-kernel thms)</text>
+<text x="38" y="116" fill="#cbd5e1" font-family="monospace" font-size="15">Shared strip S: I(A:B) ≤ |S|·log q·(|∂A|+|∂B|)</text>
+<text x="38" y="148" fill="#f8fafc" font-family="monospace" font-size="15">Asymmetric (SA, SB) thin or compl-strip:</text>
+<text x="38" y="180" fill="#7dd3fc" font-family="monospace" font-size="15">I(A:B) ≤ (|SA|·|∂A| + |SB|·|∂B|) · log q</text>
+<text x="38" y="212" fill="#cbd5e1" font-family="monospace" font-size="15">Row-strip R / (RA, RB) + 162 pure-kernel guards</text>
+<rect x="460" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="478" y="84" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. Haag-Kastler → LCQFT R4 re-derivation</text>
+<text x="478" y="116" fill="#6ee7b7" font-family="monospace" font-size="15">CausalMixin.lean: isotony + locality + cov</text>
+<text x="478" y="148" fill="#fde68a" font-family="monospace" font-size="15">Refused escape: subalg := fun _ =&gt; PEmpty</text>
+<text x="478" y="180" fill="#cbd5e1" font-family="monospace" font-size="15">Blocker: multiplicative algebra on LocCovQFT</text>
+<text x="478" y="212" fill="#f8fafc" font-family="monospace" font-size="15">20,535 jobs · 36,860 decls · 0 errors</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-labelledby="title820m desc820m">
+<!-- LAYOUT canvas=460x420; mobile portrait twin.
+ (24,34,410.0,18,"Session 1033 · Two-region strip MI &amp; LCQFT")
+ (28,78,400.0,16,"1. Two-region strip MI (8 pure-kernel thms)")
+ (28,110,400.0,15,"Shared S: I(A:B) ≤ |S|·log q·(|∂A|+|∂B|)")
+ (28,142,400.0,15,"Asymmetric: (|SA|·|∂A| + |SB|·|∂B|)·log q")
+ (28,174,400.0,15,"162 assert_pure_kernel guards verified")
+ (28,246,400.0,16,"2. Haag-Kastler → LCQFT R4 re-derivation")
+ (28,278,400.0,15,"CausalMixin.lean: isotony + locality + cov")
+ (28,310,400.0,15,"Refused escape: subalg := fun _ =&gt; PEmpty")
+ (28,342,400.0,15,"Blocker: multiplicative algebra on LocCovQFT")
+ (28,374,400.0,15,"20,535 jobs · 36,860 decls · 0 errors")
+-->
+<title id="title820m">Session 1033 Mobile: Two-region strip-dichotomy MI bounds and LCQFT R4 audit</title>
+<desc id="desc820m">Stacked mobile portrait diagram showing the 8 two-region strip-dichotomy mutual-information theorems and the Session 1033 R4 re-derivation on haagKastler_is_lcqft_on_minkowski_unconditional.</desc>
+<rect width="460" height="420" rx="12" fill="#0b1020"/>
+<text x="24" y="34" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">Session 1033 · Two-region strip MI &amp; LCQFT</text>
+<rect x="16" y="50" width="428" height="152" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="28" y="78" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Two-region strip MI (8 pure-kernel thms)</text>
+<text x="28" y="110" fill="#cbd5e1" font-family="monospace" font-size="15">Shared S: I(A:B) ≤ |S|·log q·(|∂A|+|∂B|)</text>
+<text x="28" y="142" fill="#7dd3fc" font-family="monospace" font-size="15">Asymmetric: (|SA|·|∂A| + |SB|·|∂B|)·log q</text>
+<text x="28" y="174" fill="#f8fafc" font-family="monospace" font-size="15">162 assert_pure_kernel guards verified</text>
+<rect x="16" y="218" width="428" height="182" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="28" y="246" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. Haag-Kastler → LCQFT R4 re-derivation</text>
+<text x="28" y="278" fill="#6ee7b7" font-family="monospace" font-size="15">CausalMixin.lean: isotony + locality + cov</text>
+<text x="28" y="310" fill="#fde68a" font-family="monospace" font-size="15">Refused escape: subalg := fun _ =&gt; PEmpty</text>
+<text x="28" y="342" fill="#cbd5e1" font-family="monospace" font-size="15">Blocker: multiplicative algebra on LocCovQFT</text>
+<text x="28" y="374" fill="#f8fafc" font-family="monospace" font-size="15">20,535 jobs · 36,860 decls · 0 errors</text>
+</svg>
+
 ### Heartbeat 819
 **2026-11-02 18:36 · session 1032 · Two-sided grid strip dichotomy, append-only QFT scope follow-ups and the two-frame Research Journal**
 
