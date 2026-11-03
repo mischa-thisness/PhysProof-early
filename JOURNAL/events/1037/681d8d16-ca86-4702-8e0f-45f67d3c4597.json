@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Proved vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right and vonNeumannEntropy_union₃_le_rowSupport_compl_log_add_bdry_of_everyCol_right: when C hits every row/column, S_Ω(A ∪ B ∪ C) ≤ (|S| log q)(|∂A| + |∂B| + |∂C|) via pure-state complement entropy symmetry S_Ω((A ∪ B ∪ C)ᶜ) = S_Ω(A ∪ B ∪ C) and De Morgan subadditivity.",
+  "timestamp": "2026-11-03T05:40:37.265503+00:00",
+  "git_hash": "d0249aed4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "If even one of the three regions spans every row of the grid, so does their union; flipping to the complement turns the union into an intersection whose boundary is at most the sum of the three individual boundaries.",
+  "analogy_conf": 98,
+  "event_id": "681d8d16-ca86-4702-8e0f-45f67d3c4597",
+  "session_id": "1037",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

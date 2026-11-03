@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated_at": "2026-11-03T05:00:33Z",
+  "generated_at": "2026-11-03T15:19:26Z",
   "sessions_audited": 10,
   "directives_total": 53,
   "counts_by_status": {
-    "unaudited": 46,
-    "warn": 2,
+    "unaudited": 47,
+    "warn": 1,
     "pass": 5
   },
   "results": [
@@ -96,15 +96,15 @@
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
       "status": "warn",
-      "evidence": "10 session_end events \u2014 verify not manual",
-      "count": 10,
+      "evidence": "11 session_end events \u2014 verify not manual",
+      "count": 11,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "pass",
-      "evidence": "~7.3 SVG/session (63 feed + 10 session artworks over 10 sessions; target 1)",
-      "count": 7,
+      "evidence": "~8.2 SVG/session (72 feed + 10 session artworks over 10 sessions; target 1)",
+      "count": 8,
       "rule": "audit_svg_emissions"
     },
     {
@@ -123,9 +123,9 @@
     },
     {
       "directive": "[pre-s310] Agents editing Lean files always use `isolation: \"worktree\"` \u2014 the flag prevents the build stampede.",
-      "status": "warn",
-      "evidence": "1 parallel-Lean sessions, only 0 note isolation",
-      "count": 1,
+      "status": "unaudited",
+      "evidence": "no parallel Lean agents in recent journals",
+      "count": 0,
       "rule": "audit_worktree_isolation"
     },
     {

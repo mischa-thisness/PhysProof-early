@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T04:42:53.447157+00:00",
-  "source_revision": "cf3a0788540422c3bc7ca273fbd6e2750b481f78",
+  "generated_at": "2026-11-03T05:31:54.809447+00:00",
+  "source_revision": "d0249aed4887396f096800779f1ca13390334e69",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1035-proper-strip-and-three-region-cmi",
-        "session_id": "1035",
-        "title": "Session 1035 — Twelve pure-kernel proper-strip volume, entropy, union-entropy, conditional-entropy, and three-region conditional-mutual-information bounds in GridIsoperimetry.lean",
-        "outcome": "Tested and confirmed Heartbeat #821's proper-strip union-heredity hypothesis by proving 12 pure-kernel proper-strip and percolating-conditioner theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (a3eaaa717, Attempt #30 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors in 36,882 declarations, 184 assert_pure_kernel declarations verified): when a column strip S omits at least one column (exists j0 notin S), non-spanning is hereditary under finite unions A u B and A u B u C inside S, bounding volume, entropy, union entropy, conditional entropy, and three-region conditional mutual information |I(A:B|C)| <= (|S| log q)(2*boundary A + boundary B + 2*boundary C), and dually when the conditioning region C meets every row with C^c in L x S, |I(A:B|C)| obeys the same bound for arbitrary A and B with zero strip hypotheses on A or B.",
+        "id": "session-1036-two-sided-mi-and-tripartite-information-strip-bounds",
+        "session_id": "1036",
+        "title": "Session 1036 — Thirteen pure-kernel two-sided mutual-information, union-mutual-information, and tripartite-information strip bounds in GridIsoperimetry.lean",
+        "outcome": "Tested Heartbeat #822's falsifiable hypothesis on two-sided tripartite-information strip bounds and triggered its falsifier: because existing two-region mutual-information strip theorems bound I(A:B) <= (|S| log q)(|dA| + |dB|) from above only, combining them with |I(A:B|C)| yields only a one-sided upper bound I3(A:B:C) <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) when A and B take independent strip-dichotomy branches. Resolved this by proving neg_mutualInformation_le_vonNeumannEntropy_union (-I(A:B) <= S(A u B)) from vonNeumannEntropy_nonneg and combining it with union-entropy strip heredity to establish 13 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (b1037624b, Attempt #31 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,895 declarations, 197 assert_pure_kernel guards).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-03T04:05:30Z",
-        "record_path": "JOURNAL/continuity/session-1035-proper-strip-and-three-region-cmi.json",
-        "investigation_id": "gemini-proper-strip-and-three-region-cmi-2026-11-02",
+        "recorded_at": "2026-11-03T04:54:30Z",
+        "record_path": "JOURNAL/continuity/session-1036-two-sided-mi-and-tripartite-information-strip-bounds.json",
+        "investigation_id": "gemini-two-sided-mi-and-tripartite-information-strip-bounds-2026-11-02",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1035",
+    "latest_session": "1036",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "cf3a0788540422c3bc7ca273fbd6e2750b481f78",
+      "to_revision": "d0249aed4887396f096800779f1ca13390334e69",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "cf3a0788540422c3bc7ca273fbd6e2750b481f78",
+          "to_revision": "d0249aed4887396f096800779f1ca13390334e69",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "cf3a0788540422c3bc7ca273fbd6e2750b481f78",
+      "revision": "d0249aed4887396f096800779f1ca13390334e69",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "4d62eaffa7a7219580ada70bbcb3a7a174fb692f68d3a964c1f908c4257ae001"
+      "fingerprint": "99314b1365b9440b595f4bebb955f3f3b3a6d5c962b8e2c1f505ff03f665e563"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 1305ddedb45d).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 2658f1698f78).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "1305ddedb45d99971b899825955a3c6da4db174312afe98acb969fa6d201e786"
+      "current_fingerprint": "2658f1698f78e07e176fe76606953563b1c2447a8f1d606f542ab8072bba50e6"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-03T04:00:26.841607+00:00",
+      "recorded_at": "2026-11-03T04:49:31.127149+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1601,7 +1601,7 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15717
+      "excluded_unresolved_consumers": 15730
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1675,
+    "review_lag_commits": 1678,
     "fingerprints": {
-      "lean_sources": "4d62eaffa7a7219580ada70bbcb3a7a174fb692f68d3a964c1f908c4257ae001",
-      "census": "841e1efe289e07fda70bf74594641ef2ef7c0678f7616a41484354b80799f19a",
+      "lean_sources": "99314b1365b9440b595f4bebb955f3f3b3a6d5c962b8e2c1f505ff03f665e563",
+      "census": "48f25ee9dca5c1e5934926305be1489d18c96509ddba0ec8d1760e59b6e0ba25",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

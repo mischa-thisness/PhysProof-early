@@ -1,12 +1,11 @@
 {
-  "updated": "2026-11-02T22:00:29.487896",
+  "updated": "2026-11-03T08:19:22.577707",
   "trends": {
-    "sessions_analyzed": 967,
-    "max_session": 1036,
-    "total_proved": 1717,
+    "sessions_analyzed": 968,
+    "max_session": 1037,
+    "total_proved": 1725,
     "avg_proved_per_session": 1.78,
     "proved_trend": [
-      0.0,
       0.0,
       0.0,
       0.0,
@@ -25,10 +24,10 @@
       2.8,
       3.3,
       3.9,
-      4.1
+      4.1,
+      4.8
     ],
     "signal_trend": [
-      0.026,
       0.025,
       0.025,
       0.025,
@@ -47,10 +46,10 @@
       0.07,
       0.079,
       0.087,
-      0.102
+      0.097,
+      0.103
     ],
     "cognitive_trend": [
-      0.801,
       0.831,
       0.861,
       0.891,
@@ -69,6 +68,7 @@
       0.779,
       0.766,
       0.752,
+      0.742,
       0.74
     ],
     "stuck_to_proved_rate": 0.01,
@@ -86,6 +86,7 @@
     ],
     "top_modules": {
       "PhysProof.SpecialUnitaryGroup": 6,
+      "PhysProof/Targets/GridIsoperimetry.lean": 5,
       "PhysProof.CylindricalMeasure": 4,
       "Pauli.lean": 3,
       "PhysProof.Measure": 3,
@@ -93,46 +94,29 @@
       "RatHermitian.computableEigenvalues": 2,
       "RatHermitian.gapDetector_agrees": 2,
       "GaugeTransformation.inv'": 2,
-      "BosonNParticleSpace.instCompleteSpace": 2,
-      "Proved 11 pure-kernel declarations in PlanarPathLift.lean: right-action equivariance HorizontalAlong": 2
+      "BosonNParticleSpace.instCompleteSpace": 2
     },
-    "latest_proved_avg": 4.1,
-    "latest_signal_avg": 0.102,
+    "latest_proved_avg": 4.8,
+    "latest_signal_avg": 0.103,
     "latest_cognitive_avg": 0.74,
     "orphan_events": 391
   },
   "compliance": {
     "sessions_recorded": 50,
-    "min_session": 986,
-    "max_session": 1035,
-    "avg_score_last20": 69.0,
-    "avg_activity_last20": 10.4,
-    "avg_svgs_last20": 2.9,
+    "min_session": 987,
+    "max_session": 1036,
+    "avg_score_last20": 71.8,
+    "avg_activity_last20": 11.2,
+    "avg_svgs_last20": 3.0,
     "trend": "improving",
     "gap_sessions": []
   },
   "retrospective": {
     "sessions_recorded": 100,
-    "min_session": 916,
-    "max_session": 1035
+    "min_session": 917,
+    "max_session": 1036
   },
   "session_stats": [
-    {
-      "session_id": 987,
-      "total_events": 919,
-      "cognitive_events": 25,
-      "manual_events": 19,
-      "retro_events": 0,
-      "auto_events": 880,
-      "lifecycle_events": 14,
-      "proved": 0,
-      "stuck": 1,
-      "errors": 0,
-      "signal_ratio": 0.021,
-      "cognitive_ratio": 0.76,
-      "stuck_to_proved": 0,
-      "stuck_total": 1
-    },
     {
       "session_id": 988,
       "total_events": 991,
@@ -903,17 +887,33 @@
     },
     {
       "session_id": 1036,
-      "total_events": 121,
-      "cognitive_events": 26,
-      "manual_events": 19,
+      "total_events": 200,
+      "cognitive_events": 28,
+      "manual_events": 21,
       "retro_events": 0,
-      "auto_events": 81,
-      "lifecycle_events": 14,
+      "auto_events": 157,
+      "lifecycle_events": 15,
       "proved": 5,
+      "stuck": 2,
+      "errors": 0,
+      "signal_ratio": 0.105,
+      "cognitive_ratio": 0.75,
+      "stuck_to_proved": 0,
+      "stuck_total": 2
+    },
+    {
+      "session_id": 1037,
+      "total_events": 126,
+      "cognitive_events": 30,
+      "manual_events": 20,
+      "retro_events": 0,
+      "auto_events": 80,
+      "lifecycle_events": 16,
+      "proved": 8,
       "stuck": 1,
       "errors": 0,
-      "signal_ratio": 0.157,
-      "cognitive_ratio": 0.731,
+      "signal_ratio": 0.159,
+      "cognitive_ratio": 0.667,
       "stuck_to_proved": 0,
       "stuck_total": 1
     }

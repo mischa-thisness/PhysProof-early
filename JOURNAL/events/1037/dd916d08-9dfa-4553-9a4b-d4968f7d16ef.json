@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right",
+  "message": "Three-region percolating union heredity: if C meets every row with C^c in L x S, then for ANY regions A and B (with zero strip hypotheses on A or B), A u B u C = (A u B) u C meets every row with complement in S, so S(A u B u C) <= (|S| log q)(|dA| + |dB| + |dC|) follows immediately from two-region percolating union heredity and boundary_union_le.",
+  "timestamp": "2026-11-03T05:34:15.992970+00:00",
+  "git_hash": "d0249aed4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Once region C already touches every row of the grid and has its outside confined to a narrow strip, tossing any two additional regions A and B into the union only shrinks the outside further, bounding the three-way union's entropy by the sum of all three borders.",
+  "analogy_conf": 98,
+  "event_id": "dd916d08-9dfa-4553-9a4b-d4968f7d16ef",
+  "session_id": "1037",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "tripartiteInformation_eq_vonNeumannEntropy",
+  "message": "Confirmed Heartbeat #823 hypothesis and discovered a further one-sided sharpening: in tripartiteInformation_eq_vonNeumannEntropy, I3(A:B:C) = P - N with P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and N = S(A u B)+S(A u C)+S(B u C) >= 0; because P does not contain S(A u B), even the mixed-dichotomy one-sided upper bound (dichotomy A, B + everyRow C) sharpens from (3,2,2) to symmetric 2(|S| log q)(|dA|+|dB|+|dC|)!",
+  "timestamp": "2026-11-03T05:34:15.345404+00:00",
+  "git_hash": "d0249aed4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because the troublesome two-patch union S(A u B) sits inside the subtracted bucket N rather than the added bucket P, dropping N >= 0 bounds I3(A:B:C) from above by P alone, where the three-patch union S(A u B u C) is tamed by C's row-spanning property.",
+  "analogy_conf": 98,
+  "event_id": "54630f46-cc47-4d71-b420-961666e270df",
+  "session_id": "1037",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

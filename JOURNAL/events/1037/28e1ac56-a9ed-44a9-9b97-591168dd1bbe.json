@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Why does the symmetric factor of 2 appear in |I₃(A : B : C)| ≤ 2(|S| log q)(|∂A| + |∂B| + |∂C|)? In the 7-term Venn expansion I₃ = [S(A)+S(B)+S(C)+S(A∪B∪C)] - [S(A∪B)+S(A∪C)+S(B∪C)], each region X ∈ {A,B,C} contributes its boundary |∂X| twice to the positive group (once in S(X), once in S(A∪B∪C)) and twice to the negative group (once in each of the two pairwise unions containing X).",
+  "timestamp": "2026-11-03T05:40:39.882949+00:00",
+  "git_hash": "d0249aed4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "In a three-circle Venn diagram, each circle's perimeter is traced twice when measuring the three individual circles plus the outer three-circle envelope, and traced twice again when measuring the three two-circle figure-eights.",
+  "analogy_conf": 98,
+  "event_id": "28e1ac56-a9ed-44a9-9b97-591168dd1bbe",
+  "session_id": "1037",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

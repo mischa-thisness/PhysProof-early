@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "vonNeumannEntropy_union₃_le_colSupport_mul_log_add_bdry_of_properColStrip",
+  "message": "Proved pure-kernel three-region union-entropy bounds in proper strips (col/row): when A, B, C lie in a proper strip S (or R), S(A u B u C) <= (|S| log q)(|dA| + |dB| + |dC|) by iterating two-region proper-strip union heredity and boundary_union_le.",
+  "timestamp": "2026-11-03T05:37:05.396416+00:00",
+  "git_hash": "d0249aed4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When three regions all avoid at least one column of the grid, their three-way union still avoids that column, so its entropy is bounded by the strip width times the sum of all three perimeters.",
+  "analogy_conf": 98,
+  "event_id": "3398cefa-475d-4bcb-b523-a7e599b09a7e",
+  "session_id": "1037",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

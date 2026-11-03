@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T21:56:28.571710",
+  "generated": "2026-11-03T08:15:09.021186",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45783,6 +45783,26 @@
       "type": "pattern",
       "context": "neg_mutualInformation_le_vonNeumannEntropy_union",
       "description": "Negated mutual information lower bound: because mutualInformation A B = S(A) + S(B) - S(A u B) and both S(A) >= 0 and S(B) >= 0 by vonNeumannEntropy_nonneg, -I(A:B) = S(A u B) - S(A) - S(B) <= S(A u B) holds unconditionally without any norm or strip hypothesis. || Because the uncertainty of each par"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1037",
+      "description": "session 1037: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniform_area_law_unconditional",
+      "description": "Session 1037 strategy: test Heartbeat #823's hypothesis by decomposing tripartiteInformation via tripartiteInformation_eq_vonNeumannEntropy into P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and N = S(A u B)+S(A u C)+S(B u C) >= 0, proving P <= 2(|S| log q)(|dA|+|dB|+|dC|) and N <= 2(|S| log q)(|dA|+|dB|+|dC"
+    },
+    {
+      "type": "discovery",
+      "context": "tripartiteInformation_eq_vonNeumannEntropy",
+      "description": "Confirmed Heartbeat #823 hypothesis and discovered a further one-sided sharpening: in tripartiteInformation_eq_vonNeumannEntropy, I3(A:B:C) = P - N with P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and N = S(A u B)+S(A u C)+S(B u C) >= 0; because P does not contain S(A u B), even the mixed-dichotomy one-sid"
+    },
+    {
+      "type": "pattern",
+      "context": "tripartiteInformation_le_add_vonNeumannEntropy_union",
+      "description": "Seven-term inclusion-exclusion sign split: decomposing I3(A:B:C) = P - N where P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and N = S(A u B)+S(A u C)+S(B u C) >= 0 avoids applying the triangle inequality across I(A:B) and I(A:B|C), preserving the cancellation of S(A) and reducing the perimeter weights from "
     }
   ],
   "effectiveness": [
@@ -51397,7 +51417,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 65,
+    "activity_events": 69,
     "effectiveness_scored": 365
   },
   "by_module": {
