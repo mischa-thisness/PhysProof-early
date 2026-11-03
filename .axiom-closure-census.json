@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-03T20:29:59.102301+00:00",
- "lean_max_mtime": 1793737266.416837,
- "scanned": 66208,
- "pure": 65638,
+ "generated": "2026-11-03T21:36:18.711350+00:00",
+ "lean_max_mtime": 1793740879.697285,
+ "scanned": 66385,
+ "pure": 65815,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -900,6 +900,7 @@
    "PhysProof.Physics.Quantum.FreeKineticResolvent",
    "PhysProof.Physics.Quantum.GHZBipartitionMap",
    "PhysProof.Physics.Quantum.GHZFidelityWitness",
+   "PhysProof.Physics.Quantum.GridArbitraryCut",
    "PhysProof.Physics.Quantum.GridBellControl",
    "PhysProof.Physics.Quantum.GridBellGate",
    "PhysProof.Physics.Quantum.GridCircuitEntropy",
@@ -908,6 +909,7 @@
    "PhysProof.Physics.Quantum.GridEdgeCircuit",
    "PhysProof.Physics.Quantum.GridEdgeGround",
    "PhysProof.Physics.Quantum.GridEntropy",
+   "PhysProof.Physics.Quantum.GridEntropyContinuity",
    "PhysProof.Physics.Quantum.GridLocalAction",
    "PhysProof.Physics.Quantum.GridLocalOperator",
    "PhysProof.Physics.Quantum.GridLocalSupport",
@@ -963,10 +965,17 @@
    "PhysProof.Targets.GrandUnification",
    "PhysProof.Targets.GridAllStateAreaObstruction",
    "PhysProof.Targets.GridAreaLaw",
+   "PhysProof.Targets.GridCheeger",
+   "PhysProof.Targets.GridCheegerProfile",
    "PhysProof.Targets.GridCircuitBoundary",
    "PhysProof.Targets.GridCircuitDepthLowerBound",
+   "PhysProof.Targets.GridCircuitDepthRobustness",
    "PhysProof.Targets.GridHalfCut",
    "PhysProof.Targets.GridIsoperimetry",
+   "PhysProof.Targets.GridLayerOrder",
+   "PhysProof.Targets.GridQuditAreaObstruction",
+   "PhysProof.Targets.GridQuditCircuitDepth",
+   "PhysProof.Targets.GridStripSharpness",
    "PhysProof.Targets.HolographicEntropy",
    "PhysProof.Targets.HolographicEntropyCone",
    "PhysProof.Targets.ItFromBitBridge",
@@ -1138,7 +1147,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 66208,
+  "declarations": 66385,
   "complete": true
  },
  "impure": {
@@ -9756,6 +9765,10 @@
    "pure": 24,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.GridArbitraryCut": {
+   "pure": 2,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.GridBellControl": {
    "pure": 18,
    "impure": 0
@@ -9786,6 +9799,10 @@
   },
   "PhysProof.Physics.Quantum.GridEntropy": {
    "pure": 30,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GridEntropyContinuity": {
+   "pure": 5,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.GridLocalAction": {
@@ -10004,6 +10021,14 @@
    "pure": 12,
    "impure": 1
   },
+  "PhysProof.Targets.GridCheeger": {
+   "pure": 31,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridCheegerProfile": {
+   "pure": 28,
+   "impure": 0
+  },
   "PhysProof.Targets.GridCircuitBoundary": {
    "pure": 24,
    "impure": 0
@@ -10012,12 +10037,32 @@
    "pure": 27,
    "impure": 0
   },
+  "PhysProof.Targets.GridCircuitDepthRobustness": {
+   "pure": 3,
+   "impure": 0
+  },
   "PhysProof.Targets.GridHalfCut": {
    "pure": 37,
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 378,
+   "pure": 408,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridLayerOrder": {
+   "pure": 12,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridQuditAreaObstruction": {
+   "pure": 17,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridQuditCircuitDepth": {
+   "pure": 9,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridStripSharpness": {
+   "pure": 40,
    "impure": 0
   },
   "PhysProof.Targets.HolographicEntropy": {
@@ -10701,8 +10746,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793737368.8675241,
+ "olean_max_mtime": 1793741194.0376008,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "33bd7d8b0ed299d0ff01c2d22e4c582fe29dd7eeb08a7a4d0f386d066e82f81d",
- "census_id": "5f82523cec005ffeca27eb2b669a83df98ce29fcc1da642576c79451d9981a5b"
+ "binding_sha256": "988cbd59a6cbabc41b79f83e549644a49bce9719c7abdb6c71332b2e0035946b",
+ "census_id": "df09fea7ee7e2909a74d756c202a7eb1a240a3b9cdd1a295521dcae36e691fce"
 }

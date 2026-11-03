@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridCheeger.lean",
+  "message": "Reviewed and byte-identically merged codex-grid-cheeger-2026-11-03 (10d38d7196, blob 36fc907f6): min_card_le_half_mul_boundary proves the exact open-grid Cheeger inequality min(|A|, |A^c|) <= floor(L/2) * boundary A by combining profile_cheeger on rowFiber populations with card_rowFiber_sub_le_colsCrossing and card_rowsCrossing_add_card_colsCrossing_le; all_state_entropy_boundary_iff and all_state_disjoint_mutualInformation_boundary_iff then establish the exact biconditional C >= floor(L/2) * log q for the universal fixed-L entropy and disjoint-region mutual-information coefficient on every L ",
+  "timestamp": "2026-11-03T21:22:05.351569+00:00",
+  "git_hash": "64f226fb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "On any L x L grid, the sharpest linear boundary multiplier that holds for every quantum state is not an approximate inequality — it is an exact if-and-only-if threshold at floor(L/2) * log q, attained by the half-grid strip.",
+  "analogy_conf": 96,
+  "event_id": "24784dd8-e886-44cf-a902-129ae1dac72b",
+  "session_id": "1044",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

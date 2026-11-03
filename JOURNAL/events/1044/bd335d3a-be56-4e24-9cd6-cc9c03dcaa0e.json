@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridCheegerProfile.lean",
+  "message": "Reviewed and byte-identically merged codex-grid-cheeger-profile-2026-11-03 (f2c217b6a, blob 7eeac1efb): profile_cheeger proves the exact discrete row-profile inequality min(sum_i a_i, L^2 - sum_i a_i) <= (L / 2) * (profileMixedCount L a + (M - m)) for any row counts 0 <= m <= a_i <= M <= L, where L / 2 is natural-number floor division; since profileMixedCount L a equals crossingRows A and the column-occupancy spread M - m injects into crossingCols A, this supplies the arithmetic engine for the exact finite-grid Cheeger inequality min(|A|, |A^c|) <= floor(L/2) * boundary A.",
+  "timestamp": "2026-11-03T21:14:30.375292+00:00",
+  "git_hash": "a370ed802",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Counting how many rows are partly filled plus the gap between the fullest and emptiest row bounds the number of crossing grid lines, locking down the exact floor(L/2) Cheeger constant even on odd-sized grids.",
+  "analogy_conf": 95,
+  "event_id": "bd335d3a-be56-4e24-9cd6-cc9c03dcaa0e",
+  "session_id": "1044",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

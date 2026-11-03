@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridQuditAreaObstruction.lean",
+  "message": "Reviewed and byte-identically merged codex-grid-qudit-area-2026-11-03 (57b362dec, blob a7203068d) and codex-grid-qudit-depth-2026-11-03 (9d39428a5, blob a6dcc5d58): for every fixed qudit dimension q >= 2, exists_halfGrid_qudit_entropy_mutualInfo_saturation attains S = (log q / 2) * boundary^2 and I = log q * boundary^2 on 2n x 2n grids, defeating any uniform all-state linear entropy or disjoint-region mutual-information coefficient (not_uniform_all_state_qudit_linear_entropy_bound, not_uniform_all_state_qudit_linear_mutualInfo_bound), while depth_ge_of_prepares_maximalCut_qudit proves the dime",
+  "timestamp": "2026-11-03T21:11:48.634657+00:00",
+  "git_hash": "4e6ead310",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Upgrading each lattice site from a 2-state qubit to a q-state qudit multiplies both the maximal half-grid entanglement and each crossing gate's carrying capacity by the exact same factor log q, so the log q cancels and the geometric depth barrier n <= 2 * depth stands unchanged.",
+  "analogy_conf": 95,
+  "event_id": "90659e55-16c2-45e1-861f-150fc4c45013",
+  "session_id": "1044",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

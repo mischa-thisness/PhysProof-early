@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T20:29:46.740367+00:00",
+  "generated": "2026-11-03T21:36:01.565200+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1985,6 +1985,30 @@
       "proof_preview": "by   unfold activationBound   exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith))"
     },
     {
+      "name": "all_state_disjoint_mutualInformation_boundary_iff",
+      "file": "PhysProof/Targets/GridCheeger.lean",
+      "line": 184,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   constructor   \u00b7 intro hC     have hk : 0 < L / 2 := by omega     have hkL : L / 2 < L := by omega     obtain \u27e8\u03a9, h\u03a9, _, _, hI\u27e9 :=       exists_rowPrefix_en"
+    },
+    {
+      "name": "all_state_entropy_boundary_iff",
+      "file": "PhysProof/Targets/GridCheeger.lean",
+      "line": 147,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   constructor   \u00b7 intro hC     have hk : 0 < L / 2 := by omega     have hkL : L / 2 < L := by omega     obtain \u27e8\u03a9, h\u03a9, _, hS, _\u27e9 :=       exists_rowPrefix_en"
+    },
+    {
       "name": "alpha1_eq",
       "file": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
       "line": 159,
@@ -2765,6 +2789,18 @@
       "proof_preview": "by   intro hobs   have hb := cow_mass_ratio_sensitivity_envelope hratio hfactor hmodel hobs hoffset   linarith [hb.1]"
     },
     {
+      "name": "crossingCount_ge_of_prepares_maximalCut_qudit",
+      "file": "PhysProof/Targets/GridQuditCircuitDepth.lean",
+      "line": 26,
+      "unused": [
+        "hq"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := entropy_edge_circuit_regionProduct_le gs (halfGrid n) \u03c8 \u03be   rw [hprep, vonNeumannEntropy_maximalCutState, card_halfGrid] at h   have hlog : 0 < R"
+    },
+    {
       "name": "cybenkoMLP_eq_PL_of_le",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 389,
@@ -2871,6 +2907,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [unnormalized_norm_expansion]   unfold thermostatDenominator initialBeta particleAlpha particleBeta   field_simp   ring"
+    },
+    {
+      "name": "depth_ge_of_prepares_maximalCut_qudit",
+      "file": "PhysProof/Targets/GridQuditCircuitDepth.lean",
+      "line": 46,
+      "unused": [
+        "hq"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := entropy_edge_layers_regionProduct_le layers (halfGrid n) \u03c8 \u03be   rw [hprep, vonNeumannEntropy_maximalCutState, card_halfGrid,     boundary_halfGrid"
     },
     {
       "name": "derivativeSymbol_bound",
@@ -3197,6 +3245,18 @@
       "proof_preview": "by   let d := min (eps/4) (1/4)   have hd : 0 < d := lt_min (by positivity) (by norm_num)   have hdle : d \u2264 eps/4 := min_le_left _ _   have hd1 : d \u2264 1/4 := min"
     },
     {
+      "name": "exists_even_grid_qudit_entropy_gt_linear_boundary",
+      "file": "PhysProof/Targets/GridQuditAreaObstruction.lean",
+      "line": 59,
+      "unused": [
+        "hq"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hqR : (1 : \u211d) < q := by exact_mod_cast (show 1 < q by omega)   have hlog : 0 < Real.log q := Real.log_pos hqR   obtain \u27e8n, hn, hgt\u27e9 := exists_halfGrid"
+    },
+    {
       "name": "exists_measurable_unit_distance_coloring_of_center_cover",
       "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableAssembly.lean",
       "line": 20,
@@ -3207,6 +3267,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   classical   obtain \u27e8e, he\u27e9 := exists_surjective_nat I   have hcoverNat : \u2200 x : X, \u2203 n : \u2115, dist x (center (e n)) \u2264 r := by     intro x     obtain \u27e8i, hi\u27e9 :"
+    },
+    {
+      "name": "exists_rowPrefix_entropy_mutualInfo_saturation",
+      "file": "PhysProof/Targets/GridStripSharpness.lean",
+      "line": 121,
+      "unused": [
+        "hhalf"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hkL : k < L := by omega   have hcard : (rowPrefix L k).card \u2264 (rowPrefix L k)\u1d9c.card := by     rw [card_rowPrefix L k (by omega), card_compl_rowPrefix "
     },
     {
       "name": "exists_superspace_finrank",
@@ -6247,7 +6319,7 @@
     {
       "name": "vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le",
       "file": "PhysProof/Targets/GridIsoperimetry.lean",
-      "line": 708,
+      "line": 736,
       "unused": [
         "hB"
       ],
@@ -6330,10 +6402,10 @@
     }
   ],
   "stats": {
-    "total_findings": 514,
+    "total_findings": 520,
     "findings_with_3plus": 22,
     "high_confidence": 18,
-    "low_confidence": 496,
+    "low_confidence": 502,
     "high_confidence_3plus": 3
   }
 }
