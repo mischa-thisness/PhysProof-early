@@ -1,0 +1,112 @@
+{
+  "task": "codex-grid-layer-ground-2026-11-03",
+  "owner": "Codex layer ground worker",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-ground-2026-11-03",
+  "branch": "codex/grid-layer-ground-2026-11-03",
+  "base_commit": "cd9ba72ae7e24743eb0ee4caa64428aefc4cc4e5",
+  "base_reason": "freshly fetched origin/main; no dependency merges",
+  "source": "PhysProof/Targets/GridLayerGround.lean",
+  "source_sha256": "118ebe6e3bb116d91ec5d0657f79bc0e7e3eb203bf3e363338025b81cc667f9e",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex layer ground worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-layer-ground-2026-11-03 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridLayerGround",
+  "final_attempt": 3,
+  "exit_code": 0,
+  "completed_jobs": 18336,
+  "own_leaf_seconds": 3.3,
+  "own_warning_lines": 0,
+  "own_error_lines": 0,
+  "guarded_exports": [
+    "layerUnitary",
+    "layerEdges",
+    "layerSites",
+    "layerUnitary_run",
+    "layerEdges_pairwiseDisjoint",
+    "layerDressedOnsite",
+    "layerDressedInteraction",
+    "layerDressed_total",
+    "layerDressed_isGrid",
+    "layerDressed_ground_gap",
+    "layerDressed_entropy_le"
+  ],
+  "explicit_axiom_reports": 4,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "c3da067e360fc5c0a4e899612fa02d3a880f288d7769271098352cda7f50ccfa",
+      "log_path": "META/codex-grid-layer-ground-2026-11-03/build-attempt-1.log.gz",
+      "log_sha256": "65b12fc670762620e08e76550ffc07c81bade691da23e2d8f59b023b7179b15d",
+      "uncompressed_log_sha256": "c2e91b8f3168ab3f364f68ebd441006795867e3a634d38af76448364e76c4243",
+      "exit_code": 1
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "6f77d46548fa966f419142a90b6fe80dda7fc88a6077ba4d00d24da752e27103",
+      "log_path": "META/codex-grid-layer-ground-2026-11-03/build-attempt-2.log.gz",
+      "log_sha256": "dac216558b325f6177ba129438e3816530d2a01ea7943c04b9a5accdcfff17e2",
+      "uncompressed_log_sha256": "8d6dfe228c5b4787c088880aaeae6ae792a78eff55301e08d0b85939491f16e3",
+      "exit_code": 1
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "118ebe6e3bb116d91ec5d0657f79bc0e7e3eb203bf3e363338025b81cc667f9e",
+      "log_path": "META/codex-grid-layer-ground-2026-11-03/build-attempt-3.log",
+      "log_sha256": "a1e7a967364c7446124871c673ef0fe2f72cdee3689e22d341db80948231d9cf",
+      "uncompressed_log_sha256": "a1e7a967364c7446124871c673ef0fe2f72cdee3689e22d341db80948231d9cf",
+      "exit_code": 0
+    }
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "routed_docs_sha256": {
+    "AGENTS.md": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+    "DIRECTIVES.md": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+    "docs/AUDIT-PROTOCOL.md": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+    "docs/WITNESS-DEPTH.md": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+    "docs/COORDINATION.md": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+    "docs/ARCHITECTURE.md": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "cache": {
+    "source": "/home/mischa/projects/PhysProof-worktrees/codex-grid-gap-only-2026-11-03/.lake",
+    "setup": "parent private reflink under source lock and setup-worktree",
+    "isolation_observed": "non-symlink .lake/.lake/build; sampled AssertPureKernel.olean destination261084260 differs from source260017537 on device42",
+    "evidence_grade": "incremental seeded targeted wrapper build"
+  },
+  "limits": [
+    "one disjoint edge layer only",
+    "J=2 bounds each local term, not total operator norm",
+    "no exact extensive Bell-cut saturation claim",
+    "FullSystemGap is the existing lower-bound predicate",
+    "no general UniformAreaLaw proof or modification",
+    "not independent clean replay, external kernel acceptance, integration, or publication"
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/loop_review",
+      "result": "PASS",
+      "source_sha256": "118ebe6e3bb116d91ec5d0657f79bc0e7e3eb203bf3e363338025b81cc667f9e",
+      "evidence_grade": "independent complete source review plus observed author targeted final build"
+    },
+    {
+      "reviewer": "/root/half_cut",
+      "result": "PASS",
+      "source_sha256": "118ebe6e3bb116d91ec5d0657f79bc0e7e3eb203bf3e363338025b81cc667f9e",
+      "evidence_grade": "independent complete source review plus observed author targeted final build"
+    },
+    {
+      "reviewer": "/root",
+      "result": "PASS",
+      "source_sha256": "118ebe6e3bb116d91ec5d0657f79bc0e7e3eb203bf3e363338025b81cc667f9e",
+      "evidence_grade": "independent complete source review plus observed author targeted final build"
+    }
+  ]
+}
