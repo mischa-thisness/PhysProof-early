@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "s1046-followup-hb832-scope-and-box-obstruction",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1046",
+  "investigation_id": "gemini-narrow-box-cmi-and-bell-layer-integration-2026-11-03",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "832"
+  },
+  "status": "revised",
+  "summary": "Scope and falsifier followup to Heartbeat #832 and Session 1045 (09c5fa718): (1) In Session 1045, PhysProof.GridAreaLaw.layerDressed_entropy_le (in GridLayerGround.lean) proves the coefficient-2 bound S <= 2 * Real.log q * boundary(A) and GridBellLayer.lean proves single-edge Bell reductions, endpoint entropies Real.log 2, and the explicit J = 2 local unique-ground / gap-lower-bound-1 model; the exact crossing-pair count and coefficient-1 bound S <= Real.log 2 * boundary(A) for disjoint qubit Bell layers (PhysProof.GridAreaLaw.bellLayerState_entropy_le_boundary in GridBellLayerEntropy.lean, b3f89c709) and the product-input single disjoint qudit layer bound S <= Real.log q * boundary(A) (PhysProof.GridAreaLaw.layerProductState_entropy_le_boundary in GridLayerEntropy.lean, cdcb3630b) are proved and integrated in Session 1046. (2) The 69 assert_pure_kernel guards across the 8 Session 1045 Codex modules consist of 53 theorems and 16 definitions; GridParentHamiltonian.lean exports parentHamiltonian, parentHamiltonian_uniqueGround, parentHamiltonian_gap (gap lower bound 1 for I - |Omega><Omega|), and parentHamiltonian_opNorm_le; GridLocalityWitness.lean proves a nonzero forbidden matrix entry for the L=2 opposite-corner Bell parent Hamiltonian; and GridBellGapStability.lean proves vector-norm separation >= Delta / (16J + Delta) for a normalized exact eigenstate of a local Hamiltonian with full-system gap lower bound Delta > 0 from the fixed L=2 opposite-corner Bell vector. (3) Heartbeat #832's falsifier regarding disjoint dual-everyLine anchors with separate complement boxes (R_1 x S_1, R_2 x S_2) is refuted by PhysProof.GridAreaLaw.independent_complement_boxes_eq_univ_of_disjoint_everyLine (in GridBoxSupportObstruction.lean, 3ed6691fd): if F and G are disjoint and both meet every row and column, then G subset F^c subset R_1 x S_1 forces R_1 = S_1 = univ and F subset G^c subset R_2 x S_2 forces R_2 = S_2 = univ even for independent boxes. Viable narrow separate-box (R_1 x S_1, R_2 x S_2) regimes include dual-properBox sub-rectangles and separate-box mixed properBox/everyLine.",
+  "evidence": [
+    {
+      "label": "Session 1045 journal dated followup and scope corrections",
+      "path": "JOURNAL/session-1045.md"
+    },
+    {
+      "label": "Formal dual-everyLine independent complement-box obstruction",
+      "path": "PhysProof/Targets/GridBoxSupportObstruction.lean"
+    },
+    {
+      "label": "Exact disjoint Bell-layer crossing-pair entropy count",
+      "path": "PhysProof/Targets/GridBellLayerEntropy.lean"
+    },
+    {
+      "label": "Product-input single disjoint qudit layer entropy bound",
+      "path": "PhysProof/Targets/GridLayerEntropy.lean"
+    }
+  ],
+  "recorded_at": "2026-11-03T23:16:00Z"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T15:32:13.004884",
+  "generated": "2026-11-03T16:04:31.112278",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 40,
-      "last_attempt": "2026-11-03T15:20:40.909178",
-      "last_attempt_notes": "[partial] Proved 31 new pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (narrow-box mixed properBox-left/everyLine-right 4-partition CMI and joint circuit bounds resolving the Heartbeat #831 falsifier, 2-family and 3-family union complementary-cut MI and conditional-entropy bounds under a single percolating anchor, and 3-family 4-partition complementary-union CMI bounds with zero geometric hypotheses on the middle family), and byte-identically merged 6 Codex worker packages (8 new Lean modules, 69 assert_pure_kernel guards: GridParentHamiltonian, GridGapOnlyAreaObstruction, GridLocalityWitness, GridBellGapObstruction, GridBellGapStability, GridLayerGround, GridEdgeBell, GridBellLayer).: Neither narrow-box/multi-family geometric and circuit bounds nor 1-layer local gapped Bell-pair models and 3-site crossing-edge frustration examples establish an L-independent area-law constant C(q,J,Delta) for arbitrary frustrated 2D gapped Hamiltonians.",
+      "attempts": 41,
+      "last_attempt": "2026-11-03T16:38:01.949719",
+      "last_attempt_notes": "[partial] Hypothesis-free left-family narrow-box 4-partition CMI + separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox & mixed properBox/everyLine MI/CMI (24 theorems in GridIsoperimetry.lean) + 6 Codex worker modules (28 theorems + 8 defs across PureMarginal, GridPureRegion, GridBellLayerEntropy, GridLayerEntropy, GridBoxSupportObstruction, GridSwapSharpness): Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions): PureMarginal.lean (4 thms), GridPureRegion.lean (4 thms + 2 defs), GridBellLayerEntropy.lean (4 thms), GridLayerEntropy.lean (6 thms + 2 defs), GridBoxSupportObstruction.lean (3 thms), GridSwapSharpness.lean (7 thms + 4 defs).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38529,6 +38529,14 @@
           "timestamp": "2026-11-03T15:20:40.909178",
           "lines_written": 1067,
           "key_error": "Open research problem: frustrated 2D gapped Hamiltonians require global spectral-to-spatial correlation-decay machinery beyond bounded-depth circuits, geometric strip/box support, and 1-layer dressed local models."
+        },
+        {
+          "session": 1046,
+          "strategy": "Hypothesis-free left-family narrow-box 4-partition CMI + separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox & mixed properBox/everyLine MI/CMI (24 theorems in GridIsoperimetry.lean) + 6 Codex worker modules (28 theorems + 8 defs across PureMarginal, GridPureRegion, GridBellLayerEntropy, GridLayerEntropy, GridBoxSupportObstruction, GridSwapSharpness)",
+          "result": "partial",
+          "reason": "Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions): PureMarginal.lean (4 thms), GridPureRegion.lean (4 thms + 2 defs), GridBellLayerEntropy.lean (4 thms), GridLayerEntropy.lean (6 thms + 2 defs), GridBoxSupportObstruction.lean (3 thms), GridSwapSharpness.lean (7 thms + 4 defs).",
+          "timestamp": "2026-11-03T16:38:01.949719",
+          "lines_written": 1075
         }
       ],
       "proof_kind": "open",
@@ -38536,7 +38544,8 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1046
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
