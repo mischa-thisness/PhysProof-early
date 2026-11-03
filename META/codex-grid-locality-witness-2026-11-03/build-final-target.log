@@ -1,0 +1,18 @@
+ℹ [18305/18306] Built PhysProof.Physics.Quantum.GridLocalityWitness (2.8s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/PhysProof/Physics/Quantum/GridLocalityWitness.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalityWitness.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalityWitness.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/build/ir/PhysProof/Physics/Quantum/GridLocalityWitness.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03/.lake/build/ir/PhysProof/Physics/Quantum/GridLocalityWitness.setup.json --json
+info: PhysProof/Physics/Quantum/GridLocalityWitness.lean:229:0: PhysProof.GridQuantumState.oppositeCornerBell : State 2 2
+info: PhysProof/Physics/Quantum/GridLocalityWitness.lean:230:0: PhysProof.GridQuantumState.oppositeCornerBell_parent_not_grid :
+  ¬∃ J hv he,
+      IsGridHamiltonian J hv he ∧
+        Hamiltonian hv he = 1 - Matrix.vecMulVec oppositeCornerBell.ofLp (star oppositeCornerBell.ofLp)
+info: PhysProof/Physics/Quantum/GridLocalityWitness.lean:231:0: PhysProof.GridQuantumState.oppositeCornerBell_eq_superposition :
+  oppositeCornerBell = (1 / ↑√2) • (productGround cornerZeroConfiguration + productGround cornerFlipConfiguration)
+info: PhysProof/Physics/Quantum/GridLocalityWitness.lean:245:0: 'PhysProof.GridQuantumState.oppositeCornerBell_eq_superposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridLocalityWitness.lean:246:0: 'PhysProof.GridQuantumState.oppositeCornerBell_parent_not_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridLocalityWitness.lean:247:0: 'PhysProof.GridQuantumState.oppositeCornerBell_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18306/18306] Ran PhysProof.Physics.Quantum.GridLocalityWitness:irArts
+Build completed successfully (18306 jobs).
