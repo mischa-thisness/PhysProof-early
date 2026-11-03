@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Discovered iterated single-biUnion reduction for two-family and three-family bounds: because vonNeumannEntropy_union_biUnion, abs_condEntropy_biUnion_right, abs_mutualInfo_biUnion_right, and abs_condMutualInfo_biUnion_cond already accept an arbitrary Finset (Vertex L) as their non-indexed argument A (or A, B), instantiating A := s.biUnion f (and B := t.biUnion g) reduces every two-family and three-family theorem to a 4-line monotonicity step using boundary_biUnion_le s f.",
+  "timestamp": "2026-11-03T20:12:34.192598+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because our Session 1042 theorems already accept any finite vertex set A alongside an indexed family t.biUnion g, we can plug an entire first indexed union s.biUnion f directly into the slot A, getting boundary(s.biUnion f) + sum_{l in t} boundary(g l), and then replace boundary(s.biUnion f) by sum_{k in s} boundary(f k) in one step.",
+  "analogy_conf": 94,
+  "event_id": "4b7b7b90-0f09-4b39-b352-94e45ac5711a",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

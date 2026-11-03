@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Proved Blocks B & C (10 theorems: vonNeumannEntropy_biUnion_union_biUnion_* and abs_condEntropy_biUnion_biUnion_* across properBox, everyLine, D-bounded-use edge circuit, and joint min_depth): when t.biUnion g has a single percolating anchor l0 in t, both S_Omega(s.biUnion f u t.biUnion g) and |S_Omega(s.biUnion f | t.biUnion g)| are bounded by (min(2*D, min(|S|,|R|))*log q)*(sum_s bdry + sum_t bdry) with ZERO geometric hypotheses on the entire left family s.biUnion f.",
+  "timestamp": "2026-11-03T20:22:43.145237+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When conditioning one multi-island network s.biUnion f on a second network t.biUnion g that contains a single grid-spanning backbone l0 in t, the first network needs no geometric assumptions whatsoever: its conditional entropy and combined union entropy are bounded purely by the sum of all island perimeters across both networks.",
+  "analogy_conf": 95,
+  "event_id": "06d236f1-5c87-4f36-853d-f05d36096ab4",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

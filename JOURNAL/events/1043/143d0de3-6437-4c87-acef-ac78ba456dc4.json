@@ -1,0 +1,16 @@
+{
+  "type": "calibration",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Calibrated factor-of-2 perimeter weight in indexed-union tripartite information |I_3(A : B : s.biUnion f)| and three-family |I_3(s.biUnion f : t.biUnion g : u.biUnion h)|: because I_3 = I(A:B) - I(A:B|C) combines 3 positive entropies S(A)+S(B)+S(C)+S(A u B u C) and 3 pairwise union entropies S(A u B)+S(A u C)+S(B u C), every family's perimeter sum enters with uniform weight 2*(min(2*D, min(|S|,|R|))*log q), contrasting with the asymmetric (1, 1, 2) weights of CMI.",
+  "timestamp": "2026-11-03T20:12:36.358952+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Unlike conditional mutual information I(A : B | C), where the conditioning family C appears on both pans of the balance and gets weight 2 while A and B get weight 1, tripartite information I_3(A : B : C) is completely symmetric in all three slots: every region or indexed family gets the same factor-of-2 perimeter weight.",
+  "analogy_conf": 94,
+  "event_id": "143d0de3-6437-4c87-acef-ac78ba456dc4",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

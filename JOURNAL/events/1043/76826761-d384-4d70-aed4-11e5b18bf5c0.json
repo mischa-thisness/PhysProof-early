@@ -1,0 +1,16 @@
+{
+  "type": "counterexample",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Confirmed Heartbeat #829 falsifier on two-family mutual information |I_Omega(s.biUnion f : t.biUnion g)|: in the everyLine regime where only t.biUnion g has a percolating anchor l0 in t, a properBox left family s.biUnion f (forall k in s, f k subset R x S) satisfies the 2D dichotomy (Or.inl branch of noFullRow_or_everyRow and noFullCol_or_everyCol) ONLY when S and R are proper strips (exists j0 notin S, exists i0 notin R), whereas if s.biUnion f ALSO has a percolating anchor k0 in s, it satisfies the Or.inr branch unconditionally without properness of S or R.",
+  "timestamp": "2026-11-03T20:12:33.462111+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "In mutual information I(A : B) = S(A) + S(B) - S(A u B), a single percolating anchor in B makes A u B percolate, bounding S(B) and S(A u B). However, the isolated term S(A) on the positive pan only knows about A itself: if A is a bounded properBox family without its own percolating anchor, bounding S(A) requires an unvisited column j0 notin S and row i0 notin R so every row/column of A has a boundary crossing.",
+  "analogy_conf": 95,
+  "event_id": "76826761-d384-4d70-aed4-11e5b18bf5c0",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

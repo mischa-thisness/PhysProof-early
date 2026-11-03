@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T18:50:51.876054+00:00",
+  "generated": "2026-11-03T19:41:21.427211+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,7 +5760,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 16135,
+    "total_occurrences": 16261,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -5769,7 +5769,7 @@
       ],
       [
         "Finset",
-        1160
+        1260
       ],
       [
         "Set",
@@ -5777,7 +5777,7 @@
       ],
       [
         "List",
-        905
+        919
       ],
       [
         "Measurable",
@@ -5837,7 +5837,7 @@
       ],
       [
         "\u03b9",
-        224
+        236
       ],
       [
         "ProbDistribution",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8534,
+    "total_occurrences": 8562,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5904,7 +5904,7 @@
       ],
       [
         "State",
-        357
+        371
       ],
       [
         "Site",
@@ -5948,7 +5948,7 @@
       ],
       [
         "Configuration",
-        115
+        129
       ],
       [
         "F",
@@ -6070,14 +6070,14 @@
   },
   "stats": {
     "files_scanned": 1128,
-    "declarations_parsed": 35678,
+    "declarations_parsed": 35706,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
     "definition_sites": 7335,
     "producer_symbols": 1999,
-    "theorems_with_premises": 14277,
+    "theorems_with_premises": 14305,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8534,
+    "data_alias_premises_skipped": 8562,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

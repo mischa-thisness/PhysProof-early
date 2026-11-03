@@ -1,12 +1,11 @@
 {
-  "updated": "2026-11-03T12:38:46.273620",
+  "updated": "2026-11-03T13:30:43.229123",
   "trends": {
-    "sessions_analyzed": 973,
-    "max_session": 1042,
+    "sessions_analyzed": 974,
+    "max_session": 1043,
     "total_proved": 1740,
     "avg_proved_per_session": 1.79,
     "proved_trend": [
-      0.0,
       0.0,
       0.0,
       0.3,
@@ -25,10 +24,10 @@
       4.8,
       4.6,
       4.6,
-      4.3
+      4.3,
+      3.9
     ],
     "signal_trend": [
-      0.025,
       0.025,
       0.023,
       0.023,
@@ -47,10 +46,10 @@
       0.1,
       0.105,
       0.11,
-      0.124
+      0.119,
+      0.13
     ],
     "cognitive_trend": [
-      0.934,
       0.927,
       0.93,
       0.929,
@@ -69,11 +68,11 @@
       0.731,
       0.738,
       0.744,
-      0.734
+      0.737,
+      0.76
     ],
     "stuck_to_proved_rate": 0.01,
     "anomalies": [
-      "S988: 0 proofs despite 27 manual events",
       "S989: 0 proofs despite 17 manual events",
       "S990: 0 proofs despite 18 manual events",
       "S991: 0 proofs despite 18 manual events",
@@ -82,7 +81,8 @@
       "S994: 0 proofs despite 16 manual events",
       "S1002: 0 proofs despite 14 manual events",
       "S1013: 0 proofs despite 11 manual events",
-      "S1042: 0 proofs despite 18 manual events"
+      "S1042: 0 proofs despite 20 manual events",
+      "S1043: 0 proofs despite 20 manual events"
     ],
     "top_modules": {
       "PhysProof/Targets/GridIsoperimetry.lean": 16,
@@ -96,43 +96,27 @@
       "GaugeTransformation.inv'": 2,
       "BosonNParticleSpace.instCompleteSpace": 2
     },
-    "latest_proved_avg": 4.3,
-    "latest_signal_avg": 0.124,
-    "latest_cognitive_avg": 0.734,
+    "latest_proved_avg": 3.9,
+    "latest_signal_avg": 0.13,
+    "latest_cognitive_avg": 0.76,
     "orphan_events": 391
   },
   "compliance": {
     "sessions_recorded": 50,
-    "min_session": 992,
-    "max_session": 1041,
-    "avg_score_last20": 88.4,
-    "avg_activity_last20": 14.9,
-    "avg_svgs_last20": 4.3,
+    "min_session": 993,
+    "max_session": 1042,
+    "avg_score_last20": 90.7,
+    "avg_activity_last20": 15.6,
+    "avg_svgs_last20": 4.5,
     "trend": "improving",
     "gap_sessions": []
   },
   "retrospective": {
     "sessions_recorded": 100,
-    "min_session": 930,
-    "max_session": 1041
+    "min_session": 931,
+    "max_session": 1042
   },
   "session_stats": [
-    {
-      "session_id": 993,
-      "total_events": 220,
-      "cognitive_events": 24,
-      "manual_events": 18,
-      "retro_events": 0,
-      "auto_events": 182,
-      "lifecycle_events": 14,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.082,
-      "cognitive_ratio": 0.75,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
     {
       "session_id": 994,
       "total_events": 248,
@@ -903,19 +887,35 @@
     },
     {
       "session_id": 1042,
-      "total_events": 99,
-      "cognitive_events": 26,
-      "manual_events": 18,
+      "total_events": 148,
+      "cognitive_events": 28,
+      "manual_events": 20,
       "retro_events": 0,
-      "auto_events": 59,
-      "lifecycle_events": 14,
+      "auto_events": 105,
+      "lifecycle_events": 15,
       "proved": 0,
-      "stuck": 1,
+      "stuck": 2,
       "errors": 0,
-      "signal_ratio": 0.182,
-      "cognitive_ratio": 0.692,
+      "signal_ratio": 0.135,
+      "cognitive_ratio": 0.714,
       "stuck_to_proved": 0,
-      "stuck_total": 1
+      "stuck_total": 2
+    },
+    {
+      "session_id": 1043,
+      "total_events": 101,
+      "cognitive_events": 21,
+      "manual_events": 20,
+      "retro_events": 0,
+      "auto_events": 65,
+      "lifecycle_events": 15,
+      "proved": 0,
+      "stuck": 2,
+      "errors": 0,
+      "signal_ratio": 0.198,
+      "cognitive_ratio": 0.952,
+      "stuck_to_proved": 0,
+      "stuck_total": 2
     }
   ]
 }

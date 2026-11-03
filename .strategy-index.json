@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T12:35:22.303719",
+  "generated": "2026-11-03T13:27:29.939713",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45953,6 +45953,51 @@
       "type": "pattern",
       "context": "vonNeumannEntropy_union_biUnion_le_min_colRow_log_bdry_of_properBox",
       "description": "Two-step Finset.biUnion perimeter composition: bound S(A u s.biUnion f) by instantiating the two-region theorem at B := s.biUnion f to obtain (c * log q) * (boundary A + boundary (s.biUnion f)), then apply mul_le_mul_of_nonneg_left (boundary_biUnion_le s f) to replace boundary(s.biUnion f) with sum_"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1043",
+      "description": "session 1043: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Session 1043 proof strategy (Heartbeat #829 hypothesis + falsifier): lift the single-indexed-union (s.biUnion f) linear area-law hierarchy to two-family (s.biUnion f, t.biUnion g), three-family (u.biUnion h), and indexed-union tripartite-information (|I_3(A:B:s.biUnion f)| and |I_3(s.biUnion f:t.biU"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Discovered iterated single-biUnion reduction for two-family and three-family bounds: because vonNeumannEntropy_union_biUnion, abs_condEntropy_biUnion_right, abs_mutualInfo_biUnion_right, and abs_condMutualInfo_biUnion_cond already accept an arbitrary Finset (Vertex L) as their non-indexed argument A"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Reusable two-regime dichotomy instantiation pattern for s.biUnion f in mutualInformation and tripartiteInformation: (1) downward properBox witness (Or.inl \u27e8fun i => \u27e8j0, fun h => hj0 (hfS ... h)\u27e9, ...\u27e9) requiring hproperS/hproperR and universal membership; (2) upward percolating witness (Or.inr \u27e8fun"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Proved Block A (5 theorems: abs_tripartiteInfo_biUnion_right_le_two_min_colRow_log_bdry_of_properBox, _of_everyLine, _edge_circuit_le_add_sum_boundary, _min_depth_properBox, _min_depth_everyLine): for any regions A, B and indexed family s.biUnion f, |I_3(A : B : s.biUnion f)| <= 2 * (min(2*D, min(|S"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Proved Blocks B & C (10 theorems: vonNeumannEntropy_biUnion_union_biUnion_* and abs_condEntropy_biUnion_biUnion_* across properBox, everyLine, D-bounded-use edge circuit, and joint min_depth): when t.biUnion g has a single percolating anchor l0 in t, both S_Omega(s.biUnion f u t.biUnion g) and |S_Om"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Proved Block D (6 theorems: abs_mutualInfo_biUnion_biUnion_* including both the two-anchor everyLine theorem and the mixed properBox-left / everyLine-right theorem abs_mutualInfo_biUnion_biUnion_le_min_colRow_log_bdry_of_properBox_everyLine): confirms the Heartbeat #829 falsifier by demonstrating ho"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Proved Blocks E & F (10 theorems: abs_condMutualInfo_biUnion3_* and abs_tripartiteInfo_biUnion3_* across properBox, everyLine, edge_circuit, and joint min_depth): establishes three-family CMI |I_Omega(s.biUnion f : t.biUnion g | u.biUnion h)| with asymmetric (1, 1, 2) perimeter weights under a singl"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Real.log_natCast_nonneg q vs Real.log_nonneg in qudit entropy proofs: because State L q is parameterized by an arbitrary natural number (q : Nat) without a [NeZero q] typeclass binder in theorem headers, 0 <= Real.log (q : Real) should always be discharged by Real.log_natCast_nonneg q (which handles"
     }
   ],
   "effectiveness": [
@@ -51567,7 +51612,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 99,
+    "activity_events": 108,
     "effectiveness_scored": 365
   },
   "by_module": {

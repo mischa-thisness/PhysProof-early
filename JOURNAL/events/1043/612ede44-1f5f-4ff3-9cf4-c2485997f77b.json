@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Reusable two-regime dichotomy instantiation pattern for s.biUnion f in mutualInformation and tripartiteInformation: (1) downward properBox witness (Or.inl ⟨fun i => ⟨j0, fun h => hj0 (hfS ... h)⟩, ...⟩) requiring hproperS/hproperR and universal membership; (2) upward percolating witness (Or.inr ⟨fun i => let ⟨j, hj⟩ := hrow0 i; ⟨j, mem_biUnion.mpr ⟨k0, hk0, hj⟩⟩, ...⟩) requiring a single anchor k0 in s and zero properness hypotheses.",
+  "timestamp": "2026-11-03T20:12:34.992093+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Whenever an information measure requires the 2D strip dichotomy on an indexed union s.biUnion f, there are two clean plug-in certificates: either every piece f k stays inside a proper box R x S (taking the left branch of the dichotomy), or one anchor piece f k0 spans the grid with its holes inside R x S (taking the right branch of the dichotomy).",
+  "analogy_conf": 93,
+  "event_id": "612ede44-1f5f-4ff3-9cf4-c2485997f77b",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

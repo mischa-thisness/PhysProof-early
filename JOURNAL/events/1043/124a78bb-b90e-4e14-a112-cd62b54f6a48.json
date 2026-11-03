@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Real.log_natCast_nonneg q vs Real.log_nonneg in qudit entropy proofs: because State L q is parameterized by an arbitrary natural number (q : Nat) without a [NeZero q] typeclass binder in theorem headers, 0 <= Real.log (q : Real) should always be discharged by Real.log_natCast_nonneg q (which handles q = 0 via Real.log 0 = 0) rather than Real.log_nonneg (which requires 1 <= q).",
+  "timestamp": "2026-11-03T20:22:47.168297+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "In Lean's real logarithm library, log(0) is defined as 0, so log(q) >= 0 holds for every natural number q >= 0—even q = 0—via Real.log_natCast_nonneg q, avoiding any need to carry around a q >= 1 hypothesis in theorem signatures.",
+  "analogy_conf": 95,
+  "event_id": "124a78bb-b90e-4e14-a112-cd62b54f6a48",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

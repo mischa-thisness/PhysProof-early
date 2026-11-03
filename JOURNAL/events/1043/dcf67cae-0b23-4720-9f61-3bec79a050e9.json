@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Proved Block D (6 theorems: abs_mutualInfo_biUnion_biUnion_* including both the two-anchor everyLine theorem and the mixed properBox-left / everyLine-right theorem abs_mutualInfo_biUnion_biUnion_le_min_colRow_log_bdry_of_properBox_everyLine): confirms the Heartbeat #829 falsifier by demonstrating how an unanchored properBox left family s.biUnion f takes the Or.inl branch of the 2D dichotomy via hproperS/hproperR while a percolating left family (k0 in s) takes the Or.inr branch unconditionally.",
+  "timestamp": "2026-11-03T20:22:43.926339+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "We proved both sides of the Heartbeat #829 mutual-information dichotomy: when both regional networks have a grid-spanning anchor, no unvisited row or column is needed; when the left network is a bounded cluster inside R x S without a spanning anchor, an unvisited column j0 notin S and row i0 notin R certify its isolated entropy on the positive pan.",
+  "analogy_conf": 95,
+  "event_id": "dcf67cae-0b23-4720-9f61-3bec79a050e9",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

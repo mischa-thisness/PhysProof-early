@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Why does two-family mutual information |I_Omega(s.biUnion f : t.biUnion g)| require geometric hypotheses on BOTH families s.biUnion f and t.biUnion g in the everyLine regime, whereas two-family conditional entropy |S_Omega(s.biUnion f | t.biUnion g)| and three-family CMI |I_Omega(s.biUnion f : t.biUnion g | u.biUnion h)| require a percolating anchor ONLY in the conditioning family? Because S(F | G) = S(F u G) - S(G) and I(F : G | H) = S(F u H) + S(G u H) - S(F u G u H) - S(H) only ever evaluate von Neumann entropy on unions that contain the conditioning family (G or H), which automatically inh",
+  "timestamp": "2026-11-03T20:22:48.079602+00:00",
+  "git_hash": "d8e4abbb5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "In conditional entropy S(F|G) and conditional mutual information I(F:G|H), every single entropy term contains the conditioning network G or H, so one spanning backbone in G or H makes every term percolate. In plain mutual information I(F:G) = S(F) + S(G) - S(F u G), the term S(F) stands alone without G, so F must have its own geometric certificate.",
+  "analogy_conf": 96,
+  "event_id": "89bf30bf-a57c-4653-bab7-5e687a4ed7fd",
+  "session_id": "1043",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
