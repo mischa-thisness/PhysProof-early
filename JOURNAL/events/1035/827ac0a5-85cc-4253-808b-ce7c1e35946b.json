@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip",
+  "message": "Proved pure-kernel proper-strip three-region conditional-mutual-information bounds abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip and abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip: |I_Omega(A:B|C)| <= (|S| * log q) * (2 * boundary A + boundary B + 2 * boundary C).",
+  "timestamp": "2026-11-03T04:01:46.606763+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When three regions A, B, and C all live inside a proper strip S, conditioning A on C versus on B union C keeps all intermediate unions inside S, bounding |I(A:B|C)| linearly in their boundaries with weights (2, 1, 2).",
+  "analogy_conf": 99,
+  "event_id": "827ac0a5-85cc-4253-808b-ce7c1e35946b",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

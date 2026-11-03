@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "WhyProperStripFixesNoFullRowUnionFailure",
+  "message": "In Session 1034 we saw that two regions A and B that each omit at least one site in every row can still fill a full row when united (for instance, left-half and right-half checkerboards). Requiring instead that both A and B live inside a common proper column strip S (omitting a fixed column j0) pins the missing site to the same column j0 in every row, making non-spanning closed under arbitrary unions inside S.",
+  "timestamp": "2026-11-03T04:01:49.984486+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "If two schedules each leave one free hour per day but pick different hours, merging them can book the entire day; if both schedules agree to leave the noon hour untouched, merging any number of them still leaves noon free.",
+  "analogy_conf": 98,
+  "event_id": "c4eeff03-5c2f-4c43-862d-29d9a313ca47",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

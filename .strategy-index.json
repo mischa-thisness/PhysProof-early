@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:17:10.063570",
+  "generated": "2026-11-02T21:07:32.823784",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45738,6 +45738,26 @@
       "type": "pattern",
       "context": "UpwardHereditaryComplementStrip",
       "description": "Upward heredity of complement-strip regions: if B meets every row (everyRow) and B^c \u2286 L \u00d7 S, then for any finset A, A \u222a B also meets every row and (A \u222a B)^c = A^c \u2229 B^c \u2286 B^c \u2286 L \u00d7 S. Combined with boundary subadditivity boundary(A \u222a B) \u2264 boundary A + boundary B, this bounds S(A \u222a B) and |S(A|B)| l"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1035",
+      "description": "session 1035: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session1035Plan",
+      "description": "Session 1035 plan: (1) check seat mailbox and registry status; (2) test Heartbeat #821 hypothesis that a proper strip (exists j0 notin S or exists i0 notin R) makes non-spanning hereditary under finite unions without separate noFullRow/noFullCol hypotheses; (3) prove 10 pure-kernel proper-strip volu"
+    },
+    {
+      "type": "discovery",
+      "context": "ProperStripUnionHeredity",
+      "description": "Confirmed Heartbeat #821 hypothesis in PhysProof/Targets/GridIsoperimetry.lean: if a column strip S omits at least one column (exists j0 : Fin L, j0 notin S), then any region X supported in L x S automatically omits (i, j0) in every row i (so noFullRow holds without a separate hypothesis), and this "
+    },
+    {
+      "type": "pattern",
+      "context": "ProperStripVsPercolatingHeredity",
+      "description": "Dual hereditary closure mechanisms for multi-region grid entropy bounds: (1) downward-in-complement / upward-in-region proper-strip closure (A, B in L x S with j0 notin S => A union B in L x S with j0 notin S), and (2) upward percolating-conditioner closure (C meets every row and C^c in L x S => B u"
     }
   ],
   "effectiveness": [
@@ -51352,7 +51372,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 56,
+    "activity_events": 60,
     "effectiveness_scored": 365
   },
   "by_module": {

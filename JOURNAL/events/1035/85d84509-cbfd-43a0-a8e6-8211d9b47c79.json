@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip",
+  "message": "Proved pure-kernel proper-strip two-sided conditional-entropy bounds abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip and abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip: |S_Omega(A|B)| <= (|S| * log q) * (boundary A + boundary B).",
+  "timestamp": "2026-11-03T04:01:45.883396+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because both S(A union B) and S(B) remain inside the same proper strip S, both the positive and negative excursions of quantum conditional entropy S(A|B) are bounded by (|S| log q)(boundary A + boundary B).",
+  "analogy_conf": 98,
+  "event_id": "85d84509-cbfd-43a0-a8e6-8211d9b47c79",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

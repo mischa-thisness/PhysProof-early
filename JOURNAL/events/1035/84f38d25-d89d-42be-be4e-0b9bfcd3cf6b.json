@@ -1,0 +1,16 @@
+{
+  "type": "connection",
+  "target": "CMITriangleInequalityWeights212",
+  "message": "Why does the three-region conditional mutual information bound carry boundary weights (2 * boundary A + boundary B + 2 * boundary C)? Because I(A:B|C) = S(A|C) - S(A|B union C): bounding |S(A|C)| contributes (boundary A + boundary C) and bounding |S(A|B union C)| via boundary subadditivity contributes (boundary A + boundary B + boundary C), summing to 2*boundary A + boundary B + 2*boundary C.",
+  "timestamp": "2026-11-03T04:01:48.712639+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Measuring how much B changes the conditional link between A and C requires weighing the A-to-C bridge once and the A-to-(B union C) bridge once, so A and C are weighed twice while the incremental middle piece B is weighed only once.",
+  "analogy_conf": 97,
+  "event_id": "84f38d25-d89d-42be-be4e-0b9bfcd3cf6b",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

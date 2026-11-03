@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip",
+  "message": "Proved pure-kernel proper-strip union-entropy bounds vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip and vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip: S_Omega(A union B) <= (|S| * log q) * (boundary A + boundary B) whenever A and B share a proper strip S.",
+  "timestamp": "2026-11-03T04:01:45.124288+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two regions confined to the same proper strip cannot conspire to fill a full row when merged, so the entropy of their union is bounded linearly by the sum of their boundaries.",
+  "analogy_conf": 98,
+  "event_id": "3b8fc2c6-8491-4f23-9d3e-822b263c4bbb",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

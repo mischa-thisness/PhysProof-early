@@ -1,0 +1,16 @@
+{
+  "type": "note",
+  "target": "TripartiteInformationNextHypothesis",
+  "message": "Next-session falsifiable hypothesis (for Heartbeat #822): since tripartiteInformation Omega A B C = mutualInformation Omega A B - conditionalMutualInformation Omega A B C, combining two-region mutual-information bounds on (A, B) with three-region CMI bounds on (A, B, C) will immediately bound |tripartiteInformation Omega A B C| <= (|S| * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C) in both the proper-strip regime and the mixed (A,B dichotomy + C percolating) regime.",
+  "timestamp": "2026-11-03T04:01:52.630964+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because tripartite information I3(A:B:C) is the difference between direct mutual information I(A:B) and conditioned mutual information I(A:B|C), our two-region and three-region strip bounds can now be welded together to bound topological four-term entanglement cancellations.",
+  "analogy_conf": 97,
+  "event_id": "558d1ee8-8586-4f90-a0ba-3e58993ad976",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

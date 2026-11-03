@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "card_le_colSupport_mul_boundary_of_properColStrip",
+  "message": "Proved pure-kernel proper-column-strip volume bound card_le_colSupport_mul_boundary_of_properColStrip (and row dual card_le_rowSupport_mul_boundary_of_properRowStrip) in PhysProof/Targets/GridIsoperimetry.lean: (exists j0 notin S) + (forall i j, (i,j) in A -> j in S) implies |A| <= |S| * boundary A.",
+  "timestamp": "2026-11-03T04:01:43.619716+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A stencil that leaves at least one vertical column blank guarantees that any pattern painted through it misses at least one square in every horizontal row, bounding the painted area by the stencil width times its perimeter.",
+  "analogy_conf": 98,
+  "event_id": "a90768d7-7591-488d-b6fe-88bce7b55dc7",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

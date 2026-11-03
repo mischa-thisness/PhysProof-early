@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond",
+  "message": "Proved pure-kernel percolating-conditioner three-region CMI bounds abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond and abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond: if C meets every row and C^c is supported in S, then for ANY A and B, |I_Omega(A:B|C)| <= (|S| * log q) * (2 * boundary A + boundary B + 2 * boundary C).",
+  "timestamp": "2026-11-03T04:01:47.319719+00:00",
+  "git_hash": "a3eaaa717",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When the conditioning region C already spans every row with a thin complement, enlarging the conditioner from C to B union C preserves row-spanning for any B, bounding |I(A:B|C)| with zero geometric assumptions on A or B.",
+  "analogy_conf": 99,
+  "event_id": "f4c861eb-7e85-4ae9-83a3-b839f62c4dc7",
+  "session_id": "1035",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
