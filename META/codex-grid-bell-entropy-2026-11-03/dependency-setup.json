@@ -1,0 +1,16 @@
+{
+  "task": "codex-grid-bell-entropy-2026-11-03",
+  "claim_base": "b023d99305897d3657ee05b6c8c672339c08ba10",
+  "reviewed_dependency": "a8f4ad2edbf04ff4305bfba23756c037ab81ec99",
+  "source_baseline_merge": "41b5a9b00d2437cd3f2992a59c6be22066224fbf",
+  "merge_signed": true,
+  "worktree_clean": true,
+  "dependency_sources_byte_identical": [
+    "PhysProof/Physics/Quantum/GridPureRegion.lean",
+    "PhysProof/Physics/Quantum/PureMarginal.lean",
+    "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+    "PhysProof/Targets/GridBellLayer.lean",
+    "PhysProof/Targets/GridLayerGround.lean"
+  ],
+  "reason": "Exact Bell entropy composition needs reviewed actual Bell executor and pure-region cut identity; no dependency source edits."
+}

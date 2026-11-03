@@ -1,0 +1,39 @@
+{
+  "source": "PhysProof/Targets/GridBellLayerEntropy.lean",
+  "source_sha256": "baee209444b2cc711a4a9a0686ba005fbbdd229860b1aeabcc1ba55488a8bdec",
+  "final_log_original_sha256": "72e4deaf51ab4b87b2f80d8b210d232d91be1b68e9c1dd951f81e46ebfa21964",
+  "reviews": [
+    {
+      "reviewer": "Codex peer /root/loop_review",
+      "status": "PASS",
+      "scope": "Complete final source, exact attempt-3 snapshot, dependency bytes and final author log",
+      "findings": [],
+      "summary": "Pure Bell/full and pure-zero/tail marginals legitimately instantiate GridPureRegion. Moving head last by actual disjoint-layer permutation preserves remainder reduction, deriving exact increment. Four endpoint cases, list induction and nodup crossing-to-boundary bound are correct. Same executed vector retains explicit local J2, unique ground0 and gap lower bound1. Two actual nontrivial pairs saturate boundary2 with entropy2log2; whole-pair, empty/full and empty-list controls are meaningful. No arbitrary gapped-state claim.",
+      "observed_build": {
+        "exit_code": 0,
+        "jobs": 18374,
+        "leaf_seconds": 3.0,
+        "guard_count": 4,
+        "standard_trio_reports": 3,
+        "own_diagnostics": 0
+      },
+      "evidence_grade": "Independent source review plus observation of author targeted local build; no independent compiler replay, integration or publication."
+    },
+    {
+      "reviewer": "Codex peer /root/maximal_cut",
+      "status": "PASS",
+      "scope": "Complete final source, exact snapshot and full original-draft-to-final diff; plain final author log",
+      "findings": [],
+      "summary": "Changes preserve mathematical claims with explicit endpoint count cases, legitimate classical decidability and equivalent proof normalization. Fixed-cut pure-full/pure-tail decomposition, remainder reduction preservation, actual executor permutation, exact crossing count and multiplicity-one boundary bound are sound. Same actual vector has the explicit local model; boundary2 saturation and whole/empty/full controls are substantive.",
+      "observed_build": {
+        "exit_code": 0,
+        "jobs": 18374,
+        "leaf_seconds": 3.0,
+        "guard_count": 4,
+        "standard_trio_reports": 3,
+        "own_diagnostics": 0
+      },
+      "evidence_grade": "Independent source review plus observed author targeted incremental build, not independent clean replay, integration or publication."
+    }
+  ]
+}

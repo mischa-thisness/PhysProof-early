@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-bell-entropy-2026-11-03",
+  "identity": {
+    "agent": "Codex Bell entropy worker",
+    "investigation_id": "codex-grid-bell-entropy-2026-11-03",
+    "coordination_role": "worker",
+    "session_id": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "claim_base": "b023d99305897d3657ee05b6c8c672339c08ba10",
+  "source_baseline_merge": "41b5a9b00d2437cd3f2992a59c6be22066224fbf",
+  "dependency_tips": [
+    "b023d99305897d3657ee05b6c8c672339c08ba10",
+    "a8f4ad2edbf04ff4305bfba23756c037ab81ec99"
+  ],
+  "registered_dependency_ids": [
+    "codex-grid-pure-region-2026-11-03",
+    "codex-grid-bell-layer-2026-11-03"
+  ],
+  "base_reason": "Parent assigned exact reviewed, signed, submitted GridPureRegion base; performed signed byte-preserving BellLayer dependency merge. Actual Bell executor and pure-region cut entropy identity are both required. Owned-source diff is assessed from the source-baseline merge, not the pre-merge claim base.",
+  "source": "PhysProof/Targets/GridBellLayerEntropy.lean",
+  "source_sha256": "baee209444b2cc711a4a9a0686ba005fbbdd229860b1aeabcc1ba55488a8bdec",
+  "exports": [
+    "PhysProof.GridAreaLaw.bellLayerState_entropy_cons",
+    "PhysProof.GridAreaLaw.bellLayerState_entropy_eq_crossingCount",
+    "PhysProof.GridAreaLaw.bellLayerState_entropy_le_boundary",
+    "PhysProof.GridAreaLaw.bellLayerState_local_ground_exact_entropy"
+  ],
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex Bell entropy worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-bell-entropy-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridBellLayerEntropy",
+  "final_attempt": 3,
+  "final_exit_code": 0,
+  "jobs": 18374,
+  "leaf_seconds": 3.0,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "guard_count": 4,
+  "printed_axioms": {
+    "bellLayerState_entropy_eq_crossingCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bellLayerState_entropy_le_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bellLayerState_local_ground_exact_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "rev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "inputRev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+    },
+    {
+      "name": "mathlib",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "inputRev": "v4.36.0-rc2",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ],
+  "imports_and_reading_receipt": "imports-and-reading.json",
+  "cache": {
+    "setup": "Parent prepared private reflink from stable GridPureRegion cache under shared lock; separate inode/no symlink and setup-worktree passed.",
+    "limitations": "Targeted incremental build reused dependency artifacts; historical paths and dependency warnings/admissions remain in full replayed logs. Named exports passed transitive pure-kernel guards."
+  },
+  "evidence_grade": "Author targeted local incremental build plus independent source review with observation of the author log. No independent clean replay, external-kernel verification, canonical integration, full integration build, or publication claimed.",
+  "integration": {
+    "root_import_added": false,
+    "parent_submission_pending": true,
+    "remaining": "Parent verifies and submits fixed worker tip. Integrator handles root import, full integration build, registry disposition and publication."
+  },
+  "source_commit": "756bce08c6034e116fbaf5362c1507e697481778",
+  "source_commit_hooks": {
+    "exit_code": 0,
+    "signature_status": "G",
+    "output": "source-commit.log",
+    "advisories": [
+      "Normal sorry-db-guard reported catalogue drift for the new module and left the catalogue untouched; integrator owns regeneration."
+    ],
+    "bypass_used": false
+  }
+}
