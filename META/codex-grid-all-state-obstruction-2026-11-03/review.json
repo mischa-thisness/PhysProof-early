@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source": "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+  "source_sha256": "2c55bdd719d3076665c27212e52399acfb2215e0bef9ade02e7beee85a8cb8a5",
+  "reviews": [
+    {
+      "reviewer": "Codex maximal_cut independent worker",
+      "source_sha256": "2c55bdd719d3076665c27212e52399acfb2215e0bef9ade02e7beee85a8cb8a5",
+      "verdict": "pass",
+      "findings": [],
+      "summary": "Read the entire leaf and both exact dependency sources. Entropy equality uses the actual maximalCutState and reduced-density construction. Normalization, fixed q=2, every real coefficient, positive even side length, and concrete nonvacuity controls are preserved. UniformAreaLaw is untouched. Observed the author wrapper receipt, not an independent compiler replay."
+    },
+    {
+      "reviewer": "Codex half_cut independent worker",
+      "source_sha256": "2c55bdd719d3076665c27212e52399acfb2215e0bef9ade02e7beee85a8cb8a5",
+      "verdict": "pass",
+      "findings": [],
+      "summary": "Re-read and hashed final source. Checked positive n gives even L=2n>=2, log(2)>0 preserves the strict inequality for every real C including nonpositive C, and actual unit-norm state satisfies final universal contradiction. No ground-state or gap claim. Observed final author build log, not independent clean replay."
+    }
+  ]
+}
