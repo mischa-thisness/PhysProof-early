@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "task": "codex-pure-marginal-2026-11-03",
+  "identity": {
+    "agent": "Codex pure marginal worker",
+    "investigation_id": "codex-pure-marginal-2026-11-03",
+    "coordination_role": "worker",
+    "session_id": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "base_commit": "cd9ba72ae7e24743eb0ee4caa64428aefc4cc4e5",
+  "base_reason": "Fresh fetched origin/main, parent assigned and claimed before edits. No unpublished worker dependency.",
+  "source": "PhysProof/Physics/Quantum/PureMarginal.lean",
+  "source_sha256": "0dcad902bf060bad7e1d62b1891d98a0a87e1731d240bbc9cf9deda2ebb0e0dd",
+  "exports": [
+    "PhysProof.PureMarginal.pure_eq_prod_of_traceLeft_pure",
+    "PhysProof.PureMarginal.pure_eq_prod_of_traceRight_pure",
+    "PhysProof.PureMarginal.traceRight_crossed_prod",
+    "PhysProof.PureMarginal.traceLeft_crossed_prod"
+  ],
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex pure marginal worker' PHYSPROOF_INVESTIGATION_ID='codex-pure-marginal-2026-11-03' PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.PureMarginal",
+  "final_attempt": 2,
+  "final_exit_code": 0,
+  "jobs": 18282,
+  "leaf_seconds": 7.8,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "guard_count": 4,
+  "printed_axioms": {
+    "all_four_exports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "rev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "inputRev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+    },
+    {
+      "name": "mathlib",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "inputRev": "v4.36.0-rc2",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ],
+  "documentation": {
+    "routed_paths": [
+      "AGENTS.md",
+      "DIRECTIVES.md",
+      "AUTONOMY.md",
+      "docs/SESSION-CONTINUITY.md",
+      "PROTOCOLS.md",
+      "docs/EFFORT-PROTOCOL.md",
+      "docs/GOTCHAS.md",
+      "docs/AUDIT-PROTOCOL.md",
+      "docs/WITNESS-DEPTH.md",
+      "docs/COORDINATION.md",
+      "docs/ARCHITECTURE.md",
+      "docs/YANG-MILLS-CONSTRUCTION.md"
+    ],
+    "all_unchanged_from_previously_read_base": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a"
+  },
+  "cache": {
+    "setup": "Parent reports private reflink cache under lock, separate inode/no symlink, setup-worktree passed.",
+    "limitations": "Incremental wrapper reused dependency artifacts; replayed diagnostics retain historical source paths and existing dependency admissions/warnings. These are separate from named export closures."
+  },
+  "evidence_grade": "Author targeted local build plus independent source reviews; not independent clean replay, strict external replay, integration, or publication.",
+  "integration": {
+    "root_import_added": false,
+    "worker_submission_by_parent_pending": true
+  },
+  "source_commit": "a26a5002c4ef15c5770e73e674adbfec0f27ad6b",
+  "source_commit_hooks": {
+    "exit_code": 0,
+    "signature_status": "G",
+    "output": "META/codex-pure-marginal-2026-11-03/source-commit.log",
+    "advisories": [
+      "sorry-db-guard reported catalogue drift for the new module; canonical catalogue was not modified. Integrator owns refresh."
+    ],
+    "bypass_used": false
+  }
+}

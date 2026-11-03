@@ -1,0 +1,21 @@
+ℹ [18281/18282] Built PhysProof.Physics.Quantum.PureMarginal (7.8s)
+info: PhysProof/Physics/Quantum/PureMarginal.lean:129:0: PhysProof.PureMarginal.pure_eq_prod_of_traceLeft_pure.{u_1, u_2} {a : Type u_1} {b : Type u_2} [Fintype a]
+  [DecidableEq a] [Fintype b] [DecidableEq b] (ψ : Ket (a × b)) (φ : Ket b)
+  (h : (MState.pure ψ).traceLeft = MState.pure φ) : MState.pure ψ = (MState.pure ψ).traceRight ⊗ᴹ MState.pure φ
+info: PhysProof/Physics/Quantum/PureMarginal.lean:130:0: PhysProof.PureMarginal.pure_eq_prod_of_traceRight_pure.{u_1, u_2} {a : Type u_1} {b : Type u_2} [Fintype a]
+  [DecidableEq a] [Fintype b] [DecidableEq b] (ψ : Ket (a × b)) (φ : Ket a)
+  (h : (MState.pure ψ).traceRight = MState.pure φ) : MState.pure ψ = MState.pure φ ⊗ᴹ (MState.pure ψ).traceLeft
+info: PhysProof/Physics/Quantum/PureMarginal.lean:131:0: PhysProof.PureMarginal.traceRight_crossed_prod.{u_1, u_2, u_3, u_4} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {d : Type u_4} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] [Fintype d]
+  [DecidableEq d] (ρ : MState (a × b)) (σ : MState (c × d)) :
+  ((ρ ⊗ᴹ σ).relabel (Equiv.prodProdProdComm a b c d).symm).traceRight = ρ.traceRight ⊗ᴹ σ.traceRight
+info: PhysProof/Physics/Quantum/PureMarginal.lean:132:0: PhysProof.PureMarginal.traceLeft_crossed_prod.{u_1, u_2, u_3, u_4} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {d : Type u_4} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] [Fintype d]
+  [DecidableEq d] (ρ : MState (a × b)) (σ : MState (c × d)) :
+  ((ρ ⊗ᴹ σ).relabel (Equiv.prodProdProdComm a b c d).symm).traceLeft = ρ.traceLeft ⊗ᴹ σ.traceLeft
+info: PhysProof/Physics/Quantum/PureMarginal.lean:137:0: 'PhysProof.PureMarginal.pure_eq_prod_of_traceLeft_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/PureMarginal.lean:138:0: 'PhysProof.PureMarginal.pure_eq_prod_of_traceRight_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/PureMarginal.lean:139:0: 'PhysProof.PureMarginal.traceRight_crossed_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/PureMarginal.lean:140:0: 'PhysProof.PureMarginal.traceLeft_crossed_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18282/18282] Ran PhysProof.Physics.Quantum.PureMarginal:irArts
+Build completed successfully (18282 jobs).

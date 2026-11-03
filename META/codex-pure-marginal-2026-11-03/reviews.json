@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source": "PhysProof/Physics/Quantum/PureMarginal.lean",
+  "source_sha256": "0dcad902bf060bad7e1d62b1891d98a0a87e1731d240bbc9cf9deda2ebb0e0dd",
+  "reviews": [
+    {
+      "reviewer": "Codex parent coordinator",
+      "verdict": "PASS",
+      "scope": "Complete final source and directly observed author plain attempt2 log",
+      "findings": [],
+      "assessment": "Genuine density-level pure-marginal factorization; correctly oriented crossed traces for arbitrary mixed factors; product, MES, heterogeneous and Bell-nonpure controls; no grid-cut entropy claim."
+    },
+    {
+      "reviewer": "Codex maximal_cut peer",
+      "verdict": "PASS",
+      "scope": "Complete final source, snapshot equality, exact attempt1-to-2 diff and observed author attempt2 log",
+      "findings": [],
+      "assessment": "Pure-marginal implication and phase handling sound; inverse regrouping orientation correct; arbitrary mixed-factor scope preserved. Final changes only normalization, sum exchange and redundant control tactic."
+    }
+  ],
+  "limits": "Independent source reviews and observed author targeted incremental build only; no independent clean/external replay, integration, or publication."
+}
