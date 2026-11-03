@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "PhysProof/Targets/GridLayerOrder.lean",
+  "source_sha256": "0eb3197f2f2f64e9489ce5266a35b304f157a6ca8b583fc25ae3c30a3491f3be",
+  "reviewer": "Codex subagent /root/loop_review",
+  "result": "PASS",
+  "findings": [],
+  "scope": "Independent source review and observation of author targeted build, no independent replay.",
+  "notes": [
+    "Disjoint supported matrix commutation acts on all grid vectors.",
+    "Permutation induction transfers pairwise disjointness; layerwise Forall2 preserves layer order.",
+    "Bell execution, nonempty identity support, reversal and overlap rejection controls are meaningful."
+  ]
+}

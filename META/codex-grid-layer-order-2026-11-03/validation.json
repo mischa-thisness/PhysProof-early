@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-layer-order-2026-11-03",
+  "author": "Codex layer order worker",
+  "base": "446410fe901071f1c68048c31e922e8ce52f6a1c",
+  "branch": "codex/grid-layer-order-2026-11-03",
+  "source": "PhysProof/Targets/GridLayerOrder.lean",
+  "source_sha256": "0eb3197f2f2f64e9489ce5266a35b304f157a6ca8b583fc25ae3c30a3491f3be",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "dependencies": {
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520"
+  },
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex layer order worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-layer-order-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridLayerOrder",
+  "result": "PASS",
+  "jobs": 18334,
+  "leaf_seconds": 2.7,
+  "pure_kernel_guards": 8,
+  "headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "leaf_diagnostics": [],
+  "cache": "Private reflink copy of completed codex-grid-circuit-depth-2026-11-03 cache under shared source wrapper lock; targeted incremental build, no clean replay.",
+  "session_id": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "FAIL",
+      "source_snapshot": "META/codex-grid-layer-order-2026-11-03/attempt-1.lean.txt",
+      "source_sha256": "fe3dca7b68966f45447e18383548631f53e92e3f250388aa2bdb5b33dd8af9c6",
+      "log": "META/codex-grid-layer-order-2026-11-03/build-attempt-1.log",
+      "log_sha256": "cf7427eafd40c32438631970eac299704d603d3fb00b3a161b4a24aa0d2b2a95"
+    },
+    {
+      "attempt": 2,
+      "result": "PASS",
+      "source_snapshot": "META/codex-grid-layer-order-2026-11-03/attempt-2.lean.txt",
+      "source_sha256": "1e16e761ff01cdf86005715efeaf609fc991a2a11ea2e8b7eacd730b57e0eff1",
+      "log": "META/codex-grid-layer-order-2026-11-03/build-attempt-2.log",
+      "log_sha256": "11114f7f54e15dfc50588cc11a30aafd590be552d0b77625f8264d02fbc4b906"
+    },
+    {
+      "attempt": 3,
+      "result": "PASS_FINAL",
+      "source_snapshot": "META/codex-grid-layer-order-2026-11-03/attempt-3.lean.txt",
+      "source_sha256": "0eb3197f2f2f64e9489ce5266a35b304f157a6ca8b583fc25ae3c30a3491f3be",
+      "log": "META/codex-grid-layer-order-2026-11-03/build-attempt-3.log",
+      "log_sha256": "3076fb95276d4f52ce02215746367190ccd8cf0d02a783e096510b379677e842"
+    }
+  ],
+  "limits": [
+    "No reordering of overlapping gates or of layers.",
+    "No preparation or ground-state theorem.",
+    "No full integration build, independent clean replay, external kernel replay or publication."
+  ]
+}
