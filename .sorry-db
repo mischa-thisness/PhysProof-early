@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T09:03:55.906015",
+  "generated": "2026-11-03T09:39:31.964476",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 33,
-      "last_attempt": "2026-11-03T09:01:48.134863",
-      "last_attempt_notes": "[partial] decomposition: 2D rectangular-box min(|S|,|R|) volume, entropy, CMI, and 2x tripartite-information bounds via le_total + min_eq_left/min_eq_right: Proved 14 pure-kernel 2D rectangular-box min(|S|,|R|) volume, entropy, union-entropy, conditional-entropy, mutual-information, 3-region union-entropy, conditional-mutual-information, and symmetric 2x tripartite-information theorems across proper-box and percolating-complement-box (everyLine) regimes (223 assert_pure_kernel guards). Kinematic bounds hold for every unit state ||Omega||=1; uniform_area_law_unconditional still requires gapped ground-state AGSP.",
+      "attempts": 34,
+      "last_attempt": "2026-11-03T09:59:00.656560",
+      "last_attempt_notes": "[partial] decomposition: integrate 4 Codex grid-sharpness/circuit-depth modules (29 decls) + prove 12 mixed-dichotomy 2D rectangular-box min(|S|,|R|) bounds in GridIsoperimetry.lean: Integrated 4 Codex worker modules (GridMaximalCut, GridHalfCut, GridAllStateAreaObstruction, GridCircuitDepthLowerBound: 29 pure-kernel declarations establishing exact half-grid equality |A|=2|boundary A|^2, maximal-cut entropy S_Omega(halfGrid) = (|boundary halfGrid|^2/2) log q, all-state linear area-law obstruction, and linear circuit-depth lower bound L >= n/4) and proved 12 pure-kernel mixed-dichotomy 2D rectangular-box min(|S|,|R|) volume/entropy/MI/CMI/tripartite-information theorems in GridIsoperimetry.lean; uniform_area_law_unconditional remains open pending dynamic ground-state adiabatic/AGSP projection",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38473,6 +38473,14 @@
           "reason": "Proved 14 pure-kernel 2D rectangular-box min(|S|,|R|) volume, entropy, union-entropy, conditional-entropy, mutual-information, 3-region union-entropy, conditional-mutual-information, and symmetric 2x tripartite-information theorems across proper-box and percolating-complement-box (everyLine) regimes (223 assert_pure_kernel guards). Kinematic bounds hold for every unit state ||Omega||=1; uniform_area_law_unconditional still requires gapped ground-state AGSP.",
           "timestamp": "2026-11-03T09:01:48.134863",
           "lines_written": 338
+        },
+        {
+          "session": 1039,
+          "strategy": "decomposition: integrate 4 Codex grid-sharpness/circuit-depth modules (29 decls) + prove 12 mixed-dichotomy 2D rectangular-box min(|S|,|R|) bounds in GridIsoperimetry.lean",
+          "result": "partial",
+          "reason": "Integrated 4 Codex worker modules (GridMaximalCut, GridHalfCut, GridAllStateAreaObstruction, GridCircuitDepthLowerBound: 29 pure-kernel declarations establishing exact half-grid equality |A|=2|boundary A|^2, maximal-cut entropy S_Omega(halfGrid) = (|boundary halfGrid|^2/2) log q, all-state linear area-law obstruction, and linear circuit-depth lower bound L >= n/4) and proved 12 pure-kernel mixed-dichotomy 2D rectangular-box min(|S|,|R|) volume/entropy/MI/CMI/tripartite-information theorems in GridIsoperimetry.lean; uniform_area_law_unconditional remains open pending dynamic ground-state adiabatic/AGSP projection",
+          "timestamp": "2026-11-03T09:59:00.656560",
+          "lines_written": 299
         }
       ],
       "proof_kind": "open",
@@ -38480,7 +38488,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1039,
+      "last_real_attempt_session": 1039
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

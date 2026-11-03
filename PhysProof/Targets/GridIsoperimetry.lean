@@ -28,17 +28,24 @@ What this is and is not:
   role here.
 * This file does not prove or weaken `uniform_area_law_unconditional`; that
   declaration stays an open, admitted target and this file does not edit it.
-* Remark (not formalized here): for a law about every unit vector the square
-  cannot be removed when `q ≥ 2` and `L ≥ 2`. The region of the first
-  `⌊L/2⌋` rows has `⌊L/2⌋ * L` sites, its complement at least as many, and
-  only `L` crossing edges; a unit vector maximally entangled across that cut
-  has entropy `⌊L/2⌋ * L * log q`. For even `L` that equals
-  `(log q / 2) * L²`, the bound proved here. A linear law must therefore
-  restrict which states it covers; `UniformAreaLaw` does so through its
-  Hamiltonian, ground-state and gap hypotheses. The checked theorem
-  `isoperimetry_equality_two_by_two` below shows the isoperimetric constant
-  `2` is attained at `L = 2` (by the half-grid strip it is attained at every
-  even `L`; only `L = 2` is checked here).
+* Remark (formalized in child modules `GridMaximalCut`, `GridHalfCut`,
+  `GridAllStateAreaObstruction`, and `GridCircuitDepthLowerBound`): for a law
+  about every unit vector the square cannot be removed when `q ≥ 2` and `L ≥ 2`.
+  The region of the first `⌊L/2⌋` rows has `⌊L/2⌋ * L` sites, its complement at
+  least as many, and only `L` crossing edges; a unit vector maximally entangled
+  across that cut (`GridMaximalCut.maximalCutState`) has entropy
+  `⌊L/2⌋ * L * log q`. For even `L = 2n` (`GridHalfCut.halfGrid`) that equals
+  `(log q / 2) * L²`, matching the bound proved here
+  (`GridAllStateAreaObstruction.exists_halfGrid_entropy_eq_half_log_boundary_sq`),
+  defeating any uniform all-state linear boundary law
+  (`GridAllStateAreaObstruction.not_uniform_all_state_linear_entropy_bound`),
+  and forcing nearest-neighbor disjoint-support circuit preparation depth
+  `n ≤ 2 * depth` (`GridCircuitDepthLowerBound.depth_ge_of_prepares_maximalCut`).
+  A linear law must therefore restrict which states it covers; `UniformAreaLaw`
+  does so through its Hamiltonian, ground-state and gap hypotheses. The checked
+  theorem `isoperimetry_equality_two_by_two` below shows the isoperimetric
+  constant `2` is attained at `L = 2` (and `GridHalfCut.isoperimetry_equality_halfGrid`
+  checks every positive even `L = 2n`).
 
 Proof outline of the isoperimetric inequality:
 1. a discrete intermediate-value lemma on `ℕ`;
@@ -3056,6 +3063,274 @@ theorem abs_tripartiteInfo_le_two_min_colSupport_rowSupport_compl_log_bdry_of_ev
     exact abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol
       Ω hΩ A B C R hAR hcolB hRB hcolC hRC
 
+/-- **Mixed-dichotomy 2D rectangular-box minimum-volume bound:**
+Whenever `A` satisfies both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`
+(independently along each axis), `(min A.card Aᶜ.card : ℝ) ≤ min(|S|, |R|) * boundary A`. -/
+theorem min_card_le_min_colSupport_rowSupport_mul_boundary_of_dichotomy (A : Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    (min A.card Aᶜ.card : ℝ) ≤ min (S.card : ℝ) (R.card : ℝ) * boundary A := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow A S hAS
+  · rw [min_eq_right hRS]
+    exact min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol A R hAR
+
+/-- **Mixed-dichotomy 2D rectangular-box single-region entropy bound (not an area law):**
+Whenever `A` satisfies both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`,
+`vonNeumannEntropy Ω A ≤ (min(|S|, |R|) * log q) * boundary A` for every unit vector `Ω`. -/
+theorem vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    vonNeumannEntropy Ω A ≤ (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary A := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow Ω hΩ A S hAS
+  · rw [min_eq_right hRS]
+    exact vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol Ω hΩ A R hAR
+
+/-- **Mixed-dichotomy 2D rectangular-box complementary-cut mutual-information bound:**
+Whenever `A` satisfies both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`,
+`mutualInformation Ω A Aᶜ ≤ (2 * min(|S|, |R|) * log q) * boundary A` for every unit vector `Ω`. -/
+theorem mutualInfo_compl_right_le_two_min_colSupport_rowSupport_log_bdry_of_dichotomy {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    mutualInformation Ω A Aᶜ ≤
+      (2 * min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary A := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow
+      Ω hΩ A S hAS
+  · rw [min_eq_right hRS]
+    exact mutualInformation_compl_right_le_two_rowSupport_log_bdry_of_noFullCol_or_everyCol
+      Ω hΩ A R hAR
+
+/-- **Mixed-dichotomy 2D rectangular-box complementary-cut conditional-entropy bound:**
+Whenever `A` satisfies both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`,
+`|conditionalEntropy Ω A Aᶜ| ≤ (min(|S|, |R|) * log q) * boundary A` for every unit vector `Ω`. -/
+theorem abs_condEntropy_compl_right_le_min_colSupport_rowSupport_log_bdry_of_dichotomy {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    |conditionalEntropy Ω A Aᶜ| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary A := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow Ω hΩ A S hAS
+  · rw [min_eq_right hRS]
+    exact abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol Ω hΩ A R hAR
+
+/-- **Mixed-dichotomy 2D rectangular-box negative conditional-entropy bound:**
+For any region `A` (with zero strip or box hypotheses on `A`) and any conditioning region `B`
+satisfying both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`,
+`-conditionalEntropy Ω A B ≤ (min(|S|, |R|) * log q) * boundary B`. -/
+theorem neg_conditionalEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hBS : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S)))
+    (hBR : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R))) :
+    -conditionalEntropy Ω A B ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary B := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow Ω hΩ A B S hBS
+  · rw [min_eq_right hRS]
+    exact neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol Ω hΩ A B R hBR
+
+/-- **Two-region shared-box mixed-dichotomy mutual-information bound:**
+Whenever `A` and `B` each satisfy both the column-strip dichotomy on `S` and the row-strip
+dichotomy on `R`,
+`mutualInformation Ω A B ≤ (min(|S|, |R|) * log q) * (boundary A + boundary B)`. -/
+theorem mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_dichotomy {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hBS : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S)))
+    (hBR : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R))) :
+    mutualInformation Ω A B ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow
+      Ω hΩ A B S hAS hBS
+  · rw [min_eq_right hRS]
+    exact mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol
+      Ω hΩ A B R hAR hBR
+
+/-- **Asymmetric two-region 2D-box dichotomy mutual-information bound:**
+Whenever `A` satisfies the 2D dichotomy for `(SA, RA)` and `B` satisfies it for `(SB, RB)`
+(with independent aspect ratios for `A` and `B`),
+`mutualInformation Ω A B ≤
+  (min(|SA|, |RA|) * log q) * boundary A + (min(|SB|, |RB|) * log q) * boundary B`. -/
+theorem mutualInformation_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L))
+    (SA RA SB RB : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ SA)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ SA)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ RA)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ RA)))
+    (hBS : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ SB)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ SB)))
+    (hBR : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ RB)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ RB))) :
+    mutualInformation Ω A B ≤
+      (min (SA.card : ℝ) (RA.card : ℝ) * Real.log q) * boundary A +
+        (min (SB.card : ℝ) (RB.card : ℝ) * Real.log q) * boundary B := by
+  linarith [mutualInformation_le_add_vonNeumannEntropy Ω hΩ A B,
+    vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy
+      Ω hΩ A SA RA hAS hAR,
+    vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy
+      Ω hΩ B SB RB hBS hBR]
+
+/-- **Asymmetric 4-partition 2D-box dichotomy conditional-mutual-information bound:**
+For disjoint regions `A, B` satisfying the 2D dichotomy for `(SA, RA)` and `(SB, RB)`
+respectively,
+`conditionalMutualInformation Ω A B (A ∪ B)ᶜ ≤
+  (min(|SA|, |RA|) * log q) * boundary A + (min(|SB|, |RB|) * log q) * boundary B`. -/
+theorem condMutualInfo_compl_union_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} (hAB : Disjoint A B)
+    (SA RA SB RB : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ SA)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ SA)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ RA)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ RA)))
+    (hBS : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ SB)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ SB)))
+    (hBR : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ RB)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ RB))) :
+    conditionalMutualInformation Ω A B (A ∪ B)ᶜ ≤
+      (min (SA.card : ℝ) (RA.card : ℝ) * Real.log q) * boundary A +
+        (min (SB.card : ℝ) (RB.card : ℝ) * Real.log q) * boundary B := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hAB]
+  exact mutualInformation_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy
+    Ω hΩ A B SA RA SB RB hAS hAR hBS hBR
+
+/-- **Percolating complement-box two-sided mutual-information bound (`everyLine` right factor):**
+If `A` satisfies both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`, and
+`B` meets every row and every column with `Bᶜ` supported in `R × S`, then
+`|mutualInformation Ω A B| ≤ (min(|S|, |R|) * log q) * (boundary A + boundary B)`. -/
+theorem abs_mutualInformation_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R) :
+    |mutualInformation Ω A B| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_mutualInformation_le_colSupport_compl_log_add_bdry_of_everyRow
+      Ω hΩ A B S hAS hrowB hSB
+  · rw [min_eq_right hRS]
+    exact abs_mutualInformation_le_rowSupport_compl_log_add_bdry_of_everyCol
+      Ω hΩ A B R hAR hcolB hRB
+
+/-- **Proper 2D rectangular-box three-region union mutual-information bound:**
+If `A, B, C` are supported in a proper 2D box `R × S` (`∃ j₀ ∉ S` and `∃ i₀ ∉ R`), then
+`|mutualInformation Ω A (B ∪ C)| ≤
+  (min(|S|, |R|) * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_mutualInfo_union_right_le_min_colSupport_rowSupport_log_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |mutualInformation Ω A (B ∪ C)| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact abs_mutualInfo_union_right_le_colSupport_log_bdry_of_properColStrip
+      Ω hΩ A B C S hproperS hSA hSB hSC
+  · rw [min_eq_right hRS]
+    exact abs_mutualInfo_union_right_le_rowSupport_log_bdry_of_properRowStrip
+      Ω hΩ A B C R hproperR hRA hRB hRC
+
+/-- **One-sided `(3, 2, 2)` 2D-box tripartite-information upper bound under dichotomy and
+percolating conditioner:**
+If `A` and `B` satisfy both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`,
+and `C` meets every row and every column with `Cᶜ` supported in `R × S`, then
+`tripartiteInformation Ω A B C ≤
+  (min(|S|, |R|) * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C)`. -/
+theorem tripartiteInfo_le_min_colSupport_rowSupport_log_bdry_of_everyLine_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hBS : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S)))
+    (hBR : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R)))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    tripartiteInformation Ω A B C ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (3 * boundary A + 2 * boundary B + 2 * boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact tripartiteInfo_le_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond
+      Ω hΩ A B C S hAS hBS hrowC hSC
+  · rw [min_eq_right hRS]
+    exact tripartiteInfo_le_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
+      Ω hΩ A B C R hAR hBR hcolC hRC
+
+/-- **Symmetric factor-of-2 one-sided 2D-box tripartite-information upper bound under dichotomy
+and percolating conditioner:**
+If `A` and `B` satisfy both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`,
+and `C` meets every row and every column with `Cᶜ` supported in `R × S`, then
+`tripartiteInformation Ω A B C ≤
+  2 * (min(|S|, |R|) * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_everyLine_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hBS : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S)))
+    (hBR : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R)))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    tripartiteInformation Ω A B C ≤
+      2 * (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + boundary C) := by
+  rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS
+  · rw [min_eq_left hSR]
+    exact tripartiteInfo_le_two_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond
+      Ω hΩ A B C S hAS hBS hrowC hSC
+  · rw [min_eq_right hRS]
+    exact tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
+      Ω hΩ A B C R hAR hBR hcolC hRC
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -3328,6 +3603,18 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
 #check abs_condMutualInfo_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine_cond
 #check abs_tripartiteInfo_le_two_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+#check min_card_le_min_colSupport_rowSupport_mul_boundary_of_dichotomy
+#check vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy
+#check mutualInfo_compl_right_le_two_min_colSupport_rowSupport_log_bdry_of_dichotomy
+#check abs_condEntropy_compl_right_le_min_colSupport_rowSupport_log_bdry_of_dichotomy
+#check neg_conditionalEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy
+#check mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_dichotomy
+#check mutualInformation_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy
+#check condMutualInfo_compl_union_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy
+#check abs_mutualInformation_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+#check abs_mutualInfo_union_right_le_min_colSupport_rowSupport_log_bdry_of_properBox
+#check tripartiteInfo_le_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
+#check tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -3542,5 +3829,17 @@ assert_pure_kernel abs_conditionalEntropy_le_min_colSupport_rowSupport_compl_log
 assert_pure_kernel vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
 assert_pure_kernel abs_condMutualInfo_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine_cond
 assert_pure_kernel abs_tripartiteInfo_le_two_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+assert_pure_kernel min_card_le_min_colSupport_rowSupport_mul_boundary_of_dichotomy
+assert_pure_kernel vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy
+assert_pure_kernel mutualInfo_compl_right_le_two_min_colSupport_rowSupport_log_bdry_of_dichotomy
+assert_pure_kernel abs_condEntropy_compl_right_le_min_colSupport_rowSupport_log_bdry_of_dichotomy
+assert_pure_kernel neg_conditionalEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy
+assert_pure_kernel mutualInformation_le_min_colSupport_rowSupport_log_add_bdry_of_dichotomy
+assert_pure_kernel mutualInformation_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy
+assert_pure_kernel condMutualInfo_compl_union_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy
+assert_pure_kernel abs_mutualInformation_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+assert_pure_kernel abs_mutualInfo_union_right_le_min_colSupport_rowSupport_log_bdry_of_properBox
+assert_pure_kernel tripartiteInfo_le_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
+assert_pure_kernel tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
