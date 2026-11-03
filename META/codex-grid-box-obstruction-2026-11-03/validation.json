@@ -1,0 +1,117 @@
+{
+  "task": "codex-grid-box-obstruction-2026-11-03",
+  "owner": "Codex box obstruction worker",
+  "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+  "source": "PhysProof/Targets/GridBoxSupportObstruction.lean",
+  "source_sha256": "0a20b371759533e3c60b50a98f8b0cdd0690d850af310bc03038c4496d3c6c04",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Targets.GridBoxSupportObstruction"
+  ],
+  "final_attempt": 2,
+  "final_exit": 0,
+  "jobs": 7413,
+  "leaf_seconds": 1.7,
+  "guards": 3,
+  "explicit_axiom_reports": 2,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_snapshots_and_logs": {
+    "attempt-1.json": {
+      "sha256": "d891440d76c2cb6ba8597d9c68e7db58a7fc74d76c3e611014787bbe8531e21c",
+      "bytes": 464
+    },
+    "attempt-2.json": {
+      "sha256": "1d4e2c67fd09fc17a95b7510d9cfafb40924ad6e6bfff4bcb05b4cbb8ae62ef1",
+      "bytes": 464
+    },
+    "build-attempt-1.log": {
+      "sha256": "2a62fe82e1b0f0c73628c56c0c275d6e59fcbba54bfea179b7bd8d524850bf5f",
+      "bytes": 476766
+    },
+    "build-attempt-2.log": {
+      "sha256": "81abf66569173b250859e4478114fda5b124fa753fa31a40b483695cc66d2847",
+      "bytes": 476230
+    },
+    "report.md": {
+      "sha256": "00f974da20c2737a6d45f52694bb874b39e491805192aa117b97466069ca3685",
+      "bytes": 5713
+    },
+    "source-attempt-1.lean.txt": {
+      "sha256": "92b0b05129463bee1ce03b98afbc876d97fad39e6f679c9b569f63e67487a1a3",
+      "bytes": 7995
+    },
+    "source-attempt-2.lean.txt": {
+      "sha256": "0a20b371759533e3c60b50a98f8b0cdd0690d850af310bc03038c4496d3c6c04",
+      "bytes": 7961
+    }
+  },
+  "manuals": {
+    "AGENTS.md": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+    "DIRECTIVES.md": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+    "docs/AUDIT-PROTOCOL.md": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+    "docs/WITNESS-DEPTH.md": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+    "docs/COORDINATION.md": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+    "docs/ARCHITECTURE.md": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "manual_verification": "Exact hashes match earlier full readings; route selected in actual new worktree before edits.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "setup": {
+    "task": "codex-grid-box-obstruction-2026-11-03",
+    "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+    "reason": "Fresh unrelated geometric obstruction task from fetched origin/main; no unpublished dependency.",
+    "cache_seed": "/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03",
+    "copy": "reflink always under shared seed .lake-build.lock",
+    "separate_representative_inode": true,
+    "lake_symlink": false,
+    "setup_exit": 0,
+    "cache_limitation": "Seed contains older source artifacts; wrapper determines target dependency rebuilds; not independent clean replay."
+  },
+  "cache_check": {
+    "lake_is_symlink": false,
+    "build_is_symlink": false,
+    "sample": ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridState.olean",
+    "separate_inode": true
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex box obstruction worker",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-box-obstruction-2026-11-03",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "LAKE_NO_EMIT": "1"
+  },
+  "reviewers": [
+    {
+      "agent": "/root",
+      "result": "PASS",
+      "source_hash_bound": true,
+      "observed_author_log": true
+    },
+    {
+      "agent": "/root/loop_review",
+      "result": "PASS",
+      "source_hash_bound": true,
+      "observed_author_log": true
+    },
+    {
+      "agent": "/root/half_cut",
+      "result": "PASS",
+      "source_hash_bound": true,
+      "observed_author_log": true
+    }
+  ],
+  "evidence_grade": "Targeted incremental wrapper build and independent source review; no independent clean replay, external kernel, canonical integration, or publication claim."
+}
