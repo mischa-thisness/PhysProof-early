@@ -2165,6 +2165,281 @@ theorem abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond {q : �
   have htri := abs_sub (conditionalEntropy Ω A C) (conditionalEntropy Ω A (B ∪ C))
   linarith
 
+/-- **Pure-kernel lower bound on mutual information via union entropy:**
+Since `vonNeumannEntropy Ω A ≥ 0` and `vonNeumannEntropy Ω B ≥ 0` on normalized states,
+`-mutualInformation Ω A B ≤ vonNeumannEntropy Ω (A ∪ B)`. -/
+theorem neg_mutualInformation_le_vonNeumannEntropy_union {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    -mutualInformation Ω A B ≤ vonNeumannEntropy Ω (A ∪ B) := by
+  unfold mutualInformation
+  linarith [vonNeumannEntropy_nonneg Ω hΩ A, vonNeumannEntropy_nonneg Ω hΩ B]
+
+/-- **Proper-column-strip two-sided mutual-information bound:**
+If `A` and `B` both have column support in a proper column strip `S` (`∃ j₀ : Fin L, j₀ ∉ S`),
+then `|mutualInformation Ω A B| ≤ (|S| * log q) * (boundary A + boundary B)`. -/
+theorem abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S) :
+    |mutualInformation Ω A B| ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  refine abs_le.mpr ⟨?_, ?_⟩
+  · have h1 := (neg_mutualInformation_le_vonNeumannEntropy_union Ω hΩ A B).trans
+      (vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+        Ω hΩ A B S hproper hSA hSB)
+    linarith
+  · have hA := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+      Ω hΩ A S hproper hSA
+    have hB := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+      Ω hΩ B S hproper hSB
+    linarith [mutualInformation_le_add_vonNeumannEntropy Ω hΩ A B]
+
+/-- **Proper-row-strip two-sided mutual-information bound:**
+If `A` and `B` both have row support in a proper row strip `R` (`∃ i₀ : Fin L, i₀ ∉ R`),
+then `|mutualInformation Ω A B| ≤ (|R| * log q) * (boundary A + boundary B)`. -/
+theorem abs_mutualInformation_le_rowSupport_mul_log_add_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R) :
+    |mutualInformation Ω A B| ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  refine abs_le.mpr ⟨?_, ?_⟩
+  · have h1 := (neg_mutualInformation_le_vonNeumannEntropy_union Ω hΩ A B).trans
+      (vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+        Ω hΩ A B R hproper hRA hRB)
+    linarith
+  · have hA := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+      Ω hΩ A R hproper hRA
+    have hB := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+      Ω hΩ B R hproper hRB
+    linarith [mutualInformation_le_add_vonNeumannEntropy Ω hΩ A B]
+
+/-- **Percolating complement-strip two-sided mutual-information bound (columns):**
+If `A` satisfies the two-sided column-strip dichotomy on `S` and `B` meets every row with
+`Bᶜ` column-supported in `S`, then
+`|mutualInformation Ω A B| ≤ (|S| * log q) * (boundary A + boundary B)`. -/
+theorem abs_mutualInformation_le_colSupport_compl_log_add_bdry_of_everyRow {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))
+    (hA : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S) :
+    |mutualInformation Ω A B| ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  refine abs_le.mpr ⟨?_, ?_⟩
+  · have h1 := (neg_mutualInformation_le_vonNeumannEntropy_union Ω hΩ A B).trans
+      (vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+        Ω hΩ A B S hrowB hSB)
+    linarith
+  · exact mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow
+      Ω hΩ A B S hA (Or.inr ⟨hrowB, hSB⟩)
+
+/-- **Percolating complement-strip two-sided mutual-information bound (rows):**
+If `A` satisfies the two-sided row-strip dichotomy on `R` and `B` meets every column with
+`Bᶜ` row-supported in `R`, then
+`|mutualInformation Ω A B| ≤ (|R| * log q) * (boundary A + boundary B)`. -/
+theorem abs_mutualInformation_le_rowSupport_compl_log_add_bdry_of_everyCol {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L))
+    (hA : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R) :
+    |mutualInformation Ω A B| ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  refine abs_le.mpr ⟨?_, ?_⟩
+  · have h1 := (neg_mutualInformation_le_vonNeumannEntropy_union Ω hΩ A B).trans
+      (vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+        Ω hΩ A B R hcolB hRB)
+    linarith
+  · exact mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol
+      Ω hΩ A B R hA (Or.inr ⟨hcolB, hRB⟩)
+
+/-- **Proper-column-strip three-region union mutual-information bound:**
+If `A, B, C` all have column support in a proper column strip `S` (`∃ j₀ : Fin L, j₀ ∉ S`),
+then `|mutualInformation Ω A (B ∪ C)| ≤ (|S| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_mutualInfo_union_right_le_colSupport_log_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S) :
+    |mutualInformation Ω A (B ∪ C)| ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+  have hSBC : ∀ i j : Fin L, (i, j) ∈ B ∪ C → j ∈ S := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hB | hC
+    · exact hSB i j hB
+    · exact hSC i j hC
+  have h1 := abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ A (B ∪ C) S hproper hSA hSBC
+  have hbu : boundary (B ∪ C) ≤ boundary B + boundary C := boundary_union_le B C
+  have hnonneg : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Proper-row-strip three-region union mutual-information bound:**
+If `A, B, C` all have row support in a proper row strip `R` (`∃ i₀ : Fin L, i₀ ∉ R`),
+then `|mutualInformation Ω A (B ∪ C)| ≤ (|R| * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_mutualInfo_union_right_le_rowSupport_log_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |mutualInformation Ω A (B ∪ C)| ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+  have hRBC : ∀ i j : Fin L, (i, j) ∈ B ∪ C → i ∈ R := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hB | hC
+    · exact hRB i j hB
+    · exact hRC i j hC
+  have h1 := abs_mutualInformation_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ A (B ∪ C) R hproper hRA hRBC
+  have hbu : boundary (B ∪ C) ≤ boundary B + boundary C := boundary_union_le B C
+  have hnonneg : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **One-sided tripartite-information upper bound under strip dichotomy and percolating `C` (cols):**
+If `A` and `B` satisfy the two-sided column-strip dichotomy on `S` and `C` meets every row with
+`Cᶜ` column-supported in `S`, then
+`tripartiteInformation Ω A B C ≤
+  (|S| * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C)`. -/
+theorem tripartiteInfo_le_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hA : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hB : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S)))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S) :
+    tripartiteInformation Ω A B C ≤
+      ((S.card : ℝ) * Real.log q) *
+        (3 * boundary A + 2 * boundary B + 2 * boundary C) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation]
+  have hMI := mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow
+    Ω hΩ A B S hA hB
+  have hCMI := (neg_le_abs (conditionalMutualInformation Ω A B C)).trans
+    (abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond
+      Ω hΩ A B C S hrowC hSC)
+  linarith
+
+/-- **One-sided tripartite-information upper bound under strip dichotomy and percolating `C` (rows):**
+If `A` and `B` satisfy the two-sided row-strip dichotomy on `R` and `C` meets every column with
+`Cᶜ` row-supported in `R`, then
+`tripartiteInformation Ω A B C ≤
+  (|R| * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C)`. -/
+theorem tripartiteInfo_le_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hA : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hB : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R)))
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    tripartiteInformation Ω A B C ≤
+      ((R.card : ℝ) * Real.log q) *
+        (3 * boundary A + 2 * boundary B + 2 * boundary C) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation]
+  have hMI := mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol
+    Ω hΩ A B R hA hB
+  have hCMI := (neg_le_abs (conditionalMutualInformation Ω A B C)).trans
+    (abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond
+      Ω hΩ A B C R hcolC hRC)
+  linarith
+
+/-- **Proper-column-strip two-sided tripartite-information bound:**
+If `A, B, C` all have column support in a proper column strip `S` (`∃ j₀ : Fin L, j₀ ∉ S`),
+then `|tripartiteInformation Ω A B C| ≤
+  (|S| * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C)`. -/
+theorem abs_tripartiteInfo_le_colSupport_mul_log_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S) :
+    |tripartiteInformation Ω A B C| ≤
+      ((S.card : ℝ) * Real.log q) *
+        (3 * boundary A + 2 * boundary B + 2 * boundary C) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation]
+  have hMI := abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ A B S hproper hSA hSB
+  have hCMI := abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip
+    Ω hΩ A B C S hproper hSA hSB hSC
+  have htri := abs_sub (mutualInformation Ω A B) (conditionalMutualInformation Ω A B C)
+  linarith
+
+/-- **Proper-row-strip two-sided tripartite-information bound:**
+If `A, B, C` all have row support in a proper row strip `R` (`∃ i₀ : Fin L, i₀ ∉ R`),
+then `|tripartiteInformation Ω A B C| ≤
+  (|R| * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C)`. -/
+theorem abs_tripartiteInfo_le_rowSupport_mul_log_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |tripartiteInformation Ω A B C| ≤
+      ((R.card : ℝ) * Real.log q) *
+        (3 * boundary A + 2 * boundary B + 2 * boundary C) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation]
+  have hMI := abs_mutualInformation_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ A B R hproper hRA hRB
+  have hCMI := abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
+    Ω hΩ A B C R hproper hRA hRB hRC
+  have htri := abs_sub (mutualInformation Ω A B) (conditionalMutualInformation Ω A B C)
+  linarith
+
+/-- **Percolating complement-strip two-sided tripartite-information bound (columns):**
+If `A` satisfies the two-sided column-strip dichotomy on `S`, and `B` and `C` both meet every
+row with `Bᶜ, Cᶜ` column-supported in `S`, then
+`|tripartiteInformation Ω A B C| ≤
+  (|S| * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C)`. -/
+theorem abs_tripartiteInfo_le_colSupport_compl_log_bdry_of_everyRow {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hA : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S)
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S) :
+    |tripartiteInformation Ω A B C| ≤
+      ((S.card : ℝ) * Real.log q) *
+        (3 * boundary A + 2 * boundary B + 2 * boundary C) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation]
+  have hMI := abs_mutualInformation_le_colSupport_compl_log_add_bdry_of_everyRow
+    Ω hΩ A B S hA hrowB hSB
+  have hCMI := abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond
+    Ω hΩ A B C S hrowC hSC
+  have htri := abs_sub (mutualInformation Ω A B) (conditionalMutualInformation Ω A B C)
+  linarith
+
+/-- **Percolating complement-strip two-sided tripartite-information bound (rows):**
+If `A` satisfies the two-sided row-strip dichotomy on `R`, and `B` and `C` both meet every
+column with `Bᶜ, Cᶜ` row-supported in `R`, then
+`|tripartiteInformation Ω A B C| ≤
+  (|R| * log q) * (3 * boundary A + 2 * boundary B + 2 * boundary C)`. -/
+theorem abs_tripartiteInfo_le_rowSupport_compl_log_bdry_of_everyCol {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hA : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R)))
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    |tripartiteInformation Ω A B C| ≤
+      ((R.card : ℝ) * Real.log q) *
+        (3 * boundary A + 2 * boundary B + 2 * boundary C) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation]
+  have hMI := abs_mutualInformation_le_rowSupport_compl_log_add_bdry_of_everyCol
+    Ω hΩ A B R hA hcolB hRB
+  have hCMI := abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond
+    Ω hΩ A B C R hcolC hRC
+  have htri := abs_sub (mutualInformation Ω A B) (conditionalMutualInformation Ω A B C)
+  linarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -2398,6 +2673,19 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
 #check abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond
 #check abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond
+#check neg_mutualInformation_le_vonNeumannEntropy_union
+#check abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip
+#check abs_mutualInformation_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+#check abs_mutualInformation_le_colSupport_compl_log_add_bdry_of_everyRow
+#check abs_mutualInformation_le_rowSupport_compl_log_add_bdry_of_everyCol
+#check abs_mutualInfo_union_right_le_colSupport_log_bdry_of_properColStrip
+#check abs_mutualInfo_union_right_le_rowSupport_log_bdry_of_properRowStrip
+#check tripartiteInfo_le_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond
+#check tripartiteInfo_le_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
+#check abs_tripartiteInfo_le_colSupport_mul_log_bdry_of_properColStrip
+#check abs_tripartiteInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
+#check abs_tripartiteInfo_le_colSupport_compl_log_bdry_of_everyRow
+#check abs_tripartiteInfo_le_rowSupport_compl_log_bdry_of_everyCol
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -2573,5 +2861,18 @@ assert_pure_kernel abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStr
 assert_pure_kernel abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
 assert_pure_kernel abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond
 assert_pure_kernel abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond
+assert_pure_kernel neg_mutualInformation_le_vonNeumannEntropy_union
+assert_pure_kernel abs_mutualInformation_le_colSupport_mul_log_add_bdry_of_properColStrip
+assert_pure_kernel abs_mutualInformation_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+assert_pure_kernel abs_mutualInformation_le_colSupport_compl_log_add_bdry_of_everyRow
+assert_pure_kernel abs_mutualInformation_le_rowSupport_compl_log_add_bdry_of_everyCol
+assert_pure_kernel abs_mutualInfo_union_right_le_colSupport_log_bdry_of_properColStrip
+assert_pure_kernel abs_mutualInfo_union_right_le_rowSupport_log_bdry_of_properRowStrip
+assert_pure_kernel tripartiteInfo_le_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond
+assert_pure_kernel tripartiteInfo_le_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
+assert_pure_kernel abs_tripartiteInfo_le_colSupport_mul_log_bdry_of_properColStrip
+assert_pure_kernel abs_tripartiteInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
+assert_pure_kernel abs_tripartiteInfo_le_colSupport_compl_log_bdry_of_everyRow
+assert_pure_kernel abs_tripartiteInfo_le_rowSupport_compl_log_bdry_of_everyCol
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
