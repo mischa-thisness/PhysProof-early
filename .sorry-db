@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T18:39:46.135859",
+  "generated": "2026-11-02T19:15:20.796105",
   "stats": {
     "total": 9,
     "open": 8,
@@ -28308,9 +28308,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 37,
-      "last_attempt": "2026-10-20T15:21:29.248637",
-      "last_attempt_notes": "[partial] verification:rederivation: s981 R4 re-derivation (unit 1/3): inspected LCQFT.lean:540-625. Confirmed the Nonempty-Sigma conclusion at line 587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while the causal companion haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFTTheory.algebra so commuting subalgebras can be typed.",
+      "attempts": 38,
+      "last_attempt": "2026-11-02T19:21:29.927650",
+      "last_attempt_notes": "[partial] verification:rederivation: s1033 R4 re-derivation (unit 1/1): inspected LCQFT.lean:515-629 and CausalMixin.lean:344-460. Confirmed the Nonempty-Sigma conclusion at LCQFT.lean:587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while haagKastler_is_lcqft_on_minkowski_causal in CausalMixin.lean proves isotony-as-law (canonicalIncl_refl, canonicalIncl_trans, canonicalEmbed_incl), separation-grade locality (spacelikeSeparatedRegions_locMorphism_separated), and causal covariance (canonical_covariance) over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
       "tags": [
         "likely-bug"
       ],
@@ -28582,6 +28582,13 @@
           "result": "partial",
           "reason": "s981 R4 re-derivation (unit 1/3): inspected LCQFT.lean:540-625. Confirmed the Nonempty-Sigma conclusion at line 587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while the causal companion haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFTTheory.algebra so commuting subalgebras can be typed.",
           "timestamp": "2026-10-20T15:21:29.248637"
+        },
+        {
+          "session": 1033,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s1033 R4 re-derivation (unit 1/1): inspected LCQFT.lean:515-629 and CausalMixin.lean:344-460. Confirmed the Nonempty-Sigma conclusion at LCQFT.lean:587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while haagKastler_is_lcqft_on_minkowski_causal in CausalMixin.lean proves isotony-as-law (canonicalIncl_refl, canonicalIncl_trans, canonicalEmbed_incl), separation-grade locality (spacelikeSeparatedRegions_locMorphism_separated), and causal covariance (canonical_covariance) over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
+          "timestamp": "2026-11-02T19:21:29.927650"
         }
       ],
       "proof_kind": "open",
@@ -28591,7 +28598,8 @@
         "PhysProof.LCQFT.CausallyConvexM.placeholder",
         "PhysProof.LCQFT.PreservesOrientationM.placeholder",
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1033
     },
     {
       "attempts": 0,
@@ -38180,9 +38188,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 27,
-      "last_attempt": "2026-11-02T18:23:00.562496",
-      "last_attempt_notes": "[partial] decomposition: Session 1032 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-strip mutual-information and two-sided strip-dichotomy theorems (mutualInformation_compl_right_le_two_colSupport_compl_mul_log_boundary_of_everyRow, mutualInformation_compl_right_le_two_rowSupport_compl_mul_log_boundary_of_everyCol, min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, mutualInformation_compl_right_le_two_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol, and mutualInformation_compl_right_le_two_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol).",
+      "attempts": 28,
+      "last_attempt": "2026-11-02T19:25:47.177740",
+      "last_attempt_notes": "[partial] decomposition: Proved 8 pure-kernel two-region thin-strip, complement-strip, and two-sided strip-dichotomy mutual-information bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1598-1718): mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow, mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol, mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow, mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow, mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol, mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, and mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol. Each theorem passes assert_pure_kernel and bounds two-region mutual information I(A:B) linearly in boundary A and boundary B weighted by strip width |S|*log q (or asymmetric widths |SA|*log q, |SB|*log q) for arbitrary unit vectors in State L q; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38418,6 +38426,14 @@
           "result": "partial",
           "reason": "Session 1032 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-strip mutual-information and two-sided strip-dichotomy theorems (mutualInformation_compl_right_le_two_colSupport_compl_mul_log_boundary_of_everyRow, mutualInformation_compl_right_le_two_rowSupport_compl_mul_log_boundary_of_everyCol, min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, mutualInformation_compl_right_le_two_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol, and mutualInformation_compl_right_le_two_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol).",
           "timestamp": "2026-11-02T18:23:00.562496"
+        },
+        {
+          "session": 1033,
+          "strategy": "decomposition",
+          "result": "partial",
+          "reason": "Proved 8 pure-kernel two-region thin-strip, complement-strip, and two-sided strip-dichotomy mutual-information bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1598-1718): mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow, mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol, mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow, mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow, mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol, mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, and mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol. Each theorem passes assert_pure_kernel and bounds two-region mutual information I(A:B) linearly in boundary A and boundary B weighted by strip width |S|*log q (or asymmetric widths |SA|*log q, |SB|*log q) for arbitrary unit vectors in State L q; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
+          "timestamp": "2026-11-02T19:25:47.177740",
+          "lines_written": 138
         }
       ],
       "proof_kind": "open",
@@ -38425,7 +38441,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1033,
+      "last_real_attempt_session": 1033
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
