@@ -1,0 +1,294 @@
+{
+  "task": "codex-grid-swap-sharpness-2026-11-03",
+  "owner": "Codex swap sharpness worker",
+  "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+  "source": "PhysProof/Targets/GridSwapSharpness.lean",
+  "source_sha256": "cbc45d9e2a0e1b83e010a79ba96ab367098d398a4cfe82068030d11d54222bf6",
+  "final_snapshot_equal": true,
+  "final_log_sha256": "b4ac803da32e02bb5725d682e83a8bd4a0329bde15be0d58f9953f48d13b86b5",
+  "exports": [
+    "swapCut",
+    "swapInput",
+    "swapInput_is_regionProduct",
+    "swapInput_norm",
+    "swapInput_entropy",
+    "swapGate",
+    "swapPairing",
+    "swapGate_prepares_maximalCut",
+    "swapGate_entropy",
+    "swap_selectedCrossing_sharp",
+    "swap_boundary_saturation"
+  ],
+  "public_definitions": 4,
+  "public_theorems": 7,
+  "kernel_guards": 11,
+  "explicit_axiom_reports": 3,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final_attempt": 5,
+  "final_exit": 0,
+  "jobs": 18336,
+  "leaf_seconds": 14,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "replayed_dependency_warning_lines": 663,
+  "distinct_dependency_warning_first_lines": 535,
+  "default_maxHeartbeats": 500000,
+  "local_budget_override": false,
+  "manuals": {
+    "AGENTS.md": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+    "DIRECTIVES.md": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+    "docs/AUDIT-PROTOCOL.md": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+    "docs/WITNESS-DEPTH.md": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+    "docs/COORDINATION.md": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+    "docs/ARCHITECTURE.md": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "manual_verification": "Actual worktree hashes match prior complete readings; selected route verified before source writing.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "setup": {
+    "task": "codex-grid-swap-sharpness-2026-11-03",
+    "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+    "reason": "Fresh unrelated actual SWAP sharpness task from fetched origin/main, no unpublished source dependency.",
+    "cache_seed": "/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03",
+    "copy": "reflink always under shared seed .lake-build.lock",
+    "separate_representative_inode": true,
+    "lake_symlink": false,
+    "setup_exit": 0,
+    "cache_limitation": "Seeded incremental dependencies; wrapper detects source changes; not clean independent replay."
+  },
+  "cache_check": {
+    "lake_is_symlink": false,
+    "build_is_symlink": false,
+    "sample": ".lake/build/lib/lean/PhysProof/Targets/GridCircuitDepthLowerBound.olean",
+    "separate_inode": true
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex swap sharpness worker",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-swap-sharpness-2026-11-03",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "LAKE_NO_EMIT": "1"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "72b7f60b0126d9486f875ead565a23f483e4a7e6a5f4fb29da29d6972027e334",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridSwapSharpness"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-sharpness-2026-11-03",
+      "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+      "started_utc": "2026-11-03T23:15:40Z",
+      "exit_code": 1,
+      "finished_utc": "2026-11-03T23:15:58Z"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "a23a98656952d1ee8821a9dcdce499b617ad53745f78907a01c50437f375430c",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridSwapSharpness"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-sharpness-2026-11-03",
+      "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+      "started_utc": "2026-11-03T23:16:55Z",
+      "exit_code": 1,
+      "finished_utc": "2026-11-03T23:17:27Z"
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "62bee37d1a2986c0baa681f16840ea9f5aee6ef0dede221de24e074ef7faf88a",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridSwapSharpness"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-sharpness-2026-11-03",
+      "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+      "started_utc": "2026-11-03T23:18:58Z",
+      "exit_code": 1,
+      "finished_utc": "2026-11-03T23:19:21Z"
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "321bfafe715250eb4a5e5b10bb94b4b9befa0da5bc5e7e98018d80505182e1e7",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridSwapSharpness"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-sharpness-2026-11-03",
+      "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+      "started_utc": "2026-11-03T23:19:54Z",
+      "exit_code": 0,
+      "finished_utc": "2026-11-03T23:20:14Z"
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "cbc45d9e2a0e1b83e010a79ba96ab367098d398a4cfe82068030d11d54222bf6",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridSwapSharpness"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-sharpness-2026-11-03",
+      "base": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+      "started_utc": "2026-11-03T23:20:53Z",
+      "exit_code": 0,
+      "finished_utc": "2026-11-03T23:21:12Z"
+    }
+  ],
+  "logs": [
+    {
+      "attempt": 1,
+      "raw_log_sha256": "afa9f5a8f5742b6c30e9cca78846b511f9fd1873e5e463c8021e815048beee5a",
+      "raw_log_bytes": 1597339,
+      "log": "build-attempt-1.log.gz",
+      "compressed_sha256": "d90596c9c34480bfb41806a10f1322bce0676905426afcf0d354654510761c63",
+      "compressed_bytes": 180718
+    },
+    {
+      "attempt": 2,
+      "raw_log_sha256": "e2ee6bdb5d9f3d92295ebfbe714c7a6937a0da8b0dbcad729fd1207a45fdc015",
+      "raw_log_bytes": 1592970,
+      "log": "build-attempt-2.log.gz",
+      "compressed_sha256": "f62331a4dbb8a47848333756d5e769bd759f6d54807d48ee688a041f1ac8b3b7",
+      "compressed_bytes": 180879
+    },
+    {
+      "attempt": 3,
+      "raw_log_sha256": "7b5d997f47c8cdf0dca06321a8f08396214d71dabca73564e20ca1222c8b2c62",
+      "raw_log_bytes": 1590124,
+      "log": "build-attempt-3.log.gz",
+      "compressed_sha256": "64fbf6ac9f1c8ff0fea0cf3361d60b25a57f9243618964b6561f83fcb398b796",
+      "compressed_bytes": 180301
+    },
+    {
+      "attempt": 4,
+      "raw_log_sha256": "48f3c58411a4f05a3cd9508f6bd894305f7afcecf681d0f0ed74f891bce5c7a3",
+      "raw_log_bytes": 1589811,
+      "log": "build-attempt-4.log.gz",
+      "compressed_sha256": "ec2af748a1a9504a4c69370a34a3d33c42e5de140d3f57d3d153bc7c77511cb3",
+      "compressed_bytes": 180350
+    },
+    {
+      "attempt": 5,
+      "raw_log_sha256": "b4ac803da32e02bb5725d682e83a8bd4a0329bde15be0d58f9953f48d13b86b5",
+      "raw_log_bytes": 1590363,
+      "log": "build-attempt-5.log"
+    }
+  ],
+  "reviewers": [
+    {
+      "agent": "/root",
+      "result": "PASS",
+      "final_source_hash_bound": true,
+      "observed_author_final_log": true
+    },
+    {
+      "agent": "/root/half_cut",
+      "result": "PASS",
+      "final_source_hash_bound": true,
+      "observed_author_final_log": true
+    },
+    {
+      "agent": "/root/loop_review",
+      "result": "PASS",
+      "final_source_hash_bound": true,
+      "observed_author_final_log": true
+    }
+  ],
+  "evidence_grade": "Targeted incremental wrapper and source review with observed author log, not independent clean replay, external kernel validation, integration, or publication.",
+  "retained_files": {
+    "attempt-1.json": {
+      "sha256": "8b7620cf57f603c1fd591f5e02215704d2932ad619e3958d655fdb1f872731b3",
+      "bytes": 455
+    },
+    "attempt-2.json": {
+      "sha256": "5c36306635a456b86933b5b6ed91ad553c421dd79b764be577ca4aaa493772e3",
+      "bytes": 455
+    },
+    "attempt-3.json": {
+      "sha256": "d3204d28ea0a642bfe5f0454136feff522654036ca9c0dd1e3c9ee7066618d3c",
+      "bytes": 455
+    },
+    "attempt-4.json": {
+      "sha256": "ea1488e89623d5cf1ec1d2735403d959441968f2fffdff6e52e467d0e5d47602",
+      "bytes": 455
+    },
+    "attempt-5.json": {
+      "sha256": "e59248d5acbb416b93f2386d070f1882311627b8e5be4c2b2d523fb83db43b8f",
+      "bytes": 455
+    },
+    "build-attempt-1.log.gz": {
+      "sha256": "d90596c9c34480bfb41806a10f1322bce0676905426afcf0d354654510761c63",
+      "bytes": 180718
+    },
+    "build-attempt-2.log.gz": {
+      "sha256": "f62331a4dbb8a47848333756d5e769bd759f6d54807d48ee688a041f1ac8b3b7",
+      "bytes": 180879
+    },
+    "build-attempt-3.log.gz": {
+      "sha256": "64fbf6ac9f1c8ff0fea0cf3361d60b25a57f9243618964b6561f83fcb398b796",
+      "bytes": 180301
+    },
+    "build-attempt-4.log.gz": {
+      "sha256": "ec2af748a1a9504a4c69370a34a3d33c42e5de140d3f57d3d153bc7c77511cb3",
+      "bytes": 180350
+    },
+    "build-attempt-5.log": {
+      "sha256": "b4ac803da32e02bb5725d682e83a8bd4a0329bde15be0d58f9953f48d13b86b5",
+      "bytes": 1590363
+    },
+    "log-hashes.json": {
+      "sha256": "eea88fb59906796b1436c46d1ee2abe0ba01d6e4787581dc8ce8af67eb57e50a",
+      "bytes": 1415
+    },
+    "report.md": {
+      "sha256": "fd353a5dce28202abe27aaf83c84b7c8d5eb69c25ae7cee72d880c44a067a7fc",
+      "bytes": 8356
+    },
+    "setup.json": {
+      "sha256": "2c4fd06c36368ac9a55be53bf12f1a3cc87eeff3be221faaa87f41ca5ecb7ce2",
+      "bytes": 588
+    },
+    "source-attempt-1.lean.txt": {
+      "sha256": "72b7f60b0126d9486f875ead565a23f483e4a7e6a5f4fb29da29d6972027e334",
+      "bytes": 10337
+    },
+    "source-attempt-2.lean.txt": {
+      "sha256": "a23a98656952d1ee8821a9dcdce499b617ad53745f78907a01c50437f375430c",
+      "bytes": 10800
+    },
+    "source-attempt-3.lean.txt": {
+      "sha256": "62bee37d1a2986c0baa681f16840ea9f5aee6ef0dede221de24e074ef7faf88a",
+      "bytes": 11927
+    },
+    "source-attempt-4.lean.txt": {
+      "sha256": "321bfafe715250eb4a5e5b10bb94b4b9befa0da5bc5e7e98018d80505182e1e7",
+      "bytes": 11934
+    },
+    "source-attempt-5.lean.txt": {
+      "sha256": "cbc45d9e2a0e1b83e010a79ba96ab367098d398a4cfe82068030d11d54222bf6",
+      "bytes": 11880
+    }
+  },
+  "whitespace_check": {
+    "raw_final_log_trailing_whitespace_lines": 12,
+    "raw_log_preserved_exactly": true,
+    "authored_files_clean": true
+  }
+}
