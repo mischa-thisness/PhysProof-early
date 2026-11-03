@@ -1,0 +1,157 @@
+{
+  "task": "codex-grid-locality-witness-2026-11-03",
+  "author": "Codex locality worker",
+  "created_utc": "2026-11-03T21:34:43.608667+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-locality-witness-2026-11-03",
+  "branch": "codex/grid-locality-witness-2026-11-03",
+  "session": null,
+  "source_base": "446410fe901071f1c68048c31e922e8ce52f6a1c",
+  "base_reason": "Fresh fetched origin/main at parent setup; independent from unpublished parent-Hamiltonian task.",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/GridLocalityWitness.lean",
+    "META/codex-grid-locality-witness-2026-11-03/"
+  ],
+  "source": {
+    "path": "PhysProof/Physics/Quantum/GridLocalityWitness.lean",
+    "sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_sha": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "quantumInfo_sha": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex locality worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-locality-witness-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridLocalityWitness",
+    "attempt": 5,
+    "exit": 0,
+    "jobs": 18306,
+    "target_seconds": 2.8,
+    "own_diagnostics": [],
+    "log": "build-attempt-5.log.gz",
+    "raw_log_sha256": "a8f21a1e8d72d887bce53580622b332622172a3d1bb2a610f8363b299c6be7ce",
+    "storage_sha256": "3d51f157678280eb70f18c6f769fe530b37b84b504e84fbaecb19b49495cc2fe",
+    "cache": "Private writable stable-seed reflink; targeted incremental local wrapper, not independent clean build",
+    "guards": [
+      "SupportedOn.apply_eq_zero_of_ne",
+      "IsGridHamiltonian.apply_eq_zero_of_nonadjacent_changes",
+      "oppositeCornerBell",
+      "oppositeCornerBell_norm",
+      "cornerZeroConfiguration",
+      "cornerFlipConfiguration",
+      "cornerConfigurations_ne",
+      "oppositeCornerBell_zero_amplitude",
+      "oppositeCornerBell_flip_amplitude",
+      "oppositeCornerBell_eq_superposition",
+      "oppositeCornerBell_parent_entry",
+      "oppositeCornerBell_parent_not_grid",
+      "oppositeCornerBell_entropy"
+    ],
+    "explicit_axiom_reports": 3,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_olean_sha256": "03614cd2fd9239570dde387153cba13181ebe55999a1fde4ce4cca4336a11e86"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "source_snapshot": "attempt-1.source.lean.txt",
+      "source_sha256": "e3554a2d255aada517313e3b30ce9992fe29234262546a200a3c9c4600f81cb3",
+      "log": "build-attempt-1.log.gz",
+      "log_sha256": "9388a241e0b3803075253c14b1f247302571b913a66890aa5f2a64ac60c39ba7",
+      "log_storage_sha256": "36bf3e66309e0f8c0b443c0172d6069e8c90e87318517908c460c404e191a19b",
+      "exit": 1
+    },
+    {
+      "number": 2,
+      "source_snapshot": "attempt-2.source.lean.txt",
+      "source_sha256": "500c23f974c83894d87eab35f1722944e2697cf619314e97a8d3a02b38d2920e",
+      "log": "build-attempt-2.log.gz",
+      "log_sha256": "cccd6e893734ce79052bcbf3c0a148d2a7de94e295d07ce7d64004436220a2f9",
+      "log_storage_sha256": "fc7e06c8c8f0f6dd63339b8d8b69d62f8a6d10120b504dd0b2a1e44877fa7418",
+      "exit": 1
+    },
+    {
+      "number": 3,
+      "source_snapshot": "attempt-3.source.lean.txt",
+      "source_sha256": "7c6a92102b966ea3667adfca169a2cbbb8a57cf96c4cba8a045f3d841d1591dd",
+      "log": "build-attempt-3.log.gz",
+      "log_sha256": "99fc1247be7aaee40065752cb4b664337b5e69a10193fb3e8ccf988ad218ddff",
+      "log_storage_sha256": "eec4a0dc5d77df68702c84bd1d4949479e026eb18bae40e0c702da4bd45142da",
+      "exit": 1
+    },
+    {
+      "number": 4,
+      "source_snapshot": "attempt-4.source.lean.txt",
+      "source_sha256": "47d9a67cf13ef653a577c59740e63176edb467d7163c6e3155a8afad364e5cae",
+      "log": "build-attempt-4.log.gz",
+      "log_sha256": "99bc3e7a6a15990e8d36225b4b93f639ca283582a9acbee16600b8ee5bded2cf",
+      "log_storage_sha256": "9c78f3fafd1085e9ba76e605ffc0d1c9490fac33ac4d73a05d7dfbb46bbe1b6d",
+      "exit": 0
+    },
+    {
+      "number": 5,
+      "source_snapshot": "attempt-5.source.lean.txt",
+      "source_sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+      "log": "build-attempt-5.log.gz",
+      "log_sha256": "a8f21a1e8d72d887bce53580622b332622172a3d1bb2a610f8363b299c6be7ce",
+      "log_storage_sha256": "3d51f157678280eb70f18c6f769fe530b37b84b504e84fbaecb19b49495cc2fe",
+      "exit": 0
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "Parent Codex coordinator",
+      "summary": "Complete final changed proof region and first/final diff checked. Actual amplitudes and finite coordinate support classification give the full vector identity, including all zero coefficients. Original obstruction and local-product controls remain sound. Observed exact final successful log.",
+      "source_sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+      "result": "PASS",
+      "findings": [],
+      "evidence_grade": "Independent source review plus observed author targeted local build; not independent clean replay, integration or publication."
+    },
+    {
+      "reviewer": "Independent Codex worker /root/maximal_cut",
+      "summary": "Final bytes equal attempt5 snapshot; reviewed final diff. Actual two-term superposition follows from amplitudes and four coordinates. SupportedOn forces the local zero entry, whereas raw parent entry is -1/2. Comparison class is inhabited. Particular-parent-only scope is correct; observed final author log, inherited dependency header warning retained.",
+      "source_sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+      "result": "PASS",
+      "findings": [],
+      "evidence_grade": "Independent source review plus observed author targeted local build; not independent clean replay, integration or publication."
+    },
+    {
+      "reviewer": "Independent Codex worker /root/half_cut",
+      "summary": "Read complete final source and exact superposition bridge. Exterior zero and equal diagonal bits exhaust exactly the two configurations. No normalization/support premise is assumed. Actual normalized Bell state, all-J no-decomposition, and endpoint entropy substantive; local controls meaningful; observed final successful author log.",
+      "source_sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+      "result": "PASS",
+      "findings": [],
+      "evidence_grade": "Independent source review plus observed author targeted local build; not independent clean replay, integration or publication."
+    }
+  ],
+  "controls": [
+    "Actual local product Hamiltonian satisfies IsGridHamiltonian 1",
+    "Same local Hamiltonian has zero at the forbidden entry",
+    "Constructed opposite-corner Bell state has norm1 and strictly positive endpoint entropy"
+  ],
+  "formal_scope": [
+    "SupportedOn implies zero entry for a basis-label change outside support",
+    "Any actual IsGridHamiltonian has zero entry between configurations changing at two distinct nonadjacent sites",
+    "Actual normalized L2 q2 opposite-corner MES with pure-zero spectators",
+    "Exact full-vector superposition and both amplitudes",
+    "Raw projector-complement parent entry equals -1/2 and admits no IsGridHamiltonian decomposition for any real J",
+    "Actual single-endpoint entropy equals log2"
+  ],
+  "limits": [
+    "Graph distance two, not an asymptotic family",
+    "Only this particular parent matrix is excluded; no theorem about every alternative parent",
+    "No gap theorem in this leaf; independent generic parent construction composes definitionally later",
+    "No edits to original UniformAreaLaw, dependencies, root imports, canonical state, or lifecycle",
+    "No independent clean replay, external kernel verification, integration or publication by this worker"
+  ],
+  "source_commit": {
+    "sha": "616cc401826e1ea15f7d9c6d79675da7ac11969b",
+    "signature": "G",
+    "paths": [
+      "PhysProof/Physics/Quantum/GridLocalityWitness.lean"
+    ],
+    "normal_hooks": "PASS; generated catalogue drift warning only, without modifying the catalogue"
+  }
+}
