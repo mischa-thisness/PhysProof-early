@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot": "META/codex-grid-bell-gap-stability-2026-11-03/source-attempt-1.lean.txt",
+      "source_sha256": "51967686827d6b5b3120334e5dd43154a96c74c6e405e69df1c85af72937136c",
+      "wrapper_exit_code": 1,
+      "exit_code_sidecar": "META/codex-grid-bell-gap-stability-2026-11-03/build-attempt-1.exit",
+      "exit_sidecar_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "log": "META/codex-grid-bell-gap-stability-2026-11-03/build-attempt-1.log.gz",
+      "log_encoding": "gzip (lossless, mtime=0)",
+      "uncompressed_log_sha256": "a41c239fface84340deb7e8f52727b93c1372375a032a7fcb45e3ccd90184d75",
+      "stored_log_sha256": "6b45f62a4291c532d530cee1fdd2961ac439abab72d4cda1eff025ee4a37f13b",
+      "uncompressed_bytes": 1551542,
+      "stored_bytes": 176268,
+      "result": "failed concrete control elaboration",
+      "detail": "All seven named theorem proofs and guards elaborated, but the file failed two concrete 1/33 controls: simpa did not normalize 16*2+1 to 33. Zero-gap control also emitted unnecessary-simpa/unreachable-tactic warnings. No named theorem statement or proof was weakened."
+    },
+    {
+      "attempt": 2,
+      "source_snapshot": "META/codex-grid-bell-gap-stability-2026-11-03/source-attempt-2.lean.txt",
+      "source_sha256": "a2c45ce47f40176634589884f56f01bddce95d5e99820b179fa8967b691bcd37",
+      "wrapper_exit_code": 1,
+      "exit_code_sidecar": "META/codex-grid-bell-gap-stability-2026-11-03/build-attempt-2.exit",
+      "exit_sidecar_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "log": "META/codex-grid-bell-gap-stability-2026-11-03/build-attempt-2.log.gz",
+      "log_encoding": "gzip (lossless, mtime=0)",
+      "uncompressed_log_sha256": "2211fad5ac2d8f2e3dc220a49582924e57bd7c96c75cb9e870283a02ae3229cf",
+      "stored_log_sha256": "831cbc880db776b2a8b8ce25c66db308626cf3c0d43bf444d55ea20ae4671e83",
+      "uncompressed_bytes": 1550354,
+      "stored_bytes": 176030,
+      "result": "failed concrete control elaboration",
+      "detail": "The two 1/33 controls passed after explicit norm_num. The file still failed the zero-gap control because add_zero was simplified in its hypothesis but not its target. All named exports and guards passed; the package as a whole did not."
+    },
+    {
+      "attempt": 3,
+      "source_snapshot": "META/codex-grid-bell-gap-stability-2026-11-03/source-attempt-3.lean.txt",
+      "source_sha256": "27915e1e2169e2124ecb1380da3566b5f89b2c6ba3f812663550454a1a0d7979",
+      "wrapper_exit_code": 0,
+      "exit_code_sidecar": "META/codex-grid-bell-gap-stability-2026-11-03/build-attempt-3.exit",
+      "exit_sidecar_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log": "META/codex-grid-bell-gap-stability-2026-11-03/build-attempt-3.log.gz",
+      "log_encoding": "gzip (lossless, mtime=0)",
+      "uncompressed_log_sha256": "3915a240480b45f14b5f765252e78634450e38490203072db028a7b8b8b7bd9a",
+      "stored_log_sha256": "aa4fa68a2095b0dc59342a381f84acebd1bf2225a20ea351a2e0dd68c339fc3a",
+      "uncompressed_bytes": 1550502,
+      "stored_bytes": 175888,
+      "result": "passed targeted local build",
+      "detail": "Complete target passed: 18,316 jobs, leaf4.2s, zero own diagnostics, seven pure-kernel guards and three explicit standard-trio reports. Only the zero-gap control normalization changed from attempt2."
+    }
+  ]
+}

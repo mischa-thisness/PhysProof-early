@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "reviewer": "Codex parent coordinator (/root)",
+      "source_sha256": "27915e1e2169e2124ecb1380da3566b5f89b2c6ba3f812663550454a1a0d7979",
+      "verdict": "PASS",
+      "findings": [],
+      "scope": "Complete mathematical source review, final source/diff inspection, and direct observation of final author wrapper log.",
+      "assessment": "Normalized expectation variation, actual minus overlap and local energy identity give the nonnegative-gap quadratic bound; the two distance cases and strict denominator positivity are correct. Four vertices plus four forward edges give opNorm<=8J, with J>=0 derived. Exact-eigenvector/fixed-parameter/vector-norm scope and zero-gap plus actual adjacent Bell controls are sound.",
+      "limits": "No independent compiler replay, clean build, external-kernel acceptance, integration or publication verification."
+    },
+    {
+      "reviewer": "Codex locality/Bell-layer author (/root/loop_review)",
+      "source_sha256": "27915e1e2169e2124ecb1380da3566b5f89b2c6ba3f812663550454a1a0d7979",
+      "verdict": "PASS",
+      "findings": [],
+      "scope": "Complete mathematical source review, final source/diff inspection, and direct observation of final author wrapper log.",
+      "assessment": "Normalized expectation variation, actual minus overlap and local energy identity give the nonnegative-gap quadratic bound; the two distance cases and strict denominator positivity are correct. Four vertices plus four forward edges give opNorm<=8J, with J>=0 derived. Exact-eigenvector/fixed-parameter/vector-norm scope and zero-gap plus actual adjacent Bell controls are sound.",
+      "limits": "No independent compiler replay, clean build, external-kernel acceptance, integration or publication verification."
+    },
+    {
+      "reviewer": "Codex global-parent/layer-ground author (/root/maximal_cut)",
+      "source_sha256": "27915e1e2169e2124ecb1380da3566b5f89b2c6ba3f812663550454a1a0d7979",
+      "verdict": "PASS",
+      "findings": [],
+      "scope": "Complete mathematical source review, final source/diff inspection, and direct observation of final author wrapper log.",
+      "assessment": "Normalized expectation variation, actual minus overlap and local energy identity give the nonnegative-gap quadratic bound; the two distance cases and strict denominator positivity are correct. Four vertices plus four forward edges give opNorm<=8J, with J>=0 derived. Exact-eigenvector/fixed-parameter/vector-norm scope and zero-gap plus actual adjacent Bell controls are sound.",
+      "limits": "No independent compiler replay, clean build, external-kernel acceptance, integration or publication verification."
+    }
+  ]
+}
