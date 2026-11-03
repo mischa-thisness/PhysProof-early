@@ -1,0 +1,49 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "03fcef643e8deb368c4d5b2e728370d1310f42db85adc22691c4797c6780ef59",
+      "log": "build-attempt-1.log.gz",
+      "log_original_sha256": "88e02ae4426228432e84ae53b87d0a41565376f5fad03c50c8895d352ad36308",
+      "exit_file": "build-attempt-1.exit",
+      "actual_exit_code": 1,
+      "status": "failed elaboration, not a validated package",
+      "compression": "gzip, mtime=0",
+      "log_stored_sha256": "b7e761e909f786ec255c143b71aa99009be0900fad6955c900115d75d037e368",
+      "log_original_bytes": 1738934,
+      "log_stored_bytes": 192578,
+      "roundtrip_byte_identical": true
+    },
+    {
+      "attempt": 2,
+      "source_snapshot": "source-attempt-2.lean.txt",
+      "source_sha256": "5661a69446c56de4716c2a72544e0348a7aa86fec1ea578b50660a22ccefee45",
+      "log": "build-attempt-2.log.gz",
+      "log_original_sha256": "6aa237eb64f59c054a0b7aa7ab723619c8bd08c034fa74a89610afb0906815ba",
+      "exit_file": "build-attempt-2.exit",
+      "actual_exit_code": 1,
+      "status": "failed elaboration, not a validated package",
+      "compression": "gzip, mtime=0",
+      "log_stored_sha256": "d6fe2f134d55c8e57213faa076ecc4bbe6413665e33c3f572efcf4aac4dba565",
+      "log_original_bytes": 1733210,
+      "log_stored_bytes": 191972,
+      "roundtrip_byte_identical": true
+    },
+    {
+      "attempt": 3,
+      "source_snapshot": "source-attempt-3.lean.txt",
+      "source_sha256": "baee209444b2cc711a4a9a0686ba005fbbdd229860b1aeabcc1ba55488a8bdec",
+      "log": "build-attempt-3.log.gz",
+      "log_original_sha256": "72e4deaf51ab4b87b2f80d8b210d232d91be1b68e9c1dd951f81e46ebfa21964",
+      "exit_file": "build-attempt-3.exit",
+      "actual_exit_code": 0,
+      "status": "validated",
+      "compression": "gzip, mtime=0",
+      "log_stored_sha256": "0476c8ba1014f24abb768516eb26840161960624abe3806bc24c7d965a6c073d",
+      "log_original_bytes": 1729666,
+      "log_stored_bytes": 191306,
+      "roundtrip_byte_identical": true
+    }
+  ]
+}

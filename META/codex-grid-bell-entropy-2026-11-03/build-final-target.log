@@ -1,0 +1,36 @@
+ℹ [18373/18374] Built PhysProof.Targets.GridBellLayerEntropy (3.0s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/PhysProof/Targets/GridBellLayerEntropy.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridBellLayerEntropy.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridBellLayerEntropy.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/build/ir/PhysProof/Targets/GridBellLayerEntropy.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-bell-entropy-2026-11-03/.lake/build/ir/PhysProof/Targets/GridBellLayerEntropy.setup.json --json
+info: PhysProof/Targets/GridBellLayerEntropy.lean:236:0: PhysProof.GridAreaLaw.bellLayerState_entropy_cons {L : ℕ} (e : Edge L) (es : List (Edge L))
+  (hd : List.Pairwise (fun e f ↦ Disjoint (EdgeSites e) (EdgeSites f)) (e :: es)) (A : Finset (Vertex L)) :
+  vonNeumannEntropy (bellLayerState (e :: es) hd) A =
+    vonNeumannEntropy (bellLayerState es ⋯) A + if Crosses e A then Real.log 2 else 0
+info: PhysProof/Targets/GridBellLayerEntropy.lean:237:0: PhysProof.GridAreaLaw.bellLayerState_entropy_eq_crossingCount {L : ℕ} (es : List (Edge L))
+  (hd : List.Pairwise (fun e f ↦ Disjoint (EdgeSites e) (EdgeSites f)) es) (A : Finset (Vertex L)) :
+  vonNeumannEntropy (bellLayerState es hd) A = Real.log 2 * ↑(edgeCrossingCount (bellEdgeLayer es hd).gates A)
+info: PhysProof/Targets/GridBellLayerEntropy.lean:238:0: PhysProof.GridAreaLaw.bellLayerState_entropy_le_boundary {L : ℕ} (es : List (Edge L))
+  (hd : List.Pairwise (fun e f ↦ Disjoint (EdgeSites e) (EdgeSites f)) es) (A : Finset (Vertex L)) :
+  vonNeumannEntropy (bellLayerState es hd) A ≤ Real.log 2 * boundary A
+info: PhysProof/Targets/GridBellLayerEntropy.lean:239:0: PhysProof.GridAreaLaw.bellLayerState_local_ground_exact_entropy {L : ℕ} (es : List (Edge L))
+  (hd : List.Pairwise (fun e f ↦ Disjoint (EdgeSites e) (EdgeSites f)) es) :
+  IsGridHamiltonian 2 (layerDressedOnsite (bellEdgeLayer es hd) fun x ↦ 0)
+      (layerDressedInteraction (bellEdgeLayer es hd) fun x ↦ 0) ∧
+    UniqueGround
+        (Hamiltonian (layerDressedOnsite (bellEdgeLayer es hd) fun x ↦ 0)
+          (layerDressedInteraction (bellEdgeLayer es hd) fun x ↦ 0))
+        (bellLayerState es hd) 0 ∧
+      FullSystemGap
+          (Hamiltonian (layerDressedOnsite (bellEdgeLayer es hd) fun x ↦ 0)
+            (layerDressedInteraction (bellEdgeLayer es hd) fun x ↦ 0))
+          (bellLayerState es hd) 0 1 ∧
+        ∀ (A : Finset (Vertex L)),
+          vonNeumannEntropy (bellLayerState es hd) A = Real.log 2 * ↑(edgeCrossingCount (bellEdgeLayer es hd).gates A) ∧
+            vonNeumannEntropy (bellLayerState es hd) A ≤ Real.log 2 * boundary A
+info: PhysProof/Targets/GridBellLayerEntropy.lean:244:0: 'PhysProof.GridAreaLaw.bellLayerState_entropy_eq_crossingCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridBellLayerEntropy.lean:245:0: 'PhysProof.GridAreaLaw.bellLayerState_entropy_le_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridBellLayerEntropy.lean:246:0: 'PhysProof.GridAreaLaw.bellLayerState_local_ground_exact_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18374/18374] Ran PhysProof.Targets.GridBellLayerEntropy:irArts
+Build completed successfully (18374 jobs).
