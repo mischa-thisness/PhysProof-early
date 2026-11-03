@@ -1,0 +1,22 @@
+ℹ [18339/18340] Built PhysProof.Physics.Quantum.GridPureRegion (8.6s)
+info: PhysProof/Physics/Quantum/GridPureRegion.lean:303:0: PhysProof.GridQuantumState.regionPartitionEquiv {L q : ℕ} (S T U : Finset (Vertex L)) (hST : Disjoint S T)
+  (hU : S ∪ T = U) : RegionConfiguration q S × RegionConfiguration q T ≃ RegionConfiguration q U
+info: PhysProof/Physics/Quantum/GridPureRegion.lean:304:0: PhysProof.GridQuantumState.cutRegionEquiv {L q : ℕ} (A E : Finset (Vertex L)) :
+  RegionConfiguration q (A ∩ E) × RegionConfiguration q (A \ E) ≃ RegionConfiguration q A
+info: PhysProof/Physics/Quantum/GridPureRegion.lean:305:0: PhysProof.GridQuantumState.reducedMState_eq_prod_of_pure_region {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A E : Finset (Vertex L)) (ψ : Ket (RegionConfiguration q E)) (hE : reducedMState Ω hΩ E = MState.pure ψ) :
+  (reducedMState Ω hΩ A).relabel (cutRegionEquiv A E) = reducedMState Ω hΩ (A ∩ E) ⊗ᴹ reducedMState Ω hΩ (A \ E)
+info: PhysProof/Physics/Quantum/GridPureRegion.lean:306:0: PhysProof.GridQuantumState.vonNeumannEntropy_eq_add_of_pure_region {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A E : Finset (Vertex L)) (ψ : Ket (RegionConfiguration q E)) (hE : reducedMState Ω hΩ E = MState.pure ψ) :
+  vonNeumannEntropy Ω A = vonNeumannEntropy Ω (A ∩ E) + vonNeumannEntropy Ω (A \ E)
+info: PhysProof/Physics/Quantum/GridPureRegion.lean:313:0: 'PhysProof.GridQuantumState.reducedMState_partition_traceRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridPureRegion.lean:314:0: 'PhysProof.GridQuantumState.reducedMState_eq_prod_of_pure_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridPureRegion.lean:315:0: 'PhysProof.GridQuantumState.vonNeumannEntropy_eq_add_of_pure_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18340/18340] Ran PhysProof.Physics.Quantum.GridPureRegion:irArts
+Build completed successfully (18340 jobs).

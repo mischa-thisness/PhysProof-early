@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-pure-region-2026-11-03",
+  "identity": {
+    "agent": "Codex grid pure region worker",
+    "investigation_id": "codex-grid-pure-region-2026-11-03",
+    "coordination_role": "worker",
+    "session_id": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "base_commit": "5352f251154e4e2d595e89b127e433dd8b715499",
+  "base_reason": "Parent explicitly assigned the exact reviewed, signed, pushed and registry-submitted PureMarginal predecessor because this leaf consumes its pure-region factorization and crossed partial-trace APIs. No dependency files edited; no additional merge.",
+  "source": "PhysProof/Physics/Quantum/GridPureRegion.lean",
+  "source_sha256": "cc7944b1665c9c1f81ea15eec809c4b73cf093675d0d37146fae44250e879498",
+  "source_commit": "15d3383f6d5561d7c670dbeccef99b99a975a571",
+  "exports": [
+    "PhysProof.GridQuantumState.regionPartitionEquiv",
+    "PhysProof.GridQuantumState.reducedMState_partition_traceRight",
+    "PhysProof.GridQuantumState.reducedMState_partition_traceLeft",
+    "PhysProof.GridQuantumState.cutRegionEquiv",
+    "PhysProof.GridQuantumState.reducedMState_eq_prod_of_pure_region",
+    "PhysProof.GridQuantumState.vonNeumannEntropy_eq_add_of_pure_region"
+  ],
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex grid pure region worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-pure-region-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridPureRegion",
+  "final_attempt": 3,
+  "final_exit_code": 0,
+  "jobs": 18340,
+  "leaf_seconds": 8.6,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "guard_count": 6,
+  "printed_axioms": {
+    "reducedMState_partition_traceRight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reducedMState_eq_prod_of_pure_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "vonNeumannEntropy_eq_add_of_pure_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "rev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "inputRev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+    },
+    {
+      "name": "mathlib",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "inputRev": "v4.36.0-rc2",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ],
+  "imports_and_reading_receipt": "imports-and-reading.json",
+  "cache": {
+    "setup": "Parent reported private reflink seed under completed PureMarginal shared lock, separate inode/no symlink verified and setup-worktree passed.",
+    "limitations": "Incremental wrapper reused dependency artifacts. Historical dependency warnings/admissions and paths in replayed diagnostics are retained in full logs. Named export closures passed transitive guards."
+  },
+  "source_commit_hooks": {
+    "exit_code": 0,
+    "signature_status": "G",
+    "output": "source-commit.log",
+    "advisories": [
+      "Catalogue drift for the new module reported by sorry-db-guard; source worktree catalogue not modified. Canonical refresh belongs to integrator."
+    ],
+    "bypass_used": false
+  },
+  "evidence_grade": "Author targeted local incremental build plus independent source reviews; no independent clean replay, external kernel replay, full integration build, integration or publication claimed.",
+  "integration": {
+    "root_import_added": false,
+    "parent_submission_pending": true,
+    "remaining": "Parent verifies and submits fixed worker tip; integrator handles root import, full integration build and publication."
+  }
+}

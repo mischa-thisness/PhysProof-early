@@ -1,0 +1,35 @@
+[
+  {
+    "attempt": 1,
+    "source_snapshot": "source-attempt-1.lean.txt",
+    "source_sha256": "07c3125153675228593dfd97a871ce48baef8784b3451af7433e1eaecb9a2871",
+    "log": "build-attempt-1.log.gz",
+    "uncompressed_log_sha256": "87845af2f1d12d6e95f5e6326284b04817011f717a583aa0c8442b19c6be72a5",
+    "stored_log_sha256": "2722dd7b92a03cd8e8e06affcc393664f66cfe80ab21386e4fbf340f78e225c7",
+    "exit_file": "build-attempt-1.exit",
+    "exit_code": 1,
+    "assessment": "FAILED: uninstantiated symmetric simp theorem looped; main product entry was not explicitly normalized; empty control index needed a type; Bell spectator basis expansion and one lemma name failed. First actual partition trace passed. No theorem statements weakened."
+  },
+  {
+    "attempt": 2,
+    "source_snapshot": "source-attempt-2.lean.txt",
+    "source_sha256": "24f622763112c3c89f0c32772d01ef30f3c8680309d0fc299db9bfde1c539354",
+    "log": "build-attempt-2.log.gz",
+    "uncompressed_log_sha256": "bc0c0ff1af9b7336b20ab548649dfa86e9d8e5eea310235b310f5176c4f9669e",
+    "stored_log_sha256": "aede802f489c4226ce156ab7065fb2cbc2c2cfe954ae39d47e07593b09f026b5",
+    "exit_file": "build-attempt-2.exit",
+    "exit_code": 1,
+    "assessment": "FAILED: both partition trace identities passed; only main matrix product/tuple normalization and a redundant closed-goal rfl remained, with two control line-length warnings. Bell spectator route changed to actual productGround marginal transport."
+  },
+  {
+    "attempt": 3,
+    "source_snapshot": "source-attempt-3.lean.txt",
+    "source_sha256": "cc7944b1665c9c1f81ea15eec809c4b73cf093675d0d37146fae44250e879498",
+    "log": "build-attempt-3.log.gz",
+    "uncompressed_log_sha256": "3c5b0ece84102a313e0697d96c365506023589e2f5bd411853dcabd9a273e489",
+    "stored_log_sha256": "9412a517b8b799e3ac067cd32a5926dfbd30a9e437598b9bf256ff1fedfe88f0",
+    "exit_file": "build-attempt-3.exit",
+    "exit_code": 0,
+    "assessment": "PASS: explicit existing product-entry theorem and tuple eta normalization close actual four-region equality; all six exports guarded. Actual Bell spectator entropy and endpoint nonpurity controls pass. No own warnings/errors."
+  }
+]
