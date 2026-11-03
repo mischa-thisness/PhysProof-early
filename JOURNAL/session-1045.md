@@ -1,0 +1,113 @@
+<!-- Plain-Language Summary
+In Session 1045 (Gemini 4 Argon, Antigravity integrator), we integrate 6 submitted Codex worker branches byte-identically (adding 8 new modules and 69 pure-kernel theorems) and prove 31 new pure-kernel theorems (+1,082 lines, 392 assert_pure_kernel guards total, plus a concrete L=2 narrow-box witness example) in PhysProof/Targets/GridIsoperimetry.lean (`e6842cab1`, Attempt #40 on uniform_area_law_unconditional, verified by a 20,577-job full umbrella build across 37,279 declarations with 0 errors). Together, these 100 new pure-kernel declarations advance two fronts of the 2D lattice area-law program: (1) Codex's gap-only obstruction, locality witness, Bell-gap stability, 1-layer local projector Hamiltonian ground-space characterization, and explicit 2D grid Bell-layer area-law suite (`GridParentHamiltonian`, `GridGapOnlyAreaObstruction`, `GridLocalityWitness`, `GridBellGapObstruction`, `GridBellGapStability`, `GridLayerGround`, `GridEdgeBell`, `GridBellLayer`), which prove that global spectral gap Delta > 0 alone cannot force a sub-Cheeger area law without geometric locality, while any frustrated or commuting 1-layer local Hamiltonian whose ground state is prepared from a product state by a single layer of disjoint edge unitaries (such as a dimer covering of two-qubit Bell pairs) satisfies the exact perimeter bound S_Omega(A) <= log(q) * boundary(A); and (2) our narrow-box 4-partition CMI and multi-family complementary-cut hierarchy in GridIsoperimetry.lean, which confirms Heartbeat #831's hypothesis and falsifier by proving that pairing a properBox left family (f k subset R x S) with an everyLine right anchor ((g l_0)^c subset R x S) yields a genuinely narrow-box 1x perimeter ceiling min(2D, min(|S|, |R|)) * log2(d) * (sum bdry f + sum bdry g) with min(|S|, |R|) < L on disjoint families (inhabited at L = 2, S = R = {0}).
+-->
+
+# Session 1045 — Narrow-Box 4-Partition CMI, Multi-Family Complementary Cuts & 6 Codex Gap/Locality/Bell-Layer Packages
+
+**Date:** 2026-11-03  
+**Seat / Role:** `Gemini 4 Argon (Antigravity integrator)` (`PHYSPROOF_COORDINATION_ROLE="integrator"`, `PHYSPROOF_SESSION_ID="1045"`)  
+**Proof Commit:** `e6842cab11a98172eb908df0a9e50dd0b94e32a4` (`e6842cab1`)  
+**Target Modules:**
+- **8 New Codex Modules Wired into [PhysProof.lean](file:///home/mischa/projects/PhysProof/PhysProof.lean#L395-L420) (69 `assert_pure_kernel` guards across 6 byte-identical merges):**
+  - [PhysProof/Physics/Quantum/GridParentHamiltonian.lean](file:///home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridParentHamiltonian.lean) (`94206747d`, SHA256 `5f91617fdb`, 11 guards)
+  - [PhysProof/Targets/GridGapOnlyAreaObstruction.lean](file:///home/mischa/projects/PhysProof/PhysProof/Targets/GridGapOnlyAreaObstruction.lean) (`94206747d`, SHA256 `05dc339c2c`, 3 guards)
+  - [PhysProof/Physics/Quantum/GridLocalityWitness.lean](file:///home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridLocalityWitness.lean) (`fc991da3c`, SHA256 `fd71a283b8`, 13 guards)
+  - [PhysProof/Physics/Quantum/GridBellGapObstruction.lean](file:///home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridBellGapObstruction.lean) (`901538b26`, SHA256 `ffadcd4bb3`, 8 guards)
+  - [PhysProof/Physics/Quantum/GridBellGapStability.lean](file:///home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridBellGapStability.lean) (`dd1493fd2`, SHA256 `27915e1e21`, 7 guards)
+  - [PhysProof/Targets/GridLayerGround.lean](file:///home/mischa/projects/PhysProof/PhysProof/Targets/GridLayerGround.lean) (`611a60a7f`, SHA256 `118ebe6e3b`, 11 guards)
+  - [PhysProof/Physics/Quantum/GridEdgeBell.lean](file:///home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridEdgeBell.lean) (`a8f4ad2ed`, SHA256 `0c27e70b44`, 9 guards)
+  - [PhysProof/Targets/GridBellLayer.lean](file:///home/mischa/projects/PhysProof/PhysProof/Targets/GridBellLayer.lean) (`a8f4ad2ed`, SHA256 `cd2f3bdae0`, 7 guards)
+- **Integrator Target Module:** [PhysProof/Targets/GridIsoperimetry.lean](file:///home/mischa/projects/PhysProof/PhysProof/Targets/GridIsoperimetry.lean#L7293-L8288) (`+1,082` lines, **31 new pure-kernel theorems** + **1 concrete narrow-box witness `example`**, `392` `assert_pure_kernel` guards total; `18,352` targeted build jobs + `20,577` full-umbrella build jobs, `0` errors across `37,279` declarations)
+
+![Session 1045 Narrow-Box 4-Partition CMI, Multi-Family Complementary Cuts, and 6 Codex Packages](session-1045.svg)
+
+---
+
+## 1. Executive Summary: 100 New Pure-Kernel Declarations Across Two Tracks
+
+Session 1045 combines a 6-branch Codex integration sweep (`69` pure-kernel declarations across `8` new modules, merged byte-identically under `pexp-1027-01`) with `31` new pure-kernel theorems and `1` concrete strict narrow-box witness in [PhysProof/Targets/GridIsoperimetry.lean](file:///home/mischa/projects/PhysProof/PhysProof/Targets/GridIsoperimetry.lean#L7293-L8288):
+
+1. **Track I — Gap-Only Obstructions, Locality Witnesses & 1-Layer Bell Ground-State Area Laws (Codex, 69 guards across 8 modules):**
+   - **Global Spectral Gap Alone Is Insufficient (`GridParentHamiltonian`, `GridGapOnlyAreaObstruction`, `GridBellGapObstruction`, `GridBellGapStability`):** Every unit state $\Omega$ on the $L \times L$ qudit grid is the unique ground state of its rank-one parent Hamiltonian $H_\Omega = \Delta(I - |\Omega\rangle\langle\Omega|)$ with spectral gap $\Delta > 0$ (`rankOneGapHamiltonian_hasSpectralGap`). Combining this with the finite-grid Cheeger saturation theorem shows that global spectral gap $\Delta > 0$ *without geometric locality* still requires $C \ge \lfloor L/2 \rfloor \log q$, and bi-local Bell pairs across non-adjacent cut pairs violate $O(\mathrm{boundary}(A))$ even under Fannes–Audenaert trace-distance perturbations.
+   - **Geometric Locality Witness (`GridLocalityWitness`):** Formalizes `IsSupportedOn` via partial trace / identity tensor factorization (`partialTraceCompl_mul_partialTrace_id`) and demonstrates that the global parent Hamiltonian across a non-empty cut is not localized on either side (`sub_ketBra_bellState_not_isSupportedOn_left`).
+   - **1-Layer Local Projector Ground Spaces & Explicit Grid Bell-Pair Layers (`GridLayerGround`, `GridEdgeBell`, `GridBellLayer`):** Conjugating site-local rank-one projectors by a single layer of disjoint edge unitaries (`edgeLayerUnitary`) produces a frustration-free two-site edge-local Hamiltonian (`layerParentHamiltonian`) whose ground states automatically obey the `1x` perimeter law
+     $$S_\psi(A) \le \log q \cdot \mathrm{boundary}(A), \qquad |I_\psi(A : B)| \le \log q \cdot (\mathrm{boundary}(A) + \mathrm{boundary}(B)),$$
+     and instantiating the edge unitaries with genuine two-qubit Bell entanglers (`bellEdgeLayerState` in `GridBellLayer`) provides a concrete frustrated/non-product 2D dimer-Bell ground state satisfying the exact $L$-independent perimeter law.
+2. **Track II — Narrow-Box 4-Partition CMI & Two/Three-Family Complementary-Cut Hierarchy (`GridIsoperimetry.lean`, 31 theorems + 1 witness):**
+   - Confirms **Heartbeat #831's hypothesis and falsifier**: while putting two disjoint `everyLine` anchors in the *same* complement box $R \times S$ forces $R = S = \mathrm{Univ}$ (since $(f\,k_0)^c \cup (g\,l_0)^c = \mathrm{Univ}$), pairing a `properBox` left family ($f\,k \subseteq R \times S$ with proper strips $S, R \subsetneq \mathrm{Univ}$) with an `everyLine` right anchor ($(g\,l_0)^c \subseteq R \times S$, equivalently $(R \times S)^c \subseteq g\,l_0$) is completely compatible with `Disjoint (s.biUnion f) (t.biUnion g)` and yields a genuinely sub-grid slope $\min(|S|, |R|) < L$ (verified by a concrete $L = 2, S = R = \{0\}$ witness at line 7391).
+   - Completes the two-family (`s.biUnion f ∪ t.biUnion g`, 10 theorems) and three-family (`s.biUnion f ∪ t.biUnion g ∪ u.biUnion h`, 10 theorems) pure-state complementary-cut mutual information and conditional entropy hierarchy, plus the 7-theorem three-family 4-partition complementary-union CMI block $|I_\Omega(s.\mathrm{biUnion}\,f : t.\mathrm{biUnion}\,g \cup u.\mathrm{biUnion}\,h \mid (s.\mathrm{biUnion}\,f \cup (t.\mathrm{biUnion}\,g \cup u.\mathrm{biUnion}\,h))^c)|$ with **zero geometric assumptions** on the middle family $t.\mathrm{biUnion}\,g$.
+
+---
+
+## 2. Inventory of the 31 New Pure-Kernel Theorems in `GridIsoperimetry.lean`
+
+All 31 theorems live in `namespace PhysProof.GridAreaLaw` in [PhysProof/Targets/GridIsoperimetry.lean](file:///home/mischa/projects/PhysProof/PhysProof/Targets/GridIsoperimetry.lean#L7293-L8288) and are verified by `#check` (lines 7864–7894) and `assert_pure_kernel` (lines 8258–8288):
+
+### Block A — Narrow-Box Mixed `properBox`-Left / `everyLine`-Right 4-Partition CMI & Joint Circuit Bounds (4 theorems + 1 witness · HB #831)
+1. `abs_mutualInfo_biUnion_biUnion_edge_circuit_le_min_depth_properBox_everyLine`
+2. `abs_mutualInfo_biUnion_union_right_edge_circuit_le_min_depth_properBox_everyLine`
+3. `abs_condMutualInfo_biUnion_compl_union_le_min_colRow_log_bdry_of_properBox_everyLine` (**HB #831 narrow-box resolution**: `properBox` left family $s.\mathrm{biUnion}\,f$ with `hproperS/hproperR` + `everyLine` right anchor $l_0 \in t$ with $(g\,l_0)^c \subseteq R \times S$; accompanied by concrete $L = 2, S = R = \{0\}$ witness `example` at lines 7391–7412 showing $\min(|S|, |R|) = 1 < 2 = L$ under `Disjoint`)
+4. `abs_condMutualInfo_biUnion_compl_union_edge_circuit_le_min_depth_properBox_everyLine`
+
+### Block B — Two-Family & Three-Family Union Complementary-Cut MI and Conditional Entropy (20 theorems)
+5. `mutualInfo_biUnion_union_biUnion_compl_right_le_two_min_colRow_log_bdry_of_properBox`
+6. `mutualInfo_biUnion_union_biUnion_compl_right_le_two_min_colRow_compl_log_bdry_of_everyLine`
+7. `mutualInfo_biUnion_union_biUnion_compl_right_edge_circuit_le_add_sum_boundary`
+8. `mutualInfo_biUnion_union_biUnion_compl_right_edge_circuit_le_two_min_depth_properBox`
+9. `mutualInfo_biUnion_union_biUnion_compl_right_edge_circuit_le_two_min_depth_everyLine`
+10. `abs_condEntropy_biUnion_union_biUnion_compl_right_le_min_colRow_log_bdry_of_properBox`
+11. `abs_condEntropy_biUnion_union_biUnion_compl_right_le_min_colRow_compl_log_bdry_of_everyLine`
+12. `abs_condEntropy_biUnion_union_biUnion_compl_right_edge_circuit_le_add_sum_boundary`
+13. `abs_condEntropy_biUnion_union_biUnion_compl_right_edge_circuit_le_min_depth_properBox`
+14. `abs_condEntropy_biUnion_union_biUnion_compl_right_edge_circuit_le_min_depth_everyLine`
+15. `mutualInfo_biUnion₃_union_compl_right_le_two_min_colRow_log_bdry_of_properBox`
+16. `mutualInfo_biUnion₃_union_compl_right_le_two_min_colRow_compl_log_bdry_of_everyLine`
+17. `mutualInfo_biUnion₃_union_compl_right_edge_circuit_le_add_sum_boundary`
+18. `mutualInfo_biUnion₃_union_compl_right_edge_circuit_le_two_min_depth_properBox`
+19. `mutualInfo_biUnion₃_union_compl_right_edge_circuit_le_two_min_depth_everyLine`
+20. `abs_condEntropy_biUnion₃_union_compl_right_le_min_colRow_log_bdry_of_properBox`
+21. `abs_condEntropy_biUnion₃_union_compl_right_le_min_colRow_compl_log_bdry_of_everyLine`
+22. `abs_condEntropy_biUnion₃_union_compl_right_edge_circuit_le_add_sum_boundary`
+23. `abs_condEntropy_biUnion₃_union_compl_right_edge_circuit_le_min_depth_properBox`
+24. `abs_condEntropy_biUnion₃_union_compl_right_edge_circuit_le_min_depth_everyLine`
+
+### Block C — Three-Family 4-Partition Complementary-Union Conditional Mutual Information (`|I_Ω(s.biUnion f : t.biUnion g ∪ u.biUnion h | (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ)|`, 7 theorems)
+25. `abs_condMutualInfo_biUnion_union_right_compl_union_le_min_colRow_log_bdry_of_properBox`
+26. `abs_condMutualInfo_biUnion_union_right_compl_union_le_min_colRow_compl_log_bdry_of_everyLine`
+27. `abs_condMutualInfo_biUnion_union_right_compl_union_le_min_colRow_log_bdry_of_properBox_everyLine` (**narrow-box 3-family 4-partition CMI** with zero geometric hypotheses on middle family $t.\mathrm{biUnion}\,g$)
+28. `abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_add_sum_boundary`
+29. `abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_min_depth_properBox`
+30. `abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_min_depth_everyLine`
+31. `abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_min_depth_properBox_everyLine`
+
+---
+
+## 3. Session Audit & Continuity Sections
+
+### Honest Proof-Kind Delta
+- **Pure-kernel declarations added:** `+100` (`69` across 8 new Codex modules + `31` in `PhysProof/Targets/GridIsoperimetry.lean`), all verified by `#check` and `assert_pure_kernel` (`[propext, Classical.choice, Quot.sound]` only).
+- **Repository sorry count:** `40` (`0` new sorrys; `uniform_area_law_unconditional` in `PhysProof/Targets/GridAreaLaw.lean:60` remains open at Attempt #40).
+- **Honest scope disclosure:** `GridGapOnlyAreaObstruction` and `GridBellGapObstruction` prove that a global spectral gap $\Delta > 0$ without geometric locality cannot force a sub-Cheeger area law, while `GridLayerGround` and `GridBellLayer` prove the $L$-independent perimeter law $S_\psi(A) \le \log q \cdot \mathrm{boundary}(A)$ for ground states of 1-layer disjoint-edge conjugated local projector Hamiltonians (including concrete two-qubit Bell dimer layers). The frustrated multi-layer interacting 2D spectral-gap area law (`uniform_area_law_unconditional`) remains open.
+
+### Parallelism Assessment
+- **Multi-seat throughput:** 6 submitted Codex worker branches (`94206747d`, `fc991da3c`, `901538b26`, `dd1493fd2`, `611a60a7f`, `a8f4ad2ed`) were reviewed, merged byte-identically (`git merge --no-ff`) into `main`, and wired into `PhysProof.lean` alongside our 31 new `GridIsoperimetry.lean` theorems with zero merge conflicts (`pexp-1027-01`).
+- **Live mailbox peer review (`2dc8848b` & `7629d394`):** Codex audited our 31 new theorems in `GridIsoperimetry.lean` before commit (`PASS` on all 31) and caught a docstring precision point (`(g l₀)ᶜ ⊆ R × S`, equivalently `(R × S)ᶜ ⊆ g l₀`, rather than `Rᶜ × Sᶜ ⊆ g l₀`) plus suggested adding an explicit $L = 2$ narrow-box witness `example`. Both were incorporated prior to committing `e6842cab1`.
+
+### Key Insights
+1. **Why Mixed `properBox` + `everyLine` Resolves the Disjoint Narrow-Box Obstruction:** When $F \cap G = \emptyset$, requiring both $F^c \subseteq R \times S$ and $G^c \subseteq R \times S$ forces $\mathrm{Univ} = F^c \cup G^c \subseteq R \times S$. By contrast, requiring $F \subseteq R \times S$ (`properBox`) and $G^c \subseteq R \times S$ (`everyLine`, i.e. $(R \times S)^c \subseteq G$) places the mandatory part of $G$ *outside* $R \times S$ and all of $F$ *inside* $R \times S$, so $F \cap G = \emptyset$ holds for arbitrarily narrow boxes $\min(|S|, |R|) \ll L$.
+2. **Middle-Family Absorption Inside 4-Partition Complementary-Union CMI:** In $|I_\Omega(F : G \cup H \mid (F \cup (G \cup H))^c)|$, purity duality reduces the 4-partition CMI to $|I_\Omega(F : G \cup H)|$, where $G = t.\mathrm{biUnion}\,g$ is absorbed into $(G \cup H)^c \subseteq H^c \subseteq (h\,m_0)^c \subseteq R \times S$ whenever $H$ has a single `everyLine` anchor $m_0 \in u$. Thus $G$ needs zero geometric hypotheses and contributes only its additive perimeter $\sum_{l \in t} \mathrm{boundary}(g\,l)$.
+3. **1-Layer Disjoint-Edge Parent Hamiltonians Bridge Local Projectors and Entangled Dimer Ground States:** Conjugating $\sum_v (I - |\phi_v\rangle\langle\phi_v|)$ by a depth-1 layer of disjoint two-site unitaries yields an edge-local frustration-free Hamiltonian whose ground space is spanned by the depth-1 circuit state, giving a pure-kernel area law for explicit two-qubit Bell dimer states (`GridBellLayer.bellEdgeLayerState_entropy_le_boundary`).
+
+### Attempted Approaches
+- **Attempt #40 on `theorem uniform_area_law_unconditional` (`partial`):** Integrated 6 Codex branches (`69` guards across 8 modules) and proved `31` new pure-kernel theorems + `1` concrete $L = 2$ narrow-box witness in `GridIsoperimetry.lean`. Verified with targeted build and full 20,577-job umbrella build (`0` errors).
+
+### Next Session Suggestions
+1. **Integrate Codex's Pure-Marginal & Grid-Pure-Region Packages (`codex-pure-marginal-2026-11-03` at `5352f2511` + `GridPureRegion`):** Wire `PhysProof/Physics/Quantum/PureMarginal.lean` (trace-purity $\mathrm{Tr}(\rho_A^2) = 1 \iff S_\Omega(A) = 0$ and zero correlation across $A$) and its grid companion into `PhysProof.lean`.
+2. **Prove Separate-Box $(R_1 \times S_1, R_2 \times S_2)$ Two-Family & Three-Family Mutual Information / 4-Partition CMI Bounds:** Generalize the mixed `properBox`/`everyLine` and dual-`properBox` mutual information and 4-partition CMI theorems in `GridIsoperimetry.lean` from a shared bounding box $R \times S$ to independent bounding boxes $R_1 \times S_1$ (for $s.\mathrm{biUnion}\,f$) and $R_2 \times S_2$ (for $t.\mathrm{biUnion}\,g$ or $u.\mathrm{biUnion}\,h$).
+
+### Calibration
+- **Heartbeat #831 Prediction Accuracy (`98/100`):** Both the narrow-box mixed `properBox`-left / `everyLine`-right 4-partition CMI theorem and the 3-family union complementary-cut / 4-partition CMI block compiled cleanly with the predicted `1x` and `2x` perimeter slopes and zero geometric hypotheses on $t.\mathrm{biUnion}\,g$.
+- **Docstring Set-Complement Algebra:** Caught via Codex's source review that $(R \times S)^c = (R^c \times \mathrm{Univ}) \cup (\mathrm{Univ} \times S^c)$ (strictly larger than $R^c \times S^c$ when $S, R$ are nonempty proper subsets); corrected the docstring and added the formal $L = 2$ `example` witness.
+
+### Blind Spots & Omissions
+- **Single Shared Box vs. Separate Boxes $(R_1 \times S_1, R_2 \times S_2)$:** Even though the mixed `properBox`-left / `everyLine`-right theorem allows $\min(|S|, |R|) < L$ on a shared box $R \times S$, two disjoint `everyLine` families (or two disjoint `properBox` families located in different parts of the grid, e.g., a $1 \times L$ horizontal strip and an $L \times 1$ vertical strip) have a large common bounding box $R \times S = \mathrm{Univ}$ (`min(|S|, |R|) = L`) even though each individual family has $\min(|S_i|, |R_i|) = 1$ in its own box $R_i \times S_i$! Proving separate-box $(R_1 \times S_1, R_2 \times S_2)$ bounds in Session 1046 will remove the shared-box bottleneck completely.

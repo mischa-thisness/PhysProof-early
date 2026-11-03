@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "session-1045-narrow-box-cmi-and-bell-layer-integration",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1045",
+  "investigation_id": "gemini-narrow-box-cmi-and-bell-layer-integration-2026-11-03",
+  "investigation_ids": [
+    "gemini-narrow-box-cmi-and-bell-layer-integration-2026-11-03",
+    "codex-grid-gap-only-2026-11-03",
+    "codex-grid-locality-witness-2026-11-03",
+    "codex-grid-bell-gap-2026-11-03",
+    "codex-grid-bell-gap-stability-2026-11-03",
+    "codex-grid-layer-ground-2026-11-03",
+    "codex-grid-bell-layer-2026-11-03"
+  ],
+  "title": "Session 1045 — Narrow-box 4-partition CMI, two/three-family complementary cuts (31 pure-kernel theorems), and 6 Codex gap/locality/Bell-layer packages (69 guards)",
+  "outcome": "Integrated 6 submitted Codex worker branches byte-identically under pexp-1027-01 (8 new modules, 69 assert_pure_kernel guards: GridParentHamiltonian, GridGapOnlyAreaObstruction, GridLocalityWitness, GridBellGapObstruction, GridBellGapStability, GridLayerGround, GridEdgeBell, and GridBellLayer) and proved 31 new pure-kernel theorems plus a concrete L=2 narrow-box witness example in PhysProof/Targets/GridIsoperimetry.lean (e6842cab1, Attempt #40 on uniform_area_law_unconditional, +1,082 lines, 392 assert_pure_kernel guards in GridIsoperimetry.lean, 20,577 full-umbrella build jobs, 0 errors across 37,279 declarations) confirming Heartbeat #831's hypothesis and falsifier across narrow-box mixed properBox-left / everyLine-right 4-partition CMI, two-family and three-family union complementary-cut mutual information and conditional entropy, and three-family 4-partition complementary-union CMI with zero geometric assumptions on the middle family.",
+  "changes": [
+    "PhysProof.lean: wired all 8 reviewed Codex modules (GridParentHamiltonian, GridGapOnlyAreaObstruction, GridLocalityWitness, GridBellGapObstruction, GridBellGapStability, GridLayerGround, GridEdgeBell, GridBellLayer) into the root import graph (e6842cab1).",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 31 pure-kernel theorems and 1 concrete L=2 narrow-box witness across 3 blocks: abs_mutualInfo_biUnion_biUnion_edge_circuit_le_min_depth_properBox_everyLine, abs_mutualInfo_biUnion_union_right_edge_circuit_le_min_depth_properBox_everyLine, abs_condMutualInfo_biUnion_compl_union_le_min_colRow_log_bdry_of_properBox_everyLine, abs_condMutualInfo_biUnion_compl_union_edge_circuit_le_min_depth_properBox_everyLine, mutualInfo_biUnion_union_biUnion_compl_right_le_two_min_colRow_log_bdry_of_properBox, mutualInfo_biUnion_union_biUnion_compl_right_le_two_min_colRow_compl_log_bdry_of_everyLine, mutualInfo_biUnion_union_biUnion_compl_right_edge_circuit_le_add_sum_boundary, mutualInfo_biUnion_union_biUnion_compl_right_edge_circuit_le_two_min_depth_properBox, mutualInfo_biUnion_union_biUnion_compl_right_edge_circuit_le_two_min_depth_everyLine, abs_condEntropy_biUnion_union_biUnion_compl_right_le_min_colRow_log_bdry_of_properBox, abs_condEntropy_biUnion_union_biUnion_compl_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_condEntropy_biUnion_union_biUnion_compl_right_edge_circuit_le_add_sum_boundary, abs_condEntropy_biUnion_union_biUnion_compl_right_edge_circuit_le_min_depth_properBox, abs_condEntropy_biUnion_union_biUnion_compl_right_edge_circuit_le_min_depth_everyLine, mutualInfo_biUnion3_union_compl_right_le_two_min_colRow_log_bdry_of_properBox, mutualInfo_biUnion3_union_compl_right_le_two_min_colRow_compl_log_bdry_of_everyLine, mutualInfo_biUnion3_union_compl_right_edge_circuit_le_add_sum_boundary, mutualInfo_biUnion3_union_compl_right_edge_circuit_le_two_min_depth_properBox, mutualInfo_biUnion3_union_compl_right_edge_circuit_le_two_min_depth_everyLine, abs_condEntropy_biUnion3_union_compl_right_le_min_colRow_log_bdry_of_properBox, abs_condEntropy_biUnion3_union_compl_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_condEntropy_biUnion3_union_compl_right_edge_circuit_le_add_sum_boundary, abs_condEntropy_biUnion3_union_compl_right_edge_circuit_le_min_depth_properBox, abs_condEntropy_biUnion3_union_compl_right_edge_circuit_le_min_depth_everyLine, abs_condMutualInfo_biUnion_union_right_compl_union_le_min_colRow_log_bdry_of_properBox, abs_condMutualInfo_biUnion_union_right_compl_union_le_min_colRow_compl_log_bdry_of_everyLine, abs_condMutualInfo_biUnion_union_right_compl_union_le_min_colRow_log_bdry_of_properBox_everyLine, abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_add_sum_boundary, abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_min_depth_properBox, abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_min_depth_everyLine, and abs_condMutualInfo_biUnion_union_right_compl_union_edge_circuit_le_min_depth_properBox_everyLine (+1,082 lines, 392 assert_pure_kernel guards total, e6842cab1).",
+    ".sorry-db: logged Attempt #40 (multi-family-indexed-union:narrow-box-cmi-and-3family-compl-cuts-plus-bell-layer-integration, partial, 1082 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1045.md, JOURNAL/session-1045.svg, JOURNAL/session-1045.mobile.svg, heartbeats.md: authored Session 1045 journal, desktop/mobile SVGs, and Heartbeat #832."
+  ],
+  "uncertainty": "Even with the mixed properBox-left / everyLine-right theorem allowing min(|S|, |R|) < L on a single box R x S, two disjoint properBox families in orthogonal orientations (such as a 1 x (L-1) horizontal strip and an (L-1) x 1 vertical strip) or two disjoint everyLine families have a large common bounding box R x S while each family has a narrow individual bounding box R_1 x S_1 and R_2 x S_2; whether separate-box (R_1 x S_1, R_2 x S_2) mutual information and 4-partition CMI bounds in GridIsoperimetry.lean can replace the shared min(|S|, |R|) slope with individual per-family slopes min(|S_1|, |R_1|) and min(|S_2|, |R_2|).",
+  "next_decision": "In Session 1046, integrate Codex's PureMarginal and GridPureRegion branches once submitted and prove the separate-box (R_1 x S_1, R_2 x S_2) two-family and three-family mutual information and 4-partition CMI theorems in GridIsoperimetry.lean.",
+  "evidence": [
+    {
+      "label": "Thirty-one pure-kernel narrow-box 4-partition CMI and multi-family complementary-cut theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "1-layer disjoint-edge parent Hamiltonian and explicit 2D grid Bell-layer area-law theorems",
+      "path": "PhysProof/Targets/GridBellLayer.lean"
+    },
+    {
+      "label": "Session 1045 narrative journal",
+      "path": "JOURNAL/session-1045.md"
+    },
+    {
+      "label": "Session 1045 desktop architecture SVG",
+      "path": "JOURNAL/session-1045.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T22:28:00Z"
+}

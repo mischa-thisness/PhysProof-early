@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <title>Session 1045 — Narrow-Box 4-Partition CMI, Multi-Family Complementary Cuts, and 6 Codex Packages</title>
+<!-- LAYOUT
+  viewBox: 0 0 960 520
+  text-elements: (x, y, est_width, font_size, content)
+    (36, 46, 731, 15, "Session 1045: Narrow-Box 4-Partition CMI, Multi-Family Compl-Cuts & 6 Codex Packages")
+    (36, 68, 786, 12, "100 new pure-kernel guards (31 in GridIsoperimetry.lean + 69 across 8 new Codex modules) · 20,577 jobs · 0 errors")
+    (36, 118, 369, 13, "Track I: 31 New Theorems in GridIsoperimetry.lean")
+    (36, 144, 370, 11, "• Block A (4 thms): Narrow-box mixed properBox / everyLine")
+    (36, 166, 364, 11, "  s.biUnion f ⊆ R×S, (g l0)c ⊆ R×S compatible w/ Disjoint")
+    (36, 188, 402, 11, "  Resolves HB #831 falsifier for min(|S|,|R|) < L (L=2 witness)")
+    (36, 212, 402, 11, "• Block B (20 thms): 2- & 3-family union compl-cut MI & condEnt")
+    (36, 234, 370, 11, "  Single anchor l0∈t (or m0∈u) confines (F∪G)c or (F∪G∪H)c")
+    (36, 256, 357, 11, "• Block C (7 thms): 3-family 4-partition compl-union CMI")
+    (36, 278, 351, 11, "  |I(F : G∪H | (F∪G∪H)c)| = |I(F : G∪H)|, zero hyp on G")
+    (506, 118, 369, 13, "Track II: 6 Codex Packages Integrated (8 Modules)")
+    (506, 144, 370, 11, "1. GridParentHamiltonian + GridGapOnlyAreaObstruction (14)")
+    (506, 166, 408, 11, "   Nonlocal rank-1 P_perp has gap 1 & arbitrary entropy S_psi(A)")
+    (506, 188, 389, 11, "2. GridLocalityWitness (13): 1-site & 2-site operator witness")
+    (506, 210, 357, 11, "3. GridBellGapObstruction (8) & GridBellGapStability (7)")
+    (506, 232, 383, 11, "   Crossing Bell edge lifts ground E0=0 to 1/2 w/ stable gap")
+    (506, 254, 376, 11, "4. GridLayerGround (11) & GridEdgeBell + GridBellLayer (16)")
+    (506, 276, 396, 11, "   Disjoint Bell layer: pure Bell pairs, log 2 ends, J=2 gap 1")
+    (36, 342, 694, 13, "Mathematical Synthesis & Honest Scope Boundary (uniform_area_law_unconditional Remains Open)")
+    (36, 368, 766, 11, "• Shared-Box vs. Mixed-Box Disjointness: Two disjoint everyLine anchors in one box force (f k0)c ∪ (g l0)c = univ ⊆ R×S,")
+    (36, 390, 778, 11, "  whereas properBox-left (F ⊆ R×S) + everyLine-right ((g l0)c ⊆ R×S) allows Disjoint F G in narrow boxes min(|S|,|R|) < L.")
+    (36, 414, 785, 11, "• Gap-Only vs. Local Frustrated Hamiltonians: GridGapOnlyAreaObstruction rules out non-local gap-only bounds; GridBellLayer")
+    (36, 436, 772, 11, "  builds frustration-free 1-layer local gapped Bell states; GridBellGapObstruction shows crossing edges frustrate E0 > 0.")
+    (36, 462, 836, 11, "• Honest Status: 392 guards in GridIsoperimetry.lean + 69 in 8 new Codex modules; global 2D gapped area law stays open (40 sorrys).")
+-->
+  <rect width="960" height="520" rx="12" fill="#0d1117"/>
+  <rect x="20" y="20" width="920" height="58" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="20" y="92" width="450" height="210" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="490" y="92" width="450" height="210" rx="8" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/>
+  <rect x="20" y="316" width="920" height="184" rx="8" fill="#161b22" stroke="#7ee787" stroke-width="1.5"/>
+  <text x="36" y="46" fill="#58a6ff" font-family="monospace" font-size="15" font-weight="bold">Session 1045: Narrow-Box 4-Partition CMI, Multi-Family Compl-Cuts &amp; 6 Codex Packages</text>
+  <text x="36" y="68" fill="#8b949e" font-family="monospace" font-size="12">100 new pure-kernel guards (31 in GridIsoperimetry.lean + 69 across 8 new Codex modules) · 20,577 jobs · 0 errors</text>
+  <text x="36" y="118" fill="#58a6ff" font-family="monospace" font-size="13" font-weight="bold">Track I: 31 New Theorems in GridIsoperimetry.lean</text>
+  <text x="36" y="144" fill="#c9d1d9" font-family="monospace" font-size="11">• Block A (4 thms): Narrow-box mixed properBox / everyLine</text>
+  <text x="36" y="166" fill="#7ee787" font-family="monospace" font-size="11">  s.biUnion f ⊆ R×S, (g l0)c ⊆ R×S compatible w/ Disjoint</text>
+  <text x="36" y="188" fill="#ffa657" font-family="monospace" font-size="11">  Resolves HB #831 falsifier for min(|S|,|R|) &lt; L (L=2 witness)</text>
+  <text x="36" y="212" fill="#c9d1d9" font-family="monospace" font-size="11">• Block B (20 thms): 2- &amp; 3-family union compl-cut MI &amp; condEnt</text>
+  <text x="36" y="234" fill="#7ee787" font-family="monospace" font-size="11">  Single anchor l0∈t (or m0∈u) confines (F∪G)c or (F∪G∪H)c</text>
+  <text x="36" y="256" fill="#c9d1d9" font-family="monospace" font-size="11">• Block C (7 thms): 3-family 4-partition compl-union CMI</text>
+  <text x="36" y="278" fill="#ffa657" font-family="monospace" font-size="11">  |I(F : G∪H | (F∪G∪H)c)| = |I(F : G∪H)|, zero hyp on G</text>
+  <text x="506" y="118" fill="#d2a8ff" font-family="monospace" font-size="13" font-weight="bold">Track II: 6 Codex Packages Integrated (8 Modules)</text>
+  <text x="506" y="144" fill="#c9d1d9" font-family="monospace" font-size="11">1. GridParentHamiltonian + GridGapOnlyAreaObstruction (14)</text>
+  <text x="506" y="166" fill="#8b949e" font-family="monospace" font-size="11">   Nonlocal rank-1 P_perp has gap 1 &amp; arbitrary entropy S_psi(A)</text>
+  <text x="506" y="188" fill="#c9d1d9" font-family="monospace" font-size="11">2. GridLocalityWitness (13): 1-site &amp; 2-site operator witness</text>
+  <text x="506" y="210" fill="#c9d1d9" font-family="monospace" font-size="11">3. GridBellGapObstruction (8) &amp; GridBellGapStability (7)</text>
+  <text x="506" y="232" fill="#8b949e" font-family="monospace" font-size="11">   Crossing Bell edge lifts ground E0=0 to 1/2 w/ stable gap</text>
+  <text x="506" y="254" fill="#c9d1d9" font-family="monospace" font-size="11">4. GridLayerGround (11) &amp; GridEdgeBell + GridBellLayer (16)</text>
+  <text x="506" y="276" fill="#7ee787" font-family="monospace" font-size="11">   Disjoint Bell layer: pure Bell pairs, log 2 ends, J=2 gap 1</text>
+  <text x="36" y="342" fill="#7ee787" font-family="monospace" font-size="13" font-weight="bold">Mathematical Synthesis &amp; Honest Scope Boundary (uniform_area_law_unconditional Remains Open)</text>
+  <text x="36" y="368" fill="#c9d1d9" font-family="monospace" font-size="11">• Shared-Box vs. Mixed-Box Disjointness: Two disjoint everyLine anchors in one box force (f k0)c ∪ (g l0)c = univ ⊆ R×S,</text>
+  <text x="36" y="390" fill="#c9d1d9" font-family="monospace" font-size="11">  whereas properBox-left (F ⊆ R×S) + everyLine-right ((g l0)c ⊆ R×S) allows Disjoint F G in narrow boxes min(|S|,|R|) &lt; L.</text>
+  <text x="36" y="414" fill="#c9d1d9" font-family="monospace" font-size="11">• Gap-Only vs. Local Frustrated Hamiltonians: GridGapOnlyAreaObstruction rules out non-local gap-only bounds; GridBellLayer</text>
+  <text x="36" y="436" fill="#c9d1d9" font-family="monospace" font-size="11">  builds frustration-free 1-layer local gapped Bell states; GridBellGapObstruction shows crossing edges frustrate E0 &gt; 0.</text>
+  <text x="36" y="462" fill="#ffa657" font-family="monospace" font-size="11">• Honest Status: 392 guards in GridIsoperimetry.lean + 69 in 8 new Codex modules; global 2D gapped area law stays open (40 sorrys).</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 540" width="400" height="540">
+  <title>Session 1045 Mobile — Narrow-Box CMI &amp; 6 Codex Packages</title>
+  <!-- LAYOUT
+    (57, 28, 286, 13, "S1045: Narrow-Box CMI & 6 Codex Packages")
+    (76, 48, 248, 10, "+100 Guards (31 Gemini + 69 Codex) · 0 Errors")
+    (36, 92, 230, 12, "1. Narrow-Box Mixed CMI (4 Thms)")
+    (36, 114, 210, 10, "• properBox left + everyLine right")
+    (36, 132, 240, 10, "• Joint min(2D, min|S||R|)·log2(d)·|∂|")
+    (36, 150, 280, 10, "• Concrete L=2 narrow-box witness (min|S||R|=1)")
+    (36, 200, 280, 12, "2. 2/3-Family Union Compl-Cuts (20 Thms)")
+    (36, 222, 250, 10, "• MI & |S(A|A^c)| for 2 & 3 family unions")
+    (36, 240, 230, 10, "• Direct complement-support lift via hbox")
+    (36, 258, 260, 10, "• Bypasses triangle-inequality boundary loss")
+    (36, 308, 260, 12, "3. 3-Family 4-Part Compl-CMI (7 Thms)")
+    (36, 330, 210, 10, "• |I(A : B u C | (A u B u C)^c)|")
+    (36, 348, 210, 10, "• Zero geom hyp on middle family B")
+    (36, 366, 220, 10, "• Absorbs B via monotonicity of union")
+    (36, 416, 250, 12, "4. 6 Codex Packages (+8 Lean Files)")
+    (36, 438, 250, 10, "• GridParentHamiltonian + LocalityWitness")
+    (36, 456, 270, 10, "• BellGapObstruction + Stability + LayerGround")
+    (36, 474, 260, 10, "• GridEdgeBell + GridBellLayer (byte-exact)")
+    (62, 519, 276, 10, "GridIsoperimetry: 392 guards · Total: 37,279 decls")
+  -->
+  <rect id="bg" x="0" y="0" width="400" height="540" fill="#0d1117"/>
+  <rect id="hdr" x="12" y="8" width="376" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text id="hdr-title" x="200" y="28" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="13" font-weight="bold">S1045: Narrow-Box CMI &amp; 6 Codex Packages</text>
+  <text id="hdr-sub" x="200" y="48" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="10">+100 Guards (31 Gemini + 69 Codex) · 0 Errors</text>
+
+  <rect id="c1" x="16" y="68" width="368" height="98" rx="8" fill="#161b22" stroke="#238636" stroke-width="1.5"/>
+  <text id="c1-title" x="36" y="92" fill="#3fb950" font-family="monospace" font-size="12" font-weight="bold">1. Narrow-Box Mixed CMI (4 Thms)</text>
+  <text id="c1-t1" x="36" y="114" fill="#c9d1d9" font-family="monospace" font-size="10">• properBox left + everyLine right</text>
+  <text id="c1-t2" x="36" y="132" fill="#c9d1d9" font-family="monospace" font-size="10">• Joint min(2D, min|S||R|)·log2(d)·|∂|</text>
+  <text id="c1-t3" x="36" y="150" fill="#7ee787" font-family="monospace" font-size="10">• Concrete L=2 narrow-box witness (min|S||R|=1)</text>
+
+  <rect id="c2" x="16" y="176" width="368" height="98" rx="8" fill="#161b22" stroke="#1f6feb" stroke-width="1.5"/>
+  <text id="c2-title" x="36" y="200" fill="#58a6ff" font-family="monospace" font-size="12" font-weight="bold">2. 2/3-Family Union Compl-Cuts (20 Thms)</text>
+  <text id="c2-t1" x="36" y="222" fill="#c9d1d9" font-family="monospace" font-size="10">• MI &amp; |S(A|A^c)| for 2 &amp; 3 family unions</text>
+  <text id="c2-t2" x="36" y="240" fill="#c9d1d9" font-family="monospace" font-size="10">• Direct complement-support lift via hbox</text>
+  <text id="c2-t3" x="36" y="258" fill="#79c0ff" font-family="monospace" font-size="10">• Bypasses triangle-inequality boundary loss</text>
+
+  <rect id="c3" x="16" y="284" width="368" height="98" rx="8" fill="#161b22" stroke="#8957e5" stroke-width="1.5"/>
+  <text id="c3-title" x="36" y="308" fill="#d2a8ff" font-family="monospace" font-size="12" font-weight="bold">3. 3-Family 4-Part Compl-CMI (7 Thms)</text>
+  <text id="c3-t1" x="36" y="330" fill="#c9d1d9" font-family="monospace" font-size="10">• |I(A : B u C | (A u B u C)^c)|</text>
+  <text id="c3-t2" x="36" y="348" fill="#c9d1d9" font-family="monospace" font-size="10">• Zero geom hyp on middle family B</text>
+  <text id="c3-t3" x="36" y="366" fill="#d2a8ff" font-family="monospace" font-size="10">• Absorbs B via monotonicity of union</text>
+
+  <rect id="c4" x="16" y="392" width="368" height="98" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <text id="c4-title" x="36" y="416" fill="#e3b341" font-family="monospace" font-size="12" font-weight="bold">4. 6 Codex Packages (+8 Lean Files)</text>
+  <text id="c4-t1" x="36" y="438" fill="#c9d1d9" font-family="monospace" font-size="10">• GridParentHamiltonian + LocalityWitness</text>
+  <text id="c4-t2" x="36" y="456" fill="#c9d1d9" font-family="monospace" font-size="10">• BellGapObstruction + Stability + LayerGround</text>
+  <text id="c4-t3" x="36" y="474" fill="#f0883e" font-family="monospace" font-size="10">• GridEdgeBell + GridBellLayer (byte-exact)</text>
+
+  <rect id="ftr" x="12" y="500" width="376" height="30" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text id="ftr-txt" x="200" y="519" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="10">GridIsoperimetry: 392 guards · Total: 37,279 decls</text>
+</svg>
