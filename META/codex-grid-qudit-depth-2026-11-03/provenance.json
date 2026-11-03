@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "investigation_id": "codex-grid-qudit-depth-2026-11-03",
+  "author": "Codex qudit worker",
+  "recorded_at": "2026-11-03T20:40:56.956113+00:00",
+  "base": "446410fe901071f1c68048c31e922e8ce52f6a1c",
+  "branch": "codex/grid-qudit-depth-2026-11-03",
+  "source_sha256": "224e82b7687d7efdb8f796c2958de428ac476d25d0293530ed7de38d87f2e2e8",
+  "inherited_depth_source_sha256": "f7efce79fb3feb262ea8a61c311ec3af4687be7a45d11e865e58fcd1854bb788",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "dependencies": {
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+  },
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "identical_to_previously_read_depth_worktree": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "identical_to_previously_read_depth_worktree": true
+    }
+  ],
+  "cache": {
+    "seed_worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-circuit-depth-2026-11-03",
+    "setup_performed_by": "parent coordinator",
+    "parent_report": "Private cache reflink copy from stable own depth predecessor under shared lock, then setup-worktree.sh completed.",
+    "independently_observed_lake_is_symlink": false,
+    "inode_samples": [
+      {
+        "path": ".lake",
+        "seed_inode": 256362078,
+        "worker_inode": 257199552
+      },
+      {
+        "path": ".lake/build/lib/lean/PhysProof/Targets/GridCircuitDepthLowerBound.olean",
+        "seed_inode": 256675047,
+        "worker_inode": 257508861
+      },
+      {
+        "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Entanglement.lean",
+        "seed_inode": 256513684,
+        "worker_inode": 257351158
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "source_snapshot": "attempt-1.source.lean.txt",
+      "source_sha256": "7a9d5d41584d6f43dec99a4f313a44aabf854d7e4fa6a3208e3b69feb5efd073",
+      "log": "build-attempt-1.log",
+      "log_sha256": "bbb2b2fd9face57b2f014150186b1ba1dea59f808991e6ac9df438b01bb812bb",
+      "exit_code": 0,
+      "jobs": 18334,
+      "leaf_seconds": 12,
+      "own_diagnostics": 0,
+      "result": "All four guards and all concrete controls passed. Reviewer then requested title precision: dimension-independent lower bound, not an equality claim about optimal depth."
+    }
+  ],
+  "failed_attempts": [],
+  "scope_limits": [
+    "Exact necessity only; no circuit existence or synthesis.",
+    "Layer list order defines execution; no equivalence of schedules asserted.",
+    "No approximate preparation, Hamiltonian or gap theorem.",
+    "Incremental targeted local build; not independent clean replay or external-kernel acceptance.",
+    "No canonical integration or publication claimed."
+  ]
+}
