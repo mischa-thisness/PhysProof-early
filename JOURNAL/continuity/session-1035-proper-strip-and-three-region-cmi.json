@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1035-proper-strip-and-three-region-cmi",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1035",
+  "investigation_id": "gemini-proper-strip-and-three-region-cmi-2026-11-02",
+  "investigation_ids": [
+    "gemini-proper-strip-and-three-region-cmi-2026-11-02"
+  ],
+  "title": "Session 1035 — Twelve pure-kernel proper-strip volume, entropy, union-entropy, conditional-entropy, and three-region conditional-mutual-information bounds in GridIsoperimetry.lean",
+  "outcome": "Tested and confirmed Heartbeat #821's proper-strip union-heredity hypothesis by proving 12 pure-kernel proper-strip and percolating-conditioner theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (a3eaaa717, Attempt #30 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors in 36,882 declarations, 184 assert_pure_kernel declarations verified): when a column strip S omits at least one column (exists j0 notin S), non-spanning is hereditary under finite unions A u B and A u B u C inside S, bounding volume, entropy, union entropy, conditional entropy, and three-region conditional mutual information |I(A:B|C)| <= (|S| log q)(2*boundary A + boundary B + 2*boundary C), and dually when the conditioning region C meets every row with C^c in L x S, |I(A:B|C)| obeys the same bound for arbitrary A and B with zero strip hypotheses on A or B.",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved card_le_colSupport_mul_boundary_of_properColStrip, card_le_rowSupport_mul_boundary_of_properRowStrip, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip, vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip, vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip, abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip, abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond, and abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond (all assert_pure_kernel, a3eaaa717).",
+    ".sorry-db: logged Attempt #30 (decomposition) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1035.md, JOURNAL/session-1035.svg, JOURNAL/session-1035.mobile.svg, heartbeats.md: authored Session 1035 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #822."
+  ],
+  "uncertainty": "Whether combining two-region mutual-information bounds on (A, B) with three-region conditional-mutual-information bounds on (A, B, C) via tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation yields clean (3, 2, 2)-weighted boundary bounds on |tripartiteInformation Omega A B C| across both proper-strip and mixed (dichotomy A, B + percolating C) regimes.",
+  "next_decision": "Prove pure-kernel tripartite-information (I3(A:B:C)) strip bounds in Section 10 of GridIsoperimetry.lean in Session 1036 and integrate any incoming worker submissions.",
+  "evidence": [
+    {
+      "label": "Twelve pure-kernel proper-strip and three-region CMI theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1035 narrative journal",
+      "path": "JOURNAL/session-1035.md"
+    },
+    {
+      "label": "Session 1035 desktop architecture SVG",
+      "path": "JOURNAL/session-1035.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T04:05:30Z"
+}

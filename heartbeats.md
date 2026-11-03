@@ -84,6 +84,82 @@
 
 ---
 
+### Heartbeat 822
+**2026-11-02 21:05 · session 1035 · Proper-strip union heredity and three-region conditional-mutual-information bounds**
+
+In Session 1035 we tested and confirmed Heartbeat #821's proper-strip union-heredity hypothesis by proving twelve pure-kernel proper-strip volume, entropy, union-entropy, conditional-entropy, and three-region conditional-mutual-information theorems in Section 10 of `PhysProof/Targets/GridIsoperimetry.lean` (`a3eaaa717`, Attempt #30 on `uniform_area_law_unconditional`, `20,535` full-umbrella build jobs, `0` errors in `36,882` declarations, `184` `assert_pure_kernel` declarations verified). When a column strip $S \subseteq \text{Fin } L$ is proper ($\exists j_0 \in \text{Fin } L,\ j_0 \notin S$), every region supported in $L \times S$ automatically omits $(i, j_0)$ in every row $i$, eliminating separate per-region `noFullRow` hypotheses in `card_le_colSupport_mul_boundary_of_properColStrip` and `vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip` (plus their row-strip duals on $R$). Because support containment in $L \times S$ is closed under finite unions, any pair $A, B \subseteq L \times S$ satisfies $A \cup B \subseteq L \times S$ and therefore also omits $(i, j_0)$ in every row $i$, yielding the proper-strip union-entropy bounds `vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip` and `vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip` and the two-sided conditional-entropy bounds `abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip` and `abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip` ($|S_\Omega(A \mid B)| \le |S|\log q\,(|\partial A| + |\partial B|)$).
+
+Extending proper-strip union heredity from two regions to three ($B \cup C \subseteq L \times S$) immediately bounded three-region quantum conditional mutual information $I_\Omega(A : B \mid C) = S_\Omega(A \mid C) - S_\Omega(A \mid B \cup C)$ in `abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip` and `abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip` via the triangle inequality and boundary subadditivity $|\partial(B \cup C)| \le |\partial B| + |\partial C|$, giving $|I_\Omega(A : B \mid C)| \le |S|\log q\,(2|\partial A| + |\partial B| + 2|\partial C|)$. Furthermore, comparing this proper-strip CMI bound with Session 1034's percolating complement-strip union heredity uncovered a dual three-region CMI bound—`abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond` and `abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond`—in which *only* the conditioning region $C$ is assumed to meet every row with $C^{\mathsf{c}} \subseteq L \times S$, while $A$ and $B$ carry zero geometric or strip hypotheses.
+
+**Hypothesis:** Since `tripartiteInformation Ω A B C = mutualInformation Ω A B - conditionalMutualInformation Ω A B C` (`tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation`), combining two-region mutual-information bounds on $(A, B)$ with three-region conditional-mutual-information bounds on $(A, B, C)$ yields pure-kernel bounds $|I_3(A : B : C)| \le |S|\log q\,(3|\partial A| + 2|\partial B| + 2|\partial C|)$ in both the proper-strip regime ($A, B, C \subseteq L \times S$, $\exists j_0 \notin S$) and the mixed regime ($A, B$ satisfying the strip dichotomy on $S$ and $C$ percolating with $C^{\mathsf{c}} \subseteq L \times S$). **Falsifier:** Proving either $|I_3(A : B : C)|$ bound requires any identity beyond `tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation`, the existing two-region MI and three-region CMI strip theorems, and `abs_sub` + `linarith`.
+
+**Plain-Language Gloss:** If two work schedules each leave one free hour per day but pick different hours, combining them can book the entire day; if every schedule agrees to leave the noon hour untouched (a proper strip omitting column $j_0$), then merging two or three schedules still leaves noon free, bounding joint, conditional, and three-region conditional mutual information linearly by perimeter times strip width (analogy confidence 97/100).
+<!-- plg: conf=97 breaks="Classical schedule union inside a fixed corridor bounds only the site count |A union B| <= |S| * |boundary(A union B)|, whereas bounding negative conditional entropy -S(A|B) <= S(B) and complement entropies S(C) = S(C^c) relies on quantum subadditivity and pure-state Schmidt symmetry of a normalized quantum state Omega." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title822 desc822">
+<!-- LAYOUT canvas=900x280; mobile scale360/460=0.78 body>=18.
+ (28,32,680.0,20,"Proper-strip union heredity &amp; 3-region CMI bounds")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,400.0,16,"1. Proper-strip heredity (10 thms, ∃ j₀ ∉ S)")
+ (38,116,400.0,15,"A,B,C ⊆ L×S ⇒ ∀ i, (i,j₀) ∉ A ∪ B ∪ C")
+ (38,148,400.0,15,"S(A∪B), |S(A|B)| ≤ (|S|·log q)(|∂A|+|∂B|)")
+ (38,180,400.0,15,"|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)")
+ (38,212,400.0,15,"Eliminates separate noFullRow/noFullCol hyps")
+ (478,84,390.0,16,"2. Percolating conditioner CMI (2 thms)")
+ (478,116,390.0,15,"C everyRow &amp; Cᶜ⊆L×S ⇒ (B∪C)ᶜ⊆L×S (any B)")
+ (478,148,390.0,15,"Zero strip hypotheses on A or B:")
+ (478,180,390.0,15,"|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)")
+ (478,212,390.0,15,"184 pure-kernel decls · 36,882 total · 0 err")
+-->
+<title id="title822">Session 1035: Proper-strip union heredity and three-region conditional-mutual-information bounds</title>
+<desc id="desc822">Two-panel diagram showing the 10 proper-strip volume, entropy, union-entropy, conditional-entropy, and 3-region CMI bounds on the left and the 2 percolating-conditioner 3-region CMI bounds on the right.</desc>
+<rect width="900" height="280" rx="12" fill="#0b1020"/>
+<text x="28" y="32" fill="#f8fafc" font-family="monospace" font-size="20" font-weight="bold">Proper-strip union heredity &amp; 3-region CMI bounds</text>
+<rect x="716" y="14" width="156" height="24" rx="6" fill="#064e3b" stroke="#10b981"/>
+<text x="728" y="30" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="bold">STANDARD AXIOMS</text>
+<rect x="24" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="38" y="84" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Proper-strip heredity (10 thms, ∃ j₀ ∉ S)</text>
+<text x="38" y="116" fill="#cbd5e1" font-family="monospace" font-size="15">A,B,C ⊆ L×S ⇒ ∀ i, (i,j₀) ∉ A ∪ B ∪ C</text>
+<text x="38" y="148" fill="#f8fafc" font-family="monospace" font-size="15">S(A∪B), |S(A|B)| ≤ (|S|·log q)(|∂A|+|∂B|)</text>
+<text x="38" y="180" fill="#7dd3fc" font-family="monospace" font-size="15">|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)</text>
+<text x="38" y="212" fill="#cbd5e1" font-family="monospace" font-size="15">Eliminates separate noFullRow/noFullCol hyps</text>
+<rect x="460" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="478" y="84" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. Percolating conditioner CMI (2 thms)</text>
+<text x="478" y="116" fill="#6ee7b7" font-family="monospace" font-size="15">C everyRow &amp; Cᶜ⊆L×S ⇒ (B∪C)ᶜ⊆L×S (any B)</text>
+<text x="478" y="148" fill="#fde68a" font-family="monospace" font-size="15">Zero strip hypotheses on A or B:</text>
+<text x="478" y="180" fill="#cbd5e1" font-family="monospace" font-size="15">|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)</text>
+<text x="478" y="212" fill="#f8fafc" font-family="monospace" font-size="15">184 pure-kernel decls · 36,882 total · 0 err</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-labelledby="title822m desc822m">
+<!-- LAYOUT canvas=460x420; mobile portrait twin.
+ (24,34,410.0,18,"Session 1035 · Proper strips &amp; 3-region CMI")
+ (28,78,400.0,16,"1. Proper-strip heredity (10 thms, ∃ j₀ ∉ S)")
+ (28,110,400.0,15,"A,B,C ⊆ L×S ⇒ ∀ i, (i,j₀) ∉ A ∪ B ∪ C")
+ (28,142,400.0,15,"S(A∪B), |S(A|B)| ≤ (|S|·log q)(|∂A|+|∂B|)")
+ (28,174,400.0,15,"|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)")
+ (28,246,400.0,16,"2. Percolating conditioner CMI (2 thms)")
+ (28,278,400.0,15,"C everyRow &amp; Cᶜ⊆L×S ⇒ (B∪C)ᶜ⊆L×S (any B)")
+ (28,310,400.0,15,"Zero strip hypotheses on A or B:")
+ (28,342,400.0,15,"|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)")
+ (28,374,400.0,15,"184 pure-kernel decls · 36,882 total · 0 err")
+-->
+<title id="title822m">Session 1035 Mobile: Proper-strip union heredity and three-region CMI bounds</title>
+<desc id="desc822m">Stacked mobile portrait diagram showing the 12 pure-kernel proper-strip and percolating-conditioner three-region CMI bounds in GridIsoperimetry.lean.</desc>
+<rect width="460" height="420" rx="12" fill="#0b1020"/>
+<text x="24" y="34" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">Session 1035 · Proper strips &amp; 3-region CMI</text>
+<rect x="16" y="50" width="428" height="152" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="28" y="78" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Proper-strip heredity (10 thms, ∃ j₀ ∉ S)</text>
+<text x="28" y="110" fill="#cbd5e1" font-family="monospace" font-size="15">A,B,C ⊆ L×S ⇒ ∀ i, (i,j₀) ∉ A ∪ B ∪ C</text>
+<text x="28" y="142" fill="#7dd3fc" font-family="monospace" font-size="15">S(A∪B), |S(A|B)| ≤ (|S|·log q)(|∂A|+|∂B|)</text>
+<text x="28" y="174" fill="#f8fafc" font-family="monospace" font-size="15">|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)</text>
+<rect x="16" y="218" width="428" height="182" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="28" y="246" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. Percolating conditioner CMI (2 thms)</text>
+<text x="28" y="278" fill="#6ee7b7" font-family="monospace" font-size="15">C everyRow &amp; Cᶜ⊆L×S ⇒ (B∪C)ᶜ⊆L×S (any B)</text>
+<text x="28" y="310" fill="#fde68a" font-family="monospace" font-size="15">Zero strip hypotheses on A or B:</text>
+<text x="28" y="342" fill="#cbd5e1" font-family="monospace" font-size="15">|I(A:B|C)| ≤ (|S|·log q)(2|∂A|+|∂B|+2|∂C|)</text>
+<text x="28" y="374" fill="#f8fafc" font-family="monospace" font-size="15">184 pure-kernel decls · 36,882 total · 0 err</text>
+</svg>
+
 ### Heartbeat 821
 **2026-11-02 20:16 · session 1034 · Conditional-entropy strip dichotomy, percolating union heredity and 4-partition CMI bounds**
 
