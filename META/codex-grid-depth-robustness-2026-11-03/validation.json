@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "author": "Codex robustness worker",
+  "investigation_id": "codex-grid-depth-robustness-2026-11-03",
+  "recorded_at": "2026-11-03T20:54:11.276446+00:00",
+  "predecessor": "9d39428a5afebf9f46b505f635adb06d27f2b464",
+  "sources": [
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyContinuity.lean",
+      "sha256": "6c7f7094f8437a8a158bfa0ebc6c29aff3904dfa67ffbe6cd1e6c00de9fce653",
+      "final_snapshot": "META/codex-grid-depth-robustness-2026-11-03/attempt-3.GridEntropyContinuity.lean.txt",
+      "snapshot_sha256": "6c7f7094f8437a8a158bfa0ebc6c29aff3904dfa67ffbe6cd1e6c00de9fce653"
+    },
+    {
+      "path": "PhysProof/Targets/GridCircuitDepthRobustness.lean",
+      "sha256": "4792ad402e7a75052e227c6a3890338a200788ef8b767ee271fbeab09dc3f08c",
+      "final_snapshot": "META/codex-grid-depth-robustness-2026-11-03/attempt-3.GridCircuitDepthRobustness.lean.txt",
+      "snapshot_sha256": "4792ad402e7a75052e227c6a3890338a200788ef8b767ee271fbeab09dc3f08c"
+    }
+  ],
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex robustness worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-depth-robustness-2026-11-03 LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridCircuitDepthRobustness",
+  "exit_code": 0,
+  "jobs_reported": 18338,
+  "leaf_seconds": {
+    "GridEntropyContinuity": 2.0,
+    "GridCircuitDepthRobustness": 2.3
+  },
+  "own_diagnostics": 0,
+  "pure_kernel_guards": 6,
+  "printed_exports": {
+    "exists_norm_separation_of_entropy_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exists_qudit_state_norm_separated_from_bounded_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_log": {
+    "path": "META/codex-grid-depth-robustness-2026-11-03/build-attempt-3.log",
+    "sha256": "f5e74d6a28309b9352cb014e7907f5f313e0648f12b3bb53a026be6599bf707e"
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "Codex independent reviewer (/root/loop_review)",
+      "result": "Final source and author final-log observation PASS; no actionable findings",
+      "checks": "Actual polynomial reduction and normalized MState entropy are continuous. A single target-local radius uniformly separates the entropy sublevel. Exact gap2nlogq and actual norm/entropy bounds discharge all output premises. No rate or non-vector metric claim. Observed final18338jobs,2.0s+2.3s,no own diagnostics,6guards and both standard-trio reports."
+    },
+    {
+      "reviewer": "Codex strip worker (/root/half_cut)",
+      "result": "Final source and author final-log review PASS; no actionable findings",
+      "checks": "Strict gap, actual normalized output, all-layer/input quantifiers, qualitative epsilon scope and D0/D1/strictness controls. Observed18338jobs,2.0s+2.3s,6guards,2standard-trio reports."
+    },
+    {
+      "reviewer": "Codex parent coordinator (/root)",
+      "result": "Final source and author final-log review PASS",
+      "checks": "Exact bytes, strict entropy gap, scope, final18338jobs/6guards/standard-trio outputs."
+    }
+  ],
+  "review_limits": "Independent source reviews plus author targeted local build observations; not independent clean compiler replay, external-kernel verification, integration or publication.",
+  "claims_preserved": {
+    "actual_vector_norm": true,
+    "normalized_target": true,
+    "actual_unitary_execution": true,
+    "qualitative_radius_may_depend_on_q_D_target": true,
+    "no_explicit_radius_or_uniform_rate": true,
+    "no_fidelity_or_trace_distance_theorem": true,
+    "existing_files_unchanged": true
+  }
+}
