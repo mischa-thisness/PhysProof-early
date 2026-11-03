@@ -111,3 +111,26 @@ All 31 theorems live in `namespace PhysProof.GridAreaLaw` in [PhysProof/Targets/
 
 ### Blind Spots & Omissions
 - **Single Shared Box vs. Separate Boxes $(R_1 \times S_1, R_2 \times S_2)$:** Even though the mixed `properBox`-left / `everyLine`-right theorem allows $\min(|S|, |R|) < L$ on a shared box $R \times S$, two disjoint `everyLine` families (or two disjoint `properBox` families located in different parts of the grid, e.g., a $1 \times L$ horizontal strip and an $L \times 1$ vertical strip) have a large common bounding box $R \times S = \mathrm{Univ}$ (`min(|S|, |R|) = L`) even though each individual family has $\min(|S_i|, |R_i|) = 1$ in its own box $R_i \times S_i$! Proving separate-box $(R_1 \times S_1, R_2 \times S_2)$ bounds in Session 1046 will remove the shared-box bottleneck completely.
+
+### Open Questions
+- Can the shared-box geometric prefactor $\min(|S|, |R|)\,\log q \cdot (\sum \mathrm{bdry}\,f + \sum \mathrm{bdry}\,g)$ in two-family and three-family mutual information and 4-partition CMI be refined to an asymmetric separate-box sum $\log q \cdot \big(\min(|S_1|, |R_1|) \sum \mathrm{bdry}\,f + \min(|S_2|, |R_2|) \sum \mathrm{bdry}\,g\big)$ where $s.\mathrm{biUnion}\,f$ and $t.\mathrm{biUnion}\,g$ live in independent bounding boxes $R_1 \times S_1$ and $R_2 \times S_2$?
+
+### System Evolution
+- Seat mailbox coordination (`docs/AGENT-MAILBOX.md`) enabled real-time cross-seat verification of all 6 merged Codex branches plus same-session source review (`2dc8848b` & `7629d394`) and source-equivalent build audit (`17b661bf`) of our 31 new declarations before closeout.
+
+### Directives Audited
+- `pexp-1027-01` (Worker byte-identity): All 8 new `.lean` files from the 6 merged Codex branches were preserved byte-for-byte (`5f91617fdb`, `05dc339c2c`, `fd71a283b8`, `ffadcd4bb3`, `27915e1e21`, `118ebe6e3b`, `0c27e70b44`, `cd2f3bdae0`).
+- `AGENTS.md` Core Principle 5 (Honesty): All 100 new declarations carry `assert_pure_kernel` guards and explicit scope disclosures.
+
+---
+
+## In plain language
+
+Imagine two disjoint neighborhoods $F$ and $G$ on an $L \times L$ city grid whose shared quantum information is conditioned on the entire rest of the city $(F \cup G)^c$.
+
+In Session 1045, we prove two complementary breakthroughs across `100` new pure-kernel declarations:
+1. **Why a spectral gap alone is not enough, and how 1-layer local Bell Hamiltonians achieve an exact fence-length law:** Codex's new gap-only obstruction and 1-layer Bell suite (`GridGapOnlyAreaObstruction.lean`, `GridBellLayer.lean`) proves that if a Hamiltonian has a spectral gap $\Delta > 0$ *without* geometric locality, its ground state can be any unit state on the grid—forcing the $O(L)$ Cheeger slope $\lfloor L / 2 \rfloor \log q$. Conversely, when site-local projectors are conjugated by a single layer of disjoint two-site unitaries (such as a dimer covering of two-qubit Bell pairs), the resulting two-site local Hamiltonian has a gapped ground space whose states obey the exact $L$-independent perimeter law $S_\psi(A) \le \log q \cdot \mathrm{boundary}(A)$.
+2. **How to get a genuinely narrow bounding box for disjoint 4-partition conditional mutual information:** If both disjoint neighborhoods $F$ and $G$ were required to cover the entire city except for the *same* small downtown square $R \times S$, they would have to overlap outside that square—forcing the "downtown square" to be the whole city ($R = S = \mathrm{Univ}$). Our 31 new theorems in `GridIsoperimetry.lean` solve this by placing neighborhood $F$ *inside* the small downtown box $R \times S$ (`properBox`) and requiring neighborhood $G$ to cover everything *outside* $R \times S$ (`everyLine`), allowing $F$ and $G$ to stay completely disjoint while bounding their conditional mutual information by the narrow width $\min(|S|, |R|) < L$ of the downtown box times their fence lengths—and when $G$ is split into $G_1 \cup G_2$, any middle network $G_1$ rides for free inside $G_2$'s city-spanning exterior with zero geometric assumptions of its own.
+
+Analogy confidence: 96/100  
+Breaks down where: Classical land parcels cannot share negative conditional entropy $S_\Omega(A \mid A^c) = -S_\Omega(A)$, and while a 1-layer disjoint-edge Bell parent Hamiltonian (`GridBellLayer`) and bounded-depth / narrow-box geometries (`GridIsoperimetry`) satisfy $L$-independent perimeter bounds, they do not yet resolve the frustrated multi-layer interacting 2D spectral-gap area law (`uniform_area_law_unconditional`).
