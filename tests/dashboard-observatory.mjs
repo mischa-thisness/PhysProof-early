@@ -5,7 +5,8 @@ import path from 'node:path';
 import puppeteer from 'puppeteer';
 import {buildSpaHtml} from '../dashboard/src/html/shell.js';
 const html=buildSpaHtml({});
-const out=path.resolve('META/codex-dashboard-observatory-2026-11-02');
+const out=path.resolve(process.env.OBSERVATORY_TEST_OUT || '/tmp/physproof-research-observatory');
+fs.mkdirSync(out,{recursive:true});
 const now=Date.now();
 const samples=Array.from({length:60},(_,i)=>({sampled_at:new Date(now-(59-i)*30000).toISOString(),cpu_avg:25+12*Math.sin(i/6),cpu_count:24,mem_avail_gb:36-i*.03,mem_total_gb:64,mem_used_gb:28+i*.03,lean_count:4,lean_rss_gb:5.2,lake_building:true,build_completed:9600+i,build_total:10240,build_elapsed_s:800+i*30,lake_procs:[{module:'PhysProof.Physics.QFT.FreeField',elapsed_s:900}],lean_procs:[{module:'FreeScalarTubeErrorStability',rss_mb:1800,elapsed_s:220}],disk_read_mbs:Math.max(0,4+Math.sin(i)*3),disk_write_mbs:Math.max(0,8+Math.sin(i/3)*6),disk_free_gb:1000-i*.1,disk_total_gb:2000,disk_used_gb:1000+i*.1}));
 const db=JSON.parse(fs.readFileSync('.sorry-db','utf8'));
@@ -60,6 +61,13 @@ try{
     assert.equal(await page.$('[data-focus-sess]'),null);
     assert.equal(await page.$('.journal-header button[title*="Artwork Gallery"]'),null);
     assert.ok(m.telemetry.w>=m.content.w-30,'telemetry fills available viewport width');
+    assert.equal(await page.$$eval('.sc-unified .main > *',es=>es.length),2,'only journal and activity occupy research frames');
+    assert.ok(await page.$('.research-journal .research-context'),'context is inside the journal');
+    assert.equal(await page.$('.main > .heartbeats-panel'),null,'reflections have no separate frame');
+    if(width<=1023){
+     assert.notEqual(await page.$eval('.research-journal',e=>getComputedStyle(e).display),'none','compact Live defaults to the journal');
+     assert.equal(await page.$eval('.feed',e=>getComputedStyle(e).display),'none','compact Activity is a separate subview');
+    }
    } else {
     assert.equal(await page.$('.detail-empty img'),null);
     assert.equal(await page.$('.detail-empty [onclick*="toggleStickbug"]'),null);
@@ -87,11 +95,21 @@ try{
  });
  assert.match(chronology.headline,/New authored outcome/,'newer outcome wins over old or figure-only pulse');
  assert.match(chronology.warning,/Conflicting accounts/,'evidence conflict remains visibly labelled');
+ await page.$eval('.research-context',e=>{e.open=true;});
+ await page.focus('.research-context > summary');
  events=[...events,{event_id:'fixture-new',session_id:'1031',type:'strategy',target:'next_test',message:'Compare the next bound before widening the construction.',timestamp:new Date().toISOString()}];
  state={...state,events,lastActivity:events[1].timestamp,lite:true};
  await page.evaluate(async()=>{await fetchData();});
  await page.waitForFunction(()=>document.querySelector('#progress-summary').textContent.includes('Compare the next bound'));
  assert.ok((await page.$$eval('#event-list [data-sc-event-session]',es=>es.map(e=>e.dataset.scEventSession))).every(s=>s==='1030'),'event-only poll respects selected session');
+ assert.ok(await page.$eval('.research-context',e=>e.open),'poll preserves context reading state');
+ assert.ok(await page.evaluate(()=>document.activeElement.matches('.research-context > summary')),'poll preserves keyboard focus on the context summary');
+ assert.ok(!await page.$eval('.research-context',e=>e.textContent.includes('Compare the next bound')),'other-session event does not leak into context');
+ events=[...events,{event_id:'fixture-selected',session_id:'1030',type:'insight',target:'selected_update',message:'The selected session now has a tighter comparison.',timestamp:new Date(Date.now()+1000).toISOString()}];
+ state={...state,events,lastActivity:events.at(-1).timestamp};
+ await page.evaluate(async()=>{await fetchData();});
+ await page.waitForFunction(()=>document.querySelector('.research-context').textContent.includes('The selected session now has a tighter comparison.'));
+ assert.ok(await page.$eval('.research-context',e=>e.open),'selected-session update preserves context disclosure');
  await page.click('[data-sc-reset]');
  await page.waitForFunction(()=>!SC.session&&!SC.reader);
  assert.equal(new URL(page.url()).searchParams.get('session'),null,'clear selection returns to all activity');

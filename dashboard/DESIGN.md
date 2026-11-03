@@ -95,7 +95,7 @@ The masthead places Progress latest between the brand/alffa mark and primary
 navigation. It combines the latest recorded Pulse and session outcome, with a
 recorded timestamp and visible evidence warnings; its accessible name retains
 the full account, snapshot time and proof-review status. A recent event does not
-renew an older review. Phone keeps the five navigation destinations.
+renew an older review. Phone keeps five navigation destinations: Graph, Activity, Journal, Papers and More.
 
 The full-width evidence strip occupies at most two metric lines when collapsed.
 Lower-priority metrics hide as space narrows; short landscape uses one line.
@@ -112,8 +112,12 @@ screen. Short landscape viewports retain the compact header rules.
 retain min-height: 0 so scrollable content can shrink inside the workspace.
 Dialogs and drawers contain their own scrolling.
 
-Live starts with full-width telemetry above its journal, recorded activity,
-Context and heartbeat frames. Four instruments show observed Lean builds, CPU,
+Live starts with full-width telemetry above two frames: Research journal and
+Recorded activity. The journal has about 60% of desktop width and contains
+session stories, their reflections and a collapsed Current context & open
+questions disclosure. Activity keeps its own filtering and scroll. At compact
+widths, Journal and Activity are two subviews, with Journal shown by default.
+Legacy Heartbeats links open the reflection within Journal. Four instruments show observed Lean builds, CPU,
 available RAM and drive I/O, with time-scaled history and a details disclosure.
 The retained history is the latest 60 observations: show the actual window and
 missing-data gaps, never a fabricated fixed duration. Stale observations remain
@@ -126,7 +130,21 @@ The standalone Pulse banner, default session/investigation toolbar, reader-focus
 button, journal focus buttons and Live Art Gallery buttons are removed. Existing
 session/investigation/reader links retain their context and a **Show all
 activity** reset. Inline authored artwork and RSS remain available; the Graph
-gallery remains a separate entry point.
+gallery remains a separate entry point. Sources and full journal retains every
+original account, its author, evidence, artwork and dated follow-ups. Editorial
+explanations carry their own authorship, timestamp, scope and limitations; they
+do not replace original records or count as verification receipts. Conflicts
+and missing evidence stay explicit. Session and investigation selection also
+scopes the explanations; reflections without an investigation are labelled as
+session context. Unassigned reflections remain separately accessible in the
+unfiltered journal.
+
+Expanding context stays within the journal scroller, leaving both desktop
+frames at full height. Stable session IDs and disclosure keys preserve open
+sources, scroll position and focus when polls or lazy journal requests finish.
+Heartbeat-only sessions join the inventory after the feed loads. Cold failures
+show a retry; stale cached reflections stay readable with a failed-refresh
+notice. A late response must never restore an earlier selection.
 
 The primary navigation has outlined controls. Search is one button opening the
 shared declaration/file/route palette, with trapped keyboard focus and return

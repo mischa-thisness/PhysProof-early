@@ -12,6 +12,7 @@ async function main() {
   new vm.Script(mod.SESSION_CONTINUITY_JS, { filename: 'session-continuity-client.js' }).runInContext(context);
   context.renderMd = text => '<p>' + context.scEsc(text) + '</p>';
   context.ppSvgSlotsHtml = () => '<svg aria-label="preserved artwork"></svg>';
+  context.renderHeartbeatCardHTML = e => '<article class="hb-card">' + context.scEsc(e.body_md) + context.scHeartbeatFollowups(e) + '</article>';
   const events = [
     { type: 'note', target: 'orphan', message: 'No anchor', timestamp: '2026-10-01T00:00:00Z' },
     { type: 'session_start', target: 'session_913', timestamp: '2026-10-01T01:00:00Z' },
@@ -86,8 +87,13 @@ async function main() {
   assert.ok(context.scRenderJournal({ ...session, id: '912' }).includes('capsule presence is unknown'), 'unavailable report cannot establish a missing legacy capsule');
   context.SC.data = cached;
   report.sessions['914'].conflict = true;
+  assert.ok(!context.scRenderJournal(session).includes('research-lede">The domain is exact.'), 'conflicting outcome is not promoted into the reading summary');
   assert.ok(context.scRenderJournal(session).includes('Conflicting capsule records'));
   report.sessions['914'].conflict = false;
+  report.sessions['914'].evidence_valid = false;
+  assert.ok(!context.scRenderJournal(session).includes('research-lede">The domain is exact.'), 'unverified evidence is not promoted into the reading summary');
+  assert.ok(context.scRenderJournal(session).includes('The domain is exact.'), 'unverified account remains in the original sources');
+  report.sessions['914'].evidence_valid = true;
   const originalCapsule = report.sessions['914'];
   const geometry = { ...originalCapsule, investigation_id: 'geometry', title: 'Geometry account', outcome: 'A derivative was checked.' };
   const tooling = { ...originalCapsule, id: 'tooling-account', author: 'Claude Fable', investigation_ids: ['tooling'], title: 'Tooling account', outcome: 'The tool passed.' };
@@ -116,6 +122,45 @@ async function main() {
   assert.equal(context.scContextCapsule(report.sessions['914']), null, 'missing evidence cannot supply a verified context');
   context.SC.investigation = ''; context.SC.session = '';
   report.sessions['914'] = originalCapsule;
+  // The editorial explanation is separately authored and exactly scoped; all
+  // historical accounts remain in Sources and full journal.
+  context.PP_RESEARCH_EXPLAINERS = [{ id: 'lesson-914', session_ids: ['914'], investigation_ids: ['stone'],
+    title: 'A source-guided explanation', question: 'What changed?', summary: 'The full domain is identified.',
+    mechanism: 'The original theorem explains the mechanism.', why: 'The scope is explicit.', limitation: 'Publication remains unchecked.',
+    author: 'Editorial author', recorded_at: '2026-10-05T00:00:00Z', sources: [{label:'Proof source',path:'PhysProof/Analysis/Stone.lean'}],
+    analogy: {text:'A clock with a complete face.',confidence:81,breaks:'The clock is only a metaphor.'}, steps: [{label:'Read',text:'Check the cited statement.'}] }];
+  context.SC.investigation = 'stone';
+  const edition = context.scRenderJournal(session);
+  assert.ok(edition.includes('A source-guided explanation') && edition.includes('Editorial author'));
+  assert.ok(edition.includes('2026-10-05') && edition.includes('not a new verification receipt'));
+  assert.ok(edition.includes('Publication remains unchecked.') && edition.includes('Analogy fidelity 81/100'));
+  assert.ok(edition.includes('Sources and full journal') && edition.includes('Full technical record.'));
+  assert.ok(edition.includes('data-sc-source="PhysProof/Analysis/Stone.lean"'), 'editorial source opens the existing source reader');
+  context.SC.investigation = 'unrelated';
+  assert.ok(!context.scRenderJournal(session).includes('A source-guided explanation'), 'editorial note never leaks to a different investigation');
+  context.SC.investigation = '';
+  assert.ok(!context.scRenderJournal({...session,id:'915'}).includes('A source-guided explanation'), 'editorial note never leaks to a different session');
+  context.PP_RESEARCH_EXPLAINERS = [];
+  context.heartbeatsData = {entries:[
+    {n:752,session:'914',body_md:'Original reflection body.'},
+    {n:753,session:'915',body_md:'Different session.'},
+    {n:754,body_md:'Unassigned reflection.'}
+  ]};
+  const reflections=context.scResearchReflections('914');
+  assert.ok(reflections.includes('Original reflection body.') && reflections.includes('Prefixed heartbeat-752 ID matched.'));
+  assert.ok(reflections.includes('dated follow-up') && reflections.includes('reflection-914-752'));
+  assert.ok(!reflections.includes('Different session.') && !reflections.includes('Unassigned reflection.'));
+  assert.ok(context.scResearchReflections('').includes('Unassigned reflection.'), 'unassigned records retain a separate home');
+  context.SC.session='914';
+  assert.ok(!context.scResearchReflections('').includes('Unassigned reflection.'), 'unassigned records do not imply selected-session ownership');
+  context.SC.investigation='stone';
+  assert.ok(context.scResearchReflections('914').includes('not linked to this investigation individually'), 'unscoped reflections remain labelled as session context');
+  context.heartbeatsData.entries.push({n:755,session:'914',investigation_id:'other',body_md:'Other investigation reflection.'}, {n:756,session:'920',investigation_ids:['stone'],body_md:'Heartbeat-only investigation session.'});
+  assert.ok(!context.scResearchReflections('914').includes('Other investigation reflection.'), 'explicit other-investigation reflection is excluded');
+  context.SC.session='';
+  assert.ok(context.scResearchReflections('920').includes('Heartbeat-only investigation session.'), 'explicit heartbeat scope contributes session membership without a journal or capsule');
+  context.SC.investigation='';context.SC.session='';
+  context.heartbeatsData=null;
   const hostile = context.scEvidence([{ label: '<img src=x>', url: 'javascript:alert(1)' }, { path: '../../private', label: 'unsafe' }, { path: '/Users/m/private', label: 'absolute' }]);
   assert.ok(!hostile.includes('href='));
   assert.ok(!hostile.includes('<img'));

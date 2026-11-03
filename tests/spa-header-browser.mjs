@@ -50,7 +50,7 @@ try {
   });
   await page.goto(ORIGIN + '/live', { waitUntil: 'load', timeout: 60000 });
   await page.waitForFunction(() => typeof appData !== 'undefined' && appData && document.querySelector('#strachey-wrap'), { timeout: 30000 });
-  await page.waitForSelector('#hb-scroll .hb-card', { timeout: 30000 });
+  await page.waitForSelector('[data-research-reflections] .hb-card', { timeout: 30000 });
 
   const cdp = await page.target().createCDPSession();
   async function documentListeners() {
@@ -129,7 +129,9 @@ try {
   await page.evaluate(() => navigateTo('live'));
   await page.waitForSelector('#je-900', { timeout: 20000 });
   await page.evaluate(() => { if (!document.getElementById('je-900').classList.contains('open')) toggleJournal('900'); });
-  await page.waitForSelector('#je-900 .sc-journal-artwork-stage', { visible: true, timeout: 20000 });
+  await page.waitForSelector('#je-900 .sc-journal-artwork-stage', { timeout: 20000 });
+  await page.$eval('#je-900 .research-originals', e => { e.open = true; });
+  await page.waitForSelector('#je-900 .sc-journal-artwork-stage', { visible: true });
   await page.evaluate(() => document.querySelector('#je-900 .sc-journal-artwork-stage').scrollIntoView());
   await page.click('#je-900 .sc-journal-artwork-stage');
   await page.waitForSelector('#art-lightbox-backdrop .art-lightbox-stage svg');

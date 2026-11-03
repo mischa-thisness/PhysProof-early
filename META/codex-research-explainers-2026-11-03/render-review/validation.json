@@ -1,0 +1,632 @@
+{
+  "checked_at": "2026-11-03T01:13:18.132Z",
+  "checks": 14,
+  "scope": "Editorial source assertions and isolated SVG rendering; no Lean build or kernel replay.",
+  "geometry": [
+    {
+      "variant": "svg",
+      "report": [
+        {
+          "title": "A nearest limit is not automatically a local operator",
+          "description": "A target sits outside a convex set of feasible vacuum images. Its nearest point lies on the closure boundary. The unresolved question is whether that point is an actual image of an allowed local operator. Closedness is exactly the condition for every target to have a minimizer.",
+          "parseError": false,
+          "width": 720,
+          "height": 332,
+          "text": [
+            {
+              "text": "Can the best limit be reached?",
+              "x": 24,
+              "y": 11,
+              "width": 313.078125,
+              "height": 29,
+              "size": 24,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Fixed tube · operator norm budget K ≥ 0",
+              "x": 24,
+              "y": 47,
+              "width": 295.125,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "Dots: actual images BΩ",
+              "x": 49,
+              "y": 292,
+              "width": 183.296875,
+              "height": 21,
+              "size": 18,
+              "contrast": 7.425861603813467
+            },
+            {
+              "text": "Target DΩ",
+              "x": 270,
+              "y": 98,
+              "width": 79.421875,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Nearest limit",
+              "x": 259,
+              "y": 221,
+              "width": 93.296875,
+              "height": 20,
+              "size": 17,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "The missing condition:",
+              "x": 423,
+              "y": 105,
+              "width": 176.65625,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "the image set is closed",
+              "x": 423,
+              "y": 131,
+              "width": 216.09375,
+              "height": 26,
+              "size": 22,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Every target has",
+              "x": 438,
+              "y": 194,
+              "width": 126.125,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "an actual minimizer.",
+              "x": 438,
+              "y": 222,
+              "width": 154.3125,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Equivalence, not closedness.",
+              "x": 423,
+              "y": 276,
+              "width": 213.65625,
+              "height": 20,
+              "size": 17,
+              "contrast": 8.020251043026798
+            }
+          ],
+          "badNodes": [],
+          "layout": " LAYOUT viewport=desktop canvas=720x332\n  (24, 34, 397, 24, \"Can the best limit be reached?\")\n  (24, 63, 365, 17, \"Fixed tube · operator norm budget K ≥ 0\")\n  (49, 309, 218, 18, \"Dots: actual images BΩ\")\n  (270, 115, 90, 18, \"Target DΩ\")\n  (259, 237, 122, 17, \"Nearest limit\")\n  (423, 122, 218, 18, \"The missing condition:\")\n  (423, 152, 279, 22, \"the image set is closed\")\n  (438, 211, 159, 18, \"Every target has\")\n  (438, 239, 199, 18, \"an actual minimizer.\")\n  (423, 292, 262, 17, \"Equivalence, not closedness.\")\n  Mobile body is at least 17 units on a 360-wide canvas; 320px gives 15.1px.\n"
+        },
+        {
+          "title": "Distance weakens covariance, leaving an error floor",
+          "description": "A fixed local detector A has nonzero covariance c with target D. Candidate B moves into a distant translated box. The covariance it can sustain is bounded by operator norm times exponential decay. When weighted budget vanishes, every allowed B eventually has error at least delta equal to c divided by twice norm A.",
+          "parseError": false,
+          "width": 720,
+          "height": 350,
+          "text": [
+            {
+              "text": "More reach needs more operator norm",
+              "x": 24,
+              "y": 11,
+              "width": 394.109375,
+              "height": 29,
+              "size": 24,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Massive free scalar · m > 0 · spatial separation L > 4",
+              "x": 24,
+              "y": 47,
+              "width": 382.0625,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "Fixed detector A",
+              "x": 47,
+              "y": 106,
+              "width": 135.046875,
+              "height": 23,
+              "size": 19,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Target D: c > 0",
+              "x": 47,
+              "y": 145,
+              "width": 108,
+              "height": 20,
+              "size": 17,
+              "contrast": 7.425861603813467
+            },
+            {
+              "text": "Remote candidate B",
+              "x": 524,
+              "y": 106,
+              "width": 166.34375,
+              "height": 23,
+              "size": 19,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "‖B‖ ≤ K(L)",
+              "x": 524,
+              "y": 145,
+              "width": 73.921875,
+              "height": 20,
+              "size": 17,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "Covariance decays",
+              "x": 246,
+              "y": 94,
+              "width": 141.578125,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "rate exp(−2πm(L−4))",
+              "x": 241,
+              "y": 165,
+              "width": 158.703125,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "If K(L) × decay → 0:",
+              "x": 34,
+              "y": 209,
+              "width": 155.171875,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "error ≥ δ > 0",
+              "x": 289,
+              "y": 245,
+              "width": 106.796875,
+              "height": 24,
+              "size": 20,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "δ = c / (2‖A‖) · an eventual floor, not an error limit",
+              "x": 35,
+              "y": 305,
+              "width": 375.890625,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            }
+          ],
+          "badNodes": [],
+          "layout": " LAYOUT viewport=desktop canvas=720x350\n  (24, 34, 463, 24, \"More reach needs more operator norm\")\n  (24, 63, 505, 17, \"Massive free scalar · m > 0 · spatial separation L > 4\")\n  (47, 124, 168, 19, \"Fixed detector A\")\n  (47, 161, 141, 17, \"Target D: c > 0\")\n  (524, 124, 189, 19, \"Remote candidate B\")\n  (524, 161, 94, 17, \"‖B‖ ≤ K(L)\")\n  (246, 110, 159, 17, \"Covariance decays\")\n  (241, 181, 178, 17, \"rate exp(−2πm(L−4))\")\n  (34, 226, 199, 18, \"If K(L) × decay → 0:\")\n  (289, 264, 143, 20, \"error ≥ δ > 0\")\n  (35, 322, 535, 18, \"δ = c / (2‖A‖) · an eventual floor, not an error limit\")\n  Mobile body is at least 17 units on a 360-wide canvas; 320px gives 15.1px.\n"
+        },
+        {
+          "title": "Read the same quantum cut from the other side",
+          "description": "An open grid has region A on its outer frame and complement A-c inside. A meets every row and column, so the complement has no full row or column. Complement symmetry of a normalized pure state makes the entropies equal. Bounding the complement by crossing-edge count gives a boundary-squared mutual-information bound.",
+          "parseError": false,
+          "width": 720,
+          "height": 342,
+          "text": [
+            {
+              "text": "The complement carries the same entropy",
+              "x": 24,
+              "y": 11,
+              "width": 434.12109375,
+              "height": 29,
+              "size": 24,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Open L × L grid · pure state ‖Ω‖ = 1 · q levels per site",
+              "x": 24,
+              "y": 47,
+              "width": 382.93359375,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "A meets every row and column",
+              "x": 303,
+              "y": 101,
+              "width": 239.34375,
+              "height": 21,
+              "size": 18,
+              "contrast": 7.425861603813467
+            },
+            {
+              "text": "Aᶜ has no full row or column",
+              "x": 303,
+              "y": 133,
+              "width": 216.6875,
+              "height": 21,
+              "size": 18,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "S(A) = S(Aᶜ)",
+              "x": 294,
+              "y": 185,
+              "width": 106.28125,
+              "height": 24,
+              "size": 20,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "I(A:Aᶜ) = 2S(A) ≤ ½ log(q) b²",
+              "x": 294,
+              "y": 220,
+              "width": 242.03125,
+              "height": 24,
+              "size": 20,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "b counts edges crossing the cut.",
+              "x": 25,
+              "y": 284,
+              "width": 240.578125,
+              "height": 20,
+              "size": 17,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "The bound is quadratic; the general linear area law remains open.",
+              "x": 25,
+              "y": 309,
+              "width": 479.40625,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            }
+          ],
+          "badNodes": [],
+          "layout": " LAYOUT viewport=desktop canvas=720x342\n  (24, 34, 515, 24, \"The complement carries the same entropy\")\n  (24, 63, 524, 17, \"Open L × L grid · pure state ‖Ω‖ = 1 · q levels per site\")\n  (303, 118, 278, 18, \"A meets every row and column\")\n  (303, 150, 278, 18, \"Aᶜ has no full row or column\")\n  (294, 204, 132, 20, \"S(A) = S(Aᶜ)\")\n  (294, 239, 319, 20, \"I(A:Aᶜ) = 2S(A) ≤ ½ log(q) b²\")\n  (25, 300, 300, 17, \"b counts edges crossing the cut.\")\n  (25, 325, 608, 17, \"The bound is quadratic; the general linear area law remains open.\")\n  Mobile body is at least 17 units on a 360-wide canvas; 320px gives 15.1px.\n"
+        }
+      ]
+    },
+    {
+      "variant": "svg_mobile",
+      "report": [
+        {
+          "title": "The nearest limit and the missing local operator",
+          "description": "Actual feasible vacuum images are dots in a convex region. A target projects to its closure boundary, where actual membership is still a question. Closedness is equivalent to universal attainment; closedness at positive budgets is not asserted.",
+          "parseError": false,
+          "width": 360,
+          "height": 480,
+          "text": [
+            {
+              "text": "A limit is not yet an operator",
+              "x": 20,
+              "y": 10,
+              "width": 262.126953125,
+              "height": 26,
+              "size": 22,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Fixed tube · budget K ≥ 0",
+              "x": 20,
+              "y": 44,
+              "width": 186.25,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "Target DΩ",
+              "x": 250,
+              "y": 102,
+              "width": 75.234375,
+              "height": 20,
+              "size": 17,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Nearest limit",
+              "x": 221,
+              "y": 228,
+              "width": 93.296875,
+              "height": 20,
+              "size": 17,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "Dots: actual images BΩ",
+              "x": 38,
+              "y": 284,
+              "width": 173.65625,
+              "height": 20,
+              "size": 17,
+              "contrast": 7.425861603813467
+            },
+            {
+              "text": "Closed feasible image set",
+              "x": 34,
+              "y": 331,
+              "width": 200.5625,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "⇔ every target has",
+              "x": 34,
+              "y": 360,
+              "width": 147.109375,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "an actual local minimizer.",
+              "x": 34,
+              "y": 389,
+              "width": 195.171875,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Positive-budget closedness: open.",
+              "x": 20,
+              "y": 438,
+              "width": 256.4375,
+              "height": 20,
+              "size": 17,
+              "contrast": 8.020251043026798
+            }
+          ],
+          "badNodes": [],
+          "layout": " LAYOUT viewport=mobile canvas=360x480\n  (20, 31, 364, 22, \"A limit is not yet an operator\")\n  (20, 60, 234, 17, \"Fixed tube · budget K ≥ 0\")\n  (250, 118, 85, 17, \"Target DΩ\")\n  (221, 244, 122, 17, \"Nearest limit\")\n  (38, 300, 206, 17, \"Dots: actual images BΩ\")\n  (34, 348, 248, 18, \"Closed feasible image set\")\n  (34, 377, 179, 18, \"⇔ every target has\")\n  (34, 406, 258, 18, \"an actual local minimizer.\")\n  (20, 454, 309, 17, \"Positive-budget closedness: open.\")\n  Mobile body is at least 17 units on a 360-wide canvas; 320px gives 15.1px.\n"
+        },
+        {
+          "title": "A growing budget can still leave a positive error floor",
+          "description": "A fixed detector A and target D have nonzero covariance. A remote operator B has norm budget K of distance. If this budget times massive exponential decay tends to zero, the error of every feasible B eventually stays above delta. This is not a statement that error tends to one.",
+          "parseError": false,
+          "width": 360,
+          "height": 526,
+          "text": [
+            {
+              "text": "Distance leaves an error floor",
+              "x": 20,
+              "y": 11,
+              "width": 274.630859375,
+              "height": 26,
+              "size": 22,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Massive free scalar · m > 0",
+              "x": 20,
+              "y": 44,
+              "width": 196.828125,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "Fixed detector A + target D",
+              "x": 36,
+              "y": 95,
+              "width": 221.546875,
+              "height": 23,
+              "size": 19,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "c = ‖cov(A,D)‖ > 0",
+              "x": 36,
+              "y": 128,
+              "width": 134.984375,
+              "height": 20,
+              "size": 17,
+              "contrast": 7.425861603813467
+            },
+            {
+              "text": "Exponential",
+              "x": 20,
+              "y": 188,
+              "width": 87.078125,
+              "height": 20,
+              "size": 17,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "decay",
+              "x": 20,
+              "y": 214,
+              "width": 45.84716796875,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "L > 4",
+              "x": 207,
+              "y": 188,
+              "width": 38.3125,
+              "height": 20,
+              "size": 17,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "separation",
+              "x": 207,
+              "y": 214,
+              "width": 78.4375,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "Remote candidate B",
+              "x": 36,
+              "y": 265,
+              "width": 166.34375,
+              "height": 23,
+              "size": 19,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Operator norm ≤ K(L)",
+              "x": 36,
+              "y": 296,
+              "width": 158.390625,
+              "height": 20,
+              "size": 17,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "K(L) exp(−2πm(L−4)) → 0",
+              "x": 20,
+              "y": 350,
+              "width": 195.78125,
+              "height": 20,
+              "size": 17,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "error ≥ δ > 0",
+              "x": 108,
+              "y": 408,
+              "width": 106.796875,
+              "height": 24,
+              "size": 20,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "δ = c / (2‖A‖)",
+              "x": 20,
+              "y": 450,
+              "width": 100.859375,
+              "height": 21,
+              "size": 18,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "An eventual floor, not a limit.",
+              "x": 20,
+              "y": 482,
+              "width": 207.21875,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            }
+          ],
+          "badNodes": [],
+          "layout": " LAYOUT viewport=mobile canvas=360x526\n  (20, 32, 364, 22, \"Distance leaves an error floor\")\n  (20, 60, 253, 17, \"Massive free scalar · m > 0\")\n  (36, 113, 283, 19, \"Fixed detector A + target D\")\n  (36, 144, 169, 17, \"c = ‖cov(A,D)‖ > 0\")\n  (20, 204, 103, 17, \"Exponential\")\n  (20, 230, 47, 17, \"decay\")\n  (207, 204, 47, 17, \"L > 4\")\n  (207, 230, 94, 17, \"separation\")\n  (36, 283, 189, 19, \"Remote candidate B\")\n  (36, 312, 188, 17, \"Operator norm ≤ K(L)\")\n  (20, 366, 216, 17, \"K(L) exp(−2πm(L−4)) → 0\")\n  (108, 427, 143, 20, \"error ≥ δ > 0\")\n  (20, 467, 139, 18, \"δ = c / (2‖A‖)\")\n  (20, 498, 290, 17, \"An eventual floor, not a limit.\")\n  Mobile body is at least 17 units on a 360-wide canvas; 320px gives 15.1px.\n"
+        },
+        {
+          "title": "The complement reveals the quantum boundary bound",
+          "description": "Teal A meets every row and column of this open grid. Amber complement has no full row or column. Under a normalized pure state, S(A) equals S(A-complement), and mutual information across the cut is twice that entropy. The resulting bound is quadratic in crossing edges, not a general linear area law.",
+          "parseError": false,
+          "width": 360,
+          "height": 535,
+          "text": [
+            {
+              "text": "Read the other side of the cut",
+              "x": 20,
+              "y": 10,
+              "width": 278.609375,
+              "height": 26,
+              "size": 22,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Open grid · normalized pure state",
+              "x": 20,
+              "y": 44,
+              "width": 245.3564453125,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "q levels per site · b crossing edges",
+              "x": 20,
+              "y": 73,
+              "width": 252.390625,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            },
+            {
+              "text": "A meets every row and column",
+              "x": 40,
+              "y": 329,
+              "width": 226.75,
+              "height": 20,
+              "size": 17,
+              "contrast": 7.425861603813467
+            },
+            {
+              "text": "Aᶜ has no full row or column",
+              "x": 40,
+              "y": 359,
+              "width": 205.3125,
+              "height": 20,
+              "size": 17,
+              "contrast": 8.020251043026798
+            },
+            {
+              "text": "S(A) = S(Aᶜ)",
+              "x": 33,
+              "y": 405,
+              "width": 101.265625,
+              "height": 23,
+              "size": 19,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "I(A:Aᶜ) = 2S(A)",
+              "x": 33,
+              "y": 433,
+              "width": 122.28125,
+              "height": 23,
+              "size": 19,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "≤ ½ log(q) b²",
+              "x": 33,
+              "y": 459,
+              "width": 104.228515625,
+              "height": 23,
+              "size": 19,
+              "contrast": 11.023264633831653
+            },
+            {
+              "text": "Quadratic bound, not an area law.",
+              "x": 20,
+              "y": 501,
+              "width": 246.4375,
+              "height": 20,
+              "size": 17,
+              "contrast": 6.977928665173904
+            }
+          ],
+          "badNodes": [],
+          "layout": " LAYOUT viewport=mobile canvas=360x535\n  (20, 31, 364, 22, \"Read the other side of the cut\")\n  (20, 60, 309, 17, \"Open grid · normalized pure state\")\n  (20, 89, 337, 17, \"q levels per site · b crossing edges\")\n  (40, 345, 262, 17, \"A meets every row and column\")\n  (40, 375, 262, 17, \"Aᶜ has no full row or column\")\n  (33, 423, 126, 19, \"S(A) = S(Aᶜ)\")\n  (33, 451, 157, 19, \"I(A:Aᶜ) = 2S(A)\")\n  (33, 477, 136, 19, \"≤ ½ log(q) b²\")\n  (20, 517, 309, 17, \"Quadratic bound, not an area law.\")\n  Mobile body is at least 17 units on a 360-wide canvas; 320px gives 15.1px.\n"
+        }
+      ]
+    }
+  ]
+}
