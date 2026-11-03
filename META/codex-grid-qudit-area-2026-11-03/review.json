@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "author": "Codex qudit worker",
+  "source_path": "PhysProof/Targets/GridQuditAreaObstruction.lean",
+  "source_sha256": "1f4d417f1a8b9be46669dc8e6e77e032200b0d8e923ad0e8b6357159e7e349eb",
+  "source_commit": "51f612d1e811f80a7275ffb29b706c705f79e78a",
+  "recorded_at": "2026-11-03T20:44:24.536936+00:00",
+  "verdict": "PASS",
+  "actionable_findings": [],
+  "reviewers": [
+    {
+      "agent": "Codex maximal_cut worker",
+      "result": "PASS",
+      "checked": [
+        "Actual normalized maximal-cut witness.",
+        "q>0 saturation and q>=2 strict obstruction, fixed q across all C and growing L.",
+        "Complementary MI = 2S, equal complementary boundaries, disjoint-region contradiction.",
+        "q=1 universal C=0 endpoint control; q=3 and zero/negative coefficient controls.",
+        "Observed exact attempt2 log, six kernel guards and three standard-trio axiom reports."
+      ]
+    },
+    {
+      "agent": "Codex loop_review worker",
+      "result": "PASS",
+      "checked": [
+        "Same normalized witness simultaneously saturates entropy and MI.",
+        "Explicit disjoint_compl_right and universal q=1 C=0 control.",
+        "All-real C obstruction for sum of both boundaries, genuine disjoint conclusion.",
+        "Observed exact attempt2 log and final source hash."
+      ]
+    },
+    {
+      "agent": "Codex parent coordinator",
+      "result": "PASS",
+      "checked": [
+        "Actual final source bytes bound to SHA256.",
+        "Fixed q before C, normalized witnesses, MI coefficient and complement conversion for negative C.",
+        "Genuine disjoint complements and useful q=1 control."
+      ]
+    }
+  ],
+  "limits": "Independent source reviews plus observation of author targeted local build; no independent clean replay, integration, deployment, or publication."
+}
