@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-layer-entropy-2026-11-03",
+  "identity": {
+    "agent": "Codex layer entropy worker",
+    "investigation_id": "codex-grid-layer-entropy-2026-11-03",
+    "coordination_role": "worker",
+    "session_id": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "base_commit": "b3f89c70961a1f344d6088c83b23eded0ae24cd9",
+  "base_reason": "Parent assigned exact reviewed, signed, submitted BellEntropy predecessor containing the actual generic layer and pure-region APIs. No extra dependency merge or old source edits.",
+  "registered_dependencies": [
+    "codex-grid-bell-entropy-2026-11-03",
+    "codex-grid-pure-region-2026-11-03",
+    "codex-grid-layer-ground-2026-11-03"
+  ],
+  "source": "PhysProof/Targets/GridLayerEntropy.lean",
+  "source_sha256": "8d54c6fd94167773e53bde5b89b20ccd76bceaedd91294d17eb1ac8b6f0326f1",
+  "exports": [
+    "PhysProof.GridAreaLaw.gateProductKet",
+    "PhysProof.GridAreaLaw.gateProductKet_prepares",
+    "PhysProof.GridAreaLaw.layerProductState",
+    "PhysProof.GridAreaLaw.layerProductState_norm",
+    "PhysProof.GridAreaLaw.layerProductState_reduction",
+    "PhysProof.GridAreaLaw.layerProductState_entropy_le_crossingCount",
+    "PhysProof.GridAreaLaw.layerProductState_entropy_le_boundary",
+    "PhysProof.GridAreaLaw.layerProductState_local_ground_entropy"
+  ],
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex layer entropy worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-layer-entropy-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridLayerEntropy",
+  "final_attempt": 6,
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "rev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "inputRev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+    },
+    {
+      "name": "mathlib",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "inputRev": "v4.36.0-rc2",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ],
+  "imports_and_reading_receipt": "imports-and-reading.json",
+  "cache": {
+    "setup_receipt": "dependency-setup.json",
+    "limitations": "Private incremental wrapper reuses dependency artifacts. Historical dependency warnings/admissions and paths remain in logs, distinct from named transitive guards."
+  },
+  "scope": {
+    "input": "productGround c, an actual basis product state",
+    "circuit": "one pairwise site-disjoint EdgeLayer of arbitrary unitary edge gates",
+    "q0": "For nonempty grids there is no Configuration L 0 input; L=0/q=0 explicit empty control is inhabited.",
+    "q1": "Actual entropy zero for every cut and allowed layer.",
+    "sharpness": "Concrete q=2 two-pair saturation. No separate all-q optimality theorem.",
+    "ground_model": "Same executed state and explicit term bound2, unique ground0, full-system gap lower bound1; not a general gapped-state area law.",
+    "old_coefficient_two_theorem": "unchanged"
+  },
+  "evidence_grade": "Author targeted local incremental build plus independent source reviews with observed author logs; no independent clean replay, external-kernel verification, full integration build, canonical integration or publication.",
+  "integration": {
+    "root_import_added": false,
+    "parent_submission_pending": true
+  },
+  "final_exit_code": 0,
+  "jobs": 18376,
+  "leaf_seconds": 40,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "guard_count": 8,
+  "printed_axioms": {
+    "layerProductState_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "layerProductState_entropy_le_crossingCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "layerProductState_local_ground_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_log_original_sha256": "a10860ebadad99b825c5e4d9350b9a2d190980ed433e1b8ed6f72d733451a53b",
+  "final_heartbeat_override": null,
+  "temporary_diagnostic_attempt": {
+    "attempt": 4,
+    "private_lemma": "layerProductState_entropy_cons_le",
+    "maxHeartbeats": 2000000,
+    "diagnostics": true,
+    "outcome": "failed, exposed explicit summand orientation mismatch after 75s",
+    "retained_in_final_source": false
+  },
+  "source_commit": "36fad5a50dfb8ab193a2d2752309efc5a2d4f6d7",
+  "source_commit_hooks": {
+    "actual_exit_code": 0,
+    "signature_status": "G",
+    "output": "source-commit.log",
+    "advisory": "Normal catalogue-drift warning for the new module; working-tree .sorry-db was not modified. Canonical catalogue regeneration belongs to integrator.",
+    "bypass_used": false
+  }
+}

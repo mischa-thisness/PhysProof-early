@@ -1,0 +1,43 @@
+{
+  "source": "PhysProof/Targets/GridLayerEntropy.lean",
+  "reviews": [
+    {
+      "status": "PASS",
+      "source_sha256": "8d54c6fd94167773e53bde5b89b20ccd76bceaedd91294d17eb1ac8b6f0326f1",
+      "log_original_sha256": "a10860ebadad99b825c5e4d9350b9a2d190980ed433e1b8ed6f72d733451a53b",
+      "findings": [],
+      "observed_build": {
+        "actual_exit_code": 0,
+        "jobs": 18376,
+        "leaf_seconds": 40,
+        "guard_count": 8,
+        "standard_trio_reports": 3,
+        "own_diagnostics": 0,
+        "heartbeat_override": false
+      },
+      "evidence_grade": "Independent source review plus observed author targeted local build; not independent compiler replay, integration or publication.",
+      "reviewer": "Codex parent /root",
+      "scope": "Complete draft, final diff, final source/snapshot and exact final log",
+      "summary": "Typed layers/tail proofs and LocalGate.apply preserve the actual actions. Explicit addition matches the summand order. Count induction and q1 fix preserve statements. Actual column, pure marginals, unchanged remainder, singleton bound, q0 empty-grid and two-pair saturation controls are sound. No local heartbeat override remains."
+    },
+    {
+      "status": "PASS",
+      "source_sha256": "8d54c6fd94167773e53bde5b89b20ccd76bceaedd91294d17eb1ac8b6f0326f1",
+      "log_original_sha256": "a10860ebadad99b825c5e4d9350b9a2d190980ed433e1b8ed6f72d733451a53b",
+      "findings": [],
+      "observed_build": {
+        "actual_exit_code": 0,
+        "jobs": 18376,
+        "leaf_seconds": 40,
+        "guard_count": 8,
+        "standard_trio_reports": 3,
+        "own_diagnostics": 0,
+        "heartbeat_override": false
+      },
+      "evidence_grade": "Independent source review plus observed author targeted local build; not independent compiler replay, integration or publication.",
+      "reviewer": "Codex peer /root/maximal_cut",
+      "scope": "Complete final source, original-to-final diff, dependencies, snapshot equality, own compiler invocation and final log",
+      "summary": "Pure marginal and fixed-cut remainder proof are substantive. Typed actual executor and explicit summand order preserve claims. The crossing conversion, basis product restriction, q1 and L0/q0 endpoints, identity/empty layers and sharp two-Bell control accurately delimit the result."
+    }
+  ]
+}
