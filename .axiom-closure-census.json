@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-03T21:36:18.711350+00:00",
- "lean_max_mtime": 1793740879.697285,
- "scanned": 66385,
- "pure": 65815,
+ "generated": "2026-11-03T22:34:54.610974+00:00",
+ "lean_max_mtime": 1793744533.550124,
+ "scanned": 66563,
+ "pure": 65993,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -902,10 +902,13 @@
    "PhysProof.Physics.Quantum.GHZFidelityWitness",
    "PhysProof.Physics.Quantum.GridArbitraryCut",
    "PhysProof.Physics.Quantum.GridBellControl",
+   "PhysProof.Physics.Quantum.GridBellGapObstruction",
+   "PhysProof.Physics.Quantum.GridBellGapStability",
    "PhysProof.Physics.Quantum.GridBellGate",
    "PhysProof.Physics.Quantum.GridCircuitEntropy",
    "PhysProof.Physics.Quantum.GridComplementEntropy",
    "PhysProof.Physics.Quantum.GridCrossingEntropy",
+   "PhysProof.Physics.Quantum.GridEdgeBell",
    "PhysProof.Physics.Quantum.GridEdgeCircuit",
    "PhysProof.Physics.Quantum.GridEdgeGround",
    "PhysProof.Physics.Quantum.GridEntropy",
@@ -914,8 +917,10 @@
    "PhysProof.Physics.Quantum.GridLocalOperator",
    "PhysProof.Physics.Quantum.GridLocalSupport",
    "PhysProof.Physics.Quantum.GridLocalUnitary",
+   "PhysProof.Physics.Quantum.GridLocalityWitness",
    "PhysProof.Physics.Quantum.GridMaximalCut",
    "PhysProof.Physics.Quantum.GridNestedReduction",
+   "PhysProof.Physics.Quantum.GridParentHamiltonian",
    "PhysProof.Physics.Quantum.GridProductGround",
    "PhysProof.Physics.Quantum.GridRegionState",
    "PhysProof.Physics.Quantum.GridState",
@@ -965,13 +970,16 @@
    "PhysProof.Targets.GrandUnification",
    "PhysProof.Targets.GridAllStateAreaObstruction",
    "PhysProof.Targets.GridAreaLaw",
+   "PhysProof.Targets.GridBellLayer",
    "PhysProof.Targets.GridCheeger",
    "PhysProof.Targets.GridCheegerProfile",
    "PhysProof.Targets.GridCircuitBoundary",
    "PhysProof.Targets.GridCircuitDepthLowerBound",
    "PhysProof.Targets.GridCircuitDepthRobustness",
+   "PhysProof.Targets.GridGapOnlyAreaObstruction",
    "PhysProof.Targets.GridHalfCut",
    "PhysProof.Targets.GridIsoperimetry",
+   "PhysProof.Targets.GridLayerGround",
    "PhysProof.Targets.GridLayerOrder",
    "PhysProof.Targets.GridQuditAreaObstruction",
    "PhysProof.Targets.GridQuditCircuitDepth",
@@ -1147,7 +1155,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 66385,
+  "declarations": 66563,
   "complete": true
  },
  "impure": {
@@ -9773,6 +9781,14 @@
    "pure": 18,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.GridBellGapObstruction": {
+   "pure": 14,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GridBellGapStability": {
+   "pure": 7,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.GridBellGate": {
    "pure": 23,
    "impure": 0
@@ -9787,6 +9803,10 @@
   },
   "PhysProof.Physics.Quantum.GridCrossingEntropy": {
    "pure": 7,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GridEdgeBell": {
+   "pure": 29,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.GridEdgeCircuit": {
@@ -9821,12 +9841,20 @@
    "pure": 9,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.GridLocalityWitness": {
+   "pure": 35,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.GridMaximalCut": {
    "pure": 12,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.GridNestedReduction": {
    "pure": 25,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GridParentHamiltonian": {
+   "pure": 12,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.GridProductGround": {
@@ -10018,8 +10046,12 @@
    "impure": 0
   },
   "PhysProof.Targets.GridAreaLaw": {
-   "pure": 12,
+   "pure": 11,
    "impure": 1
+  },
+  "PhysProof.Targets.GridBellLayer": {
+   "pure": 15,
+   "impure": 0
   },
   "PhysProof.Targets.GridCheeger": {
    "pure": 31,
@@ -10041,12 +10073,20 @@
    "pure": 3,
    "impure": 0
   },
+  "PhysProof.Targets.GridGapOnlyAreaObstruction": {
+   "pure": 3,
+   "impure": 0
+  },
   "PhysProof.Targets.GridHalfCut": {
    "pure": 37,
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 408,
+   "pure": 439,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridLayerGround": {
+   "pure": 33,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerOrder": {
@@ -10746,8 +10786,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793741194.0376008,
+ "olean_max_mtime": 1793744595.9075851,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "988cbd59a6cbabc41b79f83e549644a49bce9719c7abdb6c71332b2e0035946b",
- "census_id": "df09fea7ee7e2909a74d756c202a7eb1a240a3b9cdd1a295521dcae36e691fce"
+ "binding_sha256": "0a82c3ffcf2bd4891ca9bbfae7db29d9866fea9fc4bab11a247bb8ebf7d6dde7",
+ "census_id": "1cec9d15342f820161d00d6ab9e4c8ac5da9fa8c4bcc5ed3f742977c15394d5d"
 }
