@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 36,
-      "last_attempt": "2026-11-03T11:39:39.684932",
-      "last_attempt_notes": "[partial] decomposition: prove 22 pure-kernel theorems completing the multi-region joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q area-law hierarchy across mixed-dichotomy, properBox, and everyLine regimes (+649 lines, 274 assert_pure_kernel decls in GridIsoperimetry.lean): Proved 22 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (abs_mutualInfo_union_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_mutualInfo_union_right_edge_circuit_le_add_boundary, and 20 joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q theorems across mixed-dichotomy, properBox, and everyLine regimes); full frustrated 2D global-gap area-law conjecture (Anshu-Arad-Gosset STOC 2022, s937-area-law-port-route) remains open.",
+      "attempts": 37,
+      "last_attempt": "2026-11-03T12:30:49.461848",
+      "last_attempt_notes": "[partial] isoperimetric:indexed_union_biUnion_linear_area_law_hierarchy: Session 1042 (GridIsoperimetry.lean, 12929da2c): Proved 28 pure-kernel theorems establishing the finite-family indexed-union (s.biUnion f) linear area-law hierarchy across properColStrip, properRowStrip, properBox, everyRow, everyCol, everyLine (with single percolating anchor k0 in s), D-bounded-use edge circuits, and joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q bounds for S(s.biUnion f), S(A u s.biUnion f), |S(A | s.biUnion f)|, |I(A : s.biUnion f)|, and |I(A : B | s.biUnion f)| (302 assert_pure_kernel guards in GridIsoperimetry.lean; 37,037 declarations repo-wide; 0 errors).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38496,6 +38496,14 @@
           "result": "partial",
           "reason": "Proved 22 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (abs_mutualInfo_union_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_mutualInfo_union_right_edge_circuit_le_add_boundary, and 20 joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q theorems across mixed-dichotomy, properBox, and everyLine regimes); full frustrated 2D global-gap area-law conjecture (Anshu-Arad-Gosset STOC 2022, s937-area-law-port-route) remains open.",
           "timestamp": "2026-11-03T11:39:39.684932"
+        },
+        {
+          "session": 1042,
+          "strategy": "isoperimetric:indexed_union_biUnion_linear_area_law_hierarchy",
+          "result": "partial",
+          "reason": "Session 1042 (GridIsoperimetry.lean, 12929da2c): Proved 28 pure-kernel theorems establishing the finite-family indexed-union (s.biUnion f) linear area-law hierarchy across properColStrip, properRowStrip, properBox, everyRow, everyCol, everyLine (with single percolating anchor k0 in s), D-bounded-use edge circuits, and joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q bounds for S(s.biUnion f), S(A u s.biUnion f), |S(A | s.biUnion f)|, |I(A : s.biUnion f)|, and |I(A : B | s.biUnion f)| (302 assert_pure_kernel guards in GridIsoperimetry.lean; 37,037 declarations repo-wide; 0 errors).",
+          "timestamp": "2026-11-03T12:30:49.461848",
+          "lines_written": 903
         }
       ],
       "proof_kind": "open",
@@ -38503,7 +38511,8 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1042
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

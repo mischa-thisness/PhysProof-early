@@ -1,0 +1,77 @@
+<!-- LAYOUT
+  Session 1042 Desktop SVG (960x540)
+  (38, 42, 720, 16, "SESSION 1042 · FINITE-FAMILY INDEXED-UNION (s.bi")
+  (38, 63, 656, 12, "PhysProof/Targets/GridIsoperimetry.lean · +903 l")
+  (36, 114, 378, 14, "1. Universal Downward Box Closure (properBox)")
+  (36, 138, 310, 12, "Hypothesis: forall k in s, f k subset R x S")
+  (36, 160, 389, 12, "Closure: s.biUnion f subset R x S (all s, incl. ")
+  (36, 182, 396, 12, "Perimeter: boundary(s.biUnion f) <= sum_{k in s}")
+  (36, 206, 375, 12, "S(U f_k) <= min(2D, min(|S|,|R|)) log q * sum d(")
+  (36, 228, 396, 12, "|S(A | U f_k)|, |I(A : U f_k)| <= c * (dA + sum ")
+  (36, 250, 360, 12, "|I(A:B | U f_k)| <= c * (dA + dB + 2 * sum d(f k")
+  (508, 114, 404, 14, "2. Existential Upward Anchor Closure (everyLine)")
+  (508, 138, 418, 12, "Hypothesis: exists k0 in s, f k0 spans & (f k0)^")
+  (508, 160, 411, 12, "Satellites f k (k != k0) have ZERO geometric con")
+  (508, 182, 396, 12, "De Morgan: (s.biUnion f)^c subset (f k0)^c subse")
+  (508, 206, 368, 12, "S(A u U f_k): A and all f k (k != k0) unconstrai")
+  (508, 228, 382, 12, "|S(A | U f_k)|: A and all f k (k != k0) unconstr")
+  (508, 250, 368, 12, "|I(A:B | U f_k)|: A, B, and all f k (k != k0) fr")
+  (38, 322, 765, 14, "3. Complete 28-Theorem Indexed-Union Hierarchy M")
+  (38, 354, 864, 12, "Functional               | Bound Scaling        ")
+  (38, 378, 864, 12, "S_Omega(s.biUnion f)     | c * sum_{k in s} d(f ")
+  (38, 402, 864, 12, "S_Omega(A u s.biUnion f) | c * (dA + sum_{k in s")
+  (38, 426, 864, 12, "|S_Omega(A | s.biUnion f)| | c * (dA + sum_{k in")
+  (38, 450, 864, 12, "|I_Omega(A : s.biUnion f)| | c * (dA + sum_{k in")
+  (38, 474, 864, 12, "|I_Omega(A:B|s.biUnion f)| | c * (dA + dB + 2 su")
+  (38, 502, 825, 11, "Honesty gate: All 28 theorems verified pure-kern")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg1042" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#151f38"/>
+    </linearGradient>
+    <linearGradient id="cardBlue1042" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardPink1042" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27173a"/>
+      <stop offset="100%" stop-color="#130d21"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="url(#bg1042)"/>
+  <rect x="20" y="18" width="920" height="58" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="42" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="bold">SESSION 1042 · FINITE-FAMILY INDEXED-UNION (s.biUnion f) AREA-LAW HIERARCHY</text>
+  <text x="38" y="63" fill="#94a3b8" font-family="monospace" font-size="12">PhysProof/Targets/GridIsoperimetry.lean · +903 lines · 28 Pure-Kernel Theorems · 302 Guards</text>
+
+  <rect x="20" y="90" width="448" height="190" rx="10" fill="url(#cardBlue1042)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="36" y="114" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">1. Universal Downward Box Closure (properBox)</text>
+  <text x="36" y="138" fill="#e2e8f0" font-family="monospace" font-size="12">Hypothesis: forall k in s, f k subset R x S</text>
+  <text x="36" y="160" fill="#86efac" font-family="monospace" font-size="12">Closure: s.biUnion f subset R x S (all s, incl. empty)</text>
+  <text x="36" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">Perimeter: boundary(s.biUnion f) &lt;= sum_{k in s} d(f k)</text>
+  <text x="36" y="206" fill="#f8fafc" font-family="monospace" font-size="12">S(U f_k) &lt;= min(2D, min(|S|,|R|)) log q * sum d(f k)</text>
+  <text x="36" y="228" fill="#f8fafc" font-family="monospace" font-size="12">|S(A | U f_k)|, |I(A : U f_k)| &lt;= c * (dA + sum d(f k))</text>
+  <text x="36" y="250" fill="#fde047" font-family="monospace" font-size="12">|I(A:B | U f_k)| &lt;= c * (dA + dB + 2 * sum d(f k))</text>
+
+  <rect x="492" y="90" width="448" height="190" rx="10" fill="url(#cardPink1042)" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="508" y="114" fill="#f472b6" font-family="monospace" font-size="14" font-weight="bold">2. Existential Upward Anchor Closure (everyLine)</text>
+  <text x="508" y="138" fill="#e2e8f0" font-family="monospace" font-size="12">Hypothesis: exists k0 in s, f k0 spans &amp; (f k0)^c in R x S</text>
+  <text x="508" y="160" fill="#fde047" font-family="monospace" font-size="12">Satellites f k (k != k0) have ZERO geometric constraints!</text>
+  <text x="508" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">De Morgan: (s.biUnion f)^c subset (f k0)^c subset R x S</text>
+  <text x="508" y="206" fill="#f8fafc" font-family="monospace" font-size="12">S(A u U f_k): A and all f k (k != k0) unconstrained</text>
+  <text x="508" y="228" fill="#f8fafc" font-family="monospace" font-size="12">|S(A | U f_k)|: A and all f k (k != k0) unconstrained</text>
+  <text x="508" y="250" fill="#86efac" font-family="monospace" font-size="12">|I(A:B | U f_k)|: A, B, and all f k (k != k0) free!</text>
+
+  <rect x="20" y="296" width="920" height="224" rx="10" fill="#111827" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="38" y="322" fill="#c084fc" font-family="monospace" font-size="14" font-weight="bold">3. Complete 28-Theorem Indexed-Union Hierarchy Matrix (c := min(2*D, min(|S|,|R|)) * log q)</text>
+  <line x1="36" y1="334" x2="924" y2="334" stroke="#334155" stroke-width="1"/>
+  <text x="38" y="354" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">Functional               | Bound Scaling                        | properBox / Strip | everyLine (k0 in s) | Edge + Joint</text>
+  <text x="38" y="378" fill="#e2e8f0" font-family="monospace" font-size="12">S_Omega(s.biUnion f)     | c * sum_{k in s} d(f k)              | 3 theorems        | 3 theorems          | 2 joint thms</text>
+  <text x="38" y="402" fill="#86efac" font-family="monospace" font-size="12">S_Omega(A u s.biUnion f) | c * (dA + sum_{k in s} d(f k))       | 1 theorem         | 1 theorem (A free)  | 3 thms (1+2)</text>
+  <text x="38" y="426" fill="#fde047" font-family="monospace" font-size="12">|S_Omega(A | s.biUnion f)| | c * (dA + sum_{k in s} d(f k))     | 1 theorem         | 1 theorem (A free)  | 3 thms (1+2)</text>
+  <text x="38" y="450" fill="#f472b6" font-family="monospace" font-size="12">|I_Omega(A : s.biUnion f)| | c * (dA + sum_{k in s} d(f k))     | 1 theorem         | 1 theorem (A dich.) | 3 thms (1+2)</text>
+  <text x="38" y="474" fill="#c084fc" font-family="monospace" font-size="12">|I_Omega(A:B|s.biUnion f)| | c * (dA + dB + 2 sum_{k in s} d(f k))| 1 theorem       | 1 thm (A,B free)    | 3 thms (1+2)</text>
+  <text x="38" y="502" fill="#94a3b8" font-family="monospace" font-size="11">Honesty gate: All 28 theorems verified pure-kernel (0 sorrys); does not close open global-gap uniform_area_law_unconditional.</text>
+</svg>

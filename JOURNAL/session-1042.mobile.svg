@@ -1,0 +1,67 @@
+<!-- LAYOUT
+  Session 1042 Mobile SVG (420x680)
+  (26, 38, 234, 13, "S1042: INDEXED-UNION AREA LAWS")
+  (26, 58, 231, 11, "GridIsoperimetry.lean · 28 New Thms")
+  (26, 108, 238, 12, "1. Universal properBox (forall k)")
+  (26, 130, 205, 11, "forall k in s, f k subset R x S")
+  (26, 150, 231, 11, "=> s.biUnion f subset R x S (all s)")
+  (26, 172, 245, 11, "d(s.biUnion f) <= sum_{k in s} d(f k)")
+  (26, 194, 231, 11, "S(U f_k) <= c * sum_{k in s} d(f k)")
+  (26, 216, 245, 11, "|I(A:U f_k)| <= c * (dA + sum d(f k))")
+  (26, 238, 218, 11, "|I(A:B|U f_k)|: (1, 1, 2) weights")
+  (26, 296, 245, 12, "2. Existential everyLine (k0 in s)")
+  (26, 318, 212, 11, "exists k0 in s: f k0 spans L x L")
+  (26, 338, 165, 11, "and (f k0)^c subset R x S")
+  (26, 360, 198, 11, "Satellites f k (k != k0) FREE!")
+  (26, 382, 225, 11, "|S(A|U f_k)|: A & f k (k!=k0) free")
+  (26, 404, 225, 11, "|I(A:B|U f_k)|: A, B, f k all free")
+  (26, 426, 238, 11, "HB #828 falsifier confirmed (s != 0)")
+  (26, 484, 245, 12, "3. 28-Theorem Summary (302 Guards)")
+  (26, 508, 218, 11, "c = min(2D, min(|S|,|R|)) * log q")
+  (26, 530, 185, 11, "• S(s.biUnion f): 8 theorems")
+  (26, 552, 212, 11, "• S(A u s.biUnion f): 5 theorems")
+  (26, 574, 225, 11, "• |S(A | s.biUnion f)|: 5 theorems")
+  (26, 596, 225, 11, "• |I(A : s.biUnion f)|: 5 theorems")
+  (26, 618, 238, 11, "• |I(A:B | s.biUnion f)|: 5 theorems")
+  (26, 644, 276, 10, "Pure-kernel verified · 37,037 decls · 0 errors")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 680" width="420" height="680">
+  <defs>
+    <linearGradient id="mbg1042" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#151f38"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="420" height="680" fill="url(#mbg1042)"/>
+  <rect x="14" y="14" width="392" height="58" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="26" y="38" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">S1042: INDEXED-UNION AREA LAWS</text>
+  <text x="26" y="58" fill="#94a3b8" font-family="monospace" font-size="11">GridIsoperimetry.lean · 28 New Thms</text>
+
+  <rect x="14" y="84" width="392" height="176" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="26" y="108" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">1. Universal properBox (forall k)</text>
+  <text x="26" y="130" fill="#e2e8f0" font-family="monospace" font-size="11">forall k in s, f k subset R x S</text>
+  <text x="26" y="150" fill="#86efac" font-family="monospace" font-size="11">=&gt; s.biUnion f subset R x S (all s)</text>
+  <text x="26" y="172" fill="#f8fafc" font-family="monospace" font-size="11">d(s.biUnion f) &lt;= sum_{k in s} d(f k)</text>
+  <text x="26" y="194" fill="#f8fafc" font-family="monospace" font-size="11">S(U f_k) &lt;= c * sum_{k in s} d(f k)</text>
+  <text x="26" y="216" fill="#fde047" font-family="monospace" font-size="11">|I(A:U f_k)| &lt;= c * (dA + sum d(f k))</text>
+  <text x="26" y="238" fill="#c084fc" font-family="monospace" font-size="11">|I(A:B|U f_k)|: (1, 1, 2) weights</text>
+
+  <rect x="14" y="272" width="392" height="176" rx="8" fill="#27173a" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="26" y="296" fill="#f472b6" font-family="monospace" font-size="12" font-weight="bold">2. Existential everyLine (k0 in s)</text>
+  <text x="26" y="318" fill="#e2e8f0" font-family="monospace" font-size="11">exists k0 in s: f k0 spans L x L</text>
+  <text x="26" y="338" fill="#e2e8f0" font-family="monospace" font-size="11">and (f k0)^c subset R x S</text>
+  <text x="26" y="360" fill="#fde047" font-family="monospace" font-size="11">Satellites f k (k != k0) FREE!</text>
+  <text x="26" y="382" fill="#86efac" font-family="monospace" font-size="11">|S(A|U f_k)|: A &amp; f k (k!=k0) free</text>
+  <text x="26" y="404" fill="#86efac" font-family="monospace" font-size="11">|I(A:B|U f_k)|: A, B, f k all free</text>
+  <text x="26" y="426" fill="#cbd5e1" font-family="monospace" font-size="11">HB #828 falsifier confirmed (s != 0)</text>
+
+  <rect x="14" y="460" width="392" height="204" rx="8" fill="#111827" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="26" y="484" fill="#c084fc" font-family="monospace" font-size="12" font-weight="bold">3. 28-Theorem Summary (302 Guards)</text>
+  <text x="26" y="508" fill="#e2e8f0" font-family="monospace" font-size="11">c = min(2D, min(|S|,|R|)) * log q</text>
+  <text x="26" y="530" fill="#38bdf8" font-family="monospace" font-size="11">• S(s.biUnion f): 8 theorems</text>
+  <text x="26" y="552" fill="#86efac" font-family="monospace" font-size="11">• S(A u s.biUnion f): 5 theorems</text>
+  <text x="26" y="574" fill="#fde047" font-family="monospace" font-size="11">• |S(A | s.biUnion f)|: 5 theorems</text>
+  <text x="26" y="596" fill="#f472b6" font-family="monospace" font-size="11">• |I(A : s.biUnion f)|: 5 theorems</text>
+  <text x="26" y="618" fill="#c084fc" font-family="monospace" font-size="11">• |I(A:B | s.biUnion f)|: 5 theorems</text>
+  <text x="26" y="644" fill="#94a3b8" font-family="monospace" font-size="10">Pure-kernel verified · 37,037 decls · 0 errors</text>
+</svg>

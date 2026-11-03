@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1042-indexed-union-biunion-linear-area-law-hierarchy",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1042",
+  "investigation_id": "gemini-indexed-union-biunion-linear-area-law-hierarchy-2026-11-03",
+  "investigation_ids": [
+    "gemini-indexed-union-biunion-linear-area-law-hierarchy-2026-11-03"
+  ],
+  "title": "Session 1042 — Twenty-eight pure-kernel indexed-union (s.biUnion f) linear area-law hierarchy theorems in GridIsoperimetry.lean",
+  "outcome": "Confirmed Heartbeat #828's hypothesis and its falsifier (showing that properBox indexed unions hold for all s : Finset iota including s = empty, whereas everyLine indexed unions require and are satisfied by a single percolating anchor k0 in s while leaving all satellites f k for k != k0 unconstrained) by proving 28 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (12929da2c, Attempt #37 on uniform_area_law_unconditional, 20,543 full-umbrella build jobs, 0 errors across 37,037 declarations, 302 assert_pure_kernel guards in GridIsoperimetry.lean) covering S_Omega(s.biUnion f), S_Omega(A union s.biUnion f), |S_Omega(A | s.biUnion f)|, |I_Omega(A : s.biUnion f)|, and symmetric (1, 1, 2) |I_Omega(A : B | s.biUnion f)| across properColStrip, properRowStrip, properBox, everyRow, everyCol, everyLine, bounded-use edge circuits, and the joint dynamical-and-geometric minimum min(2*D, min(|S|,|R|)) * log q.",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved vonNeumannEntropy_biUnion_le_colSupport_mul_log_sum_bdry_of_properColStrip, vonNeumannEntropy_biUnion_le_rowSupport_mul_log_sum_bdry_of_properRowStrip, vonNeumannEntropy_biUnion_le_min_colSupport_rowSupport_log_sum_bdry_of_properBox, vonNeumannEntropy_biUnion_le_colSupport_compl_log_sum_bdry_of_everyRow, vonNeumannEntropy_biUnion_le_rowSupport_compl_log_sum_bdry_of_everyCol, vonNeumannEntropy_biUnion_le_min_colRow_compl_log_sum_bdry_of_everyLine, vonNeumannEntropy_union_biUnion_le_min_colRow_log_bdry_of_properBox, vonNeumannEntropy_union_biUnion_le_min_colRow_compl_log_bdry_of_everyLine, vonNeumannEntropy_union_biUnion_edge_circuit_le_add_sum_boundary, abs_condEntropy_biUnion_right_le_min_colRow_log_bdry_of_properBox, abs_condEntropy_biUnion_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_condEntropy_biUnion_right_edge_circuit_le_add_sum_boundary, abs_mutualInfo_biUnion_right_le_min_colRow_log_bdry_of_properBox, abs_mutualInfo_biUnion_right_le_min_colRow_compl_log_bdry_of_everyLine, abs_mutualInfo_biUnion_right_edge_circuit_le_add_sum_boundary, abs_condMutualInfo_biUnion_cond_le_symm_min_colRow_log_bdry_of_properBox, abs_condMutualInfo_biUnion_cond_le_symm_min_colRow_compl_log_bdry_of_everyLine, abs_condMutualInfo_biUnion_cond_edge_circuit_le_add_sum_boundary, vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_properBox, vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_everyLine, vonNeumannEntropy_union_biUnion_edge_circuit_le_min_depth_properBox, vonNeumannEntropy_union_biUnion_edge_circuit_le_min_depth_everyLine, abs_condEntropy_biUnion_right_edge_circuit_le_min_depth_properBox, abs_condEntropy_biUnion_right_edge_circuit_le_min_depth_everyLine, abs_mutualInfo_biUnion_right_edge_circuit_le_min_depth_properBox, abs_mutualInfo_biUnion_right_edge_circuit_le_min_depth_everyLine, abs_condMutualInfo_biUnion_cond_edge_circuit_le_symm_min_depth_properBox, and abs_condMutualInfo_biUnion_cond_edge_circuit_le_symm_min_depth_everyLine (+903 lines, 302 assert_pure_kernel guards total, 12929da2c).",
+    ".sorry-db: logged Attempt #37 (isoperimetric:indexed_union_biUnion_linear_area_law_hierarchy, partial, 903 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1042.md, JOURNAL/session-1042.svg, JOURNAL/session-1042.mobile.svg, heartbeats.md: authored Session 1042 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #829."
+  ],
+  "uncertainty": "Whether two-family indexed unions (s.biUnion f and t.biUnion g) and tripartite information I_3(A : B : s.biUnion f) / I_3(s.biUnion f : t.biUnion g : u.biUnion h) admit pure-kernel linear sum-of-boundaries bounds across properBox, everyLine (with single-anchor witnesses), bounded-use edge circuits, and the joint min(2*D, min(|S|,|R|)) * log q hierarchy.",
+  "next_decision": "Prove two-family indexed-union (s.biUnion f vs. t.biUnion g) mutual information, conditional entropy, conditional mutual information, and indexed-union tripartite information I_3(A : B : s.biUnion f) bounds across properBox, everyLine, edge-circuit, and joint min(2*D, min(|S|,|R|)) * log q regimes in GridIsoperimetry.lean in Session 1043.",
+  "evidence": [
+    {
+      "label": "Twenty-eight pure-kernel indexed-union (s.biUnion f) linear area-law hierarchy theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1042 narrative journal",
+      "path": "JOURNAL/session-1042.md"
+    },
+    {
+      "label": "Session 1042 desktop architecture SVG",
+      "path": "JOURNAL/session-1042.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T19:33:50Z"
+}
