@@ -46,6 +46,7 @@ const html=ctx.renderTelemetryHeader();
 assert.equal((html.match(/<article class="host-instrument/g)||[]).length,4);
 assert.match(html,/Build observed/);
 assert.match(html,/aria-valuenow="42"/);
+assert.match(html,/title="42 \/ 100 jobs reported · 1m 30s elapsed"/,'compact progress retains an exact hover description');
 assert.match(html,/42 \/ 100 jobs reported/);
 assert.match(html,/Sample mean 20\.0 %/,'summary describes available sample values');
 assert.match(html,/220\.0 GiB free/);
@@ -59,6 +60,11 @@ assert.match(body.innerHTML,/up to eight of each kind/);
 assert.match(body.innerHTML,/2\.0 MiB\/s/);
 assert.match(body.innerHTML,/2048\.0 MiB/);
 assert.doesNotMatch(body.innerHTML,/<script>/);
+
+ctx.appData.sysmetrics=[sample(0,{disk_read_mbs:0,disk_write_mbs:null})];
+assert.match(ctx.renderTelemetryHeader(),/<small>R<\/small> 0\.0/,'compact readout preserves a measured zero');
+assert.match(ctx.renderTelemetryHeader(),/title="Write unavailable">—/,'one missing I\/O value remains explicitly unavailable');
+assert.doesNotMatch(ctx.renderTelemetryHeader(),/Unavailable<small> (?:compilers|GiB available)/,'missing metrics omit misleading units and fit compact cards');
 
 ctx.appData.sysmetrics=[sample(90,{lake_building:true,lean_count:3,build_completed:10,build_total:20})];
 assert.match(ctx.renderTelemetryHeader(),/Last observation/);
