@@ -1,0 +1,169 @@
+{
+  "task": "codex-grid-cheeger-2026-11-03",
+  "author": "Codex Cheeger worker",
+  "created_utc": "2026-11-03T21:12:02.980150+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03",
+  "branch": "codex/grid-cheeger-2026-11-03",
+  "session": null,
+  "owned_paths": [
+    "PhysProof/Targets/GridCheeger.lean",
+    "META/codex-grid-cheeger-2026-11-03/"
+  ],
+  "predecessor": {
+    "sha": "ffe559d819c3248b9ca8a29ca65e616997c54283",
+    "reason": "Reviewed strip sharpness and actual arbitrary-cut state construction used for necessity."
+  },
+  "profile_dependency": {
+    "sha": "f2c217b6a99abdac842439192d2b97c23da5f1cb",
+    "source_sha256": "45bd14d87a83c75d90c2d6d834f2c62ee0be41127c72b4c4b8a85a9bf7b65413",
+    "signature": "G",
+    "remote_exact_verified": true,
+    "reason": "Independent arithmetic row-profile Cheeger theorem."
+  },
+  "own_source_base": "226e41bb541241835a104f4611d5891bda7eca79",
+  "dependency_merge_signature": "G",
+  "merge_preserves_both_parent_histories": true,
+  "source": {
+    "path": "PhysProof/Targets/GridCheeger.lean",
+    "sha256": "ee4c90a1c0454ef74d9df445ad44112334a73d7e3d171deaaf03309144f6a7e4"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_sha": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "quantumInfo_sha": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex Cheeger worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-cheeger-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridCheeger",
+    "log": "build-attempt-4.log.gz",
+    "log_sha256": "e2357c4d2e989f213198d776c3b76e44f94b2207a2238d9ac7022ae29470ab4b",
+    "exit": 0,
+    "jobs": 18338,
+    "target_seconds": 3.2,
+    "own_diagnostics": [],
+    "cache": "Private stable seeded cache, incremental targeted wrapper build",
+    "guards": [
+      "rowFiber",
+      "mem_rowFiber",
+      "card_rowFiber_le",
+      "sum_card_rowFiber",
+      "mem_rowsCrossing_iff_card_rowFiber",
+      "card_rowFiber_sub_le_colsCrossing",
+      "mixedRows_add_rowRange_le_crossingEdges",
+      "min_card_le_half_mul_crossingEdges",
+      "min_card_le_half_mul_boundary",
+      "vonNeumannEntropy_le_half_mul_log_boundary",
+      "all_state_entropy_boundary_iff",
+      "mutualInformation_le_half_mul_log_add_boundary",
+      "all_state_disjoint_mutualInformation_boundary_iff"
+    ],
+    "explicit_axiom_reports": 3,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inherited_diagnostics": "Profile dependency has three Mathlib module-style warnings; other historical dependency diagnostics are replayed. Neither is an own-leaf diagnostic.",
+    "log_storage_sha256": "61a5f5698babfec906b0b8ba7235b5db132daae9e6ccd0d00d56c8616717377f",
+    "log_encoding": "gzip; log_sha256 refers to decompressed original bytes"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "source_sha256": "c8820483fb53e82fdc4cf5d9fd8f64eb8559f013f5e50f91d96a5d2c9d2e5ca2",
+      "exit": 1,
+      "scope": "row geometry only",
+      "log_uncompressed_sha256": "0e3f75bc8ff56e55ce7d82c4c9d0d6932ea136c2af4f4eb48e49d7278b55f63b",
+      "log": "build-attempt-1.log.gz",
+      "log_storage_sha256": "4591aeeac279d88dee6a2cfb29a01d39953f0b80c762e2af005db0a95cd3ddbc"
+    },
+    {
+      "number": 2,
+      "source_sha256": "ad4224e7f1724b39741b88ed4ad78e74604751340d7bce62ddb1ecdc3e69f4f4",
+      "exit": 0,
+      "scope": "row geometry only",
+      "log_uncompressed_sha256": "3c99d14cb0cc800ab3b0c9704ae022cfe7fcf68814639247142f18817a255520",
+      "log": "build-attempt-2.log.gz",
+      "log_storage_sha256": "b04342270a93d2fce538a064cfa6433aa1f3f4e3dd43814905f75049cf546f6d"
+    },
+    {
+      "number": 3,
+      "source_sha256": "b4769c74b8cd84ce5d8b111e716a1a3b6ff07328af387fc5b9c483fe3e225114",
+      "exit": 0,
+      "scope": "complete Cheeger and optimal coefficients",
+      "log_uncompressed_sha256": "1da4c6048dba3f15c5631fca63160d90df7f1114229cd7c86e613d8494388fa7",
+      "log": "build-attempt-3.log.gz",
+      "log_storage_sha256": "87813b2f988d08f7839d22c3a2b327eba24a12281800662bf18130906079924e"
+    },
+    {
+      "number": 4,
+      "source_sha256": "ee4c90a1c0454ef74d9df445ad44112334a73d7e3d171deaaf03309144f6a7e4",
+      "exit": 0,
+      "scope": "complete Cheeger and optimal coefficients",
+      "log_uncompressed_sha256": "e2357c4d2e989f213198d776c3b76e44f94b2207a2238d9ac7022ae29470ab4b",
+      "log": "build-attempt-4.log.gz",
+      "log_storage_sha256": "61a5f5698babfec906b0b8ba7235b5db132daae9e6ccd0d00d56c8616717377f"
+    }
+  ],
+  "computational_evidence": {
+    "script": "check-grid-cheeger.py",
+    "results": "computational-check.json",
+    "grade": "Exact finite dynamic-program computation for L0..7, independently crosschecked all subsets L0..4; not formal or all-L evidence."
+  },
+  "formal_scope": {
+    "geometric_bound": "Every L and A: min(card A, card complement A) <= floor(L/2) * boundary A",
+    "entropy_upper": "Every normalized pure State L q and every region, coefficient floor(L/2)*log(q)",
+    "entropy_iff": "For L>=2 and q>0, a real C bounds entropy for all normalized states and all regions iff C>=floor(L/2)*log(q)",
+    "mutual_information_upper": "Every normalized pure state and all pairs, including overlapping, upper bound coefficient floor(L/2)*log(q) against sum of boundaries",
+    "mutual_information_iff": "For L>=2 and q>0, even restricting all-pair quantification to disjoint regions has exactly the same optimal coefficient"
+  },
+  "controls": [
+    "Different row populations in one-row prefix at L3",
+    "Odd L3 q3 entropy coefficient log3",
+    "Odd L3 q3 disjoint-MI coefficient log3",
+    "q1 at L2 rejects coefficient -1",
+    "L1 q1 admits coefficient -1, establishing size assumption necessity"
+  ],
+  "evidence_boundaries": [
+    "No independent clean replay",
+    "No external kernel replay",
+    "No main integration or publication by this worker",
+    "No Hamiltonian, ground-state, gap, size-independent area law, or mixed-state quantification claimed",
+    "No root imports or old source edits"
+  ],
+  "reviews": [
+    {
+      "reviewer": "Parent Codex coordinator",
+      "source_sha256": "ee4c90a1c0454ef74d9df445ad44112334a73d7e3d171deaaf03309144f6a7e4",
+      "result": "PASS",
+      "scope": "Full final source review",
+      "findings": [],
+      "summary": "Actual extrema/profile to row-range to boundary chain including L0; actual volume entropy upper; iff necessity uses constructed strip and positive boundary preserving q1; same disjoint-MI coefficient; explicit odd-L3 and L1-negative-C controls."
+    },
+    {
+      "reviewer": "Independent Codex profile worker /root/maximal_cut",
+      "source_sha256": "ee4c90a1c0454ef74d9df445ad44112334a73d7e3d171deaaf03309144f6a7e4",
+      "result": "PASS",
+      "scope": "Entire final source and relevant actual boundary, mixed-line, strip, and MI dependencies; observed author final build log",
+      "findings": [],
+      "summary": "Actual row-fiber sum/mixed-count identities and attained extrema supply the profile premises; row set-difference injects into mixed columns and hence crossing edges. Necessity uses normalized saturating strip and positive boundary cancellation, preserving q1. Odd-L natural floor and L1 negative-C control are correct. Entropy and disjoint-MI iff have nonvacuous actual state witnesses and no physical gap assumptions. Observed 18,338 jobs, leaf 3.2s, 13 guards, three standard-trio reports, zero own diagnostics.",
+      "limitations": "Source review plus observed author targeted build; not independent clean replay, integration or publication."
+    },
+    {
+      "reviewer": "Independent Codex strip worker /root/half_cut",
+      "source_sha256": "ee4c90a1c0454ef74d9df445ad44112334a73d7e3d171deaaf03309144f6a7e4",
+      "result": "PASS",
+      "scope": "Entire final source, exact imported profile and strip hashes, original target unchanged; observed author final build log",
+      "findings": [],
+      "summary": "Actual fibers recover volume and mixed rows; attained extrema feed exact profile and genuine crossing edges bound range plus mixed rows. Natural floor survives real coercion. Necessity cancels positive strip boundary without log cancellation, keeping q1 and all real C. Complementary strip MI necessity uses MI=2S and equal boundaries with correct factor cancellation; sufficiency holds also for overlapping regions. Odd-L3 entropy/MI and q1/L1 endpoint controls are meaningful. Observed 18,338 jobs, leaf 3.2s, 13 guards, three standard-trio reports, zero own diagnostics.",
+      "limitations": "Source review plus observed author targeted build; not independent clean replay, integration or publication."
+    }
+  ],
+  "source_commit": {
+    "sha": "ef0991946aabfb755c0333030e790b1fa20c6e10",
+    "signature": "G",
+    "normal_hooks": "PASS; catalogue drift warning only; canonical generated stores intentionally untouched",
+    "paths": [
+      "PhysProof/Targets/GridCheeger.lean"
+    ]
+  },
+  "source_olean_sha256": "98b637fda846b45e4bacc0d514bbeb8826c0ab94c79c247da5a2d689ffe88b29"
+}

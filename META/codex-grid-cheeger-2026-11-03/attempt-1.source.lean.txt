@@ -1,0 +1,91 @@
+import PhysProof.Targets.GridStripSharpness
+
+/-!
+# The sharp finite-grid linear entropy coefficient
+
+Row fibers connect the number of mixed rows and the range of row populations
+to the actual open-grid edge boundary. The final coefficient uses natural
+division `L / 2`: the floor is taken before conversion to a real number.
+-/
+set_option autoImplicit false
+noncomputable section
+open scoped BigOperators
+namespace PhysProof.GridAreaLaw
+open GridQuantumState
+
+variable {L : ℕ}
+
+/-- The occupied columns in a fixed row. -/
+def rowFiber (A : Finset (Vertex L)) (i : Fin L) : Finset (Fin L) :=
+  Finset.univ.filter (fun j => (i, j) ∈ A)
+
+@[simp] theorem mem_rowFiber (A : Finset (Vertex L)) (i j : Fin L) :
+    j ∈ rowFiber A i ↔ (i, j) ∈ A := by
+  simp [rowFiber]
+
+theorem card_rowFiber_le (A : Finset (Vertex L)) (i : Fin L) :
+    (rowFiber A i).card ≤ L := by
+  simpa only [Fintype.card_fin] using (rowFiber A i).card_le_univ
+
+/-- Summing row populations recovers the actual region cardinality. -/
+theorem sum_card_rowFiber (A : Finset (Vertex L)) :
+    ∑ i : Fin L, (rowFiber A i).card = A.card := by
+  classical
+  calc
+    _ = ∑ i : Fin L, ∑ j : Fin L, if (i, j) ∈ A then (1 : ℕ) else 0 := by
+      simp only [rowFiber, Finset.card_eq_sum_ones, Finset.sum_filter]
+    _ = ∑ v : Vertex L, if v ∈ A then (1 : ℕ) else 0 :=
+      (Fintype.sum_prod_type _).symm
+    _ = A.card := by simp
+
+/-- A mixed row is exactly a row with population strictly between zero and L. -/
+theorem mem_rowsCrossing_iff_card_rowFiber (A : Finset (Vertex L)) (i : Fin L) :
+    i ∈ rowsCrossing A ↔ 0 < (rowFiber A i).card ∧ (rowFiber A i).card < L := by
+  classical
+  simp only [rowsCrossing, Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨⟨j, hj⟩, ⟨k, hk⟩⟩
+    refine ⟨Finset.card_pos.mpr ⟨j, (mem_rowFiber A i j).mpr hj⟩, ?_⟩
+    have hn : k ∉ rowFiber A i := by simpa only [mem_rowFiber] using hk
+    simpa only [Fintype.card_fin] using Finset.card_lt_univ_of_notMem hn
+  · rintro ⟨hp, hl⟩
+    obtain ⟨j, hj⟩ := Finset.card_pos.mp hp
+    obtain ⟨k, _, hk⟩ := Finset.exists_mem_notMem_of_card_lt_card
+      (show (rowFiber A i).card < (Finset.univ : Finset (Fin L)).card by simpa using hl)
+    exact ⟨⟨j, (mem_rowFiber A i j).mp hj⟩,
+      ⟨k, by simpa only [mem_rowFiber] using hk⟩⟩
+
+/-- A population difference between any two rows forces at least that many
+mixed columns. No adjacency or total-variation argument is required. -/
+theorem card_rowFiber_sub_le_colsCrossing (A : Finset (Vertex L)) (i j : Fin L) :
+    (rowFiber A i).card - (rowFiber A j).card ≤ (colsCrossing A).card := by
+  have hs : rowFiber A i \ rowFiber A j ⊆ colsCrossing A := by
+    intro k hk
+    simp only [Finset.mem_sdiff, mem_rowFiber] at hk
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ⟨i, hk.1⟩, ⟨j, hk.2⟩⟩
+  exact (Finset.le_card_sdiff (rowFiber A j) (rowFiber A i)).trans
+    (Finset.card_le_card hs)
+
+/-- Mixed rows plus the difference between any two row populations are bounded
+by the actual number of cut-crossing grid edges. -/
+theorem mixedRows_add_rowRange_le_crossingEdges (A : Finset (Vertex L)) (i j : Fin L) :
+    (rowsCrossing A).card + ((rowFiber A i).card - (rowFiber A j).card) ≤
+      Fintype.card (CrossingEdge A) :=
+  (Nat.add_le_add_left (card_rowFiber_sub_le_colsCrossing A i j) _).trans
+    (card_rowsCrossing_add_card_colsCrossing_le A)
+
+/-- The one-row prefix has a genuinely different population from the next row. -/
+example : (rowFiber (rowPrefix 3 1) 0).card = 3 ∧
+    (rowFiber (rowPrefix 3 1) 1).card = 0 := by
+  norm_num [rowFiber, rowPrefix]
+
+#check rowFiber
+#check mixedRows_add_rowRange_le_crossingEdges
+assert_pure_kernel rowFiber
+assert_pure_kernel mem_rowFiber
+assert_pure_kernel card_rowFiber_le
+assert_pure_kernel sum_card_rowFiber
+assert_pure_kernel mem_rowsCrossing_iff_card_rowFiber
+assert_pure_kernel card_rowFiber_sub_le_colsCrossing
+assert_pure_kernel mixedRows_add_rowRange_le_crossingEdges
+end PhysProof.GridAreaLaw

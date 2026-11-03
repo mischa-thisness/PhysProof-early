@@ -1,0 +1,19 @@
+ℹ [18337/18338] Built PhysProof.Targets.GridCheeger (3.2s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/PhysProof/Targets/GridCheeger.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridCheeger.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridCheeger.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/build/ir/PhysProof/Targets/GridCheeger.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-2026-11-03/.lake/build/ir/PhysProof/Targets/GridCheeger.setup.json --json
+info: PhysProof/Targets/GridCheeger.lean:242:0: PhysProof.GridAreaLaw.rowFiber {L : ℕ} (A : Finset (Vertex L)) (i : Fin L) : Finset (Fin L)
+info: PhysProof/Targets/GridCheeger.lean:243:0: PhysProof.GridAreaLaw.min_card_le_half_mul_boundary {L : ℕ} (A : Finset (Vertex L)) :
+  ↑(min A.card Aᶜ.card) ≤ ↑(L / 2) * boundary A
+info: PhysProof/Targets/GridCheeger.lean:244:0: PhysProof.GridAreaLaw.all_state_entropy_boundary_iff {L q : ℕ} (hL : 2 ≤ L) (hq : 0 < q) (C : ℝ) :
+  (∀ (Ω : State L q), ‖Ω‖ = 1 → ∀ (A : Finset (Vertex L)), vonNeumannEntropy Ω A ≤ C * boundary A) ↔
+    ↑(L / 2) * Real.log ↑q ≤ C
+info: PhysProof/Targets/GridCheeger.lean:245:0: PhysProof.GridAreaLaw.all_state_disjoint_mutualInformation_boundary_iff {L q : ℕ} (hL : 2 ≤ L) (hq : 0 < q) (C : ℝ) :
+  (∀ (Ω : State L q),
+      ‖Ω‖ = 1 → ∀ (A B : Finset (Vertex L)), Disjoint A B → mutualInformation Ω A B ≤ C * (boundary A + boundary B)) ↔
+    ↑(L / 2) * Real.log ↑q ≤ C
+info: PhysProof/Targets/GridCheeger.lean:259:0: 'PhysProof.GridAreaLaw.min_card_le_half_mul_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridCheeger.lean:260:0: 'PhysProof.GridAreaLaw.all_state_entropy_boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridCheeger.lean:261:0: 'PhysProof.GridAreaLaw.all_state_disjoint_mutualInformation_boundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18338/18338] Ran PhysProof.Targets.GridCheeger:irArts
+Build completed successfully (18338 jobs).
