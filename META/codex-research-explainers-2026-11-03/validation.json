@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-03T01:13:18.470708+00:00",
+  "recorded_at": "2026-11-03T01:14:55.869630+00:00",
   "checks": [
     {
       "name": "explainers",
@@ -54,7 +54,7 @@
     },
     {
       "path": "tests/research-explainers.mjs",
-      "sha256": "34a0a6b29a2ee1bb0a80c6dde601f33e2968024a5ed5fba1b0cc880d5662dc9f"
+      "sha256": "bcbbe8ff7ba6950c4d9ce990afefbc002f12c4557f534bebc06e8ebc2695394e"
     }
   ],
   "dashboard_bundle": {
@@ -63,5 +63,6 @@
     "scope": "Existing shell bundle builds; parent must wire new fragment and validate combined Live view.",
     "worker_sha256": "33153f3989d9f58385e6efe8a9f5b6bf033e99cba9f89a4df36bc386d09a02b9"
   },
-  "lean_build": "Not run; editorial source review only."
+  "lean_build": "Not run; editorial source review only.",
+  "shared_plain_language_validator": "scripts.plg_lib.validate_plg invoked by targeted test; three editorial analogies accepted."
 }

@@ -81,7 +81,8 @@ git diff --check
 ```
 
 The targeted suite passes 14 checks: runtime serialization, attribution and
-content bounds, source existence, correction-sensitive source statements,
+content bounds (using the shared `plg_lib.validate_plg` for analogies), source
+existence, correction-sensitive source statements,
 all six SVGs' XML/safety/contrast/text geometry, and absence of network requests.
 `render-review/validation.json` records geometry and contrast results;
 `desktop.png` and `mobile.png` were visually inspected. The suite exercises an

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 import puppeteer from 'puppeteer';
 import { fileURLToPath } from 'node:url';
 import { RESEARCH_EXPLAINERS_JS } from '../dashboard/src/html/research-explainers.js';
@@ -37,7 +38,8 @@ for (const item of items) {
     const prose = [item.title,item.question,item.summary,item.mechanism,item.why,item.limitation,item.analogy.text,item.analogy.breaks,...item.steps.flatMap(step=>[step.label,step.text])].join(' ');
     assert.ok(prose.split(/\s+/).length <= 300, 'whole explanation stays short');
     assert.equal(item.steps.length, 3);
-    assert.ok(Number.isInteger(item.analogy.confidence) && item.analogy.confidence >= 0 && item.analogy.confidence <= 100);
+    const plg = JSON.parse(execFileSync('python3',['-c','import json,sys; from scripts.plg_lib import validate_plg; print(json.dumps(validate_plg(json.load(sys.stdin))))'],{cwd:root,input:JSON.stringify(item.analogy),encoding:'utf8'}));
+    assert.deepEqual(plg,[true,[]], 'shared plain-language validation');
     assert.ok(item.analogy.text && item.analogy.breaks);
     assert.ok(item.sources.length >= 2);
     for (const source of item.sources) {
