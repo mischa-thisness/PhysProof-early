@@ -3331,6 +3331,315 @@ theorem tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_everyLine_co
     exact tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond
       Ω hΩ A B C R hAR hBR hcolC hRC
 
+/-- **Positive-pan upper bound on conditional mutual information:**
+Splitting the 4-term identity
+`I_Ω(A : B | C) = (S_Ω(A ∪ C) + S_Ω(B ∪ C)) - (S_Ω(A ∪ B ∪ C) + S_Ω(C))`
+and using non-negativity of `S_Ω(A ∪ B ∪ C)` and `S_Ω(C)` yields
+`I_Ω(A : B | C) ≤ S_Ω(A ∪ C) + S_Ω(B ∪ C)` for every unit vector `Ω`. -/
+theorem conditionalMutualInformation_le_add_vonNeumannEntropy_union {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) :
+    conditionalMutualInformation Ω A B C ≤
+      vonNeumannEntropy Ω (A ∪ C) + vonNeumannEntropy Ω (B ∪ C) := by
+  rw [conditionalMutualInformation_eq_vonNeumannEntropy]
+  have hABC := vonNeumannEntropy_nonneg Ω hΩ (A ∪ B ∪ C)
+  have hC := vonNeumannEntropy_nonneg Ω hΩ C
+  linarith
+
+/-- **Negative-pan upper bound on negated conditional mutual information:**
+Splitting the 4-term identity
+`I_Ω(A : B | C) = (S_Ω(A ∪ C) + S_Ω(B ∪ C)) - (S_Ω(A ∪ B ∪ C) + S_Ω(C))`
+and using non-negativity of `S_Ω(A ∪ C)` and `S_Ω(B ∪ C)` yields
+`-I_Ω(A : B | C) ≤ S_Ω(A ∪ B ∪ C) + S_Ω(C)` for every unit vector `Ω`. -/
+theorem neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union₃ {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) :
+    -conditionalMutualInformation Ω A B C ≤
+      vonNeumannEntropy Ω (A ∪ B ∪ C) + vonNeumannEntropy Ω C := by
+  rw [conditionalMutualInformation_eq_vonNeumannEntropy]
+  have hAC := vonNeumannEntropy_nonneg Ω hΩ (A ∪ C)
+  have hBC := vonNeumannEntropy_nonneg Ω hΩ (B ∪ C)
+  linarith
+
+/-- **Symmetric `(1, 1, 2)` 2D rectangular-box conditional-mutual-information bound:**
+If `S` is a proper column support (`∃ j₀, j₀ ∉ S`), `R` is a proper row support (`∃ i₀, i₀ ∉ R`),
+and `A, B, C` are supported in `R × S`, then the 4-term CMI sign split sharpens the `(2, 1, 2)`
+weights to the symmetric `(1, 1, 2)` bound
+`|conditionalMutualInformation Ω A B C| ≤
+  (min(|S|, |R|) * log q) * (boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_symm_min_colSupport_rowSupport_log_bdry_of_properBox {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + 2 * boundary C) := by
+  have hP := conditionalMutualInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hN := neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union₃ Ω hΩ A B C
+  have hAC := vonNeumannEntropy_union_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+    Ω hΩ A C S R hproperS hproperR hSA hSC hRA hRC
+  have hBC := vonNeumannEntropy_union_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+    Ω hΩ B C S R hproperS hproperR hSB hSC hRB hRC
+  have hABC := vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_log_add_bdry_of_properBox
+    Ω hΩ A B C S R hproperS hproperR hSA hSB hSC hRA hRB hRC
+  have hC := vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+    Ω hΩ C S R hproperS hproperR hSC hRC
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Symmetric `(1, 1, 2)` 2D percolating-conditioner conditional-mutual-information bound:**
+If `C` meets every row and every column and `Cᶜ` is supported in `R × S`, then for *any* regions
+`A, B` (with no box or strip hypotheses on `A` and `B`), the 4-term CMI sign split sharpens the
+`(2, 2, 3)` weights to the symmetric `(1, 1, 2)` bound
+`|conditionalMutualInformation Ω A B C| ≤
+  (min(|S|, |R|) * log q) * (boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_symm_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary A + boundary B + 2 * boundary C) := by
+  have hP := conditionalMutualInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hN := neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union₃ Ω hΩ A B C
+  have hAC := vonNeumannEntropy_union_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+    Ω hΩ A C S R hrowC hcolC hSC hRC
+  have hBC := vonNeumannEntropy_union_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+    Ω hΩ B C S R hrowC hcolC hSC hRC
+  have hABC := vonNeumannEntropy_union₃_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+    Ω hΩ A B C S R hrowC hcolC hSC hRC
+  have hC := vonNeumannEntropy_le_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+    Ω hΩ C S R hrowC hcolC hSC hRC
+  rw [abs_le]
+  constructor <;> linarith
+
+/-! ### Bounded-Use Edge-Circuit Linear Area-Law Hierarchy (`2 * D * log q`) -/
+
+/-- **Two-region union entropy bound for a bounded-use edge circuit:**
+For any state prepared from `productGround c` by an edge circuit `gs` using each edge at most
+`D` times, and any regions `A, B` (with no geometric strip or box hypothesis),
+`vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) (A ∪ B) ≤
+  (2 * D * log q) * (boundary A + boundary B)`. -/
+theorem vonNeumannEntropy_union_edge_circuit_le_add_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) (A ∪ B) ≤
+      (2 * D * Real.log q) * (boundary A + boundary B) := by
+  have h1 := entropy_edge_circuit_le_boundary gs (A ∪ B) c D hD
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hnonneg : 0 ≤ 2 * (D : ℝ) * Real.log q := by positivity
+  linarith [mul_le_mul_of_nonneg_left hbu hnonneg]
+
+/-- **Indexed finite-union (`biUnion`) entropy bound for a bounded-use edge circuit:**
+For any finite family `s` of regions `f i`, a `D`-bounded-use edge circuit state satisfies
+`vonNeumannEntropy Ω (s.biUnion f) ≤ (2 * D * log q) * ∑ i ∈ s, boundary (f i)`. -/
+theorem vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary {q : ℕ} {ι : Type*}
+    (gs : List (EdgeGate L q)) (s : Finset ι) (f : ι → Finset (Vertex L))
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) ≤
+      (2 * D * Real.log q) * ∑ i ∈ s, boundary (f i) := by
+  classical
+  have h1 := entropy_edge_circuit_le_boundary gs (s.biUnion f) c D hD
+  have hbu : boundary (s.biUnion f) ≤ ∑ i ∈ s, boundary (f i) := boundary_biUnion_le s f
+  have hnonneg : 0 ≤ 2 * (D : ℝ) * Real.log q := by positivity
+  linarith [mul_le_mul_of_nonneg_left hbu hnonneg]
+
+/-- **Three-region union entropy bound for a bounded-use edge circuit:**
+For any regions `A, B, C` and a `D`-bounded-use edge circuit state,
+`vonNeumannEntropy Ω (A ∪ B ∪ C) ≤ (2 * D * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem vonNeumannEntropy_union₃_edge_circuit_le_add_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B C : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (A ∪ B ∪ C) ≤
+      (2 * D * Real.log q) * (boundary A + boundary B + boundary C) := by
+  have h1 := vonNeumannEntropy_union_edge_circuit_le_add_boundary gs (A ∪ B) C c D hD
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hnonneg : 0 ≤ 2 * (D : ℝ) * Real.log q := by positivity
+  have h2 : (2 * (D : ℝ) * Real.log q) * (boundary (A ∪ B) + boundary C) ≤
+      (2 * (D : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) :=
+    mul_le_mul_of_nonneg_left (by linarith) hnonneg
+  exact h1.trans h2
+
+/-- **Complementary-cut mutual-information bound for a bounded-use edge circuit:**
+For any region `A` and a `D`-bounded-use edge circuit state `Ω`,
+`mutualInformation Ω A Aᶜ ≤ (4 * D * log q) * boundary A`. -/
+theorem mutualInfo_compl_right_edge_circuit_le_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    mutualInformation (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A Aᶜ ≤
+      (4 * D * Real.log q) * boundary A := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [mutualInformation_compl_right _ hΩ A]
+  linarith [entropy_edge_circuit_le_boundary gs A c D hD]
+
+/-- **Complementary-cut two-sided conditional-entropy bound for a bounded-use edge circuit:**
+For any region `A` and a `D`-bounded-use edge circuit state `Ω`,
+`|conditionalEntropy Ω A Aᶜ| ≤ (2 * D * log q) * boundary A`. -/
+theorem abs_condEntropy_compl_right_edge_circuit_le_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |conditionalEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A Aᶜ| ≤
+      (2 * D * Real.log q) * boundary A := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalEntropy_compl_right _ hΩ A, abs_neg,
+    abs_of_nonneg (vonNeumannEntropy_nonneg _ hΩ A)]
+  exact entropy_edge_circuit_le_boundary gs A c D hD
+
+/-- **Negated conditional-entropy bound for a bounded-use edge circuit:**
+For any regions `A, B` and a `D`-bounded-use edge circuit state `Ω`,
+`-conditionalEntropy Ω A B ≤ (2 * D * log q) * boundary B`. -/
+theorem neg_conditionalEntropy_edge_circuit_le_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    -conditionalEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B ≤
+      (2 * D * Real.log q) * boundary B := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  exact (neg_conditionalEntropy_le_vonNeumannEntropy _ hΩ A B).trans
+    (entropy_edge_circuit_le_boundary gs B c D hD)
+
+/-- **Two-sided conditional-entropy bound for a bounded-use edge circuit:**
+For any regions `A, B` and a `D`-bounded-use edge circuit state `Ω`,
+`|conditionalEntropy Ω A B| ≤ (2 * D * log q) * (boundary A + boundary B)`. -/
+theorem abs_conditionalEntropy_edge_circuit_le_add_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |conditionalEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B| ≤
+      (2 * D * Real.log q) * (boundary A + boundary B) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  refine abs_le.mpr ⟨?_, (conditionalEntropy_le_vonNeumannEntropy_union _ hΩ A B).trans
+    (vonNeumannEntropy_union_edge_circuit_le_add_boundary gs A B c D hD)⟩
+  have h1 := neg_conditionalEntropy_edge_circuit_le_boundary gs A B c D hD
+  have hbA : 0 ≤ boundary A := boundary_nonneg A
+  have hnonneg : 0 ≤ 2 * (D : ℝ) * Real.log q := by positivity
+  nlinarith
+
+/-- **One-sided mutual-information bound for a bounded-use edge circuit:**
+For any regions `A, B` and a `D`-bounded-use edge circuit state `Ω`,
+`mutualInformation Ω A B ≤ (2 * D * log q) * (boundary A + boundary B)`. -/
+theorem mutualInformation_edge_circuit_le_add_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    mutualInformation (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B ≤
+      (2 * D * Real.log q) * (boundary A + boundary B) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  have hA := entropy_edge_circuit_le_boundary gs A c D hD
+  have hB := entropy_edge_circuit_le_boundary gs B c D hD
+  linarith [mutualInformation_le_add_vonNeumannEntropy _ hΩ A B]
+
+/-- **Two-sided mutual-information bound for a bounded-use edge circuit:**
+For any regions `A, B` and a `D`-bounded-use edge circuit state `Ω`,
+`|mutualInformation Ω A B| ≤ (2 * D * log q) * (boundary A + boundary B)`. -/
+theorem abs_mutualInformation_edge_circuit_le_add_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |mutualInformation (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B| ≤
+      (2 * D * Real.log q) * (boundary A + boundary B) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  refine abs_le.mpr ⟨?_, mutualInformation_edge_circuit_le_add_boundary gs A B c D hD⟩
+  have h1 := (neg_mutualInformation_le_vonNeumannEntropy_union _ hΩ A B).trans
+    (vonNeumannEntropy_union_edge_circuit_le_add_boundary gs A B c D hD)
+  linarith
+
+/-- **Complementary-union conditional-mutual-information bound for a bounded-use edge circuit:**
+For any disjoint regions `A, B` and a `D`-bounded-use edge circuit state `Ω`,
+`|conditionalMutualInformation Ω A B (A ∪ B)ᶜ| ≤ (2 * D * log q) * (boundary A + boundary B)`. -/
+theorem abs_condMutualInfo_compl_union_edge_circuit_le_add_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) {A B : Finset (Vertex L)} (hAB : Disjoint A B)
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B (A ∪ B)ᶜ| ≤
+      (2 * D * Real.log q) * (boundary A + boundary B) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation _ hΩ hAB]
+  exact abs_mutualInformation_edge_circuit_le_add_boundary gs A B c D hD
+
+/-- **Symmetric `(1, 1, 2)` two-sided conditional-mutual-information bound for a bounded-use
+edge circuit:**
+For any regions `A, B, C` and a `D`-bounded-use edge circuit state `Ω`,
+`|conditionalMutualInformation Ω A B C| ≤
+  (2 * D * log q) * (boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_edge_circuit_le_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B C : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B C| ≤
+      (2 * D * Real.log q) * (boundary A + boundary B + 2 * boundary C) := by
+  let Ω := runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)
+  have hΩ : ‖Ω‖ = 1 := (runLocalGates_norm _ _).trans (productGround_norm c)
+  have hP := conditionalMutualInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hN := neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union₃ Ω hΩ A B C
+  have hAC := vonNeumannEntropy_union_edge_circuit_le_add_boundary gs A C c D hD
+  have hBC := vonNeumannEntropy_union_edge_circuit_le_add_boundary gs B C c D hD
+  have hABC := vonNeumannEntropy_union₃_edge_circuit_le_add_boundary gs A B C c D hD
+  have hC := entropy_edge_circuit_le_boundary gs C c D hD
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Symmetric factor-of-2 two-sided tripartite-information bound for a bounded-use edge
+circuit:**
+For any regions `A, B, C` and a `D`-bounded-use edge circuit state `Ω`,
+`|tripartiteInformation Ω A B C| ≤
+  (4 * D * log q) * (boundary A + boundary B + boundary C)`. -/
+theorem abs_tripartiteInfo_edge_circuit_le_add_boundary {q : ℕ}
+    (gs : List (EdgeGate L q)) (A B C : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |tripartiteInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B C| ≤
+      (4 * D * Real.log q) * (boundary A + boundary B + boundary C) := by
+  let Ω := runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)
+  have hΩ : ‖Ω‖ = 1 := (runLocalGates_norm _ _).trans (productGround_norm c)
+  have hP := tripartiteInformation_le_add_vonNeumannEntropy_union Ω hΩ A B C
+  have hN := neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union Ω hΩ A B C
+  have hA := entropy_edge_circuit_le_boundary gs A c D hD
+  have hB := entropy_edge_circuit_le_boundary gs B c D hD
+  have hC := entropy_edge_circuit_le_boundary gs C c D hD
+  have hABC := vonNeumannEntropy_union₃_edge_circuit_le_add_boundary gs A B C c D hD
+  have hAB := vonNeumannEntropy_union_edge_circuit_le_add_boundary gs A B c D hD
+  have hAC := vonNeumannEntropy_union_edge_circuit_le_add_boundary gs A C c D hD
+  have hBC := vonNeumannEntropy_union_edge_circuit_le_add_boundary gs B C c D hD
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Joint dynamical-and-geometric minimum bound for a bounded-use edge circuit:**
+When `A` satisfies both the column-strip dichotomy on `S` and the row-strip dichotomy on `R`,
+any `D`-bounded-use edge circuit state satisfies the minimum of the dynamical (`2 * D`) and
+geometric (`min(|S|, |R|)`) area-law bounds:
+`vonNeumannEntropy Ω A ≤ (min (2 * D) (min |S| |R|) * log q) * boundary A`. -/
+theorem vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy {q : ℕ}
+    (gs : List (EdgeGate L q)) (A : Finset (Vertex L)) (S R : Finset (Fin L))
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hAS : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S)))
+    (hAR : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A ≤
+      (min (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) * Real.log q) * boundary A := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rcases le_total (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) with hD_le | hSR_le
+  · rw [min_eq_left hD_le]
+    exact entropy_edge_circuit_le_boundary gs A c D hD
+  · rw [min_eq_right hSR_le]
+    exact vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy
+      _ hΩ A S R hAS hAR
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -3615,6 +3924,23 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check abs_mutualInfo_union_right_le_min_colSupport_rowSupport_log_bdry_of_properBox
 #check tripartiteInfo_le_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
 #check tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
+#check conditionalMutualInformation_le_add_vonNeumannEntropy_union
+#check neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union₃
+#check abs_condMutualInfo_le_symm_min_colSupport_rowSupport_log_bdry_of_properBox
+#check abs_condMutualInfo_le_symm_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+#check vonNeumannEntropy_union_edge_circuit_le_add_boundary
+#check vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary
+#check vonNeumannEntropy_union₃_edge_circuit_le_add_boundary
+#check mutualInfo_compl_right_edge_circuit_le_boundary
+#check abs_condEntropy_compl_right_edge_circuit_le_boundary
+#check neg_conditionalEntropy_edge_circuit_le_boundary
+#check abs_conditionalEntropy_edge_circuit_le_add_boundary
+#check mutualInformation_edge_circuit_le_add_boundary
+#check abs_mutualInformation_edge_circuit_le_add_boundary
+#check abs_condMutualInfo_compl_union_edge_circuit_le_add_boundary
+#check abs_condMutualInfo_edge_circuit_le_boundary
+#check abs_tripartiteInfo_edge_circuit_le_add_boundary
+#check vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -3841,5 +4167,22 @@ assert_pure_kernel abs_mutualInformation_le_min_colSupport_rowSupport_compl_log_
 assert_pure_kernel abs_mutualInfo_union_right_le_min_colSupport_rowSupport_log_bdry_of_properBox
 assert_pure_kernel tripartiteInfo_le_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
 assert_pure_kernel tripartiteInfo_le_two_min_colSupport_rowSupport_log_bdry_of_everyLine_cond
+assert_pure_kernel conditionalMutualInformation_le_add_vonNeumannEntropy_union
+assert_pure_kernel neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union₃
+assert_pure_kernel abs_condMutualInfo_le_symm_min_colSupport_rowSupport_log_bdry_of_properBox
+assert_pure_kernel abs_condMutualInfo_le_symm_min_colSupport_rowSupport_compl_log_bdry_of_everyLine
+assert_pure_kernel vonNeumannEntropy_union_edge_circuit_le_add_boundary
+assert_pure_kernel vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary
+assert_pure_kernel vonNeumannEntropy_union₃_edge_circuit_le_add_boundary
+assert_pure_kernel mutualInfo_compl_right_edge_circuit_le_boundary
+assert_pure_kernel abs_condEntropy_compl_right_edge_circuit_le_boundary
+assert_pure_kernel neg_conditionalEntropy_edge_circuit_le_boundary
+assert_pure_kernel abs_conditionalEntropy_edge_circuit_le_add_boundary
+assert_pure_kernel mutualInformation_edge_circuit_le_add_boundary
+assert_pure_kernel abs_mutualInformation_edge_circuit_le_add_boundary
+assert_pure_kernel abs_condMutualInfo_compl_union_edge_circuit_le_add_boundary
+assert_pure_kernel abs_condMutualInfo_edge_circuit_le_boundary
+assert_pure_kernel abs_tripartiteInfo_edge_circuit_le_add_boundary
+assert_pure_kernel vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

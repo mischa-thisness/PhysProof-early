@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T10:02:53.595401",
+  "generated": "2026-11-03T10:33:14.875831",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 34,
-      "last_attempt": "2026-11-03T09:59:00.656560",
-      "last_attempt_notes": "[partial] decomposition: integrate 4 Codex grid-sharpness/circuit-depth modules (29 decls) + prove 12 mixed-dichotomy 2D rectangular-box min(|S|,|R|) bounds in GridIsoperimetry.lean: Integrated 4 Codex worker modules (GridMaximalCut, GridHalfCut, GridAllStateAreaObstruction, GridCircuitDepthLowerBound: 29 pure-kernel declarations establishing exact half-grid equality |A|=2|boundary A|^2, maximal-cut entropy S_Omega(halfGrid) = (|boundary halfGrid|^2/2) log q, all-state linear area-law obstruction, and linear circuit-depth lower bound L >= n/4) and proved 12 pure-kernel mixed-dichotomy 2D rectangular-box min(|S|,|R|) volume/entropy/MI/CMI/tripartite-information theorems in GridIsoperimetry.lean; uniform_area_law_unconditional remains open pending dynamic ground-state adiabatic/AGSP projection",
+      "attempts": 35,
+      "last_attempt": "2026-11-03T10:50:53.391252",
+      "last_attempt_notes": "[partial] decomposition: prove 17 pure-kernel symmetric (1,1,2) CMI sign-split bounds and D-bounded-use edge-circuit linear area-law hierarchy theorems in GridIsoperimetry.lean: Proved 17 pure-kernel theorems in Section 10 of GridIsoperimetry.lean (252 assert_pure_kernel guards total): 4 symmetric (1,1,2) CMI bounds via the 4-term CMI sign split and 13 D-bounded-use edge-circuit linear area-law theorems (union, biUnion, union3, I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B|(AuB)^c)|, |I(A:B|C)|, |I3(A:B:C)|, and joint dynamical-geometric min(2D, min(|S|,|R|)) entropy bound); uniform_area_law_unconditional remains open pending dynamic ground-state AGSP/adiabatic reduction",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38481,6 +38481,14 @@
           "reason": "Integrated 4 Codex worker modules (GridMaximalCut, GridHalfCut, GridAllStateAreaObstruction, GridCircuitDepthLowerBound: 29 pure-kernel declarations establishing exact half-grid equality |A|=2|boundary A|^2, maximal-cut entropy S_Omega(halfGrid) = (|boundary halfGrid|^2/2) log q, all-state linear area-law obstruction, and linear circuit-depth lower bound L >= n/4) and proved 12 pure-kernel mixed-dichotomy 2D rectangular-box min(|S|,|R|) volume/entropy/MI/CMI/tripartite-information theorems in GridIsoperimetry.lean; uniform_area_law_unconditional remains open pending dynamic ground-state adiabatic/AGSP projection",
           "timestamp": "2026-11-03T09:59:00.656560",
           "lines_written": 299
+        },
+        {
+          "session": 1040,
+          "strategy": "decomposition: prove 17 pure-kernel symmetric (1,1,2) CMI sign-split bounds and D-bounded-use edge-circuit linear area-law hierarchy theorems in GridIsoperimetry.lean",
+          "result": "partial",
+          "reason": "Proved 17 pure-kernel theorems in Section 10 of GridIsoperimetry.lean (252 assert_pure_kernel guards total): 4 symmetric (1,1,2) CMI bounds via the 4-term CMI sign split and 13 D-bounded-use edge-circuit linear area-law theorems (union, biUnion, union3, I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B|(AuB)^c)|, |I(A:B|C)|, |I3(A:B:C)|, and joint dynamical-geometric min(2D, min(|S|,|R|)) entropy bound); uniform_area_law_unconditional remains open pending dynamic ground-state AGSP/adiabatic reduction",
+          "timestamp": "2026-11-03T10:50:53.391252",
+          "lines_written": 343
         }
       ],
       "proof_kind": "open",
@@ -38488,7 +38496,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1040,
+      "last_real_attempt_session": 1040
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
