@@ -1,0 +1,113 @@
+{
+  "task": "codex-grid-cheeger-profile-2026-11-03",
+  "owner": "Codex profile worker",
+  "branch": "codex/grid-cheeger-profile-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-cheeger-profile-2026-11-03",
+  "base_commit": "446410fe901071f1c68048c31e922e8ce52f6a1c",
+  "source": "PhysProof/Targets/GridCheegerProfile.lean",
+  "source_sha256": "45bd14d87a83c75d90c2d6d834f2c62ee0be41127c72b4c4b8a85a9bf7b65413",
+  "source_snapshot": "META/codex-grid-cheeger-profile-2026-11-03/source-attempt-4.lean",
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex profile worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-cheeger-profile-2026-11-03 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridCheegerProfile",
+  "build_log": "META/codex-grid-cheeger-profile-2026-11-03/build-attempt-4.log",
+  "build_log_sha256": "7e2fe9cf0155d347dfcf4efcfcbc914bb807d85f80c321c0c6d98e3d811d15bf",
+  "build_exit_code": 0,
+  "build_completed_jobs": 6311,
+  "own_leaf_seconds": 1.0,
+  "guards": [
+    "PhysProof.GridAreaLaw.profileMixedCount",
+    "PhysProof.GridAreaLaw.profile_cheeger"
+  ],
+  "headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "own_warnings": {
+    "distinct": 3,
+    "occurrences": 6,
+    "kind": "direct Mathlib imports in legacy non-module file; repeated for irArts",
+    "suppressed": false
+  },
+  "cache": {
+    "source": "/home/mischa/projects/PhysProof-worktrees/codex-grid-circuit-depth-2026-11-03/.lake",
+    "method": "parent-provided private copy and setup-worktree",
+    "isolation_observed": "private non-symlink .lake and .lake/build; sampled AssertPureKernel.olean different inode",
+    "evidence_grade": "seeded incremental local target build; not clean replay"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "routed_doc_sha256": {
+    "AGENTS.md": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+    "DIRECTIVES.md": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+    "docs/AUDIT-PROTOCOL.md": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+    "docs/WITNESS-DEPTH.md": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+    "docs/COORDINATION.md": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+    "docs/ARCHITECTURE.md": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "103f3fb6046babee26135dc2045721b85d43350208fef32bfe97f885147d3db1",
+      "log_sha256": "ba40d4c81be3acf3597b9d1372c5e6d13ee4b0e2c820fe87b9d3f4916e1b9b19",
+      "result": "FAIL"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "63dfa1dea5787f6a508a6625b8ada10bbd7cd10575f4bd31615840038fd8330b",
+      "log_sha256": "ea75612951b088c9750b750f19689bc6faead67d82a22718e9655e78270940e8",
+      "result": "FAIL"
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "3b366e13f8279afcb9453e108671c5854b8916d9709a926da0f44b7dd382e847",
+      "log_sha256": "e5433f56ebd1ba53454ac88934480bead765c04db46b46ce21a8d2cbee1e20d3",
+      "result": "PASS"
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "45bd14d87a83c75d90c2d6d834f2c62ee0be41127c72b4c4b8a85a9bf7b65413",
+      "log_sha256": "7e2fe9cf0155d347dfcf4efcfcbc914bb807d85f80c321c0c6d98e3d811d15bf",
+      "result": "PASS"
+    }
+  ],
+  "empirical_audit": {
+    "script_sha256": "d70db3db9d382b154337f0039a4dbd1fcf87a6b365997f35acfc62079473fac4",
+    "results_sha256": "855766ad9c70fc52dfddcbfdaafe6e1453707d3cb9a5b8c3ab3525b583c5c940",
+    "exhaustive_multisets": 250953,
+    "random_ordered_profiles": 25000,
+    "counterexamples": 0,
+    "evidence_grade": "empirical statement audit only"
+  },
+  "limitations": [
+    "not a grid-boundary theorem yet",
+    "not a size-independent area law",
+    "not an independent clean compiler or external kernel replay",
+    "not integration or publication"
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/half_cut",
+      "result": "PASS",
+      "source_sha256": "45bd14d87a83c75d90c2d6d834f2c62ee0be41127c72b4c4b8a85a9bf7b65413",
+      "evidence_grade": "independent source review plus observed author final targeted build"
+    },
+    {
+      "reviewer": "/root/loop_review",
+      "result": "PASS",
+      "source_sha256": "45bd14d87a83c75d90c2d6d834f2c62ee0be41127c72b4c4b8a85a9bf7b65413",
+      "evidence_grade": "independent source review plus observed author final targeted build"
+    },
+    {
+      "reviewer": "/root",
+      "result": "PASS",
+      "source_sha256": "45bd14d87a83c75d90c2d6d834f2c62ee0be41127c72b4c4b8a85a9bf7b65413",
+      "evidence_grade": "independent source review plus observed author final targeted build"
+    }
+  ]
+}
