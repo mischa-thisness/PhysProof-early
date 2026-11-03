@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <!-- LAYOUT
+    (55, 40, 809, 21, "SESSION 1040 · SYMMETRIC (1,1,2) CMI & EDGE-CIRCUIT AREA-LAW")
+    (55, 72, 536, 13, "17 Pure-Kernel Theorems in GridIsoperimetry.lean · Heartbeat")
+    (55, 93, 587, 12, "Commit 2026a521c · Attempt #35 on uniform_area_law_unconditi")
+    (1025, 50, 74, 15, "17 PROVED")
+    (1017, 75, 91, 11, "252 PURE-KERNEL")
+    (52, 150, 405, 16, "1. FOUR-TERM CMI SIGN SPLIT: (1, 1, 2) WEIGHTS")
+    (52, 176, 429, 13, "Decomposes I(A:B|C) = [S(AuC) + S(BuC)] - [S(AuBuC) + S(C)]:")
+    (68, 216, 422, 13, "conditionalMutualInformation_le_add_vonNeumannEntropy_union")
+    (68, 239, 436, 12, "I(A:B|C) <= S(A u C) + S(B u C),  -I(A:B|C) <= S(A u B u C) ")
+    (68, 262, 424, 11, "Both non-negative pans have identical boundary sum |dA| + |d")
+    (68, 282, 472, 11, "and every term contains C (preserving zero-hypothesis A, B u")
+    (68, 338, 422, 13, "abs_condMutualInfo_le_symm_min_..._of_properBox / everyLine")
+    (68, 361, 416, 12, "|I(A : B | C)| <= (min(|S|, |R|) log q) * (|dA| + |dB| + 2|d")
+    (68, 384, 424, 11, "Sharpens Sessions 1035-1038's (2,1,2) and (2,2,3) weights to")
+    (68, 404, 442, 11, "(1,1,2) across both proper 2D boxes and percolating-conditio")
+    (637, 150, 440, 16, "2. BOUNDED-USE EDGE-CIRCUIT UNION & BIPARTITE LAWS")
+    (637, 176, 465, 13, "For Omega = runLocalGates (gs.map toLocalGate) (productGroun")
+    (653, 216, 415, 13, "vonNeumannEntropy_union / biUnion / union3_edge_circuit_le")
+    (653, 239, 462, 12, "S(A u B) <= 2D log q (|dA|+|dB|),  S(U_i f_i) <= 2D log q su")
+    (653, 262, 417, 11, "Applies entropy_edge_circuit_le_boundary directly to unions ")
+    (653, 282, 430, 11, "s.biUnion f with zero strip, box, or percolation hypotheses ")
+    (653, 338, 443, 13, "abs_conditionalEntropy / abs_mutualInformation_edge_circuit_")
+    (653, 361, 455, 12, "|S(A | B)|, |I(A : B)|, |I(A : B | (AuB)^c)| <= (2D log q)(|")
+    (653, 384, 424, 11, "Plus complementary-cut I(A : A^c) <= 4D log q |dA| and |S(A ")
+    (653, 404, 454, 11, "2D log q |dA| for any edge circuit using each lattice edge a")
+    (52, 494, 422, 16, "3. CIRCUIT CMI, I3 & DYNAMICAL-GEOMETRIC MINIMUM")
+    (52, 520, 429, 13, "Three-region circuit laws and joint depth-vs-box bottleneck:")
+    (68, 560, 393, 13, "abs_condMutualInfo / abs_tripartiteInfo_edge_circuit_le")
+    (68, 583, 482, 12, "|I(A:B|C)| <= 2D log q(|dA|+|dB|+2|dC|), |I3| <= 4D log q(|d")
+    (68, 606, 424, 11, "Holds for ALL triples A, B, C on the L x L grid (including h")
+    (68, 626, 430, 11, "when Omega is prepared by a D-bounded-use circuit from produ")
+    (68, 678, 379, 13, "vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy")
+    (68, 701, 310, 12, "S(A) <= (min(2D, min(|S|, |R|)) * log q) * |dA|")
+    (68, 724, 387, 11, "Combines dynamical circuit-depth ceiling 2D and geometric 2D")
+    (68, 744, 405, 11, "dichotomy ceiling min(|S|, |R|) via le_total (2 * D) (min |S")
+    (637, 494, 370, 16, "4. HEARTBEAT #826 SYNTHESIS & HONEST SCOPE")
+    (637, 520, 422, 13, "Kinematic vs Bounded-Depth Circuit vs Gapped Ground States:")
+    (653, 560, 343, 13, "Heartbeat #826 Confirmed + Codex Registry Closed")
+    (653, 583, 343, 12, "All 4 Codex tasks integrated & released at 088903d27")
+    (653, 606, 466, 11, "Next (Heartbeat #827): extend min(2D, min(|S|,|R|)) joint dy")
+    (653, 626, 448, 11, "minimum bounds to union entropy, |S(A|B)|, |I(A:B)|, |I(A:B|")
+    (653, 678, 265, 13, "HONESTY BADGE · OPEN TARGET UNCHANGED")
+    (653, 701, 376, 12, "uniform_area_law_unconditional (GridAreaLaw.lean:60) OPEN")
+    (653, 724, 436, 11, "Bounded-use circuit theorems assume Omega is prepared by a D")
+    (653, 744, 442, 11, "edge circuit from productGround c; gapped ground-state AGSP ")
+  -->
+
+  <defs>
+    <linearGradient id="bg1040" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b17"/>
+      <stop offset="100%" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="hdr1040" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17244a"/>
+      <stop offset="100%" stop-color="#1f3166"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg1040)"/>
+  <rect x="30" y="24" width="1140" height="92" rx="14" fill="url(#hdr1040)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="55" y="56" fill="#38bdf8" font-family="monospace" font-size="21" font-weight="bold">SESSION 1040 · SYMMETRIC (1,1,2) CMI &amp; EDGE-CIRCUIT AREA-LAW HIERARCHY</text>
+  <text x="55" y="82" fill="#e2e8f0" font-family="monospace" font-size="13">17 Pure-Kernel Theorems in GridIsoperimetry.lean · Heartbeat #826 Confirmed</text>
+  <text x="55" y="102" fill="#94a3b8" font-family="monospace" font-size="12">Commit 2026a521c · Attempt #35 on uniform_area_law_unconditional · 252 Pure-Kernel Guards</text>
+  <rect x="975" y="38" width="175" height="64" rx="10" fill="#0b152b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1062" y="61" fill="#34d399" font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">17 PROVED</text>
+  <text x="1062" y="83" fill="#a7f3d0" font-family="monospace" font-size="11" text-anchor="middle">252 PURE-KERNEL</text>
+
+  <!-- Panel 1: 4-Term CMI Two-Pan Sign Split -->
+  <rect x="30" y="132" width="555" height="328" rx="12" fill="#0d152a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="52" y="162" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. FOUR-TERM CMI SIGN SPLIT: (1, 1, 2) WEIGHTS</text>
+  <text x="52" y="186" fill="#cbd5e1" font-family="monospace" font-size="13">Decomposes I(A:B|C) = [S(AuC) + S(BuC)] - [S(AuBuC) + S(C)]:</text>
+  <rect x="52" y="204" width="511" height="108" rx="8" fill="#131f3d" stroke="#0284c7" stroke-width="1"/>
+  <text x="68" y="226" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">conditionalMutualInformation_le_add_vonNeumannEntropy_union</text>
+  <text x="68" y="248" fill="#f8fafc" font-family="monospace" font-size="12">I(A:B|C) &lt;= S(A u C) + S(B u C),  -I(A:B|C) &lt;= S(A u B u C) + S(C)</text>
+  <text x="68" y="270" fill="#94a3b8" font-family="monospace" font-size="11">Both non-negative pans have identical boundary sum |dA| + |dB| + 2|dC|</text>
+  <text x="68" y="290" fill="#94a3b8" font-family="monospace" font-size="11">and every term contains C (preserving zero-hypothesis A, B under everyLine C).</text>
+  <rect x="52" y="326" width="511" height="114" rx="8" fill="#131f3d" stroke="#0284c7" stroke-width="1"/>
+  <text x="68" y="348" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">abs_condMutualInfo_le_symm_min_..._of_properBox / everyLine</text>
+  <text x="68" y="370" fill="#f8fafc" font-family="monospace" font-size="12">|I(A : B | C)| &lt;= (min(|S|, |R|) log q) * (|dA| + |dB| + 2|dC|)</text>
+  <text x="68" y="392" fill="#94a3b8" font-family="monospace" font-size="11">Sharpens Sessions 1035-1038's (2,1,2) and (2,2,3) weights to symmetric</text>
+  <text x="68" y="412" fill="#94a3b8" font-family="monospace" font-size="11">(1,1,2) across both proper 2D boxes and percolating-conditioner 2D boxes.</text>
+
+  <!-- Panel 2: Bounded-Use Edge-Circuit Union & Bipartite Hierarchy -->
+  <rect x="615" y="132" width="555" height="328" rx="12" fill="#0d152a" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="637" y="162" fill="#c084fc" font-family="monospace" font-size="16" font-weight="bold">2. BOUNDED-USE EDGE-CIRCUIT UNION &amp; BIPARTITE LAWS</text>
+  <text x="637" y="186" fill="#cbd5e1" font-family="monospace" font-size="13">For Omega = runLocalGates (gs.map toLocalGate) (productGround c):</text>
+  <rect x="637" y="204" width="511" height="108" rx="8" fill="#1b163b" stroke="#9333ea" stroke-width="1"/>
+  <text x="653" y="226" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">vonNeumannEntropy_union / biUnion / union3_edge_circuit_le</text>
+  <text x="653" y="248" fill="#f8fafc" font-family="monospace" font-size="12">S(A u B) &lt;= 2D log q (|dA|+|dB|),  S(U_i f_i) &lt;= 2D log q sum |d(f_i)|</text>
+  <text x="653" y="270" fill="#94a3b8" font-family="monospace" font-size="11">Applies entropy_edge_circuit_le_boundary directly to unions A u B and</text>
+  <text x="653" y="290" fill="#94a3b8" font-family="monospace" font-size="11">s.biUnion f with zero strip, box, or percolation hypotheses on regions.</text>
+  <rect x="637" y="326" width="511" height="114" rx="8" fill="#1b163b" stroke="#9333ea" stroke-width="1"/>
+  <text x="653" y="348" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">abs_conditionalEntropy / abs_mutualInformation_edge_circuit_le</text>
+  <text x="653" y="370" fill="#f8fafc" font-family="monospace" font-size="12">|S(A | B)|, |I(A : B)|, |I(A : B | (AuB)^c)| &lt;= (2D log q)(|dA|+|dB|)</text>
+  <text x="653" y="392" fill="#94a3b8" font-family="monospace" font-size="11">Plus complementary-cut I(A : A^c) &lt;= 4D log q |dA| and |S(A | A^c)| &lt;=</text>
+  <text x="653" y="412" fill="#94a3b8" font-family="monospace" font-size="11">2D log q |dA| for any edge circuit using each lattice edge at most D times.</text>
+
+  <!-- Panel 3: Edge-Circuit Tripartite & Joint Dynamical-Geometric Minimum -->
+  <rect x="30" y="476" width="555" height="314" rx="12" fill="#0d152a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="52" y="506" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">3. CIRCUIT CMI, I3 &amp; DYNAMICAL-GEOMETRIC MINIMUM</text>
+  <text x="52" y="530" fill="#cbd5e1" font-family="monospace" font-size="13">Three-region circuit laws and joint depth-vs-box bottleneck:</text>
+  <rect x="52" y="548" width="511" height="106" rx="8" fill="#0f292a" stroke="#10b981" stroke-width="1"/>
+  <text x="68" y="570" fill="#6ee7b7" font-family="monospace" font-size="13" font-weight="bold">abs_condMutualInfo / abs_tripartiteInfo_edge_circuit_le</text>
+  <text x="68" y="592" fill="#f8fafc" font-family="monospace" font-size="12">|I(A:B|C)| &lt;= 2D log q(|dA|+|dB|+2|dC|), |I3| &lt;= 4D log q(|dA|+|dB|+|dC|)</text>
+  <text x="68" y="614" fill="#94a3b8" font-family="monospace" font-size="11">Holds for ALL triples A, B, C on the L x L grid (including halfGrid n)</text>
+  <text x="68" y="634" fill="#94a3b8" font-family="monospace" font-size="11">when Omega is prepared by a D-bounded-use circuit from productGround c.</text>
+  <rect x="52" y="666" width="511" height="106" rx="8" fill="#0f292a" stroke="#10b981" stroke-width="1"/>
+  <text x="68" y="688" fill="#6ee7b7" font-family="monospace" font-size="13" font-weight="bold">vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy</text>
+  <text x="68" y="710" fill="#f8fafc" font-family="monospace" font-size="12">S(A) &lt;= (min(2D, min(|S|, |R|)) * log q) * |dA|</text>
+  <text x="68" y="732" fill="#94a3b8" font-family="monospace" font-size="11">Combines dynamical circuit-depth ceiling 2D and geometric 2D-box</text>
+  <text x="68" y="752" fill="#94a3b8" font-family="monospace" font-size="11">dichotomy ceiling min(|S|, |R|) via le_total (2 * D) (min |S| |R|).</text>
+
+  <!-- Panel 4: Heartbeat #826 Synthesis & Honest Scope -->
+  <rect x="615" y="476" width="555" height="314" rx="12" fill="#0d152a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="637" y="506" fill="#fbbf24" font-family="monospace" font-size="16" font-weight="bold">4. HEARTBEAT #826 SYNTHESIS &amp; HONEST SCOPE</text>
+  <text x="637" y="530" fill="#cbd5e1" font-family="monospace" font-size="13">Kinematic vs Bounded-Depth Circuit vs Gapped Ground States:</text>
+  <rect x="637" y="548" width="511" height="106" rx="8" fill="#291f12" stroke="#d97706" stroke-width="1"/>
+  <text x="653" y="570" fill="#fde68a" font-family="monospace" font-size="13" font-weight="bold">Heartbeat #826 Confirmed + Codex Registry Closed</text>
+  <text x="653" y="592" fill="#f8fafc" font-family="monospace" font-size="12">All 4 Codex tasks integrated &amp; released at 088903d27</text>
+  <text x="653" y="614" fill="#94a3b8" font-family="monospace" font-size="11">Next (Heartbeat #827): extend min(2D, min(|S|,|R|)) joint dynamical-geometric</text>
+  <text x="653" y="634" fill="#94a3b8" font-family="monospace" font-size="11">minimum bounds to union entropy, |S(A|B)|, |I(A:B)|, |I(A:B|C)|, and |I3|.</text>
+  <rect x="637" y="666" width="511" height="106" rx="8" fill="#291f12" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="653" y="688" fill="#fca5a5" font-family="monospace" font-size="13" font-weight="bold">HONESTY BADGE · OPEN TARGET UNCHANGED</text>
+  <text x="653" y="710" fill="#fecaca" font-family="monospace" font-size="12">uniform_area_law_unconditional (GridAreaLaw.lean:60) OPEN</text>
+  <text x="653" y="732" fill="#94a3b8" font-family="monospace" font-size="11">Bounded-use circuit theorems assume Omega is prepared by a D-bounded-use</text>
+  <text x="653" y="752" fill="#94a3b8" font-family="monospace" font-size="11">edge circuit from productGround c; gapped ground-state AGSP remains open.</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1060" width="600" height="1060">
+  <!-- LAYOUT
+    (40, 38, 406, 18, "SESSION 1040 · (1,1,2) CMI & CIRCUIT LAWS")
+    (40, 66, 343, 13, "17 Pure-Kernel Theorems in GridIsoperimetry.lean")
+    (40, 89, 363, 12, "Commit 2026a521c · Attempt #35 · 252 pure-kernel guards")
+    (40, 161, 314, 15, "1. FOUR-TERM CMI SIGN SPLIT: (1, 1, 2)")
+    (40, 189, 317, 12, "I(A:B|C) = [S(AuC) + S(BuC)] - [S(AuBuC) + S(C)]")
+    (40, 213, 238, 12, "Both pans sum to |dA| + |dB| + 2|dC|")
+    (40, 239, 370, 12, "abs_condMutualInfo_le_symm_min_..._properBox / everyLine")
+    (40, 263, 363, 12, "|I(A:B|C)| <= (min(|S|,|R|) log q)(|dA| + |dB| + 2|dC|)")
+    (40, 290, 345, 11, "Sharpens (2,1,2) and (2,2,3) weights to symmetric (1,1,2)")
+    (40, 312, 357, 11, "with zero hypotheses on A, B when C percolates (everyLine).")
+    (40, 393, 314, 15, "2. EDGE-CIRCUIT UNION & BIPARTITE LAWS")
+    (40, 421, 383, 12, "vonNeumannEntropy_union / biUnion / union3_edge_circuit_le")
+    (40, 445, 436, 12, "S(A u B) <= 2D log q(|dA|+|dB|), S(U_i f_i) <= 2D log q sum ")
+    (40, 473, 389, 12, "abs_conditionalEntropy / abs_mutualInformation_edge_circuit")
+    (40, 497, 403, 12, "|S(A|B)|, |I(A:B)|, |I(A:B|(AuB)^c)| <= (2D log q)(|dA|+|dB|")
+    (40, 524, 375, 11, "Plus I(A:A^c) <= 4D log q |dA| and |S(A|A^c)| <= 2D log q |d")
+    (40, 544, 405, 11, "for any circuit using each edge at most D times from product")
+    (40, 615, 363, 15, "3. CIRCUIT CMI, I3 & DYNAMICAL-GEOMETRIC MIN")
+    (40, 643, 363, 12, "abs_condMutualInfo / abs_tripartiteInfo_edge_circuit_le")
+    (40, 667, 416, 12, "|I(A:B|C)| <= 2D log q(1,1,2), |I3| <= 4D log q(|dA|+|dB|+|d")
+    (40, 695, 350, 12, "vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy")
+    (40, 719, 310, 12, "S(A) <= (min(2D, min(|S|, |R|)) * log q) * |dA|")
+    (40, 746, 345, 11, "Combines dynamical circuit-depth ceiling 2D and geometric")
+    (40, 770, 387, 11, "2D-box dichotomy ceiling min(|S|,|R|) in 252 pure-kernel gua")
+    (40, 847, 314, 15, "4. HEARTBEAT #827 & HONESTY DISCLOSURE")
+    (40, 875, 330, 12, "Next: Multi-Region min(2D, min(|S|,|R|)) Hierarchy")
+    (40, 900, 369, 11, "Extend joint dynamical-geometric min(2D, min(|S|,|R|)) bound")
+    (40, 923, 376, 12, "OPEN TARGET: uniform_area_law_unconditional (Attempt #35)")
+    (40, 948, 363, 11, "All 17 theorems proved in Session 1040 are kinematic/circuit")
+    (40, 970, 351, 11, "bounds; gapped local-Hamiltonian ground-state AGSP remains")
+    (40, 992, 375, 11, "open in GridAreaLaw.lean:60 (0 errors in 36,987 declarations")
+  -->
+
+  <defs>
+    <linearGradient id="bgm1040" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b17"/>
+      <stop offset="100%" stop-color="#111a33"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="1060" fill="url(#bgm1040)"/>
+  <rect x="20" y="20" width="560" height="104" rx="12" fill="#17244a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="40" y="52" fill="#38bdf8" font-family="monospace" font-size="18" font-weight="bold">SESSION 1040 · (1,1,2) CMI &amp; CIRCUIT LAWS</text>
+  <text x="40" y="76" fill="#e2e8f0" font-family="monospace" font-size="13">17 Pure-Kernel Theorems in GridIsoperimetry.lean</text>
+  <text x="40" y="98" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Commit 2026a521c · Attempt #35 · 252 pure-kernel guards</text>
+
+  <!-- Panel 1 -->
+  <rect x="20" y="140" width="560" height="214" rx="12" fill="#0d152a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="40" y="172" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">1. FOUR-TERM CMI SIGN SPLIT: (1, 1, 2)</text>
+  <text x="40" y="198" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="bold">I(A:B|C) = [S(AuC) + S(BuC)] - [S(AuBuC) + S(C)]</text>
+  <text x="40" y="222" fill="#f8fafc" font-family="monospace" font-size="12">Both pans sum to |dA| + |dB| + 2|dC|</text>
+  <text x="40" y="248" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="bold">abs_condMutualInfo_le_symm_min_..._properBox / everyLine</text>
+  <text x="40" y="272" fill="#f8fafc" font-family="monospace" font-size="12">|I(A:B|C)| &lt;= (min(|S|,|R|) log q)(|dA| + |dB| + 2|dC|)</text>
+  <text x="40" y="298" fill="#94a3b8" font-family="monospace" font-size="11">Sharpens (2,1,2) and (2,2,3) weights to symmetric (1,1,2)</text>
+  <text x="40" y="320" fill="#94a3b8" font-family="monospace" font-size="11">with zero hypotheses on A, B when C percolates (everyLine).</text>
+
+  <!-- Panel 2 -->
+  <rect x="20" y="370" width="560" height="210" rx="12" fill="#0d152a" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="40" y="404" fill="#c084fc" font-family="monospace" font-size="15" font-weight="bold">2. EDGE-CIRCUIT UNION &amp; BIPARTITE LAWS</text>
+  <text x="40" y="430" fill="#d8b4fe" font-family="monospace" font-size="12" font-weight="bold">vonNeumannEntropy_union / biUnion / union3_edge_circuit_le</text>
+  <text x="40" y="454" fill="#f8fafc" font-family="monospace" font-size="12">S(A u B) &lt;= 2D log q(|dA|+|dB|), S(U_i f_i) &lt;= 2D log q sum |df_i|</text>
+  <text x="40" y="482" fill="#d8b4fe" font-family="monospace" font-size="12" font-weight="bold">abs_conditionalEntropy / abs_mutualInformation_edge_circuit</text>
+  <text x="40" y="506" fill="#f8fafc" font-family="monospace" font-size="12">|S(A|B)|, |I(A:B)|, |I(A:B|(AuB)^c)| &lt;= (2D log q)(|dA|+|dB|)</text>
+  <text x="40" y="532" fill="#94a3b8" font-family="monospace" font-size="11">Plus I(A:A^c) &lt;= 4D log q |dA| and |S(A|A^c)| &lt;= 2D log q |dA|</text>
+  <text x="40" y="552" fill="#94a3b8" font-family="monospace" font-size="11">for any circuit using each edge at most D times from productGround.</text>
+
+  <!-- Panel 3 -->
+  <rect x="20" y="596" width="560" height="214" rx="12" fill="#0d152a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="40" y="626" fill="#34d399" font-family="monospace" font-size="15" font-weight="bold">3. CIRCUIT CMI, I3 &amp; DYNAMICAL-GEOMETRIC MIN</text>
+  <text x="40" y="652" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">abs_condMutualInfo / abs_tripartiteInfo_edge_circuit_le</text>
+  <text x="40" y="676" fill="#f8fafc" font-family="monospace" font-size="12">|I(A:B|C)| &lt;= 2D log q(1,1,2), |I3| &lt;= 4D log q(|dA|+|dB|+|dC|)</text>
+  <text x="40" y="704" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy</text>
+  <text x="40" y="728" fill="#f8fafc" font-family="monospace" font-size="12">S(A) &lt;= (min(2D, min(|S|, |R|)) * log q) * |dA|</text>
+  <text x="40" y="754" fill="#94a3b8" font-family="monospace" font-size="11">Combines dynamical circuit-depth ceiling 2D and geometric</text>
+  <text x="40" y="778" fill="#94a3b8" font-family="monospace" font-size="11">2D-box dichotomy ceiling min(|S|,|R|) in 252 pure-kernel guards.</text>
+
+  <!-- Panel 4 -->
+  <rect x="20" y="826" width="560" height="214" rx="12" fill="#0d152a" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="40" y="858" fill="#fbbf24" font-family="monospace" font-size="15" font-weight="bold">4. HEARTBEAT #827 &amp; HONESTY DISCLOSURE</text>
+  <text x="40" y="884" fill="#fde68a" font-family="monospace" font-size="12" font-weight="bold">Next: Multi-Region min(2D, min(|S|,|R|)) Hierarchy</text>
+  <text x="40" y="908" fill="#94a3b8" font-family="monospace" font-size="11">Extend joint dynamical-geometric min(2D, min(|S|,|R|)) bounds</text>
+  <text x="40" y="932" fill="#fca5a5" font-family="monospace" font-size="12" font-weight="bold">OPEN TARGET: uniform_area_law_unconditional (Attempt #35)</text>
+  <text x="40" y="956" fill="#94a3b8" font-family="monospace" font-size="11">All 17 theorems proved in Session 1040 are kinematic/circuit</text>
+  <text x="40" y="978" fill="#94a3b8" font-family="monospace" font-size="11">bounds; gapped local-Hamiltonian ground-state AGSP remains</text>
+  <text x="40" y="1000" fill="#94a3b8" font-family="monospace" font-size="11">open in GridAreaLaw.lean:60 (0 errors in 36,987 declarations).</text>
+</svg>

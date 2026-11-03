@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1040-symmetric-cmi-and-edge-circuit-area-law-hierarchy",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1040",
+  "investigation_id": "gemini-symmetric-cmi-and-edge-circuit-area-law-hierarchy-2026-11-03",
+  "investigation_ids": [
+    "gemini-symmetric-cmi-and-edge-circuit-area-law-hierarchy-2026-11-03"
+  ],
+  "title": "Session 1040 — Seventeen pure-kernel symmetric (1,1,2) CMI sign-split and D-bounded-use edge-circuit linear area-law hierarchy theorems in GridIsoperimetry.lean",
+  "outcome": "Closed the 4 integrated Codex tasks in the coordination registry at origin/main = 088903d27 and confirmed Heartbeat #826's hypothesis and falsifier by proving 17 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (2026a521c, Attempt #35 on uniform_area_law_unconditional, 20,543 full-umbrella build jobs, 0 errors across 36,987 declarations, 252 assert_pure_kernel guards in GridIsoperimetry.lean): 4 symmetric (1,1,2) conditional-mutual-information bounds via the 4-term CMI sign split I(A:B|C) = [S(AuC)+S(BuC)] - [S(AuBuC)+S(C)] and 13 D-bounded-use nearest-neighbor edge-circuit linear area-law theorems covering S(AuB), S(s.biUnion f), S(AuBuC), I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B|(AuB)^c)|, |I(A:B|C)|, |I3(A:B:C)|, and the joint dynamical-geometric minimum bound S(A) <= (min(2D, min(|S|,|R|)) * log q) * |boundary A|.",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved conditionalMutualInformation_le_add_vonNeumannEntropy_union, neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union₃, abs_condMutualInfo_le_symm_min_colSupport_rowSupport_log_bdry_of_properBox, abs_condMutualInfo_le_symm_min_colSupport_rowSupport_compl_log_bdry_of_everyLine, vonNeumannEntropy_union_edge_circuit_le_add_boundary, vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary, vonNeumannEntropy_union₃_edge_circuit_le_add_boundary, mutualInfo_compl_right_edge_circuit_le_boundary, abs_condEntropy_compl_right_edge_circuit_le_boundary, neg_conditionalEntropy_edge_circuit_le_boundary, abs_conditionalEntropy_edge_circuit_le_add_boundary, mutualInformation_edge_circuit_le_add_boundary, abs_mutualInformation_edge_circuit_le_add_boundary, abs_condMutualInfo_compl_union_edge_circuit_le_add_boundary, abs_condMutualInfo_edge_circuit_le_boundary, abs_tripartiteInfo_edge_circuit_le_add_boundary, and vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy (+343 lines, 252 assert_pure_kernel guards total, 2026a521c).",
+    ".sorry-db: logged Attempt #35 (decomposition/partial, 343 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1040.md, JOURNAL/session-1040.svg, JOURNAL/session-1040.mobile.svg, heartbeats.md: authored Session 1040 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #827."
+  ],
+  "uncertainty": "Whether the joint dynamical-and-geometric minimum prefactor min(2D, min(|S|,|R|)) * log q proven for single-region entropy in vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy extends cleanly via le_total (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) to the multi-region hierarchy (union entropy S(AuB), conditional entropy |S(A|B)|, mutual information |I(A:B)|, symmetric (1,1,2) conditional mutual information |I(A:B|C)|, and symmetric 2x tripartite information |I3(A:B:C)|) across both properBox and everyLine regimes.",
+  "next_decision": "Prove pure-kernel multi-region joint dynamical-geometric minimum bounds with prefactor min(2D, min(|S|,|R|)) * log q for S(AuB), |S(A|B)|, |I(A:B)|, S(AuBuC), symmetric (1,1,2) |I(A:B|C)|, and symmetric 2x |I3(A:B:C)| in Section 10 of GridIsoperimetry.lean in Session 1041.",
+  "evidence": [
+    {
+      "label": "Seventeen pure-kernel symmetric (1,1,2) CMI and D-bounded-use edge-circuit area-law theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1040 narrative journal",
+      "path": "JOURNAL/session-1040.md"
+    },
+    {
+      "label": "Session 1040 desktop architecture SVG",
+      "path": "JOURNAL/session-1040.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T17:54:30Z"
+}
