@@ -1717,6 +1717,180 @@ theorem mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCo
     vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol Ω hΩ A RA hA,
     vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol Ω hΩ B RB hB]
 
+/-- **Complementary-cut conditional-entropy strip-dichotomy bound (column-width form):**
+Whenever `A` satisfies the two-sided column-strip hypothesis for `S`,
+`|conditionalEntropy Ω A Aᶜ| ≤ (|S| * log q) * boundary A` for every unit vector `Ω`. -/
+theorem abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S : Finset (Fin L))
+    (h : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S))) :
+    |conditionalEntropy Ω A Aᶜ| ≤ ((S.card : ℝ) * Real.log q) * boundary A := by
+  rw [conditionalEntropy_compl_right Ω hΩ A, abs_neg,
+    abs_of_nonneg (vonNeumannEntropy_nonneg Ω hΩ A)]
+  exact vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow Ω hΩ A S h
+
+/-- **Complementary-cut conditional-entropy strip-dichotomy bound (row-height form):**
+Whenever `A` satisfies the two-sided row-strip hypothesis for `R`,
+`|conditionalEntropy Ω A Aᶜ| ≤ (|R| * log q) * boundary A` for every unit vector `Ω`. -/
+theorem abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (R : Finset (Fin L))
+    (h : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    |conditionalEntropy Ω A Aᶜ| ≤ ((R.card : ℝ) * Real.log q) * boundary A := by
+  rw [conditionalEntropy_compl_right Ω hΩ A, abs_neg,
+    abs_of_nonneg (vonNeumannEntropy_nonneg Ω hΩ A)]
+  exact vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol Ω hΩ A R h
+
+/-- **Negative conditional-entropy strip-dichotomy bound (column-width form, not an area law):**
+For any region `A` and any conditioning region `B` satisfying the two-sided column-strip hypothesis
+for `S`, `-conditionalEntropy Ω A B ≤ (|S| * log q) * boundary B` for every unit vector `Ω`. -/
+theorem neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))
+    (hB : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ S))) :
+    -conditionalEntropy Ω A B ≤ ((S.card : ℝ) * Real.log q) * boundary B :=
+  (neg_conditionalEntropy_le_vonNeumannEntropy Ω hΩ A B).trans
+    (vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow Ω hΩ B S hB)
+
+/-- **Negative conditional-entropy strip-dichotomy bound (row-height form, not an area law):**
+For any region `A` and any conditioning region `B` satisfying the two-sided row-strip hypothesis
+for `R`, `-conditionalEntropy Ω A B ≤ (|R| * log q) * boundary B` for every unit vector `Ω`. -/
+theorem neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L))
+    (hB : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ R))) :
+    -conditionalEntropy Ω A B ≤ ((R.card : ℝ) * Real.log q) * boundary B :=
+  (neg_conditionalEntropy_le_vonNeumannEntropy Ω hΩ A B).trans
+    (vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol Ω hΩ B R hB)
+
+/-- **Union entropy bound from a percolating complement-strip right factor (column-width form):**
+If `B` meets every row and `Bᶜ` has column support in `S`, then for *every* region `A` (with no
+strip hypothesis on `A`),
+`vonNeumannEntropy Ω (A ∪ B) ≤ (|S| * log q) * (boundary A + boundary B)`. -/
+theorem vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S) :
+    vonNeumannEntropy Ω (A ∪ B) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  have hrowAB : ∀ i : Fin L, ∃ j, (i, j) ∈ A ∪ B := by
+    intro i
+    rcases hrowB i with ⟨j, hj⟩
+    exact ⟨j, Finset.mem_union_right A hj⟩
+  have hSAB : ∀ i j : Fin L, (i, j) ∉ A ∪ B → j ∈ S := by
+    intro i j hij
+    exact hSB i j (fun hB => hij (Finset.mem_union_right A hB))
+  have h1 := vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow
+    Ω hΩ (A ∪ B) S hrowAB hSAB
+  have h2 := boundary_union_le A B
+  have hnonneg : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  linarith [mul_le_mul_of_nonneg_left h2 hnonneg]
+
+/-- **Union entropy bound from a percolating complement-strip right factor (row-height form):**
+If `B` meets every column and `Bᶜ` has row support in `R`, then for *every* region `A` (with no
+strip hypothesis on `A`),
+`vonNeumannEntropy Ω (A ∪ B) ≤ (|R| * log q) * (boundary A + boundary B)`. -/
+theorem vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L))
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  have hcolAB : ∀ j : Fin L, ∃ i, (i, j) ∈ A ∪ B := by
+    intro j
+    rcases hcolB j with ⟨i, hi⟩
+    exact ⟨i, Finset.mem_union_right A hi⟩
+  have hRAB : ∀ i j : Fin L, (i, j) ∉ A ∪ B → i ∈ R := by
+    intro i j hij
+    exact hRB i j (fun hB => hij (Finset.mem_union_right A hB))
+  have h1 := vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol
+    Ω hΩ (A ∪ B) R hcolAB hRAB
+  have h2 := boundary_union_le A B
+  have hnonneg : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  linarith [mul_le_mul_of_nonneg_left h2 hnonneg]
+
+/-- **Two-sided conditional-entropy bound from a percolating complement-strip conditioner (cols):**
+If the conditioning region `B` meets every row and `Bᶜ` has column support in `S`, then for *every*
+region `A` (with no strip hypothesis on `A`),
+`|conditionalEntropy Ω A B| ≤ (|S| * log q) * (boundary A + boundary B)` for every unit
+vector `Ω`. -/
+theorem abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))
+    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)
+    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S) :
+    |conditionalEntropy Ω A B| ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rw [abs_le]
+  refine ⟨?_, (conditionalEntropy_le_vonNeumannEntropy_union Ω hΩ A B).trans
+    (vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+      Ω hΩ A B S hrowB hSB)⟩
+  have h1 := (neg_conditionalEntropy_le_vonNeumannEntropy Ω hΩ A B).trans
+    (vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow Ω hΩ B S hrowB hSB)
+  have hbA : 0 ≤ boundary A := boundary_nonneg A
+  have hnonneg : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Two-sided conditional-entropy bound from a percolating complement-strip conditioner (rows):**
+If the conditioning region `B` meets every column and `Bᶜ` has row support in `R`, then for *every*
+region `A` (with no strip hypothesis on `A`),
+`|conditionalEntropy Ω A B| ≤ (|R| * log q) * (boundary A + boundary B)` for every unit
+vector `Ω`. -/
+theorem abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L))
+    (hcolB : ∀ j : Fin L, ∃ i, (i, j) ∈ B)
+    (hRB : ∀ i j : Fin L, (i, j) ∉ B → i ∈ R) :
+    |conditionalEntropy Ω A B| ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  rw [abs_le]
+  refine ⟨?_, (conditionalEntropy_le_vonNeumannEntropy_union Ω hΩ A B).trans
+    (vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+      Ω hΩ A B R hcolB hRB)⟩
+  have h1 := (neg_conditionalEntropy_le_vonNeumannEntropy Ω hΩ A B).trans
+    (vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol Ω hΩ B R hcolB hRB)
+  have hbA : 0 ≤ boundary A := boundary_nonneg A
+  have hnonneg : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Asymmetric 4-partition conditional-mutual-information strip-dichotomy bound (columns):**
+For disjoint regions `A, B` satisfying the two-sided column-strip dichotomy for `SA` and `SB`,
+`conditionalMutualInformation Ω A B (A ∪ B)ᶜ ≤
+  (|SA| * log q) * boundary A + (|SB| * log q) * boundary B`. -/
+theorem condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} (hAB : Disjoint A B)
+    (SA SB : Finset (Fin L))
+    (hA : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ SA)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ SA)))
+    (hB : ((∀ i : Fin L, ∃ j, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → j ∈ SB)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → j ∈ SB))) :
+    conditionalMutualInformation Ω A B (A ∪ B)ᶜ ≤
+      ((SA.card : ℝ) * Real.log q) * boundary A +
+        ((SB.card : ℝ) * Real.log q) * boundary B := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hAB]
+  exact mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow
+    Ω hΩ A B SA SB hA hB
+
+/-- **Asymmetric 4-partition conditional-mutual-information strip-dichotomy bound (rows):**
+For disjoint regions `A, B` satisfying the two-sided row-strip dichotomy for `RA` and `RB`,
+`conditionalMutualInformation Ω A B (A ∪ B)ᶜ ≤
+  (|RA| * log q) * boundary A + (|RB| * log q) * boundary B`. -/
+theorem condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} (hAB : Disjoint A B)
+    (RA RB : Finset (Fin L))
+    (hA : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ RA)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ RA)))
+    (hB : ((∀ j : Fin L, ∃ i, (i, j) ∉ B) ∧ (∀ i j : Fin L, (i, j) ∈ B → i ∈ RB)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ B) ∧ (∀ i j : Fin L, (i, j) ∉ B → i ∈ RB))) :
+    conditionalMutualInformation Ω A B (A ∪ B)ᶜ ≤
+      ((RA.card : ℝ) * Real.log q) * boundary A +
+        ((RB.card : ℝ) * Real.log q) * boundary B := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hAB]
+  exact mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol
+    Ω hΩ A B RA RB hA hB
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -1928,6 +2102,16 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol
 #check mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow
 #check mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol
+#check abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow
+#check abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol
+#check neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow
+#check neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol
+#check vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+#check vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+#check abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow
+#check abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol
+#check condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow
+#check condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -2081,5 +2265,15 @@ assert_pure_kernel mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow
 assert_pure_kernel mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol
 assert_pure_kernel mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow
 assert_pure_kernel mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol
+assert_pure_kernel abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow
+assert_pure_kernel abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol
+assert_pure_kernel neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow
+assert_pure_kernel neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol
+assert_pure_kernel vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right
+assert_pure_kernel vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right
+assert_pure_kernel abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow
+assert_pure_kernel abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol
+assert_pure_kernel condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow
+assert_pure_kernel condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

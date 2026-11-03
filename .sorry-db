@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T19:29:22.859997",
+  "generated": "2026-11-02T20:04:39.230662",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 28,
-      "last_attempt": "2026-11-02T19:25:47.177740",
-      "last_attempt_notes": "[partial] decomposition: Proved 8 pure-kernel two-region thin-strip, complement-strip, and two-sided strip-dichotomy mutual-information bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1598-1718): mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow, mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol, mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow, mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow, mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol, mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, and mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol. Each theorem passes assert_pure_kernel and bounds two-region mutual information I(A:B) linearly in boundary A and boundary B weighted by strip width |S|*log q (or asymmetric widths |SA|*log q, |SB|*log q) for arbitrary unit vectors in State L q; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
+      "attempts": 29,
+      "last_attempt": "2026-11-02T20:12:52.314254",
+      "last_attempt_notes": "[partial] decomposition: Proved 10 pure-kernel conditional-entropy, union-entropy, and 4-partition conditional-mutual-information strip-dichotomy bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1720-1892): abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow, abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol, neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol, vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right, vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right, abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow, abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow, and condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol. All 172 pure-kernel declarations in GridIsoperimetry.lean pass assert_pure_kernel; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38433,6 +38433,14 @@
           "reason": "Proved 8 pure-kernel two-region thin-strip, complement-strip, and two-sided strip-dichotomy mutual-information bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1598-1718): mutualInformation_le_colSupport_mul_log_add_boundary_of_noFullRow, mutualInformation_le_rowSupport_mul_log_add_boundary_of_noFullCol, mutualInformation_le_colSupport_compl_mul_log_add_boundary_of_everyRow, mutualInformation_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, mutualInformation_le_colSupport_mul_log_add_bdry_of_noFullRow_or_everyRow, mutualInformation_le_rowSupport_mul_log_add_bdry_of_noFullCol_or_everyCol, mutualInformation_le_add_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, and mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol. Each theorem passes assert_pure_kernel and bounds two-region mutual information I(A:B) linearly in boundary A and boundary B weighted by strip width |S|*log q (or asymmetric widths |SA|*log q, |SB|*log q) for arbitrary unit vectors in State L q; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
           "timestamp": "2026-11-02T19:25:47.177740",
           "lines_written": 138
+        },
+        {
+          "session": 1034,
+          "strategy": "decomposition",
+          "result": "partial",
+          "reason": "Proved 10 pure-kernel conditional-entropy, union-entropy, and 4-partition conditional-mutual-information strip-dichotomy bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1720-1892): abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow, abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol, neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol, vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right, vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right, abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow, abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow, and condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol. All 172 pure-kernel declarations in GridIsoperimetry.lean pass assert_pure_kernel; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
+          "timestamp": "2026-11-02T20:12:52.314254",
+          "lines_written": 194
         }
       ],
       "proof_kind": "open",
@@ -38440,7 +38448,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1034,
+      "last_real_attempt_session": 1034
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
