@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "author": "Codex qudit worker",
+  "investigation_id": "codex-grid-qudit-area-2026-11-03",
+  "recorded_at": "2026-11-03T20:43:05.006351+00:00",
+  "base_commit": "446410fe901071f1c68048c31e922e8ce52f6a1c",
+  "branch": "codex/grid-qudit-area-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-qudit-area-2026-11-03",
+  "source": {
+    "path": "PhysProof/Targets/GridQuditAreaObstruction.lean",
+    "sha256": "1f4d417f1a8b9be46669dc8e6e77e032200b0d8e923ad0e8b6357159e7e349eb"
+  },
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex qudit worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-qudit-area-2026-11-03 LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridQuditAreaObstruction",
+  "result": {
+    "exit_code": 0,
+    "graph_jobs": 18334,
+    "leaf_seconds": 2.9,
+    "own_file_warnings": 0,
+    "own_file_errors": 0,
+    "assert_pure_kernel_guards": 6,
+    "printed_axiom_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "receipt": {
+    "path": "META/codex-grid-qudit-area-2026-11-03/build-attempt-2.log",
+    "sha256": "1f4b836a2171bb864c2a144e907be2062ca9b2c4fc2dcef41f16471fd39878a4"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "dependency_revisions": {
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+  },
+  "dependency_tracked_status": {
+    "mathlib": "",
+    "quantumInfo": ""
+  },
+  "configuration_sha256": {
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "lake-manifest.json": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+    "lakefile.toml": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab"
+  },
+  "cache": {
+    "private_directory": true,
+    "worktree_lake_inode": 256886695,
+    "canonical_lake_inode": 1091549,
+    "seed": "Parent prepared reflink from stable own circuit-depth predecessor under shared lock, then setup-worktree.sh; no claim of fresh dependency replay.",
+    "symlinks": [
+      {
+        "path": ".lake/packages/batteries/docs/README.md",
+        "target": "../README.md"
+      },
+      {
+        "path": ".lake/packages.v430-2026-10-31/mathlib/scripts/bench/size/run.py",
+        "target": "run"
+      },
+      {
+        "path": ".lake/packages.v430-2026-10-31/mathlib/scripts/bench/build/fake-root/bin/lean.py",
+        "target": "lean"
+      },
+      {
+        "path": ".lake/packages.v430-2026-10-31/batteries/docs/README.md",
+        "target": "../README.md"
+      }
+    ]
+  },
+  "evidence_grade": "Targeted local wrapper build in private seeded cache; pure-kernel closure guards for all six exports.",
+  "limits": [
+    "Not an independent clean replay or external kernel verification.",
+    "Not a full project integration build.",
+    "Not integration, deployment, or public readback.",
+    "Inherited dependency warnings retained in logs."
+  ],
+  "source_commit": "51f612d1e811f80a7275ffb29b706c705f79e78a",
+  "source_commit_signature_status": "G"
+}

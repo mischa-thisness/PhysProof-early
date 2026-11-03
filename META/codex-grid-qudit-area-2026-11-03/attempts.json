@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "author": "Codex qudit worker",
+  "investigation_id": "codex-grid-qudit-area-2026-11-03",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot": "META/codex-grid-qudit-area-2026-11-03/source-attempt-1.lean.txt",
+      "source_sha256": "31b5680e4020effe3c9b3de69e50f8d602345208d846bd6942a44876c01539ec",
+      "log": "META/codex-grid-qudit-area-2026-11-03/build-attempt-1.log",
+      "log_sha256": "ba8adc1317b18b556a242e12325cfa27d5c8def364b2bb6b0579865f398c5080",
+      "exit_code": 1,
+      "status": "failed",
+      "notes": "Final no-uniform MI proof used simp for A disjoint complement; simp made no progress. Its strict guard correctly rejected error-generated sorryAx; no failed result claimed as validated."
+    },
+    {
+      "attempt": 2,
+      "source_snapshot": "META/codex-grid-qudit-area-2026-11-03/source-attempt-2.lean.txt",
+      "source_sha256": "1f4d417f1a8b9be46669dc8e6e77e032200b0d8e923ad0e8b6357159e7e349eb",
+      "log": "META/codex-grid-qudit-area-2026-11-03/build-attempt-2.log",
+      "log_sha256": "1f4b836a2171bb864c2a144e907be2062ca9b2c4fc2dcef41f16471fd39878a4",
+      "exit_code": 0,
+      "status": "passed",
+      "notes": "Explicit disjoint_compl_right and q=1 universal C=0 negative control; all declarations and examples compiled."
+    }
+  ]
+}
