@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-11-03T01:13:18.470708+00:00",
+  "checks": [
+    {
+      "name": "explainers",
+      "command": [
+        "node",
+        "tests/research-explainers.mjs",
+        "--out",
+        "META/codex-research-explainers-2026-11-03/render-review"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "dashboard-js",
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "module-syntax",
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/html/research-explainers.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "test-syntax",
+      "command": [
+        "node",
+        "--check",
+        "tests/research-explainers.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "dashboard/src/html/research-explainers.js",
+      "sha256": "beeb4a0f420d82313d4e8cd3b42b2269f0c7b9aefb1ea2d9774d58f0b6577a32"
+    },
+    {
+      "path": "tests/research-explainers.mjs",
+      "sha256": "34a0a6b29a2ee1bb0a80c6dde601f33e2968024a5ed5fba1b0cc880d5662dc9f"
+    }
+  ],
+  "dashboard_bundle": {
+    "command": "node esbuild.config.mjs (cwd dashboard)",
+    "exit_code": 0,
+    "scope": "Existing shell bundle builds; parent must wire new fragment and validate combined Live view.",
+    "worker_sha256": "33153f3989d9f58385e6efe8a9f5b6bf033e99cba9f89a4df36bc386d09a02b9"
+  },
+  "lean_build": "Not run; editorial source review only."
+}

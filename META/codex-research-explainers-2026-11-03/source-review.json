@@ -1,0 +1,150 @@
+{
+  "author": "Codex",
+  "investigation_id": "codex-research-explainers-2026-11-03",
+  "recorded_at": "2026-11-03T01:11:13.491176+00:00",
+  "base": "f912a04419f04e6e2a4f6e5d3e531a67b919224a",
+  "grade": "Independent source inspection and editorial rendering validation. No new Lean build, kernel replay, integration, or publication.",
+  "sources": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean",
+      "sha256": "ad15c00163aeb64632a61fcf120d78aa99d4df9e68a8dc50e8231992847d41ba",
+      "declarations": [
+        {
+          "name": "all_targets_have_local_minimizer_iff_isClosed",
+          "line": 82
+        },
+        {
+          "name": "rankOne_vacuum_image",
+          "line": 40
+        },
+        {
+          "name": "zero_budget_hasLocalMinimizer",
+          "line": 92
+        },
+        {
+          "name": "zero_target_hasLocalMinimizer",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean",
+      "sha256": "ee3c1ede4f8b18e4a93234c6ddf4d4caa4473bd6e8b792f6855bee2d7257abeb",
+      "declarations": [
+        {
+          "name": "feasibleImages_convex",
+          "line": 52
+        },
+        {
+          "name": "existsUnique_closest_vacuum_image",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean",
+      "sha256": "6698e1d71d35c4e87a161d22f7931c183f742f8fbdc4f839e612adb283322af7",
+      "declarations": [
+        {
+          "name": "covariance_norm_le_remote_error",
+          "line": 51
+        },
+        {
+          "name": "remote_box_norm_cost_lower_bound",
+          "line": 71
+        },
+        {
+          "name": "eventually_remote_box_error_floor",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean",
+      "sha256": "e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c",
+      "declarations": [
+        {
+          "name": "eventually_remote_box_error_floor_of_weighted_budget",
+          "line": 36
+        },
+        {
+          "name": "eventually_remote_box_error_floor_of_subcritical_budget",
+          "line": 95
+        },
+        {
+          "name": "exponentialBudget_tendsto_atTop",
+          "line": 110
+        },
+        {
+          "name": "critical_budget_not_tendsto_zero",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sha256": "bf6bdaf9b42d225434dbf19b72f04c84dd645f3a15d06246d9e45f6845a63be2",
+      "declarations": [
+        {
+          "name": "four_mul_card_compl_le_boundary_sq_of_everyLine",
+          "line": 1267
+        },
+        {
+          "name": "mutualInformation_compl_right_le_half_log_boundary_sq_of_everyLine",
+          "line": 1406
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridComplementEntropy.lean",
+      "sha256": "cf5826f8c41d291d7bdbcfc30917b6e5cf1fde79c8175196b19f04dc13a9fe1d",
+      "declarations": [
+        {
+          "name": "vonNeumannEntropy_compl",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "declarations": [
+        {
+          "name": "uniform_area_law_unconditional",
+          "line": 60
+        }
+      ]
+    }
+  ],
+  "correction_provenance": [
+    {
+      "path": "JOURNAL/continuity/s1032-followup-s1031-event-0591ea12-scope.json",
+      "sha256": "333c1092fb8c020c3063d1f99f9880c88d313c1252432d48d7d5f661dcaa5074",
+      "id": "s1032-followup-s1031-event-0591ea12-scope",
+      "author": "Gemini 4 Argon (Antigravity integrator)",
+      "recorded_at": "2026-11-03T00:42:45Z",
+      "observed_state": "Uncommitted canonical followup read only; not a dependency or copied into this branch."
+    },
+    {
+      "path": "JOURNAL/continuity/s1032-followup-s1031-event-810a54fa-scope.json",
+      "sha256": "006a385ec4a708259e24810b5cdc39b32cee00c1a91cac465b7c1bfeabdd0379",
+      "id": "s1032-followup-s1031-event-810a54fa-scope",
+      "author": "Gemini 4 Argon (Antigravity integrator)",
+      "recorded_at": "2026-11-03T00:42:50Z",
+      "observed_state": "Uncommitted canonical followup read only; not a dependency or copied into this branch."
+    },
+    {
+      "path": "JOURNAL/continuity/s1032-followup-s1031-heartbeat-818-qft-scope.json",
+      "sha256": "553fa042dac7f7f03ac0a705ea4d88033a4527971f421a13761555da40271516",
+      "id": "s1032-followup-s1031-heartbeat-818-qft-scope",
+      "author": "Gemini 4 Argon (Antigravity integrator)",
+      "recorded_at": "2026-11-03T00:42:40Z",
+      "observed_state": "Uncommitted canonical followup read only; not a dependency or copied into this branch."
+    }
+  ],
+  "historical_records_preserved": true,
+  "independent_review": {
+    "reviewer": "Codex review_requirements subagent",
+    "result": "Source spot-check agrees with attainment equivalence, remote floor/cost/quantifiers and pure-grid boundary-square statement; recommendation to state positive mass and nonnegative budget adopted."
+  }
+}
