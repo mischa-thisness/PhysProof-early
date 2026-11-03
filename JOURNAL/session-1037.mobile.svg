@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1060" width="600" height="1060">
+  <!-- LAYOUT
+    (40, 52, 366, 18, "SESSION 1037 · SYMMETRIC 2x I3 BOUNDS")
+    (40, 76, 343, 13, "12 Pure-Kernel Theorems in GridIsoperimetry.lean")
+    (40, 98, 310, 12, "Attempt #32 · 209 pure-kernel guards · 0 errors")
+    (40, 172, 330, 15, "1. 7-TERM INCLUSION-EXCLUSION SIGN SPLIT")
+    (40, 198, 343, 12, "tripartiteInformation_le_add_vonNeumannEntropy_union")
+    (40, 222, 330, 12, "I3(A : B : C) <= S(A) + S(B) + S(C) + S(A u B u C)")
+    (40, 248, 310, 12, "neg_tripartiteInformation_le_..._pairwise_union")
+    (40, 272, 317, 12, "-I3(A : B : C) <= S(A u B) + S(A u C) + S(B u C)")
+    (40, 298, 369, 11, "Both P and N are >= 0 for any normalized state ||Omega|| = 1")
+    (40, 320, 369, 11, "each region X in {A, B, C} appears twice in P and twice in N")
+    (40, 404, 346, 15, "2. THREE-REGION UNION ENTROPY S(A u B u C)")
+    (40, 430, 363, 12, "vonNeumannEntropy_union3_le_..._of_properColStrip / Row")
+    (40, 454, 356, 12, "S_Omega(A u B u C) <= (|S| log q) (|dA| + |dB| + |dC|)")
+    (40, 482, 363, 12, "vonNeumannEntropy_union3_le_..._of_everyRow_right / Col")
+    (40, 506, 389, 12, "When C hits every row (C^c in S), (AuBuC)^c subset C^c in S")
+    (40, 532, 399, 11, "Requires no strip assumption on A or B; uses pure-state comp")
+    (40, 552, 424, 11, "symmetry S((AuBuC)^c) = S(AuBuC) and De Morgan boundary suba")
+    (40, 626, 322, 15, "3. SYMMETRIC 2x TRIPARTITE STRIP BOUNDS")
+    (40, 652, 370, 12, "tripartiteInfo_le_two_..._of_dichotomy_and_everyRow_cond")
+    (40, 676, 337, 12, "I3(A : B : C) <= 2 (|S| log q) (|dA| + |dB| + |dC|)")
+    (40, 704, 343, 12, "abs_tripartiteInfo_le_two_... (Proper & Percolating)")
+    (40, 728, 350, 12, "|I3(A : B : C)| <= 2 (|S| log q) (|dA| + |dB| + |dC|)")
+    (40, 754, 369, 11, "Sharpens Session 1036's asymmetric (3,2,2) weights to (2,2,2")
+    (40, 778, 357, 11, "All 12 theorems verified by assert_pure_kernel (209 total).")
+    (40, 858, 305, 15, "4. HEARTBEAT #824 & KINEMATIC HONESTY")
+    (40, 884, 370, 12, "Next: 2D Rectangular Box min(|S|, |R|) & Disjoint Bounds")
+    (40, 908, 351, 11, "Combining column-strip S and row-strip R bounds via le_min")
+    (40, 932, 389, 12, "gives min(|S|, |R|) log q scaling for 2D rectangular boxes!")
+    (40, 962, 363, 12, "Honesty: kinematic bounds hold for every ||Omega|| = 1;")
+    (40, 986, 387, 11, "uniform_area_law_unconditional remains open (needs gapped AG")
+  -->
+  <defs>
+    <linearGradient id="bgGradM1037" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <linearGradient id="cardBlueM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardTealM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardAmberM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardPurpleM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="600" height="1060" fill="url(#bgGradM1037)"/>
+
+  <!-- Header -->
+  <rect x="20" y="20" width="560" height="105" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="40" y="52" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">SESSION 1037 · SYMMETRIC 2x I3 BOUNDS</text>
+  <text x="40" y="76" fill="#94a3b8" font-family="sans-serif" font-size="13">12 Pure-Kernel Theorems in GridIsoperimetry.lean</text>
+  <text x="40" y="98" fill="#34d399" font-family="monospace" font-size="12">Attempt #32 · 209 pure-kernel guards · 0 errors</text>
+
+  <!-- Card 1: 7-Term Inclusion-Exclusion Sign Split -->
+  <rect x="20" y="142" width="560" height="215" rx="12" fill="url(#cardBlueM)" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="40" y="172" fill="#93c5fd" font-family="monospace" font-size="15" font-weight="bold">1. 7-TERM INCLUSION-EXCLUSION SIGN SPLIT</text>
+  <text x="40" y="198" fill="#60a5fa" font-family="monospace" font-size="12">tripartiteInformation_le_add_vonNeumannEntropy_union</text>
+  <text x="40" y="222" fill="#e2e8f0" font-family="monospace" font-size="12">I3(A : B : C) &lt;= S(A) + S(B) + S(C) + S(A u B u C)</text>
+  <text x="40" y="248" fill="#7dd3fc" font-family="monospace" font-size="12">neg_tripartiteInformation_le_..._pairwise_union</text>
+  <text x="40" y="272" fill="#cbd5e1" font-family="monospace" font-size="12">-I3(A : B : C) &lt;= S(A u B) + S(A u C) + S(B u C)</text>
+  <text x="40" y="298" fill="#94a3b8" font-family="sans-serif" font-size="11">Both P and N are &gt;= 0 for any normalized state ||Omega|| = 1;</text>
+  <text x="40" y="320" fill="#6ee7b7" font-family="monospace" font-size="11">each region X in {A, B, C} appears twice in P and twice in N.</text>
+
+  <!-- Card 2: Three-Region Union Entropy -->
+  <rect x="20" y="374" width="560" height="205" rx="12" fill="url(#cardTealM)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="40" y="404" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="bold">2. THREE-REGION UNION ENTROPY S(A u B u C)</text>
+  <text x="40" y="430" fill="#34d399" font-family="monospace" font-size="12">vonNeumannEntropy_union3_le_..._of_properColStrip / Row</text>
+  <text x="40" y="454" fill="#cbd5e1" font-family="monospace" font-size="12">S_Omega(A u B u C) &lt;= (|S| log q) (|dA| + |dB| + |dC|)</text>
+  <text x="40" y="482" fill="#5eead4" font-family="monospace" font-size="12">vonNeumannEntropy_union3_le_..._of_everyRow_right / Col</text>
+  <text x="40" y="506" fill="#cbd5e1" font-family="sans-serif" font-size="12">When C hits every row (C^c in S), (AuBuC)^c subset C^c in S</text>
+  <text x="40" y="532" fill="#fcd34d" font-family="sans-serif" font-size="11">Requires no strip assumption on A or B; uses pure-state complement</text>
+  <text x="40" y="552" fill="#94a3b8" font-family="sans-serif" font-size="11">symmetry S((AuBuC)^c) = S(AuBuC) and De Morgan boundary subadditivity.</text>
+
+  <!-- Card 3: Symmetric 2x Tripartite Strip Bounds -->
+  <rect x="20" y="596" width="560" height="215" rx="12" fill="url(#cardAmberM)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="40" y="626" fill="#fcd34d" font-family="monospace" font-size="15" font-weight="bold">3. SYMMETRIC 2x TRIPARTITE STRIP BOUNDS</text>
+  <text x="40" y="652" fill="#fbbf24" font-family="monospace" font-size="12">tripartiteInfo_le_two_..._of_dichotomy_and_everyRow_cond</text>
+  <text x="40" y="676" fill="#fde68a" font-family="monospace" font-size="12">I3(A : B : C) &lt;= 2 (|S| log q) (|dA| + |dB| + |dC|)</text>
+  <text x="40" y="704" fill="#fdba74" font-family="monospace" font-size="12">abs_tripartiteInfo_le_two_... (Proper &amp; Percolating)</text>
+  <text x="40" y="728" fill="#fde68a" font-family="monospace" font-size="12">|I3(A : B : C)| &lt;= 2 (|S| log q) (|dA| + |dB| + |dC|)</text>
+  <text x="40" y="754" fill="#cbd5e1" font-family="sans-serif" font-size="11">Sharpens Session 1036's asymmetric (3,2,2) weights to (2,2,2)</text>
+  <text x="40" y="778" fill="#6ee7b7" font-family="monospace" font-size="11">All 12 theorems verified by assert_pure_kernel (209 total).</text>
+
+  <!-- Card 4: Next Hypothesis & Honesty -->
+  <rect x="20" y="828" width="560" height="205" rx="12" fill="url(#cardPurpleM)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="40" y="858" fill="#d8b4fe" font-family="monospace" font-size="15" font-weight="bold">4. HEARTBEAT #824 &amp; KINEMATIC HONESTY</text>
+  <text x="40" y="884" fill="#e9d5ff" font-family="monospace" font-size="12">Next: 2D Rectangular Box min(|S|, |R|) &amp; Disjoint Bounds</text>
+  <text x="40" y="908" fill="#cbd5e1" font-family="sans-serif" font-size="11">Combining column-strip S and row-strip R bounds via le_min</text>
+  <text x="40" y="932" fill="#c084fc" font-family="sans-serif" font-size="12">gives min(|S|, |R|) log q scaling for 2D rectangular boxes!</text>
+  <text x="40" y="962" fill="#f472b6" font-family="monospace" font-size="12">Honesty: kinematic bounds hold for every ||Omega|| = 1;</text>
+  <text x="40" y="986" fill="#fda4af" font-family="sans-serif" font-size="11">uniform_area_law_unconditional remains open (needs gapped AGSP).</text>
+</svg>

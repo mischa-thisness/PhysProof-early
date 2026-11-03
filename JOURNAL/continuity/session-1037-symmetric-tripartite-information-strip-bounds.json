@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1037-symmetric-tripartite-information-strip-bounds",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1037",
+  "investigation_id": "gemini-symmetric-tripartite-information-strip-bounds-2026-11-02",
+  "investigation_ids": [
+    "gemini-symmetric-tripartite-information-strip-bounds-2026-11-02"
+  ],
+  "title": "Session 1037 — Twelve pure-kernel three-region union-entropy and symmetric factor-of-2 tripartite-information strip bounds in GridIsoperimetry.lean",
+  "outcome": "Confirmed Heartbeat #823's hypothesis and extended it to one-sided mixed-dichotomy bounds: by splitting tripartiteInformation_eq_vonNeumannEntropy into its four positive entropies P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and three subtracted pairwise-union entropies N = S(A u B)+S(A u C)+S(B u C) >= 0 via vonNeumannEntropy_nonneg, and bounding S(A u B u C) <= (|S| log q)(|dA|+|dB|+|dC|) in both proper-strip and percolating-right regimes, proved 12 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean that sharpen Session 1036's asymmetric (3, 2, 2) perimeter weights to the symmetric factor-of-2 bound 2(|S| log q)(|dA| + |dB| + |dC|) across mixed-dichotomy one-sided, proper-strip two-sided, and percolating-strip two-sided regimes (117972eaf, Attempt #32 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,907 declarations, 209 assert_pure_kernel guards).",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved tripartiteInformation_le_add_vonNeumannEntropy_union, neg_tripartiteInformation_le_add_vonNeumannEntropy_pairwise_union, vonNeumannEntropy_union₃_le_colSupport_mul_log_add_bdry_of_properColStrip, vonNeumannEntropy_union₃_le_rowSupport_mul_log_add_bdry_of_properRowStrip, vonNeumannEntropy_union₃_le_colSupport_compl_log_add_bdry_of_everyRow_right, vonNeumannEntropy_union₃_le_rowSupport_compl_log_add_bdry_of_everyCol_right, tripartiteInfo_le_two_colSupport_mul_log_bdry_of_dichotomy_and_everyRow_cond, tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_dichotomy_and_everyCol_cond, abs_tripartiteInfo_le_two_colSupport_mul_log_bdry_of_properColStrip, abs_tripartiteInfo_le_two_rowSupport_mul_log_bdry_of_properRowStrip, abs_tripartiteInfo_le_two_colSupport_compl_log_bdry_of_everyRow, and abs_tripartiteInfo_le_two_rowSupport_compl_log_bdry_of_everyCol (+330 lines, all assert_pure_kernel, 117972eaf).",
+    ".sorry-db: logged Attempt #32 (decomposition/partial, 330 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1037.md, JOURNAL/session-1037.svg, JOURNAL/session-1037.mobile.svg, heartbeats.md: authored Session 1037 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #824."
+  ],
+  "uncertainty": "Whether combining the column-strip (S) and row-strip (R) three-region union-entropy, conditional-mutual-information, and symmetric 2x tripartite-information bounds via le_min yields pure-kernel 2D rectangular-box min(|S|, |R|) log q perimeter bounds when A, B, C are supported in S x R (or when B^c, C^c are supported in S x R), and whether pairwise disjointness of A, B, C allows any finer boundary decomposition.",
+  "next_decision": "Prove pure-kernel 2D rectangular-box min(|S|, |R|) log q bounds for two-region union entropy, two-sided mutual information, three-region union entropy, conditional mutual information, and symmetric 2x tripartite information in Section 10 of GridIsoperimetry.lean in Session 1038.",
+  "evidence": [
+    {
+      "label": "Twelve pure-kernel 3-region union-entropy and symmetric 2x tripartite-information strip theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1037 narrative journal",
+      "path": "JOURNAL/session-1037.md"
+    },
+    {
+      "label": "Session 1037 desktop architecture SVG",
+      "path": "JOURNAL/session-1037.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T05:43:30Z"
+}
