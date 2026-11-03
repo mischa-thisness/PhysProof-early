@@ -100,10 +100,10 @@ function telemetryBuildCard(samples, t) {
   var target = (lakes.find(function(p) { return p.module; }) || processes.find(function(p) { return p.module; }) || {}).module;
   var done = telemetryNumber(s.build_completed), total = telemetryNumber(s.build_total);
   var progress = fresh && s.lake_building === true && done !== null && total !== null && total > 0 && done <= total;
-  return '<article class="host-instrument host-build"><div class="host-instrument-label">Lean <span>' + title + '</span></div>'
-    + '<div class="host-reading">' + metricValue(s.lean_count,'',0) + '<small> compilers · ' + metricValue(s.lean_rss_gb,'GiB',2) + '</small></div>'
+  return '<article class="host-instrument host-build" title="' + surfaceEsc(title + ' · ' + (target || 'Build target not reported')) + '"><div class="host-instrument-label">Lean <span>' + title + '</span></div>'
+    + '<div class="host-reading">' + metricValue(s.lean_count,'',0) + (telemetryNumber(s.lean_count) !== null ? '<small> compilers<span class="host-reading-secondary"> · ' + metricValue(s.lean_rss_gb,'GiB',2) + '</span></small>' : '') + '</div>'
     + '<div class="host-build-target" title="' + surfaceEsc(target || 'Build target not reported') + '">' + surfaceEsc(target || (s.lake_building === false ? 'No Lake build process in sample' : 'Build target not reported')) + '</div>'
-    + (progress ? '<div class="host-build-progress" role="progressbar" aria-label="Reported Lake jobs" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="' + total + '"><i style="width:' + (100*done/total).toFixed(1) + '%"></i></div><div class="host-instrument-note">' + done + ' / ' + total + ' jobs reported · ' + telemetryDuration(s.build_elapsed_s) + ' elapsed</div>'
+    + (progress ? '<div class="host-build-progress" role="progressbar" aria-label="Reported Lake jobs" title="' + done + ' / ' + total + ' jobs reported · ' + telemetryDuration(s.build_elapsed_s) + ' elapsed" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="' + total + '"><i style="width:' + (100*done/total).toFixed(1) + '%"></i></div><div class="host-instrument-note">' + done + ' / ' + total + ' jobs reported · ' + telemetryDuration(s.build_elapsed_s) + ' elapsed</div>'
       : telemetrySpark(samples,[{key:'lean_count',label:'Lean processes',unit:'',className:'host-line-primary'}],null,'Observed Lean compiler count') + '<div class="host-instrument-note">' + (s.lake_building === true ? telemetryDuration(s.build_elapsed_s) + ' elapsed · job progress unavailable' : 'Compiler count across the recorded window') + '</div>') + '</article>';
 }
 function renderTelemetryHeader() {
@@ -121,16 +121,18 @@ function renderTelemetryHeader() {
   var cpuMean = cpuValues.length ? cpuValues.reduce(function(a,b) { return a+b; },0) / cpuValues.length : null;
   var io = [{key:'disk_read_mbs',label:'Drive read',unit:'MiB/s',className:'host-line-primary'}, {key:'disk_write_mbs',label:'Drive write',unit:'MiB/s',className:'host-line-secondary'}];
   var free = telemetryNumber(s.disk_free_gb);
+  var read = telemetryNumber(s.disk_read_mbs), write = telemetryNumber(s.disk_write_mbs);
+  var ioReading = read === null && write === null ? 'Unavailable' : '<span><small>R</small> ' + (read === null ? '<abbr title="Read unavailable">—</abbr>' : metricValue(read,'',1)) + '</span><span><small>W</small> ' + (write === null ? '<abbr title="Write unavailable">—</abbr>' : metricValue(write,'',1)) + '</span><small>MiB/s</small>';
   return '<section class="host-status host-status-row host-observatory" data-freshness="' + t.state + '" aria-label="Machine telemetry and recent history">'
     + '<div class="host-observatory-heading">' + heading + '<span class="host-window">' + telemetryWindow(samples) + '</span><span class="host-age" title="' + surfaceEsc(stamp || 'No sample timestamp') + '">' + surfaceEsc(clock) + ' · ' + age + '</span>' + action + '</div>'
     + '<div class="host-instruments">' + telemetryBuildCard(samples,t)
     + '<article class="host-instrument"><div class="host-instrument-label">CPU <span>' + metricValue(s.cpu_count,'threads',0) + '</span></div><div class="host-reading">' + metricValue(s.cpu_avg,'%') + '</div>'
     + telemetrySpark(samples,[{key:'cpu_avg',label:'CPU',unit:'%',className:'host-line-primary'}],100,'CPU utilization, percent')
     + '<div class="host-instrument-note">Sample mean ' + metricValue(cpuMean,'%') + ' · peak ' + metricValue(cpuValues.length ? Math.max.apply(null,cpuValues) : null,'%') + '</div></article>'
-    + '<article class="host-instrument"><div class="host-instrument-label">Memory <span>' + metricValue(s.mem_total_gb,'GiB') + ' total</span></div><div class="host-reading">' + metricValue(s.mem_avail_gb,'GiB') + '<small> available</small></div>'
+    + '<article class="host-instrument"><div class="host-instrument-label">RAM <span>' + metricValue(s.mem_total_gb,'GiB') + ' total</span></div><div class="host-reading">' + metricValue(s.mem_avail_gb,'') + (telemetryNumber(s.mem_avail_gb) !== null ? '<small> GiB available</small>' : '') + '</div>'
     + telemetrySpark(samples,[{key:'mem_avail_gb',label:'Available RAM',unit:'GiB',className:'host-line-primary'}],telemetryNumber(s.mem_total_gb),'Available memory, GiB')
     + '<div class="host-instrument-note">' + telemetryTrend(samples,'mem_avail_gb','GiB') + '</div></article>'
-    + '<article class="host-instrument"><div class="host-instrument-label">Drive <span>' + (free !== null ? metricValue(free,'GiB') + ' free' : 'Host I/O') + '</span></div><div class="host-reading host-io-reading"><span>R ' + metricValue(s.disk_read_mbs,'',1) + '</span><span>W ' + metricValue(s.disk_write_mbs,'MiB/s',1) + '</span></div>'
+    + '<article class="host-instrument"><div class="host-instrument-label">Drive <span>' + (free !== null ? metricValue(free,'GiB') + ' free' : 'Host I/O') + '</span></div><div class="host-reading host-io-reading" aria-label="Drive read and write, MiB per second">' + ioReading + '</div>'
     + telemetrySpark(samples,io,null,'Drive read and write throughput, MiB/s')
     + '<div class="host-instrument-note"><span class="host-read-key">Read</span> / <span class="host-write-key">write</span>' + (free !== null ? ' · ' + telemetryTrend(samples,'disk_free_gb','GiB') : ' · capacity not reported') + '</div></article></div>'
     + (t.state !== 'fresh' ? '<p class="host-history-notice">' + (samples.length ? 'Historical samples · current machine activity is unknown.' : 'Waiting for a timestamped machine sample.') + '</p>' : '') + '</section>';
@@ -218,30 +220,30 @@ button.itfrombit-trigger {font:inherit;color:inherit;background:none;border:0;pa
 .host-chart{margin:12px 0}.host-chart svg{width:100%;height:75px;color:var(--accent)}.host-chart figcaption{font-size:12px;color:var(--text3)}
 .live-status-bar #host-status-slot{width:100%;flex:1 1 100%}
 .sc-live .host-observatory{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0;border:1px solid var(--border);border-radius:8px;background:var(--bg1);overflow:hidden}
-.host-observatory-heading{display:flex;align-items:center;gap:12px;padding:5px 10px;border-bottom:1px solid var(--border);font-size:11px;min-width:0}
+.host-observatory-heading{display:flex;align-items:center;gap:12px;padding:2px 10px;border-bottom:1px solid var(--border);font-size:11px;min-width:0}
 .host-observatory-heading .host-state{font-size:12px;white-space:nowrap}.host-window{color:var(--text3)}
-.host-observatory-heading .host-age{margin-left:auto;white-space:nowrap}.host-observatory-heading button{font-size:11px;padding:3px 8px;white-space:nowrap}
-.host-instruments{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;min-width:0}
-.host-instrument{min-width:0;padding:7px 10px 6px;border-right:1px solid var(--border)}.host-instrument:last-child{border-right:0}
+.host-observatory-heading .host-age{margin-left:auto;white-space:nowrap}.host-observatory-heading button{font-size:11px;line-height:16px;min-height:24px;padding:2px 8px;white-space:nowrap}
+.host-instruments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}
+.host-instrument{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;min-width:0;padding:3px 10px;border-right:1px solid var(--border)}.host-instrument:last-child{border-right:0}
 .host-instrument-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:600;font-size:11px;color:var(--text);text-transform:uppercase;letter-spacing:.07em}
 .host-instrument-label span{font-size:10px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.host-reading{font:600 20px/1.2 var(--font-mono);color:var(--text);white-space:nowrap;margin:4px 0 2px;letter-spacing:-.04em}
+.host-reading{font:600 16px/22px var(--font-mono);color:var(--text);white-space:nowrap;margin:0;text-align:right;letter-spacing:-.04em}
 .host-reading small{font:400 11px var(--font-ui);letter-spacing:0;color:var(--text2)}
-.host-spark{display:block;width:100%;height:34px;overflow:visible}.host-spark-grid{fill:none;stroke:var(--border);stroke-width:.5}
+.host-spark{grid-column:1/-1;display:block;width:100%;height:16px;overflow:visible}.host-spark-grid{fill:none;stroke:var(--border);stroke-width:.5}
 .host-line-primary{color:var(--cyan);fill:currentColor}.host-line-secondary{color:var(--amber);fill:currentColor}
 .host-instrument-note,.host-build-target{font-size:11px;line-height:1.3;color:var(--text2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.host-build-target{font-family:var(--font-mono);font-size:10px;margin:4px 0}.host-build .host-spark{height:18px}
-.host-build-progress{height:5px;margin:12px 0;background:var(--bg3);border-radius:2px;overflow:hidden}.host-build-progress i{display:block;background:var(--cyan);height:100%}
-.host-io-reading{display:flex;gap:12px;font-size:18px}.host-io-reading span:last-child{color:var(--amber)}
-.host-read-key{color:var(--cyan)}.host-write-key{color:var(--amber)}.host-spark-empty{height:34px;display:flex;align-items:center;color:var(--text3);font-size:11px}
+.host-instrument-note,.host-build-target,.host-reading-secondary,.host-instrument-label span{display:none}
+.host-build-progress{grid-column:1/-1;height:4px;margin:6px 0;background:var(--bg3);border-radius:2px;overflow:hidden}.host-build-progress i{display:block;background:var(--cyan);height:100%}
+.host-io-reading{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;font-size:16px}.host-io-reading span:nth-child(2){color:var(--amber)}
+.host-read-key{color:var(--cyan)}.host-write-key{color:var(--amber)}.host-spark-empty{grid-column:1/-1;height:16px;display:flex;align-items:center;color:var(--text3);font-size:11px}
 .host-history-notice{padding:4px 10px;margin:0;border-top:1px solid var(--border);font-size:11px;color:var(--text2)}
 .host-history-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.host-history-charts>*{min-width:0}
 .host-process-list>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 8px;border-top:1px solid var(--border);padding:8px 0;font-size:12px}
 .host-process-list code{overflow-wrap:anywhere;white-space:normal}.host-process-list span{grid-column:2;color:var(--text2)}
 .host-observatory[data-freshness=unavailable] .host-reading{color:var(--text2)}
-@media(max-width:1023px){.host-instrument-label span{font-size:11px}.host-instruments{grid-template-columns:repeat(2,minmax(0,1fr))}.host-instrument:nth-child(2){border-right:0}.host-instrument:nth-child(-n+2){border-bottom:1px solid var(--border)}.host-observatory-heading{flex-wrap:wrap;gap:4px 10px}.host-window{order:3;width:100%}.host-observatory-heading button{min-height:44px}.host-observatory-heading .host-age{font-size:11px}.host-reading{font-size:18px}}
-@media(max-width:599px){.host-instrument{padding:7px 8px}.host-instrument-label{font-size:11px;letter-spacing:0}.host-instrument-label span{max-width:58%}.host-reading{font-size:16px}.host-reading small{font-size:11px}.host-build .host-reading small{display:block}.host-io-reading{flex-wrap:wrap;gap:0 8px;font-size:15px}.host-history-charts{grid-template-columns:1fr}.host-observatory-heading .host-age{display:none}}
-@media(max-height:500px){.host-instruments{grid-template-columns:repeat(4,minmax(0,1fr))}.host-instrument{padding:4px 8px}.host-instrument-label span,.host-window,.host-instrument-note,.host-build-target,.host-spark,.host-spark-empty{display:none}.host-reading{font-size:15px}.host-build-progress{margin:4px 0}.host-history-notice{display:none}}
+@media(max-width:1023px){.host-instruments{grid-template-columns:repeat(2,minmax(0,1fr))}.host-instrument:nth-child(2){border-right:0}.host-instrument:nth-child(-n+2){border-bottom:1px solid var(--border)}.host-observatory-heading{gap:8px}.host-window{display:none}.host-observatory-heading button{min-height:44px}.host-observatory-heading .host-age{font-size:11px}}
+@media(max-width:599px){.host-instrument{grid-template-columns:minmax(0,1fr);padding:3px 8px}.host-instrument-label{font-size:11px;line-height:14px;letter-spacing:0}.host-reading{text-align:left}.host-io-reading{justify-content:flex-start;flex-wrap:wrap;gap:0 6px;font-size:14px}.host-history-charts{grid-template-columns:1fr}.host-observatory-heading .host-age{display:none}.host-observatory-heading button{margin-left:auto}}
+@media(max-height:500px) and (min-width:600px){.host-instruments{grid-template-columns:repeat(4,minmax(0,1fr))}.host-instrument{padding:3px 8px}.host-window{display:none}}
 .surface-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:599px){.surface-dialog{padding:20px!important;font-size:14px}.host-status-row{gap:6px 12px;font-size:11px}.host-status-row .host-age{margin-left:auto}.host-metrics{grid-template-columns:1fr}.host-status-chip{padding:1px 0}.host-status-chip .host-age{display:none}}
 @media(max-height:500px){.host-status-row>span:not(.host-state){display:none}.host-status-row{padding:2px 0}}
