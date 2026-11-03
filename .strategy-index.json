@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T21:07:32.823784",
+  "generated": "2026-11-02T21:56:28.571710",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45758,6 +45758,31 @@
       "type": "pattern",
       "context": "ProperStripVsPercolatingHeredity",
       "description": "Dual hereditary closure mechanisms for multi-region grid entropy bounds: (1) downward-in-complement / upward-in-region proper-strip closure (A, B in L x S with j0 notin S => A union B in L x S with j0 notin S), and (2) upward percolating-conditioner closure (C meets every row and C^c in L x S => B u"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1036",
+      "description": "session 1036: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session1036Plan",
+      "description": "Session 1036 plan: (1) check seat mailbox and registry status; (2) test Heartbeat #822 hypothesis on tripartiteInformation Omega A B C = mutualInformation Omega A B - conditionalMutualInformation Omega A B C; (3) prove 12 pure-kernel three-region union-mutual-information (I(A : B union C)) and tripa"
+    },
+    {
+      "type": "discovery",
+      "context": "Heartbeat822FalsifierTriggered",
+      "description": "Testing Heartbeat #822's hypothesis on |tripartiteInformation Omega A B C| triggered its falsifier: because the existing two-region mutual-information strip theorems (mutualInformation_le_...) are one-sided upper bounds I(A:B) <= (|S| log q)(boundary A + boundary B), combining them with |I(A:B|C)| p"
+    },
+    {
+      "type": "pattern",
+      "context": "Negated mutual information lower bound: because mutualInformation A B = S(A) + S(B) - S(A u B) and both S(A) >= 0 and S(",
+      "description": "--plg"
+    },
+    {
+      "type": "pattern",
+      "context": "neg_mutualInformation_le_vonNeumannEntropy_union",
+      "description": "Negated mutual information lower bound: because mutualInformation A B = S(A) + S(B) - S(A u B) and both S(A) >= 0 and S(B) >= 0 by vonNeumannEntropy_nonneg, -I(A:B) = S(A u B) - S(A) - S(B) <= S(A u B) holds unconditionally without any norm or strip hypothesis. || Because the uncertainty of each par"
     }
   ],
   "effectiveness": [
@@ -51372,7 +51397,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 60,
+    "activity_events": 65,
     "effectiveness_scored": 365
   },
   "by_module": {
