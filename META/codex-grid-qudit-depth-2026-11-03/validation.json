@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "author": "Codex qudit worker",
+  "investigation_id": "codex-grid-qudit-depth-2026-11-03",
+  "recorded_at": "2026-11-03T20:43:57.324632+00:00",
+  "base": "446410fe901071f1c68048c31e922e8ce52f6a1c",
+  "source": {
+    "path": "PhysProof/Targets/GridQuditCircuitDepth.lean",
+    "sha256": "224e82b7687d7efdb8f796c2958de428ac476d25d0293530ed7de38d87f2e2e8",
+    "snapshot": "META/codex-grid-qudit-depth-2026-11-03/final.source.lean.txt",
+    "snapshot_sha256": "224e82b7687d7efdb8f796c2958de428ac476d25d0293530ed7de38d87f2e2e8"
+  },
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex qudit worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-qudit-depth-2026-11-03 LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridQuditCircuitDepth",
+  "exit_code": 0,
+  "jobs_reported": 18334,
+  "leaf_seconds": 11,
+  "own_diagnostics": 0,
+  "guards": 4,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final_log": {
+    "path": "META/codex-grid-qudit-depth-2026-11-03/build-final.log",
+    "sha256": "d8582f133de7737eeee93448c6e222bc004ae71aa1c8c36742d287fead628c76"
+  },
+  "attempts": [
+    {
+      "source": "attempt-1.source.lean.txt",
+      "source_sha256": "7a9d5d41584d6f43dec99a4f313a44aabf854d7e4fa6a3208e3b69feb5efd073",
+      "log": "build-attempt-1.log",
+      "log_sha256": "bbb2b2fd9face57b2f014150186b1ba1dea59f808991e6ac9df438b01bb812bb",
+      "exit_code": 0,
+      "leaf_seconds": 12
+    },
+    {
+      "source": "attempt-2.source.lean.txt",
+      "source_sha256": "224e82b7687d7efdb8f796c2958de428ac476d25d0293530ed7de38d87f2e2e8",
+      "log": "build-attempt-2.log",
+      "log_sha256": "d8582f133de7737eeee93448c6e222bc004ae71aa1c8c36742d287fead628c76",
+      "exit_code": 0,
+      "leaf_seconds": 11,
+      "note": "Identical to final source/log; copied to preserve the second build as a numbered attempt."
+    }
+  ],
+  "failed_attempts": [],
+  "review": {
+    "source_sha256": "224e82b7687d7efdb8f796c2958de428ac476d25d0293530ed7de38d87f2e2e8",
+    "reviewers": [
+      {
+        "identity": "Codex independent reviewer (/root/loop_review)",
+        "result": "PASS; no remaining mathematical, modeling, circularity or quantifier findings",
+        "checks": [
+          "q>=2 provides positive log q; q>0 normalization prerequisites satisfied.",
+          "Actual normalized maximalCutState and exact entropy remain load-bearing.",
+          "Fixed D obstruction takes n=2D+1 and excludes every preparation with layer count<=D.",
+          "q3, D0, and excluded q1 controls are appropriate.",
+          "Title explicitly limits dimension independence to the proved lower bound."
+        ],
+        "grade": "Independent source review plus observation of author final local wrapper log: 18,334 jobs, leaf11s, no own warning/error lines, four guards and headline standard trio. Not independent clean replay, integration or publication."
+      },
+      {
+        "identity": "Codex parent coordinator (/root)",
+        "result": "PASS at final source hash; actual arbitrary-half entanglement scope and controls correct.",
+        "grade": "Independent source review."
+      }
+    ]
+  },
+  "scope_limits": [
+    "No existence or synthesis theorem for a preparing circuit.",
+    "No equivalence of layer schedules asserted.",
+    "No approximate preparation, Hamiltonian or gap theorem.",
+    "Targeted incremental private-cache build, not independent clean or external-kernel replay.",
+    "No canonical integration or publication claimed."
+  ]
+}
