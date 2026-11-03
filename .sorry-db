@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T16:38:07.531204",
+  "generated": "2026-11-02T17:12:59.719276",
   "stats": {
     "total": 9,
     "open": 8,
@@ -29885,9 +29885,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 33,
-      "last_attempt": "2026-10-17T09:14:05.507310",
-      "last_attempt_notes": "2026-10-17 (s967, F13 review): Per attempt #27 (s920 verdict: \"Do not land the degenerate close\") and the 2026-10-17 Schwartz-layer review (META/claude-project/schwartz-layer-review-2026-10-17.md), attempts #29-#33 are repair-prototype work in SchwartzTestFunctions.lean under decision s920-ostheory-test-function-restatement, not attempts on Wightman_massGap_implies_OS_massGap. SchwartzTestFunctions.lean defines no vacuum vector and its only translation-invariant witness (reflectedProductForm_integral) has T(t) = id and no decay; SchwartzPositiveControls.lean adds rank-one toy controls (shiftedBump, osPreHilbert_reflectedProductForm_integral_nontrivial, timeKernelForm with T(t) = e^{-t}\u00b7id) and negative controls (reflectedProductForm_integral_not_exponential_decay), with no Schwinger family, vacuum, or mass-gap definition.",
+      "attempts": 34,
+      "last_attempt": "2026-11-02T18:23:00.412671",
+      "last_attempt_notes": "[partial] verification:rederivation: Session 1032 R4 blocker re-derivation (unit 1/2): inspected Reconstruction.lean:2092 and OSTheoryCollapse.lean. Legacy OSTheory remains a subsingleton (OSTheory_eq_trivial: schwinger_linear over all functions + fixed translation invariance force S_n = 0 for n >= 1), so exists_hasMassGap_iff reduces the conclusion to 0 < Delta independent of _qft (mechanized tripwire OS_massGap_existential_is_hypothesis_free at Reconstruction.lean:2140). Meanwhile PhysProof.OSSchwartz (SchwartzTestFunctions.lean) provides the pure-kernel non-collapsing Schwartz functional domain, reflection positivity pairing, OSPreHilbert quotient, and continuous/discrete log-convexity; honest closure awaits joint consumer migration under decision s920-ostheory-test-function-restatement.",
       "tags": [
         "likely-bug"
       ],
@@ -30136,6 +30136,13 @@
           "reason": "Continuous and discrete OS semigroup log-convexity closed; next step is connecting vacuum-orthogonal OS inner product decay to the spectral gap lower bound",
           "timestamp": "2026-10-17T09:14:05.507310",
           "lines_written": 316
+        },
+        {
+          "session": 1032,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "Session 1032 R4 blocker re-derivation (unit 1/2): inspected Reconstruction.lean:2092 and OSTheoryCollapse.lean. Legacy OSTheory remains a subsingleton (OSTheory_eq_trivial: schwinger_linear over all functions + fixed translation invariance force S_n = 0 for n >= 1), so exists_hasMassGap_iff reduces the conclusion to 0 < Delta independent of _qft (mechanized tripwire OS_massGap_existential_is_hypothesis_free at Reconstruction.lean:2140). Meanwhile PhysProof.OSSchwartz (SchwartzTestFunctions.lean) provides the pure-kernel non-collapsing Schwartz functional domain, reflection positivity pairing, OSPreHilbert quotient, and continuous/discrete log-convexity; honest closure awaits joint consumer migration under decision s920-ostheory-test-function-restatement.",
+          "timestamp": "2026-11-02T18:23:00.412671"
         }
       ],
       "verification": "2026-10-17 (s967, F13 review): Attempts #29-#33 (s962, s963, s965, s966, s967) are repair-prototype work in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean under decision s920-ostheory-test-function-restatement, not attempts on this statement. Its conclusion is kernel-equivalent to 0 < \u0394 over the collapsed legacy OSTheory (OSTheory_eq_trivial, exists_hasMassGap_iff), and Reconstruction.lean does not import SchwartzTestFunctions.lean or SchwartzPositiveControls.lean. Journal misnumbering noted: session-965.md:19 cites #25 (record is #31); session-964.md:19 cites attempt #33 on os_reconstruction_with_mass_gap (which has 0 attempts).",
@@ -30144,7 +30151,8 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1032
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -38173,9 +38181,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 26,
-      "last_attempt": "2026-11-02T16:31:22.828264",
-      "last_attempt_notes": "[partial] decomposition: Session 1031 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-regime and phase-dichotomy theorems (mutualInformation_le_quarter_log_add_boundary_sq_of_everyLine, mutualInformation_le_quarter_log_add_boundary_sq_of_noFullLine_or_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_noFullLine_or_everyLine, card_compl_le_colSupport_mul_boundary_of_everyRow, vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow, card_compl_le_rowSupport_mul_boundary_of_everyCol, vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol). Named referent for uniform_area_law_unconditional remains s937-area-law-port-route (2D frustrated global-gap AGSP).",
+      "attempts": 27,
+      "last_attempt": "2026-11-02T18:23:00.562496",
+      "last_attempt_notes": "[partial] decomposition: Session 1032 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-strip mutual-information and two-sided strip-dichotomy theorems (mutualInformation_compl_right_le_two_colSupport_compl_mul_log_boundary_of_everyRow, mutualInformation_compl_right_le_two_rowSupport_compl_mul_log_boundary_of_everyCol, min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, mutualInformation_compl_right_le_two_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol, and mutualInformation_compl_right_le_two_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38404,6 +38412,13 @@
           "result": "partial",
           "reason": "Session 1031 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-regime and phase-dichotomy theorems (mutualInformation_le_quarter_log_add_boundary_sq_of_everyLine, mutualInformation_le_quarter_log_add_boundary_sq_of_noFullLine_or_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_everyLine, mutualInformation_compl_right_le_half_log_boundary_sq_of_noFullLine_or_everyLine, card_compl_le_colSupport_mul_boundary_of_everyRow, vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow, card_compl_le_rowSupport_mul_boundary_of_everyCol, vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol). Named referent for uniform_area_law_unconditional remains s937-area-law-port-route (2D frustrated global-gap AGSP).",
           "timestamp": "2026-11-02T16:31:22.828264"
+        },
+        {
+          "session": 1032,
+          "strategy": "decomposition",
+          "result": "partial",
+          "reason": "Session 1032 charter brick in Section 10 of GridIsoperimetry.lean: proved 8 pure-kernel complement-strip mutual-information and two-sided strip-dichotomy theorems (mutualInformation_compl_right_le_two_colSupport_compl_mul_log_boundary_of_everyRow, mutualInformation_compl_right_le_two_rowSupport_compl_mul_log_boundary_of_everyCol, min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, mutualInformation_compl_right_le_two_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol, and mutualInformation_compl_right_le_two_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol).",
+          "timestamp": "2026-11-02T18:23:00.562496"
         }
       ],
       "proof_kind": "open",
@@ -38411,7 +38426,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1032,
+      "last_real_attempt_session": 1032
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

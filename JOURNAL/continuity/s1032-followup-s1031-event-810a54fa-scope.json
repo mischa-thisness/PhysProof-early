@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "s1032-followup-s1031-event-810a54fa-scope",
+  "kind": "followup",
+  "session_id": "1032",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "investigation_id": "codex-remote-box-growing-budget-2026-11-02",
+  "subject": {
+    "kind": "event",
+    "id": "810a54fa-e964-40bc-9aaf-66ddc711511d"
+  },
+  "status": "revised",
+  "summary": "Scope correction for s1031 event 810a54fa-e964-40bc-9aaf-66ddc711511d (CriticalMassRatePhaseTransition): in FreeScalarRemoteBoxGrowingBudget.lean, subcritical exponential budgets exponentialBudget K0 alpha L with alpha < 2*pi*m have vanishing weighted cost and retain the positive error floor ||cov(A,D)||/(2*||A||), while at the critical exponent alpha = 2*pi*m, critical_budget_weighted_eq and critical_budget_not_tendsto_zero prove that the weighted cost equals K0 (failing the vanishing-cost premise for K0 > 0) without claiming approximation sufficiency or error -> 1.",
+  "evidence": [
+    {
+      "label": "FreeScalarRemoteBoxGrowingBudget.lean source",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean"
+    },
+    {
+      "label": "Session 1031 journal follow-up scope correction",
+      "path": "JOURNAL/session-1031.md"
+    }
+  ],
+  "recorded_at": "2026-11-03T00:42:50Z"
+}

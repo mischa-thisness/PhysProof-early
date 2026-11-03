@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "s1032-followup-s1031-event-0591ea12-scope",
+  "kind": "followup",
+  "session_id": "1032",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "investigation_id": "codex-remote-box-growing-budget-2026-11-02",
+  "subject": {
+    "kind": "event",
+    "id": "0591ea12-170a-4761-9ed7-75a6067f570d"
+  },
+  "status": "revised",
+  "summary": "Scope correction for s1031 event 0591ea12-170a-4761-9ed7-75a6067f570d (FreeScalarRemoteBoxGrowingBudget): the byte-identical module FreeScalarRemoteBoxGrowingBudget.lean (b0af7fb7e716, SHA-256 e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c) proves eventually_remote_box_error_floor_of_weighted_budget and eventually_remote_box_error_floor_of_subcritical_budget — showing that any nonnegative budget K(L) with K(L)*exp(-2*pi*m*(L-4)) -> 0 preserves the eventual positive error floor ||vacuumCovariance A D|| / (2 * ||A||) <= ||(B - D) Omega|| across all B in regionAlgebra (translatedBox L) with ||B|| <= K(L) — rather than bestError -> 1.",
+  "evidence": [
+    {
+      "label": "FreeScalarRemoteBoxGrowingBudget.lean source",
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean"
+    },
+    {
+      "label": "Session 1031 journal follow-up scope correction",
+      "path": "JOURNAL/session-1031.md"
+    }
+  ],
+  "recorded_at": "2026-11-03T00:42:45Z"
+}

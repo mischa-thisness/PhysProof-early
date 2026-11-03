@@ -1491,6 +1491,110 @@ theorem vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol {q : 
   rw [← vonNeumannEntropy_compl Ω hΩ A, ← boundary_compl A]
   exact vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol Ω hΩ Aᶜ R hcol' hR'
 
+/-- **Complement thin-strip mutual-information bound (column-width form, not an area law):**
+If `A` meets every row and every missing site `(i, j) ∉ A` has column `j ∈ S`, then
+`mutualInformation Ω A Aᶜ ≤ (2 * |S| * log q) * boundary A` for every unit vector `Ω`. -/
+theorem mutualInformation_compl_right_le_two_colSupport_compl_log_boundary_of_everyRow {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S : Finset (Fin L))
+    (hrow : ∀ i : Fin L, ∃ j, (i, j) ∈ A)
+    (hS : ∀ i j : Fin L, (i, j) ∉ A → j ∈ S) :
+    mutualInformation Ω A Aᶜ ≤ (2 * (S.card : ℝ) * Real.log q) * boundary A := by
+  rw [mutualInformation_compl_right Ω hΩ A]
+  linarith [vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow Ω hΩ A S hrow hS]
+
+/-- **Complement thin-strip mutual-information bound (row-height form, not an area law):**
+If `A` meets every column and every missing site `(i, j) ∉ A` has row `i ∈ R`, then
+`mutualInformation Ω A Aᶜ ≤ (2 * |R| * log q) * boundary A` for every unit vector `Ω`. -/
+theorem mutualInformation_compl_right_le_two_rowSupport_compl_log_boundary_of_everyCol {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (R : Finset (Fin L))
+    (hcol : ∀ j : Fin L, ∃ i, (i, j) ∈ A)
+    (hR : ∀ i j : Fin L, (i, j) ∉ A → i ∈ R) :
+    mutualInformation Ω A Aᶜ ≤ (2 * (R.card : ℝ) * Real.log q) * boundary A := by
+  rw [mutualInformation_compl_right Ω hΩ A]
+  linarith [vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol Ω hΩ A R hcol hR]
+
+/-- **Two-sided column-strip minimum-volume bound:**
+Whenever either `A` contains no full row and has column support in `S`, or `A` meets every row and
+`Aᶜ` has column support in `S`, `min |A| |Aᶜ| ≤ |S| * boundary A`. -/
+theorem min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow (A : Finset (Vertex L))
+    (S : Finset (Fin L))
+    (h : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S))) :
+    (min A.card Aᶜ.card : ℝ) ≤ (S.card : ℝ) * boundary A := by
+  rcases h with ⟨hrow, hS⟩ | ⟨hrow, hS⟩
+  · have hle : (min A.card Aᶜ.card : ℝ) ≤ (A.card : ℝ) := by
+      exact_mod_cast min_le_left A.card Aᶜ.card
+    exact hle.trans (card_le_colSupport_mul_boundary_of_noFullRow A S hrow hS)
+  · have hle : (min A.card Aᶜ.card : ℝ) ≤ (Aᶜ.card : ℝ) := by
+      exact_mod_cast min_le_right A.card Aᶜ.card
+    exact hle.trans (card_compl_le_colSupport_mul_boundary_of_everyRow A S hrow hS)
+
+/-- **Two-sided column-strip linear-boundary entropy bound (not an area law):**
+Whenever either `A` contains no full row and has column support in `S`, or `A` meets every row and
+`Aᶜ` has column support in `S`, `vonNeumannEntropy Ω A ≤ (|S| * log q) * boundary A` for every unit
+vector `Ω`. -/
+theorem vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S : Finset (Fin L))
+    (h : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S))) :
+    vonNeumannEntropy Ω A ≤ ((S.card : ℝ) * Real.log q) * boundary A := by
+  rcases h with ⟨hrow, hS⟩ | ⟨hrow, hS⟩
+  · exact vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow Ω hΩ A S hrow hS
+  · exact vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow Ω hΩ A S hrow hS
+
+/-- **Two-sided column-strip mutual-information bound (not an area law):**
+Whenever either `A` contains no full row and has column support in `S`, or `A` meets every row and
+`Aᶜ` has column support in `S`, `mutualInformation Ω A Aᶜ ≤ (2 * |S| * log q) * boundary A` for
+every unit vector `Ω`. -/
+theorem mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S : Finset (Fin L))
+    (h : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨
+      ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S))) :
+    mutualInformation Ω A Aᶜ ≤ (2 * (S.card : ℝ) * Real.log q) * boundary A := by
+  rw [mutualInformation_compl_right Ω hΩ A]
+  linarith [vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow Ω hΩ A S h]
+
+/-- **Two-sided row-strip minimum-volume bound:**
+Whenever either `A` contains no full column and has row support in `R`, or `A` meets every column
+and `Aᶜ` has row support in `R`, `min |A| |Aᶜ| ≤ |R| * boundary A`. -/
+theorem min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol (A : Finset (Vertex L))
+    (R : Finset (Fin L))
+    (h : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    (min A.card Aᶜ.card : ℝ) ≤ (R.card : ℝ) * boundary A := by
+  rcases h with ⟨hcol, hR⟩ | ⟨hcol, hR⟩
+  · have hle : (min A.card Aᶜ.card : ℝ) ≤ (A.card : ℝ) := by
+      exact_mod_cast min_le_left A.card Aᶜ.card
+    exact hle.trans (card_le_rowSupport_mul_boundary_of_noFullCol A R hcol hR)
+  · have hle : (min A.card Aᶜ.card : ℝ) ≤ (Aᶜ.card : ℝ) := by
+      exact_mod_cast min_le_right A.card Aᶜ.card
+    exact hle.trans (card_compl_le_rowSupport_mul_boundary_of_everyCol A R hcol hR)
+
+/-- **Two-sided row-strip linear-boundary entropy bound (not an area law):**
+Whenever either `A` contains no full column and has row support in `R`, or `A` meets every column
+and `Aᶜ` has row support in `R`, `vonNeumannEntropy Ω A ≤ (|R| * log q) * boundary A` for every unit
+vector `Ω`. -/
+theorem vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (R : Finset (Fin L))
+    (h : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    vonNeumannEntropy Ω A ≤ ((R.card : ℝ) * Real.log q) * boundary A := by
+  rcases h with ⟨hcol, hR⟩ | ⟨hcol, hR⟩
+  · exact vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol Ω hΩ A R hcol hR
+  · exact vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol Ω hΩ A R hcol hR
+
+/-- **Two-sided row-strip mutual-information bound (not an area law):**
+Whenever either `A` contains no full column and has row support in `R`, or `A` meets every column
+and `Aᶜ` has row support in `R`, `mutualInformation Ω A Aᶜ ≤ (2 * |R| * log q) * boundary A` for
+every unit vector `Ω`. -/
+theorem mutualInformation_compl_right_le_two_rowSupport_log_bdry_of_noFullCol_or_everyCol
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (R : Finset (Fin L))
+    (h : ((∀ j : Fin L, ∃ i, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → i ∈ R)) ∨
+      ((∀ j : Fin L, ∃ i, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → i ∈ R))) :
+    mutualInformation Ω A Aᶜ ≤ (2 * (R.card : ℝ) * Real.log q) * boundary A := by
+  rw [mutualInformation_compl_right Ω hΩ A]
+  linarith [vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol Ω hΩ A R h]
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -1686,6 +1790,14 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow
 #check card_compl_le_rowSupport_mul_boundary_of_everyCol
 #check vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol
+#check mutualInformation_compl_right_le_two_colSupport_compl_log_boundary_of_everyRow
+#check mutualInformation_compl_right_le_two_rowSupport_compl_log_boundary_of_everyCol
+#check min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow
+#check vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow
+#check mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow
+#check min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol
+#check vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol
+#check mutualInformation_compl_right_le_two_rowSupport_log_bdry_of_noFullCol_or_everyCol
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -1823,5 +1935,13 @@ assert_pure_kernel card_compl_le_colSupport_mul_boundary_of_everyRow
 assert_pure_kernel vonNeumannEntropy_le_colSupport_compl_mul_log_boundary_of_everyRow
 assert_pure_kernel card_compl_le_rowSupport_mul_boundary_of_everyCol
 assert_pure_kernel vonNeumannEntropy_le_rowSupport_compl_mul_log_boundary_of_everyCol
+assert_pure_kernel mutualInformation_compl_right_le_two_colSupport_compl_log_boundary_of_everyRow
+assert_pure_kernel mutualInformation_compl_right_le_two_rowSupport_compl_log_boundary_of_everyCol
+assert_pure_kernel min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow
+assert_pure_kernel vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow
+assert_pure_kernel mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow
+assert_pure_kernel min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol
+assert_pure_kernel vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol
+assert_pure_kernel mutualInformation_compl_right_le_two_rowSupport_log_bdry_of_noFullCol_or_everyCol
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
