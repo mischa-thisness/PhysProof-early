@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T15:32:14.410053",
+  "generated": "2026-11-03T16:52:59.696938",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -46113,6 +46113,26 @@
       "type": "pattern",
       "context": "PhysProof.GridAreaLaw.mutualInfo_biUnion_union_biUnion_compl_right_le_two_min_colRow_compl_log_bdry_of_everyLine",
       "description": "Established the single-anchor percolation principle for two-family and three-family union complementary-cut mutual information I_\u03a9(F \u222a G : (F \u222a G)\u1d9c) and I_\u03a9(F \u222a G \u222a H : (F \u222a G \u222a H)\u1d9c): a single percolating anchor l\u2080 \u2208 t (or m\u2080 \u2208 u) suffices to confine the complement (F \u222a G)\u1d9c (or (F \u222a G \u222a H)\u1d9c) inside "
+    },
+    {
+      "type": "strategy",
+      "context": "session_1046",
+      "description": "session 1046: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniform_area_law_unconditional",
+      "description": "Session 1046 plan: (1) Wire 5 byte-identical Codex modules (PureMarginal, GridPureRegion, GridBellLayerEntropy, GridLayerEntropy, GridBoxSupportObstruction) into PhysProof.lean; (2) Prove separate-box (R1 x S1, R2 x S2) multi-family mutual information and 4-partition CMI hierarchy in GridIsoperimetr"
+    },
+    {
+      "type": "discovery",
+      "context": "uniform_area_law_unconditional",
+      "description": "Separate-box pan asymmetry in GridIsoperimetry.lean: while GridBoxSupportObstruction proves disjoint dual-everyLine anchors force R1=S1=R2=S2=univ, (i) one-sided I_Omega(F:G) and I_Omega(F:G|(F u G)^c) drop -S(F u G)<=0 so separate properBoxes (R1xS1, R2xS2) achieve min(|S1|,|R1|)+min(|S2|,|R2|) eve"
+    },
+    {
+      "type": "pattern",
+      "context": "GridIsoperimetry",
+      "description": "Pan-asymmetry pattern in separate-box (R\u2081 \u00d7 S\u2081, R\u2082 \u00d7 S\u2082) multi-family bounds: one-sided I_\u03a9(F : G) \u2264 S_\u03a9(F) + S_\u03a9(G) sums individual box slopes min(|S\u2081|, |R\u2081|) + min(|S\u2082|, |R\u2082|), whereas two-sided |I_\u03a9(F : G)| must also bound -I_\u03a9(F : G) \u2264 S_\u03a9(F \u222a G) via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082 \u00d7 S\u2082, yielding m"
     }
   ],
   "effectiveness": [
@@ -51727,7 +51747,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 131,
+    "activity_events": 135,
     "effectiveness_scored": 365
   },
   "by_module": {

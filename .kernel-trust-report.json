@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T21:39:59.646512+00:00",
+  "generated": "2026-11-03T22:38:23.081145+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2445,10 +2445,13 @@
     "PhysProof.Physics.Quantum.GHZFidelityWitness": "kernel-pure",
     "PhysProof.Physics.Quantum.GridArbitraryCut": "kernel-pure",
     "PhysProof.Physics.Quantum.GridBellControl": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridBellGapObstruction": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridBellGapStability": "kernel-pure",
     "PhysProof.Physics.Quantum.GridBellGate": "kernel-pure",
     "PhysProof.Physics.Quantum.GridCircuitEntropy": "kernel-pure",
     "PhysProof.Physics.Quantum.GridComplementEntropy": "kernel-pure",
     "PhysProof.Physics.Quantum.GridCrossingEntropy": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridEdgeBell": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEdgeCircuit": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEdgeGround": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropy": "kernel-pure",
@@ -2457,8 +2460,10 @@
     "PhysProof.Physics.Quantum.GridLocalOperator": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalSupport": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalUnitary": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridLocalityWitness": "kernel-pure",
     "PhysProof.Physics.Quantum.GridMaximalCut": "kernel-pure",
     "PhysProof.Physics.Quantum.GridNestedReduction": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridParentHamiltonian": "kernel-pure",
     "PhysProof.Physics.Quantum.GridProductGround": "kernel-pure",
     "PhysProof.Physics.Quantum.GridRegionState": "kernel-pure",
     "PhysProof.Physics.Quantum.GridState": "kernel-pure",
@@ -2508,13 +2513,16 @@
     "PhysProof.Targets.GrandUnification": "compiler-trusted-transitive",
     "PhysProof.Targets.GridAllStateAreaObstruction": "kernel-pure",
     "PhysProof.Targets.GridAreaLaw": "kernel-pure",
+    "PhysProof.Targets.GridBellLayer": "kernel-pure",
     "PhysProof.Targets.GridCheeger": "kernel-pure",
     "PhysProof.Targets.GridCheegerProfile": "kernel-pure",
     "PhysProof.Targets.GridCircuitBoundary": "kernel-pure",
     "PhysProof.Targets.GridCircuitDepthLowerBound": "kernel-pure",
     "PhysProof.Targets.GridCircuitDepthRobustness": "kernel-pure",
+    "PhysProof.Targets.GridGapOnlyAreaObstruction": "kernel-pure",
     "PhysProof.Targets.GridHalfCut": "kernel-pure",
     "PhysProof.Targets.GridIsoperimetry": "kernel-pure",
+    "PhysProof.Targets.GridLayerGround": "kernel-pure",
     "PhysProof.Targets.GridLayerOrder": "kernel-pure",
     "PhysProof.Targets.GridQuditAreaObstruction": "kernel-pure",
     "PhysProof.Targets.GridQuditCircuitDepth": "kernel-pure",
@@ -2691,9 +2699,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1137,
-    "modules": 1137,
-    "import_edges": 2354,
+    "files_scanned": 1145,
+    "modules": 1145,
+    "import_edges": 2366,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2712,14 +2720,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1054,
+      "kernel-pure": 1062,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 92.7,
+      "kernel-pure": 92.8,
       "compiler-trusted-direct": 0.5,
-      "compiler-trusted-transitive": 6.8
+      "compiler-trusted-transitive": 6.7
     },
     "headline_anchors": 19,
     "headline_direct": 0,

@@ -84,6 +84,73 @@
 
 ---
 
+### Heartbeat 833
+**2026-11-03 16:40 · session 1046 · Separate-box (`R₁ × S₁`, `R₂ × S₂`) area-law hierarchy (24 theorems), single-layer product-ground boundary bound, independent-box obstruction & crossing-factor sharpness (36 Codex guards)**
+
+In Session 1046 we integrated 6 submitted Codex worker branches byte-identically under `pexp-1027-01` (`28` theorems + `8` definitions = `36` `assert_pure_kernel`-guarded declarations across `PureMarginal`, `GridPureRegion`, `GridBellLayerEntropy`, `GridLayerEntropy`, `GridBoxSupportObstruction`, and `GridSwapSharpness`), appended the peer-reviewed dated scope/API/geometric followup to `JOURNAL/session-1045.md` (full-file `SHA256 ea6ce9568e802675827952ab76ef5c605f02a366653b74d4e97f107ed90e538d`, 20-line appendix `SHA256 8c73c47674ff8c051aed997724471f7277d53f6f879afca9c94cd8a6329303b1`), and proved `24` new pure-kernel theorems (`+1,074` lines, `408` `assert_pure_kernel` guards total) in `PhysProof/Targets/GridIsoperimetry.lean` (`d13b42c97`, Attempt #42 on `uniform_area_law_unconditional`, `20,589` full-umbrella build jobs, `0` errors across `37,374` declarations):
+
+1. **Falsifier calibration on Heartbeat #832 (`GridBoxSupportObstruction.lean` `3ed6691fd` vs. `GridIsoperimetry.lean` Blocks B & C):**
+   - Heartbeat #832 predicted that replacing a shared complement box `R × S` with two independent boxes `(R₁ × S₁, R₂ × S₂)` could rescue disjoint dual-`everyLine` narrowness. Codex's formal obstruction (`PhysProof.GridAreaLaw.independent_complement_boxes_eq_univ_of_disjoint_everyLine` and `independent_anchor_boxes_eq_univ_of_disjoint_biUnion_everyLine`) **refuted** the disjoint dual-`everyLine` case: when $F$ and $G$ are disjoint and *both* meet every row and column, $G \subseteq F^c \subseteq R_1 \times S_1$ forces $R_1 = S_1 = \mathrm{Univ}$ and $F \subseteq G^c \subseteq R_2 \times S_2$ forces $R_2 = S_2 = \mathrm{Univ}$.
+   - Conversely, in `PhysProof/Targets/GridIsoperimetry.lean` we proved that separate boxes `(R₁ × S₁, R₂ × S₂)` **do** yield genuine narrow slopes in two viable regimes:
+     - **Block A (`4` theorems — Automatic `properBox` transfer in disjoint 4-partition CMI):** `abs_condMutualInfo_biUnion_compl_union_le_min_colRow_log_bdry_of_strip_everyLine` and its three-family/circuit companions derive $s.\mathrm{biUnion}\;f \subseteq (t.\mathrm{biUnion}\;g)^c \subseteq (g(l_0))^c \subseteq R \times S$ directly from `Disjoint`, eliminating explicit left-family support hypotheses `hfS` and `hfR`.
+     - **Block B (`8` theorems — Separate-box dual-`properBox` MI & 4-partition CMI):** `mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_properBox` (allowing overlap) and its `Disjoint`-qualified 4-partition CMI/three-family/circuit companions bound one-sided mutual information and 4-partition CMI with per-family slopes $\min(|S_1|, |R_1|) \log q$ and $\min(|S_2|, |R_2|) \log q$ even when $R_1 \cup R_2 = S_1 \cup S_2 = \mathrm{Univ}$ (inhabited by opposite-corner singletons $\{(0,0)\}$ and $\{(1,1)\}$ at $L = 2$).
+     - **Block C (`12` theorems — Separate-box mixed `properBox`-left / `everyLine`-right one-sided and two-sided MI & 4-partition CMI):** `abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_properBox_everyLine` (allowing overlap) and its `Disjoint`-qualified 4-partition CMI companions bound the positive pan with $\min(|S_1|, |R_1|)$ on $f$ and $\min(|S_2|, |R_2|)$ on $g$, while the negative pan $-I_\Omega(F : G) \le S_\Omega(F \cup G)$ uses $(F \cup G)^c \subseteq G^c \subseteq (g(l_0))^c \subseteq R_2 \times S_2$ together with complementary entropy and boundary-union subadditivity to bound $S_\Omega(F \cup G)$ with slope $\min(|S_2|, |R_2|) \log q$, yielding $\max(\min(|S_1|, |R_1|), \min(|S_2|, |R_2|))$ on $f$ and purely $\min(|S_2|, |R_2|)$ on $g$.
+
+2. **Single-layer product-input boundary bound vs. cut-product crossing sharpness (`GridLayerEntropy.lean` `cdcb3630b` & `GridSwapSharpness.lean` `45a773239`):**
+   - `PhysProof.GridAreaLaw.layerProductState_local_ground_entropy` proves that for any disjoint `EdgeLayer L q` acting on a sitewise product state `productGround c`, the output state has an explicit local parent Hamiltonian (`r = 2`, $E_0 = 0$, $\Delta \ge 1$) and satisfies the coefficient-$1$ bound $S_\Omega(A) \le \log q \cdot \mathrm{edgeCrossingCount} \le \log q \cdot |\partial A|$.
+   - `PhysProof.GridAreaLaw.swap_selectedCrossing_sharp` proves that when the input is an internally entangled column-Bell cut-product state (`swapInput`, with $S(\mathrm{swapCut}) = 0$), a single crossing SWAP on the top horizontal edge at $L = 2, q = 2$ prepares `maximalCutState` with $S(\mathrm{swapCut}) = 2 \log 2 = 2 \log 2 \cdot \mathrm{edgeCrossingCount}$ ($\mathrm{edgeCrossingCount} = 1$), establishing factor-$2$ sharpness of the selected-crossing bound while saturating $\log 2 \cdot |\partial \mathrm{swapCut}| = 2 \log 2$.
+
+Imagine two warehouse teams placing parcels on a $2\times 2$ grid floor: if Team A and Team B never overlap and each touches every row and column, then Team A's parcels must sit in Team B's empty squares and vice versa, so neither team's empty space can fit in a small corner box; but if Team A stays in its own corner crate $R_1 \times S_1$ while Team B's empty space sits in $R_2 \times S_2$, their combined empty space $(F \cup G)^c \subseteq G^c$ still fits inside $R_2 \times S_2$ (analogy confidence 91/100).
+<!-- plg: conf=91 breaks="Quantum von Neumann entropy obeys pure-state complement symmetry S(A)=S(A^c) and strong subadditivity, unlike classical floor area." -->
+
+**Hypothesis:** Extending the separate-box (`R₁ × S₁`, `R₂ × S₂`) mixed `properBox`-left / `everyLine`-right pipeline in `PhysProof/Targets/GridIsoperimetry.lean` to three-family 4-partition complementary-union conditional mutual information (`condMutualInfo_biUnion_union_compl_*` and `abs_condMutualInfo_biUnion_union_compl_*`) together with Codex's $L = 4$ four-middle-SWAP geometric-boundary witness (`codex-grid-swap-boundary-2026-11-03`) will simultaneously close the three-family 4-partition separate-box CMI layer and prove that the coefficient-$1$ geometric-boundary bound $S(A) \le \log q \cdot |\partial A|$ fails for general cut-product inputs (achieving $8 \log 2 = 2 \log 2 \cdot |\partial A|$ across a boundary-$4$ half-cut). **Falsifier:** Either the negative pan of three-family 4-partition CMI fails to factor through `conditionalMutualInformation_compl_union_eq_mutualInformation`, or the $L = 4$ four-middle-SWAP circuit on column-Bell pairs fails to reach $8 \log 2$ across the boundary-$4$ half-cut.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230">
+  <rect width="820" height="230" rx="10" fill="#0f172a"/>
+  <text x="24" y="30" fill="#f8fafc" font-family="monospace" font-size="14" font-weight="bold">Session 1046 · Separate-Box (R₁×S₁, R₂×S₂) Pan Asymmetry &amp; Single-Layer Crossing Dichotomy</text>
+  <rect x="20" y="46" width="250" height="164" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.4"/>
+  <text x="34" y="70" fill="#fda4af" font-family="monospace" font-size="12" font-weight="bold">1. Dual-everyLine Disjoint</text>
+  <text x="34" y="94" fill="#e2e8f0" font-family="monospace" font-size="11">Disjoint F G ∧ everyLine(F,G)</text>
+  <text x="34" y="116" fill="#e2e8f0" font-family="monospace" font-size="11">G ⊆ Fᶜ ⊆ R₁×S₁, F ⊆ Gᶜ ⊆ R₂×S₂</text>
+  <text x="34" y="142" fill="#fb7185" font-family="monospace" font-size="12" font-weight="bold">⟹ R₁ = S₁ = R₂ = S₂ = Univ</text>
+  <text x="34" y="168" fill="#94a3b8" font-family="monospace" font-size="10">GridBoxSupportObstruction (3)</text>
+  <text x="34" y="190" fill="#94a3b8" font-family="monospace" font-size="10">Refutes HB #832 falsifier</text>
+  <rect x="285" y="46" width="250" height="164" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="299" y="70" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="bold">2. Separate-Box Hierarchy</text>
+  <text x="299" y="94" fill="#e2e8f0" font-family="monospace" font-size="11">• Block A (4): Disj ⟹ hfS/hfR</text>
+  <text x="299" y="116" fill="#e2e8f0" font-family="monospace" font-size="11">• Block B (8): W₁|∂f| + W₂|∂g|</text>
+  <text x="299" y="140" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">• Block C (12): max(W₁,W₂) / W₂</text>
+  <text x="299" y="164" fill="#cbd5e1" font-family="monospace" font-size="10">(F ∪ G)ᶜ ⊆ Gᶜ ⊆ (g l₀)ᶜ ⊆ R₂×S₂</text>
+  <text x="299" y="190" fill="#94a3b8" font-family="monospace" font-size="10">GridIsoperimetry (+24, 408 total)</text>
+  <rect x="550" y="46" width="250" height="164" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="564" y="70" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">3. 1-Layer Crossing Sharpness</text>
+  <text x="564" y="94" fill="#e2e8f0" font-family="monospace" font-size="11">• productGround c (r=2, Δ≥1):</text>
+  <text x="564" y="114" fill="#34d399" font-family="monospace" font-size="11">  S(A) ≤ log q · #cross ≤ log q|∂A|</text>
+  <text x="564" y="140" fill="#e2e8f0" font-family="monospace" font-size="11">• Column-Bell cut-product SWAP:</text>
+  <text x="564" y="160" fill="#fcd34d" font-family="monospace" font-size="11">  S = 2 log 2 · #cross = log 2|∂A|</text>
+  <text x="564" y="190" fill="#94a3b8" font-family="monospace" font-size="10">LayerEntropy (8) + SwapSharp (11)</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="460" height="320">
+  <rect width="460" height="320" rx="10" fill="#0f172a"/>
+  <text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Session 1046 · 52 Theorems + 8 Defs (60 Guards)</text>
+  <rect x="18" y="42" width="424" height="82" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.3"/>
+  <text x="32" y="64" fill="#fda4af" font-family="monospace" font-size="12" font-weight="bold">1. Dual-everyLine Disjoint Obstruction (3 thms)</text>
+  <text x="32" y="86" fill="#e2e8f0" font-family="monospace" font-size="11">Disjoint F G ∧ everyLine(F,G) ⟹ R₁ = S₁ = R₂ = S₂ = Univ</text>
+  <text x="32" y="108" fill="#94a3b8" font-family="monospace" font-size="10">Refutes HB #832 falsifier (GridBoxSupportObstruction.lean)</text>
+  <rect x="18" y="134" width="424" height="86" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="32" y="156" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="bold">2. Separate-Box Hierarchy (+24 thms, 408 guards)</text>
+  <text x="32" y="178" fill="#e2e8f0" font-family="monospace" font-size="11">Block A (4): auto hfS/hfR · Block B (8): W₁|∂f| + W₂|∂g|</text>
+  <text x="32" y="200" fill="#38bdf8" font-family="monospace" font-size="11">Block C (12): max(W₁,W₂)/W₂ via (F∪G)ᶜ ⊆ Gᶜ ⊆ R₂×S₂</text>
+  <rect x="18" y="230" width="424" height="74" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="32" y="252" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">3. 1-Layer Crossing: Product vs Cut-Product (25)</text>
+  <text x="32" y="274" fill="#e2e8f0" font-family="monospace" font-size="11">productGround: S ≤ log q·#cross ≤ log q·|∂A| (Δ≥1)</text>
+  <text x="32" y="292" fill="#fcd34d" font-family="monospace" font-size="11">Column-Bell SWAP: S = 2 log 2·#cross = log 2·|∂A|</text>
+</svg>
+
+---
+
 ### Heartbeat 832
 **2026-11-03 15:30 · session 1045 · Narrow-box 4-partition CMI, two/three-family complementary cuts (31 theorems), and 6 Codex gap/locality/Bell-layer packages (69 guards)**
 

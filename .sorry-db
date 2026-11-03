@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T16:04:31.112278",
+  "generated": "2026-11-03T16:52:58.384676",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 41,
-      "last_attempt": "2026-11-03T16:38:01.949719",
-      "last_attempt_notes": "[partial] Hypothesis-free left-family narrow-box 4-partition CMI + separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox & mixed properBox/everyLine MI/CMI (24 theorems in GridIsoperimetry.lean) + 6 Codex worker modules (28 theorems + 8 defs across PureMarginal, GridPureRegion, GridBellLayerEntropy, GridLayerEntropy, GridBoxSupportObstruction, GridSwapSharpness): Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions): PureMarginal.lean (4 thms), GridPureRegion.lean (4 thms + 2 defs), GridBellLayerEntropy.lean (4 thms), GridLayerEntropy.lean (6 thms + 2 defs), GridBoxSupportObstruction.lean (3 thms), GridSwapSharpness.lean (7 thms + 4 defs).",
+      "attempts": 42,
+      "last_attempt": "2026-11-03T16:48:51.306988",
+      "last_attempt_notes": "[partial] direct:separate-box-cmi-and-layer-entropy-integration: Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38537,6 +38537,14 @@
           "reason": "Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions): PureMarginal.lean (4 thms), GridPureRegion.lean (4 thms + 2 defs), GridBellLayerEntropy.lean (4 thms), GridLayerEntropy.lean (6 thms + 2 defs), GridBoxSupportObstruction.lean (3 thms), GridSwapSharpness.lean (7 thms + 4 defs).",
           "timestamp": "2026-11-03T16:38:01.949719",
           "lines_written": 1075
+        },
+        {
+          "session": 1046,
+          "strategy": "direct:separate-box-cmi-and-layer-entropy-integration",
+          "result": "partial",
+          "reason": "Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions).",
+          "timestamp": "2026-11-03T16:48:51.306988",
+          "lines_written": 1076
         }
       ],
       "proof_kind": "open",
@@ -38544,8 +38552,7 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ],
-      "last_attempt_session": 1046
+      ]
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_properBox",
+  "message": "Proved separate-box (R₁ × S₁, R₂ × S₂) dual-properBox mutual information and 4-partition CMI bounds with per-family slopes min(|S₁|, |R₁|) and min(|S₂|, |R₂|) even when R₁ ∪ R₂ = S₁ ∪ S₂ = Univ.",
+  "timestamp": "2026-11-03T23:36:42.788565+00:00",
+  "git_hash": "6c1b602f7",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two gardens in opposite corners of a yard together touch every row and column of the yard, yet each garden's water usage is still bounded by its own small corner width rather than the full yard width.",
+  "analogy_conf": 88,
+  "analogy_breaks": "One-sided mutual information drops -S(F ∪ G) ≤ 0; two-sided |I(F : G)| must also bound the union entropy pan.",
+  "event_id": "c08935fe-08ac-4ca8-adf9-797f0e289a5c",
+  "session_id": "1046",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

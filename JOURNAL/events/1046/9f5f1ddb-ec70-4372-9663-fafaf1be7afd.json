@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "uniform_area_law_unconditional",
+  "message": "Separate-box pan asymmetry in GridIsoperimetry.lean: while GridBoxSupportObstruction proves disjoint dual-everyLine anchors force R1=S1=R2=S2=univ, (i) one-sided I_Omega(F:G) and I_Omega(F:G|(F u G)^c) drop -S(F u G)<=0 so separate properBoxes (R1xS1, R2xS2) achieve min(|S1|,|R1|)+min(|S2|,|R2|) even when R1 u R2 = S1 u S2 = univ (e.g., {(0,0)} and {(1,1)} at L=2); and (ii) two-sided mixed properBox(R1xS1)/everyLine(R2xS2) bounds |I_Omega(F:G)| with max(min(|S1|,|R1|), min(|S2|,|R2|)) on F and purely min(|S2|,|R2|) on G because F u G is absorbed into R2xS2 on the negative pan.",
+  "timestamp": "2026-11-03T23:17:34.129799+00:00",
+  "git_hash": "86800a413",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When two disjoint regions live in opposite corners of a 2x2 grid, their combined bounding box covers the whole grid, but because mutual information subtracts the joint entropy, their separate 1x1 boxes bound their shared information independently; and in the mixed regime, the grid-spanning right region absorbs the left region on the negative pan so only the left region pays the max of the two box widths.",
+  "analogy_conf": 96,
+  "event_id": "9f5f1ddb-ec70-4372-9663-fafaf1be7afd",
+  "session_id": "1046",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

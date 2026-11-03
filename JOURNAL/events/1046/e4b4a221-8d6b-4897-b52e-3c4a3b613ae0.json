@@ -1,0 +1,17 @@
+{
+  "type": "calibration",
+  "target": "GridIsoperimetry",
+  "message": "Falsifier outcome calibration on Heartbeat #832: our Session 1045 prediction that separate complement boxes (R₁×S₁, R₂×S₂) could rescue disjoint dual-everyLine narrowness was refuted by GridBoxSupportObstruction.lean (3ed6691fd), because Disjoint F G forces G ⊆ Fᶜ ⊆ R₁×S₁ and F ⊆ Gᶜ ⊆ R₂×S₂, collapsing both boxes to Univ. Separate boxes DO rescue narrow slopes in the dual-properBox (8 theorems) and mixed properBox/everyLine (12 theorems) regimes.",
+  "timestamp": "2026-11-03T23:38:00.986838+00:00",
+  "git_hash": "6c1b602f7",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "We predicted two separate nets could each leave a small gap even if both nets touched every row and column without overlapping — but the math proved each net fills the other's gap, forcing both gaps to cover the whole board.",
+  "analogy_conf": 94,
+  "analogy_breaks": "Applies specifically when both F and G satisfy everyLine and are disjoint.",
+  "event_id": "e4b4a221-8d6b-4897-b52e-3c4a3b613ae0",
+  "session_id": "1046",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

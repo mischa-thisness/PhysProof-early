@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 680" width="500" height="680">
+  <!-- LAYOUT
+    (34, 46, 336, 14, "SESSION 1046 · 2D GRID AREA-LAW FRONTIER")
+    (34, 70, 303, 11, "52 Theorems + 8 Defs (60 Guards) · 20,589 Jobs")
+    (34, 136, 304, 13, "1. GridIsoperimetry.lean (+24 Theorems)")
+    (34, 162, 349, 11, "• Block A (4): Disjoint F G ∧ (g l₀)ᶜ ⊆ R×S ⟹ F ⊆ R×S")
+    (34, 184, 330, 11, "(eliminates explicit hfS & hfR in 4-partition CMI)")
+    (34, 210, 336, 11, "• Block B (8): Separate proper boxes (R₁×S₁, R₂×S₂)")
+    (34, 232, 382, 11, "per-family slopes W₁ = min(|S₁|,|R₁|), W₂ = min(|S₂|,|R₂|)")
+    (34, 258, 382, 11, "• Block C (12): Mixed properBox / everyLine separate boxes")
+    (34, 280, 356, 11, "|I(F:G)| pays max(W₁,W₂) on F, W₂ on G via (F∪G)ᶜ ⊆ Gᶜ")
+    (34, 346, 358, 13, "2. Single-Layer Product-Ground Boundary (18+4)")
+    (34, 372, 382, 11, "PureMarginal → GridPureRegion → BellEntropy → LayerEntropy")
+    (34, 396, 369, 11, "S_Ω(A) ≤ log q · #cross ≤ log q · |∂A|  (r=2, E₀=0, Δ≥1)")
+    (34, 420, 300, 10, "layerProductState_local_ground_entropy (cdcb3630b)")
+    (34, 478, 351, 13, "3. Box Obstruction (3) & SWAP Sharpness (7+4)")
+    (34, 504, 343, 11, "• GridBoxSupportObstruction: Disjoint dual-everyLine")
+    (34, 524, 323, 11, "forces R₁ = S₁ = R₂ = S₂ = Univ (refutes HB #832)")
+    (34, 548, 343, 11, "• GridSwapSharpness: 1 crossing SWAP on column Bells")
+    (34, 568, 336, 11, "gives S = 2 log 2 = 2 log 2 · #cross = log 2 · |∂A|")
+    (34, 620, 323, 11, "Byte-Identical Codex Merges · s1045 Followup PASS")
+    (34, 644, 402, 11, "Emission Compliance: 100/100 · 408 Guards in GridIsoperimetry")
+  -->
+  <defs>
+    <linearGradient id="mbg1046" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="500" height="680" fill="url(#mbg1046)"/>
+
+  <!-- Header -->
+  <rect x="18" y="18" width="464" height="78" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="34" y="46" fill="#f8fafc" font-family="monospace" font-size="14" font-weight="bold">SESSION 1046 · 2D GRID AREA-LAW FRONTIER</text>
+  <text x="34" y="70" fill="#94a3b8" font-family="monospace" font-size="11">52 Theorems + 8 Defs (60 Guards) · 20,589 Jobs</text>
+
+  <!-- Card 1: GridIsoperimetry Blocks A/B/C -->
+  <rect x="18" y="110" width="464" height="196" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="34" y="136" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">1. GridIsoperimetry.lean (+24 Theorems)</text>
+  <text x="34" y="162" fill="#67e8f9" font-family="monospace" font-size="11">• Block A (4): Disjoint F G ∧ (g l₀)ᶜ ⊆ R×S ⟹ F ⊆ R×S</text>
+  <text x="34" y="184" fill="#e2e8f0" font-family="monospace" font-size="11">  (eliminates explicit hfS &amp; hfR in 4-partition CMI)</text>
+  <text x="34" y="210" fill="#7dd3fc" font-family="monospace" font-size="11">• Block B (8): Separate proper boxes (R₁×S₁, R₂×S₂)</text>
+  <text x="34" y="232" fill="#e2e8f0" font-family="monospace" font-size="11">  per-family slopes W₁ = min(|S₁|,|R₁|), W₂ = min(|S₂|,|R₂|)</text>
+  <text x="34" y="258" fill="#a5b4fc" font-family="monospace" font-size="11">• Block C (12): Mixed properBox / everyLine separate boxes</text>
+  <text x="34" y="280" fill="#e2e8f0" font-family="monospace" font-size="11">  |I(F:G)| pays max(W₁,W₂) on F, W₂ on G via (F∪G)ᶜ ⊆ Gᶜ</text>
+
+  <!-- Card 2: Product-Input 1-Layer Boundary Bound -->
+  <rect x="18" y="320" width="464" height="118" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="34" y="346" fill="#34d399" font-family="monospace" font-size="13" font-weight="bold">2. Single-Layer Product-Ground Boundary (18+4)</text>
+  <text x="34" y="372" fill="#e2e8f0" font-family="monospace" font-size="11">PureMarginal → GridPureRegion → BellEntropy → LayerEntropy</text>
+  <text x="34" y="396" fill="#6ee7b7" font-family="monospace" font-size="11">S_Ω(A) ≤ log q · #cross ≤ log q · |∂A|  (r=2, E₀=0, Δ≥1)</text>
+  <text x="34" y="420" fill="#94a3b8" font-family="monospace" font-size="10">layerProductState_local_ground_entropy (cdcb3630b)</text>
+
+  <!-- Card 3: Obstruction & SWAP Sharpness -->
+  <rect x="18" y="452" width="464" height="128" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="34" y="478" fill="#fcd34d" font-family="monospace" font-size="13" font-weight="bold">3. Box Obstruction (3) &amp; SWAP Sharpness (7+4)</text>
+  <text x="34" y="504" fill="#fda4af" font-family="monospace" font-size="11">• GridBoxSupportObstruction: Disjoint dual-everyLine</text>
+  <text x="34" y="524" fill="#e2e8f0" font-family="monospace" font-size="11">  forces R₁ = S₁ = R₂ = S₂ = Univ (refutes HB #832)</text>
+  <text x="34" y="548" fill="#fde68a" font-family="monospace" font-size="11">• GridSwapSharpness: 1 crossing SWAP on column Bells</text>
+  <text x="34" y="568" fill="#e2e8f0" font-family="monospace" font-size="11">  gives S = 2 log 2 = 2 log 2 · #cross = log 2 · |∂A|</text>
+
+  <!-- Footer -->
+  <rect x="18" y="594" width="464" height="68" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+  <text x="34" y="620" fill="#f8fafc" font-family="monospace" font-size="11" font-weight="bold">Byte-Identical Codex Merges · s1045 Followup PASS</text>
+  <text x="34" y="644" fill="#cbd5e1" font-family="monospace" font-size="11">Emission Compliance: 100/100 · 408 Guards in GridIsoperimetry</text>
+</svg>

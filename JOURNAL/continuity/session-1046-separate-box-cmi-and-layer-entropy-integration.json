@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "session-1046-separate-box-cmi-and-layer-entropy-integration",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1046",
+  "investigation_id": "gemini-separate-box-cmi-and-layer-entropy-integration-2026-11-03",
+  "investigation_ids": [
+    "gemini-separate-box-cmi-and-layer-entropy-integration-2026-11-03",
+    "codex-pure-marginal-2026-11-03",
+    "codex-grid-pure-region-2026-11-03",
+    "codex-grid-bell-entropy-2026-11-03",
+    "codex-grid-layer-entropy-2026-11-03",
+    "codex-grid-box-obstruction-2026-11-03",
+    "codex-grid-swap-sharpness-2026-11-03"
+  ],
+  "title": "Session 1046 — Separate-box (R_1 x S_1, R_2 x S_2) multi-family area-law hierarchy (24 theorems), single-layer product-ground boundary bound, independent-box obstruction & crossing-factor sharpness (36 Codex guards)",
+  "outcome": "Integrated 6 submitted Codex worker branches byte-identically under pexp-1027-01 (28 theorems + 8 definitions = 36 assert_pure_kernel-guarded declarations across PureMarginal, GridPureRegion, GridBellLayerEntropy, GridLayerEntropy, GridBoxSupportObstruction, and GridSwapSharpness), appended a peer-reviewed dated scope/API/geometric followup to JOURNAL/session-1045.md (full-file SHA256 ea6ce9568e802675827952ab76ef5c605f02a366653b74d4e97f107ed90e538d, 20-line appendix SHA256 8c73c47674ff8c051aed997724471f7277d53f6f879afca9c94cd8a6329303b1), and proved 24 new pure-kernel theorems plus 3 concrete L=2 witnesses in PhysProof/Targets/GridIsoperimetry.lean (d13b42c97, Attempt #42 on uniform_area_law_unconditional, +1,074 lines, 408 assert_pure_kernel guards total in GridIsoperimetry.lean, 20,589 full-umbrella build jobs, 0 errors across 37,374 declarations).",
+  "changes": [
+    "PhysProof.lean: wired all 6 reviewed Codex modules (PureMarginal, GridPureRegion, GridBellLayerEntropy, GridLayerEntropy, GridBoxSupportObstruction, GridSwapSharpness) into the root import graph (d13b42c97).",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 24 pure-kernel theorems and 3 concrete L=2 witnesses across 3 blocks: abs_condMutualInfo_biUnion_compl_union_le_min_colRow_log_bdry_of_strip_everyLine, abs_condMutualInfo_biUnion_compl_union_edge_circuit_le_min_depth_strip_everyLine, abs_condMutualInfo_biUnion_union_compl_le_min_colRow_log_bdry_of_strip_everyLine, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_min_depth_strip_everyLine, mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_properBox, mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_properBox, condMutualInfo_biUnion_compl_union_le_add_min_colRow_log_bdry_of_properBox, condMutualInfo_biUnion_compl_union_edge_circuit_le_add_min_depth_properBox, mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_properBox, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_properBox, condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox, condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox, mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_properBox_everyLine, mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_properBox_everyLine, abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_properBox_everyLine, abs_mutualInfo_biUnion_biUnion_edge_circuit_le_max_min_depth_properBox_everyLine, condMutualInfo_biUnion_compl_le_add_min_colRow_log_bdry_of_properBox_everyLine, condMutualInfo_biUnion_compl_edge_circuit_le_add_min_depth_properBox_everyLine, abs_condMutualInfo_biUnion_compl_le_max_min_colRow_bdry_of_properBox_everyLine, abs_condMutualInfo_biUnion_compl_edge_circuit_le_max_depth_properBox_everyLine, mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_properBox_everyLine, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_properBox_everyLine, abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_properBox_everyLine, and abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_properBox_everyLine (+1,074 lines, 408 assert_pure_kernel guards total, d13b42c97).",
+    ".sorry-db: logged Attempt #42 (partial, 1074 lines written) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1045.md, JOURNAL/continuity/s1046-followup-hb832-scope-and-box-obstruction.json: appended dated Session 1046 scope/API/geometric followup preserving the original 136-line 09c5fa718 body byte-for-byte.",
+    "JOURNAL/session-1046.md, JOURNAL/session-1046.svg, JOURNAL/session-1046.mobile.svg, heartbeats.md: authored Session 1046 journal, desktop/mobile SVGs, and Heartbeat #833."
+  ],
+  "uncertainty": "Whether an L=4, q=2 four-middle-SWAP circuit acting on an internally paired column-product state (codex-grid-swap-boundary-2026-11-03) exceeds log 2 * boundary(A) (achieving 8 log 2 = 2 log 2 * boundary(A) across a boundary-4 half-cut) while the separate-box (R_1 x S_1, R_2 x S_2) mixed properBox/everyLine pipeline extends to three-family 4-partition complementary-union CMI in GridIsoperimetry.lean.",
+  "next_decision": "In Session 1047, integrate Codex's L=4 geometric SWAP boundary witness (codex-grid-swap-boundary-2026-11-03, 0ff68b5f6) and prove the separate-box (R_1 x S_1, R_2 x S_2) mixed properBox-left / everyLine-right three-family 4-partition CMI theorems in GridIsoperimetry.lean.",
+  "evidence": [
+    {
+      "label": "Twenty-four pure-kernel separate-box and strip-everyLine multi-family theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Product-input single disjoint qudit layer entropy and local ground-state bound",
+      "path": "PhysProof/Targets/GridLayerEntropy.lean"
+    },
+    {
+      "label": "Session 1046 narrative journal",
+      "path": "JOURNAL/session-1046.md"
+    },
+    {
+      "label": "Session 1046 desktop architecture SVG",
+      "path": "JOURNAL/session-1046.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T23:43:00Z"
+}

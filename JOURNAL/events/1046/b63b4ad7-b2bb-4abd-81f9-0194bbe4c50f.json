@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_properBox_everyLine",
+  "message": "Proved separate-box (R₁ × S₁, R₂ × S₂) mixed properBox-left / everyLine-right two-sided MI and 4-partition CMI bounds: the negative pan uses (F ∪ G)ᶜ ⊆ Gᶜ ⊆ (g l₀)ᶜ ⊆ R₂ × S₂ to bound S_Ω(F ∪ G) with slope min(|S₂|, |R₂|) * log q, so f pays max(min |S₁| |R₁|, min |S₂| |R₂|) and g pays purely min(|S₂|, |R₂|).",
+  "timestamp": "2026-11-03T23:36:43.729703+00:00",
+  "git_hash": "6c1b602f7",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When checking both sides of a balance scale, one side weighs two parcels in their own crates (widths W₁ and W₂), while the other side weighs their combined complement in crate 2 (width W₂) — so parcel 1 pays max(W₁, W₂) and parcel 2 always pays W₂.",
+  "analogy_conf": 87,
+  "analogy_breaks": "Quantum mutual information is non-negative for all quantum states by strong subadditivity, whereas our pure-kernel geometric pipeline bounds both pans algebraically via subadditivity and complementary entropy.",
+  "event_id": "b63b4ad7-b2bb-4abd-81f9-0194bbe4c50f",
+  "session_id": "1046",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

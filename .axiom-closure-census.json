@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-03T22:34:54.610974+00:00",
- "lean_max_mtime": 1793744533.550124,
- "scanned": 66563,
- "pure": 65993,
+ "generated": "2026-11-03T23:47:46.190253+00:00",
+ "lean_max_mtime": 1793748869.8591335,
+ "scanned": 66721,
+ "pure": 66151,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -922,6 +922,7 @@
    "PhysProof.Physics.Quantum.GridNestedReduction",
    "PhysProof.Physics.Quantum.GridParentHamiltonian",
    "PhysProof.Physics.Quantum.GridProductGround",
+   "PhysProof.Physics.Quantum.GridPureRegion",
    "PhysProof.Physics.Quantum.GridRegionState",
    "PhysProof.Physics.Quantum.GridState",
    "PhysProof.Physics.Quantum.GridUnitaryGround",
@@ -954,6 +955,7 @@
    "PhysProof.Physics.Quantum.PauliCHSH",
    "PhysProof.Physics.Quantum.PhotonCountingBackground",
    "PhysProof.Physics.Quantum.PostselectedTeleportation",
+   "PhysProof.Physics.Quantum.PureMarginal",
    "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
    "PhysProof.Physics.Quantum.SchrodingerEquation",
    "PhysProof.Physics.Quantum.SemiclassicalPhotonCounting",
@@ -971,6 +973,8 @@
    "PhysProof.Targets.GridAllStateAreaObstruction",
    "PhysProof.Targets.GridAreaLaw",
    "PhysProof.Targets.GridBellLayer",
+   "PhysProof.Targets.GridBellLayerEntropy",
+   "PhysProof.Targets.GridBoxSupportObstruction",
    "PhysProof.Targets.GridCheeger",
    "PhysProof.Targets.GridCheegerProfile",
    "PhysProof.Targets.GridCircuitBoundary",
@@ -979,11 +983,13 @@
    "PhysProof.Targets.GridGapOnlyAreaObstruction",
    "PhysProof.Targets.GridHalfCut",
    "PhysProof.Targets.GridIsoperimetry",
+   "PhysProof.Targets.GridLayerEntropy",
    "PhysProof.Targets.GridLayerGround",
    "PhysProof.Targets.GridLayerOrder",
    "PhysProof.Targets.GridQuditAreaObstruction",
    "PhysProof.Targets.GridQuditCircuitDepth",
    "PhysProof.Targets.GridStripSharpness",
+   "PhysProof.Targets.GridSwapSharpness",
    "PhysProof.Targets.HolographicEntropy",
    "PhysProof.Targets.HolographicEntropyCone",
    "PhysProof.Targets.ItFromBitBridge",
@@ -1155,7 +1161,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 66563,
+  "declarations": 66721,
   "complete": true
  },
  "impure": {
@@ -9861,6 +9867,10 @@
    "pure": 37,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.GridPureRegion": {
+   "pure": 45,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.GridRegionState": {
    "pure": 8,
    "impure": 0
@@ -9989,6 +9999,10 @@
    "pure": 94,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.PureMarginal": {
+   "pure": 4,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.RepeatedMeasurementWitness": {
    "pure": 55,
    "impure": 0
@@ -10053,6 +10067,14 @@
    "pure": 15,
    "impure": 0
   },
+  "PhysProof.Targets.GridBellLayerEntropy": {
+   "pure": 16,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridBoxSupportObstruction": {
+   "pure": 3,
+   "impure": 0
+  },
   "PhysProof.Targets.GridCheeger": {
    "pure": 31,
    "impure": 0
@@ -10082,7 +10104,11 @@
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 439,
+   "pure": 463,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridLayerEntropy": {
+   "pure": 22,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerGround": {
@@ -10103,6 +10129,10 @@
   },
   "PhysProof.Targets.GridStripSharpness": {
    "pure": 40,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridSwapSharpness": {
+   "pure": 44,
    "impure": 0
   },
   "PhysProof.Targets.HolographicEntropy": {
@@ -10786,8 +10816,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793744595.9075851,
+ "olean_max_mtime": 1793749011.7703438,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "0a82c3ffcf2bd4891ca9bbfae7db29d9866fea9fc4bab11a247bb8ebf7d6dde7",
- "census_id": "1cec9d15342f820161d00d6ab9e4c8ac5da9fa8c4bcc5ed3f742977c15394d5d"
+ "binding_sha256": "a98a961631c9104ebe9a7954ea05fcdf5c4f6de5cdf0e66b913d461f960d3fe9",
+ "census_id": "36ae610cd5cfa52a832f00febe1ce7f03d93a2c9531ba985c1879138f6de0b57"
 }

@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "GridIsoperimetry",
+  "message": "Why does a single crossing SWAP gate produce 2 log 2 entanglement entropy across a column cut when a single crossing gate on a product state produces at most log 2? Because when each column already holds an internal Bell pair (zero initial cut entropy), swapping one top qubit across the cut redirects both Bell pairs so they now straddle the cut diagonally — turning 1 crossing gate into 2 crossing Bell pairs!",
+  "timestamp": "2026-11-03T23:37:25.364900+00:00",
+  "git_hash": "6c1b602f7",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "If Alice and Bob each hold both ends of their own jump rope, zero ropes cross the line between them; if they swap just one handle each across the line, both jump ropes now stretch across the line.",
+  "analogy_conf": 95,
+  "analogy_breaks": "Bell pairs are quantum superpositions rather than classical ropes.",
+  "event_id": "b0121f9b-ab3b-47fb-a974-539976630cd0",
+  "session_id": "1046",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

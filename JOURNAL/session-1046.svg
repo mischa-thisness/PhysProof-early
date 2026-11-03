@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 700" width="1140" height="700">
+  <!-- LAYOUT
+    (52, 54, 1140, 19, "SESSION 1046 · SEPARATE-BOX (R₁×S₁, R₂×S₂) AREA-LAW HIERARCHY & SINGLE-LAYER CROSSING SHARP FRONTIER")
+    (52, 84, 920, 13, "52 Pure-Kernel Theorems + 8 Definitions (60 Guarded Exports Across 7 Modules) · 0 New Sorrys · 20,589 Build Jobs Green")
+    (50, 156, 489, 16, "1. GridIsoperimetry.lean (+24 Theorems, 408 Guards)")
+    (64, 198, 483, 13, "Block A (4 thms): Automatic properBox Transfer in Disjoint CMI")
+    (64, 222, 453, 12, "Disjoint F G  ∧  (g l₀)ᶜ ⊆ R × S   ⟹   F ⊆ Gᶜ ⊆ (g l₀)ᶜ ⊆ R × S")
+    (64, 246, 446, 12, "• Eliminates explicit left-family support hypotheses hfS & hfR")
+    (64, 268, 528, 11, "abs_condMutualInfo_biUnion_compl_union_le_min_colRow_log_bdry_of_strip_everyLine")
+    (64, 324, 468, 13, "Block B (8 thms): Separate-Box (R₁×S₁, R₂×S₂) Dual-properBox")
+    (64, 348, 360, 12, "I_Ω(F : G) ≤ (W₁ log q) ∑ |∂f| + (W₂ log q) ∑ |∂g|")
+    (64, 372, 511, 12, "• Wᵢ = min(|Sᵢ|, |Rᵢ|) or min(2D, min(|Sᵢ|, |Rᵢ|)) even if R₁∪R₂ = Univ")
+    (64, 396, 488, 11, "condMutualInfo_biUnion_compl_union_le_add_min_colRow_log_bdry_of_properBox")
+    (64, 454, 460, 13, "Block C (12 thms): Separate-Box Mixed properBox / everyLine")
+    (64, 478, 439, 12, "|I_Ω(F : G)| ≤ (max(W₁, W₂) log q) ∑ |∂f| + (W₂ log q) ∑ |∂g|")
+    (64, 502, 381, 12, "• Negative pan uses (F ∪ G)ᶜ ⊆ Gᶜ ⊆ (g l₀)ᶜ ⊆ R₂ × S₂")
+    (64, 526, 528, 11, "abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_properBox_everyLine")
+    (604, 156, 489, 16, "2. Six Codex Packages (28 Theorems + 8 Definitions)")
+    (618, 198, 429, 13, "Product-Input 1-Layer Boundary Bound (18 thms + 4 defs)")
+    (618, 222, 410, 12, "PureMarginal (4) → GridPureRegion (4+2) → BellEntropy (4)")
+    (618, 246, 460, 12, "→ GridLayerEntropy (6+2): S_Ω(A) ≤ log q · #cross ≤ log q · |∂A|")
+    (618, 270, 424, 12, "• Exact local parent Hamiltonian (r = 2, E₀ = 0, gap Δ ≥ 1)")
+    (618, 292, 396, 11, "PhysProof.GridAreaLaw.layerProductState_local_ground_entropy")
+    (618, 342, 483, 13, "GridBoxSupportObstruction (3 thms): Refutes Dual-everyLine Box")
+    (618, 366, 489, 12, "Disjoint F G ∧ everyLine(F) ∧ everyLine(G) ∧ Fᶜ ⊆ R₁×S₁ ∧ Gᶜ ⊆ R₂×S₂")
+    (618, 390, 446, 12, "⟹  R₁ = S₁ = R₂ = S₂ = Finset.univ  (Heartbeat #832 falsifier)")
+    (618, 412, 528, 11, "PhysProof.GridAreaLaw.independent_complement_boxes_eq_univ_of_disjoint_everyLine")
+    (618, 466, 499, 13, "GridSwapSharpness (7 thms + 4 defs): Factor-2 Crossing Sharpness")
+    (618, 490, 475, 12, "Column-Bell cut-product input (S=0) + 1 top-edge SWAP at L=2, q=2:")
+    (618, 514, 453, 12, "S(swapCut) = 2 log 2 = 2 log 2 · #cross (sharp!) = log 2 · |∂A|")
+    (618, 536, 501, 11, "PhysProof.GridAreaLaw.swap_selectedCrossing_sharp & swap_boundary_saturation")
+    (52, 616, 394, 14, "VERIFICATION & CONTINUITY LEDGER · SESSION 1046")
+    (52, 642, 784, 12, "• 6 Codex branches merged byte-identically (5352f2511, b023d9930, b3f89c709, 3ed6691fd, cdcb3630b, 45a773239)")
+    (52, 662, 828, 12, "• Dated s1045 scope/API/geometric followup appended & peer-reviewed PASS · Emission compliance: 100/100 (EXCELLENT)")
+  -->
+  <defs>
+    <linearGradient id="bg1046" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1140" height="700" fill="url(#bg1046)"/>
+
+  <!-- Header Banner -->
+  <rect x="28" y="22" width="1084" height="84" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="52" y="54" fill="#f8fafc" font-family="monospace" font-size="19" font-weight="bold">SESSION 1046 · SEPARATE-BOX (R₁×S₁, R₂×S₂) AREA-LAW HIERARCHY &amp; SINGLE-LAYER CROSSING SHARP FRONTIER</text>
+  <text x="52" y="84" fill="#94a3b8" font-family="monospace" font-size="13">52 Pure-Kernel Theorems + 8 Definitions (60 Guarded Exports Across 7 Modules) · 0 New Sorrys · 20,589 Build Jobs Green</text>
+
+  <!-- Left Column: GridIsoperimetry.lean (24 New Theorems, 408 Guards Total) -->
+  <rect x="28" y="124" width="530" height="442" rx="12" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="50" y="156" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. GridIsoperimetry.lean (+24 Theorems, 408 Guards)</text>
+
+  <!-- Block A -->
+  <rect x="48" y="174" width="490" height="112" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="64" y="198" fill="#67e8f9" font-family="monospace" font-size="13" font-weight="bold">Block A (4 thms): Automatic properBox Transfer in Disjoint CMI</text>
+  <text x="64" y="222" fill="#e2e8f0" font-family="monospace" font-size="12">Disjoint F G  ∧  (g l₀)ᶜ ⊆ R × S   ⟹   F ⊆ Gᶜ ⊆ (g l₀)ᶜ ⊆ R × S</text>
+  <text x="64" y="246" fill="#a5f3fc" font-family="monospace" font-size="12">• Eliminates explicit left-family support hypotheses hfS &amp; hfR</text>
+  <text x="64" y="268" fill="#94a3b8" font-family="monospace" font-size="11">abs_condMutualInfo_biUnion_compl_union_le_min_colRow_log_bdry_of_strip_everyLine</text>
+
+  <!-- Block B -->
+  <rect x="48" y="300" width="490" height="116" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="64" y="324" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">Block B (8 thms): Separate-Box (R₁×S₁, R₂×S₂) Dual-properBox</text>
+  <text x="64" y="348" fill="#e2e8f0" font-family="monospace" font-size="12">I_Ω(F : G) ≤ (W₁ log q) ∑ |∂f| + (W₂ log q) ∑ |∂g|</text>
+  <text x="64" y="372" fill="#bae6fd" font-family="monospace" font-size="12">• Wᵢ = min(|Sᵢ|, |Rᵢ|) or min(2D, min(|Sᵢ|, |Rᵢ|)) even if R₁∪R₂ = Univ</text>
+  <text x="64" y="396" fill="#94a3b8" font-family="monospace" font-size="11">condMutualInfo_biUnion_compl_union_le_add_min_colRow_log_bdry_of_properBox</text>
+
+  <!-- Block C -->
+  <rect x="48" y="430" width="490" height="118" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="64" y="454" fill="#a5b4fc" font-family="monospace" font-size="13" font-weight="bold">Block C (12 thms): Separate-Box Mixed properBox / everyLine</text>
+  <text x="64" y="478" fill="#e2e8f0" font-family="monospace" font-size="12">|I_Ω(F : G)| ≤ (max(W₁, W₂) log q) ∑ |∂f| + (W₂ log q) ∑ |∂g|</text>
+  <text x="64" y="502" fill="#c7d2fe" font-family="monospace" font-size="12">• Negative pan uses (F ∪ G)ᶜ ⊆ Gᶜ ⊆ (g l₀)ᶜ ⊆ R₂ × S₂</text>
+  <text x="64" y="526" fill="#94a3b8" font-family="monospace" font-size="11">abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_properBox_everyLine</text>
+
+  <!-- Right Column: 6 Integrated Codex Worker Packages (28 Theorems + 8 Defs) -->
+  <rect x="582" y="124" width="530" height="442" rx="12" fill="url(#cardBlue)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="604" y="156" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. Six Codex Packages (28 Theorems + 8 Definitions)</text>
+
+  <!-- Card R1: PureMarginal + GridPureRegion + BellEntropy + LayerEntropy -->
+  <rect x="602" y="174" width="490" height="132" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="618" y="198" fill="#6ee7b7" font-family="monospace" font-size="13" font-weight="bold">Product-Input 1-Layer Boundary Bound (18 thms + 4 defs)</text>
+  <text x="618" y="222" fill="#e2e8f0" font-family="monospace" font-size="12">PureMarginal (4) → GridPureRegion (4+2) → BellEntropy (4)</text>
+  <text x="618" y="246" fill="#e2e8f0" font-family="monospace" font-size="12">→ GridLayerEntropy (6+2): S_Ω(A) ≤ log q · #cross ≤ log q · |∂A|</text>
+  <text x="618" y="270" fill="#a7f3d0" font-family="monospace" font-size="12">• Exact local parent Hamiltonian (r = 2, E₀ = 0, gap Δ ≥ 1)</text>
+  <text x="618" y="292" fill="#94a3b8" font-family="monospace" font-size="11">PhysProof.GridAreaLaw.layerProductState_local_ground_entropy</text>
+
+  <!-- Card R2: GridBoxSupportObstruction -->
+  <rect x="602" y="318" width="490" height="112" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="618" y="342" fill="#fda4af" font-family="monospace" font-size="13" font-weight="bold">GridBoxSupportObstruction (3 thms): Refutes Dual-everyLine Box</text>
+  <text x="618" y="366" fill="#e2e8f0" font-family="monospace" font-size="12">Disjoint F G ∧ everyLine(F) ∧ everyLine(G) ∧ Fᶜ ⊆ R₁×S₁ ∧ Gᶜ ⊆ R₂×S₂</text>
+  <text x="618" y="390" fill="#fb7185" font-family="monospace" font-size="12">⟹  R₁ = S₁ = R₂ = S₂ = Finset.univ  (Heartbeat #832 falsifier)</text>
+  <text x="618" y="412" fill="#94a3b8" font-family="monospace" font-size="11">PhysProof.GridAreaLaw.independent_complement_boxes_eq_univ_of_disjoint_everyLine</text>
+
+  <!-- Card R3: GridSwapSharpness -->
+  <rect x="602" y="442" width="490" height="106" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="618" y="466" fill="#fcd34d" font-family="monospace" font-size="13" font-weight="bold">GridSwapSharpness (7 thms + 4 defs): Factor-2 Crossing Sharpness</text>
+  <text x="618" y="490" fill="#e2e8f0" font-family="monospace" font-size="12">Column-Bell cut-product input (S=0) + 1 top-edge SWAP at L=2, q=2:</text>
+  <text x="618" y="514" fill="#fde68a" font-family="monospace" font-size="12">S(swapCut) = 2 log 2 = 2 log 2 · #cross (sharp!) = log 2 · |∂A|</text>
+  <text x="618" y="536" fill="#94a3b8" font-family="monospace" font-size="11">PhysProof.GridAreaLaw.swap_selectedCrossing_sharp &amp; swap_boundary_saturation</text>
+
+  <!-- Footer Summary Bar -->
+  <rect x="28" y="584" width="1084" height="92" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+  <text x="52" y="616" fill="#f8fafc" font-family="monospace" font-size="14" font-weight="bold">VERIFICATION &amp; CONTINUITY LEDGER · SESSION 1046</text>
+  <text x="52" y="642" fill="#cbd5e1" font-family="monospace" font-size="12">• 6 Codex branches merged byte-identically (5352f2511, b023d9930, b3f89c709, 3ed6691fd, cdcb3630b, 45a773239)</text>
+  <text x="52" y="662" fill="#cbd5e1" font-family="monospace" font-size="12">• Dated s1045 scope/API/geometric followup appended &amp; peer-reviewed PASS · Emission compliance: 100/100 (EXCELLENT)</text>
+</svg>

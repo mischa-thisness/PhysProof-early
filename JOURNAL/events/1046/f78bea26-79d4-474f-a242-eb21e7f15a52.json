@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "independent_complement_boxes_eq_univ_of_disjoint_everyLine",
+  "message": "Integrated Codex module GridBoxSupportObstruction.lean (3ed6691fd): if disjoint families F and G both meet every row and column, then any complement boxes Fᶜ ⊆ R₁ × S₁ and Gᶜ ⊆ R₂ × S₂ are forced to satisfy R₁ = S₁ = R₂ = S₂ = Univ.",
+  "timestamp": "2026-11-03T23:36:45.732471+00:00",
+  "git_hash": "6c1b602f7",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "If two non-overlapping teams each place at least one player in every row and every column of a chessboard, then each team's players lie in the other team's empty squares — so neither team's empty squares can be confined to a sub-board.",
+  "analogy_conf": 94,
+  "analogy_breaks": "Requires disjointness of F and G; overlapping dual-everyLine families can share a proper complement box.",
+  "event_id": "f78bea26-79d4-474f-a242-eb21e7f15a52",
+  "session_id": "1046",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
