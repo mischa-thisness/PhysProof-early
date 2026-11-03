@@ -1,0 +1,16 @@
+{
+  "type": "connection",
+  "target": "PhysProof/Targets/GridCircuitDepthLowerBound.lean",
+  "message": "Bridging kinematic upper bounds (GridIsoperimetry) with kinematic lower-bound obstructions (GridAllStateAreaObstruction, GridCircuitDepthLowerBound): together they bracket all-state entanglement on the L x L grid—upper-bounded by (log q / 2) |dA|^2 globally and (min(|S|,|R|) log q) |dA| under 2D strip dichotomy, and lower-bounded by exact (log 2 / 2) |dA|^2 saturation on halfGrid n requiring >= n^2 crossing gates",
+  "timestamp": "2026-11-03T16:54:07.429574+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Upper bounds and lower-bound counterexamples act like the ceiling and floor of a structural load test: GridIsoperimetry proves that no quantum state can ever exceed (log q / 2) * |dA|^2 entanglement across a cut, while GridAllStateAreaObstruction and GridCircuitDepthLowerBound exhibit an explicit half-grid state that touches that exact ceiling and therefore cannot be prepared by any shallow local quantum circuit.",
+  "analogy_conf": 95,
+  "event_id": "60dba010-fb65-40cc-8a17-8f2fdfec04a6",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

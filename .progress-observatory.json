@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T15:52:41.195922+00:00",
-  "source_revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+  "generated_at": "2026-11-03T16:41:18.753383+00:00",
+  "source_revision": "bb6ab8edce4fe424410d94844f24aa230dfc6e0a",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1037-symmetric-tripartite-information-strip-bounds",
-        "session_id": "1037",
-        "title": "Session 1037 — Twelve pure-kernel three-region union-entropy and symmetric factor-of-2 tripartite-information strip bounds in GridIsoperimetry.lean",
-        "outcome": "Confirmed Heartbeat #823's hypothesis and extended it to one-sided mixed-dichotomy bounds: by splitting tripartiteInformation_eq_vonNeumannEntropy into its four positive entropies P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and three subtracted pairwise-union entropies N = S(A u B)+S(A u C)+S(B u C) >= 0 via vonNeumannEntropy_nonneg, and bounding S(A u B u C) <= (|S| log q)(|dA|+|dB|+|dC|) in both proper-strip and percolating-right regimes, proved 12 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean that sharpen Session 1036's asymmetric (3, 2, 2) perimeter weights to the symmetric factor-of-2 bound 2(|S| log q)(|dA| + |dB| + |dC|) across mixed-dichotomy one-sided, proper-strip two-sided, and percolating-strip two-sided regimes (117972eaf, Attempt #32 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,907 declarations, 209 assert_pure_kernel guards).",
+        "id": "session-1038-rectangular-box-entropy-cmi-and-tripartite-bounds",
+        "session_id": "1038",
+        "title": "Session 1038 — Fourteen pure-kernel 2D rectangular-box min(|S|,|R|) volume, entropy, CMI, and symmetric 2x tripartite-information bounds in GridIsoperimetry.lean",
+        "outcome": "Confirmed Heartbeat #824's hypothesis across the full single-region, bipartite, and tripartite entropic hierarchy: by splitting on le_total (S.card : ℝ) (R.card : ℝ) and rewriting min (S.card : ℝ) (R.card : ℝ) via min_eq_left / min_eq_right to dispatch directly to the column-strip (S) and row-strip (R) bounds, proved 14 pure-kernel 2D rectangular-box min(|S|,|R|) theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean covering volume |A|, single-region entropy S(A), union entropy S(A u B), conditional entropy |S(A | B)|, mutual information |I(A : B)|, three-region union entropy S(A u B u C), conditional mutual information |I(A : B | C)|, and symmetric 2x tripartite information |I3(A : B : C)| across both proper-box (A, B, C subset R x S) and percolating-complement-box (everyLine: B^c, C^c subset R x S) regimes (ab98c1728, Attempt #33 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,921 declarations, 223 assert_pure_kernel guards).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-03T05:43:30Z",
-        "record_path": "JOURNAL/continuity/session-1037-symmetric-tripartite-information-strip-bounds.json",
-        "investigation_id": "gemini-symmetric-tripartite-information-strip-bounds-2026-11-02",
+        "recorded_at": "2026-11-03T16:02:30Z",
+        "record_path": "JOURNAL/continuity/session-1038-rectangular-box-entropy-cmi-and-tripartite-bounds.json",
+        "investigation_id": "gemini-rectangular-box-entropy-cmi-and-tripartite-bounds-2026-11-03",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1037",
+    "latest_session": "1038",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+      "to_revision": "bb6ab8edce4fe424410d94844f24aa230dfc6e0a",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+          "to_revision": "bb6ab8edce4fe424410d94844f24aa230dfc6e0a",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+      "revision": "bb6ab8edce4fe424410d94844f24aa230dfc6e0a",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "af80e52e7bbef14ed42c8bf76f011d55ac995efb9c5e7ac2b8e90a2d38136cca"
+      "fingerprint": "eeee82ba063168b40359c048f86fd8fb18d5a939a141a0b9be9f6677b8e8c5ab"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current bdb50564b9bb).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 45946c84bcbe).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "bdb50564b9bbc484fc64b57acabbb78c4435a9bfdb26be50207f3e537be593ee"
+      "current_fingerprint": "45946c84bcbe4d036ff33dc49890366f77eadf59f1a6202e8c6381b993aaff49"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-03T05:41:44.312224+00:00",
+      "recorded_at": "2026-11-03T16:00:03.099955+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1601,7 +1601,7 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15742
+      "excluded_unresolved_consumers": 15756
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1681,
+    "review_lag_commits": 1684,
     "fingerprints": {
-      "lean_sources": "af80e52e7bbef14ed42c8bf76f011d55ac995efb9c5e7ac2b8e90a2d38136cca",
-      "census": "b1279cb6e866134b16f059f05ba7d92ad0fe76f62754455b8de1c9ba28690a1e",
+      "lean_sources": "eeee82ba063168b40359c048f86fd8fb18d5a939a141a0b9be9f6677b8e8c5ab",
+      "census": "4dcb108af9e542c0b7c50b65c8850bd02d93a1946465fc17fe3ee1fc2bb1f4d4",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

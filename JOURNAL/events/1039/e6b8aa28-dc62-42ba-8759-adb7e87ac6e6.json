@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridCircuitDepthLowerBound.lean",
+  "message": "Why does preparing the maximally entangled half-grid state on a 2n x 2n qubit grid require nearest-neighbor circuit depth >= n/2 = L/4? Each parallel layer of disjoint-support edge gates can touch at most 2n crossing edges, and each crossing gate increases cut entropy by at most 2 log 2, so d layers generate at most 4n d log 2 entropy against the target's 2n^2 log 2",
+  "timestamp": "2026-11-03T16:56:39.887201+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Imagine digging irrigation channels across a border of length 2n between two fields of 2n^2 plots each. Each work shift (one circuit layer) can dig at most one pipe across each of the 2n border segments, carrying at most 2 units of water per pipe (4n units per shift). Filling all 2n^2 plots therefore requires at least 2n^2 / (4n) = n/2 work shifts, i.e., circuit depth at least L/4.",
+  "analogy_conf": 97,
+  "event_id": "e6b8aa28-dc62-42ba-8759-adb7e87ac6e6",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "IndependentBoxDichotomyDispatch: for two-region asymmetric bounds such as I(A:B) <= (min(|SA|,|RA|) log q)|dA| + (min(|SB|,|RB|) log q)|dB|, applying vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy separately to A on (SA, RA) and B on (SB, RB) avoids a 4-way (|SA|<=|RA|) x (|SB|<=|RB|) case split, because each region's min(|S|,|R|) is already packaged in its single-region theorem",
+  "timestamp": "2026-11-03T16:54:08.024072+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of comparing the aspect ratios of region A's bounding box and region B's bounding box in four separate combinations (wide-wide, wide-tall, tall-wide, tall-tall), packaging the min(width, height) bottleneck inside the single-region entropy theorem lets us add A's bottleneck and B's bottleneck in a single linear-arithmetic step.",
+  "analogy_conf": 96,
+  "event_id": "551b7a35-16e1-4ad6-8b19-bfe7385d8f04",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

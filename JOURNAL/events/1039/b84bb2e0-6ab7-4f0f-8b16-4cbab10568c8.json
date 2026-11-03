@@ -1,0 +1,16 @@
+{
+  "type": "surprise",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "In neg_conditionalEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy, the lower bound -S(A | B) <= (min(|S|, |R|) log q) |dB| requires the 2D strip dichotomy ONLY on the conditioning region B and zero geometric hypotheses on A, because -S(A | B) = S(B) - S(A u B) <= S(B) drops S(A u B) >= 0 unconditionally",
+  "timestamp": "2026-11-03T16:56:41.168386+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "How much knowing region B can reduce our uncertainty about region A (or how negative the conditional quantum entropy S(A|B) can get) is limited purely by the size of region B's own bottleneck min(|S|,|R|) * |dB|, regardless of how wild, fragmented, or volume-filling region A is.",
+  "analogy_conf": 95,
+  "event_id": "b84bb2e0-6ab7-4f0f-8b16-4cbab10568c8",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

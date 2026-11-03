@@ -1,0 +1,16 @@
+{
+  "type": "calibration",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Heartbeat #825 falsifier tested and NOT triggered: cross-typed regions (e.g., proper in columns S while percolating across rows R) satisfy both the column-strip dichotomy on S and the row-strip dichotomy on R independently, so all 12 mixed-dichotomy 2D rectangular-box theorems hold without needing coupled 2D regime hypotheses",
+  "timestamp": "2026-11-03T16:56:39.198469+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "We tested whether a region that is 'small' horizontally (inside S) but 'large' vertically (spanning every column so its missing complement sits in R) breaks the 2D min(|S|, |R|) bound. It does not: because the narrower of |S| and |R| is chosen first, only the vertical-strip theorem is invoked when |S| <= |R| and only the horizontal-strip theorem is invoked when |R| <= |S|.",
+  "analogy_conf": 96,
+  "event_id": "04aaee24-e6e4-4eda-a6ea-07eb51c1b102",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

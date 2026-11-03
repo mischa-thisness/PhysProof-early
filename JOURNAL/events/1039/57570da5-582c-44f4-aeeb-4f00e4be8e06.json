@@ -1,0 +1,16 @@
+{
+  "type": "pivot",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "In mutualInformation_le_add_min_colSupport_rowSupport_log_bdry_of_dichotomy, rather than splitting on le_total for (SA, RA) and (SB, RB) (which would require 4 branches), we invoked vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy on A and B separately and closed with linarith in 3 lines",
+  "timestamp": "2026-11-03T16:56:40.572669+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When two regions A and B live in different 2D bounding boxes (RA x SA) and (RB x SB) with potentially opposite aspect ratios (one wide and flat, one tall and narrow), packaging the min(width, height) selector inside the single-region entropy theorem lets us sum their bounds directly without branching on all four aspect-ratio combinations.",
+  "analogy_conf": 95,
+  "event_id": "57570da5-582c-44f4-aeeb-4f00e4be8e06",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

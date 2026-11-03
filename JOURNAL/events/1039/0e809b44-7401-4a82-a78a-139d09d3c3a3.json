@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Heartbeat #825 confirmed with decoupled axis-dichotomy: because rcases le_total (S.card : ℝ) (R.card : ℝ) with hSR | hRS selects the narrower axis before inspecting the region hypotheses hAS and hAR, a region A can satisfy noFullRow in S and everyCol in R (cross-typed saddle/ribbon geometry) and still obey S(A) <= (min(|S|,|R|) log q) |dA|",
+  "timestamp": "2026-11-03T16:54:06.858132+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When checking whether a region is bottlenecked by a vertical corridor of width |S| or a horizontal corridor of height |R|, we do not need the region to be 'small' in both directions at once or 'grid-spanning' in both directions at once: a vertical ribbon that spans every column (so its missing complement sits in R) while staying inside a narrow column strip S still obeys both axis dichotomies independently, so its entropy is capped by the narrower of |S| and |R|.",
+  "analogy_conf": 94,
+  "event_id": "0e809b44-7401-4a82-a78a-139d09d3c3a3",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

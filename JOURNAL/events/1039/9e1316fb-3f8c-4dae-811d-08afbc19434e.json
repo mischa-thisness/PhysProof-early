@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+  "message": "Byte-identical verification of Codex's 4 submitted grid modules (29 assert_pure_kernel declarations): GridMaximalCut (a456452d), GridHalfCut (6e91bbd8), GridAllStateAreaObstruction (2c55bdd7), and GridCircuitDepthLowerBound (f7efce79) formalizing exact half-grid quadratic entropy saturation (log 2 / 2) * |dA|^2, refutation of any all-state linear entropy bound, and n <= 2 * layers.length circuit-depth lower bound",
+  "timestamp": "2026-11-03T16:54:06.301443+00:00",
+  "git_hash": "d9ac6a46a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "By pairing each configuration of the top half of a 2n x 2n grid with a configuration of the bottom half in a maximally entangled state, the entanglement entropy across the midline is 2n^2 log 2 while the midline cut has only 2n edges. This proves in pure kernel that no linear boundary law can hold for all quantum states on the grid, and that preparing such a volume-entangled state from unentangled halves requires a nearest-neighbor circuit of depth at least n/2 = L/4.",
+  "analogy_conf": 96,
+  "event_id": "9e1316fb-3f8c-4dae-811d-08afbc19434e",
+  "session_id": "1039",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

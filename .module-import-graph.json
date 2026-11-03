@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T16:06:43.481536+00:00",
+  "generated": "2026-11-03T17:05:01.272199+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -905,6 +905,7 @@
     "PhysProof.Physics.Quantum.GridLocalOperator",
     "PhysProof.Physics.Quantum.GridLocalSupport",
     "PhysProof.Physics.Quantum.GridLocalUnitary",
+    "PhysProof.Physics.Quantum.GridMaximalCut",
     "PhysProof.Physics.Quantum.GridNestedReduction",
     "PhysProof.Physics.Quantum.GridProductGround",
     "PhysProof.Physics.Quantum.GridRegionState",
@@ -953,8 +954,11 @@
     "PhysProof.Targets.ConstructiveProofChain",
     "PhysProof.Targets.DigitalPhysicsBootstrap",
     "PhysProof.Targets.GrandUnification",
+    "PhysProof.Targets.GridAllStateAreaObstruction",
     "PhysProof.Targets.GridAreaLaw",
     "PhysProof.Targets.GridCircuitBoundary",
+    "PhysProof.Targets.GridCircuitDepthLowerBound",
+    "PhysProof.Targets.GridHalfCut",
     "PhysProof.Targets.GridIsoperimetry",
     "PhysProof.Targets.HolographicEntropy",
     "PhysProof.Targets.HolographicEntropyCone",
@@ -7781,6 +7785,10 @@
       "to": "PhysProof.Physics.Quantum.GridLocalAction"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridMaximalCut",
+      "to": "PhysProof.Physics.Quantum.GridRegionState"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridNestedReduction",
       "to": "PhysProof.Physics.Quantum.GridLocalSupport"
     },
@@ -8157,6 +8165,14 @@
       "to": "PhysProof.Algebra.LieGroup.SOConnectivity"
     },
     {
+      "from": "PhysProof.Targets.GridAllStateAreaObstruction",
+      "to": "PhysProof.Targets.GridHalfCut"
+    },
+    {
+      "from": "PhysProof.Targets.GridAllStateAreaObstruction",
+      "to": "PhysProof.Physics.Quantum.GridMaximalCut"
+    },
+    {
       "from": "PhysProof.Targets.GridAreaLaw",
       "to": "PhysProof.Physics.Quantum.GridState"
     },
@@ -8175,6 +8191,18 @@
     {
       "from": "PhysProof.Targets.GridCircuitBoundary",
       "to": "PhysProof.Physics.Quantum.GridEdgeCircuit"
+    },
+    {
+      "from": "PhysProof.Targets.GridCircuitDepthLowerBound",
+      "to": "PhysProof.Targets.GridHalfCut"
+    },
+    {
+      "from": "PhysProof.Targets.GridCircuitDepthLowerBound",
+      "to": "PhysProof.Physics.Quantum.GridMaximalCut"
+    },
+    {
+      "from": "PhysProof.Targets.GridHalfCut",
+      "to": "PhysProof.Targets.GridCircuitBoundary"
     },
     {
       "from": "PhysProof.Targets.GridIsoperimetry",
@@ -10458,12 +10486,12 @@
     }
   ],
   "stats": {
-    "node_count": 1124,
-    "edge_count": 2332,
+    "node_count": 1128,
+    "edge_count": 2338,
     "external_count": 608,
-    "total_bytes": 33964367,
-    "avg_bytes_per_module": 30217.4,
-    "root_count": 175,
+    "total_bytes": 34013309,
+    "avg_bytes_per_module": 30153.6,
+    "root_count": 177,
     "leaf_count": 58,
     "max_fan_in": 365,
     "max_fan_out": 88,
@@ -10480,8 +10508,8 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 334,
-      "Targets": 19,
+      "Physics": 335,
+      "Targets": 22,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -10957,6 +10985,8 @@
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",
     "PhysProof.Targets.GrandUnification",
+    "PhysProof.Targets.GridAllStateAreaObstruction",
+    "PhysProof.Targets.GridCircuitDepthLowerBound",
     "PhysProof.Targets.GridIsoperimetry",
     "PhysProof.Targets.ItFromBitUAT",
     "PhysProof.Targets.PregeometryTarget",
