@@ -1,0 +1,177 @@
+{
+  "task": "codex-grid-arbitrary-cut-2026-11-03",
+  "author": "Codex arbitrary-cut worker",
+  "role": "worker",
+  "assigned_session": null,
+  "branch": "codex/grid-arbitrary-cut-2026-11-03",
+  "base_commit": "446410fe901071f1c68048c31e922e8ce52f6a1c",
+  "base_reason": "Fresh fetched origin/main prepared and claimed by parent coordinator for this new independent leaf. No dependency merge performed.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-arbitrary-cut-2026-11-03",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/GridArbitraryCut.lean",
+    "META/codex-grid-arbitrary-cut-2026-11-03/"
+  ],
+  "source_commit": "caa4008739a490a83bca64dc3160daaade5d135a",
+  "source_sha256": "2896cbf5b301c0c3ef98668cf62704dedacfc5035d5da969eca3812502408769",
+  "source_commit_signature": "G (good), normal configured signing; Agent: Codex arbitrary-cut worker trailer",
+  "recorded_utc": "2026-11-03T20:47:09.075765+00:00",
+  "theorems": [
+    "PhysProof.GridQuantumState.exists_state_entropy_eq_volume_of_card_le_compl",
+    "PhysProof.GridQuantumState.exists_state_entropy_eq_min_volume"
+  ],
+  "statement": "For all L,q and every cut A of the L by L grid, q>0 gives an actual normalized pure grid vector with von Neumann entropy min(card A,card complement A)*log q. A smaller-side helper attains card A*log q under the cardinality inequality.",
+  "statement_preservation": "New leaf only. No old declaration, root import, Hamiltonian/ground-state target, or canonical store changed. Explicit natural-number minimum cast has the same mathematical content as the draft real minimum of the cast cardinalities.",
+  "build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex arbitrary-cut worker\" PHYSPROOF_INVESTIGATION_ID=codex-grid-arbitrary-cut-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridArbitraryCut",
+    "result": "PASS",
+    "jobs": 18308,
+    "leaf_elapsed_seconds": 8.8,
+    "leaf_warnings": 0,
+    "leaf_errors": 0,
+    "guards": 2,
+    "explicit_axiom_reports": 2,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cache": "Parent-prepared private writable .lake, verified not a symlink. Incremental targeted wrapper; dependencies include seeded replay diagnostics with historical paths and inherited warnings. Target itself built at this worktree source path.",
+    "toolchain": "leanprover/lean4:v4.36.0-rc2",
+    "lean_version": "Lean 4.36.0-rc2; commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+    "lake_version": "5.0.0-src+b35cb10",
+    "target_excerpt": "META/codex-grid-arbitrary-cut-2026-11-03/build-final-target.log",
+    "attempts": [
+      {
+        "attempt": 1,
+        "full_log": "META/codex-grid-arbitrary-cut-2026-11-03/build-attempt-1.log.gz",
+        "uncompressed_sha256": "0a5d86e90a298b4845a290fd3026027dfb098c608431ca72cfe39572a26760ab",
+        "gzip_sha256": "b890a3027533e85e5c710f741b1933dc74f7437310d5836cf4434e353411e02e",
+        "exit_code": 1,
+        "source_snapshot": "META/codex-grid-arbitrary-cut-2026-11-03/attempt-1.source.lean.txt",
+        "source_sha256": "88f5dd7d08863469fbe5fc6371ca5e4a77adcfa15b3bb2b82df85a0037faa575"
+      },
+      {
+        "attempt": 2,
+        "full_log": "META/codex-grid-arbitrary-cut-2026-11-03/build-attempt-2.log.gz",
+        "uncompressed_sha256": "ae41d628be81f9dcb1f7377dd66af4c4252d85925ff6454ee5d71d7bbe324075",
+        "gzip_sha256": "0acf2cae4b25e27ea7df20defbf8984016941c4f1e824dc161bf9a468a1f69a6",
+        "exit_code": 0,
+        "source_snapshot": "META/codex-grid-arbitrary-cut-2026-11-03/attempt-2.source.lean.txt",
+        "source_sha256": "2896cbf5b301c0c3ef98668cf62704dedacfc5035d5da969eca3812502408769"
+      }
+    ]
+  },
+  "attempt_boundary": "Attempt 1 failed on two incorrectly qualified generic lattice lemmas and natural-vs-real minimum coercions, with consequent failed guards. Attempt 2 fixes only those issues and passes. Both exact attempt source snapshots and full compressed logs are retained. No failed-attempt declaration is claimed verified.",
+  "controls": [
+    "Positive singleton entropy log 3 on a 2x2 qutrit grid and the same state on its three-site complement",
+    "Direct larger-side complement instantiation",
+    "Balanced two-site cut entropy 2 log 3",
+    "Empty and full cuts have zero entropy for one normalized vector",
+    "Every cut at q=1 has a constructed zero-entropy state"
+  ],
+  "inputs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+      "sha256": "a456452d398853b79f9c9d2243a3820c2a16827c297cb5df8698ff2e4cda3f31"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridComplementEntropy.lean",
+      "sha256": "cf5826f8c41d291d7bdbcfc30917b6e5cf1fde79c8175196b19f04dc13a9fe1d"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridRegionState.lean",
+      "sha256": "1250880d45d09e37156514ae8b14b8e144996f5f509ec4d2367b5ab3a35dbf04"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridNestedReduction.lean",
+      "sha256": "51150ec0322dca21bd3bffd19c9caff95edc17979729a4dde3ecef99ddad2b88"
+    }
+  ],
+  "packages": {
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "plausible": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+    "LeanSearchClient": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+    "importGraph": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+    "proofwidgets": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+    "aesop": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+    "Qq": "b0256621cb88178e9ad932a53633077b3029e621",
+    "batteries": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+    "Cli": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b"
+  },
+  "reading_evidence": {
+    "method": "Mandatory routing returned these manuals. All bytes match the exact manuals previously fully read in the same worker conversation; no self-authored completion flag substituted for reading.",
+    "manuals": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+      },
+      {
+        "path": "DIRECTIVES.md",
+        "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+      },
+      {
+        "path": "AUTONOMY.md",
+        "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+      },
+      {
+        "path": "docs/SESSION-CONTINUITY.md",
+        "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+      },
+      {
+        "path": "PROTOCOLS.md",
+        "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+      },
+      {
+        "path": "docs/EFFORT-PROTOCOL.md",
+        "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+      },
+      {
+        "path": "docs/GOTCHAS.md",
+        "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+      },
+      {
+        "path": "docs/AUDIT-PROTOCOL.md",
+        "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+      },
+      {
+        "path": "docs/WITNESS-DEPTH.md",
+        "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+      },
+      {
+        "path": "docs/COORDINATION.md",
+        "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+      },
+      {
+        "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+        "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+      }
+    ]
+  },
+  "reviews": "META/codex-grid-arbitrary-cut-2026-11-03/review.json",
+  "normal_hooks": "Source commit ran gitleaks and validation-bound checks successfully. Expected advisory sorry-db drift left the canonical catalogue unchanged. No hook/signing bypass used.",
+  "limits": [
+    "No full aggregate build",
+    "No independent clean compiler replay",
+    "No external or multi-kernel verification",
+    "No canonical integration or public publication verification",
+    "No local preparation, sitewise Bell-pair factorization, Hamiltonian, ground-state, or gap assertion"
+  ],
+  "handoff": "Parent coordinator submits this exact pushed worker tip and evidence; named Gemini integrator owns root import selection, canonical build, stores, integration and publication."
+}

@@ -1,0 +1,20 @@
+Every grid cut can fill its smaller side with entanglement
+
+A finite cut has room for exactly min(|A|, |Ac|) log q entropy, and an
+actual normalized vector now attains that value for every q > 0. Pair
+the smaller region with an equal-size subset of its exterior, embed a
+maximally entangled ket there, and leave the unused sites in a pure
+factor. The existing nested reduction identifies the actual marginal;
+complementary entropy handles the larger-side case.
+
+This extends the balanced-cut construction to arbitrary geometry without
+assuming a preparation circuit, Hamiltonian, or spectral gap. Inline
+controls cover both unbalanced orientations, positive qutrit entropy,
+balanced cuts, empty/full regions, and the dimension-one endpoint.
+
+Targeted wrapper build passed 18,308 jobs, with both pure-kernel guards
+and both explicit axiom reports restricted to the standard trio. Two
+independent source reviews and the parent review passed at the final
+source hash; the accompanying evidence commit records exact limits.
+
+Agent: Codex arbitrary-cut worker
