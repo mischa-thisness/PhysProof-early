@@ -1,0 +1,458 @@
+{
+  "checked_at": "2026-11-03T01:25:12.162Z",
+  "source_hashes": {
+    "dashboard/src/html/client-app.js": "bcf09b0a5cedb683c7bde6065e0e04fb297fbc8d969c3298605f8f7bf6c797c7",
+    "dashboard/src/html/session-continuity.js": "5dd8466f70ba1d1ce22aacb8c397584a059268dc613aa63f3361376f6cdf0c2f",
+    "dashboard/src/html/surface-refresh.js": "527cf478c907204266ed08afd72bcf1cef3e3d2b9970d9d63c22f8a479098879"
+  },
+  "public_snapshots": [
+    {
+      "endpoint": "/api/state",
+      "filename": "public-snapshot-api-state.json",
+      "status": 200,
+      "bytes": 4463252,
+      "sha256": "6efd74daf9498dea11e5cdff0cc972b85dacf81703256d6f5c4a3ee24029585f",
+      "fetched_at": "2026-11-03T01:20:34.498Z",
+      "elapsed_ms": 1449,
+      "keys": [
+        "state",
+        "sessions",
+        "sessionCount",
+        "sessionsSig",
+        "history",
+        "events",
+        "lastSync",
+        "lastActivity",
+        "contextUsage",
+        "usageLimits",
+        "sysmetrics",
+        "universeMetrics",
+        "sessionVitals",
+        "mathlibImports",
+        "inverter",
+        "leanFileIndex"
+      ],
+      "sessions": 0,
+      "events": 0
+    },
+    {
+      "endpoint": "/api/heartbeats",
+      "filename": "public-snapshot-api-heartbeats.json",
+      "status": 200,
+      "bytes": 3420361,
+      "sha256": "7d0b971ed4e75bd5f6cca557bc45b941d7da9231f595ce967d6c849be7346488",
+      "fetched_at": "2026-11-03T01:20:34.219Z",
+      "elapsed_ms": 1148,
+      "keys": [
+        "generated",
+        "source",
+        "count",
+        "latest_label",
+        "latest",
+        "entries"
+      ],
+      "entries": 842
+    },
+    {
+      "endpoint": "/api/session-continuity",
+      "filename": "public-snapshot-api-session-continuity.json",
+      "status": 200,
+      "bytes": 3185518,
+      "sha256": "d4e972a4cb22a2b35ef0ce6fc3e35347da13ebd6d724c569eb9ac3e0d58c1f8e",
+      "fetched_at": "2026-11-03T01:20:34.629Z",
+      "elapsed_ms": 1558,
+      "keys": [
+        "schema_version",
+        "generated_at",
+        "source_revision",
+        "sessions",
+        "investigations",
+        "followups",
+        "decisions",
+        "events",
+        "events_omitted",
+        "event_window_limit",
+        "warnings"
+      ],
+      "events": 3067
+    },
+    {
+      "endpoint": "/api/sessions",
+      "filename": "public-snapshot-api-sessions.json",
+      "status": 200,
+      "bytes": 133813,
+      "sha256": "ab3ff573b876987def42e683e8e6cf19920b996a366f4124ac961c7bc931195f",
+      "fetched_at": "2026-11-03T01:20:33.961Z",
+      "elapsed_ms": 890,
+      "keys": [
+        "sessions",
+        "count"
+      ],
+      "sessions": 1030
+    },
+    {
+      "endpoint": "/api/intelligence",
+      "filename": "public-snapshot-api-intelligence.json",
+      "status": 200,
+      "bytes": 1872719,
+      "sha256": "fb3502c28166095c5cb242228bc81fd579ae2089cdfdcc4dc2b836eba66e4407",
+      "fetched_at": "2026-11-03T01:20:34.227Z",
+      "elapsed_ms": 1156,
+      "keys": [
+        "priority",
+        "priority_meta",
+        "triage",
+        "triage_verdicts",
+        "sketches",
+        "sketch_stats",
+        "strategies",
+        "empirical_slack",
+        "trust",
+        "axioms",
+        "axiom_stats",
+        "trust_stats",
+        "axiom_matrix",
+        "axiom_carriers_meta",
+        "conditional",
+        "conditional_stats",
+        "done_adjustment",
+        "proof_kind",
+        "axiom_discharged",
+        "axiom_discharge_stats",
+        "exfalso_vacuous",
+        "exfalso_stats",
+        "unused_hypothesis",
+        "unused_hypothesis_stats",
+        "honesty_self_test",
+        "rigor_suite",
+        "witness_depth",
+        "trust_weighted",
+        "effort",
+        "retrospective",
+        "emission_analytics",
+        "axiom_debt_summary",
+        "experiment_benchmark",
+        "module_graph",
+        "contagion_heatmap",
+        "file_confidence",
+        "pillars",
+        "literature",
+        "heartbeats_summary",
+        "plg_summary",
+        "publish"
+      ]
+    },
+    {
+      "endpoint": "/api/progress",
+      "filename": "public-snapshot-api-progress.json",
+      "status": 200,
+      "bytes": 57982,
+      "sha256": "ff5006e9efbece0f30afa6163ff5fb0c601a8dbbfe346e42e393ec679637cd96",
+      "fetched_at": "2026-11-03T01:20:33.452Z",
+      "elapsed_ms": 380,
+      "keys": [
+        "schema_version",
+        "generated_at",
+        "source_revision",
+        "session_activity",
+        "dividends",
+        "landmarks",
+        "scope_gains",
+        "reuse",
+        "frontier",
+        "dead_ends",
+        "evidence",
+        "methodology"
+      ]
+    },
+    {
+      "endpoint": "/api/session/1031",
+      "filename": "public-snapshot-api-session-1031.json",
+      "status": 200,
+      "bytes": 28754,
+      "sha256": "63b73342cac354ee46a258e7549d744c2bc4e7e497c8fbd4aea87ef706895c06",
+      "fetched_at": "2026-11-03T01:20:33.679Z",
+      "elapsed_ms": 607,
+      "keys": [
+        "ok",
+        "session"
+      ]
+    },
+    {
+      "endpoint": "/api/state?include=sessions,events,sysmetrics",
+      "filename": "public-snapshot-api-state-full.json",
+      "status": 200,
+      "bytes": 5504551,
+      "sha256": "b695e65d43e69dc9824b43e5c9f2dbf1ae3338fe1ac89e1a0f28274a624007ae",
+      "fetched_at": "2026-11-03T01:21:35.117Z",
+      "elapsed_ms": 1672,
+      "sessions": 30,
+      "events": 400,
+      "sysmetrics": 60
+    },
+    {
+      "endpoint": "/api/claude-md",
+      "filename": "public-snapshot-api-claude-md.json",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 3579,
+      "sha256": "a975f51bcc3b12db0d65543aac2ee4bb606ab09ae452a47677fb2cc293812207",
+      "fetched_at": "2026-11-03T01:23:36.244Z",
+      "elapsed_ms": 531
+    },
+    {
+      "endpoint": "/api/claude-nature-meta",
+      "filename": "public-snapshot-api-claude-nature-meta.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 197,
+      "sha256": "238bf2fa3e9bda8acb4783ff15319d0b349e317f6b6de8f3f17bd59b175e6262",
+      "fetched_at": "2026-11-03T01:23:36.243Z",
+      "elapsed_ms": 503
+    },
+    {
+      "endpoint": "/api/decl-index",
+      "filename": "public-snapshot-api-decl-index.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1635701,
+      "sha256": "b1eed161fe50f3d374f7e21b7c13ef1d00b94a8438cf82cdf53e6a2acb200dba",
+      "fetched_at": "2026-11-03T01:23:36.897Z",
+      "elapsed_ms": 1156
+    },
+    {
+      "endpoint": "/api/references",
+      "filename": "public-snapshot-api-references.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 2436993,
+      "sha256": "5b4a2e4cad709b1015982709106cf20b05030ff3d205b520d6005dad044fd7ed",
+      "fetched_at": "2026-11-03T01:23:36.767Z",
+      "elapsed_ms": 1026
+    },
+    {
+      "endpoint": "/api/narratives",
+      "filename": "public-snapshot-api-narratives.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 510874,
+      "sha256": "9780ef93a4deeb35c9fa44757b4baa917d2c6bb3f68cb91ecfce380a9083acce",
+      "fetched_at": "2026-11-03T01:23:36.544Z",
+      "elapsed_ms": 803
+    },
+    {
+      "endpoint": "/glossary-tooltips.js",
+      "filename": "public-snapshot-glossary-tooltips.js",
+      "status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "bytes": 476982,
+      "sha256": "f985e941179fdf6a8eeedf328269f3e5a4a4ff7d69744088ea88276599b0f173",
+      "fetched_at": "2026-11-03T01:23:36.246Z",
+      "elapsed_ms": 504
+    },
+    {
+      "endpoint": "/fonts/jetbrains-mono-v21-latin-600.woff2",
+      "filename": "public-snapshot-fonts-jetbrains-mono-v21-latin-600.woff2",
+      "status": 200,
+      "content_type": "font/woff2",
+      "bytes": 31432,
+      "sha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "fetched_at": "2026-11-03T01:23:36.096Z",
+      "elapsed_ms": 354
+    },
+    {
+      "endpoint": "/api/session/100",
+      "filename": "public-snapshot-api-session-100.json",
+      "status": 200,
+      "bytes": 48698,
+      "sha256": "c2ace4e54d276ca9b0dce483d97a3f7807cd699ebd173b5ccb2e307353616556",
+      "fetched_at": "2026-11-03T01:25:17.156Z",
+      "elapsed_ms": 232
+    }
+  ],
+  "source_counts": {
+    "sessions": 30,
+    "events": 400,
+    "index": 1030,
+    "heartbeats": 842,
+    "continuity_events": 3067
+  },
+  "layouts": [
+    {
+      "width": 1287,
+      "telemetry": {
+        "x": 12,
+        "y": 113,
+        "w": 1263,
+        "h": 99.390625,
+        "scrollHeight": 97,
+        "clientHeight": 97
+      },
+      "journal": {
+        "x": 12,
+        "y": 212.390625,
+        "w": 717.5,
+        "h": 1104.609375,
+        "scrollHeight": 48576,
+        "clientHeight": 1103
+      },
+      "feed": {
+        "x": 743.5,
+        "y": 212.390625,
+        "w": 531.5,
+        "h": 1104.609375,
+        "scrollHeight": 168056,
+        "clientHeight": 1103
+      },
+      "frames": 2,
+      "overflow": false,
+      "journals": 1031,
+      "index": 1030,
+      "loaded_events": 400,
+      "merged_events": 3074,
+      "rendered_events": 1000,
+      "heartbeats": 842,
+      "lessons": 3,
+      "reflection_cards": 1,
+      "activity_lens": "cognition",
+      "default_panel": "journals",
+      "ready_ms": 2297,
+      "source_graphs": {
+        "journal_svgs": 2,
+        "reflection_svgs": 2,
+        "full_journal_characters": 20116,
+        "visible": {
+          "journal": [
+            {
+              "width": 544.578125,
+              "height": 172.4375,
+              "within_journal": true
+            }
+          ],
+          "reflection": [
+            {
+              "width": 555.484375,
+              "height": 185.15625,
+              "within_journal": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "width": 390,
+      "telemetry": {
+        "x": 12,
+        "y": 119,
+        "w": 366,
+        "h": 192.390625,
+        "scrollHeight": 190,
+        "clientHeight": 190
+      },
+      "journal": {
+        "x": 12,
+        "y": 311.390625,
+        "w": 366,
+        "h": 52322.0625,
+        "scrollHeight": 52320,
+        "clientHeight": 52320
+      },
+      "feed": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "scrollHeight": 0,
+        "clientHeight": 0
+      },
+      "frames": 2,
+      "overflow": false,
+      "journals": 1031,
+      "index": 1030,
+      "loaded_events": 400,
+      "merged_events": 3074,
+      "rendered_events": 1000,
+      "heartbeats": 842,
+      "lessons": 3,
+      "reflection_cards": 1,
+      "activity_lens": "cognition",
+      "default_panel": "journals",
+      "ready_ms": 1384,
+      "source_graphs": {
+        "journal_svgs": 2,
+        "reflection_svgs": 2,
+        "full_journal_characters": 20116,
+        "visible": {
+          "journal": [
+            {
+              "width": 318,
+              "height": 305.875,
+              "within_journal": true
+            }
+          ],
+          "reflection": [
+            {
+              "width": 314,
+              "height": 273.03125,
+              "within_journal": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "requests": [
+    "/live",
+    "/fonts/source-sans-3-v20-latin-var.woff2",
+    "/fonts/crimson-pro-v28-latin-var.woff2",
+    "/api/state?include=sessions,events,sysmetrics",
+    "/api/claude-md",
+    "/api/claude-nature-meta",
+    "/fonts/jetbrains-mono-v21-latin-regular.woff2",
+    "/glossary-tooltips.js",
+    "/api/intelligence",
+    "/api/progress",
+    "/api/sessions",
+    "/api/heartbeats",
+    "/api/session-continuity",
+    "/fonts/jetbrains-mono-v21-latin-600.woff2",
+    "/api/decl-index",
+    "/api/references",
+    "/api/narratives",
+    "/live",
+    "/fonts/source-sans-3-v20-latin-var.woff2",
+    "/fonts/crimson-pro-v28-latin-var.woff2",
+    "/api/state?include=sessions,events,sysmetrics",
+    "/api/claude-md",
+    "/api/claude-nature-meta",
+    "/glossary-tooltips.js",
+    "/api/intelligence",
+    "/api/progress",
+    "/api/sessions",
+    "/api/heartbeats",
+    "/api/session-continuity",
+    "/fonts/jetbrains-mono-v21-latin-600.woff2",
+    "/api/decl-index",
+    "/api/references",
+    "/api/narratives",
+    "/fonts/jetbrains-mono-v21-latin-regular.woff2",
+    "/api/session/100",
+    "/api/session/100",
+    "/api/session/100",
+    "/api/session/100"
+  ],
+  "errors": [],
+  "unknown_requests": [],
+  "historical_open": {
+    "id": "100",
+    "elapsed_ms": 756,
+    "text_characters": 11508
+  },
+  "source_hashes_at_end": {
+    "dashboard/src/html/client-app.js": "bcf09b0a5cedb683c7bde6065e0e04fb297fbc8d969c3298605f8f7bf6c797c7",
+    "dashboard/src/html/session-continuity.js": "5dd8466f70ba1d1ce22aacb8c397584a059268dc613aa63f3361376f6cdf0c2f",
+    "dashboard/src/html/surface-refresh.js": "527cf478c907204266ed08afd72bcf1cef3e3d2b9970d9d63c22f8a479098879"
+  },
+  "source_changed": false,
+  "passed": true
+}

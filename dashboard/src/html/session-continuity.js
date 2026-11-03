@@ -75,6 +75,82 @@ export const SESSION_CONTINUITY_CSS = String.raw`
 @media(max-width:1023px) { .sc-live .sc-controls { margin:0 0 12px; border-radius:0; } .sc-live .sc-controls-row { align-items:stretch; } .sc-live .sc-controls label { max-width:none; } .sc-live .sc-context { overflow:visible; margin:0 0 12px; } .sc-live .sc-context-head { min-height:44px; } .sc-live .sc-context-title,.sc-live .sc-context-chevron { font-size:11px; } .sc-live .sc-context-body,.sc-live .sc-reader-context-body { max-height:none; overflow:visible; } }
 @media(max-width:599px) { .sc-live .sc-controls { padding:12px; } .sc-live .sc-context-title,.sc-live .sc-context-chevron { font-size:12px; } .sc-live .sc-context-preview { font-size:13px; } .sc-live .sc-controls label { flex-basis:100%; } .sc-live .sc-current { grid-template-columns:1fr; } .sc-live .sc-journal-reader { font-size:16px; } .sc-live .sc-journal-reader h2 { font-size:23px; } .sc-live .sc-notice,.sc-live .sc-byline,.sc-live .sc-event-meta,.sc-live .sc-update,.sc-live .sc-controls label,.sc-live .sc-links a,.sc-live .sc-session-link { font-size:14px; } .sc-live .sc-links a,.sc-live .sc-session-link { min-height:44px; } .sc-live .sc-investigation-group { margin:8px 0; } }
 @media(prefers-reduced-motion:reduce) { .sc-live,.sc-live * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+/* Research journal: two independent frames, one composed reading surface. */
+.sc-live.sc-unified .main { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr); grid-template-rows:minmax(0,1fr); grid-template-areas:"journal feed"; gap:14px; min-height:0; }
+.sc-live.sc-unified .research-journal { grid-area:journal; min-width:0; min-height:0; overflow-y:auto; overflow-x:hidden; display:block; overscroll-behavior:contain; }
+.sc-live.sc-unified .feed { grid-area:feed; min-width:0; min-height:0; }
+.sc-live.sc-unified.sc-reader-focus .main { grid-template-columns:minmax(0,960px); grid-template-areas:"journal"; justify-content:center; }
+.sc-live.sc-unified .journal-header { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--bg1); min-height:42px; padding:8px 16px; }
+.sc-unified .research-rss { display:flex; gap:12px; font-size:10px; text-transform:none; letter-spacing:0; }
+.sc-unified .research-rss a { color:var(--text2); }
+.sc-unified #research-reflection-status { color:var(--text2); font:12px/1.5 var(--sc-prose); padding:0 16px; }
+.sc-unified #research-reflection-status:empty { display:none; }
+.sc-unified .research-context { border-bottom:1px solid var(--border); padding:0 16px; font:14px/1.65 var(--sc-prose); }
+.sc-unified .research-context>summary { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; color:var(--text2); min-height:40px; font-size:12px; }
+.sc-unified .research-context>summary:before { content:'+'; color:var(--cyan); font-size:18px; }
+.sc-unified .research-context[open]>summary:before { content:'−'; }
+.sc-unified .research-context>summary>span:first-of-type { flex:1; }
+.sc-unified .research-context>summary>span:last-of-type { font-size:11px; max-width:35%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sc-unified .research-context[open] { padding-bottom:16px; }
+.sc-unified .research-context .sc-current { margin-top:0; padding-top:0; border:0; grid-template-columns:1fr; }
+.sc-live.sc-unified .journal-content { padding:12px clamp(16px,2vw,32px) 20px; }
+.sc-unified .research-edition { max-width:78ch; padding-top:0; }
+.sc-live .research-edition-label { font:600 10px/1.5 var(--font-ui,var(--sc-prose)); text-transform:uppercase; letter-spacing:.12em; color:var(--cyan); margin:4px 0 12px; }
+.sc-unified .research-lesson { border:1px solid var(--border2); border-radius:8px; margin:10px 0; overflow:hidden; background:var(--bg1); }
+.sc-unified .research-lesson>summary { display:flex; align-items:center; gap:12px; padding:13px 16px; cursor:pointer; color:var(--heading-color); font:600 clamp(17px,1.4vw,22px)/1.3 var(--font-reading,var(--sc-prose)); letter-spacing:-.02em; }
+.sc-unified .research-lesson>summary:after { content:'+'; margin-left:auto; color:var(--text2); font:18px var(--font-ui,var(--sc-prose)); }
+.sc-unified .research-lesson[open]>summary:after { content:'−'; }
+.sc-unified .research-lesson-number { width:26px; height:26px; border:1px solid var(--border2); border-radius:50%; display:grid; place-items:center; flex:none; color:var(--cyan); font:12px var(--font-ui,var(--sc-prose)); }
+.sc-unified .research-lesson-body { padding:0 18px 18px; }
+.sc-live.sc-unified .research-question { color:var(--cyan); font-size:14px; line-height:1.55; margin:4px 0 12px; }
+.sc-live.sc-unified .research-lede { color:var(--text-bright); font-size:16px; line-height:1.65; margin:10px 0 16px; }
+.sc-unified .research-figure { margin:18px -4px 14px; min-width:0; }
+.sc-unified .research-figure svg { display:block; width:100%; height:auto; max-height:none; }
+.sc-unified .research-figure figcaption { margin:9px 4px 0; color:var(--text2); font:12px/1.6 var(--sc-prose); }
+.sc-unified .research-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; list-style:none; padding:0; margin:16px 0; counter-reset:step; }
+.sc-unified .research-steps li { border-top:2px solid var(--border2); padding-top:10px; font-size:12px; line-height:1.55; counter-increment:step; }
+.sc-unified .research-steps strong { display:block; font-size:13px; color:var(--heading-color); margin-bottom:5px; }
+.sc-unified .research-steps strong:before { content:counter(step) '. '; color:var(--cyan); }
+.sc-unified .research-steps span { color:var(--text2); }
+.sc-unified .research-takeaway { border-left:3px solid var(--cyan); padding:8px 12px; background:var(--bg2); margin:16px 0; }
+.sc-unified .research-takeaway>strong { font-size:12px; color:var(--cyan); }
+.sc-live.sc-unified .research-takeaway p { font-size:14px; margin:4px 0; line-height:1.6; }
+.sc-live.sc-unified .research-limit { font-size:13px; line-height:1.65; color:var(--text2); margin:14px 0; }
+.sc-unified .research-limit strong { color:var(--amber); }
+.sc-unified :is(.research-source-note,.research-originals)>summary { color:var(--text2); font:12px/1.5 var(--sc-prose); min-height:40px; padding:10px 0; cursor:pointer; }
+.sc-unified .research-source-note { border-top:1px solid var(--border); margin-top:12px; font-size:13px; }
+.sc-unified .research-reflections:empty { display:none; }
+.sc-unified .research-reflections { margin-top:24px; }
+.sc-unified .research-reflection { border-top:1px solid var(--border2); padding:16px 0 0; margin-top:12px; }
+.sc-unified .research-reflection-label { color:var(--cyan); font:600 10px/1.5 var(--sc-prose); text-transform:uppercase; letter-spacing:.08em; }
+.sc-live.sc-unified .research-reflection h3 { font:600 20px/1.35 var(--font-reading,var(--sc-prose)); margin:7px 0; }
+.sc-unified .research-reflection-excerpt { color:var(--text2); font-size:14px; line-height:1.65; }
+.sc-unified .research-reflection .hb-card { margin:0; border:0; }
+.sc-unified .research-reflection .hb-card-body { max-height:none!important; }
+.sc-unified .research-next { padding:14px 0; margin-top:14px; border-top:1px solid var(--border2); }
+.sc-unified .research-next>span { color:var(--amber); font:600 10px var(--sc-prose); text-transform:uppercase; letter-spacing:.1em; }
+.sc-live.sc-unified .research-next p { font-size:14px; color:var(--text2); margin:8px 0 0; }
+.sc-unified .research-originals { border-top:1px solid var(--border2); margin-top:16px; }
+.sc-unified #research-unassigned { padding:0 16px; }
+@media(max-width:1023px) {
+ .sc-live.sc-unified .main { display:block; min-height:0; }
+ .sc-live.sc-unified .research-journal { overflow:visible; border-radius:6px; }
+ .sc-live.sc-unified .journal-header { position:static; }
+ body.mobile-view-heartbeats .sc-live.sc-unified .journal-panel { display:block!important; }
+ .sc-live.sc-unified .research-lesson>summary { min-height:48px; }
+ .sc-unified .research-rss a { display:inline-flex; align-items:center; min-height:36px; }
+}
+@media(max-width:599px) {
+ .sc-live.sc-unified .journal-content { padding:12px 12px 20px; }
+ .sc-unified .research-lesson-body { padding:0 12px 14px; }
+ .sc-unified .research-lesson>summary { padding:12px; font-size:19px; }
+ .sc-unified .research-steps { grid-template-columns:1fr; gap:8px; }
+ .sc-unified .research-steps li { border-top:0; border-left:2px solid var(--border2); padding:0 0 0 10px; font-size:14px; }
+ .sc-live.sc-unified .research-lede { font-size:16px; }
+ .sc-unified .research-rss { gap:8px; font-size:10px; }
+ .sc-live.sc-unified .research-question,.sc-live.sc-unified .research-limit { font-size:14px; }
+}
+
 `;
 
 export const SESSION_CONTINUITY_JS = String.raw`
@@ -90,33 +166,42 @@ function scDate(v) { var d=new Date(v); return v && Number.isFinite(d.getTime())
 function scStatus(v) { return ({open:'Open',answered:'Answered',resolved:'Resolved',revised:'Revised',verified:'Verified',paused:'Paused'})[v]||'Status unknown'; }
 function scURL(session,investigation,panel,reader) {
   var q=new URLSearchParams(); if(scId(session)) q.set('session',session); if(scId(investigation)) q.set('investigation',investigation);
-  if(['journals','heartbeats'].indexOf(panel)>=0) q.set('panel',panel); if(reader) q.set('reader','1');
+  if(panel==='live') q.set('panel','activity'); else if(['journals','heartbeats','activity'].indexOf(panel)>=0) q.set('panel',panel); if(reader) q.set('reader','1');
   return '/live'+(q.toString()?'?'+q.toString():'');
 }
 function scReadURL() {
   var q=new URLSearchParams(window.location.search); SC.session=scId(q.get('session')); SC.investigation=scId(q.get('investigation')); SC.reader=q.get('reader')==='1';
-  var panel=q.get('panel'); window._mobileSubView=['journals','heartbeats'].indexOf(panel)>=0?panel:'live';
+  var panel=q.get('panel'); window._mobileSubView=panel==='activity'?'live':'journals'; SC.reflectionJump=panel==='heartbeats';
   if(typeof _isCompact==='function' && _isCompact()) { document.body.classList.remove('mobile-view-live','mobile-view-journals','mobile-view-heartbeats'); document.body.classList.add('mobile-view-'+window._mobileSubView); }
 }
 function scCurrentURL(panel) { return scURL(SC.session,SC.investigation,panel||window._mobileSubView,SC.reader); }
 function scKey() { return SC.session+'|'+SC.investigation+'|'+SC.reader; }
 function scCaptureReading() {
-  if(!SC.renderedKey || typeof document==='undefined') return;
+  if(SC.restoring||!SC.renderedKey || typeof document==='undefined') return;
   var root=document.querySelector('.sc-live'); if(!root) return;
-  var saved={scroll:{},details:[],journals:[],focus:null};
+  var previous=SC.views[SC.renderedKey];var saved={scroll:{},details:[],detailState:Object.assign({},previous&&previous.detailState||{}),journals:[],focus:null,summaryFocus:null};
   ['#content','.journal-panel','#hb-scroll','#event-list','.feed','.sc-context-body','.sc-reader-context-body'].forEach(function(selector){var el=document.querySelector(selector);if(el)saved.scroll[selector]=el.scrollTop;});
   root.querySelectorAll('details[open][data-sc-detail]:not([data-sc-auto-open])').forEach(function(el){saved.details.push(el.getAttribute('data-sc-detail'));});
+  root.querySelectorAll('details[data-sc-detail]').forEach(function(el){if(!el.hasAttribute('data-sc-auto-open')||!el.open)saved.detailState[el.getAttribute('data-sc-detail')]=el.open;});
   root.querySelectorAll('.journal-entry.open').forEach(function(el){saved.journals.push(el.id);});
-  var active=document.activeElement; if(active && root.contains(active) && active.id) saved.focus=active.id;
+  var active=document.activeElement; if(active && root.contains(active)){if(active.id)saved.focus=active.id;else if(active.tagName==='SUMMARY'&&active.parentElement.hasAttribute('data-sc-detail'))saved.summaryFocus=active.parentElement.getAttribute('data-sc-detail');}
   SC.views[SC.renderedKey]=saved;
 }
 function scRestoreReading() {
+  if(SC.restoring)return;
   SC.renderedKey=scKey(); var saved=SC.views[SC.renderedKey],root=document.querySelector('.sc-live'); if(!root||!saved)return;
-  root.querySelectorAll('details[data-sc-detail]').forEach(function(el){if(saved.details.indexOf(el.getAttribute('data-sc-detail'))>=0)el.open=true;});
-  saved.journals.forEach(function(id){var el=document.getElementById(id);if(el){el.classList.add('open');if(typeof renderLazyJournalContent==='function')renderLazyJournalContent(el);}});
-  Object.keys(saved.scroll).forEach(function(selector){var el=document.querySelector(selector);if(el)el.scrollTop=saved.scroll[selector];});
-  if(saved.focus){var focus=document.getElementById(saved.focus);if(focus)focus.focus({preventScroll:true});}
+  SC.restoring=true;
+  try {
+    root.querySelectorAll('.journal-entry').forEach(function(el){var open=saved.journals.indexOf(el.id)>=0;el.classList.toggle('open',open);var head=el.querySelector('.journal-entry-header');if(head)head.setAttribute('aria-expanded',String(open));});
+    saved.journals.forEach(function(id){var el=document.getElementById(id);if(el&&typeof renderLazyJournalContent==='function')renderLazyJournalContent(el);});
+    // Cached lazy journals now exist, so restore their nested disclosures too.
+    root.querySelectorAll('details[data-sc-detail]').forEach(function(el){var key=el.getAttribute('data-sc-detail');if(saved.detailState&&Object.prototype.hasOwnProperty.call(saved.detailState,key))el.open=saved.detailState[key];else if(saved.details.indexOf(key)>=0)el.open=true;});
+    Object.keys(saved.scroll).forEach(function(selector){var el=document.querySelector(selector);if(el)el.scrollTop=saved.scroll[selector];});
+    if(saved.focus){var focus=document.getElementById(saved.focus);if(focus)focus.focus({preventScroll:true});}
+    else if(saved.summaryFocus){var detail=Array.from(root.querySelectorAll('details[data-sc-detail]')).find(function(el){return el.getAttribute('data-sc-detail')===saved.summaryFocus;});if(detail&&detail.firstElementChild)detail.firstElementChild.focus({preventScroll:true});}
+  } finally {SC.restoring=false;}
 }
+
 function scNavigate(session,investigation,panel,reader,replace) {
   scCaptureReading(); SC.session=scId(session); SC.investigation=scId(investigation); if(typeof reader==='boolean')SC.reader=reader;
   if(panel)window._mobileSubView=panel;
@@ -190,11 +275,12 @@ function scInvestigationFor(e) {
 function scInvestigationSessions() {
   var ids=[];scInvestigations().filter(function(r){return r.investigation_id===SC.investigation;}).forEach(function(r){scArray(r.session_ids).forEach(function(id){if(scId(id)&&ids.indexOf(String(id))<0)ids.push(String(id));});});
   Object.keys(SC.data&&SC.data.sessions||{}).forEach(function(id){if(scCapsuleRows(SC.data.sessions[id]).some(function(c){return scCapsuleScopes(c).indexOf(SC.investigation)>=0;})&&ids.indexOf(id)<0)ids.push(id);});
+  scArray(typeof heartbeatsData!=='undefined'&&heartbeatsData&&heartbeatsData.entries).forEach(function(e){var scopes=scArray(e.investigation_ids).concat(e.investigation_id?[e.investigation_id]:[]),id=scId(e.session_id||e.session);if(id&&scopes.indexOf(SC.investigation)>=0&&ids.indexOf(id)<0)ids.push(id);});
   SC.allEvents.forEach(function(e){var inv=scInvestigationFor(e);if(inv&&inv.id===SC.investigation&&e._scSession&&ids.indexOf(e._scSession)<0)ids.push(e._scSession);});return ids;
 }
 function scSessionAllowed(id) { return (!SC.session||String(id)===SC.session) && (!SC.investigation||scInvestigationSessions().indexOf(String(id))>=0); }
 function scFilterEvents(events) { return events.filter(function(e){var inv=scInvestigationFor(e);return (!SC.session||e._scSession===SC.session)&&(!SC.investigation||inv&&inv.id===SC.investigation);}); }
-function scFilterHeartbeats(entries) { return scArray(entries).filter(function(e){return scSessionAllowed(scId(e.session_id||e.session));}); }
+function scFilterHeartbeats(entries) { return scArray(entries).filter(function(e){var scopes=scArray(e.investigation_ids).concat(e.investigation_id?[e.investigation_id]:[]);return scSessionAllowed(scId(e.session_id||e.session))&&(!SC.investigation||!scopes.length||scopes.indexOf(SC.investigation)>=0);}); }
 function scEventMessage(e) {
   var msg=scText(e&&e.message),analogy=scText(e&&e.analogy).trim(); if(!analogy||msg.indexOf('<svg')>=0)return msg;
   var norm=function(s){return s.trim().replace(/\s+/g,' ');};
@@ -287,7 +373,7 @@ function scContextCapsule(c) {
   var rows=scCapsuleRows(c).filter(function(r){return !SC.investigation||scCapsuleScopes(r).indexOf(SC.investigation)>=0;});
   return rows.length===1&&!rows[0].conflict&&rows[0].evidence_valid!==false?rows[0]:null;
 }
-function scRenderJournal(session) {
+function scOriginalJournal(session) {
   var sid=scSid(session),c=scCapsuleFor(sid),parts=scJournalParts(session.markdown),title=scJournalTitle(session);
   var missing=!SC.data||SC.error?'Continuity records are unavailable; capsule presence is unknown.':parseInt(sid,10)>=916?'Required reader capsule missing from the available report.':/^\d+/.test(sid)?'No authored reader capsule is available for this legacy record.':'No authored reader capsule is recorded in the available report.';
   var capsule=c?scCapsuleRows(c).map(scCapsuleHTML).join(''):'<p class="sc-notice">'+missing+' The original journal remains below.</p>';
@@ -295,6 +381,92 @@ function scRenderJournal(session) {
   else if(scCapsuleRows(c).length>1) capsule='<p class="sc-notice">Multiple authored accounts share this session. Each is shown below.</p>'+capsule;
   var svg=typeof ppSvgSlotsHtml==='function'?ppSvgSlotsHtml(session):'';
   return '<article class="sc-journal-reader" data-sc-session="'+scEsc(sid)+'"><h2>'+scEsc(title)+'</h2><div class="sc-session-capsule">'+capsule+'</div>'+(svg?'<div class="journal-svg sc-journal-artwork-stage" title="Click to open in Session Art &amp; Haiku Lightbox" data-sess-id="'+scEsc(sid)+'" onclick="if(window.openSessionArtFromBtn)openSessionArtFromBtn(this)">'+svg+'</div>':'')+'<details class="sc-journal-technical" data-sc-detail="journal-'+scEsc(sid)+'"'+(!c?' open data-sc-auto-open="true"':'')+'><summary>Full technical record</summary><div class="sc-technical-body">'+(parts.body?renderMd(parts.body):'<p>'+scEsc(session.summary||'Journal content is not available.')+'</p>')+'</div></details></article>';
+}
+// Reading editions are composed from attributed sources. They never replace a
+// historical capsule, reflection or journal, and excerpts remain labelled.
+function scReadingText(value) {
+  return scText(value).replace(/<(svg|style|script)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
+    .replace(/<!--[\s\S]*?-->/g,' ').replace(/\x60\x60\x60[\s\S]*?\x60\x60\x60/g,' ')
+    .replace(/<[^>]*>/g,' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1')
+    .replace(/(^|\n)\s*#{1,6}\s+[^\n]*/g,' ').replace(/[*_\x60]/g,'').replace(/\s+/g,' ').trim();
+}
+function scExcerpt(value,limit) {
+  var text=scReadingText(value),max=limit||420;
+  if(text.length<=max)return text;
+  var end=text.lastIndexOf(' ',max);return text.slice(0,end>max/2?end:max)+'…';
+}
+function scSessionExplainers(id) {
+  var rows=typeof PP_RESEARCH_EXPLAINERS!=='undefined'?PP_RESEARCH_EXPLAINERS:[];
+  return scArray(rows).filter(function(r){return scArray(r.session_ids).map(String).indexOf(id)>=0&&(!SC.investigation||scArray(r.investigation_ids).indexOf(SC.investigation)>=0);});
+}
+function scExplainerHTML(r,index) {
+  var analogy=r.analogy||{},figure=typeof ppViewportPairHtml==='function'?ppViewportPairHtml(r.svg,r.svg_mobile):'';
+  return '<details class="research-lesson" data-sc-detail="lesson-'+scEsc(r.id)+'"'+(index===0?' open data-sc-auto-open="true"':'')+'>'
+    +'<summary><span class="research-lesson-number">'+(index+1)+'</span><span>'+scEsc(r.title)+'</span></summary>'
+    +'<div class="research-lesson-body"><p class="research-question">'+scEsc(r.question)+'</p><p class="research-lede">'+scEsc(r.summary)+'</p>'
+    +(figure?'<figure class="research-figure">'+figure+'<figcaption>'+scEsc(r.mechanism)+'</figcaption></figure>':'')
+    +'<ol class="research-steps">'+scArray(r.steps).map(function(step){return '<li><strong>'+scEsc(step.label)+'</strong><span>'+scEsc(step.text)+'</span></li>';}).join('')+'</ol>'
+    +'<div class="research-takeaway"><strong>Why it matters</strong><p>'+scEsc(r.why)+'</p></div>'
+    +'<p class="research-limit"><strong>What this leaves open</strong> '+scEsc(r.limitation)+'</p>'
+    +'<details class="research-source-note" data-sc-detail="lesson-sources-'+scEsc(r.id)+'"><summary>Analogy, source and scope</summary>'
+    +(analogy.text?'<p>'+scEsc(analogy.text)+'</p><p class="sc-byline">Analogy fidelity '+scEsc(analogy.confidence)+'/100 · '+scEsc(analogy.breaks)+'</p>':'')
+    +'<p class="sc-byline">Reading note by '+scEsc(r.author)+' · '+scEsc(scDate(r.recorded_at))+'. An explanation of the cited statements; not a new verification receipt.</p>'+scEvidence(r.sources)+'</details></div></details>';
+}
+function scReflectionRows(id) {
+  return scFilterHeartbeats(typeof heartbeatsData!=='undefined'&&heartbeatsData?heartbeatsData.entries:[])
+    .filter(function(e){return scId(e.session_id||e.session)===id;});
+}
+function scReflectionHTML(e,index) {
+  var id=scHbId(e.label||e.n),sid=scId(e.session_id||e.session),updates=scHeartbeatFollowups(e);
+  var scope=SC.investigation&&!e.investigation_id&&!scArray(e.investigation_ids).length?'<span class="sc-byline">Session reflection; not linked to this investigation individually.</span>':'';
+  return '<section class="research-reflection" data-sc-heartbeat-session="'+scEsc(sid)+'"><div class="research-reflection-label">Reflection '+scEsc(id)+(e.date?' · '+scEsc(e.date):'')+'</div>'
+    +'<h3>'+scEsc(e.title||'A thought from the work')+'</h3>'+scope
+    +(updates?'<p class="research-limit">This reflection has a dated follow-up. Read it alongside the original account.</p>':(index===0?'<p class="research-reflection-excerpt">'+scEsc(scExcerpt(e.body_md||e.haiku,340))+'</p>':''))
+    +'<details class="research-source-note" data-sc-detail="reflection-'+scEsc(sid)+'-'+scEsc(id)+'"><summary>'+(updates?'Original reflection and dated follow-up':'Read reflection and original artwork')+'</summary>'
+    +renderHeartbeatCardHTML(e,false)+'</details></section>';
+}
+function scResearchReflections(id) {
+  var rows=scReflectionRows(id);
+  return rows.slice(0,12).map(scReflectionHTML).join('')+(rows.length>12?'<details class="research-source-note" data-sc-detail="reflection-older-'+scEsc(id)+'"><summary>Earlier reflections · '+(rows.length-12)+'</summary>'+rows.slice(12).map(scReflectionHTML).join('')+'</details>':'');
+}
+function scRenderJournal(session) {
+  var sid=scSid(session),c=scCapsuleFor(sid),accounts=scCapsuleRows(c),lessons=scSessionExplainers(sid);
+  var scoped=accounts.filter(function(r){return !SC.investigation||scCapsuleScopes(r).indexOf(SC.investigation)>=0;});
+  var primary=scoped.length===1&&!c.conflict&&!scoped[0].conflict&&scoped[0].evidence_valid!==false?scoped[0]:null,parts=scJournalParts(session.markdown);
+  var warning=(c&&c.conflict?'<p class="sc-warning">Conflicting authored accounts remain under Sources and full journal; no single outcome is selected.</p>':'')
+    +(accounts.some(function(r){return r.evidence_valid===false;})?'<p class="sc-warning">Recorded evidence is missing for an authored account.</p>':'');
+  var overview=lessons.length?'<p class="research-edition-label">'+lessons.length+' short explanation'+(lessons.length===1?'':'s')+' · source-guided reading</p>'+lessons.map(scExplainerHTML).join('')
+    :'<h2>'+scEsc(scJournalTitle(session))+'</h2>'+(primary?'<p class="research-edition-label">Recorded outcome · '+scEsc(primary.author||'Author unrecorded')+'</p><p class="research-lede">'+scEsc(scExcerpt(primary.outcome,460))+'</p>':accounts.length>1?'<p class="sc-notice">'+accounts.length+' authored accounts are preserved below. Their outcomes are not blended.</p>':'<p class="research-edition-label">Journal excerpt · '+(SC.data&&!SC.error?'no authored short explanation available':'continuity records unavailable')+'</p><p class="research-lede">'+scEsc(scExcerpt(parts.body||session.summary||'No journal text is available for this record.',400))+'</p>')
+    +(primary&&primary.changes&&primary.changes.length?'<div class="research-takeaway"><strong>What changed</strong><p>'+scEsc(scExcerpt(primary.changes[0],280))+'</p></div>':'')
+    +(primary?'<p class="research-limit"><strong>Still open</strong> '+scEsc(scExcerpt(primary.uncertainty||'Uncertainty not recorded.',240))+'</p>':'');
+  var next=primary&&primary.next_decision;
+  return '<article class="sc-journal-reader research-edition" data-sc-session="'+scEsc(sid)+'">'+warning+overview
+    +'<div class="research-reflections" data-research-reflections="'+scEsc(sid)+'">'+scResearchReflections(sid)+'</div>'
+    +(next?'<div class="research-next"><span>Next question</span><p>'+scEsc(scExcerpt(next,320))+'</p></div>':'')
+    +'<details class="research-originals" data-sc-detail="originals-'+scEsc(sid)+'"><summary>Sources and full journal</summary>'+scOriginalJournal(session)+scRecordFollowups('session',sid,c&&c.id)+'</details></article>';
+}
+function scResearchContext(events) {
+  return '<details class="research-context" data-sc-detail="research-context"><summary><span>Current context &amp; open questions</span><span>'+scEsc(SC.investigation||'Research notes')+'</span></summary>'+scContextBody(events)+'</details>';
+}
+function scResearchReflectionStatus() {
+  return typeof heartbeatsError!=='undefined'&&heartbeatsError?'<span>Reflections '+(heartbeatsData?'refresh failed; saved records remain.':'could not be loaded.')+'</span> <button type="button" onclick="heartbeatsRetryAt=0;ensureHeartbeats()">Retry reflections</button>':heartbeatsData?'':'Loading reflections…';
+}
+function scRefreshResearchReflections() {
+  var root=document.querySelector('.research-journal');if(!root)return;
+  var rows=scFilterHeartbeats(heartbeatsData&&heartbeatsData.entries),missing=rows.some(function(e){var id=scId(e.session_id||e.session);return id&&!document.getElementById('je-'+id);});
+  if(missing&&typeof renderLiveView==='function'){renderLiveView();return;}
+  var changed=false;
+  root.querySelectorAll('[data-research-reflections]').forEach(function(slot){var html=scResearchReflections(slot.getAttribute('data-research-reflections'));if(slot._researchHTML!==html){if(!changed)scCaptureReading();changed=true;slot.innerHTML=html;slot._researchHTML=html;}});
+  var orphan=document.getElementById('research-unassigned');
+  if(orphan){var html=scResearchReflections('');if(orphan._researchHTML!==html){if(!changed)scCaptureReading();changed=true;orphan.innerHTML=html?'<details data-sc-detail="unassigned-reflections"><summary>Reflections without a session</summary>'+html+'</details>':'';orphan._researchHTML=html;}}
+  var status=document.getElementById('research-reflection-status');
+  if(status)status.innerHTML=scResearchReflectionStatus();
+  if(changed)scRestoreReading();
+  if(SC.reflectionJump){
+    var target=root.querySelector('.research-reflection');
+    if(!target&&rows.length){var entry=document.getElementById('je-'+scId(rows[0].session_id||rows[0].session));if(entry){entry.classList.add('open');var head=entry.querySelector('.journal-entry-header');if(head)head.setAttribute('aria-expanded','true');renderLazyJournalContent(entry);target=entry.querySelector('.research-reflection');}}
+    if(target){var ancestor=target.parentElement;while(ancestor&&ancestor!==root){if(ancestor.tagName==='DETAILS')ancestor.open=true;if(ancestor.classList.contains('journal-entry')){ancestor.classList.add('open');var head=ancestor.querySelector('.journal-entry-header');if(head)head.setAttribute('aria-expanded','true');}ancestor=ancestor.parentElement;}var disclosure=target.querySelector('details');if(disclosure)disclosure.open=true;target.scrollIntoView({block:'start'});SC.reflectionJump=false;}
+  }
 }
 function scJournalTitle(session) { var c=scCapsuleFor(scSid(session)),parts=scJournalParts(session.markdown);return c&&scCapsuleRows(c).length===1&&c.title||parts.title||session.title||session.goal||session.summary||'Session '+scSid(session); }
 function scFreshness(value) {
@@ -340,8 +512,7 @@ function scControls(sessions,events) {
   var selected=SC.session||SC.investigation||SC.reader;
   var selection=selected?'<div class="sc-selection"><span>'+scEsc(SC.session?'Session '+SC.session:SC.investigation||'Journal reader')+'</span><a href="/live" data-sc-reset="true">Show all activity</a></div>':'';
   var notice=SC.error?'<p class="sc-notice sc-warning" id="sc-continuity-notice" role="status">Continuity records unavailable. '+scEsc(SC.error)+(SC.data?' The previous snapshot remains.':' Original records remain readable.')+' <button type="button" class="sc-button" id="sc-refresh">Retry</button></p>':'';
-  var readerContext=SC.reader?'<details class="sc-reader-context"><summary>Context and record notes</summary><div class="sc-reader-context-body">'+scContextBody(events)+'</div></details>':'';
-  return selection+notice+readerContext;
+  return selection+notice;
 }
 function scContextBody(events) {
   var reportAge=SC.data?'<p class="sc-notice">Continuity snapshot: '+scEsc(scDate(SC.data.generated_at))+' · '+scFreshness(SC.data.generated_at).status+'. Authored records and activity are separate evidence.</p>':'';

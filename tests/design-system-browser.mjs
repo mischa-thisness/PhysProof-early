@@ -89,6 +89,7 @@ try {
           designLast:!header || !!document.getElementById('pp-design-system'),
           atlas:!!document.querySelector('#atlas-stage') && document.querySelectorAll('#atlas-bar button').length>=4,
           journalHeaderOverflow:(() => { const h=document.querySelector('.journal-header'), l=document.querySelector('.journal-limits'); return h && l && h.getBoundingClientRect().height ? l.getBoundingClientRect().bottom-h.getBoundingClientRect().bottom : 0; })(),
+          research:(() => { const root=document.querySelector('.sc-unified'); if(!root)return null; const visible=e=>!!e&&getComputedStyle(e).display!=='none'; return { frames:root.querySelector('.main').children.length, journal:visible(root.querySelector('.research-journal')), activity:visible(root.querySelector('.feed')), nestedContext:!!root.querySelector('.research-journal .research-context'), oldFrame:!!root.querySelector('.main > .heartbeats-panel,.main > .sc-context'), tabs:Array.from(root.querySelectorAll('.live-subnav button')).map(e=>e.textContent.trim()) }; })(),
         };
       });
       check(c.route==='/atlas'?result.atlas:result.contentLength>100, 'Page has no meaningful content');
@@ -97,6 +98,12 @@ try {
       check(result.font.includes(result.reading?'Crimson Pro':'Source Sans 3'), 'Unexpected body font: '+result.font);
       check(result.designLast, 'Shared design contract absent');
       check(result.journalHeaderOverflow<=1,'Journal quota controls spill out of the header');
+      if(c.route==='/live') {
+        check(result.research?.frames===2 && result.research.nestedContext && !result.research.oldFrame, 'Live must compose context and reflections into one journal beside Activity');
+        check(result.research.journal, 'Default Live journal is hidden');
+        check(result.research.activity===(c.width>=1024), 'Activity visibility does not match the selected responsive subview');
+        check(result.research.tabs.length===2, 'Compact Live navigation must have two subviews');
+      }
       const metadata = SITE_PAGES.find(p=>p.href===c.route);
       if (!metadata?.darkOnly || c.route==='/atlas') check(result.theme===c.theme, 'Theme preference lost');
       if (spa.includes(c.route)) {

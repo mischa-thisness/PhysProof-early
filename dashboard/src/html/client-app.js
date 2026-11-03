@@ -29,6 +29,7 @@ import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { LEDGER_JS } from './honest-ledger.js';
 import { PROGRESS_JS } from './progress.js';
 import { ROADMAP_JS } from './roadmap.js';
+import { RESEARCH_EXPLAINERS_JS } from './research-explainers.js';
 import { SESSION_CONTINUITY_JS } from './session-continuity.js';
 import { PAPERS_JS } from './papers.js';
 import { GRAPH_RUNTIME_JS } from './graph-runtime.js';
@@ -48,6 +49,7 @@ export const CLIENT_APP_JS = `// ===============================================
 
 ${PROGRESS_JS}
 ${ROADMAP_JS}
+${RESEARCH_EXPLAINERS_JS}
 ${SESSION_CONTINUITY_JS}
 ${PAPERS_JS}
 ${GRAPH_RUNTIME_JS}
@@ -2026,8 +2028,11 @@ function renderInline(s) {
 
 // Render one session's body (svg + markdown) into a content element.
 function _renderJournalBody(contentEl, sess) {
+  if(contentEl.isConnected)scCaptureReading();
   contentEl.innerHTML = scRenderJournal(sess);
   contentEl.removeAttribute('data-lazy');
+  if(contentEl.isConnected)scRestoreReading();
+  if(contentEl.isConnected&&!SC.restoring&&SC.reflectionJump)scRefreshResearchReflections();
 }
 
 // Cache of full session entries fetched on demand via /api/session/:id (s577).
@@ -2068,6 +2073,7 @@ function renderLazyJournalContent(el) {
     return String(s.id || s.session_id || '') === mdKey;
   });
   if (sess && sess.markdown) { _renderJournalBody(contentEl, sess); return; }
+  if(contentEl.hasAttribute('data-reflection-only')){_renderJournalBody(contentEl,{id:mdKey,goal:contentEl.getAttribute('data-reflection-title')||'Reflections'});return;}
   // Not in the last-30 payload — fetch the full entry per-key (s577).
   if (_fetchedSessions[mdKey]) { _renderJournalBody(contentEl, _fetchedSessions[mdKey]); return; }
   fetch('/api/session/' + encodeURIComponent(mdKey))
@@ -2078,14 +2084,14 @@ function renderLazyJournalContent(el) {
         // Only render if this entry is still open and still awaiting content.
         if (contentEl.getAttribute('data-lazy') === mdKey) _renderJournalBody(contentEl, d.session);
       } else {
-        contentEl.innerHTML = '<div style="color:var(--text3);font-size:10px;padding:8px">Journal unavailable.</div>';
+        contentEl.innerHTML = scRenderJournal(sess || {id:mdKey,summary:'The full journal is unavailable; linked records remain below.'});
         contentEl.removeAttribute('data-lazy');
       }
     })
     .catch(function() {
       _failedSessionFetches[mdKey] = (_failedSessionFetches[mdKey] || 0) + 1;
       var retryable = _failedSessionFetches[mdKey] < 2;
-      contentEl.innerHTML = '<div style="color:var(--text3);font-size:10px;padding:8px">Failed to load journal.'
+      contentEl.innerHTML = scRenderJournal(sess || {id:mdKey}) + '<div style="color:var(--text3);font-size:10px;padding:8px">Failed to load full journal.'
         + (retryable ? ' Collapse and re-expand to retry.' : '') + '</div>';
       // Keep data-lazy for one retry; after that, clear it (matching the
       // not-found branch) so the entry stops refetching on every expand.
@@ -4862,6 +4868,7 @@ var STATUS_ICONS = {
 
 var appData = null;
 var heartbeatsData = null;
+var heartbeatsError = '';
 var heartbeatsFetchedAt = 0;
 var HEARTBEATS_TTL_MS = 60000;
 var heartbeatsPromise = null;
@@ -6247,22 +6254,22 @@ function renderHeader() {
   var iconHeart = '<svg ' + svgAttrs + '><path d="M10 16.5l-1.05-.96C5.2 12.18 2.75 9.95 2.75 7.2 2.75 4.97 4.5 3.25 6.7 3.25c1.24 0 2.43.58 3.3 1.5.87-.92 2.06-1.5 3.3-1.5 2.2 0 3.95 1.72 3.95 3.95 0 2.75-2.45 4.98-6.2 8.34z"/></svg>';
   var iconMore = '<svg ' + svgAttrs + '><circle cx="4" cy="10" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="16" cy="10" r="1.4"/></svg>';
 
-  // Phone bottom-tab bar: exactly 5 items — Graph · Live · Journals · Heartbeats · More.
+  // Phone bottom tabs: Graph · Activity · Journal · Papers · More.
   // Search + Theme moved into the More popover (they are actions, not routes), keeping
   // the bar uncramped at 320px. (audit s580 NAV)
   tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph"' + (currentView === 'graph' ? ' aria-current="page"' : '') + '>'
     + '<span class="bottom-tab-icon">' + iconGraph + '</span><span>Graph</span></a>'
-    + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live"' + (currentView === 'live' ? ' aria-current="page"' : '') + '>'
-    + '<span class="bottom-tab-icon">' + iconLive + '</span><span>Live</span></a>'
+    + '<a href="/live?panel=activity" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live"' + (currentView === 'live' ? ' aria-current="page"' : '') + '>'
+    + '<span class="bottom-tab-icon">' + iconLive + '</span><span>Activity</span></a>'
     // href="/live" (not /journals|/heartbeats — those aren't Worker routes and
     // would 404 on new-tab/direct load): these are sub-views INSIDE the live
     // view. The href makes the tab keyboard-focusable + Enter-activatable; the
     // data-nav delegated click (preventDefault) switches the sub-view in-app.
     // (mobile-audit a11y)
-    + '<a href="/live" class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals"' + (currentView === 'journals' ? ' aria-current="page"' : '') + '>'
-    + '<span class="bottom-tab-icon">' + iconJournals + '</span><span>Journals</span></a>'
-    + '<a href="/live" class="bottom-tab-item' + (currentView === 'heartbeats' ? ' active' : '') + '" data-nav="heartbeats"' + (currentView === 'heartbeats' ? ' aria-current="page"' : '') + '>'
-    + '<span class="bottom-tab-icon">' + iconHeart + '</span><span>Heartbeats</span></a>'
+    + '<a href="/live?panel=journals" class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals"' + (currentView === 'journals' ? ' aria-current="page"' : '') + '>'
+    + '<span class="bottom-tab-icon">' + iconJournals + '</span><span>Journal</span></a>'
+    + '<a href="/papers" class="bottom-tab-item' + (currentView === 'papers' ? ' active' : '') + '" data-nav="papers"' + (currentView === 'papers' ? ' aria-current="page"' : '') + '>'
+    + '<span class="bottom-tab-icon">' + iconJournals + '</span><span>Papers</span></a>'
     + '<button class="bottom-tab-item" id="tab-more-toggle" aria-label="More navigation" aria-expanded="false">'
     + '<span class="bottom-tab-icon">' + iconMore + '</span><span>More</span></button>';
 
@@ -14860,6 +14867,7 @@ function fetchHeartbeats(cb) {
   }).then(function(d){
     if (!d || !Array.isArray(d.entries)) throw new Error('Invalid heartbeat response');
     heartbeatsData = d;
+    heartbeatsError = '';
     heartbeatsFetchedAt = Date.now();
     // s920 (C8): a fresher payload than the header's copy repaints the pill
     // (before the panel callback, so a throwing callback cannot skip it;
@@ -14868,6 +14876,8 @@ function fetchHeartbeats(cb) {
     return heartbeatsData;
   }).catch(function(error){
     heartbeatsRetryAt = Date.now() + 15000;
+    heartbeatsError = error.message;
+    if(typeof scRefreshResearchReflections==='function')scRefreshResearchReflections();
     // Serve the stale cache if we have one; otherwise surface the failure
     // instead of stranding the panel on "Loading heartbeats..." (the next
     // ensureHeartbeats() call retries since heartbeatsData is still null).
@@ -14940,8 +14950,8 @@ function _hbLoadEarlier() {
 
 function ensureHeartbeats() {
   // Called after every render(); fetch once, hydrate from cache thereafter.
-  if (!document.getElementById('hb-scroll')) return;
-  fetchHeartbeats(function(d){ hydrateHeartbeatsPanel(d); });
+  if (!document.querySelector('.research-journal') && !document.getElementById('hb-scroll')) return;
+  fetchHeartbeats(function(d){ if(document.querySelector('.research-journal'))scRefreshResearchReflections();else hydrateHeartbeatsPanel(d); });
 }
 
 // Inject the extracted heartbeats into the Claude.Nature.md modal's
@@ -15270,13 +15280,12 @@ function renderSelfRefFooter() {
 }
 
 // Segmented control (tablet tier). Hidden by CSS on phone (bottom tab bar) and
-// desktop (all three panels visible at once).
+// desktop (journal and activity visible together).
 function renderLiveSubnavHtml() {
   var sub = window._mobileSubView || 'live';
   var tabs = [
-    { id: 'live', label: 'Live feed' },
-    { id: 'journals', label: 'Journals' },
-    { id: 'heartbeats', label: 'Heartbeats' },
+    { id: 'journals', label: 'Research journal' },
+    { id: 'live', label: 'Activity' },
   ];
   return '<div class="live-subnav" role="tablist" aria-label="Live sub-views">'
     + tabs.map(function(t) {
@@ -15415,7 +15424,7 @@ function renderLiveView() {
   try { if (typeof intelData === 'undefined' || !intelData) loadIntelData(); } catch (_) {}
 
   var content = document.getElementById('content');
-  var html = '<div class="live-container sc-live' + (SC.reader ? ' sc-reader-focus' : '') + '">';
+  var html = '<div class="live-container sc-live sc-unified' + (SC.reader ? ' sc-reader-focus' : '') + '">';
   html += '<div class="live-status-bar">'
     + '<div id="host-status-slot">' + renderTelemetryHeader() + '</div>'
     + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>';
@@ -15428,24 +15437,13 @@ function renderLiveView() {
   // one shrinking column and ended up overlapping.
   html += renderLiveSubnavHtml();
 
-  // (2026-10-05) The four Live frames are direct children of .main and are placed by
-  // grid-area (styles/base.js): at >=1280 three columns -- Session journal |
-  // Recorded activity | Context over Heartbeats; at 1024-1279 quadrants; at
-  // <=1023 one frame at a time (styles/responsive.js). DOM order is the compact
-  // reading order, so Context comes first. Reader focus keeps its context in
-  // the toolbar instead (scControls).
+  // Two independent reading frames: the research journal composes records,
+  // reflections and context; activity retains its own filters and scroll.
   html += '<div class="main">';
-  if (!SC.reader) html += scContextPanel(events);
-
-  html += '<div class="journal-panel">'
-    + '<div class="journal-header"><span>Session journal</span>'
-    + '<span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px">'
-    + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
-    + '</span></div>'
-;
-  if (!SC.session && !SC.investigation && !SC.reader) {
-    html += renderProjectArt(db, sessions, events);
-  }
+  html += '<div class="journal-panel research-journal" role="region" aria-label="Research journal">'
+    + '<div class="journal-header"><span>Research journal</span><span class="research-rss"><a href="/feed.xml" title="Session journal RSS">Journal RSS</a><a href="/heartbeats.xml" title="Reflection RSS">Reflections RSS</a></span></div>'
+    + scResearchContext(events)
+    + '<div id="research-reflection-status" role="status">' + scResearchReflectionStatus() + '</div>';
   // s577: merge the full uncapped index (fetched from /api/sessions) with the
   // last-30 full entries already in appData.sessions, so EVERY journal is
   // browsable — not just the most recent 30 that /api/state ships. Entries from
@@ -15468,6 +15466,10 @@ function renderLiveView() {
   Object.keys(SC.data && SC.data.sessions || {}).forEach(function(id) {
     if (!mergedSessions.some(function(s) { return String(s.id || s.session_id) === id; })) mergedSessions.push({id:id,goal:SC.data.sessions[id].title || ''});
   });
+  scFilterHeartbeats(heartbeatsData && heartbeatsData.entries).forEach(function(e) {
+    var id=scId(e.session_id||e.session);
+    if(id&&!mergedSessions.some(function(s){return String(s.id||s.session_id)===id;})) mergedSessions.push({id:id,goal:e.title||'Reflections',_reflectionOnly:true});
+  });
   if (SC.session && !mergedSessions.some(function(s) { return String(s.id || s.session_id) === SC.session; })) mergedSessions.push({id:SC.session});
   mergedSessions = mergedSessions.filter(function(s) { return scSessionAllowed(String(s.id || s.session_id)); });
   mergedSessions.sort(function(a,b) { return String(a.id || a.session_id).localeCompare(String(b.id || b.session_id), undefined, {numeric:true}); });
@@ -15483,12 +15485,12 @@ function renderLiveView() {
       // render on click. Entries outside the last-30 payload have no inline
       // markdown — they fetch per-key on expand (data-lazy path, s577).
       var contentHtml;
-      if (isFirst && hasContent) {
-        contentHtml = '<div class="journal-content">'
+      if (isFirst) {
+        contentHtml = '<div class="journal-content"'+(!hasContent&&!s._reflectionOnly?' data-lazy="'+sid+'"':'')+'>'
           + scRenderJournal(s)
           + '</div>';
       } else {
-        contentHtml = '<div class="journal-content" data-lazy="' + sid + '"><div style="color:var(--text3);font-size:10px;padding:8px">Loading...</div></div>';
+        contentHtml = '<div class="journal-content"'+(s._reflectionOnly?' data-reflection-only="true" data-reflection-title="'+esc(s.goal||'')+'"':'')+' data-lazy="' + sid + '"><div style="color:var(--text3);font-size:10px;padding:8px">Loading...</div></div>';
       }
       return '<div class="journal-entry' + (isFirst ? ' open' : '') + '" id="je-' + sid + '">'
         + '<div class="journal-entry-header" role="button" tabindex="0" aria-expanded="' + (isFirst ? 'true' : 'false') + '" title="Expand/collapse session journal" onclick="toggleJournal(&#39;' + sid + '&#39;)">'
@@ -15503,7 +15505,7 @@ function renderLiveView() {
         + '</div>';
     }).join('');
   }
-  html += '</div>'; // close journal-panel
+  html += '<div id="research-unassigned"></div></div>'; // close journal-panel
 
   html += '<div class="feed">'
     + '<div class="feed-header">'
@@ -15521,7 +15523,7 @@ function renderLiveView() {
     + '</div>'
     + '</div>';
 
-  html += renderHeartbeatsPanel();
+
 
   html += '</div>'; // close main
   html += '</div>'; // close live-container
@@ -15534,10 +15536,10 @@ function renderLiveView() {
     if (_isCompact()) _syncSubviewControls(window._mobileSubView || 'live');
   } catch (_) {}
 
-  // Hydrate the Heartbeats frame (fetch once, render from cache thereafter).
-  ensureHeartbeats();
-  document.querySelectorAll('.journal-entry.open').forEach(function(el) { renderLazyJournalContent(el); });
+  // Restore the reader before synchronous cached-reflection callbacks run.
   scRestoreReading();
+  document.querySelectorAll('.journal-entry.open').forEach(function(el) { renderLazyJournalContent(el); });
+  ensureHeartbeats();
   scEnsureContinuity();
 
 
@@ -16780,11 +16782,13 @@ function navigateTo(viewId) {
   // (s851) They apply to the whole compact tier now, not just phones: at 768 the
   // three panels shared one shrinking flex column and painted over each other.
   var mobileSubView = null;
+  if(viewId!=='heartbeats')SC.reflectionJump=false;
   if (viewId === 'journals') {
     mobileSubView = 'journals';
     viewId = 'live';
   } else if (viewId === 'heartbeats') {
-    mobileSubView = 'heartbeats';
+    mobileSubView = 'journals';
+    SC.reflectionJump = true;
     viewId = 'live';
   } else if (viewId === 'live') {
     mobileSubView = 'live';
@@ -16799,6 +16803,7 @@ function navigateTo(viewId) {
     // Already on live view, just toggle panels
     window.scrollTo(0, 0);
     _syncSubviewControls(mobileSubView);
+    if(SC.reflectionJump)scRefreshResearchReflections();
     if (scCurrentURL(mobileSubView) !== location.pathname + location.search) history.pushState({view:'live'}, '', scCurrentURL(mobileSubView));
     return;
   }
@@ -16830,9 +16835,9 @@ function _syncSubviewControls(sub) {
   if (!sub) return;
   var tabBar = document.getElementById('bottom-tab-bar');
   if (tabBar) {
-    tabBar.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active'); });
+    tabBar.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active');el.removeAttribute('aria-current'); });
     var activeEl = tabBar.querySelector('[data-nav="' + sub + '"]');
-    if (activeEl) activeEl.classList.add('active');
+    if (activeEl) {activeEl.classList.add('active');activeEl.setAttribute('aria-current','page');}
   }
   var subnav = document.querySelector('.live-subnav');
   if (subnav) {
