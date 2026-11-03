@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T08:15:09.021186",
+  "generated": "2026-11-03T09:03:57.663345",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45803,6 +45803,26 @@
       "type": "pattern",
       "context": "tripartiteInformation_le_add_vonNeumannEntropy_union",
       "description": "Seven-term inclusion-exclusion sign split: decomposing I3(A:B:C) = P - N where P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and N = S(A u B)+S(A u C)+S(B u C) >= 0 avoids applying the triangle inequality across I(A:B) and I(A:B|C), preserving the cancellation of S(A) and reducing the perimeter weights from "
+    },
+    {
+      "type": "strategy",
+      "context": "session_1038",
+      "description": "session 1038: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "In Section 10 of GridIsoperimetry.lean, combine the proper column-strip S and proper row-strip R bounds (and their percolating everyLine complement duals) via le_total (S.card : \u211d) (R.card : \u211d) + min_eq_left / min_eq_right to establish 14 pure-kernel 2D rectangular-box min(|S|, |R|) log q bounds wit"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "LeTotalMinRewritePattern: splitting on rcases le_total (S.card : \u211d) (R.card : \u211d) with hSR | hRS followed by rw [min_eq_left hSR] or rw [min_eq_right hRS] lifts any pair of column-strip and row-strip inequalities of arbitrary algebraic shape into a 2D rectangular-box min(|S|, |R|) inequality with zer"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Discovered that in the percolating-complement 2D box regime (where a region meets every row and every column, and its complement is supported in R \u00d7 S), a single percolating region C (or B) suffices to bound 3-region union entropy S(A \u222a B \u222a C), conditional entropy |S(A|B)|, and conditional mutual in"
     }
   ],
   "effectiveness": [
@@ -51417,7 +51437,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 69,
+    "activity_events": 73,
     "effectiveness_scored": 365
   },
   "by_module": {

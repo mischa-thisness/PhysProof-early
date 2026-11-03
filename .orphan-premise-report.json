@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T05:03:42.341359+00:00",
+  "generated": "2026-11-03T15:22:28.881084+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,7 +5760,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 15935,
+    "total_occurrences": 15957,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -5769,7 +5769,7 @@
       ],
       [
         "Finset",
-        1014
+        1036
       ],
       [
         "Set",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8444,
+    "total_occurrences": 8456,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5904,7 +5904,7 @@
       ],
       [
         "State",
-        315
+        327
       ],
       [
         "Site",
@@ -6070,14 +6070,14 @@
   },
   "stats": {
     "files_scanned": 1124,
-    "declarations_parsed": 35554,
+    "declarations_parsed": 35566,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
     "definition_sites": 7327,
     "producer_symbols": 1997,
-    "theorems_with_premises": 14182,
+    "theorems_with_premises": 14194,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8444,
+    "data_alias_premises_skipped": 8456,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T05:31:54.809447+00:00",
-  "source_revision": "d0249aed4887396f096800779f1ca13390334e69",
+  "generated_at": "2026-11-03T15:52:41.195922+00:00",
+  "source_revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1036-two-sided-mi-and-tripartite-information-strip-bounds",
-        "session_id": "1036",
-        "title": "Session 1036 — Thirteen pure-kernel two-sided mutual-information, union-mutual-information, and tripartite-information strip bounds in GridIsoperimetry.lean",
-        "outcome": "Tested Heartbeat #822's falsifiable hypothesis on two-sided tripartite-information strip bounds and triggered its falsifier: because existing two-region mutual-information strip theorems bound I(A:B) <= (|S| log q)(|dA| + |dB|) from above only, combining them with |I(A:B|C)| yields only a one-sided upper bound I3(A:B:C) <= (|S| log q)(3|dA| + 2|dB| + 2|dC|) when A and B take independent strip-dichotomy branches. Resolved this by proving neg_mutualInformation_le_vonNeumannEntropy_union (-I(A:B) <= S(A u B)) from vonNeumannEntropy_nonneg and combining it with union-entropy strip heredity to establish 13 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (b1037624b, Attempt #31 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,895 declarations, 197 assert_pure_kernel guards).",
+        "id": "session-1037-symmetric-tripartite-information-strip-bounds",
+        "session_id": "1037",
+        "title": "Session 1037 — Twelve pure-kernel three-region union-entropy and symmetric factor-of-2 tripartite-information strip bounds in GridIsoperimetry.lean",
+        "outcome": "Confirmed Heartbeat #823's hypothesis and extended it to one-sided mixed-dichotomy bounds: by splitting tripartiteInformation_eq_vonNeumannEntropy into its four positive entropies P = S(A)+S(B)+S(C)+S(A u B u C) >= 0 and three subtracted pairwise-union entropies N = S(A u B)+S(A u C)+S(B u C) >= 0 via vonNeumannEntropy_nonneg, and bounding S(A u B u C) <= (|S| log q)(|dA|+|dB|+|dC|) in both proper-strip and percolating-right regimes, proved 12 pure-kernel theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean that sharpen Session 1036's asymmetric (3, 2, 2) perimeter weights to the symmetric factor-of-2 bound 2(|S| log q)(|dA| + |dB| + |dC|) across mixed-dichotomy one-sided, proper-strip two-sided, and percolating-strip two-sided regimes (117972eaf, Attempt #32 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors across 36,907 declarations, 209 assert_pure_kernel guards).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-03T04:54:30Z",
-        "record_path": "JOURNAL/continuity/session-1036-two-sided-mi-and-tripartite-information-strip-bounds.json",
-        "investigation_id": "gemini-two-sided-mi-and-tripartite-information-strip-bounds-2026-11-02",
+        "recorded_at": "2026-11-03T05:43:30Z",
+        "record_path": "JOURNAL/continuity/session-1037-symmetric-tripartite-information-strip-bounds.json",
+        "investigation_id": "gemini-symmetric-tripartite-information-strip-bounds-2026-11-02",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1036",
+    "latest_session": "1037",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "d0249aed4887396f096800779f1ca13390334e69",
+      "to_revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "d0249aed4887396f096800779f1ca13390334e69",
+          "to_revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "d0249aed4887396f096800779f1ca13390334e69",
+      "revision": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "99314b1365b9440b595f4bebb955f3f3b3a6d5c962b8e2c1f505ff03f665e563"
+      "fingerprint": "af80e52e7bbef14ed42c8bf76f011d55ac995efb9c5e7ac2b8e90a2d38136cca"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 2658f1698f78).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current bdb50564b9bb).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "2658f1698f78e07e176fe76606953563b1c2447a8f1d606f542ab8072bba50e6"
+      "current_fingerprint": "bdb50564b9bbc484fc64b57acabbb78c4435a9bfdb26be50207f3e537be593ee"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-03T04:49:31.127149+00:00",
+      "recorded_at": "2026-11-03T05:41:44.312224+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1601,7 +1601,7 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 15730
+      "excluded_unresolved_consumers": 15742
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1678,
+    "review_lag_commits": 1681,
     "fingerprints": {
-      "lean_sources": "99314b1365b9440b595f4bebb955f3f3b3a6d5c962b8e2c1f505ff03f665e563",
-      "census": "48f25ee9dca5c1e5934926305be1489d18c96509ddba0ec8d1760e59b6e0ba25",
+      "lean_sources": "af80e52e7bbef14ed42c8bf76f011d55ac995efb9c5e7ac2b8e90a2d38136cca",
+      "census": "b1279cb6e866134b16f059f05ba7d92ad0fe76f62754455b8de1c9ba28690a1e",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }
