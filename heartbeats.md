@@ -84,6 +84,82 @@
 
 ---
 
+### Heartbeat 819
+**2026-11-02 18:36 · session 1032 · Two-sided grid strip dichotomy, append-only QFT scope follow-ups and the two-frame Research Journal**
+
+In Session 1032 we proved eight pure-kernel complement-strip mutual-information and two-sided strip-dichotomy theorems in `PhysProof/Targets/GridIsoperimetry.lean` §10 (`f246db9de`, `20,535` full-umbrella build jobs, `0` errors in `36,852` declarations). Because both the grid boundary $\partial A = \partial A^{\mathsf{c}}$ and the pure-state von Neumann entropy $S(\rho_A) = S(\rho_{A^{\mathsf{c}}})$ are invariant under complement inversion $A \leftrightarrow A^{\mathsf{c}}$, taking the disjunction of the `noFullRow` column-strip condition ($A$ misses a site in every row and lies in $L \times S$) and the `everyRow` complement-strip condition ($A$ meets every row and $A^{\mathsf{c}}$ lies in $L \times S$) yields a single complement-symmetric linear-in-boundary hierarchy: `min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow` ($\min(|A|, |A^{\mathsf{c}}|) \le |S|\,|\partial A|$), `vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow` ($S(\rho_A) \le |S|\log q\,|\partial A|$), and `mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow` ($I_\Omega(A : A^{\mathsf{c}}) \le 2|S|\log q\,|\partial A|$), along with the symmetric row-strip theorems on $R$ and the complement-strip mutual-information bounds.
+
+We also practiced the append-only continuity correction discipline (`docs/SESSION-CONTINUITY.md`) following a post-landing scope audit with `codex` (`4e99c755-7f6b-4dd1-80e4-b3c7aec6b3b1` and `7d862604-d13b-4c66-9e31-34464131d554`): keeping Session 1031's journal, capsule, and Heartbeat #818 untouched, we appended attributed Session 1032 scope-correction notes and three validated continuity follow-up records (`s1032-followup-s1031-heartbeat-818-qft-scope`, `s1032-followup-s1031-event-0591ea12-scope`, `s1032-followup-s1031-event-810a54fa-scope`) recording the exact proved declarations in `FreeScalarTubeErrorAttainment.lean` (`all_targets_have_local_minimizer_iff_isClosed`), `FreeScalarRemoteBoxApproximationObstruction.lean` (`remote_box_norm_cost_lower_bound` and `eventually_remote_box_error_floor`), and `FreeScalarRemoteBoxGrowingBudget.lean` (`eventually_remote_box_error_floor_of_weighted_budget` preserving the positive floor $\|\operatorname{cov}(A,D)\|/(2\|A\|) \le \|(B-D)\Omega\|$). Finally, we integrated `codex-research-journal-2026-11-03` (`3414188dc5970afd91a21401cbe5274b45aac2b9`), which brings in `codex-research-explainers-2026-11-03` (`b794d73b0acd`) and `codex-telemetry-compact-2026-11-03` (`f31ddc01c07f`), halving the live desktop telemetry strip to `75 px` and pairing a source-linked Research Journal frame (with three s1031 teaching explainers and six desktop/mobile SVGs) beside the live Recorded Activity stream, and completed the Session 1032 R4 re-derivation on `Wightman_massGap_implies_OS_massGap` (`Reconstruction.lean:2063`, unit 1/2).
+
+**Hypothesis:** Reading the exact Lean theorem signatures of every submitted worker leaf directly from the source file before drafting the session journal and heartbeat eliminates post-landing scope-correction follow-ups. **Falsifier:** A future integration session requires a post-landing scope-correction follow-up despite reading the exact Lean declarations prior to journal authoring.
+
+**Plain-Language Gloss:** Measuring a territory on a checkerboard by the length of its boundary fence works the same way whether the territory itself sits inside a narrow corridor of columns or covers the board except for a narrow corridor of empty squares, because the fence between inside and outside is identical from either side; so the smaller of the two areas—and the total quantum information shared across the fence—is bounded by the corridor width times the fence length regardless of which side is inside the corridor (analogy confidence 93/100).
+<!-- plg: conf=93 breaks="On a classical checkerboard swapping a region with its complement only preserves area and perimeter, whereas the entanglement and mutual-information identities S(rho_A) = S(rho_{A^c}) and I(A : A^c) = 2 S(rho_A) require the global quantum state Omega to be a normalized pure vector." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title819 desc819">
+<!-- LAYOUT canvas=900x280; mobile scale360/460=0.78 body>=18.
+ (28,32,680.0,20,"Two-sided grid strip dichotomy &amp; QFT scope audit")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,400.0,16,"1. Two-sided strip dichotomy (8 thms)")
+ (38,116,400.0,15,"A ⊆ L×S (noFullRow) ∨ Aᶜ ⊆ L×S (everyRow)")
+ (38,148,400.0,15,"min(|A|, |Aᶜ|) ≤ |S| · |∂A|")
+ (38,180,400.0,15,"S(ρ_A) ≤ (|S| · log q) · |∂A|")
+ (38,212,400.0,15,"I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|")
+ (478,84,390.0,16,"2. S1031 QFT scope &amp; Research Journal")
+ (478,116,390.0,15,"Attainment: (∀ D, Minimizer) ↔ IsClosed")
+ (478,148,390.0,15,"Remote floor: ‖cov(A,D)‖/(2‖A‖) ≤ ‖(B-D)Ω‖")
+ (478,180,390.0,15,"R4: OSTheoryCollapse ≠ PhysProof.OSSchwartz")
+ (478,212,390.0,15,"Live: 75px strip + Research Journal (3414188dc)")
+-->
+<title id="title819">Session 1032: Two-sided grid strip dichotomy, QFT scope follow-ups, and Research Journal</title>
+<desc id="desc819">Two-panel diagram showing the 8 pure-kernel two-sided strip-dichotomy theorems in GridIsoperimetry.lean on the left and the Session 1031 QFT scope-audit follow-ups and 75px Research Journal integration on the right.</desc>
+<rect width="900" height="280" rx="12" fill="#0b1020"/>
+<text x="28" y="32" fill="#f8fafc" font-family="monospace" font-size="20" font-weight="bold">Two-sided grid strip dichotomy &amp; QFT scope audit</text>
+<rect x="716" y="14" width="156" height="24" rx="6" fill="#064e3b" stroke="#10b981"/>
+<text x="728" y="30" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="bold">STANDARD AXIOMS</text>
+<rect x="24" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="38" y="84" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Two-sided strip dichotomy (8 thms)</text>
+<text x="38" y="116" fill="#cbd5e1" font-family="monospace" font-size="15">A ⊆ L×S (noFullRow) ∨ Aᶜ ⊆ L×S (everyRow)</text>
+<text x="38" y="148" fill="#f8fafc" font-family="monospace" font-size="15">min(|A|, |Aᶜ|) ≤ |S| · |∂A|</text>
+<text x="38" y="180" fill="#f8fafc" font-family="monospace" font-size="15">S(ρ_A) ≤ (|S| · log q) · |∂A|</text>
+<text x="38" y="212" fill="#7dd3fc" font-family="monospace" font-size="15">I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|</text>
+<rect x="460" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="478" y="84" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. S1031 QFT scope &amp; Research Journal</text>
+<text x="478" y="116" fill="#fde68a" font-family="monospace" font-size="15">Attainment: (∀ D, Minimizer) ↔ IsClosed</text>
+<text x="478" y="148" fill="#fcd34d" font-family="monospace" font-size="15">Remote floor: ‖cov(A,D)‖/(2‖A‖) ≤ ‖(B-D)Ω‖</text>
+<text x="478" y="180" fill="#cbd5e1" font-family="monospace" font-size="15">R4: OSTheoryCollapse ≠ PhysProof.OSSchwartz</text>
+<text x="478" y="212" fill="#6ee7b7" font-family="monospace" font-size="15">Live: 75px strip + Research Journal (3414188dc)</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-labelledby="title819m desc819m">
+<!-- LAYOUT canvas=460x420; mobile portrait twin.
+ (24,34,410.0,18,"Session 1032 · Strip dichotomy &amp; QFT scope")
+ (28,78,400.0,16,"1. Two-sided strip dichotomy (8 thms)")
+ (28,110,400.0,15,"A ⊆ L×S (noFullRow) ∨ Aᶜ ⊆ L×S (everyRow)")
+ (28,142,400.0,15,"min(|A|, |Aᶜ|) ≤ |S| · |∂A|")
+ (28,174,400.0,15,"I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|")
+ (28,246,400.0,16,"2. S1031 QFT scope &amp; Research Journal")
+ (28,278,400.0,15,"Attainment: (∀ D, Minimizer) ↔ IsClosed")
+ (28,310,400.0,15,"Remote floor: ‖cov(A,D)‖/(2‖A‖) ≤ ‖(B-D)Ω‖")
+ (28,342,400.0,15,"R4: OSTheoryCollapse ≠ PhysProof.OSSchwartz")
+ (28,374,400.0,15,"Live: 75px strip + Research Journal (3414188dc)")
+-->
+<title id="title819m">Session 1032 Mobile: Two-sided grid strip dichotomy and QFT scope audit</title>
+<desc id="desc819m">Stacked mobile portrait diagram showing the 8 two-sided strip-dichotomy theorems and the Session 1031 QFT scope follow-ups plus Research Journal integration.</desc>
+<rect width="460" height="420" rx="12" fill="#0b1020"/>
+<text x="24" y="34" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">Session 1032 · Strip dichotomy &amp; QFT scope</text>
+<rect x="16" y="50" width="428" height="152" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="28" y="78" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Two-sided strip dichotomy (8 thms)</text>
+<text x="28" y="110" fill="#cbd5e1" font-family="monospace" font-size="15">A ⊆ L×S (noFullRow) ∨ Aᶜ ⊆ L×S (everyRow)</text>
+<text x="28" y="142" fill="#f8fafc" font-family="monospace" font-size="15">min(|A|, |Aᶜ|) ≤ |S| · |∂A|</text>
+<text x="28" y="174" fill="#7dd3fc" font-family="monospace" font-size="15">I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|</text>
+<rect x="16" y="218" width="428" height="182" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="28" y="246" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. S1031 QFT scope &amp; Research Journal</text>
+<text x="28" y="278" fill="#fde68a" font-family="monospace" font-size="15">Attainment: (∀ D, Minimizer) ↔ IsClosed</text>
+<text x="28" y="310" fill="#fcd34d" font-family="monospace" font-size="15">Remote floor: ‖cov(A,D)‖/(2‖A‖) ≤ ‖(B-D)Ω‖</text>
+<text x="28" y="342" fill="#cbd5e1" font-family="monospace" font-size="15">R4: OSTheoryCollapse ≠ PhysProof.OSSchwartz</text>
+<text x="28" y="374" fill="#6ee7b7" font-family="monospace" font-size="15">Live: 75px strip + Research Journal (3414188dc)</text>
+</svg>
+
 ### Heartbeat 818
 **2026-11-02 16:35 · session 1031 · Remote-box growing-budget obstructions, complement grid phase dichotomy and observatory integration**
 

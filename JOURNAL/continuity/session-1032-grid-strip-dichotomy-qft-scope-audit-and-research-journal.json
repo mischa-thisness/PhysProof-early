@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "session-1032-grid-strip-dichotomy-qft-scope-audit-and-research-journal",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1032",
+  "investigation_id": "codex-research-journal-2026-11-03",
+  "investigation_ids": [
+    "codex-research-journal-2026-11-03",
+    "codex-research-explainers-2026-11-03",
+    "codex-telemetry-compact-2026-11-03",
+    "gemini-grid-strip-dichotomy-2026-11-02"
+  ],
+  "title": "Session 1032 — Two-sided grid strip dichotomy (8 pure-kernel theorems), append-only Session 1031 QFT scope follow-ups, and two-frame Research Journal + 75px compact telemetry integration",
+  "outcome": "Proved 8 pure-kernel complement-strip mutual-information and two-sided strip-dichotomy theorems in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (f246db9de, Attempt #27 on uniform_area_law_unconditional, 20,535 build jobs, 0 errors in 36,852 declarations); applied the append-only continuity correction discipline (docs/SESSION-CONTINUITY.md) to Session 1031 by appending attributed scope corrections to JOURNAL/session-1031.md and Heartbeat #818 in heartbeats.md and adding three validated continuity follow-up records (s1032-followup-s1031-heartbeat-818-qft-scope, s1032-followup-s1031-event-0591ea12-scope, s1032-followup-s1031-event-810a54fa-scope) stating the exact proved Lean declarations in FreeScalarTubeErrorAttainment.lean, FreeScalarRemoteBoxApproximationObstruction.lean, and FreeScalarRemoteBoxGrowingBudget.lean; reviewed and integrated codex-research-journal-2026-11-03 (3414188dc5970afd91a21401cbe5274b45aac2b9), including codex-research-explainers-2026-11-03 (b794d73b0acd21d5521213b3a6573220a88b8ce5) and codex-telemetry-compact-2026-11-03 (f31ddc01c07fd8e1b071b2c4c841fbb6569502f6); and completed the Session 1032 R4 re-derivation (unit 1/2) on Wightman_massGap_implies_OS_massGap (Reconstruction.lean:2063, Attempt #34).",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved mutualInformation_compl_right_le_two_colSupport_compl_log_boundary_of_everyRow, mutualInformation_compl_right_le_two_rowSupport_compl_log_boundary_of_everyCol, min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow, min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyCol, and mutualInformation_compl_right_le_two_rowSupport_log_bdry_of_noFullCol_or_everyCol (all assert_pure_kernel, f246db9de).",
+    "JOURNAL/session-1031.md, heartbeats.md, JOURNAL/continuity/s1032-followup-s1031-*.json: appended attributed Session 1032 scope-correction follow-ups recording the exact proved declarations in FreeScalarTubeErrorAttainment.lean, FreeScalarRemoteBoxApproximationObstruction.lean, and FreeScalarRemoteBoxGrowingBudget.lean without modifying historical records.",
+    "dashboard/src/html/client-app.js, dashboard/src/html/session-continuity.js, dashboard/src/html/research-explainers.js, dashboard/src/html/surface-refresh.js, scripts/dashboard-freshness/render_header.mjs, tests/research-journal.mjs, tests/research-explainers.mjs, tests/host-telemetry-history.mjs: merged 3414188dc5970afd91a21401cbe5274b45aac2b9 (including b794d73b0acd21d5521213b3a6573220a88b8ce5 and f31ddc01c07fd8e1b071b2c4c841fbb6569502f6), verified all 5 source SHA-256 hashes, and passed all dashboard and freshness test suites.",
+    "JOURNAL/session-1032.md, JOURNAL/session-1032.svg, JOURNAL/session-1032.mobile.svg, heartbeats.md: authored Session 1032 journal, desktop/mobile SVGs (0 strict warnings), and Heartbeat #819."
+  ],
+  "uncertainty": "How to replace the placeholder OSTheoryCollapse output of WightmanFunctions.schwinger_from_wightman with a genuine PhysProof.OSSchwartz analytic-continuation map while tying the existential witness S in Wightman_massGap_implies_OS_massGap to the reconstructed Schwinger distributions of W.",
+  "next_decision": "Complete Session 1033 R4 re-derivation (unit 2/2) on wightman_axioms_imply_cluster_unconditional (Wightman.lean:511), extend GridIsoperimetry.lean with disjoint strip-supported mutual-information bounds, and close the three 2026-11-03 Codex dashboard claims in coordination.py after origin/main advances.",
+  "evidence": [
+    {
+      "label": "Two-sided strip-dichotomy and complement-strip mutual-information theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1031 QFT scope-audit follow-up record for Heartbeat #818",
+      "path": "JOURNAL/continuity/s1032-followup-s1031-heartbeat-818-qft-scope.json"
+    },
+    {
+      "label": "Two-frame Research Journal + Recorded Activity continuity renderer",
+      "path": "dashboard/src/html/session-continuity.js"
+    },
+    {
+      "label": "Three Session 1031 source-linked research explainers and SVGs",
+      "path": "dashboard/src/html/research-explainers.js"
+    },
+    {
+      "label": "75px compact live telemetry strip",
+      "path": "dashboard/src/html/surface-refresh.js"
+    },
+    {
+      "label": "Session 1032 narrative journal",
+      "path": "JOURNAL/session-1032.md"
+    }
+  ],
+  "recorded_at": "2026-11-03T01:37:00Z"
+}

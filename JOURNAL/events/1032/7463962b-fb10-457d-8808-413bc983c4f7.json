@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "RemoteBoxExponentialNormCostToSubcriticalFloor",
+  "message": "Across FreeScalarRemoteBoxApproximationObstruction.lean (3af6e10de080) and FreeScalarRemoteBoxGrowingBudget.lean (b0af7fb7e716), a single quantitative inequality drives both finite-distance and asymptotic obstructions: covariance_norm_le_remote_error bounds |cov(A,D)| <= |cov(A,B)| + 2*||A||*||(B-D)Omega||, and Reeh-Schlieder cluster decay bounds |cov(A,B)| <= ||A||*||B||*exp(-2*pi*m*(L-4)). Whenever K(L)*exp(-2*pi*m*(L-4)) -> 0, any budget-feasible ||B|| <= K(L) has vanishing cluster term, locking in the uniform positive error floor ||cov(A,D)||/(2*||A||) <= ||(B-D)Omega||.",
+  "timestamp": "2026-11-03T01:32:52.644837+00:00",
+  "git_hash": "0a01fd810",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "By splitting the correlation between a fixed detector A and a target D into the correlation with a distant approximant B plus the approximation error, exponential cluster decay forces a strict trade-off: unless the operator norm budget grows at the critical exponential rate exp(2*pi*m*(L-4)), the approximation error cannot drop below half the normalized correlation.",
+  "analogy_conf": 99,
+  "event_id": "7463962b-fb10-457d-8808-413bc983c4f7",
+  "session_id": "1032",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

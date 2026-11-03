@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "WightmanToOSMassGapTypeMismatchAudit",
+  "message": "R4 re-derivation of Wightman_massGap_implies_OS_massGap (PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2063) confirmed the exact structural blocker: Reconstruction.WightmanFunctions.schwinger_from_wightman is typed on the placeholder OSTheoryCollapse structure (whose Schwinger field is a bare Sequence := Nat -> R), whereas OS.HasMassGap (OS.lean:212) predicates decay of two-point Schwinger functions on PhysProof.OSSchwartz (tempered distributions over Euclidean Schwartz space). Moreover, OS_massGap_existential_is_hypothesis_free (line 2097) proves that the existential conclusion of Wightman",
+  "timestamp": "2026-11-03T01:28:38.596258+00:00",
+  "git_hash": "f912a0441",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Re-auditing the Wightman-to-Osterwalder-Schrader mass-gap theorem confirmed two independent structural facts: first, the reconstruction map currently outputs a simplified placeholder structure (OSTheoryCollapse) rather than the full Euclidean Schwartz-distribution structure (OSSchwartz); second, the theorem statement existentially quantifies over the Euclidean theory S without equating S to the reconstructed Schwinger functions of W.",
+  "analogy_conf": 99,
+  "event_id": "45354168-d3f3-4ba1-87b7-ffd8cbe1ce6a",
+  "session_id": "1032",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

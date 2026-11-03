@@ -1,0 +1,82 @@
+<!-- LAYOUT
+(24, 38, 920, 18, "SESSION 1032 — COMPLEMENT-STRIP DICHOTOMY, QFT SCOPE AUDIT & RESEARCH JOURNAL")
+(44, 100, 310, 15, "1. TWO-SIDED GRID STRIP DICHOTOMY")
+(44, 124, 280, 12, "PhysProof/Targets/GridIsoperimetry.lean")
+(56, 174, 240, 13, "Case A ⊆ L × S (noFullRow):")
+(56, 196, 160, 13, "|A| ≤ |S| · |∂A|")
+(56, 232, 240, 13, "Case Aᶜ ⊆ L × S (everyRow):")
+(56, 254, 160, 13, "|Aᶜ| ≤ |S| · |∂A|")
+(44, 304, 280, 12, "Pure-kernel disjunction (8 theorems):")
+(44, 330, 220, 13, "min(|A|, |Aᶜ|) ≤ |S| · |∂A|")
+(44, 356, 240, 13, "S(ρ_A) ≤ (|S| · log q) · |∂A|")
+(44, 382, 280, 13, "I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|")
+(436, 100, 290, 15, "2. S1031 QFT SCOPE FOLLOW-UPS")
+(436, 124, 250, 12, "Append-only continuity & R4 audit")
+(448, 174, 260, 13, "Tube Attainment (cb4aa17ffecc):")
+(448, 196, 290, 12, "(∀ D, HasLocalMinimizer) ↔ IsClosed")
+(448, 232, 290, 13, "Remote-Box Floor (3af6e10d, b0af7fb7):")
+(448, 254, 230, 12, "K(L)·e^{-2πm(L-4)} → 0 ⇒")
+(448, 276, 250, 12, "‖cov(A,D)‖ / (2‖A‖) ≤ ‖(B-D)Ω‖")
+(436, 326, 280, 12, "R4 Audit (Reconstruction.lean:2063):")
+(436, 352, 290, 12, "OSTheoryCollapse ≠ PhysProof.OSSchwartz")
+(436, 378, 320, 12, "Witness S unbound to schwinger_from_wightman")
+(828, 100, 300, 15, "3. RESEARCH JOURNAL & 75PX STRIP")
+(828, 124, 220, 12, "Integrated SHA 3414188dc597")
+(844, 172, 290, 13, "Compact Live Telemetry (75px desktop)")
+(844, 194, 300, 12, "Lean jobs · CPU · RAM · I/O + 16px traces")
+(844, 248, 240, 13, "Left Frame: Research Journal")
+(844, 270, 290, 12, "3 s1031 explainers + 6 SVGs + capsules")
+(844, 324, 250, 13, "Right Frame: Recorded Activity")
+(844, 346, 290, 12, "Independent scroll, lenses & focus guard")
+(828, 390, 320, 12, "Closes explainers, telemetry & journal claims")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="s1032-title s1032-desc">
+  <title id="s1032-title">Session 1032: Two-Sided Grid Strip Dichotomy, QFT Scope Follow-Ups, and the Two-Frame Research Journal</title>
+  <desc id="s1032-desc">Three-panel technical diagram showing: (1) the two-sided strip dichotomy on an L by L grid where either A misses a site in every row and lies in strip S, or A meets every row and A complement lies in S, bounding min(|A|, |A complement|) by |S| times boundary(A) and mutual information I(A : A complement) by 2 |S| log(q) boundary(A); (2) the Session 1031 QFT scope-audit follow-up records distinguishing norm-closedness of feasibleImages from positive-budget attainment and the uniform positive remote-box error floor c/(2 ||A||); and (3) the integrated two-frame Research Journal and 75px compact telemetry strip.</desc>
+  <rect width="1200" height="440" fill="#0b1020"/>
+  <text x="24" y="38" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">SESSION 1032 — COMPLEMENT-STRIP DICHOTOMY, QFT SCOPE AUDIT &amp; RESEARCH JOURNAL</text>
+  <line x1="24" y1="52" x2="1176" y2="52" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Panel 1 -->
+  <rect x="24" y="68" width="368" height="344" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="44" y="100" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">1. TWO-SIDED GRID STRIP DICHOTOMY</text>
+  <text x="44" y="124" fill="#94a3b8" font-family="monospace" font-size="12">PhysProof/Targets/GridIsoperimetry.lean</text>
+  <rect x="44" y="146" width="328" height="126" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="56" y="174" fill="#e2e8f0" font-family="monospace" font-size="13">Case A ⊆ L × S (noFullRow):</text>
+  <text x="56" y="196" fill="#7dd3fc" font-family="monospace" font-size="13">|A| ≤ |S| · |∂A|</text>
+  <text x="56" y="232" fill="#e2e8f0" font-family="monospace" font-size="13">Case Aᶜ ⊆ L × S (everyRow):</text>
+  <text x="56" y="254" fill="#7dd3fc" font-family="monospace" font-size="13">|Aᶜ| ≤ |S| · |∂A|</text>
+  <text x="44" y="304" fill="#cbd5e1" font-family="monospace" font-size="12">Pure-kernel disjunction (8 theorems):</text>
+  <text x="44" y="330" fill="#f8fafc" font-family="monospace" font-size="13">min(|A|, |Aᶜ|) ≤ |S| · |∂A|</text>
+  <text x="44" y="356" fill="#f8fafc" font-family="monospace" font-size="13">S(ρ_A) ≤ (|S| · log q) · |∂A|</text>
+  <text x="44" y="382" fill="#38bdf8" font-family="monospace" font-size="13">I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|</text>
+
+  <!-- Panel 2 -->
+  <rect x="416" y="68" width="368" height="344" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="436" y="100" fill="#f59e0b" font-family="monospace" font-size="15" font-weight="bold">2. S1031 QFT SCOPE FOLLOW-UPS</text>
+  <text x="436" y="124" fill="#94a3b8" font-family="monospace" font-size="12">Append-only continuity &amp; R4 audit</text>
+  <rect x="436" y="146" width="328" height="148" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="448" y="174" fill="#fde68a" font-family="monospace" font-size="13">Tube Attainment (cb4aa17ffecc):</text>
+  <text x="448" y="196" fill="#e2e8f0" font-family="monospace" font-size="12">(∀ D, HasLocalMinimizer) ↔ IsClosed</text>
+  <text x="448" y="232" fill="#fde68a" font-family="monospace" font-size="13">Remote-Box Floor (3af6e10d, b0af7fb7):</text>
+  <text x="448" y="254" fill="#e2e8f0" font-family="monospace" font-size="12">K(L)·e^{-2πm(L-4)} → 0 ⇒</text>
+  <text x="448" y="276" fill="#fcd34d" font-family="monospace" font-size="12">‖cov(A,D)‖ / (2‖A‖) ≤ ‖(B-D)Ω‖</text>
+  <text x="436" y="326" fill="#cbd5e1" font-family="monospace" font-size="12">R4 Audit (Reconstruction.lean:2063):</text>
+  <text x="436" y="352" fill="#f8fafc" font-family="monospace" font-size="12">OSTheoryCollapse ≠ PhysProof.OSSchwartz</text>
+  <text x="436" y="378" fill="#f59e0b" font-family="monospace" font-size="12">Witness S unbound to schwinger_from_wightman</text>
+
+  <!-- Panel 3 -->
+  <rect x="808" y="68" width="368" height="344" rx="10" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+  <text x="828" y="100" fill="#34d399" font-family="monospace" font-size="15" font-weight="bold">3. RESEARCH JOURNAL &amp; 75PX STRIP</text>
+  <text x="828" y="124" fill="#94a3b8" font-family="monospace" font-size="12">Integrated SHA 3414188dc597</text>
+  <rect x="828" y="146" width="328" height="64" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="844" y="172" fill="#6ee7b7" font-family="monospace" font-size="13">Compact Live Telemetry (75px desktop)</text>
+  <text x="844" y="194" fill="#e2e8f0" font-family="monospace" font-size="12">Lean jobs · CPU · RAM · I/O + 16px traces</text>
+  <rect x="828" y="222" width="328" height="64" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="844" y="248" fill="#6ee7b7" font-family="monospace" font-size="13">Left Frame: Research Journal</text>
+  <text x="844" y="270" fill="#e2e8f0" font-family="monospace" font-size="12">3 s1031 explainers + 6 SVGs + capsules</text>
+  <rect x="828" y="298" width="328" height="64" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="844" y="324" fill="#6ee7b7" font-family="monospace" font-size="13">Right Frame: Recorded Activity</text>
+  <text x="844" y="346" fill="#e2e8f0" font-family="monospace" font-size="12">Independent scroll, lenses &amp; focus guard</text>
+  <text x="828" y="390" fill="#34d399" font-family="monospace" font-size="12">Closes explainers, telemetry &amp; journal claims</text>
+</svg>

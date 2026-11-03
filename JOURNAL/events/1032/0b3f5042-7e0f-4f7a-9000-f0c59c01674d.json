@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "GridIsoperimetryComplementStripAndDichotomy",
+  "message": "Proved 8 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (Section 10): mutualInformation_compl_right_le_two_colSupport_compl_log_boundary_of_everyRow, mutualInformation_compl_right_le_two_rowSupport_compl_log_boundary_of_everyCol, min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow, mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow, min_card_le_rowSupport_mul_boundary_of_noFullCol_or_everyCol, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol_or_everyC",
+  "timestamp": "2026-11-03T01:28:36.744858+00:00",
+  "git_hash": "f912a0441",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "On an L x L quantum grid, if either a region A misses at least one site in every row and stays inside a column strip S, or A meets every row and its complement A^c stays inside S, then min(|A|, |A^c|) <= |S| * |dA|, von Neumann entropy S(rho_A) <= |S| * log(q) * |dA|, and bipartite mutual information I(A : A^c) <= 2 * |S| * log(q) * |dA| — and symmetrically for row strips R.",
+  "analogy_conf": 99,
+  "event_id": "0b3f5042-7e0f-4f7a-9000-f0c59c01674d",
+  "session_id": "1032",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

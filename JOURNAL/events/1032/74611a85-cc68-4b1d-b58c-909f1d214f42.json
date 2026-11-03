@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "GridComplementStripMutualInformation",
+  "message": "In PhysProof/Targets/GridIsoperimetry.lean, mutualInformation_compl_right_le_two_colSupport_compl_log_boundary_of_everyRow and mutualInformation_compl_right_le_two_rowSupport_compl_log_boundary_of_everyCol bound I(A : A^c) <= (2 * |S| * log q) * |dA| whenever A meets every row (or column) and its complement A^c is supported in a strip S (or R). The proof rewrites pure-state complementary mutual information as 2 * S(rho_A) via mutualInformation_compl_right and applies the complement-strip von Neumann entropy bound.",
+  "timestamp": "2026-11-03T01:32:53.267124+00:00",
+  "git_hash": "0a01fd810",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "For a pure quantum state on a 2D grid, the total information shared between a region A and its complement A^c is twice the entanglement entropy of A; so when A spans every row and leaves only a thin strip of width |S| outside, their shared information is bounded linearly by 2 * |S| * log(q) times the boundary length.",
+  "analogy_conf": 98,
+  "event_id": "74611a85-cc68-4b1d-b58c-909f1d214f42",
+  "session_id": "1032",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

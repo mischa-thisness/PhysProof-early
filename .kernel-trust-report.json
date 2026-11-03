@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T22:16:06.060033+00:00",
+  "generated": "2026-11-02T23:45:24.531658+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2338,6 +2338,8 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarMassiveJointSupport": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering": "kernel-pure",
@@ -2348,6 +2350,7 @@
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorProjection": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer": "kernel-pure",
@@ -2675,9 +2678,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1121,
-    "modules": 1121,
-    "import_edges": 2328,
+    "files_scanned": 1124,
+    "modules": 1124,
+    "import_edges": 2332,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2696,7 +2699,7 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1038,
+      "kernel-pure": 1041,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },

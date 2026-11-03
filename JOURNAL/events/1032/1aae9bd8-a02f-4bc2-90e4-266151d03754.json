@@ -1,0 +1,16 @@
+{
+  "type": "pivot",
+  "target": "WaitForParentResearchJournalMerge",
+  "message": "Rather than merging codex-research-explainers-2026-11-03 (b794d73b0acd) and codex-telemetry-compact-2026-11-03 (f31ddc01c07f) separately while parent branch codex/research-journal-2026-11-03 was actively running its final 6-width and public-preview browser suites, we sequenced the parent merge at 3414188dc5970afd91a21401cbe5274b45aac2b9, which preserves both child commits as normal DAG parents and lands the unified two-frame Research Journal + Recorded Activity layout in a single clean integration.",
+  "timestamp": "2026-11-03T01:32:54.626743+00:00",
+  "git_hash": "0a01fd810",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because the parent Research Journal branch already merged both the compact telemetry strip and the three s1031 research explainers into one tested layout, integrating the parent commit once brings all three tasks into main cleanly without redundant intermediate merges.",
+  "analogy_conf": 98,
+  "event_id": "1aae9bd8-a02f-4bc2-90e4-266151d03754",
+  "session_id": "1032",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

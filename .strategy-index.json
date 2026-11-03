@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T16:38:09.476098",
+  "generated": "2026-11-02T18:39:47.870240",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45673,6 +45673,31 @@
       "type": "pattern",
       "context": "CriticalMassRatePhaseTransition",
       "description": "Across the 6-module FreeScalar tube approximation spine (s1030-s1031), \u03b1_c = 2\u03c0m emerges as a sharp growth-rate threshold: budgets e^{\u03b1L} with \u03b1 < 2\u03c0m suffer asymptotic orthogonality (error \u2192 1), while \u03b1 = 2\u03c0m is the minimum rate needed to keep error < 1. || The mass gap 2\u03c0m acts like an escape velo"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1032",
+      "description": "session 1032: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "session1031_scope_correction",
+      "description": "Scope correction for session 1031: the integrated growing-budget proof gives an eventual positive error floor c/(2*norm(A)) for a fixed target with nonzero covariance and approximants in translated boxes. It does not prove error -> 1, asymptotic orthogonality, a polynomial-budget specialization, or "
+    },
+    {
+      "type": "strategy",
+      "context": "Session1032Plan",
+      "description": "Session 1032 plan: (1) record durable s1031 QFT scope follow-ups; (2) complete R4 re-derivation unit 1/2 on Wightman_massGap_implies_OS_massGap; (3) prove 8 pure-kernel complement-strip MI and strip-dichotomy theorems in GridIsoperimetry.lean; (4) integrate codex-research-journal-2026-11-03 (+ expla"
+    },
+    {
+      "type": "discovery",
+      "context": "WightmanToOSMassGapTypeMismatchAudit",
+      "description": "R4 re-derivation of Wightman_massGap_implies_OS_massGap (PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2063) confirmed the exact structural blocker: Reconstruction.WightmanFunctions.schwinger_from_wightman is typed on the placeholder OSTheoryCollapse structure (whose Schwinger field is a bare Seq"
+    },
+    {
+      "type": "pattern",
+      "context": "RemoteBoxExponentialNormCostToSubcriticalFloor",
+      "description": "Across FreeScalarRemoteBoxApproximationObstruction.lean (3af6e10de080) and FreeScalarRemoteBoxGrowingBudget.lean (b0af7fb7e716), a single quantitative inequality drives both finite-distance and asymptotic obstructions: covariance_norm_le_remote_error bounds |cov(A,D)| <= |cov(A,B)| + 2*||A||*||(B-D)"
     }
   ],
   "effectiveness": [
@@ -51287,7 +51312,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 43,
+    "activity_events": 48,
     "effectiveness_scored": 365
   },
   "by_module": {

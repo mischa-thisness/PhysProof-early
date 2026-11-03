@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "target": "mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow",
+  "message": "theorem mutualInformation_compl_right_le_two_colSupport_log_bdry_of_noFullRow_or_everyRow {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S : Finset (Fin L)) (h : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨ ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S))) : mutualInformation Ω A Aᶜ ≤ (2 * (S.card : ℝ) * Real.log q) * boundary A",
+  "timestamp": "2026-11-03T01:32:56.045508+00:00",
+  "git_hash": "0a01fd810",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Pure-kernel Lean 4 theorem establishing the two-sided column-strip mutual-information bound by rewriting I(A : A^c) = 2 * S(rho_A) for unit state Omega and invoking vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow_or_everyRow.",
+  "analogy_conf": 99,
+  "event_id": "231ea10e-ca58-430b-be89-28c59663c879",
+  "session_id": "1032",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

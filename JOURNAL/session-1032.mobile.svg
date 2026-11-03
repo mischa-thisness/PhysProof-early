@@ -1,0 +1,48 @@
+<!-- LAYOUT
+(20, 34, 360, 16, "SESSION 1032 — GRID, QFT & JOURNAL")
+(32, 80, 320, 14, "1. GRID STRIP DICHOTOMY (8 THMS)")
+(32, 104, 340, 12, "A ⊆ L×S (noFullRow) or Aᶜ ⊆ L×S (everyRow)")
+(32, 130, 240, 13, "min(|A|, |Aᶜ|) ≤ |S| · |∂A|")
+(32, 154, 260, 13, "S(ρ_A) ≤ (|S| · log q) · |∂A|")
+(32, 178, 290, 13, "I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|")
+(32, 248, 280, 14, "2. S1031 QFT SCOPE & R4 AUDIT")
+(32, 272, 320, 12, "Attainment: (∀ D, Minimizer) ↔ IsClosed")
+(32, 298, 340, 12, "Remote floor: ‖cov(A,D)‖/(2‖A‖) ≤ ‖(B-D)Ω‖")
+(32, 324, 320, 12, "when K(L)·exp(-2πm(L-4)) → 0 (L → ∞)")
+(32, 350, 280, 12, "R4: OSTheoryCollapse ≠ OSSchwartz")
+(32, 416, 300, 14, "3. RESEARCH JOURNAL & 75PX STRIP")
+(32, 440, 330, 12, "Merged 3414188dc + b794d73b0 + f31ddc01c")
+(32, 466, 310, 12, "Telemetry strip: 153px → 75px desktop")
+(32, 492, 320, 12, "Two frames: Research Journal + Activity")
+(32, 518, 340, 12, "3 s1031 explainers + 6 desktop/mobile SVGs")
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" role="img" aria-labelledby="s1032-m-title s1032-m-desc">
+  <title id="s1032-m-title">Session 1032 Mobile Summary: Grid Strip Dichotomy, QFT Scope Audit, and Research Journal</title>
+  <desc id="s1032-m-desc">Vertical three-card mobile diagram summarizing Session 1032: (1) 8 pure-kernel strip-dichotomy and complement-strip theorems in GridIsoperimetry.lean; (2) append-only Session 1031 QFT scope-correction follow-ups and R4 re-derivation; and (3) integration of the two-frame Research Journal and 75px compact telemetry strip.</desc>
+  <rect width="420" height="560" fill="#0b1020"/>
+  <text x="20" y="34" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="bold">SESSION 1032 — GRID, QFT &amp; JOURNAL</text>
+
+  <!-- Card 1 -->
+  <rect x="16" y="52" width="388" height="154" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="32" y="80" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">1. GRID STRIP DICHOTOMY (8 THMS)</text>
+  <text x="32" y="104" fill="#cbd5e1" font-family="monospace" font-size="12">A ⊆ L×S (noFullRow) or Aᶜ ⊆ L×S (everyRow)</text>
+  <text x="32" y="130" fill="#f8fafc" font-family="monospace" font-size="13">min(|A|, |Aᶜ|) ≤ |S| · |∂A|</text>
+  <text x="32" y="154" fill="#f8fafc" font-family="monospace" font-size="13">S(ρ_A) ≤ (|S| · log q) · |∂A|</text>
+  <text x="32" y="178" fill="#7dd3fc" font-family="monospace" font-size="13">I(A : Aᶜ) ≤ (2 · |S| · log q) · |∂A|</text>
+
+  <!-- Card 2 -->
+  <rect x="16" y="220" width="388" height="154" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="32" y="248" fill="#f59e0b" font-family="monospace" font-size="14" font-weight="bold">2. S1031 QFT SCOPE &amp; R4 AUDIT</text>
+  <text x="32" y="272" fill="#e2e8f0" font-family="monospace" font-size="12">Attainment: (∀ D, Minimizer) ↔ IsClosed</text>
+  <text x="32" y="298" fill="#fcd34d" font-family="monospace" font-size="12">Remote floor: ‖cov(A,D)‖/(2‖A‖) ≤ ‖(B-D)Ω‖</text>
+  <text x="32" y="324" fill="#cbd5e1" font-family="monospace" font-size="12">when K(L)·exp(-2πm(L-4)) → 0 (L → ∞)</text>
+  <text x="32" y="350" fill="#f59e0b" font-family="monospace" font-size="12">R4: OSTheoryCollapse ≠ OSSchwartz</text>
+
+  <!-- Card 3 -->
+  <rect x="16" y="388" width="388" height="154" rx="10" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+  <text x="32" y="416" fill="#34d399" font-family="monospace" font-size="14" font-weight="bold">3. RESEARCH JOURNAL &amp; 75PX STRIP</text>
+  <text x="32" y="440" fill="#cbd5e1" font-family="monospace" font-size="12">Merged 3414188dc + b794d73b0 + f31ddc01c</text>
+  <text x="32" y="466" fill="#e2e8f0" font-family="monospace" font-size="12">Telemetry strip: 153px → 75px desktop</text>
+  <text x="32" y="492" fill="#e2e8f0" font-family="monospace" font-size="12">Two frames: Research Journal + Activity</text>
+  <text x="32" y="518" fill="#6ee7b7" font-family="monospace" font-size="12">3 s1031 explainers + 6 desktop/mobile SVGs</text>
+</svg>

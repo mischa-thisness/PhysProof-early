@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "target": "min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow",
+  "message": "theorem min_card_le_colSupport_mul_boundary_of_noFullRow_or_everyRow (A : Finset (Vertex L)) (S : Finset (Fin L)) (h : ((∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ i j : Fin L, (i, j) ∈ A → j ∈ S)) ∨ ((∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ i j : Fin L, (i, j) ∉ A → j ∈ S))) : (min A.card Aᶜ.card : ℝ) ≤ (S.card : ℝ) * boundary A",
+  "timestamp": "2026-11-03T01:28:37.353734+00:00",
+  "git_hash": "f912a0441",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two-sided column-strip minimum-volume bound: dispatches via rcases on the noFullRow vs everyRow strip dichotomy, combining min_le_left with card_le_colSupport_mul_boundary_of_noFullRow in the first branch and min_le_right with card_compl_le_colSupport_mul_boundary_of_everyRow in the second branch.",
+  "analogy_conf": 99,
+  "event_id": "ec44811b-742f-4f9e-931b-b6efd0a444b4",
+  "session_id": "1032",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

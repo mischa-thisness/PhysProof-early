@@ -15,12 +15,12 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-02T16:42:34-07:00 -->
+<!-- Last updated: 2026-11-02T18:43:51-07:00 -->
 
 ## Current Project State
 
 ### Recorded build report
-Build not verified at session end (build inputs changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 This is a lifecycle report at snapshot generation time, not an exact-commit verification receipt.
 
@@ -50,14 +50,14 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1031 sessions
+       1032 sessions
 
 ### Next Priority
-From `JOURNAL/session-1031.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-1032.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
 
-1. **Extend the FreeScalar remote-box and tube-approximation spine** to multi-step tube exhaustions (`tubeSequence n` as $n$ varies versus remote distance $L(n)$) or review/integrate the next submitted Codex QFT leaf.
-2. **Advance 2D grid isoperimetry (`GridIsoperimetry.lean`)** with asymmetric unpercolated-versus-percolated mutual-information bounds (`NoFullLine A` paired with `EveryLine B`) and multipartite total-correlation bounds.
-- …(truncated — see the journal)
+1. **Complete Session 1033 R4 blocker re-derivation (unit 2/2)** on `wightman_axioms_imply_cluster_unconditional` (`PhysProof/Physics/QFT/Axioms/Wightman.lean:511`).
+2. **Prove new pure-kernel theorems in `PhysProof/Targets/GridIsoperimetry.lean` or `PhysProof/Physics/QFT/FreeField/`** (e.g., bipartite mutual-information bounds for disjoint strip-supported regions $A, B \subseteq \text{Vertex } L$ or stability properties of local minimizers in `FreeScalarTubeErrorAttainment`).
+3. **Review and integrate any new Codex QFT or dashboard worker submissions** arriving in the coordination registry.
 
-No open decision is recorded for session 1031 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1032 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
