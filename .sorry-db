@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:17:08.198884",
+  "generated": "2026-11-02T20:51:16.357997",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 29,
-      "last_attempt": "2026-11-02T20:12:52.314254",
-      "last_attempt_notes": "[partial] decomposition: Proved 10 pure-kernel conditional-entropy, union-entropy, and 4-partition conditional-mutual-information strip-dichotomy bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1720-1892): abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow, abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol, neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol, vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right, vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right, abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow, abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow, and condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol. All 172 pure-kernel declarations in GridIsoperimetry.lean pass assert_pure_kernel; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
+      "attempts": 30,
+      "last_attempt": "2026-11-02T21:01:00.451927",
+      "last_attempt_notes": "[partial] decomposition: Proved 12 pure-kernel proper-strip volume, entropy, union-entropy, conditional-entropy, and three-region conditional-mutual-information bounds in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (card_le_colSupport_mul_boundary_of_properColStrip, card_le_rowSupport_mul_boundary_of_properRowStrip, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip, vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip, vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip, abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip, abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond, abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond), confirming Heartbeat #821 proper-strip union-heredity hypothesis; 184 assert_pure_kernel guards pass",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38441,6 +38441,14 @@
           "reason": "Proved 10 pure-kernel conditional-entropy, union-entropy, and 4-partition conditional-mutual-information strip-dichotomy bounds in PhysProof/Targets/GridIsoperimetry.lean (Section 10, lines 1720-1892): abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow, abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol, neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol, vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right, vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right, abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow, abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow, and condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol. All 172 pure-kernel declarations in GridIsoperimetry.lean pass assert_pure_kernel; uniform_area_law_unconditional remains open pending the spectral-gap AGSP bridge.",
           "timestamp": "2026-11-02T20:12:52.314254",
           "lines_written": 194
+        },
+        {
+          "session": 1035,
+          "strategy": "decomposition",
+          "result": "partial",
+          "reason": "Proved 12 pure-kernel proper-strip volume, entropy, union-entropy, conditional-entropy, and three-region conditional-mutual-information bounds in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (card_le_colSupport_mul_boundary_of_properColStrip, card_le_rowSupport_mul_boundary_of_properRowStrip, vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip, vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip, vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip, vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip, abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip, abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip, abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond, abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond), confirming Heartbeat #821 proper-strip union-heredity hypothesis; 184 assert_pure_kernel guards pass",
+          "timestamp": "2026-11-02T21:01:00.451927",
+          "lines_written": 298
         }
       ],
       "proof_kind": "open",
@@ -38448,7 +38456,9 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1035,
+      "last_real_attempt_session": 1035
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

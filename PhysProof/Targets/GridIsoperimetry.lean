@@ -1891,6 +1891,280 @@ theorem condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_ev
   exact mutualInformation_le_add_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol
     Ω hΩ A B RA RB hA hB
 
+/-- **Proper-column-strip volume-to-boundary bound:**
+If `S : Finset (Fin L)` is a proper column strip (`∃ j₀ : Fin L, j₀ ∉ S`) and `A` has column
+support in `S` (`∀ i j, (i, j) ∈ A → j ∈ S`), then `A` automatically omits `(i, j₀)` in every
+row `i` and satisfies `(A.card : ℝ) ≤ S.card * boundary A`. -/
+theorem card_le_colSupport_mul_boundary_of_properColStrip (A : Finset (Vertex L))
+    (S : Finset (Fin L)) (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hS : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S) :
+    (A.card : ℝ) ≤ (S.card : ℝ) * boundary A := by
+  rcases hproper with ⟨j₀, hj₀⟩
+  refine card_le_colSupport_mul_boundary_of_noFullRow A S (fun i => ⟨j₀, ?_⟩) hS
+  intro hij₀
+  exact hj₀ (hS i j₀ hij₀)
+
+/-- **Proper-row-strip volume-to-boundary bound:**
+If `R : Finset (Fin L)` is a proper row strip (`∃ i₀ : Fin L, i₀ ∉ R`) and `A` has row
+support in `R` (`∀ i j, (i, j) ∈ A → i ∈ R`), then `A` automatically omits `(i₀, j)` in every
+column `j` and satisfies `(A.card : ℝ) ≤ R.card * boundary A`. -/
+theorem card_le_rowSupport_mul_boundary_of_properRowStrip (A : Finset (Vertex L))
+    (R : Finset (Fin L)) (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hR : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R) :
+    (A.card : ℝ) ≤ (R.card : ℝ) * boundary A := by
+  rcases hproper with ⟨i₀, hi₀⟩
+  refine card_le_rowSupport_mul_boundary_of_noFullCol A R (fun j => ⟨i₀, ?_⟩) hR
+  intro hi₀j
+  exact hi₀ (hR i₀ j hi₀j)
+
+/-- **Proper-column-strip linear-boundary entropy bound (not an area law):**
+If `S` is a proper column strip (`∃ j₀ : Fin L, j₀ ∉ S`) and `A` has column support in `S`,
+then `vonNeumannEntropy Ω A ≤ (|S| * log q) * boundary A` for every unit vector `Ω`. -/
+theorem vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hS : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S) :
+    vonNeumannEntropy Ω A ≤ ((S.card : ℝ) * Real.log q) * boundary A := by
+  rcases hproper with ⟨j₀, hj₀⟩
+  refine vonNeumannEntropy_le_colSupport_mul_log_boundary_of_noFullRow
+    Ω hΩ A S (fun i => ⟨j₀, ?_⟩) hS
+  intro hij₀
+  exact hj₀ (hS i j₀ hij₀)
+
+/-- **Proper-row-strip linear-boundary entropy bound (not an area law):**
+If `R` is a proper row strip (`∃ i₀ : Fin L, i₀ ∉ R`) and `A` has row support in `R`,
+then `vonNeumannEntropy Ω A ≤ (|R| * log q) * boundary A` for every unit vector `Ω`. -/
+theorem vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hR : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R) :
+    vonNeumannEntropy Ω A ≤ ((R.card : ℝ) * Real.log q) * boundary A := by
+  rcases hproper with ⟨i₀, hi₀⟩
+  refine vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_noFullCol
+    Ω hΩ A R (fun j => ⟨i₀, ?_⟩) hR
+  intro hi₀j
+  exact hi₀ (hR i₀ j hi₀j)
+
+/-- **Proper-column-strip union-entropy bound:**
+If `A` and `B` both have column support in a proper column strip `S` (`∃ j₀ : Fin L, j₀ ∉ S`),
+then `A ∪ B` also has column support in `S` (hence contains no full row), so
+`vonNeumannEntropy Ω (A ∪ B) ≤ (|S| * log q) * (boundary A + boundary B)`. -/
+theorem vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S) :
+    vonNeumannEntropy Ω (A ∪ B) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  have hSAB : ∀ i j : Fin L, (i, j) ∈ A ∪ B → j ∈ S := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hA | hB
+    · exact hSA i j hA
+    · exact hSB i j hB
+  have h1 := vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+    Ω hΩ (A ∪ B) S hproper hSAB
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hnonneg : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Proper-row-strip union-entropy bound:**
+If `A` and `B` both have row support in a proper row strip `R` (`∃ i₀ : Fin L, i₀ ∉ R`),
+then `A ∪ B` also has row support in `R` (hence contains no full column), so
+`vonNeumannEntropy Ω (A ∪ B) ≤ (|R| * log q) * (boundary A + boundary B)`. -/
+theorem vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R) :
+    vonNeumannEntropy Ω (A ∪ B) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  have hRAB : ∀ i j : Fin L, (i, j) ∈ A ∪ B → i ∈ R := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hA | hB
+    · exact hRA i j hA
+    · exact hRB i j hB
+  have h1 := vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+    Ω hΩ (A ∪ B) R hproper hRAB
+  have hbu : boundary (A ∪ B) ≤ boundary A + boundary B := boundary_union_le A B
+  have hnonneg : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Proper-column-strip two-sided conditional-entropy bound:**
+If `A` and `B` both have column support in a proper column strip `S` (`∃ j₀ : Fin L, j₀ ∉ S`),
+then `|conditionalEntropy Ω A B| ≤ (|S| * log q) * (boundary A + boundary B)`. -/
+theorem abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S) :
+    |conditionalEntropy Ω A B| ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  refine abs_le.mpr ⟨?_, (conditionalEntropy_le_vonNeumannEntropy_union Ω hΩ A B).trans
+    (vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+      Ω hΩ A B S hproper hSA hSB)⟩
+  have h1 := (neg_conditionalEntropy_le_vonNeumannEntropy Ω hΩ A B).trans
+    (vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+      Ω hΩ B S hproper hSB)
+  have hbA : 0 ≤ boundary A := boundary_nonneg A
+  have hnonneg : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Proper-row-strip two-sided conditional-entropy bound:**
+If `A` and `B` both have row support in a proper row strip `R` (`∃ i₀ : Fin L, i₀ ∉ R`),
+then `|conditionalEntropy Ω A B| ≤ (|R| * log q) * (boundary A + boundary B)`. -/
+theorem abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R) :
+    |conditionalEntropy Ω A B| ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B) := by
+  refine abs_le.mpr ⟨?_, (conditionalEntropy_le_vonNeumannEntropy_union Ω hΩ A B).trans
+    (vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+      Ω hΩ A B R hproper hRA hRB)⟩
+  have h1 := (neg_conditionalEntropy_le_vonNeumannEntropy Ω hΩ A B).trans
+    (vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+      Ω hΩ B R hproper hRB)
+  have hbA : 0 ≤ boundary A := boundary_nonneg A
+  have hnonneg : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Proper-column-strip three-region conditional-mutual-information bound:**
+If `A, B, C` all have column support in a proper column strip `S` (`∃ j₀ : Fin L, j₀ ∉ S`),
+then `|conditionalMutualInformation Ω A B C| ≤
+  (|S| * log q) * (2 * boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hproper : ∃ j₀ : Fin L, j₀ ∉ S)
+    (hSA : ∀ i j : Fin L, (i, j) ∈ A → j ∈ S)
+    (hSB : ∀ i j : Fin L, (i, j) ∈ B → j ∈ S)
+    (hSC : ∀ i j : Fin L, (i, j) ∈ C → j ∈ S) :
+    |conditionalMutualInformation Ω A B C| ≤
+      ((S.card : ℝ) * Real.log q) *
+        (2 * boundary A + boundary B + 2 * boundary C) := by
+  unfold conditionalMutualInformation
+  have hSBC : ∀ i j : Fin L, (i, j) ∈ B ∪ C → j ∈ S := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hB | hC
+    · exact hSB i j hB
+    · exact hSC i j hC
+  have h1 := abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ A C S hproper hSA hSC
+  have h2 := abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip
+    Ω hΩ A (B ∪ C) S hproper hSA hSBC
+  have hbu : boundary (B ∪ C) ≤ boundary B + boundary C := boundary_union_le B C
+  have hnonneg : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h3 : ((S.card : ℝ) * Real.log q) * (boundary A + boundary (B ∪ C)) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+    nlinarith
+  have htri := abs_sub (conditionalEntropy Ω A C) (conditionalEntropy Ω A (B ∪ C))
+  linarith
+
+/-- **Proper-row-strip three-region conditional-mutual-information bound:**
+If `A, B, C` all have row support in a proper row strip `R` (`∃ i₀ : Fin L, i₀ ∉ R`),
+then `|conditionalMutualInformation Ω A B C| ≤
+  (|R| * log q) * (2 * boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hproper : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hRA : ∀ i j : Fin L, (i, j) ∈ A → i ∈ R)
+    (hRB : ∀ i j : Fin L, (i, j) ∈ B → i ∈ R)
+    (hRC : ∀ i j : Fin L, (i, j) ∈ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C| ≤
+      ((R.card : ℝ) * Real.log q) *
+        (2 * boundary A + boundary B + 2 * boundary C) := by
+  unfold conditionalMutualInformation
+  have hRBC : ∀ i j : Fin L, (i, j) ∈ B ∪ C → i ∈ R := by
+    intro i j hij
+    rcases Finset.mem_union.mp hij with hB | hC
+    · exact hRB i j hB
+    · exact hRC i j hC
+  have h1 := abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ A C R hproper hRA hRC
+  have h2 := abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+    Ω hΩ A (B ∪ C) R hproper hRA hRBC
+  have hbu : boundary (B ∪ C) ≤ boundary B + boundary C := boundary_union_le B C
+  have hnonneg : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h3 : ((R.card : ℝ) * Real.log q) * (boundary A + boundary (B ∪ C)) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+    nlinarith
+  have htri := abs_sub (conditionalEntropy Ω A C) (conditionalEntropy Ω A (B ∪ C))
+  linarith
+
+/-- **Percolating-conditioner three-region conditional-mutual-information bound (columns):**
+If the conditioning region `C` meets every row and `Cᶜ` has column support in `S`, then for
+*every* `A, B` (with no strip assumption on `A` or `B`), `B ∪ C` also meets every row and
+`(B ∪ C)ᶜ ⊆ Cᶜ` has column support in `S`, so
+`|conditionalMutualInformation Ω A B C| ≤
+  (|S| * log q) * (2 * boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (S : Finset (Fin L))
+    (hrowC : ∀ i : Fin L, ∃ j, (i, j) ∈ C)
+    (hSC : ∀ i j : Fin L, (i, j) ∉ C → j ∈ S) :
+    |conditionalMutualInformation Ω A B C| ≤
+      ((S.card : ℝ) * Real.log q) *
+        (2 * boundary A + boundary B + 2 * boundary C) := by
+  unfold conditionalMutualInformation
+  have hrowBC : ∀ i : Fin L, ∃ j, (i, j) ∈ B ∪ C := by
+    intro i
+    rcases hrowC i with ⟨j, hj⟩
+    exact ⟨j, Finset.mem_union_right B hj⟩
+  have hSBC : ∀ i j : Fin L, (i, j) ∉ B ∪ C → j ∈ S := by
+    intro i j hij
+    exact hSC i j (fun hjC => hij (Finset.mem_union_right B hjC))
+  have h1 := abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow
+    Ω hΩ A C S hrowC hSC
+  have h2 := abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow
+    Ω hΩ A (B ∪ C) S hrowBC hSBC
+  have hbu : boundary (B ∪ C) ≤ boundary B + boundary C := boundary_union_le B C
+  have hnonneg : 0 ≤ (S.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h3 : ((S.card : ℝ) * Real.log q) * (boundary A + boundary (B ∪ C)) ≤
+      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+    nlinarith
+  have htri := abs_sub (conditionalEntropy Ω A C) (conditionalEntropy Ω A (B ∪ C))
+  linarith
+
+/-- **Percolating-conditioner three-region conditional-mutual-information bound (rows):**
+If the conditioning region `C` meets every column and `Cᶜ` has row support in `R`, then for
+*every* `A, B` (with no strip assumption on `A` or `B`), `B ∪ C` also meets every column and
+`(B ∪ C)ᶜ ⊆ Cᶜ` has row support in `R`, so
+`|conditionalMutualInformation Ω A B C| ≤
+  (|R| * log q) * (2 * boundary A + boundary B + 2 * boundary C)`. -/
+theorem abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) (R : Finset (Fin L))
+    (hcolC : ∀ j : Fin L, ∃ i, (i, j) ∈ C)
+    (hRC : ∀ i j : Fin L, (i, j) ∉ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C| ≤
+      ((R.card : ℝ) * Real.log q) *
+        (2 * boundary A + boundary B + 2 * boundary C) := by
+  unfold conditionalMutualInformation
+  have hcolBC : ∀ j : Fin L, ∃ i, (i, j) ∈ B ∪ C := by
+    intro j
+    rcases hcolC j with ⟨i, hi⟩
+    exact ⟨i, Finset.mem_union_right B hi⟩
+  have hRBC : ∀ i j : Fin L, (i, j) ∉ B ∪ C → i ∈ R := by
+    intro i j hij
+    exact hRC i j (fun hjC => hij (Finset.mem_union_right B hjC))
+  have h1 := abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol
+    Ω hΩ A C R hcolC hRC
+  have h2 := abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol
+    Ω hΩ A (B ∪ C) R hcolBC hRBC
+  have hbu : boundary (B ∪ C) ≤ boundary B + boundary C := boundary_union_le B C
+  have hnonneg : 0 ≤ (R.card : ℝ) * Real.log q :=
+    mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg q)
+  have h3 : ((R.card : ℝ) * Real.log q) * (boundary A + boundary (B ∪ C)) ≤
+      ((R.card : ℝ) * Real.log q) * (boundary A + boundary B + boundary C) := by
+    nlinarith
+  have htri := abs_sub (conditionalEntropy Ω A C) (conditionalEntropy Ω A (B ∪ C))
+  linarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -2112,6 +2386,18 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol
 #check condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow
 #check condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol
+#check card_le_colSupport_mul_boundary_of_properColStrip
+#check card_le_rowSupport_mul_boundary_of_properRowStrip
+#check vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+#check vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+#check vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+#check vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+#check abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip
+#check abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+#check abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip
+#check abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
+#check abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond
+#check abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -2275,5 +2561,17 @@ assert_pure_kernel abs_conditionalEntropy_le_colSupport_compl_mul_log_add_bounda
 assert_pure_kernel abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol
 assert_pure_kernel condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow
 assert_pure_kernel condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol
+assert_pure_kernel card_le_colSupport_mul_boundary_of_properColStrip
+assert_pure_kernel card_le_rowSupport_mul_boundary_of_properRowStrip
+assert_pure_kernel vonNeumannEntropy_le_colSupport_mul_log_boundary_of_properColStrip
+assert_pure_kernel vonNeumannEntropy_le_rowSupport_mul_log_boundary_of_properRowStrip
+assert_pure_kernel vonNeumannEntropy_union_le_colSupport_mul_log_add_bdry_of_properColStrip
+assert_pure_kernel vonNeumannEntropy_union_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+assert_pure_kernel abs_conditionalEntropy_le_colSupport_mul_log_add_bdry_of_properColStrip
+assert_pure_kernel abs_conditionalEntropy_le_rowSupport_mul_log_add_bdry_of_properRowStrip
+assert_pure_kernel abs_condMutualInfo_le_colSupport_mul_log_bdry_of_properColStrip
+assert_pure_kernel abs_condMutualInfo_le_rowSupport_mul_log_bdry_of_properRowStrip
+assert_pure_kernel abs_condMutualInfo_le_colSupport_compl_log_bdry_of_everyRow_cond
+assert_pure_kernel abs_condMutualInfo_le_rowSupport_compl_log_bdry_of_everyCol_cond
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
