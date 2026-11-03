@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace">
+  <!-- LAYOUT
+    (48, 52, 689, 18, "SESSION 1044 · FINITE-GRID CHEEGER OPTIMALITY & biUnion₃ HIE")
+    (48, 78, 645, 12.5, "+82 Pure-Kernel Theorems (54 Codex in 9 Modules + 28 Integra")
+    (1056, 56, 128, 13, "361 KERNEL GUARDS")
+    (1056, 76, 173, 11.5, "+82 theorems · 20,561 jobs")
+    (48, 152, 494, 15.5, "I. 8 CODEX BRANCHES INTEGRATED (9 MODULES, 54 THEOREMS)")
+    (48, 174, 480, 12, "Byte-identical merges (pexp-1027-01) · Qudit Depth + Finite-")
+    (64, 214, 485, 13.5, "1. Qudit Circuit Depth, Layer Order & Continuity (18 theorem")
+    (64, 238, 487, 12, "• GridQuditAreaObstruction (6) & GridLayerOrder (8): layer p")
+    (64, 260, 466, 12, "• GridQuditCircuitDepth (4): S_Ω(A) ≤ |Γ| log q · bdry(A) fo")
+    (64, 282, 487, 12, "• GridEntropyContinuity (5) + DepthRobustness (1): +2δ|A|log")
+    (64, 350, 501, 13.5, "2. Arbitrary-Cut Page Saturation & Strip Sharpness (15 theor")
+    (64, 374, 501, 12, "• GridArbitraryCut (2): ∀ A ⊆ Grid, ∃ |Ω⟩, S_Ω(A) = min(|A|,")
+    (64, 396, 452, 12, "• GridStripSharpness (13): rowPrefix(k) has |A| = kL, bdry(A")
+    (64, 418, 438, 12, "• Half-strip k = ⌊L/2⌋ saturates S_Ω(A) = ⌊L/2⌋ log q · bdry")
+    (64, 486, 501, 13.5, "3. Finite-Grid Cheeger Theorem & Optimal Fixed-L Slope (15 t")
+    (64, 510, 515, 12, "• GridCheegerProfile (2) + GridCheeger (13): min(|A|,|Aᶜ|) ≤")
+    (64, 534, 334, 12, "• all_state_entropy_boundary_iff (L ≥ 2, q > 0):")
+    (64, 556, 466, 12, "(∀ Ω, S_Ω(A) ≤ C · bdry(A)) ↔ C ≥ ⌊L/2⌋ log q  [Optimal at f")
+    (64, 578, 460, 11.5, "Contrasts O(L) all-state Cheeger slope vs. O(|Γ|) circuit-de")
+    (626, 152, 512, 15.5, "II. 28 NEW THEOREMS IN GridIsoperimetry.lean (361 GUARDS)")
+    (626, 174, 487, 12, "3-Family Union S & MI · Mixed I₃ · Complementary-Cut & 4-Par")
+    (642, 214, 493, 13.5, "Blocks A–C: 3-Family Union S, MI & Mixed I₃ (13 Thms · HB #8")
+    (642, 238, 418, 12, "• Block A (5): S_Ω(F ∪ G ∪ H) ≤ C_min · (∑ ∂f + ∑ ∂g + ∑ ∂h)")
+    (642, 260, 432, 12, "• Block B (6): |I_Ω(F : G ∪ H)| ≤ C_min · (∑ ∂f + ∑ ∂g + ∑ ∂")
+    (642, 284, 480, 12, "✓ HB #830 Part 1: Middle family G = t.biUnion g needs ZERO h")
+    (642, 306, 440, 11.5, "when H percolates (m₀ ∈ u), as G only appears merged inside ")
+    (642, 330, 487, 12, "✓ HB #830 Part 2 (Block C, 2): In |I₃(F : G : H)|, S_Ω(G) & ")
+    (642, 352, 467, 11.5, "appear unmerged without H ⇒ G requires its own spanning anch")
+    (642, 374, 360, 11.5, "Joint prefactor C_min = min(2D, min(|S|, |R|)) · log q")
+    (642, 430, 462, 13.5, "Blocks D–E: Pure-State Cuts & 4-Partition CMI (15 Theorems)")
+    (642, 454, 459, 12, "• Block D (10): Pure |Ω⟩ (S_Ω(Univ)=0) ⇒ S_Ω(Fᶜ) = S_Ω(F), g")
+    (642, 476, 459, 12, "I_Ω(F : Fᶜ) = 2 S_Ω(F) ≤ 2 C_min ∑ ∂f,  |S_Ω(F | Fᶜ)| ≤ C_mi")
+    (642, 502, 487, 12, "• Block E (5): 4-Partition Purity-Duality for |I_Ω(F : G | (")
+    (642, 524, 383, 12, "Disjoint F, G ⇒ F ∪ (F ∪ G)ᶜ = Gᶜ and G ∪ (F ∪ G)ᶜ = Fᶜ")
+    (642, 546, 501, 12, "⇒ I_Ω(F : G | (F ∪ G)ᶜ) = S_Ω(Gᶜ) + S_Ω(Fᶜ) - S_Ω((F ∪ G)ᶜ) ")
+    (642, 570, 434, 11.5, "⇒ Exact 1x ceiling C_min (∑ ∂f + ∑ ∂g) with zero 3rd-region ")
+    (48, 658, 690, 14, "HONEST SCOPE & THREE-REGIME SYNTHESIS (Attempt #39 on unifor")
+    (48, 684, 974, 12, "• All-State Fixed-L Regime (GridCheeger): S_Ω(A) ≤ (⌊L/2⌋ lo")
+    (48, 708, 1162, 12, "• Dynamical / Geometric Regime (GridIsoperimetry): S_Ω(A) ≤ ")
+  -->
+  <defs>
+    <linearGradient id="bg1044" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="50%" stop-color="#111833"/>
+      <stop offset="100%" stop-color="#0d1326"/>
+    </linearGradient>
+    <linearGradient id="hdr1044" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg1044)" rx="12"/>
+
+  <!-- Header -->
+  <rect x="28" y="20" width="1144" height="84" rx="10" fill="url(#hdr1044)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="48" y="52" fill="#f8fafc" font-size="18" font-weight="700">SESSION 1044 · FINITE-GRID CHEEGER OPTIMALITY &amp; biUnion₃ HIERARCHY</text>
+  <text x="48" y="78" fill="#93c5fd" font-size="12.5" font-weight="500">+82 Pure-Kernel Theorems (54 Codex in 9 Modules + 28 Integrator in GridIsoperimetry.lean)</text>
+  <rect x="960" y="34" width="192" height="54" rx="8" fill="#0f2e38" stroke="#2dd4bf" stroke-width="1.2"/>
+  <text x="1056" y="56" fill="#5eead4" font-size="13" font-weight="700" text-anchor="middle">361 KERNEL GUARDS</text>
+  <text x="1056" y="76" fill="#99f6e4" font-size="11.5" text-anchor="middle">+82 theorems · 20,561 jobs</text>
+
+  <!-- Left Panel: 8 Codex Branches Integrated Byte-Identically -->
+  <rect x="28" y="122" width="558" height="490" rx="10" fill="#131c31" stroke="#34d399" stroke-width="1.4"/>
+  <text x="48" y="152" fill="#6ee7b7" font-size="15.5" font-weight="700">I. 8 CODEX BRANCHES INTEGRATED (9 MODULES, 54 THEOREMS)</text>
+  <text x="48" y="174" fill="#94a3b8" font-size="12">Byte-identical merges (pexp-1027-01) · Qudit Depth + Finite-L Cheeger</text>
+
+  <!-- Subbox 1 -->
+  <rect x="46" y="190" width="522" height="122" rx="8" fill="#0f172a" stroke="#059669" stroke-width="1.1"/>
+  <text x="64" y="214" fill="#a7f3d0" font-size="13.5" font-weight="700">1. Qudit Circuit Depth, Layer Order &amp; Continuity (18 theorems)</text>
+  <text x="64" y="238" fill="#e2e8f0" font-size="12">• GridQuditAreaObstruction (6) &amp; GridLayerOrder (8): layer permutation</text>
+  <text x="64" y="260" fill="#e2e8f0" font-size="12">• GridQuditCircuitDepth (4): S_Ω(A) ≤ |Γ| log q · bdry(A) for q &gt; 0</text>
+  <text x="64" y="282" fill="#cbd5e1" font-size="12">• GridEntropyContinuity (5) + DepthRobustness (1): +2δ|A|log q + 2h(δ)</text>
+
+  <!-- Subbox 2 -->
+  <rect x="46" y="326" width="522" height="122" rx="8" fill="#0f172a" stroke="#059669" stroke-width="1.1"/>
+  <text x="64" y="350" fill="#a7f3d0" font-size="13.5" font-weight="700">2. Arbitrary-Cut Page Saturation &amp; Strip Sharpness (15 theorems)</text>
+  <text x="64" y="374" fill="#e2e8f0" font-size="12">• GridArbitraryCut (2): ∀ A ⊆ Grid, ∃ |Ω⟩, S_Ω(A) = min(|A|, |Aᶜ|) log q</text>
+  <text x="64" y="396" fill="#e2e8f0" font-size="12">• GridStripSharpness (13): rowPrefix(k) has |A| = kL, bdry(A) = L</text>
+  <text x="64" y="418" fill="#cbd5e1" font-size="12">• Half-strip k = ⌊L/2⌋ saturates S_Ω(A) = ⌊L/2⌋ log q · bdry(A)</text>
+
+  <!-- Subbox 3 -->
+  <rect x="46" y="462" width="522" height="134" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.3"/>
+  <text x="64" y="486" fill="#6ee7b7" font-size="13.5" font-weight="700">3. Finite-Grid Cheeger Theorem &amp; Optimal Fixed-L Slope (15 thms)</text>
+  <text x="64" y="510" fill="#f8fafc" font-size="12">• GridCheegerProfile (2) + GridCheeger (13): min(|A|,|Aᶜ|) ≤ ⌊L/2⌋ bdry(A)</text>
+  <text x="64" y="534" fill="#fde68a" font-size="12" font-weight="600">• all_state_entropy_boundary_iff (L ≥ 2, q &gt; 0):</text>
+  <text x="64" y="556" fill="#fef08a" font-size="12">  (∀ Ω, S_Ω(A) ≤ C · bdry(A)) ↔ C ≥ ⌊L/2⌋ log q  [Optimal at fixed L]</text>
+  <text x="64" y="578" fill="#cbd5e1" font-size="11.5">  Contrasts O(L) all-state Cheeger slope vs. O(|Γ|) circuit-depth slope</text>
+
+  <!-- Right Panel: 28 New Pure-Kernel Theorems in GridIsoperimetry.lean -->
+  <rect x="606" y="122" width="566" height="490" rx="10" fill="#131c31" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="626" y="152" fill="#7dd3fc" font-size="15.5" font-weight="700">II. 28 NEW THEOREMS IN GridIsoperimetry.lean (361 GUARDS)</text>
+  <text x="626" y="174" fill="#94a3b8" font-size="12">3-Family Union S &amp; MI · Mixed I₃ · Complementary-Cut &amp; 4-Partition CMI</text>
+
+  <!-- Subbox R1 -->
+  <rect x="624" y="190" width="530" height="200" rx="8" fill="#0f172a" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="642" y="214" fill="#bae6fd" font-size="13.5" font-weight="700">Blocks A–C: 3-Family Union S, MI &amp; Mixed I₃ (13 Thms · HB #830)</text>
+  <text x="642" y="238" fill="#e2e8f0" font-size="12">• Block A (5): S_Ω(F ∪ G ∪ H) ≤ C_min · (∑ ∂f + ∑ ∂g + ∑ ∂h)</text>
+  <text x="642" y="260" fill="#e2e8f0" font-size="12">• Block B (6): |I_Ω(F : G ∪ H)| ≤ C_min · (∑ ∂f + ∑ ∂g + ∑ ∂h)</text>
+  <text x="642" y="284" fill="#fde68a" font-size="12" font-weight="600">✓ HB #830 Part 1: Middle family G = t.biUnion g needs ZERO hypotheses</text>
+  <text x="642" y="306" fill="#fef08a" font-size="11.5">  when H percolates (m₀ ∈ u), as G only appears merged inside G ∪ H!</text>
+  <text x="642" y="330" fill="#fca5a5" font-size="12" font-weight="600">✓ HB #830 Part 2 (Block C, 2): In |I₃(F : G : H)|, S_Ω(G) &amp; S_Ω(F ∪ G)</text>
+  <text x="642" y="352" fill="#fecaca" font-size="11.5">  appear unmerged without H ⇒ G requires its own spanning anchor l₀ ∈ t!</text>
+  <text x="642" y="374" fill="#94a3b8" font-size="11.5">  Joint prefactor C_min = min(2D, min(|S|, |R|)) · log q</text>
+
+  <!-- Subbox R2 -->
+  <rect x="624" y="406" width="530" height="190" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="642" y="430" fill="#c7d2fe" font-size="13.5" font-weight="700">Blocks D–E: Pure-State Cuts &amp; 4-Partition CMI (15 Theorems)</text>
+  <text x="642" y="454" fill="#e2e8f0" font-size="12">• Block D (10): Pure |Ω⟩ (S_Ω(Univ)=0) ⇒ S_Ω(Fᶜ) = S_Ω(F), giving:</text>
+  <text x="642" y="476" fill="#e2e8f0" font-size="12">  I_Ω(F : Fᶜ) = 2 S_Ω(F) ≤ 2 C_min ∑ ∂f,  |S_Ω(F | Fᶜ)| ≤ C_min ∑ ∂f</text>
+  <text x="642" y="502" fill="#a5b4fc" font-size="12" font-weight="600">• Block E (5): 4-Partition Purity-Duality for |I_Ω(F : G | (F ∪ G)ᶜ)|:</text>
+  <text x="642" y="524" fill="#e2e8f0" font-size="12">  Disjoint F, G ⇒ F ∪ (F ∪ G)ᶜ = Gᶜ and G ∪ (F ∪ G)ᶜ = Fᶜ</text>
+  <text x="642" y="546" fill="#e2e8f0" font-size="12">  ⇒ I_Ω(F : G | (F ∪ G)ᶜ) = S_Ω(Gᶜ) + S_Ω(Fᶜ) - S_Ω((F ∪ G)ᶜ) = I_Ω(F : G)</text>
+  <text x="642" y="570" fill="#6ee7b7" font-size="11.5">  ⇒ Exact 1x ceiling C_min (∑ ∂f + ∑ ∂g) with zero 3rd-region cost!</text>
+
+  <!-- Bottom Footer -->
+  <rect x="28" y="630" width="1144" height="108" rx="10" fill="#172036" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="48" y="658" fill="#fcd34d" font-size="14" font-weight="700">HONEST SCOPE &amp; THREE-REGIME SYNTHESIS (Attempt #39 on uniform_area_law_unconditional)</text>
+  <text x="48" y="684" fill="#e2e8f0" font-size="12">• All-State Fixed-L Regime (GridCheeger): S_Ω(A) ≤ (⌊L/2⌋ log q) · bdry(A) is sharp across all unit vectors |Ω⟩, diverging as O(L) as L → ∞.</text>
+  <text x="48" y="708" fill="#cbd5e1" font-size="12">• Dynamical / Geometric Regime (GridIsoperimetry): S_Ω(A) ≤ min(2D, min(|S|,|R|)) log q · bdry(A) is L-independent for depth D; gap-only c(Δ) remains open (40 sorrys).</text>
+</svg>

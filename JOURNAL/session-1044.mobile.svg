@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 680" width="420" height="680" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace">
+  <!-- LAYOUT
+    (24, 34, 313, 13.5, "S1044 — CHEEGER IFF & BIUNION₃ HIERARCHY")
+    (24, 52, 340, 11.5, "+82 Pure-Kernel Theorems (54 Codex + 28 Integrator)")
+    (24, 69, 332, 11, "9 New Modules Wired · 361 Guards in GridIsoperimetry")
+    (24, 112, 290, 12.5, "I. 8 CODEX BRANCHES (9 MODULES, 54 THMS)")
+    (24, 131, 327, 11.5, "• Qudit Area (6), LayerOrder (8), QuditDepth (4):")
+    (24, 148, 268, 11, "S_Ω(A) ≤ |Γ| log q · bdry(A) for all q > 0")
+    (24, 166, 380, 11.5, "• Continuity (5) + DepthRobustness (1): +2δ|A|log q+2h(δ)")
+    (24, 184, 374, 11.5, "• ArbitraryCut (2) + StripSharpness (13): rowPrefix(L/2)")
+    (24, 201, 281, 11, "saturates S_Ω(A) = ⌊L/2⌋ log q · boundary(A)")
+    (24, 219, 293, 11.5, "• GridCheegerProfile (2) + GridCheeger (13):")
+    (24, 236, 319, 11, "min(|A|, |Aᶜ|) ≤ ⌊L/2⌋ · bdry(A)  [Loomis-Whitney]")
+    (24, 253, 274, 11, "(∀ Ω, S_Ω(A) ≤ C·bdry(A)) ↔ C ≥ ⌊L/2⌋ log q")
+    (24, 270, 262, 11, "Byte-identical integration (pexp-1027-01)")
+    (24, 314, 326, 12.5, "II. BLOCKS A–C: 3-FAMILY S, MI & I₃ (13 THMS)")
+    (24, 333, 340, 11.5, "• Block A (5): S_Ω(F ∪ G ∪ H) ≤ C_min ∑ bdry(f,g,h)")
+    (24, 351, 354, 11.5, "• Block B (6): |I_Ω(F : G ∪ H)| ≤ C_min ∑ bdry(f,g,h)")
+    (24, 369, 307, 11.5, "✓ HB #830 Part 1: Middle G = t.biUnion g needs")
+    (24, 386, 313, 11, "ZERO hypotheses in |I_Ω(F : G ∪ H)| when H spans!")
+    (24, 405, 334, 11.5, "✓ HB #830 Part 2 (Block C, 2): In |I₃(F : G : H)|,")
+    (24, 422, 287, 11, "S_Ω(G) & S_Ω(F ∪ G) appear unmerged without H")
+    (24, 439, 262, 11, "⇒ G needs its own spanning anchor l₀ ∈ t!")
+    (24, 458, 230, 11, "C_min = min(2D, min(|S|, |R|)) log q")
+    (24, 508, 319, 12.5, "III. BLOCKS D–E: COMPL-CUT & 4-PART CMI (15)")
+    (24, 527, 334, 11.5, "• Block D (10): I_Ω(F : Fᶜ) ≤ 2 C_min ∑ bdry(f_k),")
+    (24, 544, 293, 11, "|S_Ω(F | Fᶜ)| ≤ C_min ∑ bdry(f_k) for pure |Ω⟩")
+    (24, 562, 354, 11.5, "• Block E (5): |I_Ω(F : G | (F ∪ G)ᶜ)| = |I_Ω(F : G)|")
+    (24, 579, 306, 11, "≤ C_min (∑ bdry f + ∑ bdry g) via purity duality")
+    (24, 624, 320, 12, "HONEST SCOPE (Attempt #39 · 20,561 Build Jobs)")
+    (24, 642, 313, 11, "Fixed-L Cheeger is O(L); depth-D circuit is O(D);")
+    (24, 658, 306, 11, "gap-only c(Δ) area law remains open (40 sorrys).")
+  -->
+<defs>
+    <linearGradient id="mbg1044" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="100%" stop-color="#111833"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="420" height="680" fill="url(#mbg1044)" rx="12"/>
+
+  <!-- Header -->
+  <rect x="12" y="12" width="396" height="66" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="24" y="34" fill="#f8fafc" font-size="13.5" font-weight="700">S1044 — CHEEGER IFF &amp; BIUNION₃ HIERARCHY</text>
+  <text x="24" y="52" fill="#93c5fd" font-size="11.5" font-weight="600">+82 Pure-Kernel Theorems (54 Codex + 28 Integrator)</text>
+  <text x="24" y="69" fill="#cbd5e1" font-size="11">9 New Modules Wired · 361 Guards in GridIsoperimetry</text>
+
+  <!-- Card 1: 8 Codex Branches -->
+  <rect x="12" y="90" width="396" height="190" rx="8" fill="#131c31" stroke="#34d399" stroke-width="1.4"/>
+  <text x="24" y="112" fill="#6ee7b7" font-size="12.5" font-weight="700">I. 8 CODEX BRANCHES (9 MODULES, 54 THMS)</text>
+  <text x="24" y="131" fill="#e2e8f0" font-size="11.5">• Qudit Area (6), LayerOrder (8), QuditDepth (4):</text>
+  <text x="24" y="148" fill="#cbd5e1" font-size="11">  S_Ω(A) ≤ |Γ| log q · bdry(A) for all q &gt; 0</text>
+  <text x="24" y="166" fill="#e2e8f0" font-size="11.5">• Continuity (5) + DepthRobustness (1): +2δ|A|log q+2h(δ)</text>
+  <text x="24" y="184" fill="#e2e8f0" font-size="11.5">• ArbitraryCut (2) + StripSharpness (13): rowPrefix(L/2)</text>
+  <text x="24" y="201" fill="#cbd5e1" font-size="11">  saturates S_Ω(A) = ⌊L/2⌋ log q · boundary(A)</text>
+  <text x="24" y="219" fill="#fde68a" font-size="11.5" font-weight="700">• GridCheegerProfile (2) + GridCheeger (13):</text>
+  <text x="24" y="236" fill="#fef08a" font-size="11">  min(|A|, |Aᶜ|) ≤ ⌊L/2⌋ · bdry(A)  [Loomis-Whitney]</text>
+  <text x="24" y="253" fill="#fde68a" font-size="11">  (∀ Ω, S_Ω(A) ≤ C·bdry(A)) ↔ C ≥ ⌊L/2⌋ log q</text>
+  <text x="24" y="270" fill="#94a3b8" font-size="11">  Byte-identical integration (pexp-1027-01)</text>
+
+  <!-- Card 2: Blocks A-C & Heartbeat #830 -->
+  <rect x="12" y="292" width="396" height="182" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="24" y="314" fill="#7dd3fc" font-size="12.5" font-weight="700">II. BLOCKS A–C: 3-FAMILY S, MI &amp; I₃ (13 THMS)</text>
+  <text x="24" y="333" fill="#e2e8f0" font-size="11.5">• Block A (5): S_Ω(F ∪ G ∪ H) ≤ C_min ∑ bdry(f,g,h)</text>
+  <text x="24" y="351" fill="#e2e8f0" font-size="11.5">• Block B (6): |I_Ω(F : G ∪ H)| ≤ C_min ∑ bdry(f,g,h)</text>
+  <text x="24" y="369" fill="#fde68a" font-size="11.5" font-weight="600">✓ HB #830 Part 1: Middle G = t.biUnion g needs</text>
+  <text x="24" y="386" fill="#fef08a" font-size="11">  ZERO hypotheses in |I_Ω(F : G ∪ H)| when H spans!</text>
+  <text x="24" y="405" fill="#fca5a5" font-size="11.5" font-weight="600">✓ HB #830 Part 2 (Block C, 2): In |I₃(F : G : H)|,</text>
+  <text x="24" y="422" fill="#fecaca" font-size="11">  S_Ω(G) &amp; S_Ω(F ∪ G) appear unmerged without H</text>
+  <text x="24" y="439" fill="#fecaca" font-size="11">  ⇒ G needs its own spanning anchor l₀ ∈ t!</text>
+  <text x="24" y="458" fill="#94a3b8" font-size="11">  C_min = min(2D, min(|S|, |R|)) log q</text>
+
+  <!-- Card 3: Blocks D-E -->
+  <rect x="12" y="486" width="396" height="106" rx="8" fill="#131c31" stroke="#818cf8" stroke-width="1.4"/>
+  <text x="24" y="508" fill="#c7d2fe" font-size="12.5" font-weight="700">III. BLOCKS D–E: COMPL-CUT &amp; 4-PART CMI (15)</text>
+  <text x="24" y="527" fill="#e2e8f0" font-size="11.5">• Block D (10): I_Ω(F : Fᶜ) ≤ 2 C_min ∑ bdry(f_k),</text>
+  <text x="24" y="544" fill="#cbd5e1" font-size="11">  |S_Ω(F | Fᶜ)| ≤ C_min ∑ bdry(f_k) for pure |Ω⟩</text>
+  <text x="24" y="562" fill="#a5b4fc" font-size="11.5" font-weight="600">• Block E (5): |I_Ω(F : G | (F ∪ G)ᶜ)| = |I_Ω(F : G)|</text>
+  <text x="24" y="579" fill="#6ee7b7" font-size="11">  ≤ C_min (∑ bdry f + ∑ bdry g) via purity duality</text>
+
+  <!-- Card 4: Honest Scope -->
+  <rect x="12" y="604" width="396" height="64" rx="8" fill="#172036" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="24" y="624" fill="#fcd34d" font-size="12" font-weight="700">HONEST SCOPE (Attempt #39 · 20,561 Build Jobs)</text>
+  <text x="24" y="642" fill="#e2e8f0" font-size="11">Fixed-L Cheeger is O(L); depth-D circuit is O(D);</text>
+  <text x="24" y="658" fill="#cbd5e1" font-size="11">gap-only c(Δ) area law remains open (40 sorrys).</text>
+</svg>
