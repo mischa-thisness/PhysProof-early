@@ -1,0 +1,24 @@
+{
+  "task": "codex-grid-half-cut-2026-11-03",
+  "author": "Codex grid sharpness worker",
+  "session_id": null,
+  "base": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+  "attempts": [
+    {
+      "strategy": "direct:finite-bijections",
+      "source_sha256": "794ad8e1a13ef9f5e61b62ccf8ae58bba056caaa01636c003a85a71da8bc5b9d",
+      "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridHalfCut",
+      "exit_code": 1,
+      "result": "Two no-progress dsimp tactics in the crossing-edge constructor at lines 70-71; downstream pure-kernel guards rejected error-generated sorryAx. Removed only the two redundant dsimp tactics. No mathematical target changed.",
+      "log": "META/codex-grid-half-cut-2026-11-03/build-attempt-1.log"
+    },
+    {
+      "strategy": "direct:remove-redundant-tactics",
+      "source_sha256": "6e91bbd84bb4a4750d424ddb40684b3c01dfda8e9e40aba79ce0e5bb0a12f20d",
+      "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridHalfCut",
+      "exit_code": 0,
+      "result": "All exact volume, complement volume, boundary, saturation and no-uniform-linear-volume theorems compiled; all eight pure-kernel guards and five concrete controls passed.",
+      "log": "META/codex-grid-half-cut-2026-11-03/build-final.log"
+    }
+  ]
+}
