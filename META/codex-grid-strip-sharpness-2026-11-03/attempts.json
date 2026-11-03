@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "author": "Codex strip worker",
+  "investigation_id": "codex-grid-strip-sharpness-2026-11-03",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot": "META/codex-grid-strip-sharpness-2026-11-03/source-attempt-1.lean.txt",
+      "source_sha256": "44adf445f3ded4c86743eb0fffe27f06d1906a21d46fbb10fc52293c04d9015a",
+      "log": "META/codex-grid-strip-sharpness-2026-11-03/build-attempt-1.log",
+      "log_sha256": "0ebb5af72ac14ab70174932687471cf92c41160ea4780ccf81d9691ad03e0905",
+      "exit_code": 0,
+      "status": "passed",
+      "notes": "Initial successful build; one unused simp argument warning and one ring normalization suggestion in a concrete example."
+    },
+    {
+      "attempt": 2,
+      "source_snapshot": "META/codex-grid-strip-sharpness-2026-11-03/source-attempt-2.lean.txt",
+      "source_sha256": "ebba9414c47be5f3f021a09953bfd09cc5820f34c361f04fd45ca81e546f4bfb",
+      "log": "META/codex-grid-strip-sharpness-2026-11-03/build-attempt-2.log",
+      "log_sha256": "eac43911a00951e4c9a3ca123741d8501e3fde26aac60296e46f399b45a8d85b",
+      "exit_code": 0,
+      "status": "passed",
+      "notes": "Final successful build after cosmetic simp/cast cleanup; all statements preserved; no own-file warnings/errors."
+    }
+  ]
+}

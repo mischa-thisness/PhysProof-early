@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "author": "Codex strip worker",
+  "investigation_id": "codex-grid-strip-sharpness-2026-11-03",
+  "recorded_at": "2026-11-03T20:54:06.934438+00:00",
+  "base_commit": "2876c05326a5263fb9789da634541dd73c2bd26d",
+  "dependency": {
+    "task": "codex-grid-arbitrary-cut-2026-11-03",
+    "commit": "2876c05326a5263fb9789da634541dd73c2bd26d",
+    "reason": "Parent authorized this exact reviewed, pushed, submitted predecessor so the new leaf can construct actual maximal entropy on unbalanced cuts using GridArbitraryCut."
+  },
+  "branch": "codex/grid-strip-sharpness-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-strip-sharpness-2026-11-03",
+  "source": {
+    "path": "PhysProof/Targets/GridStripSharpness.lean",
+    "sha256": "ebba9414c47be5f3f021a09953bfd09cc5820f34c361f04fd45ca81e546f4bfb"
+  },
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex strip worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-strip-sharpness-2026-11-03 LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridStripSharpness",
+  "result": {
+    "exit_code": 0,
+    "graph_jobs": 18334,
+    "leaf_seconds": 2.6,
+    "own_file_warnings": 0,
+    "own_file_errors": 0,
+    "assert_pure_kernel_guards": 13,
+    "printed_axiom_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "receipt": {
+    "path": "META/codex-grid-strip-sharpness-2026-11-03/build-attempt-2.log",
+    "sha256": "eac43911a00951e4c9a3ca123741d8501e3fde26aac60296e46f399b45a8d85b"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "dependency_revisions": {
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+  },
+  "dependency_tracked_status": {
+    "mathlib": "",
+    "quantumInfo": ""
+  },
+  "configuration_sha256": {
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "lake-manifest.json": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+    "lakefile.toml": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab"
+  },
+  "cache": {
+    "private_directory": true,
+    "worktree_lake_inode": 258632710,
+    "canonical_lake_inode": 1091549,
+    "seed": "Parent prepared private reflink from stable arbitrary-cut predecessor cache under shared lock then setup-worktree.sh.",
+    "symlinks": [
+      {
+        "path": ".lake/packages/batteries/docs/README.md",
+        "target": "../README.md"
+      },
+      {
+        "path": ".lake/packages.v430-2026-10-31/mathlib/scripts/bench/size/run.py",
+        "target": "run"
+      },
+      {
+        "path": ".lake/packages.v430-2026-10-31/mathlib/scripts/bench/build/fake-root/bin/lean.py",
+        "target": "lean"
+      },
+      {
+        "path": ".lake/packages.v430-2026-10-31/batteries/docs/README.md",
+        "target": "../README.md"
+      }
+    ]
+  },
+  "evidence_grade": "Targeted local wrapper build in private seeded cache; pure-kernel closure guards for all thirteen exports.",
+  "limits": [
+    "Not an independent clean replay or external kernel verification.",
+    "Not a full project integration build.",
+    "Not integration, deployment, or public readback.",
+    "Inherited dependency diagnostics and historical seed paths retained in logs."
+  ],
+  "source_commit": "905acc71b80ee5618f83364dfbed98d55b8da034",
+  "source_commit_signature_status": "G"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "author": "Codex strip worker",
+  "recorded_at": "2026-11-03T20:55:31.344851+00:00",
+  "source": "PhysProof/Targets/GridStripSharpness.lean",
+  "source_sha256": "ebba9414c47be5f3f021a09953bfd09cc5820f34c361f04fd45ca81e546f4bfb",
+  "source_commit": "905acc71b80ee5618f83364dfbed98d55b8da034",
+  "verdict": "PASS",
+  "actionable_findings": [],
+  "reviewers": [
+    {
+      "agent": "Codex parent coordinator",
+      "source_sha256": "ebba9414c47be5f3f021a09953bfd09cc5820f34c361f04fd45ca81e546f4bfb",
+      "verdict": "PASS",
+      "checks": [
+        "Exact finite row/column equivalence and natural-subtraction complement count.",
+        "Oriented crossing-edge bijection counts each column once and excludes empty/full cases.",
+        "2k<=L supplies properness and smaller-side cardinality without assuming entropy.",
+        "Same actual normalized state supplies volume entropy, boundary entropy, and complement MI.",
+        "Odd-grid qutrit, endpoints, and q1 controls.",
+        "Observed final wrapper log18334 jobs,leaf2.6s,13guards,standard-trio reports; final diff is cosmetic."
+      ]
+    },
+    {
+      "agent": "Codex loop_review worker",
+      "source_sha256": "ebba9414c47be5f3f021a09953bfd09cc5820f34c361f04fd45ca81e546f4bfb",
+      "verdict": "PASS",
+      "checks": [
+        "Exact prefix geometry.",
+        "Actual arbitrary-cut witness and same-state simultaneous equalities.",
+        "Upper bound remains valid for larger proper strips without claiming sharpness there.",
+        "New unbalanced and endpoint controls.",
+        "Final source changes only cosmetic simp/norm_num normalization; substantive review stands.",
+        "Observed exact successful attempt2 log18,334 jobs,leaf2.6s,zero own warning/error lines,13guards and3explicit standard-trio reports."
+      ]
+    }
+  ],
+  "limits": "Independent source review and observed author targeted local build; not independent clean replay, integration, deployment, or publication."
+}
