@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "investigation_id": "codex-grid-bell-gap-stability-2026-11-03",
+  "author": "Codex Bell stability worker",
+  "coordination_role": "worker",
+  "session_id": null,
+  "recorded_at_utc": "2026-11-03T21:56:55.198228+00:00",
+  "branch": "codex/grid-bell-gap-stability-2026-11-03",
+  "base_commit": "901538b2610f02028997f0e48fe2f0336381516d",
+  "dependency_task": "codex-grid-bell-gap-2026-11-03",
+  "dependency_reason": "Exact reviewed, signed and submitted Bell-gap predecessor provides the actual normalized orthogonal minus partner and equal local complex energy; its reviewed locality predecessor supplies the exact Bell superposition.",
+  "source_commit": "dca0aeca4c352e925dba1162a2adecdf46f91892",
+  "source_commit_signature_status": "G",
+  "source_file": "PhysProof/Physics/Quantum/GridBellGapStability.lean",
+  "source_sha256": "27915e1e2169e2124ecb1380da3566b5f89b2c6ba3f812663550454a1a0d7979",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/GridBellGapStability.lean",
+    "META/codex-grid-bell-gap-stability-2026-11-03/"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "toolchain_file_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "bell_gap_source_sha256": "ffadcd4bb3a5f03132f4ff4422a3c2a4e176142d8829e01a523b2b0f7769da96",
+  "locality_source_sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+  "validation_command": "unset PHYSPROOF_SESSION_ID; PHYSPROOF_AGENT=\"Codex Bell stability worker\" PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-bell-gap-stability-2026-11-03 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridBellGapStability",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Bell stability worker",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-bell-gap-stability-2026-11-03",
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_SESSION_ID": "unset"
+  },
+  "final_attempt": 3,
+  "wrapper_exit_code": 0,
+  "build_jobs": 18316,
+  "leaf_seconds": 4.2,
+  "own_diagnostics": [],
+  "guarded_exports": [
+    "abs_expectation_sub_le_opNorm_mul_distance",
+    "oppositeCornerBellMinus_overlap_le_distance",
+    "oppositeCornerBell_gap_le_distance_mul",
+    "oppositeCornerBell_distance_lower_bound",
+    "card_edge_two",
+    "IsGridHamiltonian.opNorm_le_eight_mul",
+    "oppositeCornerBell_distance_lower_bound_of_grid"
+  ],
+  "explicit_axiom_reports": [
+    "abs_expectation_sub_le_opNorm_mul_distance",
+    "oppositeCornerBell_gap_le_distance_mul",
+    "oppositeCornerBell_distance_lower_bound_of_grid"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "wrapper_record": {
+    "state": "passed",
+    "target": "PhysProof.Physics.Quantum.GridBellGapStability",
+    "revision": "901538b2610f02028997f0e48fe2f0336381516d",
+    "source_fingerprint": "aada7a8ca7fc57741eae9bd9fd68031161eb5f35f27748ff451d377beac90655",
+    "sources_clean": false,
+    "inputs_unchanged": true,
+    "exit_code": 0,
+    "started_at": "2026-11-03T21:53:48.247185+00:00",
+    "finished_at": "2026-11-03T21:53:56.376411+00:00"
+  },
+  "cache": "Private .lake, not a symlink; parent seeded by reflink from stable Bell-gap predecessor under its build lock, verified separate inode and ran setup-worktree. Seeded-cache targeted build, not clean replay.",
+  "manuals": "All 12 routed core/proof/coordination manuals verified byte-identical to prior fully read28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a source. Scoped definitions, APIs and attempt history checked; no prior matching sorry found.",
+  "evidence_grade": "Exact-source-bound targeted local wrapper build and three independent source reviews; not canonical full integration build, independent clean replay, external-kernel validation, deployment or publication.",
+  "remaining_work": "Parent registry submission, named Gemini integration, canonical full-build/freshness and any external or publication validation.",
+  "attempts": "META/codex-grid-bell-gap-stability-2026-11-03/attempts.json",
+  "reviews": "META/codex-grid-bell-gap-stability-2026-11-03/review.json"
+}
