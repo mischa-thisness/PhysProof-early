@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T12:35:20.812498",
+  "generated": "2026-11-03T13:06:31.009806",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38187,9 +38187,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 37,
-      "last_attempt": "2026-11-03T12:30:49.461848",
-      "last_attempt_notes": "[partial] isoperimetric:indexed_union_biUnion_linear_area_law_hierarchy: Session 1042 (GridIsoperimetry.lean, 12929da2c): Proved 28 pure-kernel theorems establishing the finite-family indexed-union (s.biUnion f) linear area-law hierarchy across properColStrip, properRowStrip, properBox, everyRow, everyCol, everyLine (with single percolating anchor k0 in s), D-bounded-use edge circuits, and joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q bounds for S(s.biUnion f), S(A u s.biUnion f), |S(A | s.biUnion f)|, |I(A : s.biUnion f)|, and |I(A : B | s.biUnion f)| (302 assert_pure_kernel guards in GridIsoperimetry.lean; 37,037 declarations repo-wide; 0 errors).",
+      "attempts": 38,
+      "last_attempt": "2026-11-03T13:23:07.700831",
+      "last_attempt_notes": "[partial] multi-family-indexed-union:biUnion2-biUnion3-and-tripartite-linear-area-law-hierarchy: Session 1043: proved 31 pure-kernel theorems (+1,225 lines, 333 assert_pure_kernel guards, 20,543 build jobs, 0 errors across 37,068 declarations) in PhysProof/Targets/GridIsoperimetry.lean completing the multi-family indexed-union (s.biUnion f, t.biUnion g, u.biUnion h) and indexed-union tripartite-information (|I_3(A:B:s.biUnion f)| and |I_3(s.biUnion f:t.biUnion g:u.biUnion h)|) linear area-law hierarchy across properBox, everyLine, D-bounded-use edge circuits, and the joint min(2D, min(|S|,|R|))*log q prefactor, confirming both the Heartbeat #829 hypothesis and the mixed properBox-left/everyLine-right mutual-information falsifier",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38504,6 +38504,14 @@
           "reason": "Session 1042 (GridIsoperimetry.lean, 12929da2c): Proved 28 pure-kernel theorems establishing the finite-family indexed-union (s.biUnion f) linear area-law hierarchy across properColStrip, properRowStrip, properBox, everyRow, everyCol, everyLine (with single percolating anchor k0 in s), D-bounded-use edge circuits, and joint dynamical-and-geometric min(2*D, min(|S|,|R|))*log q bounds for S(s.biUnion f), S(A u s.biUnion f), |S(A | s.biUnion f)|, |I(A : s.biUnion f)|, and |I(A : B | s.biUnion f)| (302 assert_pure_kernel guards in GridIsoperimetry.lean; 37,037 declarations repo-wide; 0 errors).",
           "timestamp": "2026-11-03T12:30:49.461848",
           "lines_written": 903
+        },
+        {
+          "session": 1043,
+          "strategy": "multi-family-indexed-union:biUnion2-biUnion3-and-tripartite-linear-area-law-hierarchy",
+          "result": "partial",
+          "reason": "Session 1043: proved 31 pure-kernel theorems (+1,225 lines, 333 assert_pure_kernel guards, 20,543 build jobs, 0 errors across 37,068 declarations) in PhysProof/Targets/GridIsoperimetry.lean completing the multi-family indexed-union (s.biUnion f, t.biUnion g, u.biUnion h) and indexed-union tripartite-information (|I_3(A:B:s.biUnion f)| and |I_3(s.biUnion f:t.biUnion g:u.biUnion h)|) linear area-law hierarchy across properBox, everyLine, D-bounded-use edge circuits, and the joint min(2D, min(|S|,|R|))*log q prefactor, confirming both the Heartbeat #829 hypothesis and the mixed properBox-left/everyLine-right mutual-information falsifier",
+          "timestamp": "2026-11-03T13:23:07.700831",
+          "lines_written": 1225
         }
       ],
       "proof_kind": "open",
@@ -38511,7 +38519,8 @@
       "proof_evidence_status": "non-kernel-axioms",
       "proof_evidence_extra_axioms": [
         "sorryAx"
-      ]
+      ],
+      "last_attempt_session": 1043
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
