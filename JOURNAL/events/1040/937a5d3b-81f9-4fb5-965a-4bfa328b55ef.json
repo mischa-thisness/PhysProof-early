@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Why does splitting conditionalMutualInformation Omega A B C = (S(A u C) + S(B u C)) - (S(A u B u C) + S(C)) sharpen the boundary weights from (2, 1, 2) and (2, 2, 3) to the symmetric (1, 1, 2) polynomial |dA| + |dB| + 2|dC|? In the old proof via |S(A|C) - S(A|B u C)| <= |S(A|C)| + |S(A|B u C)|, the triangle inequality prevented S(C) and S(B u C) from cancelling and paid |dA| twice. In the 4-term sign split, both S(A u C) + S(B u C) >= 0 and S(A u B u C) + S(C) >= 0 are sums of non-negative entropies whose boundaries sum to (|dA|+|dC|)+(|dB|+|dC|) = |dA|+|dB|+2|dC| and (|dA|+|dB|+|dC|)+|dC| = |",
+  "timestamp": "2026-11-03T17:44:14.150246+00:00",
+  "git_hash": "088903d27",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Instead of weighing two differences separately and adding their errors, placing the two added entropies on the left pan and the two subtracted entropies on the right pan reveals that both pans have the exact same perimeter sum |dA| + |dB| + 2|dC|.",
+  "analogy_conf": 98,
+  "event_id": "937a5d3b-81f9-4fb5-965a-4bfa328b55ef",
+  "session_id": "1040",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

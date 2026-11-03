@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T10:02:54.865020",
+  "generated": "2026-11-03T10:56:46.005284",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45858,6 +45858,41 @@
       "type": "pattern",
       "context": "PhysProof/Targets/GridIsoperimetry.lean",
       "description": "IndependentBoxDichotomyDispatch: for two-region asymmetric bounds such as I(A:B) <= (min(|SA|,|RA|) log q)|dA| + (min(|SB|,|RB|) log q)|dB|, applying vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_dichotomy separately to A on (SA, RA) and B on (SB, RB) avoids a 4-way (|SA|<=|RA|) x ("
+    },
+    {
+      "type": "strategy",
+      "context": "session_1040",
+      "description": "session 1040: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1040",
+      "description": "session 1040: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Test Heartbeat #826 hypothesis and falsifier by proving 15 pure-kernel bounded-use edge-circuit linear area-law theorems (S(A u B), S(biUnion), S(A u B u C), I(A:A^c), |S(A|A^c)|, -S(A|B), |S(A|B)|, I(A:B), |I(A:B)|, |I(A:B u C)|, I(A:B|(A u B)^c), |I(A:B|C)|, |I3(A:B:C)|, and joint dynamical-geomet"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Heartbeat #826 falsifier and hypothesis both confirmed: regionProductState A psi xi in GridCircuitDepthLowerBound.lean factors only across a single bipartition A vs A^c, whereas productGround c in GridCircuitBoundary.lean (already imported at line 1 of GridIsoperimetry.lean) factors across all verti"
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "DirectUnionCircuitHeredity: because entropy_edge_circuit_le_boundary applies to any Finset (Vertex L) without strip or percolation hypotheses, S_Omega(A u B) and S_Omega(s.biUnion f) can be bounded directly via boundary_union_le and boundary_biUnion_le, giving two-sided |I_Omega(A:B)| <= (2*D*log q)"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Proved conditionalMutualInformation_le_add_vonNeumannEntropy_union and neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union3: because every term in (S(A u C) + S(B u C)) - (S(A u B u C) + S(C)) contains C, the symmetric (1, 1, 2) boundary bound |I(A:B|C)| <= M*(|dA| + |dB| + 2|dC|) holds "
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "TwoPanSignSplitForCMIAndI3: both conditional mutual information I(A:B|C) = [S(AuC)+S(BuC)] - [S(AuBuC)+S(C)] and tripartite information I3(A:B:C) = [S(A)+S(B)+S(C)+S(AuBuC)] - [S(AuB)+S(AuC)+S(BuC)] decompose into a difference of non-negative union-entropy sums whose boundary subadditivity totals ma"
     }
   ],
   "effectiveness": [
@@ -51472,7 +51507,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 80,
+    "activity_events": 87,
     "effectiveness_scored": 365
   },
   "by_module": {

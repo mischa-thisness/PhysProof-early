@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T10:02:39.025830",
+  "generated": "2026-11-03T10:56:30.135405",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -290126,9 +290126,196 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Targets/GridIsoperimetry.lean::conditionalMutualInformation_le_add_vonNeumannEntropy_union": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3339,
+      "name": "conditionalMutualInformation_le_add_vonNeumannEntropy_union",
+      "kind": "theorem",
+      "signature": "theorem conditionalMutualInformation_le_add_vonNeumannEntropy_union {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B C : Finset (Vertex L)) : conditionalMutualInformation \u03a9 A B C \u2264 vonNeumannEntropy \u03a9 (A \u222a C) + vonNeumannEntropy \u03a9 (B \u222a C)",
+      "hash": "55aaab5e93cd4ca5",
+      "length": 233,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union\u2083": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3353,
+      "name": "neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union\u2083",
+      "kind": "theorem",
+      "signature": "theorem neg_conditionalMutualInformation_le_add_vonNeumannEntropy_union\u2083 {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B C : Finset (Vertex L)) : -conditionalMutualInformation \u03a9 A B C \u2264 vonNeumannEntropy \u03a9 (A \u222a B \u222a C) + vonNeumannEntropy \u03a9 C",
+      "hash": "b509175b8a2afd62",
+      "length": 237,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_condMutualInfo_le_symm_min_colSupport_rowSupport_log_bdry_of_properBox": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3368,
+      "name": "abs_condMutualInfo_le_symm_min_colSupport_rowSupport_log_bdry_of_properBox",
+      "kind": "theorem",
+      "signature": "theorem abs_condMutualInfo_le_symm_min_colSupport_rowSupport_log_bdry_of_properBox {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L)) (hproperS : \u2203 j\u2080 : Fin L, j\u2080 \u2209 S) (hproperR : \u2203 i\u2080 : Fin L, i\u2080 \u2209 R) (hSA : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S) (hRA : \u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R) (hSB : \u2200 i j : Fin L, (i, j) \u2208 B \u2192 j \u2208 S) (hRB : \u2200 i j : Fin L, (i, j) \u2208 B \u2192 i \u2208 R) (hSC : \u2200 i j : Fin L, (i, j) \u2208 C \u2192 j \u2208 S) (hRC : \u2200 i j : Fin L, (i, j) \u2208 C \u2192 i \u2208 R) :",
+      "hash": "3e94108488f352bc",
+      "length": 494,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_condMutualInfo_le_symm_min_colSupport_rowSupport_compl_log_bdry_of_everyLine": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3399,
+      "name": "abs_condMutualInfo_le_symm_min_colSupport_rowSupport_compl_log_bdry_of_everyLine",
+      "kind": "theorem",
+      "signature": "theorem abs_condMutualInfo_le_symm_min_colSupport_rowSupport_compl_log_bdry_of_everyLine {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B C : Finset (Vertex L)) (S R : Finset (Fin L)) (hrowC : \u2200 i : Fin L, \u2203 j, (i, j) \u2208 C) (hcolC : \u2200 j : Fin L, \u2203 i, (i, j) \u2208 C) (hSC : \u2200 i j : Fin L, (i, j) \u2209 C \u2192 j \u2208 S) (hRC : \u2200 i j : Fin L, (i, j) \u2209 C \u2192 i \u2208 R) :",
+      "hash": "cee7e7735ff99999",
+      "length": 342,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_union_edge_circuit_le_add_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3428,
+      "name": "vonNeumannEntropy_union_edge_circuit_le_add_boundary",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_union_edge_circuit_le_add_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) : vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) (A \u222a B) \u2264 (2 * D * Real.log q) * (boundary A + boundary B)",
+      "hash": "21a8683e9a4e45c2",
+      "length": 352,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3441,
+      "name": "vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_biUnion_edge_circuit_le_sum_boundary {q : \u2115} {\u03b9 : Type*} (gs : List (EdgeGate L q)) (s : Finset \u03b9) (f : \u03b9 \u2192 Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) : vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) (s.biUnion f) \u2264 (2 * D * Real.log q) * \u2211 i \u2208 s, boundary (f i)",
+      "hash": "0efff6edfc2f92f4",
+      "length": 387,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_union\u2083_edge_circuit_le_add_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3457,
+      "name": "vonNeumannEntropy_union\u2083_edge_circuit_le_add_boundary",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_union\u2083_edge_circuit_le_add_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B C : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) : vonNeumannEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) (A \u222a B \u222a C) \u2264 (2 * D * Real.log q) * (boundary A + boundary B + boundary C)",
+      "hash": "fd3aedc88913c64d",
+      "length": 372,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInfo_compl_right_edge_circuit_le_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3474,
+      "name": "mutualInfo_compl_right_edge_circuit_le_boundary",
+      "kind": "theorem",
+      "signature": "theorem mutualInfo_compl_right_edge_circuit_le_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) : mutualInformation (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A A\u1d9c \u2264 (4 * D * Real.log q) * boundary A",
+      "hash": "a7b79f09c9edbe44",
+      "length": 327,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_condEntropy_compl_right_edge_circuit_le_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3487,
+      "name": "abs_condEntropy_compl_right_edge_circuit_le_boundary",
+      "kind": "theorem",
+      "signature": "theorem abs_condEntropy_compl_right_edge_circuit_le_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) :",
+      "hash": "3cd01526867877a7",
+      "length": 209,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::neg_conditionalEntropy_edge_circuit_le_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3501,
+      "name": "neg_conditionalEntropy_edge_circuit_le_boundary",
+      "kind": "theorem",
+      "signature": "theorem neg_conditionalEntropy_edge_circuit_le_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) : -conditionalEntropy (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B \u2264 (2 * D * Real.log q) * boundary B",
+      "hash": "53249189d200adbe",
+      "length": 330,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_conditionalEntropy_edge_circuit_le_add_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3514,
+      "name": "abs_conditionalEntropy_edge_circuit_le_add_boundary",
+      "kind": "theorem",
+      "signature": "theorem abs_conditionalEntropy_edge_circuit_le_add_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) :",
+      "hash": "f27445fd4e434294",
+      "length": 210,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::mutualInformation_edge_circuit_le_add_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3531,
+      "name": "mutualInformation_edge_circuit_le_add_boundary",
+      "kind": "theorem",
+      "signature": "theorem mutualInformation_edge_circuit_le_add_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) : mutualInformation (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B \u2264 (2 * D * Real.log q) * (boundary A + boundary B)",
+      "hash": "1e6d9f7e1212f075",
+      "length": 342,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_mutualInformation_edge_circuit_le_add_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3545,
+      "name": "abs_mutualInformation_edge_circuit_le_add_boundary",
+      "kind": "theorem",
+      "signature": "theorem abs_mutualInformation_edge_circuit_le_add_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) :",
+      "hash": "cb57b5c51dee6a84",
+      "length": 209,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_condMutualInfo_compl_union_edge_circuit_le_add_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3560,
+      "name": "abs_condMutualInfo_compl_union_edge_circuit_le_add_boundary",
+      "kind": "theorem",
+      "signature": "theorem abs_condMutualInfo_compl_union_edge_circuit_le_add_boundary {q : \u2115} (gs : List (EdgeGate L q)) {A B : Finset (Vertex L)} (hAB : Disjoint A B) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) :",
+      "hash": "8db5e34baf21811b",
+      "length": 239,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_condMutualInfo_edge_circuit_le_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3577,
+      "name": "abs_condMutualInfo_edge_circuit_le_boundary",
+      "kind": "theorem",
+      "signature": "theorem abs_condMutualInfo_edge_circuit_le_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B C : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) :",
+      "hash": "64f70b33e97926fc",
+      "length": 204,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_tripartiteInfo_edge_circuit_le_add_boundary": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3599,
+      "name": "abs_tripartiteInfo_edge_circuit_le_add_boundary",
+      "kind": "theorem",
+      "signature": "theorem abs_tripartiteInfo_edge_circuit_le_add_boundary {q : \u2115} (gs : List (EdgeGate L q)) (A B C : Finset (Vertex L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) :",
+      "hash": "0a67fd0b6a3380dc",
+      "length": 208,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 3624,
+      "name": "vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_edge_circuit_le_min_depth_dichotomy {q : \u2115} (gs : List (EdgeGate L q)) (A : Finset (Vertex L)) (S R : Finset (Fin L)) (c : Configuration L q) (D : \u2115) (hD : \u2200 e : Edge L, (gs.map EdgeGate.edge).count e \u2264 D) (hAS : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 j \u2208 S))) (hAR : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 A) \u2227 (\u2200",
+      "hash": "aba40d769f4f05f5",
+      "length": 701,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Targets/GridIsoperimetry.lean::isoperimetry_equality_two_by_two": {
       "file": "PhysProof/Targets/GridIsoperimetry.lean",
-      "line": 3338,
+      "line": 3647,
       "name": "isoperimetry_equality_two_by_two",
       "kind": "theorem",
       "signature": "theorem isoperimetry_equality_two_by_two : boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) = 2 \u2227 (2 * min ({(0, 0), (0, 1)} : Finset (Vertex 2)).card ({(0, 0), (0, 1)} : Finset (Vertex 2))\u1d9c.card : \u211d) = boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) ^ 2",

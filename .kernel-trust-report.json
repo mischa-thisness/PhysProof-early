@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T16:12:13.351143+00:00",
+  "generated": "2026-11-03T17:08:38.796510+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2455,6 +2455,7 @@
     "PhysProof.Physics.Quantum.GridLocalOperator": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalSupport": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalUnitary": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridMaximalCut": "kernel-pure",
     "PhysProof.Physics.Quantum.GridNestedReduction": "kernel-pure",
     "PhysProof.Physics.Quantum.GridProductGround": "kernel-pure",
     "PhysProof.Physics.Quantum.GridRegionState": "kernel-pure",
@@ -2503,8 +2504,11 @@
     "PhysProof.Targets.ConstructiveProofChain": "kernel-pure",
     "PhysProof.Targets.DigitalPhysicsBootstrap": "compiler-trusted-transitive",
     "PhysProof.Targets.GrandUnification": "compiler-trusted-transitive",
+    "PhysProof.Targets.GridAllStateAreaObstruction": "kernel-pure",
     "PhysProof.Targets.GridAreaLaw": "kernel-pure",
     "PhysProof.Targets.GridCircuitBoundary": "kernel-pure",
+    "PhysProof.Targets.GridCircuitDepthLowerBound": "kernel-pure",
+    "PhysProof.Targets.GridHalfCut": "kernel-pure",
     "PhysProof.Targets.GridIsoperimetry": "kernel-pure",
     "PhysProof.Targets.HolographicEntropy": "compiler-trusted-transitive",
     "PhysProof.Targets.HolographicEntropyCone": "kernel-pure",
@@ -2678,9 +2682,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1124,
-    "modules": 1124,
-    "import_edges": 2332,
+    "files_scanned": 1128,
+    "modules": 1128,
+    "import_edges": 2338,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2699,14 +2703,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1041,
+      "kernel-pure": 1045,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
       "kernel-pure": 92.6,
       "compiler-trusted-direct": 0.5,
-      "compiler-trusted-transitive": 6.9
+      "compiler-trusted-transitive": 6.8
     },
     "headline_anchors": 19,
     "headline_direct": 0,

@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "DirectUnionCircuitHeredity: because entropy_edge_circuit_le_boundary applies to any Finset (Vertex L) without strip or percolation hypotheses, S_Omega(A u B) and S_Omega(s.biUnion f) can be bounded directly via boundary_union_le and boundary_biUnion_le, giving two-sided |I_Omega(A:B)| <= (2*D*log q)*(|boundary A| + |boundary B|) with coefficient 2D on both positive and negative branches.",
+  "timestamp": "2026-11-03T17:41:25.925290+00:00",
+  "git_hash": "088903d27",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because the circuit-depth bound holds for the union A u B regardless of shape, both the upper and lower bounds on mutual information share the exact same 2D log q prefactor.",
+  "analogy_conf": 96,
+  "event_id": "60582d56-5564-41f1-be4c-eb51343a2694",
+  "session_id": "1040",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

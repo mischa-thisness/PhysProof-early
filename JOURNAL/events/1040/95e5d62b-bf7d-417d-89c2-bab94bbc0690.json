@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Full umbrella build passed (20,543 jobs, 0 errors across 36,987 declarations, 252 assert_pure_kernel guards in GridIsoperimetry.lean): why does a D-bounded-use nearest-neighbor edge circuit obey a linear perimeter law across ALL regions A, B, C simultaneously while general unit states can saturate the quadratic (log q / 2)*|dA|^2 ceiling on halfGrid n? Because each edge gate crossing a cut can change entanglement across that cut by at most 2 log q, and if every lattice edge is used at most D times starting from a site-product state productGround c, the total entanglement generated across ANY r",
+  "timestamp": "2026-11-03T17:50:36.062267+00:00",
+  "git_hash": "088903d27",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "When every nearest-neighbor wire is pulsed at most D times starting from an unentangled grid, no region can accumulate more than 2D log q bits of entanglement per boundary wire.",
+  "analogy_conf": 98,
+  "event_id": "95e5d62b-bf7d-417d-89c2-bab94bbc0690",
+  "session_id": "1040",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

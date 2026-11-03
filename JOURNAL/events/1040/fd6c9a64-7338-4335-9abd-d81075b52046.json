@@ -1,0 +1,16 @@
+{
+  "type": "pivot",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Pivoted from bounding |conditionalMutualInformation Omega A B C| via the triangle inequality |S(A|C) - S(A|B u C)| <= |S(A|C)| + |S(A|B u C)| (which produced asymmetric (2,1,2) and (2,2,3) weights) to splitting conditionalMutualInformation_eq_vonNeumannEntropy into positive pan S(A u C) + S(B u C) >= 0 and negative pan S(A u B u C) + S(C) >= 0, sharpening both proper-box and percolating-conditioner CMI bounds to the symmetric (1, 1, 2) polynomial |dA| + |dB| + 2|dC|.",
+  "timestamp": "2026-11-03T17:46:47.218289+00:00",
+  "git_hash": "088903d27",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of adding the separate errors of two conditional entropies, grouping the two added union entropies against the two subtracted entropies cuts the boundary weights from (2,2,3) down to the symmetric (1,1,2).",
+  "analogy_conf": 98,
+  "event_id": "fd6c9a64-7338-4335-9abd-d81075b52046",
+  "session_id": "1040",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T16:12:10.937857+00:00",
+  "generated": "2026-11-03T17:08:36.122301+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,7 +5760,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 15985,
+    "total_occurrences": 16035,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -5769,7 +5769,7 @@
       ],
       [
         "Finset",
-        1064
+        1096
       ],
       [
         "Set",
@@ -5777,7 +5777,7 @@
       ],
       [
         "List",
-        866
+        871
       ],
       [
         "Measurable",
@@ -5796,12 +5796,12 @@
         432
       ],
       [
-        "MeasurableSet",
-        429
+        "Fintype",
+        430
       ],
       [
-        "Fintype",
-        426
+        "MeasurableSet",
+        429
       ],
       [
         "NormedAddCommGroup",
@@ -5828,12 +5828,12 @@
         259
       ],
       [
-        "CompleteSpace",
-        239
+        "DecidableEq",
+        242
       ],
       [
-        "DecidableEq",
-        238
+        "CompleteSpace",
+        239
       ],
       [
         "\u03b9",
@@ -5849,7 +5849,7 @@
       ],
       [
         "NeZero",
-        187
+        191
       ],
       [
         "Bool",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8469,
+    "total_occurrences": 8495,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5904,7 +5904,7 @@
       ],
       [
         "State",
-        340
+        352
       ],
       [
         "Site",
@@ -5984,7 +5984,7 @@
       ],
       [
         "Edge",
-        79
+        80
       ],
       [
         "SpatialSchwartz",
@@ -6069,15 +6069,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1124,
-    "declarations_parsed": 35580,
+    "files_scanned": 1128,
+    "declarations_parsed": 35639,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7327,
-    "producer_symbols": 1997,
-    "theorems_with_premises": 14208,
+    "definition_sites": 7335,
+    "producer_symbols": 1999,
+    "theorems_with_premises": 14238,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8469,
+    "data_alias_premises_skipped": 8495,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

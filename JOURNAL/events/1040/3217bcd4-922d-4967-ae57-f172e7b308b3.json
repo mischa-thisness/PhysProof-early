@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Heartbeat #826 falsifier and hypothesis both confirmed: regionProductState A psi xi in GridCircuitDepthLowerBound.lean factors only across a single bipartition A vs A^c, whereas productGround c in GridCircuitBoundary.lean (already imported at line 1 of GridIsoperimetry.lean) factors across all vertices simultaneously so entropy_edge_circuit_le_boundary bounds S_Omega(X) <= (2*D*log q)*|boundary X| for every region X (A, B, C, A u B, A u B u C, and s.biUnion f) with zero geometric hypotheses.",
+  "timestamp": "2026-11-03T17:41:25.340067+00:00",
+  "git_hash": "088903d27",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A state that starts completely unentangled at every grid site obeys the linear circuit-depth perimeter bound across every possible cut at once, including unions of arbitrary regions.",
+  "analogy_conf": 97,
+  "event_id": "3217bcd4-922d-4967-ae57-f172e7b308b3",
+  "session_id": "1040",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
