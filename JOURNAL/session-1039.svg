@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <!-- LAYOUT
+    (55, 40, 728, 21, "SESSION 1039 · GRID SHARPNESS, CIRCUIT DEPTH & 2D BOX DICHOT")
+    (55, 72, 644, 13, "4 Integrated Codex Modules (29 Decls) + 12 Pure-Kernel 2D Bo")
+    (55, 93, 568, 12, "Attempt #34 on uniform_area_law_unconditional · 41 Pure-Kern")
+    (1025, 50, 74, 15, "41 LANDED")
+    (1008, 75, 109, 11, "235+29 PURE-KERNEL")
+    (52, 150, 370, 16, "1. MAXIMAL-CUT STATE & HALF-GRID SHARPNESS")
+    (52, 176, 443, 13, "Integrated byte-identically from Codex workers (5bee827c173c")
+    (68, 216, 329, 13, "GridMaximalCut.lean (8) & GridHalfCut.lean (8)")
+    (68, 239, 396, 12, "S(maximalCutState A e, A) = |A| log q,   |halfGrid n| = 2n^2")
+    (68, 262, 417, 11, "boundary(halfGrid n) = 2n => 2 min(|A|, |A^c|) = boundary(A)")
+    (68, 282, 424, 11, "not_uniform_linear_volume_bound: no C bounds min(|A|,|A^c|) ")
+    (68, 338, 386, 13, "GridAllStateAreaObstruction.lean (3 Pure-Kernel Decls)")
+    (68, 361, 383, 12, "S_Omega(halfGrid n) = (log 2 / 2) * boundary(halfGrid n)^2")
+    (68, 384, 424, 11, "not_uniform_all_state_linear_entropy_bound: for every C : R,")
+    (68, 404, 417, 11, "grid L = 2n and unit state Omega satisfy C * boundary A < S_")
+    (637, 150, 422, 16, "2. CIRCUIT DEPTH LOWER BOUND >= L / 4 (d1168e80)")
+    (637, 176, 443, 13, "GridCircuitDepthLowerBound.lean (10 Pure-Kernel Declarations")
+    (653, 216, 343, 13, "EdgeLayer & entropy_edge_layers_regionProduct_le")
+    (653, 239, 469, 12, "S(runEdgeLayers layers (regionProductState A psi xi)) <= 2 d")
+    (653, 262, 405, 11, "Pairwise-disjoint EdgeSites in each layer force edges_nodup ")
+    (653, 282, 381, 11, "each crossing edge at <= layers.length uses across the circu")
+    (653, 338, 358, 13, "crossingCount_ge & depth_ge_of_prepares_maximalCut")
+    (653, 361, 469, 12, "n^2 <= edgeCrossingCount gs (halfGrid n)   and   n <= 2 * la")
+    (653, 384, 411, 11, "Preparing maximalCutState from ANY pure half-grid factors ps")
+    (653, 404, 436, 11, "requires >= n^2 crossing gates and depth >= n/2 = L/4 on a 2")
+    (52, 483, 405, 16, "3. MIXED-DICHOTOMY 2D BOX BOUNDS (12 THEOREMS)")
+    (52, 509, 450, 13, "Heartbeat #825 confirmed in GridIsoperimetry.lean (235 guard")
+    (68, 548, 422, 13, "min_card / vonNeumannEntropy / compl_right_..._of_dichotomy")
+    (68, 570, 462, 12, "S(A), |S(A|A^c)| <= M |dA|,   I(A:A^c) <= 2 M |dA|,  -S(A|B)")
+    (68, 589, 411, 11, "Decoupled axis dichotomy: A can be proper in S and percolati")
+    (68, 632, 436, 13, "mutualInformation_le_add_min_... & condMutualInfo_compl_unio")
+    (68, 654, 488, 12, "I(A:B), I(A:B|(AuB)^c) <= M_A |dA| + M_B |dB|  (M_X = min(|S")
+    (68, 673, 424, 11, "Independent aspect ratios (SA, RA) and (SB, RB) with zero 4-")
+    (68, 716, 400, 13, "tripartiteInfo_le_two_min_..._log_bdry_of_everyLine_cond")
+    (68, 738, 403, 12, "I3(A : B : C) <= 2 (min(|S|, |R|) log q) (|dA| + |dB| + |dC|")
+    (68, 757, 430, 11, "Plus abs_MI_..._everyLine and abs_mutualInfo_union_right_...")
+    (637, 483, 396, 16, "4. NEXT HYPOTHESIS (#826) & KINEMATIC HONESTY")
+    (637, 509, 443, 13, "From qubit half-grid sharpness to arbitrary-q & MI saturatio")
+    (653, 549, 415, 13, "Heartbeat #826: Arbitrary-q Qudit & Mutual-Info Saturation")
+    (653, 572, 422, 12, "Can we lift half-grid quadratic entropy saturation, linear-d")
+    (653, 595, 399, 11, "preparation lower bounds, and complementary-cut mutual-infor")
+    (653, 613, 405, 11, "saturation I(halfGrid : halfGrid^c) = (log q) * boundary^2 t")
+    (653, 631, 430, 11, "local qudit dimension q >= 2, and bound symmetric-difference")
+    (653, 684, 222, 13, "NON-NEGOTIABLE SCOPE DISCLOSURE")
+    (653, 708, 424, 11, "All 41 declarations landed in s1039 are pure-kernel kinemati")
+    (653, 728, 424, 11, "The all-state obstruction refutes only unconstrained all-sta")
+    (653, 748, 405, 11, "uniform_area_law_unconditional (gapped ground states) remain")
+  -->
+
+  <defs>
+    <linearGradient id="bgGrad1039" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="820" fill="url(#bgGrad1039)"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="22" width="1140" height="92" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="55" y="56" fill="#f8fafc" font-family="monospace" font-size="21" font-weight="bold">SESSION 1039 · GRID SHARPNESS, CIRCUIT DEPTH &amp; 2D BOX DICHOTOMY</text>
+  <text x="55" y="82" fill="#94a3b8" font-family="sans-serif" font-size="13">4 Integrated Codex Modules (29 Decls) + 12 Pure-Kernel 2D Box Dichotomy Theorems · HB #825</text>
+  <text x="55" y="102" fill="#38bdf8" font-family="monospace" font-size="12">Attempt #34 on uniform_area_law_unconditional · 41 Pure-Kernel Decls Landed · 0 errors</text>
+
+  <rect x="975" y="36" width="175" height="62" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1062" y="61" fill="#ecfdf5" font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">41 LANDED</text>
+  <text x="1062" y="83" fill="#6ee7b7" font-family="monospace" font-size="11" text-anchor="middle">235+29 PURE-KERNEL</text>
+
+  <!-- Top-Left Panel: Codex Sharpness & All-State Area Obstruction -->
+  <rect x="30" y="132" width="555" height="315" rx="12" fill="url(#cardBlue)" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="52" y="162" fill="#93c5fd" font-family="monospace" font-size="16" font-weight="bold">1. MAXIMAL-CUT STATE &amp; HALF-GRID SHARPNESS</text>
+  <text x="52" y="186" fill="#e2e8f0" font-family="sans-serif" font-size="13">Integrated byte-identically from Codex workers (5bee827c173c):</text>
+
+  <rect x="52" y="202" width="510" height="108" rx="8" fill="#091020" stroke="#3b82f6" stroke-width="1"/>
+  <text x="68" y="226" fill="#60a5fa" font-family="monospace" font-size="13" font-weight="bold">GridMaximalCut.lean (8) &amp; GridHalfCut.lean (8)</text>
+  <text x="68" y="248" fill="#cbd5e1" font-family="monospace" font-size="12">S(maximalCutState A e, A) = |A| log q,   |halfGrid n| = 2n^2</text>
+  <text x="68" y="270" fill="#94a3b8" font-family="sans-serif" font-size="11">boundary(halfGrid n) = 2n =&gt; 2 min(|A|, |A^c|) = boundary(A)^2 = 4n^2</text>
+  <text x="68" y="290" fill="#94a3b8" font-family="sans-serif" font-size="11">not_uniform_linear_volume_bound: no C bounds min(|A|,|A^c|) &lt;= C |dA|.</text>
+
+  <rect x="52" y="324" width="510" height="108" rx="8" fill="#091020" stroke="#38bdf8" stroke-width="1"/>
+  <text x="68" y="348" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">GridAllStateAreaObstruction.lean (3 Pure-Kernel Decls)</text>
+  <text x="68" y="370" fill="#cbd5e1" font-family="monospace" font-size="12">S_Omega(halfGrid n) = (log 2 / 2) * boundary(halfGrid n)^2</text>
+  <text x="68" y="392" fill="#94a3b8" font-family="sans-serif" font-size="11">not_uniform_all_state_linear_entropy_bound: for every C : R, some even</text>
+  <text x="68" y="412" fill="#6ee7b7" font-family="monospace" font-size="11">grid L = 2n and unit state Omega satisfy C * boundary A &lt; S_Omega(A)!</text>
+
+  <!-- Top-Right Panel: Local-Circuit Depth Lower Bound >= L/4 -->
+  <rect x="615" y="132" width="555" height="315" rx="12" fill="url(#cardTeal)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="637" y="162" fill="#6ee7b7" font-family="monospace" font-size="16" font-weight="bold">2. CIRCUIT DEPTH LOWER BOUND &gt;= L / 4 (d1168e80)</text>
+  <text x="637" y="186" fill="#e2e8f0" font-family="sans-serif" font-size="13">GridCircuitDepthLowerBound.lean (10 Pure-Kernel Declarations):</text>
+
+  <rect x="637" y="202" width="510" height="108" rx="8" fill="#061c17" stroke="#10b981" stroke-width="1"/>
+  <text x="653" y="226" fill="#34d399" font-family="monospace" font-size="13" font-weight="bold">EdgeLayer &amp; entropy_edge_layers_regionProduct_le</text>
+  <text x="653" y="248" fill="#cbd5e1" font-family="monospace" font-size="12">S(runEdgeLayers layers (regionProductState A psi xi)) &lt;= 2 d log q |dA|</text>
+  <text x="653" y="270" fill="#94a3b8" font-family="sans-serif" font-size="11">Pairwise-disjoint EdgeSites in each layer force edges_nodup and cap</text>
+  <text x="653" y="290" fill="#94a3b8" font-family="sans-serif" font-size="11">each crossing edge at &lt;= layers.length uses across the circuit.</text>
+
+  <rect x="637" y="324" width="510" height="108" rx="8" fill="#061c17" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="653" y="348" fill="#5eead4" font-family="monospace" font-size="13" font-weight="bold">crossingCount_ge &amp; depth_ge_of_prepares_maximalCut</text>
+  <text x="653" y="370" fill="#cbd5e1" font-family="monospace" font-size="12">n^2 &lt;= edgeCrossingCount gs (halfGrid n)   and   n &lt;= 2 * layers.length</text>
+  <text x="653" y="392" fill="#94a3b8" font-family="sans-serif" font-size="11">Preparing maximalCutState from ANY pure half-grid factors psi (x) xi</text>
+  <text x="653" y="412" fill="#fcd34d" font-family="monospace" font-size="11">requires &gt;= n^2 crossing gates and depth &gt;= n/2 = L/4 on a 2n x 2n grid!</text>
+
+  <!-- Bottom-Left Panel: Mixed-Dichotomy 2D Rectangular-Box Bounds -->
+  <rect x="30" y="465" width="555" height="325" rx="12" fill="url(#cardAmber)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="52" y="495" fill="#fcd34d" font-family="monospace" font-size="16" font-weight="bold">3. MIXED-DICHOTOMY 2D BOX BOUNDS (12 THEOREMS)</text>
+  <text x="52" y="519" fill="#e2e8f0" font-family="sans-serif" font-size="13">Heartbeat #825 confirmed in GridIsoperimetry.lean (235 guards):</text>
+
+  <rect x="52" y="535" width="510" height="72" rx="8" fill="#1c1206" stroke="#fbbf24" stroke-width="1"/>
+  <text x="68" y="558" fill="#fbbf24" font-family="monospace" font-size="13" font-weight="bold">min_card / vonNeumannEntropy / compl_right_..._of_dichotomy</text>
+  <text x="68" y="579" fill="#fde68a" font-family="monospace" font-size="12">S(A), |S(A|A^c)| &lt;= M |dA|,   I(A:A^c) &lt;= 2 M |dA|,  -S(A|B) &lt;= M |dB|</text>
+  <text x="68" y="597" fill="#cbd5e1" font-family="sans-serif" font-size="11">Decoupled axis dichotomy: A can be proper in S and percolating in R!</text>
+
+  <rect x="52" y="619" width="510" height="72" rx="8" fill="#1c1206" stroke="#f59e0b" stroke-width="1"/>
+  <text x="68" y="642" fill="#fdba74" font-family="monospace" font-size="13" font-weight="bold">mutualInformation_le_add_min_... &amp; condMutualInfo_compl_union</text>
+  <text x="68" y="663" fill="#fde68a" font-family="monospace" font-size="12">I(A:B), I(A:B|(AuB)^c) &lt;= M_A |dA| + M_B |dB|  (M_X = min(|SX|,|RX|)log q)</text>
+  <text x="68" y="681" fill="#cbd5e1" font-family="sans-serif" font-size="11">Independent aspect ratios (SA, RA) and (SB, RB) with zero 4-way split.</text>
+
+  <rect x="52" y="703" width="510" height="72" rx="8" fill="#1c1206" stroke="#fb923c" stroke-width="1"/>
+  <text x="68" y="726" fill="#fed7aa" font-family="monospace" font-size="13" font-weight="bold">tripartiteInfo_le_two_min_..._log_bdry_of_everyLine_cond</text>
+  <text x="68" y="747" fill="#fde68a" font-family="monospace" font-size="12">I3(A : B : C) &lt;= 2 (min(|S|, |R|) log q) (|dA| + |dB| + |dC|)</text>
+  <text x="68" y="765" fill="#6ee7b7" font-family="monospace" font-size="11">Plus abs_MI_..._everyLine and abs_mutualInfo_union_right_..._properBox!</text>
+
+  <!-- Bottom-Right Panel: Next Hypothesis (#826) & Honesty Scope -->
+  <rect x="615" y="465" width="555" height="325" rx="12" fill="url(#cardPurple)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="637" y="495" fill="#d8b4fe" font-family="monospace" font-size="16" font-weight="bold">4. NEXT HYPOTHESIS (#826) &amp; KINEMATIC HONESTY</text>
+  <text x="637" y="519" fill="#e2e8f0" font-family="sans-serif" font-size="13">From qubit half-grid sharpness to arbitrary-q &amp; MI saturation:</text>
+
+  <rect x="637" y="535" width="510" height="122" rx="8" fill="#160b29" stroke="#a855f7" stroke-width="1"/>
+  <text x="653" y="559" fill="#e9d5ff" font-family="monospace" font-size="13" font-weight="bold">Heartbeat #826: Arbitrary-q Qudit &amp; Mutual-Info Saturation</text>
+  <text x="653" y="581" fill="#cbd5e1" font-family="monospace" font-size="12">Can we lift half-grid quadratic entropy saturation, linear-depth</text>
+  <text x="653" y="603" fill="#94a3b8" font-family="sans-serif" font-size="11">preparation lower bounds, and complementary-cut mutual-information</text>
+  <text x="653" y="621" fill="#94a3b8" font-family="sans-serif" font-size="11">saturation I(halfGrid : halfGrid^c) = (log q) * boundary^2 to every</text>
+  <text x="653" y="639" fill="#c084fc" font-family="monospace" font-size="11">local qudit dimension q &gt;= 2, and bound symmetric-difference stability?</text>
+
+  <rect x="637" y="670" width="510" height="102" rx="8" fill="#160b29" stroke="#ec4899" stroke-width="1"/>
+  <text x="653" y="694" fill="#f472b6" font-family="monospace" font-size="13" font-weight="bold">NON-NEGOTIABLE SCOPE DISCLOSURE</text>
+  <text x="653" y="716" fill="#cbd5e1" font-family="sans-serif" font-size="11">All 41 declarations landed in s1039 are pure-kernel kinematic results.</text>
+  <text x="653" y="736" fill="#cbd5e1" font-family="sans-serif" font-size="11">The all-state obstruction refutes only unconstrained all-state bounds;</text>
+  <text x="653" y="756" fill="#fda4af" font-family="monospace" font-size="11">uniform_area_law_unconditional (gapped ground states) remains open.</text>
+</svg>

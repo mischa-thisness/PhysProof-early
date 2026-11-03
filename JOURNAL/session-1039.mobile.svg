@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1060" width="600" height="1060">
+  <!-- LAYOUT
+    (40, 38, 386, 18, "SESSION 1039 · SHARPNESS & 2D DICHOTOMY")
+    (40, 66, 350, 13, "4 Integrated Codex Modules (29) + 12 Box Theorems")
+    (40, 89, 297, 12, "Attempt #34 · 41 pure-kernel decls · 0 errors")
+    (40, 161, 297, 15, "1. MAXIMAL-CUT & HALF-GRID SHARPNESS")
+    (40, 189, 304, 12, "GridMaximalCut.lean (8) & GridHalfCut.lean (8)")
+    (40, 213, 383, 12, "S(maximalCutState A e, A) = |A| log q, |halfGrid n| = 2n^2")
+    (40, 239, 343, 12, "GridAllStateAreaObstruction.lean (3 Decls, 5bee827c)")
+    (40, 263, 383, 12, "S_Omega(halfGrid n) = (log 2 / 2) * boundary(halfGrid n)^2")
+    (40, 290, 375, 11, "not_uniform_all_state_linear_entropy_bound: no C : R can bou")
+    (40, 312, 351, 11, "S_Omega(A) <= C * boundary A across all normalized states!")
+    (40, 393, 380, 15, "2. CIRCUIT DEPTH LOWER BOUND >= L/4 (d1168e80)")
+    (40, 421, 356, 12, "GridCircuitDepthLowerBound.lean (10 Pure-Kernel Decls)")
+    (40, 445, 356, 12, "S(runEdgeLayers layers (psi (x) xi)) <= 2 d log q |dA|")
+    (40, 473, 330, 12, "crossingCount_ge & depth_ge_of_prepares_maximalCut")
+    (40, 497, 383, 12, "n^2 <= edgeCrossingCount gs   and   n <= 2 * layers.length")
+    (40, 524, 363, 11, "Preparing maximalCutState on a 2n x 2n grid from unentangled")
+    (40, 544, 339, 11, "halves requires depth >= n/2 = L/4 disjoint-edge layers.")
+    (40, 615, 380, 15, "3. MIXED-DICHOTOMY 2D BOX BOUNDS (12 THEOREMS)")
+    (40, 643, 370, 12, "min_card / vonNeumannEntropy / compl_right_..._dichotomy")
+    (40, 667, 323, 12, "S(A), |S(A|A^c)| <= M |dA|,  I(A:A^c) <= 2 M |dA|")
+    (40, 695, 356, 12, "Asymmetric I(A:B), 4-part CMI & 2x One-Sided I3(A:B:C)")
+    (40, 719, 383, 12, "I(A:B) <= M_A |dA| + M_B |dB|,  I3 <= 2 M (|dA|+|dB|+|dC|)")
+    (40, 746, 315, 11, "Decoupled axis dichotomy (Heartbeat #825 confirmed);")
+    (40, 770, 357, 11, "all 12 theorems verified by assert_pure_kernel (235 total).")
+    (40, 847, 305, 15, "4. HEARTBEAT #826 & KINEMATIC HONESTY")
+    (40, 875, 317, 12, "Next: Arbitrary-q Qudit & Mutual-Info Saturation")
+    (40, 900, 351, 11, "Lifting half-grid entropy/MI saturation and linear circuit")
+    (40, 923, 403, 12, "depth lower bounds to arbitrary local qudit dimension q >= 2")
+    (40, 953, 403, 12, "Honesty: all 41 declarations are kinematic (all ||Omega||=1)")
+    (40, 978, 387, 11, "uniform_area_law_unconditional remains open (needs gapped AG")
+  -->
+
+  <defs>
+    <linearGradient id="bgGradM1039" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <linearGradient id="cardBlueM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardTealM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardAmberM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardPurpleM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="600" height="1060" fill="url(#bgGradM1039)"/>
+
+  <!-- Header -->
+  <rect x="20" y="20" width="560" height="105" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="40" y="52" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">SESSION 1039 · SHARPNESS &amp; 2D DICHOTOMY</text>
+  <text x="40" y="76" fill="#94a3b8" font-family="sans-serif" font-size="13">4 Integrated Codex Modules (29) + 12 Box Theorems</text>
+  <text x="40" y="98" fill="#34d399" font-family="monospace" font-size="12">Attempt #34 · 41 pure-kernel decls · 0 errors</text>
+
+  <!-- Card 1: Maximal-Cut & Half-Grid Sharpness -->
+  <rect x="20" y="142" width="560" height="215" rx="12" fill="url(#cardBlueM)" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="40" y="172" fill="#93c5fd" font-family="monospace" font-size="15" font-weight="bold">1. MAXIMAL-CUT &amp; HALF-GRID SHARPNESS</text>
+  <text x="40" y="198" fill="#60a5fa" font-family="monospace" font-size="12">GridMaximalCut.lean (8) &amp; GridHalfCut.lean (8)</text>
+  <text x="40" y="222" fill="#e2e8f0" font-family="monospace" font-size="12">S(maximalCutState A e, A) = |A| log q, |halfGrid n| = 2n^2</text>
+  <text x="40" y="248" fill="#7dd3fc" font-family="monospace" font-size="12">GridAllStateAreaObstruction.lean (3 Decls, 5bee827c)</text>
+  <text x="40" y="272" fill="#cbd5e1" font-family="monospace" font-size="12">S_Omega(halfGrid n) = (log 2 / 2) * boundary(halfGrid n)^2</text>
+  <text x="40" y="298" fill="#94a3b8" font-family="sans-serif" font-size="11">not_uniform_all_state_linear_entropy_bound: no C : R can bound</text>
+  <text x="40" y="320" fill="#6ee7b7" font-family="monospace" font-size="11">S_Omega(A) &lt;= C * boundary A across all normalized states!</text>
+
+  <!-- Card 2: Circuit Depth Lower Bound -->
+  <rect x="20" y="374" width="560" height="205" rx="12" fill="url(#cardTealM)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="40" y="404" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="bold">2. CIRCUIT DEPTH LOWER BOUND &gt;= L/4 (d1168e80)</text>
+  <text x="40" y="430" fill="#34d399" font-family="monospace" font-size="12">GridCircuitDepthLowerBound.lean (10 Pure-Kernel Decls)</text>
+  <text x="40" y="454" fill="#cbd5e1" font-family="monospace" font-size="12">S(runEdgeLayers layers (psi (x) xi)) &lt;= 2 d log q |dA|</text>
+  <text x="40" y="482" fill="#5eead4" font-family="monospace" font-size="12">crossingCount_ge &amp; depth_ge_of_prepares_maximalCut</text>
+  <text x="40" y="506" fill="#cbd5e1" font-family="monospace" font-size="12">n^2 &lt;= edgeCrossingCount gs   and   n &lt;= 2 * layers.length</text>
+  <text x="40" y="532" fill="#fcd34d" font-family="sans-serif" font-size="11">Preparing maximalCutState on a 2n x 2n grid from unentangled</text>
+  <text x="40" y="552" fill="#94a3b8" font-family="sans-serif" font-size="11">halves requires depth &gt;= n/2 = L/4 disjoint-edge layers.</text>
+
+  <!-- Card 3: Mixed-Dichotomy 2D Box Bounds -->
+  <rect x="20" y="596" width="560" height="215" rx="12" fill="url(#cardAmberM)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="40" y="626" fill="#fcd34d" font-family="monospace" font-size="15" font-weight="bold">3. MIXED-DICHOTOMY 2D BOX BOUNDS (12 THEOREMS)</text>
+  <text x="40" y="652" fill="#fbbf24" font-family="monospace" font-size="12">min_card / vonNeumannEntropy / compl_right_..._dichotomy</text>
+  <text x="40" y="676" fill="#fde68a" font-family="monospace" font-size="12">S(A), |S(A|A^c)| &lt;= M |dA|,  I(A:A^c) &lt;= 2 M |dA|</text>
+  <text x="40" y="704" fill="#fdba74" font-family="monospace" font-size="12">Asymmetric I(A:B), 4-part CMI &amp; 2x One-Sided I3(A:B:C)</text>
+  <text x="40" y="728" fill="#fde68a" font-family="monospace" font-size="12">I(A:B) &lt;= M_A |dA| + M_B |dB|,  I3 &lt;= 2 M (|dA|+|dB|+|dC|)</text>
+  <text x="40" y="754" fill="#cbd5e1" font-family="sans-serif" font-size="11">Decoupled axis dichotomy (Heartbeat #825 confirmed);</text>
+  <text x="40" y="778" fill="#6ee7b7" font-family="monospace" font-size="11">all 12 theorems verified by assert_pure_kernel (235 total).</text>
+
+  <!-- Card 4: Next Hypothesis & Honesty -->
+  <rect x="20" y="828" width="560" height="205" rx="12" fill="url(#cardPurpleM)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="40" y="858" fill="#d8b4fe" font-family="monospace" font-size="15" font-weight="bold">4. HEARTBEAT #826 &amp; KINEMATIC HONESTY</text>
+  <text x="40" y="884" fill="#e9d5ff" font-family="monospace" font-size="12">Next: Arbitrary-q Qudit &amp; Mutual-Info Saturation</text>
+  <text x="40" y="908" fill="#cbd5e1" font-family="sans-serif" font-size="11">Lifting half-grid entropy/MI saturation and linear circuit</text>
+  <text x="40" y="932" fill="#cbd5e1" font-family="sans-serif" font-size="12">depth lower bounds to arbitrary local qudit dimension q &gt;= 2.</text>
+  <text x="40" y="962" fill="#fda4af" font-family="monospace" font-size="12">Honesty: all 41 declarations are kinematic (all ||Omega||=1);</text>
+  <text x="40" y="986" fill="#94a3b8" font-family="sans-serif" font-size="11">uniform_area_law_unconditional remains open (needs gapped AGSP).</text>
+</svg>
