@@ -1,0 +1,132 @@
+{
+  "task": "codex-grid-bell-layer-2026-11-03",
+  "owner": "Codex Bell layer worker",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-bell-layer-2026-11-03",
+  "branch": "codex/grid-bell-layer-2026-11-03",
+  "base_commit": "611a60a7f06b5228ceff9bb007850dc8ca721d4e",
+  "base_reason": "Explicit parent assignment on reviewed signed layer-ground predecessor, required for local Hamiltonian composition; no merge performed.",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/GridEdgeBell.lean": "0c27e70b44d23d8b05ff67ba1c608d526d6f39fc4db2ef457da803ed7e542a98",
+    "PhysProof/Targets/GridBellLayer.lean": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521"
+  },
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex Bell layer worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-bell-layer-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridEdgeBell PhysProof.Targets.GridBellLayer",
+  "final_attempt": 3,
+  "exit_code": 0,
+  "completed_jobs": 18340,
+  "own_compilation": {
+    "GridEdgeBell": {
+      "successful_attempt": 2,
+      "seconds": 10,
+      "unchanged_replayed_in_final_attempt": true
+    },
+    "GridBellLayer": {
+      "successful_attempt": 3,
+      "seconds": 3.1
+    }
+  },
+  "own_warning_lines": 0,
+  "own_error_lines": 0,
+  "guarded_exports": {
+    "PhysProof/Physics/Quantum/GridEdgeBell.lean": [
+      "edgeBellCoordinates",
+      "edgeBellKet",
+      "edgeBellGate",
+      "edgeBellState",
+      "edgeBellState_norm",
+      "edgeBellGate_prepares",
+      "edgeBellState_reduction",
+      "edgeBellState_entropy_right",
+      "edgeBellState_entropy_left"
+    ],
+    "PhysProof/Targets/GridBellLayer.lean": [
+      "bellEdgeLayer",
+      "bellLayerState",
+      "bellLayerState_norm",
+      "bellLayerState_reducedDensity",
+      "bellLayerState_reduction",
+      "bellLayerState_endpoint_entropies",
+      "bellLayerState_local_ground"
+    ]
+  },
+  "explicit_axiom_reports": 6,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshots": {
+        "META/codex-grid-bell-layer-2026-11-03/attempt-1.GridEdgeBell.lean.txt": "0567b1dc89d3c7f40fa16dc5db012f2c6411d44872c815d6d81e1ca12bed86da"
+      },
+      "log_path": "META/codex-grid-bell-layer-2026-11-03/build-attempt-1.log.gz",
+      "log_sha256": "25db02457acbc63f3a0e3e6f9805320499fd813a15dc613ad21ac381b634b555",
+      "exit_code": 1,
+      "targets": [
+        "PhysProof.Physics.Quantum.GridEdgeBell"
+      ],
+      "uncompressed_log_sha256": "d48b38eeaa68a0d8cae99bdda14916e90caad15a7cf10f60ac993f7d198ba912"
+    },
+    {
+      "attempt": 2,
+      "source_snapshots": {
+        "META/codex-grid-bell-layer-2026-11-03/attempt-2.GridBellLayer.lean.txt": "7a6874d6400d5fee8319e0fc41d0bf05fe1c0d4156c2b80d8bbcc0eec72b061e",
+        "META/codex-grid-bell-layer-2026-11-03/attempt-2.GridEdgeBell.lean.txt": "0c27e70b44d23d8b05ff67ba1c608d526d6f39fc4db2ef457da803ed7e542a98"
+      },
+      "log_path": "META/codex-grid-bell-layer-2026-11-03/build-attempt-2.log.gz",
+      "log_sha256": "0051178c2cc19bbfbdaf696644176429b9ed6634798240d78efc3705ac78431f",
+      "exit_code": 1,
+      "targets": [
+        "PhysProof.Physics.Quantum.GridEdgeBell",
+        "PhysProof.Targets.GridBellLayer"
+      ],
+      "uncompressed_log_sha256": "4af58f9ffdaf3ac6ceacb43c5cc3e58c05822c943b3604211de28ab2fab34406"
+    },
+    {
+      "attempt": 3,
+      "source_snapshots": {
+        "META/codex-grid-bell-layer-2026-11-03/attempt-3.GridBellLayer.lean.txt": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521",
+        "META/codex-grid-bell-layer-2026-11-03/attempt-3.GridEdgeBell.lean.txt": "0c27e70b44d23d8b05ff67ba1c608d526d6f39fc4db2ef457da803ed7e542a98"
+      },
+      "log_path": "META/codex-grid-bell-layer-2026-11-03/build-attempt-3.log.gz",
+      "log_sha256": "575e25ef3b781960abddd8fc961b084a3e5c8fa2ae3e517c8ef0c6bf53a65de0",
+      "exit_code": 0,
+      "targets": [
+        "PhysProof.Physics.Quantum.GridEdgeBell",
+        "PhysProof.Targets.GridBellLayer"
+      ],
+      "uncompressed_log_sha256": "928af2d81300d0a0802f917ac0a7726d24bc47cba461c17c96c42d2762b7c912"
+    }
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "routed_docs_sha256": {
+    "AGENTS.md": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+    "DIRECTIVES.md": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+    "docs/AUDIT-PROTOCOL.md": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+    "docs/WITNESS-DEPTH.md": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+    "docs/COORDINATION.md": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+    "docs/ARCHITECTURE.md": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "reading_evidence": "Current routed list and bytes checked against these same manuals fully read earlier in this continuous worker session; all unchanged. A broad current reread was truncated and is not counted as a new complete read.",
+  "cache": {
+    "source": "/home/mischa/projects/PhysProof-worktrees/codex-grid-layer-ground-2026-11-03/.lake",
+    "setup": "Parent reports completed-cache private reflink under lock, separate inode/no symlink, setup checked; final own compile commands point into this worktree."
+  },
+  "evidence_grade": "Targeted incremental wrapper build with private seeded cache and source-bound independent review; no independent clean replay, external kernel replay, integration or publication claimed.",
+  "source_commit": "1384e99472db0cd761143656859d854eab0dd8a6",
+  "source_signature": "G mischa <github+mischa@thisness.us>",
+  "completed_reviews": [
+    "Parent coordinator: PASS at exact final hashes",
+    "Codex maximal_cut peer: PASS at exact final hashes"
+  ],
+  "normal_hooks": "Source commit passed gitleaks and validation-bound checks; sorry-db guard issued expected advisory catalogue drift and explicitly did not modify .sorry-db. No hooks or signing bypassed.",
+  "source_commit_log_sha256": "1b7b6ac802e7588ce8ec4696b24cb8f49ae0293973dc75260f3790dc374f948c"
+}
