@@ -84,6 +84,82 @@
 
 ---
 
+### Heartbeat 821
+**2026-11-02 20:16 · session 1034 · Conditional-entropy strip dichotomy, percolating union heredity and 4-partition CMI bounds**
+
+In Session 1034 we proved ten pure-kernel conditional-entropy, union-entropy, and 4-partition conditional-mutual-information strip-dichotomy theorems in Section 10 of `PhysProof/Targets/GridIsoperimetry.lean` (`95f57ee6d`, Attempt #29 on `uniform_area_law_unconditional`, `20,535` full-umbrella build jobs, `0` errors in `36,870` declarations, `172` `assert_pure_kernel` declarations verified). Testing Heartbeat #820's hypothesis triggered its falsifier and exposed a structural asymmetry between the two branches of the strip dichotomy when passing from mutual information $I_\Omega(A:B) = S(\rho_A) + S(\rho_B) - S(\rho_{A \cup B})$ to conditional entropy $S_\Omega(A \mid B) = S(\rho_{A \cup B}) - S(\rho_B)$. For the complementary cut $B = A^{\mathsf{c}}$ and for the negative conditional-entropy deficit $-S_\Omega(A \mid B) \le S(\rho_B)$, only a single region's entropy appears on the right-hand side, yielding four two-sided strip-dichotomy theorems: `abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow`, `abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol`, `neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow`, and `neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol`.
+
+For the upper conditional-entropy bound $S_\Omega(A \mid B) \le S(\rho_{A \cup B})$, however, the `noFullRow` branch is not closed under arbitrary unions (two non-spanning regions can unite to span a full row), whereas the percolating `everyRow` complement-strip branch is upward-hereditary: if $B$ meets every row and $B^{\mathsf{c}} \subseteq L \times S$, then for *every* region $A \subseteq \text{Vertex } L$ (with zero geometric hypotheses on $A$), $A \cup B$ also meets every row and $(A \cup B)^{\mathsf{c}} = A^{\mathsf{c}} \cap B^{\mathsf{c}} \subseteq B^{\mathsf{c}} \subseteq L \times S$. Combining this upward heredity with boundary subadditivity $|\partial(A \cup B)| \le |\partial A| + |\partial B|$ yielded four union and two-sided conditional-entropy theorems—`vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right`, `vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right`, `abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow`, and `abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol` ($|S_\Omega(A \mid B)| \le |S|\log q\,(|\partial A| + |\partial B|)$ for arbitrary $A$)—together with two asymmetric 4-partition conditional-mutual-information bounds (`condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow` and its row-strip dual) for disjoint $A, B$ conditioned on $(A \cup B)^{\mathsf{c}}$.
+
+**Hypothesis:** If a column strip $S \subseteq \text{Fin } L$ is proper ($\exists j_0 \in \text{Fin } L,\ j_0 \notin S$) and both $A$ and $B$ have column support in $S$, then $A \cup B$ automatically misses $(i, j_0)$ in every row $i$ and has column support in $S$, giving a pure-kernel thin-strip union and two-sided $|S_\Omega(A \mid B)| \le |S|\log q\,(|\partial A| + |\partial B|)$ bound without per-region `noFullRow` hypotheses. **Falsifier:** Proving the proper-strip union or $|S_\Omega(A \mid B)|$ bound requires any hypothesis beyond $\exists j_0,\ j_0 \notin S$ and column-support containment of $A$ and $B$ in $S$.
+
+**Plain-Language Gloss:** If a reference territory on a grid already reaches every row and leaves empty squares only inside a narrow column trench, then merging any second territory with it can only fill in squares inside that trench and can never create new empty squares outside it; so both positive and negative conditional quantum uncertainty of any territory given the reference territory are bounded by the trench width times the sum of their perimeters (analogy confidence 96/100).
+<!-- plg: conf=96 breaks="Classical subset inclusion (A union B)^c subset B^c holds for any sets, whereas bounding the entropy S(A union B) by the complement's trench width relies on pure-state complement equality S(X) = S(X^c), which requires the ambient lattice state Omega to be a normalized pure vector." -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title821 desc821">
+<!-- LAYOUT canvas=900x280; mobile scale360/460=0.78 body>=18.
+ (28,32,680.0,20,"Conditional-entropy strip dichotomy &amp; union heredity")
+ (728,30,92.4,11,"STANDARD AXIOMS")
+ (38,84,400.0,16,"1. Percolating union heredity (6 thms)")
+ (38,116,400.0,15,"B everyRow &amp; Bᶜ⊆L×S ⇒ (A∪B)ᶜ⊆L×S (any A)")
+ (38,148,400.0,15,"S(A ∪ B) ≤ (|S|·log q)·(|∂A| + |∂B|)")
+ (38,180,400.0,15,"|S_Ω(A|B)| ≤ (|S|·log q)·(|∂A| + |∂B|)")
+ (38,212,400.0,15,"|S_Ω(A|Aᶜ)| ≤ (|S|·log q)·|∂A| (dichotomy)")
+ (478,84,390.0,16,"2. Neg deficit &amp; 4-partition CMI (4 thms)")
+ (478,116,390.0,15,"-S_Ω(A|B) ≤ (|S|·log q)·|∂B| (any target A)")
+ (478,148,390.0,15,"Disjoint A, B on (SA, SB) given (A ∪ B)ᶜ:")
+ (478,180,390.0,15,"I(A:B|(A∪B)ᶜ) ≤ (|SA|·|∂A|+|SB|·|∂B|)log q")
+ (478,212,390.0,15,"172 pure-kernel decls · 36,870 total · 0 err")
+-->
+<title id="title821">Session 1034: Conditional-entropy strip dichotomy, percolating union heredity, and 4-partition CMI bounds</title>
+<desc id="desc821">Two-panel diagram showing the 6 union-heredity, two-sided conditional-entropy, and complementary-cut strip bounds on the left and the 4 negative conditional-entropy deficit and 4-partition CMI strip-dichotomy bounds on the right.</desc>
+<rect width="900" height="280" rx="12" fill="#0b1020"/>
+<text x="28" y="32" fill="#f8fafc" font-family="monospace" font-size="20" font-weight="bold">Conditional-entropy strip dichotomy &amp; union heredity</text>
+<rect x="716" y="14" width="156" height="24" rx="6" fill="#064e3b" stroke="#10b981"/>
+<text x="728" y="30" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="bold">STANDARD AXIOMS</text>
+<rect x="24" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="38" y="84" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Percolating union heredity (6 thms)</text>
+<text x="38" y="116" fill="#cbd5e1" font-family="monospace" font-size="15">B everyRow &amp; Bᶜ⊆L×S ⇒ (A∪B)ᶜ⊆L×S (any A)</text>
+<text x="38" y="148" fill="#f8fafc" font-family="monospace" font-size="15">S(A ∪ B) ≤ (|S|·log q)·(|∂A| + |∂B|)</text>
+<text x="38" y="180" fill="#7dd3fc" font-family="monospace" font-size="15">|S_Ω(A|B)| ≤ (|S|·log q)·(|∂A| + |∂B|)</text>
+<text x="38" y="212" fill="#cbd5e1" font-family="monospace" font-size="15">|S_Ω(A|Aᶜ)| ≤ (|S|·log q)·|∂A| (dichotomy)</text>
+<rect x="460" y="54" width="416" height="198" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="478" y="84" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. Neg deficit &amp; 4-partition CMI (4 thms)</text>
+<text x="478" y="116" fill="#6ee7b7" font-family="monospace" font-size="15">-S_Ω(A|B) ≤ (|S|·log q)·|∂B| (any target A)</text>
+<text x="478" y="148" fill="#fde68a" font-family="monospace" font-size="15">Disjoint A, B on (SA, SB) given (A ∪ B)ᶜ:</text>
+<text x="478" y="180" fill="#cbd5e1" font-family="monospace" font-size="15">I(A:B|(A∪B)ᶜ) ≤ (|SA|·|∂A|+|SB|·|∂B|)log q</text>
+<text x="478" y="212" fill="#f8fafc" font-family="monospace" font-size="15">172 pure-kernel decls · 36,870 total · 0 err</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-labelledby="title821m desc821m">
+<!-- LAYOUT canvas=460x420; mobile portrait twin.
+ (24,34,410.0,18,"Session 1034 · Cond entropy &amp; union heredity")
+ (28,78,400.0,16,"1. Percolating union heredity (6 thms)")
+ (28,110,400.0,15,"B everyRow &amp; Bᶜ⊆L×S ⇒ (A∪B)ᶜ⊆L×S (any A)")
+ (28,142,400.0,15,"|S_Ω(A|B)| ≤ (|S|·log q)·(|∂A| + |∂B|)")
+ (28,174,400.0,15,"|S_Ω(A|Aᶜ)| ≤ (|S|·log q)·|∂A| (dichotomy)")
+ (28,246,400.0,16,"2. Neg deficit &amp; 4-partition CMI (4 thms)")
+ (28,278,400.0,15,"-S_Ω(A|B) ≤ (|S|·log q)·|∂B| (any target A)")
+ (28,310,400.0,15,"Disjoint A, B given (A ∪ B)ᶜ:")
+ (28,342,400.0,15,"I(A:B|(A∪B)ᶜ) ≤ (|SA|·|∂A|+|SB|·|∂B|)log q")
+ (28,374,400.0,15,"172 pure-kernel decls · 36,870 total · 0 err")
+-->
+<title id="title821m">Session 1034 Mobile: Conditional-entropy strip dichotomy and percolating union heredity</title>
+<desc id="desc821m">Stacked mobile portrait diagram showing the 10 pure-kernel conditional-entropy, union-heredity, and 4-partition CMI strip-dichotomy bounds in GridIsoperimetry.lean.</desc>
+<rect width="460" height="420" rx="12" fill="#0b1020"/>
+<text x="24" y="34" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">Session 1034 · Cond entropy &amp; union heredity</text>
+<rect x="16" y="50" width="428" height="152" rx="10" fill="#111827" stroke="#38bdf8"/>
+<text x="28" y="78" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Percolating union heredity (6 thms)</text>
+<text x="28" y="110" fill="#cbd5e1" font-family="monospace" font-size="15">B everyRow &amp; Bᶜ⊆L×S ⇒ (A∪B)ᶜ⊆L×S (any A)</text>
+<text x="28" y="142" fill="#7dd3fc" font-family="monospace" font-size="15">|S_Ω(A|B)| ≤ (|S|·log q)·(|∂A| + |∂B|)</text>
+<text x="28" y="174" fill="#f8fafc" font-family="monospace" font-size="15">|S_Ω(A|Aᶜ)| ≤ (|S|·log q)·|∂A| (dichotomy)</text>
+<rect x="16" y="218" width="428" height="182" rx="10" fill="#111827" stroke="#34d399"/>
+<text x="28" y="246" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">2. Neg deficit &amp; 4-partition CMI (4 thms)</text>
+<text x="28" y="278" fill="#6ee7b7" font-family="monospace" font-size="15">-S_Ω(A|B) ≤ (|S|·log q)·|∂B| (any target A)</text>
+<text x="28" y="310" fill="#fde68a" font-family="monospace" font-size="15">Disjoint A, B given (A ∪ B)ᶜ:</text>
+<text x="28" y="342" fill="#cbd5e1" font-family="monospace" font-size="15">I(A:B|(A∪B)ᶜ) ≤ (|SA|·|∂A|+|SB|·|∂B|)log q</text>
+<text x="28" y="374" fill="#f8fafc" font-family="monospace" font-size="15">172 pure-kernel decls · 36,870 total · 0 err</text>
+</svg>
+
 ### Heartbeat 820
 **2026-11-02 19:28 · session 1033 · Two-region strip-dichotomy mutual-information bounds and Haag-Kastler LCQFT R4 audit**
 

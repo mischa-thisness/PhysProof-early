@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "theorem abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow {q : ℕ}\\n    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L))\\n    (hrowB : ∀ i : Fin L, ∃ j, (i, j) ∈ B)\\n    (hSB : ∀ i j : Fin L, (i, j) ∉ B → j ∈ S) :\\n    |conditionalEntropy Ω A B| ≤\\n      ((S.card : ℝ) * Real.log q) * (boundary A + boundary B) := by\\n  rw [abs_le]\\n  refine ⟨?_, (conditionalEntropy_le_vonNeumannEntropy_union Ω hΩ A B).trans\\n    (vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right\\n      Ω hΩ A B S hrowB hSB)⟩\\n  have h1 := (neg_condit",
+  "timestamp": "2026-11-03T03:13:24.470580+00:00",
+  "git_hash": "3b8339904",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Splitting |S(A|B)| via abs_le pairs the union-heredity upper bound on S(A ∪ B) with the lower bound -S(A|B) ≤ S(B).",
+  "analogy_conf": 98,
+  "event_id": "49380f94-d549-4d40-9751-8ae9d3094b9b",
+  "session_id": "1034",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T19:29:24.783829",
+  "generated": "2026-11-02T20:17:10.063570",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45718,6 +45718,26 @@
       "type": "pattern",
       "context": "TwoRegionEntropyToMIPipeline",
       "description": "In PhysProof/Targets/GridIsoperimetry.lean, every single-region entropy envelope S(A) \u2264 f(A)*boundary A automatically lifts to three mutual-information envelopes: (1) complementary-cut I(A:A^c) \u2264 2*f(A)*boundary A via mutualInformation_compl_right, (2) symmetric two-region I(A:B) \u2264 f*(boundary A + b"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1034",
+      "description": "session 1034: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session1034Plan",
+      "description": "Session 1034 plan: (1) check seat mailbox and coordination registry for incoming worker tasks; (2) extend Section 10 of PhysProof/Targets/GridIsoperimetry.lean with 8 pure-kernel conditional-entropy and conditional-mutual-information thin-strip, complement-strip, and two-sided strip-dichotomy bounds"
+    },
+    {
+      "type": "discovery",
+      "context": "PercolatingUnionInheritance",
+      "description": "In PhysProof/Targets/GridIsoperimetry.lean, the complement-strip hypothesis (B meets every row and B^c has column support in S) is upward-hereditary under arbitrary set union: for ANY region A (with zero strip hypothesis on A), A \u222a B also meets every row and (A \u222a B)^c \u2286 B^c has column support in S, "
+    },
+    {
+      "type": "pattern",
+      "context": "UpwardHereditaryComplementStrip",
+      "description": "Upward heredity of complement-strip regions: if B meets every row (everyRow) and B^c \u2286 L \u00d7 S, then for any finset A, A \u222a B also meets every row and (A \u222a B)^c = A^c \u2229 B^c \u2286 B^c \u2286 L \u00d7 S. Combined with boundary subadditivity boundary(A \u222a B) \u2264 boundary A + boundary B, this bounds S(A \u222a B) and |S(A|B)| l"
     }
   ],
   "effectiveness": [
@@ -51332,7 +51352,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 52,
+    "activity_events": 56,
     "effectiveness_scored": 365
   },
   "by_module": {

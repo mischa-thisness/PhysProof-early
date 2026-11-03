@@ -1,0 +1,16 @@
+{
+  "type": "pivot",
+  "target": "FromNaiveUnionToPercolatingConditioner",
+  "message": "When testing Heartbeat #820's hypothesis on conditionalEntropy Ω A B, observed that bounding S(A ∪ B) under noFullRow would require a joint non-spanning hypothesis on A ∪ B, whereas under everyRow on B, A ∪ B inherits both everyRow and complement-support in S for free; pivoted to proving the unconditional-in-A union and two-sided |S(A|B)| bounds.",
+  "timestamp": "2026-11-03T03:13:52.015219+00:00",
+  "git_hash": "3b8339904",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of requiring two separate pieces to avoid completing a row when combined, we use a conditioner that already spans every row so any union automatically stays in the complement-strip regime.",
+  "analogy_conf": 97,
+  "event_id": "2004a87a-5cff-43eb-99cb-26ab4bbbf1de",
+  "session_id": "1034",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

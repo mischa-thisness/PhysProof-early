@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-02T19:33:56-07:00 -->
+<!-- Last updated: 2026-11-02T20:21:20-07:00 -->
 
 ## Current Project State
 
@@ -50,13 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1033 sessions
+       1034 sessions
 
 ### Next Priority
-From `JOURNAL/session-1033.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-1034.md` § Next Priorities (journal prose; the decision records below are the tracked queue):
 
-1. **Extend `PhysProof/Targets/GridIsoperimetry.lean` with pure-kernel conditional-entropy and conditional-mutual-information strip-dichotomy bounds** (`conditionalEntropy` and `conditionalMutualInformation` under thin-strip and complement-strip hypotheses).
+1. **Extend Section 10 of `PhysProof/Targets/GridIsoperimetry.lean` with proper-strip union and conditional-mutual-information bounds** (when a proper column strip $S \subsetneq \text{Fin } L$ misses at least one column $j_0 \notin S$, any union $A \cup B$ of regions supported in $S$ automatically misses $(i, j_0)$ in every row $i$ and therefore satisfies `noFullRow`).
 2. **Review and integrate any new Codex QFT or dashboard worker submissions** arriving in the coordination registry or seat mailbox.
 
-No open decision is recorded for session 1033 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1034 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

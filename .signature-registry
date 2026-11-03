@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T19:29:02.731671",
+  "generated": "2026-11-02T20:16:49.442412",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -288960,9 +288960,119 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1723,
+      "name": "abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow",
+      "kind": "theorem",
+      "signature": "theorem abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A : Finset (Vertex L)) (S : Finset (Fin L)) (h : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 S)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 j \u2208 S))) :",
+      "hash": "53c18413e3556313",
+      "length": 319,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1735,
+      "name": "abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol",
+      "kind": "theorem",
+      "signature": "theorem abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A : Finset (Vertex L)) (R : Finset (Fin L)) (h : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 R)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 i \u2208 R))) :",
+      "hash": "d263071ee5740fde",
+      "length": 319,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1747,
+      "name": "neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow",
+      "kind": "theorem",
+      "signature": "theorem neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L)) (hB : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 j \u2208 S)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 j \u2208 S))) : -conditionalEntropy \u03a9 A B \u2264 ((S.card : \u211d) * Real.log q) * boundary B",
+      "hash": "4a7c9102b6525424",
+      "length": 390,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1758,
+      "name": "neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol",
+      "kind": "theorem",
+      "signature": "theorem neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L)) (hB : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 i \u2208 R)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 i \u2208 R))) : -conditionalEntropy \u03a9 A B \u2264 ((R.card : \u211d) * Real.log q) * boundary B",
+      "hash": "bbd6e14d65f1e83f",
+      "length": 390,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1770,
+      "name": "vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L)) (hrowB : \u2200 i : Fin L, \u2203 j, (i, j) \u2208 B) (hSB : \u2200 i j : Fin L, (i, j) \u2209 B \u2192 j \u2208 S) : vonNeumannEntropy \u03a9 (A \u222a B) \u2264 ((S.card : \u211d) * Real.log q) * (boundary A + boundary B)",
+      "hash": "6e5021b61ec45291",
+      "length": 337,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1794,
+      "name": "vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L)) (hcolB : \u2200 j : Fin L, \u2203 i, (i, j) \u2208 B) (hRB : \u2200 i j : Fin L, (i, j) \u2209 B \u2192 i \u2208 R) : vonNeumannEntropy \u03a9 (A \u222a B) \u2264 ((R.card : \u211d) * Real.log q) * (boundary A + boundary B)",
+      "hash": "231826e66ceb70d4",
+      "length": 337,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1819,
+      "name": "abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow",
+      "kind": "theorem",
+      "signature": "theorem abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (S : Finset (Fin L)) (hrowB : \u2200 i : Fin L, \u2203 j, (i, j) \u2208 B) (hSB : \u2200 i j : Fin L, (i, j) \u2209 B \u2192 j \u2208 S) :",
+      "hash": "6b826f0dda279215",
+      "length": 252,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1841,
+      "name": "abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol",
+      "kind": "theorem",
+      "signature": "theorem abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) (A B : Finset (Vertex L)) (R : Finset (Fin L)) (hcolB : \u2200 j : Fin L, \u2203 i, (i, j) \u2208 B) (hRB : \u2200 i j : Fin L, (i, j) \u2209 B \u2192 i \u2208 R) :",
+      "hash": "fc23da3e509ce3b8",
+      "length": 252,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1862,
+      "name": "condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow",
+      "kind": "theorem",
+      "signature": "theorem condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) {A B : Finset (Vertex L)} (hAB : Disjoint A B) (SA SB : Finset (Fin L)) (hA : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 j \u2208 SA)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 j \u2208 SA))) (hB : ((\u2200 i : Fin L, \u2203 j, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 j \u2208 SB)) \u2228 ((\u2200 i : Fin L, \u2203 j, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 j \u2208 SB",
+      "hash": "d270b6dd1afd0eb8",
+      "length": 637,
+      "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Targets/GridIsoperimetry.lean::condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol": {
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 1880,
+      "name": "condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol",
+      "kind": "theorem",
+      "signature": "theorem condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol {q : \u2115} (\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1) {A B : Finset (Vertex L)} (hAB : Disjoint A B) (RA RB : Finset (Fin L)) (hA : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 A \u2192 i \u2208 RA)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 A) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 A \u2192 i \u2208 RA))) (hB : ((\u2200 j : Fin L, \u2203 i, (i, j) \u2209 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2208 B \u2192 i \u2208 RB)) \u2228 ((\u2200 j : Fin L, \u2203 i, (i, j) \u2208 B) \u2227 (\u2200 i j : Fin L, (i, j) \u2209 B \u2192 i \u2208 RB",
+      "hash": "2f4dbcfa1f91e47d",
+      "length": 637,
+      "truncated": true,
+      "reached_body": true
+    },
     "PhysProof/Targets/GridIsoperimetry.lean::isoperimetry_equality_two_by_two": {
       "file": "PhysProof/Targets/GridIsoperimetry.lean",
-      "line": 1724,
+      "line": 1898,
       "name": "isoperimetry_equality_two_by_two",
       "kind": "theorem",
       "signature": "theorem isoperimetry_equality_two_by_two : boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) = 2 \u2227 (2 * min ({(0, 0), (0, 1)} : Finset (Vertex 2)).card ({(0, 0), (0, 1)} : Finset (Vertex 2))\u1d9c.card : \u211d) = boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) ^ 2",

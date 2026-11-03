@@ -1,0 +1,16 @@
+{
+  "type": "explain",
+  "target": "WhyNoFullRowFailsUnderUnion",
+  "message": "Why does the complement-strip branch (everyRow) lift to |S(A|B)| for arbitrary A while the thin-strip branch (noFullRow) only lifts to -S(A|B) ≤ S(B)? Because S(A|B) = S(A ∪ B) - S(B): taking the union A ∪ B can fill a complete row even when B has no full row, whereas taking A ∪ B can never destroy the property that B already hits every row and misses sites only inside S.",
+  "timestamp": "2026-11-03T03:13:50.861136+00:00",
+  "git_hash": "3b8339904",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Adding tiles to a partial bridge can complete a crossing from bank to bank, but adding tiles to a deck that already spans every row and only has holes in a narrow lane can only plug holes, never create new ones outside the lane.",
+  "analogy_conf": 98,
+  "event_id": "fec8da82-05fc-4acb-bf3f-4b861e954397",
+  "session_id": "1034",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

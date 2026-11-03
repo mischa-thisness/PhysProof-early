@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "session-1034-conditional-entropy-and-cmi-strip-dichotomy",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1034",
+  "investigation_id": "gemini-conditional-entropy-strip-dichotomy-2026-11-02",
+  "investigation_ids": [
+    "gemini-conditional-entropy-strip-dichotomy-2026-11-02"
+  ],
+  "title": "Session 1034 — Ten pure-kernel conditional-entropy, percolating union-heredity, and 4-partition conditional-mutual-information strip-dichotomy bounds in GridIsoperimetry.lean",
+  "outcome": "Proved 10 pure-kernel conditional-entropy, upward-hereditary union-entropy, and 4-partition conditional-mutual-information strip-dichotomy bounds in Section 10 of PhysProof/Targets/GridIsoperimetry.lean (95f57ee6d, Attempt #29 on uniform_area_law_unconditional, 20,535 full-umbrella build jobs, 0 errors in 36,870 declarations, 172 assert_pure_kernel declarations verified); and tested Heartbeat #820's hypothesis, triggering its falsifier by showing that while negative conditional entropy -S(A|B) and complementary-cut |S(A|A^c)| close directly under the two-sided strip dichotomy, upper-bounding S(A|B) <= S(A u B) requires upward heredity of the everyRow complement-strip condition under union plus boundary subadditivity.",
+  "changes": [
+    "PhysProof/Targets/GridIsoperimetry.lean: proved abs_condEntropy_compl_right_le_colSupport_log_bdry_of_noFullRow_or_everyRow, abs_condEntropy_compl_right_le_rowSupport_log_bdry_of_noFullCol_or_everyCol, neg_conditionalEntropy_le_colSupport_mul_log_bdry_of_noFullRow_or_everyRow, neg_conditionalEntropy_le_rowSupport_mul_log_bdry_of_noFullCol_or_everyCol, vonNeumannEntropy_union_le_colSupport_compl_log_add_bdry_of_everyRow_right, vonNeumannEntropy_union_le_rowSupport_compl_log_add_bdry_of_everyCol_right, abs_conditionalEntropy_le_colSupport_compl_mul_log_add_boundary_of_everyRow, abs_conditionalEntropy_le_rowSupport_compl_mul_log_add_boundary_of_everyCol, condMutualInfo_compl_union_le_add_colSupport_log_bdry_of_noFullRow_or_everyRow, and condMutualInfo_compl_union_le_add_rowSupport_log_bdry_of_noFullCol_or_everyCol (all assert_pure_kernel, 95f57ee6d).",
+    ".sorry-db: logged Attempt #29 (decomposition) on uniform_area_law_unconditional.",
+    "JOURNAL/session-1034.md, JOURNAL/session-1034.svg, JOURNAL/session-1034.mobile.svg, heartbeats.md: authored Session 1034 journal, desktop/mobile SVGs (2 SVG(s) clean), and Heartbeat #821."
+  ],
+  "uncertainty": "Whether proper-strip non-spanning (exists j0 notin S) can unify the thin-strip union-entropy bound S(A u B) <= (|S| log q)(boundary A + boundary B) with the percolating complement-strip union-heredity bound proved in this session.",
+  "next_decision": "Prove proper-strip union-entropy, conditional-entropy, and three-region conditional-mutual-information bounds in Section 10 of GridIsoperimetry.lean in Session 1035 and integrate any incoming Codex worker submissions.",
+  "evidence": [
+    {
+      "label": "Ten pure-kernel conditional-entropy, union-entropy, and 4-partition CMI strip-dichotomy theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1034 narrative journal",
+      "path": "JOURNAL/session-1034.md"
+    },
+    {
+      "label": "Session 1034 desktop architecture SVG",
+      "path": "JOURNAL/session-1034.svg"
+    }
+  ],
+  "recorded_at": "2026-11-03T03:16:00Z"
+}
