@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-03T16:20:59.768246+00:00",
+  "task": "codex-grid-all-state-obstruction-2026-11-03",
+  "author": "Codex grid sharpness worker",
+  "session_id": null,
+  "status": "worker-built",
+  "branch": "codex/grid-all-state-obstruction-2026-11-03",
+  "initial_base": "bb6ab8edce4fe424410d94844f24aa230dfc6e0a",
+  "dependency_merge_base": "704150badb87e71084d02e5130d2344b5b7bbfe5",
+  "dependency_merges": [
+    {
+      "task": "codex-grid-maximal-cut-2026-11-03",
+      "tip": "d91e739ce21f80cb1f775202916170b9bdbec3ce",
+      "merge": "596615e000879ccbe834005dbf45ba3476e90cb1",
+      "source": "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+      "source_sha256": "a456452d398853b79f9c9d2243a3820c2a16827c297cb5df8698ff2e4cda3f31"
+    },
+    {
+      "task": "codex-grid-half-cut-2026-11-03",
+      "tip": "9a55a3eca76cec9495568085cc87b36c97d5cdab",
+      "merge": "704150badb87e71084d02e5130d2344b5b7bbfe5",
+      "source": "PhysProof/Targets/GridHalfCut.lean",
+      "source_sha256": "6e91bbd84bb4a4750d424ddb40684b3c01dfda8e9e40aba79ce0e5bb0a12f20d"
+    }
+  ],
+  "dependency_reason": "Compose the reviewed exact balanced-cut state and half-grid geometry leaves into an all-state obstruction; parent explicitly authorized only these history-preserving dependency merges.",
+  "source_commit": "ac1d91ef189869b5ac1512a3d983d7afcf4be77e",
+  "source": "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+  "source_sha256": "2c55bdd719d3076665c27212e52399acfb2215e0bef9ade02e7beee85a8cb8a5",
+  "owned_paths": [
+    "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+    "META/codex-grid-all-state-obstruction-2026-11-03"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_version": "Lake version 5.0.0-src+b35cb10 (Lean version 4.36.0-rc2)",
+  "input_hashes": {
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+    "lakefile.toml": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+    "lake-manifest.json": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "validation": {
+    "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Targets.GridAllStateAreaObstruction",
+    "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-all-state-obstruction-2026-11-03",
+    "exit_code": 0,
+    "jobs": 18332,
+    "leaf_seconds": 2.8,
+    "private_lake": true,
+    "cache_seed": "Private copy-on-write .lake seeded by setup-worktree.sh under canonical .lake-build.lock; dependencies reused incrementally.",
+    "log": "META/codex-grid-all-state-obstruction-2026-11-03/build-final.log",
+    "log_sha256": "4a2accb7c7ee06cff3d84365c179f58a53e8d37f75997b0d5ecf478711483d2b",
+    "new_leaf_warnings": 0,
+    "guarded_exports": [
+      "PhysProof.GridAreaLaw.exists_halfGrid_entropy_eq_half_log_boundary_sq",
+      "PhysProof.GridAreaLaw.exists_even_grid_entropy_gt_linear_boundary",
+      "PhysProof.GridAreaLaw.not_uniform_all_state_linear_entropy_bound"
+    ],
+    "printed_axiom_closure": {
+      "PhysProof.GridAreaLaw.exists_halfGrid_entropy_eq_half_log_boundary_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GridAreaLaw.exists_even_grid_entropy_gt_linear_boundary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GridAreaLaw.not_uniform_all_state_linear_entropy_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "inline_controls": [
+      "n=1: normalized four-qubit state, entropy 2 log 2, positive entropy",
+      "C=1: normalized even-grid state with entropy strictly greater than boundary"
+    ],
+    "earlier_attempt": {
+      "exit_code": 0,
+      "log": "META/codex-grid-all-state-obstruction-2026-11-03/build-attempt-1.log",
+      "result": "All theorem exports passed; removed unused tactic sequencing and unreachable ring warnings before final build."
+    }
+  },
+  "review": "META/codex-grid-all-state-obstruction-2026-11-03/review.json",
+  "preserved": [
+    "GridAreaLaw.lean and UniformAreaLaw signature/body unchanged",
+    "No root imports, canonical stores, admissions, toolchain pins, or physics counts edited",
+    "Reviewed dependency leaves retained byte-identically"
+  ],
+  "limitations": [
+    "Targeted local elaboration with incremental dependencies, not a full repository integration build",
+    "No independent clean replay or bundled six-kernel certification",
+    "No Hamiltonian, ground-state, preparation-depth, or spectral-gap property for the constructed states",
+    "No integration or publication claimed; parent submits and named Gemini integrator owns landing/root imports/full checks"
+  ]
+}
