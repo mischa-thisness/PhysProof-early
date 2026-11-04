@@ -1,0 +1,19 @@
+{
+  "public_exports": [
+    "threeBoxClusterRegionErasure",
+    "threeBoxClusterRegionDecoder_channel_identity",
+    "threeBoxClusterRegionDecoder_reference_recovery",
+    "threeBoxCluster_region_correction_iff_complement_private"
+  ],
+  "existing_target_attempt_entries": [],
+  "scope": "Actual finite fixed code. Same decoder for all mixed and arbitrary-reference inputs. Complementary privacy identity retains all complex unnormalized coefficients. No conclusion-as-premise, positivity/nonempty region restriction, or general QEC equivalence.",
+  "controls": [
+    "FGK actual entangled MES recovery",
+    "FGH mixed input recovery and retained-region nonprivacy",
+    "F perfect classical readout but no universal correction",
+    "Empty/full correction endpoints"
+  ],
+  "manual_count": 12,
+  "dependency_count": 16,
+  "source_initial_sha256": "f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c"
+}

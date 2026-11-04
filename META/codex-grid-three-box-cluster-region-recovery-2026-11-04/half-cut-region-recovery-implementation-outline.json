@@ -1,0 +1,253 @@
+{
+  "status": "READ-ONLY IMPLEMENTATION OUTLINE: Lean fragments not compiled; no source claim",
+  "author": "codex /root/half_cut",
+  "previous_proposal_sha256": "1af5bccb7200c5895366694b1885ee053b1880c2b3c8d52f8bd053785eb656e3",
+  "source_pins": [
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "declaration_lines": {
+        "threeBoxClusterRegionDecoder": [
+          142
+        ],
+        "threeBoxClusterRegionDecoder_recovers": [
+          157
+        ],
+        "threeBoxCluster_region_decoder_exists_iff": [
+          208
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "declaration_lines": {
+        "threeBoxClusterEncodingChannel": [
+          46
+        ],
+        "threeBoxClusterFGHErasure": [
+          51
+        ],
+        "encoding_pure": [
+          68
+        ],
+        "erasure_pure": [
+          78
+        ],
+        "channel_eq_id_of_pure": [
+          86
+        ],
+        "product_compose": [
+          115
+        ],
+        "threeBoxClusterDecoder_channel_identity": [
+          107
+        ],
+        "threeBoxClusterDecoder_reference_recovery": [
+          128
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-code-privacy-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "declaration_lines": {
+        "threeBoxClusterCoherent_reducedDensity_linearCombination": [
+          75
+        ],
+        "threeBoxClusterCoherent_code_private_iff": [
+          100
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "declaration_lines": {
+        "threeBoxClusterLogicalState": [
+          32
+        ],
+        "threeBoxClusterLogicalState_norm": [
+          36
+        ],
+        "threeBoxClusterDecoder_recovers": [
+          253
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "declaration_lines": {
+        "configurationEquiv": [
+          25
+        ],
+        "splitKet": [
+          92
+        ],
+        "reducedMState_eq_traceRight": [
+          101
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "declaration_lines": {
+        "threeBoxClusterCoherent_norm_orthogonal": [
+          126
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "declaration_lines": {
+        "funext": [
+          87
+        ],
+        "compose": [
+          91
+        ],
+        "compose_eq": [
+          100
+        ],
+        "id_MState": [
+          157
+        ],
+        "ofEquiv": [
+          181
+        ],
+        "ofEquiv_apply": [
+          187
+        ],
+        "traceRight": [
+          270
+        ],
+        "traceRight_eq_MState_traceRight": [
+          279
+        ],
+        "prod": [
+          343
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "declaration_lines": {
+        "funext_mstate": [
+          137
+        ],
+        "of_kraus_CPTPMap": [
+          322
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "declaration_lines": {
+        "kron_id_id": [
+          256
+        ],
+        "kron_comp_distrib": [
+          263
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "declaration_lines": {
+        "spectralDecomposition": [
+          482
+        ]
+      }
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "declaration_lines": {}
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "declaration_lines": {}
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "declaration_lines": {}
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6"
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    }
+  ],
+  "source_pin_count": 16,
+  "new_imports": [
+    "PhysProof.Targets.GridThreeBoxClusterRegionDecoder",
+    "PhysProof.Targets.GridThreeBoxClusterMixedRecovery",
+    "PhysProof.Targets.GridThreeBoxClusterCodePrivacy"
+  ],
+  "fragments": {
+    "encoder_bridge": "private def codeColumn (i : Fin 2) : State 3 2 :=\n  if i = 0 then threeBoxClusterCoherentPlus else threeBoxClusterCoherentMinus\nprivate def codeColumns : Matrix (Configuration 3 2) (Fin 2) \u2102 :=\n  fun x i => codeColumn i x\n\nprivate def encodedKet (\u03c8 : Ket (Fin 2)) : Ket (Configuration 3 2) where\n  vec := fun x => threeBoxClusterLogicalState \u03c8 x\n  normalized' := by\n    rw [\u2190 EuclideanSpace.norm_sq_eq, threeBoxClusterLogicalState_norm]\n    norm_num\n\nprivate theorem codeColumns_mulVec (\u03c8 : Ket (Fin 2)) :\n    codeColumns *\u1d65 \u03c8.vec = (encodedKet \u03c8).vec := by\n  ext x\n  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, codeColumns, codeColumn,\n    encodedKet, threeBoxClusterLogicalState, mul_comm]\n\nprivate theorem encoder_pure (\u03c8 : Ket (Fin 2)) :\n    threeBoxClusterEncodingChannel (MState.pure \u03c8) = MState.pure (encodedKet \u03c8) := by\n  apply MState.ext_m\n  change (MatrixMap.of_kraus (fun _ : Unit => codeColumns)\n    (fun _ : Unit => codeColumns)) (MState.pure \u03c8).m = _\n  simp only [MatrixMap.of_kraus, Fintype.sum_unique, LinearMap.coe_mk, AddHom.coe_mk]\n  change codeColumns * Matrix.vecMulVec \u03c8.vec (star \u03c8.vec) * codeColumns.conjTranspose =\n    Matrix.vecMulVec (encodedKet \u03c8).vec (star (encodedKet \u03c8).vec)\n  rw [Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, \u2190 Matrix.star_mulVec, codeColumns_mulVec]\n",
+    "arbitrary_region_erasure": "def threeBoxClusterRegionErasure (A : Finset (Vertex 3)) :\n    CPTPMap (Configuration 3 2) (RegionConfiguration 2 A) :=\n  CPTPMap.traceRight \u2218\u2098 CPTPMap.ofEquiv (configurationEquiv A).symm\n\nprivate theorem region_erasure_pure (A : Finset (Vertex 3)) (\u03c8 : Ket (Fin 2)) :\n    threeBoxClusterRegionErasure A (MState.pure (encodedKet \u03c8)) =\n      reducedMState (threeBoxClusterLogicalState \u03c8) (threeBoxClusterLogicalState_norm \u03c8) A := by\n  rw [reducedMState_eq_traceRight]\n  change (CPTPMap.ofEquiv (configurationEquiv A).symm\n    (MState.pure (encodedKet \u03c8))).traceRight = _\n  congr 1\n",
+    "constructed_channel_identity": "-- Reuse an attributed private copy of the passed spectral helper.\ntheorem threeBoxClusterRegionDecoder_channel_identity (A : Finset (Vertex 3))\n    (hA : (1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)) :\n    threeBoxClusterRegionDecoder A hA \u2218\u2098 threeBoxClusterRegionErasure A \u2218\u2098\n      threeBoxClusterEncodingChannel = CPTPMap.id := by\n  apply channel_eq_id_of_pure\n  intro \u03c8\n  simp only [CPTPMap.compose_eq, encoder_pure, region_erasure_pure]\n  exact threeBoxClusterRegionDecoder_recovers A hA \u03c8\n",
+    "necessity_and_privacy": "private theorem correction_iff_eligible (A : Finset (Vertex 3)) :\n    (\u2203 D : CPTPMap (RegionConfiguration 2 A) (Fin 2),\n      D \u2218\u2098 threeBoxClusterRegionErasure A \u2218\u2098 threeBoxClusterEncodingChannel = CPTPMap.id) \u2194\n      (1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A) := by\n  constructor\n  \u00b7 rintro \u27e8D, hD\u27e9\n    apply (threeBoxCluster_region_decoder_exists_iff A).mp\n    refine \u27e8D, ?_\u27e9\n    intro \u03c8\n    have hp := congrArg (fun T : CPTPMap (Fin 2) (Fin 2) => T (MState.pure \u03c8)) hD\n    simpa only [CPTPMap.compose_eq, encoder_pure, region_erasure_pure,\n      CPTPMap.id_MState] using hp\n  \u00b7 intro hA\n    exact \u27e8threeBoxClusterRegionDecoder A hA,\n      threeBoxClusterRegionDecoder_channel_identity A hA\u27e9\n\n-- For the public complement-privacy iff, use the exact scaled forall \u03b1 \u03b2 RHS.\n-- Its proof is then:\n-- rw [correction_iff_eligible, threeBoxClusterCoherent_code_private_iff]\n-- simp only [Finset.mem_compl]\n-- tauto\n",
+    "reference_recovery": "theorem threeBoxClusterRegionDecoder_reference_recovery\n    (A : Finset (Vertex 3))\n    (hA : (1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A))\n    {R : Type*} [Fintype R] [DecidableEq R] (\u03c9 : MState (Fin 2 \u00d7 R)) :\n    ((threeBoxClusterRegionDecoder A hA).prod (CPTPMap.id (dIn := R)))\n      (((threeBoxClusterRegionErasure A).prod (CPTPMap.id (dIn := R)))\n        ((threeBoxClusterEncodingChannel.prod (CPTPMap.id (dIn := R))) \u03c9)) = \u03c9 := by\n  change (((threeBoxClusterRegionDecoder A hA).prod (CPTPMap.id (dIn := R))) \u2218\u2098\n    ((threeBoxClusterRegionErasure A).prod (CPTPMap.id (dIn := R))) \u2218\u2098\n    (threeBoxClusterEncodingChannel.prod (CPTPMap.id (dIn := R)))) \u03c9 = \u03c9\n  rw [product_compose, product_compose, threeBoxClusterRegionDecoder_channel_identity]\n  have hid : (CPTPMap.id (dIn := Fin 2)).prod (CPTPMap.id (dIn := R)) = CPTPMap.id := by\n    apply CPTPMap.ext\n    exact MatrixMap.kron_id_id\n  rw [hid, CPTPMap.id_MState]\n",
+    "genuine_entangled_FGK_control": "private abbrev FGK : Finset (Vertex 3) := {(1, 2), (1, 1), (0, 0)}\n\nexample : (Ket.MES (Fin 2)).IsEntangled \u2227\n    ((threeBoxClusterRegionDecoder FGK (by decide)).prod (CPTPMap.id (dIn := Fin 2)))\n      (((threeBoxClusterRegionErasure FGK).prod (CPTPMap.id (dIn := Fin 2)))\n        ((threeBoxClusterEncodingChannel.prod (CPTPMap.id (dIn := Fin 2)))\n          (MState.pure (Ket.MES (Fin 2))))) = MState.pure (Ket.MES (Fin 2)) :=\n  \u27e8Ket.MES_isEntangled,\n    threeBoxClusterRegionDecoder_reference_recovery FGK (by decide) (R := Fin 2) _\u27e9\n"
+  },
+  "critical_definitional_point": "Own codeColumn must return State before applying x, matching the predecessor private column definition exactly. Then codeColumns and predecessor encodingMatrix are definitionally equal after delta reduction, with proof irrelevance for bundled CPTP/MState proof fields. No predecessor private declaration name is referenced. Defining a row-wise ite directly may need an extra ite_apply equality; the two-helper form avoids that issue.",
+  "pure_bridge_source": "The explicit Unit sum and three outer-product identities are the exact already-passed pattern at MixedRecovery68\u201376, adapted only to own private names. The new adaptation itself is not compiled.",
+  "erasure_bridge_source": "MixedRecovery78\u201384 with fixed S generalized to A; GridEntropy25/92/101 makes the relabel/splitKet coordinates definitionally equal. The final congr1 should close as in predecessor; append explicit MState.ext_m/ext/rfl only if an actual remaining goal exists.",
+  "spectral_helper": "Adapt with attribution the passed private channel_eq_id_of_pure at MixedRecovery86\u2013104; no generic admitted spectral or recovery equivalence. Its original proof uses actual MState.spectralDecomposition482 and HPMap real linearity.",
+  "tensor_helper": "Adapt final product_compose115\u2013125 verbatim modulo own private name. Critical normalization list: dsimp only [CPTPMap.compose, CPTPMap.prod, CPTPMap.id, HPMap.map]; rw [\u2190 MatrixMap.kron_comp_distrib]; rfl. This avoids predecessor default-recursion failures without raising any budget.",
+  "FGK_control_content": [
+    "Contains F,G,K and omits H, so public RegionDecoder actually takes its mirror branch.",
+    "Same explicit CPTP channels act on the encoded half of a Fin2 MES joint input.",
+    "Ket.MES_isEntangled establishes genuine nonproduct input vector; output density equals the initial MES density.",
+    "No assumption of a product input or use of fixed FGH reference recovery theorem in place of the FGK route.",
+    "No direct mirror/Gram/unitary reconstruction is repeated; those are earned by public RegionDecoder_recovers."
+  ],
+  "preservation_and_scope": [
+    "Freeze actual public and control headers only after the new author task is claimed; these are planning fragments.",
+    "Retain explicit dIn := R / Fin 2 on EVERY identity factor; initial MixedRecovery headers otherwise failed elaboration.",
+    "Keep full arbitrary joint MState \u03c9, no purity or product premise.",
+    "Complement-privacy iff quantifies over all complex \u03b1 \u03b2 with norm-squared scaling; normalized physical privacy is its specialization.",
+    "No general QEC equivalence, circuit-depth, locality or approximate recovery claims."
+  ],
+  "base_gate": "Wait for parent-authorized base/handoff containing reviewed RegionDecoder f32b404b, MixedRecovery db43589c and actual CodePrivacy25fc1622. No branch, claim, repository write, build or action depending on an unsubmitted source was performed.",
+  "reviewer_actions": {
+    "repository_writes": 0,
+    "builds": 0,
+    "claims": 0,
+    "mailbox_or_registry": 0,
+    "private_note_only": true
+  }
+}

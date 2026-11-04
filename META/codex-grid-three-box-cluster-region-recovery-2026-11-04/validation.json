@@ -1,0 +1,109 @@
+{
+  "source": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+  "final_source_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+  "final_line_count": 218,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "exit_code": 1,
+      "source_sha256": "f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c",
+      "raw_sha256": "76a5eb165bbd5c4718ed043696a064c7d36bbf055df405372fcacfb4000cb619",
+      "raw_bytes": 2420444,
+      "own_compiler_invocation": true,
+      "own_leaf_time": "4.1s",
+      "own_error_count": 1,
+      "own_warning_count": 0,
+      "own_diagnostics": [
+        "error: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:183:4: Unknown identifier `binarySuccess`"
+      ],
+      "checks": {
+        "threeBoxClusterRegionErasure": true,
+        "threeBoxClusterRegionDecoder_channel_identity": true,
+        "threeBoxClusterRegionDecoder_reference_recovery": true,
+        "threeBoxCluster_region_correction_iff_complement_private": true
+      },
+      "axiom_reports": {
+        "threeBoxClusterRegionErasure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_channel_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_reference_recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxCluster_region_correction_iff_complement_private": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "guards": "Four exact named guards in the attempted source; all four reports are standard trio.",
+      "boundary": "Whole package failed on unknown binarySuccess in a control despite passing public guards.",
+      "jobs": 18434
+    },
+    {
+      "attempt": 2,
+      "status": "PASS",
+      "exit_code": 0,
+      "source_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "raw_sha256": "d0a4cfefcf28a57377ad80f23721fd86b3a0dcd064a127c223368ae26032c9c6",
+      "raw_bytes": 2419213,
+      "own_compiler_invocation": true,
+      "own_leaf_time": "4.0s",
+      "own_error_count": 0,
+      "own_warning_count": 0,
+      "own_diagnostics": [],
+      "checks": {
+        "threeBoxClusterRegionErasure": true,
+        "threeBoxClusterRegionDecoder_channel_identity": true,
+        "threeBoxClusterRegionDecoder_reference_recovery": true,
+        "threeBoxCluster_region_correction_iff_complement_private": true
+      },
+      "axiom_reports": {
+        "threeBoxClusterRegionErasure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_channel_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_reference_recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxCluster_region_correction_iff_complement_private": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "guards": "Four exact named guards in the attempted source; all four reports are standard trio.",
+      "boundary": "Whole package passed, including all four controls.",
+      "jobs": 18434
+    }
+  ],
+  "exit_sequence": [
+    1,
+    0
+  ],
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Targets.GridThreeBoxClusterRegionRecovery"
+  ],
+  "limits": "Author targeted seeded incremental compilation only. Cached dependency diagnostics/traces remain verbatim. No independent clean replay, external-kernel replay, canonical integration or publication claim.",
+  "budget_overrides": false,
+  "new_admissions_or_axioms": false
+}

@@ -1,0 +1,342 @@
+{
+  "author": "codex /root/maximal_cut",
+  "utc": "2026-11-04T13:16:06.574861+00:00",
+  "verdict": "PASS: source-led design feasibility; no mathematical or scope blocker identified",
+  "proposal_path": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/half-cut-all-region-recovery-privacy-proposal.json",
+  "proposal_sha256": "1af5bccb7200c5895366694b1885ee053b1880c2b3c8d52f8bd053785eb656e3",
+  "reviewed_proposal_complete": true,
+  "evidence_grade": "Independent read-only proposal and exact prerequisite API/source review. No new Lean source, compiler run, theorem validation, integration, or publication claim.",
+  "fixed_tip_bindings": [
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "fixed_tip": "f32b404b66b65161906c9c7d74cd0f9811f738d9",
+      "observed_head": "f32b404b66b65161906c9c7d74cd0f9811f738d9",
+      "signature": "G",
+      "owned_source": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "fixed_blob_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "working_bytes_equal_fixed_tip": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04",
+      "fixed_tip": "db43589cba5bfc5e08ab95173e3b4dd879c59c75",
+      "observed_head": "db43589cba5bfc5e08ab95173e3b4dd879c59c75",
+      "signature": "G",
+      "owned_source": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "fixed_blob_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "working_bytes_equal_fixed_tip": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-code-privacy-2026-11-04",
+      "fixed_tip": "25fc1622317e4a877d651d546f4b7131511620cc",
+      "observed_head": "25fc1622317e4a877d651d546f4b7131511620cc",
+      "signature": "G",
+      "owned_source": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "fixed_blob_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "working_bytes_equal_fixed_tip": true
+    }
+  ],
+  "source_pins": [
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "declaration_lines": {
+        "threeBoxClusterRegionDecoder": [
+          142
+        ],
+        "threeBoxClusterRegionDecoder_recovers": [
+          157
+        ],
+        "threeBoxCluster_region_decoder_exists_iff": [
+          208
+        ]
+      },
+      "observed_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "bytes": 14177,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "declaration_lines": {
+        "threeBoxClusterEncodingChannel": [
+          46
+        ],
+        "threeBoxClusterFGHErasure": [
+          51
+        ],
+        "encoding_pure": [
+          68
+        ],
+        "erasure_pure": [
+          78
+        ],
+        "channel_eq_id_of_pure": [
+          86
+        ],
+        "product_compose": [
+          115
+        ],
+        "threeBoxClusterDecoder_channel_identity": [
+          107
+        ],
+        "threeBoxClusterDecoder_reference_recovery": [
+          128
+        ]
+      },
+      "observed_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "bytes": 9026,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-code-privacy-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "declaration_lines": {
+        "threeBoxClusterCoherent_reducedDensity_linearCombination": [
+          75
+        ],
+        "threeBoxClusterCoherent_code_private_iff": [
+          100
+        ]
+      },
+      "observed_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "bytes": 9281,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "declaration_lines": {
+        "threeBoxClusterLogicalState": [
+          32
+        ],
+        "threeBoxClusterLogicalState_norm": [
+          36
+        ],
+        "threeBoxClusterDecoder_recovers": [
+          253
+        ]
+      },
+      "observed_sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "bytes": 16659,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "declaration_lines": {
+        "configurationEquiv": [
+          25
+        ],
+        "splitKet": [
+          92
+        ],
+        "reducedMState_eq_traceRight": [
+          101
+        ]
+      },
+      "observed_sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "bytes": 7533,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "declaration_lines": {
+        "threeBoxClusterCoherent_norm_orthogonal": [
+          126
+        ]
+      },
+      "observed_sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "bytes": 11157,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "declaration_lines": {
+        "funext": [
+          87
+        ],
+        "compose": [
+          91
+        ],
+        "compose_eq": [
+          100
+        ],
+        "id_MState": [
+          157
+        ],
+        "ofEquiv": [
+          181
+        ],
+        "ofEquiv_apply": [
+          187
+        ],
+        "traceRight": [
+          270
+        ],
+        "traceRight_eq_MState_traceRight": [
+          279
+        ],
+        "prod": [
+          343
+        ]
+      },
+      "observed_sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "bytes": 36568,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "declaration_lines": {
+        "funext_mstate": [
+          137
+        ],
+        "of_kraus_CPTPMap": [
+          322
+        ]
+      },
+      "observed_sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "bytes": 17766,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "declaration_lines": {
+        "kron_id_id": [
+          256
+        ],
+        "kron_comp_distrib": [
+          263
+        ]
+      },
+      "observed_sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "bytes": 20156,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "declaration_lines": {
+        "spectralDecomposition": [
+          482
+        ]
+      },
+      "observed_sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "bytes": 65942,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "declaration_lines": {},
+      "observed_sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "bytes": 37246,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "declaration_lines": {},
+      "observed_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "bytes": 29,
+      "matches": true
+    },
+    {
+      "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "declaration_lines": {},
+      "observed_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "bytes": 3503,
+      "matches": true
+    }
+  ],
+  "approved_surface": {
+    "definition": "threeBoxClusterRegionErasure A : CPTPMap (Configuration 3 2) (RegionConfiguration 2 A)",
+    "theorems": [
+      "Actual constructed RegionDecoder A hA composed with actual regional erasure and existing encoding equals CPTPMap.id.",
+      "Expanded encoding/erasure/decoding each tensored with identity recovers every joint MState (Fin 2 \u00d7 R), for arbitrary finite R.",
+      "Existence of one CPTP correction channel equals coefficient-scaled actual coherent-code privacy on the complementary region."
+    ],
+    "counts": {
+      "definitions": 1,
+      "theorems": 3
+    }
+  },
+  "exact_API_observations": [
+    {
+      "source": "GridEntropy.lean:25,92,101",
+      "finding": "configurationEquiv A maps region \u00d7 complement to full configuration. Erasure therefore uses ofEquiv (configurationEquiv A).symm then traceRight; reducedMState_eq_traceRight proves the pure erasure bridge."
+    },
+    {
+      "source": "GridThreeBoxClusterRegionDecoder.lean:142,157,208",
+      "finding": "One actual D_A is defined independently of logical input. Public recovery covers every Ket; public exists-iff has \u2203 D before \u2200 \u03c8 and supplies exact necessity with genuine logical \u00b1 outputs, not merely distinguishability of coherent basis."
+    },
+    {
+      "source": "GridThreeBoxClusterMixedRecovery.lean:46,68,78,86,107,115,128",
+      "finding": "Actual encoding is a single-Kraus isometric channel. Its pure-action, spectral determination, and binary tensor-composition helpers are private; the new file must reproduce short attributed bridges, exposing the actual two columns by definitional reduction rather than citing private identifiers."
+    },
+    {
+      "source": "MState.lean:482; CPTPMap/CPTP.lean:87,91,100,181,187,270,279,343; MatrixMap.lean:256,263",
+      "finding": "Proved spectral decomposition plus HPMap real-linearity extends pure recovery to every density; CPTPMap.funext then gives bundled identity. Binary prod and kron composition give arbitrary joint-state recovery without a product-state premise."
+    },
+    {
+      "source": "GridThreeBoxClusterCodePrivacy.lean:75,100",
+      "finding": "Existing actual scaled identity and iff quantify all complex coefficients, with no normalization requirement. Its condition \u00acC(A complement) is exactly E(A); all cross coherences are already earned."
+    }
+  ],
+  "minimal_helper_plan": [
+    "Build a local logicalKet from public LogicalState and its norm theorem. Earn the actual existing EncodingChannel pure action by exposing its literal coherent columns; no new encoder or Gram construction.",
+    "Earn arbitrary-A erasure(pure logicalKet) = actual reducedMState via configurationEquiv and reducedMState_eq_traceRight.",
+    "Adapt private spectral pure-fixing\u2192channel-identity proof, then apply public RegionDecoder_recovers.",
+    "Adapt the small binary product_compose proof with explicit id (dIn := R), unfolding exactly compose/prod/id/HPMap.map; derive the expanded reference law.",
+    "For arbitrary D, evaluate any channel identity on each pure logical input using the earned bridges; apply RegionDecoder exists-iff. Conversely choose the actual D_A. Rewrite CodePrivacy iff at A complement and simplify complement memberships by classical De Morgan."
+  ],
+  "implementation_pitfalls": [
+    "Do not cite imported private helper names or redefine an unproved replacement encoder. Preserve equality to the public actual one-Kraus channel.",
+    "Use explicit reference identity dimension at each prod. Previous MixedRecovery required these annotations; avoid ambiguous public headers.",
+    "Do not assume coherent basis p,m are indistinguishable outside E. Some regions can read that basis but cannot recover a qubit; necessity should reuse the proven exists-iff whose witnesses are logical \u00b1 encoded as original cluster/partner.",
+    "Retain \u2203 D before all input quantifiers and full mixed/reference identity; no input-dependent decoder.",
+    "The privacy region must be A complement. Recoverable FGH and FGK are not themselves code-private.",
+    "Do not add normalization to the scaled all-complex RHS. Normalized physical privacy follows as a corollary, but would be a different statement.",
+    "Three independent reviewed tips must be present in the future authorized base; source equivalence today is not an integration or publication receipt.",
+    "Avoid admitted CPTPMap.piProd and generic MatrixMap.exists_kraus; explicit encoder plus proved binary prod suffices."
+  ],
+  "controls_assessment": [
+    "FGK actual MES recovery tests the mirrored branch and joint-reference claim beyond the old FGH mixed theorem.",
+    "A recoverable retained triple with failure of same-region privacy is a substantive countercontrol for dropping complement.",
+    "Singleton F should exercise actual classical readout alongside impossibility of one universal correction channel.",
+    "Empty/full regional channels and complements remain well-typed; full correction and empty impossibility provide nonvacuous endpoints."
+  ],
+  "boolean_sanity": {
+    "cases": 16,
+    "mismatches": [],
+    "grade": "Elementary finite Boolean sanity only; no Lean validation."
+  },
+  "scope_limits": [
+    "Fixed actual coherent cluster encoding on the 3\u00d73 qubit grid.",
+    "No generic code theorem, threshold, approximation, depth, nearest-neighbor or Hamiltonian consequence.",
+    "No new code-distance or minimum individual support claim.",
+    "No assumption that reduced-state inequality alone implies recovery."
+  ],
+  "reviewer_coordination": "loop_review independently confirmed necessity bridge and warned to use existing logical \u00b1 necessity rather than coherent basis distinguishability.",
+  "repository_writes": false,
+  "builds": false,
+  "mailbox_registry_claim_actions": false,
+  "private_receipt_only": true
+}

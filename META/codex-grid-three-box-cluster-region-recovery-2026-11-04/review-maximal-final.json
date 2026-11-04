@@ -1,0 +1,320 @@
+{
+  "author": "codex /root/maximal_cut",
+  "utc": "2026-11-04T13:46:26.197406+00:00",
+  "verdict": "PASS, no remaining actionable findings",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04",
+  "source_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+  "lines": 218,
+  "raw_final_sha256": "d0a4cfefcf28a57377ad80f23721fd86b3a0dcd064a127c223368ae26032c9c6",
+  "raw_final_bytes": 2419213,
+  "initial_review": {
+    "path": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/maximal-region-recovery-initial-review.json",
+    "sha256": "a920ca078dc554b378e5d7764e9bbf988048071b3e2243b1001e2a6623863bb5"
+  },
+  "full_source_and_delta_review": "Read all initial217lines and complete final one-line delta. Deleting exactly the namespace-open line from final218lines reproduces entire initial source; all four complete public declarations and all four controls are byte-identical. Final snapshot equals current source.",
+  "resolved_finding": "Initial binarySuccess namespace concern was confirmed by actual attempt1 failure and resolved solely by opening its existing actual namespace. No theorem/control statement weakening.",
+  "mathematical_review": [
+    "Actual single-Kraus encoder is matched definitionally through own State-valued columns; no assumed encoder-pure premise or private predecessor-name access.",
+    "Regional erasure has correct inverse configuration-equivalence then traceRight orientation and its pure bridge reaches actual reducedMState.",
+    "Proved spectral decomposition and real HPMap linearity extend the same D_A from every pure input to bundled channel identity.",
+    "Expanded reference law tensors each of the three actual channels with explicit identity on arbitrary finite R and quantifies arbitrary joint \u03c9, no product/purity assumption.",
+    "Correction necessity derives public pure recovery with one D before all \u03c8 and uses accepted exists-iff; sufficiency uses constructed D_A.",
+    "Full-complex coefficient-scaled privacy on A complement has exactly the Boolean criterion equivalent to correctability.",
+    "Four controls are substantive: genuine entangled MES on mirror FGK, actual uniform mixed recovery with same-region nonprivacy, singleton coherent classical readout versus universal correction impossibility, empty/full endpoints.",
+    "One definition and three theorems have exact checks/guards/axiom reports; no admitted piProd or generic exists_kraus invoked."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "receipt_sha256": "9fed3d1fe92d9831f6831d48a4b051a12adb8c0ccb189ef413c81bc186c2089f",
+      "source_sha256": "f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c",
+      "raw_log_sha256": "76a5eb165bbd5c4718ed043696a064c7d36bbf055df405372fcacfb4000cb619",
+      "raw_log_bytes": 2420444,
+      "receipt_and_dual_exit_sidecars": [
+        1,
+        1,
+        1
+      ],
+      "owned_diagnostics": [
+        "error: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:183:4: Unknown identifier `binarySuccess`"
+      ],
+      "explicit_axiom_reports": [
+        {
+          "name": "threeBoxClusterRegionErasure",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "threeBoxClusterRegionDecoder_channel_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "threeBoxClusterRegionDecoder_reference_recovery",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "threeBoxCluster_region_correction_iff_complement_private",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "result": "FAILED whole package despite four export guards"
+    },
+    {
+      "attempt": 2,
+      "receipt_sha256": "c706e6ded15c299c18633e76d411dca026c4ff56f1640cfbbf39a7f3e2fa9bbb",
+      "source_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "raw_log_sha256": "d0a4cfefcf28a57377ad80f23721fd86b3a0dcd064a127c223368ae26032c9c6",
+      "raw_log_bytes": 2419213,
+      "receipt_and_dual_exit_sidecars": [
+        0,
+        0,
+        0
+      ],
+      "owned_diagnostics": [],
+      "explicit_axiom_reports": [
+        {
+          "name": "threeBoxClusterRegionErasure",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "threeBoxClusterRegionDecoder_channel_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "threeBoxClusterRegionDecoder_reference_recovery",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "threeBoxCluster_region_correction_iff_complement_private",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "result": "Clean whole-package PASS"
+    }
+  ],
+  "final_validation": {
+    "jobs": 18434,
+    "own_leaf_seconds": 4.0,
+    "checks": 4,
+    "guards": 4,
+    "complete_standard_trio_reports": 4,
+    "controls": 4,
+    "owned_diagnostics": 0,
+    "budget": "Default, no own source budget override or extra invocation flags."
+  },
+  "pins_verified": [
+    {
+      "group": "manuals",
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "group": "manuals",
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "group": "manuals",
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "group": "manuals",
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6"
+    },
+    {
+      "group": "dependencies",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "group": "dependencies",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    }
+  ],
+  "protected_inputs_base_equivalent": [
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "unchanged_vs_base": true
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sha256": "c08390f5ab8c1620161e21f3a1507873bbd73ca3043c104718efa0afa5200c20",
+      "unchanged_vs_base": true
+    },
+    {
+      "path": "PhysProof.lean",
+      "sha256": "d286fbc99e3934e14a78ae10f8fa1e4e88be773662e9913028e81f1d86062292",
+      "unchanged_vs_base": true
+    },
+    {
+      "path": ".sorry-db",
+      "sha256": "0cc89a4a21c377a60caad2f6e6372bde1d7ee7acd4cd3c40658b80137537a9fd",
+      "unchanged_vs_base": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "unchanged_vs_base": true
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "unchanged_vs_base": true
+    }
+  ],
+  "evidence_grade": "Independent source/API/delta review plus observed author targeted local incremental compilation. Not independent clean replay, external kernel certification, integration or publication.",
+  "scope_limits": [
+    "Same constructed regional decoder corrects arbitrary logical density and arbitrary joint finite-reference input.",
+    "Complement privacy quantifies all complex coefficients with exact norm-squared scaling.",
+    "Fixed actual code only; no generic QEC theorem, approximation, depth or nearest-neighbor claim."
+  ],
+  "repository_writes": false,
+  "reviewer_builds": false,
+  "mailbox_registry_actions": false,
+  "private_receipt_only": true
+}
