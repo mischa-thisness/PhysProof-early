@@ -1,0 +1,231 @@
+import PhysProof.Targets.GridThreeBoxGHZControls
+
+/-!
+# A four-site phase-entangled control with negative tripartite information
+
+In party order F,G,H,K the actual vector is
+(0000 + 0011 + 1100 - 1111)/2, with active sites (1,2),(1,1),(0,1),(0,0)
+and all spectator bits zero. Earned finite-column isometries identify its
+actual reduced states with embedded uniform states of dimension two or four.
+The seven entropies give I₃(F:G:H) = -log 2, complementing the positive GHZ
+and zero two-Bell controls on the same nonempty four-region partition.
+
+This is an explicit vector and marginal calculation. No circuit preparation,
+local Hamiltonian, spectral gap, general bound or sharpness claim is made.
+-/
+set_option autoImplicit false
+noncomputable section
+open scoped BigOperators ComplexOrder Matrix
+namespace PhysProof.GridAreaLaw
+open GridQuantumState QuantumDarwinism.FiniteQuantumPOVMInformation
+
+private def bitA (i : Fin 4) : Fin 2 := (finProdFinEquiv.symm i).1
+private def bitB (i : Fin 4) : Fin 2 := (finProdFinEquiv.symm i).2
+
+/-- The four computational branches, with one repeated bit in each active pair. -/
+def threeBoxClusterConfiguration (i : Fin 4) : Configuration 3 2 := fun v =>
+  if v = (1, 2) ∨ v = (1, 1) then bitA i
+  else if v = (0, 1) ∨ v = (0, 0) then bitB i else 0
+
+private def amplitude (i : Fin 4) : ℂ := if i = 3 then -(1 / 2) else 1 / 2
+
+private def columns {α ι : Type*} [DecidableEq α] (f : ι → α) : Matrix α ι ℂ :=
+  fun x i => if x = f i then 1 else 0
+
+private theorem columns_isometry {α ι : Type*} [Fintype α] [DecidableEq α]
+    [Fintype ι] [DecidableEq ι] (f : ι → α) (hf : Function.Injective f) :
+    (columns f)ᴴ * columns f = 1 := by
+  ext i j
+  simp [columns, Matrix.mul_apply, Matrix.conjTranspose_apply, ite_mul, hf.eq_iff,
+    Matrix.one_apply]
+
+private theorem columns_comp {α ι κ : Type*} [Fintype ι] [DecidableEq α]
+    [DecidableEq ι] (f : ι → α) (g : κ → ι) :
+    columns f * columns g = columns (f ∘ g) := by
+  ext x j
+  simp [columns, Matrix.mul_apply, mul_ite]
+
+private theorem configuration_injective : Function.Injective threeBoxClusterConfiguration := by
+  intro i j h
+  apply finProdFinEquiv.symm.injective
+  apply Prod.ext
+  · simpa [threeBoxClusterConfiguration, bitA] using congrFun h (1, 2)
+  · simpa [threeBoxClusterConfiguration, bitB] using congrFun h (0, 1)
+
+/-- The signed four-branch superposition as an actual grid vector. -/
+def threeBoxClusterState : State 3 2 :=
+  Matrix.toEuclideanLin (columns threeBoxClusterConfiguration) (WithLp.toLp 2 amplitude)
+
+private theorem state_apply (x : Configuration 3 2) :
+    threeBoxClusterState x = ∑ i : Fin 4,
+      amplitude i * (if x = threeBoxClusterConfiguration i then (1 : ℂ) else 0) := by
+  change (∑ i : Fin 4, columns threeBoxClusterConfiguration x i * amplitude i) = _
+  apply Finset.sum_congr rfl
+  intro i _
+  exact mul_comm _ _
+
+/-- The four amplitudes have squared norm one, and the actual columns are orthonormal. -/
+theorem threeBoxClusterState_norm : ‖threeBoxClusterState‖ = 1 := by
+  rw [threeBoxClusterState, Matrix.isometry_preserves_norm _
+    (columns_isometry _ configuration_injective)]
+  have hs : ‖(WithLp.toLp 2 amplitude : EuclideanSpace ℂ (Fin 4))‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.norm_sq_eq]
+    norm_num [Fin.sum_univ_four, amplitude]
+  nlinarith [norm_nonneg (WithLp.toLp 2 amplitude : EuclideanSpace ℂ (Fin 4))]
+
+private def regionBranch (A : Finset (Vertex 3)) (i : Fin 4) : RegionConfiguration 2 A :=
+  fun v => threeBoxClusterConfiguration i v.val
+
+private def firstBranch (A : Finset (Vertex 3)) (a : Fin 2) : RegionConfiguration 2 A :=
+  regionBranch A (finProdFinEquiv (a, 0))
+
+private def secondBranch (A : Finset (Vertex 3)) (b : Fin 2) : RegionConfiguration 2 A :=
+  regionBranch A (finProdFinEquiv (0, b))
+
+private theorem branch_eq_bits (A : Finset (Vertex 3)) (i j : Fin 4)
+    (h : regionBranch A i = regionBranch A j)
+    (ha : (1, 2) ∈ A ∨ (1, 1) ∈ A) (hb : (0, 1) ∈ A ∨ (0, 0) ∈ A) : i = j := by
+  apply finProdFinEquiv.symm.injective
+  apply Prod.ext
+  · rcases ha with ha | ha
+    · simpa [regionBranch, threeBoxClusterConfiguration, bitA] using congrFun h ⟨(1, 2), ha⟩
+    · simpa [regionBranch, threeBoxClusterConfiguration, bitA] using congrFun h ⟨(1, 1), ha⟩
+  · rcases hb with hb | hb
+    · simpa [regionBranch, threeBoxClusterConfiguration, bitB] using congrFun h ⟨(0, 1), hb⟩
+    · simpa [regionBranch, threeBoxClusterConfiguration, bitB] using congrFun h ⟨(0, 0), hb⟩
+
+private theorem firstBranch_injective (A : Finset (Vertex 3))
+    (ha : (1, 2) ∈ A ∨ (1, 1) ∈ A) : Function.Injective (firstBranch A) := by
+  intro i j h
+  rcases ha with ha | ha
+  · simpa [firstBranch, regionBranch, threeBoxClusterConfiguration, bitA] using
+      congrFun h ⟨(1, 2), ha⟩
+  · simpa [firstBranch, regionBranch, threeBoxClusterConfiguration, bitA] using
+      congrFun h ⟨(1, 1), ha⟩
+
+private theorem secondBranch_injective (A : Finset (Vertex 3))
+    (hb : (0, 1) ∈ A ∨ (0, 0) ∈ A) : Function.Injective (secondBranch A) := by
+  intro i j h
+  rcases hb with hb | hb
+  · simpa [secondBranch, regionBranch, threeBoxClusterConfiguration, bitB] using
+      congrFun h ⟨(0, 1), hb⟩
+  · simpa [secondBranch, regionBranch, threeBoxClusterConfiguration, bitB] using
+      congrFun h ⟨(0, 0), hb⟩
+
+private theorem coefficient_factorization (A : Finset (Vertex 3)) :
+    coefficientMatrix threeBoxClusterState A =
+      columns (regionBranch A) * Matrix.diagonal amplitude * (columns (regionBranch Aᶜ))ᴴ := by
+  ext x z
+  have hj (i : Fin 4) : joinConfigurations A x z = threeBoxClusterConfiguration i ↔
+      x = regionBranch A i ∧ z = regionBranch Aᶜ i := by
+    change configurationEquiv A (x, z) = threeBoxClusterConfiguration i ↔ _
+    rw [← (configurationEquiv A).eq_symm_apply]
+    exact ⟨fun h => ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩,
+      fun h => Prod.ext h.1 h.2⟩
+  change threeBoxClusterState (joinConfigurations A x z) = _
+  rw [state_apply]
+  simp only [Matrix.mul_apply, Matrix.mul_diagonal, Matrix.conjTranspose_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hx : x = regionBranch A i <;> by_cases hz : z = regionBranch Aᶜ i <;>
+    simp [columns, hj, hx, hz]
+
+private def smallCoefficient {n m : ℕ} (l : Fin 4 → Fin n) (r : Fin 4 → Fin m) :
+    Matrix (Fin n) (Fin m) ℂ := columns l * Matrix.diagonal amplitude * (columns r)ᴴ
+
+private theorem compressed_coefficient {n m : ℕ} (A : Finset (Vertex 3))
+    (f : Fin n → RegionConfiguration 2 A) (g : Fin m → RegionConfiguration 2 Aᶜ)
+    (l : Fin 4 → Fin n) (r : Fin 4 → Fin m)
+    (hf : ∀ i, regionBranch A i = f (l i))
+    (hg : ∀ i, regionBranch Aᶜ i = g (r i)) :
+    coefficientMatrix threeBoxClusterState A = columns f * smallCoefficient l r * (columns g)ᴴ := by
+  have hfl : columns (regionBranch A) = columns f * columns l := by
+    rw [columns_comp]
+    congr 1
+    funext i
+    exact hf i
+  have hgr : columns (regionBranch Aᶜ) = columns g * columns r := by
+    rw [columns_comp]
+    congr 1
+    funext i
+    exact hg i
+  rw [coefficient_factorization, hfl, hgr, Matrix.conjTranspose_mul]
+  simp only [smallCoefficient, Matrix.mul_assoc]
+
+private theorem uniform_matrix (n : ℕ) [NeZero n] :
+    (MState.uniform : MState (Fin n)).m =
+      (1 / n : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) := by
+  ext i j
+  by_cases h : i = j <;>
+    simp [MState.uniform, MState.ofClassical, MState.m, HermitianMat.diagonal,
+      Matrix.diagonal_apply, Matrix.one_apply, ProbDistribution.uniform_def, h]
+
+private theorem small_gram_first :
+    smallCoefficient bitA id * (smallCoefficient bitA id)ᴴ =
+      (MState.uniform : MState (Fin 2)).m := by
+  rw [uniform_matrix]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [smallCoefficient, columns, amplitude, bitA, bitB, Matrix.mul_apply,
+      Matrix.mul_diagonal, Matrix.conjTranspose_apply, Matrix.diagonal_apply,
+      Matrix.one_apply, Fin.sum_univ_two, Fin.sum_univ_four]
+
+private theorem small_gram_second :
+    smallCoefficient bitB id * (smallCoefficient bitB id)ᴴ =
+      (MState.uniform : MState (Fin 2)).m := by
+  rw [uniform_matrix]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [smallCoefficient, columns, amplitude, bitA, bitB, Matrix.mul_apply,
+      Matrix.mul_diagonal, Matrix.conjTranspose_apply, Matrix.diagonal_apply,
+      Matrix.one_apply, Fin.sum_univ_two, Fin.sum_univ_four]
+
+private theorem small_gram_pair :
+    smallCoefficient bitA bitB * (smallCoefficient bitA bitB)ᴴ =
+      (MState.uniform : MState (Fin 2)).m := by
+  rw [uniform_matrix]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [smallCoefficient, columns, amplitude, bitA, bitB, Matrix.mul_apply,
+      Matrix.mul_diagonal, Matrix.conjTranspose_apply, Matrix.diagonal_apply,
+      Matrix.one_apply, Fin.sum_univ_two, Fin.sum_univ_four]
+
+private theorem small_gram_cross :
+    smallCoefficient id id * (smallCoefficient id id)ᴴ =
+      (MState.uniform : MState (Fin 4)).m := by
+  rw [uniform_matrix]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [smallCoefficient, columns, amplitude, Matrix.mul_apply,
+      Matrix.mul_diagonal, Matrix.conjTranspose_apply, Matrix.diagonal_apply,
+      Matrix.one_apply, Fin.sum_univ_four]
+
+private def UniformReduction (A : Finset (Vertex 3)) (n : ℕ) [NeZero n] : Prop :=
+  ∃ V : Matrix (RegionConfiguration 2 A) (Fin n) ℂ,
+    ∃ hV : Vᴴ * V = 1,
+      reducedMState threeBoxClusterState threeBoxClusterState_norm A =
+        embedState V hV (MState.uniform : MState (Fin n))
+
+private theorem reduction_of_small {n m : ℕ} [NeZero n] (A : Finset (Vertex 3))
+    (f : Fin n → RegionConfiguration 2 A) (g : Fin m → RegionConfiguration 2 Aᶜ)
+    (l : Fin 4 → Fin n) (r : Fin 4 → Fin m)
+    (hfi : Function.Injective f) (hgi : Function.Injective g)
+    (hf : ∀ i, regionBranch A i = f (l i))
+    (hg : ∀ i, regionBranch Aᶜ i = g (r i))
+    (hsmall : smallCoefficient l r * (smallCoefficient l r)ᴴ =
+      (MState.uniform : MState (Fin n)).m) : UniformReduction A n := by
+  refine ⟨columns f, columns_isometry f hfi, ?_⟩
+  apply MState.ext_m
+  change coefficientMatrix threeBoxClusterState A * (coefficientMatrix threeBoxClusterState A)ᴴ = _
+  rw [compressed_coefficient A f g l r hf hg, Matrix.conjTranspose_mul,
+    Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+  change columns f * smallCoefficient l r * (columns g)ᴴ *
+    (columns g * (smallCoefficient l r)ᴴ * (columns f)ᴴ) =
+      columns f * (MState.uniform : MState (Fin n)).m * (columns f)ᴴ
+  calc
+    _ = columns f * smallCoefficient l r * ((columns g)ᴴ * columns g) *
+        (smallCoefficient l r)ᴴ * (columns f)ᴴ := by simp only [Matrix.mul_assoc]
+    _ = _ := by rw [columns_isometry g hgi, Matrix.mul_one];
+                simp only [Matrix.mul_assoc, hsmall]
+
+end PhysProof.GridAreaLaw

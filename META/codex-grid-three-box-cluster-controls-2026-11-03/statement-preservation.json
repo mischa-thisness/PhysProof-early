@@ -1,0 +1,55 @@
+{
+  "comparison": "Complete first draft attempt 3 versus final attempt 4; normalized whitespace public headers are identical. Attempts 1 and 2 were partial helper-stage sources, not complete packages.",
+  "headers_unchanged": true,
+  "public_headers": {
+    "threeBoxClusterConfiguration": "def threeBoxClusterConfiguration (i : Fin 4) : Configuration 3 2",
+    "threeBoxClusterState": "def threeBoxClusterState : State 3 2",
+    "threeBoxClusterState_norm": "theorem threeBoxClusterState_norm : \u2016threeBoxClusterState\u2016 = 1",
+    "threeBoxCluster_reduced_two": "theorem threeBoxCluster_reduced_two (A : Finset (Vertex 3)) (hA : A = threeBoxBellF \u2228 A = threeBoxBellG \u2228 A = threeBoxBellH \u2228 A = threeBoxBellK \u2228 A = threeBoxBellF \u222a threeBoxBellG) : \u2203 V : Matrix (RegionConfiguration 2 A) (Fin 2) \u2102, \u2203 hV : V\u1d34 * V = 1, reducedMState threeBoxClusterState threeBoxClusterState_norm A = embedState V hV (MState.uniform : MState (Fin 2))",
+    "threeBoxCluster_reduced_four": "theorem threeBoxCluster_reduced_four (A : Finset (Vertex 3)) (hA : A = threeBoxBellF \u222a threeBoxBellH \u2228 A = threeBoxBellG \u222a threeBoxBellH) : \u2203 V : Matrix (RegionConfiguration 2 A) (Fin 4) \u2102, \u2203 hV : V\u1d34 * V = 1, reducedMState threeBoxClusterState threeBoxClusterState_norm A = embedState V hV (MState.uniform : MState (Fin 4))",
+    "threeBoxCluster_entropies": "theorem threeBoxCluster_entropies : vonNeumannEntropy threeBoxClusterState threeBoxBellF = Real.log 2 \u2227 vonNeumannEntropy threeBoxClusterState threeBoxBellG = Real.log 2 \u2227 vonNeumannEntropy threeBoxClusterState threeBoxBellH = Real.log 2 \u2227 vonNeumannEntropy threeBoxClusterState (threeBoxBellF \u222a threeBoxBellG) = Real.log 2 \u2227 vonNeumannEntropy threeBoxClusterState (threeBoxBellF \u222a threeBoxBellH) = 2 * Real.log 2 \u2227 vonNeumannEntropy threeBoxClusterState (threeBoxBellG \u222a threeBoxBellH) = 2 * Real.log 2 \u2227 vonNeumannEntropy threeBoxClusterState (threeBoxBellF \u222a threeBoxBellG \u222a threeBoxBellH) = Real.log 2",
+    "threeBoxCluster_tripartiteInformation": "theorem threeBoxCluster_tripartiteInformation : tripartiteInformation threeBoxClusterState threeBoxBellF threeBoxBellG threeBoxBellH = -Real.log 2",
+    "threeBoxCluster_tripartiteInformation_neg": "theorem threeBoxCluster_tripartiteInformation_neg : tripartiteInformation threeBoxClusterState threeBoxBellF threeBoxBellG threeBoxBellH < 0"
+  },
+  "attempt_public_names": {
+    "1": [
+      "threeBoxClusterConfiguration",
+      "threeBoxClusterState",
+      "threeBoxClusterState_norm"
+    ],
+    "2": [
+      "threeBoxClusterConfiguration",
+      "threeBoxClusterState",
+      "threeBoxClusterState_norm"
+    ],
+    "3": [
+      "threeBoxClusterConfiguration",
+      "threeBoxClusterState",
+      "threeBoxClusterState_norm",
+      "threeBoxCluster_reduced_two",
+      "threeBoxCluster_reduced_four",
+      "threeBoxCluster_entropies",
+      "threeBoxCluster_tripartiteInformation",
+      "threeBoxCluster_tripartiteInformation_neg"
+    ],
+    "4": [
+      "threeBoxClusterConfiguration",
+      "threeBoxClusterState",
+      "threeBoxClusterState_norm",
+      "threeBoxCluster_reduced_two",
+      "threeBoxCluster_reduced_four",
+      "threeBoxCluster_entropies",
+      "threeBoxCluster_tripartiteInformation",
+      "threeBoxCluster_tripartiteInformation_neg"
+    ]
+  },
+  "attempt_3_sha256": "5f671eb61683f86872d73e00c72cdfcb0e9658d42e670f8309ec22158124baea",
+  "final_sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+  "complete_draft_to_final_diff": {
+    "gzip_path": "complete-draft-to-final.diff.gz",
+    "raw_sha256": "cc0d2048e5be5d683155b9506d275dab7b8aaa4540b84b6f17867c798450b60d",
+    "gzip_sha256": "1a16f5b0167ef8b4b11da0901722bae067085ce9d4a2ec1ab3816100fb6fa0b6",
+    "roundtrip_exact": true,
+    "note": "Exact unified diff, including blank context-line spaces, compressed without normalization."
+  }
+}

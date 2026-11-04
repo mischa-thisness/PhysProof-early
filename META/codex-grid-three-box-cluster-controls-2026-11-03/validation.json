@@ -1,0 +1,64 @@
+{
+  "source": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+  "source_sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+  "source_snapshot_sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+  "raw_final_log_sha256": "2a1e5d19359e61b7fb9f87761ebec902bc316c13394c329c6f37dc2c0ae5a9c6",
+  "exit_code": 0,
+  "jobs": 18392,
+  "own_leaf_seconds": 5.5,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "guarded_exports": [
+    "threeBoxClusterConfiguration",
+    "threeBoxClusterState",
+    "threeBoxClusterState_norm",
+    "threeBoxCluster_reduced_two",
+    "threeBoxCluster_reduced_four",
+    "threeBoxCluster_entropies",
+    "threeBoxCluster_tripartiteInformation",
+    "threeBoxCluster_tripartiteInformation_neg"
+  ],
+  "definition_count": 2,
+  "theorem_count": 6,
+  "inline_controls": 4,
+  "explicit_axiom_reports": 3,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "default_heartbeat_budget": 500000,
+  "budget_overrides": false,
+  "base": "f0f3430037c21d7e3e1502399fa77a52e6c5981c",
+  "dependency_task": "codex-grid-three-box-ghz-controls-2026-11-03",
+  "attempts": [
+    {
+      "number": 1,
+      "exit_code": 1,
+      "scope": "partial helper stage; 3 public declarations, no guards",
+      "own_warning_count": null
+    },
+    {
+      "number": 2,
+      "exit_code": 1,
+      "scope": "partial helper stage; 3 public declarations, no guards",
+      "own_warning_count": null
+    },
+    {
+      "number": 3,
+      "exit_code": 0,
+      "scope": "complete package",
+      "own_warning_count": 5
+    },
+    {
+      "number": 4,
+      "exit_code": 0,
+      "scope": "complete package",
+      "own_warning_count": 0
+    }
+  ],
+  "evidence_grade": "author targeted incremental wrapper compilation on a private seeded cache; not independent clean replay, full integration, publication or external-kernel replay",
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "source_commit": "e19f00d334791d225f04e25bfc831c73fc986a45",
+  "source_commit_signature_status": "G"
+}
