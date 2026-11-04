@@ -15,6 +15,6 @@ Scope is exact finite local privacy of this fixed two-dimensional span. No CPTP 
 
 All public headers and all control statements remain byte-identical. Proof changes are explicit private alias unfolding, one unused simplifier argument removal and control arithmetic/norm normalization. Exact snapshots, raw logs, sidecars, diffs and failed boundaries are preserved. The 12 routed-manual and 12 dependency pins match; protected original target, root imports and admission database are unchanged from the reviewed base.
 
-Evidence is targeted incremental compilation with a private seeded cache plus independent source and observed-log review. It is not an independent clean replay, external-kernel certification, canonical integration or publication. Parent alone handles registry submission and integration.
+Evidence is targeted incremental compilation with a private seeded cache plus independent source and observed-log review. It is not an independent clean replay, external-kernel certification, canonical integration or publication. Parent handles registry submission; Gemini alone owns integration and publication.
 
 Normal signed source commit `4d45447a07c54e8d4b37a093df8173f4a80453e2` passed hooks with a retained `sorry-db-guard` catalogue-refresh warning for the new Lean file. The working admission database was not modified; its refresh remains the integrator's responsibility. All full raw/wrapper logs and the proof diff are stored losslessly as gzip, with decompressed hashes and exact roundtrip checks in `compression.json`.
