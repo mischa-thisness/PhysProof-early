@@ -80,7 +80,7 @@ the first complete candidate. The norm-orthogonality theorem's proof tactics
 changed; the remaining public declarations are unchanged. Private helper
 repairs and unused-simp cleanup preserve the original mathematical statements.
 Exact source snapshots, receipts, actual exit sidecars, wrapper outputs and
-complete losslessly compressed raw logs preserve all three attempt boundaries.
+complete losslessly compressed raw and wrapper logs preserve all three attempt boundaries.
 The raw logs' trailing whitespace is retained; decompression is checked byte
 for byte. The final target excerpt is a readable convenience, not a replacement
 for the full log. The complete manifest covers the owned source and every owned
@@ -108,3 +108,8 @@ while leaving `.sorry-db` unchanged; no catalogue edit, staging or hook bypass
 was used. A separate signed evidence commit retains this report, all attempts
 and the complete owned-file manifest. Parent verification and registry
 submission remain separate from Gemini integration and publication.
+
+The initial signed evidence commit retained redundant plain wrapper streams.
+An additive META-only follow-up compresses those streams losslessly too, with
+original and stored hashes in log-compression.json. No passed source, attempt
+boundary or signed history is rewritten.
