@@ -1,0 +1,54 @@
+{
+  "reviewer": "parent",
+  "reviewed_at": "2026-11-04T10:48:40.071678+00:00",
+  "result": "PASS",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+  "source_sha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46",
+  "source_lines": 149,
+  "raw_log_sha256": "b005689f1f22349573b6c786a756ea65620d100e811b6fae152d5858c7d162ec",
+  "raw_log_bytes": 2313344,
+  "attempt_exits": [
+    0
+  ],
+  "exports": [
+    "threeBoxClusterCoherentRegionEnsemble",
+    "threeBoxClusterCoherentRegionReadout_information",
+    "threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion",
+    "threeBoxClusterCoherent_full_information_iff"
+  ],
+  "public_statement_preservation": "Single frozen source draft and attempt; snapshot exact",
+  "controls": 5,
+  "checks": 4,
+  "guards": 4,
+  "complete_standard_trio_reports": {
+    "threeBoxClusterCoherentRegionEnsemble": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterCoherentRegionReadout_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterCoherent_full_information_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "own_diagnostics": [],
+  "pins_revalidated": 23,
+  "source_findings": [
+    "Actual normalized plus/minus ensemble under uniform Fin2 prior. Constructed POVM actual Born laws imply weightedSuccess one, perfect readout state and cq pointer entropy log2.",
+    "Outside F OR G OR HK actual density equality gives MState equality, constant ensemble and zero information for every finite outcome type.",
+    "Existence iff is well-scoped over binary POVMs; forward contradiction uses zero versus strictly positive log2; reverse supplies actual POVM.",
+    "Controls cover all three minimal regions, six-site arbitrary finite outcomes, and eligible uninformative measurement zero. No optimum supremum, recovery, QEC or area-law claim."
+  ],
+  "grade": "Independent complete-source review plus observed author targeted incremental compilation; no independent clean replay or canonical integration/publication."
+}
