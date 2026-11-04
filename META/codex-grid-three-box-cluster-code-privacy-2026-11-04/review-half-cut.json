@@ -1,0 +1,86 @@
+{
+  "reviewer": "Codex half_cut independent source reviewer",
+  "status": "PASS",
+  "findings": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-code-privacy-2026-11-04",
+  "base": "1ac41d1febefb7fef9dec39e01995bc58bbd1827",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+  "source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+  "source_lines": 186,
+  "initial_source_sha256": "7d78f7ee0487f268b961b1f7b135b07f5ceb4ffed73f78acf49de7f18460b369",
+  "raw_final_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+  "raw_final_bytes": 2336269,
+  "reviewed": "Read entire initial177-line source, entire final186-line source, complete initial-to-final delta, supporting actual configuration/state/normalization/classification/liftLocal/trace/scalar APIs, runner, both receipts and final actual compiler output.",
+  "mathematical_assessment": [
+    "Actual p=r(b0+b1), m=r(b2-b3) expansions retain correct normalization and signs.",
+    "Missing F kills all eight ordered cross-group local matrix entries by exterior configuration mismatch, with no Hermiticity assumption.",
+    "Full region condition separately earns equality of the actual diagonal reduced matrices; HK countercontrol correctly shows missing F/G alone is insufficient.",
+    "Arbitrary complex trace tests and exact conjugate coefficient algebra earn the scaled reduced-matrix identity for every alpha beta including zero and unnormalized choices.",
+    "Converse genuinely instantiates coefficients0,1 and uses actual coherent classification; no desired privacy premise is smuggled into forward theorem.",
+    "Four controls establish normalized actual vector plus marginal, factor5 with nonreal coefficient on both maximal six-site regions, HK exclusion, and actual original-vector marginals through earned vector identities.",
+    "Scope is fixed finite-span privacy, not a CPTP decoder, general QEC/recovery, mixed-state theorem or area-law closure."
+  ],
+  "preservation": {
+    "public_headers_byte_identical": true,
+    "public_bodies_byte_identical": [
+      false,
+      true
+    ],
+    "main_proof_delta": "Only unused zero_mul simp argument removed; other substantive proof remains exact.",
+    "all_four_control_headers_byte_identical": true,
+    "control_body_changes": "Correct norm_add_sq use, explicit numeric/cast simplifications; no statement weakening.",
+    "private_helper_delta": "Explicit p/m alias unfolding earns existing coherent expansions."
+  },
+  "pins": {
+    "manuals": 12,
+    "dependencies_toolchain": 12,
+    "all_rehashed_exact": true,
+    "reading_basis": "Manuals previously fully read during this continuous half_cut session, unchanged hashes revalidated now; no fresh full reread claim."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "dual_sidecars": [
+        1,
+        1
+      ],
+      "source_sha256": "7d78f7ee0487f268b961b1f7b135b07f5ceb4ffed73f78acf49de7f18460b369",
+      "raw_sha256": "0244dee98cf3f6e16bafd287199cd78d0fb08896be0bd5e863edcdfb7c9d0073",
+      "raw_bytes": 2340304,
+      "own_error_lines": 8,
+      "own_warning_lines": 3
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "dual_sidecars": [
+        0,
+        0
+      ],
+      "source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "raw_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+      "raw_bytes": 2336269,
+      "own_error_lines": 0,
+      "own_warning_lines": 0
+    }
+  ],
+  "validation_observed": {
+    "actual_final_exit": 0,
+    "jobs": 18418,
+    "own_seconds": 3.8,
+    "correct_own_compiler_path": true,
+    "checks": 2,
+    "guards": 2,
+    "complete_standard_trio_reports": 2,
+    "controls": 4,
+    "own_errors": 0,
+    "own_warnings": 0,
+    "source_or_runner_budget_override": false,
+    "failed_attempt_retained": "Attempt1 contains6 source/helper/control errors plus2 propagated sorryAx guard failures and3 warnings; remains whole-package FAILED."
+  },
+  "evidence_grade": "Independent complete source/delta review plus observed author targeted seeded incremental compilation; no independent clean replay, external-kernel replay, canonical integration or publication.",
+  "reviewer_repo_writes": false,
+  "reviewer_builds": false,
+  "ending_source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8"
+}

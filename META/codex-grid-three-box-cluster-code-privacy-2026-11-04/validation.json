@@ -1,0 +1,60 @@
+{
+  "task": "codex-grid-three-box-cluster-code-privacy-2026-11-04",
+  "base": "1ac41d1febefb7fef9dec39e01995bc58bbd1827",
+  "source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+  "source_lines": 186,
+  "public_definitions": 0,
+  "exports": [
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterCoherent_reducedDensity_linearCombination",
+      "line": 75,
+      "check": true,
+      "guard": true,
+      "explicit_axiom_report": true
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterCoherent_code_private_iff",
+      "line": 100,
+      "check": true,
+      "guard": true,
+      "explicit_axiom_report": true
+    }
+  ],
+  "inline_controls": 4,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "source_sha256": "7d78f7ee0487f268b961b1f7b135b07f5ceb4ffed73f78acf49de7f18460b369",
+      "raw_sha256": "0244dee98cf3f6e16bafd287199cd78d0fb08896be0bd5e863edcdfb7c9d0073",
+      "raw_bytes": 2340304,
+      "status": "FAILED helper/control elaboration; both guards propagate sorryAx"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "raw_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+      "raw_bytes": 2336269,
+      "status": "PASS whole target; zero owned diagnostics"
+    }
+  ],
+  "final": {
+    "exit_code": 0,
+    "jobs": 18418,
+    "own_leaf_seconds": 3.8,
+    "guards": 2,
+    "checks": 2,
+    "complete_standard_trio_axiom_reports": 2,
+    "own_diagnostics": [],
+    "source_budget_overrides": false,
+    "default_heartbeat_budget": 500000
+  },
+  "all24_manual_and_dependency_pins_match": true,
+  "protected_inputs_match_base": true,
+  "evidence_grade": "Author targeted private-cache incremental build and independent source/log reviews; not independent clean replay, canonical integration, publication or external-kernel verification.",
+  "source_commit": "4d45447a07c54e8d4b37a093df8173f4a80453e2",
+  "source_commit_hooks": "Normal signing/hooks passed; sorry-db-guard emitted WARN about fresh catalogue drift for new Lean source. Working .sorry-db was not modified. Parent/integrator owns catalogue refresh."
+}

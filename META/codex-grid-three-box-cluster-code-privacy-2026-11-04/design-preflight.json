@@ -1,0 +1,127 @@
+{
+  "task": "read-only cluster-code privacy/recovery preflight",
+  "observed_utc": "2026-11-04T11:35:48.081793+00:00",
+  "canonical_head_start_and_end": "f10369ab786b5e9dca440cda822f8cd5fdb66732",
+  "scope": "Proposal only. No source edits, builds, claims, registry or mailbox activity.",
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "matches_pinned_head": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "matches_pinned_head": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+      "sha256": "d96ca3a43a11045ad2d651f936973c13fe57e126dbd5e962de9ceb438c0905a2",
+      "matches_pinned_head": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "matches_pinned_head": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "matches_pinned_head": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "matches_pinned_head": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "matches_pinned_head": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Channel/DegradableOrder.lean",
+      "sha256": "d996cff4a8ff4c542b4b73e1898dcb8827a540c163984595694ed2278eb4ab68"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Basic.lean",
+      "sha256": "ff16c23fbaa763a5e612e7e2760f518fd9224e18f636ac86ab64cc859940816c"
+    }
+  ],
+  "search_result": "No finite Knill-Laflamme or erasure-correctability equivalence found in searched PhysProof and quantumInfo Lean sources. Existing HaPPY placeholder and AQFT recovery-envelope claims are not finite recovery-map construction APIs.",
+  "channel_primitives": [
+    {
+      "path": "QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "line": 322,
+      "name": "CPTPMap.of_kraus_CPTPMap",
+      "premise": "sum K_i\u2020 K_i = 1"
+    },
+    {
+      "path": "QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "lines": {
+        "compose": 91,
+        "id": 145,
+        "ofEquiv": 181,
+        "traceLeft": 237,
+        "traceRight": 270,
+        "exists_purify": 683,
+        "complementary": 758,
+        "IsDegradableTo": 771
+      },
+      "limit": "Definitions/construction APIs inspected, not an audited recovery equivalence or new kernel-purity claim."
+    }
+  ],
+  "generic_gap": {
+    "needed": "For orthonormal code vectors u,v, equal diagonal reductions plus vanishing BOTH real and imaginary cross parts, equivalently mixed local reduction C_u C_v\u2020=0.",
+    "original_plus_real_coherent_not_sufficient_generically": "Take coefficient matrices I/sqrt2 and J/sqrt2, J=[[0,1],[-1,0]]. Their diagonal reductions agree and real \u00b1 superpositions agree, but cross matrix -J/2 is nonzero skew-Hermitian and imaginary \u00b1i superpositions differ. This is an elementary mathematical counterexample, not a new Lean theorem."
+  },
+  "fixed_pair_short_route": [
+    "Existing private coherent_superposition at CoherentRegionClassification43 gives p=sqrt(1/2)(b0+b1), m=sqrt(1/2)(b2-b3).",
+    "F outside A kills all eight directed matrix entries connecting the two branch groups for arbitrary complex local operator, directly from liftLocal exterior agreement. No Hermiticity premise.",
+    "The full off-criterion additionally gives equal diagonal reduced matrices by public threeBoxClusterCoherent_reducedDensity_ne_iff at165. Missing F alone is insufficient: HK distinguishes p/m.",
+    "Public GridLocalExpectations.inner_liftLocal_eq_trace_reducedDensity29 plus Matrix.ext_iff_trace_mul_left272 reduces the scaled matrix identity to actual expectation algebra. Complex.conj_mul' at Analysis/Complex/Basic354 converts each diagonal coefficient to norm squared. No private polarized helper or new generic Physics export needed."
+  ],
+  "recommended_leaf": {
+    "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+    "sole_import": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification",
+    "public_definitions": 0,
+    "public_theorems": [
+      {
+        "name": "threeBoxClusterCoherent_reducedDensity_linearCombination",
+        "binders": "(A : Finset (Vertex 3)) (hA : \u00ac ((1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A))) (\u03b1 \u03b2 : \u2102)",
+        "conclusion": "reducedDensity (\u03b1 \u2022 threeBoxClusterCoherentPlus + \u03b2 \u2022 threeBoxClusterCoherentMinus) A = (((\u2016\u03b1\u2016 ^ 2 + \u2016\u03b2\u2016 ^ 2 : \u211d) : \u2102)) \u2022 reducedDensity threeBoxClusterCoherentPlus A"
+      },
+      {
+        "name": "threeBoxClusterCoherent_code_private_iff",
+        "binders": "(A : Finset (Vertex 3))",
+        "conclusion": "(\u2200 \u03b1 \u03b2 : \u2102, same scaled matrix identity) \u2194 \u00ac ((1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A))",
+        "converse": "Specialize \u03b1=0, \u03b2=1 and use existing coherent distinction classification."
+      }
+    ],
+    "four_controls": [
+      "Normalized coefficients give actual vector norm1 and the fixed marginal, using public coherent norm/orthogonality126 and norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero.",
+      "Actual nonreal unnormalized \u03b1=2,\u03b2=I gives5 times the fixed marginal on both maximal private six-site regions.",
+      "HK actual unequal p/m reductions show that merely omitting F and G is insufficient.",
+      "Original \u03a9/\u039e are r(p\u00b1m), r=sqrt(1/2), so on private regions both have the same fixed marginal."
+    ],
+    "universe": "No new universe or type parameters needed: fixed State3 2 and region Finset(Vertex3); \u03b1,\u03b2 are arbitrary complex numbers; norm squares are real with explicit complex cast for matrix scalar."
+  },
+  "remaining_recovery_obligations": [
+    "Define actual isometric Fin2 encoder (columns \u03a9,\u039e or p,m); prove V\u2020V=1 using existing normalized orthogonality.",
+    "Define actual erasure channel on arbitrary encoded density matrices using ofEquiv(configurationEquiv A).symm and appropriate partial trace.",
+    "Construct a CPTP decoder with trace preservation on the entire retained Hilbert space and prove its composition is identity on every logical MState, or prove a valid finite erasure/KL recovery equivalence.",
+    "Current proposed identity is exact fixed-code local privacy for normalized pure vectors, not an already formalized decoder, QEC, noisy recovery, approximate or asymptotic theorem."
+  ]
+}
