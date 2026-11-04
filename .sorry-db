@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T00:17:31.991230",
+  "generated": "2026-11-04T01:43:07.257662",
   "stats": {
     "total": 9,
     "open": 8,
@@ -28366,9 +28366,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 38,
-      "last_attempt": "2026-11-02T19:21:29.927650",
-      "last_attempt_notes": "[partial] verification:rederivation: s1033 R4 re-derivation (unit 1/1): inspected LCQFT.lean:515-629 and CausalMixin.lean:344-460. Confirmed the Nonempty-Sigma conclusion at LCQFT.lean:587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while haagKastler_is_lcqft_on_minkowski_causal in CausalMixin.lean proves isotony-as-law (canonicalIncl_refl, canonicalIncl_trans, canonicalEmbed_incl), separation-grade locality (spacelikeSeparatedRegions_locMorphism_separated), and causal covariance (canonical_covariance) over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
+      "attempts": 41,
+      "last_attempt": "2026-11-04T01:32:49.067870",
+      "last_attempt_notes": "[partial] verification:rederivation: Correction and source-exact alignment (preserving Attempts #39-#40 verbatim): actual target haagKastler_is_lcqft_on_minkowski_unconditional at PhysProof/Physics/QFT/Axioms/LCQFT.lean:587 (SHA-256 15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45) takes (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) and concludes Nonempty (Sigma (subalg : Set M_Mink.carrier -> Type), ((O1 O2 : Set M_Mink.carrier) -> O1 subset O2 -> (subalg O1 -> subalg O2)) x ((O : Set M_Mink.carrier) -> subalg O -> A.algebra M_Mink)). Its raw Sigma type is degenerately true via subalg := fun _ => PEmpty (lines 558-564, 608-610), which is refused under the honesty discipline; LocCovQFTTheory.einsteinCausality (lines 403-411) remains the reflexive placeholder push f1 a1 = push f1 a1 because A.algebra has no multiplication, while the causal companion haagKastler_is_lcqft_on_minkowski_causal at PhysProof/Physics/QFT/Axioms/CausalMixin.lean:472 (SHA-256 b3709912237ab09e319ce61813709c158f6621bbc48e4283a94d4edc93c4b3b5, assert_no_sorry at line 544, inheriting GlobHypSpacetime/LocMorphism placeholder axioms) proves canonical isotony/covariance and separation-grade locality.",
       "tags": [
         "likely-bug"
       ],
@@ -28647,6 +28647,27 @@
           "result": "partial",
           "reason": "s1033 R4 re-derivation (unit 1/1): inspected LCQFT.lean:515-629 and CausalMixin.lean:344-460. Confirmed the Nonempty-Sigma conclusion at LCQFT.lean:587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while haagKastler_is_lcqft_on_minkowski_causal in CausalMixin.lean proves isotony-as-law (canonicalIncl_refl, canonicalIncl_trans, canonicalEmbed_incl), separation-grade locality (spacelikeSeparatedRegions_locMorphism_separated), and causal covariance (canonical_covariance) over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
           "timestamp": "2026-11-02T19:21:29.927650"
+        },
+        {
+          "session": 1053,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s1053 R4 re-derivation (unit 1/1): inspected LCQFT.lean:1-776 (SHA-256 15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45) and CausalMixin.lean:340-465 (SHA-256 b3709912237ab09e319ce61813709c158f6621bbc48e4283a94d4edc93c4b3b5). Confirmed the Nonempty-Sigma conclusion at LCQFT.lean:587 remains degenerately inhabitable by subalg := fun _ => PEmpty (refused escape), while haagKastler_is_lcqft_on_minkowski_causal in CausalMixin.lean proves isotony-as-law (canonicalIncl_refl, canonicalIncl_trans, canonicalEmbed_incl), separation-grade locality (spacelikeSeparatedRegions_locMorphism_separated), and causal covariance (canonical_covariance) over minkowskiGlobHyp; sole remaining statement-blocker is the multiplicative algebra layer on LocCovQFT.algebra (einsteinCausality at LCQFT.lean:403-411 remains a synTaut placeholder pending multiplication; road s920-haag-kastler-restatement).",
+          "timestamp": "2026-11-04T01:00:55.109094"
+        },
+        {
+          "session": 1053,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "Supplement to Attempt #39 (preserving #39 verbatim): re-verified PhysProof/Physics/QFT/Axioms/LCQFT.lean:1-776 (SHA-256 15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45) and full companion range PhysProof/Physics/QFT/Axioms/CausalMixin.lean:340-547 (SHA-256 b3709912237ab09e319ce61813709c158f6621bbc48e4283a94d4edc93c4b3b5), including haagKastler_is_lcqft_on_minkowski_causal at line 472 and assert_no_sorry PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal at line 544 (which proves canonical isotony/covariance and separation-grade locality SpacelikeSeparatedRegions while inheriting GlobHypSpacetime/LocMorphism placeholder axioms rather than assert_pure_kernel, and leaves algebra multiplication/commutation unconstructed).",
+          "timestamp": "2026-11-04T01:29:26.258337"
+        },
+        {
+          "session": 1053,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "Correction and source-exact alignment (preserving Attempts #39-#40 verbatim): actual target haagKastler_is_lcqft_on_minkowski_unconditional at PhysProof/Physics/QFT/Axioms/LCQFT.lean:587 (SHA-256 15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45) takes (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) and concludes Nonempty (Sigma (subalg : Set M_Mink.carrier -> Type), ((O1 O2 : Set M_Mink.carrier) -> O1 subset O2 -> (subalg O1 -> subalg O2)) x ((O : Set M_Mink.carrier) -> subalg O -> A.algebra M_Mink)). Its raw Sigma type is degenerately true via subalg := fun _ => PEmpty (lines 558-564, 608-610), which is refused under the honesty discipline; LocCovQFTTheory.einsteinCausality (lines 403-411) remains the reflexive placeholder push f1 a1 = push f1 a1 because A.algebra has no multiplication, while the causal companion haagKastler_is_lcqft_on_minkowski_causal at PhysProof/Physics/QFT/Axioms/CausalMixin.lean:472 (SHA-256 b3709912237ab09e319ce61813709c158f6621bbc48e4283a94d4edc93c4b3b5, assert_no_sorry at line 544, inheriting GlobHypSpacetime/LocMorphism placeholder axioms) proves canonical isotony/covariance and separation-grade locality.",
+          "timestamp": "2026-11-04T01:32:49.067870"
         }
       ],
       "proof_kind": "open",
@@ -38286,9 +38307,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 53,
-      "last_attempt": "2026-11-04T00:07:22.566290",
-      "last_attempt_notes": "[partial] direct:conditioner-perturbation-duality-and-multi-slot-stability: Session 1052 attributed merge-SHA alignment to Attempt #52 (preserving #50-#52 verbatim): the exact --no-ff merge commits of the 3 Session 1052 Codex worker leaves on top of base ea894f6e5d7c39145f36904d5e846674f556c509 in git log are: (1) codex-grid-entropy-conditioner-stability-2026-11-03 (tip abbf14a6c9b2eb19c608f2bc1211b5784a466bb2, source 6493b75d4e76b16086cae9e0d25033fe927a2e46, merge dd34b799a30a9b996f32a3b523c5d46c31e87f35); (2) codex-grid-three-box-cluster-gap-obstruction-2026-11-03 (tip a9970749a25249fbaf92407f886d098ea8580664, source 255e7a31c0077811f5145a55ecb5fc79ac715d37, merge 5089bddc4aa35043e8e84908767c162c81b851ca); and (3) codex-grid-three-box-cluster-two-body-2026-11-03 (tip 70639befd288db04f912ca22870c75ea8b6e992c, source 460412b5c950dd4c3e9e62cd9558820e796747c5, merge 3769e10c41fe4e886cef9b8cf7562fa0b98793ef).",
+      "attempts": 56,
+      "last_attempt": "2026-11-04T01:26:00.477573",
+      "last_attempt_notes": "[partial] direct:correction note for Attempts #54-#55 (same 27 Section 46 theorems + 3 controls at lines 15569-15658, 559->586 guards, F-or-G erasure scope): Correction note preserving Attempts #54 and #55 verbatim: Attempt #54 had a guard-count typo (452->479 instead of 559->586 total assert_pure_kernel guards in PhysProof/Targets/GridIsoperimetry.lean); Attempts #54, #55, and #56 record the SAME 27 new Section (46) pure-kernel theorems (lines 14368-15014) and 3 anonymous L=2 bellGridState properBox controls (lines 15569-15658, with LHS log 2, 0, 0 instantiating valid bounds without claiming multi-index tightness or nonzero MI/I3) plus named Bell counterexample exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff (line 14974), and clarify that in the 5th integrated Codex package (PhysProof/Targets/GridThreeBoxClusterErasure.lean, 3 theorems) threeBoxCluster_reducedDensity_eq_of_missing_site (line 69) and threeBoxCluster_binarySuccess_eq_half_of_missing_site (line 90) hold when F=(1,2) notin A or G=(1,1) notin A (missing F or G, not arbitrary one-site loss).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38734,6 +38755,27 @@
           "reason": "Session 1052 attributed merge-SHA alignment to Attempt #52 (preserving #50-#52 verbatim): the exact --no-ff merge commits of the 3 Session 1052 Codex worker leaves on top of base ea894f6e5d7c39145f36904d5e846674f556c509 in git log are: (1) codex-grid-entropy-conditioner-stability-2026-11-03 (tip abbf14a6c9b2eb19c608f2bc1211b5784a466bb2, source 6493b75d4e76b16086cae9e0d25033fe927a2e46, merge dd34b799a30a9b996f32a3b523c5d46c31e87f35); (2) codex-grid-three-box-cluster-gap-obstruction-2026-11-03 (tip a9970749a25249fbaf92407f886d098ea8580664, source 255e7a31c0077811f5145a55ecb5fc79ac715d37, merge 5089bddc4aa35043e8e84908767c162c81b851ca); and (3) codex-grid-three-box-cluster-two-body-2026-11-03 (tip 70639befd288db04f912ca22870c75ea8b6e992c, source 460412b5c950dd4c3e9e62cd9558820e796747c5, merge 3769e10c41fe4e886cef9b8cf7562fa0b98793ef).",
           "timestamp": "2026-11-04T00:07:22.566290",
           "lines_written": 0
+        },
+        {
+          "session": 1053,
+          "strategy": "two-bridge set-inclusion transport for indexed-family (biUnion) perturbations + 5-stage 3-box cluster readout integration",
+          "result": "partial",
+          "reason": "Proved 27 pure-kernel indexed-family (biUnion) perturbation theorems + 3 L=2 bellGridState properBox biUnion perturbation controls in PhysProof/Targets/GridIsoperimetry.lean (Section 46, lines 14368-15014, 15569-15650; 452->479 assert_pure_kernel guards; 16,007->16,808 lines, SHA-256 fbd55bbe0bef2d77b164cd728432cbdf0d03765bf50da91ad8b4702370efcea4), including exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff (line 14974) refuting naive indexwise entropy perturbation sums on bellGridState, and integrated 5 Codex worker packages (6 files, 1,029 lines, 24 pure-kernel guards) completing the 3-box 1D cluster marginal/witness/coherent-pair/POVM-readout/1-site-erasure cycle.",
+          "timestamp": "2026-11-04T01:14:17.268156"
+        },
+        {
+          "session": 1053,
+          "strategy": "direct:two-bridge set-inclusion transport for indexed-family (biUnion) perturbations + 5-stage 3-box cluster readout integration",
+          "result": "partial",
+          "reason": "Proved 27 pure-kernel indexed-family (biUnion) perturbation theorems + 3 L=2 bellGridState properBox biUnion perturbation controls (LHS log 2, 0, 0) in PhysProof/Targets/GridIsoperimetry.lean (Section 46, lines 14368-15014, 15569-15650; 559->586 assert_pure_kernel guards; 16,007->16,808 lines, SHA-256 fbd55bbe0bef2d77b164cd728432cbdf0d03765bf50da91ad8b4702370efcea4), including exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff (line 14974) refuting naive indexwise entropy perturbation sums on bellGridState, and integrated 5 Codex worker packages (6 files, 1,029 lines, 24 pure-kernel guards) completing the 3-box 1D cluster marginal/witness/coherent-pair/POVM-readout/1-site-erasure cycle.",
+          "timestamp": "2026-11-04T01:21:47.766219"
+        },
+        {
+          "session": 1053,
+          "strategy": "direct:correction note for Attempts #54-#55 (same 27 Section 46 theorems + 3 controls at lines 15569-15658, 559->586 guards, F-or-G erasure scope)",
+          "result": "partial",
+          "reason": "Correction note preserving Attempts #54 and #55 verbatim: Attempt #54 had a guard-count typo (452->479 instead of 559->586 total assert_pure_kernel guards in PhysProof/Targets/GridIsoperimetry.lean); Attempts #54, #55, and #56 record the SAME 27 new Section (46) pure-kernel theorems (lines 14368-15014) and 3 anonymous L=2 bellGridState properBox controls (lines 15569-15658, with LHS log 2, 0, 0 instantiating valid bounds without claiming multi-index tightness or nonzero MI/I3) plus named Bell counterexample exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff (line 14974), and clarify that in the 5th integrated Codex package (PhysProof/Targets/GridThreeBoxClusterErasure.lean, 3 theorems) threeBoxCluster_reducedDensity_eq_of_missing_site (line 69) and threeBoxCluster_binarySuccess_eq_half_of_missing_site (line 90) hold when F=(1,2) notin A or G=(1,1) notin A (missing F or G, not arbitrary one-site loss).",
+          "timestamp": "2026-11-04T01:26:00.477573"
         }
       ],
       "proof_kind": "open",

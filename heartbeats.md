@@ -84,6 +84,111 @@
 
 ---
 
+### Heartbeat 840
+**2026-11-04 01:40 · session 1053 · Two-bridge indexed-family (`biUnion`) perturbation stability & Bell counterexample (27 theorems), five-stage 3-box cluster marginal/witness/coherent-pair/POVM-readout/F-or-G-erasure chain (24 Codex guards: 16 theorems + 8 definitions) & R4 `haagKastler_is_lcqft_on_minkowski_unconditional` re-derivation**
+
+In Session 1053 we proved `27` new pure-kernel theorems (`0` new definitions; `+801` lines, `16,007` → `16,808` lines; `586` `assert_pure_kernel` guards total, `83` style warnings = `80` inherited + `3` comment `longLine` warnings at `lines 14362, 14381, 14451`) and `3` compiled anonymous `L = 2` `bellGridState` `properBox` `example` declarations (`lines 15569–15658`, with LHS `log 2 ≤ 2 log 2`, `0 ≤ 8 log 2`, and `0 ≤ 12 log 2` instantiating valid bounds without claiming multi-index tightness or nonzero MI/$I_3$) plus the named two-index Bell counterexample `exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff` (`line 14974`) in `PhysProof/Targets/GridIsoperimetry.lean` Section `(46)` (SHA-256 `fbd55bbe0bef2d77b164cd728432cbdf0d03765bf50da91ad8b4702370efcea4`, Attempts `#54`–`#56` on `uniform_area_law_unconditional` at `PhysProof/Targets/GridAreaLaw.lean:60`, where `#56` identifies `#54`'s `452->479` guard-count typo vs `559->586` and confirms `#54`–`#56` record the same `27` theorems + `3` controls), reviewed and byte-identically integrated `5` Session 1053 Codex worker packages on top of `a80aef25a81e9d56b7d02cedf876f82ee0ae412f` under `pexp-1027-01` across `6` new Lean modules (`1,029` lines total; `801 + 1,029 = 1,830` new `.lean` module lines, or `1,836` including the `6` root import lines in `PhysProof.lean`; `24` `assert_pure_kernel` guards = `16` public theorems + `8` public definitions, `21` compiled inline `example` controls = `3 + 3 + 4 + 4 + 3 + 4`, and `19` explicit `#print axioms` reports = `1 + 2 + 3 + 7 + 3 + 3` across `215` owned files = `34 + 36 + 40 + 76 + 29`: `PhysProof/Physics/Quantum/GridLocalExpectations.lean` + `PhysProof/Targets/GridThreeBoxClusterMarginals.lean` at `f02bb328700eff03f294758862931f685eed8ec6` merged `--no-ff` at `805f94ca6cc73f04257a969f66b939cf81c0f72c`, `PhysProof/Targets/GridThreeBoxClusterWitness.lean` at `ea6c1afa86eaf05df0d912ceb61c0b9de072c59d` merged `--no-ff` at `b6f9b56fe4d50937a5a282b6fc3dfa9494675bf7`, `PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean` at `706f60539bf313900bff33e0825b080eadb4d696` merged `--no-ff` at `ce16b7cc879878f0142784edd561e3200d1fa117`, `PhysProof/Targets/GridThreeBoxClusterReadout.lean` at `86f1ed573749ea3f0a8ded5d323768211d0ae0c7` merged `--no-ff` at `470c038c14e8b7d9bd8c53eab76e2620e8bbbe76`, and `PhysProof/Targets/GridThreeBoxClusterErasure.lean` at `7314241b386459581d98101d03f9a806fee00a66` merged `--no-ff` at `72d648881a991fdac332a873180c6a6be7f8e413`), and completed the Session 1053 R4 blocker re-derivation of `haagKastler_is_lcqft_on_minkowski_unconditional` (`PhysProof/Physics/QFT/Axioms/LCQFT.lean:587` and `CausalMixin.lean:340–547`, Attempts `#39`–`#41`):
+
+1. **Resolution of Heartbeat #839 falsifier: Bell counterexample to naive indexwise entropy sums & Two-Bridge Set-Inclusion Transport (`GridIsoperimetry.lean` Section `(46)` Blocks A–G):**
+   - Heartbeat #839 identified that because `symmDiff_biUnion_subset` is an inclusion $(\bigcup_{k \in s} f_k) \triangle (\bigcup_{k \in s} f'_k) \subseteq \bigcup_{k \in s} (f_k \triangle f'_k)$ rather than an equality when indexed perturbations overlap across different indices $j \ne k$, neither quantum entropy $S_\Omega(D)$ nor boundary perimeter $\mathrm{boundary}(D)$ can be transported directly across the inclusion. In **Block G** (`exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff`, `line 14974`), we proved an explicit unrestricted two-index Bell counterexample on `bellGridState` ($L = 2, q = 2$): taking $s = \{0, 1\}$, $f_0 = \emptyset, f'_0 = \mathrm{univ}$, and $f_1 = \{(0,1)\}, f'_1 = \{(0,1)\}^c$ gives $f_0 \triangle f'_0 = \mathrm{univ}$ and $f_1 \triangle f'_1 = \mathrm{univ}$, so $\sum_{k \in s} S_\Omega(f_k \triangle f'_k) = 0 + 0 = 0 < \log 2 = |S_\Omega(\bigcup_{k \in s} f_k) - S_\Omega(\bigcup_{k \in s} f'_k)|$.
+   - In **Block A** (`7` theorems, `lines 14368–14455`), for normalized $\Omega$ ($\|\Omega\| = 1$), **Bridge 1** bounds $S_\Omega(D) \le \sum_{x \in D} S_\Omega(\{x\})$ via subadditivity induction (`vonNeumannEntropy_le_sum_singleton`, `line 14368`) and exploits $S_\Omega(\{x\}) \ge 0$ to transport subset inclusion and `biUnion` subadditivity (`sum_singleton_symmDiff_biUnion_le`, `line 14441`). **Bridge 2** applies `card_le_min_colSupport_rowSupport_mul_boundary_of_properBox` per index $k \in s$ when each $f_k \triangle f'_k \subseteq R \times S$ with proper $R, S \ne \mathrm{univ}$ followed by `Finset.sum_le_sum` to prove $|(\bigcup_{k \in s} f_k) \triangle (\bigcup_{k \in s} f'_k)| \le \sum_{k \in s} |f_k \triangle f'_k| \le \min(|S|, |R|) \sum_{k \in s} \mathrm{boundary}(f_k \triangle f'_k)$ (`sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox`, `line 14455`). **Blocks B–F** (`19` theorems, `lines 14470–14969`) lift both bridges to indexed-union perturbations for `vonNeumannEntropy` (weight `1`), `conditionalEntropy` (weights `1` and `2`), `mutualInformation` (weight `2`), `conditionalMutualInformation` (uniform weight `2`), and `tripartiteInformation` (uniform weight `2`).
+
+2. **Five-Stage 3-Box Cluster Marginal/Witness/Coherent-Pair/POVM-Readout/F-or-G-Erasure Chain & R4 `haagKastler_is_lcqft_on_minkowski_unconditional` Re-derivation:**
+   - Across `6` new Codex modules (`1,029` lines, `24` pure-kernel guards), `GridLocalExpectations.lean` (`01019149...`) proves $\langle \psi, \mathrm{liftLocal}_A(a)\psi\rangle = \mathrm{Tr}(a \rho_A)$ (`inner_liftLocal_eq_trace_reducedDensity`, `line 29`), and `GridThreeBoxClusterMarginals.lean` (`52915aa8...`) proves $\rho_S(\Omega) = \rho_S(\Xi)$ for every region $S$ with $|S| \le 2$ (`threeBoxCluster_reducedDensity_eq_partner`, `line 24`) alongside $\exists S, |S| = 3 \wedge \rho_S(\Omega) \ne \rho_S(\Xi)$ (`exists_three_site_cluster_reducedDensity_ne`, `line 34`). `GridThreeBoxClusterWitness.lean` (`98ff1a90...`) constructs on $\{F, G, H\}$ the sparse Hermitian swap $W = E_{2,0} + E_{0,2}$ between restricted configurations `r 2` (`110`) and `r 0` (`000`) (`threeBoxClusterWitnessMatrix`, `line 32`) with expectations $\pm 1/2$ (`threeBoxClusterWitness_observable`, `line 89`). `GridThreeBoxClusterCoherentPair.lean` (`23ecc4d5...`) defines `threeBoxClusterPhaseGate : LocalGate 3 2` (`line 39`) with unitary `Matrix.diagonal localPhase` on $\{(1,2)\}$ ($Z_F$ at $F = (1,2)$), proving it exchanges $\Omega$ and $\Xi$ (`threeBoxClusterPhaseGate_exchanges`, `line 78`) with coherent $\pm$ superpositions as $\pm 1$ eigenvectors (`threeBoxClusterCoherent_phase_eigen_expectation`, `line 152`). `GridThreeBoxClusterReadout.lean` (`3c28580f...`) defines `threeBoxClusterReadoutMatrix` ($Q = E_{2,0} + E_{0,2} - E_{3,1} - E_{1,3}$, `line 36`, expectations $\pm 1$ in `threeBoxClusterReadoutMatrix_expectations` at `line 166`) and the binary POVM `threeBoxClusterReadout` (`line 141`, matrix effects $(1 \pm Q)/2$ in `threeBoxClusterReadout_effects` at `line 185`), proving all four Born probabilities $1, 0, 0, 1$ and `binarySuccess = 1` in `threeBoxClusterReadout_perfect` (`line 209`). `GridThreeBoxClusterErasure.lean` (`d96ca3a4...`) proves that on any region $A$ satisfying `((1, 2) : Vertex 3) ∉ A ∨ ((1, 1) : Vertex 3) ∉ A` (missing $F = (1,2)$ or $G = (1,1)$), $\rho_A = \sigma_A$ (`line 69`), every finite-outcome local POVM has identical outcome probabilities (`threeBoxCluster_measure_eq_of_missing_site`, `line 79`), and every binary local POVM at equal priors has `binarySuccess = 1 / 2` (`threeBoxCluster_binarySuccess_eq_half_of_missing_site`, `line 90`).
+   - Re-derived `haagKastler_is_lcqft_on_minkowski_unconditional` (`LCQFT.lean:587`, SHA-256 `15aa94cc...`, Attempts `#39`–`#41`) against `CausalMixin.lean:340–547` (`b3709912...`), recording how the raw Sigma type at `LCQFT.lean:587` is degenerately inhabited by `PEmpty` (`lines 558–564, 608–610`), while `LocCovQFTTheory.einsteinCausality` (`lines 403–411`) remains a reflexive placeholder `push f₁ _a₁ = push f₁ _a₁` without multiplication on `A.algebra` and `haagKastler_is_lcqft_on_minkowski_causal` (`CausalMixin.lean:472`, `assert_no_sorry` at `line 544`) proves canonical isotony/covariance and separation-grade locality.
+
+Imagine auditing a multi-branch warehouse network $\bigcup_{k \in s} f_k$ when each branch $f_k$ is remodeled to $f'_k$, while simultaneously testing a four-vault quantum cluster system ($F=(1,2), G=(1,1), H=(0,1), K=(0,0)$): if you only check the net quantum entropy $S_\Omega(f_k \triangle f'_k)$ of each branch's remodel delta, an unrestricted remodel that flips a branch across the whole warehouse (`univ`) has zero global pure-state entropy ($S_\Omega(\mathrm{univ}) = 0$ for $\|\Omega\| = 1$), so two branches can report $0 + 0 = 0$ change while their combined union jumps by $\log 2 > 0$ (`exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff`), whereas counting every moved crate one site at a time ($\sum_{x \in D} S_\Omega(\{x\})$) or bounding each branch's moved crates by its own 2D Loomis-Whitney fence perimeter $\min(|S|, |R|)\,\mathrm{boundary}(f_k \triangle f'_k)$ when $f_k \triangle f'_k \subseteq R \times S$ (proper $R, S$) *before* summing across branches gives a monotone upper bound; meanwhile on the 3-box cluster pair, any local binary POVM on a region missing $F=(1,2)$ or $G=(1,1)$ achieves only a $50/50$ coin flip (`binarySuccess = 1/2`), whereas on $\{F, G, H\}$ the signed coherence matrix $Q = E_{2,0} + E_{0,2} - E_{3,1} - E_{1,3}$ has expectations $\pm 1$ and its binary POVM effects $(1 \pm Q)/2$ (`threeBoxClusterReadout_effects`) achieve Born probabilities $1, 0, 0, 1$ and `binarySuccess = 1` (`threeBoxClusterReadout_perfect`) (analogy confidence 95/100).
+<!-- plg: conf=95 breaks="Classical warehouse crates cannot cancel their global uncertainty to zero when two entangled halves are combined, whereas the failure of naive ∑_k S_Ω(f_k Δ f'_k) stems from pure-state entanglement purification S_Ω(univ) = 0 on bellGridState, and the F-or-G erasure floor (binarySuccess = 1/2) vs. 3-site {F,G,H} perfect POVM readout (binarySuccess = 1) arises from the off-diagonal coherence entries Q = E_{2,0} + E_{0,2} - E_{3,1} - E_{1,3} on {F,G,H} whose signs are reversed by the local phase gate Z_F." -->
+
+**Hypothesis:** Combining the five-stage 3-box cluster readout and $F$-or-$G$ erasure theorems from Session 1053 with the sixth and seventh Codex leaves (`codex-grid-three-box-cluster-region-classification-2026-11-04` at `7deaabb0a33095b9288d7f2c8367413131af2c2f` and `codex-grid-three-box-cluster-region-readout-2026-11-04`) in Session 1054 will yield a complete pure-kernel characterization of all subsets $A \subseteq \mathrm{Vertex}\ 3$ for which $\rho_A \ne \sigma_A$ ($F \in A \wedge G \in A \wedge (H \in A \vee K \in A)$) together with an explicit perfect binary POVM (`binarySuccess = 1`) on every distinguishing region $A$, while specializing `GridIsoperimetry.lean` Section `(46)` to `everyLine` complement-box families (`(f_k ∆ f'_k)ᶜ ⊆ R × S`) and `edge_circuit` preparation bounds will extend the two-bridge `biUnion` perturbation hierarchy to co-box families. **Falsifier:** If complement-box symmetric differences $(f_k \triangle f'_k)^c \subseteq R \times S$ do not preserve $|f_k \triangle f'_k| \le \min(|S|, |R|)\,\mathrm{boundary}(f_k \triangle f'_k)$ because `boundary(D) = boundary(Dᶜ)` bounds $|D^c|$ rather than $|D|$, then `everyLine` complement-box families require perturbations of the form $f_k^c \triangle (f'_k)^c = f_k \triangle f'_k \subseteq R \times S$ (where the symmetric difference of complements equals the symmetric difference of the original sets) rather than $(f_k \triangle f'_k)^c \subseteq R \times S$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
+  <!-- LAYOUT
+    (24, 30, 760, 13, "Session 1053 · biUnion Perturbation (27 thms), 5-Stage Cluster Readout & R4")
+    (38, 66, 330, 12, "GridIsoperimetry §46 (+27 thms, 586 guards)")
+    (38, 86, 340, 11, "‖Ω‖=1, Δ_k=f_k∆f'_k, D=(⋃f_k)∆(⋃f'_k) ⊆ ⋃Δ_k")
+    (38, 104, 340, 11, "Unrestr. Bell (Δ_k=univ): ∑S(Δ_k)=0 < log 2")
+    (38, 122, 340, 11, "Bridge 1: S(D) ≤ ∑_{x∈D}S({x}) ≤ ∑_k ∑_{x∈Δ_k}S({x})")
+    (38, 140, 340, 11, "Bridge 2 (Δ_k⊆R×S proper): |D|≤min(|S|,|R|)∑|∂Δ_k|")
+    (38, 158, 340, 11, "• biUnion S_Ω, S(A|B), I(A:B), CMI, I₃ (wts 1,2)")
+    (38, 176, 340, 11, "• 3 properBox controls (LHS log 2, 0, 0; bounds)")
+    (38, 196, 340, 11, "• Bell counterex: exists_biUnion_vonNeumann...")
+    (38, 218, 340, 11, "SHA-256: fbd55bbe... (16,808 lines, +801, 0 sorry)")
+    (434, 66, 330, 12, "Codex: 5 pkgs, 6 files, 24 guards (16 thm, 8 def)")
+    (434, 86, 340, 11, "• LocalExpectations+Marginals (f02bb328, 3 thms):")
+    (434, 104, 340, 11, "  ⟨ψ,liftLocal(a)ψ⟩=Tr(aρ_S); |S|≤2 ⇒ ρ_S=σ_S")
+    (434, 122, 340, 11, "• Witness (ea6c1afa, 6 gds): FGH, W=E20+E02; ±1/2")
+    (434, 140, 340, 11, "• Coherent (706f6053, 7 gds): Z_F swaps Ω/Ξ; ± eigvecs")
+    (434, 158, 340, 11, "• Readout (86f1ed57, 5 gds): Q=E20+E02-E31-E13; 1")
+    (434, 176, 340, 11, "• Erasure (7314241b, 3 gds): F∉A∨G∉A ⇒ succ=1/2")
+    (434, 196, 340, 11, "• 215 owned paths merged byte-identically (no-ff)")
+    (434, 218, 340, 11, "R4: LCQFT recovery blocker #39-#41")
+  -->
+  <rect width="820" height="260" rx="12" fill="#0f172a"/>
+  <text x="24" y="30" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Session 1053 · biUnion Perturbation (27 thms), 5-Stage Cluster Readout &amp; R4</text>
+  <rect x="24" y="46" width="376" height="194" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="66" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry §46 (+27 thms, 586 guards)</text>
+  <text x="38" y="86" fill="#94a3b8" font-family="monospace" font-size="11">‖Ω‖=1, Δ_k=f_k∆f'_k, D=(⋃f_k)∆(⋃f'_k) ⊆ ⋃Δ_k</text>
+  <text x="38" y="104" fill="#f87171" font-family="monospace" font-size="11">Unrestr. Bell (Δ_k=univ): ∑S(Δ_k)=0 &lt; log 2</text>
+  <text x="38" y="122" fill="#34d399" font-family="monospace" font-size="11">Bridge 1: S(D) ≤ ∑_{x∈D}S({x}) ≤ ∑_k ∑_{x∈Δ_k}S({x})</text>
+  <text x="38" y="140" fill="#34d399" font-family="monospace" font-size="11">Bridge 2 (Δ_k⊆R×S proper): |D|≤min(|S|,|R|)∑|∂Δ_k|</text>
+  <text x="38" y="158" fill="#e2e8f0" font-family="monospace" font-size="11">• biUnion S_Ω, S(A|B), I(A:B), CMI, I₃ (wts 1,2)</text>
+  <text x="38" y="176" fill="#94a3b8" font-family="monospace" font-size="11">• 3 properBox controls (LHS log 2, 0, 0; bounds)</text>
+  <text x="38" y="196" fill="#fbbf24" font-family="monospace" font-size="11">• Bell counterex: exists_biUnion_vonNeumann...</text>
+  <text x="38" y="218" fill="#cbd5e1" font-family="monospace" font-size="11">SHA-256: fbd55bbe... (16,808 lines, +801, 0 sorry)</text>
+  <rect x="420" y="46" width="376" height="194" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="434" y="66" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Codex: 5 pkgs, 6 files, 24 guards (16 thm, 8 def)</text>
+  <text x="434" y="86" fill="#e2e8f0" font-family="monospace" font-size="11">• LocalExpectations+Marginals (f02bb328, 3 thms):</text>
+  <text x="434" y="104" fill="#94a3b8" font-family="monospace" font-size="11">  ⟨ψ,liftLocal(a)ψ⟩=Tr(aρ_S); |S|≤2 ⇒ ρ_S=σ_S</text>
+  <text x="434" y="122" fill="#e2e8f0" font-family="monospace" font-size="11">• Witness (ea6c1afa, 6 gds): FGH, W=E20+E02; ±1/2</text>
+  <text x="434" y="140" fill="#e2e8f0" font-family="monospace" font-size="11">• Coherent (706f6053, 7 gds): Z_F swaps Ω/Ξ; ± eigvecs</text>
+  <text x="434" y="158" fill="#34d399" font-family="monospace" font-size="11">• Readout (86f1ed57, 5 gds): Q=E20+E02-E31-E13; 1</text>
+  <text x="434" y="176" fill="#fbbf24" font-family="monospace" font-size="11">• Erasure (7314241b, 3 gds): F∉A∨G∉A ⇒ succ=1/2</text>
+  <text x="434" y="196" fill="#94a3b8" font-family="monospace" font-size="11">• 215 owned paths merged byte-identically (no-ff)</text>
+  <text x="434" y="218" fill="#cbd5e1" font-family="monospace" font-size="11">R4: LCQFT recovery blocker #39-#41</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" width="460" height="360">
+  <!-- LAYOUT
+    (20, 28, 410, 13, "s1053 · biUnion Bridges & 3-Box Cluster Readout")
+    (34, 62, 360, 12, "GridIsoperimetry §46 (+27 thms, 586 guards)")
+    (34, 80, 380, 11, "‖Ω‖=1, Δ_k=f_k∆f'_k, D=(⋃f_k)∆(⋃f'_k) ⊆ ⋃Δ_k")
+    (34, 98, 380, 11, "• Bridge 1: S(D) ≤ ∑_{x∈D}S({x}) ≤ ∑_k ∑_{x∈Δ_k}S({x})")
+    (34, 116, 380, 11, "• Bridge 2 (Δ_k⊆R×S proper): |D|≤min(|S|,|R|)∑|∂Δ_k|")
+    (34, 134, 380, 11, "• Covers biUnion S_Ω, S(A|B), I(A:B), CMI, I₃")
+    (34, 152, 380, 11, "• Unrestr. counterex (0<log 2) + 3 controls (log 2,0,0)")
+    (34, 172, 380, 11, "SHA-256: fbd55bbe... (16,808 lines, +801, 0 sorry)")
+    (34, 218, 360, 12, "5 Codex Packages (6 files, 24 guards) & R4 (#39-#41)")
+    (34, 238, 380, 11, "• LocalExpectations+Marginals (f02bb328, 3 thms)")
+    (34, 256, 380, 11, "• Witness (ea6c1afa, 6 gds): FGH, W=E20+E02; ±1/2")
+    (34, 274, 380, 11, "• Coherent (706f6053, 7 gds): Z_F swaps Ω/Ξ; ± eigvecs")
+    (34, 292, 380, 11, "• Readout (86f1ed57, 5 gds): Q=E20+E02-E31-E13; 1")
+    (34, 310, 380, 11, "• Erasure (7314241b, 3 gds): F∉A∨G∉A ⇒ succ=1/2")
+    (34, 330, 380, 11, "R4: LCQFT recovery blocker #39-#41")
+  -->
+  <rect width="460" height="360" rx="12" fill="#0f172a"/>
+  <text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">s1053 · biUnion Bridges &amp; 3-Box Cluster Readout</text>
+  <rect x="20" y="42" width="420" height="142" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="34" y="62" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry §46 (+27 thms, 586 guards)</text>
+  <text x="34" y="80" fill="#94a3b8" font-family="monospace" font-size="11">‖Ω‖=1, Δ_k=f_k∆f'_k, D=(⋃f_k)∆(⋃f'_k) ⊆ ⋃Δ_k</text>
+  <text x="34" y="98" fill="#34d399" font-family="monospace" font-size="11">• Bridge 1: S(D) ≤ ∑_{x∈D}S({x}) ≤ ∑_k ∑_{x∈Δ_k}S({x})</text>
+  <text x="34" y="116" fill="#34d399" font-family="monospace" font-size="11">• Bridge 2 (Δ_k⊆R×S proper): |D|≤min(|S|,|R|)∑|∂Δ_k|</text>
+  <text x="34" y="134" fill="#e2e8f0" font-family="monospace" font-size="11">• Covers biUnion S_Ω, S(A|B), I(A:B), CMI, I₃</text>
+  <text x="34" y="152" fill="#f87171" font-family="monospace" font-size="11">• Unrestr. counterex (0&lt;log 2) + 3 controls (log 2,0,0)</text>
+  <text x="34" y="172" fill="#cbd5e1" font-family="monospace" font-size="11">SHA-256: fbd55bbe... (16,808 lines, +801, 0 sorry)</text>
+  <rect x="20" y="196" width="420" height="148" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="34" y="218" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">5 Codex Packages (6 files, 24 guards) &amp; R4 (#39-#41)</text>
+  <text x="34" y="238" fill="#e2e8f0" font-family="monospace" font-size="11">• LocalExpectations+Marginals (f02bb328, 3 thms)</text>
+  <text x="34" y="256" fill="#e2e8f0" font-family="monospace" font-size="11">• Witness (ea6c1afa, 6 gds): FGH, W=E20+E02; ±1/2</text>
+  <text x="34" y="274" fill="#e2e8f0" font-family="monospace" font-size="11">• Coherent (706f6053, 7 gds): Z_F swaps Ω/Ξ; ± eigvecs</text>
+  <text x="34" y="292" fill="#34d399" font-family="monospace" font-size="11">• Readout (86f1ed57, 5 gds): Q=E20+E02-E31-E13; 1</text>
+  <text x="34" y="310" fill="#fbbf24" font-family="monospace" font-size="11">• Erasure (7314241b, 3 gds): F∉A∨G∉A ⇒ succ=1/2</text>
+  <text x="34" y="330" fill="#cbd5e1" font-family="monospace" font-size="11">R4: LCQFT recovery blocker #39-#41</text>
+</svg>
+
+---
+
 ### Heartbeat 839
 **2026-11-04 00:15 · session 1052 · Conditioner-slot perturbation stability, permutation-conditioner duality for tripartite information & simultaneous multi-slot bounds (32 theorems), variational excitation certificate & two-body cluster parent obstruction (14 Codex guards: 13 theorems + 1 definition) & R4 `Wightman_massGap_implies_OS_massGap` re-derivation**
 

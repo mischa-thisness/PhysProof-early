@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T07:19:54.089155+00:00",
+  "generated": "2026-11-04T08:45:18.732100+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -913,6 +913,7 @@
     "PhysProof.Physics.Quantum.GridEntropySubadditivity",
     "PhysProof.Physics.Quantum.GridEntropySubmodularity",
     "PhysProof.Physics.Quantum.GridLocalAction",
+    "PhysProof.Physics.Quantum.GridLocalExpectations",
     "PhysProof.Physics.Quantum.GridLocalOperator",
     "PhysProof.Physics.Quantum.GridLocalSupport",
     "PhysProof.Physics.Quantum.GridLocalUnitary",
@@ -995,10 +996,15 @@
     "PhysProof.Targets.GridSwapSharpness",
     "PhysProof.Targets.GridThreeBoxBellControls",
     "PhysProof.Targets.GridThreeBoxClusterCircuit",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentPair",
     "PhysProof.Targets.GridThreeBoxClusterControls",
+    "PhysProof.Targets.GridThreeBoxClusterErasure",
     "PhysProof.Targets.GridThreeBoxClusterGapObstruction",
     "PhysProof.Targets.GridThreeBoxClusterGround",
+    "PhysProof.Targets.GridThreeBoxClusterMarginals",
+    "PhysProof.Targets.GridThreeBoxClusterReadout",
     "PhysProof.Targets.GridThreeBoxClusterTwoBody",
+    "PhysProof.Targets.GridThreeBoxClusterWitness",
     "PhysProof.Targets.GridThreeBoxGHZControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerGapObstruction",
@@ -7870,6 +7876,10 @@
       "to": "PhysProof.Physics.Quantum.GridLocalOperator"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridLocalExpectations",
+      "to": "PhysProof.Physics.Quantum.GridLocalAction"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridLocalOperator",
       "to": "PhysProof.Physics.Quantum.GridEntropy"
     },
@@ -8506,8 +8516,16 @@
       "to": "PhysProof.Targets.GridThreeBoxClusterControls"
     },
     {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentPair",
+      "to": "PhysProof.Targets.GridThreeBoxClusterGapObstruction"
+    },
+    {
       "from": "PhysProof.Targets.GridThreeBoxClusterControls",
       "to": "PhysProof.Targets.GridThreeBoxGHZControls"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterErasure",
+      "to": "PhysProof.Targets.GridThreeBoxClusterMarginals"
     },
     {
       "from": "PhysProof.Targets.GridThreeBoxClusterGapObstruction",
@@ -8518,12 +8536,28 @@
       "to": "PhysProof.Targets.GridThreeBoxClusterCircuit"
     },
     {
+      "from": "PhysProof.Targets.GridThreeBoxClusterMarginals",
+      "to": "PhysProof.Physics.Quantum.GridLocalExpectations"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterMarginals",
+      "to": "PhysProof.Targets.GridThreeBoxClusterGapObstruction"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterReadout",
+      "to": "PhysProof.Targets.GridThreeBoxClusterWitness"
+    },
+    {
       "from": "PhysProof.Targets.GridThreeBoxClusterTwoBody",
       "to": "PhysProof.Physics.Quantum.GridVariational"
     },
     {
       "from": "PhysProof.Targets.GridThreeBoxClusterTwoBody",
       "to": "PhysProof.Targets.GridThreeBoxClusterGapObstruction"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterWitness",
+      "to": "PhysProof.Targets.GridThreeBoxClusterMarginals"
     },
     {
       "from": "PhysProof.Targets.GridThreeBoxGHZControls",
@@ -10847,12 +10881,12 @@
     }
   ],
   "stats": {
-    "node_count": 1173,
-    "edge_count": 2417,
+    "node_count": 1179,
+    "edge_count": 2424,
     "external_count": 610,
-    "total_bytes": 35246039,
-    "avg_bytes_per_module": 30047.8,
-    "root_count": 184,
+    "total_bytes": 35346265,
+    "avg_bytes_per_module": 29979.9,
+    "root_count": 187,
     "leaf_count": 58,
     "max_fan_in": 369,
     "max_fan_out": 88,
@@ -10869,8 +10903,8 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 353,
-      "Targets": 49,
+      "Physics": 354,
+      "Targets": 54,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11353,6 +11387,9 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentPair",
+    "PhysProof.Targets.GridThreeBoxClusterErasure",
+    "PhysProof.Targets.GridThreeBoxClusterReadout",
     "PhysProof.Targets.GridThreeBoxClusterTwoBody",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerPhaseEntropy",

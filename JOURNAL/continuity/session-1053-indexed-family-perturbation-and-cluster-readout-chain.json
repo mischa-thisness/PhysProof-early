@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "session-1053-indexed-family-perturbation-and-cluster-readout-chain",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1053",
+  "investigation_id": "s1053-indexed-family-perturbation-and-cluster-readout-chain",
+  "investigation_ids": [
+    "s1053-indexed-family-perturbation-and-cluster-readout-chain",
+    "codex-grid-three-box-cluster-marginals-2026-11-03",
+    "codex-grid-three-box-cluster-witness-2026-11-04",
+    "codex-grid-three-box-cluster-coherent-pair-2026-11-04",
+    "codex-grid-three-box-cluster-readout-2026-11-04",
+    "codex-grid-three-box-cluster-erasure-2026-11-04",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1053 — Two-bridge indexed-family (biUnion) perturbation stability & Bell counterexample (27 theorems), five-stage 3-box cluster marginal/witness/coherent-pair/POVM-readout/F-or-G-erasure chain (24 Codex guards), and R4 haagKastler_is_lcqft_on_minkowski_unconditional re-derivation",
+  "outcome": "Proved 27 new pure-kernel theorems (0 definitions; +801 lines, 16,007 -> 16,808 lines; 586 assert_pure_kernel guards total, 83 style warnings = 80 inherited + 3 comment longLine warnings) and 3 compiled anonymous L=2 bellGridState properBox example declarations (lines 15569-15658, with LHS log 2, 0, 0 instantiating valid bounds without claiming multi-index tightness or nonzero MI/I3) plus the named two-index Bell counterexample exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff (line 14974) in PhysProof/Targets/GridIsoperimetry.lean Section (46) (SHA-256 fbd55bbe0bef2d77b164cd728432cbdf0d03765bf50da91ad8b4702370efcea4, Attempts #54-#56 on uniform_area_law_unconditional, where #56 identifies #54's 452->479 guard-count typo vs 559->586 and confirms #54-#56 record the same 27 theorems + 3 controls), reviewed and byte-identically integrated 5 Session 1053 Codex worker packages on top of a80aef25a81e9d56b7d02cedf876f82ee0ae412f under pexp-1027-01 across 6 new Lean modules (1,029 lines total; 801 + 1,029 = 1,830 new .lean module lines, or 1,836 including the 6 root import lines in PhysProof.lean; 24 assert_pure_kernel guards = 16 public theorems + 8 public definitions, 21 compiled inline example controls = 3 + 3 + 4 + 4 + 3 + 4, and 19 explicit #print axioms reports = 1 + 2 + 3 + 7 + 3 + 3 across 215 owned files = 34 + 36 + 40 + 76 + 29: PhysProof/Physics/Quantum/GridLocalExpectations.lean + PhysProof/Targets/GridThreeBoxClusterMarginals.lean at f02bb328700eff03f294758862931f685eed8ec6 merged at 805f94ca6cc73f04257a969f66b939cf81c0f72c, PhysProof/Targets/GridThreeBoxClusterWitness.lean at ea6c1afa86eaf05df0d912ceb61c0b9de072c59d merged at b6f9b56fe4d50937a5a282b6fc3dfa9494675bf7, PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean at 706f60539bf313900bff33e0825b080eadb4d696 merged at ce16b7cc879878f0142784edd561e3200d1fa117, PhysProof/Targets/GridThreeBoxClusterReadout.lean at 86f1ed573749ea3f0a8ded5d323768211d0ae0c7 merged at 470c038c14e8b7d9bd8c53eab76e2620e8bbbe76, and PhysProof/Targets/GridThreeBoxClusterErasure.lean at 7314241b386459581d98101d03f9a806fee00a66 merged at 72d648881a991fdac332a873180c6a6be7f8e413), and completed the Session 1053 R4 blocker re-derivation of haagKastler_is_lcqft_on_minkowski_unconditional (PhysProof/Physics/QFT/Axioms/LCQFT.lean:587 and CausalMixin.lean:340-547, Attempts #39-#41).",
+  "changes": [
+    "PhysProof.lean: wired PhysProof.Physics.Quantum.GridLocalExpectations, PhysProof.Targets.GridThreeBoxClusterCoherentPair, PhysProof.Targets.GridThreeBoxClusterErasure, PhysProof.Targets.GridThreeBoxClusterMarginals, PhysProof.Targets.GridThreeBoxClusterReadout, and PhysProof.Targets.GridThreeBoxClusterWitness into the root import graph (1,743 -> 1,749 lines, SHA-256 eacc54a8034acb4af15c1496472307eae6d89e348e9eb11303c0cc321e72404c).",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 27 pure-kernel theorems (0 definitions, lines 14368-15014) and 3 compiled anonymous L=2 bellGridState properBox example declarations (lines 15569-15658, LHS log 2, 0, 0) in Section (46) (+801 lines, 586 assert_pure_kernel guards total, SHA-256 fbd55bbe0bef2d77b164cd728432cbdf0d03765bf50da91ad8b4702370efcea4): Block A (7 monotone singleton-entropy and per-index Loomis-Whitney bridge theorems: vonNeumannEntropy_le_sum_singleton, sum_singleton_vonNeumannEntropy_le_of_subset, sum_singleton_vonNeumannEntropy_biUnion_le, symmDiff_biUnion_subset, card_symmDiff_biUnion_le, sum_singleton_symmDiff_biUnion_le, sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox), Block B (4 vonNeumannEntropy biUnion perturbation theorems: abs_vonNeumannEntropy_sub_le_sum_singleton, abs_vonNeumannEntropy_biUnion_sub_le_sum_singleton, abs_vonNeumannEntropy_biUnion_sub_le_card, abs_vonNeumannEntropy_biUnion_sub_le_min_colRow_log_bdry_of_properBox), Block C (4 conditionalEntropy biUnion perturbation theorems: abs_conditionalEntropy_both_sub_le_sum_singleton, abs_conditionalEntropy_biUnion_both_sub_le_sum_singleton, abs_conditionalEntropy_biUnion_both_sub_le_card, abs_conditionalEntropy_biUnion_both_sub_le_add_min_colRow_log_bdry_of_properBox₂), Block D (4 mutualInformation biUnion perturbation theorems: abs_mutualInformation_both_sub_le_sum_singleton, abs_mutualInformation_biUnion_both_sub_le_sum_singleton, abs_mutualInformation_biUnion_both_sub_le_card, abs_mutualInformation_biUnion_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂), Block E (4 conditionalMutualInformation biUnion₃ perturbation theorems: abs_conditionalMutualInformation_three_sub_le_two_sum_singleton, abs_conditionalMutualInformation_biUnion₃_sub_le_sum_singleton, abs_conditionalMutualInformation_biUnion₃_sub_le_card, abs_conditionalMutualInformation_biUnion₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃), Block F (3 tripartiteInformation biUnion₃ perturbation theorems: abs_tripartiteInformation_biUnion₃_sub_le_sum_singleton, abs_tripartiteInformation_biUnion₃_sub_le_card, abs_tripartiteInformation_biUnion₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃), and Block G (1 named Bell counterexample theorem exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff refuting naive indexwise entropy sums).",
+    "PhysProof/Physics/Quantum/GridLocalExpectations.lean (80 lines, SHA-256 010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738, 1 guard = 1 thm + 3 controls), PhysProof/Targets/GridThreeBoxClusterMarginals.lean (96 lines, SHA-256 52915aa8212bf4ed3087cc456cf6d110267229c69eb6f7e85149ab8517681d53, 2 guards = 2 thms + 3 controls), PhysProof/Targets/GridThreeBoxClusterWitness.lean (192 lines, SHA-256 98ff1a90591edde4db76c8ec8a017392ffb089185ce242e7ff602ddad13a511c, 6 guards = 3 defs + 3 thms + 4 controls: W = E20 + E02 on {F,G,H} with expectations +/-1/2), PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean (242 lines, SHA-256 23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588, 7 guards = 3 defs + 4 thms + 4 controls: Z_F at F=(1,2) exchanging Omega/Xi with coherent +/- eigenvectors), PhysProof/Targets/GridThreeBoxClusterReadout.lean (278 lines, SHA-256 3c28580fcad58d9cfd945bd581113c3ca5978f489d1989942c99c2aca097a4fd, 5 guards = 2 defs + 3 thms + 3 controls: Q = E20 + E02 - E31 - E13, effects (I +/- Q)/2, and binarySuccess = 1), and PhysProof/Targets/GridThreeBoxClusterErasure.lean (141 lines, SHA-256 d96ca3a43a11045ad2d651f936973c13fe57e126dbd5e962de9ceb438c0905a2, 3 guards = 3 thms + 4 controls: binarySuccess = 1/2 when F notin A or G notin A): byte-identically integrated 5 Session 1053 Codex packages across 6 modules (215 owned files total).",
+    ".sorry-db: logged Attempts #54-#56 on uniform_area_law_unconditional (preserving #54 and #55 verbatim while #56 identifies #54's 452->479 guard-count typo vs 559->586, confirms #54-#56 record the same 27 theorems + 3 controls at lines 15569-15658, and clarifies F-missing or G-missing erasure scope) and Attempts #39-#41 on haagKastler_is_lcqft_on_minkowski_unconditional (recording exact 64-character SHA-256 hashes of LCQFT.lean:1-776 and CausalMixin.lean:340-547, the actual target at LCQFT.lean:587 and its degenerate PEmpty witness, the reflexive einsteinCausality placeholder at lines 403-411, and causal companion haagKastler_is_lcqft_on_minkowski_causal at CausalMixin.lean:472 with assert_no_sorry at line 544).",
+    "JOURNAL/session-1053.md, JOURNAL/session-1053.svg, JOURNAL/session-1053.mobile.svg, heartbeats.md: authored Session 1053 journal, desktop/mobile SVGs, and Heartbeat #840."
+  ],
+  "uncertainty": "How the newly submitted sixth cluster leaf codex-grid-three-box-cluster-region-classification-2026-11-04 (7deaabb0a33095b9288d7f2c8367413131af2c2f, classifying reduced-density inequality rho_A != sigma_A for every region A as F in A and G in A and (H in A or K in A)) connects to multipartite information measures on arbitrary grid regions, and whether Section (46)'s properBox indexed-union perturbation bounds can be combined with everyLine complement-box families and finite-depth edge_circuit preparation bounds.",
+  "next_decision": "In Session 1054, review and byte-identically integrate codex-grid-three-box-cluster-region-classification-2026-11-04 (7deaabb0a33095b9288d7f2c8367413131af2c2f, PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean), and extend GridIsoperimetry.lean Section (46) to everyLine complement-box and finite-depth edge_circuit indexed-family perturbation bounds.",
+  "evidence": [
+    {
+      "label": "Twenty-seven pure-kernel indexed-family (biUnion) perturbation stability theorems and Bell counterexample in GridIsoperimetry Section (46)",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Local expectation trace bridge inner_liftLocal_eq_trace_reducedDensity",
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean"
+    },
+    {
+      "label": "Two-site marginal equality and three-site distinguishability for the 3-box cluster state",
+      "path": "PhysProof/Targets/GridThreeBoxClusterMarginals.lean"
+    },
+    {
+      "label": "Explicit 3-site cluster witness observable W = E20 + E02 on {F,G,H} (+/-1/2)",
+      "path": "PhysProof/Targets/GridThreeBoxClusterWitness.lean"
+    },
+    {
+      "label": "Single-site phase gate Z_F at F=(1,2) exchanging Omega/Xi and coherent cluster eigenvector pair |+>, |->",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean"
+    },
+    {
+      "label": "Perfect 3-site binary POVM readout (Q = E20 + E02 - E31 - E13, binarySuccess = 1) for the 3-box cluster pair",
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean"
+    },
+    {
+      "label": "F-or-G erasure theorem (binarySuccess = 1/2 whenever F notin A or G notin A)",
+      "path": "PhysProof/Targets/GridThreeBoxClusterErasure.lean"
+    },
+    {
+      "label": "Session 1053 narrative journal",
+      "path": "JOURNAL/session-1053.md"
+    },
+    {
+      "label": "Session 1053 desktop architecture SVG",
+      "path": "JOURNAL/session-1053.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T08:31:00Z"
+}

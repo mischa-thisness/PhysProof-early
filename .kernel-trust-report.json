@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T05:57:08.168123+00:00",
+  "generated": "2026-11-04T07:23:53.894816+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2456,6 +2456,7 @@
     "PhysProof.Physics.Quantum.GridEdgeGround": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropy": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropyConditional": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridEntropyConditionerStability": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropyContinuity": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropyRegionDistance": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropyRegionStability": "kernel-pure",
@@ -2476,6 +2477,7 @@
     "PhysProof.Physics.Quantum.GridRegionState": "kernel-pure",
     "PhysProof.Physics.Quantum.GridState": "kernel-pure",
     "PhysProof.Physics.Quantum.GridUnitaryGround": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridVariational": "kernel-pure",
     "PhysProof.Physics.Quantum.GroverThreeQubit": "kernel-pure",
     "PhysProof.Physics.Quantum.HOMDetectionResponse": "kernel-pure",
     "PhysProof.Physics.Quantum.HOMMeasurementBridge": "kernel-pure",
@@ -2544,7 +2546,9 @@
     "PhysProof.Targets.GridThreeBoxBellControls": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterCircuit": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterControls": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterGapObstruction": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterGround": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterTwoBody": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxGHZControls": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapFidelity": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapObstruction": "kernel-pure",
@@ -2723,9 +2727,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1169,
-    "modules": 1169,
-    "import_edges": 2410,
+    "files_scanned": 1173,
+    "modules": 1173,
+    "import_edges": 2417,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2744,7 +2748,7 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1086,
+      "kernel-pure": 1090,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
