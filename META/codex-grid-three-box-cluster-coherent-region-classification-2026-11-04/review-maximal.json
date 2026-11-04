@@ -1,0 +1,176 @@
+{
+  "utc": "2026-11-04T10:13:47.864276+00:00",
+  "reviewer": "Codex maximal_cut",
+  "result": "PASS, no actionable findings",
+  "source_path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-classification-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+  "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+  "source_lines": 297,
+  "private_snapshot": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/maximal-coherent-classification-final-44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e.lean.txt",
+  "snapshot_exact": true,
+  "raw_log_sha256": "7b5d8909249e53ad6eb3f156c375feb347a07326d3f54e7bb13e869c4b11bedc",
+  "raw_log_bytes": 2304043,
+  "public_declarations_and_proofs_preserved_modulo_whitespace": true,
+  "public_declarations_count": 2,
+  "controls_preserved_modulo_whitespace": true,
+  "controls_count": 4,
+  "checks": 2,
+  "guards": 2,
+  "explicit_axiom_reports": 2,
+  "final_standard_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final_jobs": 18416,
+  "own_leaf_seconds": 4.3,
+  "own_warning_error_lines": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "f9be5f46052852bb4ab6f18fc860e0e13bc0d4b4a19f19a0e0d73a2c23d24f78",
+      "raw_sha256": "652b59bf310290e34343d1f047281f70af7f1381e738af95e0be136664df3621",
+      "raw_bytes": 2317315
+    },
+    {
+      "attempt": 2,
+      "exit": 1,
+      "source_sha256": "eb1bc208a5996fc822606ba755f137a62fce0347e765a02a5c10d417ddd25ff8",
+      "raw_sha256": "7a45291b35b0a05abb71bbd344d9521851ada0bb3f488d973469307302bb9704",
+      "raw_bytes": 2308623
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "raw_sha256": "7b5d8909249e53ad6eb3f156c375feb347a07326d3f54e7bb13e869c4b11bedc",
+      "raw_bytes": 2304043
+    }
+  ],
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "match": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "match": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "match": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "match": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "match": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "match": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "match": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "match": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "match": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "match": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "match": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73",
+      "match": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "match": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "match": true
+    }
+  ],
+  "reviewed_delta": [
+    "Private singleton and HK exterior conditions are reduced by simp only before finite branch cases.",
+    "Private six-site diagonal formula earned directly from the true exterior agreement via ite_eq_left, then actual restriction equalities.",
+    "One spectator-site wording clarification and line wraps; both full public declarations/proofs and all four controls preserved modulo whitespace."
+  ],
+  "mathematical_review": [
+    "Actual sqrt(1/2) two-branch expansions and ordered complex energy identities preserve normalization/signs.",
+    "Singleton indicators and sparse nonunitary HK exchange earn real reduced-matrix distinction.",
+    "Six-site cancellation is for arbitrary complex local matrices; trace duality gives equality, and actual support transport covers all nonqualifying regions.",
+    "Both exact criterion and inclusion-minimality quantify genuine fixed-state reduced matrices and every strict subset.",
+    "Four concrete controls include singleton contrast, HK minimality, both six-site equalities and full/empty endpoints."
+  ],
+  "limits": [
+    "First two packages failed and their axiom reports contained propagated sorryAx; neither is upgraded to acceptance.",
+    "Historical replay compiler paths in dependencies are distinct from final actual own-worktree invocation.",
+    "Fixed normalized pair only; no entropy monotonicity, all-measurement, recovery/QEC or generalized spectator-state claim."
+  ],
+  "evidence_grade": "Independent complete initial source and final delta review plus observed author targeted seeded incremental compilation. No independent build, clean replay, integration or publication.",
+  "reviewer_writes": "Private scratch snapshot and receipt only; no project edits/build/mail/registry."
+}

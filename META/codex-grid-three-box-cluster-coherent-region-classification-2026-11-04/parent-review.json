@@ -1,0 +1,59 @@
+{
+  "observed_at": "2026-11-04T10:13:49.239749+00:00",
+  "status": "PASS final source and observed author build",
+  "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+  "lines": 297,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "f9be5f46052852bb4ab6f18fc860e0e13bc0d4b4a19f19a0e0d73a2c23d24f78",
+      "raw_sha256": "652b59bf310290e34343d1f047281f70af7f1381e738af95e0be136664df3621",
+      "raw_bytes": 2317315,
+      "own_errors": 7,
+      "own_warnings": 6
+    },
+    {
+      "attempt": 2,
+      "exit": 1,
+      "source_sha256": "eb1bc208a5996fc822606ba755f137a62fce0347e765a02a5c10d417ddd25ff8",
+      "raw_sha256": "7a45291b35b0a05abb71bbd344d9521851ada0bb3f488d973469307302bb9704",
+      "raw_bytes": 2308623,
+      "own_errors": 5,
+      "own_warnings": 1
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "raw_sha256": "7b5d8909249e53ad6eb3f156c375feb347a07326d3f54e7bb13e869c4b11bedc",
+      "raw_bytes": 2304043,
+      "own_errors": 0,
+      "own_warnings": 0
+    }
+  ],
+  "jobs": 18416,
+  "own_leaf_seconds": 4.3,
+  "exports": [
+    "threeBoxClusterCoherent_reducedDensity_ne_iff",
+    "threeBoxClusterCoherent_minimal_distinguishing_iff"
+  ],
+  "controls": 4,
+  "checks": 2,
+  "guards": 2,
+  "explicit_reports": 2,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "public_statements_and_complete_proofs_preserved_modulo_whitespace": true,
+  "all_four_complete_controls_preserved_modulo_whitespace": true,
+  "byte_identity_not_claimed_for_rewrapped_headers_controls": true,
+  "pins_revalidated": 21,
+  "initial_source_review": "coherent-region-classification-parent-initial-review.json",
+  "delta_review": "Only private lifted-matrix predicate simplification and diagonal-reflexive ite helper, whitespace wraps, and spectator-site inclusion clarification. Both public theorem proofs and all4controls token-equivalent to initial.",
+  "default_budget": 500000,
+  "remaining": "Both peer final reviews and signed committed evidence/remote/registry verification pending.",
+  "grade": "Author targeted incremental wrapper build and independent source/observed-build review; not clean replay, external kernel, canonical integration or publication."
+}

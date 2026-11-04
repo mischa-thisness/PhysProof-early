@@ -1,0 +1,60 @@
+{
+  "base": "008fad11872b7399cf7f4014f07007232fdf9666",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+  "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+  "source_lines": 297,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "exit_code": 1,
+      "source_sha256": "f9be5f46052852bb4ab6f18fc860e0e13bc0d4b4a19f19a0e0d73a2c23d24f78",
+      "raw_sha256": "652b59bf310290e34343d1f047281f70af7f1381e738af95e0be136664df3621",
+      "own_error_lines": 7,
+      "own_warning_lines": 6
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED",
+      "exit_code": 1,
+      "source_sha256": "eb1bc208a5996fc822606ba755f137a62fce0347e765a02a5c10d417ddd25ff8",
+      "raw_sha256": "7a45291b35b0a05abb71bbd344d9521851ada0bb3f488d973469307302bb9704",
+      "own_error_lines": 5,
+      "own_warning_lines": 1
+    },
+    {
+      "attempt": 3,
+      "status": "PASS",
+      "exit_code": 0,
+      "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "raw_sha256": "7b5d8909249e53ad6eb3f156c375feb347a07326d3f54e7bb13e869c4b11bedc",
+      "own_error_lines": 0,
+      "own_warning_lines": 0
+    }
+  ],
+  "final_attempt": 3,
+  "jobs": 18416,
+  "own_leaf_seconds": 4.3,
+  "exports": [
+    "threeBoxClusterCoherent_reducedDensity_ne_iff",
+    "threeBoxClusterCoherent_minimal_distinguishing_iff"
+  ],
+  "definitions": 0,
+  "theorems": 2,
+  "checks": 2,
+  "guards": 2,
+  "explicit_axiom_reports": 2,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": 4,
+  "heartbeat_override": false,
+  "new_admission": false,
+  "native_decide": false,
+  "manual_pins": 12,
+  "dependency_toolchain_pins": 9,
+  "external_template": "template-attribution.json identifies a read-only nonimported reviewed predecessor proof pattern.",
+  "grade": "Author targeted incremental wrapper compilation from private seeded cache, plus independent source/delta and observed-author-build reviews; not independent clean replay, canonical integration or publication."
+}
