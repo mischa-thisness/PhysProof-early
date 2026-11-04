@@ -1,0 +1,57 @@
+{
+  "reviewer": "Codex parent",
+  "observed_at": "2026-11-04T09:26:35.465803+00:00",
+  "source_sha256": "ac1fa526ba099ee60062737a8a2315f849129d70c323ebda9032d62e69b273ba",
+  "lines": 117,
+  "grade": "Complete parent source review plus verification of existing targeted worker build receipt; no independent build/replay/external-kernel claim",
+  "result": "PASS",
+  "findings": [],
+  "scope": [
+    "Actual reduced mixed state pair with uniform Fin2 prior",
+    "Perfect explicit region readout Born laws imply weightedSuccess1, coordinate cq readout and entropy log2",
+    "Failure of actual region criterion implies equality of actual reduced matrices and MStates; constant classical outcome records yield zero for every finite-outcome POVM",
+    "FGH and FGK positive controls; actual7-site complementH/K zero control; eligibleFGH uninformativePOVM zero control",
+    "No optimizer, coherent recovery, QEC or genericallmeasurementssaturate claim"
+  ],
+  "public_exports": {
+    "definitions": 1,
+    "theorems": 2,
+    "checks": 3,
+    "pure_guards": 3,
+    "explicit_axiom_prints": 3,
+    "examples": 4
+  },
+  "validated_at": "2026-11-04T09:31:53.942437+00:00",
+  "build": {
+    "attempt": 2,
+    "exit_code": 0,
+    "jobs": 18410,
+    "own_compile": "12s",
+    "raw_sha256": "9b2ec285ad8efd0039d14093e5442bc9f12ea4123a4b99770824771ba04588e3",
+    "raw_bytes": 2123891,
+    "source_snapshot_exact": true,
+    "sidecars_exit_zero": true,
+    "own_diagnostics": [],
+    "all3_guards_and_explicit_standard_trio": true,
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Targets.GridThreeBoxClusterRegionInformation"
+    ],
+    "identity": {
+      "PHYSPROOF_AGENT": "codex",
+      "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-information-2026-11-04",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1"
+    },
+    "unassigned_session": true
+  },
+  "header_clarification_only": true,
+  "proofs_and_controls_byte_identical": true,
+  "successful_predecessor_preserved": true,
+  "attempt_results": [
+    0,
+    0
+  ],
+  "delta": "--- \n+++ \n@@ -3,8 +3,8 @@\n /-!\n # Actual classical information in the cluster-pair region readout\n \n-The ensemble consists of the actual reduced cluster state and its normalized\n-orthogonal partner, with a uniform classical label in Fin 2. On precisely the\n+The ensemble consists of actual reductions of the normalized orthogonal\n+cluster/partner pair, with a uniform classical label in Fin 2. On precisely the\n regions containing F=(1,2), G=(1,1), and H=(0,1) or K=(0,0), the already\n constructed binary POVM extracts log 2 nats, or one bit. The proof starts from\n its actual Born laws and uses the proved perfect-readout information bridge.\n"
+}

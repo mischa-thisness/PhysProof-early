@@ -1,0 +1,29 @@
+{
+  "final_source_sha256": "ac1fa526ba099ee60062737a8a2315f849129d70c323ebda9032d62e69b273ba",
+  "final_raw_log_sha256": "9b2ec285ad8efd0039d14093e5442bc9f12ea4123a4b99770824771ba04588e3",
+  "reviews": [
+    {
+      "path": "parent-review.json",
+      "sha256": "5cd5509c046a03581033bc738862395b54f576fea5f88d5d54d10ddd7f3ce1df",
+      "reviewer": "Codex parent",
+      "result": "PASS"
+    },
+    {
+      "path": "review-maximal.json",
+      "sha256": "92097e55e6f02814571462531ba9110ca39c21b62f5abbcfd79fd7df10cbb1da",
+      "reviewer": "Codex maximal_cut",
+      "result": "PASS"
+    },
+    {
+      "path": "review-loop.json",
+      "sha256": "ce279ef634182b8e83fc335c8bc0a98aca11d7b0f6d7ee8ae0ea095a626eedca",
+      "reviewer": "Codex loop_review",
+      "result": "PASS"
+    }
+  ],
+  "historical_attempt1_reviews": [
+    "parent-review-attempt1.json",
+    "review-loop-attempt1.json"
+  ],
+  "grade": "Independent full source review and observed author targeted build, with final header-only delta binding; no independent replay."
+}

@@ -1,0 +1,49 @@
+{
+  "reviewer": "Codex parent",
+  "observed_at": "2026-11-04T09:26:35.465803+00:00",
+  "source_sha256": "f2314aeea23fb209ecf96de7c9204471473fe669c7c0cdb8b6b75e53a467994e",
+  "lines": 117,
+  "grade": "Complete parent source review plus verification of existing targeted worker build receipt; no independent build/replay/external-kernel claim",
+  "result": "PASS",
+  "findings": [],
+  "scope": [
+    "Actual reduced mixed state pair with uniform Fin2 prior",
+    "Perfect explicit region readout Born laws imply weightedSuccess1, coordinate cq readout and entropy log2",
+    "Failure of actual region criterion implies equality of actual reduced matrices and MStates; constant classical outcome records yield zero for every finite-outcome POVM",
+    "FGH and FGK positive controls; actual7-site complementH/K zero control; eligibleFGH uninformativePOVM zero control",
+    "No optimizer, coherent recovery, QEC or genericallmeasurementssaturate claim"
+  ],
+  "public_exports": {
+    "definitions": 1,
+    "theorems": 2,
+    "checks": 3,
+    "pure_guards": 3,
+    "explicit_axiom_prints": 3,
+    "examples": 4
+  },
+  "validated_at": "2026-11-04T09:27:31.805357+00:00",
+  "build": {
+    "attempt": 1,
+    "exit_code": 0,
+    "jobs": 18410,
+    "own_compile": "12s",
+    "raw_sha256": "48997c09efd3ec58b59efaff136e5679d0958f120d995efcc94c07516c73eeef",
+    "raw_bytes": 2125543,
+    "source_snapshot_exact": true,
+    "sidecars_exit_zero": true,
+    "own_diagnostics": [],
+    "all3_guards_and_explicit_standard_trio": true,
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Targets.GridThreeBoxClusterRegionInformation"
+    ],
+    "identity": {
+      "PHYSPROOF_AGENT": "codex",
+      "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-information-2026-11-04",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1"
+    },
+    "unassigned_session": true
+  }
+}
