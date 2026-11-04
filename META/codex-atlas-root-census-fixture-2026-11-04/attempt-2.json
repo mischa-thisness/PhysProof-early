@@ -1,0 +1,24 @@
+[
+  {
+    "utc": "2026-11-04T11:07:10.198683+00:00",
+    "command": [
+      "python3",
+      "tests/test-root-module-lifecycle.py"
+    ],
+    "exit": 0,
+    "source_sha256": "13c2385390f3eb94d6271cfdea42b415a96e5485a56c41d920d37cdaf8e05c75",
+    "log": "attempt-2-affected.log",
+    "raw_log_sha256": "a515095f00086eaccdfaf9c47152fce734560bfa08236b96a0fea1ab6042bdb3"
+  },
+  {
+    "utc": "2026-11-04T11:07:32.968074+00:00",
+    "command": [
+      "make",
+      "test-session"
+    ],
+    "exit": 2,
+    "source_sha256": "13c2385390f3eb94d6271cfdea42b415a96e5485a56c41d920d37cdaf8e05c75",
+    "log": "attempt-2-session.log",
+    "raw_log_sha256": "9838b72691a1e5018950115b0301c2c805d4c057b1329c53afb71ac9c36e791e"
+  }
+]

@@ -1,0 +1,196 @@
+Session script audit: PASS — 385 scripts; 250 in the static lifecycle reference map
+Syntax and textual references only; no runtime, Lean build, LLM, network or publication verification
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 0.455s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.158s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.109s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.092s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.871s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.084s
+
+OK
+Briefing composed: 6995 bytes (6KB)
+Briefing composed: 7250 bytes (7KB)
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 2.674s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.783s
+
+OK
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.918s
+
+OK
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 4.806s
+
+OK
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.321s
+
+OK
+test_affirmative_followup_requires_evidence (__main__.ContinuityTests.test_affirmative_followup_requires_evidence) ... ok
+test_atomic_concurrent_distinct_records_both_survive (__main__.ContinuityTests.test_atomic_concurrent_distinct_records_both_survive) ... ok
+test_boolean_schema_version_is_not_version_one (__main__.ContinuityTests.test_boolean_schema_version_is_not_version_one) ... ok
+test_builder_does_not_read_through_symlinked_journal (__main__.ContinuityTests.test_builder_does_not_read_through_symlinked_journal) ... ok
+test_compatible_followups_do_not_conflict_merely_because_prose_differs (__main__.ContinuityTests.test_compatible_followups_do_not_conflict_merely_because_prose_differs) ... ok
+test_concurrent_same_id_has_exactly_one_winner (__main__.ContinuityTests.test_concurrent_same_id_has_exactly_one_winner) ... ok
+test_conflicting_capsules_are_visible_not_last_writer_wins (__main__.ContinuityTests.test_conflicting_capsules_are_visible_not_last_writer_wins) ... ok
+test_conflicting_followups_keep_decision_pending (__main__.ContinuityTests.test_conflicting_followups_keep_decision_pending) ... ok
+test_deleted_evidence_preserves_record_but_disables_resolution (__main__.ContinuityTests.test_deleted_evidence_preserves_record_but_disables_resolution) ... ok
+test_distinct_investigations_share_a_session_and_preserve_every_account (__main__.ContinuityTests.test_distinct_investigations_share_a_session_and_preserve_every_account) ... ok
+test_duplicate_id_rejects_without_overwrite (__main__.ContinuityTests.test_duplicate_id_rejects_without_overwrite) ... ok
+test_event_fallback_explicit_overrides_and_stable_retry (__main__.ContinuityTests.test_event_fallback_explicit_overrides_and_stable_retry) ... ok
+test_event_id_cannot_be_reused_in_another_session (__main__.ContinuityTests.test_event_id_cannot_be_reused_in_another_session) ... ok
+test_exact_event_selector_cannot_resolve_ambiguous_events (__main__.ContinuityTests.test_exact_event_selector_cannot_resolve_ambiguous_events) ... ok
+test_heartbeat_subject_key_normalizes_optional_prefix (__main__.ContinuityTests.test_heartbeat_subject_key_normalizes_optional_prefix) ... ok
+test_legacy_capsule_and_explicit_investigation_are_not_conflated (__main__.ContinuityTests.test_legacy_capsule_and_explicit_investigation_are_not_conflated) ... ok
+test_missing_authored_capsule_is_legacy_only_before_916 (__main__.ContinuityTests.test_missing_authored_capsule_is_legacy_only_before_916) ... ok
+test_new_archived_events_require_explicit_utc_timestamp (__main__.ContinuityTests.test_new_archived_events_require_explicit_utc_timestamp) ... ok
+test_overlapping_plural_scopes_cannot_hide_disagreement (__main__.ContinuityTests.test_overlapping_plural_scopes_cannot_hide_disagreement) ... ok
+test_report_preserves_original_event_payloads_exactly (__main__.ContinuityTests.test_report_preserves_original_event_payloads_exactly) ... ok
+test_scope_order_and_singular_plural_alias_do_not_create_disagreement (__main__.ContinuityTests.test_scope_order_and_singular_plural_alias_do_not_create_disagreement) ... ok
+test_shared_investigation_disagreement_is_flagged_across_authors (__main__.ContinuityTests.test_shared_investigation_disagreement_is_flagged_across_authors) ... ok
+test_symlink_record_directory_is_not_followed (__main__.ContinuityTests.test_symlink_record_directory_is_not_followed) ... ok
+test_unassigned_event_does_not_invent_session_from_title (__main__.ContinuityTests.test_unassigned_event_does_not_invent_session_from_title) ... ok
+test_unsafe_ids_paths_urls_and_symlinks_reject (__main__.ContinuityTests.test_unsafe_ids_paths_urls_and_symlinks_reject) ... ok
+test_unscoped_disagreement_stays_flagged_across_authors (__main__.ContinuityTests.test_unscoped_disagreement_stays_flagged_across_authors) ... ok
+test_valid_later_account_cannot_hide_missing_evidence_in_another_scope (__main__.ContinuityTests.test_valid_later_account_cannot_hide_missing_evidence_in_another_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.060s
+
+OK
+test_control_current_root_passes_and_keys_the_cache_on_it (__main__.AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it) ... ok
+test_current_root_with_incomplete_census_fails_before_cache_key (__main__.AtlasStageOneRootModule.test_current_root_with_incomplete_census_fails_before_cache_key) ... [atlas] refreshing incomplete or stale axiom census and pure-name list
+[atlas] axiom census refresh did not produce a current complete pair: head
+ok
+test_root_module_moves_the_inputs_sha (__main__.AtlasStageOneRootModule.test_root_module_moves_the_inputs_sha) ... ok
+test_unbuilt_root_edit_fails_stage_one_as_stale (__main__.AtlasStageOneRootModule.test_unbuilt_root_edit_fails_stage_one_as_stale) ... [atlas] STALE ilean: PhysProof.lean
+[atlas] 1 stale / 0 missing ileans — run scripts/lake-build.sh, or pass --allow-stale
+ok
+test_control_current_record_does_not_trigger (__main__.AutosyncTrigger.test_control_current_record_does_not_trigger) ... ok
+test_failed_identity_check_republishes (__main__.AutosyncTrigger.test_failed_identity_check_republishes) ... ok
+test_root_only_commit_triggers (__main__.AutosyncTrigger.test_root_only_commit_triggers) ... ok
+test_submodule_commit_still_triggers (__main__.AutosyncTrigger.test_submodule_commit_still_triggers) ... ok
+test_unknown_or_unreadable_record_triggers (__main__.AutosyncTrigger.test_unknown_or_unreadable_record_triggers) ... ok
+test_unreadable_head_gives_no_identity_verdict (__main__.AutosyncTrigger.test_unreadable_head_gives_no_identity_verdict) ... ok
+test_agrees_with_the_pill_derivation (__main__.BuildInputsNewerThan.test_agrees_with_the_pill_derivation) ... ok
+test_cli_lists_and_fails_closed (__main__.BuildInputsNewerThan.test_cli_lists_and_fails_closed) ... ok
+test_control_nothing_newer (__main__.BuildInputsNewerThan.test_control_nothing_newer) ... ok
+test_each_input_kind_is_seen_alone (__main__.BuildInputsNewerThan.test_each_input_kind_is_seen_alone) ... ok
+test_control_no_warning (__main__.CloseoutBuildGuard.test_control_no_warning) ... ok
+test_every_build_input_change_warns_and_names_it (__main__.CloseoutBuildGuard.test_every_build_input_change_warns_and_names_it) ... ok
+test_unanswerable_check_warns (__main__.CloseoutBuildGuard.test_unanswerable_check_warns) ... ok
+test_control_regenerates_as_clean (__main__.DocFreshnessGuard.test_control_regenerates_as_clean) ... ok
+test_no_build_input_change_regenerates_as_clean (__main__.DocFreshnessGuard.test_no_build_input_change_regenerates_as_clean) ... ok
+test_unanswerable_check_never_regenerates_as_clean (__main__.DocFreshnessGuard.test_unanswerable_check_never_regenerates_as_clean) ... ok
+test_dirty_flags (__main__.PushDashboardIdentity.test_dirty_flags) ... ok
+test_dirty_flags_are_unknown_when_git_fails (__main__.PushDashboardIdentity.test_dirty_flags_are_unknown_when_git_fails) ... ok
+test_record_carries_the_root_and_autosync_reads_it (__main__.PushDashboardIdentity.test_record_carries_the_root_and_autosync_reads_it) ... ok
+test_control_clean (__main__.SessionLibCheckLeanChanges.test_control_clean) ... ok
+test_every_build_input_is_a_change (__main__.SessionLibCheckLeanChanges.test_every_build_input_is_a_change) ... ok
+test_missing_stamp_and_unanswerable_check_assume_changes (__main__.SessionLibCheckLeanChanges.test_missing_stamp_and_unanswerable_check_assume_changes) ... ok
+test_control_cache_hit (__main__.StartSessionBuildCache.test_control_cache_hit) ... ok
+test_every_build_input_change_rebuilds (__main__.StartSessionBuildCache.test_every_build_input_change_rebuilds) ... ok
+test_control_not_behind (__main__.WatchdogBehindHead.test_control_not_behind) ... ok
+test_root_only_commit_is_behind (__main__.WatchdogBehindHead.test_root_only_commit_is_behind) ... ok
+test_submodule_commit_is_behind (__main__.WatchdogBehindHead.test_submodule_commit_is_behind) ... ok
+test_unknown_root_is_behind (__main__.WatchdogBehindHead.test_unknown_root_is_behind) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 3.226s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.032s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.162s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.137s
+
+OK
+test_cli_overrides_environment_attribution (__main__.EmissionIdentityTests.test_cli_overrides_environment_attribution) ... ok
+test_failed_transport_queue_retains_the_archived_identity (__main__.EmissionIdentityTests.test_failed_transport_queue_retains_the_archived_identity) ... ok
+test_offline_event_has_archive_and_explicit_session_fallback (__main__.EmissionIdentityTests.test_offline_event_has_archive_and_explicit_session_fallback) ... ok
+test_queue_horizon_handles_utc_and_legacy_local_timestamps (__main__.EmissionIdentityTests.test_queue_horizon_handles_utc_and_legacy_local_timestamps) ... ok
+test_unassigned_is_not_filled_from_message_or_clock (__main__.EmissionIdentityTests.test_unassigned_is_not_filled_from_message_or_clock) ... ok
+test_unsafe_session_is_rejected_without_escape (__main__.EmissionIdentityTests.test_unsafe_session_is_rejected_without_escape) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.451s
+
+OK
+test_caller_waits_for_sync_acknowledgement (__main__.HeartbeatPublicationTests.test_caller_waits_for_sync_acknowledgement) ... ok
+test_missing_sync_script_is_explicit_failure_with_local_entry (__main__.HeartbeatPublicationTests.test_missing_sync_script_is_explicit_failure_with_local_entry) ... ok
+test_named_label_is_extracted_before_sync (__main__.HeartbeatPublicationTests.test_named_label_is_extracted_before_sync) ... ok
+test_sync_failure_is_awaited_and_propagated_without_losing_entry (__main__.HeartbeatPublicationTests.test_sync_failure_is_awaited_and_propagated_without_losing_entry) ... ok
+test_zero_exit_without_acknowledgement_is_not_publication_success (__main__.HeartbeatPublicationTests.test_zero_exit_without_acknowledgement_is_not_publication_success) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.752s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.071s
+
+OK
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.056s
+
+OK
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.119s
+
+OK
+evalmachine.<anonymous>:135
+  html += '<div class="journal-panel research-journal" role="region" aria-label="Research journal">'
+  ^
+
+ReferenceError: scResearchContext is not defined
+    at Object.renderLiveView (evalmachine.<anonymous>:135:3)
+    at Object.live (file:///home/mischa/projects/PhysProof-worktrees/codex-atlas-root-census-fixture-2026-11-04/tests/session-vitals-ui.mjs:45:22)
+    at file:///home/mischa/projects/PhysProof-worktrees/codex-atlas-root-census-fixture-2026-11-04/tests/session-vitals-ui.mjs:59:39
+    at check (file:///home/mischa/projects/PhysProof-worktrees/codex-atlas-root-census-fixture-2026-11-04/tests/session-vitals-ui.mjs:51:28)
+    at file:///home/mischa/projects/PhysProof-worktrees/codex-atlas-root-census-fixture-2026-11-04/tests/session-vitals-ui.mjs:58:1
+
+Node.js v26.12.1
+make: *** [Makefile:718: test-session] Error 1

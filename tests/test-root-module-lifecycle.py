@@ -552,25 +552,46 @@ class PushDashboardIdentity(unittest.TestCase):
 # ── 7. build-proof-atlas.py stage 1 ────────────────────────────────────────
 class AtlasStageOneRootModule(unittest.TestCase):
     atlas = load("_rml_atlas", "build-proof-atlas.py")
+    census = load("_rml_census", "axiom-closure-census.py")
 
-    def stage1(self, root_ilean_t):
+    def stage1(self, root_ilean_t, *, complete=True):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
+            ilean_root = root / ".lake/build/lib/lean"
             stamp(root / "PhysProof/A.lean", 10)
-            stamp(root / "PhysProof/A.ilean", 11)
+            stamp(ilean_root / "PhysProof/A.ilean", 11)
             stamp(root / "PhysProof.lean", 10)
-            stamp(root / "PhysProof.ilean", root_ilean_t)
+            stamp(ilean_root / "PhysProof.ilean", root_ilean_t)
             stamp(root / ".decl-index.json", 12, "{}")
-            census = SimpleNamespace(lean_max_mtime=lambda: 10, load_cache=lambda: {}, load_pure=lambda: {},
-                                     cache_pair_usable=lambda *a: True)
+            # Supply synthetic inputs to the real strict census evaluator, not
+            # an unconditional current verdict or the obsolete cache-only API.
+            binding = {"complete": True, "errors": [], "source": {"files": {
+                "PhysProof.lean": "root", "PhysProof/A.lean": "module"}}}
+            census = {"query_scope": self.census.QUERY_SCOPE,
+                      "generated": "2026-11-04T00:00:00Z", "lean_max_mtime": 10,
+                      "olean_max_mtime": 11, "scanned": 1, "pure": 1, "impure_count": 0,
+                      "impure": {}, "carriers": {},
+                      "module_totals": {"PhysProof.A": {"pure": 1, "impure": 0}},
+                      "binding": binding, "binding_sha256": self.census.binding_digest(binding),
+                      "coverage": {"complete": complete, "query_scope": self.census.QUERY_SCOPE,
+                                   "modules": ["PhysProof", "PhysProof.A"], "declarations": 1}}
+            pure = {"query_scope": self.census.QUERY_SCOPE, "lean_max_mtime": 10,
+                    "pure_names": ["PhysProof.a"], "pure_modules": {"PhysProof.a": "PhysProof.A"},
+                    "binding_sha256": census["binding_sha256"]}
+            census["census_id"] = pure["census_id"] = self.census.pair_id(census, pure)
             run = lambda cmd, **kw: SimpleNamespace(returncode=0, stdout="head", stderr="")  # noqa: E731
             sha = Mock(return_value="sha")
             a = SimpleNamespace(args=SimpleNamespace(modules_prefix=["PhysProof.A"], allow_stale=False,
                                                      out=str(root / "out"), force=False, stars=2),
                                 report={}, timer=SimpleNamespace(stage=lambda x: None))
-            with patch.object(self.atlas, "ROOT", str(root)), patch.object(self.atlas, "ILEAN_ROOT", str(root)), \
+            with patch.object(self.atlas, "ROOT", str(root)), \
+                    patch.object(self.atlas, "ILEAN_ROOT", str(ilean_root)), \
                     patch.object(self.atlas, "lean_files", return_value=["PhysProof/A.lean"]), \
-                    patch.object(self.atlas, "import_script", return_value=census), \
+                    patch.object(self.atlas, "import_script", return_value=self.census), \
+                    patch.object(self.census, "lean_max_mtime", return_value=10), \
+                    patch.object(self.census, "load_cache", return_value=census), \
+                    patch.object(self.census, "load_pure", return_value=pure), \
+                    patch.object(self.census, "capture_binding", return_value=binding), \
                     patch.object(self.atlas, "compute_inputs_sha", sha), \
                     patch.object(self.atlas.subprocess, "run", side_effect=run):
                 code = 0
@@ -584,14 +605,30 @@ class AtlasStageOneRootModule(unittest.TestCase):
         code, a, sha = self.stage1(11)
         self.assertEqual(code, 0)
         self.assertEqual(a.report["stage1"]["staleIleans"], [])
+        self.assertEqual(a.report["stage1"]["censusStatus"], "current")
+        self.assertTrue(a.census_current)
+        self.assertEqual(a.census_pair_sha256, a.report["stage1"]["censusPairSha256"])
         self.assertEqual(a.files, ["PhysProof/A.lean"])  # stage 2 still parses modules only
         self.assertEqual(sha.call_args.args[0], ["PhysProof.lean", "PhysProof/A.lean"])
 
     def test_unbuilt_root_edit_fails_stage_one_as_stale(self):
         # Checked even under a --modules-prefix that does not select the root.
-        code, a, _ = self.stage1(9)
+        code, a, sha = self.stage1(9)
         self.assertEqual(code, 3)
         self.assertEqual(a.report["stage1"]["staleIleans"], ["PhysProof.lean"])
+        self.assertFalse(a.census_current)
+        sha.assert_not_called()
+
+    def test_current_root_with_incomplete_census_fails_before_cache_key(self):
+        code, a, sha = self.stage1(11, complete=False)
+        self.assertEqual(code, 1)
+        self.assertEqual(a.report["stage1"]["staleIleans"], [])
+        self.assertEqual(a.report["stage1"]["censusStatus"], "unverified")
+        self.assertIn("incomplete compiled declaration/module coverage",
+                      a.report["stage1"]["censusReasons"])
+        self.assertFalse(a.census_current)
+        self.assertFalse(hasattr(a, "census_pair_sha256"))
+        sha.assert_not_called()
 
     def test_root_module_moves_the_inputs_sha(self):
         with tempfile.TemporaryDirectory() as td:

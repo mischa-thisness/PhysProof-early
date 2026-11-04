@@ -1,0 +1,96 @@
+{
+  "reviewer": "Codex half_cut",
+  "utc": "2026-11-04T11:09:25.428138+00:00",
+  "verdict": "PASS",
+  "findings": [],
+  "source": {
+    "path": "tests/test-root-module-lifecycle.py",
+    "sha256": "13c2385390f3eb94d6271cfdea42b415a96e5485a56c41d920d37cdaf8e05c75",
+    "bytes": 31954,
+    "snapshot2_exact": true
+  },
+  "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "observed_author_tests": [
+    {
+      "utc": "2026-11-04T11:06:43.000283+00:00",
+      "command": [
+        "python3",
+        "tests/test-root-module-lifecycle.py"
+      ],
+      "exit": 1,
+      "source_sha256": "a608410e91b844b5bc67071c362c921d9378f7772eca69d203d165fb88f745f0",
+      "raw_log_sha256": "0767de1cbd59a2447628534297cfa12d5821ecb35a264254ff5f8f49bf8ba069"
+    },
+    {
+      "utc": "2026-11-04T11:07:10.198683+00:00",
+      "command": [
+        "python3",
+        "tests/test-root-module-lifecycle.py"
+      ],
+      "exit": 0,
+      "source_sha256": "13c2385390f3eb94d6271cfdea42b415a96e5485a56c41d920d37cdaf8e05c75",
+      "log": "attempt-2-affected.log",
+      "raw_log_sha256": "a515095f00086eaccdfaf9c47152fce734560bfa08236b96a0fea1ab6042bdb3"
+    },
+    {
+      "utc": "2026-11-04T11:07:32.968074+00:00",
+      "command": [
+        "make",
+        "test-session"
+      ],
+      "exit": 2,
+      "source_sha256": "13c2385390f3eb94d6271cfdea42b415a96e5485a56c41d920d37cdaf8e05c75",
+      "log": "attempt-2-session.log",
+      "raw_log_sha256": "9838b72691a1e5018950115b0301c2c805d4c057b1329c53afb71ac9c36e791e"
+    }
+  ],
+  "baseline_failure": {
+    "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+    "utc": "2026-11-04T11:06:00.208924+00:00",
+    "command": [
+      "python3",
+      "tests/test-root-module-lifecycle.py",
+      "AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it"
+    ],
+    "exit": 1,
+    "log_sha256": "077b5688e0571c39a629fb2bad9b8f2027e334640dff573002d1b9d3b8932442"
+  },
+  "pins_verified": [
+    {
+      "path": "tests/test-root-module-lifecycle.py",
+      "sha256": "add6ac8e715e2d094693edc12b004bfcbd94f5d3f32f3ccc1ea6718620240a30"
+    },
+    {
+      "path": "scripts/build-proof-atlas.py",
+      "sha256": "a44e5687e9e1e273b9f6b8451c83a1e98a612af6e83c46e36108c1c780419587"
+    },
+    {
+      "path": "scripts/axiom-closure-census.py",
+      "sha256": "a655b9794975e6a8a77d9d25b4e2dd022ab4c80f6a0e611d4ae7b2ab856855c3"
+    },
+    {
+      "path": "scripts/_honesty_binding.py",
+      "sha256": "c4f532757b9207b5a46d5ef8f2031d0c67c044e55583eedb3c777a5db184f749"
+    },
+    {
+      "path": "tests/test-axiom-census-cache.py",
+      "sha256": "bf206664052ccff2ca8b4e34ec52d2ed21865a201b1fc14d711207523a550fd1"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "85a693fda5a949719f6917ce4266dfcf1ac4aad9b0e790e272a18c6e69656770"
+    }
+  ],
+  "manual_hashes_verified": 12,
+  "source_review": [
+    "Read complete changed AtlasStageOneRootModule class and whole baseline-to-final diff plus initial-to-final single-variable repair.",
+    "Actual strict_census_status delegates to real census_status/content_pair_reasons; fixture patches synthetic input loading and current binding, not acceptance verdict.",
+    "Synthetic census/pure schemas carry matching exact digest/pair ID, finite module coverage and declaration accounting; real current checks and actual temporary .ilean paths are exercised.",
+    "Success requires current status, pair token and root-inclusive cache inputs; stale root fails3 before cache computation; incomplete coverage fails1 with explicit reason, no current token and no cache key.",
+    "Only test code changed; production census/Atlas runtime and other pinned dependencies equal exact release bytes."
+  ],
+  "attempt_boundaries": "Baseline old fixture failure retained. Attempt1 entire affected suite failed due new assertion variable NameError despite Atlas checks otherwise passing. Attempt2 affected32 suite passes. Broader make test-session exits2 later at unchanged session-vitals-ui scResearchContext undefined; not an aggregate pass.",
+  "evidence_grade": "Independent focused source/delta review plus observed author local test outputs/receipts, not reviewer execution, Lean compilation, integration, or publication.",
+  "reviewer_test_suite_execution": false,
+  "reviewer_repository_writes": false
+}

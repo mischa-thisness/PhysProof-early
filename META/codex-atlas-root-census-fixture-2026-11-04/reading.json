@@ -1,0 +1,86 @@
+{
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "OPERATIONS.md",
+      "sha256": "6f26a9bb5f98d4322a1803c3803624e3bdf15ab3acefc00d87bbed1fda5c654b",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/SESSION-PROTOCOL.md",
+      "sha256": "40a3d4aa4daf048f0b0e33b1e42d54bf75778f7839a958a980771b2d51beefa1",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/LAND-CRITERIA.md",
+      "sha256": "53276c0d5627185993e10705b825df34fad82feeab3bdc716551af8ebcbbffb5",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/NEXT-LOOP-INSTRUCTIONS.md",
+      "sha256": "65c7f03d8de5f8e0c05124820cc42a557a630d763dc815100f2e50dbdc21cc5a",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+      "sha256": "1703465495f48e991a5f2cb8246694594cc0d80a2c50a079092d02b967abe25a",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/BRIEFING-SYSTEM.md",
+      "sha256": "51044a21e6af5857bf532ac29d4f44f0c44a1ebc55160da8aff5c6ffceed0640",
+      "matches_canonical_read_copy": true
+    },
+    {
+      "path": "docs/DOCUMENTATION-CONTRACT.md",
+      "sha256": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4",
+      "matches_canonical_read_copy": true
+    }
+  ],
+  "reading": "All12 hashes match the manuals fully read earlier in this continuous worker session. No fresh complete-reread claim. Current census production/test source read before fixture work.",
+  "transcript_verification": "unverified (Codex transcript mechanism unavailable)",
+  "extra_read": [
+    "docs/STATEMENT-REPAIRS.md",
+    "docs/statement-repairs.json",
+    "docs/AUTONOMOUS-GOVERNANCE.md"
+  ],
+  "route": "python3 scripts/mandatory_docs.py --path tests/test-root-module-lifecycle.py --json (core4); all prior12 operational manuals additionally revalidated unchanged",
+  "extra_read_hashes": [
+    {
+      "path": "docs/STATEMENT-REPAIRS.md",
+      "sha256": "8d53ddaaaa67f5e38a9231b7bef0a0d5f02a4f25af7036989ccecc8ef28d9f01"
+    },
+    {
+      "path": "docs/statement-repairs.json",
+      "sha256": "0c5b0d032d11ecc96cf74d1e367af3c6688493667fd5fa66266829e61a3a2e89"
+    },
+    {
+      "path": "docs/AUTONOMOUS-GOVERNANCE.md",
+      "sha256": "3524b0566fc83653f6fe23b8900d31352edf4aa573b667397db34d04d12b8a06"
+    }
+  ]
+}

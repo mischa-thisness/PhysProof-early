@@ -1,0 +1,17 @@
+test_control_current_root_passes_and_keys_the_cache_on_it (__main__.AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it) ... [atlas] refreshing incomplete or stale axiom census and pure-name list
+[atlas] axiom census refresh did not produce a current complete pair: head
+FAIL
+
+======================================================================
+FAIL: test_control_current_root_passes_and_keys_the_cache_on_it (__main__.AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/PhysProof-worktrees/codex-atlas-root-census-fixture-2026-11-04/tests/test-root-module-lifecycle.py", line 585, in test_control_current_root_passes_and_keys_the_cache_on_it
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
