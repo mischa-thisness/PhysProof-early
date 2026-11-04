@@ -1,0 +1,31 @@
+{
+  "attempt": 2,
+  "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-readout-2026-11-04",
+  "base": "ea6c1afa86eaf05df0d912ceb61c0b9de072c59d",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Targets.GridThreeBoxClusterReadout"
+  ],
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-readout-2026-11-04",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "PHYSPROOF_SESSION_ID": "unset",
+  "started_utc": "2026-11-04T07:33:58.670032+00:00",
+  "finished_utc": "2026-11-04T07:34:07.683844+00:00",
+  "elapsed_seconds": 9.014,
+  "exit_code": 1,
+  "sources": {
+    "target": {
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "snapshot": "source-attempt-2.target.lean.txt",
+      "sha256": "a6e39480287c592761a739dc5d0956479117050c00f6543cd713c7416fe03c1b"
+    }
+  },
+  "raw_log": "build-attempt-2.log",
+  "raw_log_sha256": "7d299a4dff800d3f26842b151152306bed707186547af0b8e1652748434d5ebe",
+  "raw_log_bytes": 2118876
+}
