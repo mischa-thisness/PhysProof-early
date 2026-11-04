@@ -33,6 +33,8 @@ function harness(changes = {}, options = {}) {
     refreshLiveActivity() {}, scCaptureReading() {}, scMergeEvents: x => x, scAttributeEvents: x => x, scFilterEvents: () => [],
     feedLensOf: () => 'all', rebuildTargetFileMaps() {}, renderTelemetryHeader: () => '', renderProgressSummary: () => '', renderRoadmapSummary: () => '',
     scControls: () => '', renderLiveSubnavHtml: () => '', scContextPanel: () => '', renderSvgGallery: () => '', renderProjectArt: () => '',
+    scResearchContext: () => '', scResearchReflectionStatus: () => '',
+    scFilterHeartbeats: () => [], heartbeatsData: null,
     _ensureFullSessionIndex() {}, scSessionAllowed: () => false, ppFeedLensPills: () => '', renderInverterWidget: () => '', renderSysmetricsWidget: () => '',
     scRenderEventGroups: () => '', ppThreadKey() {}, renderHeartbeatsPanel: () => '', ensureHeartbeats() {}, scRestoreReading() {}, scEnsureContinuity() {},
   });

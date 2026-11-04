@@ -1,0 +1,100 @@
+{
+  "status": "READ-ONLY DIAGNOSIS; no claim, edits or tests",
+  "utc": "2026-11-04T11:11:52.719098+00:00",
+  "reviewer": "Codex half_cut",
+  "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "compared_commit": "bf3217fbe3debd28af2343ecbc4cab3b6c92ebe2",
+  "pins": [
+    {
+      "path": "tests/session-vitals-ui.mjs",
+      "baseline_sha256": "9d5b9cbc673b78b37faff0b2134c196ff965d7e18248e67aceca8ba8969eac8a",
+      "current_commit_sha256": "9d5b9cbc673b78b37faff0b2134c196ff965d7e18248e67aceca8ba8969eac8a",
+      "working_sha256": "9d5b9cbc673b78b37faff0b2134c196ff965d7e18248e67aceca8ba8969eac8a",
+      "all_equal": true
+    },
+    {
+      "path": "dashboard/src/html/client-app.js",
+      "baseline_sha256": "bcf09b0a5cedb683c7bde6065e0e04fb297fbc8d969c3298605f8f7bf6c797c7",
+      "current_commit_sha256": "bcf09b0a5cedb683c7bde6065e0e04fb297fbc8d969c3298605f8f7bf6c797c7",
+      "working_sha256": "bcf09b0a5cedb683c7bde6065e0e04fb297fbc8d969c3298605f8f7bf6c797c7",
+      "all_equal": true
+    },
+    {
+      "path": "dashboard/src/html/session-continuity.js",
+      "baseline_sha256": "5dd8466f70ba1d1ce22aacb8c397584a059268dc613aa63f3361376f6cdf0c2f",
+      "current_commit_sha256": "5dd8466f70ba1d1ce22aacb8c397584a059268dc613aa63f3361376f6cdf0c2f",
+      "working_sha256": "5dd8466f70ba1d1ce22aacb8c397584a059268dc613aa63f3361376f6cdf0c2f",
+      "all_equal": true
+    },
+    {
+      "path": "scripts/dashboard-freshness/render_header.mjs",
+      "baseline_sha256": "ada193bbf8ebb6169df2c0c3f4ab8b77bef43df4f3f2a85871c6f7516dd54cd4",
+      "current_commit_sha256": "ada193bbf8ebb6169df2c0c3f4ab8b77bef43df4f3f2a85871c6f7516dd54cd4",
+      "working_sha256": "ada193bbf8ebb6169df2c0c3f4ab8b77bef43df4f3f2a85871c6f7516dd54cd4",
+      "all_equal": true
+    }
+  ],
+  "cause": "The test parses the complete CLIENT_APP_JS but executes only nine selected functions in an isolated vm context. The current real renderLiveView calls research-journal helpers not provided by the old harness. Production imports SESSION_CONTINUITY_JS and interpolates it into CLIENT_APP_JS, where scResearchContext is defined; this is not evidence of a missing production symbol.",
+  "source_references": [
+    {
+      "path": "tests/session-vitals-ui.mjs",
+      "lines": [
+        27,
+        40
+      ],
+      "meaning": "Fixture vm globals and selected-function extraction omit the research helpers/data."
+    },
+    {
+      "path": "dashboard/src/html/client-app.js",
+      "lines": [
+        33,
+        53
+      ],
+      "meaning": "Real session-continuity template imported and interpolated."
+    },
+    {
+      "path": "dashboard/src/html/client-app.js",
+      "lines": [
+        15445,
+        15446
+      ],
+      "meaning": "Real Live view calls scResearchContext and scResearchReflectionStatus."
+    },
+    {
+      "path": "dashboard/src/html/client-app.js",
+      "lines": [
+        15466,
+        15466
+      ],
+      "meaning": "Real Live view also reads heartbeatsData and calls scFilterHeartbeats."
+    },
+    {
+      "path": "dashboard/src/html/session-continuity.js",
+      "lines": [
+        448,
+        453
+      ],
+      "meaning": "Actual production definitions of context and reflection-status renderers."
+    },
+    {
+      "path": "scripts/dashboard-freshness/render_header.mjs",
+      "lines": [
+        209,
+        210
+      ],
+      "meaning": "Existing isolated Live status harness already provides these unrelated-panel stubs."
+    }
+  ],
+  "minimal_proposed_scope": [
+    "tests/session-vitals-ui.mjs",
+    "own META only if parent creates isolated claim"
+  ],
+  "minimal_repair": "Extend existing unrelated-panel fixture stubs with scResearchContext:()=>\"\", scResearchReflectionStatus:()=>\"\", scFilterHeartbeats:()=>[], and heartbeatsData:null (or explicit empty entries). The last data binding is needed even when the filtering function is stubbed because arguments are evaluated first. Preserve extraction/execution of real renderLiveView and all vitals/state/ticker functions, fixed-clock data and every existing assertion.",
+  "why_not_production": "No changed runtime contract or missing bundled definition found. Do not remove production research panels, catch ReferenceError, weaken vitals checks, skip renderer execution, or return unconditional passing HTML.",
+  "expected_validation_if_claimed": [
+    "Run unchanged vitals assertions through actual renderLiveView with unrelated panels stubbed; no result is claimed by this diagnosis.",
+    "Run complete aggregate test-session to identify the next boundary honestly; earlier Atlas fix must be integrated/used if expecting aggregate to pass that stage.",
+    "No Lean build necessary for this JS fixture-only repair."
+  ],
+  "limits": "Static dependency tracing only; no test execution and no claim that these four fixture globals are an empirically verified complete repair. Other branches are intentionally excluded by existing scFilterEvents empty and scSessionAllowed false fixtures."
+}

@@ -1,0 +1,12 @@
+evalmachine.<anonymous>:135
+  html += '<div class="journal-panel research-journal" role="region" aria-label="Research journal">'
+  ^
+
+ReferenceError: scResearchContext is not defined
+    at Object.renderLiveView (evalmachine.<anonymous>:135:3)
+    at Object.live (file:///home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04/tests/session-vitals-ui.mjs:45:22)
+    at file:///home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04/tests/session-vitals-ui.mjs:59:39
+    at check (file:///home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04/tests/session-vitals-ui.mjs:51:28)
+    at file:///home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04/tests/session-vitals-ui.mjs:58:1
+
+Node.js v26.12.1

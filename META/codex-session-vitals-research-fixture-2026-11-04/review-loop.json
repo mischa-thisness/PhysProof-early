@@ -1,0 +1,110 @@
+{
+  "reviewer": "Codex loop_review",
+  "observed_at_utc": "2026-11-04T11:21:18.356577+00:00",
+  "status": "PASS, no actionable source findings",
+  "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+  "snapshot_exact": true,
+  "only_inserted_two_VM_context_lines": true,
+  "existing_15_checks_and_renderer_extraction_byte_unchanged": true,
+  "pin_mismatches": [],
+  "source_review": "Four newly referenced research-panel globals receive inert values in the isolated vitals test context; actual renderLiveView and vitals logic remain extracted from production and all timing/assertion cases are unchanged. Production research-panel behavior itself is outside this focused fixture.",
+  "baseline": {
+    "command": [
+      "node",
+      "tests/session-vitals-ui.mjs"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04",
+    "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+    "started_utc": "2026-11-04T11:19:30.342593+00:00",
+    "finished_utc": "2026-11-04T11:19:30.444881+00:00",
+    "exit_code": 1,
+    "source_sha256": "9d5b9cbc673b78b37faff0b2134c196ff965d7e18248e67aceca8ba8969eac8a",
+    "log_sha256": "888095c400cb38fee968e4e945d06055dd8d95af3173824d571cbd44b6a43f10",
+    "log_size": 839,
+    "environment": {
+      "PHYSPROOF_AGENT": "codex",
+      "PHYSPROOF_INVESTIGATION_ID": "codex-session-vitals-research-fixture-2026-11-04",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PHYSPROOF_SESSION_ID": null
+    }
+  },
+  "attempt": {
+    "tests": [
+      {
+        "name": "focused",
+        "command": [
+          "node",
+          "tests/session-vitals-ui.mjs"
+        ],
+        "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04",
+        "started_utc": "2026-11-04T11:20:02.183502+00:00",
+        "finished_utc": "2026-11-04T11:20:02.437733+00:00",
+        "exit_code": 0,
+        "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+        "log_sha256": "5fea0ade6181e32c19711a0d7cf9bc651f03ac71c3ede0dc7f95cc78f47b8c73",
+        "log_size": 1591
+      },
+      {
+        "name": "syntax",
+        "command": [
+          "node",
+          "--check",
+          "tests/session-vitals-ui.mjs"
+        ],
+        "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04",
+        "started_utc": "2026-11-04T11:20:02.437813+00:00",
+        "finished_utc": "2026-11-04T11:20:02.454794+00:00",
+        "exit_code": 0,
+        "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_size": 0
+      },
+      {
+        "name": "continuity-smoke",
+        "command": [
+          "node",
+          "tests/session-continuity-rendering.js"
+        ],
+        "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04",
+        "started_utc": "2026-11-04T11:20:02.454829+00:00",
+        "finished_utc": "2026-11-04T11:20:02.488094+00:00",
+        "exit_code": 0,
+        "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+        "log_sha256": "01ad04da5d55d8b8d014e8b1d732affbc9f4afe0fea268477b027c32caac922d",
+        "log_size": 153
+      }
+    ],
+    "environment": {
+      "PHYSPROOF_AGENT": "codex",
+      "PHYSPROOF_INVESTIGATION_ID": "codex-session-vitals-research-fixture-2026-11-04",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PHYSPROOF_SESSION_ID": null
+    }
+  },
+  "logs_verified": [
+    {
+      "name": "focused",
+      "hash": "5fea0ade6181e32c19711a0d7cf9bc651f03ac71c3ede0dc7f95cc78f47b8c73",
+      "matches_receipt": true,
+      "exit": "0"
+    },
+    {
+      "name": "syntax",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_receipt": true,
+      "exit": "0"
+    },
+    {
+      "name": "continuity-smoke",
+      "hash": "01ad04da5d55d8b8d014e8b1d732affbc9f4afe0fea268477b027c32caac922d",
+      "matches_receipt": true,
+      "exit": "0"
+    }
+  ],
+  "warning": "Existing MODULE_TYPELESS_PACKAGE_JSON emitted in focused run, retained; not a zero-warning claim.",
+  "scope": "Focused15, syntax and separate continuity-rendering smoke pass observed. No aggregate test-session rerun/pass, no production edits, no reviewer tests/builds/project writes."
+}

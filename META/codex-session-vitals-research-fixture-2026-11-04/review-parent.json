@@ -1,0 +1,62 @@
+{
+  "reviewer": "Codex parent",
+  "status": "PASS",
+  "utc": "2026-11-04T11:21:01.179134+00:00",
+  "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+  "change": "Only two VM-context lines supplying four unrelated research-panel globals; removing exact added bytes restores entire baseline.",
+  "review": "Full original test read, diff reviewed, actual production helper definitions and established render_header harness pattern inspected. All fifteen assertions and extracted real renderer/vitals/ticker functions unchanged.",
+  "pins_verified": 6,
+  "tests": [
+    {
+      "name": "focused",
+      "command": [
+        "node",
+        "tests/session-vitals-ui.mjs"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04",
+      "started_utc": "2026-11-04T11:20:02.183502+00:00",
+      "finished_utc": "2026-11-04T11:20:02.437733+00:00",
+      "exit_code": 0,
+      "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+      "log_sha256": "5fea0ade6181e32c19711a0d7cf9bc651f03ac71c3ede0dc7f95cc78f47b8c73",
+      "log_size": 1591
+    },
+    {
+      "name": "syntax",
+      "command": [
+        "node",
+        "--check",
+        "tests/session-vitals-ui.mjs"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04",
+      "started_utc": "2026-11-04T11:20:02.437813+00:00",
+      "finished_utc": "2026-11-04T11:20:02.454794+00:00",
+      "exit_code": 0,
+      "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_size": 0
+    },
+    {
+      "name": "continuity-smoke",
+      "command": [
+        "node",
+        "tests/session-continuity-rendering.js"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04",
+      "started_utc": "2026-11-04T11:20:02.454829+00:00",
+      "finished_utc": "2026-11-04T11:20:02.488094+00:00",
+      "exit_code": 0,
+      "source_sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+      "log_sha256": "01ad04da5d55d8b8d014e8b1d732affbc9f4afe0fea268477b027c32caac922d",
+      "log_size": 153
+    }
+  ],
+  "baseline_failure_retained": true,
+  "aggregate_rerun": false,
+  "reason_no_aggregate": "This freshorigin5e0 base still contains known earlier Atlas fixture failure; integration aggregate remains separate.",
+  "limitations": [
+    "Existing MODULE_TYPELESS_PACKAGE_JSON warning retained, not suppressed.",
+    "Synthetic renderer fixture and existing continuity smoke, no deployment/public readback claim.",
+    "No additional reviewer test execution."
+  ]
+}
