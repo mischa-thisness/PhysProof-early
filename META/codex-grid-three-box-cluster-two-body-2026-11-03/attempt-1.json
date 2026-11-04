@@ -1,0 +1,37 @@
+{
+  "attempt": 1,
+  "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-two-body-2026-11-03",
+  "base": "a9970749a25249fbaf92407f886d098ea8580664",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.Quantum.GridVariational",
+    "PhysProof.Targets.GridThreeBoxClusterTwoBody"
+  ],
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-two-body-2026-11-03",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "PHYSPROOF_SESSION_ID": "unset",
+  "started_utc": "2026-11-04T06:11:10.965552+00:00",
+  "finished_utc": "2026-11-04T06:11:21.543586+00:00",
+  "elapsed_seconds": 10.578,
+  "exit_code": 1,
+  "sources": {
+    "physics": {
+      "path": "PhysProof/Physics/Quantum/GridVariational.lean",
+      "snapshot": "source-attempt-1.physics.lean.txt",
+      "sha256": "a810cc4f928f99c1e320231061ed788d59d788c83ae026c2dd81099f6c494ba0"
+    },
+    "target": {
+      "path": "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+      "snapshot": "source-attempt-1.target.lean.txt",
+      "sha256": "230c5e5d7f39acf2f77b5aa96eb8bfff6c98bc4f884a2adaf2b082ebdf3463e3"
+    }
+  },
+  "raw_log": "build-attempt-1.log",
+  "raw_log_sha256": "37295d1e97a3efb2f7114ba226d774412019f4fd9ce82786bd9bd1c28a06d8fb",
+  "raw_log_bytes": 2105135
+}

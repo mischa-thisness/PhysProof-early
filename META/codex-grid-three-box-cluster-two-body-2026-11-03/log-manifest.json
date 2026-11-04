@@ -1,0 +1,80 @@
+{
+  "format": "lossless gzip, deterministic mtime zero; complete raw bytes retained by roundtrip",
+  "logs": [
+    {
+      "attempt": 1,
+      "raw_file": "build-attempt-1.log",
+      "stored_file": "build-attempt-1.log.gz",
+      "raw_sha256": "37295d1e97a3efb2f7114ba226d774412019f4fd9ce82786bd9bd1c28a06d8fb",
+      "raw_bytes": 2105135,
+      "stored_sha256": "3a5a59acbd15cc7679a28da3aacb7045eaeeefca2c9cc0d0fcc22075184ed77a",
+      "stored_bytes": 210611,
+      "roundtrip_verified": true,
+      "raw_trailing_whitespace_lines": 17,
+      "exit_code": 1,
+      "own_diagnostic_lines": [
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "error: PhysProof/Physics/Quantum/GridVariational.lean:106:64: Application type mismatch: The argument"
+      ]
+    },
+    {
+      "attempt": 2,
+      "raw_file": "build-attempt-2.log",
+      "stored_file": "build-attempt-2.log.gz",
+      "raw_sha256": "113455b18ccb372f14bb7737a7a3f62a0d7166f708e7aa4866e1413fd3de63c0",
+      "raw_bytes": 2112668,
+      "stored_sha256": "7fbc897974929f2dbbd091f48ab1af019ae9445c410c07f894de84a73158b314",
+      "stored_bytes": 211369,
+      "roundtrip_verified": true,
+      "raw_trailing_whitespace_lines": 17,
+      "exit_code": 1,
+      "own_diagnostic_lines": [
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean:108:44: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean:108:67: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "warning: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:75:13: Variable name `i` is not explicitly referenced.",
+        "warning: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:76:21: Variable name `i` is not explicitly referenced.",
+        "error: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:94:25: typeclass instance problem is stuck"
+      ]
+    },
+    {
+      "attempt": 3,
+      "raw_file": "build-attempt-3.log",
+      "stored_file": "build-attempt-3.log.gz",
+      "raw_sha256": "5914b7416e570f918b3aae962a0c50cc70a894b7ffb36832df0bf04fd954d56e",
+      "raw_bytes": 2111824,
+      "stored_sha256": "fafd2d497f4f7e62dea8a2360e2f83a2719525e7fb97261cc6f907fed8565753",
+      "stored_bytes": 211007,
+      "roundtrip_verified": true,
+      "raw_trailing_whitespace_lines": 17,
+      "exit_code": 0,
+      "own_diagnostic_lines": [
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean:108:44: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean:108:67: This simp argument is unused:",
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "warning: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:110:10: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:110:33: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:111:10: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:111:33: This simp argument is unused:"
+      ]
+    },
+    {
+      "attempt": 4,
+      "raw_file": "build-attempt-4.log",
+      "stored_file": "build-attempt-4.log.gz",
+      "raw_sha256": "14df6c057e44d7f4bdd32edf7bdb0994ccc46ec726dd943b1b702ad38754659f",
+      "raw_bytes": 2110776,
+      "stored_sha256": "65b40bd7e708ed7f5b97ccf725a008bf0ecd65c2b22aa65c3d375ee85a7244cd",
+      "stored_bytes": 210776,
+      "roundtrip_verified": true,
+      "raw_trailing_whitespace_lines": 17,
+      "exit_code": 0,
+      "own_diagnostic_lines": [
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+      ]
+    }
+  ]
+}

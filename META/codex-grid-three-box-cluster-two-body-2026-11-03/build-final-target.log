@@ -1,0 +1,53 @@
+Readable selection; full exact log is build-attempt-4.log.gz.
+warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18249/18402] Built PhysProof.Physics.Quantum.GridVariational (1.9s)
+warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PhysProof/Physics/Quantum/GridVariational.lean:111:0: PhysProof.GridQuantumState.minimizing_vector_eigen {L q : ℕ} (H : Operator L q) (E : ℝ) (hH : Matrix.IsHermitian H)
+  (hlower : ∀ (ψ : State L q), E * ‖ψ‖ ^ 2 ≤ (inner ℂ ψ ((asMap H) ψ)).re) (ψ : State L q)
+  (heq : (inner ℂ ψ ((asMap H) ψ)).re = E * ‖ψ‖ ^ 2) : (asMap H) ψ = ↑E • ψ
+info: PhysProof/Physics/Quantum/GridVariational.lean:112:0: PhysProof.GridQuantumState.not_uniqueGround_of_orthogonal_equal_energy {L q : ℕ} (H : Operator L q) (E : ℝ)
+  (Ω Ξ : State L q) (hH : Matrix.IsHermitian H) (hΞ : ‖Ξ‖ = 1) (horth : inner ℂ Ω Ξ = 0)
+  (henergy : (inner ℂ Ξ ((asMap H) Ξ)).re = (inner ℂ Ω ((asMap H) Ω)).re) : ¬UniqueGround H Ω E
+info: PhysProof/Physics/Quantum/GridVariational.lean:115:0: 'PhysProof.GridQuantumState.minimizing_vector_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/GridVariational.lean:116:0: 'PhysProof.GridQuantumState.not_uniqueGround_of_orthogonal_equal_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [18250/18402] Ran PhysProof.Physics.Quantum.GridVariational:irArts
+warning: PhysProof/Physics/Quantum/GridVariational.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18251/18402] Replayed Mathlib
+✔ [18252/18402] Ran Mathlib:irArts
+⚠ [18253/18402] Replayed QuantumInfo.ForMathlib.Filter
+warning: QuantumInfo/ForMathlib/Filter.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Filter.lean: imports `Mathlib.Tactic.Bound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Filter.lean:50:4: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [18254/18402] Ran QuantumInfo.ForMathlib.Filter:irArts
+warning: QuantumInfo/ForMathlib/Filter.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18400/18402] Ran PhysProof.Targets.GridThreeBoxClusterGapObstruction:irArts
+ℹ [18401/18402] Built PhysProof.Targets.GridThreeBoxClusterTwoBody (2.8s)
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:127:0: PhysProof.GridAreaLaw.threeBoxCluster_twoBody_energy_eq.{u_1} {ι : Type u_1} (s : Finset ι) (T : ι → Operator 3 2)
+  (S : ι → Finset (Vertex 3)) (hT : ∀ i ∈ s, SupportedOn (T i) (S i)) (hS : ∀ i ∈ s, (S i).card ≤ 2) :
+  inner ℂ threeBoxClusterState ((asMap (∑ i ∈ s, T i)) threeBoxClusterState) =
+    inner ℂ threeBoxClusterPartner ((asMap (∑ i ∈ s, T i)) threeBoxClusterPartner)
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:128:0: PhysProof.GridAreaLaw.threeBoxCluster_twoBody_gap_nonpos.{u_1} {ι : Type u_1} (s : Finset ι) (T : ι → Operator 3 2)
+  (S : ι → Finset (Vertex 3)) (hT : ∀ i ∈ s, SupportedOn (T i) (S i)) (hS : ∀ i ∈ s, (S i).card ≤ 2) (E₀ Δ : ℝ)
+  (heigen : (asMap (∑ i ∈ s, T i)) threeBoxClusterState = ↑E₀ • threeBoxClusterState)
+  (hgap : FullSystemGap (∑ i ∈ s, T i) threeBoxClusterState E₀ Δ) : Δ ≤ 0
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:129:0: PhysProof.GridAreaLaw.threeBoxCluster_twoBody_not_uniqueGround.{u_1} {ι : Type u_1} (s : Finset ι)
+  (T : ι → Operator 3 2) (S : ι → Finset (Vertex 3)) (hT : ∀ i ∈ s, SupportedOn (T i) (S i))
+  (hS : ∀ i ∈ s, (S i).card ≤ 2) (hH : Matrix.IsHermitian (∑ i ∈ s, T i)) (E₀ : ℝ) :
+  ¬UniqueGround (∑ i ∈ s, T i) threeBoxClusterState E₀
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:130:0: PhysProof.GridAreaLaw.threeBoxClusterGround_no_twoBody_decomposition.{u_1} {ι : Type u_1} (s : Finset ι) :
+  ¬∃ T S,
+      (∀ i ∈ s, SupportedOn (T i) (S i)) ∧ (∀ i ∈ s, (S i).card ≤ 2) ∧ ∑ i ∈ s, T i = threeBoxClusterGroundHamiltonian
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:135:0: 'PhysProof.GridAreaLaw.threeBoxCluster_twoBody_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:136:0: 'PhysProof.GridAreaLaw.threeBoxCluster_twoBody_gap_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:137:0: 'PhysProof.GridAreaLaw.threeBoxCluster_twoBody_not_uniqueGround' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterTwoBody.lean:138:0: 'PhysProof.GridAreaLaw.threeBoxClusterGround_no_twoBody_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18402/18402] Ran PhysProof.Targets.GridThreeBoxClusterTwoBody:irArts
+Build completed successfully (18402 jobs).
