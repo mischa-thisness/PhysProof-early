@@ -1,0 +1,54 @@
+{
+  "base": "10c892a632b4d40088b05410985d781e773fc5d9",
+  "source": "PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean",
+  "source_sha256": "ac1fa526ba099ee60062737a8a2315f849129d70c323ebda9032d62e69b273ba",
+  "source_lines": 117,
+  "final_attempt": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 0,
+      "status": "PASS",
+      "source_sha256": "f2314aeea23fb209ecf96de7c9204471473fe669c7c0cdb8b6b75e53a467994e",
+      "raw_sha256": "48997c09efd3ec58b59efaff136e5679d0958f120d995efcc94c07516c73eeef",
+      "jobs": 18410,
+      "leaf_seconds": 12,
+      "own_warnings": 0,
+      "own_errors": 0
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "status": "PASS",
+      "source_sha256": "ac1fa526ba099ee60062737a8a2315f849129d70c323ebda9032d62e69b273ba",
+      "raw_sha256": "9b2ec285ad8efd0039d14093e5442bc9f12ea4123a4b99770824771ba04588e3",
+      "jobs": 18410,
+      "leaf_seconds": 12,
+      "own_warnings": 0,
+      "own_errors": 0,
+      "delta": "Two module-header comment lines only."
+    }
+  ],
+  "exports": [
+    "threeBoxClusterRegionEnsemble",
+    "threeBoxClusterRegionReadout_information",
+    "threeBoxCluster_measuredInformation_zero_of_not_criterion"
+  ],
+  "checks": 3,
+  "kernel_guards": 3,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": 4,
+  "heartbeat_override": false,
+  "new_admission": false,
+  "native_decide": false,
+  "grade": "Author targeted incremental wrapper build using a private seeded cache; source review and observed author compilation, not independent clean replay, canonical integration or publication.",
+  "build_command": "bash scripts/lake-build.sh PhysProof.Targets.GridThreeBoxClusterRegionInformation",
+  "source_invocation": "Actual own-worktree leaf compiled independently in each targeted wrapper attempt; both are incremental builds. Historical dependency build paths/diagnostics remain cache replay evidence.",
+  "manual_pins": 12,
+  "dependency_toolchain_pins": 12
+}
