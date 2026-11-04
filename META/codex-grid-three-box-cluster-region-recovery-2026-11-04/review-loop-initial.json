@@ -1,0 +1,202 @@
+{
+  "reviewer": "Codex loop review worker",
+  "stage": "Complete initial source-only independent review",
+  "result": "PASS",
+  "findings": [],
+  "source": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+  "source_sha256": "f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c",
+  "lines": 217,
+  "private_snapshot": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/loop-region-recovery-initial-f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c.lean.txt",
+  "ending_live_hash": "f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c",
+  "base": "8dc19002ae89863d4513cb9e8e46e5d9bcc504d9",
+  "source_evidence": [
+    "Read all217lines and actual MixedRecovery encoder/spectral/product-channel proofs, RegionDecoder constructed branch and pure recovery necessity, CodePrivacy scaled iff, GridEntropy split/trace bridge, QuantumInfo CPTP composition/equivalence/product and spectralDecomposition interfaces.",
+    "Actual ofEquiv(configurationEquiv A).symm followed by traceRight retains A and erases A-complement; direction is correct. Local State-valued code columns definitionally match actual encoding Kraus columns; encoder_pure is earned by matrix multiplication rather than assumed.",
+    "A single constructed D(A,hA) exists independently of unknown input. All-density equality follows finite spectral decomposition and linearity from existing genuine pure-state regional recovery. No conclusion-shaped hypothesis added.",
+    "Explicit binary product channel composition and id tensor id give arbitrary joint omega recovery, including finite references with entanglement; no admitted general piProd or generic Kraus-existence result is used.",
+    "Private correction criterion derives necessity from existing one-D-for-all-pure-inputs iff. Complement privacy uses notC(A-complement), exactly equivalent to E(A); retained-region privacy is not confused with complementary privacy.",
+    "Controls are actual FGK entangled MES recovery; actual mixed FGH recovery and FGH nonprivacy; singletonF perfect classical coherent discrimination yet no universal quantum correction; empty/full correction endpoints.",
+    "Four exact public checks, guards and prints present for1def+3theorems; no source budget override/admission. Import architecture stays Targets-to-Targets with no source dependency modification."
+  ],
+  "pins": [
+    {
+      "group": "manuals",
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1",
+      "matches": true
+    }
+  ],
+  "counts": {
+    "manuals": 12,
+    "dependency_pins": 16,
+    "exports": 4,
+    "definitions": 1,
+    "theorems": 3,
+    "controls": 4
+  },
+  "reading_basis": "Previously fully read routed manuals in continuous session; hashes revalidated unchanged. No new full reread or independent transcript certification claimed.",
+  "validation_limit": "First wrapper pending/running; no compiler validation or successful guard result claimed. No reviewer build or repository write.",
+  "observed_utc": "2026-11-04T13:43:48.038209+00:00"
+}

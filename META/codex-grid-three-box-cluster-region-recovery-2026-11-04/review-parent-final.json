@@ -1,0 +1,81 @@
+{
+  "observed_utc": "2026-11-04T13:45:43.987481+00:00",
+  "status": "PASS",
+  "initial_full_source_review": "region-recovery-parent-initial-review.json",
+  "full_delta_review": "Only added open PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination; public declarations/proofs and all control bytes unchanged. Initial control unknown identifier failed elaboration; first package is FAILED despite four public guard passes.",
+  "final_source_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c",
+      "raw_sha256": "76a5eb165bbd5c4718ed043696a064c7d36bbf055df405372fcacfb4000cb619",
+      "raw_bytes": 2420444,
+      "owned_errors": [
+        "error: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:183:4: Unknown identifier `binarySuccess`"
+      ],
+      "owned_warnings": [],
+      "axioms": {
+        "threeBoxClusterRegionErasure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_channel_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_reference_recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxCluster_region_correction_iff_complement_private": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "source_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "raw_sha256": "d0a4cfefcf28a57377ad80f23721fd86b3a0dcd064a127c223368ae26032c9c6",
+      "raw_bytes": 2419213,
+      "owned_errors": [],
+      "owned_warnings": [],
+      "axioms": {
+        "threeBoxClusterRegionErasure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_channel_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterRegionDecoder_reference_recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxCluster_region_correction_iff_complement_private": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "pins_verified": 28,
+  "protected_inputs_verified": 6,
+  "jobs": 18434,
+  "owned_compile_seconds": 4.0,
+  "checks_guards": 4,
+  "controls": 4,
+  "default_heartbeat_budget": 500000,
+  "limits": "Independent complete initial source+only delta review and observed author incremental targeted build. No independent replay/external kernel, canonical integration or publication."
+}

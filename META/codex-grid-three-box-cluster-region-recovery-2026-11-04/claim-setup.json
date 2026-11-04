@@ -1,0 +1,28 @@
+{
+  "task": "codex-grid-three-box-cluster-region-recovery-2026-11-04",
+  "owner": "Codex cluster region recovery worker",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04",
+  "base": "8dc19002ae89863d4513cb9e8e46e5d9bcc504d9",
+  "branch": "codex/grid-three-box-cluster-region-recovery-2026-11-04",
+  "scopes": [
+    "META/codex-grid-three-box-cluster-region-recovery-2026-11-04",
+    "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean"
+  ],
+  "dependencies": [
+    "codex-grid-three-box-cluster-region-decoder-2026-11-04",
+    "codex-grid-three-box-cluster-mixed-recovery-2026-11-04",
+    "codex-grid-three-box-cluster-code-privacy-2026-11-04"
+  ],
+  "session_id": null,
+  "state": "active",
+  "created_at": "2026-11-04T13:38:47.057368+00:00",
+  "heartbeat_at": "2026-11-04T13:38:47.057386+00:00",
+  "expires_at": 1793806727.0573905,
+  "observed_utc": "2026-11-04T13:38:47.181187+00:00",
+  "base_reason": "Explicit reviewed dependency base: Gemini canonical signed merge commit8dc19002 contains exact RegionDecoder f32b404b, MixedRecovery db43589c, CodePrivacy25fc. Parent verified all184 files from four1057 submissions plus signed merge ancestry. Gemini mailbox c597aab5 states these merges create the synthesis dependency base. This is a dependency handoff, not fresh unrelated work or a claim of published1057 code.",
+  "author": "/root/half_cut",
+  "reviewers": [
+    "/root/maximal_cut",
+    "/root/loop_review"
+  ]
+}

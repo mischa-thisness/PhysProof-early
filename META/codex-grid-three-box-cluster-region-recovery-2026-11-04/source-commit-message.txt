@@ -1,0 +1,18 @@
+Recover the cluster qubit exactly where its complement forgets it
+
+The actual regional partial trace and the existing cluster encoder compose
+with one regional decoder to the identity on every logical density matrix.
+A proved tensor-channel identity preserves arbitrary joint reference states.
+For this finite code, correction is equivalent to the full scaled marginal
+identity for all complex code vectors on the complementary region.
+
+Controls include entangled recovery through FGK, mixed-state recovery with
+retained-region nonprivacy, a classical-only singleton readout, and the
+empty/full endpoints. This is a fixed-code result, not a general recovery
+principle or a circuit-depth claim.
+
+Validation: targeted wrapper attempt 2 passed 18,434 jobs with four named
+pure-kernel guards and standard-trio reports; attempt 1 remains failed on a
+control namespace error. Parent and two independent source reviews passed.
+
+Co-authored-by: Codex <codex@openai.com>

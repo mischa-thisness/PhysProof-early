@@ -1,0 +1,144 @@
+{
+  "author": "codex /root/maximal_cut",
+  "utc": "2026-11-04T13:43:10.689258+00:00",
+  "source_sha256": "f502384c76e086490277cf2580db059319c74f4d2acba72b24f3583e4e03911c",
+  "lines": 217,
+  "snapshot": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/maximal-region-recovery-initial-f502384c.lean.txt",
+  "verdict": "Mathematical and scope PASS; one source-derived likely namespace elaboration issue flagged to author before build validation.",
+  "evidence_grade": "Full initial source review only, no compiler acceptance or reviewer build.",
+  "checks": [
+    "Actual single-Kraus encoder is matched definitionally through own State-valued columns; no assumed encoder-pure premise or private predecessor-name access.",
+    "Regional erasure has correct inverse configuration-equivalence then traceRight orientation and its pure bridge reaches actual reducedMState.",
+    "Proved spectral decomposition and real HPMap linearity extend the same D_A from every pure input to bundled channel identity.",
+    "Expanded reference law tensors each of the three actual channels with explicit identity on arbitrary finite R and quantifies arbitrary joint \u03c9, no product/purity assumption.",
+    "Correction necessity derives public pure recovery with one D before all \u03c8 and uses accepted exists-iff; sufficiency uses constructed D_A.",
+    "Full-complex coefficient-scaled privacy on A complement has exactly the Boolean criterion equivalent to correctability.",
+    "Four controls are substantive: genuine entangled MES on mirror FGK, actual uniform mixed recovery with same-region nonprivacy, singleton coherent classical readout versus universal correction impossibility, empty/full endpoints.",
+    "One definition and three theorems have exact checks/guards/axiom reports; no admitted piProd or generic exists_kraus invoked."
+  ],
+  "findings": [
+    {
+      "severity": "Likely elaboration only; no mathematical defect",
+      "line": 183,
+      "description": "Unqualified binarySuccess has no explicit open of QuantumDarwinism.FiniteQuantumRecordDiscrimination in this file. RegionDecoder and CoherentReadout explicitly open it. Recommend matching namespace open; source-derived, not a compiler failure claim."
+    }
+  ],
+  "pins_verified": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    }
+  ],
+  "pending_cache_pins": [],
+  "repository_writes": false,
+  "builds": false,
+  "mailbox_registry_actions": false
+}

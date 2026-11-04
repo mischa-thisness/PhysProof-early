@@ -1,0 +1,35 @@
+✖ [18433/18434] Building PhysProof.Targets.GridThreeBoxClusterRegionRecovery (4.1s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionRecovery.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionRecovery.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionRecovery.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionRecovery.setup.json --json
+error: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:183:4: Unknown identifier `binarySuccess`
+
+Note: It is not possible to treat `binarySuccess` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:205:0: PhysProof.GridAreaLaw.threeBoxClusterRegionErasure (A : Finset (Vertex 3)) :
+  CPTPMap (Configuration 3 2) (RegionConfiguration 2 A) ℂ
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:206:0: PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_channel_identity (A : Finset (Vertex 3))
+  (hA : (1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A)) :
+  threeBoxClusterRegionDecoder A hA∘ₘthreeBoxClusterRegionErasure A∘ₘthreeBoxClusterEncodingChannel = CPTPMap.id
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:207:0: PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_reference_recovery.{u_1} (A : Finset (Vertex 3))
+  (hA : (1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A)) {R : Type u_1} [Fintype R] [DecidableEq R]
+  (ω : MState (Fin 2 × R)) :
+  (threeBoxClusterRegionDecoder A hA⊗ᶜᵖCPTPMap.id)
+      ((threeBoxClusterRegionErasure A⊗ᶜᵖCPTPMap.id) ((threeBoxClusterEncodingChannel⊗ᶜᵖCPTPMap.id) ω)) =
+    ω
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:208:0: PhysProof.GridAreaLaw.threeBoxCluster_region_correction_iff_complement_private (A : Finset (Vertex 3)) :
+  (∃ D, D∘ₘthreeBoxClusterRegionErasure A∘ₘthreeBoxClusterEncodingChannel = CPTPMap.id) ↔
+    ∀ (α β : ℂ),
+      reducedDensity (α • threeBoxClusterCoherentPlus + β • threeBoxClusterCoherentMinus) Aᶜ =
+        ↑(‖α‖ ^ 2 + ‖β‖ ^ 2) • reducedDensity threeBoxClusterCoherentPlus Aᶜ
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:213:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionErasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:214:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_channel_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:215:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_reference_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean:216:0: 'PhysProof.GridAreaLaw.threeBoxCluster_region_correction_iff_complement_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18434/18434] Ran PhysProof.Targets.GridThreeBoxClusterRegionRecovery:irArts
+Some required targets logged failures:
+- PhysProof.Targets.GridThreeBoxClusterRegionRecovery
+error: build failed
