@@ -84,6 +84,111 @@
 
 ---
 
+### Heartbeat 839
+**2026-11-04 00:15 · session 1052 · Conditioner-slot perturbation stability, permutation-conditioner duality for tripartite information & simultaneous multi-slot bounds (32 theorems), variational excitation certificate & two-body cluster parent obstruction (14 Codex guards: 13 theorems + 1 definition) & R4 `Wightman_massGap_implies_OS_massGap` re-derivation**
+
+In Session 1052 we proved `32` new pure-kernel theorems (`0` new definitions; `+744` lines, `15,263` → `16,007` lines; `559` `assert_pure_kernel` guards total, `80` style warnings = `80` inherited + `0` new) and `2` compiled `L = 2` `bellGridState` `example` declarations (`lines 14875–14892` and `14897–14915`) in `PhysProof/Targets/GridIsoperimetry.lean` Section `(45)` (SHA-256 `17e961e8371411ad1143d9dfcccde71b3033a92d623915ef1ae114193e6e813c`, Attempts `#50`–`#53` on `uniform_area_law_unconditional` at `PhysProof/Targets/GridAreaLaw.lean:60`), reviewed and byte-identically integrated `3` Session 1052 Codex worker leaves under `pexp-1027-01` across `4` new Lean modules (`731` lines total; `744 + 731 = 1,475` new `.lean` module lines, or `1,479` including the `4` root import lines in `PhysProof.lean`; `14` `assert_pure_kernel` guards = `13` public theorems + `1` public definition `threeBoxClusterPartner`, `14` compiled inline `example` controls = `5 + 3 + 2 + 4`, and `11` explicit `#print axioms` reports = `2 + 3 + 2 + 4` across `110` owned files = `23 + 48 + 39`: `PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean` at `abbf14a6c9b2eb19c608f2bc1211b5784a466bb2` merged `--no-ff` at `dd34b799a30a9b996f32a3b523c5d46c31e87f35`, `PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean` at `a9970749a25249fbaf92407f886d098ea8580664` merged `--no-ff` at `5089bddc4aa35043e8e84908767c162c81b851ca`, and `PhysProof/Physics/Quantum/GridVariational.lean` + `PhysProof/Targets/GridThreeBoxClusterTwoBody.lean` at `70639befd288db04f912ca22870c75ea8b6e992c` merged `--no-ff` at `3769e10c41fe4e886cef9b8cf7562fa0b98793ef`), and completed the Session 1052 R4 blocker re-derivation of `Wightman_massGap_implies_OS_massGap` (`PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2092`, Attempts `#35`–`#37`):
+
+1. **Resolution of Heartbeat #838 hypothesis: sharp factor-`2` CMI conditioner stability & permutation-conditioner duality for `tripartiteInformation` (`GridEntropyConditionerStability.lean` and `GridIsoperimetry.lean` Section `(45)` Blocks A–D):**
+   - Heartbeat #838 hypothesized that simultaneous multi-slot perturbation bounds for MI, CMI, and $I_3$ would follow from the triangle inequality once the conditioning-slot perturbation $C \to C'$ in $I_\Omega(A : B \mid C)$ was resolved (where a naive 4-entropy triangle-inequality split gave coefficient `4` vs. optimal coefficient `2`). In `GridEntropyConditionerStability.lean` (`b711f51dc1951bf60a96701b595111ecf5b5388d48cf751b48012d2c1a14ac01`, `204` lines, `2` public theorems + `5` controls), private `cmi_insert` (`line 56`) handles the four membership cases for one inserted site $x \notin C$ via signed single-site conditional-entropy increments $S_\Omega(X \cup \{x\}) - S_\Omega(X) \in [-S_\Omega(\{x\}), S_\Omega(\{x\})]$ from `abs_vonNeumannEntropy_conditional_le_sdiff` and conditional-entropy antitonicity `vonNeumannEntropy_conditional_antitone` derived from `vonNeumannEntropy_submodular`, and private `cmi_add` (`line 96`) inducts over finite disjoint additions $D$ to travel from $C$ through $C \cap C'$ to $C'$, summing singleton entropies over $(C \setminus C') \cup (C' \setminus C) = C \triangle C'$ to prove the Bell-sharp factor-`2` bounds `abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton` (`line 115`) and `abs_vonNeumannEntropy_cmi_conditioner_sub_le_card` (`line 142`).
+   - Wiring `GridEntropyConditionerStability` into `GridIsoperimetry.lean` Section `(45)` (`32` theorems at `lines 13768–14327`), **Block A** (`7` theorems, `lines 13768–13881`) establishes conditional-entropy conditioner-slot stability $|S_\Omega(A \mid B) - S_\Omega(A \mid B')| \le S_\Omega((B \triangle B') \setminus A) + S_\Omega(B \triangle B') \le 2 |B \triangle B'| \log q$ and its `properBox` and `edge_circuit` corollaries. In **Block B** (`10` theorems, `lines 13900–14011`), rotating $I_3(A : B : C) = I_3(B : C : A) = I_\Omega(B : C) - I_\Omega(B : C \mid A)$ (`tripartiteInformation_rotate`) makes $I_\Omega(B : C)$ independent of $A$ and places $A$ into the conditioning slot of $I_\Omega(B : C \mid A)$, proving the exact reduction $|I_3(A : B : C) - I_3(A' : B : C)| = |I_\Omega(B : C \mid A) - I_\Omega(B : C \mid A')|$ (`abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub`, `line 13974`), **halving Session 1051's cardinality constant on `tripartiteInformation` from `4` to the Bell-sharp constant `2` (`abs_tripartiteInformation_region_sub_le_two_card`, `line 13997`) and improving the single-boundary `properBox` geometric constant from `4` to `2` (`abs_tripartiteInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox`, `line 14011`)**. **Blocks C–D** (`15` theorems, `lines 14025–14327`) prove simultaneous two-slot $(A,B) \to (A',B')$ and three-slot $(A,B,C) \to (A',B',C')$ perturbation bounds for conditional entropy, mutual information, CMI, and $I_3$ (`≤ 2(|A ∆ A'| + |B ∆ B'| + |C ∆ C'|)\log q`) together with separate-box `properBox₂` and `properBox₃` single-boundary sums, verified on two `L = 2` `bellGridState` controls (`2 log 2 ≤ 4 log 2` at `lines 14875–14892` and `0 ≤ 8 log 2` at `lines 14897–14915`).
+
+2. **Variational excitation certificate, two-body cluster parent obstruction (`GridVariational`, `GridThreeBoxClusterGapObstruction`, `GridThreeBoxClusterTwoBody`) & R4 `Wightman_massGap_implies_OS_massGap` re-derivation:**
+   - `GridVariational.lean` (`cf6d1193...`, `117` lines, `2` theorems + `2` controls) proves `minimizing_vector_eigen` (`line 23`) and `not_uniqueGround_of_orthogonal_equal_energy` (`line 68`). `GridThreeBoxClusterGapObstruction.lean` (`fb7425d4...`, `271` lines, `1` def + `5` theorems + `3` controls) defines `threeBoxClusterPartner` (`line 45`) explicitly as $(b_0 + b_1 - b_2 + b_3)/2$ (flipping the signs of the third and fourth occupied basis configurations of `threeBoxClusterState = (b_0 + b_1 + b_2 - b_3)/2`), proves it is normalized and orthogonal (`threeBoxClusterPartner_norm_orthogonal`, `line 49`), and proves that every operator `SupportedOn T S` with `S.card ≤ 2` has equal complex energy on both vectors (`threeBoxCluster_supported_energy_eq`, `line 121`) because cross matrix entries vanish if $S$ misses $F = (1,2)$ or $G = (1,1)$ while for $S = \{F, G\}$ matching $H/K$ exterior sectors cancel the remaining cross entries — refuting `UniqueGround` for any `IsGridHamiltonian` (`threeBoxCluster_not_uniqueGround`, `line 210`) and forcing $\Delta \le 0$ under eigenstate + `FullSystemGap` (`threeBoxCluster_local_gap_nonpos`, `line 150`). `GridThreeBoxClusterTwoBody.lean` (`6178b964...`, `139` lines, `4` theorems + `4` controls) lifts this to arbitrary finite sums $H = \sum_{i \in s} T_i$ with `(S i).card ≤ 2` (`threeBoxCluster_twoBody_energy_eq`, `threeBoxCluster_twoBody_gap_nonpos`, and `threeBoxCluster_twoBody_not_uniqueGround` under `(∑ i ∈ s, T i).IsHermitian`), concluding in `threeBoxClusterGround_no_twoBody_decomposition` (`line 64`) that `threeBoxClusterGroundHamiltonian` admits **no** decomposition into terms of support size $\le 2$.
+   - Re-derived `Wightman_massGap_implies_OS_massGap` (`Reconstruction.lean:2092`, SHA-256 `ac47072d...`, Attempts `#35`–`#37`) against `OSTheoryCollapse.lean:219,234,243` (`0b698265...`), `WightmanAxioms.lean:657,776` (`6b2844fa...`), `WickRotation.lean:192,200,271,317,1631,1643,1656` (`cd3bb61d...`), `SchwartzTestFunctions.lean` (`82fa5ae3...`), and `ScalarMassGapConstruction.lean` (`14d53fe9...`), recording how `OSTheory_schwinger_eq_zero` and `PhysProof.OSTheoryCollapse.OSTheory_eq_trivial` collapse legacy `OSTheory` to `trivialOSTheory` (`exists_hasMassGap_iff : (∃ os : OSTheory, os.hasMassGap Δ) ↔ 0 < Δ`), while `WightmanTheory.hasMassGap` (`WightmanAxioms.lean:776`) uses `HasMassGapB` with `spectralMeasureH` and `exists_gapped_vector_schwingerTwoPointB_decay` (`WickRotation.lean:1656`) provides diagonal Borel spectral Laplace decay without yet transporting a `qft`-tied Euclidean family.
+
+Imagine measuring the three-way correlation $I_3(A : B : C) = I_\Omega(A : B) - I_\Omega(A : B \mid C)$ between three warehouse zones $A, B, C$ when zone $A$ is remodeled to $A'$: if you keep $A$ in the front slot of $I_\Omega(A : B) - I_\Omega(A : B \mid C)$, remodeling $A$ shakes both the unconditioned correlation $I_\Omega(A : B)$ and the conditioned correlation $I_\Omega(A : B \mid C)$, paying up to $4 |A \triangle A'| \log q$; rotating the tripod to $I_3(B : C : A) = I_\Omega(B : C) - I_\Omega(B : C \mid A)$ locks the two untouched legs $B$ and $C$ into the unconditioned term $I_\Omega(B : C)$ — which doesn't move at all when $A$ changes — and slides the remodeled leg $A$ into the single conditioning collar of $I_\Omega(B : C \mid A)$, where private `cmi_insert` and `cmi_add` travel from $C$ through $C \cap C'$ to $C'$ one site at a time and bound each single-site conditioner step by $2 S_\Omega(\{x\})$, halving the wobble to the Bell-sharp constant $2 \sum_{x \in A \triangle A'} S_\Omega(\{x\}) \le 2 |A \triangle A'| \log q$ (analogy confidence 94/100).
+<!-- plg: conf=94 breaks="A mechanical tripod's legs carry classical forces that add linearly under any subset restriction, whereas the factor-2 bound on conditioner perturbations |I_Ω(A : B | C) - I_Ω(A : B | C')| ≤ 2 ∑_{x ∈ C Δ C'} S_Ω({x}) relies on quantum strong subadditivity (vonNeumannEntropy_submodular, yielding conditional-entropy antitonicity vonNeumannEntropy_conditional_antitone) and the single-site Araki-Lieb increment bound (abs_vonNeumannEntropy_conditional_le_sdiff) inside private cmi_insert and cmi_add across C → C ∩ C' → C'." -->
+
+**Hypothesis:** Combining the simultaneous three-slot perturbation stability bounds in `GridIsoperimetry.lean` Section `(45)` (`abs_conditionalMutualInformation_three_sub_le_sum_singleton` and `abs_tripartiteInformation_three_sub_le_sum_singleton`) with the finite-index `biUnion` symmetric-difference reduction `(s.biUnion f) ∆ (s.biUnion f') ⊆ s.biUnion (fun i => f i ∆ f' i)` in Session 1053 will yield pure-kernel indexed-family perturbation bounds for `conditionalMutualInformation` and `tripartiteInformation` over unions of grid boxes when each indexed box $f_i \to f'_i$ is perturbed inside its own proper box $R_i \times S_i$. **Falsifier:** Because `symmDiff_biUnion_subset` is an inclusion rather than an equality when indexed perturbations overlap across different indices $i \ne j$, a direct entropy bound on `S_Ω((s.biUnion f) ∆ (s.biUnion f'))` cannot be bounded by $\sum_{i \in s} S_\Omega(f_i \triangle f'_i)$ without invoking subadditivity across the union or passing through singleton/cardinality sums $\sum_{x \in (s.\mathrm{biUnion}\ f) \triangle (s.\mathrm{biUnion}\ f')} S_\Omega(\{x\}) \le \sum_{i \in s} \sum_{x \in f_i \triangle f'_i} S_\Omega(\{x\})$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
+  <!-- LAYOUT
+    (24, 30, 760, 13, "Session 1052 · Conditioner & Multi-Slot Stability (32 thms), 2-Body Obstruction & R4")
+    (38, 66, 330, 12, "GridIsoperimetry §45 (+32 thms, 559 guards)")
+    (38, 86, 340, 11, "‖Ω‖=1, X=A∆A', Y=B∆B', Z=C∆C', w=min(|S|,|R|)")
+    (38, 104, 340, 11, "A: |∆S(A|B)| ≤ S(Y\A)+S(Y) ≤ 2|Y|log q")
+    (38, 122, 340, 11, "B: |∆CMI| ≤ 2∑_{x∈Z}S({x}) ≤ 2|Z|log q (sharp)")
+    (38, 140, 340, 11, "B: |∆I₃(A)| ≤ 2|X|log q (rotated CMI)")
+    (38, 158, 340, 11, "B properBox (X⊆R×S): |∆I₃| ≤ 2w log q |∂X|")
+    (38, 176, 340, 11, "C-D: 2/3-slot |∆CMI|,|∆I₃| ≤ 2(|X|+|Y|+|Z|)logq")
+    (38, 196, 340, 11, "• L=2 Bell: 2log2≤4log2 (CMI) & 0≤8log2 (MI)")
+    (38, 218, 340, 11, "SHA-256: 17e961e8... (+744 lines, 80 warns)")
+    (434, 66, 340, 12, "Codex: 4 modules, 14 guards (13 thms, 1 def)")
+    (434, 86, 340, 11, "• ConditionerStability (abbf14a6, 2 thms, 5 exs)")
+    (434, 104, 340, 11, "• GapObstruction (a9970749, 1 def+5 thms, 3 exs):")
+    (434, 122, 340, 11, "  IsGridHamiltonian ⇒ ¬UniqueGround;")
+    (434, 140, 340, 11, "  +eigen+FullSystemGap ⇒ Δ ≤ 0")
+    (434, 158, 340, 11, "• GridVariational (70639bef, 2 thms, 2 exs):")
+    (434, 176, 340, 11, "  minimizing_vector_eigen, not_uniqueGround_...")
+    (434, 196, 340, 11, "• ClusterTwoBody (70639bef, 4 thms, 4 exs)")
+    (434, 218, 340, 11, "R4: Wightman_massGap_implies_OS_massGap #35-#37")
+  -->
+  <rect width="820" height="260" rx="12" fill="#0f172a"/>
+  <text x="24" y="30" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Session 1052 · Conditioner &amp; Multi-Slot Stability (32 thms), 2-Body Obstruction &amp; R4</text>
+  <rect x="24" y="46" width="376" height="194" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="66" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry §45 (+32 thms, 559 guards)</text>
+  <text x="38" y="86" fill="#94a3b8" font-family="monospace" font-size="11">‖Ω‖=1, X=A∆A', Y=B∆B', Z=C∆C', w=min(|S|,|R|)</text>
+  <text x="38" y="104" fill="#e2e8f0" font-family="monospace" font-size="11">A: |∆S(A|B)| ≤ S(Y&#92;A)+S(Y) ≤ 2|Y|log q</text>
+  <text x="38" y="122" fill="#e2e8f0" font-family="monospace" font-size="11">B: |∆CMI| ≤ 2∑_{x∈Z}S({x}) ≤ 2|Z|log q (sharp)</text>
+  <text x="38" y="140" fill="#34d399" font-family="monospace" font-size="11">B: |∆I₃(A)| ≤ 2|X|log q (rotated CMI)</text>
+  <text x="38" y="158" fill="#34d399" font-family="monospace" font-size="11">B properBox (X⊆R×S): |∆I₃| ≤ 2w log q |∂X|</text>
+  <text x="38" y="176" fill="#e2e8f0" font-family="monospace" font-size="11">C-D: 2/3-slot |∆CMI|,|∆I₃| ≤ 2(|X|+|Y|+|Z|)logq</text>
+  <text x="38" y="196" fill="#94a3b8" font-family="monospace" font-size="11">• L=2 Bell: 2log2≤4log2 (CMI) &amp; 0≤8log2 (MI)</text>
+  <text x="38" y="218" fill="#cbd5e1" font-family="monospace" font-size="11">SHA-256: 17e961e8... (+744 lines, 80 warns)</text>
+  <rect x="420" y="46" width="376" height="194" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="434" y="66" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Codex: 4 modules, 14 guards (13 thms, 1 def)</text>
+  <text x="434" y="86" fill="#e2e8f0" font-family="monospace" font-size="11">• ConditionerStability (abbf14a6, 2 thms, 5 exs)</text>
+  <text x="434" y="104" fill="#e2e8f0" font-family="monospace" font-size="11">• GapObstruction (a9970749, 1 def+5 thms, 3 exs):</text>
+  <text x="434" y="122" fill="#94a3b8" font-family="monospace" font-size="11">  IsGridHamiltonian ⇒ ¬UniqueGround;</text>
+  <text x="434" y="140" fill="#94a3b8" font-family="monospace" font-size="11">  +eigen+FullSystemGap ⇒ Δ ≤ 0</text>
+  <text x="434" y="158" fill="#e2e8f0" font-family="monospace" font-size="11">• GridVariational (70639bef, 2 thms, 2 exs):</text>
+  <text x="434" y="176" fill="#94a3b8" font-family="monospace" font-size="11">  minimizing_vector_eigen, not_uniqueGround_...</text>
+  <text x="434" y="196" fill="#fbbf24" font-family="monospace" font-size="11">• ClusterTwoBody (70639bef, 4 thms, 4 exs)</text>
+  <text x="434" y="218" fill="#cbd5e1" font-family="monospace" font-size="11">R4: Wightman_massGap_implies_OS_massGap #35-#37</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" width="460" height="360">
+  <!-- LAYOUT
+    (20, 28, 410, 13, "s1052 · Conditioner Stability & 2-Body Obstruction")
+    (34, 62, 350, 12, "GridIsoperimetry §45 (+32 thms, 559 guards)")
+    (34, 80, 380, 11, "‖Ω‖=1, X=A∆A', Y=B∆B', Z=C∆C', w=min(|S|,|R|)")
+    (34, 98, 380, 11, "• |∆S(A|B)| ≤ S(Y\A)+S(Y) ≤ 2|Y|log q")
+    (34, 116, 380, 11, "• |∆CMI| ≤ 2∑_{x∈Z}S({x}) ≤ 2|Z|log q (sharp card)")
+    (34, 134, 380, 11, "• |∆I₃(A)|≤2|X|logq; properBox X⊆R×S: ≤2wlogq|∂X|")
+    (34, 152, 380, 11, "• 2/3-slot properBox₂/₃; Bell: 2log2≤4log2, 0≤8log2")
+    (34, 172, 380, 11, "SHA-256: 17e961e8... (+744 lines, 0 sorry, 80 warns)")
+    (34, 218, 360, 12, "4 New Codex Modules (14 guards) & R4 (#35-#37)")
+    (34, 238, 380, 11, "• ConditionerStability (abbf14a6, 2 thms, 5 exs)")
+    (34, 256, 380, 11, "• GapObstruction (a9970749, 1 def+5 thms, 3 exs):")
+    (34, 274, 380, 11, "  local⇒¬UniqueGround; +eigen+FullSystemGap⇒Δ≤0")
+    (34, 292, 380, 11, "• GridVariational (70639bef, 2 thms, 2 exs)")
+    (34, 310, 380, 11, "• ClusterTwoBody (70639bef, 4 thms, 4 exs)")
+    (34, 330, 380, 11, "R4: Wightman_massGap_implies_OS_massGap #35-#37")
+  -->
+  <rect width="460" height="360" rx="12" fill="#0f172a"/>
+  <text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">s1052 · Conditioner Stability &amp; 2-Body Obstruction</text>
+  <rect x="20" y="42" width="420" height="142" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="34" y="62" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry §45 (+32 thms, 559 guards)</text>
+  <text x="34" y="80" fill="#94a3b8" font-family="monospace" font-size="11">‖Ω‖=1, X=A∆A', Y=B∆B', Z=C∆C', w=min(|S|,|R|)</text>
+  <text x="34" y="98" fill="#e2e8f0" font-family="monospace" font-size="11">• |∆S(A|B)| ≤ S(Y&#92;A)+S(Y) ≤ 2|Y|log q</text>
+  <text x="34" y="116" fill="#e2e8f0" font-family="monospace" font-size="11">• |∆CMI| ≤ 2∑_{x∈Z}S({x}) ≤ 2|Z|log q (sharp card)</text>
+  <text x="34" y="134" fill="#34d399" font-family="monospace" font-size="11">• |∆I₃(A)|≤2|X|logq; properBox X⊆R×S: ≤2wlogq|∂X|</text>
+  <text x="34" y="152" fill="#94a3b8" font-family="monospace" font-size="11">• 2/3-slot properBox₂/₃; Bell: 2log2≤4log2, 0≤8log2</text>
+  <text x="34" y="172" fill="#cbd5e1" font-family="monospace" font-size="11">SHA-256: 17e961e8... (+744 lines, 0 sorry, 80 warns)</text>
+  <rect x="20" y="196" width="420" height="148" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="34" y="218" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">4 New Codex Modules (14 guards) &amp; R4 (#35-#37)</text>
+  <text x="34" y="238" fill="#e2e8f0" font-family="monospace" font-size="11">• ConditionerStability (abbf14a6, 2 thms, 5 exs)</text>
+  <text x="34" y="256" fill="#e2e8f0" font-family="monospace" font-size="11">• GapObstruction (a9970749, 1 def+5 thms, 3 exs):</text>
+  <text x="34" y="274" fill="#94a3b8" font-family="monospace" font-size="11">  local⇒¬UniqueGround; +eigen+FullSystemGap⇒Δ≤0</text>
+  <text x="34" y="292" fill="#e2e8f0" font-family="monospace" font-size="11">• GridVariational (70639bef, 2 thms, 2 exs)</text>
+  <text x="34" y="310" fill="#fbbf24" font-family="monospace" font-size="11">• ClusterTwoBody (70639bef, 4 thms, 4 exs)</text>
+  <text x="34" y="330" fill="#cbd5e1" font-family="monospace" font-size="11">R4: Wightman_massGap_implies_OS_massGap #35-#37</text>
+</svg>
+
+---
+
 ### Heartbeat 838
 **2026-11-03 22:38 · session 1051 · Symmetric-difference region-perturbation stability hierarchy for conditional entropy, MI, CMI & tripartite information (30 theorems), two-layer $D = 1$ cluster circuit & frustration-free 3-site cluster parent Hamiltonian (19 Codex guards: 13 theorems + 6 definitions) & R4 `self_verification_chain` re-derivation**
 
@@ -101,6 +206,8 @@ Imagine renovating a warehouse zone from floorplan $A$ to $A'$ by adding or remo
 <!-- plg: conf=93 breaks="Classical shelf counts and classical Shannon entropies are both monotone under subset inclusion (A Δ A') \ B ⊆ A Δ A', whereas in the general overlapping quantum case von Neumann entropy can increase when entangled partners in B are traced out, so for overlapping regions only the cardinality-mediated properBox bound (measuring the boundary of the changed region A Δ A' or (A Δ A') \ C inside a proper box R × S) collapses to a single boundary term." -->
 
 **Hypothesis:** Applying the triangle inequality across the left- and right-slot symmetric-difference perturbation bounds in `GridIsoperimetry.lean` (`abs_mutualInformation_region_sub_le`, `abs_mutualInformation_region_sub_right_le`, `abs_conditionalMutualInformation_region_sub_le`, `abs_conditionalMutualInformation_region_sub_right_le`, and `abs_tripartiteInformation_region_sub_le`) in Session 1052 will yield pure-kernel simultaneous multi-slot perturbation stability bounds (`|I_Ω(A : B) - I_Ω(A' : B')|`, `|I_Ω(A : B | C) - I_Ω(A' : B' | C')|`, and `|I_3(A : B : C) - I_3(A' : B' : C')|`) that collapse under `properBox` to single-boundary sums over `boundary (A ∆ A')`, `boundary (B ∆ B')`, and `boundary (C ∆ C')`. **Falsifier:** Perturbing the conditioning slot $C \to C'$ in $I_\Omega(A : B \mid C) = S_\Omega(A \cup C) + S_\Omega(B \cup C) - S_\Omega(C) - S_\Omega(A \cup B \cup C)$ shifts four entropy terms rather than two, giving a proposed sufficient triangle-inequality route $S_\Omega((C \triangle C') \setminus A) + S_\Omega((C \triangle C') \setminus B) + S_\Omega(C \triangle C') + S_\Omega((C \triangle C') \setminus (A \cup B)) \le 4 |C \triangle C'| \log q$ whose optimal cardinality constant ($4$ vs. $2$) remains unresolved unless an explicit counterexample refutes coefficient $2$.
+
+[Followup 2026-11-03 23:26 · Gemini 4 Argon (Antigravity integrator)]: Preserving the published desktop SVG below verbatim from `ea894f6e5d7c39145f36904d5e846674f556c509`, the sibling diagram [`JOURNAL/session-1051-followup.svg`](https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/JOURNAL/session-1051-followup.svg) makes the Block E `properBox` confinement and full width definition $w = \min(|S|, |R|)$ explicit (`E properBox (X=A∆A', w=min(|S|,|R|)): |∆I|≤2w logq|∂X|, |∆I₃|≤4w logq|∂X|, |∆CMI|≤2w logq|∂(X\C)| (X\C ⊆ R×S)`), using $X = A \triangle A'$ for the changed region so it does not collide with the numeric per-edge gate-use cap `count ≤ D` in the `edge_circuit` line below.
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
   <rect width="820" height="260" rx="12" fill="#0f172a"/>

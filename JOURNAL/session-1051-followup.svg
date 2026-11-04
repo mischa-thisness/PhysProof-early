@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 278" width="820" height="278">
+  <!-- LAYOUT
+    (24, 30, 740, 13, "Session 1051 · Region-Perturbation Stability (30 thms), Cluster Circuit/Ground & R4")
+    (38, 68, 300, 12, "GridIsoperimetry (+30 thms, 527 guards)")
+    (38, 88, 340, 11, "A-B: |∆S(A|B)| ≤ S((A∆A')\B), |∆I| ≤ S+S_sdiff")
+    (38, 108, 340, 11, "C-D: |∆CMI| ≤ 2|(A∆A')\C|log q, |∆I₃| ≤ 4 terms")
+    (38, 128, 350, 11, "E properBox (X=A∆A', w=min(|S|,|R|)):")
+    (38, 146, 350, 11, "  |∆I|≤2w logq|∂X|, |∆I₃|≤4w logq|∂X|")
+    (38, 164, 350, 11, "  |∆CMI|≤2w logq|∂(X\C)| (X\C ⊆ R×S)")
+    (38, 186, 340, 11, "• L=2 B/C sum exs: log2≤2log2 & 2log2≤4log2")
+    (38, 206, 340, 11, "• edge_circuit: (gs.map EdgeGate.edge).count≤D")
+    (38, 230, 330, 11, "SHA-256: 1b482288... (+669 lines, 0 sorry)")
+    (434, 68, 340, 12, "Codex: 3 new leaves, 19 guards (13 thms, 6 defs)")
+    (434, 90, 340, 11, "• GridEntropyRegionStability (18ceae968, 4 thms):")
+    (434, 108, 330, 11, "  conditional/mutual_region_sub_le(_card)")
+    (434, 128, 340, 11, "• GridThreeBoxClusterCircuit (5f2e53c7f, 6 grds):")
+    (434, 146, 330, 11, "  threeBoxClusterCircuit (2 layers, count≤1)")
+    (434, 166, 340, 11, "• GridThreeBoxClusterGround (000126660, 9 grds):")
+    (434, 184, 340, 11, "  9-term ≤3-site support, UniqueGround, gap ≥ 1")
+    (434, 230, 350, 11, "R4: self_verification_chain #30 (Soundness:574)")
+  -->
+  <rect width="820" height="278" rx="12" fill="#0f172a"/>
+  <text x="24" y="30" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Session 1051 · Region-Perturbation Stability (30 thms), Cluster Circuit/Ground &amp; R4</text>
+  <rect x="24" y="46" width="376" height="212" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="68" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry (+30 thms, 527 guards)</text>
+  <text x="38" y="88" fill="#e2e8f0" font-family="monospace" font-size="11">A-B: |∆S(A|B)| ≤ S((A∆A')&#92;B), |∆I| ≤ S+S_sdiff</text>
+  <text x="38" y="108" fill="#e2e8f0" font-family="monospace" font-size="11">C-D: |∆CMI| ≤ 2|(A∆A')&#92;C|log q, |∆I₃| ≤ 4 terms</text>
+  <text x="38" y="128" fill="#34d399" font-family="monospace" font-size="11">E properBox (X=A∆A', w=min(|S|,|R|)):</text>
+  <text x="38" y="146" fill="#34d399" font-family="monospace" font-size="11">  |∆I|≤2w logq|∂X|, |∆I₃|≤4w logq|∂X|</text>
+  <text x="38" y="164" fill="#34d399" font-family="monospace" font-size="11">  |∆CMI|≤2w logq|∂(X&#92;C)| (X&#92;C ⊆ R×S)</text>
+  <text x="38" y="186" fill="#94a3b8" font-family="monospace" font-size="11">• L=2 B/C sum exs: log2≤2log2 &amp; 2log2≤4log2</text>
+  <text x="38" y="206" fill="#94a3b8" font-family="monospace" font-size="11">• edge_circuit: (gs.map EdgeGate.edge).count≤D</text>
+  <text x="38" y="230" fill="#cbd5e1" font-family="monospace" font-size="11">SHA-256: 1b482288... (+669 lines, 0 sorry)</text>
+  <rect x="420" y="46" width="376" height="212" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="434" y="68" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Codex: 3 new leaves, 19 guards (13 thms, 6 defs)</text>
+  <text x="434" y="90" fill="#e2e8f0" font-family="monospace" font-size="11">• GridEntropyRegionStability (18ceae968, 4 thms):</text>
+  <text x="434" y="108" fill="#94a3b8" font-family="monospace" font-size="11">  conditional/mutual_region_sub_le(_card)</text>
+  <text x="434" y="128" fill="#e2e8f0" font-family="monospace" font-size="11">• GridThreeBoxClusterCircuit (5f2e53c7f, 6 grds):</text>
+  <text x="434" y="146" fill="#94a3b8" font-family="monospace" font-size="11">  threeBoxClusterCircuit (2 layers, count≤1)</text>
+  <text x="434" y="166" fill="#e2e8f0" font-family="monospace" font-size="11">• GridThreeBoxClusterGround (000126660, 9 grds):</text>
+  <text x="434" y="184" fill="#fbbf24" font-family="monospace" font-size="11">  9-term ≤3-site support, UniqueGround, gap ≥ 1</text>
+  <text x="434" y="230" fill="#cbd5e1" font-family="monospace" font-size="11">R4: self_verification_chain #30 (Soundness:574)</text>
+</svg>

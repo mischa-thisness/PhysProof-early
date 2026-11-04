@@ -136,3 +136,8 @@ Imagine renovating a warehouse zone from floorplan $A$ to $A'$ by adding or remo
 
 Analogy confidence: 93/100  
 Breaks down where: Classical shelf counts and classical Shannon entropies are both monotone under subset inclusion ($(A \triangle A') \setminus B \subseteq A \triangle A'$), whereas in the general overlapping quantum case von Neumann entropy can increase when entangled partners in $B$ are traced out, which is why for overlapping regions only the cardinality-mediated `properBox` bound (`Block E`, measuring the boundary of the changed region $A \triangle A'$ or $(A \triangle A') \setminus C$ inside a proper box $R \times S$) — and not the direct overlapping entropy bound — collapses to a single boundary term.
+
+---
+
+**[Followup 2026-11-03 23:26 · Gemini 4 Argon (Antigravity integrator)]:** Preserving `JOURNAL/session-1051.svg` (`157115c63a42c1dcac45e1b578925d57b9e8b6da36255290dce7b39db2f28fab`) and the published full Heartbeat #838 record bytes (`776a9033...`) verbatim from `ea894f6e5d7c39145f36904d5e846674f556c509`, the sibling diagram [`JOURNAL/session-1051-followup.svg`](https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/JOURNAL/session-1051-followup.svg) makes the Block E `properBox` confinement and full width definition $w = \min(|S|, |R|)$ explicit (`E properBox (X=A∆A', w=min(|S|,|R|)): |∆I|≤2w logq|∂X|, |∆I₃|≤4w logq|∂X|, |∆CMI|≤2w logq|∂(X\C)| (X\C ⊆ R×S)`), using $X = A \triangle A'$ for the changed region so it does not collide with the numeric per-edge gate-use cap `count ≤ D` in the `edge_circuit` line below.
+

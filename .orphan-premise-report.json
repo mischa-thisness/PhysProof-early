@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T04:42:08.264899+00:00",
+  "generated": "2026-11-04T05:57:05.409987+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,20 +5760,20 @@
   ],
   "skipped_external": {
     "distinct_symbols": 337,
-    "total_occurrences": 18061,
+    "total_occurrences": 18130,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        2564
+        2613
       ],
       [
         "Fin",
-        1540
+        1541
       ],
       [
         "List",
-        1059
+        1072
       ],
       [
         "Set",
@@ -5857,7 +5857,7 @@
       ],
       [
         "Disjoint",
-        175
+        180
       ],
       [
         "POVM",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 9031,
+    "total_occurrences": 9100,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5896,7 +5896,7 @@
       ],
       [
         "State",
-        550
+        580
       ],
       [
         "E",
@@ -5908,7 +5908,7 @@
       ],
       [
         "Configuration",
-        283
+        300
       ],
       [
         "Site",
@@ -5951,11 +5951,11 @@
         140
       ],
       [
-        "F",
-        104
+        "Edge",
+        110
       ],
       [
-        "Edge",
+        "F",
         104
       ],
       [
@@ -5963,12 +5963,12 @@
         98
       ],
       [
-        "SpinLabel",
-        94
+        "Operator",
+        95
       ],
       [
-        "Operator",
-        93
+        "SpinLabel",
+        94
       ],
       [
         "Stmt",
@@ -5995,12 +5995,12 @@
         78
       ],
       [
-        "Spacetime",
+        "unitaryGroup",
         75
       ],
       [
-        "unitaryGroup",
-        73
+        "Spacetime",
+        75
       ],
       [
         "ScalarFockSpace",
@@ -6069,15 +6069,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1166,
-    "declarations_parsed": 36476,
+    "files_scanned": 1169,
+    "declarations_parsed": 36586,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7437,
+    "definition_sites": 7455,
     "producer_symbols": 2003,
-    "theorems_with_premises": 14758,
+    "theorems_with_premises": 14819,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 9031,
+    "data_alias_premises_skipped": 9100,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

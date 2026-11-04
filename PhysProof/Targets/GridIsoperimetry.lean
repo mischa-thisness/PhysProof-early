@@ -5,6 +5,7 @@ import PhysProof.Physics.Quantum.GridEntropySubmodularity
 import PhysProof.Physics.Quantum.GridEntropyRegionDistance
 import PhysProof.Physics.Quantum.GridEntropyConditional
 import PhysProof.Physics.Quantum.GridEntropyRegionStability
+import PhysProof.Physics.Quantum.GridEntropyConditionerStability
 import PhysProof.Util.AssertPureKernel
 
 /-!
@@ -13731,6 +13732,633 @@ theorem abs_tripartiteInformation_region_sub_le_four_min_colRow_log_bdry_of_prop
   have hm := mul_le_mul_of_nonneg_right hiso hlog
   nlinarith
 
+/-! ## (45) Conditioner-slot perturbation, permutation-conditioner duality for
+`tripartiteInformation`, and simultaneous multi-slot region-perturbation stability
+
+Combining `GridEntropyConditionerStability`
+(`abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton`
+and `abs_vonNeumannEntropy_cmi_conditioner_sub_le_card`) with the left/right region-perturbation
+bounds of Section (44) yields:
+* **Block A (`7` theorems):** Conditioner-slot perturbation `B → B'` for `conditionalEntropy Ω A B`,
+  paying `S_Ω((B ∆ B') \ A) + S_Ω(B ∆ B') ≤ 2 |B ∆ B'| log q`, plus `properBox`, `edge_circuit`,
+  and single-boundary `properBox` corollaries.
+* **Block B (`10` theorems):** Sharp factor-`2` conditioner-slot perturbation `C → C'` for
+  `conditionalMutualInformation Ω A B C` (`≤ 2 ∑_{x ∈ C ∆ C'} S_Ω({x}) ≤ 2 |C ∆ C'| log q`) and
+  **permutation-conditioner duality** for `tripartiteInformation Ω A B C`: rotating
+  `I₃(A : B : C) = I₃(B : C : A) = I_Ω(B : C) - I_Ω(B : C | A)` makes `I_Ω(B : C)` independent of
+  `A` and places `A` in the conditioning slot of `I_Ω(B : C | A)`, halving the Session 1051
+  cardinality constant on `tripartiteInformation` from `4` down to the Bell-sharp constant `2` and
+  giving an improved factor-`2` single-boundary `properBox` geometric bound across every slot
+  (`A → A'`, `C → C'`).
+* **Block C (`6` theorems):** Simultaneous two-slot `(A, B) → (A', B')` perturbation stability for
+  `conditionalEntropy` and `mutualInformation`, including separate-box `properBox₂` single-boundary
+  sums.
+* **Block D (`9` theorems):** Simultaneous two-slot `(A, B) → (A', B')` at fixed `C` and three-slot
+  `(A, B, C) → (A', B', C')` perturbation stability for `conditionalMutualInformation` and
+  `tripartiteInformation`, achieving the uniform sharp factor `2` on all three slots
+  (`≤ 2 (|A ∆ A'| + |B ∆ B'| + |C ∆ C'|) log q`) and separate-box `properBox₃` single-boundary
+  sums. -/
+
+/-- **Conditional-entropy conditioner-perturbation stability
+(`|S_Ω(A | B) - S_Ω(A | B')| ≤ S_Ω((B ∆ B') \ A) + S_Ω(B ∆ B')`):**
+Because `(S(A ∪ B) - S(B)) - (S(A ∪ B') - S(B')) =
+  (S(B ∪ A) - S(A)) - (S(B' ∪ A) - S(A)) - (S(B) - S(B'))`,
+perturbing the conditioner `B` to `B'` changes `conditionalEntropy` by at most the sum of the
+entropies of `(B ∆ B') \ A` and `B ∆ B'`. -/
+theorem abs_conditionalEntropy_conditioner_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A B'| ≤
+      vonNeumannEntropy Ω (symmDiff B B' \ A) + vonNeumannEntropy Ω (symmDiff B B') := by
+  have h1 := abs_conditionalEntropy_region_sub_le Ω hΩ B B' A
+  have h2 := abs_vonNeumannEntropy_sub_le_symmDiff Ω hΩ B B'
+  obtain ⟨h1l, h1r⟩ := abs_le.mp h1
+  obtain ⟨h2l, h2r⟩ := abs_le.mp h2
+  unfold conditionalEntropy at h1l h1r ⊢
+  rw [Finset.union_comm A B, Finset.union_comm A B', abs_le]
+  constructor <;> linarith
+
+/-- **Relative-complement cardinality bound on conditional-entropy conditioner perturbation:**
+`|S_Ω(A | B) - S_Ω(A | B')| ≤ (|(B ∆ B') \ A| + |B ∆ B'|) * log q`. -/
+theorem abs_conditionalEntropy_conditioner_sub_le_card_sdiff
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A B'| ≤
+      ((symmDiff B B' \ A).card + (symmDiff B B').card) * Real.log q := by
+  refine (abs_conditionalEntropy_conditioner_sub_le Ω hΩ A B B').trans ?_
+  have h1 := vonNeumannEntropy_le_volume Ω hΩ (symmDiff B B' \ A)
+  have h2 := vonNeumannEntropy_le_volume Ω hΩ (symmDiff B B')
+  linarith
+
+/-- **Unconditional cardinality bound on conditional-entropy conditioner perturbation:**
+`|S_Ω(A | B) - S_Ω(A | B')| ≤ 2 * |B ∆ B'| * log q`. -/
+theorem abs_conditionalEntropy_conditioner_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A B'| ≤
+      2 * (symmDiff B B').card * Real.log q := by
+  refine (abs_conditionalEntropy_conditioner_sub_le_card_sdiff Ω hΩ A B B').trans ?_
+  have hc : ((symmDiff B B' \ A).card : ℝ) ≤ (symmDiff B B').card := by
+    exact_mod_cast Finset.card_le_card (Finset.sdiff_subset : symmDiff B B' \ A ⊆ symmDiff B B')
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  nlinarith
+
+/-- **Proper-box boundary-area bound on conditional-entropy conditioner perturbation:**
+When `symmDiff B B'` is supported in a proper 2D box `R × S`, `(symmDiff B B') \ A` is
+automatically supported in `R × S` as well, giving
+`|S_Ω(A | B) - S_Ω(A | B')| ≤
+  (min(|S|, |R|) * log q) * (boundary ((B ∆ B') \ A) + boundary (B ∆ B'))`. -/
+theorem abs_conditionalEntropy_conditioner_sub_le_add_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → i ∈ R) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A B'| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary (symmDiff B B' \ A) + boundary (symmDiff B B')) := by
+  have hDA := vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+    Ω hΩ (symmDiff B B' \ A) S R hproperS hproperR
+    (fun i j hij => hS i j (Finset.sdiff_subset hij))
+    (fun i j hij => hR i j (Finset.sdiff_subset hij))
+  have hD := vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+    Ω hΩ (symmDiff B B') S R hproperS hproperR hS hR
+  linarith [abs_conditionalEntropy_conditioner_sub_le Ω hΩ A B B']
+
+/-- **Bounded-use edge-circuit boundary-area bound on conditional-entropy conditioner
+perturbation:**
+For any `D`-bounded-use edge-circuit state `Ω`,
+`|S_Ω(A | B) - S_Ω(A | B')| ≤
+  (2 * D * log q) * (boundary ((B ∆ B') \ A) + boundary (B ∆ B'))`. -/
+theorem abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_boundary
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A B B' : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B -
+      conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B'| ≤
+      (2 * D * Real.log q) *
+        (boundary (symmDiff B B' \ A) + boundary (symmDiff B B')) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  have h1 := entropy_edge_circuit_le_boundary gs (symmDiff B B' \ A) c D hD
+  have h2 := entropy_edge_circuit_le_boundary gs (symmDiff B B') c D hD
+  linarith [abs_conditionalEntropy_conditioner_sub_le _ hΩ A B B']
+
+/-- **Joint dynamical-and-geometric proper-box bound on conditional-entropy conditioner
+perturbation:**
+When `symmDiff B B'` lies in a proper 2D box `R × S`, any `D`-bounded-use edge-circuit state `Ω`
+satisfies
+`|S_Ω(A | B) - S_Ω(A | B')| ≤
+  (min (2 * D) (min |S| |R|) * log q) * (boundary ((B ∆ B') \ A) + boundary (B ∆ B'))`. -/
+theorem abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_min_depth_properBox
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A B B' : Finset (Vertex L)) (S R : Finset (Fin L))
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → i ∈ R) :
+    |conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B -
+      conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B'| ≤
+      (min (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) * Real.log q) *
+        (boundary (symmDiff B B' \ A) + boundary (symmDiff B B')) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rcases le_total (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) with hD_le | hSR_le
+  · rw [min_eq_left hD_le]
+    exact abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_boundary gs A B B' c D hD
+  · rw [min_eq_right hSR_le]
+    exact abs_conditionalEntropy_conditioner_sub_le_add_min_colRow_log_bdry_of_properBox
+      _ hΩ A B B' S R hproperS hproperR hS hR
+
+/-- **Single-boundary cardinal-routed proper-box bound on conditional-entropy conditioner
+perturbation:**
+`|S_Ω(A | B) - S_Ω(A | B')| ≤ (2 * min(|S|, |R|) * log q) * boundary (B ∆ B')`. -/
+theorem abs_conditionalEntropy_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → i ∈ R) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A B'| ≤
+      (2 * min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary (symmDiff B B') := by
+  have hcard := abs_conditionalEntropy_conditioner_sub_le_card Ω hΩ A B B'
+  have hiso := card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+    (symmDiff B B') S R hproperS hproperR hS hR
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right hiso hlog
+  nlinarith
+
+/-- **Conditioner-slot singleton-entropy perturbation bound on `conditionalMutualInformation`:**
+Lifting `abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton`
+(`GridEntropyConditionerStability.lean`) via `conditionalMutualInformation_eq_vonNeumannEntropy`,
+`|I_Ω(A : B | C) - I_Ω(A : B | C')| ≤ 2 * ∑ x ∈ C ∆ C', S_Ω({x})`. -/
+theorem abs_conditionalMutualInformation_conditioner_sub_le_sum_singleton
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B C C' : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A B C'| ≤
+      2 * ∑ x ∈ symmDiff C C', vonNeumannEntropy Ω {x} := by
+  rw [conditionalMutualInformation_eq_vonNeumannEntropy Ω A B C,
+    conditionalMutualInformation_eq_vonNeumannEntropy Ω A B C']
+  exact abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton Ω hΩ A B C C'
+
+/-- **Sharp factor-`2` cardinality bound on CMI conditioner perturbation:**
+`|I_Ω(A : B | C) - I_Ω(A : B | C')| ≤ 2 * |C ∆ C'| * log q`. -/
+theorem abs_conditionalMutualInformation_conditioner_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B C C' : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A B C'| ≤
+      2 * (symmDiff C C').card * Real.log q := by
+  rw [conditionalMutualInformation_eq_vonNeumannEntropy Ω A B C,
+    conditionalMutualInformation_eq_vonNeumannEntropy Ω A B C']
+  exact abs_vonNeumannEntropy_cmi_conditioner_sub_le_card Ω hΩ A B C C'
+
+/-- **Single-boundary cardinal-routed proper-box bound on CMI conditioner perturbation:**
+When `symmDiff C C'` lies in a proper 2D box `R × S`,
+`|I_Ω(A : B | C) - I_Ω(A : B | C')| ≤ (2 * min(|S|, |R|) * log q) * boundary (C ∆ C')`. -/
+theorem abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B C C' : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff C C' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff C C' → i ∈ R) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A B C'| ≤
+      (2 * min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary (symmDiff C C') := by
+  have hcard := abs_conditionalMutualInformation_conditioner_sub_le_card Ω hΩ A B C C'
+  have hiso := card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+    (symmDiff C C') S R hproperS hproperR hS hR
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right hiso hlog
+  nlinarith
+
+/-- **Exact third-slot conditioner reduction for `tripartiteInformation`:**
+Because `I₃(A : B : C) = I_Ω(A : B) - I_Ω(A : B | C)` and `I_Ω(A : B)` is independent of `C`,
+`|I₃(A : B : C) - I₃(A : B : C')| = |I_Ω(A : B | C) - I_Ω(A : B | C')|`. -/
+theorem abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub
+    {q : ℕ} (Ω : State L q) (A B C C' : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A B C'| =
+      |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A B C'| := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A B C,
+    tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A B C',
+    sub_sub_sub_cancel_left, abs_sub_comm]
+
+/-- **Sharp factor-`2` singleton-entropy perturbation bound on the third slot of
+`tripartiteInformation`:**
+`|I₃(A : B : C) - I₃(A : B : C')| ≤ 2 * ∑ x ∈ C ∆ C', S_Ω({x})`. -/
+theorem abs_tripartiteInformation_third_sub_le_sum_singleton
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B C C' : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A B C'| ≤
+      2 * ∑ x ∈ symmDiff C C', vonNeumannEntropy Ω {x} := by
+  rw [abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub]
+  exact abs_conditionalMutualInformation_conditioner_sub_le_sum_singleton Ω hΩ A B C C'
+
+/-- **Sharp factor-`2` cardinality bound on the third slot of `tripartiteInformation`:**
+`|I₃(A : B : C) - I₃(A : B : C')| ≤ 2 * |C ∆ C'| * log q`. -/
+theorem abs_tripartiteInformation_third_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B C C' : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A B C'| ≤
+      2 * (symmDiff C C').card * Real.log q := by
+  rw [abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub]
+  exact abs_conditionalMutualInformation_conditioner_sub_le_card Ω hΩ A B C C'
+
+/-- **Permutation-conditioner duality for the first slot of `tripartiteInformation`:**
+Rotating `I₃(A : B : C) = I₃(B : C : A) = I_Ω(B : C) - I_Ω(B : C | A)` makes `I_Ω(B : C)`
+independent of `A` and identifies `|I₃(A : B : C) - I₃(A' : B : C)|` with the conditioner
+perturbation `|I_Ω(B : C | A) - I_Ω(B : C | A')|`. -/
+theorem abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub
+    {q : ℕ} (Ω : State L q) (A A' B C : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| =
+      |conditionalMutualInformation Ω B C A - conditionalMutualInformation Ω B C A'| := by
+  rw [tripartiteInformation_rotate Ω A B C, tripartiteInformation_rotate Ω A' B C,
+    abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub]
+
+/-- **Sharp factor-`2` singleton-entropy perturbation bound on the first slot of
+`tripartiteInformation`:**
+By permutation-conditioner duality,
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤ 2 * ∑ x ∈ A ∆ A', S_Ω({x})`. -/
+theorem abs_tripartiteInformation_region_sub_le_sum_singleton
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| ≤
+      2 * ∑ x ∈ symmDiff A A', vonNeumannEntropy Ω {x} := by
+  rw [abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub]
+  exact abs_conditionalMutualInformation_conditioner_sub_le_sum_singleton Ω hΩ B C A A'
+
+/-- **Sharp factor-`2` cardinality bound on `tripartiteInformation` region perturbation:**
+Halves Session 1051's `abs_tripartiteInformation_region_sub_le_card` (`≤ 4 * |A ∆ A'| * log q`) to
+the Bell-sharp constant `2`:
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤ 2 * |A ∆ A'| * log q`. -/
+theorem abs_tripartiteInformation_region_sub_le_two_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| ≤
+      2 * (symmDiff A A').card * Real.log q := by
+  rw [abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub]
+  exact abs_conditionalMutualInformation_conditioner_sub_le_card Ω hΩ B C A A'
+
+/-- **Improved factor-`2` single-boundary proper-box bound on `tripartiteInformation`
+perturbation:**
+Halves Session 1051's
+`abs_tripartiteInformation_region_sub_le_four_min_colRow_log_bdry_of_properBox`
+from factor `4` down to `2`: when `symmDiff A A'` lies in a proper 2D box `R × S`,
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤ (2 * min(|S|, |R|) * log q) * boundary (A ∆ A')`. -/
+theorem abs_tripartiteInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| ≤
+      (2 * min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary (symmDiff A A') := by
+  rw [abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub]
+  exact abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+    Ω hΩ B C A A' S R hproperS hproperR hS hR
+
+/-- **Simultaneous two-slot `(A, B) → (A', B')` perturbation stability for `conditionalEntropy`:**
+`|S_Ω(A | B) - S_Ω(A' | B')| ≤ S_Ω((A ∆ A') \ B) + S_Ω((B ∆ B') \ A') + S_Ω(B ∆ B')`. -/
+theorem abs_conditionalEntropy_both_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B'| ≤
+      vonNeumannEntropy Ω (symmDiff A A' \ B) +
+        vonNeumannEntropy Ω (symmDiff B B' \ A') +
+        vonNeumannEntropy Ω (symmDiff B B') := by
+  have htri := abs_sub_le (conditionalEntropy Ω A B)
+    (conditionalEntropy Ω A' B) (conditionalEntropy Ω A' B')
+  have hA := abs_conditionalEntropy_region_sub_le Ω hΩ A A' B
+  have hB := abs_conditionalEntropy_conditioner_sub_le Ω hΩ A' B B'
+  linarith
+
+/-- **Simultaneous two-slot `(A, B) → (A', B')` cardinality bound for `conditionalEntropy`:**
+`|S_Ω(A | B) - S_Ω(A' | B')| ≤ (|A ∆ A'| + 2 * |B ∆ B'|) * log q`. -/
+theorem abs_conditionalEntropy_both_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B'| ≤
+      ((symmDiff A A').card + 2 * (symmDiff B B').card) * Real.log q := by
+  have htri := abs_sub_le (conditionalEntropy Ω A B)
+    (conditionalEntropy Ω A' B) (conditionalEntropy Ω A' B')
+  have hA := abs_conditionalEntropy_region_sub_le_card_symmDiff Ω hΩ A A' B
+  have hB := abs_conditionalEntropy_conditioner_sub_le_card Ω hΩ A' B B'
+  linarith
+
+/-- **Separate-box `properBox₂` single-boundary bound on simultaneous `conditionalEntropy`
+perturbation:**
+When `symmDiff A A'` lies in proper box `R₁ × S₁` and `symmDiff B B'` lies in proper box `R₂ × S₂`,
+`|S_Ω(A | B) - S_Ω(A' | B')| ≤
+  (min(|S₁|, |R₁|) * log q) * boundary (A ∆ A') +
+    (2 * min(|S₂|, |R₂|) * log q) * boundary (B ∆ B')`. -/
+theorem abs_conditionalEntropy_both_sub_le_add_min_colRow_log_bdry_of_properBox₂
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hS₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S₁)
+    (hR₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hS₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → j ∈ S₂)
+    (hR₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → i ∈ R₂) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B'| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * boundary (symmDiff A A') +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * boundary (symmDiff B B') := by
+  have htri := abs_sub_le (conditionalEntropy Ω A B)
+    (conditionalEntropy Ω A' B) (conditionalEntropy Ω A' B')
+  have hAcard := abs_conditionalEntropy_region_sub_le_card_symmDiff Ω hΩ A A' B
+  have hiso₁ := card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+    (symmDiff A A') S₁ R₁ hproperS₁ hproperR₁ hS₁ hR₁
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm₁ := mul_le_mul_of_nonneg_right hiso₁ hlog
+  have hA : |conditionalEntropy Ω A B - conditionalEntropy Ω A' B| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * boundary (symmDiff A A') := by
+    nlinarith
+  have hB := abs_conditionalEntropy_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+    Ω hΩ A' B B' S₂ R₂ hproperS₂ hproperR₂ hS₂ hR₂
+  linarith
+
+/-- **Simultaneous two-slot `(A, B) → (A', B')` perturbation stability for `mutualInformation`:**
+`|I_Ω(A : B) - I_Ω(A' : B')| ≤
+  S_Ω(A ∆ A') + S_Ω((A ∆ A') \ B) + S_Ω(B ∆ B') + S_Ω((B ∆ B') \ A')`. -/
+theorem abs_mutualInformation_both_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B'| ≤
+      vonNeumannEntropy Ω (symmDiff A A') +
+        vonNeumannEntropy Ω (symmDiff A A' \ B) +
+        vonNeumannEntropy Ω (symmDiff B B') +
+        vonNeumannEntropy Ω (symmDiff B B' \ A') := by
+  have htri := abs_sub_le (mutualInformation Ω A B)
+    (mutualInformation Ω A' B) (mutualInformation Ω A' B')
+  have hA := abs_mutualInformation_region_sub_le Ω hΩ A A' B
+  have hB := abs_mutualInformation_region_sub_right_le Ω hΩ A' B B'
+  linarith
+
+/-- **Simultaneous two-slot `(A, B) → (A', B')` cardinality bound for `mutualInformation`:**
+`|I_Ω(A : B) - I_Ω(A' : B')| ≤ 2 * (|A ∆ A'| + |B ∆ B'|) * log q`. -/
+theorem abs_mutualInformation_both_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B'| ≤
+      2 * ((symmDiff A A').card + (symmDiff B B').card) * Real.log q := by
+  have htri := abs_sub_le (mutualInformation Ω A B)
+    (mutualInformation Ω A' B) (mutualInformation Ω A' B')
+  have hA := abs_mutualInformation_region_sub_le_card Ω hΩ A A' B
+  have hB := abs_mutualInformation_region_sub_right_le_card Ω hΩ A' B B'
+  linarith
+
+/-- **Separate-box `properBox₂` single-boundary bound on simultaneous `mutualInformation`
+perturbation:**
+When `symmDiff A A'` lies in proper box `R₁ × S₁` and `symmDiff B B'` lies in proper box `R₂ × S₂`,
+`|I_Ω(A : B) - I_Ω(A' : B')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * boundary (A ∆ A') +
+    (2 * min(|S₂|, |R₂|) * log q) * boundary (B ∆ B')`. -/
+theorem abs_mutualInformation_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hS₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S₁)
+    (hR₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hS₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → j ∈ S₂)
+    (hR₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → i ∈ R₂) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B'| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * boundary (symmDiff A A') +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * boundary (symmDiff B B') := by
+  have htri := abs_sub_le (mutualInformation Ω A B)
+    (mutualInformation Ω A' B) (mutualInformation Ω A' B')
+  have hA := abs_mutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+    Ω hΩ A A' B S₁ R₁ hproperS₁ hproperR₁ hS₁ hR₁
+  have hB : |mutualInformation Ω A' B - mutualInformation Ω A' B'| ≤
+      (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * boundary (symmDiff B B') := by
+    rw [mutualInformation_comm Ω A' B, mutualInformation_comm Ω A' B']
+    exact abs_mutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+      Ω hΩ B B' A' S₂ R₂ hproperS₂ hproperR₂ hS₂ hR₂
+  linarith
+
+/-- **Simultaneous two-slot `(A, B) → (A', B')` perturbation stability for
+`conditionalMutualInformation` at fixed `C`:**
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C)| ≤
+  S_Ω((A ∆ A') \ C) + S_Ω((A ∆ A') \ (B ∪ C)) +
+    S_Ω((B ∆ B') \ C) + S_Ω((B ∆ B') \ (A' ∪ C))`. -/
+theorem abs_conditionalMutualInformation_both_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C| ≤
+      vonNeumannEntropy Ω (symmDiff A A' \ C) +
+        vonNeumannEntropy Ω (symmDiff A A' \ (B ∪ C)) +
+        vonNeumannEntropy Ω (symmDiff B B' \ C) +
+        vonNeumannEntropy Ω (symmDiff B B' \ (A' ∪ C)) := by
+  have htri := abs_sub_le (conditionalMutualInformation Ω A B C)
+    (conditionalMutualInformation Ω A' B C) (conditionalMutualInformation Ω A' B' C)
+  have hA := abs_conditionalMutualInformation_region_sub_le Ω hΩ A A' B C
+  have hB := abs_conditionalMutualInformation_region_sub_right_le Ω hΩ A' B B' C
+  linarith
+
+/-- **Conditioner-screened cardinality bound on simultaneous `(A, B) → (A', B')` CMI perturbation:**
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C)| ≤ 2 * (|(A ∆ A') \ C| + |(B ∆ B') \ C|) * log q`. -/
+theorem abs_conditionalMutualInformation_both_sub_le_card_sdiff
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C| ≤
+      2 * ((symmDiff A A' \ C).card + (symmDiff B B' \ C).card) * Real.log q := by
+  have htri := abs_sub_le (conditionalMutualInformation Ω A B C)
+    (conditionalMutualInformation Ω A' B C) (conditionalMutualInformation Ω A' B' C)
+  have hA := abs_conditionalMutualInformation_region_sub_le_card_sdiff Ω hΩ A A' B C
+  have hB : |conditionalMutualInformation Ω A' B C - conditionalMutualInformation Ω A' B' C| ≤
+      2 * (symmDiff B B' \ C).card * Real.log q := by
+    rw [conditionalMutualInformation_comm Ω A' B C, conditionalMutualInformation_comm Ω A' B' C]
+    exact abs_conditionalMutualInformation_region_sub_le_card_sdiff Ω hΩ B B' A' C
+  linarith
+
+/-- **Simultaneous three-slot `(A, B, C) → (A', B', C')` perturbation stability for
+`conditionalMutualInformation`:**
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C')| ≤
+  S_Ω((A ∆ A') \ C) + S_Ω((A ∆ A') \ (B ∪ C)) +
+    S_Ω((B ∆ B') \ C) + S_Ω((B ∆ B') \ (A' ∪ C)) +
+    2 * ∑ x ∈ C ∆ C', S_Ω({x})`. -/
+theorem abs_conditionalMutualInformation_three_sub_le_sum_singleton
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C'| ≤
+      vonNeumannEntropy Ω (symmDiff A A' \ C) +
+        vonNeumannEntropy Ω (symmDiff A A' \ (B ∪ C)) +
+        vonNeumannEntropy Ω (symmDiff B B' \ C) +
+        vonNeumannEntropy Ω (symmDiff B B' \ (A' ∪ C)) +
+        2 * ∑ x ∈ symmDiff C C', vonNeumannEntropy Ω {x} := by
+  have htri := abs_sub_le (conditionalMutualInformation Ω A B C)
+    (conditionalMutualInformation Ω A' B' C) (conditionalMutualInformation Ω A' B' C')
+  have hAB := abs_conditionalMutualInformation_both_sub_le Ω hΩ A A' B B' C
+  have hC := abs_conditionalMutualInformation_conditioner_sub_le_sum_singleton Ω hΩ A' B' C C'
+  linarith
+
+/-- **Conditioner-screened cardinality bound on simultaneous three-slot CMI perturbation:**
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C')| ≤
+  2 * (|(A ∆ A') \ C| + |(B ∆ B') \ C| + |C ∆ C'|) * log q`. -/
+theorem abs_conditionalMutualInformation_three_sub_le_card_sdiff
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C'| ≤
+      2 * ((symmDiff A A' \ C).card + (symmDiff B B' \ C).card +
+        (symmDiff C C').card) * Real.log q := by
+  have htri := abs_sub_le (conditionalMutualInformation Ω A B C)
+    (conditionalMutualInformation Ω A' B' C) (conditionalMutualInformation Ω A' B' C')
+  have hAB := abs_conditionalMutualInformation_both_sub_le_card_sdiff Ω hΩ A A' B B' C
+  have hC := abs_conditionalMutualInformation_conditioner_sub_le_card Ω hΩ A' B' C C'
+  linarith
+
+/-- **Uniform factor-`2` cardinality bound on simultaneous three-slot CMI perturbation:**
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C')| ≤ 2 * (|A ∆ A'| + |B ∆ B'| + |C ∆ C'|) * log q`. -/
+theorem abs_conditionalMutualInformation_three_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C'| ≤
+      2 * ((symmDiff A A').card + (symmDiff B B').card +
+        (symmDiff C C').card) * Real.log q := by
+  refine (abs_conditionalMutualInformation_three_sub_le_card_sdiff Ω hΩ A A' B B' C C').trans ?_
+  have hcA : ((symmDiff A A' \ C).card : ℝ) ≤ (symmDiff A A').card := by
+    exact_mod_cast Finset.card_le_card (Finset.sdiff_subset : symmDiff A A' \ C ⊆ symmDiff A A')
+  have hcB : ((symmDiff B B' \ C).card : ℝ) ≤ (symmDiff B B').card := by
+    exact_mod_cast Finset.card_le_card (Finset.sdiff_subset : symmDiff B B' \ C ⊆ symmDiff B B')
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm : ((symmDiff A A' \ C).card + (symmDiff B B' \ C).card + (symmDiff C C').card : ℝ) *
+      Real.log q ≤
+    ((symmDiff A A').card + (symmDiff B B').card + (symmDiff C C').card : ℝ) * Real.log q :=
+    mul_le_mul_of_nonneg_right (by linarith) hlog
+  linarith
+
+/-- **Three-box `properBox₃` single-boundary bound on simultaneous three-slot CMI perturbation:**
+When `(A ∆ A') \ C ⊆ R₁ × S₁`, `(B ∆ B') \ C ⊆ R₂ × S₂`, and `C ∆ C' ⊆ R₃ × S₃`,
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * boundary ((A ∆ A') \ C) +
+    (2 * min(|S₂|, |R₂|) * log q) * boundary ((B ∆ B') \ C) +
+    (2 * min(|S₃|, |R₃|) * log q) * boundary (C ∆ C')`. -/
+theorem abs_conditionalMutualInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hS₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → j ∈ S₁)
+    (hR₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hS₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' \ C → j ∈ S₂)
+    (hR₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' \ C → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hS₃ : ∀ i j : Fin L, (i, j) ∈ symmDiff C C' → j ∈ S₃)
+    (hR₃ : ∀ i j : Fin L, (i, j) ∈ symmDiff C C' → i ∈ R₃) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C'| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * boundary (symmDiff A A' \ C) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * boundary (symmDiff B B' \ C) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) * boundary (symmDiff C C') := by
+  have htri₁ := abs_sub_le (conditionalMutualInformation Ω A B C)
+    (conditionalMutualInformation Ω A' B C) (conditionalMutualInformation Ω A' B' C')
+  have htri₂ := abs_sub_le (conditionalMutualInformation Ω A' B C)
+    (conditionalMutualInformation Ω A' B' C) (conditionalMutualInformation Ω A' B' C')
+  have hA := abs_conditionalMutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+    Ω hΩ A A' B C S₁ R₁ hproperS₁ hproperR₁ hS₁ hR₁
+  have hB : |conditionalMutualInformation Ω A' B C - conditionalMutualInformation Ω A' B' C| ≤
+      (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * boundary (symmDiff B B' \ C) := by
+    rw [conditionalMutualInformation_comm Ω A' B C, conditionalMutualInformation_comm Ω A' B' C]
+    exact abs_conditionalMutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+      Ω hΩ B B' A' C S₂ R₂ hproperS₂ hproperR₂ hS₂ hR₂
+  have hC :=
+    abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+      Ω hΩ A' B' C C' S₃ R₃ hproperS₃ hproperR₃ hS₃ hR₃
+  linarith
+
+/-- **Uniform factor-`2` singleton-entropy bound on simultaneous three-slot `tripartiteInformation`
+perturbation:**
+By permutation-conditioner duality on all three slots,
+`|I₃(A : B : C) - I₃(A' : B' : C')| ≤
+  2 * (∑ x ∈ A ∆ A', S_Ω({x}) + ∑ x ∈ B ∆ B', S_Ω({x}) + ∑ x ∈ C ∆ C', S_Ω({x}))`. -/
+theorem abs_tripartiteInformation_three_sub_le_sum_singleton
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B' C'| ≤
+      2 * ((∑ x ∈ symmDiff A A', vonNeumannEntropy Ω {x}) +
+        (∑ x ∈ symmDiff B B', vonNeumannEntropy Ω {x}) +
+        (∑ x ∈ symmDiff C C', vonNeumannEntropy Ω {x})) := by
+  have htri₁ := abs_sub_le (tripartiteInformation Ω A B C)
+    (tripartiteInformation Ω A' B C) (tripartiteInformation Ω A' B' C')
+  have htri₂ := abs_sub_le (tripartiteInformation Ω A' B C)
+    (tripartiteInformation Ω A' B' C) (tripartiteInformation Ω A' B' C')
+  have hA := abs_tripartiteInformation_region_sub_le_sum_singleton Ω hΩ A A' B C
+  have hB : |tripartiteInformation Ω A' B C - tripartiteInformation Ω A' B' C| ≤
+      2 * ∑ x ∈ symmDiff B B', vonNeumannEntropy Ω {x} := by
+    rw [tripartiteInformation_comm_left Ω A' B C, tripartiteInformation_comm_left Ω A' B' C]
+    exact abs_tripartiteInformation_region_sub_le_sum_singleton Ω hΩ B B' A' C
+  have hC := abs_tripartiteInformation_third_sub_le_sum_singleton Ω hΩ A' B' C C'
+  linarith
+
+/-- **Uniform factor-`2` cardinality bound on simultaneous three-slot `tripartiteInformation`
+perturbation:**
+`|I₃(A : B : C) - I₃(A' : B' : C')| ≤ 2 * (|A ∆ A'| + |B ∆ B'| + |C ∆ C'|) * log q`. -/
+theorem abs_tripartiteInformation_three_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B' C'| ≤
+      2 * ((symmDiff A A').card + (symmDiff B B').card +
+        (symmDiff C C').card) * Real.log q := by
+  have htri₁ := abs_sub_le (tripartiteInformation Ω A B C)
+    (tripartiteInformation Ω A' B C) (tripartiteInformation Ω A' B' C')
+  have htri₂ := abs_sub_le (tripartiteInformation Ω A' B C)
+    (tripartiteInformation Ω A' B' C) (tripartiteInformation Ω A' B' C')
+  have hA := abs_tripartiteInformation_region_sub_le_two_card Ω hΩ A A' B C
+  have hB : |tripartiteInformation Ω A' B C - tripartiteInformation Ω A' B' C| ≤
+      2 * (symmDiff B B').card * Real.log q := by
+    rw [tripartiteInformation_comm_left Ω A' B C, tripartiteInformation_comm_left Ω A' B' C]
+    exact abs_tripartiteInformation_region_sub_le_two_card Ω hΩ B B' A' C
+  have hC := abs_tripartiteInformation_third_sub_le_card Ω hΩ A' B' C C'
+  linarith
+
+/-- **Three-box `properBox₃` single-boundary bound on simultaneous three-slot
+`tripartiteInformation` perturbation:**
+When `A ∆ A' ⊆ R₁ × S₁`, `B ∆ B' ⊆ R₂ × S₂`, and `C ∆ C' ⊆ R₃ × S₃`, every slot carries the
+improved geometric factor `2`:
+`|I₃(A : B : C) - I₃(A' : B' : C')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * boundary (A ∆ A') +
+    (2 * min(|S₂|, |R₂|) * log q) * boundary (B ∆ B') +
+    (2 * min(|S₃|, |R₃|) * log q) * boundary (C ∆ C')`. -/
+theorem abs_tripartiteInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hS₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S₁)
+    (hR₁ : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hS₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → j ∈ S₂)
+    (hR₂ : ∀ i j : Fin L, (i, j) ∈ symmDiff B B' → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hS₃ : ∀ i j : Fin L, (i, j) ∈ symmDiff C C' → j ∈ S₃)
+    (hR₃ : ∀ i j : Fin L, (i, j) ∈ symmDiff C C' → i ∈ R₃) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B' C'| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * boundary (symmDiff A A') +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * boundary (symmDiff B B') +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) * boundary (symmDiff C C') := by
+  have htri₁ := abs_sub_le (tripartiteInformation Ω A B C)
+    (tripartiteInformation Ω A' B C) (tripartiteInformation Ω A' B' C')
+  have htri₂ := abs_sub_le (tripartiteInformation Ω A' B C)
+    (tripartiteInformation Ω A' B' C) (tripartiteInformation Ω A' B' C')
+  have hA := abs_tripartiteInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+    Ω hΩ A A' B C S₁ R₁ hproperS₁ hproperR₁ hS₁ hR₁
+  have hB : |tripartiteInformation Ω A' B C - tripartiteInformation Ω A' B' C| ≤
+      (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * boundary (symmDiff B B') := by
+    rw [tripartiteInformation_comm_left Ω A' B C, tripartiteInformation_comm_left Ω A' B' C]
+    exact abs_tripartiteInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+      Ω hΩ B B' A' C S₂ R₂ hproperS₂ hproperR₂ hS₂ hR₂
+  have hC : |tripartiteInformation Ω A' B' C - tripartiteInformation Ω A' B' C'| ≤
+      (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) * boundary (symmDiff C C') := by
+    rw [abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub]
+    exact abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+      Ω hΩ A' B' C C' S₃ R₃ hproperS₃ hproperR₃ hS₃ hR₃
+  linarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -14239,6 +14867,52 @@ example :
     ({0} : Finset (Fin 2)) ({0} : Finset (Fin 2))
     ⟨1, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
 
+-- Conditioner-slot CMI and permutation-conditioner tripartite-information proper-box
+-- (`R × S = {0} × {1}`) witness at `L = 2` on `bellGridState` (`A = {(0, 1)}`, `B = Aᶜ`, `C = ∅`,
+-- `C' = A`, `symmDiff C C' = {(0, 1)} ⊆ {0} × {1}`): the cardinality bound
+-- `2 * |C ∆ C'| * log 2 = 2 log 2` is attained, while the `properBox` boundary bound has LHS
+-- `2 log 2` and RHS `4 log 2`.
+example :
+    let A : Finset (Vertex 2) := {(0, 1)}
+    |tripartiteInformation bellGridState A Aᶜ ∅ - tripartiteInformation bellGridState A Aᶜ A| =
+        |conditionalMutualInformation bellGridState A Aᶜ ∅ -
+          conditionalMutualInformation bellGridState A Aᶜ A| ∧
+      |conditionalMutualInformation bellGridState A Aᶜ ∅ -
+          conditionalMutualInformation bellGridState A Aᶜ A| ≤
+        (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+            Real.log (2 : ℕ)) *
+          boundary (symmDiff (∅ : Finset (Vertex 2)) A) :=
+  ⟨abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub
+      bellGridState ({(0, 1)} : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))ᶜ ∅ {(0, 1)},
+    abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+      bellGridState bellGridState_norm
+      ({(0, 1)} : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))ᶜ
+      (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))
+      ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+      ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)⟩
+
+-- Simultaneous two-slot `properBox₂` mutual-information perturbation witness at `L = 2` on
+-- `bellGridState`: `A = ∅`, `A' = {(0, 1)}` (`symmDiff A A' = {(0, 1)} ⊆ {0} × {1}`) and
+-- `B = ∅`, `B' = {(1, 0)}` (`symmDiff B B' = {(1, 0)} ⊆ {1} × {0}`).
+example :
+    |mutualInformation bellGridState (∅ : Finset (Vertex 2)) (∅ : Finset (Vertex 2)) -
+      mutualInformation bellGridState
+        ({(0, 1)} : Finset (Vertex 2)) ({(1, 0)} : Finset (Vertex 2))| ≤
+      (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        boundary (symmDiff (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))) +
+      (2 * min (({0} : Finset (Fin 2)).card : ℝ) (({1} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        boundary (symmDiff (∅ : Finset (Vertex 2)) ({(1, 0)} : Finset (Vertex 2))) :=
+  abs_mutualInformation_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+    bellGridState bellGridState_norm
+    (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))
+    (∅ : Finset (Vertex 2)) ({(1, 0)} : Finset (Vertex 2))
+    ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ({0} : Finset (Fin 2)) ({1} : Finset (Fin 2))
+    ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
+    ⟨1, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide)
+
 #check @zeroHamiltonian_gap_control
 #check vonNeumannEntropy_le_half_log_boundary_sq
 #check eq_empty_or_eq_univ_of_boundary_eq_zero
@@ -14707,6 +15381,38 @@ set_option linter.style.longLine false in
 #check abs_mutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
 #check abs_conditionalMutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
 #check abs_tripartiteInformation_region_sub_le_four_min_colRow_log_bdry_of_properBox
+#check abs_conditionalEntropy_conditioner_sub_le
+#check abs_conditionalEntropy_conditioner_sub_le_card_sdiff
+#check abs_conditionalEntropy_conditioner_sub_le_card
+#check abs_conditionalEntropy_conditioner_sub_le_add_min_colRow_log_bdry_of_properBox
+#check abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_boundary
+#check abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_min_depth_properBox
+#check abs_conditionalEntropy_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+#check abs_conditionalMutualInformation_conditioner_sub_le_sum_singleton
+#check abs_conditionalMutualInformation_conditioner_sub_le_card
+#check abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+#check abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub
+#check abs_tripartiteInformation_third_sub_le_sum_singleton
+#check abs_tripartiteInformation_third_sub_le_card
+#check abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub
+#check abs_tripartiteInformation_region_sub_le_sum_singleton
+#check abs_tripartiteInformation_region_sub_le_two_card
+#check abs_tripartiteInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+#check abs_conditionalEntropy_both_sub_le
+#check abs_conditionalEntropy_both_sub_le_card
+#check abs_conditionalEntropy_both_sub_le_add_min_colRow_log_bdry_of_properBox₂
+#check abs_mutualInformation_both_sub_le
+#check abs_mutualInformation_both_sub_le_card
+#check abs_mutualInformation_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+#check abs_conditionalMutualInformation_both_sub_le
+#check abs_conditionalMutualInformation_both_sub_le_card_sdiff
+#check abs_conditionalMutualInformation_three_sub_le_sum_singleton
+#check abs_conditionalMutualInformation_three_sub_le_card_sdiff
+#check abs_conditionalMutualInformation_three_sub_le_card
+#check abs_conditionalMutualInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+#check abs_tripartiteInformation_three_sub_le_sum_singleton
+#check abs_tripartiteInformation_three_sub_le_card
+#check abs_tripartiteInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -15259,5 +15965,43 @@ assert_pure_kernel abs_mutualInformation_region_sub_le_two_min_colRow_log_bdry_o
 set_option linter.style.longLine false in
 assert_pure_kernel abs_conditionalMutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
 assert_pure_kernel abs_tripartiteInformation_region_sub_le_four_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_conditionalEntropy_conditioner_sub_le
+assert_pure_kernel abs_conditionalEntropy_conditioner_sub_le_card_sdiff
+assert_pure_kernel abs_conditionalEntropy_conditioner_sub_le_card
+assert_pure_kernel abs_conditionalEntropy_conditioner_sub_le_add_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_boundary
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_min_depth_properBox
+assert_pure_kernel abs_conditionalEntropy_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_conditionalMutualInformation_conditioner_sub_le_sum_singleton
+assert_pure_kernel abs_conditionalMutualInformation_conditioner_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox
+set_option linter.style.longLine false in
+assert_pure_kernel abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub
+assert_pure_kernel abs_tripartiteInformation_third_sub_le_sum_singleton
+assert_pure_kernel abs_tripartiteInformation_third_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub
+assert_pure_kernel abs_tripartiteInformation_region_sub_le_sum_singleton
+assert_pure_kernel abs_tripartiteInformation_region_sub_le_two_card
+assert_pure_kernel abs_tripartiteInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_conditionalEntropy_both_sub_le
+assert_pure_kernel abs_conditionalEntropy_both_sub_le_card
+assert_pure_kernel abs_conditionalEntropy_both_sub_le_add_min_colRow_log_bdry_of_properBox₂
+assert_pure_kernel abs_mutualInformation_both_sub_le
+assert_pure_kernel abs_mutualInformation_both_sub_le_card
+assert_pure_kernel abs_mutualInformation_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+assert_pure_kernel abs_conditionalMutualInformation_both_sub_le
+assert_pure_kernel abs_conditionalMutualInformation_both_sub_le_card_sdiff
+assert_pure_kernel abs_conditionalMutualInformation_three_sub_le_sum_singleton
+assert_pure_kernel abs_conditionalMutualInformation_three_sub_le_card_sdiff
+assert_pure_kernel abs_conditionalMutualInformation_three_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+assert_pure_kernel abs_tripartiteInformation_three_sub_le_sum_singleton
+assert_pure_kernel abs_tripartiteInformation_three_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_tripartiteInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

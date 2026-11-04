@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "session-1052-conditioner-stability-and-two-body-cluster-obstruction",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1052",
+  "investigation_id": "s1052-multi-slot-conditioner-stability-and-two-body-cluster-obstruction",
+  "investigation_ids": [
+    "s1052-multi-slot-conditioner-stability-and-two-body-cluster-obstruction",
+    "codex-grid-entropy-conditioner-stability-2026-11-03",
+    "codex-grid-three-box-cluster-gap-obstruction-2026-11-03",
+    "codex-grid-three-box-cluster-two-body-2026-11-03",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1052 — Conditioner-slot perturbation stability, permutation-conditioner duality for tripartite information & simultaneous multi-slot bounds (32 theorems), variational excitation certificate & two-body cluster parent obstruction (14 Codex guards), and R4 Wightman_massGap_implies_OS_massGap re-derivation",
+  "outcome": "Proved 32 new pure-kernel theorems (0 definitions; +744 lines, 15,263 -> 16,007 lines; 559 assert_pure_kernel guards total, 80 style warnings = 80 inherited + 0 new) and 2 compiled L=2 bellGridState example declarations (lines 14875-14892 and 14897-14915) in PhysProof/Targets/GridIsoperimetry.lean Section (45) (SHA-256 17e961e8371411ad1143d9dfcccde71b3033a92d623915ef1ae114193e6e813c, Attempts #50-#53 on uniform_area_law_unconditional), reviewed and byte-identically integrated 3 Session 1052 Codex worker leaves under pexp-1027-01 across 4 new Lean modules (731 lines total; 744 + 731 = 1,475 new .lean module lines, or 1,479 including the 4 root import lines in PhysProof.lean; 14 assert_pure_kernel guards = 13 public theorems + 1 public definition threeBoxClusterPartner, 14 compiled inline example controls = 5 + 3 + 2 + 4, and 11 explicit #print axioms reports = 2 + 3 + 2 + 4 across 110 owned files = 23 + 48 + 39: PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean at abbf14a6c9b2eb19c608f2bc1211b5784a466bb2 merged at dd34b799a30a9b996f32a3b523c5d46c31e87f35, PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean at a9970749a25249fbaf92407f886d098ea8580664 merged at 5089bddc4aa35043e8e84908767c162c81b851ca, and PhysProof/Physics/Quantum/GridVariational.lean + PhysProof/Targets/GridThreeBoxClusterTwoBody.lean at 70639befd288db04f912ca22870c75ea8b6e992c merged at 3769e10c41fe4e886cef9b8cf7562fa0b98793ef), and completed the Session 1052 R4 blocker re-derivation of Wightman_massGap_implies_OS_massGap (PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2092, Attempts #35-#37).",
+  "changes": [
+    "PhysProof.lean: wired PhysProof.Physics.Quantum.GridEntropyConditionerStability, PhysProof.Physics.Quantum.GridVariational, PhysProof.Targets.GridThreeBoxClusterGapObstruction, and PhysProof.Targets.GridThreeBoxClusterTwoBody into the root import graph (SHA-256 436e82a46d641aa78a03a74a16ecd9a11dffb3fda0e1f61b5e50b747d7af4c9f).",
+    "PhysProof/Targets/GridIsoperimetry.lean: wired GridEntropyConditionerStability and proved 32 pure-kernel theorems (0 definitions, lines 13768-14327) and 2 compiled L=2 bellGridState example declarations (lines 14875-14892 and 14897-14915) across 4 blocks in Section (45) (+744 lines, 559 assert_pure_kernel guards total, SHA-256 17e961e8371411ad1143d9dfcccde71b3033a92d623915ef1ae114193e6e813c): Block A (7 conditionalEntropy conditioner-slot B -> B' perturbation theorems: abs_conditionalEntropy_conditioner_sub_le, abs_conditionalEntropy_conditioner_sub_le_card_sdiff, abs_conditionalEntropy_conditioner_sub_le_card, abs_conditionalEntropy_conditioner_sub_le_add_min_colRow_log_bdry_of_properBox, abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_boundary, abs_conditionalEntropy_conditioner_sub_edge_circuit_le_add_min_depth_properBox, abs_conditionalEntropy_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox), Block B (10 CMI conditioner-slot C -> C' and tripartiteInformation permutation-conditioner duality theorems halving the Session 1051 cardinality constant from 4 to the Bell-sharp 2 and improving the single-boundary properBox geometric constant from 4 to 2: abs_conditionalMutualInformation_conditioner_sub_le_sum_singleton, abs_conditionalMutualInformation_conditioner_sub_le_card, abs_conditionalMutualInformation_conditioner_sub_le_two_min_colRow_log_bdry_of_properBox, abs_tripartiteInformation_third_sub_eq_abs_conditionalMutualInformation_conditioner_sub, abs_tripartiteInformation_third_sub_le_sum_singleton, abs_tripartiteInformation_third_sub_le_card, abs_tripartiteInformation_region_sub_eq_abs_conditionalMutualInformation_conditioner_sub, abs_tripartiteInformation_region_sub_le_sum_singleton, abs_tripartiteInformation_region_sub_le_two_card, abs_tripartiteInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox), Block C (6 simultaneous two-slot (A,B) -> (A',B') perturbation theorems for conditionalEntropy and mutualInformation including properBox₂: abs_conditionalEntropy_both_sub_le, abs_conditionalEntropy_both_sub_le_card, abs_conditionalEntropy_both_sub_le_add_min_colRow_log_bdry_of_properBox₂, abs_mutualInformation_both_sub_le, abs_mutualInformation_both_sub_le_card, abs_mutualInformation_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂), and Block D (9 simultaneous two-slot and three-slot (A,B,C) -> (A',B',C') perturbation theorems for CMI and tripartiteInformation including properBox₃: abs_conditionalMutualInformation_both_sub_le, abs_conditionalMutualInformation_both_sub_le_card_sdiff, abs_conditionalMutualInformation_three_sub_le_sum_singleton, abs_conditionalMutualInformation_three_sub_le_card_sdiff, abs_conditionalMutualInformation_three_sub_le_card, abs_conditionalMutualInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃, abs_tripartiteInformation_three_sub_le_sum_singleton, abs_tripartiteInformation_three_sub_le_card, abs_tripartiteInformation_three_sub_le_add_two_min_colRow_log_bdry_of_properBox₃).",
+    "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean (204 lines, tip abbf14a6c9b2eb19c608f2bc1211b5784a466bb2, source commit 6493b75d4e76b16086cae9e0d25033fe927a2e46, SHA-256 b711f51dc1951bf60a96701b595111ecf5b5388d48cf751b48012d2c1a14ac01, 2 guards = 2 thms + 5 controls), PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean (271 lines, tip a9970749a25249fbaf92407f886d098ea8580664, source commit 255e7a31c0077811f5145a55ecb5fc79ac715d37, SHA-256 fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d, 6 guards = 1 def threeBoxClusterPartner + 5 thms + 3 controls), PhysProof/Physics/Quantum/GridVariational.lean (117 lines, tip 70639befd288db04f912ca22870c75ea8b6e992c, source commit 460412b5c950dd4c3e9e62cd9558820e796747c5, SHA-256 cf6d1193f30992a4e9f63049867d931585443206ca230014e355020921770908, 2 guards = 2 thms + 2 controls), and PhysProof/Targets/GridThreeBoxClusterTwoBody.lean (139 lines, tip 70639befd288db04f912ca22870c75ea8b6e992c, source commit 460412b5c950dd4c3e9e62cd9558820e796747c5, SHA-256 6178b964fcf3b5cac2076b93b167658fc95ab07c447475836e9d10357186dcdc, 4 guards = 4 thms + 4 controls): byte-identically integrated 3 Session 1052 Codex leaves across 4 modules (110 owned files total).",
+    ".sorry-db: logged Attempts #50-#52 on uniform_area_law_unconditional (recording the 32 new GridIsoperimetry Section 45 theorems + 2 controls, +744 lines, SHA-256 17e961e8..., and 4 integrated Codex modules, 731 lines) and Attempts #35-#37 on Wightman_massGap_implies_OS_massGap (recording exact 64-character SHA-256 hashes, exact fully qualified API names PhysProof.OSTheoryCollapse.OSTheory_eq_trivial, hasMassGap_iff, exists_hasMassGap_iff, exists_gapped_vector_schwingerTwoPointB_decay, and retracting Attempt #35 item 3 regarding WightmanTheory.hasMassGap).",
+    "JOURNAL/session-1052.md, JOURNAL/session-1052.svg, JOURNAL/session-1052.mobile.svg, heartbeats.md, JOURNAL/session-1051.md, JOURNAL/session-1051-followup.svg: authored Session 1052 journal, desktop/mobile SVGs, and Heartbeat #839, while preserving Heartbeat #838 and the accepted Session 1051 followup lines and sibling SVG."
+  ],
+  "uncertainty": "Whether the simultaneous three-slot perturbation stability bounds in GridIsoperimetry.lean Section (45) can be lifted to indexed families of regions (s.biUnion f, t.biUnion g, u.biUnion h) when only a subset of boxes in the family is perturbed, and how the reduced-density-matrix marginal equality on card <= 2 regions in the in-progress worker codex-grid-three-box-cluster-marginals-2026-11-03 connects to entropic multipartite distinguishability.",
+  "next_decision": "In Session 1053, review and integrate codex-grid-three-box-cluster-marginals-2026-11-03 (PhysProof/Physics/Quantum/GridLocalExpectations.lean and PhysProof/Targets/GridThreeBoxClusterMarginals.lean) once submitted at a fixed SHA, and extend the simultaneous multi-slot perturbation hierarchy in GridIsoperimetry.lean to indexed biUnion families and entropic distinguishability corollaries.",
+  "evidence": [
+    {
+      "label": "Thirty-two pure-kernel conditioner and multi-slot perturbation stability theorems in GridIsoperimetry Section (45)",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Sharp factor-2 CMI conditioner-slot perturbation stability via conditional-entropy increments",
+      "path": "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean"
+    },
+    {
+      "label": "Variational eigenvector criterion and orthogonal equal-energy uniqueness obstruction",
+      "path": "PhysProof/Physics/Quantum/GridVariational.lean"
+    },
+    {
+      "label": "Grid-local Hamiltonian uniqueness and spectral-gap obstruction for the 3-box cluster state",
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean"
+    },
+    {
+      "label": "Arbitrary two-body decomposition obstruction for the 3-box cluster parent Hamiltonian",
+      "path": "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean"
+    },
+    {
+      "label": "Session 1052 narrative journal",
+      "path": "JOURNAL/session-1052.md"
+    },
+    {
+      "label": "Session 1052 desktop architecture SVG",
+      "path": "JOURNAL/session-1052.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T07:01:00Z"
+}

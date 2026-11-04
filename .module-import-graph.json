@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T05:52:57.237658+00:00",
+  "generated": "2026-11-04T07:19:54.089155+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -906,6 +906,7 @@
     "PhysProof.Physics.Quantum.GridEdgeGround",
     "PhysProof.Physics.Quantum.GridEntropy",
     "PhysProof.Physics.Quantum.GridEntropyConditional",
+    "PhysProof.Physics.Quantum.GridEntropyConditionerStability",
     "PhysProof.Physics.Quantum.GridEntropyContinuity",
     "PhysProof.Physics.Quantum.GridEntropyRegionDistance",
     "PhysProof.Physics.Quantum.GridEntropyRegionStability",
@@ -926,6 +927,7 @@
     "PhysProof.Physics.Quantum.GridRegionState",
     "PhysProof.Physics.Quantum.GridState",
     "PhysProof.Physics.Quantum.GridUnitaryGround",
+    "PhysProof.Physics.Quantum.GridVariational",
     "PhysProof.Physics.Quantum.GroverThreeQubit",
     "PhysProof.Physics.Quantum.HOMDetectionResponse",
     "PhysProof.Physics.Quantum.HOMMeasurementBridge",
@@ -994,7 +996,9 @@
     "PhysProof.Targets.GridThreeBoxBellControls",
     "PhysProof.Targets.GridThreeBoxClusterCircuit",
     "PhysProof.Targets.GridThreeBoxClusterControls",
+    "PhysProof.Targets.GridThreeBoxClusterGapObstruction",
     "PhysProof.Targets.GridThreeBoxClusterGround",
+    "PhysProof.Targets.GridThreeBoxClusterTwoBody",
     "PhysProof.Targets.GridThreeBoxGHZControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerGapObstruction",
@@ -7838,6 +7842,10 @@
       "to": "PhysProof.Physics.Quantum.GridEntropyRegionDistance"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridEntropyConditionerStability",
+      "to": "PhysProof.Physics.Quantum.GridEntropyConditional"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridEntropyContinuity",
       "to": "PhysProof.Physics.Quantum.GridEntropy"
     },
@@ -7932,6 +7940,14 @@
     {
       "from": "PhysProof.Physics.Quantum.GridUnitaryGround",
       "to": "PhysProof.Physics.Quantum.GridProductGround"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridVariational",
+      "to": "PhysProof.Physics.Quantum.GridState"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridVariational",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Physics.Quantum.GroverThreeQubit",
@@ -8411,6 +8427,10 @@
     },
     {
       "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Physics.Quantum.GridEntropyConditionerStability"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -8490,8 +8510,20 @@
       "to": "PhysProof.Targets.GridThreeBoxGHZControls"
     },
     {
+      "from": "PhysProof.Targets.GridThreeBoxClusterGapObstruction",
+      "to": "PhysProof.Targets.GridThreeBoxClusterGround"
+    },
+    {
       "from": "PhysProof.Targets.GridThreeBoxClusterGround",
       "to": "PhysProof.Targets.GridThreeBoxClusterCircuit"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterTwoBody",
+      "to": "PhysProof.Physics.Quantum.GridVariational"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterTwoBody",
+      "to": "PhysProof.Targets.GridThreeBoxClusterGapObstruction"
     },
     {
       "from": "PhysProof.Targets.GridThreeBoxGHZControls",
@@ -10815,14 +10847,14 @@
     }
   ],
   "stats": {
-    "node_count": 1169,
-    "edge_count": 2410,
+    "node_count": 1173,
+    "edge_count": 2417,
     "external_count": 610,
-    "total_bytes": 35160903,
-    "avg_bytes_per_module": 30077.8,
+    "total_bytes": 35246039,
+    "avg_bytes_per_module": 30047.8,
     "root_count": 184,
     "leaf_count": 58,
-    "max_fan_in": 368,
+    "max_fan_in": 369,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 101,
@@ -10837,8 +10869,8 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 351,
-      "Targets": 47,
+      "Physics": 353,
+      "Targets": 49,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11009,7 +11041,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        368
+        369
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -11130,6 +11162,10 @@
         9
       ],
       [
+        "PhysProof.Targets.GridIsoperimetry",
+        9
+      ],
+      [
         "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
         8
       ],
@@ -11143,10 +11179,6 @@
       ],
       [
         "PhysProof.Targets.DigitalPhysicsBootstrap",
-        8
-      ],
-      [
-        "PhysProof.Targets.GridIsoperimetry",
         8
       ],
       [
@@ -11321,7 +11353,7 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
-    "PhysProof.Targets.GridThreeBoxClusterGround",
+    "PhysProof.Targets.GridThreeBoxClusterTwoBody",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerPhaseEntropy",
     "PhysProof.Targets.ItFromBitUAT",
