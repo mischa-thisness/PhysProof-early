@@ -1,0 +1,180 @@
+{
+  "author": "codex /root/maximal_cut",
+  "utc": "2026-11-04T13:25:42.813616+00:00",
+  "verdict": "PASS, no mathematical or scope findings",
+  "grade": "Independent full source and relevant API review only; no compiler acceptance yet, no reviewer build.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04",
+  "source": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+  "immutable_snapshot": "META/codex-grid-three-box-cluster-phase-loss-2026-11-04/initial-source.lean.txt",
+  "source_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+  "lines": 262,
+  "current_sha256_at_review_end": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+  "read_complete_initial_source": true,
+  "checks": [
+    "Actual coherent branch expansions preserve signed four-branch basis.",
+    "Missing F/G gives all eight directed entry zeros for arbitrary complex supported T.",
+    "The seven-site support proof earns four vanished entries and two ordered paired equalities separately; does not infer separate cancellation from summed energy equality.",
+    "Polarized coefficient trace orientation is correct: Cp Cm^H pairs with <m,Tp>; Cm Cp^H pairs with <p,Tm>. Configuration sum and coefficientMatrix_liftLocal earn the bridge without norm or Hermitian premises.",
+    "Both actual cross matrices zero follow by complex trace duality.",
+    "Dephased identity for arbitrary complex coefficients retains distinct diagonal marginals and exact squared-norm weights; no hidden normalization/positivity premise.",
+    "Converse uses actual r(p+m) and r(p\u2212m) original reconstruction, forcing equal original marginals and contradicting earned original classification when E holds.",
+    "Four controls substantively cover both eight-site missing-bit regions, signed seven-site cancellation at2,i with unequal diagonal marginals, HK classical-label retention and FGH surviving cross coherence.",
+    "Exactly two public theorem exports, no definitions, both checks/guards/axiom reports; imports stay within Targets."
+  ],
+  "findings": [],
+  "pins_checked": [
+    {
+      "group": "manuals",
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "group": "manuals",
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "group": "manuals",
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "group": "manuals",
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "group": "manuals",
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Pinching.lean",
+      "sha256": "6516de0388f666d64e7db44dc924af7b9711a03a6129fcbe7c40da086979b507"
+    },
+    {
+      "group": "dependencies",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "group": "dependencies",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    },
+    {
+      "group": "dependencies",
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    },
+    {
+      "group": "dependencies",
+      "path": "scripts/setup-worktree.sh",
+      "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852"
+    }
+  ],
+  "scope_limits": [
+    "No generic QEC, channel capacity, or mixed/reference recovery theorem.",
+    "No claim that phase loss is full privacy or equality of diagonal marginals.",
+    "Finite exact coefficient-matrix partial traces only; no asymptotic/approximate claim."
+  ],
+  "repository_writes": false,
+  "builds": false,
+  "mailbox_registry_actions": false
+}

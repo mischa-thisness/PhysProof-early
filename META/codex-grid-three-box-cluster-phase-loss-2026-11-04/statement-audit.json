@@ -1,0 +1,110 @@
+{
+  "kind": "Read-only mathematical/API feasibility, not a Lean theorem or compiler validation",
+  "observed_utc": "2026-11-04T13:20:57.983565+00:00",
+  "head": "2a14b16af3b0cbef0fb86ee8596d171cd88ba396",
+  "proposed_leaf": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+  "recommendation": "Two public exports: actual ordered cross-marginal zero criterion, plus arbitrary-complex diagonal-mixture identity. Omit third equivalent all-coefficient iff as redundant unless parent prefers the leaner two-export identity+forall-iff variant.",
+  "imports": [
+    "PhysProof.Targets.GridThreeBoxClusterCodePrivacy",
+    "PhysProof.Targets.GridThreeBoxClusterRegionClassification"
+  ],
+  "public_signatures": [
+    "theorem threeBoxClusterCoherent_cross_reducedDensity_zero_iff (A : Finset (Vertex 3)) :\n    (coefficientMatrix threeBoxClusterCoherentPlus A *\n        (coefficientMatrix threeBoxClusterCoherentMinus A).conjTranspose = 0 \u2227\n     coefficientMatrix threeBoxClusterCoherentMinus A *\n        (coefficientMatrix threeBoxClusterCoherentPlus A).conjTranspose = 0) \u2194\n      \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A))",
+    "theorem threeBoxClusterCoherent_reducedDensity_dephased\n    (A : Finset (Vertex 3))\n    (hA : \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)))\n    (\u03b1 \u03b2 : \u2102) :\n    reducedDensity (\u03b1 \u2022 threeBoxClusterCoherentPlus + \u03b2 \u2022 threeBoxClusterCoherentMinus) A =\n      ((\u2016\u03b1\u2016 ^ 2 : \u211d) : \u2102) \u2022 reducedDensity threeBoxClusterCoherentPlus A +\n      ((\u2016\u03b2\u2016 ^ 2 : \u211d) : \u2102) \u2022 reducedDensity threeBoxClusterCoherentMinus A"
+  ],
+  "proof_spine": [
+    "Actual branches c0,c1,c2,c3 are 0000,0011,1100,1111 on F,G,H,K. p=r(b0+b1),m=r(b2-b3),r=sqrt(1/2).",
+    "For arbitrary complex SupportedOn T A, expand ordered cross expectations separately using basis_energy. Missing F or G kills all eight directed entries by exterior-coordinate disagreement.",
+    "If both F,G retained but H,K absent, promote support to seven=HK-complement using SupportedOn.mono. Reuse/adapt individual equalities from RegionClassification seven_energy_eq: 03,12,21,30 vanish;02=13;20=31. Each directed expression vanishes separately. Do not invoke only the final summed energy equality.",
+    "For explicit cross-matrix export, adapt GridLocalExpectations private polarized trace proof: inner \u03a9 (lift a \u03a8)=trace(a*(K\u03a8*K\u03a9^H)); configurationEquiv.sum_comp and coefficientMatrix_liftLocal establish it without norm/Hermitian premises. Matrix.ext_iff_trace_mul_left then earns both ordered zero matrices. Note Kp*Km^H pairs with inner m (T p).",
+    "A private Gram expansion (coefficientMatrix linearity pointwise, Matrix.conjTranspose_add/smul, mul_add/add_mul, Complex.conj_mul) turns both zero cross matrices into exact weighted sum for all complex coefficients.",
+    "For cross-criterion converse, same Gram identity at(r,r),(r,-r), plus actual reconstruction of original \u03a9/\u039e as in CodePrivacy153+, gives their equal RDMs. Original RegionClassification126 then yields not E. No recovery theorem or generic QEC theorem needed."
+  ],
+  "controls": [
+    "Bundle both eight-site complements F-complement/G-complement: arbitrary complex coefficients or explicit2,i, dephased mixture with weights4,1; these exercise entrywise exterior mismatch.",
+    "Seven-site HK-complement at2,i: weights4,1, and different p/m diagonal marginals; tests genuine signed cancellation and phase loss without full privacy.",
+    "HK region at arbitrary or2,i coefficients plus existing coherent-RDM inequality: classical labels remain distinguishable although all cross coherences vanish.",
+    "FGH countercontrol: actual ordered cross matrix nonzero via iff and/or failure of universal dephased identity using original \u03a9/\u039e inequality. Empty endpoint and \u03b1=0 can be bundled if needed."
+  ],
+  "general_counterexample": {
+    "vectors": "p=Phi+ = (00+11)/sqrt2, m=Psi- = (01-10)/sqrt2, both actual real normalized orthogonal two-qubit vectors",
+    "cross_partial_trace": "Tr_B(|p><m|) = [[0,-1/2],[1/2,0]] = -its adjoint, nonzero",
+    "original_real_superpositions": "(p+m)/sqrt2 and(p-m)/sqrt2 each reduce to I/2",
+    "imaginary_superposition": "(p+i*m)/sqrt2 reduces to [[1/2,i/2],[-i/2,1/2]], not I/2",
+    "lesson": "Equal original real +/- marginals alone does not prove either ordered cross term zero, even if both basis vectors are real. The actual branch cancellation is essential."
+  },
+  "exact_rational_sanity": {
+    "method": "Sparse four-branch sum with Fraction, across all512 subsets of nine grid sites; only four active sites contribute, spectator bits zero. No global512-dimensional matrix enumeration.",
+    "cross_nonzero_iff_E_mismatches": [],
+    "region_counts": {
+      "private": 96,
+      "classical_only": 320,
+      "recoverable": 96
+    },
+    "grade": "Independent finite exact arithmetic sanity, not a named Lean counting theorem or compiler check."
+  },
+  "duplicate_audit": "Existing CodePrivacy is stronger diagonal equality but only on notC. Original classification gives only Hermitian sum cross cancellation. QuantumInfo MState Mixable and pinching exist but do not provide this fixed-code offdiagonal criterion. No PhaseLoss leaf/name found.",
+  "scope_limits": [
+    "Fixed 3x3 qubit code and actual coherent basis; no universal region/QEC statement.",
+    "No normalization needed for matrix identity; normalized coefficients specialize to a genuine convex mixture.",
+    "On C and notE, existing readout recovers coherent classical labels while this identity loses every relative phase. On notC, existing diagonal equality recovers prior scalar privacy.",
+    "On E, cross term is nonzero; universal dephasing fails, although individual coefficient choices with one zero still satisfy it.",
+    "No claim of channel projectivity, capacity, or mixed/reference recovery from this proposal."
+  ],
+  "effort": "Bounded one-leaf proof; roughly existing private four-branch helpers plus one polarized trace identity and Gram algebra. Main elaboration risk is Matrix scalar/conjugation orientation, not high-dimensional enumeration. Existing default budget should suffice; no compile was run.",
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Pinching.lean",
+      "sha256": "6516de0388f666d64e7db44dc924af7b9711a03a6129fcbe7c40da086979b507"
+    }
+  ],
+  "peer_sanity": "half_cut and maximal_cut independently agreed both ordered entry cancellations and all-coefficient converse. Their checks are source/mathematical only."
+}
