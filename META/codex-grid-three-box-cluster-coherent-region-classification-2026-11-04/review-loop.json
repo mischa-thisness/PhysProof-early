@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex loop_review",
+  "observed_utc": "2026-11-04T10:13:23.716679+00:00",
+  "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+  "raw_log_sha256": "7b5d8909249e53ad6eb3f156c375feb347a07326d3f54e7bb13e869c4b11bedc",
+  "source_lines": 297,
+  "snapshot_exact": true,
+  "assessment": "PASS; no actionable findings",
+  "public_declarations_and_bodies_preserved_modulo_whitespace": true,
+  "four_complete_control_blocks_preserved_modulo_whitespace": true,
+  "pins_revalidated": 21,
+  "attempt_exits": [
+    1,
+    1,
+    0
+  ],
+  "final_jobs": 18416,
+  "leaf_compile_seconds": 4.3,
+  "checks": 2,
+  "guards": 2,
+  "complete_standard_trio_reports": 2,
+  "own_diagnostics": 0,
+  "budget_overrides": false,
+  "source_review": "Reviewed complete initial source and full final delta. Exact two-branch vectors and complex energies; actual singleton/HK local observables; true six-site cancellation; trace-duality and support monotonicity earn exact all-region and inclusion-minimal classifications. Final private normalization fixes preserve the genuine matrix argument. Spectator wording clarified.",
+  "evidence_grade": "Independent source/delta review plus observed author targeted incremental wrapper build. Not independent clean replay/integration/publication. No reviewer builds or repository edits."
+}

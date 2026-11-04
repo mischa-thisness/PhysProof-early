@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "source_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+  "raw_log_sha256": "7b5d8909249e53ad6eb3f156c375feb347a07326d3f54e7bb13e869c4b11bedc",
+  "receipts": [
+    {
+      "reviewer": "/root",
+      "file": "parent-review.json",
+      "sha256": "9cc46e63bcc0459d105f27fe894585024632d26a9398d21bfa4c0c6e1be18f03"
+    },
+    {
+      "reviewer": "/root/loop_review",
+      "file": "review-loop.json",
+      "sha256": "ba95929d2bf60da1bba35abcebfc7c36248f0dc37812e5a0e7005261e819593a"
+    },
+    {
+      "reviewer": "/root/maximal_cut",
+      "file": "review-maximal.json",
+      "sha256": "3c1c39440834eaabd642b85ccabe3cdb1c54c65b64783bd357fea492cc9b7c91"
+    }
+  ],
+  "provenance": "Exact byte copies of reviewer-supplied private receipts, hashes verified. No reviewer repository writes or builds.",
+  "grade": "Independent source/delta and observed author incremental compilation; not independent clean replay/integration/publication."
+}
