@@ -1,0 +1,19 @@
+{
+  "initial_snapshot": "source-attempt-1.lean.txt",
+  "final_snapshot": "source-attempt-2.lean.txt",
+  "public_headers_byte_identical": true,
+  "definitions": 0,
+  "theorems": 2,
+  "exports": [
+    {
+      "kind": "theorem",
+      "name": "vonNeumannEntropy_submodular",
+      "header": "(\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1)\n    (A B : Finset (Vertex L)) :\n    vonNeumannEntropy \u03a9 (A \u222a B) + vonNeumannEntropy \u03a9 (A \u2229 B) \u2264\n      vonNeumannEntropy \u03a9 A + vonNeumannEntropy \u03a9 B"
+    },
+    {
+      "kind": "theorem",
+      "name": "vonNeumannEntropy_union_le_add_general",
+      "header": "(\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1)\n    (A B : Finset (Vertex L)) :\n    vonNeumannEntropy \u03a9 (A \u222a B) \u2264 vonNeumannEntropy \u03a9 A + vonNeumannEntropy \u03a9 B"
+    }
+  ]
+}
