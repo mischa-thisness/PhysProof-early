@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "When A' = {(0,1)} is contained inside B' = {(0,0)}^c, containment A' ⊆ B' forces S(A' ∪ B') = S(B') and hence S(A'|B') = 0 (zero shift from S(∅|univ) = 0). Choosing B' = {(0,1)}^c makes A' = {(0,1)} and B' complementary across the Bell pair at (0,1): by conditionalEntropy_compl_right and mutualInformation_compl_right, S_Ω({(0,1)} | {(0,1)}^c) = -S_Ω({(0,1)}) = -log 2 and I_Ω({(0,1)} : {(0,1)}^c) = 2 S_Ω({(0,1)}) = 2 log 2, yielding kernel-checked shifts log 2 and 2 log 2.",
+  "timestamp": "2026-11-04T11:07:28.330605+00:00",
+  "git_hash": "bf3217fbe",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "If the subject region sits inside the conditioning region, conditioning already knows everything about the subject, so the conditional entropy stays zero. By choosing the conditioning region to be the exact complement of the Bell-pair site {(0,1)}, the two regions split the entangled pair cleanly across their shared boundary, producing a verified log 2 shift in conditional entropy and a 2 log 2 shift in mutual information.",
+  "analogy_conf": 90,
+  "event_id": "3f1f3723-92a1-4b8f-9e67-dd06ac84f13c",
+  "session_id": "1055",
+  "investigation_id": "s1055-cluster-coherent-region-chain-and-mixed-biunion-inf-stability",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

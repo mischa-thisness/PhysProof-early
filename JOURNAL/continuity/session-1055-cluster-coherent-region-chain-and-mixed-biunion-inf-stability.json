@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "session-1055-cluster-coherent-region-chain-and-mixed-biunion-inf-stability",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1055",
+  "investigation_ids": [
+    "s1055-cluster-coherent-region-chain-and-mixed-biunion-inf-stability",
+    "codex-grid-three-box-cluster-coherent-readout-2026-11-04",
+    "codex-grid-three-box-cluster-coherent-region-classification-2026-11-04",
+    "codex-grid-three-box-cluster-coherent-region-readout-2026-11-04",
+    "codex-grid-three-box-cluster-coherent-region-information-2026-11-04",
+    "codex-effort-statement-repair-routing-2026-11-04",
+    "codex-effort-statement-repair-audit-error-2026-11-04",
+    "codex-atlas-root-census-fixture-2026-11-04",
+    "codex-session-vitals-research-fixture-2026-11-04",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1055 — Coherent 3-box cluster readout/information chain (4 Codex leaves, 1,057 lines, 3 defs + 9 theorems, 17 controls), statement-repair routing & Atlas/JS fixture fixes (99/99 affected checks), and generic regional-perturbation combinators & mixed biUnion / Finset.inf stability (GridIsoperimetry.lean Section 48, +1,002 lines, 34 theorems + 3 controls)",
+  "outcome": "Reviewed and byte-identically integrated 4 submitted Session 1055 Codex proof packages on top of 5e0ee4a493d0442c54e725e0ce25963dbad2839f under pexp-1027-01 across 4 new Lean modules (1,057 lines total across 159 owned paths = 4 Lean + 155 META; 12 assert_pure_kernel guards = 3 public definitions + 9 public theorems, 17 compiled inline example controls = 3 + 4 + 5 + 5, 12 #print axioms reports = 3 + 2 + 3 + 4, 0 own warnings in final author targeted builds and 1 module-header warning at 1:1 per leaf in canonical full build .last-build-output 1075a568f4071d86fdcfa7050f367c1d2e11fa96ea4a1b6c1291b04f9d4362c1: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean 192 lines at 7dbab4d5941ec1d9826f7c149f5949926ac3bfba [source 15f962b2a33315777dfaa3759911d0a8bdd68c49, base 008fad11872b7399cf7f4014f07007232fdf9666, manifest ecf6f0852cd049401b1285986889a15c8525b36ceb1874682df740bc364d87e2] merged --no-ff -S at 8027489e5835fd65484e96d998bf10e9a39e846f, PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean 297 lines at 7e199727ee8ad16c161acf02207d8aea3f112fd8 [source 8972e9f11c88c0f254651be960fa70b68deba84a, base 008fad11872b7399cf7f4014f07007232fdf9666, manifest 735a428ad572eaef00ba1f0e98fd693b01a4cbbc5d9e52f41b628d04cc6b90ca] merged --no-ff -S at 359ebe16c66e5bb08e9ef4ec78e4084aaa0d6699, PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean 419 lines at c42b09692f13e79bb4c7e6795ae35e4d1e9b3afd [source 3faa6fe07c266aaf6017164a1158623504671955, base 7e199727ee8ad16c161acf02207d8aea3f112fd8, manifest ca00b893ba8f0ab47d9a2ddf7aa9217da373aa5ca2d227a87b745616744f8168] merged --no-ff -S at 4d1760bfdd9f65d245180a3cdd552208877fa990, and PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean 149 lines at df3d6090477f0c3d431ba4cc61d9ca3bcf80f321 [source 3a57a644e8e3f09d5d792b78f4d63e514b2e1cc1, base c42b09692f13e79bb4c7e6795ae35e4d1e9b3afd, manifest 36eb62888c9f71099484fef42823489851c0d5f6b4bd5599dda727c3ca614efd] merged --no-ff -S at 1ac41d1febefb7fef9dec39e01995bc58bbd1827), integrated 3 Codex tooling/test packages across 145 owned paths = 7 code/test + 138 META (99/99 affected checks OK: statement-repair routing 3d78c4f8f004503bbeace6992794c1457e50acf5 merged --no-ff -S at bf3217fbe3debd28af2343ecbc4cab3b6c92ebe2 [52/52 tests], Atlas root census fixture e0e381f01f55265a67d2702c32bcf1cd9046cba5 merged --no-ff -S at 283aea6db4902d07ea8d2e3c01137024df5d4e6f [32/32 tests], and session-vitals UI fixture 68890af311459735e3b031836a32299c16c1899d merged --no-ff -S at f10369ab786b5e9dca440cda822f8cd5fdb66732 [15/15 checks]), and authored Section (48) of PhysProof/Targets/GridIsoperimetry.lean (18,864 lines total, +1,002 net lines over 17,862-line baseline 944e5ce31171ce86bfe7ea8e0983defa3eb012caf486151cc33b04c16386a46d; SHA-256 9fb2197c138e976e64bca8001dd0cf1ba0876ac00c7eae2a34dea49a2df462ff; 34 new pure-kernel theorems at lines 15879-16645, 3 concrete L=2 bellGridState example controls at lines 17400-17552 [examples at 17407, 17461, 17514], 34 #checks at lines 18113-18153, and 34 assert_pure_kernel guards at lines 18819-18862, bringing the whole-module guard total from 619 to 653; 85 module warnings = 85 inherited + 0 in Section 48; +2,059 lines across the 5 Lean modules plus +4 lines in PhysProof.lean = +2,063 Lean lines total; Attempts #61 and Errata #62-#64 on uniform_area_law_unconditional).",
+  "changes": [
+    "PhysProof.lean: wired PhysProof.Targets.GridThreeBoxClusterCoherentReadout, PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification, PhysProof.Targets.GridThreeBoxClusterCoherentRegionReadout, and PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation into the root import graph (1,752 -> 1,756 lines, SHA-256 5dde6cd32e4aeaa27ffa9e693b91314e2164b3645017619060bc222db02791ee).",
+    "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean (192 lines, SHA-256 e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457, 1 def at line 56: threeBoxClusterCoherentReadout + 2 theorems at lines 105 and 124: threeBoxClusterCoherentReadout_perfect and threeBoxClusterCoherentReadout_original_half, 3 controls at lines 143, 154, 171, 44 owned paths), PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean (297 lines, SHA-256 44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e, 2 theorems at lines 165 and 206: threeBoxClusterCoherent_reducedDensity_ne_iff and threeBoxClusterCoherent_minimal_distinguishing_iff, 4 controls at lines 251, 265, 274, 283, 46 owned paths), PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean (419 lines, SHA-256 ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a, 1 def at line 163: threeBoxClusterCoherentRegionReadout + 2 theorems at lines 295 and 318: threeBoxClusterCoherentRegionReadout_perfect and threeBoxClusterCoherent_perfect_region_readout_iff, 5 controls at lines 347, 354, 362, 369, 394, 39 owned paths), and PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean (149 lines, SHA-256 9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46, 1 def at line 31: threeBoxClusterCoherentRegionEnsemble + 3 theorems at lines 37, 61, 87: threeBoxClusterCoherentRegionReadout_information, threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion, and threeBoxClusterCoherent_full_information_iff, 5 controls at lines 109, 114, 119, 125, 133, 30 owned paths): proved that across all subsets A of Vertex 3, reducedDensity threeBoxClusterCoherentPlus A != reducedDensity threeBoxClusterCoherentMinus A iff (1,2) in A or (1,1) in A or ((0,1) in A and (0,0) in A) (combinatorially 416 qualifying vs 96 non-qualifying subsets of the 512 subsets), that inclusion-minimal distinguishing regions are {F} = {(1,2)}, {G} = {(1,1)}, and HK = {(0,1),(0,0)}, that threeBoxClusterCoherentRegionReadout (dispatched over bitPhase at (1,2), bitPhase at (1,1), or two-term sparse A = E_{u(A,1),u(A,0)} + E_{u(A,0),u(A,1)} on HK) achieves binarySuccess = 1 and extracts Real.log 2 nats under ProbDistribution.uniform on every qualifying region (and a perfect / log 2 binary readout POVM exists on A iff the dual criterion holds), and that every finite-outcome POVM has measuredInformation = 0 on every non-qualifying region.",
+    "scripts/_sorry_classify.py, scripts/effort-session-audit.py, scripts/meta-orchestrator.py, scripts/tests/test-session-governance.py, tests/test-repository-maintenance.py (87 owned paths at bf3217fbe3debd28af2343ecbc4cab3b6c92ebe2, 52/52 unit tests OK), tests/test-root-module-lifecycle.py (29 owned paths at 283aea6db4902d07ea8d2e3c01137024df5d4e6f, 32/32 unit tests OK), and tests/session-vitals-ui.mjs (29 owned paths at f10369ab786b5e9dca440cda822f8cd5fdb66732, 15/15 checks OK, supplying scResearchContext, scResearchReflectionStatus, scFilterHeartbeats, and heartbeatsData at lines 36-37 after the earlier pre-fix make test-session run passed Atlas and exited 2 at scResearchContext; combined post-fix make test-session in task-5761 exited 0): wired docs/statement-repairs.json (_statement_repairs.active_repairs / repair_for) into _sorry_classify.is_statement_finding and meta-orchestrator.py, surfaced missing/malformed repair registry errors under effort-session-audit.py --strict, and repaired synthetic test fixtures in test-root-module-lifecycle.py and session-vitals-ui.mjs.",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 34 pure-kernel theorems (lines 15879-16645) and 3 concrete L=2 bellGridState example controls (lines 17400-17552, examples at 17407, 17461, 17514) in Section (48) (18,864 lines, +1,002 net lines over 17,862-line 944e5ce3 baseline, 34 new assert_pure_kernel guards at lines 18819-18862 bringing the whole-module guard total from 619 to 653, SHA-256 9fb2197c138e976e64bca8001dd0cf1ba0876ac00c7eae2a34dea49a2df462ff), establishing 6 direct aggregate symmetric-difference bridges for biUnion and Finset.inf under properBox and compl_properBox (lines 15883, 15891, 15900, 15916, 15934, 15950), 8 generic multi-slot perturbation combinators parameterized by arbitrary per-slot singleton-entropy or cardinality bounds (lines 15968, 15981, 15995, 16008, 16026, 16041, 16060, 16075), and 20 mixed biUnion / Finset.inf stability theorems across conditionalEntropy (biUnion|inf and inf|biUnion, weights [1, 2], lines 16093-16283), mutualInformation (biUnion:inf, weights [2, 2], lines 16289-16384), conditionalMutualInformation (biUnion:biUnion|inf, weights [2, 2, 2], lines 16390-16514), and tripartiteInformation (biUnion:biUnion:inf, weights [2, 2, 2], lines 16520-16645).",
+    ".sorry-db, JOURNAL/session-1055.md, JOURNAL/session-1055.svg, JOURNAL/session-1055.mobile.svg, heartbeats.md: logged Attempt #61 and Errata #62-#64 on uniform_area_law_unconditional, and authored Session 1055 journal, desktop/mobile SVGs, and Heartbeat #842."
+  ],
+  "uncertainty": "How the newly submitted Codex package codex-grid-three-box-cluster-complementary-information-2026-11-04 (fe0e9b4e016a6a31c10d22eca9c66f114762b2ff, PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean, 148 lines) connects the original-pair distinguishability criterion on A with the coherent-pair indistinguishability criterion on A^c, and how Section (48)'s generic multi-slot combinators extend to symmetric-difference (A Delta B) and relative-complement (A \\ B) regional perturbations in Section (49).",
+  "next_decision": "In Session 1056, review and byte-identically integrate codex-grid-three-box-cluster-complementary-information-2026-11-04 (fe0e9b4e016a6a31c10d22eca9c66f114762b2ff), and extend GridIsoperimetry.lean Section (49) to symmetric-difference and relative-complement regional perturbations.",
+  "evidence": [
+    {
+      "label": "Singleton-site coherent cluster binary readout and original-pair 1/2 contrast",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean"
+    },
+    {
+      "label": "All-region coherent cluster reduced-density distinguishability iff criterion and minimal distinguishing regions {F}, {G}, HK",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean"
+    },
+    {
+      "label": "All-region coherent cluster perfect binary POVM readout and perfect-readout iff criterion",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean"
+    },
+    {
+      "label": "All-region coherent cluster uniform-ensemble measuredInformation = log 2 / 0 dichotomy and full_information_iff",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean"
+    },
+    {
+      "label": "Thirty-four pure-kernel generic regional-perturbation combinators and mixed biUnion/Finset.inf stability theorems in GridIsoperimetry Section (48)",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1055 narrative journal",
+      "path": "JOURNAL/session-1055.md"
+    },
+    {
+      "label": "Session 1055 desktop architecture SVG",
+      "path": "JOURNAL/session-1055.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T11:28:30Z"
+}

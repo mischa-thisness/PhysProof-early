@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T03:14:57.583040",
+  "generated": "2026-11-04T04:43:32.744286",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38307,9 +38307,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 60,
-      "last_attempt": "2026-11-04T02:56:37.320232",
-      "last_attempt_notes": "[partial] ERRATUM to s1054 attempt #59 (preserving rows #57-#59 intact): record exact union counterexample box R = S = {0} at line 15800 and exact third decide failure in 0e1b8ac6...: 1) In exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox (line 15800), the literal proper-box witness is R = S = {0}. 2) Original uniform_area_law_unconditional target remains unchanged and open.",
+      "attempts": 64,
+      "last_attempt": "2026-11-04T04:42:56.896754",
+      "last_attempt_notes": "[fail] ERRATUM to s1055 attempt #62 (preserving rows #61-#63 intact): Section (48) theorem span in GridIsoperimetry.lean (9fb2197c..., 18,864 lines) is lines 15879-16645 (ending at line 16645, not 16642) and the 3 example controls in lines 17400-17552 are declared at lines 17407, 17461, 17514: 1) Correcting attempt #62 theorem end-line and control anchor lines for Section (48): the 34 theorems span lines 15879-16645 (declared at 15883, 15891, 15900, 15916, 15934, 15950, 15968, 15981, 15995, 16008, 16026, 16041, 16060, 16075, 16093, 16110, 16128, 16160, 16191, 16208, 16226, 16258, 16289, 16306, 16324, 16356, 16390, 16411, 16435, 16478, 16520, 16541, 16565, 16608, ending at 16645), and the 3 controls span lines 17400-17552 with example declarations at lines 17407, 17461, 17514. 2) Original uniform_area_law_unconditional target remains unchanged and open.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38812,6 +38812,42 @@
           "timestamp": "2026-11-04T02:56:37.320232",
           "lines_written": 1760,
           "key_error": "In failed initial compile 0e1b8ac6... (raw log 3d9091e0...), the third decide error in exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox was the delta-complement containment predicate (symmDiff (f k) (f' k))^c subseteq {0} x {0} (not hu, since biUnion f = E was already true under the swapped f 0/f 1), alongside h0, h1 in both counterexamples, 2 cascading sorryAx guard failures, and 52 unused i/j binder warnings."
+        },
+        {
+          "session": 1055,
+          "strategy": "Section 48 generic regional-perturbation combinators & mixed union/intersection (biUnion / Finset.inf) stability: proved 34 pure-kernel theorems (2 real-cast cardinality subadditivity bridges card_symmDiff_biUnion_le_real and card_symmDiff_inf_le_real; 4 direct symmetric-difference cardinality-to-boundary bridges under properBox and compl_properBox for biUnion and Finset.inf; 8 generic singleton-entropy and cardinality combinators abs_conditionalEntropy_both_sub_le_of_{sum_singleton,card}_le, abs_mutualInformation_both_sub_le_of_{sum_singleton,card}_le, abs_conditionalMutualInformation_three_sub_le_of_{sum_singleton,card}_le, and abs_tripartiteInformation_three_sub_le_of_{sum_singleton,card}_le; and 20 mixed biUnion/Finset.inf stability bounds across conditionalEntropy (biUnion|inf and inf|biUnion), mutualInformation (biUnion:inf), conditionalMutualInformation (biUnion:biUnion|inf), and tripartiteInformation (biUnion:biUnion:inf) under sum_singleton, card, separate-box properBox_{2,3}, and mixed box/co-box properBox_compl_properBox / compl_properBox_properBox / properBox2_compl_properBox), plus 3 concrete L=2 bellGridState controls (including kernel-checked exact shift equalities log 2 and 2 log 2 on complementary {(0,1)} and {(0,1)}^c for mixed CE and MI after correcting an initial control-comment oversight on {(0,0)} vs {(0,1)}^c and moving 7 set_option linter.style.longLine false in directives before docstrings after initial compile task-5536)",
+          "result": "fail",
+          "reason": "Mixed biUnion/Finset.inf stability and generic regional-perturbation combinators close cleanly in Section 48 (34 theorems, 34 guards, 3 controls); unconditional uniform area law still requires spectral-gap-to-AGSP or exponential decay of correlations for general 2D gapped Hamiltonians.",
+          "timestamp": "2026-11-04T04:05:45.993930",
+          "lines_written": 986,
+          "key_error": "task-5536 initial compile failed on 7 set_option linter.style.longLine false in directives placed after docstrings instead of before docstrings; fixed in task-5576 along with upgrading Controls 1 & 2 to complementary {(0,1)} and {(0,1)}^c with kernel-checked exact shift equalities"
+        },
+        {
+          "session": 1055,
+          "strategy": "ERRATUM to s1055 attempt #61 (preserving row #61 intact): exact released 5e0ee4a baseline of GridIsoperimetry.lean (944e5ce3...) is 17,862 lines and final Section (48) source (9fb2197c...) is 18,864 lines (+1,002 net lines in GridIsoperimetry.lean, +1,057 lines across the 4 integrated coherent cluster Codex modules = +2,059 Lean module lines and +2,063 total Lean lines including +4 imports in PhysProof.lean; 619 -> 653 total module assert_pure_kernel guards with +34 in Section 48)",
+          "result": "fail",
+          "reason": "1) Correcting attempt #61 line-count delta: GridIsoperimetry.lean grew by +1,002 lines (17,862 -> 18,864, not +986 from intermediate 17,878), with Section (48) spanning lines 15879-16642 (34 theorems), controls at lines 17400-17552 (3 examples), #checks at lines 18113-18153 (34 #checks), and guards at lines 18819-18862 (34 new guards, bringing the whole-module guard total from 619 to 653). 2) Original uniform_area_law_unconditional target remains unchanged and open.",
+          "timestamp": "2026-11-04T04:18:23.738533",
+          "lines_written": 2063,
+          "key_error": "In initial failed compile task-5536 on 3979d323... (18,812 lines, +950 over 17,862, step log bcafed06... / LF raw 6ff61aab...), alongside the 7 parser errors from set_option linter.style.longLine false in placed after docstrings and 7 cascading sorryAx guard errors, there were 94 module warnings (85 inherited baseline + 9 new longLine warnings in Section 48 / #checks) and Controls 1 & 2 had {(0,0)} subseteq {(0,1)}^c giving shifts 0 and log 2; all 9 new warnings, 7 parser errors, and Controls 1 & 2 were fixed in 9fb2197c... (task-5576, 18,372 jobs, exit 0, 85 inherited warnings + 0 new Section 48 warnings)."
+        },
+        {
+          "session": 1055,
+          "strategy": "ERRATUM to s1055 attempt #62 (preserving rows #61 and #62 intact): exact error count in failed initial compile task-5536 on 3979d323... (step log bcafed06... / LF raw 6ff61aab...) was 7 set_option parser errors at lines 16158, 16256, 16354, 16433, 16476, 16563, 16606 (0 cascading sorryAx guard errors) plus 94 module warnings (85 inherited + 9 new in Section 48 / #checks)",
+          "result": "fail",
+          "reason": "1) Correcting attempt #62 error count for task-5536 (3979d323...): the raw compiler output contained only the 7 unexpected token 'set_option' parser errors and 'error: build failed' (no sorryAx guard errors). 2) Original uniform_area_law_unconditional target remains unchanged and open.",
+          "timestamp": "2026-11-04T04:27:42.646320",
+          "lines_written": 2063,
+          "key_error": "task-5536 (3979d323..., 18,812 lines) had 7 set_option parser errors and 0 sorryAx guard errors, plus 94 warnings (85 inherited + 9 new in Section 48 / #checks); all 7 parser errors and 9 new warnings were resolved in 9fb2197c... (task-5576, 18,372 jobs, exit 0, 85 inherited warnings + 0 new Section 48 warnings)."
+        },
+        {
+          "session": 1055,
+          "strategy": "ERRATUM to s1055 attempt #62 (preserving rows #61-#63 intact): Section (48) theorem span in GridIsoperimetry.lean (9fb2197c..., 18,864 lines) is lines 15879-16645 (ending at line 16645, not 16642) and the 3 example controls in lines 17400-17552 are declared at lines 17407, 17461, 17514",
+          "result": "fail",
+          "reason": "1) Correcting attempt #62 theorem end-line and control anchor lines for Section (48): the 34 theorems span lines 15879-16645 (declared at 15883, 15891, 15900, 15916, 15934, 15950, 15968, 15981, 15995, 16008, 16026, 16041, 16060, 16075, 16093, 16110, 16128, 16160, 16191, 16208, 16226, 16258, 16289, 16306, 16324, 16356, 16390, 16411, 16435, 16478, 16520, 16541, 16565, 16608, ending at 16645), and the 3 controls span lines 17400-17552 with example declarations at lines 17407, 17461, 17514. 2) Original uniform_area_law_unconditional target remains unchanged and open.",
+          "timestamp": "2026-11-04T04:42:56.896754",
+          "lines_written": 2063,
+          "key_error": "Section (48) ends at line 16645 (not 16642) and the 3 controls are declared at lines 17407, 17461, 17514."
         }
       ],
       "proof_kind": "open",

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <!-- LAYOUT
+    (44, 54, 790, 19, "SESSION 1055: COHERENT CLUSTER READOUT & MIXED BIUNION/INF STABILITY")
+    (44, 84, 930, 13, "4 Codex Leaves (1,057L, 3 Defs + 9 Thms, 17C) + Routing/Atlas/JS (99/99) + Sec 48 (+1,002L, 34 Thms + 3C)")
+    (44, 156, 480, 16, "1. Coherent Cluster All-Region Chain (1,057L)")
+    (44, 182, 430, 12, "Dual Criterion on A subseteq Vertex 3 (comb. 416 of 512):")
+    (44, 204, 432, 12, "(1,2) in A  OR  (1,1) in A  OR  ((0,1) in A AND (0,0) in A)")
+    (60, 246, 470, 13, "CoherentReadout (192L) & RegionClassification (297L)")
+    (60, 270, 440, 11, "- F={(1,2)} POVM: coherent P_succ = 1 vs original pair 1/2")
+    (60, 292, 440, 11, "- reducedDensity_ne_iff iff Dual Criterion; minimal {F},{G},HK")
+    (60, 358, 450, 13, "CoherentRegionReadout.lean (419L, 1 Def + 2 Thms, 5 Controls)")
+    (60, 382, 410, 11, "- CoherentRegionReadout_perfect: constructed POVM P_succ = 1")
+    (60, 404, 430, 11, "- perfect_region_readout_iff: exists perfect POVM iff Dual Crit")
+    (60, 470, 470, 13, "CoherentRegionInformation.lean (149L, 1 Def + 3 Thms, 5 Controls)")
+    (60, 494, 430, 11, "- full_information_iff: exists binary POVM I_meas = log 2 iff Crit")
+    (60, 516, 460, 11, "- Outside (comb. 96 incl. 6-site): 0 nats for finite-outcome POVMs")
+    (632, 156, 480, 16, "2. GridIsoperimetry Section 48 (18,864L, +1,002L)")
+    (632, 182, 450, 12, "Mixed (agg = biUnion or Finset.inf) Perturbation Bounds:")
+    (632, 204, 420, 12, "delta_k = f k Delta f' k,  eta_l = g l Delta g' l")
+    (648, 246, 450, 13, "Direct Delta-Bridges & Multi-Slot Combinators (14 Thms)")
+    (648, 270, 490, 11, "- Proper common box/co-box: |(agg f) Delta (agg f')| <= min(|S|,|R|) sum|bdry|")
+    (648, 292, 440, 11, "- 8 generic slot combinators (CE, MI 2-slot; CMI, I_3 3-slot)")
+    (648, 358, 440, 13, "Mixed biUnion / Finset.inf Stability Bounds (20 Theorems)")
+    (648, 382, 430, 11, "- S(biUnion|inf) & S(inf|biUnion) [1,2]; I(biUnion:inf) [2,2]")
+    (648, 404, 470, 11, "- I(biUnion:biUnion|inf) & I_3 [2,2,2] (properBox & endpoint co-box)")
+    (648, 470, 430, 13, "Three L = 2 bellGridState Controls (3 Examples)")
+    (648, 494, 450, 11, "- Complementary {(0,1)} vs {(0,1)}^c: |Delta CE|=log 2, |Delta MI|=2 log 2")
+    (648, 516, 440, 11, "- 3-box mixed CMI ({(0,0)},{(0,1)} in {(1,0)}^c): zero-shift 0 <= RHS")
+    (44, 616, 920, 14, "VERIFIED: Full Build 20,659/20,659 Jobs PASS | 46 New Pure-Kernel Decls (3 Defs + 43 Thms) | 20 New Controls")
+    (44, 642, 980, 12, "Merges: 8027489e, 359ebe16, 4d1760bf, 1ac41d1f, bf3217fb, 283aea6d, f10369ab (99/99) | 653 Module Guards (+34 in Sec 48)")
+  -->
+  <rect x="0" y="0" width="1200" height="680" fill="#0b1120"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="20" width="1152" height="84" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="44" y="54" fill="#f8fafc" font-family="monospace" font-size="19" font-weight="bold">SESSION 1055: COHERENT CLUSTER READOUT &amp; MIXED BIUNION/INF STABILITY</text>
+  <text x="44" y="84" fill="#94a3b8" font-family="monospace" font-size="13">4 Codex Leaves (1,057L, 3 Defs + 9 Thms, 17C) + Routing/Atlas/JS (99/99) + Sec 48 (+1,002L, 34 Thms + 3C)</text>
+
+  <!-- Left Column: 4-Leaf Coherent Cluster Dichotomy -->
+  <rect x="24" y="124" width="564" height="440" rx="10" fill="#111827" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="44" y="156" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Coherent Cluster All-Region Chain (1,057L)</text>
+  <text x="44" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">Dual Criterion on A subseteq Vertex 3 (comb. 416 of 512):</text>
+  <text x="44" y="204" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">(1,2) in A  OR  (1,1) in A  OR  ((0,1) in A AND (0,0) in A)</text>
+
+  <rect x="44" y="222" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="246" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CoherentReadout (192L) &amp; RegionClassification (297L)</text>
+  <text x="60" y="270" fill="#e2e8f0" font-family="monospace" font-size="11">- F={(1,2)} POVM: coherent P_succ = 1 vs original pair 1/2</text>
+  <text x="60" y="292" fill="#e2e8f0" font-family="monospace" font-size="11">- reducedDensity_ne_iff iff Dual Criterion; minimal {F},{G},HK</text>
+
+  <rect x="44" y="334" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="358" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CoherentRegionReadout.lean (419L, 1 Def + 2 Thms, 5 Controls)</text>
+  <text x="60" y="382" fill="#4ade80" font-family="monospace" font-size="11">- CoherentRegionReadout_perfect: constructed POVM P_succ = 1</text>
+  <text x="60" y="404" fill="#f87171" font-family="monospace" font-size="11">- perfect_region_readout_iff: exists perfect POVM iff Dual Crit</text>
+
+  <rect x="44" y="446" width="524" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="470" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CoherentRegionInformation.lean (149L, 1 Def + 3 Thms, 5 Controls)</text>
+  <text x="60" y="494" fill="#4ade80" font-family="monospace" font-size="11">- full_information_iff: exists binary POVM I_meas = log 2 iff Crit</text>
+  <text x="60" y="516" fill="#f87171" font-family="monospace" font-size="11">- Outside (comb. 96 incl. 6-site): 0 nats for finite-outcome POVMs</text>
+
+  <!-- Right Column: Section 48 Mixed biUnion / Finset.inf Perturbation -->
+  <rect x="612" y="124" width="564" height="440" rx="10" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="632" y="156" fill="#c084fc" font-family="monospace" font-size="16" font-weight="bold">2. GridIsoperimetry Section 48 (18,864L, +1,002L)</text>
+  <text x="632" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">Mixed (agg = biUnion or Finset.inf) Perturbation Bounds:</text>
+  <text x="632" y="204" fill="#e9d5ff" font-family="monospace" font-size="12" font-weight="bold">delta_k = f k Delta f' k,  eta_l = g l Delta g' l</text>
+
+  <rect x="632" y="222" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="246" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">Direct Delta-Bridges &amp; Multi-Slot Combinators (14 Thms)</text>
+  <text x="648" y="270" fill="#e2e8f0" font-family="monospace" font-size="11">- Proper common box/co-box: |(agg f) Delta (agg f')| &lt;= min(|S|,|R|) sum|bdry|</text>
+  <text x="648" y="292" fill="#e2e8f0" font-family="monospace" font-size="11">- 8 generic slot combinators (CE, MI 2-slot; CMI, I_3 3-slot)</text>
+
+  <rect x="632" y="334" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="358" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">Mixed biUnion / Finset.inf Stability Bounds (20 Theorems)</text>
+  <text x="648" y="382" fill="#4ade80" font-family="monospace" font-size="11">- S(biUnion|inf) &amp; S(inf|biUnion) [1,2]; I(biUnion:inf) [2,2]</text>
+  <text x="648" y="404" fill="#e2e8f0" font-family="monospace" font-size="11">- I(biUnion:biUnion|inf) &amp; I_3 [2,2,2] (properBox &amp; endpoint co-box)</text>
+
+  <rect x="632" y="446" width="524" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="470" fill="#4ade80" font-family="monospace" font-size="13" font-weight="bold">Three L = 2 bellGridState Controls (3 Examples)</text>
+  <text x="648" y="494" fill="#e2e8f0" font-family="monospace" font-size="11">- Complementary {(0,1)} vs {(0,1)}^c: |Delta CE|=log 2, |Delta MI|=2 log 2</text>
+  <text x="648" y="516" fill="#e2e8f0" font-family="monospace" font-size="11">- 3-box mixed CMI ({(0,0)},{(0,1)} in {(1,0)}^c): zero-shift 0 &lt;= RHS</text>
+
+  <!-- Footer Verification Bar -->
+  <rect x="24" y="584" width="1152" height="72" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="44" y="616" fill="#4ade80" font-family="monospace" font-size="14" font-weight="bold">VERIFIED: Full Build 20,659/20,659 Jobs PASS | 46 New Pure-Kernel Decls (3 Defs + 43 Thms) | 20 New Controls</text>
+  <text x="44" y="642" fill="#94a3b8" font-family="monospace" font-size="12">Merges: 8027489e, 359ebe16, 4d1760bf, 1ac41d1f, bf3217fb, 283aea6d, f10369ab (99/99) | 653 Module Guards (+34 in Sec 48)</text>
+</svg>

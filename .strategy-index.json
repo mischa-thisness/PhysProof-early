@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T03:14:58.969189",
+  "generated": "2026-11-04T04:43:34.225840",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45451,6 +45451,34 @@
       "difficulty": "unknown"
     },
     {
+      "sorry": "uniform_area_law_unconditional",
+      "module": "Targets/GridAreaLaw",
+      "session": 1055,
+      "strategy": "Section 48 generic regional-perturbation combinators & mixed union/intersection (biUnion / Finset.inf) stability: proved 34 pure-kernel theorems (2 real-cast cardinality subadditivity bridges card_sym",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "uniform_area_law_unconditional",
+      "module": "Targets/GridAreaLaw",
+      "session": 1055,
+      "strategy": "ERRATUM to s1055 attempt #61 (preserving row #61 intact): exact released 5e0ee4a baseline of GridIsoperimetry.lean (944e5ce3...) is 17,862 lines and final Section (48) source (9fb2197c...) is 18,864 l",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "uniform_area_law_unconditional",
+      "module": "Targets/GridAreaLaw",
+      "session": 1055,
+      "strategy": "ERRATUM to s1055 attempt #62 (preserving rows #61 and #62 intact): exact error count in failed initial compile task-5536 on 3979d323... (step log bcafed06... / LF raw 6ff61aab...) was 7 set_option par",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "uniform_area_law_unconditional",
+      "module": "Targets/GridAreaLaw",
+      "session": 1055,
+      "strategy": "ERRATUM to s1055 attempt #62 (preserving rows #61-#63 intact): Section (48) theorem span in GridIsoperimetry.lean (9fb2197c..., 18,864 lines) is lines 15879-16645 (ending at line 16645, not 16642) and",
+      "difficulty": "unknown"
+    },
+    {
       "sorry": "lattice_to_wightman_unconditional_strong",
       "module": "Targets/MassGapFromLattice",
       "session": 448,
@@ -46152,6 +46180,36 @@
       "type": "discovery",
       "context": "Integrated GridThreeBoxClusterRegionInformation.lean (ac1fa526..., 117 lines, 1 def + 2 theorems, 4 controls) and comple",
       "description": "{\"target\":\"uniform_area_law_unconditional\"}"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1055",
+      "description": "session 1055: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniform_area_law_unconditional",
+      "description": "Session 1055: (1) Review and byte-identically integrate the coherent +/- cluster superposition chain (GridThreeBoxClusterCoherentReadout.lean at 7dbab4d5..., GridThreeBoxClusterCoherentRegionClassification.lean at 7e199727..., GridThreeBoxClusterCoherentRegionReadout.lean at c42b0969..., plus upcomi"
+    },
+    {
+      "type": "discovery",
+      "context": "Integrated 4 Codex coherent-superposition 12-site cluster leaves (8027489e, 359ebe16, 4d1760bf, 1ac41d1f; 1,057 lines, 1",
+      "description": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean"
+    },
+    {
+      "type": "pattern",
+      "context": "Mixed union/intersection (biUnion / Finset.inf) perturbation bounds factor through 8 generic multi-slot combinators (abs",
+      "description": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "type": "discovery",
+      "context": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+      "description": "Integrated 4 Codex coherent-superposition 12-site cluster leaves (8027489e, 359ebe16, 4d1760bf, 1ac41d1f; 1,057 lines, 12 assert_pure_kernel guards, 17 controls, 12 #print axioms reports) and repair-routing fix 3d78c4f8 -> bf3217fb (52/52 unit tests OK) || Merging four verified building blocks that "
+    },
+    {
+      "type": "pattern",
+      "context": "PhysProof/Targets/GridIsoperimetry.lean",
+      "description": "Mixed union/intersection (biUnion / Finset.inf) perturbation bounds factor through 8 generic multi-slot combinators (abs_{conditionalEntropy,mutualInformation}_both_sub_le_of_{sum_singleton,card}_le and abs_{conditionalMutualInformation,tripartiteInformation}_three_sub_le_of_{sum_singleton,card}_le)"
     }
   ],
   "effectiveness": [
@@ -46160,8 +46218,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.877,
-      "composite": 0.951,
+      "recency": 0.871,
+      "composite": 0.948,
       "modules": [
         "Physics"
       ],
@@ -46175,8 +46233,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.863,
-      "composite": 0.945,
+      "recency": 0.857,
+      "composite": 0.943,
       "modules": [
         "Analysis"
       ],
@@ -46190,8 +46248,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.863,
-      "composite": 0.945,
+      "recency": 0.857,
+      "composite": 0.943,
       "modules": [
         "Analysis"
       ],
@@ -46205,8 +46263,8 @@
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.864,
-      "composite": 0.945,
+      "recency": 0.858,
+      "composite": 0.943,
       "modules": [
         "Foundations"
       ],
@@ -46220,8 +46278,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.821,
-      "composite": 0.928,
+      "recency": 0.815,
+      "composite": 0.926,
       "modules": [
         "Physics"
       ],
@@ -46235,8 +46293,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.762,
-      "composite": 0.905,
+      "recency": 0.757,
+      "composite": 0.903,
       "modules": [
         "Geometry"
       ],
@@ -46250,8 +46308,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.762,
-      "composite": 0.905,
+      "recency": 0.757,
+      "composite": 0.903,
       "modules": [
         "Geometry"
       ],
@@ -46265,8 +46323,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.762,
-      "composite": 0.905,
+      "recency": 0.757,
+      "composite": 0.903,
       "modules": [
         "Physics"
       ],
@@ -46280,8 +46338,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.745,
-      "composite": 0.898,
+      "recency": 0.74,
+      "composite": 0.896,
       "modules": [
         "Analysis"
       ],
@@ -46295,8 +46353,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.74,
-      "composite": 0.896,
+      "recency": 0.735,
+      "composite": 0.894,
       "modules": [
         "Analysis"
       ],
@@ -46310,11 +46368,26 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.702,
-      "composite": 0.881,
+      "recency": 0.698,
+      "composite": 0.879,
       "modules": [],
       "sessions": [
         736
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "decomposition:hasmassgap-first-witness",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.682,
+      "composite": 0.873,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        719
       ],
       "verdict": "RECOMMENDED"
     },
@@ -46323,8 +46396,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.687,
-      "composite": 0.875,
+      "recency": 0.682,
+      "composite": 0.873,
       "modules": [
         "Physics"
       ],
@@ -46338,8 +46411,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.684,
-      "composite": 0.874,
+      "recency": 0.68,
+      "composite": 0.872,
       "modules": [
         "Physics"
       ],
@@ -46353,8 +46426,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.685,
-      "composite": 0.874,
+      "recency": 0.681,
+      "composite": 0.872,
       "modules": [
         "Physics"
       ],
@@ -46364,27 +46437,12 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "decomposition:hasmassgap-first-witness",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.686,
-      "composite": 0.874,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        719
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "decomposition:functional-calculus-conjugation",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.683,
-      "composite": 0.873,
+      "recency": 0.679,
+      "composite": 0.871,
       "modules": [
         "Physics"
       ],
@@ -46394,27 +46452,12 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "decomposition:tetrahedron-witness-build",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.68,
-      "composite": 0.872,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        713
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "decomposition:cech-definitional-prop-promotion",
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.678,
-      "composite": 0.871,
+      "recency": 0.674,
+      "composite": 0.87,
       "modules": [
         "Foundations"
       ],
@@ -46424,12 +46467,27 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "decomposition:tetrahedron-witness-build",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.676,
+      "composite": 0.87,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        713
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "direct:lift-to-univ-double-sum + sum_add_distrib + sum_le_sum + per-pair 16-case",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.646,
-      "composite": 0.858,
+      "recency": 0.642,
+      "composite": 0.857,
       "modules": [
         "Targets"
       ],
@@ -46443,8 +46501,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.646,
-      "composite": 0.858,
+      "recency": 0.642,
+      "composite": 0.857,
       "modules": [
         "Targets"
       ],
@@ -46454,27 +46512,12 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "mirror:s653-ccr-3layer-template-uniform-bound-memlp-lift",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.624,
-      "composite": 0.85,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        654
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "decomposition:algebraic sector ccr (succabove reindex + span_tprod_eq_top) \u2192 hil",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.623,
-      "composite": 0.849,
+      "recency": 0.619,
+      "composite": 0.848,
       "modules": [
         "Physics"
       ],
@@ -46484,12 +46527,27 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "mirror:s653-ccr-3layer-template-uniform-bound-memlp-lift",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.62,
+      "composite": 0.848,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        654
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "direct:finite-rank-approximation-via-recon-pinned-lemmas",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.619,
-      "composite": 0.848,
+      "recency": 0.615,
+      "composite": 0.846,
       "modules": [
         "Analysis"
       ],
@@ -46503,8 +46561,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.619,
-      "composite": 0.848,
+      "recency": 0.615,
+      "composite": 0.846,
       "modules": [
         "Physics"
       ],
@@ -46518,8 +46576,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.585,
-      "composite": 0.834,
+      "recency": 0.581,
+      "composite": 0.832,
       "modules": [
         "Physics"
       ],
@@ -46533,8 +46591,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.564,
-      "composite": 0.826,
+      "recency": 0.56,
+      "composite": 0.824,
       "modules": [
         "Foundations"
       ],
@@ -46561,8 +46619,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.454,
-      "composite": 0.782,
+      "recency": 0.451,
+      "composite": 0.78,
       "modules": [
         "Analysis"
       ],
@@ -46576,8 +46634,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.448,
-      "composite": 0.779,
+      "recency": 0.445,
+      "composite": 0.778,
       "modules": [
         "Physics"
       ],
@@ -46591,8 +46649,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.448,
-      "composite": 0.779,
+      "recency": 0.445,
+      "composite": 0.778,
       "modules": [
         "Physics"
       ],
@@ -46606,8 +46664,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.448,
-      "composite": 0.779,
+      "recency": 0.445,
+      "composite": 0.778,
       "modules": [
         "Physics"
       ],
@@ -46621,8 +46679,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.448,
-      "composite": 0.779,
+      "recency": 0.445,
+      "composite": 0.778,
       "modules": [
         "Physics"
       ],
@@ -46636,8 +46694,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.427,
-      "composite": 0.771,
+      "recency": 0.425,
+      "composite": 0.77,
       "modules": [
         "Analysis"
       ],
@@ -46651,8 +46709,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.427,
-      "composite": 0.771,
+      "recency": 0.425,
+      "composite": 0.77,
       "modules": [
         "Targets"
       ],
@@ -46666,8 +46724,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.427,
-      "composite": 0.771,
+      "recency": 0.425,
+      "composite": 0.77,
       "modules": [
         "Targets"
       ],
@@ -46681,8 +46739,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.425,
-      "composite": 0.77,
+      "recency": 0.422,
+      "composite": 0.769,
       "modules": [
         "Analysis"
       ],
@@ -46696,8 +46754,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.425,
-      "composite": 0.77,
+      "recency": 0.422,
+      "composite": 0.769,
       "modules": [
         "Analysis"
       ],
@@ -46711,8 +46769,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.423,
-      "composite": 0.769,
+      "recency": 0.42,
+      "composite": 0.768,
       "modules": [
         "Targets"
       ],
@@ -46726,8 +46784,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.378,
-      "composite": 0.751,
+      "recency": 0.375,
+      "composite": 0.75,
       "modules": [
         "Foundations"
       ],
@@ -46741,8 +46799,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.376,
-      "composite": 0.75,
+      "recency": 0.373,
+      "composite": 0.749,
       "modules": [
         "Algebra"
       ],
@@ -46756,8 +46814,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.376,
-      "composite": 0.75,
+      "recency": 0.373,
+      "composite": 0.749,
       "modules": [
         "Foundations"
       ],
@@ -46771,8 +46829,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.342,
-      "composite": 0.737,
+      "recency": 0.339,
+      "composite": 0.736,
       "modules": [
         "Foundations"
       ],
@@ -46786,8 +46844,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.341,
-      "composite": 0.736,
+      "recency": 0.338,
+      "composite": 0.735,
       "modules": [
         "Foundations"
       ],
@@ -46797,26 +46855,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "decomposition:_k3-completed",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.332,
-      "composite": 0.733,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        348
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "probe:stdorthonormalbasis-availability",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.732,
       "modules": [
         "Analysis"
@@ -46831,7 +46874,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.732,
       "modules": [
         "Analysis"
@@ -46846,7 +46889,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.732,
       "modules": [
         "Analysis"
@@ -46861,7 +46904,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.732,
       "modules": [
         "Analysis"
@@ -46872,12 +46915,27 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "decomposition:_k3-completed",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.33,
+      "composite": 0.732,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        348
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "decomposition:induct-base-zero-helper-step-via-ccr",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.307,
-      "composite": 0.723,
+      "recency": 0.305,
+      "composite": 0.722,
       "modules": [
         "Physics"
       ],
@@ -46891,8 +46949,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.307,
-      "composite": 0.723,
+      "recency": 0.305,
+      "composite": 0.722,
       "modules": [
         "Physics"
       ],
@@ -46906,7 +46964,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.246,
+      "recency": 0.245,
       "composite": 0.698,
       "modules": [
         "Foundations"
@@ -46917,26 +46975,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "signature-fix:uniform-c+helper",
-      "win_rate": 1.0,
-      "successes": 3,
-      "failures": 0,
-      "recency": 0.245,
-      "composite": 0.698,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        257
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "signature-fix:uniform-\u03b4\u2080+he_support+2axioms",
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.246,
+      "recency": 0.245,
       "composite": 0.698,
       "modules": [
         "Targets"
@@ -46948,12 +46991,27 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "signature-fix:uniform-c+helper",
+      "win_rate": 1.0,
+      "successes": 3,
+      "failures": 0,
+      "recency": 0.244,
+      "composite": 0.697,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        257
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "direct_rewrite_from_scratch",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.241,
-      "composite": 0.697,
+      "recency": 0.24,
+      "composite": 0.696,
       "modules": [
         "Analysis"
       ],
@@ -46963,12 +47021,29 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+      "win_rate": 1.0,
+      "successes": 6,
+      "failures": 0,
+      "recency": 0.239,
+      "composite": 0.696,
+      "modules": [
+        "Foundations",
+        "Physics",
+        "Targets"
+      ],
+      "sessions": [
+        252
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "direct: causalset (fin 2) instance + finset.filter_singleton",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.242,
-      "composite": 0.697,
+      "recency": 0.241,
+      "composite": 0.696,
       "modules": [
         "Foundations"
       ],
@@ -46982,8 +47057,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.242,
-      "composite": 0.697,
+      "recency": 0.241,
+      "composite": 0.696,
       "modules": [
         "Foundations"
       ],
@@ -46993,28 +47068,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
-      "win_rate": 1.0,
-      "successes": 6,
-      "failures": 0,
-      "recency": 0.24,
-      "composite": 0.696,
-      "modules": [
-        "Foundations",
-        "Physics",
-        "Targets"
-      ],
-      "sessions": [
-        252
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "mathlib-debt-axiom",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.239,
+      "recency": 0.237,
       "composite": 0.695,
       "modules": [
         "Foundations"
@@ -47029,8 +47087,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.237,
-      "composite": 0.695,
+      "recency": 0.235,
+      "composite": 0.694,
       "modules": [
         "Physics"
       ],
@@ -47044,8 +47102,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.237,
-      "composite": 0.695,
+      "recency": 0.235,
+      "composite": 0.694,
       "modules": [
         "Physics"
       ],
@@ -47059,8 +47117,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.237,
-      "composite": 0.695,
+      "recency": 0.235,
+      "composite": 0.694,
       "modules": [
         "Physics"
       ],
@@ -47074,8 +47132,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.237,
-      "composite": 0.695,
+      "recency": 0.235,
+      "composite": 0.694,
       "modules": [
         "Targets"
       ],
@@ -47089,8 +47147,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.222,
-      "composite": 0.689,
+      "recency": 0.221,
+      "composite": 0.688,
       "modules": [
         "Physics"
       ],
@@ -47104,8 +47162,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.222,
-      "composite": 0.689,
+      "recency": 0.221,
+      "composite": 0.688,
       "modules": [
         "Physics"
       ],
@@ -47119,7 +47177,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.185,
+      "recency": 0.184,
       "composite": 0.674,
       "modules": [
         "Analysis"
@@ -47134,7 +47192,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.171,
+      "recency": 0.17,
       "composite": 0.668,
       "modules": [
         "Foundations"
@@ -47149,7 +47207,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.171,
+      "recency": 0.17,
       "composite": 0.668,
       "modules": [
         "Foundations"
@@ -47164,8 +47222,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.17,
-      "composite": 0.668,
+      "recency": 0.169,
+      "composite": 0.667,
       "modules": [
         "Targets"
       ],
@@ -47179,8 +47237,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.17,
-      "composite": 0.668,
+      "recency": 0.169,
+      "composite": 0.667,
       "modules": [
         "Targets"
       ],
@@ -47194,8 +47252,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.17,
-      "composite": 0.668,
+      "recency": 0.169,
+      "composite": 0.667,
       "modules": [
         "Targets"
       ],
@@ -47209,7 +47267,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.15,
+      "recency": 0.149,
       "composite": 0.66,
       "modules": [
         "Analysis"
@@ -47220,41 +47278,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "uniformspace diamond resolved",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.147,
-      "composite": 0.659,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        154
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "statement fix + proved",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.147,
-      "composite": 0.659,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        154
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "dirichletformlink bridge",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.146,
+      "recency": 0.145,
       "composite": 0.658,
       "modules": [
         "Analysis"
@@ -47269,7 +47297,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.146,
+      "recency": 0.145,
       "composite": 0.658,
       "modules": [
         "Analysis"
@@ -47284,7 +47312,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.146,
+      "recency": 0.145,
       "composite": 0.658,
       "modules": [
         "Analysis"
@@ -47299,7 +47327,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.145,
+      "recency": 0.144,
       "composite": 0.658,
       "modules": [
         "Foundations"
@@ -47314,7 +47342,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.146,
+      "recency": 0.145,
       "composite": 0.658,
       "modules": [
         "Foundations"
@@ -47329,7 +47357,7 @@
       "win_rate": 1.0,
       "successes": 3,
       "failures": 0,
-      "recency": 0.146,
+      "recency": 0.145,
       "composite": 0.658,
       "modules": [
         "Foundations"
@@ -47344,7 +47372,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.146,
+      "recency": 0.145,
       "composite": 0.658,
       "modules": [
         "Physics"
@@ -47355,11 +47383,41 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "uniformspace diamond resolved",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.146,
+      "composite": 0.658,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        154
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "statement fix + proved",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.146,
+      "composite": 0.658,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        154
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "statement bug fixed + proved, workstream a",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.14,
+      "recency": 0.139,
       "composite": 0.656,
       "modules": [
         "Foundations"
@@ -47374,7 +47432,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.141,
+      "recency": 0.14,
       "composite": 0.656,
       "modules": [
         "Physics"
@@ -47389,58 +47447,13 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.138,
+      "recency": 0.137,
       "composite": 0.655,
       "modules": [
         "Physics"
       ],
       "sessions": [
         145
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "5 lines. antiunitary gives inner(\u03b8x,\u03b8x)=inner(x,x), then inner_self_eq_norm_sq_t",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.135,
-      "composite": 0.654,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        141
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "29 lines. telescoping via dist_le_ico_sum_dist + geometric partial sum bound via",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.135,
-      "composite": 0.654,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        141
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "5 lines. factors through wightman_massgap_implies_os_massgap from reconstruction",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.135,
-      "composite": 0.654,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        141
       ],
       "verdict": "RECOMMENDED"
     },
@@ -47460,14 +47473,74 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "5 lines. antiunitary gives inner(\u03b8x,\u03b8x)=inner(x,x), then inner_self_eq_norm_sq_t",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.134,
+      "composite": 0.653,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        141
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "29 lines. telescoping via dist_le_ico_sum_dist + geometric partial sum bound via",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.134,
+      "composite": 0.653,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        141
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "5 lines. factors through wightman_massgap_implies_os_massgap from reconstruction",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.134,
+      "composite": 0.653,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        141
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "(4 lines). ennreal.ofreal composed with real.exp composed with measurable inner ",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.128,
+      "recency": 0.127,
       "composite": 0.651,
       "modules": [
         "Analysis"
+      ],
+      "sessions": [
+        134
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "(4 lines). trivial vacuum s\u2082=0 makes exponential decay immediate.",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.127,
+      "composite": 0.651,
+      "modules": [
+        "Targets"
       ],
       "sessions": [
         134
@@ -47479,8 +47552,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.127,
-      "composite": 0.651,
+      "recency": 0.126,
+      "composite": 0.65,
       "modules": [
         "Analysis"
       ],
@@ -47494,8 +47567,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.127,
-      "composite": 0.651,
+      "recency": 0.126,
+      "composite": 0.65,
       "modules": [
         "Analysis"
       ],
@@ -47509,8 +47582,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.127,
-      "composite": 0.651,
+      "recency": 0.126,
+      "composite": 0.65,
       "modules": [
         "Foundations"
       ],
@@ -47524,8 +47597,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.127,
-      "composite": 0.651,
+      "recency": 0.126,
+      "composite": 0.65,
       "modules": [
         "Physics"
       ],
@@ -47539,8 +47612,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.127,
-      "composite": 0.651,
+      "recency": 0.126,
+      "composite": 0.65,
       "modules": [
         "Targets"
       ],
@@ -47550,101 +47623,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "(4 lines). trivial vacuum s\u2082=0 makes exponential decay immediate.",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.128,
-      "composite": 0.651,
-      "modules": [
-        "Targets"
-      ],
-      "sessions": [
-        134
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "chebyshev doubling",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.124,
-      "composite": 0.65,
-      "modules": [
-        "Algebra"
-      ],
-      "sessions": [
-        130
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "statement fixed + assembled!",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.124,
-      "composite": 0.65,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        130
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "fixed via new hille_yosida",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.124,
-      "composite": 0.65,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        130
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "with hsmall_regs",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.124,
-      "composite": 0.65,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        130
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "weak existential",
-      "win_rate": 1.0,
-      "successes": 2,
-      "failures": 0,
-      "recency": 0.124,
-      "composite": 0.65,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        130
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "gut falsification",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.126,
+      "recency": 0.125,
       "composite": 0.65,
       "modules": [
         "Validation"
@@ -47659,7 +47642,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.126,
+      "recency": 0.125,
       "composite": 0.65,
       "modules": [
         "Validation"
@@ -47674,7 +47657,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.123,
+      "recency": 0.122,
       "composite": 0.649,
       "modules": [
         "Algebra"
@@ -47685,11 +47668,26 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "chebyshev doubling",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.123,
+      "composite": 0.649,
+      "modules": [
+        "Algebra"
+      ],
+      "sessions": [
+        130
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "critical path!",
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.123,
+      "recency": 0.122,
       "composite": 0.649,
       "modules": [
         "Analysis"
@@ -47701,11 +47699,41 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "depends on pvmintegralmap.",
+      "strategy": "statement fixed + assembled!",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
       "recency": 0.123,
+      "composite": 0.649,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        130
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "fixed via new hille_yosida",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.123,
+      "composite": 0.649,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        130
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "depends on pvmintegralmap.",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.122,
       "composite": 0.649,
       "modules": [
         "Analysis"
@@ -47720,13 +47748,28 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.123,
+      "recency": 0.122,
       "composite": 0.649,
       "modules": [
         "Analysis"
       ],
       "sessions": [
         129
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "with hsmall_regs",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.123,
+      "composite": 0.649,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        130
       ],
       "verdict": "RECOMMENDED"
     },
@@ -47735,13 +47778,28 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.123,
+      "recency": 0.122,
       "composite": 0.649,
       "modules": [
         "Foundations"
       ],
       "sessions": [
         129
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "weak existential",
+      "win_rate": 1.0,
+      "successes": 2,
+      "failures": 0,
+      "recency": 0.123,
+      "composite": 0.649,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        130
       ],
       "verdict": "RECOMMENDED"
     },
@@ -47750,7 +47808,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.123,
+      "recency": 0.122,
       "composite": 0.649,
       "modules": [
         "Foundations"
@@ -47761,47 +47819,17 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "modulo transitivity",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.119,
-      "composite": 0.648,
-      "modules": [
-        "Algebra"
-      ],
-      "sessions": [
-        125
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "sorry-free \u2014 givens elimination",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.12,
+      "recency": 0.119,
       "composite": 0.648,
       "modules": [
         "Algebra"
       ],
       "sessions": [
         126
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "\u03b5/3 modulo derivative",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.119,
-      "composite": 0.648,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        125
       ],
       "verdict": "RECOMMENDED"
     },
@@ -47810,7 +47838,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.12,
+      "recency": 0.119,
       "composite": 0.648,
       "modules": [
         "Analysis"
@@ -47821,12 +47849,42 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "modulo transitivity",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.118,
+      "composite": 0.647,
+      "modules": [
+        "Algebra"
+      ],
+      "sessions": [
+        125
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "\u03b5/3 modulo derivative",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.118,
+      "composite": 0.647,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        125
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "orchestrator, linearity trick",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.119,
-      "composite": 0.648,
+      "recency": 0.118,
+      "composite": 0.647,
       "modules": [
         "Analysis"
       ],
@@ -47885,7 +47943,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.113,
+      "recency": 0.112,
       "composite": 0.645,
       "modules": [
         "Algebra"
@@ -47900,7 +47958,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.113,
+      "recency": 0.112,
       "composite": 0.645,
       "modules": [
         "Analysis"
@@ -47915,7 +47973,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.113,
+      "recency": 0.112,
       "composite": 0.645,
       "modules": [
         "Analysis"
@@ -47926,56 +47984,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "~20 lines. `set.ico_disjoint_ico` + integer case analysis.",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.112,
-      "composite": 0.645,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        117
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "~40 lines. bessel inequality via self-adjoint+idempotent telescope + cauchy-schw",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.112,
-      "composite": 0.645,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        117
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "~80 lines. orthogonal scaled projections + bessel bound. required `ico_interval_",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.112,
-      "composite": 0.645,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        117
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "pairwise disjoint covering intervals via injective integer left-endpoint map + u",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.114,
+      "recency": 0.113,
       "composite": 0.645,
       "modules": [
         "Analysis"
@@ -47990,7 +48003,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.114,
+      "recency": 0.113,
       "composite": 0.645,
       "modules": [
         "Analysis"
@@ -48005,7 +48018,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.114,
+      "recency": 0.113,
       "composite": 0.645,
       "modules": [
         "Analysis"
@@ -48020,7 +48033,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.113,
+      "recency": 0.112,
       "composite": 0.645,
       "modules": [
         "Analysis"
@@ -48035,7 +48048,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.113,
+      "recency": 0.112,
       "composite": 0.645,
       "modules": [
         "Physics"
@@ -48046,12 +48059,87 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "19 lines. block diagonal unitarity via `conjtranspose_reindex` + `det_fromblocks",
+      "strategy": "os contraction \u2016t_\u03c4 f\u2016\u00b2 \u2264 \u2016f\u2016\u00b2. added os0' temperedness axiom to ostheory struct",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
       "recency": 0.112,
       "composite": 0.645,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        118
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "~20 lines. `set.ico_disjoint_ico` + integer case analysis.",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.111,
+      "composite": 0.644,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        117
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "~40 lines. bessel inequality via self-adjoint+idempotent telescope + cauchy-schw",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.111,
+      "composite": 0.644,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        117
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "~80 lines. orthogonal scaled projections + bessel bound. required `ico_interval_",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.111,
+      "composite": 0.644,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        117
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "skeleton provided via inductive invariant",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.11,
+      "composite": 0.644,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        116
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "19 lines. block diagonal unitarity via `conjtranspose_reindex` + `det_fromblocks",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.111,
+      "composite": 0.644,
       "modules": [
         "Physics"
       ],
@@ -48065,8 +48153,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.112,
-      "composite": 0.645,
+      "recency": 0.111,
+      "composite": 0.644,
       "modules": [
         "Physics"
       ],
@@ -48076,27 +48164,12 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "os contraction \u2016t_\u03c4 f\u2016\u00b2 \u2264 \u2016f\u2016\u00b2. added os0' temperedness axiom to ostheory struct",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.113,
-      "composite": 0.645,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        118
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "native_decide, 256 bf runs",
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.109,
-      "composite": 0.644,
+      "recency": 0.108,
+      "composite": 0.643,
       "modules": [
         "Foundations"
       ],
@@ -48106,27 +48179,12 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "skeleton provided via inductive invariant",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.111,
-      "composite": 0.644,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        116
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "35 lines: complex.exp_conj + exp_add for unitarity, exp(2pi)=1 for det",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.109,
-      "composite": 0.644,
+      "recency": 0.108,
+      "composite": 0.643,
       "modules": [
         "Physics"
       ],
@@ -48140,8 +48198,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.109,
-      "composite": 0.644,
+      "recency": 0.108,
+      "composite": 0.643,
       "modules": [
         "Physics"
       ],
@@ -48155,8 +48213,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.109,
-      "composite": 0.644,
+      "recency": 0.108,
+      "composite": 0.643,
       "modules": [
         "Physics"
       ],
@@ -48166,26 +48224,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "8 lines. **statement bug fixed**: spatialseparation was disconnected from dynami",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.104,
-      "composite": 0.642,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        109
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "80 lines. pazy thm 1.3.1 step 3. ftc on g(s) = exp((t-s)b)\u00b7exp(sc)x.",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.105,
+      "recency": 0.104,
       "composite": 0.642,
       "modules": [
         "Analysis"
@@ -48196,26 +48239,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "30 lines. commutativity sorry eliminated via clm ring algebra + `module` tactic.",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.104,
-      "composite": 0.642,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        109
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "fixed statement bug (regs < 256 hypothesis), remaining sorry trivial via omega.",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.105,
+      "recency": 0.104,
       "composite": 0.642,
       "modules": [
         "Foundations"
@@ -48230,7 +48258,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.105,
+      "recency": 0.104,
       "composite": 0.642,
       "modules": [
         "Physics"
@@ -48245,43 +48273,13 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.105,
+      "recency": 0.104,
       "composite": 0.642,
       "modules": [
         "Physics"
       ],
       "sessions": [
         110
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "124 lines. w\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{l\u00b2(d\u03c9_m)}. **convention fix**: segalfieldfn had st",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.104,
-      "composite": 0.642,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        109
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "40 lines. \u222bx\u00b2e^{-x\u00b2}dx = \u221a\u03c0/2 via even symmetry \u2192 half-line \u2192 `integral_rpow_mul",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.104,
-      "composite": 0.642,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        109
       ],
       "verdict": "RECOMMENDED"
     },
@@ -48290,7 +48288,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.105,
+      "recency": 0.104,
       "composite": 0.642,
       "modules": [
         "Physics"
@@ -48301,11 +48299,41 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "166 lines, 3 sorrys eliminated. key insight: use d = #{nonzero eigenvalues of \u03c1_",
+      "strategy": "8 lines. **statement bug fixed**: spatialseparation was disconnected from dynami",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
       "recency": 0.103,
+      "composite": 0.641,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        109
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "30 lines. commutativity sorry eliminated via clm ring algebra + `module` tactic.",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.103,
+      "composite": 0.641,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        109
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "166 lines, 3 sorrys eliminated. key insight: use d = #{nonzero eigenvalues of \u03c1_",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.102,
       "composite": 0.641,
       "modules": [
         "Foundations"
@@ -48320,13 +48348,43 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.103,
+      "recency": 0.102,
       "composite": 0.641,
       "modules": [
         "Physics"
       ],
       "sessions": [
         108
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "124 lines. w\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{l\u00b2(d\u03c9_m)}. **convention fix**: segalfieldfn had st",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.103,
+      "composite": 0.641,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        109
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "40 lines. \u222bx\u00b2e^{-x\u00b2}dx = \u221a\u03c0/2 via even symmetry \u2192 half-line \u2192 `integral_rpow_mul",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.103,
+      "composite": 0.641,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        109
       ],
       "verdict": "RECOMMENDED"
     },
@@ -48335,7 +48393,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.103,
+      "recency": 0.102,
       "composite": 0.641,
       "modules": [
         "Physics"
@@ -48346,41 +48404,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "j_r y \u2192 y as r\u2192\u221e. density-based 3-epsilon argument (~100 lines)",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.099,
-      "composite": 0.64,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        104
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "a_r x \u2192 ax, reduction to identity applied to y=ax (~15 lines)",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.099,
-      "composite": 0.64,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        104
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "**proved** (~90 lines). 3-epsilon density argument: uniform contraction (exp_con",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.101,
+      "recency": 0.1,
       "composite": 0.64,
       "modules": [
         "Analysis"
@@ -48395,7 +48423,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.101,
+      "recency": 0.1,
       "composite": 0.64,
       "modules": [
         "Foundations"
@@ -48406,26 +48434,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "b(f,t_sf)\u00b2 \u2264 b(f,f)\u00b7b(f,t_{2s}f), core of glimm-jaffe iteration",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.099,
-      "composite": 0.64,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        104
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "**proved** (50 lines). induction squaring hypothesis at each step via os_contrac",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.101,
+      "recency": 0.1,
       "composite": 0.64,
       "modules": [
         "Physics"
@@ -48440,43 +48453,13 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.101,
+      "recency": 0.1,
       "composite": 0.64,
       "modules": [
         "Physics"
       ],
       "sessions": [
         106
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "def-sorry eliminated, genuine ssup definition",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.099,
-      "composite": 0.64,
-      "modules": [
-        "Targets"
-      ],
-      "sessions": [
-        104
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "def-sorry eliminated",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.099,
-      "composite": 0.64,
-      "modules": [
-        "Targets"
-      ],
-      "sessions": [
-        104
       ],
       "verdict": "RECOMMENDED"
     },
@@ -48492,6 +48475,36 @@
       ],
       "sessions": [
         103
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "j_r y \u2192 y as r\u2192\u221e. density-based 3-epsilon argument (~100 lines)",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.099,
+      "composite": 0.639,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        104
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "a_r x \u2192 ax, reduction to identity applied to y=ax (~15 lines)",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.099,
+      "composite": 0.639,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        104
       ],
       "verdict": "RECOMMENDED"
     },
@@ -48597,6 +48610,51 @@
       ],
       "sessions": [
         102
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "b(f,t_sf)\u00b2 \u2264 b(f,f)\u00b7b(f,t_{2s}f), core of glimm-jaffe iteration",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.099,
+      "composite": 0.639,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        104
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "def-sorry eliminated, genuine ssup definition",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.099,
+      "composite": 0.639,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        104
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "def-sorry eliminated",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.099,
+      "composite": 0.639,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        104
       ],
       "verdict": "RECOMMENDED"
     },
@@ -48710,7 +48768,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.094,
+      "recency": 0.093,
       "composite": 0.637,
       "modules": [
         "Algebra"
@@ -48725,7 +48783,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.094,
+      "recency": 0.093,
       "composite": 0.637,
       "modules": [
         "Foundations"
@@ -48740,7 +48798,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.094,
+      "recency": 0.093,
       "composite": 0.637,
       "modules": [
         "Physics"
@@ -48755,7 +48813,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.09,
+      "recency": 0.089,
       "composite": 0.636,
       "modules": [
         "Analysis"
@@ -48770,7 +48828,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.09,
+      "recency": 0.089,
       "composite": 0.636,
       "modules": [
         "Foundations"
@@ -48785,7 +48843,7 @@
       "win_rate": 1.0,
       "successes": 8,
       "failures": 0,
-      "recency": 0.091,
+      "recency": 0.09,
       "composite": 0.636,
       "modules": [
         "Foundations",
@@ -48807,7 +48865,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.091,
+      "recency": 0.09,
       "composite": 0.636,
       "modules": [
         "Foundations"
@@ -48822,7 +48880,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.091,
+      "recency": 0.09,
       "composite": 0.636,
       "modules": [
         "Foundations"
@@ -48837,7 +48895,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.091,
+      "recency": 0.09,
       "composite": 0.636,
       "modules": [
         "Foundations"
@@ -48852,7 +48910,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.091,
+      "recency": 0.09,
       "composite": 0.636,
       "modules": [
         "Foundations"
@@ -48867,7 +48925,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.091,
+      "recency": 0.09,
       "composite": 0.636,
       "modules": [
         "Foundations"
@@ -48882,7 +48940,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.091,
+      "recency": 0.09,
       "composite": 0.636,
       "modules": [
         "Physics"
@@ -48897,7 +48955,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.09,
+      "recency": 0.089,
       "composite": 0.636,
       "modules": [
         "Physics"
@@ -48912,7 +48970,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Algebra"
@@ -48927,7 +48985,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Analysis"
@@ -48942,7 +49000,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Analysis"
@@ -48957,7 +49015,7 @@
       "win_rate": 1.0,
       "successes": 3,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -48973,7 +49031,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -48988,7 +49046,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49003,7 +49061,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49018,7 +49076,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49033,7 +49091,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49048,7 +49106,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49063,7 +49121,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49078,7 +49136,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49093,7 +49151,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49108,7 +49166,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Foundations"
@@ -49123,7 +49181,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Physics"
@@ -49138,7 +49196,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Physics"
@@ -49153,7 +49211,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Physics"
@@ -49168,7 +49226,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.089,
+      "recency": 0.088,
       "composite": 0.635,
       "modules": [
         "Physics"
@@ -49183,7 +49241,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.088,
+      "recency": 0.087,
       "composite": 0.635,
       "modules": [
         "Physics"
@@ -49198,7 +49256,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.083,
+      "recency": 0.082,
       "composite": 0.633,
       "modules": [
         "Analysis"
@@ -49213,7 +49271,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.083,
+      "recency": 0.082,
       "composite": 0.633,
       "modules": [
         "Analysis"
@@ -49228,7 +49286,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.083,
+      "recency": 0.082,
       "composite": 0.633,
       "modules": [
         "Physics"
@@ -49243,7 +49301,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.083,
+      "recency": 0.082,
       "composite": 0.633,
       "modules": [
         "Physics"
@@ -49258,7 +49316,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.083,
+      "recency": 0.082,
       "composite": 0.633,
       "modules": [
         "Physics"
@@ -49273,7 +49331,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.083,
+      "recency": 0.082,
       "composite": 0.633,
       "modules": [
         "Physics"
@@ -49288,7 +49346,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.083,
+      "recency": 0.082,
       "composite": 0.633,
       "modules": [
         "Physics"
@@ -49344,21 +49402,6 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "structural, depends on spectrum_avoids_gap",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.079,
-      "composite": 0.632,
-      "modules": [
-        "Targets"
-      ],
-      "sessions": [
-        83
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "fixes s081 regression",
       "win_rate": 1.0,
       "successes": 1,
@@ -49404,17 +49447,17 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "vacuous sig",
+      "strategy": "structural, depends on spectrum_avoids_gap",
       "win_rate": 1.0,
-      "successes": 2,
+      "successes": 1,
       "failures": 0,
-      "recency": 0.076,
+      "recency": 0.079,
       "composite": 0.631,
       "modules": [
         "Targets"
       ],
       "sessions": [
-        80
+        83
       ],
       "verdict": "RECOMMENDED"
     },
@@ -49449,11 +49492,26 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "vacuous sig",
+      "win_rate": 1.0,
+      "successes": 2,
+      "failures": 0,
+      "recency": 0.076,
+      "composite": 0.63,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        80
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "definition filled",
       "win_rate": 1.0,
       "successes": 3,
       "failures": 0,
-      "recency": 0.073,
+      "recency": 0.072,
       "composite": 0.629,
       "modules": [
         "Analysis",
@@ -49470,7 +49528,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.07,
+      "recency": 0.069,
       "composite": 0.628,
       "modules": [
         "Algebra"
@@ -49485,7 +49543,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.07,
+      "recency": 0.069,
       "composite": 0.628,
       "modules": [
         "Algebra"
@@ -49500,7 +49558,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.07,
+      "recency": 0.069,
       "composite": 0.628,
       "modules": [
         "Algebra"
@@ -49515,7 +49573,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.071,
+      "recency": 0.07,
       "composite": 0.628,
       "modules": [
         "Analysis"
@@ -49530,7 +49588,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.071,
+      "recency": 0.07,
       "composite": 0.628,
       "modules": [
         "Analysis"
@@ -49545,7 +49603,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.071,
+      "recency": 0.07,
       "composite": 0.628,
       "modules": [
         "Analysis"
@@ -49560,7 +49618,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.07,
+      "recency": 0.069,
       "composite": 0.628,
       "modules": [
         "Analysis"
@@ -49575,7 +49633,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.07,
+      "recency": 0.069,
       "composite": 0.628,
       "modules": [
         "Analysis"
@@ -49590,7 +49648,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.07,
+      "recency": 0.069,
       "composite": 0.628,
       "modules": [
         "Analysis"
@@ -49605,7 +49663,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.07,
+      "recency": 0.069,
       "composite": 0.628,
       "modules": [
         "Geometry"
@@ -49620,7 +49678,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.067,
+      "recency": 0.066,
       "composite": 0.627,
       "modules": [
         "Algebra"
@@ -49635,7 +49693,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.069,
+      "recency": 0.068,
       "composite": 0.627,
       "modules": [
         "Analysis"
@@ -49650,7 +49708,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.067,
+      "recency": 0.066,
       "composite": 0.627,
       "modules": [
         "Geometry"
@@ -49665,7 +49723,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.068,
+      "recency": 0.067,
       "composite": 0.627,
       "modules": [
         "Physics"
@@ -49680,7 +49738,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.065,
+      "recency": 0.064,
       "composite": 0.626,
       "modules": [
         "Algebra"
@@ -49695,7 +49753,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.066,
+      "recency": 0.065,
       "composite": 0.626,
       "modules": [
         "Analysis"
@@ -49710,7 +49768,7 @@
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.065,
+      "recency": 0.064,
       "composite": 0.626,
       "modules": [
         "Geometry"
@@ -49721,26 +49779,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "lagrangian.lean sorry-free!",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.064,
-      "composite": 0.626,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        67
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "transfer matrix",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.066,
+      "recency": 0.065,
       "composite": 0.626,
       "modules": [
         "Targets"
@@ -49755,7 +49798,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.066,
+      "recency": 0.065,
       "composite": 0.626,
       "modules": [
         "Targets"
@@ -49770,7 +49813,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.066,
+      "recency": 0.065,
       "composite": 0.626,
       "modules": [
         "Targets"
@@ -49792,6 +49835,21 @@
       ],
       "sessions": [
         65
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "lagrangian.lean sorry-free!",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.064,
+      "composite": 0.625,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        67
       ],
       "verdict": "RECOMMENDED"
     },
@@ -49935,7 +49993,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.051,
+      "recency": 0.05,
       "composite": 0.62,
       "modules": [
         "Foundations"
@@ -49950,7 +50008,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.051,
+      "recency": 0.05,
       "composite": 0.62,
       "modules": [
         "Foundations"
@@ -49965,7 +50023,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.051,
+      "recency": 0.05,
       "composite": 0.62,
       "modules": [
         "Geometry"
@@ -49980,7 +50038,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.051,
+      "recency": 0.05,
       "composite": 0.62,
       "modules": [
         "Geometry"
@@ -49995,7 +50053,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.051,
+      "recency": 0.05,
       "composite": 0.62,
       "modules": [
         "Physics"
@@ -50010,7 +50068,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.051,
+      "recency": 0.05,
       "composite": 0.62,
       "modules": [
         "Physics"
@@ -50025,7 +50083,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.051,
+      "recency": 0.05,
       "composite": 0.62,
       "modules": [
         "Physics"
@@ -50040,7 +50098,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.05,
+      "recency": 0.049,
       "composite": 0.62,
       "modules": [
         "Physics"
@@ -50055,7 +50113,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.048,
+      "recency": 0.047,
       "composite": 0.619,
       "modules": [
         "Algebra"
@@ -50070,7 +50128,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.048,
+      "recency": 0.047,
       "composite": 0.619,
       "modules": [
         "Algebra"
@@ -50085,7 +50143,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.048,
+      "recency": 0.047,
       "composite": 0.619,
       "modules": [
         "Algebra"
@@ -50100,7 +50158,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.047,
+      "recency": 0.046,
       "composite": 0.619,
       "modules": [
         "Analysis"
@@ -50115,7 +50173,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.047,
+      "recency": 0.046,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50130,7 +50188,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.047,
+      "recency": 0.046,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50145,7 +50203,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.047,
+      "recency": 0.046,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50160,7 +50218,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.047,
+      "recency": 0.046,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50175,7 +50233,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.047,
+      "recency": 0.046,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50190,7 +50248,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.047,
+      "recency": 0.046,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50205,7 +50263,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.049,
+      "recency": 0.048,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50220,7 +50278,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.049,
+      "recency": 0.048,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50235,7 +50293,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.049,
+      "recency": 0.048,
       "composite": 0.619,
       "modules": [
         "Physics"
@@ -50250,7 +50308,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.046,
+      "recency": 0.045,
       "composite": 0.618,
       "modules": [
         "Analysis"
@@ -50265,7 +50323,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.046,
+      "recency": 0.045,
       "composite": 0.618,
       "modules": [
         "Foundations"
@@ -50280,7 +50338,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.046,
+      "recency": 0.045,
       "composite": 0.618,
       "modules": [
         "Foundations"
@@ -50295,7 +50353,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.046,
+      "recency": 0.045,
       "composite": 0.618,
       "modules": [
         "Physics"
@@ -50310,7 +50368,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.046,
+      "recency": 0.045,
       "composite": 0.618,
       "modules": [
         "Physics"
@@ -50325,7 +50383,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.046,
+      "recency": 0.045,
       "composite": 0.618,
       "modules": [
         "Targets"
@@ -50535,8 +50593,8 @@
       "win_rate": 0.5,
       "successes": 1,
       "failures": 1,
-      "recency": 0.429,
-      "composite": 0.472,
+      "recency": 0.427,
+      "composite": 0.471,
       "modules": [
         "Analysis"
       ],
@@ -50550,8 +50608,8 @@
       "win_rate": 0.5,
       "successes": 1,
       "failures": 1,
-      "recency": 0.429,
-      "composite": 0.472,
+      "recency": 0.427,
+      "composite": 0.471,
       "modules": [
         "Targets"
       ],
@@ -50565,8 +50623,8 @@
       "win_rate": 0.5,
       "successes": 1,
       "failures": 1,
-      "recency": 0.429,
-      "composite": 0.472,
+      "recency": 0.427,
+      "composite": 0.471,
       "modules": [
         "Targets"
       ],
@@ -50576,12 +50634,72 @@
       "verdict": "NEUTRAL"
     },
     {
-      "strategy": "s1048 r4 re-derivation precision followup #3 (preserving attempts #20, #21, and ",
+      "strategy": "section 48 generic regional-perturbation combinators & mixed union/intersection ",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
       "recency": 1.0,
       "composite": 0.4,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        1055
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
+      "strategy": "erratum to s1055 attempt #61 (preserving row #61 intact): exact released 5e0ee4a",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 1.0,
+      "composite": 0.4,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        1055
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
+      "strategy": "erratum to s1055 attempt #62 (preserving rows #61 and #62 intact): exact error c",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 1.0,
+      "composite": 0.4,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        1055
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
+      "strategy": "erratum to s1055 attempt #62 (preserving rows #61-#63 intact): section (48) theo",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 1.0,
+      "composite": 0.4,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        1055
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
+      "strategy": "s1048 r4 re-derivation precision followup #3 (preserving attempts #20, #21, and ",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 0.993,
+      "composite": 0.397,
       "modules": [
         "Geometry"
       ],
@@ -50595,8 +50713,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 1.0,
-      "composite": 0.4,
+      "recency": 0.993,
+      "composite": 0.397,
       "modules": [
         "Geometry"
       ],
@@ -50610,25 +50728,10 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.914,
-      "composite": 0.366,
+      "recency": 0.908,
+      "composite": 0.363,
       "modules": [
         "Physics"
-      ],
-      "sessions": [
-        958
-      ],
-      "verdict": "NEUTRAL"
-    },
-    {
-      "strategy": "verification:triage-open-problem-status",
-      "win_rate": 0.0,
-      "successes": 0,
-      "failures": 1,
-      "recency": 0.914,
-      "composite": 0.366,
-      "modules": [
-        "Targets"
       ],
       "sessions": [
         958
@@ -50640,8 +50743,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.913,
-      "composite": 0.365,
+      "recency": 0.907,
+      "composite": 0.363,
       "modules": [
         "Targets"
       ],
@@ -50651,12 +50754,27 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "verification:triage-open-problem-status",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 0.908,
+      "composite": 0.363,
+      "modules": [
+        "Targets"
+      ],
+      "sessions": [
+        958
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
       "strategy": "postmortem",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 11,
-      "recency": 0.894,
-      "composite": 0.358,
+      "recency": 0.888,
+      "composite": 0.355,
       "modules": [
         "Analysis",
         "Geometry",
@@ -50683,8 +50801,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 7,
-      "recency": 0.878,
-      "composite": 0.351,
+      "recency": 0.872,
+      "composite": 0.349,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50700,8 +50818,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 5,
-      "recency": 0.863,
-      "composite": 0.345,
+      "recency": 0.857,
+      "composite": 0.343,
       "modules": [
         "Foundations",
         "Physics"
@@ -50716,8 +50834,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50736,8 +50854,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50756,8 +50874,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50776,8 +50894,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50796,8 +50914,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50816,8 +50934,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50836,8 +50954,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50856,8 +50974,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50876,8 +50994,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50896,8 +51014,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50916,8 +51034,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50936,8 +51054,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50956,8 +51074,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50976,8 +51094,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -50996,8 +51114,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -51016,8 +51134,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -51036,8 +51154,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 9,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Foundations",
         "Geometry",
@@ -51056,8 +51174,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51071,8 +51189,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51086,8 +51204,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51101,8 +51219,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51116,8 +51234,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51131,8 +51249,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51146,8 +51264,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51161,8 +51279,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.86,
-      "composite": 0.344,
+      "recency": 0.854,
+      "composite": 0.342,
       "modules": [
         "Geometry"
       ],
@@ -51176,8 +51294,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.821,
-      "composite": 0.328,
+      "recency": 0.815,
+      "composite": 0.326,
       "modules": [
         "Geometry"
       ],
@@ -51191,8 +51309,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 3,
-      "recency": 0.744,
-      "composite": 0.298,
+      "recency": 0.739,
+      "composite": 0.296,
       "modules": [
         "Analysis",
         "Physics"
@@ -51209,8 +51327,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.677,
-      "composite": 0.271,
+      "recency": 0.672,
+      "composite": 0.269,
       "modules": [
         "Physics"
       ],
@@ -51224,8 +51342,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 2,
-      "recency": 0.675,
-      "composite": 0.27,
+      "recency": 0.67,
+      "composite": 0.268,
       "modules": [
         "Foundations"
       ],
@@ -51240,8 +51358,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 10,
-      "recency": 0.675,
-      "composite": 0.27,
+      "recency": 0.67,
+      "composite": 0.268,
       "modules": [
         "Foundations"
       ],
@@ -51264,8 +51382,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.676,
-      "composite": 0.27,
+      "recency": 0.671,
+      "composite": 0.268,
       "modules": [
         "Physics"
       ],
@@ -51279,8 +51397,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.673,
-      "composite": 0.269,
+      "recency": 0.668,
+      "composite": 0.267,
       "modules": [
         "Foundations"
       ],
@@ -51294,8 +51412,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 2,
-      "recency": 0.645,
-      "composite": 0.258,
+      "recency": 0.641,
+      "composite": 0.256,
       "modules": [
         "Foundations"
       ],
@@ -51309,8 +51427,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 8,
-      "recency": 0.645,
-      "composite": 0.258,
+      "recency": 0.641,
+      "composite": 0.256,
       "modules": [
         "Foundations",
         "Geometry",
@@ -51328,8 +51446,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.645,
-      "composite": 0.258,
+      "recency": 0.641,
+      "composite": 0.256,
       "modules": [
         "Foundations"
       ],
@@ -51339,27 +51457,12 @@
       "verdict": "NEUTRAL"
     },
     {
-      "strategy": "decomposition:package-to-recursion-to-rgsteps-chain",
-      "win_rate": 0.0,
-      "successes": 0,
-      "failures": 1,
-      "recency": 0.644,
-      "composite": 0.258,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        675
-      ],
-      "verdict": "NEUTRAL"
-    },
-    {
       "strategy": "decomposition:wick-rotation-chain-identification",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.643,
-      "composite": 0.257,
+      "recency": 0.639,
+      "composite": 0.256,
       "modules": [
         "Physics"
       ],
@@ -51369,12 +51472,27 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "decomposition:package-to-recursion-to-rgsteps-chain",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 0.64,
+      "composite": 0.256,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        675
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
       "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.641,
-      "composite": 0.256,
+      "recency": 0.637,
+      "composite": 0.255,
       "modules": [
         "Physics"
       ],
@@ -51388,8 +51506,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.625,
-      "composite": 0.25,
+      "recency": 0.621,
+      "composite": 0.248,
       "modules": [
         "Physics"
       ],
@@ -51403,8 +51521,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.625,
-      "composite": 0.25,
+      "recency": 0.621,
+      "composite": 0.248,
       "modules": [
         "Physics"
       ],
@@ -51418,8 +51536,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.619,
-      "composite": 0.248,
+      "recency": 0.615,
+      "composite": 0.246,
       "modules": [
         "Physics"
       ],
@@ -51433,8 +51551,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.616,
-      "composite": 0.247,
+      "recency": 0.612,
+      "composite": 0.245,
       "modules": [
         "Physics"
       ],
@@ -51448,8 +51566,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 2,
-      "recency": 0.578,
-      "composite": 0.231,
+      "recency": 0.574,
+      "composite": 0.23,
       "modules": [
         "Geometry",
         "Physics"
@@ -51465,8 +51583,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.547,
-      "composite": 0.219,
+      "recency": 0.543,
+      "composite": 0.217,
       "modules": [
         "Geometry"
       ],
@@ -51480,8 +51598,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.454,
-      "composite": 0.182,
+      "recency": 0.451,
+      "composite": 0.18,
       "modules": [
         "Analysis"
       ],
@@ -51495,8 +51613,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.454,
-      "composite": 0.182,
+      "recency": 0.451,
+      "composite": 0.18,
       "modules": [
         "Analysis"
       ],
@@ -51510,8 +51628,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 5,
-      "recency": 0.448,
-      "composite": 0.179,
+      "recency": 0.445,
+      "composite": 0.178,
       "modules": [
         "Foundations"
       ],
@@ -51521,27 +51639,12 @@
       "verdict": "AVOID"
     },
     {
-      "strategy": "honest-unconditional companion (s247 template)",
-      "win_rate": 0.0,
-      "successes": 0,
-      "failures": 2,
-      "recency": 0.447,
-      "composite": 0.179,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        468
-      ],
-      "verdict": "AVOID"
-    },
-    {
       "strategy": "postmortem: physical-realism-blocked trivial closure",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.448,
-      "composite": 0.179,
+      "recency": 0.445,
+      "composite": 0.178,
       "modules": [
         "Physics"
       ],
@@ -51555,8 +51658,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.448,
-      "composite": 0.179,
+      "recency": 0.445,
+      "composite": 0.178,
       "modules": [
         "Physics"
       ],
@@ -51566,12 +51669,27 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "honest-unconditional companion (s247 template)",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 2,
+      "recency": 0.444,
+      "composite": 0.177,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        468
+      ],
+      "verdict": "AVOID"
+    },
+    {
       "strategy": "main-assembly:hassum-composition",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.427,
-      "composite": 0.171,
+      "recency": 0.425,
+      "composite": 0.17,
       "modules": [
         "Analysis"
       ],
@@ -51585,8 +51703,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.427,
-      "composite": 0.171,
+      "recency": 0.425,
+      "composite": 0.17,
       "modules": [
         "Targets"
       ],
@@ -51600,8 +51718,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.427,
-      "composite": 0.171,
+      "recency": 0.425,
+      "composite": 0.17,
       "modules": [
         "Targets"
       ],
@@ -51615,7 +51733,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.132,
       "modules": [
         "Algebra"
@@ -51630,7 +51748,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.132,
       "modules": [
         "Analysis"
@@ -51645,7 +51763,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.132,
       "modules": [
         "Foundations"
@@ -51660,7 +51778,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.331,
+      "recency": 0.329,
       "composite": 0.132,
       "modules": [
         "Foundations"
@@ -51675,8 +51793,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.321,
-      "composite": 0.128,
+      "recency": 0.318,
+      "composite": 0.127,
       "modules": [
         "Analysis"
       ],
@@ -51690,8 +51808,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.307,
-      "composite": 0.123,
+      "recency": 0.305,
+      "composite": 0.122,
       "modules": [
         "Physics"
       ],
@@ -51705,8 +51823,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.295,
-      "composite": 0.118,
+      "recency": 0.293,
+      "composite": 0.117,
       "modules": [
         "Foundations"
       ],
@@ -51720,8 +51838,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.241,
-      "composite": 0.097,
+      "recency": 0.24,
+      "composite": 0.096,
       "modules": [
         "Analysis"
       ],
@@ -51735,8 +51853,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.238,
-      "composite": 0.095,
+      "recency": 0.236,
+      "composite": 0.094,
       "modules": [
         "Targets"
       ],
@@ -51750,8 +51868,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.124,
-      "composite": 0.05,
+      "recency": 0.123,
+      "composite": 0.049,
       "modules": [
         "Foundations"
       ],
@@ -51780,7 +51898,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.046,
+      "recency": 0.045,
       "composite": 0.018,
       "modules": [
         "Physics"
@@ -51795,9 +51913,9 @@
     "curated": 0,
     "journal_insights": 5598,
     "successful_attempts": 332,
-    "failed_attempts": 267,
-    "activity_events": 136,
-    "effectiveness_scored": 367
+    "failed_attempts": 271,
+    "activity_events": 142,
+    "effectiveness_scored": 371
   },
   "by_module": {
     "Algebra/LieGroup": {
@@ -55022,6 +55140,26 @@
           "sorry": "uniform_area_law_unconditional",
           "strategy": "verification:triage-open-problem-status",
           "session": 958
+        },
+        {
+          "sorry": "uniform_area_law_unconditional",
+          "strategy": "Section 48 generic regional-perturbation combinators & mixed union/intersection ",
+          "session": 1055
+        },
+        {
+          "sorry": "uniform_area_law_unconditional",
+          "strategy": "ERRATUM to s1055 attempt #61 (preserving row #61 intact): exact released 5e0ee4a",
+          "session": 1055
+        },
+        {
+          "sorry": "uniform_area_law_unconditional",
+          "strategy": "ERRATUM to s1055 attempt #62 (preserving rows #61 and #62 intact): exact error c",
+          "session": 1055
+        },
+        {
+          "sorry": "uniform_area_law_unconditional",
+          "strategy": "ERRATUM to s1055 attempt #62 (preserving rows #61-#63 intact): Section (48) theo",
+          "session": 1055
         }
       ],
       "patterns": []

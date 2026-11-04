@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T10:17:05.566839+00:00",
+  "generated": "2026-11-04T11:45:52.604468+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -997,6 +997,10 @@
     "PhysProof.Targets.GridThreeBoxBellControls",
     "PhysProof.Targets.GridThreeBoxClusterCircuit",
     "PhysProof.Targets.GridThreeBoxClusterCoherentPair",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentReadout",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentRegionReadout",
     "PhysProof.Targets.GridThreeBoxClusterControls",
     "PhysProof.Targets.GridThreeBoxClusterErasure",
     "PhysProof.Targets.GridThreeBoxClusterGapObstruction",
@@ -8523,6 +8527,34 @@
       "to": "PhysProof.Targets.GridThreeBoxClusterGapObstruction"
     },
     {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentReadout",
+      "to": "PhysProof.Targets.GridThreeBoxClusterCoherentPair"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentReadout",
+      "to": "PhysProof.Physics.Quantum.GridLocalExpectations"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification",
+      "to": "PhysProof.Targets.GridThreeBoxClusterCoherentPair"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification",
+      "to": "PhysProof.Physics.Quantum.GridLocalExpectations"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification",
+      "to": "PhysProof.Physics.Quantum.GridLocalSupport"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation",
+      "to": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionReadout"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionReadout",
+      "to": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification"
+    },
+    {
       "from": "PhysProof.Targets.GridThreeBoxClusterControls",
       "to": "PhysProof.Targets.GridThreeBoxGHZControls"
     },
@@ -10900,12 +10932,12 @@
     }
   ],
   "stats": {
-    "node_count": 1182,
-    "edge_count": 2428,
+    "node_count": 1186,
+    "edge_count": 2435,
     "external_count": 610,
-    "total_bytes": 35450174,
-    "avg_bytes_per_module": 29991.7,
-    "root_count": 187,
+    "total_bytes": 35567191,
+    "avg_bytes_per_module": 29989.2,
+    "root_count": 188,
     "leaf_count": 58,
     "max_fan_in": 369,
     "max_fan_out": 88,
@@ -10923,7 +10955,7 @@
       "root": 1,
       "Mathlib": 8,
       "Physics": 354,
-      "Targets": 57,
+      "Targets": 61,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11406,7 +11438,8 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
-    "PhysProof.Targets.GridThreeBoxClusterCoherentPair",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentReadout",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation",
     "PhysProof.Targets.GridThreeBoxClusterReadout",
     "PhysProof.Targets.GridThreeBoxClusterRegionInformation",
     "PhysProof.Targets.GridThreeBoxClusterTwoBody",

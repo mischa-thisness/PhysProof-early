@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 860" width="600" height="860">
+  <!-- LAYOUT
+    (32, 48, 410, 16, "SESSION 1055: COHERENT CLUSTER & MIXED INF")
+    (32, 72, 480, 12, "4 Codex Leaves (1,057L, 12 Guards, 17C) + Routing/Atlas/JS (99/99)")
+    (32, 92, 360, 12, "+ GridIsoperimetry Sec 48 (+1,002L, 34T + 3C)")
+    (32, 150, 380, 15, "1. Coherent Cluster All-Region Chain (1,057L)")
+    (32, 176, 480, 11, "Dual Crit (comb. 416/512): F=(1,2) or G=(1,1) or (H & K)")
+    (44, 216, 420, 13, "CoherentReadout (192L) & Classification (297L)")
+    (44, 240, 440, 11, "F POVM P_succ=1 (orig 1/2); minimal distinguishing: {F},{G},HK")
+    (44, 298, 360, 13, "CoherentRegionReadout.lean (419L, 1D+2T, 5C)")
+    (44, 322, 410, 11, "Constructed POVM P_succ=1; exists perfect iff Dual Crit")
+    (44, 380, 390, 13, "CoherentRegionInformation.lean (149L, 1D+3T, 5C)")
+    (44, 404, 470, 11, "exists I_meas=log 2 iff Crit | Outside (96): finite-outcome POVMs 0")
+    (32, 496, 390, 15, "2. Section 48: Mixed biUnion/inf Bounds (34T)")
+    (32, 522, 460, 11, "6 Direct Delta-Bridges (agg = biUnion or inf) + 8 Combinators")
+    (44, 562, 490, 11, "Proper common box/co-box: |(agg f) Delta (agg f')| <= min(|S|,|R|) sum|bdry|")
+    (44, 584, 440, 11, "8 slot combinators decouple algebra from family geometry")
+    (44, 636, 360, 12, "20 Mixed biUnion/Finset.inf Stability Theorems")
+    (44, 658, 460, 11, "CE(biUnion|inf), CE(inf|biUnion), MI, CMI, I_3 (box & co-box)")
+    (44, 710, 340, 12, "Three L = 2 Controls on bellGridState")
+    (44, 730, 450, 11, "{(0,1)} vs {(0,1)}^c: |Delta CE|=log 2, |Delta MI|=2 log 2; CMI 0")
+    (32, 802, 470, 12, "PASS: 20,659 Jobs | 46 New Decls (0 Sorry) | 653 Module Guards (+34)")
+    (32, 826, 490, 11, "Merges: 8027489e, 359ebe16, 4d1760bf, 1ac41d1f, bf3217fb, 283aea6d, f10369ab")
+  -->
+  <rect x="0" y="0" width="600" height="860" fill="#0b1120"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="568" height="88" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="32" y="48" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="bold">SESSION 1055: COHERENT CLUSTER &amp; MIXED INF</text>
+  <text x="32" y="72" fill="#94a3b8" font-family="monospace" font-size="12">4 Codex Leaves (1,057L, 12 Guards, 17C) + Routing/Atlas/JS (99/99)</text>
+  <text x="32" y="92" fill="#94a3b8" font-family="monospace" font-size="12">+ GridIsoperimetry Sec 48 (+1,002L, 34T + 3C)</text>
+
+  <!-- Card 1: Coherent Cluster All-Region Chain -->
+  <rect x="16" y="120" width="568" height="330" rx="10" fill="#111827" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="32" y="150" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">1. Coherent Cluster All-Region Chain (1,057L)</text>
+  <text x="32" y="176" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">Dual Crit (comb. 416/512): F=(1,2) or G=(1,1) or (H &amp; K)</text>
+
+  <rect x="32" y="192" width="536" height="72" rx="6" fill="#1e293b"/>
+  <text x="44" y="216" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CoherentReadout (192L) &amp; Classification (297L)</text>
+  <text x="44" y="240" fill="#e2e8f0" font-family="monospace" font-size="11">F POVM P_succ=1 (orig 1/2); minimal distinguishing: {F},{G},HK</text>
+
+  <rect x="32" y="274" width="536" height="72" rx="6" fill="#1e293b"/>
+  <text x="44" y="298" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CoherentRegionReadout.lean (419L, 1D+2T, 5C)</text>
+  <text x="44" y="322" fill="#e2e8f0" font-family="monospace" font-size="11">Constructed POVM P_succ=1; exists perfect iff Dual Crit</text>
+
+  <rect x="32" y="356" width="536" height="76" rx="6" fill="#1e293b"/>
+  <text x="44" y="380" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CoherentRegionInformation.lean (149L, 1D+3T, 5C)</text>
+  <text x="44" y="404" fill="#e2e8f0" font-family="monospace" font-size="11">exists I_meas=log 2 iff Crit | Outside (96): finite-outcome POVMs 0</text>
+
+  <!-- Card 2: Section 48 Mixed biUnion / Finset.inf Perturbation -->
+  <rect x="16" y="466" width="568" height="292" rx="10" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="32" y="496" fill="#c084fc" font-family="monospace" font-size="15" font-weight="bold">2. Section 48: Mixed biUnion/inf Bounds (34T)</text>
+  <text x="32" y="522" fill="#e9d5ff" font-family="monospace" font-size="11">6 Direct Delta-Bridges (agg = biUnion or inf) + 8 Combinators</text>
+
+  <rect x="32" y="538" width="536" height="64" rx="6" fill="#1e293b"/>
+  <text x="44" y="562" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">Proper common box/co-box: |(agg f) Delta (agg f')| &lt;= min(|S|,|R|) sum|bdry|</text>
+  <text x="44" y="584" fill="#e2e8f0" font-family="monospace" font-size="11">8 slot combinators decouple algebra from family geometry</text>
+
+  <rect x="32" y="612" width="536" height="64" rx="6" fill="#1e293b"/>
+  <text x="44" y="636" fill="#d8b4fe" font-family="monospace" font-size="12" font-weight="bold">20 Mixed biUnion/Finset.inf Stability Theorems</text>
+  <text x="44" y="658" fill="#e2e8f0" font-family="monospace" font-size="11">CE(biUnion|inf), CE(inf|biUnion), MI, CMI, I_3 (box &amp; co-box)</text>
+
+  <rect x="32" y="686" width="536" height="56" rx="6" fill="#1e293b"/>
+  <text x="44" y="710" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">Three L = 2 Controls on bellGridState</text>
+  <text x="44" y="730" fill="#e2e8f0" font-family="monospace" font-size="11">{(0,1)} vs {(0,1)}^c: |Delta CE|=log 2, |Delta MI|=2 log 2; CMI 0</text>
+
+  <!-- Footer -->
+  <rect x="16" y="774" width="568" height="70" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="32" y="802" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">PASS: 20,659 Jobs | 46 New Decls (0 Sorry) | 653 Module Guards (+34)</text>
+  <text x="32" y="826" fill="#94a3b8" font-family="monospace" font-size="11">Merges: 8027489e, 359ebe16, 4d1760bf, 1ac41d1f, bf3217fb, 283aea6d, f10369ab</text>
+</svg>

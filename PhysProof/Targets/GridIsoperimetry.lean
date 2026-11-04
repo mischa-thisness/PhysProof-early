@@ -15876,6 +15876,770 @@ theorem exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff :
   rw [hsum, hent]
   exact Real.log_pos (by norm_num)
 
+/-! ## Section 48: Regional-perturbation combinators & mixed (`biUnion` / `Finset.inf`) stability -/
+
+/-- **Real-cast cardinality subadditivity for indexed-union (`biUnion`) perturbations:**
+`((s.biUnion f ∆ s.biUnion f').card : ℝ) ≤ ∑ k ∈ s, ((f k ∆ f' k).card : ℝ)`. -/
+theorem card_symmDiff_biUnion_le_real
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    ((symmDiff (s.biUnion f) (s.biUnion f')).card : ℝ) ≤
+      ∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ) := by
+  exact_mod_cast card_symmDiff_biUnion_le s f f'
+
+/-- **Real-cast cardinality subadditivity for finite-intersection (`Finset.inf`) perturbations:**
+`((s.inf f ∆ s.inf f').card : ℝ) ≤ ∑ k ∈ s, ((f k ∆ f' k).card : ℝ)`. -/
+theorem card_symmDiff_inf_le_real
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      ∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ) := by
+  exact_mod_cast card_symmDiff_inf_le s f f'
+
+/-- **Direct symmetric-difference cardinality-to-boundary bridge for `biUnion` under `properBox`:**
+When `f k ∆ f' k ⊆ R × S` for all `k ∈ s` on a proper box `R × S`,
+`|(s.biUnion f) ∆ (s.biUnion f')| ≤ min(|S|, |R|) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R) :
+    ((symmDiff (s.biUnion f) (s.biUnion f')).card : ℝ) ≤
+      min (S.card : ℝ) (R.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) :=
+  (card_symmDiff_biUnion_le_real s f f').trans
+    (sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox s f f' S R
+      hproperS hproperR hfS hfR)
+
+/-- **Direct symmetric-difference cardinality-to-boundary bridge for `biUnion` under
+`compl_properBox`:**
+When `(f k)ᶜ, (f' k)ᶜ ⊆ R × S` for all `k ∈ s` on a proper box `R × S`,
+`|(s.biUnion f) ∆ (s.biUnion f')| ≤ min(|S|, |R|) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_compl_properBox
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S)
+    (hf'S : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R)
+    (hf'R : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R) :
+    ((symmDiff (s.biUnion f) (s.biUnion f')).card : ℝ) ≤
+      min (S.card : ℝ) (R.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) :=
+  (card_symmDiff_biUnion_le_real s f f').trans
+    (sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_compl_properBox s f f' S R
+      hproperS hproperR hfS hf'S hfR hf'R)
+
+/-- **Direct symmetric-difference cardinality-to-boundary bridge for `Finset.inf` under
+`properBox`:**
+When `f k ∆ f' k ⊆ R × S` for all `k ∈ s` on a proper box `R × S`,
+`|(s.inf f) ∆ (s.inf f')| ≤ min(|S|, |R|) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R) :
+    ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      min (S.card : ℝ) (R.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) :=
+  (card_symmDiff_inf_le_real s f f').trans
+    (sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox s f f' S R
+      hproperS hproperR hfS hfR)
+
+/-- **Direct symmetric-difference cardinality-to-boundary bridge for `Finset.inf` under
+`compl_properBox`:**
+When `(f k)ᶜ, (f' k)ᶜ ⊆ R × S` for all `k ∈ s` on a proper box `R × S`,
+`|(s.inf f) ∆ (s.inf f')| ≤ min(|S|, |R|) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S)
+    (hf'S : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R)
+    (hf'R : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R) :
+    ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      min (S.card : ℝ) (R.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) :=
+  (card_symmDiff_inf_le_real s f f').trans
+    (sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_compl_properBox s f f' S R
+      hproperS hproperR hfS hf'S hfR hf'R)
+
+/-- **Generic singleton-entropy combinator for simultaneous two-slot `conditionalEntropy`
+perturbation:**
+Given arbitrary upper bounds `∑ x ∈ A ∆ A', S_Ω({x}) ≤ EA` and `∑ x ∈ B ∆ B', S_Ω({x}) ≤ EB`,
+`|S_Ω(A | B) - S_Ω(A' | B')| ≤ EA + 2 * EB`. -/
+theorem abs_conditionalEntropy_both_sub_le_of_sum_singleton_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) (EA EB : ℝ)
+    (hA : ∑ x ∈ symmDiff A A', vonNeumannEntropy Ω {x} ≤ EA)
+    (hB : ∑ x ∈ symmDiff B B', vonNeumannEntropy Ω {x} ≤ EB) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B'| ≤ EA + 2 * EB := by
+  have h0 := abs_conditionalEntropy_both_sub_le_sum_singleton Ω hΩ A A' B B'
+  linarith
+
+/-- **Generic cardinality combinator for simultaneous two-slot `conditionalEntropy`
+perturbation:**
+Given `((A ∆ A').card : ℝ) ≤ CA` and `((B ∆ B').card : ℝ) ≤ CB`,
+`|S_Ω(A | B) - S_Ω(A' | B')| ≤ (CA + 2 * CB) * log q`. -/
+theorem abs_conditionalEntropy_both_sub_le_of_card_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) (CA CB : ℝ)
+    (hA : ((symmDiff A A').card : ℝ) ≤ CA)
+    (hB : ((symmDiff B B').card : ℝ) ≤ CB) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B'| ≤
+      (CA + 2 * CB) * Real.log q := by
+  refine (abs_conditionalEntropy_both_sub_le_card Ω hΩ A A' B B').trans ?_
+  exact mul_le_mul_of_nonneg_right (by linarith) (Real.log_natCast_nonneg q)
+
+/-- **Generic singleton-entropy combinator for simultaneous two-slot `mutualInformation`
+perturbation:**
+Given `∑ x ∈ A ∆ A', S_Ω({x}) ≤ EA` and `∑ x ∈ B ∆ B', S_Ω({x}) ≤ EB`,
+`|I_Ω(A : B) - I_Ω(A' : B')| ≤ 2 * (EA + EB)`. -/
+theorem abs_mutualInformation_both_sub_le_of_sum_singleton_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) (EA EB : ℝ)
+    (hA : ∑ x ∈ symmDiff A A', vonNeumannEntropy Ω {x} ≤ EA)
+    (hB : ∑ x ∈ symmDiff B B', vonNeumannEntropy Ω {x} ≤ EB) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B'| ≤ 2 * (EA + EB) := by
+  have h0 := abs_mutualInformation_both_sub_le_sum_singleton Ω hΩ A A' B B'
+  linarith
+
+/-- **Generic cardinality combinator for simultaneous two-slot `mutualInformation`
+perturbation:**
+Given `((A ∆ A').card : ℝ) ≤ CA` and `((B ∆ B').card : ℝ) ≤ CB`,
+`|I_Ω(A : B) - I_Ω(A' : B')| ≤ 2 * (CA + CB) * log q`. -/
+theorem abs_mutualInformation_both_sub_le_of_card_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' : Finset (Vertex L)) (CA CB : ℝ)
+    (hA : ((symmDiff A A').card : ℝ) ≤ CA)
+    (hB : ((symmDiff B B').card : ℝ) ≤ CB) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B'| ≤
+      2 * (CA + CB) * Real.log q := by
+  refine (abs_mutualInformation_both_sub_le_card Ω hΩ A A' B B').trans ?_
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    ((symmDiff A A').card : ℝ) + (symmDiff B B').card ≤ CA + CB)
+    (Real.log_natCast_nonneg q)
+  linarith
+
+/-- **Generic singleton-entropy combinator for simultaneous three-slot
+`conditionalMutualInformation` perturbation:**
+Given `∑ x ∈ A ∆ A', S_Ω({x}) ≤ EA`, `∑ x ∈ B ∆ B', S_Ω({x}) ≤ EB`, and
+`∑ x ∈ C ∆ C', S_Ω({x}) ≤ EC`,
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C')| ≤ 2 * (EA + EB + EC)`. -/
+theorem abs_conditionalMutualInformation_three_sub_le_of_sum_singleton_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) (EA EB EC : ℝ)
+    (hA : ∑ x ∈ symmDiff A A', vonNeumannEntropy Ω {x} ≤ EA)
+    (hB : ∑ x ∈ symmDiff B B', vonNeumannEntropy Ω {x} ≤ EB)
+    (hC : ∑ x ∈ symmDiff C C', vonNeumannEntropy Ω {x} ≤ EC) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C'| ≤
+      2 * (EA + EB + EC) := by
+  have h0 := abs_conditionalMutualInformation_three_sub_le_two_sum_singleton Ω hΩ A A' B B' C C'
+  linarith
+
+/-- **Generic cardinality combinator for simultaneous three-slot
+`conditionalMutualInformation` perturbation:**
+Given `((A ∆ A').card : ℝ) ≤ CA`, `((B ∆ B').card : ℝ) ≤ CB`, and `((C ∆ C').card : ℝ) ≤ CC`,
+`|I_Ω(A : B | C) - I_Ω(A' : B' | C')| ≤ 2 * (CA + CB + CC) * log q`. -/
+theorem abs_conditionalMutualInformation_three_sub_le_of_card_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) (CA CB CC : ℝ)
+    (hA : ((symmDiff A A').card : ℝ) ≤ CA)
+    (hB : ((symmDiff B B').card : ℝ) ≤ CB)
+    (hC : ((symmDiff C C').card : ℝ) ≤ CC) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B' C'| ≤
+      2 * (CA + CB + CC) * Real.log q := by
+  refine (abs_conditionalMutualInformation_three_sub_le_card Ω hΩ A A' B B' C C').trans ?_
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    ((symmDiff A A').card : ℝ) + (symmDiff B B').card + (symmDiff C C').card ≤ CA + CB + CC)
+    (Real.log_natCast_nonneg q)
+  linarith
+
+/-- **Generic singleton-entropy combinator for simultaneous three-slot
+`tripartiteInformation` perturbation:**
+Given `∑ x ∈ A ∆ A', S_Ω({x}) ≤ EA`, `∑ x ∈ B ∆ B', S_Ω({x}) ≤ EB`, and
+`∑ x ∈ C ∆ C', S_Ω({x}) ≤ EC`,
+`|I₃(A : B : C) - I₃(A' : B' : C')| ≤ 2 * (EA + EB + EC)`. -/
+theorem abs_tripartiteInformation_three_sub_le_of_sum_singleton_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) (EA EB EC : ℝ)
+    (hA : ∑ x ∈ symmDiff A A', vonNeumannEntropy Ω {x} ≤ EA)
+    (hB : ∑ x ∈ symmDiff B B', vonNeumannEntropy Ω {x} ≤ EB)
+    (hC : ∑ x ∈ symmDiff C C', vonNeumannEntropy Ω {x} ≤ EC) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B' C'| ≤
+      2 * (EA + EB + EC) := by
+  have h0 := abs_tripartiteInformation_three_sub_le_sum_singleton Ω hΩ A A' B B' C C'
+  linarith
+
+/-- **Generic cardinality combinator for simultaneous three-slot
+`tripartiteInformation` perturbation:**
+Given `((A ∆ A').card : ℝ) ≤ CA`, `((B ∆ B').card : ℝ) ≤ CB`, and `((C ∆ C').card : ℝ) ≤ CC`,
+`|I₃(A : B : C) - I₃(A' : B' : C')| ≤ 2 * (CA + CB + CC) * log q`. -/
+theorem abs_tripartiteInformation_three_sub_le_of_card_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B B' C C' : Finset (Vertex L)) (CA CB CC : ℝ)
+    (hA : ((symmDiff A A').card : ℝ) ≤ CA)
+    (hB : ((symmDiff B B').card : ℝ) ≤ CB)
+    (hC : ((symmDiff C C').card : ℝ) ≤ CC) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B' C'| ≤
+      2 * (CA + CB + CC) * Real.log q := by
+  refine (abs_tripartiteInformation_three_sub_le_card Ω hΩ A A' B B' C C').trans ?_
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    ((symmDiff A A').card : ℝ) + (symmDiff B B').card + (symmDiff C C').card ≤ CA + CB + CC)
+    (Real.log_natCast_nonneg q)
+  linarith
+
+/-- **Mixed (`biUnion` subject, `Finset.inf` conditioner) singleton-entropy perturbation bound
+for `conditionalEntropy`:**
+`|S_Ω(s.biUnion f | t.inf g) - S_Ω(s.biUnion f' | t.inf g')| ≤
+  ∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) + 2 * ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x})`. -/
+theorem abs_conditionalEntropy_biUnion_inf_sub_le_sum_singleton
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |conditionalEntropy Ω (s.biUnion f) (t.inf g) -
+        conditionalEntropy Ω (s.biUnion f') (t.inf g')| ≤
+      (∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        2 * ∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x} :=
+  abs_conditionalEntropy_both_sub_le_of_sum_singleton_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (sum_singleton_symmDiff_biUnion_le Ω hΩ s f f')
+    (sum_singleton_symmDiff_inf_le Ω hΩ t g g')
+
+/-- **Mixed (`biUnion` subject, `Finset.inf` conditioner) cardinality perturbation bound
+for `conditionalEntropy`:**
+`|S_Ω(s.biUnion f | t.inf g) - S_Ω(s.biUnion f' | t.inf g')| ≤
+  ((∑ k ∈ s, |f k ∆ f' k|) + 2 * ∑ l ∈ t, |g l ∆ g' l|) * log q`. -/
+theorem abs_conditionalEntropy_biUnion_inf_sub_le_card
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |conditionalEntropy Ω (s.biUnion f) (t.inf g) -
+        conditionalEntropy Ω (s.biUnion f') (t.inf g')| ≤
+      ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        2 * ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) * Real.log q :=
+  abs_conditionalEntropy_both_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (card_symmDiff_biUnion_le_real s f f')
+    (card_symmDiff_inf_le_real t g g')
+
+/-- **Separate-box `properBox₂` bound on mixed (`biUnion` subject, `Finset.inf` conditioner)
+`conditionalEntropy` perturbation:**
+`|S_Ω(s.biUnion f | t.inf g) - S_Ω(s.biUnion f' | t.inf g')| ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_conditionalEntropy_biUnion_inf_sub_le_add_min_colRow_log_bdry_of_properBox₂
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂) :
+    |conditionalEntropy Ω (s.biUnion f) (t.inf g) -
+        conditionalEntropy Ω (s.biUnion f') (t.inf g')| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have h := abs_conditionalEntropy_both_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+  linarith
+
+set_option linter.style.longLine false in
+/-- **Mixed box/co-box (`properBox_compl_properBox`) bound on (`biUnion` subject, `Finset.inf`
+conditioner) `conditionalEntropy` perturbation:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`) and `(g l)ᶜ, (g' l)ᶜ ⊆ R₂ × S₂` (`l ∈ t`),
+`|S_Ω(s.biUnion f | t.inf g) - S_Ω(s.biUnion f' | t.inf g')| ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_conditionalEntropy_biUnion_inf_sub_le_add_min_colRow_log_bdry_of_properBox_compl_properBox
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → j ∈ S₂)
+    (hg'S₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → i ∈ R₂)
+    (hg'R₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → i ∈ R₂) :
+    |conditionalEntropy Ω (s.biUnion f) (t.inf g) -
+        conditionalEntropy Ω (s.biUnion f') (t.inf g')| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have h := abs_conditionalEntropy_both_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hg'S₂ hgR₂ hg'R₂)
+  linarith
+
+/-- **Mixed (`Finset.inf` subject, `biUnion` conditioner) singleton-entropy perturbation bound
+for `conditionalEntropy`:**
+`|S_Ω(s.inf f | t.biUnion g) - S_Ω(s.inf f' | t.biUnion g')| ≤
+  ∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) + 2 * ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x})`. -/
+theorem abs_conditionalEntropy_inf_biUnion_sub_le_sum_singleton
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |conditionalEntropy Ω (s.inf f) (t.biUnion g) -
+        conditionalEntropy Ω (s.inf f') (t.biUnion g')| ≤
+      (∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        2 * ∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x} :=
+  abs_conditionalEntropy_both_sub_le_of_sum_singleton_le Ω hΩ
+    (s.inf f) (s.inf f') (t.biUnion g) (t.biUnion g') _ _
+    (sum_singleton_symmDiff_inf_le Ω hΩ s f f')
+    (sum_singleton_symmDiff_biUnion_le Ω hΩ t g g')
+
+/-- **Mixed (`Finset.inf` subject, `biUnion` conditioner) cardinality perturbation bound
+for `conditionalEntropy`:**
+`|S_Ω(s.inf f | t.biUnion g) - S_Ω(s.inf f' | t.biUnion g')| ≤
+  ((∑ k ∈ s, |f k ∆ f' k|) + 2 * ∑ l ∈ t, |g l ∆ g' l|) * log q`. -/
+theorem abs_conditionalEntropy_inf_biUnion_sub_le_card
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |conditionalEntropy Ω (s.inf f) (t.biUnion g) -
+        conditionalEntropy Ω (s.inf f') (t.biUnion g')| ≤
+      ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        2 * ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) * Real.log q :=
+  abs_conditionalEntropy_both_sub_le_of_card_le Ω hΩ
+    (s.inf f) (s.inf f') (t.biUnion g) (t.biUnion g') _ _
+    (card_symmDiff_inf_le_real s f f')
+    (card_symmDiff_biUnion_le_real t g g')
+
+/-- **Separate-box `properBox₂` bound on mixed (`Finset.inf` subject, `biUnion` conditioner)
+`conditionalEntropy` perturbation:**
+`|S_Ω(s.inf f | t.biUnion g) - S_Ω(s.inf f' | t.biUnion g')| ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_conditionalEntropy_inf_biUnion_sub_le_add_min_colRow_log_bdry_of_properBox₂
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂) :
+    |conditionalEntropy Ω (s.inf f) (t.biUnion g) -
+        conditionalEntropy Ω (s.inf f') (t.biUnion g')| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have h := abs_conditionalEntropy_both_sub_le_of_card_le Ω hΩ
+    (s.inf f) (s.inf f') (t.biUnion g) (t.biUnion g') _ _
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+  linarith
+
+set_option linter.style.longLine false in
+/-- **Mixed co-box/box (`compl_properBox_properBox`) bound on (`Finset.inf` subject, `biUnion`
+conditioner) `conditionalEntropy` perturbation:**
+When `(f k)ᶜ, (f' k)ᶜ ⊆ R₁ × S₁` (`k ∈ s`) and `g l ∆ g' l ⊆ R₂ × S₂` (`l ∈ t`),
+`|S_Ω(s.inf f | t.biUnion g) - S_Ω(s.inf f' | t.biUnion g')| ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_conditionalEntropy_inf_biUnion_sub_le_add_min_colRow_log_bdry_of_compl_properBox_properBox
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S₁)
+    (hf'S₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R₁)
+    (hf'R₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂) :
+    |conditionalEntropy Ω (s.inf f) (t.biUnion g) -
+        conditionalEntropy Ω (s.inf f') (t.biUnion g')| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have h := abs_conditionalEntropy_both_sub_le_of_card_le Ω hΩ
+    (s.inf f) (s.inf f') (t.biUnion g) (t.biUnion g') _ _
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hf'S₁ hfR₁ hf'R₁)
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+  linarith
+
+/-- **Mixed (`biUnion` left, `Finset.inf` right) singleton-entropy perturbation bound for
+`mutualInformation`:**
+`|I_Ω(s.biUnion f : t.inf g) - I_Ω(s.biUnion f' : t.inf g')| ≤
+  2 * (∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) + ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x}))`. -/
+theorem abs_mutualInformation_biUnion_inf_sub_le_sum_singleton
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |mutualInformation Ω (s.biUnion f) (t.inf g) -
+        mutualInformation Ω (s.biUnion f') (t.inf g')| ≤
+      2 * ((∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        ∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x}) :=
+  abs_mutualInformation_both_sub_le_of_sum_singleton_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (sum_singleton_symmDiff_biUnion_le Ω hΩ s f f')
+    (sum_singleton_symmDiff_inf_le Ω hΩ t g g')
+
+/-- **Mixed (`biUnion` left, `Finset.inf` right) cardinality perturbation bound for
+`mutualInformation`:**
+`|I_Ω(s.biUnion f : t.inf g) - I_Ω(s.biUnion f' : t.inf g')| ≤
+  2 * ((∑ k ∈ s, |f k ∆ f' k|) + ∑ l ∈ t, |g l ∆ g' l|) * log q`. -/
+theorem abs_mutualInformation_biUnion_inf_sub_le_card
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |mutualInformation Ω (s.biUnion f) (t.inf g) -
+        mutualInformation Ω (s.biUnion f') (t.inf g')| ≤
+      2 * ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) * Real.log q :=
+  abs_mutualInformation_both_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (card_symmDiff_biUnion_le_real s f f')
+    (card_symmDiff_inf_le_real t g g')
+
+/-- **Separate-box `properBox₂` bound on mixed (`biUnion` left, `Finset.inf` right)
+`mutualInformation` perturbation:**
+`|I_Ω(s.biUnion f : t.inf g) - I_Ω(s.biUnion f' : t.inf g')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_mutualInformation_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂) :
+    |mutualInformation Ω (s.biUnion f) (t.inf g) -
+        mutualInformation Ω (s.biUnion f') (t.inf g')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have h := abs_mutualInformation_both_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+  linarith
+
+set_option linter.style.longLine false in
+/-- **Mixed box/co-box (`properBox_compl_properBox`) bound on (`biUnion` left, `Finset.inf`
+right) `mutualInformation` perturbation:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`) and `(g l)ᶜ, (g' l)ᶜ ⊆ R₂ × S₂` (`l ∈ t`),
+`|I_Ω(s.biUnion f : t.inf g) - I_Ω(s.biUnion f' : t.inf g')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_mutualInformation_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox_compl_properBox
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → j ∈ S₂)
+    (hg'S₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → i ∈ R₂)
+    (hg'R₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → i ∈ R₂) :
+    |mutualInformation Ω (s.biUnion f) (t.inf g) -
+        mutualInformation Ω (s.biUnion f') (t.inf g')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have h := abs_mutualInformation_both_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.inf g) (t.inf g') _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hg'S₂ hgR₂ hg'R₂)
+  linarith
+
+/-- **Mixed (`biUnion`, `biUnion`, `Finset.inf`) singleton-entropy perturbation bound for
+`conditionalMutualInformation`:**
+`|I_Ω(s.biUnion f : t.biUnion g | u.inf h) -
+    I_Ω(s.biUnion f' : t.biUnion g' | u.inf h')| ≤
+  2 * (∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) +
+    ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x}) +
+    ∑ m ∈ u, ∑ x ∈ h m ∆ h' m, S_Ω({x}))`. -/
+theorem abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_sum_singleton
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        conditionalMutualInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        (∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x}) +
+        ∑ m ∈ u, ∑ x ∈ symmDiff (h m) (h' m), vonNeumannEntropy Ω {x}) :=
+  abs_conditionalMutualInformation_three_sub_le_of_sum_singleton_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (sum_singleton_symmDiff_biUnion_le Ω hΩ s f f')
+    (sum_singleton_symmDiff_biUnion_le Ω hΩ t g g')
+    (sum_singleton_symmDiff_inf_le Ω hΩ u h h')
+
+/-- **Mixed (`biUnion`, `biUnion`, `Finset.inf`) cardinality perturbation bound for
+`conditionalMutualInformation`:**
+`|I_Ω(s.biUnion f : t.biUnion g | u.inf h) -
+    I_Ω(s.biUnion f' : t.biUnion g' | u.inf h')| ≤
+  2 * ((∑ k ∈ s, |f k ∆ f' k|) + (∑ l ∈ t, |g l ∆ g' l|) + ∑ m ∈ u, |h m ∆ h' m|) * log q`. -/
+theorem abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_card
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        conditionalMutualInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+        ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ)) * Real.log q :=
+  abs_conditionalMutualInformation_three_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (card_symmDiff_biUnion_le_real s f f')
+    (card_symmDiff_biUnion_le_real t g g')
+    (card_symmDiff_inf_le_real u h h')
+
+set_option linter.style.longLine false in
+/-- **Separate-box `properBox₃` bound on mixed (`biUnion`, `biUnion`, `Finset.inf`)
+`conditionalMutualInformation` perturbation:**
+`|I_Ω(s.biUnion f : t.biUnion g | u.inf h) -
+    I_Ω(s.biUnion f' : t.biUnion g' | u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → i ∈ R₃) :
+    |conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        conditionalMutualInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) := by
+  have h0 := abs_conditionalMutualInformation_three_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox u h h' S₃ R₃
+      hproperS₃ hproperR₃ hhS₃ hhR₃)
+  linarith
+
+set_option linter.style.longLine false in
+/-- **Mixed box/co-box (`properBox₂_compl_properBox`) bound on (`biUnion`, `biUnion`,
+`Finset.inf`) `conditionalMutualInformation` perturbation:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`), `g l ∆ g' l ⊆ R₂ × S₂` (`l ∈ t`), and
+`(h m)ᶜ, (h' m)ᶜ ⊆ R₃ × S₃` (`m ∈ u`),
+`|I_Ω(s.biUnion f : t.biUnion g | u.inf h) -
+    I_Ω(s.biUnion f' : t.biUnion g' | u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂_compl_properBox
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → j ∈ S₃)
+    (hh'S₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → i ∈ R₃)
+    (hh'R₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → i ∈ R₃) :
+    |conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        conditionalMutualInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) := by
+  have h0 := abs_conditionalMutualInformation_three_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox u h h' S₃ R₃
+      hproperS₃ hproperR₃ hhS₃ hh'S₃ hhR₃ hh'R₃)
+  linarith
+
+/-- **Mixed (`biUnion`, `biUnion`, `Finset.inf`) singleton-entropy perturbation bound for
+`tripartiteInformation`:**
+`|I₃(s.biUnion f : t.biUnion g : u.inf h) -
+    I₃(s.biUnion f' : t.biUnion g' : u.inf h')| ≤
+  2 * (∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) +
+    ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x}) +
+    ∑ m ∈ u, ∑ x ∈ h m ∆ h' m, S_Ω({x}))`. -/
+theorem abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_sum_singleton
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |tripartiteInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        tripartiteInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        (∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x}) +
+        ∑ m ∈ u, ∑ x ∈ symmDiff (h m) (h' m), vonNeumannEntropy Ω {x}) :=
+  abs_tripartiteInformation_three_sub_le_of_sum_singleton_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (sum_singleton_symmDiff_biUnion_le Ω hΩ s f f')
+    (sum_singleton_symmDiff_biUnion_le Ω hΩ t g g')
+    (sum_singleton_symmDiff_inf_le Ω hΩ u h h')
+
+/-- **Mixed (`biUnion`, `biUnion`, `Finset.inf`) cardinality perturbation bound for
+`tripartiteInformation`:**
+`|I₃(s.biUnion f : t.biUnion g : u.inf h) -
+    I₃(s.biUnion f' : t.biUnion g' : u.inf h')| ≤
+  2 * ((∑ k ∈ s, |f k ∆ f' k|) + (∑ l ∈ t, |g l ∆ g' l|) + ∑ m ∈ u, |h m ∆ h' m|) * log q`. -/
+theorem abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_card
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |tripartiteInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        tripartiteInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+        ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ)) * Real.log q :=
+  abs_tripartiteInformation_three_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (card_symmDiff_biUnion_le_real s f f')
+    (card_symmDiff_biUnion_le_real t g g')
+    (card_symmDiff_inf_le_real u h h')
+
+set_option linter.style.longLine false in
+/-- **Separate-box `properBox₃` bound on mixed (`biUnion`, `biUnion`, `Finset.inf`)
+`tripartiteInformation` perturbation:**
+`|I₃(s.biUnion f : t.biUnion g : u.inf h) -
+    I₃(s.biUnion f' : t.biUnion g' : u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → i ∈ R₃) :
+    |tripartiteInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        tripartiteInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) := by
+  have h0 := abs_tripartiteInformation_three_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox u h h' S₃ R₃
+      hproperS₃ hproperR₃ hhS₃ hhR₃)
+  linarith
+
+set_option linter.style.longLine false in
+/-- **Mixed box/co-box (`properBox₂_compl_properBox`) bound on (`biUnion`, `biUnion`,
+`Finset.inf`) `tripartiteInformation` perturbation:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`), `g l ∆ g' l ⊆ R₂ × S₂` (`l ∈ t`), and
+`(h m)ᶜ, (h' m)ᶜ ⊆ R₃ × S₃` (`m ∈ u`),
+`|I₃(s.biUnion f : t.biUnion g : u.inf h) -
+    I₃(s.biUnion f' : t.biUnion g' : u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂_compl_properBox
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → j ∈ S₃)
+    (hh'S₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → i ∈ R₃)
+    (hh'R₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → i ∈ R₃) :
+    |tripartiteInformation Ω (s.biUnion f) (t.biUnion g) (u.inf h) -
+        tripartiteInformation Ω (s.biUnion f') (t.biUnion g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) := by
+  have h0 := abs_tripartiteInformation_three_sub_le_of_card_le Ω hΩ
+    (s.biUnion f) (s.biUnion f') (t.biUnion g) (t.biUnion g') (u.inf h) (u.inf h') _ _ _
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox s f f' S₁ R₁
+      hproperS₁ hproperR₁ hfS₁ hfR₁)
+    (card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox t g g' S₂ R₂
+      hproperS₂ hproperR₂ hgS₂ hgR₂)
+    (card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox u h h' S₃ R₃
+      hproperS₃ hproperR₃ hhS₃ hh'S₃ hhR₃ hh'R₃)
+  linarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -16633,6 +17397,159 @@ example :
     ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide) (by decide)
     ⟨1, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide) (by decide) (by decide)
 
+-- Nonzero mixed (`biUnion` subject, `Finset.inf` conditioner) box/co-box
+-- `properBox_compl_properBox` conditional-entropy perturbation witness at `L = 2` on
+-- `bellGridState`: `f 0 : ∅ → {(0, 1)}` (`f 0 ∆ f' 0 = {(0, 1)} ⊆ {0} × {1}`) and
+-- `g 0 : univ → {(0, 1)}ᶜ` (`(g' 0)ᶜ = {(0, 1)} ⊆ {0} × {1}`), where `{(0, 1)}` and `{(0, 1)}ᶜ`
+-- are complementary (`S_Ω(∅ | univ) = 0`, `S_Ω({(0, 1)} | {(0, 1)}ᶜ) = -log 2`), proving both the
+-- exact nonzero shift `log 2` and the `properBox_compl_properBox` boundary bound.
+set_option linter.style.longLine false in
+example :
+    |conditionalEntropy bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2)))) -
+        conditionalEntropy bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 1)} : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ))| =
+        Real.log 2 ∧
+      |conditionalEntropy bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2)))) -
+        conditionalEntropy bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 1)} : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ))| ≤
+      (min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))) +
+      (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))ᶜ) := by
+  refine ⟨?_,
+    abs_conditionalEntropy_biUnion_inf_sub_le_add_min_colRow_log_bdry_of_properBox_compl_properBox
+      bellGridState bellGridState_norm
+      ({0} : Finset (Fin 1))
+      (fun _ => (∅ : Finset (Vertex 2)))
+      (fun _ => ({(0, 1)} : Finset (Vertex 2)))
+      ({0} : Finset (Fin 1))
+      (fun _ => (Finset.univ : Finset (Vertex 2)))
+      (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ)
+      ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+      ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+      ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
+      ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide) (by decide)⟩
+  have hu : ({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))) = ∅ := by decide
+  have hu' : ({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 1)} : Finset (Vertex 2))) =
+      {(0, 1)} := by decide
+  have hi : ({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2))) =
+      Finset.univ := by decide
+  have hi' : ({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ) =
+      ({(0, 1)} : Finset (Vertex 2))ᶜ := by decide
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  rw [hu, hu', hi, hi', conditionalEntropy_empty_left,
+    conditionalEntropy_compl_right bellGridState bellGridState_norm,
+    bellGridState_entropy, zero_sub, neg_neg, abs_of_pos hlog]
+
+-- Nonzero mixed (`biUnion` left, `Finset.inf` right) box/co-box `properBox_compl_properBox`
+-- mutual-information perturbation witness at `L = 2` on `bellGridState`: `f 0 : ∅ → {(0, 1)}`
+-- (`f 0 ∆ f' 0 = {(0, 1)} ⊆ {0} × {1}`) and `g 0 : univ → {(0, 1)}ᶜ`
+-- (`(g' 0)ᶜ = {(0, 1)} ⊆ {0} × {1}`), where `{(0, 1)}` and `{(0, 1)}ᶜ` are complementary
+-- (`I_Ω(∅ : univ) = 0`, `I_Ω({(0, 1)} : {(0, 1)}ᶜ) = 2 log 2`), proving both the exact nonzero
+-- shift `2 log 2` and the `properBox_compl_properBox` boundary bound.
+set_option linter.style.longLine false in
+example :
+    |mutualInformation bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2)))) -
+        mutualInformation bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 1)} : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ))| =
+        2 * Real.log 2 ∧
+      |mutualInformation bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2)))) -
+        mutualInformation bellGridState
+          (({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 1)} : Finset (Vertex 2))))
+          (({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ))| ≤
+      (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))) +
+      (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))ᶜ) := by
+  refine ⟨?_,
+    abs_mutualInformation_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox_compl_properBox
+      bellGridState bellGridState_norm
+      ({0} : Finset (Fin 1))
+      (fun _ => (∅ : Finset (Vertex 2)))
+      (fun _ => ({(0, 1)} : Finset (Vertex 2)))
+      ({0} : Finset (Fin 1))
+      (fun _ => (Finset.univ : Finset (Vertex 2)))
+      (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ)
+      ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+      ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+      ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
+      ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide) (by decide)⟩
+  have hu : ({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))) = ∅ := by decide
+  have hu' : ({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 1)} : Finset (Vertex 2))) =
+      {(0, 1)} := by decide
+  have hi : ({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2))) =
+      Finset.univ := by decide
+  have hi' : ({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ) =
+      ({(0, 1)} : Finset (Vertex 2))ᶜ := by decide
+  have hlog : 0 < 2 * Real.log 2 := mul_pos zero_lt_two (Real.log_pos (by norm_num))
+  rw [hu, hu', hi, hi', mutualInformation_empty_left bellGridState bellGridState_norm,
+    mutualInformation_compl_right bellGridState bellGridState_norm,
+    bellGridState_entropy, zero_sub, abs_neg, abs_of_pos hlog]
+
+-- Three-box (`R₁ × S₁ = {0} × {0}`, `R₂ × S₂ = {0} × {1}`, `R₃ × S₃ = {1} × {0}`) mixed
+-- (`biUnion`, `biUnion`, `Finset.inf`) box/co-box `properBox₂_compl_properBox`
+-- conditional-mutual-information perturbation control at `L = 2` on `bellGridState`:
+-- `f 0 : ∅ → {(0, 0)}`, `g 0 : ∅ → {(0, 1)}`, and `h 0 : univ → {(1, 0)}ᶜ`
+-- (since `{(0, 0)}, {(0, 1)} ⊆ {(1, 0)}ᶜ`, this is a zero-shift `0 ≤ RHS` control).
+set_option linter.style.longLine false in
+example :
+    |conditionalMutualInformation bellGridState
+        (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2)))) -
+      conditionalMutualInformation bellGridState
+        (({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 0)} : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).biUnion (fun _ => ({(0, 1)} : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).inf (fun _ => ({(1, 0)} : Finset (Vertex 2))ᶜ))| ≤
+      (2 * min (({0} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (∅ : Finset (Vertex 2)) ({(0, 0)} : Finset (Vertex 2))) +
+      (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))) +
+      (2 * min (({0} : Finset (Fin 2)).card : ℝ) (({1} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(1, 0)} : Finset (Vertex 2))ᶜ) :=
+  abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂_compl_properBox
+    bellGridState bellGridState_norm
+    ({0} : Finset (Fin 1))
+    (fun _ => (∅ : Finset (Vertex 2)))
+    (fun _ => ({(0, 0)} : Finset (Vertex 2)))
+    ({0} : Finset (Fin 1))
+    (fun _ => (∅ : Finset (Vertex 2)))
+    (fun _ => ({(0, 1)} : Finset (Vertex 2)))
+    ({0} : Finset (Fin 1))
+    (fun _ => (Finset.univ : Finset (Vertex 2)))
+    (fun _ => ({(1, 0)} : Finset (Vertex 2))ᶜ)
+    ({0} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ({0} : Finset (Fin 2)) ({1} : Finset (Fin 2))
+    ⟨1, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
+    ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
+    ⟨1, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide) (by decide) (by decide)
+
 #check @zeroHamiltonian_gap_control
 #check vonNeumannEntropy_le_half_log_boundary_sq
 #check eq_empty_or_eq_univ_of_boundary_eq_zero
@@ -17193,6 +18110,47 @@ set_option linter.style.longLine false in
 #check abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
 #check exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox
 #check exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff
+#check card_symmDiff_biUnion_le_real
+#check card_symmDiff_inf_le_real
+#check card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox
+#check card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_compl_properBox
+#check card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox
+#check card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox
+#check abs_conditionalEntropy_both_sub_le_of_sum_singleton_le
+#check abs_conditionalEntropy_both_sub_le_of_card_le
+#check abs_mutualInformation_both_sub_le_of_sum_singleton_le
+#check abs_mutualInformation_both_sub_le_of_card_le
+#check abs_conditionalMutualInformation_three_sub_le_of_sum_singleton_le
+#check abs_conditionalMutualInformation_three_sub_le_of_card_le
+#check abs_tripartiteInformation_three_sub_le_of_sum_singleton_le
+#check abs_tripartiteInformation_three_sub_le_of_card_le
+#check abs_conditionalEntropy_biUnion_inf_sub_le_sum_singleton
+#check abs_conditionalEntropy_biUnion_inf_sub_le_card
+#check abs_conditionalEntropy_biUnion_inf_sub_le_add_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+#check abs_conditionalEntropy_biUnion_inf_sub_le_add_min_colRow_log_bdry_of_properBox_compl_properBox
+#check abs_conditionalEntropy_inf_biUnion_sub_le_sum_singleton
+#check abs_conditionalEntropy_inf_biUnion_sub_le_card
+#check abs_conditionalEntropy_inf_biUnion_sub_le_add_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+#check abs_conditionalEntropy_inf_biUnion_sub_le_add_min_colRow_log_bdry_of_compl_properBox_properBox
+#check abs_mutualInformation_biUnion_inf_sub_le_sum_singleton
+#check abs_mutualInformation_biUnion_inf_sub_le_card
+#check abs_mutualInformation_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+#check abs_mutualInformation_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox_compl_properBox
+#check abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_sum_singleton
+#check abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_card
+set_option linter.style.longLine false in
+#check abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+set_option linter.style.longLine false in
+#check abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂_compl_properBox
+#check abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_sum_singleton
+#check abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_card
+set_option linter.style.longLine false in
+#check abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+set_option linter.style.longLine false in
+#check abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂_compl_properBox
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -17858,5 +18816,49 @@ assert_pure_kernel abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_lo
 set_option linter.style.longLine false in
 assert_pure_kernel exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox
 assert_pure_kernel exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff
+assert_pure_kernel card_symmDiff_biUnion_le_real
+assert_pure_kernel card_symmDiff_inf_le_real
+assert_pure_kernel card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_properBox
+assert_pure_kernel card_symmDiff_biUnion_le_min_colRow_mul_sum_bdry_of_compl_properBox
+assert_pure_kernel card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_properBox
+assert_pure_kernel card_symmDiff_inf_le_min_colRow_mul_sum_bdry_of_compl_properBox
+assert_pure_kernel abs_conditionalEntropy_both_sub_le_of_sum_singleton_le
+assert_pure_kernel abs_conditionalEntropy_both_sub_le_of_card_le
+assert_pure_kernel abs_mutualInformation_both_sub_le_of_sum_singleton_le
+assert_pure_kernel abs_mutualInformation_both_sub_le_of_card_le
+assert_pure_kernel abs_conditionalMutualInformation_three_sub_le_of_sum_singleton_le
+assert_pure_kernel abs_conditionalMutualInformation_three_sub_le_of_card_le
+assert_pure_kernel abs_tripartiteInformation_three_sub_le_of_sum_singleton_le
+assert_pure_kernel abs_tripartiteInformation_three_sub_le_of_card_le
+assert_pure_kernel abs_conditionalEntropy_biUnion_inf_sub_le_sum_singleton
+assert_pure_kernel abs_conditionalEntropy_biUnion_inf_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalEntropy_biUnion_inf_sub_le_add_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalEntropy_biUnion_inf_sub_le_add_min_colRow_log_bdry_of_properBox_compl_properBox
+assert_pure_kernel abs_conditionalEntropy_inf_biUnion_sub_le_sum_singleton
+assert_pure_kernel abs_conditionalEntropy_inf_biUnion_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalEntropy_inf_biUnion_sub_le_add_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalEntropy_inf_biUnion_sub_le_add_min_colRow_log_bdry_of_compl_properBox_properBox
+assert_pure_kernel abs_mutualInformation_biUnion_inf_sub_le_sum_singleton
+assert_pure_kernel abs_mutualInformation_biUnion_inf_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_mutualInformation_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+assert_pure_kernel abs_mutualInformation_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox_compl_properBox
+assert_pure_kernel abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_sum_singleton
+assert_pure_kernel abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂_compl_properBox
+assert_pure_kernel abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_sum_singleton
+assert_pure_kernel abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+set_option linter.style.longLine false in
+assert_pure_kernel abs_tripartiteInformation_biUnion_biUnion_inf_sub_le_add_two_min_colRow_log_bdry_of_properBox₂_compl_properBox
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T08:49:08.556273+00:00",
+  "generated": "2026-11-04T10:20:45.794871+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -10392,6 +10392,57 @@
         "bootstrap"
       ],
       "total_fields": 10
+    },
+    {
+      "name": "eligible",
+      "file": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean",
+      "line": 31,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        null,
+        null,
+        null
+      ],
+      "conjuncts": [
+        "(1, 2) \u2208 A",
+        "(1, 1) \u2208 A",
+        "((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 0,
+        "not_applicable": 3,
+        "verdict": "arity not auditable \u2014 no conjunct is a named predicate that could be negated elsewhere"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
     },
     {
       "name": "RationalSpectrumHasGap",
@@ -30197,14 +30248,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 1179,
-    "declarations_scanned": 33936,
-    "predicates_with_arity_ge_3": 174,
+    "files_scanned": 1182,
+    "declarations_scanned": 34020,
+    "predicates_with_arity_ge_3": 175,
     "arity_earned": 2,
     "arity_partially_earned": 3,
     "arity_unaudited": 153,
     "predicates_with_suspicious_pairs": 14,
-    "theorem_conjunctions_seen": 3039,
+    "theorem_conjunctions_seen": 3043,
     "theorem_conjunctions_flagged": 258,
     "instance_duplicate_components": 58,
     "total_findings": 330
