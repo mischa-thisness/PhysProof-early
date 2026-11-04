@@ -1,0 +1,37 @@
+{
+  "reviewer": "Codex maximal_cut independent reviewer",
+  "utc": "2026-11-04T12:08:17.745205+00:00",
+  "verdict": "PASS",
+  "findings": [],
+  "sources": [
+    {
+      "path": "scripts/end-session.sh",
+      "sha256": "abdb5217cb7375a60d8d875fb81ca043b2e01ca2c102c64ffe4362eaa170719a",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-shell.txt"
+    },
+    {
+      "path": "tests/test-effort-audit-closeout.py",
+      "sha256": "4603dde8fa3f653e0860805282fbbc193348404d67018188ad0586570516ac0f",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-tests.txt"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "434173f9735c8011ba6319aa74371ad74903df9b682ac0c353ec152561219468",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-makefile.txt"
+    }
+  ],
+  "review": "Read full changed shell block and complete 15-test fixture, actual audit strict/report code, one-line Makefile wiring and complete attempt delta. Original strict audit exit alone controls blocking/waiver. Causes come from the same JSON, fixed labels cannot inject raw fields into events; malformed/process/renderer failures retain blocking original verdict and raw diagnostics. Full-consuming bounded sed avoids SIGPIPE. Tests preserve real extracted shell/renderer; only audit verdict/emitter are fixture substitutes. No fake proof attempts or retrospective gate acceptance.",
+  "validation": {
+    "observed_final_focused": 15,
+    "observed_unchanged_runtime_governance": 28,
+    "observed_unchanged_runtime_workflow": 23,
+    "syntax": true,
+    "baseline_exit": 1,
+    "baseline_grade": "Observed expected failing baseline, not accepted",
+    "all_raw_hashes_exits_verified": true,
+    "all_final_snapshots_match": true,
+    "manual_pins_verified": 11,
+    "runtime_base_pins_verified": 11
+  },
+  "evidence_grade": "Independent source review plus observed author isolated test receipts; no reviewer test execution, real closeout, aggregate test-session, integration or publication."
+}

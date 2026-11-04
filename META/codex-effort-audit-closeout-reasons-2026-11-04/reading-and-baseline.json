@@ -1,0 +1,100 @@
+{
+  "author": "Codex effort audit closeout worker",
+  "task": "codex-effort-audit-closeout-reasons-2026-11-04",
+  "base": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
+  "at": "2026-11-04T12:00:12.772592+00:00",
+  "reading": "Full current core and routed lifecycle files read before first implementation; initial truncated batched output was reread in complete chunks. This record is provenance, not transcript-verifier certification.",
+  "transcript_verifier": "unverified Codex format",
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "path": "OPERATIONS.md",
+      "sha256": "6f26a9bb5f98d4322a1803c3803624e3bdf15ab3acefc00d87bbed1fda5c654b"
+    },
+    {
+      "path": "docs/SESSION-PROTOCOL.md",
+      "sha256": "40a3d4aa4daf048f0b0e33b1e42d54bf75778f7839a958a980771b2d51beefa1"
+    },
+    {
+      "path": "docs/LAND-CRITERIA.md",
+      "sha256": "53276c0d5627185993e10705b825df34fad82feeab3bdc716551af8ebcbbffb5"
+    },
+    {
+      "path": "docs/NEXT-LOOP-INSTRUCTIONS.md",
+      "sha256": "65c7f03d8de5f8e0c05124820cc42a557a630d763dc815100f2e50dbdc21cc5a"
+    },
+    {
+      "path": "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+      "sha256": "1703465495f48e991a5f2cb8246694594cc0d80a2c50a079092d02b967abe25a"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "path": "docs/DOCUMENTATION-CONTRACT.md",
+      "sha256": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4"
+    }
+  ],
+  "runtime_dependencies": [
+    {
+      "path": "scripts/end-session.sh",
+      "sha256": "ba7f1f3545b6802e51ef1c58d0e5f48417bf75425c5b3b61de77872f90becc3d"
+    },
+    {
+      "path": "scripts/effort-session-audit.py",
+      "sha256": "e20a034fa37f589e1099268095c3f328399ef5c3355c5ce7eebff297416e8521"
+    },
+    {
+      "path": "scripts/effort-rot.py",
+      "sha256": "61bcdb191aaf385c3e59cef1825b090c4ee061bc01b034fb4102083689f34e40"
+    },
+    {
+      "path": "scripts/_sorry_classify.py",
+      "sha256": "bcca37c36ed205c7179cbbe01d4470fc31d593c14acc1660b38082449a4ddef4"
+    },
+    {
+      "path": "scripts/_statement_repairs.py",
+      "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd"
+    },
+    {
+      "path": "scripts/_persistence_score.py",
+      "sha256": "811a74f5ec70d5bbce1c6c28c00b3ff05160077aee5fcd814bc62a81326fb8ca"
+    },
+    {
+      "path": "scripts/attempt-log.py",
+      "sha256": "7f298960709c4dc512731886cdd2fb77deceb4fad780bc046ff12054c92db98b"
+    },
+    {
+      "path": "scripts/emit.sh",
+      "sha256": "e2ed3f097431353f540b4c98e1e1f7b5882ee43668a0404bc2d6feafd933d093"
+    },
+    {
+      "path": "docs/statement-repairs.json",
+      "sha256": "0c5b0d032d11ecc96cf74d1e367af3c6688493667fd5fa66266829e61a3a2e89"
+    },
+    {
+      "path": "tests/test-session-workflow.py",
+      "sha256": "d23ad9194337023dd4e3335598d5c3f180dbb2f5083ac5e400b0d00c832e3402"
+    },
+    {
+      "path": "scripts/tests/test-session-governance.py",
+      "sha256": "6a38ca1aabe3fd164ada2182571cfaa69dc79065f7df600b7cb3b77025a96970"
+    }
+  ]
+}

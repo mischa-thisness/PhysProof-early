@@ -1,0 +1,4 @@
+{
+  "description": "Initial evidence-assembly helper incorrectly asserted that git diff --no-index --check must return0. Actual exit1 with empty output is preserved in new-test-whitespace.json; this helper assertion prevented report creation but did not change source or test verdicts. Report assembly resumed after correcting that interpretation.",
+  "implementation_attempts_unchanged": true
+}

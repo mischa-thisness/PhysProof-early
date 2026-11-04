@@ -1,0 +1,42 @@
+{
+  "task": "codex-effort-audit-closeout-reasons-2026-11-04",
+  "companion_task": "codex-effort-audit-closeout-test-wiring-2026-11-04",
+  "base": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
+  "source_files": [
+    {
+      "path": "scripts/end-session.sh",
+      "sha256": "abdb5217cb7375a60d8d875fb81ca043b2e01ca2c102c64ffe4362eaa170719a"
+    },
+    {
+      "path": "tests/test-effort-audit-closeout.py",
+      "sha256": "4603dde8fa3f653e0860805282fbbc193348404d67018188ad0586570516ac0f"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "434173f9735c8011ba6319aa74371ad74903df9b682ac0c353ec152561219468"
+    }
+  ],
+  "baseline": "baseline-tests.json",
+  "attempts": [
+    "attempt-1.json",
+    "attempt-2.json"
+  ],
+  "attempt_results": {
+    "baseline": "FAILED14methods41subcases",
+    "attempt1": "PASS14focused+28governance+23workflow+syntax",
+    "attempt2": "PASS15focused+syntax+tracked diffcheck"
+  },
+  "execution_context": "execution-context.json",
+  "makefile_wiring": "makefile-wiring.json",
+  "preservation": "preservation.json",
+  "new_untracked_test_whitespace": "new-test-whitespace.json",
+  "grade": "Author executed isolated tests and syntax checks. No real closeout, aggregate suite, canonical integration or publication acceptance.",
+  "reviews": [
+    "review-parent.json",
+    "review-peer.json"
+  ],
+  "review_status": "Parent and independent peer final source/log PASS; parent authorized normal signed commits/push.",
+  "source_commit": "5bc4703a17282d3723ac00fa5bc193ba578c10a0",
+  "source_commit_signature": "G mischa <github+mischa@thisness.us>",
+  "raw_storage": "storage.json (original raw paths resolve to lossless .gz files)"
+}

@@ -1,0 +1,108 @@
+{
+  "at": "2026-11-04T12:07:15.729465+00:00",
+  "reviewer": "Codex parent",
+  "task": "codex-effort-audit-closeout-reasons-2026-11-04",
+  "base": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
+  "source_hashes": {
+    "scripts/end-session.sh": "abdb5217cb7375a60d8d875fb81ca043b2e01ca2c102c64ffe4362eaa170719a",
+    "tests/test-effort-audit-closeout.py": "4603dde8fa3f653e0860805282fbbc193348404d67018188ad0586570516ac0f",
+    "Makefile": "434173f9735c8011ba6319aa74371ad74903df9b682ac0c353ec152561219468"
+  },
+  "review": "Complete runtime diff and entire new test read, final test delta and one-line Makefile addition read, actual audit print_report/main and import chain inspected. No findings.",
+  "semantics": [
+    "Only original audit process exit controls existing block/override/success branches.",
+    "Failure cause labels come from the same strict JSON result; no second failing audit run.",
+    "Safe fixed labels distinguish missing attempts, RED progression, audit errors and mixed causes.",
+    "Malformed/report-renderer/formatter-process failures preserve raw diagnostics and existing verdict.",
+    "Actual gate is extracted into isolated fixtures; no repository closeout executed.",
+    "Existing success-summary second invocation is preserved."
+  ],
+  "baseline": {
+    "test_methods": 14,
+    "subcase_failures": 41,
+    "exit": 1,
+    "preservation": "Only unused import removed before candidate1; no failing assertions removed."
+  },
+  "validation": [
+    {
+      "attempt": 1,
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "tests/test-effort-audit-closeout.py",
+            "-v"
+          ],
+          "exit": 0,
+          "raw_sha256": "32c75ec004983443fc14ebfa0b98afcf3eb16d1b6ad13b60e9769da0c103d752"
+        },
+        {
+          "command": [
+            "bash",
+            "-n",
+            "scripts/end-session.sh"
+          ],
+          "exit": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "python3",
+            "scripts/tests/test-session-governance.py"
+          ],
+          "exit": 0,
+          "raw_sha256": "cdf7ee9f0522ad765f0b7fa5846dfdf2871fc33714f024dad89183843f3c9bc1"
+        },
+        {
+          "command": [
+            "python3",
+            "tests/test-session-workflow.py"
+          ],
+          "exit": 0,
+          "raw_sha256": "d6e05e88578af9e8918f192807743dde95e1ab445a845f21419618d5dffc3aa4"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "tests/test-effort-audit-closeout.py",
+            "-v"
+          ],
+          "exit": 0,
+          "raw_sha256": "f9ae3c99e3464a530b226f283f019c181a18cf4e8d328d8686e32c99780247fe"
+        },
+        {
+          "command": [
+            "bash",
+            "-n",
+            "scripts/end-session.sh"
+          ],
+          "exit": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit": 0,
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "final_test_methods": 15,
+  "retained_existing_suites": [
+    28,
+    23
+  ],
+  "baseline_pins": 22,
+  "makefile_wiring_exact": true,
+  "tests_repeated_by_reviewer": false,
+  "grade": "Independent source review plus hash-bound observed author isolated tests, not actual lifecycle, aggregate run, integration or publication."
+}

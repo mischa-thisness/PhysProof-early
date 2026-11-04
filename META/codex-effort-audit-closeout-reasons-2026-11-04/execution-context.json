@@ -1,0 +1,18 @@
+{
+  "working_directory": "/home/mischa/projects/PhysProof-worktrees/codex-effort-audit-closeout-reasons-2026-11-04",
+  "commands_covered": [
+    "baseline-tests.json",
+    "attempt-1.json",
+    "attempt-2.json"
+  ],
+  "controlled_environment": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-effort-audit-closeout-reasons-2026-11-04",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PHYSPROOF_SESSION_ID": "explicitly unset"
+  },
+  "basis": "The actual functions.exec exec_command invocations supplied this workdir and env command prefix. Recorded after execution from those invocation records; a complete ambient environment was not captured or claimed.",
+  "fixture_environment": "New gate fixtures remove inherited EFFORT_AUDIT_SKIP and PHYSPROOF_SESSION_ID; only designated isolated cases set EFFORT_AUDIT_SKIP=1 in their child environment. Audit and emitter are stubbed in temporary directories."
+}

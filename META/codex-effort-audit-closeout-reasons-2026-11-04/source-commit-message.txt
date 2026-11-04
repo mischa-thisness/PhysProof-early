@@ -1,0 +1,14 @@
+Let the effort gate name the reason it actually blocked
+
+A logged statement diagnosis can leave the RED progression gate unsatisfied.
+Closeout previously called every nonzero verdict an unlogged attempt, even
+when the audit itself reported a different cause. Derive safe labels from
+that exact result while preserving the original verdict and human report.
+
+Keep mixed causes and explicit error fallbacks, and drain bounded previews
+under pipefail. Fifteen isolated real-block regressions pass, alongside the
+existing 28 governance and 23 workflow checks; no real closeout was run.
+Wire the new regression into test-session without changing audit policy.
+
+Agent: Codex effort audit closeout worker
+Investigation: codex-effort-audit-closeout-reasons-2026-11-04

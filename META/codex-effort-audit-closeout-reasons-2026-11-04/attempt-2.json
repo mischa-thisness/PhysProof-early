@@ -1,0 +1,62 @@
+{
+  "sources": [
+    {
+      "path": "scripts/end-session.sh",
+      "sha256": "abdb5217cb7375a60d8d875fb81ca043b2e01ca2c102c64ffe4362eaa170719a",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-shell.txt"
+    },
+    {
+      "path": "tests/test-effort-audit-closeout.py",
+      "sha256": "4603dde8fa3f653e0860805282fbbc193348404d67018188ad0586570516ac0f",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-tests.txt"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "434173f9735c8011ba6319aa74371ad74903df9b682ac0c353ec152561219468",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-makefile.txt"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/test-effort-audit-closeout.py",
+        "-v"
+      ],
+      "start": "2026-11-04T12:05:23.251653+00:00",
+      "finish": "2026-11-04T12:05:25.781960+00:00",
+      "exit_code": 0,
+      "raw_path": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-check-1.log",
+      "raw_sha256": "f9ae3c99e3464a530b226f283f019c181a18cf4e8d328d8686e32c99780247fe",
+      "tail": "_classifier_error_is_not_clean_or_unlogged (__main__.EffortCloseout.test_red_classifier_error_is_not_clean_or_unlogged) ... ok\ntest_red_failure_is_not_mislabeled_as_missing_attempts (__main__.EffortCloseout.test_red_failure_is_not_mislabeled_as_missing_attempts) ... ok\ntest_render_failure_retains_raw_diagnostics_and_verdict (__main__.EffortCloseout.test_render_failure_retains_raw_diagnostics_and_verdict) ... ok\ntest_unlogged_failure_keeps_actual_human_details (__main__.EffortCloseout.test_unlogged_failure_keeps_actual_human_details) ... ok\ntest_unrecognized_nonzero_and_top_level_errors_stay_blocking (__main__.EffortCloseout.test_unrecognized_nonzero_and_top_level_errors_stay_blocking) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 2.480s\n\nOK\n"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/end-session.sh"
+      ],
+      "start": "2026-11-04T12:05:25.782015+00:00",
+      "finish": "2026-11-04T12:05:25.784284+00:00",
+      "exit_code": 0,
+      "raw_path": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-check-2.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start": "2026-11-04T12:05:25.784318+00:00",
+      "finish": "2026-11-04T12:05:25.801454+00:00",
+      "exit_code": 0,
+      "raw_path": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-2-check-3.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ""
+    }
+  ],
+  "unchanged_earlier_checks": "28 governance and23 workflow tests passed against the same runtime source in attempt1; not repeated. New focused test case and one-line Makefile wiring are the only later changes.",
+  "grade": "Actual isolated tests and shell syntax, not real closeout, aggregate suite, integration or publication."
+}

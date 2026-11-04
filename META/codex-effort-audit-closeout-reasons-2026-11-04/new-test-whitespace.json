@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--no-index",
+    "--check",
+    "/dev/null",
+    "tests/test-effort-audit-closeout.py"
+  ],
+  "exit_code": 1,
+  "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests_sha256": "4603dde8fa3f653e0860805282fbbc193348404d67018188ad0586570516ac0f",
+  "interpretation": "git diff --no-index returns1 for the new-file difference; empty raw output reports no whitespace errors. The original exit is preserved, not changed to0.",
+  "whitespace_diagnostics": 0
+}

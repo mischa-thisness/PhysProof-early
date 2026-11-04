@@ -703,6 +703,7 @@ test-session: audit-session
 	@python3 tests/test-briefing-pipeline.py
 	@python3 tests/test-briefing-dispatch.py
 	@python3 scripts/tests/test-session-governance.py
+	@python3 tests/test-effort-audit-closeout.py
 	@python3 scripts/tests/test-session-lifecycle.py
 	@python3 tests/test-session-workflow.py
 	@python3 tests/test-session-continuity.py
