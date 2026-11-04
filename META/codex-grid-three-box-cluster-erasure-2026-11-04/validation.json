@@ -1,0 +1,54 @@
+{
+  "base": "f02bb328700eff03f294758862931f685eed8ec6",
+  "source": "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+  "source_sha256": "d96ca3a43a11045ad2d651f936973c13fe57e126dbd5e962de9ceb438c0905a2",
+  "source_snapshot_exact": true,
+  "final_raw_log_sha256": "e90d0f6c63ed27a2c0126c250c8211515766774e72eb5dc46cedb555ea775d53",
+  "attempt_exits": [
+    1,
+    0
+  ],
+  "exit_code": 0,
+  "jobs": 18404,
+  "own_leaf_seconds": 15,
+  "own_warning_lines": 0,
+  "own_error_lines": 0,
+  "definitions": 0,
+  "theorems": 3,
+  "checks": [
+    "threeBoxCluster_reducedDensity_eq_of_missing_site",
+    "threeBoxCluster_measure_eq_of_missing_site",
+    "threeBoxCluster_binarySuccess_eq_half_of_missing_site"
+  ],
+  "guards": [
+    "threeBoxCluster_reducedDensity_eq_of_missing_site",
+    "threeBoxCluster_measure_eq_of_missing_site",
+    "threeBoxCluster_binarySuccess_eq_half_of_missing_site"
+  ],
+  "explicit_axiom_reports": {
+    "PhysProof.GridAreaLaw.threeBoxCluster_reducedDensity_eq_of_missing_site": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxCluster_measure_eq_of_missing_site": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxCluster_binarySuccess_eq_half_of_missing_site": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": 4,
+  "budget_overrides": false,
+  "default_max_heartbeats": 500000,
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "evidence_grade": "Author targeted incremental wrapper build with private seeded cache; independent parent/half_cut/maximal_cut complete source/delta reviews plus observed author build. Not independent clean replay, external-kernel acceptance, integration or publication.",
+  "review_receipt": "reviews.json",
+  "source_commit": "6c1ad3a50ba99829fb7c2b952ed495a0865ff7a4",
+  "source_commit_signature": "G mischa <github+mischa@thisness.us>",
+  "commit_hooks": "Normal source hooks passed. Gitleaks clean, no validation bound widening. sorry-db-guard emitted advisory catalogue-drift WARN; working .sorry-db unchanged and outside ownership. No bypass or canonical regeneration."
+}

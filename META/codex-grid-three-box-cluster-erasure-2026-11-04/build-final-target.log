@@ -1,0 +1,24 @@
+ℹ [18403/18404] Built PhysProof.Targets.GridThreeBoxClusterErasure (15s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/PhysProof/Targets/GridThreeBoxClusterErasure.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterErasure.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterErasure.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterErasure.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-erasure-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterErasure.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterErasure.lean:132:0: PhysProof.GridAreaLaw.threeBoxCluster_reducedDensity_eq_of_missing_site (A : Finset (Vertex 3))
+  (hA : (1, 2) ∉ A ∨ (1, 1) ∉ A) : reducedDensity threeBoxClusterState A = reducedDensity threeBoxClusterPartner A
+info: PhysProof/Targets/GridThreeBoxClusterErasure.lean:133:0: PhysProof.GridAreaLaw.threeBoxCluster_measure_eq_of_missing_site.{u_1} {X : Type u_1} [Fintype X]
+  (A : Finset (Vertex 3)) (hA : (1, 2) ∉ A ∨ (1, 1) ∉ A) (Λ : POVM X (RegionConfiguration 2 A)) :
+  Λ.measure (reducedMState threeBoxClusterState threeBoxClusterState_norm A) =
+    Λ.measure (reducedMState threeBoxClusterPartner ⋯ A)
+info: PhysProof/Targets/GridThreeBoxClusterErasure.lean:134:0: PhysProof.GridAreaLaw.threeBoxCluster_binarySuccess_eq_half_of_missing_site (A : Finset (Vertex 3))
+  (hA : (1, 2) ∉ A ∨ (1, 1) ∉ A) (Λ : POVM (Fin 2) (RegionConfiguration 2 A)) :
+  binarySuccess (reducedMState threeBoxClusterState threeBoxClusterState_norm A)
+      (reducedMState threeBoxClusterPartner ⋯ A) Λ =
+    1 / 2
+info: PhysProof/Targets/GridThreeBoxClusterErasure.lean:138:0: 'PhysProof.GridAreaLaw.threeBoxCluster_reducedDensity_eq_of_missing_site' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterErasure.lean:139:0: 'PhysProof.GridAreaLaw.threeBoxCluster_measure_eq_of_missing_site' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterErasure.lean:140:0: 'PhysProof.GridAreaLaw.threeBoxCluster_binarySuccess_eq_half_of_missing_site' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18404/18404] Ran PhysProof.Targets.GridThreeBoxClusterErasure:irArts
+Build completed successfully (18404 jobs).
