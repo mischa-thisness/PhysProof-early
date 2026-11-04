@@ -1,0 +1,270 @@
+{
+  "reviewer": "codex /root/half_cut",
+  "result": "PASS",
+  "source": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+  "source_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+  "source_lines": 188,
+  "raw_log_sha256": "de79949bcc90e7d86e5d3edfb7905625e77851ca8a0bb65138b36a6fe25a4170",
+  "reviewed_initial_sha256": "f16d2caeca0e113599ac92d3b872da083a79c9d6cd0af5189da36f927b1c1e0d",
+  "findings": [],
+  "reviewed": [
+    "Read complete initial 189 lines, entire final 188 lines, complete initial-to-final delta and load-bearing exact dependency APIs.",
+    "Actual orthonormal coherent columns earn single-Kraus encoder completeness; actual matrix action earns pure encoding bridge.",
+    "Configuration-equivalence erasure plus partial trace identifies the genuine grid reduction.",
+    "Proved finite spectral decomposition with real HPMap linearity and channel extensionality earns equality as a CPTP map on every density matrix.",
+    "Actual binary tensor-map composition identity earns the expanded recovery law for every joint MState with arbitrary finite reference, including entangled inputs.",
+    "Binary prod follows proved conditional completely-positive Kraus route, not admitted general MatrixMap.exists_kraus or piProd; final four guards and axiom reports independently observed.",
+    "Uniform mixed, basis-family, imaginary-phase and genuinely entangled MES controls all instantiate the actual channels.",
+    "Scope is fixed coherent encoding and FGH retained triple, with no generic privacy-to-recovery equivalence, all-region theorem or circuit/locality assertion."
+  ],
+  "delta_review": [
+    "Encoding isometry unused simp removed; singleton Kraus sum explicitly exposed.",
+    "Erasure bridge removed tactics after congruence already closed goal.",
+    "Product composition exposes the map fields before the genuine kron composition rewrite; no resource-budget increase.",
+    "Reference theorem and MES control add explicit intended identity-channel dimensions R and Fin 2 after initial headers failed elaboration; raw headers are not identical.",
+    "Imaginary ket normalization uses equivalent norm_num closure."
+  ],
+  "public_header_comparison": {
+    "threeBoxClusterEncodingChannel": {
+      "raw_header_identical": true
+    },
+    "threeBoxClusterFGHErasure": {
+      "raw_header_identical": true
+    },
+    "threeBoxClusterDecoder_channel_identity": {
+      "raw_header_identical": true
+    },
+    "threeBoxClusterDecoder_reference_recovery": {
+      "raw_header_identical": false
+    }
+  },
+  "control_header_comparison": [
+    true,
+    true,
+    true,
+    false
+  ],
+  "header_scope_note": "First three public headers and first three controls raw-identical. Reference theorem and MES control clarify intended reference type only; no mathematical weakening and no false all-header-byte-preservation claim.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "f16d2caeca0e113599ac92d3b872da083a79c9d6cd0af5189da36f927b1c1e0d",
+      "raw_sha256": "afd788b51e665a6d9580b47df1cd02c0a5a098191327cc3e00a39d6345d4c42d",
+      "raw_bytes": 2363030,
+      "exit": 1,
+      "own_errors": 9,
+      "own_warnings": 4
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "6dc19e560f689fec4524f466affc5a6b84f4993f7c316f5a173592fde91721c7",
+      "raw_sha256": "3889052822e2635bc8d69a189246c26beb328c0c40ef379af98a61efaae98036",
+      "raw_bytes": 2358876,
+      "exit": 1,
+      "own_errors": 2,
+      "own_warnings": 0
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "6bf7937234e6052871b2265a69c6855c165cb102962aa3ca4bef175e65db6187",
+      "raw_sha256": "6472936f2320dd76126c0e2b78a10d12205053de7972fe9e64c1efe47b873207",
+      "raw_bytes": 2360177,
+      "exit": 1,
+      "own_errors": 2,
+      "own_warnings": 0
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "f841c78e595590fff753717229ec94a944f5f779189de2f724cec280d2f685e6",
+      "raw_sha256": "71aa1385d60211c9457a66d7b6a21182382502b77a88b4131f14d8e33781cee7",
+      "raw_bytes": 2364872,
+      "exit": 1,
+      "own_errors": 2,
+      "own_warnings": 0
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "raw_sha256": "de79949bcc90e7d86e5d3edfb7905625e77851ca8a0bb65138b36a6fe25a4170",
+      "raw_bytes": 2359797,
+      "exit": 0,
+      "own_errors": 0,
+      "own_warnings": 0
+    }
+  ],
+  "final_validation_observed": {
+    "own_compiler_path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+    "jobs": 18416,
+    "own_seconds": 2.0,
+    "checks": 4,
+    "guards": 4,
+    "axiom_reports": {
+      "threeBoxClusterEncodingChannel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "threeBoxClusterFGHErasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "threeBoxClusterDecoder_channel_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "threeBoxClusterDecoder_reference_recovery": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "own_errors": 0,
+    "own_warnings": 0,
+    "new_task_source_or_runner_budget_override": false
+  },
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridPureRegion.lean",
+      "sha256": "cc7944b1665c9c1f81ea15eec809c4b73cf093675d0d37146fae44250e879498"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridRegionState.lean",
+      "sha256": "1250880d45d09e37156514ae8b14b8e144996f5f509ec4d2367b5ab3a35dbf04"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+      "sha256": "2faa838b1b77bbe592487b694096de5c748c5aa1df951a2a0e267309a52dc2f5"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+      "sha256": "589ad79cb355e1386f5e80d167ea4e25eb80b8b58457eed03547d66316c8a39f"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "sha256": "09f7411be71df0ce97a761db4551b3d9cf090fd5d771492a570dfa8b6c1de57a"
+    }
+  ],
+  "pin_count": 34,
+  "manual_reading_grade": "12 previously fully read routed manuals revalidated, not newly fully reread.",
+  "reviewer_builds": 0,
+  "repository_writes": 0,
+  "evidence_grade": "Independent complete source/delta review plus observed author targeted incremental compilation, not independent clean replay, integration or publication."
+}

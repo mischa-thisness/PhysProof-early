@@ -1,0 +1,58 @@
+{
+  "public_headers": [
+    {
+      "name": "threeBoxClusterEncodingChannel",
+      "byte_identical_initial_final": true,
+      "initial_header_sha256": "4234ac1cb33c37c686eff91f998067ec5c03690b219b3872882645cc23060995",
+      "final_header_sha256": "4234ac1cb33c37c686eff91f998067ec5c03690b219b3872882645cc23060995"
+    },
+    {
+      "name": "threeBoxClusterFGHErasure",
+      "byte_identical_initial_final": true,
+      "initial_header_sha256": "1639f8527af463ed4f61d7f09946dc13d0ab2b88ebf11651d4f326e8068b14d0",
+      "final_header_sha256": "1639f8527af463ed4f61d7f09946dc13d0ab2b88ebf11651d4f326e8068b14d0"
+    },
+    {
+      "name": "threeBoxClusterDecoder_channel_identity",
+      "byte_identical_initial_final": true,
+      "initial_header_sha256": "f4e47dba1259f3b03ab81961a9dfc5a2814fbd6c1d19c242510853435c4cda78",
+      "final_header_sha256": "f4e47dba1259f3b03ab81961a9dfc5a2814fbd6c1d19c242510853435c4cda78"
+    },
+    {
+      "name": "threeBoxClusterDecoder_reference_recovery",
+      "byte_identical_initial_final": false,
+      "initial_header_sha256": "e0a08ed8ef2cca2db4e67f2c674524dbc0c9ed7c03d7b060bccef9e755704834",
+      "final_header_sha256": "0c1f776df4a8ab866863600c2a0775a2f68a9864eaa723225147cd608aabb813"
+    }
+  ],
+  "reference_header_correction": "Initial reference header failed elaboration at the two unannotated inner identity maps. Explicit (dIn := R) annotations preserve the intended arbitrary-R and arbitrary-joint-\u03c9 claim; this is not byte-identical header preservation.",
+  "control_header_correction": "MES reference control gains matching explicit Fin2 identity annotations after initial failed elaboration. Other three control headers unchanged.",
+  "changes": "Private Unit Kraus sum, erasure definitional equality cleanup, constructor/HPMap.map projection unfolding and direct kron rewrite, numeric normalization, unused assumptions/simp cleanup. No added hypothesis or weakened mathematical conclusion.",
+  "control_headers": [
+    {
+      "control": 1,
+      "byte_identical_initial_final": true,
+      "initial_header_sha256": "6dae85dbaeb0ab429fafe03944ad6bc1af2ad750672485fdeb6f8833aed88bfe",
+      "final_header_sha256": "6dae85dbaeb0ab429fafe03944ad6bc1af2ad750672485fdeb6f8833aed88bfe"
+    },
+    {
+      "control": 2,
+      "byte_identical_initial_final": true,
+      "initial_header_sha256": "3283616d9aaddf70b24ff803e00fd56d08e18c55b7fdc93c5c79ff74668f89d6",
+      "final_header_sha256": "3283616d9aaddf70b24ff803e00fd56d08e18c55b7fdc93c5c79ff74668f89d6"
+    },
+    {
+      "control": 3,
+      "byte_identical_initial_final": true,
+      "initial_header_sha256": "a0240f37250cace3b3dfc8dbe75fa2e3b4d9cce334d2f264e616357d977e9fa3",
+      "final_header_sha256": "a0240f37250cace3b3dfc8dbe75fa2e3b4d9cce334d2f264e616357d977e9fa3"
+    },
+    {
+      "control": 4,
+      "byte_identical_initial_final": false,
+      "initial_header_sha256": "8aa9803781e8d11663516a7bdb0cbd507bd4ee85cb9cc0e85fe376e80f63b427",
+      "final_header_sha256": "2e3ff1f17b50a089d5919c02f02b58a2f6f2f112e4019485c8813ad8cb2bb228"
+    }
+  ],
+  "parser": "Headers terminate at declaration body := by or := followed by newline; named-argument := inside types is excluded."
+}

@@ -1,0 +1,100 @@
+{
+  "reviewed_utc": "2026-11-04T12:40:42.890623+00:00",
+  "task": "codex-grid-three-box-cluster-mixed-recovery-2026-11-04",
+  "source_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+  "parent_full_source_and_all_adjacent_deltas_read": true,
+  "source_scope_review": "Actual rectangular-isometry encoder and partial-trace erasure; spectral real-linear extension to bundled identity; proved binary tensor composition recovers arbitrary finite reference joint states. No generic Kraus-existence or piProd.",
+  "controls": 4,
+  "public_headers": [
+    {
+      "name": "threeBoxClusterEncodingChannel",
+      "byte_identical": true
+    },
+    {
+      "name": "threeBoxClusterFGHErasure",
+      "byte_identical": true
+    },
+    {
+      "name": "threeBoxClusterDecoder_channel_identity",
+      "byte_identical": true
+    },
+    {
+      "name": "threeBoxClusterDecoder_reference_recovery",
+      "byte_identical": false
+    }
+  ],
+  "pins_exact": 37,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "f16d2caeca0e113599ac92d3b872da083a79c9d6cd0af5189da36f927b1c1e0d",
+      "raw_sha256": "afd788b51e665a6d9580b47df1cd02c0a5a098191327cc3e00a39d6345d4c42d"
+    },
+    {
+      "attempt": 2,
+      "exit": 1,
+      "source_sha256": "6dc19e560f689fec4524f466affc5a6b84f4993f7c316f5a173592fde91721c7",
+      "raw_sha256": "3889052822e2635bc8d69a189246c26beb328c0c40ef379af98a61efaae98036"
+    },
+    {
+      "attempt": 3,
+      "exit": 1,
+      "source_sha256": "6bf7937234e6052871b2265a69c6855c165cb102962aa3ca4bef175e65db6187",
+      "raw_sha256": "6472936f2320dd76126c0e2b78a10d12205053de7972fe9e64c1efe47b873207"
+    },
+    {
+      "attempt": 4,
+      "exit": 1,
+      "source_sha256": "f841c78e595590fff753717229ec94a944f5f779189de2f724cec280d2f685e6",
+      "raw_sha256": "71aa1385d60211c9457a66d7b6a21182382502b77a88b4131f14d8e33781cee7"
+    },
+    {
+      "attempt": 5,
+      "exit": 0,
+      "source_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "raw_sha256": "de79949bcc90e7d86e5d3edfb7905625e77851ca8a0bb65138b36a6fe25a4170"
+    }
+  ],
+  "axiom_reports": [
+    {
+      "name": "threeBoxClusterEncodingChannel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "threeBoxClusterFGHErasure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "threeBoxClusterDecoder_channel_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "threeBoxClusterDecoder_reference_recovery",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "own_final_diagnostics": [],
+  "grade": "Parent independent source/delta and retained author targeted build evidence review, not independent clean replay or external kernel acceptance.",
+  "findings": [
+    "Metadata reference header byte-identical flag must be false; author notified."
+  ],
+  "finding_resolution": "Author corrected header parser to declaration-body delimiter; exact reference and MES header flags false, other three true. Verified before commit GO.",
+  "preservation_sha256": "21bf31b391ba430b13a83261e02595bb2b58cc1a67b580b6dcbc43e88a5ba178"
+}
