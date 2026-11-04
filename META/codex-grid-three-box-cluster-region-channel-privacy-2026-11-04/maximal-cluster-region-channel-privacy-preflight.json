@@ -1,0 +1,235 @@
+{
+  "utc": "2026-11-04T14:28:02.067814+00:00",
+  "reviewer": "Codex /root/maximal_cut",
+  "grade": "Bounded independent source/math/API feasibility; no implementation, proof-check, compilation, claim or integration.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+  "observed_head": "21f299c45613c34601ee89844eca5fbc8026f962",
+  "required_dependency_source": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+  "verdict": "Recommend a small two-theorem channel interface; do not add a third Boolean trichotomy wrapper. The replacement identity is useful all-mixed privacy content. A second actual measureDiscard channel identity earns classical-label recovery on intermediate regions.",
+  "candidate_path": "PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean",
+  "minimal_imports": [
+    "PhysProof.Targets.GridThreeBoxClusterRegionDephasing",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentRegionReadout"
+  ],
+  "import_note": "RegionDephasing does not currently import CoherentRegionReadout or FiniteQuantumPOVMDecoding. Add the former for the second export. ensembleMean_const is public in the latter at641 but its six-line argument can instead be adapted privately to avoid an unrelated import.",
+  "notation": {
+    "N_A": "existing threeBoxClusterRegionNoise A",
+    "E(A)": "F in A and G in A and(H in A or K in A)",
+    "C(A)": "F in A or G in A or(H in A and K in A)",
+    "sigma_p": "actual reducedMState threeBoxClusterCoherentPlus norm1 A",
+    "sigma_m": "actual reducedMState threeBoxClusterCoherentMinus norm1 A",
+    "Delta": "existing FiniteQuantumRecordNondisturbance.basisChannel"
+  },
+  "proposed_exports": [
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterRegionNoise_replacement_iff",
+      "type_outline": "(A : Finset (Vertex 3)) (sigma : MState (RegionConfiguration 2 A)) : N_A = CPTPMap.replacement sigma iff (not C(A) and sigma = sigma_p(A))",
+      "content": "Identifies exactly both the private regions and the unique actual replacement output, as bundled CPTP equality on all mixed inputs. An existential replacement characterization is an immediate corollary, not a separate export."
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterCoherentRegionReadout_channel",
+      "type_outline": "(A : Finset (Vertex 3)) (hC : C(A)) (hnotE : not E(A)) : (threeBoxClusterCoherentRegionReadout A hC).measureDiscard composed with N_A = basisChannel",
+      "content": "The already constructed regional POVM recovers the entire dephased logical density matrix for every mixed input on intermediate regions. This is an earned channel-level classical-bit readout, not merely two basis-state success probabilities."
+    }
+  ],
+  "proof_routes": [
+    {
+      "export": "replacement iff",
+      "steps": [
+        "Sufficiency: not C implies not E and actual p/m regional matrices agree by coherent classification (or CodePrivacy at0,1). Convert to equality of normalized MStates, use RegionNoise_measure_prepare and collapse constant ensemble using probability normalization; compare with replacement_apply by CPTPMap.funext.",
+        "Necessity can avoid repeating encoder/spectral bridges: a replacement channel composed with any CPTP map is itself (funext+replacement_apply). Thus N_A=replacement sigma implies N_A composed Delta=N_A and existing factorization iff gives not E.",
+        "Evaluate the earned measure_prepare formula on two actual basis inputs. Their explicit basisPOVM distributions give outputs sigma_p and sigma_m; both equal sigma. Coherent classification yields not C, and the first equality identifies sigma.",
+        "Only two Fin2 basis-probability simplifications and normalized ensemble algebra are new. No ambient configuration calculation or new generic complete-positivity lemma."
+      ]
+    },
+    {
+      "export": "classical-readout channel",
+      "steps": [
+        "Use CPTPMap.funext at arbitrary MState rho, rewrite N_A rho by the existing not-E measure_prepare theorem.",
+        "POVM.measureDiscard_apply gives MState.ofClassical of actual output probabilities. measure_mean_apply expresses those probabilities as a weighted two-term sum.",
+        "threeBoxClusterCoherentRegionReadout_perfect provides all four deterministic Born probabilities for sigma_p/sigma_m. Therefore output distribution is basisPOVM.measure rho.",
+        "Show MState.ofClassical(basisPOVM.measure rho)=basisChannel rho by the actual finite2 basis probability and dephase matrix formulas. Those helpers are private in RegionDephasing, so restate only their short attributed finite-entry proofs; no hidden private-name access.",
+        "The C and not E hypotheses explicitly select intermediate regions. Claiming this same POVM identity on all C regions would require a further cross-term argument; not part of this bounded proposal."
+      ]
+    }
+  ],
+  "actual_api_anchors": [
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "lines": [
+        83,
+        87,
+        100,
+        286,
+        297
+      ],
+      "meaning": "Actual CPTP action/extensionality/composition; genuine replacement construction via product and trace; replacement_apply."
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+      "lines": [
+        66,
+        124,
+        137,
+        252
+      ],
+      "meaning": "Actual N_A, normalized all-mixed measure_prepare, exact dephasing iff, arbitrary-reference separability."
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "lines": [
+        75,
+        100
+      ],
+      "meaning": "All-complex scaled fixed-marginal identity and exact private-region criterion."
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "lines": [
+        165
+      ],
+      "meaning": "Actual coherent reduced matrices differ iff C(A)."
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "lines": [
+        163,
+        295
+      ],
+      "meaning": "Constructed binary regional POVM and all four actual perfect Born laws."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "lines": [
+        303,
+        307,
+        313
+      ],
+      "meaning": "Born trace, normalized ensembleMean matrix, and measurement of an ensemble mean."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "lines": [
+        641
+      ],
+      "meaning": "Public ensembleMean_const is proved, but currently outside minimal source import closure."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "lines": [
+        153,
+        156
+      ],
+      "meaning": "Actual CPTP measureDiscard and normalized classical-output action."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "lines": [
+        318,
+        319,
+        321,
+        343
+      ],
+      "meaning": "Actual computational basis states/POVM and perfect basis outcomes."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "lines": [
+        286,
+        291
+      ],
+      "meaning": "Actual basisChannel and concrete nontrivial coherence erasure."
+    }
+  ],
+  "nonredundancy_and_limits": [
+    "CodePrivacy proves scaled vector marginal equality, not bundled all-mixed replacement equality or unique output identification. First export is a useful channel interface.",
+    "RegionDephasing already gives exact phase loss and separability outside E; do not export a redundant theorem merely conjoining those statements with the new replacement iff.",
+    "Existing CoherentRegionReadout perfect laws are basis-pair laws. Second export combines them with actual mixed-state regional dynamics and yields a genuine all-input channel identity.",
+    "Regimes are already disjoint/exhaustive because E implies C: private notC; classical-only C and notE; recoverable E. Existing actual decoder handles the third case. This can be explained in prose and controls without a third tautological theorem.",
+    "Intermediate output states may have offdiagonal regional computational entries (e.g. HK Bell labels). Logical dephasing is not regional computational dephasing.",
+    "Replacement output must be the actual marginal sigma_p, not an invented arbitrary maximally mixed regional state. Spectator sites remain fixed.",
+    "Do not call intermediate maps identity, isometries, injective on all MStates, or claim quantum/classical capacity results. They preserve the computational distribution and erase logical phase.",
+    "No independent general privacy-to-recovery principle or generic QEC theorem is being proposed."
+  ],
+  "controls": [
+    "Both six-site maximal private regions: actual all-mixed N equals replacement by its actual marginal, even on nonempty regions.",
+    "Singleton F: N is not any replacement channel; actual computational basis inputs have distinct outputs and the constructed readout returns their diagonal logical labels.",
+    "HK: intermediate case with distinct coherent marginals; same all-mixed diagonal-readout identity, without claiming output matrices are computationally diagonal.",
+    "FGH: actual decoder channel identity and failure of dephasing factorization from existing results; separate from intermediate case. A full-rank xState(1/2) readout on singleton F can instantiate the second theorem and yield zState0 via basisChannel_xState."
+  ],
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+      "sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+      "bytes": 16208
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "bytes": 9281
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "bytes": 14727
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+      "bytes": 20871
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "bytes": 11157
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "bytes": 11207
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3",
+      "bytes": 21250
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "bytes": 16325
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+      "bytes": 35642
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "sha256": "d74f76c243e4b588036c1ac4aebb5818284b87c2bdb22042c96fec1adf7ac266",
+      "bytes": 52926
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "bytes": 36568
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad",
+      "bytes": 7748
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf",
+      "bytes": 12924
+    }
+  ],
+  "actions": {
+    "repository_writes": false,
+    "builds": false,
+    "claims_or_mailbox": false,
+    "private_receipt_only": true
+  }
+}

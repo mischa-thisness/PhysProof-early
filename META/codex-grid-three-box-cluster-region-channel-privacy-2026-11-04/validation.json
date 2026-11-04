@@ -1,0 +1,151 @@
+{
+  "source": "PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean",
+  "source_sha256": "e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166",
+  "line_count": 224,
+  "definitions": 0,
+  "theorems": 2,
+  "controls": 4,
+  "exports": [
+    {
+      "name": "threeBoxClusterRegionNoise_replacement_iff",
+      "kind": "theorem",
+      "initial_header_sha256": "bb9d5c398fc7770351e92565ac7e4c4cba12422053a0576b1237950469f555a0",
+      "final_header_sha256": "bb9d5c398fc7770351e92565ac7e4c4cba12422053a0576b1237950469f555a0",
+      "header_byte_identical": true,
+      "complete_declaration_all_attempts_byte_identical": true,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterCoherentRegionReadout_channel",
+      "kind": "theorem",
+      "initial_header_sha256": "2f2ca734fba0636830ea008a11454258a7c8e15fe22c1da13a27ef0ad1b531ca",
+      "final_header_sha256": "2f2ca734fba0636830ea008a11454258a7c8e15fe22c1da13a27ef0ad1b531ca",
+      "header_byte_identical": true,
+      "complete_declaration_all_attempts_byte_identical": true,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "source_sha256": "11f937fb51ea6259fb41a76c39fcb50d6d8d2cec4550d7701bdaf38ed932786d",
+      "raw_sha256": "94fce9ccef50c4632bbf616a1f05f7ecb95bff5746b4758959d62dc47f71ff91",
+      "raw_bytes": 2440023,
+      "own_error_count": 4,
+      "own_warning_count": 3,
+      "own_diagnostics": [
+        "error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:54:65: unsolved goals",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:70:47: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:71:6: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:71:33: This simp argument is unused:",
+        "error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:182:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:198:27: unsolved goals",
+        "error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:213:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_channel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ],
+      "own_compiler_invocation": true,
+      "own_time": "36s",
+      "jobs": 18442,
+      "axiom_reports": {
+        "threeBoxClusterRegionNoise_replacement_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterCoherentRegionReadout_channel": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "grade": "FAILED: three helper/control root errors including default-budget timeout plus propagated readout guard; replacement guard alone passed."
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "source_sha256": "fab2598122fadef456cf4d45db4149974916f5802151c05ee63f47ae9332f580",
+      "raw_sha256": "4cbad1d567d180c522693e1ffa6a4d009f979690cd31995b3c25fac2eaf9d01a",
+      "raw_bytes": 2438347,
+      "own_error_count": 0,
+      "own_warning_count": 6,
+      "own_diagnostics": [
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:193:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:200:28: Unused tactic linter: `<;>` can be removed.",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:200:32: Unused tactic linter: `ring` is never executed.",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:204:12: Unused tactic linter: `<;>` can be replaced with `;`.",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:200:32: this tactic is never executed",
+        "warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:204:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "own_compiler_invocation": true,
+      "own_time": "5.5s",
+      "jobs": 18442,
+      "axiom_reports": {
+        "threeBoxClusterRegionNoise_replacement_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterCoherentRegionReadout_channel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "grade": "PASS whole package including four controls; six own warning lines retained."
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "source_sha256": "e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166",
+      "raw_sha256": "b3ed6d938c256c6f22701f616d9fb5540f55104b3b3d2361c794a1164eca1ede",
+      "raw_bytes": 2437677,
+      "own_error_count": 0,
+      "own_warning_count": 0,
+      "own_diagnostics": [],
+      "own_compiler_invocation": true,
+      "own_time": "4.4s",
+      "jobs": 18442,
+      "axiom_reports": {
+        "threeBoxClusterRegionNoise_replacement_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterCoherentRegionReadout_channel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "grade": "PASS whole package, zero owned diagnostics."
+    }
+  ],
+  "exit_sequence": [
+    1,
+    0,
+    0
+  ],
+  "final": {
+    "checks": 2,
+    "guards": 2,
+    "explicit_axiom_reports": 2,
+    "own_errors": 0,
+    "own_warnings": 0,
+    "jobs": 18442,
+    "own_time": "4.4s"
+  },
+  "pins": {
+    "manuals": 12,
+    "dependencies": 25,
+    "protected_inputs": 6,
+    "all_unchanged": true
+  },
+  "budget_overrides": false,
+  "new_admissions_or_axioms": false,
+  "limits": "Author targeted private-seeded incremental wrapper compilation. Inherited dependency warnings and cached diagnostics retained verbatim and are not owned-leaf diagnostics. No independent clean replay, external kernel replay, canonical integration or publication."
+}

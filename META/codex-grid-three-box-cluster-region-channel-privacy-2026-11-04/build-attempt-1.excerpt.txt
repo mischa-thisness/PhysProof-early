@@ -1,0 +1,58 @@
+✖ [18441/18442] Building PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy (36s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.setup.json --json
+error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:54:65: unsolved goals
+ρ : MState (Fin 2)
+i j : Fin 2
+⊢ (if i = j then ρ.m i i else 0) = if i = j then ρ.m i j else 0
+warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:70:47: This simp argument is unused:
+  MState.coe_ofClassical
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [basisState, records, ← MState.mat_M, HermitianMat.diagonal_mat, Matrix.diagonal,
+    ProbDistribution.constant_eq, -HermitianMat.mat_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:71:6: This simp argument is unused:
+  HermitianMat.diagonal_mat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [basisState, records, ← MState.mat_M, MState.coe_ofClassical, Matrix.diagonal,
+    ProbDistribution.constant_eq, -HermitianMat.mat_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:71:33: This simp argument is unused:
+  Matrix.diagonal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [basisState, records, ← MState.mat_M, MState.coe_ofClassical, HermitianMat.diagonal_mat,
+    ProbDistribution.constant_eq, -HermitianMat.mat_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:182:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:198:27: unsolved goals
+hm : ((xState ⟨1 / 2, ⋯⟩).U_conj Qubit.S).m = !![1 / 2, -Complex.I / 4; Complex.I / 4, 1 / 2]
+⊢ 1 / 4 - -Complex.I / 4 * (Complex.I / 4) = 3 / 16
+info: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:210:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_replacement_iff (A : Finset (Vertex 3))
+  (σ : MState (RegionConfiguration 2 A)) :
+  threeBoxClusterRegionNoise A = CPTPMap.replacement σ ↔
+    ¬((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A) ∧ σ = reducedMState threeBoxClusterCoherentPlus ⋯ A
+info: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:211:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_channel (A : Finset (Vertex 3))
+  (hC : (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A)
+  (hnotE : ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))) :
+  (threeBoxClusterCoherentRegionReadout A hC).measureDiscard∘ₘthreeBoxClusterRegionNoise A = basisChannel
+error: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:213:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_channel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:214:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_replacement_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean:215:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_channel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+✔ [18442/18442] Ran PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy:irArts
+Some required targets logged failures:
+- PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy
+error: build failed

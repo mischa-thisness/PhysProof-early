@@ -1,0 +1,398 @@
+{
+  "reviewer": "Codex /root/loop_review",
+  "reviewed_utc": "2026-11-04T14:44:07.586380+00:00",
+  "result": "PASS",
+  "findings": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04",
+  "base": "21f299c45613c34601ee89844eca5fbc8026f962",
+  "source": {
+    "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04/PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean",
+    "sha256": "e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166",
+    "bytes": 10420,
+    "lines": 224,
+    "exact_final_snapshot": true,
+    "initial_snapshot_equals_source_initial": true
+  },
+  "review_coverage": "Read all 224 final source lines, complete attempt1-to2 and2-to3 changes, and supporting actual CPTP funext/replacement, POVM measureDiscard/measure_mean_apply, basisChannel, RegionDephasing and CoherentRegionReadout/Classification APIs. Initial216-line source is covered by complete final source plus complete deltas.",
+  "math_scope": [
+    "Actual regional encoded CPTP noise equals replacement sigma iff not C(A), with sigma necessarily the actual coherent-plus marginal. No arbitrary replacement state or privacy premise is assumed.",
+    "On C(A) and not E(A), the actual constructed coherent-label POVM measureDiscard composed with actual noise equals logical computational-basis dephasing as bundled CPTP channels for all mixed states.",
+    "Necessity uses actual dephasing iff to earn not E, then actual basis outputs and coherent reduced-density classification; sufficiency earns constant ensemble from normalized Born weights.",
+    "Finite region and logical Fin 2 make channels and state controls nonvacuous. No capacity, generic recovery, reference-system extension, elementary circuit-depth, or regional computational diagonality claim."
+  ],
+  "controls": [
+    "Both maximal private six-site complements are replacement channels.",
+    "Singleton F and HK have exact dephased logical readout and distinct basis outputs.",
+    "FGH has full mixed recovery and cannot factor through dephasing.",
+    "Actual S-conjugated xState with imaginary off-diagonal -i/4 and determinant3/16 maps through F readout to zState0."
+  ],
+  "preservation": {
+    "public_declarations_including_bodies_byte_identical": true,
+    "public_count": 2,
+    "no_public_definitions": true,
+    "four_control_headers_same_modulo_whitespace": true,
+    "control4_header_whitespace_wrap_only": true,
+    "control_proof_elaboration_changed": true,
+    "private_delta": "Explicit i=j split for classical_basis_measure; unused simp cleanup; controls add explicit channel association and determinant normalization; final cleanup only formatting and redundant tactic removal."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "11f937fb51ea6259fb41a76c39fcb50d6d8d2cec4550d7701bdaf38ed932786d",
+      "raw_sha256": "94fce9ccef50c4632bbf616a1f05f7ecb95bff5746b4758959d62dc47f71ff91",
+      "raw_bytes": 2440023,
+      "exit": 1,
+      "dual_exits_match": true,
+      "own_error_lines": 4,
+      "own_warning_lines": 3,
+      "receipt_sha256": "49d03b19aa0a803275758cf2df245cf643db0ec9c7ed5b4bd8fe627533817042"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "fab2598122fadef456cf4d45db4149974916f5802151c05ee63f47ae9332f580",
+      "raw_sha256": "4cbad1d567d180c522693e1ffa6a4d009f979690cd31995b3c25fac2eaf9d01a",
+      "raw_bytes": 2438347,
+      "exit": 0,
+      "dual_exits_match": true,
+      "own_error_lines": 0,
+      "own_warning_lines": 6,
+      "receipt_sha256": "0fa5bc9c025ecf040bc77602cde5d4e7bed7e93f97b547c51cc415c0e6405566"
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166",
+      "raw_sha256": "b3ed6d938c256c6f22701f616d9fb5540f55104b3b3d2361c794a1164eca1ede",
+      "raw_bytes": 2437677,
+      "exit": 0,
+      "dual_exits_match": true,
+      "own_error_lines": 0,
+      "own_warning_lines": 0,
+      "receipt_sha256": "d98b90e36043b5cb5a4bb8c542bf0943398c0d9998e58007431c22de639612b9"
+    }
+  ],
+  "attempt_boundary": "Attempt1 failed with three root errors (including default-heartbeat control elaboration) and one propagated sorryAx guard failure, plus three warnings. Attempt2 whole-package passed with six own warning-prefixed lines (including duplicated linter diagnostics). Attempt3 whole-package passed with zero own warnings/errors. No earlier failed attempt is upgraded.",
+  "final_validation": {
+    "raw_log_sha256": "b3ed6d938c256c6f22701f616d9fb5540f55104b3b3d2361c794a1164eca1ede",
+    "raw_bytes": 2437677,
+    "actual_dual_exit": 0,
+    "jobs": 18442,
+    "own_leaf_seconds": 4.4,
+    "checks": 2,
+    "pure_guards": 2,
+    "complete_standard_axiom_reports": 2,
+    "own_diagnostics": 0,
+    "default_heartbeats": 500000,
+    "source_budget_overrides": false,
+    "actual_own_compiler_path_observed": true,
+    "worker_identity_and_no_emit_recorded": true,
+    "session_id": "unset"
+  },
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "match": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "match": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "match": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "match": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "match": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "match": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "match": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "match": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "match": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "match": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "match": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "kind": "dependencies",
+      "observed_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "kind": "dependencies",
+      "observed_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "kind": "dependencies",
+      "observed_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "kind": "dependencies",
+      "observed_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "kind": "dependencies",
+      "observed_sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "kind": "dependencies",
+      "observed_sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3",
+      "kind": "dependencies",
+      "observed_sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "kind": "dependencies",
+      "observed_sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+      "kind": "dependencies",
+      "observed_sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d",
+      "kind": "dependencies",
+      "observed_sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "kind": "dependencies",
+      "observed_sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6",
+      "kind": "dependencies",
+      "observed_sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad",
+      "kind": "dependencies",
+      "observed_sha256": "3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "kind": "dependencies",
+      "observed_sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "kind": "dependencies",
+      "observed_sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "kind": "dependencies",
+      "observed_sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf",
+      "kind": "dependencies",
+      "observed_sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf",
+      "match": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "kind": "dependencies",
+      "observed_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "match": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "kind": "dependencies",
+      "observed_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+      "kind": "dependencies",
+      "observed_sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "kind": "dependencies",
+      "observed_sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+      "sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+      "kind": "dependencies",
+      "observed_sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+      "kind": "dependencies",
+      "observed_sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "kind": "dependencies",
+      "observed_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e",
+      "kind": "dependencies",
+      "observed_sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e",
+      "match": true
+    }
+  ],
+  "protected_inputs": [
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "exact_base": true
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sha256": "c08390f5ab8c1620161e21f3a1507873bbd73ca3043c104718efa0afa5200c20",
+      "exact_base": true
+    },
+    {
+      "path": "PhysProof.lean",
+      "sha256": "d286fbc99e3934e14a78ae10f8fa1e4e88be773662e9913028e81f1d86062292",
+      "exact_base": true
+    },
+    {
+      "path": ".sorry-db",
+      "sha256": "0cc89a4a21c377a60caad2f6e6372bde1d7ee7acd4cd3c40658b80137537a9fd",
+      "exact_base": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "exact_base": true
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "exact_base": true
+    }
+  ],
+  "reading_basis": "The same twelve manuals were fully read earlier in this continuous collaboration and all hashes revalidated here; no new full-reread or transcript-verification claim.",
+  "grade": "Independent mathematical/source/delta/API review plus observed source-bound author targeted incremental wrapper build. No independent replay, full-root integration, external-kernel check, submission or publication certification.",
+  "review_actions": "Read-only in repository and dependencies; no builds, tests, mailbox, registry or lifecycle action. This receipt is the only private output."
+}

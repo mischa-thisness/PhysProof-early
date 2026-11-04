@@ -1,0 +1,97 @@
+{
+  "lossless_artifacts": [
+    {
+      "raw_name": "build-attempt-1.log",
+      "gzip_name": "build-attempt-1.log.gz",
+      "raw_sha256": "94fce9ccef50c4632bbf616a1f05f7ecb95bff5746b4758959d62dc47f71ff91",
+      "raw_bytes": 2440023,
+      "gzip_sha256": "b91e834c66bd62c10afe4148f8ce96fa82e9838181f5ac41366310298acb0f66",
+      "gzip_bytes": 224670,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "raw_name": "wrapper-attempt-1.log",
+      "gzip_name": "wrapper-attempt-1.log.gz",
+      "raw_sha256": "94fce9ccef50c4632bbf616a1f05f7ecb95bff5746b4758959d62dc47f71ff91",
+      "raw_bytes": 2440023,
+      "gzip_sha256": "b91e834c66bd62c10afe4148f8ce96fa82e9838181f5ac41366310298acb0f66",
+      "gzip_bytes": 224670,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "raw_name": "build-attempt-2.log",
+      "gzip_name": "build-attempt-2.log.gz",
+      "raw_sha256": "4cbad1d567d180c522693e1ffa6a4d009f979690cd31995b3c25fac2eaf9d01a",
+      "raw_bytes": 2438347,
+      "gzip_sha256": "f166a07e2105ef34694e40c6153d24d2f0da8177b6fccf0bad3101245fe13334",
+      "gzip_bytes": 224487,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "raw_name": "wrapper-attempt-2.log",
+      "gzip_name": "wrapper-attempt-2.log.gz",
+      "raw_sha256": "4cbad1d567d180c522693e1ffa6a4d009f979690cd31995b3c25fac2eaf9d01a",
+      "raw_bytes": 2438347,
+      "gzip_sha256": "f166a07e2105ef34694e40c6153d24d2f0da8177b6fccf0bad3101245fe13334",
+      "gzip_bytes": 224487,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "raw_name": "build-attempt-3.log",
+      "gzip_name": "build-attempt-3.log.gz",
+      "raw_sha256": "b3ed6d938c256c6f22701f616d9fb5540f55104b3b3d2361c794a1164eca1ede",
+      "raw_bytes": 2437677,
+      "gzip_sha256": "398cb7352b84633d0ed34df039117f2bd7470249b371cb8d9b9da90ebc4e715b",
+      "gzip_bytes": 223983,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "raw_name": "wrapper-attempt-3.log",
+      "gzip_name": "wrapper-attempt-3.log.gz",
+      "raw_sha256": "b3ed6d938c256c6f22701f616d9fb5540f55104b3b3d2361c794a1164eca1ede",
+      "raw_bytes": 2437677,
+      "gzip_sha256": "398cb7352b84633d0ed34df039117f2bd7470249b371cb8d9b9da90ebc4e715b",
+      "gzip_bytes": 223983,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "raw_name": "source-attempt-1-to-2.diff",
+      "gzip_name": "source-attempt-1-to-2.diff.gz",
+      "raw_sha256": "ca424d8a462ff6d5f5687191953aa7da4c626c8f96a37a8ab25f055dccbf91d9",
+      "raw_bytes": 2974,
+      "gzip_sha256": "5ffc650fdda57f4f75d3c6bc8d4976dbd44b5da5ef471269119bf32fb346d355",
+      "gzip_bytes": 1133,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 4
+    },
+    {
+      "raw_name": "source-attempt-2-to-3.diff",
+      "gzip_name": "source-attempt-2-to-3.diff.gz",
+      "raw_sha256": "cf04a916c7728e96052a5e2f3c0289a6fcbf5651871faaa8db848ef77e00a179",
+      "raw_bytes": 1117,
+      "gzip_sha256": "691fdea8fdfb91c2fea93feca248649235c7c0a511aede2cb24d6d16e1b26677",
+      "gzip_bytes": 532,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 0
+    },
+    {
+      "raw_name": "source-attempt-1-to-3.diff",
+      "gzip_name": "source-attempt-1-to-3.diff.gz",
+      "raw_sha256": "09d11d51e1043450f6b357280e2384629ccb8d36a037392c56fd121bdcae9873",
+      "raw_bytes": 3539,
+      "gzip_sha256": "3ad8f4f2c1fdd94dfbc6d79e9eeff22a3cb9852cf948c4b9dfa1b107cf74a593",
+      "gzip_bytes": 1255,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 4
+    }
+  ],
+  "plain_logs_retained_until_review": true,
+  "excerpts": "Human-readable own-leaf excerpts strip trailing whitespace; raw streams are preserved exactly by gzip roundtrip.",
+  "final_storage": "Plain raw logs and diffs removed only after exact gzip roundtrip and all three final reviews. Uncompressed snapshots, exits and readable excerpts remain."
+}
