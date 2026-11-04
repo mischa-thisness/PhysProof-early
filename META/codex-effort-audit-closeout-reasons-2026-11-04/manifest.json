@@ -248,7 +248,22 @@
       "path": "META/codex-effort-audit-closeout-reasons-2026-11-04/validation.json",
       "sha256": "1258ffc15bd8214b50f9f731fe4a8c2a3961d0a3252976f44eb39d913ed9cac7",
       "bytes": 1665
+    },
+    {
+      "path": "Makefile",
+      "sha256": "434173f9735c8011ba6319aa74371ad74903df9b682ac0c353ec152561219468",
+      "bytes": 96599
+    },
+    {
+      "path": "scripts/end-session.sh",
+      "sha256": "abdb5217cb7375a60d8d875fb81ca043b2e01ca2c102c64ffe4362eaa170719a",
+      "bytes": 110466
+    },
+    {
+      "path": "tests/test-effort-audit-closeout.py",
+      "sha256": "4603dde8fa3f653e0860805282fbbc193348404d67018188ad0586570516ac0f",
+      "bytes": 12798
     }
   ],
-  "exclusion": "Only this manifest itself. Exact raw logs and diffs resolve through storage.json; source snapshots remain plain."
+  "exclusion": "Only this manifest itself, across all owned source and META paths. Exact raw logs and diffs resolve through storage.json; source snapshots remain plain."
 }
