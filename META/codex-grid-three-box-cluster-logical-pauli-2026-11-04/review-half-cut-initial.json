@@ -1,0 +1,134 @@
+{
+  "reviewer": "codex /root/half_cut",
+  "result": "PASS",
+  "stage": "complete initial source-only review",
+  "source": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-pauli-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+  "reviewed_snapshot": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-pauli-2026-11-04/META/codex-grid-three-box-cluster-logical-pauli-2026-11-04/source-attempt-1.target.lean.txt",
+  "source_sha256": "3a98d4e067d9272263434099295e16bd171698677625247744f8012587e48809",
+  "lines": 229,
+  "ending_live_source_sha256": "3a98d4e067d9272263434099295e16bd171698677625247744f8012587e48809",
+  "findings": [],
+  "reviewed": [
+    "All 229 initial lines including private coordinate map, full local unitary, basis/exterior bridge, three public exports and four complete inline controls.",
+    "Actual Qubit X tensor (X tensor Z) is unitary on the full eight-dimensional local space and reindexUnitary earns the correct F/G/H coordinate transport.",
+    "Actual basis transitions 0\u21922,1\u2192\u22123,2\u21920,3\u2192\u22121 preserve all exterior coordinates, hence the true global local-gate action rather than only a compressed expectation.",
+    "Actual coherent branch expansions give p\u2194m; linearity and the accepted singleton phase theorem yield X/Z action for all complex coefficients, without a normalization restriction.",
+    "For any SupportedOn T A with both exact column actions, original \u03a9 and \u039e become actual eigenvectors +1/\u22121; their genuine norm1 and existing arbitrary-complex \u22642-site energy equality yield contradiction when card A\u22642. No Hermiticity/unitarity assumption on competitor or adjacency restriction is hidden.",
+    "Controls earn both exact exchanged columns, wrong phase when Z_H is omitted, one-site nontrivial Z, and code-span anticommutation.",
+    "Support lower bound is a support-localization statement, not minimal elementary gate arity/depth: the constructed representative itself is a tensor product of onsite Paulis. No quantum-distance-three or general code-distance theorem is asserted."
+  ],
+  "counts": {
+    "public_definitions": 1,
+    "public_theorems": 2,
+    "controls": 4,
+    "checks": 3,
+    "guards": 3,
+    "axiom_prints": 3
+  },
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+      "sha256": "589ad79cb355e1386f5e80d167ea4e25eb80b8b58457eed03547d66316c8a39f"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGate.lean",
+      "sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalOperator.lean",
+      "sha256": "3cecbabdfc45332ba7be11cf9a1042dcdcde7013769927cb36720d351158ea89"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    }
+  ],
+  "pin_count": 24,
+  "manual_reading_grade": "12 previously fully read routed manuals revalidated; no fresh full reread claim.",
+  "reviewer_builds": 0,
+  "repository_writes": 0,
+  "limits": [
+    "Source review only; no author build outcome bound in this initial receipt.",
+    "No independent clean replay, integration or publication."
+  ]
+}

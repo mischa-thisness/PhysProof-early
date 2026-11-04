@@ -1,0 +1,145 @@
+{
+  "utc": "2026-11-04T12:50:38.477379+00:00",
+  "task": "read-only physical logical-Pauli feasibility",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04",
+  "head": "db43589cba5bfc5e08ab95173e3b4dd879c59c75",
+  "clean_before_and_after": true,
+  "grade": "Source-led mathematical preflight and exact Gaussian-integer finite algebra; no new Lean source, build or theorem validation.",
+  "coordinate_order": [
+    "F=(1,2)",
+    "G=(1,1)",
+    "H=(0,1)",
+    "K=(0,0)"
+  ],
+  "actual_columns": "p=(b0000+b0011)/sqrt2, m=(b1100-b1111)/sqrt2; all other sites basis0.",
+  "checks": {
+    "Z_F_p": true,
+    "Z_F_m": true,
+    "Z_G_p": true,
+    "Z_G_m": true,
+    "X_HX_K_p": true,
+    "X_HX_K_m": true,
+    "X_FX_GZ_H_p": true,
+    "X_FX_GZ_H_m": true,
+    "X_FX_GZ_K_p": true,
+    "X_FX_GZ_K_m": true,
+    "bare_X_FX_G_not_logical_X": true
+  },
+  "four_active_site_pauli_scan": {
+    "words": 256,
+    "exact_positive_representatives": {
+      "X": [
+        "XXIZ",
+        "XXZI",
+        "XYXY",
+        "XYYX",
+        "YXXY",
+        "YXYX"
+      ],
+      "Z": [
+        "IIXX",
+        "IZII",
+        "IZZZ",
+        "ZIII",
+        "ZIZZ",
+        "ZZXX"
+      ]
+    },
+    "minimum_weights": {
+      "X": 3,
+      "Z": 1
+    },
+    "limit": "Sanity check of explicit Pauli words on four active sites, not a formal all-operator lower bound or general code-distance theorem."
+  },
+  "anchors": {
+    "coherent_pair": "GridThreeBoxClusterCoherentPair:22-41 actual local diagonal Z_F;153-181 actual p/m eigenvalues +/-1",
+    "coherent_readout": "GridThreeBoxClusterCoherentReadout:28-34 indicator E and Z;60-72 E=(I+Z)/2. It is a POVM effect, not X_F.",
+    "actual_encoder": "GridThreeBoxClusterMixedRecovery:24-48 columns p/m and explicit one-Kraus encoder; GridThreeBoxClusterDecoder:32-34 logical vector.",
+    "old_W": "GridThreeBoxClusterWitness:32-36 W=E20+E02;89-113 expectations +/-1/2 only. Wp=b2/sqrt2, not m; compression E^*WE=X/2 with nonzero leakage.",
+    "sparse_Q": "GridThreeBoxClusterReadout:36-39 Q=E20+E02-E31-E13; Q matches X_FX_GZ_H on occupied code but vanishes on other four local patterns, so not global unitary. Existing public theorem at166 proves expectations, not an exact intertwining relation.",
+    "lower_bound": "GridThreeBoxClusterGapObstruction:121-132 every arbitrary-complex SupportedOn operator on <=2sites has equal actual Omega/Xi expectations. LogicalX would make these +1/-1; hence cardinality>=3.",
+    "existing_classifications": "GridThreeBoxClusterRegionClassification:126/160 original X-basis criterion/minimal triples; CoherentRegionClassification:165/206 logical Z-basis criterion/minimal regions.",
+    "unitary_transport": "GridBellGate:18 reindexUnitary; GridCircuitEntropy:18/24 LocalGate and actual apply; GridLocalOperator:91/108/121 liftLocal_one/mul/isHermitian; GridLocalSupport:54 mono and80 mul_union; Qubit.Basic:54/58/62 Z/X/Y and78/82 involutions."
+  },
+  "proposed_bounded_leaf": {
+    "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+    "minimal_dependency": "Reviewed mixed-recovery db43589cba5bfc5e08ab95173e3b4dd879c59c75 if tying directly to encoder; existing Decoder alone suffices for arbitrary logical vector actions. No RegionDecoder dependency or decoder Gram duplication.",
+    "public_surface": [
+      "One actual LocalGate X representative on FGH, reindexed from X tensor (X tensor Z), with genuine full local unitary proof. Existing PhaseGate supplies Z.",
+      "A theorem bundle for arbitrary alpha,beta in Complex: physicalX(alpha*p+beta*m)=beta*p+alpha*m and PhaseGate(alpha*p+beta*m)=alpha*p-beta*m. Equivalently explicit two-column matrix intertwining PE=E X and ZE=E Z; choose one surface to avoid duplicates.",
+      "A support lower-bound theorem: SupportedOn T A and T p=m and T m=p imply 3<=A.card, with no Hermiticity/unitarity assumption on T. Pair with actual X support card3 for achieved minimum."
+    ],
+    "controls": [
+      "phase omission X_FX_G fails to exchange p,m",
+      "old W fails exact action despite its +/-1/2 expectation",
+      "singleton phase already acts nontrivially on code",
+      "actual X and Z anticommute on the code or full physical spaces if cheaply earned"
+    ],
+    "proof_route": "Use four actual branch column actions, actual LocalGate/asMap linearity and genuine norm/orthogonality. For support lower bound rewrite original Omega/Xi as coherent +/- and contradict supported_energy_eq. Only local 8 basis coordinates and nine vertex identities; never enumerate512 configurations."
+  },
+  "minimum_support_and_distance_limits": [
+    "Logical X can attain support cardinality3 and no arbitrary operator supported on <=2sites can implement its exact code action.",
+    "Logical Z already has singleton representative; empty-supported operators are scalar identity, so singleton minimum can be proved by liftLocal empty scalar plus p/m orthogonality.",
+    "Thus generic quantum distance3 is false: there is an undetectable nontrivial single-site Z_F logical action. Conventional minimum nontrivial logical-Pauli distance would be1, but no repository code-distance definition was found in the bounded Quantum/Targets/quantumInfo search; do not export an untyped stabilizer-code-distance slogan.",
+    "FGH three-site original-pair distinction is X-basis access, not arbitrary one-site error correction. F alone exposes logical Z while lacking logical X; HK also realizes logical Z via X_HX_K.",
+    "The stronger exact supported-implementation criteria X iff F and G and(H orK), Z iff F orG or(H andK) follow by explicit representatives+support monotonicity and existing RDM criteria, but are a separate optional scope beyond the small leaf."
+  ],
+  "source_pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean",
+      "sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterWitness.lean",
+      "sha256": "98ff1a90591edde4db76c8ec8a017392ffb089185ce242e7ff602ddad13a511c"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "sha256": "3c28580fcad58d9cfd945bd581113c3ca5978f489d1989942c99c2aca097a4fd"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGate.lean",
+      "sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalOperator.lean",
+      "sha256": "3cecbabdfc45332ba7be11cf9a1042dcdcde7013769927cb36720d351158ea89"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e"
+    }
+  ]
+}

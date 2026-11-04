@@ -1,0 +1,106 @@
+{
+  "utc": "2026-11-04T13:02:30.197216+00:00",
+  "source_sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+  "lines": 235,
+  "full_initial_source_and_every_adjacent_delta_read": true,
+  "public_headers": [
+    {
+      "name": "threeBoxClusterLogicalXGate",
+      "byte_identical": true
+    },
+    {
+      "name": "threeBoxClusterLogicalPauli_action",
+      "byte_identical": true
+    },
+    {
+      "name": "threeBoxClusterLogicalX_support_lower_bound",
+      "byte_identical": true
+    }
+  ],
+  "public_bodies": "Unchanged in all source deltas; doc line-wrap only. Private local column evaluation/exterior gluing/basis expansion and omitted-Z control body repaired.",
+  "controls": 4,
+  "scope": "Actual full8D product of onsite X_F X_G Z_H; complex code-span X/Z action with cardinality3; arbitrary complex supported-operator minimum support3 for exact logicalX. Neither gate arity nor depth nor generic code-distance theorem.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "3a98d4e067d9272263434099295e16bd171698677625247744f8012587e48809",
+      "raw_sha256": "2a3dee7eb0450abb66a4d2a079bc9089a3889523bce4091ce987f747bce1cdbf",
+      "own_diagnostics": [
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:64:6: Tactic `rewrite` failed: motive is not type correct:",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:82:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:110:6: Failed to rewrite using equation theorems for `threeBoxClusterCoherentPlus`",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:125:2: 'change' tactic failed, pattern",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:129:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:194:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:224:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterLogicalPauli_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "exit": 1,
+      "source_sha256": "95b12e2cb75b21be6bfa24bc53d6e3ba9b373386208e3c104af65f1a7a023370",
+      "raw_sha256": "1902f21822f0898fcd7060f93d7ba8b3419af2b767f7b6454e86b0f2885b7257",
+      "own_diagnostics": [
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:63:70: unsolved goals",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:84:2: 'change' tactic failed, pattern",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:206:26: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:206:45: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:206:2: `simp [b, productGround, PiLp.single_apply, h23, Ne.symm h23] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:231:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterLogicalPauli_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 3,
+      "exit": 1,
+      "source_sha256": "f2176b222260262ad263bcbdb3a965bd9921ea682129d2c6720280a4e6a9ff0b",
+      "raw_sha256": "12b7fc2a3d946cb1e36dcad663532844d0e4f16a07cd09dce53e30d494110cd3",
+      "own_diagnostics": [
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:79:39: unsolved goals",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:102:29: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:102:71: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:103:6: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:103:15: This simp argument is unused:",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:233:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterLogicalPauli_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "exit": 0,
+      "source_sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "raw_sha256": "ef8a947a0aca814ab90f161dde1bdb750595d95332d683d4fdae537da24f2cb8",
+      "own_diagnostics": []
+    }
+  ],
+  "pins_including_protected_exact": 27,
+  "axioms": [
+    {
+      "name": "threeBoxClusterLogicalXGate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "threeBoxClusterLogicalPauli_action",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "threeBoxClusterLogicalX_support_lower_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "jobs": 18414,
+  "own_seconds": 5.1,
+  "grade": "Parent full-source/delta and retained author targeted incremental default-budget compilation review; no independent clean replay/external kernel or publication.",
+  "findings": []
+}

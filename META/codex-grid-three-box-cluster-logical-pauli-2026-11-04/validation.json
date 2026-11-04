@@ -1,0 +1,123 @@
+{
+  "task": "codex-grid-three-box-cluster-logical-pauli-2026-11-04",
+  "base": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
+  "source": {
+    "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+    "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+    "lines": 235
+  },
+  "exports": [
+    {
+      "name": "threeBoxClusterLogicalXGate",
+      "kind": "def",
+      "line": 53,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterLogicalPauli_action",
+      "kind": "theorem",
+      "line": 136,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterLogicalX_support_lower_bound",
+      "kind": "theorem",
+      "line": 169,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    }
+  ],
+  "controls": 4,
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "3a98d4e067d9272263434099295e16bd171698677625247744f8012587e48809",
+      "raw_sha256": "2a3dee7eb0450abb66a4d2a079bc9089a3889523bce4091ce987f747bce1cdbf",
+      "raw_bytes": 2359993,
+      "exit_code": 1,
+      "own_diagnostics": {
+        "error": 6,
+        "warning": 1
+      },
+      "status": "FAILED"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "95b12e2cb75b21be6bfa24bc53d6e3ba9b373386208e3c104af65f1a7a023370",
+      "raw_sha256": "1902f21822f0898fcd7060f93d7ba8b3419af2b767f7b6454e86b0f2885b7257",
+      "raw_bytes": 2409388,
+      "exit_code": 1,
+      "own_diagnostics": {
+        "error": 3,
+        "warning": 3
+      },
+      "status": "FAILED"
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "f2176b222260262ad263bcbdb3a965bd9921ea682129d2c6720280a4e6a9ff0b",
+      "raw_sha256": "12b7fc2a3d946cb1e36dcad663532844d0e4f16a07cd09dce53e30d494110cd3",
+      "raw_bytes": 2358251,
+      "exit_code": 1,
+      "own_diagnostics": {
+        "error": 2,
+        "warning": 4
+      },
+      "status": "FAILED"
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "raw_sha256": "ef8a947a0aca814ab90f161dde1bdb750595d95332d683d4fdae537da24f2cb8",
+      "raw_bytes": 2355285,
+      "exit_code": 0,
+      "own_diagnostics": {
+        "error": 0,
+        "warning": 0
+      },
+      "status": "PASS"
+    }
+  ],
+  "final": {
+    "attempt": 4,
+    "jobs": 18414,
+    "leaf_seconds": 5.1,
+    "exit_code": 0,
+    "checks": 3,
+    "guards": 3,
+    "explicit_axiom_reports": 3,
+    "complete_standard_trios": 3,
+    "own_diagnostics": {
+      "error": 0,
+      "warning": 0
+    },
+    "default_limits": true,
+    "normal_heartbeat_budget": 500000
+  },
+  "pins": 24,
+  "protected_inputs": 3,
+  "reviews_pending": false,
+  "grade": "Author targeted private-cache incremental wrapper compilation; independent source/observed-log reviews recorded separately. Not an independent clean replay, external kernel verification, canonical integration or publication.",
+  "final_reviews": [
+    {
+      "path": "review-parent.json",
+      "sha256": "ef0e70fee8a28dea2ce497d827b6c35425e69a20d1a91671fa9985da3adb35f4",
+      "verdict": "PASS"
+    },
+    {
+      "path": "review-half-cut.json",
+      "sha256": "792ece55fecfdf78595f4bb66627933086b2f6a737e3e4c07edfcbfabc08e5ba",
+      "verdict": "PASS"
+    },
+    {
+      "path": "review-loop.json",
+      "sha256": "9d797d36b53330e074e9c17b477dceb143310df440e4c41105f3be2f559ad70c",
+      "verdict": "PASS"
+    }
+  ]
+}

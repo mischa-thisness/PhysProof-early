@@ -1,0 +1,53 @@
+{
+  "publics": [
+    {
+      "name": "threeBoxClusterLogicalXGate",
+      "header_byte_identical": true,
+      "declaration_body_byte_identical": true,
+      "initial_header_sha256": "23f0122aef719125fe665d1343c1a400a4fea04d5afea8c51497b2ab9a94ce95",
+      "final_header_sha256": "23f0122aef719125fe665d1343c1a400a4fea04d5afea8c51497b2ab9a94ce95"
+    },
+    {
+      "name": "threeBoxClusterLogicalPauli_action",
+      "header_byte_identical": true,
+      "declaration_body_byte_identical": true,
+      "initial_header_sha256": "735c6af75c4cd1a8ce7b057dc25189c431ca7175cb244a102ce04ee5ebab8461",
+      "final_header_sha256": "735c6af75c4cd1a8ce7b057dc25189c431ca7175cb244a102ce04ee5ebab8461"
+    },
+    {
+      "name": "threeBoxClusterLogicalX_support_lower_bound",
+      "header_byte_identical": true,
+      "declaration_body_byte_identical": true,
+      "initial_header_sha256": "7d9580bcb14dc93d228c4708e07e43b8374659215c27850fa0c23b39953223c8",
+      "final_header_sha256": "7d9580bcb14dc93d228c4708e07e43b8374659215c27850fa0c23b39953223c8"
+    }
+  ],
+  "controls": [
+    {
+      "control": 1,
+      "header_byte_identical": true,
+      "initial_header_sha256": "a6d0b0cd29380d5e26fdd450678e979083dc3972acab0ab421c92d37ae46fd75",
+      "final_header_sha256": "a6d0b0cd29380d5e26fdd450678e979083dc3972acab0ab421c92d37ae46fd75"
+    },
+    {
+      "control": 2,
+      "header_byte_identical": true,
+      "initial_header_sha256": "63a1988c3131e290230d1b2b112623581a597a3aa68019bc5610e4b856a83641",
+      "final_header_sha256": "63a1988c3131e290230d1b2b112623581a597a3aa68019bc5610e4b856a83641"
+    },
+    {
+      "control": 3,
+      "header_byte_identical": true,
+      "initial_header_sha256": "02e7473697b3f896904e52461e18389bf04a97ac29ed3e7a289fd61fc9f3ddac",
+      "final_header_sha256": "02e7473697b3f896904e52461e18389bf04a97ac29ed3e7a289fd61fc9f3ddac"
+    },
+    {
+      "control": 4,
+      "header_byte_identical": true,
+      "initial_header_sha256": "8fe168e7743175cefd5b9da57208302c7e664512d2354f3858d854d35030421a",
+      "final_header_sha256": "8fe168e7743175cefd5b9da57208302c7e664512d2354f3858d854d35030421a"
+    }
+  ],
+  "parser": "Header ends at declaration := by or := followed by newline, excluding named-argument assignments. Public body ends at next top-level declaration/comment.",
+  "delta": "Only private coordinate/basis/gluing and abbreviation elaboration fixes, private normalization, omitted-Z control proof normalization and a doc line wrap. Public declarations including bodies and all four control headers are exact."
+}
