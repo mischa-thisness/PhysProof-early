@@ -1,0 +1,197 @@
+{
+  "task": "codex-grid-three-box-cluster-readout-2026-11-04",
+  "base": "ea6c1afa86eaf05df0d912ceb61c0b9de072c59d",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Targets.GridThreeBoxClusterReadout"
+  ],
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-readout-2026-11-04",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "PHYSPROOF_SESSION_ID": "unset",
+  "sources": {
+    "target": {
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "snapshot": "source-attempt-8.target.lean.txt",
+      "sha256": "3c28580fcad58d9cfd945bd581113c3ca5978f489d1989942c99c2aca097a4fd"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "receipt": "attempt-1.json",
+      "raw_log": "build-attempt-1.log",
+      "raw_sha256": "d32aa139f966e00704ed37c4790c43dd3b317772fa2a5588221c1838db8de6b9",
+      "raw_bytes": 2125542,
+      "own_warning_lines": 12,
+      "own_error_lines": 13,
+      "boundary": "FAILED: diagonal-function transport, complex-order half positivity, Hermitian subtype matrix coercion and unused basis-state control. Q expectation theorem and matrix definition checked; POVM/effects/perfect-readout guards failed through sorryAx."
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "receipt": "attempt-2.json",
+      "raw_log": "build-attempt-2.log",
+      "raw_sha256": "7d299a4dff800d3f26842b151152306bed707186547af0b8e1652748434d5ebe",
+      "raw_bytes": 2118876,
+      "own_warning_lines": 0,
+      "own_error_lines": 5,
+      "boundary": "FAILED: private diagonal profile inferred Nat instead of Complex, and unused Ket.basis control definitional reduction. No package acceptance."
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "receipt": "attempt-3.json",
+      "raw_log": "build-attempt-3.log",
+      "raw_sha256": "5c6e3e5c2140b7702c7c38f2e197780bd00bb9787e581470e175a4e17b8cecd7",
+      "raw_bytes": 2119896,
+      "own_warning_lines": 2,
+      "own_error_lines": 5,
+      "boundary": "FAILED: diagonal-add transport and Ket.basis coercion reduction; two private unused-simp warnings. No package acceptance."
+    },
+    {
+      "attempt": 4,
+      "exit_code": 1,
+      "receipt": "attempt-4.json",
+      "raw_log": "build-attempt-4.log",
+      "raw_sha256": "dda74842daefd3a2bfbdd020f0e190d5e1ea436d2efac8097f8952a336f38be2",
+      "raw_bytes": 2117533,
+      "own_warning_lines": 0,
+      "own_error_lines": 4,
+      "boundary": "FAILED: final private diagonal transport RHS inferred Nat. All prior failures remain failed packages."
+    },
+    {
+      "attempt": 5,
+      "exit_code": 1,
+      "receipt": "attempt-5.json",
+      "raw_log": "build-attempt-5.log",
+      "raw_sha256": "26fabbd8e12a70ee632331db63bfb3c047cbe7f1abc38a8dfb2c75d0b7c2267c",
+      "raw_bytes": 2118850,
+      "own_warning_lines": 0,
+      "own_error_lines": 4,
+      "boundary": "FAILED: diagonal transport simplification did not distribute function sums. No package acceptance."
+    },
+    {
+      "attempt": 6,
+      "exit_code": 1,
+      "receipt": "attempt-6.json",
+      "raw_log": "build-attempt-6.log",
+      "raw_sha256": "accab4e57803913f4d1a28543caa582dfdba9366e6bc6ea1e3f2acf0cc805e41",
+      "raw_bytes": 2118781,
+      "own_warning_lines": 0,
+      "own_error_lines": 4,
+      "boundary": "FAILED: reversing diagonal_add still did not match the function-sum expression. No package acceptance."
+    },
+    {
+      "attempt": 7,
+      "exit_code": 0,
+      "receipt": "attempt-7.json",
+      "raw_log": "build-attempt-7.log",
+      "raw_sha256": "999f2843a26a77bf9d32334d542aefa5d0a6ec626e9a961b48cf48f65e23429e",
+      "raw_bytes": 2118239,
+      "own_warning_lines": 3,
+      "own_error_lines": 0,
+      "boundary": "PASS complete package/all controls with three private unused-simp warnings."
+    },
+    {
+      "attempt": 8,
+      "exit_code": 0,
+      "receipt": "attempt-8.json",
+      "raw_log": "build-attempt-8.log",
+      "raw_sha256": "4a2a5e0d68f70b4a17d3460b78ea589d746e03e11070b14ac8cf694aa42b6b07",
+      "raw_bytes": 2117429,
+      "own_warning_lines": 0,
+      "own_error_lines": 0,
+      "boundary": "PASS complete package/all controls, zero own diagnostics."
+    }
+  ],
+  "final": {
+    "exit_code": 0,
+    "jobs": 18406,
+    "target_seconds": 3.9,
+    "source_lines": 278,
+    "public_theorems": 3,
+    "public_definitions": 2,
+    "inline_controls": 3,
+    "checks": 5,
+    "guards": 5,
+    "explicit_axiom_reports": 3,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warning_lines": 0,
+    "own_error_lines": 0,
+    "source_budget_overrides": false,
+    "ordinary_heartbeat_budget": 500000,
+    "source_admissions": false,
+    "raw_log_sha256": "4a2a5e0d68f70b4a17d3460b78ea589d746e03e11070b14ac8cf694aa42b6b07"
+  },
+  "exports": [
+    {
+      "kind": "def",
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterReadoutMatrix",
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "line": 36,
+      "guard_present": true,
+      "check_present": true,
+      "explicit_axiom_report_present": false
+    },
+    {
+      "kind": "def",
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterReadout",
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "line": 141,
+      "guard_present": true,
+      "check_present": true,
+      "explicit_axiom_report_present": false
+    },
+    {
+      "kind": "theorem",
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterReadoutMatrix_expectations",
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "line": 166,
+      "guard_present": true,
+      "check_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterReadout_effects",
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "line": 185,
+      "guard_present": true,
+      "check_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterReadout_perfect",
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "line": 209,
+      "guard_present": true,
+      "check_present": true,
+      "explicit_axiom_report_present": true
+    }
+  ],
+  "statement_preservation": "statement-preservation.json",
+  "cache": "Private reflink-seeded witness predecessor cache; see setup.json. Historical dependency replay paths are not new compilations. Final own-leaf compiler invocation uses this claimed worktree. Targeted incremental compilation, not independent clean replay.",
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "grade": "Reviewed source and source-bound targeted incremental wrapper compilation/pure-kernel guards; no independent clean or external-kernel replay, canonical full build, integration or publication claimed.",
+  "limitations": [
+    "Exact finite binary POVM for the two fixed normalized actual FGH reduced states; outcome zero guesses cluster, outcome one guesses partner, equal priors in binarySuccess.",
+    "No projective-measurement, global unitary, coherent recovery, operator-norm or gate-implementation claim.",
+    "Unused010 basis state has half probability for both outcomes. The at-most-two-site comparison control quantifies binary POVMs only.",
+    "No approximate/asymptotic/general area-law or new Hamiltonian/gap claim."
+  ],
+  "budget_source": "lakefile.toml:12, maxHeartbeats = 500000",
+  "reviews": "reviews.json",
+  "compression": "compression-manifest.json",
+  "source_commit": "d7308ccd7149b58487cd95c9adb1d45e5afa4ab7"
+}

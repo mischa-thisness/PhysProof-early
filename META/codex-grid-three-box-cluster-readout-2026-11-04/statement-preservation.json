@@ -1,0 +1,60 @@
+{
+  "public": [
+    {
+      "declaration": "def threeBoxClusterReadoutMatrix",
+      "initial_header": "def threeBoxClusterReadoutMatrix : Matrix (RegionConfiguration 2 threeBoxClusterWitnessRegion)\n    (RegionConfiguration 2 threeBoxClusterWitnessRegion) ℂ ",
+      "final_header": "def threeBoxClusterReadoutMatrix : Matrix (RegionConfiguration 2 threeBoxClusterWitnessRegion)\n    (RegionConfiguration 2 threeBoxClusterWitnessRegion) ℂ ",
+      "raw_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "def threeBoxClusterReadout",
+      "initial_header": "def threeBoxClusterReadout : POVM (Fin 2) (RegionConfiguration 2 threeBoxClusterWitnessRegion) ",
+      "final_header": "def threeBoxClusterReadout : POVM (Fin 2) (RegionConfiguration 2 threeBoxClusterWitnessRegion) ",
+      "raw_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "theorem threeBoxClusterReadoutMatrix_expectations",
+      "initial_header": "theorem threeBoxClusterReadoutMatrix_expectations :\n    threeBoxClusterReadoutMatrix.IsHermitian ∧\n    inner ℂ threeBoxClusterState\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterReadoutMatrix)\n        threeBoxClusterState) = 1 ∧\n    inner ℂ threeBoxClusterPartner\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterReadoutMatrix)\n        threeBoxClusterPartner) = -1 ",
+      "final_header": "theorem threeBoxClusterReadoutMatrix_expectations :\n    threeBoxClusterReadoutMatrix.IsHermitian ∧\n    inner ℂ threeBoxClusterState\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterReadoutMatrix)\n        threeBoxClusterState) = 1 ∧\n    inner ℂ threeBoxClusterPartner\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterReadoutMatrix)\n        threeBoxClusterPartner) = -1 ",
+      "raw_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "theorem threeBoxClusterReadout_effects",
+      "initial_header": "theorem threeBoxClusterReadout_effects :\n    (threeBoxClusterReadout.mats 0).mat = (1 / 2 : ℂ) • (1 + threeBoxClusterReadoutMatrix) ∧\n    (threeBoxClusterReadout.mats 1).mat = (1 / 2 : ℂ) • (1 - threeBoxClusterReadoutMatrix) ",
+      "final_header": "theorem threeBoxClusterReadout_effects :\n    (threeBoxClusterReadout.mats 0).mat = (1 / 2 : ℂ) • (1 + threeBoxClusterReadoutMatrix) ∧\n    (threeBoxClusterReadout.mats 1).mat = (1 / 2 : ℂ) • (1 - threeBoxClusterReadoutMatrix) ",
+      "raw_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "theorem threeBoxClusterReadout_perfect",
+      "initial_header": "theorem threeBoxClusterReadout_perfect :\n    let ρ ",
+      "final_header": "theorem threeBoxClusterReadout_perfect :\n    let ρ ",
+      "raw_header_equal": true,
+      "body_equal": true
+    }
+  ],
+  "controls": [
+    {
+      "initial_header": "example :\n    (threeBoxClusterReadout.measure (MState.pure (Ket.basis unused)) 0 : ℝ) = 1 / 2 ∧\n    (threeBoxClusterReadout.measure (MState.pure (Ket.basis unused)) 1 : ℝ) = 1 / 2 :=",
+      "final_header": "example :\n    (threeBoxClusterReadout.measure (MState.pure (Ket.basis unused)) 0 : ℝ) = 1 / 2 ∧\n    (threeBoxClusterReadout.measure (MState.pure (Ket.basis unused)) 1 : ℝ) = 1 / 2 :=",
+      "raw_equal": true,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "initial_header": "example (A : Finset (Vertex 3)) (hA : A.card ≤ 2)\n    (Λ : POVM (Fin 2) (RegionConfiguration 2 A)) :\n    Λ.measure (reducedMState threeBoxClusterState threeBoxClusterState_norm A) =\n      Λ.measure (reducedMState threeBoxClusterPartner threeBoxClusterPartner_norm_orthogonal.1 A) :=",
+      "final_header": "example (A : Finset (Vertex 3)) (hA : A.card ≤ 2)\n    (Λ : POVM (Fin 2) (RegionConfiguration 2 A)) :\n    Λ.measure (reducedMState threeBoxClusterState threeBoxClusterState_norm A) =\n      Λ.measure\n        (reducedMState threeBoxClusterPartner threeBoxClusterPartner_norm_orthogonal.1 A) :=",
+      "raw_equal": false,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "initial_header": "example : (threeBoxClusterReadout.mats 0).mat.PosSemidef ∧\n    (threeBoxClusterReadout.mats 1).mat.PosSemidef ∧\n    ∑ i, threeBoxClusterReadout.mats i = 1 :=",
+      "final_header": "example : (threeBoxClusterReadout.mats 0).mat.PosSemidef ∧\n    (threeBoxClusterReadout.mats 1).mat.PosSemidef ∧\n    ∑ i, threeBoxClusterReadout.mats i = 1 :=",
+      "raw_equal": true,
+      "whitespace_normalized_equal": true
+    }
+  ],
+  "note": "All five public declarations retain byte-identical headers and proof/definition bodies. One binary-POVM control header is line-wrapped only; all control mathematical statements preserved. Header/comment wording narrowed to binary POVMs, matching the actual control type."
+}
