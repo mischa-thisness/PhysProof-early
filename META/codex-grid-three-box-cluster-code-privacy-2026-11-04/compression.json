@@ -1,0 +1,55 @@
+{
+  "method": "gzip.compress(raw,mtime=0), exact decompressed byte comparison before replacing plain file",
+  "artifacts": [
+    {
+      "raw_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/build-attempt-1.log",
+      "stored_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/build-attempt-1.log.gz",
+      "raw_sha256": "0244dee98cf3f6e16bafd287199cd78d0fb08896be0bd5e863edcdfb7c9d0073",
+      "raw_bytes": 2340304,
+      "stored_sha256": "d2f5180e5f56b13082f7a06a8379e0f54abc15103a51b015b342578f288c0808",
+      "stored_bytes": 219982,
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/build-attempt-2.log",
+      "stored_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/build-attempt-2.log.gz",
+      "raw_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+      "raw_bytes": 2336269,
+      "stored_sha256": "a18f60b80398cee7e6a694afd0bbcd43d9ced2bca121e0545b4e27d0ca9c806d",
+      "stored_bytes": 219099,
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/source-attempt-1-to-2.diff",
+      "stored_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/source-attempt-1-to-2.diff.gz",
+      "raw_sha256": "1d9245e3fb9619a0ac389b34640aedddcc432ab56b4ff8e85181683552609b70",
+      "raw_bytes": 2782,
+      "stored_sha256": "12a39af1dafa3e8c0579596bb88d5452bc7bc79b74345ee0c99b70724677f0fa",
+      "stored_bytes": 980,
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 3
+    },
+    {
+      "raw_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/wrapper-attempt-1.log",
+      "stored_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/wrapper-attempt-1.log.gz",
+      "raw_sha256": "0244dee98cf3f6e16bafd287199cd78d0fb08896be0bd5e863edcdfb7c9d0073",
+      "raw_bytes": 2340304,
+      "stored_sha256": "d2f5180e5f56b13082f7a06a8379e0f54abc15103a51b015b342578f288c0808",
+      "stored_bytes": 219982,
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/wrapper-attempt-2.log",
+      "stored_path": "META/codex-grid-three-box-cluster-code-privacy-2026-11-04/wrapper-attempt-2.log.gz",
+      "raw_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+      "raw_bytes": 2336269,
+      "stored_sha256": "a18f60b80398cee7e6a694afd0bbcd43d9ced2bca121e0545b4e27d0ca9c806d",
+      "stored_bytes": 219099,
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    }
+  ]
+}

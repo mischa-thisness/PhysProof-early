@@ -1,0 +1,266 @@
+{
+  "reviewer": "Codex loop_review",
+  "reviewed_at": "2026-11-04T11:43:57.167602+00:00",
+  "result": "PASS no actionable findings",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-code-privacy-2026-11-04",
+  "base": "1ac41d1febefb7fef9dec39e01995bc58bbd1827",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+  "source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+  "source_lines": 186,
+  "source_equals_attempt2_snapshot": true,
+  "review": [
+    "Read complete initial177-line source via final186-line source and complete initial-to-final diff",
+    "Exact actual branch expansion gives p=r(b0+b1),m=r(b2-b3)",
+    "MissingF makes all8 directed cross-branch local matrix entries zero for arbitrary complex supportedT, requiring noHermiticity",
+    "Negated coherent criterion earns diagonal marginal equality; trace duality over allcomplex local matrices yields scaled actual RDM identity",
+    "Conjugate coefficients produce norm-squared scale with no normalization assumption",
+    "Converse uses coefficients0,1 and existing exact RDM classifier; no circular privacy premise",
+    "Four controls: normalized arbitrarycoeff vector/RDM;2p+i m scale5 on both6siteprivate regions;HK nonprivacy despite missingF/G;originalvectors actual same-span marginal",
+    "Both public and all4control headers byte-identical; mainproof removes unusedzero_mul, privatealias and controlnorm/scalar normalization repaired; no weakening",
+    "No decoder,recoverymap,mixed-state channel,approximation,asymptotic or generalarea-law theorem claimed"
+  ],
+  "exports": [
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_linearCombination",
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_code_private_iff"
+  ],
+  "checks": 2,
+  "guards": 2,
+  "explicit_axiom_reports": 2,
+  "controls": 4,
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "7d78f7ee0487f268b961b1f7b135b07f5ceb4ffed73f78acf49de7f18460b369",
+      "raw_sha256": "0244dee98cf3f6e16bafd287199cd78d0fb08896be0bd5e863edcdfb7c9d0073",
+      "raw_bytes": 2340304,
+      "receipt_exit": 1,
+      "sidecar_exit": 1,
+      "wrapper_raw_sidecar_exit": 1,
+      "own_errors": 8,
+      "own_warnings": 3,
+      "axiom_reports": [
+        [
+          "PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_linearCombination",
+          "[propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+        ],
+        [
+          "PhysProof.GridAreaLaw.threeBoxClusterCoherent_code_private_iff",
+          "[propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+        ]
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-code-privacy-2026-11-04",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterCodePrivacy"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-code-privacy-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "session": "unset"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "raw_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+      "raw_bytes": 2336269,
+      "receipt_exit": 0,
+      "sidecar_exit": 0,
+      "wrapper_raw_sidecar_exit": 0,
+      "own_errors": 0,
+      "own_warnings": 0,
+      "axiom_reports": [
+        [
+          "PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_linearCombination",
+          "[propext,\n Classical.choice,\n Quot.sound]"
+        ],
+        [
+          "PhysProof.GridAreaLaw.threeBoxClusterCoherent_code_private_iff",
+          "[propext,\n Classical.choice,\n Quot.sound]"
+        ]
+      ],
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-code-privacy-2026-11-04",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterCodePrivacy"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-code-privacy-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "session": "unset"
+    }
+  ],
+  "final_build": {
+    "exit_code": 0,
+    "jobs": 18418,
+    "own_seconds": 3.8,
+    "own_errors": 0,
+    "own_warnings": 0,
+    "raw_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+    "raw_bytes": 2336269,
+    "guard_scope": "Both exact named exports accepted with standardtrio only; silentguard success inferred from source and wholepackageexit0",
+    "budget": "No source override;ordinarywrapperdefault",
+    "compiler_path": "Ownworktree confirmed in raw invocation"
+  },
+  "reading_basis": "12manuals complete-read earlier in continuous reviewer session and currenthashes revalidated; no fresh full-reread or transcript-certification claim",
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "expected": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "observed": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "match": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "expected": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "observed": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "match": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "expected": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "observed": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "match": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "expected": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "observed": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "match": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "expected": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "observed": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "match": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "expected": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "observed": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "match": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "expected": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "observed": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "match": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "expected": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "observed": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "match": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "expected": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "observed": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "match": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "expected": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "observed": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "match": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "expected": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "observed": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "match": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "expected": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "observed": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "expected": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "observed": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "expected": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "observed": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "expected": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d",
+      "observed": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "expected": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+      "observed": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "expected": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "observed": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "expected": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "observed": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "match": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "expected": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "observed": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "expected": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73",
+      "observed": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Basic.lean",
+      "expected": "ff16c23fbaa763a5e612e7e2760f518fd9224e18f636ac86ab64cc859940816c",
+      "observed": "ff16c23fbaa763a5e612e7e2760f518fd9224e18f636ac86ab64cc859940816c",
+      "match": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Basic.lean",
+      "expected": "82474b89f5565ab39507c3a9ac48044d6f266407c36dbc2d20be1e5a12ccf89d",
+      "observed": "82474b89f5565ab39507c3a9ac48044d6f266407c36dbc2d20be1e5a12ccf89d",
+      "match": true
+    },
+    {
+      "path": "lean-toolchain",
+      "expected": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "observed": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "match": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "expected": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "observed": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "match": true
+    }
+  ],
+  "protected_inputs_unchanged": true,
+  "private_cache": {
+    "nonsymlink": true,
+    "sample_inode": 276489323,
+    "setup_receipt_sample_distinct": true
+  },
+  "grade": "Independent source/delta review plus observed author targeted incremental compilation. Not reviewer build, independent clean replay, external kernel acceptance, integration or publication. No repository writes."
+}

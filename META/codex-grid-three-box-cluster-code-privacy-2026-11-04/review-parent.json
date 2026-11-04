@@ -1,0 +1,39 @@
+{
+  "reviewer": "Codex parent",
+  "utc": "2026-11-04T11:43:28.871491+00:00",
+  "status": "PASS",
+  "source_sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+  "lines": 186,
+  "exports": 2,
+  "public_definitions": 0,
+  "controls": 4,
+  "attempt_exits": [
+    1,
+    0
+  ],
+  "source_review": "Full177-line initial source and complete initial-to-final delta read; explicit private alias unfolding and scalar/norm simplifications preserve exact theorem/control statements. Public proof body only removes an unused simp argument.",
+  "mathematics": "For actual coherent span, missingF kills both ordered cross expectations of arbitrary local operators; full off-C criterion proves diagonal equality. Trace duality yields exact scaled RDM for all complex coefficients. Converse specializes(0,1); controls cover normalized/nonreal/scaled states, both maximal private regions, HK countercontrol and original vectors.",
+  "raw_final_sha256": "4d0cb248a923ad3233303d19f1216906e177e3946f187bdb3fd47182902ed63e",
+  "jobs": 18418,
+  "axiom_reports": {
+    "threeBoxClusterCoherent_reducedDensity_linearCombination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterCoherent_code_private_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "own_diagnostics": [],
+  "pins_verified": 24,
+  "private_cache": true,
+  "scope_limits": [
+    "Fixed finite-code privacy, no CPTP recovery channel or general QEC claim.",
+    "Incremental private targeted build, not clean replay or external-kernel verification.",
+    "Initial failed package with cascading guard failures retained.",
+    "No canonical integration or publication claim."
+  ]
+}
