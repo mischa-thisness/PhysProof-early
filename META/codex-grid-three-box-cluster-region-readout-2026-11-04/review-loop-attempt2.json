@@ -1,0 +1,172 @@
+{
+  "reviewer": "Codex /root/loop_review",
+  "reviewed_at_utc": "2026-11-04T08:39:04.282891+00:00",
+  "status": "PASS",
+  "findings": [],
+  "source_path": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean",
+  "source_sha256": "ca647b77b7fa6cb671e1e9ec684b8274961a0ec7e12d93f22266eb02a7df9013",
+  "source_lines": 357,
+  "final_snapshot_matches": true,
+  "final_raw_log_sha256": "3311c2b766f6b9ec21ce2b554c025e05a12bfaaf694f94dd6b4c86e312713785",
+  "review_scope": "Read complete initial 353-line source and complete final delta; verify final source, snapshots, receipts, raw logs, exit sidecars and pinned manuals/dependencies. Parent explicitly authorized only this review-loop.json write.",
+  "mathematical_review": [
+    "Actual restricted branch injectivity follows from F and either H or K; containing both F and G separately earns the needed exterior agreement for 02 and 13 transitions. Arbitrary spectator sites do not invalidate either argument.",
+    "Explicit Gram matrices plus unused-configuration remainder prove both effects positive on the entire local Hilbert space; no restricted-support positivity or desired measurement law is assumed.",
+    "Actual lifted expectations, trace identity and normalized MState trace yield all four deterministic Born laws and equal-prior binarySuccess=1.",
+    "Perfect-readout necessity follows from actual RDM classification and identical_control; the proof does not infer perfect discrimination merely from unequal density matrices.",
+    "Five controls cover FGH and FGK success one, all-site success one, seven-site identical-state success one half for arbitrary binary POVM, and an unused FGK basis configuration with both probabilities one half.",
+    "Scope is exact finite-state classical discrimination; no coherent recovery, general error-correction or global projectivity claim."
+  ],
+  "delta_review": {
+    "initial_source_sha256": "11f282be033667b504bc1f529af40408361e86022bb962e58c1da7f3ae773f20",
+    "changes": "Only four explicit coordinate applications in private Q_entry supply actual exterior equality and its reverse.",
+    "public_declarations_and_bodies_byte_identical": [
+      "threeBoxClusterRegionReadout",
+      "threeBoxClusterRegionReadout_perfect",
+      "threeBoxCluster_perfect_region_readout_iff"
+    ],
+    "all_five_control_blocks_byte_identical": true
+  },
+  "observed_build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Targets.GridThreeBoxClusterRegionReadout"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04",
+    "exit_code": 0,
+    "jobs": 18408,
+    "own_leaf_seconds": 4.6,
+    "checks": 3,
+    "guards": 3,
+    "explicit_axiom_reports": 3,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "controls": 5,
+    "own_diagnostics": [],
+    "source_budget_overrides": false,
+    "actual_compiler_source_path_verified": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "11f282be033667b504bc1f529af40408361e86022bb962e58c1da7f3ae773f20",
+      "raw_log_sha256": "82d62f42adb17026c32d404175d64828790bcadcfb1bb2f99b0b126f917d6d93",
+      "exit_code": 1
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "ca647b77b7fa6cb671e1e9ec684b8274961a0ec7e12d93f22266eb02a7df9013",
+      "raw_log_sha256": "3311c2b766f6b9ec21ce2b554c025e05a12bfaaf694f94dd6b4c86e312713785",
+      "exit_code": 0
+    }
+  ],
+  "failed_attempt_boundary": "Attempt 1 failed private Q_entry with unsolved exterior-agreement goals; the definition guard passed, but two theorem guards and their axiom reports contained propagated sorryAx. It is not package validation. Attempt 2 alone is the successful final package.",
+  "pins_revalidated": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+      "sha256": "d96ca3a43a11045ad2d651f936973c13fe57e126dbd5e962de9ceb438c0905a2"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMarginals.lean",
+      "sha256": "52915aa8212bf4ed3087cc456cf6d110267229c69eb6f7e85149ab8517681d53"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Finset/Defs.lean",
+      "sha256": "5d029194bff92f931ac68ec0909da6156e38008e3ad83fc9c905cdc2f4149763"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    }
+  ],
+  "evidence_grade": "Independent source/delta review plus observation of author targeted local incremental compilation; no independent clean compiler replay, integration or publication. No reviewer build or source edit.",
+  "authorized_write": "META/codex-grid-three-box-cluster-region-readout-2026-11-04/review-loop.json"
+}

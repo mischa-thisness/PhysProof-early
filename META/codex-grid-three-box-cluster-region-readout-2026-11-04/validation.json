@@ -1,0 +1,56 @@
+{
+  "base": "7deaabb0a33095b9288d7f2c8367413131af2c2f",
+  "source": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean",
+  "source_sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+  "source_snapshot_exact": true,
+  "final_raw_log_sha256": "3acab90d84f9166190cdd9200c007ede79cd897610864911bb89bcbeabe10ec5",
+  "attempt_exits": [
+    1,
+    0,
+    0
+  ],
+  "exit_code": 0,
+  "jobs": 18408,
+  "own_leaf_seconds": 4.0,
+  "own_warning_lines": 0,
+  "own_error_lines": 0,
+  "definitions": 1,
+  "theorems": 2,
+  "controls": 5,
+  "checks": [
+    "threeBoxClusterRegionReadout",
+    "threeBoxClusterRegionReadout_perfect",
+    "threeBoxCluster_perfect_region_readout_iff"
+  ],
+  "guards": [
+    "threeBoxClusterRegionReadout",
+    "threeBoxClusterRegionReadout_perfect",
+    "threeBoxCluster_perfect_region_readout_iff"
+  ],
+  "explicit_axiom_reports": {
+    "threeBoxClusterRegionReadout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterRegionReadout_perfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_perfect_region_readout_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "budget_overrides": false,
+  "default_max_heartbeats": 500000,
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "evidence_grade": "Author targeted incremental wrapper build with private seeded cache; full independent source/delta review plus observation of retained author evidence. Not independent clean replay, external-kernel acceptance, integration or publication.",
+  "review_receipt": "reviews.json",
+  "final_attempt": 3,
+  "source_commit": "76ada137882d019cd10fff16a6ea7b274ad9fc00",
+  "source_commit_signature": "G",
+  "commit_hooks": "Normal signed source hooks passed; secret scan clean, no bound widening. Catalogue guard advisory retained; working .sorry-db unchanged. No bypass or worker catalogue regeneration."
+}

@@ -1,0 +1,29 @@
+{
+  "initial_sha256": "11f282be033667b504bc1f529af40408361e86022bb962e58c1da7f3ae773f20",
+  "final_sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+  "public_declarations": [
+    {
+      "name": "threeBoxClusterRegionReadout",
+      "kind": "def",
+      "header_exact": true,
+      "whole_declaration_exact": true
+    },
+    {
+      "name": "threeBoxClusterRegionReadout_perfect",
+      "kind": "theorem",
+      "header_exact": true,
+      "whole_declaration_exact": true
+    },
+    {
+      "name": "threeBoxCluster_perfect_region_readout_iff",
+      "kind": "theorem",
+      "header_exact": true,
+      "whole_declaration_exact": true
+    }
+  ],
+  "control_count": 5,
+  "all_control_headers_exact": true,
+  "all_control_bodies_exact": true,
+  "scope": "All three public declarations including proof bodies and all five controls are byte-identical. Only four explicit coordinate applications were added inside private Q_entry. Final attempt3 removes exactly one additional trailing LF after end namespace, with no declaration/control change.",
+  "attempt2_equals_attempt3_plus_one_trailing_lf": true
+}

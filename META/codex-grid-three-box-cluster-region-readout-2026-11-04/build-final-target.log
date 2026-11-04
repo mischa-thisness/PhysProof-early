@@ -1,0 +1,24 @@
+ℹ [18407/18408] Built PhysProof.Targets.GridThreeBoxClusterRegionReadout (4.0s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionReadout.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionReadout.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionReadout.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionReadout.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:347:0: PhysProof.GridAreaLaw.threeBoxClusterRegionReadout (A : Finset (Vertex 3))
+  (hA : (1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A)) : POVM (Fin 2) (RegionConfiguration 2 A)
+info: PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:348:0: PhysProof.GridAreaLaw.threeBoxClusterRegionReadout_perfect (A : Finset (Vertex 3))
+  (hA : (1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A)) :
+  have ρ := reducedMState threeBoxClusterState threeBoxClusterState_norm A;
+  have σ := reducedMState threeBoxClusterPartner ⋯ A;
+  ↑(((threeBoxClusterRegionReadout A hA).measure ρ) 0) = 1 ∧
+    ↑(((threeBoxClusterRegionReadout A hA).measure ρ) 1) = 0 ∧
+      ↑(((threeBoxClusterRegionReadout A hA).measure σ) 0) = 0 ∧
+        ↑(((threeBoxClusterRegionReadout A hA).measure σ) 1) = 1 ∧
+          binarySuccess ρ σ (threeBoxClusterRegionReadout A hA) = 1
+info: PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:349:0: PhysProof.GridAreaLaw.threeBoxCluster_perfect_region_readout_iff (A : Finset (Vertex 3)) :
+  have ρ := reducedMState threeBoxClusterState threeBoxClusterState_norm A;
+  have σ := reducedMState threeBoxClusterPartner ⋯ A;
+  (∃ Λ, ↑((Λ.measure ρ) 0) = 1 ∧ ↑((Λ.measure σ) 1) = 1) ↔ (1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A)
+info: PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:353:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:354:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionReadout_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:355:0: 'PhysProof.GridAreaLaw.threeBoxCluster_perfect_region_readout_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18408/18408] Ran PhysProof.Targets.GridThreeBoxClusterRegionReadout:irArts
+Build completed successfully (18408 jobs).
