@@ -1,0 +1,43 @@
+--- source-attempt-1
++++ source-attempt-3
+@@ -63,12 +63,16 @@
+     threeBoxClusterPhaseGate.apply (b i) =
+       (if i < 2 then (1 : ℂ) else -1) • b i := by
+   ext x
++  change threeBoxClusterPhaseGate.apply (b i) x =
++    (if i < 2 then (1 : ℂ) else -1) * b i x
+   rw [phase_apply]
++  have hbit : c i (1, 2) = if i < 2 then 0 else 1 := by
++    fin_cases i <;> rfl
+   by_cases hx : x = c i
+   · subst x
+-    fin_cases i <;> simp [b, c, threeBoxClusterConfiguration, productGround,
+-      PiLp.single_apply]
+-  · simp [b, productGround, PiLp.single_apply, hx]
++    rw [hbit]
++    by_cases hi : i < 2 <;> simp [hi]
++  · simp [b, productGround, hx]
+ 
+ /-- A genuine singleton unitary exchanges the two actual orthogonal vectors. -/
+ theorem threeBoxClusterPhaseGate_exchanges :
+@@ -124,10 +128,10 @@
+       ‖threeBoxClusterCoherentMinus‖ = 1 ∧
+       inner ℂ threeBoxClusterCoherentPlus threeBoxClusterCoherentMinus = 0 := by
+   have hp : ‖threeBoxClusterState + threeBoxClusterPartner‖ ^ 2 = 2 := by
+-    simp [norm_add_sq (𝕜 := ℂ), threeBoxClusterState_norm,
++    norm_num [norm_add_sq (𝕜 := ℂ), threeBoxClusterState_norm,
+       threeBoxClusterPartner_norm_orthogonal.1, threeBoxClusterPartner_norm_orthogonal.2]
+   have hm : ‖threeBoxClusterState - threeBoxClusterPartner‖ ^ 2 = 2 := by
+-    simp [norm_sub_sq (𝕜 := ℂ), threeBoxClusterState_norm,
++    norm_num [norm_sub_sq (𝕜 := ℂ), threeBoxClusterState_norm,
+       threeBoxClusterPartner_norm_orthogonal.1, threeBoxClusterPartner_norm_orthogonal.2]
+   have hr : ‖(Real.sqrt (1 / 2 : ℝ) : ℂ)‖ ^ 2 = (1 / 2 : ℝ) := by
+     simp [Complex.norm_real, abs_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt]
+@@ -140,7 +144,6 @@
+   refine ⟨by nlinarith [norm_nonneg threeBoxClusterCoherentPlus],
+     by nlinarith [norm_nonneg threeBoxClusterCoherentMinus], ?_⟩
+   simp [threeBoxClusterCoherentPlus, threeBoxClusterCoherentMinus,
+-    inner_add_left, inner_sub_right, inner_smul_left, inner_smul_right,
+     threeBoxClusterPartner_norm_orthogonal.2, reverse_overlap,
+     inner_self_eq_norm_sq_to_K, threeBoxClusterState_norm,
+     threeBoxClusterPartner_norm_orthogonal.1]

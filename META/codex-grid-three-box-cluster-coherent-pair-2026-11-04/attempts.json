@@ -1,0 +1,89 @@
+[
+  {
+    "attempt": 1,
+    "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-pair-2026-11-04",
+    "base": "a9970749a25249fbaf92407f886d098ea8580664",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Targets.GridThreeBoxClusterCoherentPair"
+    ],
+    "identity": {
+      "PHYSPROOF_AGENT": "codex",
+      "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-coherent-pair-2026-11-04",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1"
+    },
+    "PHYSPROOF_SESSION_ID": "unset",
+    "started_utc": "2026-11-04T07:29:29.659771+00:00",
+    "finished_utc": "2026-11-04T07:29:48.187866+00:00",
+    "elapsed_seconds": 18.528,
+    "exit_code": 1,
+    "source_snapshot": "source-attempt-1.lean.txt",
+    "source_sha256": "eb5655226f0fcd0594b5bd09b4893a43cd2bea917a04bc3cdf3630d28efd5ad3",
+    "raw_log": "build-attempt-1.log",
+    "raw_log_sha256": "f69cb7df9c363513f3a12d0ac96454e56bed27e28f8bfae80cd3e023f54ac0d7",
+    "raw_log_bytes": 2111277,
+    "own_warning_lines": 6,
+    "own_error_lines_including_guard_failures": 8,
+    "grade": "FAILED"
+  },
+  {
+    "attempt": 2,
+    "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-pair-2026-11-04",
+    "base": "a9970749a25249fbaf92407f886d098ea8580664",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Targets.GridThreeBoxClusterCoherentPair"
+    ],
+    "identity": {
+      "PHYSPROOF_AGENT": "codex",
+      "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-coherent-pair-2026-11-04",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1"
+    },
+    "PHYSPROOF_SESSION_ID": "unset",
+    "started_utc": "2026-11-04T07:31:04.350550+00:00",
+    "finished_utc": "2026-11-04T07:31:11.803526+00:00",
+    "elapsed_seconds": 7.453,
+    "exit_code": 1,
+    "source_snapshot": "source-attempt-2.lean.txt",
+    "source_sha256": "b32aefd80e2451f1d559a7ed3d94192009672d8df7fd97f23b753d66bdccf512",
+    "raw_log": "build-attempt-2.log",
+    "raw_log_sha256": "c007533b66845955659302190084ac83bed6cb087bb56d2a7c743afc95f433a3",
+    "raw_log_bytes": 2108223,
+    "own_warning_lines": 0,
+    "own_error_lines_including_guard_failures": 4,
+    "grade": "FAILED"
+  },
+  {
+    "attempt": 3,
+    "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-pair-2026-11-04",
+    "base": "a9970749a25249fbaf92407f886d098ea8580664",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Targets.GridThreeBoxClusterCoherentPair"
+    ],
+    "identity": {
+      "PHYSPROOF_AGENT": "codex",
+      "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-coherent-pair-2026-11-04",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1"
+    },
+    "PHYSPROOF_SESSION_ID": "unset",
+    "started_utc": "2026-11-04T07:31:37.490379+00:00",
+    "finished_utc": "2026-11-04T07:31:44.397162+00:00",
+    "elapsed_seconds": 6.907,
+    "exit_code": 0,
+    "source_snapshot": "source-attempt-3.lean.txt",
+    "source_sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+    "raw_log": "build-attempt-3.log",
+    "raw_log_sha256": "8f7ab39ff312419b937204edf0f6ad63e8e13dbc525fca9920a5c1a7995829d3",
+    "raw_log_bytes": 2106921,
+    "own_warning_lines": 0,
+    "own_error_lines_including_guard_failures": 0,
+    "grade": "PASS with zero own diagnostics"
+  }
+]
