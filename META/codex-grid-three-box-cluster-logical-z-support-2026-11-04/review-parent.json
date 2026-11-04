@@ -1,0 +1,57 @@
+{
+  "author": "Codex parent /root",
+  "utc": "2026-11-04T15:43:42.401059+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04",
+  "base": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+  "source_sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f",
+  "source_lines": 264,
+  "initial_equals_snapshot_equals_current": true,
+  "initial_review": "logical-z-support-parent-initial-review.json",
+  "grade": "Complete source review plus author-wrapper sourcebound targeted incremental build audit; no parent rerun/cleanreplay/externalkernel",
+  "attempt_exits": [
+    0
+  ],
+  "dual_exits_equal": true,
+  "raw_sha256": "ddd6887b24323ecd279af4e5203edf7131ea091a42e79a52a02cb831cef61264",
+  "raw_bytes": 2405891,
+  "jobs": 18418,
+  "leaf_compile_seconds": 13,
+  "wall_seconds": 18.591,
+  "public_theorems": 2,
+  "public_definitions": 0,
+  "checks": 2,
+  "guards": 2,
+  "axiom_reports": [
+    [
+      "threeBoxCluster_supported_distinct_eigenvalues_eligible",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "threeBoxClusterLogicalZGate_exists_iff",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "inline_controls": 4,
+  "own_diagnostics": [],
+  "manual_dependency_pins": 28,
+  "protected_pins": 6,
+  "external_patterns": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+      "sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45",
+      "absolute_external_path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+      "role": "Read-only proof-pattern source; not an import or dependency of the new source."
+    }
+  ],
+  "claim_scope_only": true,
+  "verdict": "PASS source and targetedbuild; evidence report/commits/remote/submission pending",
+  "external_pattern_pins_rehashed": 1
+}

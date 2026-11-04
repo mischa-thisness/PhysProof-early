@@ -1,0 +1,54 @@
+{
+  "initial_sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f",
+  "final_sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f",
+  "initial_equals_current_equals_attempt1": true,
+  "whole_source_byte_identical": true,
+  "source_lines": 264,
+  "attempts": [
+    1
+  ],
+  "source_delta": "None; sole first attempt passed unchanged.",
+  "public_declarations": [
+    {
+      "name": "threeBoxCluster_supported_distinct_eigenvalues_eligible",
+      "line": 173,
+      "header": "theorem threeBoxCluster_supported_distinct_eigenvalues_eligible {T : Operator 3 2}\n    {A : Finset (Vertex 3)} {\u03b1 \u03b2 : \u2102} (hT : SupportedOn T A)\n    (hp : asMap T threeBoxClusterCoherentPlus = \u03b1 \u2022 threeBoxClusterCoherentPlus)\n    (hm : asMap T threeBoxClusterCoherentMinus = \u03b2 \u2022 threeBoxClusterCoherentMinus)\n    (hne : \u03b1 \u2260 \u03b2) :\n    (1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)",
+      "header_sha256": "cf07b278bfdeba042e39ebc9bf1a8c5987a927ca1cbce4b07c6a2d803b774cdf",
+      "initial_final_byte_identical": true
+    },
+    {
+      "name": "threeBoxClusterLogicalZGate_exists_iff",
+      "line": 197,
+      "header": "theorem threeBoxClusterLogicalZGate_exists_iff (A : Finset (Vertex 3)) :\n    (\u2203 g : LocalGate 3 2, g.support \u2286 A \u2227\n      g.apply threeBoxClusterCoherentPlus = threeBoxClusterCoherentPlus \u2227\n      g.apply threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus) \u2194\n      (1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)",
+      "header_sha256": "0321b4a258f7d5f3ab480b67ef974f263a48bde958dd6045ebc7e65299aa4770",
+      "initial_final_byte_identical": true
+    }
+  ],
+  "controls": [
+    {
+      "line": 218,
+      "header": "example :\n    (\u2203 g : LocalGate 3 2, g.support = {(1, 2)} \u2227 g.apply p = p \u2227 g.apply m = -m) \u2227\n    (\u2203 g : LocalGate 3 2, g.support = {(1, 1)} \u2227 g.apply p = p \u2227 g.apply m = -m) \u2227\n    (\u2203 g : LocalGate 3 2, g.support = {(0, 1), (0, 0)} \u2227 g.apply p = p \u2227 g.apply m = -m)",
+      "header_sha256": "5084ee18c25cb5a04cbd05e598e15bf5a53c23fb56d8aa70980820f7b5a805cd",
+      "initial_final_byte_identical": true
+    },
+    {
+      "line": 227,
+      "header": "example : \u2200 t \u2208 ({(0, 1), (0, 0)} : Finset (Vertex 3)),\n    ({(1, 2), (1, 1), t}\u1d9c : Finset (Vertex 3)).card = 6 \u2227\n    \u2200 T : Operator 3 2, SupportedOn T ({(1, 2), (1, 1), t}\u1d9c) \u2192\n      \u00ac (asMap T p = p \u2227 asMap T m = -m)",
+      "header_sha256": "f8e029b67bc7f426a44e5d29084fa26421920bde79d0e9d16fb4036d16d16ec1",
+      "initial_final_byte_identical": true
+    },
+    {
+      "line": 240,
+      "header": "example : \u2200 t \u2208 ({(0, 1), (0, 0)} : Finset (Vertex 3)),\n    \u2200 T : Operator 3 2, SupportedOn T {t} \u2192 \u00ac (asMap T p = p \u2227 asMap T m = -m)",
+      "header_sha256": "1db5dddd74fc45dfacddf71e28d331df28615d5e846a359d527243885c47862b",
+      "initial_final_byte_identical": true
+    },
+    {
+      "line": 251,
+      "header": "example (\u03b1 \u03b2 : \u2102) : hkGate.apply (\u03b1 \u2022 p + \u03b2 \u2022 m) = \u03b1 \u2022 p - \u03b2 \u2022 m",
+      "header_sha256": "91feee6faf2313c39b3af796dc8440d86e376b13b803660cf6f31bfb6494e380",
+      "initial_final_byte_identical": true
+    }
+  ],
+  "header_parser": "Balanced parentheses/brackets/braces; top-level := terminates header."
+}

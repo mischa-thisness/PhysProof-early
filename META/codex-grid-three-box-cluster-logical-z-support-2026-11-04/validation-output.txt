@@ -1,0 +1,20 @@
+ℹ [18417/18418] Built PhysProof.Targets.GridThreeBoxClusterLogicalZSupport (13s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean:258:0: PhysProof.GridAreaLaw.threeBoxCluster_supported_distinct_eigenvalues_eligible {T : Operator 3 2} {A : Finset (Vertex 3)}
+  {α β : ℂ} (hT : SupportedOn T A) (hp : (asMap T) threeBoxClusterCoherentPlus = α • threeBoxClusterCoherentPlus)
+  (hm : (asMap T) threeBoxClusterCoherentMinus = β • threeBoxClusterCoherentMinus) (hne : α ≠ β) :
+  (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A
+info: PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean:259:0: PhysProof.GridAreaLaw.threeBoxClusterLogicalZGate_exists_iff (A : Finset (Vertex 3)) :
+  (∃ g,
+      g.support ⊆ A ∧
+        g.apply threeBoxClusterCoherentPlus = threeBoxClusterCoherentPlus ∧
+          g.apply threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus) ↔
+    (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A
+info: PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean:262:0: 'PhysProof.GridAreaLaw.threeBoxCluster_supported_distinct_eigenvalues_eligible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean:263:0: 'PhysProof.GridAreaLaw.threeBoxClusterLogicalZGate_exists_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18418/18418] Ran PhysProof.Targets.GridThreeBoxClusterLogicalZSupport:irArts
+Build completed successfully (18418 jobs).
