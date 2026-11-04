@@ -338,6 +338,8 @@ def print_report(result: dict) -> None:
         print("  Override with EFFORT_AUDIT_SKIP=1 (logs a dashboard event; use sparingly).")
 
     rr = result.get("red_rot", {})
+    if rr.get("error"):
+        print(f"  [FAIL] RED effort audit unavailable: {rr['error']}")
     if rr.get("violation"):
         print()
         print(f"  [FAIL] never-give-up gate: this session touched proof work but advanced")
@@ -362,6 +364,8 @@ def print_summary(result: dict) -> None:
     touched = len(result["touched_targets"])
     rr = result.get("red_rot", {})
     notes = []
+    if rr.get("error"):
+        notes.append(f"RED effort audit unavailable: {rr['error']}")
     if unlogged:
         notes.append(f"{unlogged}/{touched} touched targets have no logged attempt")
     if rr.get("violation"):
@@ -398,6 +402,7 @@ def main() -> int:
         print_report(result)
 
     if args.strict and (result["unlogged_targets"]
+                        or result.get("red_rot", {}).get("error")
                         or result.get("red_rot", {}).get("violation")):
         return 1
     return 0

@@ -349,10 +349,10 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
             skip_reason = 'permanent-admission'
         elif is_orphaned(s):
             skip_reason = 'orphaned'
-        elif is_statement_finding(s):
-            skip_reason = 'statement-finding'
         elif repair is not None:
             skip_reason = f"statement repair: {repair['id']} ({repair['decision_id']})"
+        elif is_statement_finding(s):
+            skip_reason = 'statement-finding'
         elif effective_difficulty in SKIP_DIFFICULTIES:
             skip_reason = 'mathlib-blocker'
         elif verdict in SKIP_VERDICTS:

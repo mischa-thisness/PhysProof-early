@@ -274,12 +274,21 @@ class RepairRoutingTests(unittest.TestCase):
 
     def test_dispatch_excludes_defect_but_keeps_ordinary_work(self):
         meta = load("meta_repair_test", "meta-orchestrator.py")
+        import _sorry_classify as classifier
         broken = {"name": "horizontalLift_unique", "file": "PhysProof/Geometry/FiberBundle/Connection.lean", "status": "open"}
         ordinary = {"name": "ordinary_target", "file": "PhysProof/Ordinary.lean", "status": "open"}
-        with patch.object(meta, "load_statement_validation", return_value={}), patch.object(meta, "load_cascade_downstream", return_value={}), patch.object(meta, "consecutive_empty_dispatches", return_value=99):
+        projects = [{'id': 'horizontal-lift', 'decision_id': 'fixture-decision',
+                     'status': 'specification-review', 'affected_targets': [broken]}]
+        with patch.object(meta, "active_repairs", return_value=projects), \
+             patch.object(classifier, "_active_repairs", return_value=projects), \
+             patch.object(classifier, "_refused_names_cache", set()), \
+             patch.object(meta, "load_statement_validation", return_value={}), \
+             patch.object(meta, "load_cascade_downstream", return_value={}), \
+             patch.object(meta, "consecutive_empty_dispatches", return_value=99):
+            self.assertEqual(classifier.classify(broken), 'statement_finding')
             targets, skipped = meta.filter_targetable({"sorrys": [broken, ordinary]}, {})
         self.assertEqual([t["name"] for t in targets], ["ordinary_target"])
-        self.assertIn("statement repair: horizontal-lift", skipped[0][1])
+        self.assertEqual(skipped[0][1], "statement repair: horizontal-lift (fixture-decision)")
 
 class ImportCheckerTests(unittest.TestCase):
     def test_no_import_file_does_not_hide_duplicate_report(self):
