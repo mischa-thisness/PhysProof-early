@@ -1,0 +1,20 @@
+{
+  "detected_by": "parent final evidence review",
+  "issue": "Initial header parser stopped at the named argument := in (dIn := R), incorrectly reporting reference header byte equality. Prose had correctly disclosed nonidentity.",
+  "correction": "Parse declaration body := by or := followed by newline, excluding named argument assignments. Record complete header hashes and controls too.",
+  "final_public_flags": [
+    true,
+    true,
+    true,
+    false
+  ],
+  "final_control_flags": [
+    true,
+    true,
+    true,
+    false
+  ],
+  "source_changed": false,
+  "rebuild_needed": false,
+  "corrected_before_any_commit": true
+}

@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex loop_review",
+  "utc": "2026-11-04T12:39:48.407745+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04",
+  "source_sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+  "source_lines": 188,
+  "raw_sha256": "de79949bcc90e7d86e5d3edfb7905625e77851ca8a0bb65138b36a6fe25a4170",
+  "raw_bytes": 2359797,
+  "verdict": "PASS",
+  "findings": [],
+  "review": [
+    "Read complete final188lines and every adjacent attempt1\u21925 delta.",
+    "Encoding columns are the actual normalized orthogonal coherent states; earned isometry makes the explicit Unit-indexed Kraus channel trace preserving.",
+    "Actual configurationEquiv relabel and traceRight give the same actual pure-state FGH reduction consumed by the reviewed decoder.",
+    "Proved spectralDecomposition and real-linear HPMap lift all-pure recovery to the exact channel identity on density matrices.",
+    "Binary CPTP.prod is the actual completely-positive trace-preserving tensor channel; explicit matrix-map composition and kron_id_id extend the identity to arbitrary joint states, not merely product inputs.",
+    "Mixed uniform, basis, nonreal coherence and genuinely entangled MES controls are substantive.",
+    "No admitted piProd/general Kraus-existence theorem is used, and all four exports show only standard-trio axioms."
+  ],
+  "preservation": "Three public headers unchanged; the reference theorem and MES control gain explicit intended reference-dimension annotations after initial unelaborated type inference. Raw headers therefore differ, with no weakening. The public reference proof has matching explicit annotations. Remaining changes are private constructor/scalar/kron unfolding or unused-simp cleanup.",
+  "pins": {
+    "manuals": 12,
+    "dependencies_toolchain": 22,
+    "protected": 3,
+    "mismatches": [],
+    "reading_basis": "Previously fully read manuals in continuous session, current hashes revalidated; no fresh full-reading/transcript-certification claim."
+  },
+  "attempt_exits": [
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "attempt_evidence": "All five raw hashes/bytes, snapshot hashes and dual exit sidecars match attempt receipts. Failures remain whole-package failures even where earlier guards passed.",
+  "final_validation": {
+    "actual_exit": 0,
+    "jobs": 18416,
+    "leaf_seconds": 2.0,
+    "checks": 4,
+    "guards": 4,
+    "standard_trio_reports": 4,
+    "controls": 4,
+    "own_diagnostics": [],
+    "no_own_budget_override": true,
+    "existing_dependency_settings_unchanged": true,
+    "cwd_and_identity": "Explicit task/codex/worker, LAKE_NO_EMIT=1/session unset per actual runner and receipt."
+  },
+  "scope": "Actual all-density and arbitrary finite-reference recovery for fixed encoding and FGH retained triple. No all-region classification, physical circuit-depth, generic privacy-to-recovery, or general code theorem.",
+  "grade": "Independent complete source/delta/API review plus observed author targeted local incremental build. No reviewer build, independent clean replay, external-kernel certificate, integration or publication."
+}

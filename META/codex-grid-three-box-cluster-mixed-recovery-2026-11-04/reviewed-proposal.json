@@ -1,0 +1,291 @@
+{
+  "schema": "physproof.readonly.mixed-reference-decoder-plan.v1",
+  "author": "Codex half_cut",
+  "created_utc": "2026-11-04T12:24:22.499549+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-decoder-2026-11-04",
+  "observed_head": "bbee0b057fc0bbc5f0deca21356676758751678b",
+  "status": "FEASIBLE_PROPOSAL_ONLY",
+  "evidence_grade": "Live pinned-source/API audit and mathematical proof plan; no Lean source edits, builds, new claim, compiled extension, or generic correctability equivalence.",
+  "existing_export_boundary": "threeBoxClusterDecoder_recovers only proves the actual fixed FGH decoder on pure logical inputs supplied as Ket(Fin2). It does not already export mixed or reference preservation.",
+  "smallest_substantial_target": {
+    "suggested_leaf": "PhysProof/Targets/GridThreeBoxClusterMixedDecoder.lean",
+    "minimal_import": "PhysProof.Targets.GridThreeBoxClusterDecoder",
+    "definitions": [
+      "An actual single-Kraus CPTP encoder with rectangular E(x,0)=coherentPlus x, E(x,1)=coherentMinus x.",
+      "An actual grid erasure CPTP channel eraseS := traceRight compose ofEquiv (configurationEquiv S).symm for S=FGH."
+    ],
+    "main_identity": "threeBoxClusterDecoder compose eraseS compose encoder = CPTPMap.id as actual bundled channels",
+    "interpretation": "Gives recovery for every logical MState, not only two labels or the sampled pure controls. No privacy premise is assumed."
+  },
+  "proof_route": [
+    {
+      "step": 1,
+      "content": "Prove E dagger E = I from actual coherent norm1/orthogonality, using the EuclideanSpace inner/dot-product identity and four Fin2 index cases. No global-configuration enumeration."
+    },
+    {
+      "step": 2,
+      "content": "Construct encoder := CPTPMap.of_kraus_CPTPMap (fun _:Unit => E) with completeness from E dagger E = I. The Kraus family is explicit, so no existence theorem is needed."
+    },
+    {
+      "step": 3,
+      "content": "Earn encoder(pure psi)=pure(actual global logical ket psi). Matrix outer-product multiplication reduces to E.mulVec psi = actual LogicalState psi, a Fin2 sum. Actual global Ket normalization follows existing LogicalState_norm."
+    },
+    {
+      "step": 4,
+      "content": "Earn eraseS(pure actual gridKet)=actual reducedMState by ofEquiv inverse orientation and reducedMState_eq_traceRight/splitKet, or directly identical partial-trace entries."
+    },
+    {
+      "step": 5,
+      "content": "Existing public threeBoxClusterDecoder_recovers now gives T(pure psi)=pure psi for every logical Ket, T=D compose erase compose encode."
+    },
+    {
+      "step": 6,
+      "content": "MState.spectralDecomposition gives rho.M=sum_i realWeight_i * pure(psi_i).M. HPMap real-linear action lets map_sum/map_smul transport this equality through T.toHPMap, proving T rho=rho for every MState. This avoids duplicating private decoder Gram calculations."
+    },
+    {
+      "step": 7,
+      "content": "CPTPMap.funext converts all-MState equality into actual channel equality T=id. The function extensionality is itself proved via HPMap.funext_mstate, positive scaling and Hermitian decomposition."
+    }
+  ],
+  "optional_reference_extension": {
+    "viable": true,
+    "statement": "For every finite reference type R and omega:MState(Fin2 x R), ((D prod id_R) compose (eraseS prod id_R) compose (encoder prod id_R)) omega = omega.",
+    "proof": "Apply CPTPMap.ext to the expanded channel product, unfold compose/prod maps, use MatrixMap.kron_comp_distrib twice, the earned T=id, and MatrixMap.kron_id_id; then apply equality to arbitrary omega.",
+    "scope": "This is an actual reference-preservation theorem only after the expanded tensor channel equality is proved. A product-input-only equation is insufficient.",
+    "constructor": "Use proved binary CPTPMap.prod, never piProd.",
+    "feasibility_limit": "Tensor/coercion normalization remains uncompiled; keep optional until the actual mixed-channel identity closes at default budgets."
+  },
+  "exact_apis": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "line": 126,
+      "name": "threeBoxClusterCoherent_norm_orthogonal",
+      "role": "Earn E dagger E = I."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "line": 233,
+      "name": "EuclideanSpace.inner_eq_star_dotProduct",
+      "role": "Convert actual inner product to matrix column Gram entries; note dot product order y dot star x, use complex commutativity."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "line": 322,
+      "name": "CPTPMap.of_kraus_CPTPMap",
+      "signature": "M : kappa -> Matrix dOut dIn C; hTP : sum k, (M k).conjTranspose * M k = 1"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "line": 119,
+      "name": "MatrixMap.of_kraus",
+      "role": "Actual sum of conjugations; singleton Unit yields E X E dagger."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "line": 935,
+      "name": "Matrix.mul_vecMulVec",
+      "role": "Left multiply pure outer product."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "line": 940,
+      "name": "Matrix.vecMulVec_mul",
+      "role": "Right multiply pure outer product."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "line": 104,
+      "name": "Matrix.star_mulVec",
+      "role": "Correct conjugate row of E psi."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "line": 181,
+      "name": "CPTPMap.ofEquiv",
+      "role": "ofEquiv sigma maps density to relabel sigma.symm."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "line": 270,
+      "name": "CPTPMap.traceRight",
+      "role": "Actual CPTP discard with MState action theorem at279."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "line": 25,
+      "name": "configurationEquiv",
+      "signature": "RegionConfig S x RegionConfig(S complement) equiv globalConfig"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "line": 101,
+      "name": "reducedMState_eq_traceRight",
+      "role": "Actual pure grid reduction agrees with traceRight of splitKet."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "line": 482,
+      "name": "MState.spectralDecomposition",
+      "signature": "\u2203 (\u03c8s : d \u2192 Ket d), \u03c1.M = \u2211 i, (\u03c1.spectrum i : \u211d) \u2022 (MState.pure (\u03c8s i)).M",
+      "role": "Proved spectral expansion of every density; no new decomposition premise."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "line": 148,
+      "name": "HPMap real ContinuousLinearMapClass",
+      "role": "map_sum/map_smul for Hermitian matrices; T.toHPMap acts on rho.M."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "line": 137,
+      "name": "HPMap.funext_mstate",
+      "role": "Proved density-state extensionality underpinning bundled channel funext."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "line": 87,
+      "name": "CPTPMap.funext",
+      "signature": "(forall rho, Lambda1 rho = Lambda2 rho) -> Lambda1=Lambda2"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "line": 343,
+      "name": "CPTPMap.prod",
+      "role": "Proved binary tensor channel; CP uses proved positive-Kraus theorem, not admitted general MatrixMap.exists_kraus."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "line": 263,
+      "name": "MatrixMap.kron_comp_distrib",
+      "role": "Tensor product distributes over actual channel composition."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "line": 256,
+      "name": "MatrixMap.kron_id_id",
+      "role": "Finish reference-channel identity."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Pinching.lean",
+      "line": 163,
+      "name": "pinching_bound use of spectralDecomposition",
+      "role": "Existing concrete proof pattern for spectral sum transport; no need import extra leaf."
+    }
+  ],
+  "admission_audit": {
+    "avoid": [
+      {
+        "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+        "line": 126,
+        "name": "MatrixMap.exists_kraus",
+        "finding": "General representation is admitted; explicit single-Kraus construction avoids it."
+      },
+      {
+        "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+        "line": 359,
+        "name": "CPTPMap.piProd",
+        "finding": "TP field admitted at362; avoid."
+      },
+      {
+        "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+        "line": 774,
+        "name": "MatrixMap.IsCompletelyPositive.piProd",
+        "finding": "Admitted at776; avoid."
+      }
+    ],
+    "inspected_proved_paths": [
+      "Unbundled.of_kraus_isTracePreserving124",
+      "Unbundled.of_kraus_isCompletelyPositive626",
+      "Unbundled.IsCompletelyPositive.exists_kraus711 from proved Choi PSD construction521/548",
+      "Unbundled.IsCompletelyPositive.kron760",
+      "Unbundled.IsTracePreserving.kron96",
+      "MState.spectralDecomposition482",
+      "Bundled.HPMap.funext_hermitian/funext_pos/funext_pos_trace/funext_mstate"
+    ],
+    "limit": "Source audit is not a compiler-generated transitive axiom report for the proposed extension. Final named guards and explicit reports still required."
+  },
+  "controls": [
+    "Actual uniform logical density recovered (genuinely mixed).",
+    "The previously proved imaginary relative phase is preserved through actual encoder and erasure bridges.",
+    "If reference theorem included: recover the actual entangled logical Bell state with a reference and inspect nonzero off-diagonal coherence.",
+    "Do not substitute product-state-only reference tests or only two computational basis inputs."
+  ],
+  "concrete_remaining_gaps": [
+    "No existing named pure-only channel extensionality theorem found in bounded search; spectral linearity can supply a short private helper.",
+    "Actual E isometry and encoder pure-state equality must be proved, not assumed.",
+    "Actual grid erasure channel must be identified with reducedMState for the encoded pure vector.",
+    "Reference tensor distributivity needs explicit bundled-map normalization; feasibility has not been compiled."
+  ],
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "bytes": 16659
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "bytes": 11157
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "bytes": 7533
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "bytes": 65942
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "bytes": 17766
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "bytes": 36568
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "bytes": 20156
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "bytes": 37246
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Pinching.lean",
+      "sha256": "6516de0388f666d64e7db44dc924af7b9711a03a6129fcbe7c40da086979b507",
+      "bytes": 20106
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93",
+      "bytes": 48869
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1",
+      "bytes": 17762
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "sha256": "09f7411be71df0ce97a761db4551b3d9cf090fd5d771492a570dfa8b6c1de57a",
+      "bytes": 58210
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "bytes": 29
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "bytes": 3503
+    }
+  ]
+}

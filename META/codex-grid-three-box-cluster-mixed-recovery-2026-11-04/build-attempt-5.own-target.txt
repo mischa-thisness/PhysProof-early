@@ -1,0 +1,22 @@
+ℹ [18415/18416] Built PhysProof.Targets.GridThreeBoxClusterMixedRecovery (2.0s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterMixedRecovery.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterMixedRecovery.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterMixedRecovery.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-mixed-recovery-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterMixedRecovery.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:176:0: PhysProof.GridAreaLaw.threeBoxClusterEncodingChannel : CPTPMap (Fin 2) (Configuration 3 2) ℂ
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:177:0: PhysProof.GridAreaLaw.threeBoxClusterFGHErasure :
+  CPTPMap (Configuration 3 2) (RegionConfiguration 2 {(1, 2), (1, 1), (0, 1)}) ℂ
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:178:0: PhysProof.GridAreaLaw.threeBoxClusterDecoder_channel_identity :
+  threeBoxClusterDecoder∘ₘthreeBoxClusterFGHErasure∘ₘthreeBoxClusterEncodingChannel = CPTPMap.id
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:179:0: PhysProof.GridAreaLaw.threeBoxClusterDecoder_reference_recovery.{u_1} {R : Type u_1} [Fintype R] [DecidableEq R]
+  (ω : MState (Fin 2 × R)) :
+  (threeBoxClusterDecoder⊗ᶜᵖCPTPMap.id)
+      ((threeBoxClusterFGHErasure⊗ᶜᵖCPTPMap.id) ((threeBoxClusterEncodingChannel⊗ᶜᵖCPTPMap.id) ω)) =
+    ω
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:184:0: 'PhysProof.GridAreaLaw.threeBoxClusterEncodingChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:185:0: 'PhysProof.GridAreaLaw.threeBoxClusterFGHErasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:186:0: 'PhysProof.GridAreaLaw.threeBoxClusterDecoder_channel_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean:187:0: 'PhysProof.GridAreaLaw.threeBoxClusterDecoder_reference_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18416/18416] Ran PhysProof.Targets.GridThreeBoxClusterMixedRecovery:irArts
+Build completed successfully (18416 jobs).
