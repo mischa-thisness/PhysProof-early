@@ -1,0 +1,80 @@
+{
+  "reviewer": "Codex /root/loop_review",
+  "reviewed_utc": "2026-11-04T14:49:03.867066+00:00",
+  "status": "FEASIBLE SOURCE-LEVEL PROPOSAL; no theorem compiled or implemented",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04",
+  "minimal_import": "PhysProof.Targets.GridThreeBoxClusterRegionDephasing",
+  "suggested_leaf": "PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean",
+  "suggested_public_statement": "theorem threeBoxClusterRegionNoise_mes_separable_iff (A : Finset (Vertex 3)) : (((threeBoxClusterRegionNoise A).prod (CPTPMap.id (dIn := Fin 2))) (MState.pure (Ket.MES (Fin 2)))).IsSeparable \u2194 \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A))",
+  "public_scope": "One genuine iff for the actual normalized Bell/MES input, across retained region versus logical reference. Optional negated entanglement-iff wrapper is redundant. No generic EB definition/theorem, capacity claim, or assertion that every input is entangled on eligible regions.",
+  "search_result": "No implemented local CPTP preservation of MState.IsSeparable found in project or QuantumInfo. CPTP.lean has only a commented prospective EB definition. Current IsSeparable representation requires a finite set of distinct product-state pairs, so a general preservation proof requires regrouping merged image pairs.",
+  "preferred_route": [
+    "Use existing RegionDephasing.reference_separable for the not-E direction with R := Fin 2 and pure MES.",
+    "For necessity assume E and separable output rho. Set D := threeBoxClusterRegionDecoder A hE, T := D.prod id. Earn T rho = pure MES using actual channel identity and the existing four-line private product_compose pattern (attributed), with MatrixMap.kron_comp_distrib and kron_id_id.",
+    "Unpack rho.IsSeparable into original Finset S of pairs, normalized weights w : ProbDistribution S and rho.M = sum w_i \u2022 (sigma_i.prod tau_i).M. Keep the SAME finite subtype index S.",
+    "Apply T.toHPMap to the finite Hermitian sum using map_sum/map_smul; each output term is (D sigma_i).prod tau_i by MatrixMap.kron_map_of_kron_state. This yields a finite indexed convex mixture equal to pure MES without constructing a new separability witness or merging duplicate pairs.",
+    "Normalization and nonnegative weights provide some positive weight. MState.eq_of_sum_eq_pure with s := Finset.univ and MState.pure_iff_purity_one implies that output product equals pure MES. Rewrite MState.IsSeparable_prod along this equality, then use pure_separable_iff_IsProd and Ket.MES_isEntangled for contradiction."
+  ],
+  "possible_private_helper": "For finite a,b,R and D : CPTPMap a b, separable rho : MState (a \u00d7 R), and psi : Ket (b \u00d7 R), ((D.prod id) rho = pure psi) implies psi.IsProd. This pure-output-only helper is materially smaller than a general separability-preservation API.",
+  "exact_apis": {
+    "MState.IsSeparable": 673,
+    "MState.IsSeparable_prod": 679,
+    "MState.eq_of_sum_eq_pure": 684,
+    "MState.pure_separable_iff_IsProd": 860,
+    "MatrixMap.kron_map_of_kron_state": 278,
+    "Ket.MES_isEntangled": 324,
+    "RegionRecovery.product_compose_private_pattern": 101,
+    "RegionRecovery.threeBoxClusterRegionDecoder_reference_recovery": 114,
+    "RegionDephasing.threeBoxClusterRegionNoise_reference_separable": 252
+  },
+  "controls": [
+    "Both FGH and FGK actual Bell outputs are nonseparable (exercise H/K alternatives).",
+    "Singleton F and HK Bell outputs are separable while their coherent-label marginals differ: classical retention does not preserve reference entanglement.",
+    "An eight-site F-complement is separable; pair empty separability with full-region nonseparability if useful.",
+    "On eligible FGH an actual product input basis0.prod tau still gives a product/separable output, showing the necessity statement is about the chosen Bell witness and not all inputs."
+  ],
+  "pitfalls": [
+    "Do not infer a new IsSeparable witness by reusing S as a Finset of output pairs: D can identify distinct input pairs. The pure-mixture route avoids this entirely.",
+    "Use full positive-weight normalization, not merely a nonempty source Finset. Zero weights are allowed.",
+    "Use explicit id (dIn := Fin 2); the recovered Bell state is on logical Fin 2 \u00d7 reference Fin 2.",
+    "No arbitrary fixed reference R iff without a dimension premise: PUnit cannot witness entanglement and PEmpty makes MState inputs absent. Keep the public converse at MES on Fin 2; existing arbitrary finite-reference sufficiency remains valid.",
+    "Actual eligible regional output need not itself be pure or literally MES on A \u00d7 Fin 2; only its local decoded state is MES.",
+    "No global configuration enumeration, new scalar assumptions, Choi theorem or imported generic QEC theorem needed."
+  ],
+  "expected_complexity": "Bounded finite-sum/HPMap and tensor-product elaboration, roughly one private pure-decoding obstruction helper plus a short iff. Main risk is HermitianMat versus matrix coercions, already handled by the accepted reference_mixture proof pattern. No build estimate is evidence.",
+  "source_pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+      "sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf"
+    }
+  ],
+  "actions": "Read-only searches and supporting source reads; no repo edits, builds, mailbox, registry, claim or network. Private proposal only."
+}

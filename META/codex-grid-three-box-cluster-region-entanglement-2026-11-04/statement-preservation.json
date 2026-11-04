@@ -1,0 +1,45 @@
+{
+  "source_initial_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+  "source_final_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+  "attempt_count": 1,
+  "initial_final_snapshot_byte_identical": true,
+  "source_delta": "None; the complete initially reviewed source passed on its first attempt.",
+  "public": [
+    {
+      "name": "threeBoxClusterRegionNoise_mes_separable_iff",
+      "kind": "theorem",
+      "header": "theorem threeBoxClusterRegionNoise_mes_separable_iff (A : Finset (Vertex 3)) :\n    (((threeBoxClusterRegionNoise A).prod (CPTPMap.id (dIn := Fin 2)))\n      (MState.pure (Ket.MES (Fin 2)))).IsSeparable \u2194\n      \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A))",
+      "header_sha256": "f2aa8e2edcce72bef18c7349bb33db91948a8b6ca11d9cae922e5fe5693c2024",
+      "complete_declaration_sha256": "b563d3a8fd5b57aba833c966f11b953edd6c684c06866dbd5929380c1d060792",
+      "header_and_body_preserved": true
+    }
+  ],
+  "control_count": 4,
+  "control_headers": [
+    {
+      "index": 1,
+      "header": "example :\n    \u00ac (((threeBoxClusterRegionNoise ({(1, 2), (1, 1), (0, 1)} : Finset (Vertex 3))).prod\n      (CPTPMap.id (dIn := Fin 2))) (MState.pure (Ket.MES (Fin 2)))).IsSeparable \u2227\n    \u00ac (((threeBoxClusterRegionNoise ({(1, 2), (1, 1), (0, 0)} : Finset (Vertex 3))).prod\n      (CPTPMap.id (dIn := Fin 2))) (MState.pure (Ket.MES (Fin 2)))).IsSeparable := by\n",
+      "sha256": "1fa3a42113dbc35a2ac219e2bc64ba14512b910b62668f1997f7dfe68d0168a7",
+      "header_preserved": true
+    },
+    {
+      "index": 2,
+      "header": "example : (({(1, 2)}\u1d9c : Finset (Vertex 3)).card = 8) \u2227\n    (((threeBoxClusterRegionNoise ({(1, 2)}\u1d9c : Finset (Vertex 3))).prod\n      (CPTPMap.id (dIn := Fin 2))) (MState.pure (Ket.MES (Fin 2)))).IsSeparable := by\n",
+      "sha256": "2134e75d5a841bf37ae0900db616762a782b5fbe054444194ca13aae45004cd5",
+      "header_preserved": true
+    },
+    {
+      "index": 3,
+      "header": "example :\n    (((threeBoxClusterRegionNoise \u2205).prod (CPTPMap.id (dIn := Fin 2)))\n      (MState.pure (Ket.MES (Fin 2)))).IsSeparable \u2227\n    \u00ac (((threeBoxClusterRegionNoise Finset.univ).prod (CPTPMap.id (dIn := Fin 2)))\n      (MState.pure (Ket.MES (Fin 2)))).IsSeparable := by\n",
+      "sha256": "f872e719c8a4bf78adf28807acb429c5aef56427ac0cfef0dad10d16d5e43f4f",
+      "header_preserved": true
+    },
+    {
+      "index": 4,
+      "header": "example {R : Type*} [Fintype R] [DecidableEq R] (\u03c4 : MState R) :\n    let N := threeBoxClusterRegionNoise ({(1, 2), (1, 1), (0, 1)} : Finset (Vertex 3))\n    let \u03c1 : MState (Fin 2) := MState.ofClassical (ProbDistribution.constant 0)\n    (N.prod (CPTPMap.id (dIn := R))) (\u03c1.prod \u03c4) = (N \u03c1).prod \u03c4 \u2227\n      ((N.prod (CPTPMap.id (dIn := R))) (\u03c1.prod \u03c4)).IsSeparable",
+      "sha256": "bd0b06855fd822f3e93fe17ed596dd0af696247999058d692d7c644aedeedff8",
+      "header_preserved": true
+    }
+  ],
+  "extraction_note": "Full header ends at explicit declaration-body delimiter space := by newline; named-argument assignments are not used as delimiters."
+}

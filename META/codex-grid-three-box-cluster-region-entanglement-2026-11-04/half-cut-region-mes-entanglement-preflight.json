@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex /root/half_cut",
+  "created_utc": "2026-11-04T14:51:09.224490+00:00",
+  "grade": "Read-only source/API and mathematical feasibility; no new Lean source, compilation, theorem success, independent kernel verification, integration or publication.",
+  "inspection_worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-channel-privacy-2026-11-04",
+  "observed_head": "b2f3e942ab93abffc341d151afc603a8fd6aa92a",
+  "minimal_reviewed_dependency": "21f299c45613c34601ee89844eca5fbc8026f962",
+  "recommended_leaf": "PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean",
+  "minimal_import": "PhysProof.Targets.GridThreeBoxClusterRegionDephasing",
+  "verdict": "Feasible bounded one-public-theorem leaf; no mathematical counterexample or hidden premise found. Elaboration and axiom closure still require the later authorized build.",
+  "notation": {
+    "E(A)": "(1,2) in A and (1,1) in A and ((0,1) in A or (0,0) in A)",
+    "N_A": "threeBoxClusterRegionNoise A",
+    "B": "MState.pure (Ket.MES (Fin 2))"
+  },
+  "proposed_export": {
+    "suggested_name": "threeBoxClusterRegionNoise_MES_separable_iff",
+    "statement": "(A : Finset (Vertex 3)) : (((threeBoxClusterRegionNoise A).prod (CPTPMap.id (dIn := Fin 2))) (MState.pure (Ket.MES (Fin 2)))).IsSeparable \u2194 \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A))",
+    "public_definitions": 0,
+    "public_theorems": 1
+  },
+  "duplicate_search": {
+    "search_scope": "Project Lean declarations and pinned quantumInfo Finite/MState, Braket, CPTPMap, Entanglement; Mathlib separability hits checked for quantum versus topological/algebraic meaning.",
+    "finding": "No existing exact MES regional-output iff or implemented local-CPTP quantum separability-preservation theorem found. Existing RegionDephasing only proves the needed sufficiency; current RegionChannelPrivacy proves replacement/readout channel statements, not this witness criterion.",
+    "missing_api_status": "Local separability transport is absent, not an admitted theorem. Generic IsEntanglementBreaking is commented out; separability convexity is TODO. Neither should be invoked as an API."
+  },
+  "proof_route": [
+    "Sufficiency is exactly threeBoxClusterRegionNoise_reference_separable A hnotE with R := Fin 2 and actual Bell density.",
+    "For necessity assume E(A) and separability of N_A tensor id applied to Bell. Set D to the actual public threeBoxClusterRegionDecoder A hE. Existing arbitrary-reference recovery gives (D tensor id)(N_A tensor id)(B)=B after an earned binary product-composition normalization.",
+    "Unpack IsSeparable as a finite set S of input product-state pairs, normalized weights w : ProbDistribution S, and an actual Hermitian matrix sum. Keep original subtype S as index after decoding; decoding need not be injective on pairs.",
+    "Apply (D.prod id).toHPMap to that finite sum. Real linearity gives map_sum and map_smul. MatrixMap.kron_map_of_kron_state earns each product term (D sigma_s).prod tau_s. The decoded mixture therefore equals the actual pure Bell density.",
+    "Positive weight exists because all w_s are nonnegative and sum to one. Finset.sum_pos_iff_of_nonneg applied to normalized sum is an exact API, or a direct all-zero contradiction works. No Nonempty support premise is needed.",
+    "Use MState.eq_of_sum_eq_pure with index S and finset univ, actual output product family, purity-one of pure Bell, weights, and positive support point. It forces one product output to equal Bell.",
+    "MState.IsSeparable_prod then gives Bell separable; MState.pure_separable_iff_IsProd and Ket.MES_isEntangled contradict. This avoids building a new image-pair finite mixture or depending on generic local-separability closure."
+  ],
+  "private_helper_shape": "For arbitrary finite d and R, a separable rho : MState (d \u00d7 R), actual D : CPTPMap d (Fin 2), and actual pure psi : Ket (Fin 2 \u00d7 R), if (D.prod id_R) rho = MState.pure psi then psi.IsProd. It is enough to prove this bounded pure-output implication, not general transport.",
+  "implementation_obligations": [
+    "Normalize the MState product/Hermitian Kronecker notation and expose HPMap map_sum/map_smul without recursive broad simplification.",
+    "Restate a tiny attributed private binary product-composition helper or derive the combined N_A reference recovery directly from the public split encoder/erasure reference theorem; predecessor product_compose is private.",
+    "Simplify the double finite sum in eq_of_sum_eq_pure for s := Finset.univ explicitly.",
+    "Keep R identity dIn explicit. No new admission, piProd, generic EB definition or budget override."
+  ],
+  "vacuity_and_scope": [
+    "The public witness uses Fin 2 on both Bell factors, genuinely nontrivial and normalized. Actual region configuration spaces have basis labels even for the empty region; no contradictory premise is used.",
+    "Existing sufficiency remains arbitrary finite reference and arbitrary joint state, including entangled inputs, with no added Nonempty reference hypothesis. If the reference is empty there is no MState joint input, so universal-input statements there are vacuous.",
+    "A converse for one fixed arbitrary finite R without dimension at least two is false: every state with a one-dimensional reference is a product/separable state even for recoverable A.",
+    "Do not add a universal Type-u wrapper by silently substituting Fin 2 at arbitrary universe u. An earned ULift Bell witness would be needed if such a wrapper is requested. Parent selected the single concrete MES iff, avoiding that unnecessary scope.",
+    "E(A) does not mean every channel output is entangled: product logical/reference inputs remain products under local channels. The exact theorem concerns the specified Bell witness; the existing separate sufficiency covers all inputs when notE.",
+    "No general QEC, capacity, general entanglement-breaking/Choi equivalence, arbitrary code classification or inferred quantitative entanglement measure theorem."
+  ],
+  "suggested_controls": [
+    "Both FGH and FGK give nonseparable actual regional Bell outputs (exercise both decoder branches).",
+    "The eight-site region complement of F gives a separable actual Bell output despite retaining more sites than either recovering triple.",
+    "An eligible FGH region fed a product basis logical state with any reference density still has product/separable output; this prevents a false every-input-entangled reading.",
+    "Empty/full endpoints can be bundled as an additional concise sanity control if useful."
+  ],
+  "pin_count": 13,
+  "source_pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+      "sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+      "anchors": [
+        {
+          "start": 61,
+          "end": 64,
+          "use": "actual regional noise channel"
+        },
+        {
+          "start": 251,
+          "end": 258,
+          "use": "proved all-reference separability sufficiency"
+        },
+        {
+          "start": 260,
+          "end": 266,
+          "use": "actual MES entanglement control"
+        },
+        {
+          "start": 172,
+          "end": 183,
+          "use": "private proved product-composition template"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "anchors": [
+        {
+          "start": 92,
+          "end": 100,
+          "use": "actual decoder channel identity"
+        },
+        {
+          "start": 102,
+          "end": 111,
+          "use": "private product-composition template"
+        },
+        {
+          "start": 114,
+          "end": 127,
+          "use": "actual arbitrary-reference recovery"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "anchors": [
+        {
+          "start": 180,
+          "end": 211,
+          "use": "actual constructed regional decoder and recovery; line endpoints checked separately before reuse"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "anchors": [
+        {
+          "start": 145,
+          "end": 152,
+          "use": "actual MState implies nonempty index"
+        },
+        {
+          "start": 410,
+          "end": 421,
+          "use": "pure iff purity-one, forward direction proved"
+        },
+        {
+          "start": 505,
+          "end": 509,
+          "use": "actual product normalized state"
+        },
+        {
+          "start": 673,
+          "end": 677,
+          "use": "finite product-pair mixture definition of separability"
+        },
+        {
+          "start": 679,
+          "end": 682,
+          "use": "product is separable"
+        },
+        {
+          "start": 684,
+          "end": 735,
+          "use": "positive-weight summand of pure mixture equals pure state"
+        },
+        {
+          "start": 794,
+          "end": 866,
+          "use": "proved pure separable iff product, existing pure-mixture proof precedent"
+        },
+        {
+          "start": 1005,
+          "end": 1005,
+          "use": "separability convexity is TODO, not a callable theorem"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6",
+      "anchors": [
+        {
+          "start": 232,
+          "end": 235,
+          "use": "pure product and entangled predicates"
+        },
+        {
+          "start": 317,
+          "end": 328,
+          "use": "actual normalized MES and proved entanglement under Nontrivial"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "anchors": [
+        {
+          "start": 143,
+          "end": 154,
+          "use": "HPMap real linear action on Hermitian matrices"
+        },
+        {
+          "start": 237,
+          "end": 247,
+          "use": "CPTP/PTP normalized-state action uses actual HP map"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "anchors": [
+        {
+          "start": 83,
+          "end": 87,
+          "use": "matrix action and state extensionality"
+        },
+        {
+          "start": 98,
+          "end": 101,
+          "use": "channel composition evaluation"
+        },
+        {
+          "start": 341,
+          "end": 348,
+          "use": "proved binary channel product, uses genuine cp and TP kron"
+        },
+        {
+          "start": 360,
+          "end": 364,
+          "use": "piProd TP admission excluded"
+        },
+        {
+          "start": 430,
+          "end": 439,
+          "use": "entanglement-breaking interface is only commented text"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "anchors": [
+        {
+          "start": 278,
+          "end": 309,
+          "use": "proved tensor map on product matrices"
+        },
+        {
+          "start": 311,
+          "end": 331,
+          "use": "Choi MES formula, optional interpretation only"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Inner.lean",
+      "sha256": "c06ce5cfcc48644c9c18f8f9c548c863afec922d69f763de34de07b825adafeb",
+      "anchors": [
+        {
+          "start": 211,
+          "end": 214,
+          "use": "proved PSD inner-product trace bound used by pure-extreme lemma"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf",
+      "anchors": [
+        {
+          "start": 54,
+          "end": 55,
+          "use": "normalized probability sum"
+        },
+        {
+          "start": 72,
+          "end": 75,
+          "use": "distribution supplies nonempty finite support"
+        }
+      ]
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      "sha256": "6e3729de582d0087db6e0323c32b3b1d5a645aa04eb1c2245b6ce75b449eff1c",
+      "anchors": [
+        {
+          "start": 250,
+          "end": 256,
+          "use": "Finset.sum_pos_iff_of_nonneg generated additive theorem"
+        }
+      ]
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "anchors": []
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "anchors": []
+    }
+  ],
+  "manual_revalidation": {
+    "count": 12,
+    "all_unchanged": true,
+    "basis": "Previous continuous-session full reading; current hashes revalidated, not a new full-reading claim.",
+    "pins": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "DIRECTIVES.md",
+        "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "AUTONOMY.md",
+        "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/SESSION-CONTINUITY.md",
+        "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "PROTOCOLS.md",
+        "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/EFFORT-PROTOCOL.md",
+        "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/GOTCHAS.md",
+        "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/AUDIT-PROTOCOL.md",
+        "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/WITNESS-DEPTH.md",
+        "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/COORDINATION.md",
+        "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+        "unchanged_vs_previous_full_reading": true
+      },
+      {
+        "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+        "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+        "unchanged_vs_previous_full_reading": true
+      }
+    ]
+  },
+  "actions": "No source edits, builds, mailbox, registry, claim, or lifecycle action. Only this private preflight receipt written."
+}
