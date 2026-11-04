@@ -1,0 +1,87 @@
+{
+  "task": "codex-grid-two-layer-phase-entropy-2026-11-03",
+  "source": "PhysProof/Targets/GridTwoLayerPhaseEntropy.lean",
+  "source_sha256": "3acf850f4bf9d51ead0b27d9335b9159c700f6f6c8e9201d300ecba587e26c9b",
+  "base": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-two-layer-phase-entropy-2026-11-03",
+  "branch": "codex/grid-two-layer-phase-entropy-2026-11-03",
+  "owned_paths": [
+    "PhysProof/Targets/GridTwoLayerPhaseEntropy.lean",
+    "META/codex-grid-two-layer-phase-entropy-2026-11-03/"
+  ],
+  "exports": [
+    {
+      "kind": "def",
+      "name": "twoLayerPhaseGate"
+    },
+    {
+      "kind": "theorem",
+      "name": "twoLayerPhaseGate_apply"
+    },
+    {
+      "kind": "theorem",
+      "name": "twoLayerPhaseGate_prepares"
+    },
+    {
+      "kind": "theorem",
+      "name": "twoLayerPhasePartner_entropy"
+    },
+    {
+      "kind": "theorem",
+      "name": "twoLayerPhasePartner_cut_entropy"
+    }
+  ],
+  "guards": [
+    "twoLayerPhaseGate",
+    "twoLayerPhaseGate_apply",
+    "twoLayerPhaseGate_prepares",
+    "twoLayerPhasePartner_entropy",
+    "twoLayerPhasePartner_cut_entropy"
+  ],
+  "printed_axioms": [
+    "twoLayerPhaseGate_prepares",
+    "twoLayerPhasePartner_entropy",
+    "twoLayerPhasePartner_cut_entropy"
+  ],
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final_attempt": 2,
+  "attempt_outcomes": {
+    "1": "PASS with five unused-simp warnings; no failed proof or control",
+    "2": "PASS with zero own diagnostics"
+  },
+  "final_jobs": 18354,
+  "final_leaf_seconds": 3.0,
+  "no_source_budget_override": true,
+  "evidence_grade": "Author targeted incremental wrapper build using a private reflink-seeded cache, plus independent source review and observed author logs. No independent clean replay, external kernel replay, canonical integration or publication of this new leaf.",
+  "unchanged_source_imports": [
+    {
+      "path": "PhysProof/Targets/GridTwoLayerGapObstruction.lean",
+      "sha256": "699ad949341abaa2c3fd9b2ab5a77a25a003b30495db1dc6a218e52ff26cfab4"
+    },
+    {
+      "path": "PhysProof/Targets/GridTwoLayerSharpness.lean",
+      "sha256": "3c5efa2b6d51e357c6863b016a0d7b4559c562e5d6ddb028f2a41d4a413b76d5"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sha256": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d"
+    }
+  ],
+  "source_commit": "91b2ea1753e8c55d93f70c8fe1143c1bfb363307",
+  "source_commit_signature_status": "G",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lakefile_sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "project_maxHeartbeats": 500000,
+  "log_manifest": "log-manifest.json",
+  "review_receipts": "reviews.json",
+  "source_commit_hook_note": "Normal hooks and signing passed. The sorry catalogue guard reported expected unstaged catalogue drift as a warning and explicitly left the catalogue unchanged; no bypass or regeneration used."
+}
