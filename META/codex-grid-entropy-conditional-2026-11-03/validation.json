@@ -1,0 +1,113 @@
+{
+  "task": "codex-grid-entropy-conditional-2026-11-03",
+  "base": "b980f12c6042e0afcd23a01cb913597f5a780b20",
+  "base_reason": "Exact reviewed, signed and submitted region-distance predecessor supplies the logical absolute entropy-difference dependency; fresh origin/main 8231 at setup lacked it.",
+  "branch": "codex/grid-entropy-conditional-2026-11-03",
+  "registered_dependency": "codex-grid-entropy-region-distance-2026-11-03",
+  "source": "PhysProof/Physics/Quantum/GridEntropyConditional.lean",
+  "source_sha256": "0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7",
+  "source_matches_snapshot": true,
+  "public_definitions": 0,
+  "public_theorems": 3,
+  "guards": 3,
+  "checks": 3,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03",
+      "base": "b980f12c6042e0afcd23a01cb913597f5a780b20",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropyConditional"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-conditional-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T03:47:46.822970+00:00",
+      "finished_utc": "2026-11-04T03:48:08.479533+00:00",
+      "elapsed_seconds": 21.657,
+      "exit_code": 1,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "cbbd709d64f12ac07620eae10b15507e30fe002217d337ac63c2bb36bbec43d3",
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "f390314aa3ced2a2aa112325d5e89761ceb41ccb733095cdd582e6b0e3675161",
+      "raw_log_bytes": 1674335
+    },
+    {
+      "attempt": 2,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03",
+      "base": "b980f12c6042e0afcd23a01cb913597f5a780b20",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropyConditional"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-conditional-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T03:50:14.721355+00:00",
+      "finished_utc": "2026-11-04T03:50:26.139469+00:00",
+      "elapsed_seconds": 11.418,
+      "exit_code": 0,
+      "source_snapshot": "source-attempt-2.lean.txt",
+      "source_sha256": "0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7",
+      "raw_log": "build-attempt-2.log",
+      "raw_log_sha256": "6c9c130f7ebdbfadeed6cd954834ef235bf004eba17b97b864f4b11f3fbaa0f7",
+      "raw_log_bytes": 1672984
+    }
+  ],
+  "final_attempt": 2,
+  "attempt_statuses": [
+    "FAILED",
+    "PASS"
+  ],
+  "attempt_summary": {
+    "1": "Three exported theorem proofs, guards and axiom reports passed, but an inline Bell countercontrol referred to nonexistent Finset.union_univ; the whole package FAILED with actual exit 1.",
+    "2": "Only that countercontrol rewrite changed to the existing union_eq_right/subset_univ proof. The entire package passed with actual exit 0 and zero own diagnostics."
+  },
+  "jobs": 18346,
+  "own_leaf_seconds_reported": 6.5,
+  "own_diagnostics": [],
+  "source_budget_overrides": false,
+  "actual_compiler_path_in_own_worktree": true,
+  "controls": [
+    "Actual Bell strict conditioning decrease from +log2 to -log2",
+    "Direct antitone theorem instantiation with both genuine set hypotheses",
+    "Positive and negative Bell conditional differences saturate the cardinality bound",
+    "Dropping the no-new-overlap premise fails even with B subset C",
+    "Dropping nesting B subset C fails even with A intersection C subset B",
+    "Actual basis-product vector conditional difference is zero",
+    "Contained unconditioned region gives zero difference"
+  ],
+  "scope": "One normalized global pure grid vector and finite regions, all natural q. Antitonicity requires B subset C and A intersection C subset B. Absolute and cardinality bounds have no disjointness premise. No new conditionalEntropy definition, state-continuity, Hamiltonian, gap or area-law claim.",
+  "evidence_grade": "Author targeted incremental compilation on private seeded cache plus independent source review and observed author logs; not independent clean replay, external-kernel replay, full canonical integration or publication.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "ownership": "Parent handles worker coordination, mailbox and registry submission. Named Gemini integrator alone owns canonical integration, lifecycle and publication.",
+  "state_at_receipt": "Frozen successful source normally signed after parent and two independent peer PASS reviews; evidence prepared for normal signed commit and branch push. Registry, integration and publication are separate stages.",
+  "reviews": "reviews.json",
+  "manual_and_dependency_hashes_reverified_before_commit": true,
+  "full_raw_logs_storage": "Lossless gzip; log-manifest.json binds exact raw/stored hashes and sizes. Readable target excerpt is supplemental.",
+  "source_commit": "6c247fe055e33b67a4fe889f0c1356657678fa76",
+  "source_commit_signature": "G",
+  "normal_hooks": {
+    "gitleaks": "PASS",
+    "bound_widening": "PASS",
+    "catalogue_guard": "WARN: fresh catalogue would change; working .sorry-db explicitly not modified. Foreign catalogue not staged; no bypass."
+  }
+}

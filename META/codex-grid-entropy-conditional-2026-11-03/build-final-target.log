@@ -1,0 +1,20 @@
+ℹ [18345/18346] Built PhysProof.Physics.Quantum.GridEntropyConditional (6.5s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/PhysProof/Physics/Quantum/GridEntropyConditional.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropyConditional.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropyConditional.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/build/ir/PhysProof/Physics/Quantum/GridEntropyConditional.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditional-2026-11-03/.lake/build/ir/PhysProof/Physics/Quantum/GridEntropyConditional.setup.json --json
+info: PhysProof/Physics/Quantum/GridEntropyConditional.lean:129:0: PhysProof.GridQuantumState.vonNeumannEntropy_conditional_antitone {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A B C : Finset (Vertex L)) (hBC : B ⊆ C) (hAC : A ∩ C ⊆ B) :
+  vonNeumannEntropy Ω (A ∪ C) - vonNeumannEntropy Ω C ≤ vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B
+info: PhysProof/Physics/Quantum/GridEntropyConditional.lean:130:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_le_sdiff {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A B : Finset (Vertex L)) : |vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B| ≤ vonNeumannEntropy Ω (A \ B)
+info: PhysProof/Physics/Quantum/GridEntropyConditional.lean:131:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_le_card_sdiff {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A B : Finset (Vertex L)) : |vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B| ≤ ↑(A \ B).card * Real.log ↑q
+info: PhysProof/Physics/Quantum/GridEntropyConditional.lean:135:0: 'PhysProof.GridQuantumState.vonNeumannEntropy_conditional_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridEntropyConditional.lean:136:0: 'PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_le_sdiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridEntropyConditional.lean:137:0: 'PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_le_card_sdiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18346/18346] Ran PhysProof.Physics.Quantum.GridEntropyConditional:irArts
+Build completed successfully (18346 jobs).

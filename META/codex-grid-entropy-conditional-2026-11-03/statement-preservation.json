@@ -1,0 +1,23 @@
+{
+  "initial_snapshot": "source-attempt-1.lean.txt",
+  "final_snapshot": "source-attempt-2.lean.txt",
+  "public_headers_byte_identical": true,
+  "public_proofs_byte_identical": true,
+  "definitions": 0,
+  "theorems": 3,
+  "exports": [
+    {
+      "name": "vonNeumannEntropy_conditional_antitone",
+      "header": "(Ω : State L q) (hΩ : ‖Ω‖ = 1)\n    (A B C : Finset (Vertex L)) (hBC : B ⊆ C) (hAC : A ∩ C ⊆ B) :\n    vonNeumannEntropy Ω (A ∪ C) - vonNeumannEntropy Ω C ≤\n      vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B"
+    },
+    {
+      "name": "abs_vonNeumannEntropy_conditional_le_sdiff",
+      "header": "(Ω : State L q) (hΩ : ‖Ω‖ = 1)\n    (A B : Finset (Vertex L)) :\n    |vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B| ≤\n      vonNeumannEntropy Ω (A \\ B)"
+    },
+    {
+      "name": "abs_vonNeumannEntropy_conditional_le_card_sdiff",
+      "header": "(Ω : State L q) (hΩ : ‖Ω‖ = 1)\n    (A B : Finset (Vertex L)) :\n    |vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B| ≤\n      (A \\ B).card * Real.log q"
+    }
+  ],
+  "delta": "Only one Bell countercontrol rewrites A union univ via Finset.union_eq_right.mpr (Finset.subset_univ _) instead of nonexistent Finset.union_univ; public proof blocks and all control statements unchanged."
+}

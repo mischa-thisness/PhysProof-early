@@ -1,0 +1,26 @@
+[
+  {
+    "reviewer": "parent /root",
+    "result": "PASS",
+    "source_sha256": "0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7",
+    "raw_log_sha256": "6c9c130f7ebdbfadeed6cd954834ef235bf004eba17b97b864f4b11f3fbaa0f7",
+    "finding": "Read complete initial source and full final delta; matched current source and final snapshot. Only countercontrol lemma substitution; all public statements and proofs unchanged. Directly observed actual exit0, 18,346 jobs, own6.5s, three complete standard-trio reports and zero own diagnostics. No substantive findings. Authorized normal scoped signed source/evidence commits and branch push after both peer final reviews.",
+    "evidence_grade": "Source review plus observed author targeted build; not independent replay."
+  },
+  {
+    "reviewer": "peer /root/loop_review",
+    "result": "PASS",
+    "source_sha256": "0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7",
+    "raw_log_sha256": "6c9c130f7ebdbfadeed6cd954834ef235bf004eba17b97b864f4b11f3fbaa0f7",
+    "finding": "Read complete original source and complete final delta, solely union_eq_right/subset_univ replacing unavailable union_univ in one Bell countercontrol. All three public statements/proofs unchanged. Actual SSA with genuine set hypotheses, region-distance/sdiff reduction, volume and seven controls sound. Verified exact final snapshot, actual receipt/exit0, 18,346 jobs, own6.5s, three checks/guards/standard-trio reports, zero own diagnostics and no override. Exits[1,0] preserve failed whole attempt1 despite theorem guards.",
+    "evidence_grade": "Independent source review plus observed author targeted incremental compilation; no independent clean replay, integration or publication."
+  },
+  {
+    "reviewer": "peer /root/maximal_cut",
+    "result": "PASS",
+    "source_sha256": "0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7",
+    "raw_log_sha256": "6c9c130f7ebdbfadeed6cd954834ef235bf004eba17b97b864f4b11f3fbaa0f7",
+    "finding": "Read complete original source and final diff; exact final snapshot. All three headers and proof bodies byte-identical. Genuine SSA/set hypotheses, remaining-region bounds and seven controls without extra q-positive or physical assumptions. Verified receipt/sidecar exit0, correct own compiler path, 18,346 jobs, own6.5s, three guards/checks/complete standard-trio reports, zero own diagnostics and no overrides/admissions. Independently verified attempt1 rawhash/exit1: unsolved countercontrol remains failed package despite guards. No actionable findings.",
+    "evidence_grade": "Independent source review plus observed author targeted seeded build; not independent replay, integration or publication."
+  }
+]
