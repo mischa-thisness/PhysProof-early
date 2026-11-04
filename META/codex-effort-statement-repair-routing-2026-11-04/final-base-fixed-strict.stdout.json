@@ -1,0 +1,61 @@
+{
+  "session": 1054,
+  "activity_log_exists": true,
+  "sorry_db_exists": true,
+  "touched_targets": [
+    {
+      "target": "uniform_area_law_unconditional",
+      "sorry_name": "theorem uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "line": 60,
+      "status": "open",
+      "event_count": 1,
+      "event_types": [
+        "strategy"
+      ],
+      "logged": true
+    }
+  ],
+  "unlogged_targets": [],
+  "logged_targets": [
+    {
+      "target": "uniform_area_law_unconditional",
+      "sorry_name": "theorem uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "line": 60,
+      "status": "open",
+      "event_count": 1,
+      "event_types": [
+        "strategy"
+      ],
+      "logged": true
+    }
+  ],
+  "touched_but_not_in_db": [
+    {
+      "target": "llm_narrative",
+      "event_count": 1,
+      "events": [
+        "stuck"
+      ]
+    },
+    {
+      "target": "glossary_coverage_gap",
+      "event_count": 2,
+      "events": [
+        "stuck",
+        "stuck"
+      ]
+    }
+  ],
+  "boundary": "matched",
+  "error": null,
+  "red_rot": {
+    "red_open": 1,
+    "advanced_red_this_session": false,
+    "touched_proof": true,
+    "violation": true,
+    "most_neglected": "theorem uniform_area_law_unconditional",
+    "most_neglected_loc": "PhysProof/Targets/GridAreaLaw.lean:60"
+  }
+}

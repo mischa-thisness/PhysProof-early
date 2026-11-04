@@ -1,0 +1,33 @@
+[
+  {
+    "command": [
+      "make",
+      "test-session"
+    ],
+    "exit": 2,
+    "started_utc": "2026-11-04T10:51:35.963966+00:00",
+    "log": "additional-test-1.log",
+    "sha256": "91a2ff34e6672f8227c6eabf5dbb455c108aa76a72cee29c2e8502ecec97243c"
+  },
+  {
+    "command": [
+      "python3",
+      "tests/test-proof-claims-concurrency.py"
+    ],
+    "exit": 0,
+    "started_utc": "2026-11-04T10:51:58.861071+00:00",
+    "log": "additional-test-2.log",
+    "sha256": "1be5484cf8b3c95867069cad3b3bd7bd766d61e8e02694aa738b7bc12205ebe4"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/statement-repairs.py",
+      "--check"
+    ],
+    "exit": 0,
+    "started_utc": "2026-11-04T10:51:59.854521+00:00",
+    "log": "additional-test-3.log",
+    "sha256": "a9c49427231a3b4ef5f57e31305adea0c4409d5857a9818ee0e7e82f62c4dd66"
+  }
+]

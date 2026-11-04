@@ -1,0 +1,188 @@
+{
+  "utc": "2026-11-04T10:43:27.888098+00:00",
+  "head": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "scope": "Read-only minimal scheduler-consistency design, no claim/edit/test execution/build/mail/lifecycle. Private receipt only.",
+  "observed_db_sha256": "9407e60c78633d0baba1078e1053dea2bb647160859eea1d6fd34708e4eb5b01",
+  "source_pins": [
+    {
+      "path": "scripts/_sorry_classify.py",
+      "sha256": "83dc6b49c681ee2d20c2baa42905774a1ed3b5aa5482d5e06728a70b66ee6257",
+      "bytes": 12496
+    },
+    {
+      "path": "scripts/_statement_repairs.py",
+      "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+      "bytes": 784
+    },
+    {
+      "path": "scripts/effort-rot.py",
+      "sha256": "61bcdb191aaf385c3e59cef1825b090c4ee061bc01b034fb4102083689f34e40",
+      "bytes": 8492
+    },
+    {
+      "path": "scripts/effort-session-audit.py",
+      "sha256": "d376717bdc7d833a1360c9f849735855b37ec4e408c0277be66f2e4f4fedef45",
+      "bytes": 17303
+    },
+    {
+      "path": "scripts/meta-orchestrator.py",
+      "sha256": "3120b99a00848f4fc9a036b9ce1ee2094b200b3e46da4962607f474c18dd20d7",
+      "bytes": 61584
+    },
+    {
+      "path": "scripts/next-target.py",
+      "sha256": "40d2b97a48eabf93b6ac415f745b1d8f90ef99acfacb2d4a5a4b3001a04d81b2",
+      "bytes": 13902
+    },
+    {
+      "path": "scripts/assign-targets.py",
+      "sha256": "cb28b4ca3e9fb20b99b8824f7d67ff718f85c6dca1292401115afdf4a478b3d9",
+      "bytes": 5317
+    },
+    {
+      "path": "scripts/contagion-priority.py",
+      "sha256": "6db9ce4942b259010986fab1e8d5cdcdaec1c0c5fafa1d822886a072823fc5bb",
+      "bytes": 12605
+    },
+    {
+      "path": "scripts/effort-check.py",
+      "sha256": "408c400e0e892b06aa8f317d719669785a3be693d3f1a7b0b9f29e539b134f99",
+      "bytes": 33366
+    },
+    {
+      "path": "scripts/regime-detect.py",
+      "sha256": "970835fd0265bbce9ebe55abec5c48a866d12fcfd1278243b2b84f3f13e6e677",
+      "bytes": 22824
+    },
+    {
+      "path": "scripts/tests/test-session-governance.py",
+      "sha256": "bd9daaabcd6c75408b9b59373c935f6e84d3a1e2bdd12a55e153173425b076c7",
+      "bytes": 14457
+    },
+    {
+      "path": "tests/test-repository-maintenance.py",
+      "sha256": "c7c3ed9f77151ae7b5bb146820fbaadb31ff7d096e17fb00671726db755005ca",
+      "bytes": 18764
+    },
+    {
+      "path": "docs/statement-repairs.json",
+      "sha256": "0c5b0d032d11ecc96cf74d1e367af3c6688493667fd5fa66266829e61a3a2e89",
+      "bytes": 3779
+    },
+    {
+      "path": "docs/STATEMENT-REPAIRS.md",
+      "sha256": "8d53ddaaaa67f5e38a9231b7bef0a0d5f02a4f25af7036989ccecc8ef28d9f01",
+      "bytes": 5893
+    },
+    {
+      "path": "docs/DOCUMENTATION-CONTRACT.md",
+      "sha256": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4",
+      "bytes": 4394
+    },
+    {
+      "path": "Makefile",
+      "sha256": "85a693fda5a949719f6917ce4266dfcf1ac4aad9b0e790e272a18c6e69656770",
+      "bytes": 96553
+    }
+  ],
+  "observed_open_classification": [
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "class": "statement_finding",
+      "active_repair": null,
+      "latest_fail_prefix": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. typeCheck is the constant .outOfFuel stub, so a constant-output BF program satisfies the conclusion (already"
+    },
+    {
+      "name": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "class": "statement_finding",
+      "active_repair": "horizontal-lift",
+      "latest_fail_prefix": "STATEMENT: CHOICE_DEPENDENT as typed. TRUE at the zero velocity assignment (exists_true_at_zero: lifts need no continuity, any pointwise fibre choice "
+    },
+    {
+      "name": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "class": "attackable",
+      "active_repair": "horizontal-lift",
+      "latest_fail_prefix": "In attempt #23, the declaration of PhysProof.HorizontalLiftChoice.pair_unsat is at HorizontalLiftChoice.lean:412, not 406; its assert_no_sorry guard a"
+    },
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "class": "statement_finding",
+      "active_repair": null,
+      "latest_fail_prefix": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. The Sigma-statement is equivalent to True for every A and M_Mink (empty witness; the shape holds for arbitra"
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "class": "statement_finding",
+      "active_repair": "os-test-functions",
+      "latest_fail_prefix": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. OSTheory has exactly one inhabitant (OSTheoryCollapse.OSTheory_eq_trivial: schwinger_linear over all functio"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "class": "statement_finding",
+      "active_repair": null,
+      "latest_fail_prefix": "[CORRECTED 2026-10-17 (Gemini 4 Argon): The s958 RECORD REFINEMENT falsely claimed that transfer square-root factorization and spectral correlation de"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "class": "statement_finding",
+      "active_repair": null,
+      "latest_fail_prefix": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE, the statement is equivalent to True; the s852 statement-bug registration and refused-escape entry are accura"
+    },
+    {
+      "name": "uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "class": "attackable",
+      "active_repair": null,
+      "latest_fail_prefix": "Session 958 triage resolution (per s958 briefing & s937-area-law-port-route): UniformAreaLaw (GridAreaLaw.lean:60) quantifies over all frustrated 2D s"
+    }
+  ],
+  "minimal_design": {
+    "primary": "In scripts/_sorry_classify.py:is_statement_finding, reuse _statement_repairs.active_repairs and repair_for before latest-failed-reason heuristic, after existing precedence checks. No hardcoded target names and no scan of all historical STATEMENT strings.",
+    "existing_registry_semantics": "Active means status not migrated or closed; repair_for matches normalized declaration name plus exact relative file (leading ./ removed). Preserve this rather than adding another policy.",
+    "secondary": "In scripts/meta-orchestrator.py, retain informative repair skip reason by ordering matched active repair before generic statement finding.",
+    "tests": "Add focused routing/regression cases to already-wired scripts/tests/test-session-governance.py, extend fixture copy with _statement_repairs.py plus explicit docs/statement-repairs.json. Existing tests/test-repository-maintenance.py:RepairRoutingTests should remain green; extend there only if additional matcher unit tests are needed.",
+    "documentation": "Update _sorry_classify docstrings to describe the registry authority and optional narrow docs/STATEMENT-REPAIRS.md wording naming common-classifier/effort routing. Do not change registry statuses, theorem files, counts or attempt history.",
+    "unneeded": "No runtime edit to effort-rot.py, effort-session-audit.py, next-target.py, assign-targets.py, contagion-priority.py, registry schema or Makefile is necessary for the proposed path. Existing consumers already use shared classification or exact repair helper.",
+    "loading": "Use checkout-local helper/registry. Avoid silent broad exceptions and indefinite cache; no new environment bypass. Tiny registry can initially be read by existing helper; optimize only with evidence."
+  },
+  "proposed_owned_paths": [
+    "scripts/_sorry_classify.py",
+    "scripts/meta-orchestrator.py",
+    "scripts/tests/test-session-governance.py",
+    "docs/STATEMENT-REPAIRS.md"
+  ],
+  "optional_test_path": "tests/test-repository-maintenance.py",
+  "regression_cases": [
+    "Active exact registry match classifies statement_finding without relying on latest-failure text, tags or a fabricated attempt.",
+    "An earlier STATEMENT failure followed by a later fail erratum remains statement_finding while registered active; repeat with earlier partial statement finding and no fail.",
+    "Exact file and normalized name matching: decl_name, theorem-prefixed fallback name, namespace suffix, leading ./ file accepted per existing helper; wrong file/name and unrelated ordinary theorem not exempt.",
+    "Closed and migrated repair statuses confer no registry exemption. Existing independent refused-escape or corroborated latest-STATEMENT routes still apply; inactive does not forcibly turn every target attackable.",
+    "Permanent, orphaned and fatigued-blocker classification precedence preserved.",
+    "Unregistered self-authored STATEMENT reason without evidence remains attackable; existing R7 evidence gate unchanged.",
+    "Repair exemption is independent of PHYSPROOF_ROADS_RECLASSIFY, whose existing scope is refused escapes.",
+    "Effort rot attackable_open/most_neglected exclude active repairs but retain ordinary unresolved target; advanced_a_red_target never credits a repair rederivation/fabricated strategy as ordinary progress.",
+    "Ordinary target proved this session still counts through advanced_a_red_target even after status done; preserve the s713 done-transition behavior.",
+    "End-audit fixture with repair plus ordinary RED and no genuine ordinary attempt remains violation; repair-only pool has red_open=0 without inventing advanced_red=true or modifying touched-target logging.",
+    "Regime/effort-check/strategy classification agrees with central classifier, with explicit temporary registry fixtures.",
+    "Registry transition active\u2192closed in one process is visible; avoid indefinite caches or add explicit reload semantics.",
+    "Missing/malformed fixture registry must not silently exempt arbitrary work; retain explicit data-error semantics and test caller handling without broad error-policy redesign.",
+    "Meta-orchestrator retains informative repair ID/decision skip reason; normal unknown target and exact-path negative control stay dispatchable."
+  ],
+  "proposed_validation": [
+    "PYTHONDONTWRITEBYTECODE=1 python3 scripts/tests/test-session-governance.py",
+    "PYTHONDONTWRITEBYTECODE=1 python3 tests/test-repository-maintenance.py RepairRoutingTests",
+    "PYTHONDONTWRITEBYTECODE=1 python3 tests/test-proof-claims-concurrency.py",
+    "python3 scripts/statement-repairs.py --check (wiring only, not Lean validity)",
+    "Use synthetic in-memory DB/temporary activity log for effort-session audit; retain before/after exact receipt. No canonical lifecycle or historical audit overwrite."
+  ],
+  "expected_current_effect": "Observed attackable pool horizontalLift_unique + uniform_area_law_unconditional becomes only uniform_area_law_unconditional. Existing area-law RED remains; no global or retroactive PASS inferred.",
+  "manual_route": "scripts/mandatory_docs.py --topic proof --path scripts/_sorry_classify.py returns core+proof+coordination+lifecycle manuals; implementation should include explicit lifecycle topic and consult statement-repair/axiom guidance per DOCUMENTATION-CONTRACT. No unsupported transcript compliance claim.",
+  "historical_boundary": "Preserve original failed/stale audits and attempts as historical evidence; append repair-design/result receipt instead of rewriting them."
+}

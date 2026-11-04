@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/effort-session-audit.py",
+      "--session",
+      "9999",
+      "--activity",
+      "activity.log",
+      "--db",
+      "db.json",
+      "--strict",
+      "--json"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"session\": 9999,\n  \"activity_log_exists\": true,\n  \"sorry_db_exists\": true,\n  \"touched_targets\": [\n    {\n      \"target\": \"ordinary\",\n      \"sorry_name\": \"ordinary\",\n      \"file\": \"Fixture.lean\",\n      \"line\": null,\n      \"status\": \"open\",\n      \"event_count\": 1,\n      \"event_types\": [\n        \"attempt\"\n      ],\n      \"logged\": true\n    }\n  ],\n  \"unlogged_targets\": [],\n  \"logged_targets\": [\n    {\n      \"target\": \"ordinary\",\n      \"sorry_name\": \"ordinary\",\n      \"file\": \"Fixture.lean\",\n      \"line\": null,\n      \"status\": \"open\",\n      \"event_count\": 1,\n      \"event_types\": [\n        \"attempt\"\n      ],\n      \"logged\": true\n    }\n  ],\n  \"touched_but_not_in_db\": [],\n  \"boundary\": \"matched\",\n  \"error\": null,\n  \"red_rot\": {\n    \"red_open\": 0,\n    \"advanced_red_this_session\": true,\n    \"touched_proof\": true,\n    \"violation\": false,\n    \"most_neglected\": null,\n    \"error\": \"Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/effort-session-audit.py",
+      "--session",
+      "9999",
+      "--activity",
+      "activity.log",
+      "--db",
+      "db.json",
+      "--strict",
+      "--summary"
+    ],
+    "exit": 0,
+    "stdout": "Effort audit: clean (1 touched, all logged)\n",
+    "stderr": ""
+  }
+]

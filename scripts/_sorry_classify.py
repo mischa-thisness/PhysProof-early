@@ -17,7 +17,8 @@ plausible-plays.py, compose-briefing.py:
   These should be surfaced tersely ("attempt unchanged since session X,
   named blocker: Y") rather than with the full RED / KEEP TRYING framing.
 
-- `statement_finding` — the most recent failed attempt's `reason` begins
+- `statement_finding` — an exact declaration/file match belongs to an active
+  project in `docs/statement-repairs.json`, or the most recent failed attempt's `reason` begins
   with `STATEMENT`, `ARCHITECTURE-BLOCKED`, or `VACUOUS` (case-insensitive,
   whitespace-trimmed). The proof-pool RED/KEEP-TRYING framing is wrong
   here — the issue is that the theorem statement is malformed (false
@@ -51,6 +52,11 @@ re-derived at flip time: attackable 7 → 2 (the two honest horizontalLift
 type-gaps), statement_finding 0 → 5. Opt out with
 `PHYSPROOF_ROADS_RECLASSIFY=0`.
 
+The s920 statement-repair registry is a separate routing authority, already
+used by ordinary proof dispatch. Active exact matches remain reformulation
+work even if a later attempt records an unrelated precision correction. This
+does not close the target, credit a proof attempt, or alter historical audits.
+
 Why this module exists. Before session 308 the four tools above were
 independently deciding what to do with each sorry. Effort audit was
 flagging 3 permanent-by-design admissions as RED with footer
@@ -64,6 +70,8 @@ import json as _json
 import os as _os
 from pathlib import Path as _Path
 from typing import Any, Dict, Iterable, List, Optional, Set
+
+from _statement_repairs import active_repairs as _active_repairs, repair_for as _repair_for
 
 # Tag sets. Keep these lowercase-normalized when reading; write canonical form.
 PERMANENT_TAGS: Set[str] = {
@@ -217,9 +225,9 @@ def _has_statement_evidence(sorry: Dict[str, Any]) -> bool:
 
 
 def is_statement_finding(sorry: Dict[str, Any]) -> bool:
-    """True if the latest failed attempt's reason begins with a statement-level
-    prefix (`STATEMENT`, `ARCHITECTURE-BLOCKED`, `VACUOUS`) AND there is
-    corroborating evidence the statement is genuinely malformed.
+    """True for an active exact statement-repair match, a refused escape, or a
+    corroborated latest failed attempt with a statement-level reason prefix
+    (`STATEMENT`, `ARCHITECTURE-BLOCKED`, `VACUOUS`).
 
     The evidence requirement (R7) closes the self-service exit the 2026-06-18
     audit found: a bare `--reason "STATEMENT: ..."` used to remove a target from
@@ -233,6 +241,10 @@ def is_statement_finding(sorry: Dict[str, Any]) -> bool:
         return False  # permanent wins
     if is_fatigued_blocker(sorry):
         return False  # fatigued wins (named referent already)
+    # Use the same exact name/file and active-status rules as proof dispatch.
+    # Read each time: closing/migrating a repair must not leave a stale exemption.
+    if _repair_for(sorry, _active_repairs()) is not None:
+        return True
     # D2-gated (s887): registry membership is corroborating evidence par
     # excellence — the gameability is kernel-proved. Only under the flag,
     # because it changes what the loop schedules (AUTONOMY L3 pending).

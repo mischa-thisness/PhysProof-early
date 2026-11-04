@@ -1,0 +1,60 @@
+{
+  "at": "2026-11-04T10:57:23.497322+00:00",
+  "reviewer": "parent",
+  "result": "PASS with disclosed unchanged-base aggregate test failure",
+  "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "source_hashes": [
+    {
+      "path": "scripts/_sorry_classify.py",
+      "sha256": "bcca37c36ed205c7179cbbe01d4470fc31d593c14acc1660b38082449a4ddef4"
+    },
+    {
+      "path": "scripts/meta-orchestrator.py",
+      "sha256": "9bbf643f6e53c3754423795cb6b2ccbf9e68ff59a00df88af294ed23ff113151"
+    },
+    {
+      "path": "scripts/effort-session-audit.py",
+      "sha256": "e20a034fa37f589e1099268095c3f328399ef5c3355c5ce7eebff297416e8521"
+    },
+    {
+      "path": "scripts/tests/test-session-governance.py",
+      "sha256": "6a38ca1aabe3fd164ada2182571cfaa69dc79065f7df600b7cb3b77025a96970"
+    },
+    {
+      "path": "tests/test-repository-maintenance.py",
+      "sha256": "1f7e1190785e113d8071eb7ee65e514f359c61a23fce288ab3a1c3f92fa4f454"
+    }
+  ],
+  "focused_tests": {
+    "governance": 28,
+    "repository_maintenance": 24,
+    "exit_codes": [
+      0,
+      0
+    ]
+  },
+  "comparison_inputs_bound": true,
+  "strict_baseline_fixed_exits": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "proof_pool_change": "horizontalLift_unique removed by existing active repair registry; AreaLaw retained, no qualifying advancement invented",
+  "source_review": [
+    "Existing matcher and active status semantics reused; exact file/name route, no changed registry data or latest-history heuristic.",
+    "Permanent/orphan/fatigued precedence and R7 corroboration fallback preserved. Specific repair ID preserved in meta dispatch.",
+    "Strict audit errors now visible in report/summary and exit1. CLI tests cover missing/malformed registry with six output combinations plus actual ordinary attempt success.",
+    "Current source equals all five frozen snapshots; no theorem or history edits."
+  ],
+  "broader_tests": {
+    "make_test_session_exit": 2,
+    "failure": "AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it",
+    "unchanged_base_reproduction_exit": 1,
+    "unchanged_base_log_sha256": "558c886961682f157aff5a20bcf5cebabf36d561a40eb8224bf733e5f7151dd0",
+    "not_claimed_pass": true,
+    "proof_claims_concurrency_exit": 0,
+    "statement_repair_wiring_exit": 0
+  },
+  "grade": "Independent complete diff/consumer/source review plus observed author isolated tests; no parent rerun, integration or publication."
+}

@@ -82,10 +82,13 @@ class GovernanceTests(unittest.TestCase):
         scripts = root / 'scripts'; scripts.mkdir()
         for name in ('proposal-queue.py', '_atomic_json.py', 'temporal-check.sh',
                      'meta-review.py', 'directive-audit.py', 'journal-quality.py',
-                     'plg_lib.py', 'regime-detect.py', '_sorry_classify.py'):
+                     'plg_lib.py', 'regime-detect.py', '_sorry_classify.py',
+                     '_statement_repairs.py'):
             shutil.copy2(SCRIPTS / name, scripts / name)
         subprocess.run(['git', 'init', '-q', str(root)], check=True, capture_output=True)
         (root / 'JOURNAL').mkdir()
+        (root / 'docs').mkdir()
+        (root / 'docs/statement-repairs.json').write_text('{"projects": []}')
         return scripts
 
     def test_concurrent_proposal_writes_preserve_all_entries(self):
@@ -245,5 +248,164 @@ class GovernanceTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
             self.assertIn('error', json.loads(result.stdout))
+
+class StatementRepairEffortTests(unittest.TestCase):
+    """Use the real registry matcher and effort consumers, with temporary data."""
+
+    def setUp(self):
+        import _sorry_classify as classifier
+        from _statement_repairs import active_repairs
+        self.classifier = classifier
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        (self.root / 'docs').mkdir()
+        self.registry = self.root / 'docs/statement-repairs.json'
+        self.target = {'name': 'repair_target', 'file': 'PhysProof/Fixture.lean',
+                       'status': 'open', 'attempt_history': []}
+        self.ordinary = dict(self.target, name='ordinary_target')
+        self.write_registry('specification-review')
+        for context in (
+            patch.object(classifier, '_active_repairs', side_effect=lambda: active_repairs(self.root)),
+            patch.object(classifier, '_refused_names_cache', set()),
+            patch.dict(os.environ, {'PHYSPROOF_ROADS_RECLASSIFY': '1'}),
+        ):
+            context.start()
+            self.addCleanup(context.stop)
+
+    def write_registry(self, status):
+        project = {'id': 'fixture-repair', 'decision_id': 'fixture-decision',
+                   'status': status, 'affected_targets': [
+                       {'name': self.target['name'], 'file': self.target['file']} ]}
+        self.registry.write_text(json.dumps({'projects': [project]}))
+
+    def test_active_registry_survives_later_erratum_and_partial_history(self):
+        histories = [[], [{'result': 'partial', 'reason': 'STATEMENT: diagnosis'}],
+                     [{'result': 'fail', 'reason': 'STATEMENT: diagnosis'},
+                      {'result': 'fail', 'reason': 'Precision correction to evidence grade'}]]
+        for history in histories:
+            with self.subTest(history=history):
+                target = dict(self.target, attempt_history=history)
+                self.assertEqual(self.classifier.classify(target), 'statement_finding')
+        with patch.dict(os.environ, {'PHYSPROOF_ROADS_RECLASSIFY': '0'}):
+            self.assertEqual(self.classifier.classify(self.target), 'statement_finding')
+
+    def test_matching_is_exact_after_existing_normalization(self):
+        for target in (dict(self.target, decl_name='PhysProof.repair_target'),
+                       dict(self.target, name='theorem repair_target', file='./PhysProof/Fixture.lean')):
+            self.assertEqual(self.classifier.classify(target), 'statement_finding')
+        for target in (self.ordinary, dict(self.target, file='Elsewhere.lean'),
+                       dict(self.target, decl_name='other_target'),
+                       dict(self.target, name='repair_target_suffix')):
+            self.assertEqual(self.classifier.classify(target), 'attackable')
+
+    def test_inactive_changes_are_visible_and_keep_existing_history_rules(self):
+        for status in ('closed', 'migrated', 'specification-review'):
+            self.write_registry(status)
+            expected = 'statement_finding' if status == 'specification-review' else 'attackable'
+            self.assertEqual(self.classifier.classify(self.target), expected)
+        self.write_registry('closed')
+        diagnosed = dict(self.target, tags=['likely-bug'], attempt_history=[
+            {'result': 'fail', 'reason': 'STATEMENT: demonstrated defect'}])
+        self.assertEqual(self.classifier.classify(diagnosed), 'statement_finding')
+        erratum = dict(diagnosed, attempt_history=diagnosed['attempt_history'] + [
+            {'result': 'fail', 'reason': 'Later precision correction'}])
+        self.assertEqual(self.classifier.classify(erratum), 'attackable')
+        self.assertEqual(self.classifier.classify(dict(diagnosed, tags=[])), 'attackable')
+        with patch.object(self.classifier, '_refused_names_cache', {'repair_target'}):
+            self.assertEqual(self.classifier.classify(self.target), 'statement_finding')
+
+    def test_stronger_classes_keep_precedence(self):
+        for changes, expected in (({'tags': ['honest-open-gap']}, 'permanent'),
+                                  ({'status': 'orphaned'}, 'orphaned'),
+                                  ({'tags': ['mathlib-blocker'], 'status': 'stuck'}, 'fatigued_blocker')):
+            self.assertEqual(self.classifier.classify(dict(self.target, **changes)), expected)
+
+    def test_registry_read_failures_are_not_silently_hidden(self):
+        self.registry.write_text('{')
+        with self.assertRaises(json.JSONDecodeError):
+            self.classifier.classify(self.target)
+        self.registry.unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.classifier.classify(self.target)
+
+    def test_effort_pool_and_regime_agree_without_crediting_repair_work(self):
+        rot = load('effort-rot')
+        regime = load('regime-detect')
+        repair = dict(self.target, attempt_history=[
+            {'session': 9999, 'strategy': 'direct: repair investigation', 'result': 'fail'}])
+        db = {'sorrys': [repair, self.ordinary]}
+        self.assertEqual(rot.attackable_open(db), [self.ordinary])
+        self.assertEqual(rot.most_neglected(db, 9999)['name'], 'ordinary_target')
+        self.assertFalse(rot.advanced_a_red_target(db, 9999))
+        buckets = regime._classify_sorrys(db)
+        self.assertEqual(buckets['attackable'], [self.ordinary])
+        self.assertEqual(buckets['statement_finding'], [repair])
+        for status in ('open', 'done'):
+            attempted = dict(self.ordinary, status=status, attempt_history=[
+                {'session': 9999, 'strategy': 'direct: actual proof attempt', 'result': 'success'}])
+            self.assertTrue(rot.advanced_a_red_target({'sorrys': [repair, attempted]}, 9999))
+            self.assertFalse(rot.advanced_a_red_target({'sorrys': [attempted]}, 10000))
+
+    def test_session_audit_keeps_remaining_red_violation(self):
+        audit = load('effort-session-audit')
+        activity = self.root / 'activity.log'
+        activity.write_text('[00:00:00] session_start | 9999 | session 9999\n'
+                            '[00:00:01] attempt | repair_target | statement diagnosis\n')
+        db_path = self.root / 'sorry-db.json'
+        repair = dict(self.target, attempt_history=[
+            {'session': 9999, 'strategy': 'verification: statement diagnosis', 'result': 'fail'}])
+        for ordinary_present in (True, False):
+            db_path.write_text(json.dumps({'sorrys': [repair] + ([self.ordinary] if ordinary_present else [])}))
+            result = audit.audit(9999, str(activity), str(db_path))
+            self.assertIsNone(result['error'])
+            self.assertEqual(len(result['logged_targets']), 1)
+            self.assertEqual(result['red_rot']['red_open'], int(ordinary_present))
+            self.assertFalse(result['red_rot']['advanced_red_this_session'])
+            self.assertEqual(result['red_rot']['violation'], ordinary_present)
+            self.assertNotIn('error', result['red_rot'])
+            if ordinary_present:
+                self.assertEqual(result['red_rot']['most_neglected'], 'ordinary_target')
+
+    def test_strict_cli_reports_missing_or_malformed_repair_registry(self):
+        scripts = self.root / 'scripts'
+        scripts.mkdir()
+        for name in ('effort-session-audit.py', 'effort-rot.py', '_sorry_classify.py',
+                     '_statement_repairs.py', '_persistence_score.py', 'attempt-log.py'):
+            shutil.copy2(SCRIPTS / name, scripts / name)
+        (self.root / 'activity.log').write_text(
+            '[00:00:00] session_start | 9999 | session 9999\n'
+            '[00:00:01] attempt | ordinary_target | investigation\n')
+        attempted = dict(self.ordinary, attempt_history=[
+            {'session': 9999, 'strategy': 'direct: actual attempt', 'result': 'fail'}])
+        db = self.root / 'db.json'
+        db.write_text(json.dumps({'sorrys': [attempted]}))
+        base = [sys.executable, str(scripts / 'effort-session-audit.py'),
+                '--session', '9999', '--activity', str(self.root / 'activity.log'),
+                '--db', str(db), '--strict']
+        for content in (None, '{'):
+            if content is None:
+                self.registry.unlink()
+            else:
+                self.registry.write_text(content)
+            for output in ([], ['--summary'], ['--json']):
+                with self.subTest(content=content, output=output):
+                    result = subprocess.run(base + output, cwd=self.root,
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertEqual(result.stderr, '')
+                    if output == ['--json']:
+                        report = json.loads(result.stdout)
+                        self.assertEqual(report['unlogged_targets'], [])
+                        self.assertTrue(report['red_rot']['error'])
+                    else:
+                        self.assertIn('RED effort audit unavailable:', result.stdout)
+                        self.assertNotIn('Effort audit: clean', result.stdout)
+        self.write_registry('specification-review')
+        result = subprocess.run(base + ['--json'], cwd=self.root,
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(json.loads(result.stdout)['red_rot']['advanced_red_this_session'])
+
 
 if __name__ == '__main__': unittest.main()

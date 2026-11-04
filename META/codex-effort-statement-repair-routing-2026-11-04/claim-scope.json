@@ -1,0 +1,18 @@
+{
+  "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "branch": "codex/effort-statement-repair-routing-2026-11-04",
+  "main_task": "codex-effort-statement-repair-routing-2026-11-04",
+  "main_paths": [
+    "scripts/_sorry_classify.py",
+    "scripts/meta-orchestrator.py",
+    "scripts/tests/test-session-governance.py",
+    "tests/test-repository-maintenance.py",
+    "META/codex-effort-statement-repair-routing-2026-11-04"
+  ],
+  "companion_task": "codex-effort-statement-repair-audit-error-2026-11-04",
+  "companion_paths": [
+    "scripts/effort-session-audit.py"
+  ],
+  "reason": "Parent added separate atomic claim after reviewer found and author reproduced fail-open strict audit on registry read errors. Registry has no scope extension API. Parent submits both at same fixed tip; no token in evidence.",
+  "no_records_or_theorem_source_edits": true
+}

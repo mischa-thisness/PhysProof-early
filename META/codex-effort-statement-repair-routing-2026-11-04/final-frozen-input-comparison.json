@@ -1,0 +1,327 @@
+{
+  "utc": "2026-11-04T10:54:58.393893+00:00",
+  "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "activity_sha256": "33ca07c51dfb37f9ee19d50f5d07705508d327e4dadecf03f53afdca3605d64b",
+  "activity_bytes": 2267302,
+  "runs": [
+    {
+      "data": "base",
+      "runtime": "baseline",
+      "input_pins": [
+        {
+          "path": "scripts/_sorry_classify.py",
+          "sha256": "83dc6b49c681ee2d20c2baa42905774a1ed3b5aa5482d5e06728a70b66ee6257"
+        },
+        {
+          "path": "scripts/_statement_repairs.py",
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd"
+        },
+        {
+          "path": "scripts/effort-rot.py",
+          "sha256": "61bcdb191aaf385c3e59cef1825b090c4ee061bc01b034fb4102083689f34e40"
+        },
+        {
+          "path": "scripts/effort-session-audit.py",
+          "sha256": "d376717bdc7d833a1360c9f849735855b37ec4e408c0277be66f2e4f4fedef45"
+        },
+        {
+          "path": "scripts/attempt-log.py",
+          "sha256": "7f298960709c4dc512731886cdd2fb77deceb4fad780bc046ff12054c92db98b"
+        },
+        {
+          "path": "scripts/_persistence_score.py",
+          "sha256": "811a74f5ec70d5bbce1c6c28c00b3ff05160077aee5fcd814bc62a81326fb8ca"
+        },
+        {
+          "path": "docs/statement-repairs.json",
+          "sha256": "0c5b0d032d11ecc96cf74d1e367af3c6688493667fd5fa66266829e61a3a2e89"
+        },
+        {
+          "path": ".refused-escapes.json",
+          "sha256": "07369c3ca726334d54792a4a3835c9aa905cfe0bd7889ca547e8be970a817d38"
+        }
+      ],
+      "db_sha256": "74f4e5d621a7b88c313042b72cdd9e225fbafa2d7aecc18e62f51971bcc43c88",
+      "commands": {
+        "pool": {
+          "command": [
+            "python3",
+            "scripts/effort-rot.py",
+            "--json"
+          ],
+          "exit": 0,
+          "stdout_sha256": "c2044d0ce51a72ac0ff3c4811e6767964f97cf505c6a920375439b494864a7cd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "strict": {
+          "command": [
+            "python3",
+            "scripts/effort-session-audit.py",
+            "--session",
+            "1054",
+            "--activity",
+            "activity.log",
+            "--db",
+            ".sorry-db",
+            "--strict",
+            "--json"
+          ],
+          "exit": 1,
+          "stdout_sha256": "d26e96054016677920f8c1b7b0f93e1748a3e04228482c70c062b5998078393c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "attackable_open": [
+        "horizontalLift_unique",
+        "uniform_area_law_unconditional"
+      ],
+      "red_rot": {
+        "red_open": 2,
+        "advanced_red_this_session": false,
+        "touched_proof": true,
+        "violation": true,
+        "most_neglected": "theorem horizontalLift_unique",
+        "most_neglected_loc": "PhysProof/Geometry/FiberBundle/Connection.lean:1620"
+      }
+    },
+    {
+      "data": "base",
+      "runtime": "fixed",
+      "input_pins": [
+        {
+          "path": "scripts/_sorry_classify.py",
+          "sha256": "bcca37c36ed205c7179cbbe01d4470fc31d593c14acc1660b38082449a4ddef4"
+        },
+        {
+          "path": "scripts/_statement_repairs.py",
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd"
+        },
+        {
+          "path": "scripts/effort-rot.py",
+          "sha256": "61bcdb191aaf385c3e59cef1825b090c4ee061bc01b034fb4102083689f34e40"
+        },
+        {
+          "path": "scripts/effort-session-audit.py",
+          "sha256": "e20a034fa37f589e1099268095c3f328399ef5c3355c5ce7eebff297416e8521"
+        },
+        {
+          "path": "scripts/attempt-log.py",
+          "sha256": "7f298960709c4dc512731886cdd2fb77deceb4fad780bc046ff12054c92db98b"
+        },
+        {
+          "path": "scripts/_persistence_score.py",
+          "sha256": "811a74f5ec70d5bbce1c6c28c00b3ff05160077aee5fcd814bc62a81326fb8ca"
+        },
+        {
+          "path": "docs/statement-repairs.json",
+          "sha256": "0c5b0d032d11ecc96cf74d1e367af3c6688493667fd5fa66266829e61a3a2e89"
+        },
+        {
+          "path": ".refused-escapes.json",
+          "sha256": "07369c3ca726334d54792a4a3835c9aa905cfe0bd7889ca547e8be970a817d38"
+        }
+      ],
+      "db_sha256": "74f4e5d621a7b88c313042b72cdd9e225fbafa2d7aecc18e62f51971bcc43c88",
+      "commands": {
+        "pool": {
+          "command": [
+            "python3",
+            "scripts/effort-rot.py",
+            "--json"
+          ],
+          "exit": 0,
+          "stdout_sha256": "9628800e4eb47cdb9a72f6c7ec41dce6c9a162c52f7e52601212de0733aca8d6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "strict": {
+          "command": [
+            "python3",
+            "scripts/effort-session-audit.py",
+            "--session",
+            "1054",
+            "--activity",
+            "activity.log",
+            "--db",
+            ".sorry-db",
+            "--strict",
+            "--json"
+          ],
+          "exit": 1,
+          "stdout_sha256": "8d5fdca042f540e9ea881f3eea648fed33a0c41afd047b5da17bef1c838b43d2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "attackable_open": [
+        "uniform_area_law_unconditional"
+      ],
+      "red_rot": {
+        "red_open": 1,
+        "advanced_red_this_session": false,
+        "touched_proof": true,
+        "violation": true,
+        "most_neglected": "theorem uniform_area_law_unconditional",
+        "most_neglected_loc": "PhysProof/Targets/GridAreaLaw.lean:60"
+      }
+    },
+    {
+      "data": "observed-canonical",
+      "runtime": "baseline",
+      "input_pins": [
+        {
+          "path": "scripts/_sorry_classify.py",
+          "sha256": "83dc6b49c681ee2d20c2baa42905774a1ed3b5aa5482d5e06728a70b66ee6257"
+        },
+        {
+          "path": "scripts/_statement_repairs.py",
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd"
+        },
+        {
+          "path": "scripts/effort-rot.py",
+          "sha256": "61bcdb191aaf385c3e59cef1825b090c4ee061bc01b034fb4102083689f34e40"
+        },
+        {
+          "path": "scripts/effort-session-audit.py",
+          "sha256": "d376717bdc7d833a1360c9f849735855b37ec4e408c0277be66f2e4f4fedef45"
+        },
+        {
+          "path": "scripts/attempt-log.py",
+          "sha256": "7f298960709c4dc512731886cdd2fb77deceb4fad780bc046ff12054c92db98b"
+        },
+        {
+          "path": "scripts/_persistence_score.py",
+          "sha256": "811a74f5ec70d5bbce1c6c28c00b3ff05160077aee5fcd814bc62a81326fb8ca"
+        },
+        {
+          "path": "docs/statement-repairs.json",
+          "sha256": "0c5b0d032d11ecc96cf74d1e367af3c6688493667fd5fa66266829e61a3a2e89"
+        },
+        {
+          "path": ".refused-escapes.json",
+          "sha256": "07369c3ca726334d54792a4a3835c9aa905cfe0bd7889ca547e8be970a817d38"
+        }
+      ],
+      "db_sha256": "892669d0890c6b78d2a87a573d2d9ff2b1f65d4b92a87a92cade2ca01416a597",
+      "commands": {
+        "pool": {
+          "command": [
+            "python3",
+            "scripts/effort-rot.py",
+            "--json"
+          ],
+          "exit": 0,
+          "stdout_sha256": "c2044d0ce51a72ac0ff3c4811e6767964f97cf505c6a920375439b494864a7cd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "strict": {
+          "command": [
+            "python3",
+            "scripts/effort-session-audit.py",
+            "--session",
+            "1054",
+            "--activity",
+            "activity.log",
+            "--db",
+            ".sorry-db",
+            "--strict",
+            "--json"
+          ],
+          "exit": 1,
+          "stdout_sha256": "d26e96054016677920f8c1b7b0f93e1748a3e04228482c70c062b5998078393c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "attackable_open": [
+        "horizontalLift_unique",
+        "uniform_area_law_unconditional"
+      ],
+      "red_rot": {
+        "red_open": 2,
+        "advanced_red_this_session": false,
+        "touched_proof": true,
+        "violation": true,
+        "most_neglected": "theorem horizontalLift_unique",
+        "most_neglected_loc": "PhysProof/Geometry/FiberBundle/Connection.lean:1620"
+      }
+    },
+    {
+      "data": "observed-canonical",
+      "runtime": "fixed",
+      "input_pins": [
+        {
+          "path": "scripts/_sorry_classify.py",
+          "sha256": "bcca37c36ed205c7179cbbe01d4470fc31d593c14acc1660b38082449a4ddef4"
+        },
+        {
+          "path": "scripts/_statement_repairs.py",
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd"
+        },
+        {
+          "path": "scripts/effort-rot.py",
+          "sha256": "61bcdb191aaf385c3e59cef1825b090c4ee061bc01b034fb4102083689f34e40"
+        },
+        {
+          "path": "scripts/effort-session-audit.py",
+          "sha256": "e20a034fa37f589e1099268095c3f328399ef5c3355c5ce7eebff297416e8521"
+        },
+        {
+          "path": "scripts/attempt-log.py",
+          "sha256": "7f298960709c4dc512731886cdd2fb77deceb4fad780bc046ff12054c92db98b"
+        },
+        {
+          "path": "scripts/_persistence_score.py",
+          "sha256": "811a74f5ec70d5bbce1c6c28c00b3ff05160077aee5fcd814bc62a81326fb8ca"
+        },
+        {
+          "path": "docs/statement-repairs.json",
+          "sha256": "0c5b0d032d11ecc96cf74d1e367af3c6688493667fd5fa66266829e61a3a2e89"
+        },
+        {
+          "path": ".refused-escapes.json",
+          "sha256": "07369c3ca726334d54792a4a3835c9aa905cfe0bd7889ca547e8be970a817d38"
+        }
+      ],
+      "db_sha256": "892669d0890c6b78d2a87a573d2d9ff2b1f65d4b92a87a92cade2ca01416a597",
+      "commands": {
+        "pool": {
+          "command": [
+            "python3",
+            "scripts/effort-rot.py",
+            "--json"
+          ],
+          "exit": 0,
+          "stdout_sha256": "9628800e4eb47cdb9a72f6c7ec41dce6c9a162c52f7e52601212de0733aca8d6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "strict": {
+          "command": [
+            "python3",
+            "scripts/effort-session-audit.py",
+            "--session",
+            "1054",
+            "--activity",
+            "activity.log",
+            "--db",
+            ".sorry-db",
+            "--strict",
+            "--json"
+          ],
+          "exit": 1,
+          "stdout_sha256": "8d5fdca042f540e9ea881f3eea648fed33a0c41afd047b5da17bef1c838b43d2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "attackable_open": [
+        "uniform_area_law_unconditional"
+      ],
+      "red_rot": {
+        "red_open": 1,
+        "advanced_red_this_session": false,
+        "touched_proof": true,
+        "violation": true,
+        "most_neglected": "theorem uniform_area_law_unconditional",
+        "most_neglected_loc": "PhysProof/Targets/GridAreaLaw.lean:60"
+      }
+    }
+  ],
+  "boundary": "Counterfactual code comparison on frozen inputs, not a new historical audit PASS."
+}
