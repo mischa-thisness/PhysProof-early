@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-two-layer-gap-2026-11-03",
+  "identity": {
+    "agent": "Codex two layer gap worker",
+    "investigation_id": "codex-grid-two-layer-gap-2026-11-03",
+    "coordination_role": "worker",
+    "session_id": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "base_commit": "f60ad84d219e3eafa13d22bf8e91a1a6611712aa",
+  "base_reason": "Parent assigned exact reviewed, signed, pushed and submitted two-layer sharpness predecessor to bind the new obstruction to that actual prepared vector.",
+  "registered_dependencies": [
+    "codex-grid-two-layer-sharpness-2026-11-03"
+  ],
+  "source": "PhysProof/Targets/GridTwoLayerGapObstruction.lean",
+  "source_sha256": "699ad949341abaa2c3fd9b2ab5a77a25a003b30495db1dc6a218e52ff26cfab4",
+  "exports": [
+    "PhysProof.GridAreaLaw.twoLayerOutput",
+    "PhysProof.GridAreaLaw.twoLayerOutput_eq_maximalCut",
+    "PhysProof.GridAreaLaw.twoLayerOutput_norm",
+    "PhysProof.GridAreaLaw.twoLayerPhasePartner",
+    "PhysProof.GridAreaLaw.twoLayerPhasePartner_norm",
+    "PhysProof.GridAreaLaw.twoLayerOutput_inner_phasePartner",
+    "PhysProof.GridAreaLaw.twoLayerOutput_energy_eq_phasePartner",
+    "PhysProof.GridAreaLaw.twoLayerOutput_gap_nonpos",
+    "PhysProof.GridAreaLaw.twoLayerOutput_no_positive_gap_local_ground"
+  ],
+  "export_counts": {
+    "definitions": 2,
+    "theorems": 7,
+    "guarded_total": 9
+  },
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex two layer gap worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-two-layer-gap-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridTwoLayerGapObstruction",
+  "final_attempt": 2,
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "rev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "inputRev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+    },
+    {
+      "name": "mathlib",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "inputRev": "v4.36.0-rc2",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ],
+  "imports_and_reading_receipt": "imports-and-reading.json",
+  "cache": {
+    "setup_receipt": "setup.json",
+    "limitations": "Private incremental dependency cache. Historical seed paths and inherited dependency diagnostics remain distinct from the new named transitive kernel closures."
+  },
+  "scope": {
+    "state": "Actual runEdgeLayers twoLayerCircuit (productGround zero), exactly the L4 distance-two paired maximalCutState",
+    "partner": "Actual pointwise sign flip at (0,0), normalized and orthogonal via finite-sum involution flipping (0,0) and (0,2)",
+    "energy": "Equal complex expectations for every actual onsite/nearest-neighbor Hamiltonian, proved termwise from nonadjacent changes; no assumed energy or marginal equality",
+    "gap": "Exact eigenvector equation at real E0 plus FullSystemGap implies Delta<=0; no uniqueness or separate energy-lower-bound premise needed",
+    "corollary": "No positive-gapped IsGridHamiltonian has this exact vector as UniqueGround",
+    "limits": "Finite exact-state result; no approximate eigenstate, quantitative stability, general gapped area law, asymptotic claim or assertion of all local marginals."
+  },
+  "controls": [
+    "Zero local Hamiltonian at Delta=0 inhabits the core premises",
+    "Actual normalized orthogonal distinct output and phase partner",
+    "Global projector parent is Hermitian, has same vector as UniqueGround at 0 and gap lower bound 1, with the phase partner an actual energy-one excitation"
+  ],
+  "evidence_grade": "Author targeted local incremental build plus independent source reviews observing that log; no independent clean replay, external-kernel verification, full integration build, canonical integration or publication.",
+  "integration": {
+    "root_import_added": false,
+    "parent_submission_pending": true
+  },
+  "final_exit_code": 0,
+  "jobs": 18352,
+  "leaf_seconds": 3.1,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "guard_count": 9,
+  "printed_axioms": {
+    "twoLayerOutput_inner_phasePartner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twoLayerOutput_energy_eq_phasePartner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "twoLayerOutput_no_positive_gap_local_ground": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_log_original_sha256": "a6afae0c3961ef0fd8f97390481d0aea2b02fa1dae83c29de080b10806e9f213",
+  "heartbeat_override": null,
+  "source_commit": "ae3c759ea898a4d7e94481a31157b677fd5af89c",
+  "source_commit_hooks": {
+    "actual_exit_code": 0,
+    "signature_status": "G",
+    "output": "source-commit.log",
+    "advisory": "Normal catalogue drift advisory; .sorry-db untouched. Canonical catalogue regeneration belongs to integrator.",
+    "bypass_used": false
+  }
+}

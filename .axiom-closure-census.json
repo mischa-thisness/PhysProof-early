@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-03T23:47:46.190253+00:00",
- "lean_max_mtime": 1793748869.8591335,
- "scanned": 66721,
- "pure": 66151,
+ "generated": "2026-11-04T01:02:34.906579+00:00",
+ "lean_max_mtime": 1793752917.3555694,
+ "scanned": 66889,
+ "pure": 66319,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -920,6 +920,8 @@
    "PhysProof.Physics.Quantum.GridLocalityWitness",
    "PhysProof.Physics.Quantum.GridMaximalCut",
    "PhysProof.Physics.Quantum.GridNestedReduction",
+   "PhysProof.Physics.Quantum.GridOrthogonalGapFidelity",
+   "PhysProof.Physics.Quantum.GridOrthogonalGapStability",
    "PhysProof.Physics.Quantum.GridParentHamiltonian",
    "PhysProof.Physics.Quantum.GridProductGround",
    "PhysProof.Physics.Quantum.GridPureRegion",
@@ -989,7 +991,12 @@
    "PhysProof.Targets.GridQuditAreaObstruction",
    "PhysProof.Targets.GridQuditCircuitDepth",
    "PhysProof.Targets.GridStripSharpness",
+   "PhysProof.Targets.GridSwapBoundary",
    "PhysProof.Targets.GridSwapSharpness",
+   "PhysProof.Targets.GridTwoLayerGapFidelity",
+   "PhysProof.Targets.GridTwoLayerGapObstruction",
+   "PhysProof.Targets.GridTwoLayerGapStability",
+   "PhysProof.Targets.GridTwoLayerSharpness",
    "PhysProof.Targets.HolographicEntropy",
    "PhysProof.Targets.HolographicEntropyCone",
    "PhysProof.Targets.ItFromBitBridge",
@@ -1161,7 +1168,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 66721,
+  "declarations": 66889,
   "complete": true
  },
  "impure": {
@@ -9859,6 +9866,14 @@
    "pure": 25,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.GridOrthogonalGapFidelity": {
+   "pure": 10,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GridOrthogonalGapStability": {
+   "pure": 3,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.GridParentHamiltonian": {
    "pure": 12,
    "impure": 0
@@ -10104,7 +10119,7 @@
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 463,
+   "pure": 483,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerEntropy": {
@@ -10131,8 +10146,28 @@
    "pure": 40,
    "impure": 0
   },
+  "PhysProof.Targets.GridSwapBoundary": {
+   "pure": 54,
+   "impure": 0
+  },
   "PhysProof.Targets.GridSwapSharpness": {
    "pure": 44,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridTwoLayerGapFidelity": {
+   "pure": 9,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridTwoLayerGapObstruction": {
+   "pure": 24,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridTwoLayerGapStability": {
+   "pure": 5,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridTwoLayerSharpness": {
+   "pure": 43,
    "impure": 0
   },
   "PhysProof.Targets.HolographicEntropy": {
@@ -10816,8 +10851,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793749011.7703438,
+ "olean_max_mtime": 1793753124.1330376,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "a98a961631c9104ebe9a7954ea05fcdf5c4f6de5cdf0e66b913d461f960d3fe9",
- "census_id": "36ae610cd5cfa52a832f00febe1ce7f03d93a2c9531ba985c1879138f6de0b57"
+ "binding_sha256": "1d9c152f85d9d225a74ddcf197336ec613eddca9ea9d6c37354f06307a15a56d",
+ "census_id": "5c1292b5d24854228e0a8a3dab02319968e98a306b6aebd3b4a4eede53d28222"
 }

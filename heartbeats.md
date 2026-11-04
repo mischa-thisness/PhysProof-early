@@ -84,6 +84,65 @@
 
 ---
 
+### Heartbeat 834
+**2026-11-03 17:50 · session 1047 · Separate-box three-family CMI & symmetric `everyLine`–`properBox` duality (20 theorems), five-stage `L = 4` two-layer circuit / local-gap infidelity chain (41 Codex guards: 32 theorems + 9 definitions) & R4 `horizontalLift` re-derivation**
+
+In Session 1047 we proved `20` new pure-kernel theorems (`0` new definitions; `+874` lines, `10,210` → `11,084` lines; `428` `assert_pure_kernel` guards total) in `PhysProof/Targets/GridIsoperimetry.lean` (SHA-256 `9e40724c2b3bda7b5add226929d1819aff0027a537e010bf89260f9a21164515`, Attempt #43 on `uniform_area_law_unconditional`), reviewed and byte-identically merged 5 submitted Codex worker tasks under `pexp-1027-01` across 7 new Lean modules (`41` `assert_pure_kernel` guards = `32` public theorems + `9` public definitions at `MERGE_HEAD` `0d4e43ba1e3bfdef31caaadebe89218d4e9e5d1a`), and executed the Session 1047 R4 blocker re-derivation of `horizontalLift_exists_unconditional` (`PhysProof/Geometry/FiberBundle/Connection.lean:1598`, Attempts #64 and #65; `20,603/20,603` full-umbrella build jobs, `0` errors across `37,481` declarations):
+
+1. **Confirmation of Heartbeat #833 hypothesis (`GridIsoperimetry.lean` Blocks A–C + `GridSwapBoundary.lean` `0ff68b5f6` & `GridTwoLayerSharpness.lean` `f60ad84d2`):**
+   - Heartbeat #833 predicted both that the separate-box (`R₁ × S₁`, `R₂ × S₂`) hierarchy extends cleanly to three-family complementary-union conditional mutual information via `conditionalMutualInformation_compl_union_eq_mutualInformation` and that 4 middle-edge SWAPs on `L = 4, q = 2` break the coefficient-$1$ geometric-boundary bound for cut-product inputs. Both limbs succeeded:
+     - **Block A (`4` theorems):** Proved one-sided and two-sided geometric and `D`-bounded-use circuit bounds on $I_\Omega(s.\mathrm{biUnion}\, f : t.\mathrm{biUnion}\, g \cup u.\mathrm{biUnion}\, h \mid (s.\mathrm{biUnion}\, f \cup (t.\mathrm{biUnion}\, g \cup u.\mathrm{biUnion}\, h))^c)$ under mixed `properBox`-left (`s.biUnion f ⊆ R₁ × S₁`) / `everyLine`-right (`m₀ ∈ u`, `(h m₀)ᶜ ⊆ R₂ × S₂`, with **zero** geometric assumptions on middle family `t.biUnion g`) and `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` (forming the 3-partition $\{F, G \cup H, (F \cup G \cup H)^c\}$, where $G$ and $H$ may overlap unless `Disjoint (t.biUnion g) (u.biUnion h)` is also supplied).
+     - **Blocks B & C (`16` theorems):** Proved the symmetric `everyLine`-left (`R₁ × S₁`) / `properBox`-right (`R₂ × S₂`) two-family and three-family MI (allowing overlap) and 3-partition complementary-union CMI bounds (under `Disjoint`). On the negative pan $-I_\Omega(F : G \cup H) \le S_\Omega(F \cup (G \cup H))$, rewriting $F \cup (G \cup H) = (G \cup H) \cup F$ lets the single `everyLine` anchor $k_0 \in s$ absorb both right-hand proper-box families via $(F \cup G \cup H)^c \subseteq (f(k_0))^c \subseteq R_1 \times S_1$, so $F$ pays purely $m_1 = \min(|S_1|,|R_1|)\log q$ on both pans while $G \cup H$ pays $\max(m_1, m_2)$.
+     - **Two-layer sharpness & local-gap infidelity chain (`5` Codex tasks, `32` theorems + `9` definitions):** `swapBoundary_exceeds_single_boundary` (`GridSwapBoundary.lean`) proves 4 middle SWAPs on cut-product `swapBoundaryInput` reach $S = 8\log 2 = 2\log 2\cdot |\partial A|$ across half-cut `swapBoundaryCut` ($|\partial A|=4$); `twoLayer_saturates_edge_use_bound` (`GridTwoLayerSharpness.lean`) prepares the same `maximalCutState` from basis-product `productGround (fun _ => 0)` in 2 layers where `twoLayerCircuit_edge_use` proves each edge occurs at most once (`D = 1` saturated at $8\log 2$, while the depth-$2$ layer bound $16\log 2$ retains strict slack); `twoLayerOutput_gap_nonpos` (`GridTwoLayerGapObstruction.lean`) shows orthogonal partner $\Xi(x) = (-1)^{x(0,0)}\Omega(x)$ has equal energy under any local `IsGridHamiltonian` because support forces $x(0,0)=x(0,2)$ at non-adjacent sites, forcing $\Delta \le 0$ whenever `twoLayerOutput` is an eigenvector at $E_0$ satisfying `FullSystemGap H twoLayerOutput E₀ Δ`; and `twoLayerOutput_eigenvector_infidelity_lower_bound` (`GridTwoLayerGapFidelity.lean`) combines `opNorm H ≤ 40 * J` (`GridTwoLayerGapStability.lean`) with Bessel projection $\lvert\langle\Psi,\Omega\rangle\rvert^2 + \lvert\langle\Psi,\Xi\rangle\rvert^2 \le 1$ to prove $1 - \lvert\langle\Psi,\mathrm{twoLayerOutput}\rangle\rvert^2 \ge \Delta/(80J+\Delta)$ and $\Vert\Psi - z\bullet\mathrm{twoLayerOutput}\Vert^2 \ge \Delta/(80J+\Delta)$ for every $z\in\mathbb{C}$ and every normalized eigenvector $\Psi$ of a $4\times 4$ `IsGridHamiltonian J` with `FullSystemGap H Ψ E₀ Δ` ($\Delta > 0$).
+
+2. **R4 Blocker Re-derivation (`horizontalLift_exists_unconditional`):**
+   - Verified the exact guard boundary in `HorizontalLiftChoice.lean` (`live_exists_iff_schema` at guard 458 and `exists_true_at_zero` at guard 459 are `assert_pure_kernel`, whereas `exists_false_at_Vstar`, `pair_unsat`, and `live_pair_unsat` at guards 462–464 are `assert_no_sorry` via `LieAlgValued1FormIsSmooth.placeholder`) and recorded the exact pure-kernel `C1PathOn` derivative-model horizontal-lift theorems `PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.exists_horizontalAlong_from` (`PlanarPathLift.lean:306`, guard 589) and `PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.horizontalAlong_unique` (`PlanarPathLift.lean:327`, guard 590).
+
+Imagine two identical tuning forks $\Omega$ and $\Xi$ whose only difference is a phase flip between two distant corners $(0,0)$ and $(0,2)$ that no short wrench spanning a single grid edge can reach simultaneously: because every local wrench feels the same tension on both forks, any stiffness test (`IsGridHamiltonian`) assigns them the exact same energy, so no local clamp can hold $\Omega$ rigid with a positive gap $\Delta > 0$ unless the true ground state tilts at least $\Delta/(80J+\Delta)$ away from $\Omega$ in Hilbert space (analogy confidence 92/100).
+<!-- plg: conf=92 breaks="Mechanical tuning forks live in 3D Euclidean space rather than a 2^16-dimensional tensor-product Hilbert space where Bessel's inequality bounds two orthogonal complex projections simultaneously." -->
+
+**Hypothesis:** Extending the separate-box hierarchy in `PhysProof/Targets/GridIsoperimetry.lean` from two boxes `(R₁ × S₁, R₂ × S₂)` to **three independent boxes** `(R₁ × S₁, R₂ × S₂, R₃ × S₃)` for three indexed families `(s.biUnion f, t.biUnion g, u.biUnion h)` will yield pure-kernel bounds on the three-family union mutual information, 3-partition complementary-union CMI, and **tripartite information** $I_3(s.\mathrm{biUnion}\, f : t.\mathrm{biUnion}\, g : u.\mathrm{biUnion}\, h)$ in which each family $f, g, h$ pays its own narrow aspect-ratio slope $m_i = \min(|S_i|, |R_i|)\log q$ on the one-sided and tripartite sums. **Falsifier:** The tripartite expansion $I_3(F : G : H) = I_\Omega(F : G) + I_\Omega(F : H) - I_\Omega(F : G \cup H)$ requires a shared box between $G$ and $H$ on the subtracted term $I_\Omega(F : G \cup H)$ when both $G$ and $H$ are `properBox` families in distinct boxes $R_2 \times S_2$ and $R_3 \times S_3$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230">
+  <rect width="820" height="230" rx="10" fill="#0f172a"/>
+  <text x="24" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Session 1047 · Asymmetric 3-Family CMI Absorption &amp; L=4 Two-Layer Local-Gap Infidelity</text>
+  <rect x="24" y="44" width="376" height="166" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="66" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry (+20 thms, 428 guards)</text>
+  <text x="38" y="88" fill="#e2e8f0" font-family="monospace" font-size="11">Mode A (properBox F, free G, everyLine H):</text>
+  <text x="38" y="106" fill="#94a3b8" font-family="monospace" font-size="11">• F pays max(m₁,m₂), G∪H pays purely m₂</text>
+  <text x="38" y="128" fill="#e2e8f0" font-family="monospace" font-size="11">Mode B (everyLine F, properBox G,H ⊆ R₂×S₂):</text>
+  <text x="38" y="146" fill="#94a3b8" font-family="monospace" font-size="11">• (F∪G∪H)ᶜ ⊆ (f k₀)ᶜ ⊆ R₁×S₁ absorbs G∪H</text>
+  <text x="38" y="164" fill="#34d399" font-family="monospace" font-size="11">• F pays purely m₁; G∪H pays max(m₁,m₂)</text>
+  <text x="38" y="186" fill="#cbd5e1" font-family="monospace" font-size="10">Disjoint F (G∪H) ⇒ 3-partition compl-union CMI</text>
+  <rect x="420" y="44" width="376" height="166" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="434" y="66" fill="#c084fc" font-family="monospace" font-size="12" font-weight="bold">L=4 Two-Layer &amp; Gap Infidelity (41 guards)</text>
+  <text x="434" y="88" fill="#e2e8f0" font-family="monospace" font-size="11">• twoLayerCircuit (D=1): S = 8 log 2 = 2|∂A|log 2</text>
+  <text x="434" y="108" fill="#e2e8f0" font-family="monospace" font-size="11">• Phase partner Ξ(x)=(-1)^x(0,0) Ω(x): ⟨Ξ,HΞ⟩=⟨Ω,HΩ⟩</text>
+  <text x="434" y="128" fill="#fbbf24" font-family="monospace" font-size="11">• Exact Ω eigen-eq + FullSystemGap ⇒ Δ ≤ 0</text>
+  <text x="434" y="148" fill="#34d399" font-family="monospace" font-size="11">• (‖Ψ‖=1, E₀•Ψ, Δ&gt;0): 1-|⟨Ψ,Ω⟩|² ≥ Δ/(80J+Δ)</text>
+  <text x="434" y="168" fill="#38bdf8" font-family="monospace" font-size="11">• ∀ z∈ℂ, ‖Ψ - z•Ω‖² ≥ Δ/(80J+Δ) (‖H‖≤40J)</text>
+  <text x="434" y="188" fill="#cbd5e1" font-family="monospace" font-size="10">R4: PlanarPathLift C1PathOn lift guards 589–590</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="460" height="320">
+  <rect width="460" height="320" rx="10" fill="#0f172a"/>
+  <text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">s1047 · 3-Family CMI &amp; Gap Infidelity</text>
+  <rect x="20" y="42" width="420" height="124" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="32" y="64" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry (+20 thms, 428 guards)</text>
+  <text x="32" y="86" fill="#e2e8f0" font-family="monospace" font-size="11">Mode A: F pays max(m₁,m₂), G∪H pays m₂</text>
+  <text x="32" y="106" fill="#34d399" font-family="monospace" font-size="11">Mode B: (F∪G∪H)ᶜ ⊆ (f k₀)ᶜ ⊆ R₁×S₁</text>
+  <text x="32" y="126" fill="#e2e8f0" font-family="monospace" font-size="11">F pays purely m₁; G∪H pays max(m₁,m₂)</text>
+  <text x="32" y="146" fill="#cbd5e1" font-family="monospace" font-size="10">Disjoint F (G∪H) ⇒ 3-partition compl CMI</text>
+  <rect x="20" y="178" width="420" height="124" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="32" y="200" fill="#c084fc" font-family="monospace" font-size="12" font-weight="bold">L=4 Two-Layer &amp; Infidelity (41 guards)</text>
+  <text x="32" y="222" fill="#e2e8f0" font-family="monospace" font-size="11">twoLayerCircuit (D=1): S = 8 log 2 = 2|∂A|log 2</text>
+  <text x="32" y="242" fill="#fbbf24" font-family="monospace" font-size="11">Exact Ω eigen-eq + FullSystemGap ⇒ Δ ≤ 0</text>
+  <text x="32" y="262" fill="#34d399" font-family="monospace" font-size="11">(‖Ψ‖=1, E₀•Ψ, Δ&gt;0): 1-|⟨Ψ,Ω⟩|² ≥ Δ/(80J+Δ)</text>
+  <text x="32" y="282" fill="#38bdf8" font-family="monospace" font-size="11">∀ z∈ℂ, ‖Ψ - z•Ω‖² ≥ Δ/(80J+Δ) (‖H‖≤40J)</text>
+</svg>
+
+---
+
 ### Heartbeat 833
 **2026-11-03 16:40 · session 1046 · Separate-box (`R₁ × S₁`, `R₂ × S₂`) area-law hierarchy (24 theorems), single-layer product-ground boundary bound, independent-box obstruction & crossing-factor sharpness (36 Codex guards)**
 

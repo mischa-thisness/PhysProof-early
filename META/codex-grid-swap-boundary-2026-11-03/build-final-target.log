@@ -1,0 +1,19 @@
+ℹ [18335/18336] Built PhysProof.Targets.GridSwapBoundary (5.2s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/PhysProof/Targets/GridSwapBoundary.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridSwapBoundary.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridSwapBoundary.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/build/ir/PhysProof/Targets/GridSwapBoundary.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-swap-boundary-2026-11-03/.lake/build/ir/PhysProof/Targets/GridSwapBoundary.setup.json --json
+info: PhysProof/Targets/GridSwapBoundary.lean:261:0: PhysProof.GridAreaLaw.swapBoundaryInput_is_regionProduct :
+  ∃ ψ ξ, swapBoundaryInput = regionProductState swapBoundaryCut ψ ξ
+info: PhysProof/Targets/GridSwapBoundary.lean:262:0: PhysProof.GridAreaLaw.swapBoundaryLayer_prepares_maximalCut :
+  runEdgeLayers [swapBoundaryLayer] swapBoundaryInput = maximalCutState swapBoundaryCut swapBoundaryPairing
+info: PhysProof/Targets/GridSwapBoundary.lean:263:0: PhysProof.GridAreaLaw.swapBoundary_sharp :
+  ‖runEdgeLayers [swapBoundaryLayer] swapBoundaryInput‖ = 1 ∧
+    vonNeumannEntropy (runEdgeLayers [swapBoundaryLayer] swapBoundaryInput) swapBoundaryCut =
+        2 * Real.log 2 * ↑(edgeCrossingCount swapBoundaryLayer.gates swapBoundaryCut) ∧
+      vonNeumannEntropy (runEdgeLayers [swapBoundaryLayer] swapBoundaryInput) swapBoundaryCut =
+          2 * Real.log 2 * boundary swapBoundaryCut ∧
+        Real.log 2 * boundary swapBoundaryCut <
+          vonNeumannEntropy (runEdgeLayers [swapBoundaryLayer] swapBoundaryInput) swapBoundaryCut
+info: PhysProof/Targets/GridSwapBoundary.lean:276:0: 'PhysProof.GridAreaLaw.swapBoundaryLayer_prepares_maximalCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridSwapBoundary.lean:277:0: 'PhysProof.GridAreaLaw.swapBoundary_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridSwapBoundary.lean:278:0: 'PhysProof.GridAreaLaw.swapBoundary_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18336/18336] Ran PhysProof.Targets.GridSwapBoundary:irArts
+Build completed successfully (18336 jobs).

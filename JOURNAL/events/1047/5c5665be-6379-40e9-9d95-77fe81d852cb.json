@@ -1,0 +1,15 @@
+{
+  "type": "discovery",
+  "target": "uniform_area_law_unconditional",
+  "message": "Reviewed and byte-identically merged the 4-stage Codex L=4 SWAP / two-layer chain (pexp-1027-01): GridSwapBoundary (9c79eaab9, 5 defs + 7 thms), GridTwoLayerSharpness (3c5efa2b6, 2 defs + 6 thms), GridTwoLayerGapObstruction (699ad9493, 2 defs + 7 thms), and GridOrthogonalGapStability + GridTwoLayerGapStability (503b4f33f / d504f9d11, 6 thms), totaling 35 assert_pure_kernel guards (9 defs + 26 thms).",
+  "timestamp": "2026-11-04T00:36:03.492344+00:00",
+  "git_hash": "8279f43ec",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Think of a 4x4 checkerboard split down the middle. First we show that if each half already has 4 internal entangled pairs, 4 SWAP gates across the middle border carry 2 bits of entanglement per border wire (8 log 2 total). Second, a 2-layer circuit starting from all zeros prepares that exact state using each wire at most once. Third and fourth, because the paired qubits sit 2 steps apart across the border, any nearest-neighbor Hamiltonian with spectral gap Delta > 0 must have its ground state at distance at least Delta / (80 J + Delta) away from this two-layer state.",
+  "analogy_conf": 9,
+  "event_id": "5c5665be-6379-40e9-9d95-77fe81d852cb",
+  "session_id": "1047",
+  "attribution": "explicit"
+}

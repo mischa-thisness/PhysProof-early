@@ -1,0 +1,15 @@
+{
+  "type": "explain",
+  "target": "uniform_area_law_unconditional",
+  "message": "Why twoLayerOutput_infidelity_lower_bound_of_grid (GridTwoLayerGapFidelity.lean) eliminates global-phase freedom: for any Hermitian operator H with ||H|| <= M and normalized eigenvector Psi at gap Delta > 0, if target Omega has a normalized orthogonal partner Xi with <Omega, H Omega> = <Xi, H Xi>, Bessel's inequality |<Psi, Omega>|^2 + |<Psi, Xi>|^2 <= 1 combines with the spectral gap on Xi and the residual energy bound on Omega - <Psi, Omega> Psi to give Delta |<Psi, Omega>|^2 <= 2 M (1 - |<Psi, Omega>|^2), i.e., 1 - |<Psi, Omega>|^2 >= Delta / (2 M + Delta), which lower-bounds ||Psi - z • Om",
+  "timestamp": "2026-11-04T00:44:52.830443+00:00",
+  "git_hash": "8279f43ec",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Even if you rotate a target wave's global phase or rescale its amplitude by any complex number z, a true gapped ground state Psi cannot align closely with it whenever an orthogonal twin state Xi shares the exact same local energy: any overlap Psi gives to the target must be stolen from the twin, and the spectral gap penalizes the missing weight.",
+  "analogy_conf": 90,
+  "event_id": "37375c5c-d24f-4a45-80f4-499b42d71a01",
+  "session_id": "1047",
+  "attribution": "explicit"
+}

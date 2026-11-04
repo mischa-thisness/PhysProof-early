@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T16:52:58.384676",
+  "generated": "2026-11-03T17:59:58.833733",
   "stats": {
     "total": 9,
     "open": 8,
@@ -21519,9 +21519,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 63,
-      "last_attempt": "2026-11-02T11:45:43.214730",
-      "last_attempt_notes": "[partial] verification:rederivation: STATEMENT: CHOICE_DEPENDENT as typed (s1026 R4 re-derivation, unit 3/8). Inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean:1-465. Confirmed live statement is equivalent to ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), where liveV = pathVelocity_coords = Classical.choose (pathVelocity_coords_property P). True at the zero velocity assignment V0 (exists_true_at_zero, pure kernel) and false at Vstar (exists_false_at_Vstar, counterexample on idBundle Z2), and jointly unsatisfiable with horizontalLift_unique for every witness-valid V (pair_unsat / live_pair_unsat). Genuine derivative-model existence and uniqueness on compact intervals are proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per decision s920-horizontal-lift-restatement.",
+      "attempts": 65,
+      "last_attempt": "2026-11-03T17:42:48.855177",
+      "last_attempt_notes": "[partial] verification:rederivation: STATEMENT: CHOICE_DEPENDENT as typed (s1047 R4 precision followup to attempt #64). Verified PlanarPathLift.lean:32,306,327,589-590 directly: the genuine C1PathOn derivative-model theorems live in namespace PhysProof.UnitaryBundleLift as two separate assert_pure_kernel declarations: PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.exists_horizontalAlong_from (line 306, guard 589) and PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.horizontalAlong_unique (line 327, guard 590) (correcting the nonexistent exists_unique_horizontal_Icc shorthand in #62-#64). In HorizontalLiftChoice.lean, live_exists_iff_schema (guard 458) and exists_true_at_zero (guard 459) are assert_pure_kernel, whereas exists_false_at_Vstar (guard 462), pair_unsat (guard 463), and live_pair_unsat (guard 464) are assert_no_sorry (using LieAlgValued1FormIsSmooth.placeholder via canonicalConnection in HorizontalLiftGap.lean:118-141).",
       "tags": [
         "likely-bug"
       ],
@@ -21977,6 +21977,20 @@
           "result": "partial",
           "reason": "STATEMENT: CHOICE_DEPENDENT as typed (s1026 R4 re-derivation, unit 3/8). Inspected Connection.lean:1598-1630 and HorizontalLiftChoice.lean:1-465. Confirmed live statement is equivalent to ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), where liveV = pathVelocity_coords = Classical.choose (pathVelocity_coords_property P). True at the zero velocity assignment V0 (exists_true_at_zero, pure kernel) and false at Vstar (exists_false_at_Vstar, counterexample on idBundle Z2), and jointly unsatisfiable with horizontalLift_unique for every witness-valid V (pair_unsat / live_pair_unsat). Genuine derivative-model existence and uniqueness on compact intervals are proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per decision s920-horizontal-lift-restatement.",
           "timestamp": "2026-11-02T11:45:43.214730"
+        },
+        {
+          "session": 1047,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "STATEMENT: CHOICE_DEPENDENT as typed (s1047 R4 re-derivation, unit 1/1). Inspected Connection.lean:1550-1640 and HorizontalLiftChoice.lean:380-465. Confirmed live statement is equivalent to ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), where liveV = pathVelocity_coords = Classical.choose (pathVelocity_coords_property P). True at the zero velocity assignment V0 (exists_true_at_zero, pure kernel) and false at Vstar on idBundle Z2 along jumping path lB (exists_false_at_Vstar), and jointly unsatisfiable with horizontalLift_unique for every witness-valid V (pair_unsat / live_pair_unsat). Genuine derivative-model existence and uniqueness on compact intervals are proved in PlanarPathLift.ContinuousPlanarConnection.exists_unique_horizontal_Icc; legacy marker awaits joint migration per decision s920-horizontal-lift-restatement.",
+          "timestamp": "2026-11-03T17:33:05.001820"
+        },
+        {
+          "session": 1047,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "STATEMENT: CHOICE_DEPENDENT as typed (s1047 R4 precision followup to attempt #64). Verified PlanarPathLift.lean:32,306,327,589-590 directly: the genuine C1PathOn derivative-model theorems live in namespace PhysProof.UnitaryBundleLift as two separate assert_pure_kernel declarations: PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.exists_horizontalAlong_from (line 306, guard 589) and PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.horizontalAlong_unique (line 327, guard 590) (correcting the nonexistent exists_unique_horizontal_Icc shorthand in #62-#64). In HorizontalLiftChoice.lean, live_exists_iff_schema (guard 458) and exists_true_at_zero (guard 459) are assert_pure_kernel, whereas exists_false_at_Vstar (guard 462), pair_unsat (guard 463), and live_pair_unsat (guard 464) are assert_no_sorry (using LieAlgValued1FormIsSmooth.placeholder via canonicalConnection in HorizontalLiftGap.lean:118-141).",
+          "timestamp": "2026-11-03T17:42:48.855177"
         }
       ],
       "proof_kind": "open",
@@ -38187,9 +38201,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 42,
-      "last_attempt": "2026-11-03T16:48:51.306988",
-      "last_attempt_notes": "[partial] direct:separate-box-cmi-and-layer-entropy-integration: Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions).",
+      "attempts": 43,
+      "last_attempt": "2026-11-03T17:43:04.665206",
+      "last_attempt_notes": "[partial] direct:separate-box-three-family-cmi-and-everyLine-properBox-symmetry-plus-two-layer-fidelity-chain: Session 1047 upstream + pexp-1027-01 integration: (1) Proved 20 new pure-kernel theorems (0 defs) in PhysProof/Targets/GridIsoperimetry.lean (+874 lines, 10,210 -> 11,084; 428 assert_pure_kernel guards total): 4 separate-box (R_1 x S_1, R_2 x S_2) mixed properBox-left / everyLine-right three-family complementary-union CMI bounds I_Omega(s.biUnion f : t.biUnion g u u.biUnion h | (s.biUnion f u (t.biUnion g u u.biUnion h))^c) under Disjoint (s.biUnion f) (t.biUnion g u u.biUnion h) (forming a 3-partition {F, G u H, (F u G u H)^c} in general and a 4-partition when Disjoint G H also holds, with zero geometric hypotheses on middle family t.biUnion g), plus 16 symmetric everyLine-left / properBox-right separate-box two-family and three-family MI and complementary-union CMI bounds where the everyLine left family s.biUnion f controls the union complement (F u G u H)^c subset (f k_0)^c subset R_1 x S_1 on the negative pan and pays purely min(|S_1|,|R_1|) log q while the properBox right family pays max(min(|S_1|,|R_1|), min(|S_2|,|R_2|)) log q; (2) Reviewed and byte-identically merged 5 submitted Codex worker tasks across 7 new Lean modules (GridSwapBoundary, GridTwoLayerSharpness, GridTwoLayerGapObstruction, GridOrthogonalGapStability, GridTwoLayerGapStability, GridOrthogonalGapFidelity, GridTwoLayerGapFidelity: 41 assert_pure_kernel guards = 32 public theorems + 9 public definitions).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38545,6 +38559,14 @@
           "reason": "Session 1046: Proved 24 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (416 guards total): Block A (4 theorems) eliminates explicit hfS/hfR in narrow-box 4-partition complementary-union CMI via Disjoint; Block B (8 theorems) proves separate-box (R\u2081\u00d7S\u2081, R\u2082\u00d7S\u2082) dual-properBox one-sided MI and 4-partition CMI bounds with slopes min(|S\u2081|, |R\u2081|) and min(|S\u2082|, |R\u2082|); Block C (12 theorems) proves separate-box mixed properBox-left / everyLine-right one-sided and two-sided MI and 4-partition CMI bounds with max(min |S\u2081| |R\u2081|, min |S\u2082| |R\u2082|) on f and min(|S\u2082|, |R\u2082|) on g via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082\u00d7S\u2082. Integrated 6 Codex modules byte-identically (28 theorems + 8 definitions).",
           "timestamp": "2026-11-03T16:48:51.306988",
           "lines_written": 1076
+        },
+        {
+          "session": 1047,
+          "strategy": "direct:separate-box-three-family-cmi-and-everyLine-properBox-symmetry-plus-two-layer-fidelity-chain",
+          "result": "partial",
+          "reason": "Session 1047 upstream + pexp-1027-01 integration: (1) Proved 20 new pure-kernel theorems (0 defs) in PhysProof/Targets/GridIsoperimetry.lean (+874 lines, 10,210 -> 11,084; 428 assert_pure_kernel guards total): 4 separate-box (R_1 x S_1, R_2 x S_2) mixed properBox-left / everyLine-right three-family complementary-union CMI bounds I_Omega(s.biUnion f : t.biUnion g u u.biUnion h | (s.biUnion f u (t.biUnion g u u.biUnion h))^c) under Disjoint (s.biUnion f) (t.biUnion g u u.biUnion h) (forming a 3-partition {F, G u H, (F u G u H)^c} in general and a 4-partition when Disjoint G H also holds, with zero geometric hypotheses on middle family t.biUnion g), plus 16 symmetric everyLine-left / properBox-right separate-box two-family and three-family MI and complementary-union CMI bounds where the everyLine left family s.biUnion f controls the union complement (F u G u H)^c subset (f k_0)^c subset R_1 x S_1 on the negative pan and pays purely min(|S_1|,|R_1|) log q while the properBox right family pays max(min(|S_1|,|R_1|), min(|S_2|,|R_2|)) log q; (2) Reviewed and byte-identically merged 5 submitted Codex worker tasks across 7 new Lean modules (GridSwapBoundary, GridTwoLayerSharpness, GridTwoLayerGapObstruction, GridOrthogonalGapStability, GridTwoLayerGapStability, GridOrthogonalGapFidelity, GridTwoLayerGapFidelity: 41 assert_pure_kernel guards = 32 public theorems + 9 public definitions).",
+          "timestamp": "2026-11-03T17:43:04.665206",
+          "lines_written": 874
         }
       ],
       "proof_kind": "open",

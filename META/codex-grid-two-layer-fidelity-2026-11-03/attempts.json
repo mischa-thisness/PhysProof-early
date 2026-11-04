@@ -1,0 +1,149 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 1,
+    "sources": {
+      "physics": "57113c7d3d0fffc593d3879b639d818c82eeb3e0ace95cc6e8a086fc43ddc3ff",
+      "target": "4b44b04f60e42226f120489fbe4783ff8fb33fdd42ee68563b16337fb1edce87"
+    },
+    "log_sha256": "f66d22266aaccb14e317bca33431803a4d57de288745bbcab5e7b0bed9aaab33",
+    "outcome_note": "Failed generic helper elaboration: CLM coercion rewrite, complex-real casts, unavailable power projection names, opNorm and one_pow normalization. Target skipped after dependency failure.",
+    "source_snapshots": {
+      "physics": "source-attempt-1.physics.lean.txt",
+      "target": "source-attempt-1.target.lean.txt"
+    },
+    "exit_sidecar": "build-attempt-1.exit",
+    "raw_log": "build-attempt-1.log",
+    "stored_log": "build-attempt-1.log.gz",
+    "stored_log_sha256": "78daba6e8072ab81fec0ebbc98d74a5d390235c7a12abda5ecdf581b96a734d1",
+    "raw_bytes": 1640026,
+    "stored_bytes": 184295,
+    "lossless_roundtrip_verified": true
+  },
+  {
+    "attempt": 2,
+    "exit_code": 1,
+    "sources": {
+      "physics": "6c4c9532d124d173a48fd1e119aadbde306ecfe31df96d57063a460dc0e6da1f",
+      "target": "4b44b04f60e42226f120489fbe4783ff8fb33fdd42ee68563b16337fb1edce87"
+    },
+    "log_sha256": "654da625d5582fda1ebddfc6da1da37e63281955181ce1cfe3b1a83e41d08ba8",
+    "outcome_note": "Failed one generic energy scalar cast equality; other earlier generic errors fixed. Target skipped.",
+    "source_snapshots": {
+      "physics": "source-attempt-2.physics.lean.txt",
+      "target": "source-attempt-2.target.lean.txt"
+    },
+    "exit_sidecar": "build-attempt-2.exit",
+    "raw_log": "build-attempt-2.log",
+    "stored_log": "build-attempt-2.log.gz",
+    "stored_log_sha256": "2aef7e15830f81baadd705521d6e90cbfe7536658b6b07b796cdac2fa41a029a",
+    "raw_bytes": 1636274,
+    "stored_bytes": 183717,
+    "lossless_roundtrip_verified": true
+  },
+  {
+    "attempt": 3,
+    "exit_code": 1,
+    "sources": {
+      "physics": "8e5b8d72cf89b471266064e5c9343512614afc282c756d7a053a43fd362b6b08",
+      "target": "4b44b04f60e42226f120489fbe4783ff8fb33fdd42ee68563b16337fb1edce87"
+    },
+    "log_sha256": "90308bc9f4e14abc2efd2273db37ba2b4516639e01d3ad0a6f2c67c56d86f9b9",
+    "outcome_note": "Failed same scalar cast equality; one unused simp argument warning. Target skipped.",
+    "source_snapshots": {
+      "physics": "source-attempt-3.physics.lean.txt",
+      "target": "source-attempt-3.target.lean.txt"
+    },
+    "exit_sidecar": "build-attempt-3.exit",
+    "raw_log": "build-attempt-3.log",
+    "stored_log": "build-attempt-3.log.gz",
+    "stored_log_sha256": "c923fcbb34856998155ffe7b3e1c80e72904cc9889d3e4d98f6260c701a233ff",
+    "raw_bytes": 1637624,
+    "stored_bytes": 183766,
+    "lossless_roundtrip_verified": true
+  },
+  {
+    "attempt": 4,
+    "exit_code": 1,
+    "sources": {
+      "physics": "4e21521b35ac7da623f6e80d9848c534f72a773811939f050c231c0e7f07b4c4",
+      "target": "4b44b04f60e42226f120489fbe4783ff8fb33fdd42ee68563b16337fb1edce87"
+    },
+    "log_sha256": "16657b93a174a6c941e09f697d190ad4cbe6ed0aea04e750aefb6a2f7c67d0e8",
+    "outcome_note": "Failed scalar cast equality after normalization; target skipped.",
+    "source_snapshots": {
+      "physics": "source-attempt-4.physics.lean.txt",
+      "target": "source-attempt-4.target.lean.txt"
+    },
+    "exit_sidecar": "build-attempt-4.exit",
+    "raw_log": "build-attempt-4.log",
+    "stored_log": "build-attempt-4.log.gz",
+    "stored_log_sha256": "b6f27956ac4bcf9c276747b9e3c4fde9ab49196ce86e14137a5e967feb811c80",
+    "raw_bytes": 1637133,
+    "stored_bytes": 183723,
+    "lossless_roundtrip_verified": true
+  },
+  {
+    "attempt": 5,
+    "exit_code": 1,
+    "sources": {
+      "physics": "a4fb01c3cbea6ca63c8fbbe2ca5bc3d4e129d6454f06b19c90c3f1bd1ab3526b",
+      "target": "4b44b04f60e42226f120489fbe4783ff8fb33fdd42ee68563b16337fb1edce87"
+    },
+    "log_sha256": "dc4c755c326898e7205b1db3311f2b2b0756d0c6abc90bd5d1d8eed8009aa560",
+    "outcome_note": "Failed unknown Complex.conj_mul name in scalar helper; target skipped.",
+    "source_snapshots": {
+      "physics": "source-attempt-5.physics.lean.txt",
+      "target": "source-attempt-5.target.lean.txt"
+    },
+    "exit_sidecar": "build-attempt-5.exit",
+    "raw_log": "build-attempt-5.log",
+    "stored_log": "build-attempt-5.log.gz",
+    "stored_log_sha256": "92a48128c6de1d866e7b17816c3062c84ba9a3ad981a796d712091b96771529a",
+    "raw_bytes": 1636838,
+    "stored_bytes": 183712,
+    "lossless_roundtrip_verified": true
+  },
+  {
+    "attempt": 6,
+    "exit_code": 1,
+    "sources": {
+      "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+      "target": "4b44b04f60e42226f120489fbe4783ff8fb33fdd42ee68563b16337fb1edce87"
+    },
+    "log_sha256": "b1d45ef21ee96e68a741669db1f1b22949c338262101820604740d2e3f5de442",
+    "outcome_note": "Generic leaf compiled in 4.6s and all six public guards passed, but overall target failed its concrete constant-pairing control and had one long-line warning. Not a validated two-leaf package.",
+    "source_snapshots": {
+      "physics": "source-attempt-6.physics.lean.txt",
+      "target": "source-attempt-6.target.lean.txt"
+    },
+    "exit_sidecar": "build-attempt-6.exit",
+    "raw_log": "build-attempt-6.log",
+    "stored_log": "build-attempt-6.log.gz",
+    "stored_log_sha256": "b5928f0c5fad6d9b426fed0296a7c9538a40ea7414c9ad835b585edc88ceae66",
+    "raw_bytes": 1638150,
+    "stored_bytes": 183732,
+    "lossless_roundtrip_verified": true
+  },
+  {
+    "attempt": 7,
+    "exit_code": 0,
+    "sources": {
+      "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+      "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+    },
+    "log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+    "outcome_note": "Passed complete package and all controls. Generic source identical to successful attempt6, replayed here; target compiled in12s. Zero own diagnostics, six guards, three standard-trio reports.",
+    "source_snapshots": {
+      "physics": "source-attempt-7.physics.lean.txt",
+      "target": "source-attempt-7.target.lean.txt"
+    },
+    "exit_sidecar": "build-attempt-7.exit",
+    "raw_log": "build-attempt-7.log",
+    "stored_log": "build-attempt-7.log.gz",
+    "stored_log_sha256": "2f8b721c88a5cc09013c192c0d4b54fbdc1741871217af5e7461d016aa39d260",
+    "raw_bytes": 1637737,
+    "stored_bytes": 184281,
+    "lossless_roundtrip_verified": true
+  }
+]

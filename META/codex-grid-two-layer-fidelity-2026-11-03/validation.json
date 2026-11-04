@@ -1,0 +1,86 @@
+{
+  "task": "codex-grid-two-layer-fidelity-2026-11-03",
+  "agent": "Codex two layer fidelity worker",
+  "branch": "codex/grid-two-layer-fidelity-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-two-layer-fidelity-2026-11-03",
+  "base": "216e262d4940445c8f8194961ed3d36fe0deb8ad",
+  "dependency_task": "codex-grid-two-layer-stability-2026-11-03",
+  "source_commit": "83e174e207b9ceed8a5bf2786caca2e36ae1797c",
+  "source_paths": {
+    "physics": "PhysProof/Physics/Quantum/GridOrthogonalGapFidelity.lean",
+    "target": "PhysProof/Targets/GridTwoLayerGapFidelity.lean"
+  },
+  "source_sha256": {
+    "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+    "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+  },
+  "final_log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+  "final_log_path": "META/codex-grid-two-layer-fidelity-2026-11-03/build-attempt-7.log.gz",
+  "final_exit_code": 0,
+  "jobs": 18362,
+  "own_compilation": {
+    "physics": {
+      "attempt": 6,
+      "seconds": 4.6,
+      "replayed_in_final_attempt": 7
+    },
+    "target": {
+      "attempt": 7,
+      "seconds": 12
+    }
+  },
+  "public_theorems": 6,
+  "public_definitions": 0,
+  "guards": 6,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "own_final_warning_count": 0,
+  "own_final_error_count": 0,
+  "project_maxHeartbeats": 500000,
+  "source_budget_overrides": false,
+  "exact_final_snapshots": true,
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex two layer fidelity worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-two-layer-fidelity-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridTwoLayerGapFidelity > META/codex-grid-two-layer-fidelity-2026-11-03/build-attempt-7.log 2>&1; record actual wrapper return code in build-attempt-7.exit",
+  "attempt_receipts": "attempts.json",
+  "evidence_grade": "Author targeted incremental wrapper build in private reflink-seeded cache; independent source review plus observation of author logs. Not independent clean replay, full integration, external kernel verification, publication or public readback.",
+  "reviews": [
+    {
+      "reviewer": "parent /root",
+      "result": "PASS; no actionable findings",
+      "source_sha256": {
+        "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+        "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+      },
+      "observed_raw_log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+      "scope": "Complete source and complete initial-to-final delta, exact final snapshots, actual exit and full author build log. Public statements unchanged. Physics actual compilation in attempt6 distinguished from final7 replay; attempt6 remains overall failed.",
+      "evidence_grade": "Independent source review plus observation of author targeted incremental build, not independent replay/integration/publication."
+    },
+    {
+      "reviewer": "peer /root/maximal_cut",
+      "result": "PASS; no actionable findings",
+      "source_sha256": {
+        "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+        "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+      },
+      "observed_raw_log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+      "scope": "Complete source and complete initial-to-final delta, exact final snapshots, actual exit and full author build log. Public statements unchanged. Physics actual compilation in attempt6 distinguished from final7 replay; attempt6 remains overall failed.",
+      "evidence_grade": "Independent source review plus observation of author targeted incremental build, not independent replay/integration/publication."
+    },
+    {
+      "reviewer": "peer /root/loop_review",
+      "result": "PASS; no actionable findings",
+      "source_sha256": {
+        "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+        "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+      },
+      "observed_raw_log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+      "scope": "Complete source and complete initial-to-final delta, exact final snapshots, actual exit and full author build log. Public statements unchanged. Physics actual compilation in attempt6 distinguished from final7 replay; attempt6 remains overall failed.",
+      "evidence_grade": "Independent source review plus observation of author targeted incremental build, not independent replay/integration/publication."
+    }
+  ],
+  "full_log_encoding": "Lossless gzip, original raw hashes and stored hashes in attempts.json; every byte including trailing whitespace preserved.",
+  "source_commit_signature_status": "G"
+}

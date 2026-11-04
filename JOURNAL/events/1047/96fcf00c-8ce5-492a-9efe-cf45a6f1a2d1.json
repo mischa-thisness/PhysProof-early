@@ -1,0 +1,15 @@
+{
+  "type": "connection",
+  "target": "uniform_area_law_unconditional",
+  "message": "Integrated the 5-stage L=4 SWAP / two-layer circuit / local-gap obstruction / norm-and-fidelity stability chain (GridSwapBoundary -> GridTwoLayerSharpness -> GridTwoLayerGapObstruction -> GridOrthogonalGapStability/GridTwoLayerGapStability -> GridOrthogonalGapFidelity/GridTwoLayerGapFidelity, 41 assert_pure_kernel guards = 32 public theorems + 9 public definitions): 2 layers of 12 distinct nearest-neighbor gates (maxEdgeUse = 1) prepare an S = 8 log 2 state across a 4-edge cut, and any 4x4 onsite/nearest-neighbor IsGridHamiltonian J with FullSystemGap E_0 Delta (Delta > 0) has infidelity 1 - |",
+  "timestamp": "2026-11-04T00:44:52.179467+00:00",
+  "git_hash": "8279f43ec",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A shallow 2-layer quantum circuit can double the entanglement across a grid border by first making internal Bell pairs and then swapping them across the border, but doing so pairs qubits that sit 2 steps apart—leaving a local-energy blind spot where a phase-flipped twin state has the exact same nearest-neighbor energy and forces any gapped ground state to stay quantitatively far away across all global phases.",
+  "analogy_conf": 92,
+  "event_id": "96fcf00c-8ce5-492a-9efe-cf45a6f1a2d1",
+  "session_id": "1047",
+  "attribution": "explicit"
+}

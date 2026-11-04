@@ -9247,6 +9247,786 @@ theorem abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_properBox_eve
   rw [abs_le]
   constructor <;> linarith
 
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) mixed `properBox`-left / `everyLine`-right one-sided
+three-family complementary-union CMI bound
+(`I_Ω(s.biUnion f : t.biUnion g ∪ u.biUnion h | (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ)`):**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` (forming the 3-partition
+`{s.biUnion f, t.biUnion g ∪ u.biUnion h, (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ}`, where
+`t.biUnion g` and `u.biUnion h` may overlap unless `Disjoint (t.biUnion g) (u.biUnion h)` is also
+assumed) and the hypotheses of
+`mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_properBox_everyLine` (with **zero**
+geometric hypotheses on the middle family `t.biUnion g`),
+`conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min(|S₂|, |R₂|) * log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox_everyLine
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → i ∈ R₁)
+    {m₀ : μ} (hm₀ : m₀ ∈ u)
+    (hrowh₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ h m₀)
+    (hcolh₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ h m₀)
+    (hS₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → j ∈ S₂)
+    (hR₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → i ∈ R₂) :
+    conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hdisj]
+  exact mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_properBox_everyLine
+    Ω hΩ s f t g u h S₁ R₁ S₂ R₂ hproperS₁ hproperR₁ hfS₁ hfR₁ hm₀ hrowh₀ hcolh₀ hS₂h₀ hR₂h₀
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) mixed `properBox`-left /
+`everyLine`-right one-sided three-family complementary-union CMI bound:**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` and the hypotheses of
+`condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox_everyLine`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (min |S₂| |R₂|) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox_everyLine
+    {q : ℕ} {ι κ μ : Type*} (gs : List (EdgeGate L q))
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → i ∈ R₁)
+    {m₀ : μ} (hm₀ : m₀ ∈ u)
+    (hrowh₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ h m₀)
+    (hcolh₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ h m₀)
+    (hS₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → j ∈ S₂)
+    (hR₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → i ∈ R₂) :
+    conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation _ hΩ hdisj]
+  exact mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_properBox_everyLine
+    gs s f t g u h S₁ R₁ S₂ R₂ c D hD hproperS₁ hproperR₁ hfS₁ hfR₁ hm₀ hrowh₀ hcolh₀ hS₂h₀ hR₂h₀
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) mixed `properBox`-left / `everyLine`-right two-sided
+three-family complementary-union CMI bound
+(`|I_Ω(s.biUnion f : t.biUnion g ∪ u.biUnion h | (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ)|`):**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` and the hypotheses of
+`abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_properBox_everyLine` (with **zero**
+geometric hypotheses on `t.biUnion g`),
+`|conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+  (max (min |S₁| |R₁|) (min |S₂| |R₂|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min |S₂| |R₂| * log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_properBox_everyLine
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → i ∈ R₁)
+    {m₀ : μ} (hm₀ : m₀ ∈ u)
+    (hrowh₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ h m₀)
+    (hcolh₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ h m₀)
+    (hS₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → j ∈ S₂)
+    (hR₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → i ∈ R₂) :
+    |conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+      (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hdisj]
+  exact abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_properBox_everyLine
+    Ω hΩ s f t g u h S₁ R₁ S₂ R₂ hproperS₁ hproperR₁ hfS₁ hfR₁ hm₀ hrowh₀ hcolh₀ hS₂h₀ hR₂h₀
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) mixed `properBox`-left /
+`everyLine`-right two-sided three-family complementary-union CMI bound:**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` and the hypotheses of
+`abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_properBox_everyLine`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`|conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+  (min (2 * D) (max (min |S₁| |R₁|) (min |S₂| |R₂|)) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (min |S₂| |R₂|) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_properBox_everyLine
+    {q : ℕ} {ι κ μ : Type*} (gs : List (EdgeGate L q))
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ f k → i ∈ R₁)
+    {m₀ : μ} (hm₀ : m₀ ∈ u)
+    (hrowh₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ h m₀)
+    (hcolh₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ h m₀)
+    (hS₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → j ∈ S₂)
+    (hR₂h₀ : ∀ i j : Fin L, (i, j) ∉ h m₀ → i ∈ R₂) :
+    |conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+      (min (2 * (D : ℝ))
+          (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ))) *
+          Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation _ hΩ hdisj]
+  exact abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_properBox_everyLine
+    gs s f t g u h S₁ R₁ S₂ R₂ c D hD hproperS₁ hproperR₁ hfS₁ hfR₁ hm₀ hrowh₀ hcolh₀ hS₂h₀ hR₂h₀
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left / `properBox`-right one-sided
+two-family mutual-information bound (`I_Ω(s.biUnion f : t.biUnion g)`):**
+When `s.biUnion f` has a percolating anchor `k₀ ∈ s` with `(f k₀)ᶜ ⊆ R₁ × S₁` and `t.biUnion g` is
+supported in proper box `R₂ × S₂`,
+`mutualInformation Ω (s.biUnion f) (t.biUnion g) ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    mutualInformation Ω (s.biUnion f) (t.biUnion g) ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * ∑ l ∈ t, boundary (g l) := by
+  rw [mutualInformation_comm, add_comm]
+  exact mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_properBox_everyLine
+    Ω hΩ t g s f S₂ R₂ S₁ R₁ hproperS₂ hproperR₂ hgS₂ hgR₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left /
+`properBox`-right one-sided two-family mutual-information bound:**
+Under the hypotheses of
+`mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`mutualInformation Ω (s.biUnion f) (t.biUnion g) ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (min |S₂| |R₂|) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (gs : List (EdgeGate L q))
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g) ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          ∑ l ∈ t, boundary (g l) := by
+  rw [mutualInformation_comm, add_comm]
+  exact mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_properBox_everyLine
+    gs t g s f S₂ R₂ S₁ R₁ c D hD hproperS₂ hproperR₂ hgS₂ hgR₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left / `properBox`-right two-sided
+two-family mutual-information bound (`|I_Ω(s.biUnion f : t.biUnion g)|`):**
+When `s.biUnion f` has a percolating anchor `k₀ ∈ s` with `(f k₀)ᶜ ⊆ R₁ × S₁` and `t.biUnion g` is
+supported in proper box `R₂ × S₂`, the `everyLine` left family `s.biUnion f` controls the union
+complement `(F ∪ G)ᶜ ⊆ (f k₀)ᶜ ⊆ R₁ × S₁` on the negative pan, so `s.biUnion f` pays purely
+`min(|S₁|, |R₁|) * log q` on both pans while `t.biUnion g` pays
+`max (min(|S₁|, |R₁|)) (min(|S₂|, |R₂|)) * log q`:
+`|mutualInformation Ω (s.biUnion f) (t.biUnion g)| ≤
+  (min |S₁| |R₁| * log q) * ∑ k ∈ s, boundary (f k) +
+    (max (min |S₁| |R₁|) (min |S₂| |R₂|) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    |mutualInformation Ω (s.biUnion f) (t.biUnion g)| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          ∑ l ∈ t, boundary (g l) := by
+  rw [mutualInformation_comm, add_comm, max_comm]
+  exact abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_properBox_everyLine
+    Ω hΩ t g s f S₂ R₂ S₁ R₁ hproperS₂ hproperR₂ hgS₂ hgR₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left /
+`properBox`-right two-sided two-family mutual-information bound:**
+Under the hypotheses of
+`abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`|mutualInformation Ω (s.biUnion f) (t.biUnion g)| ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (max (min |S₁| |R₁|) (min |S₂| |R₂|)) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem abs_mutualInfo_biUnion_biUnion_edge_circuit_le_max_min_depth_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (gs : List (EdgeGate L q))
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    |mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g)| ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ))
+            (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ))) *
+            Real.log q) * ∑ l ∈ t, boundary (g l) := by
+  rw [mutualInformation_comm, add_comm, max_comm]
+  exact abs_mutualInfo_biUnion_biUnion_edge_circuit_le_max_min_depth_properBox_everyLine
+    gs t g s f S₂ R₂ S₁ R₁ c D hD hproperS₂ hproperR₂ hgS₂ hgR₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left / `properBox`-right one-sided
+two-family 3-partition complementary-union CMI bound:**
+Under `Disjoint (s.biUnion f) (t.biUnion g)` (forming the 3-partition
+`{s.biUnion f, t.biUnion g, (s.biUnion f ∪ t.biUnion g)ᶜ}`) and the hypotheses of
+`mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_everyLine_properBox`,
+`conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (s.biUnion f ∪ t.biUnion g)ᶜ ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem condMutualInfo_biUnion_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g)
+        (s.biUnion f ∪ t.biUnion g)ᶜ ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) * ∑ l ∈ t, boundary (g l) := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hdisj]
+  exact mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_everyLine_properBox
+    Ω hΩ s f t g S₁ R₁ S₂ R₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀ hproperS₂ hproperR₂ hgS₂ hgR₂
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left /
+`properBox`-right one-sided two-family 3-partition complementary-union CMI bound:**
+Under `Disjoint (s.biUnion f) (t.biUnion g)` and the hypotheses of
+`condMutualInfo_biUnion_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (s.biUnion f ∪ t.biUnion g)ᶜ ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (min |S₂| |R₂|) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem condMutualInfo_biUnion_compl_edge_circuit_le_add_min_depth_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (gs : List (EdgeGate L q))
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g) (s.biUnion f ∪ t.biUnion g)ᶜ ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          ∑ l ∈ t, boundary (g l) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation _ hΩ hdisj]
+  exact mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_everyLine_properBox
+    gs s f t g S₁ R₁ S₂ R₂ c D hD hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀ hproperS₂ hproperR₂ hgS₂ hgR₂
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left / `properBox`-right two-sided
+two-family 3-partition complementary-union CMI bound
+(`|I_Ω(s.biUnion f : t.biUnion g | (s.biUnion f ∪ t.biUnion g)ᶜ)|`):**
+Under `Disjoint (s.biUnion f) (t.biUnion g)` and the hypotheses of
+`abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox`,
+`|conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (s.biUnion f ∪ t.biUnion g)ᶜ| ≤
+  (min |S₁| |R₁| * log q) * ∑ k ∈ s, boundary (f k) +
+    (max (min |S₁| |R₁|) (min |S₂| |R₂|) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem abs_condMutualInfo_biUnion_compl_le_max_min_colRow_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    |conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g)
+        (s.biUnion f ∪ t.biUnion g)ᶜ| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          ∑ l ∈ t, boundary (g l) := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hdisj]
+  exact abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox
+    Ω hΩ s f t g S₁ R₁ S₂ R₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀ hproperS₂ hproperR₂ hgS₂ hgR₂
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) symmetric `everyLine`-left /
+`properBox`-right two-sided two-family 3-partition complementary-union CMI bound:**
+Under `Disjoint (s.biUnion f) (t.biUnion g)` and the hypotheses of
+`abs_condMutualInfo_biUnion_compl_le_max_min_colRow_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`|conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g) (s.biUnion f ∪ t.biUnion g)ᶜ| ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (max (min |S₁| |R₁|) (min |S₂| |R₂|)) * log q) * ∑ l ∈ t, boundary (g l)`. -/
+theorem abs_condMutualInfo_biUnion_compl_edge_circuit_le_max_depth_everyLine_properBox
+    {q : ℕ} {ι κ : Type*} (gs : List (EdgeGate L q))
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂) :
+    |conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g) (s.biUnion f ∪ t.biUnion g)ᶜ| ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ))
+            (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ))) *
+            Real.log q) * ∑ l ∈ t, boundary (g l) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation _ hΩ hdisj]
+  exact abs_mutualInfo_biUnion_biUnion_edge_circuit_le_max_min_depth_everyLine_properBox
+    gs s f t g S₁ R₁ S₂ R₂ c D hD hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀ hproperS₂ hproperR₂ hgS₂ hgR₂
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left / `properBox`-right one-sided
+three-family union mutual-information bound
+(`I_Ω(s.biUnion f : t.biUnion g ∪ u.biUnion h)`):**
+When `s.biUnion f` has a percolating anchor `k₀ ∈ s` with `(f k₀)ᶜ ⊆ R₁ × S₁` and both
+`t.biUnion g` and `u.biUnion h` are supported in proper box `R₂ × S₂`,
+`mutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h) ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min(|S₂|, |R₂|) * log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (u : Finset μ) (h : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    mutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h) ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hI := mutualInformation_le_add_vonNeumannEntropy Ω hΩ
+    (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+  have hF := vonNeumannEntropy_biUnion_le_min_colRow_compl_log_sum_bdry_of_everyLine
+    Ω hΩ s f S₁ R₁ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+  have hGH := vonNeumannEntropy_biUnion_union_biUnion_le_min_colRow_log_bdry_of_properBox
+    Ω hΩ t g u h S₂ R₂ hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+  linarith
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left /
+`properBox`-right one-sided three-family union mutual-information bound:**
+Under the hypotheses of
+`mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`mutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h) ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (min |S₂| |R₂|) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (gs : List (EdgeGate L q))
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (u : Finset μ) (h : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g ∪ u.biUnion h) ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  have hI := mutualInformation_le_add_vonNeumannEntropy _ hΩ
+    (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+  have hF := vonNeumannEntropy_biUnion_edge_circuit_le_min_depth_everyLine
+    gs s f S₁ R₁ c D hD hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+  have hGH := vonNeumannEntropy_biUnion_union_biUnion_edge_circuit_le_min_depth_properBox
+    gs t g u h S₂ R₂ c D hD hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+  linarith
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left / `properBox`-right two-sided
+three-family union mutual-information bound
+(`|I_Ω(s.biUnion f : t.biUnion g ∪ u.biUnion h)|`):**
+When `s.biUnion f` has a percolating anchor `k₀ ∈ s` with `(f k₀)ᶜ ⊆ R₁ × S₁` and both
+`t.biUnion g` and `u.biUnion h` are supported in proper box `R₂ × S₂`, the negative pan uses
+`(s.biUnion f ∪ t.biUnion g ∪ u.biUnion h)ᶜ ⊆ (f k₀)ᶜ ⊆ R₁ × S₁` so `s.biUnion f` pays purely
+`min(|S₁|, |R₁|) * log q` on both pans while `t.biUnion g ∪ u.biUnion h` pays
+`max (min(|S₁|, |R₁|)) (min(|S₂|, |R₂|)) * log q`:
+`|mutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)| ≤
+  (min |S₁| |R₁| * log q) * ∑ k ∈ s, boundary (f k) +
+    (max (min |S₁| |R₁|) (min |S₂| |R₂|) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (u : Finset μ) (h : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    |mutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hpos := mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox
+    Ω hΩ s f t g u h S₁ R₁ S₂ R₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+    hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+  have hneg₁ := neg_mutualInformation_le_vonNeumannEntropy_union
+    Ω hΩ (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+  rw [Finset.union_comm (s.biUnion f) (t.biUnion g ∪ u.biUnion h)] at hneg₁
+  have hneg₂ := vonNeumannEntropy_biUnion₃_union_le_min_colRow_compl_log_bdry_of_everyLine
+    Ω hΩ t g u h s f S₁ R₁ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+  have hbgh : 0 ≤ ∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m) :=
+    add_nonneg (Finset.sum_nonneg (fun l _ => boundary_nonneg (g l)))
+      (Finset.sum_nonneg (fun m _ => boundary_nonneg (h m)))
+  have hlog : 0 ≤ Real.log (q : ℝ) := Real.log_natCast_nonneg q
+  have hle₁ :
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) ≤
+        (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) hlog) hbgh
+  have hle₂ :
+      (min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) ≤
+        (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_max_right _ _) hlog) hbgh
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left /
+`properBox`-right two-sided three-family union mutual-information bound:**
+Under the hypotheses of
+`abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`|mutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)| ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (max (min |S₁| |R₁|) (min |S₂| |R₂|)) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (gs : List (EdgeGate L q))
+    (s : Finset ι) (f : ι → Finset (Vertex L))
+    (t : Finset κ) (g : κ → Finset (Vertex L))
+    (u : Finset μ) (h : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    |mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g ∪ u.biUnion h)| ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ))
+            (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ))) *
+            Real.log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  have hpos := mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_properBox
+    gs s f t g u h S₁ R₁ S₂ R₂ c D hD hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+    hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+  have hneg₁ := neg_mutualInformation_le_vonNeumannEntropy_union
+    _ hΩ (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+  rw [Finset.union_comm (s.biUnion f) (t.biUnion g ∪ u.biUnion h)] at hneg₁
+  have hneg₂ := vonNeumannEntropy_biUnion₃_union_edge_circuit_le_min_depth_everyLine
+    gs t g u h s f S₁ R₁ c D hD hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+  have hbgh : 0 ≤ ∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m) :=
+    add_nonneg (Finset.sum_nonneg (fun l _ => boundary_nonneg (g l)))
+      (Finset.sum_nonneg (fun m _ => boundary_nonneg (h m)))
+  have hlog : 0 ≤ Real.log (q : ℝ) := Real.log_natCast_nonneg q
+  have hle₁ :
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) ≤
+        (min (2 * (D : ℝ))
+            (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ))) *
+            Real.log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (min_le_min_left _ (le_max_left _ _)) hlog) hbgh
+  have hle₂ :
+      (min (2 * (D : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) ≤
+        (min (2 * (D : ℝ))
+            (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ))) *
+            Real.log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (min_le_min_left _ (le_max_right _ _)) hlog) hbgh
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left / `properBox`-right one-sided
+three-family complementary-union CMI bound
+(`I_Ω(s.biUnion f : t.biUnion g ∪ u.biUnion h | (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ)`):**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` (forming the 3-partition
+`{s.biUnion f, t.biUnion g ∪ u.biUnion h, (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ}`) and the
+hypotheses of `mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox`,
+`conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min(|S₂|, |R₂|) * log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hdisj]
+  exact mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox
+    Ω hΩ s f t g u h S₁ R₁ S₂ R₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+    hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left /
+`properBox`-right one-sided three-family complementary-union CMI bound:**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` and the hypotheses of
+`condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (min |S₂| |R₂|) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (gs : List (EdgeGate L q))
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation _ hΩ hdisj]
+  exact mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_properBox
+    gs s f t g u h S₁ R₁ S₂ R₂ c D hD hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+    hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+
+/-- **Separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left / `properBox`-right two-sided
+three-family complementary-union CMI bound
+(`|I_Ω(s.biUnion f : t.biUnion g ∪ u.biUnion h | (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ)|`):**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` and the hypotheses of
+`abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_properBox`,
+`|conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+  (min |S₁| |R₁| * log q) * ∑ k ∈ s, boundary (f k) +
+    (max (min |S₁| |R₁|) (min |S₂| |R₂|) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    |conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) * ∑ k ∈ s, boundary (f k) +
+        (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ)) * Real.log q) *
+          (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation Ω hΩ hdisj]
+  exact abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_properBox
+    Ω hΩ s f t g u h S₁ R₁ S₂ R₂ hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+    hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+
+/-- **Joint dynamical-and-geometric separate-box (`R₁ × S₁`, `R₂ × S₂`) `everyLine`-left /
+`properBox`-right two-sided three-family complementary-union CMI bound:**
+Under `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` and the hypotheses of
+`abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_everyLine_properBox`, any
+`D`-bounded-use edge circuit state `Ω` satisfies
+`|conditionalMutualInformation Ω (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+    (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+  (min (2 * D) (min |S₁| |R₁|) * log q) * ∑ k ∈ s, boundary (f k) +
+    (min (2 * D) (max (min |S₁| |R₁|) (min |S₂| |R₂|)) * log q) *
+      (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m))`. -/
+theorem abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_everyLine_properBox
+    {q : ℕ} {ι κ μ : Type*} (gs : List (EdgeGate L q))
+    {s : Finset ι} {f : ι → Finset (Vertex L)}
+    {t : Finset κ} {g : κ → Finset (Vertex L)}
+    {u : Finset μ} {h : μ → Finset (Vertex L)}
+    (hdisj : Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    {k₀ : ι} (hk₀ : k₀ ∈ s)
+    (hrowf₀ : ∀ i : Fin L, ∃ j, (i, j) ∈ f k₀)
+    (hcolf₀ : ∀ j : Fin L, ∃ i, (i, j) ∈ f k₀)
+    (hS₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → j ∈ S₁)
+    (hR₁f₀ : ∀ i j : Fin L, (i, j) ∉ f k₀ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ g l → i ∈ R₂)
+    (hhS₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → j ∈ S₂)
+    (hhR₂ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ h m → i ∈ R₂) :
+    |conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c))
+        (s.biUnion f) (t.biUnion g ∪ u.biUnion h)
+        (s.biUnion f ∪ (t.biUnion g ∪ u.biUnion h))ᶜ| ≤
+      (min (2 * (D : ℝ)) (min (S₁.card : ℝ) (R₁.card : ℝ)) * Real.log q) *
+          ∑ k ∈ s, boundary (f k) +
+        (min (2 * (D : ℝ))
+            (max (min (S₁.card : ℝ) (R₁.card : ℝ)) (min (S₂.card : ℝ) (R₂.card : ℝ))) *
+            Real.log q) * (∑ l ∈ t, boundary (g l) + ∑ m ∈ u, boundary (h m)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rw [conditionalMutualInformation_compl_union_eq_mutualInformation _ hΩ hdisj]
+  exact abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_everyLine_properBox
+    gs s f t g u h S₁ R₁ S₂ R₂ c D hD hk₀ hrowf₀ hcolf₀ hS₁f₀ hR₁f₀
+    hproperS₂ hproperR₂ hgS₂ hgR₂ hhS₂ hhR₂
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -9450,6 +10230,60 @@ example :
     ({1} : Finset (Fin 2)) ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2)) ({0} : Finset (Fin 2))
     ⟨0, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide)
     (l₀ := 0) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+-- Separate-box (`R₁ × S₁ = {0} × {0}`, `R₂ × S₂ = {1} × {1}`) symmetric `everyLine`-left /
+-- `properBox`-right two-sided MI witness at `L = 2`: `f 0 = {(0, 1), (1, 0), (1, 1)}` has
+-- `(f 0)ᶜ = {(0, 0)} ⊆ {0} × {0}` and `g 0 = {(1, 1)} ⊆ {1} × {1}`.
+example :
+    |mutualInformation bellGridState
+        (({0} : Finset (Fin 1)).biUnion
+          (fun _ => ({(0, 1), (1, 0), (1, 1)} : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).biUnion (fun _ => ({(1, 1)} : Finset (Vertex 2))))| ≤
+      (min (({0} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary ({(0, 1), (1, 0), (1, 1)} : Finset (Vertex 2)) +
+      (max
+          (min (({0} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ))
+          (min (({1} : Finset (Fin 2)).card : ℝ) (({1} : Finset (Fin 2)).card : ℝ)) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)), boundary ({(1, 1)} : Finset (Vertex 2)) :=
+  abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox
+    bellGridState bellGridState_norm
+    ({0} : Finset (Fin 1)) (fun _ => ({(0, 1), (1, 0), (1, 1)} : Finset (Vertex 2)))
+    ({0} : Finset (Fin 1)) (fun _ => ({(1, 1)} : Finset (Vertex 2)))
+    ({0} : Finset (Fin 2)) ({0} : Finset (Fin 2)) ({1} : Finset (Fin 2)) ({1} : Finset (Fin 2))
+    (k₀ := 0) (by decide) (by decide) (by decide) (by decide) (by decide)
+    ⟨0, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide)
+
+-- Separate-box (`R₁ × S₁ = {0} × {0}`, `R₂ × S₂ = {1} × {1}`) `everyLine`-left /
+-- `properBox`-right three-family complementary-union CMI witness at `L = 2`:
+-- `f 0 = {(0, 1), (1, 0), (1, 1)}` (`(f 0)ᶜ = {(0, 0)} ⊆ {0} × {0}`) and `g 0 = h 0 = ∅ ⊆ {1} × {1}`.
+example :
+    |conditionalMutualInformation bellGridState
+        (({0} : Finset (Fin 1)).biUnion
+          (fun _ => ({(0, 1), (1, 0), (1, 1)} : Finset (Vertex 2))))
+        ((({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2)))) ∪
+          (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2)))))
+        ((({0} : Finset (Fin 1)).biUnion
+            (fun _ => ({(0, 1), (1, 0), (1, 1)} : Finset (Vertex 2)))) ∪
+          ((({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2)))) ∪
+            (({0} : Finset (Fin 1)).biUnion (fun _ => (∅ : Finset (Vertex 2))))))ᶜ| ≤
+      (min (({0} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary ({(0, 1), (1, 0), (1, 1)} : Finset (Vertex 2)) +
+      (max
+          (min (({0} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ))
+          (min (({1} : Finset (Fin 2)).card : ℝ) (({1} : Finset (Fin 2)).card : ℝ)) *
+          Real.log (2 : ℕ)) *
+        (∑ _ ∈ ({0} : Finset (Fin 1)), boundary (∅ : Finset (Vertex 2)) +
+          ∑ _ ∈ ({0} : Finset (Fin 1)), boundary (∅ : Finset (Vertex 2))) :=
+  abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_everyLine_properBox
+    bellGridState bellGridState_norm (by decide)
+    ({0} : Finset (Fin 2)) ({0} : Finset (Fin 2)) ({1} : Finset (Fin 2)) ({1} : Finset (Fin 2))
+    (k₀ := 0) (by decide) (by decide) (by decide) (by decide) (by decide)
+    ⟨0, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide) (by decide) (by decide)
 
 #check @zeroHamiltonian_gap_control
 #check vonNeumannEntropy_le_half_log_boundary_sq
@@ -9799,6 +10633,26 @@ example :
 #check mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_properBox_everyLine
 #check abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_properBox_everyLine
 #check abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_properBox_everyLine
+#check condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox_everyLine
+#check condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox_everyLine
+#check abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_properBox_everyLine
+#check abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_properBox_everyLine
+#check mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_everyLine_properBox
+#check mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_everyLine_properBox
+#check abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox
+#check abs_mutualInfo_biUnion_biUnion_edge_circuit_le_max_min_depth_everyLine_properBox
+#check condMutualInfo_biUnion_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox
+#check condMutualInfo_biUnion_compl_edge_circuit_le_add_min_depth_everyLine_properBox
+#check abs_condMutualInfo_biUnion_compl_le_max_min_colRow_bdry_of_everyLine_properBox
+#check abs_condMutualInfo_biUnion_compl_edge_circuit_le_max_depth_everyLine_properBox
+#check mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox
+#check mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_properBox
+#check abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_properBox
+#check abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_everyLine_properBox
+#check condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox
+#check condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_properBox
+#check abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_everyLine_properBox
+#check abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_everyLine_properBox
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -10206,5 +11060,25 @@ assert_pure_kernel mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_
 assert_pure_kernel mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_properBox_everyLine
 assert_pure_kernel abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_properBox_everyLine
 assert_pure_kernel abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_properBox_everyLine
+assert_pure_kernel condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox_everyLine
+assert_pure_kernel condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox_everyLine
+assert_pure_kernel abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_properBox_everyLine
+assert_pure_kernel abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_properBox_everyLine
+assert_pure_kernel mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_everyLine_properBox
+assert_pure_kernel mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_everyLine_properBox
+assert_pure_kernel abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox
+assert_pure_kernel abs_mutualInfo_biUnion_biUnion_edge_circuit_le_max_min_depth_everyLine_properBox
+assert_pure_kernel condMutualInfo_biUnion_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox
+assert_pure_kernel condMutualInfo_biUnion_compl_edge_circuit_le_add_min_depth_everyLine_properBox
+assert_pure_kernel abs_condMutualInfo_biUnion_compl_le_max_min_colRow_bdry_of_everyLine_properBox
+assert_pure_kernel abs_condMutualInfo_biUnion_compl_edge_circuit_le_max_depth_everyLine_properBox
+assert_pure_kernel mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox
+assert_pure_kernel mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_properBox
+assert_pure_kernel abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_properBox
+assert_pure_kernel abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_everyLine_properBox
+assert_pure_kernel condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox
+assert_pure_kernel condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_properBox
+assert_pure_kernel abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_everyLine_properBox
+assert_pure_kernel abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_everyLine_properBox
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

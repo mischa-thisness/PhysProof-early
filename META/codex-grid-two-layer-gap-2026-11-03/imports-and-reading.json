@@ -1,0 +1,85 @@
+{
+  "documentation": {
+    "previously_read_base": "28f1b8a6dd4d8b0b1b074a8269609b6b80112d4a",
+    "receipt": "All twelve routed manuals byte-identical to manuals already read in this continuous worker session; no new full reread claim.",
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+      },
+      {
+        "path": "DIRECTIVES.md",
+        "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+      },
+      {
+        "path": "AUTONOMY.md",
+        "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+      },
+      {
+        "path": "docs/SESSION-CONTINUITY.md",
+        "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+      },
+      {
+        "path": "PROTOCOLS.md",
+        "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+      },
+      {
+        "path": "docs/EFFORT-PROTOCOL.md",
+        "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+      },
+      {
+        "path": "docs/GOTCHAS.md",
+        "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+      },
+      {
+        "path": "docs/AUDIT-PROTOCOL.md",
+        "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+      },
+      {
+        "path": "docs/WITNESS-DEPTH.md",
+        "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+      },
+      {
+        "path": "docs/COORDINATION.md",
+        "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+      },
+      {
+        "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+        "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+      }
+    ]
+  },
+  "route": "python3 scripts/mandatory_docs.py --topic proof --path PhysProof/Targets/GridTwoLayerGapObstruction.lean",
+  "search": "Read actual FullSystemGap, UniqueGround, local matrix-zero, maximal-cut and projector-parent APIs; no exact L4 two-layer output gap obstruction found. No duplicate of the existing fixed 2x2 opposite-corner theorem is asserted.",
+  "relevant_dependency_source_preservation": [
+    {
+      "path": "PhysProof/Targets/GridTwoLayerSharpness.lean",
+      "sha256": "3c5efa2b6d51e357c6863b016a0d7b4559c562e5d6ddb028f2a41d4a413b76d5",
+      "matches_base": true
+    },
+    {
+      "path": "PhysProof/Targets/GridSwapBoundary.lean",
+      "sha256": "9c79eaab95fc96ae4248626d311226a47d2e25c9e8b3f3b82b81f6987a9c391d",
+      "matches_base": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalityWitness.lean",
+      "sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+      "matches_base": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+      "sha256": "ffadcd4bb3a5f03132f4ff4422a3c2a4e176142d8829e01a523b2b0f7769da96",
+      "matches_base": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+      "sha256": "5f91617fdb08809c7abf8db264460606581fa672c95d10c97dd3425c27085413",
+      "matches_base": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "discovery",
+  "target": "uniform_area_law_unconditional",
+  "message": "Proved 20 new pure-kernel separate-box (R_1 x S_1, R_2 x S_2) theorems in PhysProof/Targets/GridIsoperimetry.lean (+874 lines, 10,210 -> 11,084; 428 assert_pure_kernel guards): 4 mixed properBox-left / everyLine-right three-family complementary-union CMI bounds under Disjoint (s.biUnion f) (t.biUnion g u u.biUnion h) (with zero geometric hypotheses on middle family t.biUnion g) and 16 symmetric everyLine-left / properBox-right two-family and three-family MI and complementary-union CMI bounds.",
+  "timestamp": "2026-11-04T00:44:50.827724+00:00",
+  "git_hash": "8279f43ec",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Imagine two separate regions on a 2D chessboard: one is a grid-spanning 'net' whose holes fit inside box 1, and the other is a pair of patches inside box 2. On the negative pan of mutual information, the combined region's holes are a subset of the net's holes, so the net always pays its own pure box-1 slope on both pans while the proper-box patches pay max(box 1, box 2).",
+  "analogy_conf": 90,
+  "event_id": "e712bddb-e14d-40d2-9c5b-03479bc9c9eb",
+  "session_id": "1047",
+  "attribution": "explicit"
+}

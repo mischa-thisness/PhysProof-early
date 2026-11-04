@@ -1,0 +1,42 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "47c0c128e4e55a4815224a47b9603685bec5dccdf5300910d291f078ea4f186d",
+      "log": "build-attempt-1.log.gz",
+      "log_original_sha256": "3ebf4ffab3696f881d798dd9851c7c49b8b15934b3edc2afa7ce99c686b0adcb",
+      "exit_file": "build-attempt-1.exit",
+      "actual_exit_code": 1,
+      "leaf_timing_as_reported": "2.8s",
+      "own_warning_lines": 1,
+      "own_error_lines": 4,
+      "heartbeat_override": null,
+      "status": "failed attempt; not validated package",
+      "compression": "gzip, mtime=0",
+      "log_stored_sha256": "b71a69447f597874d57564a7ad655b47d6b638fa40df63f764ed8f1c8f2623c9",
+      "log_original_bytes": 1621825,
+      "log_stored_bytes": 182288,
+      "roundtrip_byte_identical": true
+    },
+    {
+      "attempt": 2,
+      "source_snapshot": "source-attempt-2.lean.txt",
+      "source_sha256": "699ad949341abaa2c3fd9b2ab5a77a25a003b30495db1dc6a218e52ff26cfab4",
+      "log": "build-attempt-2.log.gz",
+      "log_original_sha256": "a6afae0c3961ef0fd8f97390481d0aea2b02fa1dae83c29de080b10806e9f213",
+      "exit_file": "build-attempt-2.exit",
+      "actual_exit_code": 0,
+      "leaf_timing_as_reported": "3.1s",
+      "own_warning_lines": 0,
+      "own_error_lines": 0,
+      "heartbeat_override": null,
+      "status": "validated final source",
+      "compression": "gzip, mtime=0",
+      "log_stored_sha256": "c874acdc7ddda1e7d6734896e2fe7767076f9d0585ba31e22f56fc1bf4dd93b6",
+      "log_original_bytes": 1619250,
+      "log_stored_bytes": 181758,
+      "roundtrip_byte_identical": true
+    }
+  ]
+}

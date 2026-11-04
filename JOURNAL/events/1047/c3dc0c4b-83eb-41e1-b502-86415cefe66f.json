@@ -1,0 +1,15 @@
+{
+  "type": "explain",
+  "target": "horizontalLift_exists_unconditional",
+  "message": "Why horizontalLift_exists_unconditional is choice-dependent as typed in Connection.lean:1598: HorizontalPath uses pathVelocity_coords, defined via Classical.choose on PathVelocityCoordsProperty, which constrains velocity to vanish on constant paths but leaves non-constant paths unconstrained. In HorizontalLiftChoice.lean, exists_true_at_zero proves existence at the identically-zero velocity choice V0, while exists_false_at_Vstar refutes existence on the identity bundle over Z/2 along a jumping path lB, and live_pair_unsat proves joint unsatisfiability with horizontalLift_unique.",
+  "timestamp": "2026-11-04T00:33:15.188625+00:00",
+  "git_hash": "8279f43ec",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Imagine defining 'walking level across a hillside' using a faulty altimeter that reads zero when standing still, but outputs a random mystery number whenever you walk. Depending on how that mystery number was wired at the factory, either every path counts as level, or no moving path can ever be level—which is why the genuine calculus-based derivative in PlanarPathLift is needed to replace the placeholder sensor.",
+  "analogy_conf": 9,
+  "event_id": "c3dc0c4b-83eb-41e1-b502-86415cefe66f",
+  "session_id": "1047",
+  "attribution": "explicit"
+}

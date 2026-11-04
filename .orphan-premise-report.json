@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T22:38:20.310154+00:00",
+  "generated": "2026-11-03T23:59:01.127066+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,12 +5760,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 337,
-    "total_occurrences": 16946,
+    "total_occurrences": 17216,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        1781
+        1964
       ],
       [
         "Fin",
@@ -5773,7 +5773,7 @@
       ],
       [
         "List",
-        989
+        1013
       ],
       [
         "Set",
@@ -5789,15 +5789,15 @@
       ],
       [
         "MState",
-        494
+        499
+      ],
+      [
+        "Fintype",
+        434
       ],
       [
         "h",
         432
-      ],
-      [
-        "Fintype",
-        430
       ],
       [
         "MeasurableSet",
@@ -5829,11 +5829,11 @@
       ],
       [
         "\u03b9",
-        252
+        253
       ],
       [
         "DecidableEq",
-        242
+        246
       ],
       [
         "CompleteSpace",
@@ -5860,6 +5860,10 @@
         152
       ],
       [
+        "Disjoint",
+        126
+      ],
+      [
         "\u03b1",
         124
       ],
@@ -5878,16 +5882,12 @@
       [
         "Integrable",
         109
-      ],
-      [
-        "UInt8",
-        105
       ]
     ]
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8746,
+    "total_occurrences": 8829,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5900,7 +5900,7 @@
       ],
       [
         "State",
-        442
+        462
       ],
       [
         "L",
@@ -5915,16 +5915,16 @@
         222
       ],
       [
+        "Configuration",
+        220
+      ],
+      [
         "BoseFockSpace",
         198
       ],
       [
         "SchwartzSpace4",
         196
-      ],
-      [
-        "Configuration",
-        191
       ],
       [
         "MinkowskiSpace",
@@ -5959,12 +5959,12 @@
         98
       ],
       [
-        "SpinLabel",
-        94
+        "Edge",
+        97
       ],
       [
-        "Edge",
-        93
+        "SpinLabel",
+        94
       ],
       [
         "Stmt",
@@ -6069,15 +6069,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1145,
-    "declarations_parsed": 36013,
+    "files_scanned": 1151,
+    "declarations_parsed": 36136,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7364,
+    "definition_sites": 7379,
     "producer_symbols": 2001,
-    "theorems_with_premises": 14487,
+    "theorems_with_premises": 14571,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8746,
+    "data_alias_premises_skipped": 8829,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

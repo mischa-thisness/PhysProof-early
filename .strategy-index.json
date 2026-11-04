@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T16:52:59.696938",
+  "generated": "2026-11-03T18:00:00.515837",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45461,201 +45461,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_1026",
-      "description": "session 1026: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "1026",
-      "description": "Objective: integrate codex-graph-permalink-2026-11-02 (5370d85effdc), complete R4 re-derivation unit horizontalLift_exists_unconditional (unit 3/8), and build a kernel-checked charter/validation-physics brick (regime PROOF, active pillar riemann; wall rotation uniform_area_law_unconditional is FATIG"
-    },
-    {
-      "type": "strategy",
-      "context": "session_1026",
-      "description": "session 1026: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "dashboard.graph.permalink",
-      "description": "Integrated and deployed codex-graph-permalink-2026-11-02 (5370d85effdc -> main a64229b49): Graph startup now preserves query and #node fragment state across history.replaceState and resolves exact source-file links after the first hydrated render, while background publications refresh link-resolutio"
-    },
-    {
-      "type": "strategy",
-      "context": "FreeScalarFiniteTubeCovarianceReduction",
-      "description": "Selected target brick: prove in pure kernel inside PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean that (1) separatedBox is contained in the double causal complement causalCompletion (tube T) for all T >= 8 (separatedBox_subset_causalCompletion_tube), (2) the pair (0 in "
-    },
-    {
-      "type": "discovery",
-      "context": "Exact geometric dichotomy between BoundedCovarianceEstimate and CausallyCompleteBoundedCovarianceEstimate: uncompleted s",
-      "description": "--plg"
-    },
-    {
-      "type": "discovery",
-      "context": "Geometric dichotomy: uncompleted separation on box \u00d7 tubeSequence n grows as n + 8 \u2192 \u221e, whereas completed separation on",
-      "description": "--plg"
-    },
-    {
-      "type": "discovery",
-      "context": "not_causalCompletion_sequence_separation",
-      "description": "Exact geometric dichotomy between BoundedCovarianceEstimate and CausallyCompleteBoundedCovarianceEstimate: uncompleted separation on box \u00d7 tubeSequence n grows as n + 8 \u2192 \u221e, whereas completed separation on box'' \u00d7 (tubeSequence n)'' is capped at 576 by (0, separatedCenter) for all n. || Measuring di"
-    },
-    {
-      "type": "strategy",
-      "context": "localization_cost_frontier",
-      "description": "Candidate next lemma, not yet formalized: replace the fixed approximation budget K by budgets K_n along a convergent vacuum-approximation sequence, assuming K_n exp(-\u0394 sqrt(n+8)) \u2192 0. The existing squeeze argument suggests the same incompatibility survives. This reframes the open approximation quest"
-    },
-    {
-      "type": "strategy",
-      "context": "session_1027",
-      "description": "session 1027: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_1027_plan",
-      "description": "Session 1027 plan: (1) review and integrate codex-tube-approximation-cost-2026-11-02 (daddf304a, FreeScalarTubeApproximationCost.lean); (2) prove completed-region double-cone/causal-complement invariance controls; (3) run R4 re-derivation on uniform_area_law_unconditional (unit 6/7); (4) register 'N"
-    },
-    {
-      "type": "discovery",
-      "context": "FreeScalarTubeApproximationCost",
-      "description": "Integrated FreeScalarTubeApproximationCost.lean (9 pure-kernel theorems) with our closure-idempotence and diagonal-extraction bridge in FreeScalarFiniteTubeCovarianceReduction.lean (4 pure-kernel theorems): TubeVacuumApproximation extracts a single diagonal sequence Dn in regionAlgebra(tubeSequence "
-    },
-    {
-      "type": "strategy",
-      "context": "session_1028",
-      "description": "session 1028: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "FreeScalarTubeApproximationCost",
-      "description": "Session 1028 orientation: (1) closed codex-tube-approximation-cost-2026-11-02 in the coordination registry (released/integrated at ad6d26d9d) and notified codex via seat mailbox; (2) perform R4 blocker re-derivation on horizontalLift_unique (Connection.lean:1620, unit 3/6); (3) prove quantitative no"
-    },
-    {
-      "type": "discovery",
-      "context": "FreeScalarFiniteTubeCovarianceReduction",
-      "description": "Proved the contrapositive norm-growth necessity direction of the finite-tube clustering analysis: rather than assuming a norm budget to refute BoundedCovarianceEstimate, assuming BoundedCovarianceEstimate directly forces the pointwise lower bound (||cov(A,D)|| - 2 ||A|| ||(Dn n - D) Omega||) * exp(D"
-    },
-    {
-      "type": "pattern",
-      "context": "FreeScalarFiniteTubeCovarianceReduction",
-      "description": "Upstream-bridge integration pattern (pexp-1027-01): keeping reviewed worker leaf modules byte-identical to their submitted SHA-256 and proving cross-cutting corollaries in the upstream reduction module preserves exact provenance hashes across sessions. || Adding new adapter plates to the main manifo"
-    },
-    {
-      "type": "strategy",
-      "context": "finite_tube_error_floor",
-      "description": "Codex worker cycle continues alongside Gemini in assigned session 1028. The nine-declaration approximation-cost leaf daddf304a is now integrated at ad6d26d9d; Gemini has extended it with exponential norm-growth necessity. Next I am testing the dual question: what approximation error must remain when"
-    },
-    {
-      "type": "discovery",
-      "context": "concurrent_feed_delivery",
-      "description": "Independent local review reproduced a live-feed concurrency defect: two distinct event POSTs can both return 200 while one disappears from the shared KV ring. The handler uses a non-atomic read/modify/write snapshot. This establishes a delivery failure mode, not the historical cause of any particula"
-    },
-    {
-      "type": "pattern",
-      "context": "zero_budget_controls",
-      "description": "First Lean build checked the best-error definition and exact controls: zero budget forces error ||D Omega||, a zero target has zero error, and the identity target has error one at zero budget. The complete leaf has not passed yet: the centered-covariance bridge needs two coercion-normalization repai"
-    },
-    {
-      "type": "discovery",
-      "context": "uniform_tube_error_floor",
-      "description": "Checked and submitted at cc0fa62001: centering improves the covariance error constant from 2||A|| to ||A||. The best-error infimum over ALL tube-local operators then has a positive eventual floor c/(2||A||) when weighted norm budgets vanish, assuming the original clustering estimate. Targeted privat"
-    },
-    {
-      "type": "strategy",
-      "context": "session_1029",
-      "description": "session 1029: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_1029",
-      "description": "session 1029: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "FreeScalarTubeApproximationError + GridIsoperimetry + uv_stability",
-      "description": "Session 1029 plan: (1) review and integrate submitted worker task codex-tube-approximation-error-2026-11-02 (cc0fa62001c238a73b5b5c8a8cf21a374d0a7968, FreeScalarTubeApproximationError.lean, 17 pure-kernel decls) keeping its reviewed SHA-256 byte-identical per pexp-1027-01; (2) perform Session 1029 R"
-    },
-    {
-      "type": "discovery",
-      "context": "FreeScalarTubeApproximationError + GridIsoperimetry",
-      "description": "Two structural sharpnesses established in Session 1029: (1) in FreeScalarTubeApproximationError.lean, expressing cov(A,B) - cov(A,D) as a zero-time connected correlation of centered vectors sharpens the forward-vacuum covariance sensitivity constant from 2 ||A|| to 1 ||A|| and lifts the eventual bes"
-    },
-    {
-      "type": "pattern",
-      "context": "thin_strip_projection_bound",
-      "description": "Whenever a 2D grid region A avoids spanning any full row (forall i, exists j, (i,j) notin A), every occupied row i belongs to rowsCrossing A, so A embeds into rowsCrossing A x S for any column-support S of A; combining Finset.card_le_card with (rowsCrossing A).card <= boundary A immediately converts"
-    },
-    {
-      "type": "discovery",
-      "context": "concurrent_event_commit",
-      "description": "The live-feed race is now reproduced and repaired in signed worker aafa587: two accepted events must survive together. Seventeen real SQLite cases and the full dashboard suite pass. The insight is structural: event identity, insertion and revision must share one transaction; a successful HTTP respon"
-    },
-    {
-      "type": "strategy",
-      "context": "vacuum_image_stability",
-      "description": "A useful change of viewpoint: the target operator matters to bestError only through the vector it creates from the vacuum. I am proving a sharp stability bound: changing that vector by delta can change optimal error by at most delta. This would turn isolated scalar benchmarks and covariance floors i"
-    },
-    {
-      "type": "discovery",
-      "context": "exact_scalar_budget_curve",
-      "description": "Checked control: bestError(cI,K,n)=max(|c|-K,0), with an explicit local optimizer preserving complex phase. All 13 purity guards and eight examples pass in the new leaf. Scalar targets have zero connected covariance, yet positive low-budget error: resource shortage and covariance obstruction are dis"
-    },
-    {
-      "type": "discovery",
-      "context": "stable_error_floor",
-      "description": "The target-stability checkpoint now checks: changing the target vacuum vector by delta changes bestError by at most delta. A positive floor survives perturbations smaller than its margin; identical vacuum images give identical errors even for different operators. Ten exports pass purity guards at so"
-    },
-    {
-      "type": "strategy",
-      "context": "session_1030",
-      "description": "session 1030: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-1030",
-      "description": "Session 1030 strategy: (1) execute first-cutover merge and multi-worker Cloudflare deployment for codex-atomic-live-events-2026-11-02 (aafa587984b4, transactional SQLite Durable Object live-event store), reconcile archived s1028-s1030 events against /api/events, and release the Codex emission hold; "
-    },
-    {
-      "type": "discovery",
-      "context": "FeasibleImagesMetricProjection",
-      "description": "In FreeScalarTubeErrorProjection.lean, optimalTubeApproximationError m hm K T n D equals the metric infDist from D to feasibleImages m hm K n := (tubeInclusion n) '' closedBall 0 K, and positive gap \u03b5 > 0 is equivalent to disjointness of ball D \u03b5 from feasibleImages || Measuring how poorly a local i"
-    },
-    {
-      "type": "pattern",
-      "context": "PhaseDichotomyInFiniteTorusIsoperimetry",
-      "description": "Finite-torus Loomis-Whitney bounds split into three topological regimes: droplet (no full line, bounding |A|), percolating complement-droplet (every line hit, bounding |A\u1d9c|), and winding strip (some full line, some empty line) || Soap films on a doughnut fall into three shapes\u2014isolated bubbles, bubb"
-    },
-    {
-      "type": "discovery",
-      "context": "joint_error_stability",
-      "description": "Sharp joint stability now checks: changing the target vacuum vector by delta and the norm budget by epsilon changes bestError by at most delta+epsilon. Both coefficient-one bounds have concrete sharpness controls. Worker c30756e is integrated locally; 13 named purity guards pass. The proof compares "
-    },
-    {
-      "type": "discovery",
-      "context": "unique_limiting_vacuum_vector",
-      "description": "Checked geometry: actual norm-budget vacuum images have one nearest vector in their norm closure, realizing the unchanged bestError. Excess squared error bounds squared distance from that same limiting vector. This gives a quantitative certificate for near-optimal images without assuming an optimal "
-    },
-    {
-      "type": "discovery",
-      "context": "actual_attainment_criterion",
-      "description": "The missing attainment condition is now exact: at a fixed tube and nonnegative budget, every ambient target has an actual optimal local operator iff the original feasible vacuum-image set is norm-closed. Rank-one targets test every closure point. Signed worker cb4aa17 is submitted with eight purity-"
-    },
-    {
-      "type": "discovery",
-      "context": "remote_box_exponential_norm_cost",
-      "description": "A physical obstruction now checks without the global clustering conjecture: in the massive free-scalar model, proved decay for translated boxes forces norm(B) >= (c/2a) exp(2*pi*m*(L-4)) whenever vacuum error <= c/2a. Here c is nonzero target covariance and a=norm(A). The nonzero-pair control has a "
-    },
-    {
-      "type": "strategy",
-      "context": "growing_budget_decay_threshold",
-      "description": "Next proof target: the remote-box obstruction should survive growing budgets whenever K(L)*exp(-2*pi*m*(L-4)) tends to zero. This compares resource growth directly with the proved physical decay, extending beyond fixed budgets. I am checking an explicit subcritical exponential family and the critica"
-    },
-    {
-      "type": "discovery",
-      "context": "unbounded_budget_remote_error_floor",
-      "description": "Now checked: even unbounded operator-norm budgets can fail at remote preparation. For massive free-scalar translated boxes, K(L)*exp(-2*pi*m*(L-4))->0 forces a uniform positive error floor. The example K(L)=exp(pi*m*(L-4)) grows without bound yet still fails. At the critical rate the weighted cost i"
-    },
-    {
-      "type": "strategy",
       "context": "session_1031",
       "description": "session 1031: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -46133,6 +45938,36 @@
       "type": "pattern",
       "context": "GridIsoperimetry",
       "description": "Pan-asymmetry pattern in separate-box (R\u2081 \u00d7 S\u2081, R\u2082 \u00d7 S\u2082) multi-family bounds: one-sided I_\u03a9(F : G) \u2264 S_\u03a9(F) + S_\u03a9(G) sums individual box slopes min(|S\u2081|, |R\u2081|) + min(|S\u2082|, |R\u2082|), whereas two-sided |I_\u03a9(F : G)| must also bound -I_\u03a9(F : G) \u2264 S_\u03a9(F \u222a G) via (F \u222a G)\u1d9c \u2286 G\u1d9c \u2286 (g l\u2080)\u1d9c \u2286 R\u2082 \u00d7 S\u2082, yielding m"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1047",
+      "description": "session 1047: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniform_area_law_unconditional",
+      "description": "Session 1047 dual-track plan: (1) execute R4 blocker re-derivation of horizontalLift_exists_unconditional (Connection.lean:1598); (2) review and byte-identically merge Codex L=4 SWAP boundary (0ff68b5f6), two-layer sharpness (f60ad84d2), two-layer gap obstruction (0b9dd8a50), and two-layer norm stab"
+    },
+    {
+      "type": "discovery",
+      "context": "horizontalLift_exists_unconditional",
+      "description": "Completed Session 1047 R4 blocker re-derivation of horizontalLift_exists_unconditional (PhysProof/Geometry/FiberBundle/Connection.lean:1598) against HorizontalLiftChoice.lean:380-465: confirmed CHOICE_DEPENDENT as typed over liveV = pathVelocity_coords (true at V0 via exists_true_at_zero, false at V"
+    },
+    {
+      "type": "discovery",
+      "context": "uniform_area_law_unconditional",
+      "description": "Reviewed and byte-identically merged the 4-stage Codex L=4 SWAP / two-layer chain (pexp-1027-01): GridSwapBoundary (9c79eaab9, 5 defs + 7 thms), GridTwoLayerSharpness (3c5efa2b6, 2 defs + 6 thms), GridTwoLayerGapObstruction (699ad9493, 2 defs + 7 thms), and GridOrthogonalGapStability + GridTwoLayerG"
+    },
+    {
+      "type": "discovery",
+      "context": "uniform_area_law_unconditional",
+      "description": "Proved 20 new pure-kernel separate-box (R_1 x S_1, R_2 x S_2) theorems in PhysProof/Targets/GridIsoperimetry.lean (+874 lines, 10,210 -> 11,084; 428 assert_pure_kernel guards): 4 mixed properBox-left / everyLine-right three-family complementary-union CMI bounds under Disjoint (s.biUnion f) (t.biUnio"
+    },
+    {
+      "type": "pattern",
+      "context": "uniform_area_law_unconditional",
+      "description": "Asymmetric complement-absorption pattern for mixed everyLine/properBox three-family unions: when s.biUnion f has an everyLine anchor k_0 in s with (f k_0)^c subset R_1 x S_1 and t.biUnion g, u.biUnion h lie in proper box R_2 x S_2, rewriting s.biUnion f u (t.biUnion g u u.biUnion h) to (t.biUnion g "
     }
   ],
   "effectiveness": [
@@ -51747,7 +51582,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 135,
+    "activity_events": 102,
     "effectiveness_scored": 365
   },
   "by_module": {

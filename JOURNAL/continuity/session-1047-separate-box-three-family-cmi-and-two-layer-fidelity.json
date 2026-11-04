@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "session-1047-separate-box-three-family-cmi-and-two-layer-fidelity",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1047",
+  "investigation_id": "gemini-separate-box-three-family-cmi-and-two-layer-fidelity-2026-11-03",
+  "investigation_ids": [
+    "gemini-separate-box-three-family-cmi-and-two-layer-fidelity-2026-11-03",
+    "codex-grid-swap-boundary-2026-11-03",
+    "codex-grid-two-layer-sharpness-2026-11-03",
+    "codex-grid-two-layer-gap-2026-11-03",
+    "codex-grid-two-layer-stability-2026-11-03",
+    "codex-grid-two-layer-fidelity-2026-11-03"
+  ],
+  "title": "Session 1047 — Separate-box three-family CMI & symmetric everyLine-left / properBox-right duality (20 theorems), five-stage L=4 two-layer circuit / local-gap infidelity chain (41 Codex guards: 32 theorems + 9 definitions) & R4 horizontalLift re-derivation",
+  "outcome": "Proved 20 new pure-kernel theorems (0 definitions; +874 lines, 10,210 -> 11,084 lines; 428 assert_pure_kernel guards total) in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 9e40724c2b3bda7b5add226929d1819aff0027a537e010bf89260f9a21164515, Attempt #43 on uniform_area_law_unconditional), reviewed and byte-identically merged 5 submitted Codex worker tasks under pexp-1027-01 across 7 new Lean modules (41 assert_pure_kernel guards = 32 public theorems + 9 public definitions at MERGE_HEAD 0d4e43ba1e3bfdef31caaadebe89218d4e9e5d1a: GridSwapBoundary, GridTwoLayerSharpness, GridTwoLayerGapObstruction, GridOrthogonalGapStability, GridTwoLayerGapStability, GridOrthogonalGapFidelity, GridTwoLayerGapFidelity), and completed the Session 1047 R4 blocker re-derivation of horizontalLift_exists_unconditional (PhysProof/Geometry/FiberBundle/Connection.lean:1598, Attempts #64 and #65; 20,603/20,603 full-umbrella build jobs, 0 errors across 37,481 declarations).",
+  "changes": [
+    "PhysProof.lean: wired all 7 reviewed Codex modules (GridSwapBoundary, GridTwoLayerSharpness, GridTwoLayerGapObstruction, GridOrthogonalGapStability, GridTwoLayerGapStability, GridOrthogonalGapFidelity, GridTwoLayerGapFidelity) into the root import graph (SHA-256 517f47bb2bb1352e7facf586392fff9f5e1906c61d10e9c29f932fdf3fa3207d).",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 20 pure-kernel theorems (0 definitions) and 2 concrete L=2 endpoint example declarations across 3 blocks (+874 lines, 428 assert_pure_kernel guards total, SHA-256 9e40724c2b3bda7b5add226929d1819aff0027a537e010bf89260f9a21164515): Block A (4 theorems: condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox_everyLine, condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox_everyLine, abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_properBox_everyLine, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_properBox_everyLine), Block B (8 theorems: mutualInfo_biUnion_biUnion_le_add_min_colRow_log_bdry_of_everyLine_properBox, mutualInfo_biUnion_biUnion_edge_circuit_le_add_min_depth_everyLine_properBox, abs_mutualInfo_biUnion_biUnion_le_max_min_colRow_log_bdry_of_everyLine_properBox, abs_mutualInfo_biUnion_biUnion_edge_circuit_le_max_min_depth_everyLine_properBox, condMutualInfo_biUnion_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox, condMutualInfo_biUnion_compl_edge_circuit_le_add_min_depth_everyLine_properBox, abs_condMutualInfo_biUnion_compl_le_max_min_colRow_bdry_of_everyLine_properBox, abs_condMutualInfo_biUnion_compl_edge_circuit_le_max_depth_everyLine_properBox), and Block C (8 theorems: mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_properBox, abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_properBox, abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_everyLine_properBox, condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox, condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_properBox, abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_everyLine_properBox, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_everyLine_properBox); verified hypothesis inhabitance on bellGridState (L=2, q=2) at lines 10237 and 10262 via two endpoint example declarations with F={(0,1),(1,0),(1,1)}, F^c={(0,0)}, R_1=S_1={0}, R_2=S_2={1} (first against pure spectator G={(1,1)} in R_2 x S_2 = {1}x{1} for zero-MI, second against empty G=H=empty in R_2 x S_2 = {1}x{1} for zero-CMI).",
+    "PhysProof/Targets/GridSwapBoundary.lean, PhysProof/Targets/GridTwoLayerSharpness.lean, PhysProof/Targets/GridTwoLayerGapObstruction.lean, PhysProof/Physics/Quantum/GridOrthogonalGapStability.lean, PhysProof/Targets/GridTwoLayerGapStability.lean, PhysProof/Physics/Quantum/GridOrthogonalGapFidelity.lean, PhysProof/Targets/GridTwoLayerGapFidelity.lean: byte-identically merged 5 submitted Codex worker branches (41 assert_pure_kernel guards = 32 public theorems + 9 public definitions).",
+    ".sorry-db: logged Attempt #43 (partial, 874 lines written) on uniform_area_law_unconditional and Attempts #64 and #65 (verification:rederivation) on horizontalLift_exists_unconditional.",
+    "JOURNAL/session-1047.md, JOURNAL/session-1047.svg, JOURNAL/session-1047.mobile.svg, heartbeats.md: authored Session 1047 journal, desktop/mobile SVGs, and Heartbeat #834."
+  ],
+  "uncertainty": "Whether extending the separate-box hierarchy in PhysProof/Targets/GridIsoperimetry.lean from two boxes (R_1 x S_1, R_2 x S_2) to three independent boxes (R_1 x S_1, R_2 x S_2, R_3 x S_3) for three indexed families (s.biUnion f, t.biUnion g, u.biUnion h) yields pure-kernel bounds on three-family union MI, 3-partition complementary-union CMI, and tripartite information I_3(s.biUnion f : t.biUnion g : u.biUnion h) in which each family pays its own narrow aspect-ratio slope min(|S_i|, |R_i|) log q.",
+  "next_decision": "In Session 1048, prove the three-box (R_1 x S_1, R_2 x S_2, R_3 x S_3) separate-family union mutual-information, 3-partition complementary-union CMI, and tripartite-information bounds in PhysProof/Targets/GridIsoperimetry.lean and integrate the next submitted Codex finite-grid circuit / spectral-gap worker tasks.",
+  "evidence": [
+    {
+      "label": "Twenty pure-kernel separate-box three-family CMI and symmetric everyLine-properBox theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Phase-insensitive infidelity and ray-distance lower bounds for L=4 two-layer circuit state",
+      "path": "PhysProof/Targets/GridTwoLayerGapFidelity.lean"
+    },
+    {
+      "label": "Session 1047 narrative journal",
+      "path": "JOURNAL/session-1047.md"
+    },
+    {
+      "label": "Session 1047 desktop architecture SVG",
+      "path": "JOURNAL/session-1047.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T00:51:00Z"
+}

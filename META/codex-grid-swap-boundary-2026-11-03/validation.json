@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-swap-boundary-2026-11-03",
+  "identity": {
+    "agent": "Codex swap boundary worker",
+    "investigation_id": "codex-grid-swap-boundary-2026-11-03",
+    "coordination_role": "worker",
+    "session_id": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "base_commit": "09c5fa718ec4084b3641f1c70e16c25e1afd5b65",
+  "base_reason": "Fresh fetched origin/main assigned by parent; no unpublished source dependency. Completed L2 SWAP used as read-only proof guidance and private cache seed only.",
+  "registered_dependencies": [],
+  "source": "PhysProof/Targets/GridSwapBoundary.lean",
+  "source_sha256": "9c79eaab95fc96ae4248626d311226a47d2e25c9e8b3f3b82b81f6987a9c391d",
+  "exports": [
+    "PhysProof.GridAreaLaw.swapBoundaryCut",
+    "PhysProof.GridAreaLaw.swapBoundaryInput",
+    "PhysProof.GridAreaLaw.swapBoundaryInput_is_regionProduct",
+    "PhysProof.GridAreaLaw.swapBoundaryInput_norm",
+    "PhysProof.GridAreaLaw.swapBoundaryInput_entropy",
+    "PhysProof.GridAreaLaw.swapBoundaryGate",
+    "PhysProof.GridAreaLaw.swapBoundaryLayer",
+    "PhysProof.GridAreaLaw.swapBoundaryPairing",
+    "PhysProof.GridAreaLaw.swapBoundaryLayer_prepares_maximalCut",
+    "PhysProof.GridAreaLaw.swapBoundaryLayer_entropy",
+    "PhysProof.GridAreaLaw.swapBoundary_geometry",
+    "PhysProof.GridAreaLaw.swapBoundary_sharp"
+  ],
+  "export_counts": {
+    "definitions": 5,
+    "theorems": 7,
+    "guarded_total": 12
+  },
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex swap boundary worker' PHYSPROOF_INVESTIGATION_ID=codex-grid-swap-boundary-2026-11-03 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridSwapBoundary",
+  "final_attempt": 4,
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "rev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "inputRev": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+      "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+    },
+    {
+      "name": "mathlib",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "inputRev": "v4.36.0-rc2",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ],
+  "imports_and_reading_receipt": "imports-and-reading.json",
+  "cache": {
+    "setup_receipt": "setup.json",
+    "limitations": "Private incremental wrapper reuses dependency artifacts. Historical replay warnings/admissions and seed paths remain distinct from the passing new named transitive closures."
+  },
+  "scope": {
+    "grid": "L=4, q=2, left two columns, card 8 and graph boundary 4",
+    "input": "Actual regionProductState with internal MES in each half; norm 1 and zero cut entropy",
+    "circuit": "Exactly one actual EdgeLayer of four pairwise site-disjoint middle-edge SWAP unitaries",
+    "output": "Exact maximalCutState with same-row two-column-shift pairing; norm 1, entropy 8*log 2",
+    "sharpness": "S=2*log 2*selected_crossings=2*log 2*boundary, and log 2*boundary<S",
+    "limits": "No basis-product input, Hamiltonian, spectral-gap, two-layer preparation, general gapped area law or asymptotic assertion."
+  },
+  "controls": [
+    "Applying the actual four SWAPs twice restores every State 4 2",
+    "The all-zero basis vector is fixed by the actual layer",
+    "An empty layer preserves the actual input and its zero cut entropy"
+  ],
+  "evidence_grade": "Author targeted local incremental build plus independent source reviews observing the author log; no independent clean replay, external-kernel verification, full integration build, canonical integration or publication.",
+  "integration": {
+    "root_import_added": false,
+    "parent_submission_pending": true
+  },
+  "final_exit_code": 0,
+  "jobs": 18336,
+  "leaf_seconds": 5.2,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "guard_count": 12,
+  "printed_axioms": {
+    "swapBoundaryLayer_prepares_maximalCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "swapBoundary_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "swapBoundary_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_log_original_sha256": "605ba031a3aa6da80787710a482e65231101c5f59cafda27412223d3fe47b03e",
+  "heartbeat_override": null,
+  "source_commit": "dead855c3f25f552fb09a68828e87e302b6a2e9b",
+  "source_commit_hooks": {
+    "actual_exit_code": 0,
+    "signature_status": "G",
+    "output": "source-commit.log",
+    "advisory": "Normal catalogue drift advisory; working-tree .sorry-db remained untouched. Canonical catalogue regeneration belongs to integrator.",
+    "bypass_used": false
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T23:55:04.295135+00:00",
+  "generated": "2026-11-04T01:02:12.131847+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -913,6 +913,8 @@
     "PhysProof.Physics.Quantum.GridLocalityWitness",
     "PhysProof.Physics.Quantum.GridMaximalCut",
     "PhysProof.Physics.Quantum.GridNestedReduction",
+    "PhysProof.Physics.Quantum.GridOrthogonalGapFidelity",
+    "PhysProof.Physics.Quantum.GridOrthogonalGapStability",
     "PhysProof.Physics.Quantum.GridParentHamiltonian",
     "PhysProof.Physics.Quantum.GridProductGround",
     "PhysProof.Physics.Quantum.GridPureRegion",
@@ -982,7 +984,12 @@
     "PhysProof.Targets.GridQuditAreaObstruction",
     "PhysProof.Targets.GridQuditCircuitDepth",
     "PhysProof.Targets.GridStripSharpness",
+    "PhysProof.Targets.GridSwapBoundary",
     "PhysProof.Targets.GridSwapSharpness",
+    "PhysProof.Targets.GridTwoLayerGapFidelity",
+    "PhysProof.Targets.GridTwoLayerGapObstruction",
+    "PhysProof.Targets.GridTwoLayerGapStability",
+    "PhysProof.Targets.GridTwoLayerSharpness",
     "PhysProof.Targets.HolographicEntropy",
     "PhysProof.Targets.HolographicEntropyCone",
     "PhysProof.Targets.ItFromBitBridge",
@@ -7852,6 +7859,14 @@
       "to": "PhysProof.Physics.Quantum.LocalEntropyChange"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridOrthogonalGapFidelity",
+      "to": "PhysProof.Physics.Quantum.GridOrthogonalGapStability"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridOrthogonalGapStability",
+      "to": "PhysProof.Physics.Quantum.GridBellGapStability"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridParentHamiltonian",
       "to": "PhysProof.Physics.Quantum.GridProductGround"
     },
@@ -8392,12 +8407,56 @@
       "to": "PhysProof.Physics.Quantum.GridArbitraryCut"
     },
     {
+      "from": "PhysProof.Targets.GridSwapBoundary",
+      "to": "PhysProof.Targets.GridCircuitDepthLowerBound"
+    },
+    {
+      "from": "PhysProof.Targets.GridSwapBoundary",
+      "to": "PhysProof.Physics.Quantum.GridEdgeBell"
+    },
+    {
       "from": "PhysProof.Targets.GridSwapSharpness",
       "to": "PhysProof.Targets.GridCircuitDepthLowerBound"
     },
     {
       "from": "PhysProof.Targets.GridSwapSharpness",
       "to": "PhysProof.Physics.Quantum.GridEdgeBell"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerGapFidelity",
+      "to": "PhysProof.Physics.Quantum.GridOrthogonalGapFidelity"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerGapFidelity",
+      "to": "PhysProof.Targets.GridTwoLayerGapStability"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerGapObstruction",
+      "to": "PhysProof.Targets.GridTwoLayerSharpness"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerGapObstruction",
+      "to": "PhysProof.Physics.Quantum.GridBellGapObstruction"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerGapObstruction",
+      "to": "PhysProof.Physics.Quantum.GridParentHamiltonian"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerGapStability",
+      "to": "PhysProof.Physics.Quantum.GridOrthogonalGapStability"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerGapStability",
+      "to": "PhysProof.Targets.GridTwoLayerGapObstruction"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerSharpness",
+      "to": "PhysProof.Targets.GridSwapBoundary"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerSharpness",
+      "to": "PhysProof.Targets.GridBellLayer"
     },
     {
       "from": "PhysProof.Targets.HolographicEntropy",
@@ -10669,11 +10728,11 @@
     }
   ],
   "stats": {
-    "node_count": 1151,
-    "edge_count": 2378,
+    "node_count": 1158,
+    "edge_count": 2391,
     "external_count": 610,
-    "total_bytes": 34643865,
-    "avg_bytes_per_module": 30098.9,
+    "total_bytes": 34774079,
+    "avg_bytes_per_module": 30029.4,
     "root_count": 182,
     "leaf_count": 58,
     "max_fan_in": 368,
@@ -10691,8 +10750,8 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 344,
-      "Targets": 36,
+      "Physics": 346,
+      "Targets": 41,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11161,7 +11220,6 @@
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CoulombCharge",
-    "PhysProof.Physics.Quantum.GridBellGapStability",
     "PhysProof.Physics.Quantum.HOMDetectionResponse",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
@@ -11176,6 +11234,7 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
+    "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.ItFromBitUAT",
     "PhysProof.Targets.PregeometryTarget",
     "PhysProof.Targets.SpectralGapHierarchy",

@@ -1,0 +1,35 @@
+[
+  {
+    "reviewer": "parent /root",
+    "result": "PASS; no actionable findings",
+    "source_sha256": {
+      "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+      "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+    },
+    "observed_raw_log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+    "scope": "Complete source and complete initial-to-final delta, exact final snapshots, actual exit and full author build log. Public statements unchanged. Physics actual compilation in attempt6 distinguished from final7 replay; attempt6 remains overall failed.",
+    "evidence_grade": "Independent source review plus observation of author targeted incremental build, not independent replay/integration/publication."
+  },
+  {
+    "reviewer": "peer /root/maximal_cut",
+    "result": "PASS; no actionable findings",
+    "source_sha256": {
+      "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+      "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+    },
+    "observed_raw_log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+    "scope": "Complete source and complete initial-to-final delta, exact final snapshots, actual exit and full author build log. Public statements unchanged. Physics actual compilation in attempt6 distinguished from final7 replay; attempt6 remains overall failed.",
+    "evidence_grade": "Independent source review plus observation of author targeted incremental build, not independent replay/integration/publication."
+  },
+  {
+    "reviewer": "peer /root/loop_review",
+    "result": "PASS; no actionable findings",
+    "source_sha256": {
+      "physics": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+      "target": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886"
+    },
+    "observed_raw_log_sha256": "cd5de8fb27a6ba41bc4f1b0de11152a761fec22029b959074c0e77cc82f717b8",
+    "scope": "Complete source and complete initial-to-final delta, exact final snapshots, actual exit and full author build log. Public statements unchanged. Physics actual compilation in attempt6 distinguished from final7 replay; attempt6 remains overall failed.",
+    "evidence_grade": "Independent source review plus observation of author targeted incremental build, not independent replay/integration/publication."
+  }
+]

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="540" height="960">
+  <defs>
+    <linearGradient id="mbg1047" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="960" fill="url(#mbg1047)"/>
+
+  <!-- Header -->
+  <rect x="18" y="18" width="504" height="96" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="34" y="46" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">SESSION 1047 — DUALITY &amp; L=4 FIDELITY</text>
+  <text x="34" y="68" fill="#e2e8f0" font-family="monospace" font-size="11.5">Upstream: +20 pure-kernel thms (+874 LOC, 428 guards)</text>
+  <text x="34" y="88" fill="#a7f3d0" font-family="monospace" font-size="11.5">pexp-1027-01: 5 Codex tasks, 7 modules (32t + 9d = 41g)</text>
+  <text x="34" y="104" fill="#94a3b8" font-family="monospace" font-size="10.5">Total Session 1047 landed guards: 61 (52 thms + 9 defs)</text>
+
+  <!-- Card 1: Upstream Separate-Box Duality -->
+  <rect x="18" y="128" width="504" height="330" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="34" y="154" fill="#7dd3fc" font-family="monospace" font-size="14" font-weight="bold">1. Separate-Box 3-Family CMI &amp; Duality</text>
+  <text x="34" y="174" fill="#94a3b8" font-family="monospace" font-size="10.5">GridIsoperimetry (9e40724c2): wᵢ=min(|Sᵢ|,|Rᵢ|), mᵢ=wᵢ log q</text>
+
+  <rect x="32" y="188" width="476" height="114" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="44" y="208" fill="#38bdf8" font-family="monospace" font-size="11.5" font-weight="bold">Block A (4 thms): properBox(F) + everyLine(H)</text>
+  <text x="44" y="228" fill="#e2e8f0" font-family="monospace" font-size="10.5">• Disjoint F (G ∪ H): 3-partition {F, G∪H, (F∪G∪H)ᶜ}</text>
+  <text x="44" y="246" fill="#e2e8f0" font-family="monospace" font-size="10.5">  (middle G unconstrained; G, H may overlap)</text>
+  <text x="44" y="266" fill="#a7f3d0" font-family="monospace" font-size="10.5">• (F∪G∪H)ᶜ ⊆ (h m₀)ᶜ ⊆ R₂×S₂ ⇒ G∪H pays m₂</text>
+  <text x="44" y="286" fill="#fbbf24" font-family="monospace" font-size="10.5">• |I(F:G∪H|compl)| ≤ max(m₁,m₂)∑|∂f| + m₂(∑|∂g|+∑|∂h|)</text>
+
+  <rect x="32" y="314" width="476" height="128" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="44" y="334" fill="#c084fc" font-family="monospace" font-size="11.5" font-weight="bold">Blocks B &amp; C (16 thms): everyLine(F) + properBox</text>
+  <text x="44" y="354" fill="#e2e8f0" font-family="monospace" font-size="10.5">• Anchor k₀ ∈ s has (f k₀)ᶜ ⊆ R₁×S₁; G, H ⊆ R₂×S₂</text>
+  <text x="44" y="374" fill="#a7f3d0" font-family="monospace" font-size="10.5">• Negative pan: (F∪G∪H)ᶜ ⊆ (f k₀)ᶜ ⊆ R₁×S₁</text>
+  <text x="44" y="394" fill="#fbbf24" font-family="monospace" font-size="10.5">• F pays purely m₁; G (and G∪H) pays max(m₁, m₂)</text>
+  <text x="44" y="414" fill="#cbd5e1" font-family="monospace" font-size="10.5">• MI allows overlap; CMI uses Disjoint F G / F (G∪H)</text>
+  <text x="44" y="432" fill="#94a3b8" font-family="monospace" font-size="10">• Circuit slope min(2D, wᵢ)log q; L=2 bellGridState controls</text>
+
+  <!-- Card 2: 5-Stage Codex Chain -->
+  <rect x="18" y="472" width="504" height="314" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="34" y="498" fill="#e9d5ff" font-family="monospace" font-size="14" font-weight="bold">2. 5-Stage L=4 Two-Layer &amp; Fidelity Chain</text>
+  <text x="34" y="518" fill="#cbd5e1" font-family="monospace" font-size="10.5">Byte-identical merge of worker tip 0d4e43ba1 (41 guards)</text>
+
+  <text x="34" y="544" fill="#818cf8" font-family="monospace" font-size="11" font-weight="bold">[1] GridSwapBoundary (9c79eaab9, 5d+7t)</text>
+  <text x="34" y="562" fill="#e2e8f0" font-family="monospace" font-size="10.5">    4 middle SWAPs on regionProductState: S = 8 log 2 &gt; 4 log 2</text>
+
+  <text x="34" y="586" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">[2] GridTwoLayerSharpness (3c5efa2b6, 2d+6t)</text>
+  <text x="34" y="604" fill="#e2e8f0" font-family="monospace" font-size="10.5">    2 layers from |0⟩^⊗16 (edge_use ≤ 1): S=8 log 2 (D=1 sat; &lt;16 log 2)</text>
+
+  <text x="34" y="628" fill="#f472b6" font-family="monospace" font-size="11" font-weight="bold">[3] GridTwoLayerGapObstruction (699ad9493, 2d+7t)</text>
+  <text x="34" y="646" fill="#e2e8f0" font-family="monospace" font-size="10.5">    Equal local energy; exact Ω eigen-eq + FullSystemGap ⇒ Δ ≤ 0</text>
+
+  <text x="34" y="670" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold">[4] GridTwoLayerGapStability (503b4f33f/d504f9d11, 6t)</text>
+  <text x="34" y="688" fill="#e2e8f0" font-family="monospace" font-size="10.5">    ‖Ψ‖=1, asMap H Ψ=E₀•Ψ, FullSystemGap H Ψ E₀ Δ (Δ&gt;0):</text>
+
+  <text x="34" y="712" fill="#34d399" font-family="monospace" font-size="11" font-weight="bold">[5] GridTwoLayerGapFidelity (2c41e4ee7/f33eb911f, 6t)</text>
+  <text x="34" y="730" fill="#a7f3d0" font-family="monospace" font-size="10.5">    ‖Ψ-Ω‖, 1-|⟨Ψ,Ω⟩|², and ∀z, ‖Ψ-z•Ω‖² ≥ Δ/(80J+Δ) (‖H‖≤40J)</text>
+  <text x="34" y="750" fill="#94a3b8" font-family="monospace" font-size="10">    Controls: |⟨0,Ω⟩|² = 1/256, single-flip = 0, floor = 1/81</text>
+
+  <!-- Card 3: R4 Blocker Re-derivation -->
+  <rect x="18" y="800" width="504" height="142" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="34" y="826" fill="#6ee7b7" font-family="monospace" font-size="13.5" font-weight="bold">3. R4 Re-derivation (Connection.lean:1598)</text>
+  <text x="34" y="848" fill="#e2e8f0" font-family="monospace" font-size="10.5">• HorizontalLiftChoice: guards 458–459 assert_pure_kernel;</text>
+  <text x="34" y="866" fill="#e2e8f0" font-family="monospace" font-size="10.5">  guards 462–464 assert_no_sorry (Vstar/pair/live_pair_unsat)</text>
+  <text x="34" y="888" fill="#a7f3d0" font-family="monospace" font-size="10.5">• Pure-kernel C1PathOn derivative-model theorems:</text>
+  <text x="34" y="906" fill="#38bdf8" font-family="monospace" font-size="10">  PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.</text>
+  <text x="34" y="924" fill="#38bdf8" font-family="monospace" font-size="10">  {exists_horizontalAlong_from, horizontalAlong_unique}</text>
+</svg>
