@@ -1,0 +1,86 @@
+{
+  "reviewer": "Codex loop_review",
+  "observed_at_utc": "2026-11-04T11:22:24.158903+00:00",
+  "status": "PASS no actionable findings",
+  "source_sha256": "a8335de931f51d50d2c8a4387607d76a7b2cd998e9c8d2338d8da71c0ee7eb02",
+  "source_lines": 148,
+  "final_snapshot_exact": true,
+  "initial_to_final": "Only empty coherent-reduction inline control uses direct existing classification instead of dependent univ-complement simplification. Both public declaration headers and bodies exact; all four control headers unchanged.",
+  "public_declarations_exact": {
+    "threeBoxCluster_complementary_reducedDensity": true,
+    "threeBoxCluster_complementary_information_dichotomy": true
+  },
+  "pins_checked": 24,
+  "pin_mismatches": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_matches_receipt": true,
+      "raw_matches_receipt": true,
+      "receipt_exit": 1,
+      "dual_sidecars": [
+        "1",
+        "1"
+      ],
+      "own_errors": [
+        "error: PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean:128:4: Type mismatch: After simplification, term"
+      ],
+      "own_warnings": [],
+      "build_lines": [
+        "\u2716 [18431/18432] Building PhysProof.Targets.GridThreeBoxClusterComplementaryInformation (2.5s)"
+      ],
+      "raw_sha256": "10732f4db76a9e134bb91ffd26843a40abfebaa7202a8e559e8b62d83a739eb0",
+      "raw_bytes": 2369913
+    },
+    {
+      "attempt": 2,
+      "source_matches_receipt": true,
+      "raw_matches_receipt": true,
+      "receipt_exit": 1,
+      "dual_sidecars": [
+        "1",
+        "1"
+      ],
+      "own_errors": [
+        "error: PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean:128:4: Type mismatch: After simplification, term"
+      ],
+      "own_warnings": [],
+      "build_lines": [
+        "\u2716 [18431/18432] Building PhysProof.Targets.GridThreeBoxClusterComplementaryInformation (2.8s)"
+      ],
+      "raw_sha256": "b07296b2f6ccfde00588960a70b69efe9d5062405e9dbbdbc81b5e44ced80710",
+      "raw_bytes": 2370138
+    },
+    {
+      "attempt": 3,
+      "source_matches_receipt": true,
+      "raw_matches_receipt": true,
+      "receipt_exit": 0,
+      "dual_sidecars": [
+        "0",
+        "0"
+      ],
+      "own_errors": [],
+      "own_warnings": [],
+      "build_lines": [
+        "\u2139 [18431/18432] Built PhysProof.Targets.GridThreeBoxClusterComplementaryInformation (2.7s)",
+        "Build completed successfully (18432 jobs)."
+      ],
+      "raw_sha256": "71def7a69c388ac7f86fedec91b3fd6df5e523ce7fbd95bd6e28539db4126c1a",
+      "raw_bytes": 2369316
+    }
+  ],
+  "final_axiom_reports": {
+    "threeBoxCluster_complementary_reducedDensity": [
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    "threeBoxCluster_complementary_information_dichotomy": [
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  },
+  "guard_count": 2,
+  "controls": 4,
+  "mathematical_review": "Complete original source and actual classification/information APIs reviewed. Correct E(A) iff not C(complement A), actual RDM duality, genuine binary log2 witnesses and all-finite-outcome zero statements. Scope fixed actual uniform ensembles, not all observables, simultaneous measurement or QEC.",
+  "grade": "Independent source/delta review plus observed author targeted incremental wrapper build; not independent replay/integration/publication. Attempts1 and2 remain whole-package failures despite successful export guards.",
+  "no_reviewer_tests_builds_or_project_writes": true
+}

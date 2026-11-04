@@ -1,0 +1,106 @@
+{
+  "format": "gzip, mtime=0",
+  "reason": "Preserve complete raw/wrapper/runner logs and exact source delta including historical whitespace under normal hooks. Raw files remain available during peer review and are removed only after exact compressed roundtrips are verified.",
+  "files": [
+    {
+      "original": "build-attempt-1.log",
+      "stored": "build-attempt-1.log.gz",
+      "raw_sha256": "10732f4db76a9e134bb91ffd26843a40abfebaa7202a8e559e8b62d83a739eb0",
+      "raw_bytes": 2369913,
+      "stored_sha256": "e0733a90769a039ff6c9e0d4c7d9b1716d620091af9d5ceeb78e6eec905084b4",
+      "stored_bytes": 219906,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "wrapper-attempt-1.log",
+      "stored": "wrapper-attempt-1.log.gz",
+      "raw_sha256": "10732f4db76a9e134bb91ffd26843a40abfebaa7202a8e559e8b62d83a739eb0",
+      "raw_bytes": 2369913,
+      "stored_sha256": "e0733a90769a039ff6c9e0d4c7d9b1716d620091af9d5ceeb78e6eec905084b4",
+      "stored_bytes": 219906,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "runner-attempt-1.log",
+      "stored": "runner-attempt-1.log.gz",
+      "raw_sha256": "309f56d621a52d1e8728717c68a27186a2c500b3bbd16afc8a6a8be514e869a1",
+      "raw_bytes": 2809,
+      "stored_sha256": "275c9c66448a58b02ea3fc5d441336853a6e00cb3c14ea58cb13d489836c6dcb",
+      "stored_bytes": 1133,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 0
+    },
+    {
+      "original": "build-attempt-2.log",
+      "stored": "build-attempt-2.log.gz",
+      "raw_sha256": "b07296b2f6ccfde00588960a70b69efe9d5062405e9dbbdbc81b5e44ced80710",
+      "raw_bytes": 2370138,
+      "stored_sha256": "6ecb2c2827a233a0fe8450835b077a17c8a0c271848a60eb2bdb4bbb4d3488a7",
+      "stored_bytes": 220322,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "wrapper-attempt-2.log",
+      "stored": "wrapper-attempt-2.log.gz",
+      "raw_sha256": "b07296b2f6ccfde00588960a70b69efe9d5062405e9dbbdbc81b5e44ced80710",
+      "raw_bytes": 2370138,
+      "stored_sha256": "6ecb2c2827a233a0fe8450835b077a17c8a0c271848a60eb2bdb4bbb4d3488a7",
+      "stored_bytes": 220322,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "runner-attempt-2.log",
+      "stored": "runner-attempt-2.log.gz",
+      "raw_sha256": "d49975d34685ca3786d1d39d5e9b3c0787b4415a286fc5b4b900b082e5949b44",
+      "raw_bytes": 2808,
+      "stored_sha256": "e554b7fb95284b0c271185698e38a4d21f24d60b75737709556c2f2a27dd818d",
+      "stored_bytes": 1127,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 0
+    },
+    {
+      "original": "build-attempt-3.log",
+      "stored": "build-attempt-3.log.gz",
+      "raw_sha256": "71def7a69c388ac7f86fedec91b3fd6df5e523ce7fbd95bd6e28539db4126c1a",
+      "raw_bytes": 2369316,
+      "stored_sha256": "0f5a862cd8bc5f3176eb5116c44b5c01301cb4f313a0f6281b2d4d5a249a76ea",
+      "stored_bytes": 220023,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "wrapper-attempt-3.log",
+      "stored": "wrapper-attempt-3.log.gz",
+      "raw_sha256": "71def7a69c388ac7f86fedec91b3fd6df5e523ce7fbd95bd6e28539db4126c1a",
+      "raw_bytes": 2369316,
+      "stored_sha256": "0f5a862cd8bc5f3176eb5116c44b5c01301cb4f313a0f6281b2d4d5a249a76ea",
+      "stored_bytes": 220023,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "runner-attempt-3.log",
+      "stored": "runner-attempt-3.log.gz",
+      "raw_sha256": "856c50431f0a80094356b9fb2d34c78bcdcabbabc726aef752db950f6d75108d",
+      "raw_bytes": 1416,
+      "stored_sha256": "7f2bc794ac13518dc7d20f64812e5147feee5ea626d541cc99f8287334cc8fc2",
+      "stored_bytes": 745,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 0
+    },
+    {
+      "original": "initial-to-final.diff",
+      "stored": "initial-to-final.diff.gz",
+      "raw_sha256": "7c65c9a1577ef545cd1f58a56975071a00f9d096ba96472c96cacae1757b70b6",
+      "raw_bytes": 535,
+      "stored_sha256": "355ccc550764965fc2425af0d6bf31ee1bb314c84f1b59dc2f0d65e4d9f8c480",
+      "stored_bytes": 313,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 1
+    }
+  ]
+}
