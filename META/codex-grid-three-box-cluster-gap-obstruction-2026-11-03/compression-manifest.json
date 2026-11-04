@@ -1,0 +1,155 @@
+{
+  "method": "gzip.compress(raw,mtime=0); exact decompression checked before raw transport removal; no text normalization",
+  "artifacts": [
+    {
+      "raw_name": "attempt-1-to-2.diff",
+      "raw_bytes": 4730,
+      "raw_sha256": "28af9ba618c32011346e02415e568647f523d7117a9e80619811da12cbdf0696",
+      "gzip_name": "attempt-1-to-2.diff.gz",
+      "gzip_bytes": 1756,
+      "gzip_sha256": "ced3898bf865220e39de9574064dcc541a03af28126c700553b25bfe7475b3c0",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 6
+    },
+    {
+      "raw_name": "attempt-2-to-3.diff",
+      "raw_bytes": 4273,
+      "raw_sha256": "13b9017d4e8f0f5640aadbbe2435b881ff2c9f754f94468fa4c1dfae619fbe55",
+      "gzip_name": "attempt-2-to-3.diff.gz",
+      "gzip_bytes": 1610,
+      "gzip_sha256": "29a4a0f73d7413bf8b4de30ce2053b5fdaa3cad848c8df06846c9b2b63bee346",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 3
+    },
+    {
+      "raw_name": "attempt-3-to-4.diff",
+      "raw_bytes": 593,
+      "raw_sha256": "71e7995b039a8a4fdf983fa7342be23eaba425389c55c5fa83fcb27d51f51020",
+      "gzip_name": "attempt-3-to-4.diff.gz",
+      "gzip_bytes": 326,
+      "gzip_sha256": "a18c1b4880928873f938b7603b915820ff0bdfbe39c0f2d0efc9d7859667d0e1",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 1
+    },
+    {
+      "raw_name": "build-attempt-1.log",
+      "raw_bytes": 2115150,
+      "raw_sha256": "2c7ac44182de7976a985159a97ab5c4db3e52d4844747b58204460e6e7d16ccc",
+      "gzip_name": "build-attempt-1.log.gz",
+      "gzip_bytes": 211751,
+      "gzip_sha256": "5d6ea00a7dc03eba5b4c96e813a2469363d4ab9d5840e15fbd58614f29924b66",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 19
+    },
+    {
+      "raw_name": "build-attempt-2.log",
+      "raw_bytes": 2110294,
+      "raw_sha256": "427bcf6c7278b4c73fc46b4139907ed44b07bc22983fea5795724dbe511b17f6",
+      "gzip_name": "build-attempt-2.log.gz",
+      "gzip_bytes": 210992,
+      "gzip_sha256": "40b5665afe1bbd110e901bcb6e8f38b63205edde2634d4eda5b0610a0feec391",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_name": "build-attempt-3.log",
+      "raw_bytes": 2101517,
+      "raw_sha256": "748a853a807b3f1910587b344015f428dac7bab7e112cfeff98ab5829d45c164",
+      "gzip_name": "build-attempt-3.log.gz",
+      "gzip_bytes": 209879,
+      "gzip_sha256": "93d76f6209cbeac2eba026fa24932e412c40248c3c6571bda1231b658eac7565",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_name": "build-attempt-4.log",
+      "raw_bytes": 2101450,
+      "raw_sha256": "5b9af6c1441f60810003bc62b0c7a96e622bba687e87eb8e60b0dde1988ea757",
+      "gzip_name": "build-attempt-4.log.gz",
+      "gzip_bytes": 209693,
+      "gzip_sha256": "faf5235559b1115f97f858525907ffb87197176a326f362c01d07de85e9f8ca0",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_name": "initial-to-final.diff",
+      "raw_bytes": 6609,
+      "raw_sha256": "1e8e69d732a45226fe2ef8a40230fdedae4e9455d0f12396a87a6ab074b1d57c",
+      "gzip_name": "initial-to-final.diff.gz",
+      "gzip_bytes": 2363,
+      "gzip_sha256": "88a36a82a16412ea02a9fda644d1dd4af25bdba31f4881e44d2607947a337d10",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 8
+    },
+    {
+      "raw_name": "runner-attempt-2.log",
+      "raw_bytes": 30458,
+      "raw_sha256": "24251f8945b318e04e65e984aeb738b225ee2a71cc99e9bf0d7dca5df94ea546",
+      "gzip_name": "runner-attempt-2.log.gz",
+      "gzip_bytes": 2791,
+      "gzip_sha256": "0bc38bcc7a22cc4a3143834f48d33342ee2ba88174ed97f356c8bb40bff74fba",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 0
+    },
+    {
+      "raw_name": "runner-attempt-3.log",
+      "raw_bytes": 3387,
+      "raw_sha256": "d27b394abc521b0c6b016e75b2b7b2f4b84383befb5e1a6d16ede497f3c55d83",
+      "gzip_name": "runner-attempt-3.log.gz",
+      "gzip_bytes": 1200,
+      "gzip_sha256": "64b002260a8141491ee8804aa32cbbdaca2f8c34fd1046f9cb5b6dd0b9f97543",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 0
+    },
+    {
+      "raw_name": "runner-attempt-4.log",
+      "raw_bytes": 1610,
+      "raw_sha256": "ff6d872c2cce5e0db6f13122dc8474e1166b269a64db2f6559b1706d0bed8771",
+      "gzip_name": "runner-attempt-4.log.gz",
+      "gzip_bytes": 757,
+      "gzip_sha256": "53d2bf05303f7a7ccd5b79c25414e1c39a3990723d3a91dc8b106b835ad354c8",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 0
+    },
+    {
+      "raw_name": "wrapper-attempt-1.log",
+      "raw_bytes": 2115150,
+      "raw_sha256": "2c7ac44182de7976a985159a97ab5c4db3e52d4844747b58204460e6e7d16ccc",
+      "gzip_name": "wrapper-attempt-1.log.gz",
+      "gzip_bytes": 211751,
+      "gzip_sha256": "5d6ea00a7dc03eba5b4c96e813a2469363d4ab9d5840e15fbd58614f29924b66",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 19
+    },
+    {
+      "raw_name": "wrapper-attempt-2.log",
+      "raw_bytes": 2110294,
+      "raw_sha256": "427bcf6c7278b4c73fc46b4139907ed44b07bc22983fea5795724dbe511b17f6",
+      "gzip_name": "wrapper-attempt-2.log.gz",
+      "gzip_bytes": 210992,
+      "gzip_sha256": "40b5665afe1bbd110e901bcb6e8f38b63205edde2634d4eda5b0610a0feec391",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_name": "wrapper-attempt-3.log",
+      "raw_bytes": 2101517,
+      "raw_sha256": "748a853a807b3f1910587b344015f428dac7bab7e112cfeff98ab5829d45c164",
+      "gzip_name": "wrapper-attempt-3.log.gz",
+      "gzip_bytes": 209879,
+      "gzip_sha256": "93d76f6209cbeac2eba026fa24932e412c40248c3c6571bda1231b658eac7565",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_name": "wrapper-attempt-4.log",
+      "raw_bytes": 2101450,
+      "raw_sha256": "5b9af6c1441f60810003bc62b0c7a96e622bba687e87eb8e60b0dde1988ea757",
+      "gzip_name": "wrapper-attempt-4.log.gz",
+      "gzip_bytes": 209693,
+      "gzip_sha256": "faf5235559b1115f97f858525907ffb87197176a326f362c01d07de85e9f8ca0",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    }
+  ]
+}
