@@ -1,0 +1,27 @@
+ℹ [18433/18434] Built PhysProof.Targets.GridThreeBoxClusterOperatorAccess (4.1s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterOperatorAccess.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterOperatorAccess.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterOperatorAccess.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterOperatorAccess.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:283:0: PhysProof.GridAreaLaw.threeBoxClusterCodeCompression (T : Operator 3 2) : Matrix (Fin 2) (Fin 2) ℂ
+info: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:284:0: PhysProof.GridAreaLaw.threeBoxCluster_supported_compression_constraints {T : Operator 3 2} {A : Finset (Vertex 3)}
+  (hT : SupportedOn T A) :
+  (¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A)) →
+      threeBoxClusterCodeCompression T 0 1 = 0 ∧ threeBoxClusterCodeCompression T 1 0 = 0) ∧
+    (¬((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A) →
+      threeBoxClusterCodeCompression T 0 0 = threeBoxClusterCodeCompression T 1 1)
+info: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:285:0: PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff (A : Finset (Vertex 3)) (M : Matrix (Fin 2) (Fin 2) ℂ) :
+  (∃ T,
+      SupportedOn T A ∧
+        (asMap T) threeBoxClusterCoherentPlus =
+            M 0 0 • threeBoxClusterCoherentPlus + M 1 0 • threeBoxClusterCoherentMinus ∧
+          (asMap T) threeBoxClusterCoherentMinus =
+            M 0 1 • threeBoxClusterCoherentPlus + M 1 1 • threeBoxClusterCoherentMinus) ↔
+    (¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A)) → M 0 1 = 0 ∧ M 1 0 = 0) ∧
+      (¬((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A) → M 0 0 = M 1 1)
+info: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:289:0: 'PhysProof.GridAreaLaw.threeBoxClusterCodeCompression' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:290:0: 'PhysProof.GridAreaLaw.threeBoxCluster_supported_compression_constraints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:291:0: 'PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18434/18434] Ran PhysProof.Targets.GridThreeBoxClusterOperatorAccess:irArts
+Build completed successfully (18434 jobs).

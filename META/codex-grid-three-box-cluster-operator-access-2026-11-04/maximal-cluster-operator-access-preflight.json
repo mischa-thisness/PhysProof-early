@@ -1,0 +1,266 @@
+{
+  "reviewer": "codex /root/maximal_cut",
+  "utc": "2026-11-04T15:50:59.020642+00:00",
+  "kind": "Read-only mathematical/API feasibility; not authored or compiled",
+  "verdict": "Viable bounded substantive interface, if parent wants to consolidate access results. No blocker or mathematical counterexample found.",
+  "suggested_new_leaf": "PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean",
+  "scope": "One compression definition and two theorem exports; no generic algebra/QEC/capacity/distance framework.",
+  "dependency_boundary": {
+    "LogicalSupport_fixed_tip": "084bb22dba8465f3363f385c31e9c3583eba8951",
+    "LogicalZSupport": "Author reports fixed signed tip fb04d5c04d2cb7413a7532f6f80ba3246b42e9c5, source1761cdb0 unchanged. This preflight did not independently audit its package/tip. Await Gemini integration to a common fresh origin with LogicalSupport; do not assemble a competing integration.",
+    "imports": [
+      "PhysProof.Targets.GridThreeBoxClusterLogicalSupport",
+      "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport"
+    ],
+    "no_old_file_edits_needed": true
+  },
+  "conventions": {
+    "ordered_code_basis": [
+      "p=actual coherentPlus",
+      "m=actual coherentMinus"
+    ],
+    "E": "((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A))",
+    "C": "((1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A))",
+    "E_implies_C": true,
+    "compression": "K(T)_ij=<column_i,T column_j>; inner is conjugate-linear in first argument."
+  },
+  "proposed_uncompiled_headers": [
+    "def threeBoxClusterCodeCompression (T : Operator 3 2) : Matrix (Fin 2) (Fin 2) \u2102 :=\n  !![inner \u2102 threeBoxClusterCoherentPlus (asMap T threeBoxClusterCoherentPlus),\n     inner \u2102 threeBoxClusterCoherentPlus (asMap T threeBoxClusterCoherentMinus);\n     inner \u2102 threeBoxClusterCoherentMinus (asMap T threeBoxClusterCoherentPlus),\n     inner \u2102 threeBoxClusterCoherentMinus (asMap T threeBoxClusterCoherentMinus)]",
+    "theorem threeBoxCluster_supported_compression_constraints\n    {T : Operator 3 2} {A : Finset (Vertex 3)} (hT : SupportedOn T A) :\n    (\u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)) \u2192\n      threeBoxClusterCodeCompression T 0 1 = 0 \u2227 threeBoxClusterCodeCompression T 1 0 = 0) \u2227\n    (\u00ac ((1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)) \u2192\n      threeBoxClusterCodeCompression T 0 0 = threeBoxClusterCodeCompression T 1 1)",
+    "theorem threeBoxCluster_supported_code_action_iff\n    (A : Finset (Vertex 3)) (M : Matrix (Fin 2) (Fin 2) \u2102) :\n    (\u2203 T : Operator 3 2, SupportedOn T A \u2227\n      asMap T threeBoxClusterCoherentPlus = M 0 0 \u2022 threeBoxClusterCoherentPlus + M 1 0 \u2022 threeBoxClusterCoherentMinus \u2227\n      asMap T threeBoxClusterCoherentMinus = M 0 1 \u2022 threeBoxClusterCoherentPlus + M 1 1 \u2022 threeBoxClusterCoherentMinus) \u2194\n    (\u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)) \u2192 M 0 1 = 0 \u2227 M 1 0 = 0) \u2227\n    (\u00ac ((1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)) \u2192 M 0 0 = M 1 1)"
+  ],
+  "sharp_ranges": [
+    {
+      "condition": "not C",
+      "compression_range": "all scalar complex multiples of I",
+      "attainer": "a times global identity, supported on every region including empty"
+    },
+    {
+      "condition": "C and not E",
+      "compression_range": "all complex diagonal matrices",
+      "attainer": "((a+d)/2) I + ((a-d)/2) Z_A"
+    },
+    {
+      "condition": "E",
+      "compression_range": "all Matrix (Fin2) (Fin2) Complex",
+      "attainer": "((a+d)/2) I + ((a-d)/2) Z_A + ((b+c)/2) X_A + ((b-c)/2) (Z_A*X_A)"
+    }
+  ],
+  "proof_plan": [
+    "Privately adapt the 7-line coefficient trace pairing and 5-line liftLocal polarized bridge from GridLocalExpectations17 and PhaseLoss118\u2013138, preserving orientation. No generic public helper needed.",
+    "PhaseLoss188 both ordered cross Gram zero iff notE gives both off-diagonal compressed entries zero for every complex local matrix. CoherentRegionClassification165 plus LocalExpectations29 gives equal diagonal entries offC. Since E implies C, this is exactly scalar/diagonal/full classification.",
+    "Exact-action necessity uses compression constraints plus actual coherent norm1/orthogonality, not the stronger exact-transition theorem as a substitute for arbitrary compression.",
+    "For sufficiency split E, then C. Obtain actual full X/Z gates from existence iff theorems; enlarge their support certificates to A. Use identity, scalar multiplication, addition and same-support multiplication to construct the displayed Pauli linear combination.",
+    "Apply asMap algebra homomorphism, code-column gate actions and elementary complex ring/module arithmetic. ZX means X first then Z; this order produces entries b in row0,col1 and c in row1,col0.",
+    "The two-column action implies all-complex-superposition intertwining by linearity. Every constructed allowed matrix therefore has exact code-preserving realization. Compression of those representatives is exactly M, so range sharpness follows without a separate redundant public range theorem."
+  ],
+  "exact_apis": [
+    {
+      "path": "GridLocalOperator.lean",
+      "lines": [
+        91,
+        96,
+        102,
+        108,
+        127,
+        183
+      ],
+      "names": [
+        "liftLocal_one",
+        "liftLocal_add",
+        "liftLocal_smul",
+        "liftLocal_mul",
+        "SupportedOn.mul",
+        "localOperatorHom"
+      ]
+    },
+    {
+      "path": "GridLocalSupport.lean",
+      "lines": [
+        54,
+        69,
+        73,
+        80
+      ],
+      "names": [
+        "SupportedOn.mono",
+        "SupportedOn.zero",
+        "SupportedOn.add",
+        "SupportedOn.mul_union"
+      ]
+    },
+    {
+      "path": "GridEdgeGround.lean",
+      "lines": [
+        21
+      ],
+      "names": [
+        "SupportedOn.sum"
+      ]
+    },
+    {
+      "path": "GridLocalExpectations.lean",
+      "lines": [
+        17,
+        29
+      ],
+      "names": [
+        "private inner_eq_trace_coefficientMatrix",
+        "inner_liftLocal_eq_trace_reducedDensity"
+      ]
+    },
+    {
+      "path": "GridLocalAction.lean",
+      "lines": [
+        35
+      ],
+      "names": [
+        "coefficientMatrix_liftLocal"
+      ]
+    },
+    {
+      "path": "GridThreeBoxClusterPhaseLoss.lean",
+      "lines": [
+        118,
+        131,
+        188
+      ],
+      "names": [
+        "private polarized trace helpers",
+        "threeBoxClusterCoherent_cross_reducedDensity_zero_iff"
+      ]
+    },
+    {
+      "path": "GridThreeBoxClusterCoherentRegionClassification.lean",
+      "lines": [
+        165
+      ],
+      "names": [
+        "threeBoxClusterCoherent_reducedDensity_ne_iff"
+      ]
+    },
+    {
+      "path": "GridThreeBoxClusterLogicalSupport.lean",
+      "lines": [
+        159
+      ],
+      "names": [
+        "threeBoxClusterLogicalXGate_exists_iff"
+      ]
+    },
+    {
+      "path": "GridThreeBoxClusterLogicalZSupport.lean",
+      "lines": [
+        173,
+        197
+      ],
+      "names": [
+        "threeBoxCluster_supported_distinct_eigenvalues_eligible",
+        "threeBoxClusterLogicalZGate_exists_iff"
+      ]
+    },
+    {
+      "path": "Mathlib/Analysis/CStarAlgebra/Matrix.lean",
+      "lines": [
+        101
+      ],
+      "names": [
+        "Matrix.toEuclideanCLM"
+      ]
+    },
+    {
+      "path": "GridUnitaryGround.lean",
+      "lines": [
+        55,
+        60
+      ],
+      "names": [
+        "asMap_conjugateHamiltonian",
+        "existing map_mul/ContinuousLinearMap.mul_apply usage"
+      ]
+    }
+  ],
+  "missing_small_helpers": [
+    "No public SupportedOn.smul or SupportedOn.one found in bounded search; both are immediate private witness proofs using liftLocal_smul/liftLocal_one or localOperatorHom.",
+    "Polarized trace helper is private in prior modules; a short attributed local helper is needed, not a new generic framework."
+  ],
+  "pitfalls": [
+    "Arbitrary supported T need not preserve the code. Compression constraints alone do not prove exact action of that same T. The sufficiency theorem constructs another supported representative.",
+    "Compression is not an algebra homomorphism on all supported physical operators. Example: physical Z_H sends p/m into orthogonal same-FG Bell partners, so K(Z_H)=0 while K(Z_H squared)=I. This is a mathematical counterexample, not a new Lean theorem in this audit.",
+    "Scalar/diagonal/full image sets are algebras here, but do not introduce a multiplicative compression map or quotient algebra without extra proof.",
+    "An arbitrary complex Pauli linear combination is generally neither Hermitian nor unitary nor CPTP. State exact Operator realization only.",
+    "Do not assume two independently selected X/Z representatives anticommute on the entire physical Hilbert space; their earned code actions suffice.",
+    "The original two-state marginal criterion E alone would not show every arbitrary supported compression is diagonal; the two ordered PhaseLoss cross matrices are essential."
+  ],
+  "proposed_controls": [
+    "Empty region: exact scalar identity action and exclusion of a non-scalar diagonal matrix.",
+    "Intermediate singleton F (or HK): attainable distinct diagonal entries, with off-diagonal transition exclusion.",
+    "Both eligible FGH/FGK: non-Hermitian matrix unit E01 is exactly attained, demonstrating more than X/Z Pauli action.",
+    "Actual leakage control: T_H = liftLocal {H} of the diagonal local Z. Prove K(T_H)=0 but K(T_H*T_H)=I. This prevents reading the compression interface as a multiplicative map or inferring code invariance of arbitrary T."
+  ],
+  "novelty": "Bounded search of current Grid quantum modules and cluster Targets found support algebra operations, the private encoder Gram, individual X/Z existence theorems and phase-loss constraints, but no public compression or complete arbitrary complex code-matrix realization classification. The non-Pauli, non-Hermitian matrix-unit and arbitrary-superposition interface is substantive; avoid a fourth theorem merely restating three cases.",
+  "estimated_proof_burden": "Small algebraic leaf, roughly 140\u2013230 lines plus optional leakage control; no new finite-state enumeration, spectral theorem, channel argument or generic stabilizer machinery. This is an estimate, not a validated build.",
+  "independent_peer": "loop_review independently checked all three cases, the Pauli coefficient signs/order, and leakage caveat read-only.",
+  "pins": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+      "sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+      "sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalOperator.lean",
+      "sha256": "3cecbabdfc45332ba7be11cf9a1042dcdcde7013769927cb36720d351158ea89"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridEdgeGround.lean",
+      "sha256": "66a60a3680f55941f35de9da0fd1aa11a0837462eaca41de250c18fad2a9b5d7"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridUnitaryGround.lean",
+      "sha256": "86a5ddbbc6d9486ccbeb56da8ece4777349beb617356938e2558cfdbb808609d"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Matrix.lean",
+      "sha256": "0b05add8a4934bc60de8452aa56193d699c28dc80a10e67faaefbf1be069b683"
+    }
+  ],
+  "actions": {
+    "repository_writes": false,
+    "builds": false,
+    "claims_mail_registry": false,
+    "private_receipt_only": true
+  },
+  "leakage_control_route": "For the actual physical Z_H use liftLocal_diagonal and the two-branch coherent formulas: Z_H sends p=r(b0+b1) to r(b0-b1) and m=r(b2-b3) to r(b2+b3). Actual branch orthogonality gives all four compressed entries zero. Diagonal multiplication and liftLocal_mul give T_H squared=I; code orthonormality gives K(I)=I. This requires only bounded actual-branch arithmetic, no full configuration enumeration. Keep it as a concrete control, not a new public export.",
+  "support_closure_detail": "Obtain X gate gX with gX.support subset A from E and Z gate gZ with gZ.support subset A from C. For X=liftLocal gX.support gX.unitary.val and Z analogously, witnesses give native SupportedOn then .mono enlarges both to A. SupportedOn.mul yields SupportedOn(Z*X) A. Identity has every support via liftLocal_one; private scalar closure uses liftLocal_smul; repeated SupportedOn.add closes the four-term operator. Exact action statements assert both columns or all alpha,beta, never physical equality to a 2x2 matrix."
+}

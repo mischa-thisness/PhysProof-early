@@ -1,0 +1,175 @@
+{
+  "reviewer": "Codex maximal_cut",
+  "reviewed_at_utc": "2026-11-04T16:54:44.977088+00:00",
+  "verdict": "PASS",
+  "findings": [],
+  "resolved_finding": "Report ownership sentence corrected; parent submits and hands off, Gemini integrates and publishes. No source or build change.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-operator-access-2026-11-04",
+  "base": "fad88645fce9975582692c5077587f84c3ff2274",
+  "source_sha256": "8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a",
+  "report_sha256": "faede36d3fd84724e96ff0fd0188892a4117e888f5646d79839e46ac23593aa4",
+  "validation_sha256": "1680d21ae070f698b2f526f5565e02144579a8f091720e95dda78150934a28a7",
+  "statement_preservation_sha256": "6fb8cbeaceb9eefe9c6627aab9eb4e55d38bca03966c7a98c2386cb453017c61",
+  "compression_sha256": "d3296fa273af27a57cb273b908ac4a2b4b7b009cb99afe82b57287928fb2f54d",
+  "source_final_review_receipt": {
+    "path": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/maximal-operator-access-final-review.json",
+    "sha256": "3b87f862b5c83303ce037b5ce95b94e0ca3617c492c76f9e57cd9bcd18798b0a"
+  },
+  "compression_roundtrips": [
+    {
+      "raw_path": "build-attempt-1.log",
+      "gzip_path": "build-attempt-1.log.gz",
+      "raw_sha256": "511e85188bfca5c01d27fde5bb4ba3aa68d05719d3aacc8151f2c2dd88df27b1",
+      "raw_bytes": 2472212,
+      "gzip_sha256": "98594ec3e22846e62d903192531dc36edbbff96bce6206d797e28e81fa7f9d2d",
+      "gzip_bytes": 225017,
+      "roundtrip_exact": true,
+      "independently_verified": true
+    },
+    {
+      "raw_path": "wrapper-attempt-1.log",
+      "gzip_path": "wrapper-attempt-1.log.gz",
+      "raw_sha256": "511e85188bfca5c01d27fde5bb4ba3aa68d05719d3aacc8151f2c2dd88df27b1",
+      "raw_bytes": 2472212,
+      "gzip_sha256": "98594ec3e22846e62d903192531dc36edbbff96bce6206d797e28e81fa7f9d2d",
+      "gzip_bytes": 225017,
+      "roundtrip_exact": true,
+      "independently_verified": true
+    },
+    {
+      "raw_path": "build-attempt-2.log",
+      "gzip_path": "build-attempt-2.log.gz",
+      "raw_sha256": "e33f706f0d67ee8d9bd1ffb5e2aee24a6e718df6d85281148fd8c3c65e463781",
+      "raw_bytes": 2467419,
+      "gzip_sha256": "920e72dff563cf381f0233371bffe28b7f8907177f571373a5c459b21fc52014",
+      "gzip_bytes": 224330,
+      "roundtrip_exact": true,
+      "independently_verified": true
+    },
+    {
+      "raw_path": "wrapper-attempt-2.log",
+      "gzip_path": "wrapper-attempt-2.log.gz",
+      "raw_sha256": "e33f706f0d67ee8d9bd1ffb5e2aee24a6e718df6d85281148fd8c3c65e463781",
+      "raw_bytes": 2467419,
+      "gzip_sha256": "920e72dff563cf381f0233371bffe28b7f8907177f571373a5c459b21fc52014",
+      "gzip_bytes": 224330,
+      "roundtrip_exact": true,
+      "independently_verified": true
+    },
+    {
+      "raw_path": "source-attempt-1-to-2.diff",
+      "gzip_path": "source-attempt-1-to-2.diff.gz",
+      "raw_sha256": "657b38b7245806f0e277ed5a229bef9bb921b08dfc696b24d50a399539239b74",
+      "raw_bytes": 2249,
+      "gzip_sha256": "f94905a384c1d335b1a8ffadb79edf4cc036f22173298731bfc376cb878d464f",
+      "gzip_bytes": 913,
+      "roundtrip_exact": true,
+      "independently_verified": true
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "dual_exits": [
+        1,
+        1
+      ],
+      "raw_sha256": "511e85188bfca5c01d27fde5bb4ba3aa68d05719d3aacc8151f2c2dd88df27b1",
+      "raw_bytes": 2472212,
+      "own_errors": 4,
+      "own_warnings": 8,
+      "axioms": [
+        {
+          "name": "threeBoxClusterCodeCompression",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxClusterCodeCompression' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_compression_constraints",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_compression_constraints' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_code_action_iff",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "dual_exits": [
+        0,
+        0
+      ],
+      "raw_sha256": "e33f706f0d67ee8d9bd1ffb5e2aee24a6e718df6d85281148fd8c3c65e463781",
+      "raw_bytes": 2467419,
+      "own_errors": 0,
+      "own_warnings": 0,
+      "axioms": [
+        {
+          "name": "threeBoxClusterCodeCompression",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxClusterCodeCompression' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_compression_constraints",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_compression_constraints' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_code_action_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    }
+  ],
+  "preservation": {
+    "complete_public_declarations_byte_identical": 3,
+    "control_headers_byte_identical": 4,
+    "last_control_proof_changed": true,
+    "full_saved_diff_matches_snapshots": true
+  },
+  "pins_rehashed": {
+    "manuals": 12,
+    "dependencies": 23,
+    "protected_exact_base": 6
+  },
+  "manifest_observation": {
+    "sha256": "2c7c920495718651f1d70a5829d42851163ac6d53193ee57e6dc7dc2f7343c72",
+    "rows": 43,
+    "owned_files_including_manifest": 44,
+    "complete_current_pathset_hashes_sizes_verified": true,
+    "precommit_only": true,
+    "note": "Author will add final packaging receipt and source commit identity then regenerate manifest before evidence commit. This does not certify a future fixed tip."
+  },
+  "scope_assessment": "Actual arbitrary-complex compression constraints and exact two-column attainment remain distinct. Leakage Z_H control refutes general multiplicativity. No generic code-distance, circuit-depth, capacity, general area-law or every-supported-operator invariance claim.",
+  "evidence_grade": "Independent source/API/delta review plus observed author targeted incremental wrapper build. Packaging review verifies retained artifacts; no reviewer builds, clean replay, external kernel, integration or publication certification.",
+  "reviewer_writes": "Only this private scratch receipt; no repository writes, mailbox or registry actions."
+}

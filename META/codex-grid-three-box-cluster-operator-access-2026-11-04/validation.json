@@ -1,0 +1,122 @@
+{
+  "final_source_sha256": "8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "FAILED",
+      "source_sha256": "ecaad73083c1200f7224492bfe44d0019b262a296f5c42290ad8e0170bcded90",
+      "exit_code": 1,
+      "raw_sha256": "511e85188bfca5c01d27fde5bb4ba3aa68d05719d3aacc8151f2c2dd88df27b1",
+      "raw_bytes": 2472212,
+      "own_errors": 4,
+      "own_warnings": 8,
+      "error_lines": [
+        "error: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:91:44: unsolved goals",
+        "error: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:241:54: unsolved goals",
+        "error: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:276:2: unsolved goals",
+        "error: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:286:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ],
+      "warning_lines": [
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:94:50: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:94:67: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:95:6: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:95:16: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:259:12: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:259:35: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:279:52: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean:279:62: This simp argument is unused:"
+      ],
+      "own_target_elapsed": null,
+      "wrapper_elapsed_seconds": 96.544,
+      "axiom_reports": [
+        {
+          "name": "threeBoxClusterCodeCompression",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxClusterCodeCompression' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_compression_constraints",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_compression_constraints' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_code_action_iff",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "result": "PASS",
+      "source_sha256": "8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a",
+      "exit_code": 0,
+      "raw_sha256": "e33f706f0d67ee8d9bd1ffb5e2aee24a6e718df6d85281148fd8c3c65e463781",
+      "raw_bytes": 2467419,
+      "own_errors": 0,
+      "own_warnings": 0,
+      "error_lines": [],
+      "warning_lines": [],
+      "own_target_elapsed": "4.1s",
+      "wrapper_elapsed_seconds": 8.35,
+      "axiom_reports": [
+        {
+          "name": "threeBoxClusterCodeCompression",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxClusterCodeCompression' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_compression_constraints",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_compression_constraints' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "name": "threeBoxCluster_supported_code_action_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    }
+  ],
+  "final_jobs": 18434,
+  "public_exports": 3,
+  "definitions": 1,
+  "theorems": 2,
+  "checks": 3,
+  "pure_guards": 3,
+  "inline_controls": 4,
+  "attempt1_boundary": "Whole package FAILED: three root helper/control goals and one propagated action-theorem sorryAx guard. Definition and compression-constraint guards passing do not validate the package.",
+  "budgets": "Default wrapper/source limits; no overrides.",
+  "inherited_messages": "Full raw stream retains dependency diagnostics and replayed seed-path traces. Zero own diagnostics is not zero dependency diagnostics.",
+  "grade": "Author targeted incremental wrapper compilation with private seeded cache, plus independent source/evidence review. Not independent clean replay, external kernel, canonical integration or publication.",
+  "pin_counts": {
+    "manuals": 12,
+    "dependencies_and_toolchain": 23,
+    "protected_base_inputs": 6
+  }
+}
