@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T01:02:12.131847+00:00",
+  "generated": "2026-11-04T02:23:51.148769+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -986,9 +986,11 @@
     "PhysProof.Targets.GridStripSharpness",
     "PhysProof.Targets.GridSwapBoundary",
     "PhysProof.Targets.GridSwapSharpness",
+    "PhysProof.Targets.GridThreeBoxBellControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerGapObstruction",
     "PhysProof.Targets.GridTwoLayerGapStability",
+    "PhysProof.Targets.GridTwoLayerPhaseEntropy",
     "PhysProof.Targets.GridTwoLayerSharpness",
     "PhysProof.Targets.HolographicEntropy",
     "PhysProof.Targets.HolographicEntropyCone",
@@ -8423,6 +8425,14 @@
       "to": "PhysProof.Physics.Quantum.GridEdgeBell"
     },
     {
+      "from": "PhysProof.Targets.GridThreeBoxBellControls",
+      "to": "PhysProof.Targets.GridIsoperimetry"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxBellControls",
+      "to": "PhysProof.Targets.GridBellLayerEntropy"
+    },
+    {
       "from": "PhysProof.Targets.GridTwoLayerGapFidelity",
       "to": "PhysProof.Physics.Quantum.GridOrthogonalGapFidelity"
     },
@@ -8449,6 +8459,14 @@
     {
       "from": "PhysProof.Targets.GridTwoLayerGapStability",
       "to": "PhysProof.Targets.GridTwoLayerGapObstruction"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerPhaseEntropy",
+      "to": "PhysProof.Targets.GridTwoLayerGapObstruction"
+    },
+    {
+      "from": "PhysProof.Targets.GridTwoLayerPhaseEntropy",
+      "to": "PhysProof.Physics.Quantum.GridCircuitEntropy"
     },
     {
       "from": "PhysProof.Targets.GridTwoLayerSharpness",
@@ -10728,12 +10746,12 @@
     }
   ],
   "stats": {
-    "node_count": 1158,
-    "edge_count": 2391,
+    "node_count": 1160,
+    "edge_count": 2395,
     "external_count": 610,
-    "total_bytes": 34774079,
-    "avg_bytes_per_module": 30029.4,
-    "root_count": 182,
+    "total_bytes": 34868556,
+    "avg_bytes_per_module": 30059.1,
+    "root_count": 184,
     "leaf_count": 58,
     "max_fan_in": 368,
     "max_fan_out": 88,
@@ -10751,7 +10769,7 @@
       "root": 1,
       "Mathlib": 8,
       "Physics": 346,
-      "Targets": 41,
+      "Targets": 43,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11234,7 +11252,9 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
+    "PhysProof.Targets.GridThreeBoxBellControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
+    "PhysProof.Targets.GridTwoLayerPhaseEntropy",
     "PhysProof.Targets.ItFromBitUAT",
     "PhysProof.Targets.PregeometryTarget",
     "PhysProof.Targets.SpectralGapHierarchy",

@@ -1,0 +1,15 @@
+{
+  "type": "insight",
+  "target": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+  "message": "In threeBoxBellState on the 3×3 qubit grid (L=3, q=2), the 4-region partition F = B1ᶜ (5 sites), G = {(1,1)}, H = {(0,1)}, K = {(0,0),(1,0)} has nonempty zero-entropy conditioner S(K) = 0 while both Bell edges (1,1)-(1,2) and (0,1)-(0,2) cross from G and H into F: thus S(F)=2 log 2, S(G)=S(H)=log 2, S(G∪H)=2 log 2, S(F∪G∪H)=S(Kᶜ)=0, and S(F∪G)=S(F∪H)=log 2, making I(F:G∪H) = I(F:G∪H|K) = 4 log 2 > 0 and I(F:G) = I(F:H) = 2 log 2 > 0.",
+  "timestamp": "2026-11-04T01:56:38.484273+00:00",
+  "git_hash": "f9100a66f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Because the two inner offices (1,1) and (0,1) only share Bell phone lines with the outer hallway F and not with the corner closet K, the combined F∪G∪H region is a closed Bell subsystem with zero entropy across K, doubling the total mutual information to 4 log 2.",
+  "analogy_conf": 94,
+  "event_id": "98df7546-fda1-4d52-9008-2ed1809a11b1",
+  "session_id": "1048",
+  "attribution": "explicit"
+}

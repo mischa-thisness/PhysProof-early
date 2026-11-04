@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "session-1048-dual-everyline2-three-box-cmi-and-bell-phase-controls",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1048",
+  "investigation_id": "gemini-dual-everyline2-three-box-cmi-and-bell-phase-controls-2026-11-03",
+  "investigation_ids": [
+    "gemini-dual-everyline2-three-box-cmi-and-bell-phase-controls-2026-11-03",
+    "codex-grid-two-layer-phase-entropy-2026-11-03",
+    "codex-grid-three-box-bell-controls-2026-11-03",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1048 — Dual-everyLine complement-intersection (everyLine2), three-box (R_1 x S_1, R_2 x S_2, R_3 x S_3) MI/CMI & one-sided tripartite information hierarchy (20 theorems), equal-entropy phase & three-box Bell control integrations (21 Codex guards: 12 theorems + 9 definitions) & R4 horizontalLift_unique re-derivation",
+  "outcome": "Proved 20 new pure-kernel theorems (0 definitions; +1,202 lines, 11,084 -> 12,286 lines; 448 assert_pure_kernel guards total) in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 263a98389f6cb1e70edd70403c0ce7b76f45ea719f41ccc000c96c1c4079ebaa, Attempt #44 on uniform_area_law_unconditional), reviewed and byte-identically merged 2 submitted Codex worker tasks under pexp-1027-01 across 2 new Lean modules (21 assert_pure_kernel guards = 12 public theorems + 9 public definitions: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean at 82289b120dc0372cc7c70c7a0f2ac005abc94118 merged at a05daaa60ebf3ac94912cfa557866f2089179447 and PhysProof/Targets/GridThreeBoxBellControls.lean at ee4da62680c2ebcb2d3b19e5a6ea779c6a7d6079 merged at f9100a66fcca9987c91fbcd7e05cf5d77de9a18f), appended the dated Session 1048 Followup to JOURNAL/session-1047.md (preserving lines 1-103 byte-for-byte, SHA-256 3e3af758...) and repaired JOURNAL/session-1047.svg (verified via rsvg-convert --zoom 2), and completed the Session 1048 R4 blocker re-derivation of horizontalLift_unique (PhysProof/Geometry/FiberBundle/Connection.lean:1620, Attempts #20-#24).",
+  "changes": [
+    "PhysProof.lean: wired PhysProof.Targets.GridTwoLayerPhaseEntropy and PhysProof.Targets.GridThreeBoxBellControls into the root import graph.",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 20 pure-kernel theorems (0 definitions) and 2 concrete L=2 bellGridState endpoint example declarations across 3 blocks (+1,202 lines, 448 assert_pure_kernel guards total, SHA-256 263a98389f6cb1e70edd70403c0ce7b76f45ea719f41ccc000c96c1c4079ebaa): Block A (4 theorems: vonNeumannEntropy_biUnion_union_biUnion_le_min_box_compl_log_bdry_of_everyLine₂, vonNeumannEntropy_biUnion_union_biUnion_edge_circuit_le_min_depth_everyLine₂, vonNeumannEntropy_biUnion₃_union_le_min_box_compl_log_bdry_of_everyLine₂, vonNeumannEntropy_biUnion₃_union_edge_circuit_le_min_depth_everyLine₂, where the 2-family union anchors s.biUnion f and t.biUnion g while the 3-family union at line 10124 anchors t.biUnion g and u.biUnion h with s.biUnion f unrestricted), Block B (8 theorems: mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_properBox_everyLine₂, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_properBox_everyLine₂, abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_properBox_everyLine₂, abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_properBox_everyLine₂, condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox_everyLine₂, condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox_everyLine₂, abs_condMutualInfo_biUnion_union_compl_le_max_min_colRow_bdry_of_properBox_everyLine₂, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_max_depth_properBox_everyLine₂, where the complementary-union branch requires Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)), and Block C (8 theorems: condMutualInfo_biUnion₃_le_add_min_colRow_compl_log_bdry_of_everyLine₂, condMutualInfo_biUnion₃_edge_circuit_le_add_min_depth_everyLine₂, neg_condMutualInfo_biUnion₃_le_add_min_colRow_log_bdry_of_everyLine₂_properBox, neg_condMutualInfo_biUnion₃_edge_circuit_le_add_min_depth_everyLine₂_properBox, abs_condMutualInfo_biUnion₃_le_max_min_colRow_log_bdry_of_everyLine₂_properBox, abs_condMutualInfo_biUnion₃_edge_circuit_le_max_min_depth_everyLine₂_properBox, tripartiteInfo_biUnion₃_le_add_min_colRow_log_bdry_of_properBox_everyLine₂, tripartiteInfo_biUnion₃_edge_circuit_le_add_min_depth_properBox_everyLine₂, where arbitrary-set conditionalMutualInformation allows overlap and conditioner H pays max(w_1+w_2, min(w_1,w_2)+w_3) log q in the two-sided bound); verified hypothesis inhabitance on bellGridState (L=2, q=2) at lines 11375-11406 (overlapping generalized MI = log 2 > 0, bound 6 log 2) and 11413-11448 (overlapping general CMI = 0, bound 8 log 2).",
+    "PhysProof/Targets/GridTwoLayerPhaseEntropy.lean (132 lines, SHA-256 3acf850f4bf9d51ead0b27d9335b9159c700f6f6c8e9201d300ecba587e26c9b, 5 assert_pure_kernel guards = 1 def + 4 thms) and PhysProof/Targets/GridThreeBoxBellControls.lean (206 lines, SHA-256 4d5a648f3c84ca76bb3f9db382b51066e2064d0c9df5944c5d0d71f36c53464b, 16 assert_pure_kernel guards = 8 defs + 8 thms): byte-identically merged submitted Codex worker branches 82289b120 and ee4da6268.",
+    ".sorry-db: logged Attempt #44 (partial, 1202 lines written) on uniform_area_law_unconditional and Attempts #20-#24 (verification:rederivation) on horizontalLift_unique.",
+    "JOURNAL/session-1047.md, JOURNAL/session-1047.svg, JOURNAL/session-1048.md, JOURNAL/session-1048.svg, JOURNAL/session-1048.mobile.svg, heartbeats.md: appended Session 1048 Followup to session-1047.md, repaired session-1047.svg, and authored Session 1048 journal, desktop/mobile SVGs, and Heartbeat #835."
+  ],
+  "uncertainty": "Whether an explicit L=3 four-site GHZ state supported on {(1,2),(1,1),(0,1),(0,0)} across the disjoint 4-partition (F,G,H,K) in GridThreeBoxBellControls.lean can be bridged to FiniteQuantumPOVMInformation.embedState to certify S = log 2 on all 7 non-empty cuts and strictly positive tripartite interaction information I_3(F : G : H) = log 2 > 0, and how the disjoint-region entropy subadditivity theorem S(A u B) <= S(A) + S(B) in GridEntropySubadditivity.lean will extend the separate proper-box hierarchy.",
+  "next_decision": "In Session 1049, integrate codex-grid-entropy-subadditivity-2026-11-03 (PhysProof/Physics/Quantum/GridEntropySubadditivity.lean), prove the separate proper-box disjoint-union and symmetric everyLine2-left / properBox-right bounds in PhysProof/Targets/GridIsoperimetry.lean, and collaborate on the L=3 four-site GHZ positive-I_3 control.",
+  "evidence": [
+    {
+      "label": "Twenty pure-kernel dual-everyLine2 and three-box MI/CMI/tripartite theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Equal-entropy orthogonal phase partner countercontrol on L=4 grid",
+      "path": "PhysProof/Targets/GridTwoLayerPhaseEntropy.lean"
+    },
+    {
+      "label": "Standalone L=3 two-Bell-edge three-box positive control",
+      "path": "PhysProof/Targets/GridThreeBoxBellControls.lean"
+    },
+    {
+      "label": "Session 1048 narrative journal",
+      "path": "JOURNAL/session-1048.md"
+    },
+    {
+      "label": "Session 1048 desktop architecture SVG",
+      "path": "JOURNAL/session-1048.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T02:20:30Z"
+}

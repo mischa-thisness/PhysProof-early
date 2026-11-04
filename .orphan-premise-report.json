@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T23:59:01.127066+00:00",
+  "generated": "2026-11-04T01:06:03.016812+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,20 +5760,20 @@
   ],
   "skipped_external": {
     "distinct_symbols": 337,
-    "total_occurrences": 17216,
+    "total_occurrences": 17393,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        1964
+        2088
       ],
       [
         "Fin",
-        1531
+        1533
       ],
       [
         "List",
-        1013
+        1028
       ],
       [
         "Set",
@@ -5824,12 +5824,12 @@
         328
       ],
       [
-        "TopologicalSpace",
-        259
+        "\u03b9",
+        269
       ],
       [
-        "\u03b9",
-        253
+        "TopologicalSpace",
+        259
       ],
       [
         "DecidableEq",
@@ -5861,7 +5861,7 @@
       ],
       [
         "Disjoint",
-        126
+        141
       ],
       [
         "\u03b1",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8829,
+    "total_occurrences": 8927,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5900,7 +5900,7 @@
       ],
       [
         "State",
-        462
+        493
       ],
       [
         "L",
@@ -5911,12 +5911,12 @@
         252
       ],
       [
-        "ConfigSpace",
-        222
+        "Configuration",
+        245
       ],
       [
-        "Configuration",
-        220
+        "ConfigSpace",
+        222
       ],
       [
         "BoseFockSpace",
@@ -5955,16 +5955,20 @@
         104
       ],
       [
+        "Edge",
+        104
+      ],
+      [
         "C",
         98
       ],
       [
-        "Edge",
-        97
-      ],
-      [
         "SpinLabel",
         94
+      ],
+      [
+        "Operator",
+        93
       ],
       [
         "Stmt",
@@ -6005,10 +6009,6 @@
       [
         "Op",
         70
-      ],
-      [
-        "OneParticleSpace",
-        68
       ]
     ]
   },
@@ -6069,15 +6069,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1151,
-    "declarations_parsed": 36136,
+    "files_scanned": 1158,
+    "declarations_parsed": 36262,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7379,
-    "producer_symbols": 2001,
-    "theorems_with_premises": 14571,
+    "definition_sites": 7405,
+    "producer_symbols": 2002,
+    "theorems_with_premises": 14634,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8829,
+    "data_alias_premises_skipped": 8927,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

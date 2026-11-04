@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T18:00:00.617521",
+  "generated": "2026-11-03T19:23:03.290575",
   "total_triaged": 8,
   "verdicts": {
     "FATIGUED": 8
@@ -29,13 +29,13 @@
       "line": 1620,
       "status": "open",
       "difficulty": "hard",
-      "attempts": 19,
+      "attempts": 24,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "4 failed attempts. Reasons: ; Ninth consecutive decline of the ranked #1, clock deliberately unreset. The s846 type-gap verdict stands and the s860 briefing's own narrative instructs the decline ('Do not swing the ranked #1'). Named referent unchanged: charter Layer 7 manifold-valued Picard-Lindelof / the overlap gauge law under differentiable transitions. This entry is a bail, not an attempt, and does not count toward the effort floor.; ARCHITECTURE-BLOCKED: charter Layer 7 (replace pathVelocity with mfderivWithin under SmoothManifoldWithCorners, then manifold Picard-Lindelof uniqueness). TRIED: s846 grade pre-flight (verdict: not provable AND not refutable at the topological grade); s850 mathlib-lookup + decomposition, which LANDED horizontalLift_Icc_unique_of_linear (Gronwall, general-linear Banach grade, pure kernel); s851 decomposition, which LANDED the first non-abelian bundle-grade lift (UnitaryBundleLift.lean, U(n) all n); s896 decomposition, which LANDED lift_uniqueness_underdetermined. WHAT ERRORS: none -- there is no failing tactic to cite, and that is the finding. is_horizontal unfolds to omega.form.apply (lift t) (pathVelocity lift t) = 0; pathVelocity_coords is Exists.choose of a property whose ENTIRE content is 'constant paths have zero velocity', and the tree's proof term is the ZERO assignment, under which every path is horizontal. s896's theorem exhibits two lifts of one base path that agree at t=0, differ at t=1, and are both horizontal under that assignment. WHAT WOULD UNBLOCK: replacing pathVelocity by a real derivative (mfderivWithin) -- the general-linear grade of the SAME mathematics is already proved in-house (horizontalLift_Icc_unique_of_linear, s850), so what separates it from this marker is the TYPE GAP (bare TopologicalSpace total space, Classical.choose velocity), not ODE mathematics. NEXT SESSION SHOULD TRY FIRST: nothing on this marker. It is the s840-accepted hole; the door opens when charter Layer 7 lands. NOTE ON CLASSIFICATION: this target and its sibling horizontalLift_exists_unconditional are the only two the classifier still calls 'attackable', which is why the ranked objective has named one of them for eleven consecutive sessions and been declined each time. lift_uniqueness_underdetermined is corroborating evidence of a kind _sorry_classify has no vocabulary for -- neither 'false-statement' nor 'counterexample' (the statement is TRUE classical mathematics, K&N I Prop II.3.2) but UNDERDETERMINED by the exposed interface. Filed as a proposal rather than reclassified unilaterally, since routing both out flips the regime."
+          "reason": "6 failed attempts. Reasons: ; Ninth consecutive decline of the ranked #1, clock deliberately unreset. The s846 type-gap verdict stands and the s860 briefing's own narrative instructs the decline ('Do not swing the ranked #1'). Named referent unchanged: charter Layer 7 manifold-valued Picard-Lindelof / the overlap gauge law under differentiable transitions. This entry is a bail, not an attempt, and does not count toward the effort floor.; ARCHITECTURE-BLOCKED: charter Layer 7 (replace pathVelocity with mfderivWithin under SmoothManifoldWithCorners, then manifold Picard-Lindelof uniqueness). TRIED: s846 grade pre-flight (verdict: not provable AND not refutable at the topological grade); s850 mathlib-lookup + decomposition, which LANDED horizontalLift_Icc_unique_of_linear (Gronwall, general-linear Banach grade, pure kernel); s851 decomposition, which LANDED the first non-abelian bundle-grade lift (UnitaryBundleLift.lean, U(n) all n); s896 decomposition, which LANDED lift_uniqueness_underdetermined. WHAT ERRORS: none -- there is no failing tactic to cite, and that is the finding. is_horizontal unfolds to omega.form.apply (lift t) (pathVelocity lift t) = 0; pathVelocity_coords is Exists.choose of a property whose ENTIRE content is 'constant paths have zero velocity', and the tree's proof term is the ZERO assignment, under which every path is horizontal. s896's theorem exhibits two lifts of one base path that agree at t=0, differ at t=1, and are both horizontal under that assignment. WHAT WOULD UNBLOCK: replacing pathVelocity by a real derivative (mfderivWithin) -- the general-linear grade of the SAME mathematics is already proved in-house (horizontalLift_Icc_unique_of_linear, s850), so what separates it from this marker is the TYPE GAP (bare TopologicalSpace total space, Classical.choose velocity), not ODE mathematics. NEXT SESSION SHOULD TRY FIRST: nothing on this marker. It is the s840-accepted hole; the door opens when charter Layer 7 lands. NOTE ON CLASSIFICATION: this target and its sibling horizontalLift_exists_unconditional are the only two the classifier still calls 'attackable', which is why the ranked objective has named one of them for eleven consecutive sessions and been declined each time. lift_uniqueness_underdetermined is corroborating evidence of a kind _sorry_classify has no vocabulary for -- neither 'false-statement' nor 'counterexample' (the statement is TRUE classical mathematics, K&N I Prop II.3.2) but UNDERDETERMINED by the exposed interface. Filed as a proposal rather than reclassified unilaterally, since routing both out flips the regime."
         }
       ],
       "good_patterns": [],
@@ -141,7 +141,7 @@
       "line": 60,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 43,
+      "attempts": 44,
       "verdict": "FATIGUED",
       "findings": [
         {

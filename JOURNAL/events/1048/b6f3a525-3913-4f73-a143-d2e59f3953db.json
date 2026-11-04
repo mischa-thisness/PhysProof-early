@@ -1,0 +1,15 @@
+{
+  "type": "insight",
+  "target": "PhysProof/Targets/GridIsoperimetry.lean",
+  "message": "Three-box (R₁×S₁, R₂×S₂, R₃×S₃) hierarchy (Blocks B & C): combining a properBox family in R₁×S₁ (width w₁) with two everyLine families in R₂×S₂ (width w₂) and R₃×S₃ (width w₃, w₂₃ = min(w₂,w₃)) bounds |I_Ω(F : G ∪ H)| and 3-partition |I_Ω(F : G ∪ H | (F ∪ (G ∪ H))ᶜ)| with max(w₁, w₂₃) on F and w₂₃ on G ∪ H; for general CMI |I_Ω(F : G | H)| with everyLine anchors in R₁×S₁, R₂×S₂ and properBox conditioner H ⊆ R₃×S₃, min(w₁,w₂) ≤ w₁,w₂ locks the F and G slopes to pure w₁ and w₂ on both pans while H pays max(w₁+w₂, min(w₁,w₂)+w₃).",
+  "timestamp": "2026-11-04T02:03:17.824550+00:00",
+  "git_hash": "f9100a66f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "On a two-pan correlation scale across three crates, dual percolating anchors shrink the negative-pan union penalty to min(w₁,w₂) ≤ w₁,w₂, so the two main parcels F and G never pay a cross-crate max penalty—only the conditioning parcel H compares (w₁+w₂) against (min(w₁,w₂)+w₃).",
+  "analogy_conf": 93,
+  "event_id": "b6f3a525-3913-4f73-a143-d2e59f3953db",
+  "session_id": "1048",
+  "attribution": "explicit"
+}

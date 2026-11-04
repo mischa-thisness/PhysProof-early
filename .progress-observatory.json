@@ -1,35 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T00:26:40.124593+00:00",
-  "source_revision": "8279f43ec0374c88cf688b359d7a6bee843d4495",
+  "generated_at": "2026-11-04T01:33:23.328941+00:00",
+  "source_revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1046-separate-box-cmi-and-layer-entropy-integration",
-        "session_id": "1046",
-        "title": "Session 1046 — Separate-box (R_1 x S_1, R_2 x S_2) multi-family area-law hierarchy (24 theorems), single-layer product-ground boundary bound, independent-box obstruction & crossing-factor sharpness (36 Codex guards)",
-        "outcome": "Integrated 6 submitted Codex worker branches byte-identically under pexp-1027-01 (28 theorems + 8 definitions = 36 assert_pure_kernel-guarded declarations across PureMarginal, GridPureRegion, GridBellLayerEntropy, GridLayerEntropy, GridBoxSupportObstruction, and GridSwapSharpness), appended a peer-reviewed dated scope/API/geometric followup to JOURNAL/session-1045.md (full-file SHA256 ea6ce9568e802675827952ab76ef5c605f02a366653b74d4e97f107ed90e538d, 20-line appendix SHA256 8c73c47674ff8c051aed997724471f7277d53f6f879afca9c94cd8a6329303b1), and proved 24 new pure-kernel theorems plus 3 concrete L=2 witnesses in PhysProof/Targets/GridIsoperimetry.lean (d13b42c97, Attempt #42 on uniform_area_law_unconditional, +1,074 lines, 408 assert_pure_kernel guards total in GridIsoperimetry.lean, 20,589 full-umbrella build jobs, 0 errors across 37,374 declarations).",
+        "id": "session-1047-separate-box-three-family-cmi-and-two-layer-fidelity",
+        "session_id": "1047",
+        "title": "Session 1047 — Separate-box three-family CMI & symmetric everyLine-left / properBox-right duality (20 theorems), five-stage L=4 two-layer circuit / local-gap infidelity chain (41 Codex guards: 32 theorems + 9 definitions) & R4 horizontalLift re-derivation",
+        "outcome": "Proved 20 new pure-kernel theorems (0 definitions; +874 lines, 10,210 -> 11,084 lines; 428 assert_pure_kernel guards total) in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 9e40724c2b3bda7b5add226929d1819aff0027a537e010bf89260f9a21164515, Attempt #43 on uniform_area_law_unconditional), reviewed and byte-identically merged 5 submitted Codex worker tasks under pexp-1027-01 across 7 new Lean modules (41 assert_pure_kernel guards = 32 public theorems + 9 public definitions at MERGE_HEAD 0d4e43ba1e3bfdef31caaadebe89218d4e9e5d1a: GridSwapBoundary, GridTwoLayerSharpness, GridTwoLayerGapObstruction, GridOrthogonalGapStability, GridTwoLayerGapStability, GridOrthogonalGapFidelity, GridTwoLayerGapFidelity), and completed the Session 1047 R4 blocker re-derivation of horizontalLift_exists_unconditional (PhysProof/Geometry/FiberBundle/Connection.lean:1598, Attempts #64 and #65; 20,603/20,603 full-umbrella build jobs, 0 errors across 37,481 declarations).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-03T23:43:00Z",
-        "record_path": "JOURNAL/continuity/session-1046-separate-box-cmi-and-layer-entropy-integration.json",
-        "investigation_id": "gemini-separate-box-cmi-and-layer-entropy-integration-2026-11-03",
+        "recorded_at": "2026-11-04T00:51:00Z",
+        "record_path": "JOURNAL/continuity/session-1047-separate-box-three-family-cmi-and-two-layer-fidelity.json",
+        "investigation_id": "gemini-separate-box-three-family-cmi-and-two-layer-fidelity-2026-11-03",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [
-      {
-        "id": "s1046-followup-hb832-scope-and-box-obstruction",
-        "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-03T23:16:00Z",
-        "summary": "Scope and falsifier followup to Heartbeat #832 and Session 1045 (09c5fa718): (1) In Session 1045, PhysProof.GridAreaLaw.layerDressed_entropy_le (in GridLayerGround.lean) proves the coefficient-2 bound S <= 2 * Real.log q * boundary(A) and GridBellLayer.lean proves single-edge Bell reductions, endpoint entropies Real.log 2, and the explicit J = 2 local unique-ground / gap-lower-bound-1 model; the exact crossing-pair count and coefficient-1 bound S <= Real.log 2 * boundary(A) for disjoint qubit Bell layers (PhysProof.GridAreaLaw.bellLayerState_entropy_le_boundary in GridBellLayerEntropy.lean, b3f89c709) and the product-input single disjoint qudit layer bound S <= Real.log q * boundary(A) (PhysProof.GridAreaLaw.layerProductState_entropy_le_boundary in GridLayerEntropy.lean, cdcb3630b) are proved and integrated in Session 1046. (2) The 69 assert_pure_kernel guards across the 8 Session 1045 Codex modules consist of 53 theorems and 16 definitions; GridParentHamiltonian.lean exports parentHamiltonian, parentHamiltonian_uniqueGround, parentHamiltonian_gap (gap lower bound 1 for I - |Omega><Omega|), and parentHamiltonian_opNorm_le; GridLocalityWitness.lean proves a nonzero forbidden matrix entry for the L=2 opposite-corner Bell parent Hamiltonian; and GridBellGapStability.lean proves vector-norm separation >= Delta / (16J + Delta) for a normalized exact eigenstate of a local Hamiltonian with full-system gap lower bound Delta > 0 from the fixed L=2 opposite-corner Bell vector. (3) Heartbeat #832's falsifier regarding disjoint dual-everyLine anchors with separate complement boxes (R_1 x S_1, R_2 x S_2) is refuted by PhysProof.GridAreaLaw.independent_complement_boxes_eq_univ_of_disjoint_everyLine (in GridBoxSupportObstruction.lean, 3ed6691fd): if F and G are disjoint and both meet every row and column, then G subset F^c subset R_1 x S_1 forces R_1 = S_1 = univ and F subset G^c subset R_2 x S_2 forces R_2 = S_2 = univ even for independent boxes. Viable narrow separate-box (R_1 x S_1, R_2 x S_2) regimes include dual-properBox sub-rectangles and separate-box mixed properBox/everyLine.",
-        "status": "revised",
-        "evidence_valid": true,
-        "conflict": false
-      }
-    ],
-    "latest_session": "1046",
+    "followups": [],
+    "latest_session": "1047",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1399,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "8279f43ec0374c88cf688b359d7a6bee843d4495",
+      "to_revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1411,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "8279f43ec0374c88cf688b359d7a6bee843d4495",
+          "to_revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1569,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "8279f43ec0374c88cf688b359d7a6bee843d4495",
+      "revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "9503b85a81b92245654c71f15590e5f08b77b85f695cf6b04ede99c1446b8e08"
+      "fingerprint": "d241dae0502a43f16130e77af71b36400552beee24ddd90abb02e8a36e7efda9"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current da6be13a1a1c).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 7e6ea7973cad).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "da6be13a1a1c0b810055debc63723734c257ac47fb3060a3cc5f6a3b4840a112"
+      "current_fingerprint": "7e6ea7973cad7f5bbe00766ec12c9efd2b8e3ee6299ff0f3812631e7c166f7ed"
     },
     "publication": {
       "status": "stale",
@@ -1597,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-03T23:36:52.422889+00:00",
+      "recorded_at": "2026-11-04T00:45:24.812188+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1607,11 +1597,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1152,
+      "modules_measured": 1159,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 16175
+      "excluded_unresolved_consumers": 16250
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1621,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1776,
+    "review_lag_commits": 1788,
     "fingerprints": {
-      "lean_sources": "9503b85a81b92245654c71f15590e5f08b77b85f695cf6b04ede99c1446b8e08",
-      "census": "48922bebc2abc538b02dcc84b7ee46b61b147104825fd2d7cff4dfdbed118760",
+      "lean_sources": "d241dae0502a43f16130e77af71b36400552beee24ddd90abb02e8a36e7efda9",
+      "census": "242424c0bcc97de036287e0d708e2fba43952e81993e0149d004256d47fa9dd8",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

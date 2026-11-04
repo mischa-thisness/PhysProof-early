@@ -84,6 +84,68 @@
 
 ---
 
+### Heartbeat 835
+**2026-11-03 19:21 · session 1048 · Dual-`everyLine₂` complement intersection, three-box (`R₁ × S₁`, `R₂ × S₂`, `R₃ × S₃`) MI/CMI & one-sided tripartite information hierarchy (20 theorems), equal-entropy phase / three-box Bell controls (21 Codex guards: 12 theorems + 9 definitions) & R4 `horizontalLift_unique` re-derivation**
+
+In Session 1048 we proved `20` new pure-kernel theorems (`0` new definitions; `+1,202` lines, `11,084` → `12,286` lines; `448` `assert_pure_kernel` guards total) in `PhysProof/Targets/GridIsoperimetry.lean` (SHA-256 `263a98389f6cb1e70edd70403c0ce7b76f45ea719f41ccc000c96c1c4079ebaa`, Attempt #44 on `uniform_area_law_unconditional`), reviewed and byte-identically merged 2 submitted Codex worker tasks under `pexp-1027-01` across 2 new Lean modules (`21` `assert_pure_kernel` guards = `12` public theorems + `9` public definitions: `PhysProof/Targets/GridTwoLayerPhaseEntropy.lean` at `82289b120` merged at `a05daaa60` and `PhysProof/Targets/GridThreeBoxBellControls.lean` at `ee4da6268` merged at `f9100a66f`), appended the dated Session 1048 Followup to `JOURNAL/session-1047.md` (preserving lines `1–103` byte-for-byte, SHA-256 `3e3af758...`) and repaired `JOURNAL/session-1047.svg` (`901b9302...`, 2x PNG verified), and executed the Session 1048 R4 blocker re-derivation of `horizontalLift_unique` (`PhysProof/Geometry/FiberBundle/Connection.lean:1620`, Attempts #20–#24):
+
+1. **Resolution of Heartbeat #834 hypothesis via dual-`everyLine` complement intersection (`everyLine₂`, `GridIsoperimetry.lean` Blocks A–C):**
+   - Heartbeat #834 asked whether the separate-box hierarchy extends to three independent boxes `(R₁ × S₁, R₂ × S₂, R₃ × S₃)` for union MI, 3-partition complementary CMI, and tripartite information $I_3(F : G : H)$, and named the exact falsifier: when $G$ and $H$ are `properBox` families in distinct boxes $R_2 \times S_2$ and $R_3 \times S_3$, their union $G \cup H$ lacks a shared proper box in the absence of reduced-state entropy subadditivity $S_\Omega(A \cup B) \le S_\Omega(A) + S_\Omega(B)$. That falsifier triggered for dual-`properBox` unions, and revealed the exact pure-kernel dual route inside `GridIsoperimetry.lean`: when two families have `everyLine` **anchor complements** supported in $R_1 \times S_1$ ($w_1 = \min(|S_1|,|R_1|)$) and $R_2 \times S_2$ ($w_2 = \min(|S_2|,|R_2|)$), De Morgan's law traps the union complement inside the intersection $(F \cup G)^c \subseteq (f(k_0))^c \cap (g(l_0))^c \subseteq (R_1 \times S_1) \cap (R_2 \times S_2)$, satisfying **both** single-box hypotheses simultaneously with slope $\min(w_1, w_2)\log q$ (**Block A**, `4` theorems; in the 3-family union at `line 10124`, `t.biUnion g` and `u.biUnion h` carry the two anchor-complement hypotheses while `s.biUnion f` is unrestricted).
+   - **Block B (`8` theorems):** Combined $F \subseteq R_1 \times S_1$ (`properBox`, $w_1$) with anchor complements `(g l₀)ᶜ ⊆ R₂ × S₂` ($w_2$) and `(h m₀)ᶜ ⊆ R₃ × S₃` ($w_3$) to prove one-sided and two-sided 3-box union MI $|I_\Omega(F : G \cup H)|$ and `Disjoint F (G ∪ H)` 3-partition complementary-union CMI bounds.
+   - **Block C (`8` theorems):** Proved 2-box and 3-box bounds on arbitrary-set general CMI $I_\Omega(F : G \mid H) = S_\Omega(F \cup H) + S_\Omega(G \cup H) - S_\Omega(H) - S_\Omega(F \cup G \cup H)$ (where $F, G, H$ may overlap; conditioner $H \subseteq R_3 \times S_3$ pays $(w_1 + w_2)\log q$ on the positive pan, $(\min(w_1, w_2) + w_3)\log q$ on the negative pan, and $\max(w_1 + w_2, \min(w_1, w_2) + w_3)\log q$ in the two-sided bound at `lines 10820–10864`) and the one-sided upper bound on tripartite information $I_3(F : G : H)$, plus two compiled `L = 2` `bellGridState` controls (`lines 11375–11406` with $I_{\mathrm{bell}}(F : G \cup H) = \log 2 > 0$, and `lines 11413–11448` with $I_{\mathrm{bell}}(F : G \mid H) = 0$).
+
+2. **Equal-entropy phase countercontrol (`GridTwoLayerPhaseEntropy.lean`), standalone $L = 3$ 3-box Bell control (`GridThreeBoxBellControls.lean`) & R4 `horizontalLift_unique` re-derivation:**
+   - `GridTwoLayerPhaseEntropy.lean` (`82289b120`, `5` guards = `1` def + `4` thms) proves via `LocalGate.entropyCost_eq_zero_of_subset` / `_of_disjoint` and `LocalGate.abs_entropy_change` that the single-site gate `twoLayerPhaseGate` at `{(0,0)}` prepares orthogonal partner `twoLayerPhasePartner` (`1 - ‖⟪Ω, Ξ⟫_ℂ‖ ^ 2 = 1`) with identical regional entropy $S_\Xi(A) = S_\Omega(A)$ for every $A \subseteq \mathrm{Vertex}\ 4$, providing the concrete countercontrol for the Session 1047 Followup on Fannes' directional hypothesis.
+   - `GridThreeBoxBellControls.lean` (`ee4da6268`, `16` guards = `8` defs + `8` thms) constructs `threeBoxBellState` on $L = 3, q = 2$ with nested proper boxes $B_2 = \{1\}\times\{1\} \subset B_1$, $B_3 = \{0\}\times\{1\} \subset B_1 = \{0,1\}\times\{0,1\}$ and disjoint 4-partition $(F, G, H, K)$, proving $I(F:G\cup H) = I(F:G\cup H\mid K) = 4\log 2 > 0$, $I(F:G) = I(F:H) = 2\log 2 > 0$, and $I_3(F:G:H) = 0$ (decoupled Bell edges, using base APIs).
+   - Re-derived `horizontalLift_unique` (`Connection.lean:1620`, Attempts #20–#24), confirming the `assert_pure_kernel` schema guards `453, 455, 456, 457` vs `assert_no_sorry` placeholder guards `460, 463 (line 412), 464 (line 424)` in `HorizontalLiftChoice.lean` and the pure-kernel derivative-model uniqueness theorems (`HorizontalLiftPicard.lean:1485` guard `1747`, `PlanarPathLift.lean:327` guard `590`, `HorizontalVelocity.lean:485` guard `603`).
+
+Picture two warehouse tarps $G$ and $H$ that each cover the entire floor except for their own small corner closet (`Crate 2` of width $w_2$ and `Crate 3` of width $w_3$): when you lay both tarps down together, the only floor tiles still left bare are the ones sitting inside **both** closets at once, so the uncovered space $(G \cup H)^c$ is squeezed into the narrower of the two closets ($\min(w_2, w_3)\log q$) even if a third tarp $F$ is tossed on top (analogy confidence 93/100).
+<!-- plg: conf=93 breaks="Physical floor tarps do not satisfy pure-state complement entropy symmetry S(A^c) = S(A) or preserve von Neumann entanglement spectra under single-site complex phase flips." -->
+
+**Hypothesis:** Bridging Mathlib/QuantumInfo's finite-dimensional subadditivity `Sᵥₙ_subadditivity` across `GridPureRegion.reducedMState_partition_traceRight` / `traceLeft` in `PhysProof/Physics/Quantum/GridEntropySubadditivity.lean` (`vonNeumannEntropy_union_le_add` for `Disjoint A B`) will unlock pure-kernel three-box bounds in which $G \subseteq R_2 \times S_2$ and $H \subseteq R_3 \times S_3$ are disjoint `properBox` regions in distinct boxes without requiring `everyLine` anchors. **Falsifier:** Reduced-state coordinate relabeling across `regionPartitionEquiv` fails to commute with the partial-trace marginals unless $A \cup B$ is a Cartesian box.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230">
+  <rect width="820" height="230" rx="10" fill="#0f172a"/>
+  <text x="24" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Session 1048 · Dual-everyLine₂ Intersection, 3-Box CMI/I₃ &amp; Phase/Bell Controls</text>
+  <rect x="24" y="44" width="376" height="166" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="66" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry (+20 thms, 448 guards)</text>
+  <text x="38" y="88" fill="#e2e8f0" font-family="monospace" font-size="11">Block A: (F∪G)ᶜ ⊆ (R₁×S₁)∩(R₂×S₂) ⇒ min(w₁,w₂)log q</text>
+  <text x="38" y="108" fill="#e2e8f0" font-family="monospace" font-size="11">Block B: 3-box properBox F + everyLine₂ G,H MI/CMI</text>
+  <text x="38" y="128" fill="#e2e8f0" font-family="monospace" font-size="11">Block C: Arbitrary-set I(F:G|H) &amp; one-sided I₃</text>
+  <text x="38" y="148" fill="#34d399" font-family="monospace" font-size="11">• Abs CMI H pays max(w₁+w₂, min(w₁,w₂)+w₃) log q</text>
+  <text x="38" y="168" fill="#94a3b8" font-family="monospace" font-size="11">• L=2 bellGridState: MI = log 2 &gt; 0, CMI = 0</text>
+  <text x="38" y="188" fill="#cbd5e1" font-family="monospace" font-size="10">Compl-union CMI uses Disjoint F (G∪H); wᵢ=min(|Sᵢ|,|Rᵢ|)</text>
+  <rect x="420" y="44" width="376" height="166" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="434" y="66" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Phase &amp; 3-Box Bell Controls (21 guards)</text>
+  <text x="434" y="88" fill="#e2e8f0" font-family="monospace" font-size="11">• GridTwoLayerPhaseEntropy (82289b120, 5 guards):</text>
+  <text x="434" y="106" fill="#94a3b8" font-family="monospace" font-size="11">  1-|⟨Ω,Ξ⟩|²=1 yet S_Ξ(A)=S_Ω(A) ∀ A ⊆ Vertex 4</text>
+  <text x="434" y="126" fill="#e2e8f0" font-family="monospace" font-size="11">• GridThreeBoxBellControls (ee4da6268, 16 guards):</text>
+  <text x="434" y="144" fill="#94a3b8" font-family="monospace" font-size="11">  I(F:G∪H)=I(F:G∪H|K)=4 log 2; I(F:G)=I(F:H)=2 log 2</text>
+  <text x="434" y="164" fill="#fbbf24" font-family="monospace" font-size="11">  Decoupled Bell pairs ⇒ I₃(F:G:H)=0 (base APIs)</text>
+  <text x="434" y="186" fill="#cbd5e1" font-family="monospace" font-size="10">R4: horizontalLift_unique #20–#24 (guards 1747,590,603)</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="460" height="320">
+  <rect width="460" height="320" rx="10" fill="#0f172a"/>
+  <text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">s1048 · Dual-everyLine₂ &amp; Phase/Bell Controls</text>
+  <rect x="20" y="42" width="420" height="126" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="34" y="64" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry (+20 thms, 448 guards)</text>
+  <text x="34" y="84" fill="#e2e8f0" font-family="monospace" font-size="11">• Dual-everyLine₂: slope min(w₁,w₂) log q</text>
+  <text x="34" y="102" fill="#e2e8f0" font-family="monospace" font-size="11">• 3-box properBox_everyLine₂ MI, CMI &amp; one-sided I₃</text>
+  <text x="34" y="120" fill="#34d399" font-family="monospace" font-size="11">• Abs CMI H pays max(w₁+w₂, min(w₁,w₂)+w₃) log q</text>
+  <text x="34" y="138" fill="#94a3b8" font-family="monospace" font-size="11">• L=2 bellGridState: MI = log 2 &gt; 0, CMI = 0</text>
+  <text x="34" y="156" fill="#cbd5e1" font-family="monospace" font-size="10">Compl-union uses Disjoint F (G∪H); wᵢ = min(|Sᵢ|,|Rᵢ|)</text>
+  <rect x="20" y="180" width="420" height="124" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="34" y="202" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Worker Modules (21 guards) &amp; R4 (#20–#24)</text>
+  <text x="34" y="222" fill="#e2e8f0" font-family="monospace" font-size="11">• Phase gate at {(0,0)}: 1-|⟨Ω,Ξ⟩|²=1, S_Ξ(A)=S_Ω(A)</text>
+  <text x="34" y="240" fill="#e2e8f0" font-family="monospace" font-size="11">• L=3 Bell control: I(F:G∪H)=4 log 2, I₃(F:G:H)=0</text>
+  <text x="34" y="258" fill="#fbbf24" font-family="monospace" font-size="11">• R4 horizontalLift_unique: guards 453–457 pure</text>
+  <text x="34" y="276" fill="#38bdf8" font-family="monospace" font-size="11">• Derivative uniqueness: guards 1747, 590, 603</text>
+  <text x="34" y="294" fill="#cbd5e1" font-family="monospace" font-size="10">s1047 lines 1–103 preserved + SVG 2x PNG verified</text>
+</svg>
+
+---
+
 ### Heartbeat 834
 **2026-11-03 17:50 · session 1047 · Separate-box three-family CMI & symmetric `everyLine`–`properBox` duality (20 theorems), five-stage `L = 4` two-layer circuit / local-gap infidelity chain (41 Codex guards: 32 theorems + 9 definitions) & R4 `horizontalLift` re-derivation**
 

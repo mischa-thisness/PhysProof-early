@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace">
+  <defs>
+    <linearGradient id="bg1048" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0e1726"/>
+      <stop offset="100%" stop-color="#09131c"/>
+    </linearGradient>
+    <linearGradient id="cardBlue1048" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111e34"/>
+      <stop offset="100%" stop-color="#0c1524"/>
+    </linearGradient>
+    <linearGradient id="cardGreen1048" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2922"/>
+      <stop offset="100%" stop-color="#0a1c18"/>
+    </linearGradient>
+    <linearGradient id="cardPurple1048" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221738"/>
+      <stop offset="100%" stop-color="#150e26"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bg1048)"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="20" width="1140" height="84" rx="12" fill="#111c2d" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="54" y="52" fill="#f8fafc" font-size="19" font-weight="700">SESSION 1048 — DUAL-everyLine₂ INTERSECTION, 3-BOX CMI/I₃ &amp; PHASE/BELL CONTROLS</text>
+  <text x="54" y="80" fill="#94a3b8" font-size="12.5">GridIsoperimetry.lean (+20 thms, 448 guards, SHA 263a9838, wᵢ = min(|Sᵢ|,|Rᵢ|)) + 2 Codex Tasks (21 guards = 9 defs + 12 thms) + R4 (#20–#24)</text>
+
+  <!-- Left Card: Upstream Dual-everyLine2 & Three-Box Hierarchy -->
+  <rect x="30" y="122" width="555" height="415" rx="12" fill="url(#cardBlue1048)" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="52" y="154" fill="#38bdf8" font-size="16" font-weight="700">1. Dual-everyLine₂ &amp; 3-Box Hierarchy (+20 Pure-Kernel Thms)</text>
+  <text x="52" y="178" fill="#cbd5e1" font-size="12">11,084 → 12,286 lines | 428 → 448 guards | wᵢ = min(|Sᵢ|,|Rᵢ|) (× log q)</text>
+
+  <rect x="48" y="194" width="519" height="96" rx="8" fill="#0b1322" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="64" y="216" fill="#7dd3fc" font-size="13" font-weight="700">Block A (4 thms): Dual-everyLine₂ Complement Intersection</text>
+  <text x="64" y="238" fill="#e2e8f0" font-size="11.5">2-union: (f k₀)ᶜ ⊆ R₁×S₁, (g l₀)ᶜ ⊆ R₂×S₂ ⇒ slope min(w₁, w₂) log q</text>
+  <text x="64" y="258" fill="#94a3b8" font-size="11.5">• 3-union (10124): (g l₀)ᶜ ⊆ R₁×S₁, (h m₀)ᶜ ⊆ R₂×S₂; 1st family unrestricted</text>
+  <text x="64" y="276" fill="#94a3b8" font-size="11.5">• Geometric + D-bounded per-edge-use circuit companions</text>
+
+  <rect x="48" y="302" width="519" height="104" rx="8" fill="#0b1322" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="64" y="324" fill="#38bdf8" font-size="13" font-weight="700">Block B (8 thms): 3-Box properBox_everyLine₂ Union MI &amp; 3-Part CMI</text>
+  <text x="64" y="346" fill="#e2e8f0" font-size="11.5">F ⊆ R₁×S₁ (w₁); anchor complements (g l₀)ᶜ ⊆ R₂×S₂ (w₂), (h m₀)ᶜ ⊆ R₃×S₃ (w₃)</text>
+  <text x="64" y="366" fill="#94a3b8" font-size="11.5">• Pos pan: F pays w₁, G∪H pays w₂₃ = min(w₂,w₃); neg pan: all pay w₂₃</text>
+  <text x="64" y="384" fill="#94a3b8" font-size="11.5">• Two-sided |I(F:G∪H)| &amp; Disjoint F (G∪H) complementary-union CMI transfers</text>
+
+  <rect x="48" y="418" width="519" height="104" rx="8" fill="#0b1322" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="64" y="440" fill="#a78bfa" font-size="13" font-weight="700">Block C (8 thms): Arbitrary-Set CMI I(F:G|H) &amp; One-Sided I₃(F:G:H)</text>
+  <text x="64" y="462" fill="#e2e8f0" font-size="11.5">• Pos CMI: H pays w₁+w₂ (free); Neg CMI: H ⊆ R₃×S₃ pays min(w₁,w₂)+w₃</text>
+  <text x="64" y="482" fill="#e2e8f0" font-size="11.5">• Abs CMI (everyLine₂_properBox): H ⊆ R₃×S₃ pays max(w₁+w₂, min(w₁,w₂)+w₃)</text>
+  <text x="64" y="502" fill="#94a3b8" font-size="11.5">• One-sided I₃ upper bound + L=2 bellGridState controls (MI = log 2 &gt; 0, CMI = 0)</text>
+
+  <!-- Right Card: Byte-Identical Codex Worker Integrations -->
+  <rect x="615" y="122" width="555" height="415" rx="12" fill="url(#cardGreen1048)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="637" y="154" fill="#34d399" font-size="16" font-weight="700">2. Byte-Identical Worker Integrations (pexp-1027-01)</text>
+  <text x="637" y="178" fill="#cbd5e1" font-size="12.5">2 Modules | 21 assert_pure_kernel Guards (9 Defs + 12 Thms)</text>
+
+  <rect x="633" y="194" width="519" height="146" rx="8" fill="#091915" stroke="#115e59" stroke-width="1"/>
+  <text x="649" y="218" fill="#6ee7b7" font-size="13" font-weight="700">Task 1: GridTwoLayerPhaseEntropy.lean (82289b120, merge a05daaa60)</text>
+  <text x="649" y="240" fill="#e2e8f0" font-size="12">• 5 pure-kernel guards = 1 def (twoLayerPhaseGate) + 4 theorems</text>
+  <text x="649" y="260" fill="#e2e8f0" font-size="12">• Onsite diagonal gate at {(0,0)} prepares Ξ = twoLayerPhasePartner from Ω</text>
+  <text x="649" y="280" fill="#94a3b8" font-size="11.5">• Orthogonal (1 - |⟨Ω,Ξ⟩|² = 1), yet S_Ξ(A) = S_Ω(A) for every A ⊆ Vertex 4</text>
+  <text x="649" y="300" fill="#94a3b8" font-size="11.5">• Proved via LocalGate.entropyCost_eq_zero_of_subset / _of_disjoint</text>
+  <text x="649" y="320" fill="#6ee7b7" font-size="11.5">• Half-cut entropy S_Ξ(swapBoundaryCut) = 8 log 2 = S_Ω(swapBoundaryCut)</text>
+
+  <rect x="633" y="354" width="519" height="168" rx="8" fill="#091915" stroke="#115e59" stroke-width="1"/>
+  <text x="649" y="378" fill="#6ee7b7" font-size="13" font-weight="700">Task 2: GridThreeBoxBellControls.lean (ee4da6268, merge f9100a66f)</text>
+  <text x="649" y="400" fill="#e2e8f0" font-size="12">• 16 pure-kernel guards = 8 defs + 8 thms on L=3, q=2 (source 9b07cd8ea)</text>
+  <text x="649" y="420" fill="#e2e8f0" font-size="12">• Nested proper boxes B₂={1}×{1} ⊂ B₁, B₃={0}×{1} ⊂ B₁={0,1}×{0,1}</text>
+  <text x="649" y="440" fill="#e2e8f0" font-size="12">• Disjoint 4-partition F=B₁ᶜ (|F|=5), G={(1,1)}, H={(0,1)}, K={(0,0),(1,0)}</text>
+  <text x="649" y="460" fill="#94a3b8" font-size="11.5">• 2 Bell edges (1,1)-(1,2) &amp; (0,1)-(0,2): S = (2,1,1,0,2,0,1,1) log 2</text>
+  <text x="649" y="480" fill="#94a3b8" font-size="11.5">• I(F:G∪H) = I(F:G∪H|K) = 4 log 2 &gt; 0 and I(F:G) = I(F:H) = 2 log 2 &gt; 0</text>
+  <text x="649" y="500" fill="#fcd34d" font-size="11.5">• Decoupled Bell pairs ⇒ I₃(F:G:H) = 0; standalone base-API positive control</text>
+
+  <!-- Bottom Card: R4 Blocker Re-derivation & s1047 Followup -->
+  <rect x="30" y="553" width="1140" height="145" rx="12" fill="url(#cardPurple1048)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="52" y="583" fill="#c084fc" font-size="15.5" font-weight="700">3. R4 Re-derivation of horizontalLift_unique (Connection.lean:1620, #20–#24) &amp; s1047 Followup Audit</text>
+  <text x="52" y="607" fill="#e2e8f0" font-size="12">• HorizontalLiftChoice.lean: live_iff_schema (guard 453), schema_of_kernel_const (455), schema_true_at_Vstar (456), schema_false_at_zero_of (457) = assert_pure_kernel</text>
+  <text x="52" y="629" fill="#e2e8f0" font-size="12">• Placeholder boundary: schema_false_at_zero (460), pair_unsat (line 412, guard 463), live_pair_unsat (line 424, guard 464) = assert_no_sorry (LieAlgValued1FormIsSmooth.placeholder)</text>
+  <text x="52" y="651" fill="#cbd5e1" font-size="11.5">• Pure-kernel derivative uniqueness: horizontalLift_Icc_unique_of_linear (guard 1747), horizontalAlong_unique (guard 590), horizontalLift_deriv_uniqueness (guard 603)</text>
+  <text x="52" y="673" fill="#94a3b8" font-size="12">• JOURNAL/session-1047.md lines 1–103 preserved byte-for-byte (3e3af758...) + dated s1048 Followup + JOURNAL/session-1047.svg 2x PNG verified</text>
+</svg>

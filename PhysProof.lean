@@ -424,7 +424,9 @@ import PhysProof.Targets.GridTwoLayerSharpness
 import PhysProof.Targets.GridTwoLayerGapObstruction
 import PhysProof.Targets.GridTwoLayerGapStability
 import PhysProof.Targets.GridTwoLayerGapFidelity
+import PhysProof.Targets.GridTwoLayerPhaseEntropy
 import PhysProof.Targets.GridIsoperimetry
+import PhysProof.Targets.GridThreeBoxBellControls
 import PhysProof.Targets.GridStripSharpness
 import PhysProof.Targets.GridCheegerProfile
 import PhysProof.Targets.GridCheeger

@@ -1,0 +1,15 @@
+{
+  "type": "insight",
+  "target": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+  "message": "Decoupled-Bell tripartite vanishing vs positive complementary CMI: in GridThreeBoxBellControls.lean (L=3, q=2), the two disjoint Bell edges (1,1)-(1,2) and (0,1)-(0,2) connect G={(1,1)} and H={(0,1)} independently into F=B1ᶜ, yielding I(F:G) = 2 log 2, I(F:H) = 2 log 2, and I(F:G∪H) = I(F:G∪H|K) = 4 log 2 > 0; by GridIsoperimetry.lean:1060, tripartite interaction information is I₃(F:G:H) = I(F:G) + I(F:H) - I(F:G∪H) = 2 log 2 + 2 log 2 - 4 log 2 = 0.",
+  "timestamp": "2026-11-04T02:06:05.216827+00:00",
+  "git_hash": "f9100a66f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two independent private phone lines from offices G and H to the hallway F add their correlations linearly (2 + 2 = 4 bits), leaving zero three-way synergy or redundancy (I₃ = 0) even though total correlation with the hallway is 4 log 2.",
+  "analogy_conf": 95,
+  "event_id": "a2aa5b41-a810-4413-8c24-6716a72f05ce",
+  "session_id": "1048",
+  "attribution": "explicit"
+}

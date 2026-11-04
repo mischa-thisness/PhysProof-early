@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s1048-followup-s1047-fannes-caveat-and-desktop-svg",
+  "kind": "followup",
+  "recorded_at": "2026-11-04T01:46:30Z",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1048",
+  "investigation_id": "pexp-1027-01",
+  "subject": {
+    "kind": "investigation",
+    "id": "pexp-1027-01"
+  },
+  "status": "verified",
+  "summary": "Appended attributed Session 1048 Followup to JOURNAL/session-1047.md (preserving lines 1-103 byte-for-byte, SHA-256 3e3af75827565129b297f08c1a70d229537f278b2c7ca2d58ea9376fbf42ae58) clarifying that a lower infidelity bound does not by itself provide the upper-closeness estimate needed for a Fannes continuity bound or force a nonzero entropy difference (dimension-only upper entropy bounds still exist), linking the concrete equal-entropy orthogonal phase countercontrol proved in PhysProof/Targets/GridTwoLayerPhaseEntropy.lean (132 lines, SHA-256 3acf850f4bf9d51ead0b27d9335b9159c700f6f6c8e9201d300ecba587e26c9b, 5 assert_pure_kernel guards = 1 def + 4 thms; which proves the concrete equal-entropy countercontrol rather than formalizing Fannes itself), and repairing JOURNAL/session-1047.svg desktop card widths and font wrapping (verified via rsvg-convert --zoom 2 and smoke-session-svg.py --strict).",
+  "evidence": [
+    {
+      "label": "Session 1047 journal with appended Session 1048 Followup",
+      "path": "JOURNAL/session-1047.md"
+    },
+    {
+      "label": "Repaired Session 1047 desktop SVG",
+      "path": "JOURNAL/session-1047.svg"
+    },
+    {
+      "label": "Formal equal-entropy orthogonal phase control",
+      "path": "PhysProof/Targets/GridTwoLayerPhaseEntropy.lean"
+    },
+    {
+      "label": "Codex phase-entropy worker evidence report",
+      "path": "META/codex-grid-two-layer-phase-entropy-2026-11-03/report.md"
+    }
+  ]
+}
