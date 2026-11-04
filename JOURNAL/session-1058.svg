@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardPurple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e1065" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardEmerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="920" fill="url(#bg)"/>
+
+  <!-- Header Banner -->
+  <rect x="28" y="22" width="1144" height="84" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="46" y="54" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="bold">SESSION 1058 · 3-Box Cluster Dephasing, Channel Privacy, Entanglement &amp; Logical Support + §51 CMI/I3</text>
+  <text x="46" y="82" fill="#94a3b8" font-family="monospace" font-size="12">+1,992 Lean Lines · 6 Modules (4 Codex Leaves 917L + GridIsoperimetry §51 +1,071L + Root +4L) · 47 Pure-Kernel Decls · 19 Controls · 20,683J PASS</text>
+
+  <!-- Left Panel: 4 Codex 3-Box Cluster Leaves (917 Lines, 9 Guards, 16 Controls) -->
+  <rect x="28" y="122" width="558" height="638" rx="12" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="46" y="152" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">1. 3-Box Cluster Channel &amp; Operator Leaves (917L, 9G, 16C)</text>
+  <text x="46" y="174" fill="#4ade80" font-family="monospace" font-size="10.5">F=(1,2), G=(1,1), H=(0,1), K=(0,0) | E(A)=F&amp;G&amp;(H|K) [rec] | C(A)=F|G|(H&amp;K) [class]</text>
+
+  <!-- Subcard 1A: RegionDephasing (320L) -->
+  <rect x="46" y="190" width="522" height="142" rx="8" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+  <text x="58" y="211" fill="#7dd3fc" font-family="monospace" font-size="11.5" font-weight="bold">A. GridThreeBoxClusterRegionDephasing.lean (320L, 1D+3T, 4C)</text>
+  <text x="58" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">• L66 threeBoxClusterRegionNoise (def): N_A = erase_A o encode</text>
+  <text x="58" y="247" fill="#cbd5e1" font-family="monospace" font-size="10">• L124 threeBoxClusterRegionNoise_measure_prepare: Born mean on ~E(A)</text>
+  <text x="58" y="264" fill="#fbbf24" font-family="monospace" font-size="10">• L137 threeBoxClusterRegionNoise_dephasing_iff: N_A o basis = N_A &lt;-&gt; ~E(A)</text>
+  <text x="58" y="281" fill="#4ade80" font-family="monospace" font-size="10">• L252 threeBoxClusterRegionNoise_reference_separable: on ~E(A),</text>
+  <text x="58" y="298" fill="#86efac" font-family="monospace" font-size="10">  (N_A x id_R)(omega) is MState.IsSeparable for every finite R &amp; omega</text>
+  <text x="58" y="316" fill="#94a3b8" font-family="monospace" font-size="9.5">  Controls L261,269,278,288: {F}^c sep; {F} rho+!=rho-; empty/FGH; prior</text>
+
+  <!-- Subcard 1B: RegionChannelPrivacy (224L) -->
+  <rect x="46" y="342" width="522" height="134" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+  <text x="58" y="363" fill="#6ee7b7" font-family="monospace" font-size="11.5" font-weight="bold">B. GridThreeBoxClusterRegionChannelPrivacy.lean (224L, 2T, 4C)</text>
+  <text x="58" y="382" fill="#fbbf24" font-family="monospace" font-size="10">• L95 threeBoxClusterRegionNoise_replacement_iff:</text>
+  <text x="58" y="399" fill="#fde68a" font-family="monospace" font-size="10">  N_A = CPTPMap.replacement sigma &lt;-&gt; ~C(A) &amp; sigma = RDM_A(psi_+)</text>
+  <text x="58" y="417" fill="#e2e8f0" font-family="monospace" font-size="10">• L130 threeBoxClusterCoherentRegionReadout_channel: on C(A) &amp; ~E(A),</text>
+  <text x="58" y="434" fill="#cbd5e1" font-family="monospace" font-size="10">  (threeBoxClusterCoherentRegionReadout A hC).measureDiscard o N_A = basisChannel</text>
+  <text x="58" y="453" fill="#94a3b8" font-family="monospace" font-size="9.5">  Controls L150,158,177,190: FGH^c/FGK^c repl; {F}/HK; FGH; det=3/16</text>
+
+  <!-- Subcard 1C: RegionEntanglement (152L) -->
+  <rect x="46" y="486" width="522" height="118" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="58" y="507" fill="#c4b5fd" font-family="monospace" font-size="11.5" font-weight="bold">C. GridThreeBoxClusterRegionEntanglement.lean (152L, 1T, 4C)</text>
+  <text x="58" y="527" fill="#fbbf24" font-family="monospace" font-size="10">• L101 threeBoxClusterRegionNoise_mes_separable_iff:</text>
+  <text x="58" y="545" fill="#e2e8f0" font-family="monospace" font-size="10">  ((N_A x id_{Fin 2})(MState.pure (Ket.MES (Fin 2)))).IsSeparable &lt;-&gt; ~E(A)</text>
+  <text x="58" y="564" fill="#cbd5e1" font-family="monospace" font-size="10">  (Converse uses regional recovery + pure-mixture extremality)</text>
+  <text x="58" y="584" fill="#94a3b8" font-family="monospace" font-size="9.5">  Controls L114,123,129,140: FGH/FGK nonsep; {F}^c sep; empty/univ; FGH</text>
+
+  <!-- Subcard 1D: LogicalSupport (221L) -->
+  <rect x="46" y="614" width="522" height="130" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+  <text x="58" y="635" fill="#fcd34d" font-family="monospace" font-size="11.5" font-weight="bold">D. GridThreeBoxClusterLogicalSupport.lean (221L, 2T, 4C)</text>
+  <text x="58" y="655" fill="#e2e8f0" font-family="monospace" font-size="10">• L136 threeBoxClusterLogicalX_support_eligible: ANY complex T with</text>
+  <text x="58" y="672" fill="#cbd5e1" font-family="monospace" font-size="10">  SupportedOn T A &amp; T(psi_+) = psi_- requires E(A) (one-way, no unitary prem)</text>
+  <text x="58" y="690" fill="#fbbf24" font-family="monospace" font-size="10">• L159 threeBoxClusterLogicalXGate_exists_iff: LocalGate in A swapping</text>
+  <text x="58" y="707" fill="#fde68a" font-family="monospace" font-size="10">  both coherent columns exists &lt;-&gt; E(A) (attained by X_F X_G Z_H &amp; X_F X_G Z_K)</text>
+  <text x="58" y="726" fill="#94a3b8" font-family="monospace" font-size="9.5">  Controls L177,185,196,210: FGH/FGK gates; HK^c &amp; {F}^c/{G}^c fail; Z_F</text>
+
+  <!-- Right Panel: GridIsoperimetry Section 51 (+1,071 Lines, 38 Theorems, 3 Controls) -->
+  <rect x="614" y="122" width="558" height="638" rx="12" fill="url(#cardPurple)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="632" y="152" fill="#c084fc" font-family="monospace" font-size="14" font-weight="bold">2. GridIsoperimetry §51 (+1,071L, 38T + 3C, 767 Guards)</text>
+  <text x="632" y="172" fill="#facc15" font-family="monospace" font-size="10.5">Same normalized state ||Ω||=1; proper boxes constrain primitive ∆_i</text>
+
+  <!-- Subcard 2A: 4 Sharp Card & properBox2 Absorption Bounds -->
+  <rect x="632" y="186" width="522" height="120" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+  <text x="644" y="207" fill="#d8b4fe" font-family="monospace" font-size="11.5" font-weight="bold">A. Sharp Card &amp; properBox2 Absorption Corollaries (4T, L17909-17993)</text>
+  <text x="644" y="227" fill="#4ade80" font-family="monospace" font-size="10">• L17909, L17939: |∆ S_Omega(A ∪ B | A ∩ B)| card &amp; properBox2 bounds</text>
+  <text x="644" y="245" fill="#cbd5e1" font-family="monospace" font-size="10">  with sharpened coefficient 2 (vs generic 2-slot combinator weight 3)</text>
+  <text x="644" y="264" fill="#38bdf8" font-family="monospace" font-size="10">• L17977, L17993: |∆ I_Omega(A ∩ B : A ∪ B)| card &amp; properBox2 bounds</text>
+  <text x="644" y="282" fill="#cbd5e1" font-family="monospace" font-size="10">  with sharpened coefficient 1 (4x sharper than generic weight 4!)</text>
+
+  <!-- Subcard 2B: 10 Absorption CMI & Tripartite Collapse/Reductions -->
+  <rect x="632" y="316" width="522" height="156" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="644" y="337" fill="#fda4af" font-family="monospace" font-size="11.5" font-weight="bold">B. Absorption CMI &amp; Tripartite Reductions (10T, L18014-18134)</text>
+  <text x="644" y="357" fill="#4ade80" font-family="monospace" font-size="10">• L18014, L18022: I_Omega(A ∩ B : C | A ∪ B) = 0 &amp; I_Omega(C : A ∩ B | A ∪ B) = 0</text>
+  <text x="644" y="375" fill="#86efac" font-family="monospace" font-size="10">• L18031, L18062, L18134: I3(A ∩ B : C : A ∪ B) = I_Omega(A ∩ B : C) &amp;</text>
+  <text x="644" y="393" fill="#cbd5e1" font-family="monospace" font-size="10">  I3(C : A ∩ B : A ∪ B) = I3(C : A ∪ B : A ∩ B) = I_Omega(C : A ∩ B)</text>
+  <text x="644" y="412" fill="#fde047" font-family="monospace" font-size="10">• L18040, L18052: I_Omega(C : A∪B | A∩B) = S_Omega(C | A∩B) - S_Omega(C | A∪B)</text>
+  <text x="644" y="431" fill="#38bdf8" font-family="monospace" font-size="10">• L18074, L18089, L18107: |∆ I3(A ∩ B : C : A ∪ B)| sharpened from</text>
+  <text x="644" y="449" fill="#cbd5e1" font-family="monospace" font-size="10">  generic (A, B, C) weights [4, 4, 2] down to [2, 2, 2] (3 tiers)</text>
+
+  <!-- Subcard 2C: 24 Three-Tier Bounds across 8 CMI & Tripartite Families -->
+  <rect x="632" y="482" width="522" height="142" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="644" y="503" fill="#7dd3fc" font-family="monospace" font-size="11.5" font-weight="bold">C. 24 Three-Tier Bounds across 8 CMI &amp; I3 Families (L18148-18685)</text>
+  <text x="644" y="523" fill="#e2e8f0" font-family="monospace" font-size="10">• Independent binary slots (wt [2, 2, 2, 2], properBox4, 18 theorems):</text>
+  <text x="644" y="541" fill="#cbd5e1" font-family="monospace" font-size="10">  I_Omega(A ∩ B : C | D), I_Omega(A ∪ B : C | D), I_Omega(A : B | C ∩ D),</text>
+  <text x="644" y="559" fill="#cbd5e1" font-family="monospace" font-size="10">  I_Omega(A : B | C ∪ D), I3(A ∩ B : C : D), and I3(A ∪ B : C : D)</text>
+  <text x="644" y="578" fill="#facc15" font-family="monospace" font-size="10">• Coupled single-pair union/inter (wt [4, 4, 2], properBox3, 6 theorems):</text>
+  <text x="644" y="596" fill="#fde68a" font-family="monospace" font-size="10">  I_Omega(A ∪ B : C | A ∩ B) (L18577-18615) &amp; I3(A ∪ B : A ∩ B : C) (L18647-18685)</text>
+
+  <!-- Subcard 2D: 3 Concrete L=2 Bell Controls -->
+  <rect x="632" y="634" width="522" height="112" rx="8" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
+  <text x="644" y="655" fill="#fde047" font-family="monospace" font-size="11.5" font-weight="bold">D. 3 L=2 bellGridState Nonzero Examples (Loose Bounds, L19894-19995)</text>
+  <text x="644" y="675" fill="#e2e8f0" font-family="monospace" font-size="10">• Control 1 (L19894): sharp |∆ I(A ∩ B : A ∪ B)| = log 2 &lt;= 2 log 2 (wt 1)</text>
+  <text x="644" y="693" fill="#cbd5e1" font-family="monospace" font-size="10">• Control 2 (L19940): sharp |∆ I3(A∩B : C : A∪B)| = 2 log 2 &lt;= 8 log 2 (wt 2,2,2)</text>
+  <text x="644" y="711" fill="#4ade80" font-family="monospace" font-size="10">• Control 3 (L19995): |∆ I(A∪B : C | D)| = 2 log 2 &lt;= 8 log 2 (wt 2,2,2,2, D=∅)</text>
+  <text x="644" y="729" fill="#94a3b8" font-family="monospace" font-size="9.5">  Nonzero witnesses with loose box bounds; uniform_area_law_unconditional remains OPEN</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="28" y="776" width="1144" height="120" rx="12" fill="url(#cardEmerald)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="46" y="805" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="bold">Session 1058 Validation, Strict Effort Audit (Exit 0) &amp; Session 1057 Registry/Journal Repair</text>
+  <text x="46" y="828" fill="#e2e8f0" font-family="monospace" font-size="10.5">• Full Build task-6723 (20,683J, exit 0, .last-build-output d74878ce..., 0 errors in 38,424 decls, 0 Section 51 warnings) | Merges f759e081, c9112b4b, 58aca82b, 374c4390.</text>
+  <text x="46" y="850" fill="#cbd5e1" font-family="monospace" font-size="10.5">• Detectors: conditional-form (24/4, 0 new) · axiom-discharge (54/104, 0 new) · exfalso (1 low, 0 high) · make test-session OK · strict audit exit 0 (Attempts #68-#69).</text>
+  <text x="46" y="872" fill="#94a3b8" font-family="monospace" font-size="10.5">• Session 1057 Followup: all 5 s1057 claims integrated on 094a695c; task-6576 repaired historical journal chunk 151..165 to 982/982 IDs (55bd3d41..., verified HTTP 200).</text>
+</svg>

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "session-1058-cluster-dephasing-channel-privacy-entanglement-logical-support-and-inter-union-cmi",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1058",
+  "investigation_ids": [
+    "s1058-cluster-region-dephasing-channel-privacy-entanglement-logical-support-and-inter-union-cmi",
+    "codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+    "codex-grid-three-box-cluster-region-channel-privacy-2026-11-04",
+    "codex-grid-three-box-cluster-region-entanglement-2026-11-04",
+    "codex-grid-three-box-cluster-logical-support-2026-11-04",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1058 — 3-box cluster regional dephasing (~E(A)), replacement & classical-readout channel privacy (~C(A) vs C(A) & ~E(A)), Bell MES separability (<-> ~E(A)) & logical-X support classification (<-> E(A)) (4 Codex leaves, 917 lines, 1 def + 8 theorems, 16 controls), and sharp card/properBox2 lattice-absorption bounds with binary intersection/union CMI & tripartite stability (GridIsoperimetry.lean Section 51, +1,071 lines, 38 theorems + 3 controls)",
+  "outcome": "Reviewed and byte-identically integrated 4 submitted Session 1058 Codex proof packages on top of 094a695cf55c48b0b5a582d1a1460cef85bc9189 under pexp-1027-01 across 4 new Lean modules (917 lines total across 168 owned paths = 4 Lean + 164 META, 0 diff across all 168 paths, verified against worker ledger 98af85f047acff294b7e4bb253b9e7c1deb62669e47c3382d75c008de073eba8 and canonical integration review 87ff2797a7c1be42f17c2b7a5eb549c38cbb7fdf301856073ff43c461a95eb67; 9 assert_pure_kernel guards = 1 public definition + 8 public theorems, 16 compiled inline example controls = 4 + 4 + 4 + 4, 9 #print axioms reports = 4 + 2 + 1 + 2, 0 own warnings in final author targeted builds and 1 module-header Copyright too short warning at 1:1 per leaf in canonical local incremental full build task-6723 [tasks/task-6723.log SHA-256 44e0d0df48ca9096b4a363e1bb717cdb26397fb8deafdd2f1d4c0f85e73b6222, .last-build-output SHA-256 d74878ced372a0d55e4e27998ec7826ff0ac3de9bc3f36f76c58baf07e0c1041, source fingerprint 42ece5ab8b7bd1db3d91d235c3050202977c95c866efbc65292a10d0c727fbdd across 1,202 retained input blobs, completed build metadata SHA-256 6c7f196e0036731aa0061e0ec2c4208c4cacde3845aecf07ff15d57777471843, sources_clean=false, inputs_unchanged=true, 20,683 jobs, 90 warning-prefixed lines across these 6 reviewed modules = 85 inherited GridIsoperimetry.lean + 4 new leaf header warnings + 1 inherited PhysProof.lean:1660:100 warning, out of 17,646 in the full raw log including cached dependency warning replay, exit 0]: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean 320 lines [SHA-256 f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9] at 21f299c45613c34601ee89844eca5fbc8026f962 [source 5aa71f0882a422048e0bab813876633e8aecd73a, base f1f9cded3722b3b630e12f61c526098ef4771133, manifest f0a57af114be5a3cfeab0ae7c5f67ec16a77ae5773deb3f6c9a6e2b408880989] merged --no-ff -S at f759e08112fad982e9b87a9202dfeb90aeee9d72; PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean 224 lines [SHA-256 e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166] at b2f3e942ab93abffc341d151afc603a8fd6aa92a [source 90aaccf89226444ab027f174bbd78a1e3c1b8013, base 21f299c45613c34601ee89844eca5fbc8026f962, manifest 5bb736e4fd87992b70c64a478dad08704ce18da25cd35a8bdfe569dc689306b6] merged --no-ff -S at c9112b4b1c81d05830b5c58c573f39e2f3eca499; PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean 152 lines [SHA-256 5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434] at a38f147dd1ce335c7e761a9e9ee01879515f0bd8 [source 972dcf88b98299a2aae9bf6cd76ca19815148e01, base 21f299c45613c34601ee89844eca5fbc8026f962, manifest cc7080d3f2e3ac5ef19724461940ed1c1e307d4ed59dba6a590f87902be6e2dd] merged --no-ff -S at 58aca82b6a326aec6a0a42c1976e4858743071ba; and PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean 221 lines [SHA-256 b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45] at 084bb22dba8465f3363f385c31e9c3583eba8951 [source 62792cfc37a005d222c58e681076851ca4908db8, base 094a695cf55c48b0b5a582d1a1460cef85bc9189, manifest e908d4a0aad136ab5d3a2b61cecfacf75ec3bd7901dc302afc440c214bde00de] merged --no-ff -S at 374c43900ee6f790543e0f66e04357ff4caf0744), wired all 4 modules into PhysProof.lean (1,764 -> 1,768 lines, SHA-256 2e6150a2a2b4e1c3b10681cfd3e3bdbefd8f107a11929735ca83a6e786bcde1f), and authored Section (51) of PhysProof/Targets/GridIsoperimetry.lean (+1,071 lines, 20,567 -> 21,638 lines, SHA-256 95ad5aae929c5d82040df806176eb8a24eec7fac23ec4ef29a4f6917426bd15b, 38 new pure-kernel theorems + 3 L=2 bellGridState controls at L19894, L19940, L19995, 729 -> 767 guards). Closed all 5 Session 1057 registry claims on 094a695cf55c48b0b5a582d1a1460cef85bc9189 and repaired the historical journal upload to 982/982 IDs via task-6576 (55bd3d41...). All honesty gates and strict effort audit passed with 0 new findings; uniform_area_law_unconditional remains open.",
+  "changes": [
+    "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean, PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean, PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean, PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean, PhysProof.lean: merged 4 Codex 3-box cluster packages (--no-ff -S at f759e081, c9112b4b, 58aca82b, 374c4390; 168 owned paths = 4 Lean + 164 META, 917 Lean lines, 1 public definition + 8 public theorems = 9 assert_pure_kernel guards, 16 inline controls) and added 4 root imports to PhysProof.lean (lines 464-467).",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 38 pure-kernel theorems (lines 17902-18714, declared at lines 17909, 17939, 17977, 17993, 18014, 18022, 18031, 18040, 18052, 18062, 18074, 18089, 18107, 18134, 18148, 18164, 18182, 18219, 18235, 18253, 18290, 18307, 18326, 18363, 18380, 18399, 18435, 18451, 18469, 18505, 18521, 18539, 18577, 18595, 18615, 18647, 18665, 18685) and 3 concrete L=2 bellGridState example controls (lines 19866-20046, examples at 19894, 19940, 19995) in Section (51) (21,638 lines, +1,071 net lines over 20,567-line f616b874 baseline, 38 new assert_pure_kernel guards at lines 21588-21636 bringing whole-module guard total from 729 to 767, SHA-256 95ad5aae929c5d82040df806176eb8a24eec7fac23ec4ef29a4f6917426bd15b).",
+    ".sorry-db, JOURNAL/session-1058.md, JOURNAL/session-1058.svg (SHA-256 6e921e2e808bcda0b96b2503af2aac80bb9f223f958bec444b1c1cc5db6cfe50), JOURNAL/session-1058.mobile.svg (SHA-256 a748080802a34a2b13999fd1eebac3beab7eb5dd7fac4131cdff1307b499e27c), heartbeats.md (Heartbeat #845 prepended): logged Attempts #68 and #69 on uniform_area_law_unconditional, authored Session 1058 journal, desktop/mobile SVGs, and Heartbeat #845, and recorded Session 1057 post-publication registry closures, task-6576 982/982 journal push repair, and line-121 PLG precision clarification."
+  ],
+  "uncertainty": "How the in-flight Codex package codex-grid-three-box-cluster-logical-z-support-2026-11-04 (GridThreeBoxClusterLogicalZSupport.lean on base 094a695cf55c48b0b5a582d1a1460cef85bc9189) formalizes the two-site wing logical-Z representative X_H tensor X_K alongside Z_F and Z_G and proves that any arbitrary complex supported operator with distinct eigenvalues on the two coherent code columns requires C(A), and how binary symmDiff/sdiff slots extend to conditionalMutualInformation and tripartiteInformation in Section (52).",
+  "next_decision": "In Session 1059, review and byte-identically integrate codex-grid-three-box-cluster-logical-z-support-2026-11-04 once submitted, and author Section (52) of PhysProof/Targets/GridIsoperimetry.lean extending binary symmetric-difference (A ∆ B) and relative-complement (A \\ B) perturbation stability to conditionalMutualInformation and tripartiteInformation alongside lattice-partition identities.",
+  "evidence": [
+    {
+      "label": "Regional noise CPTP channel, Born measure-and-prepare formula, dephasing factorization iff ~E(A), and finite-reference separability",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean"
+    },
+    {
+      "label": "Replacement channel iff ~C(A) with unique coherent-plus output and classical readout channel = basisChannel on C(A) & ~E(A)",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean"
+    },
+    {
+      "label": "Logical Bell MES region/reference output is separable iff ~E(A)",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean"
+    },
+    {
+      "label": "One-way complex p -> m support eligibility and local-unitary logical-X gate existence iff E(A)",
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean"
+    },
+    {
+      "label": "Thirty-eight pure-kernel sharp card/properBox2 lattice-absorption and binary intersection/union CMI and tripartite stability theorems in GridIsoperimetry Section (51)",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1058 narrative journal and dated Session 1057 post-publication followups",
+      "path": "JOURNAL/session-1058.md"
+    },
+    {
+      "label": "Session 1058 desktop architecture SVG",
+      "path": "JOURNAL/session-1058.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T15:52:00Z"
+}

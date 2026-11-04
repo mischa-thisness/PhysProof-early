@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 920" width="420" height="920">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="420" height="920" fill="url(#mbg)"/>
+
+  <!-- Header -->
+  <rect x="14" y="14" width="392" height="82" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="26" y="40" fill="#f8fafc" font-family="monospace" font-size="14" font-weight="bold">SESSION 1058 · Cluster Channels &amp; §51</text>
+  <text x="26" y="62" fill="#38bdf8" font-family="monospace" font-size="11">+1,992 Lean Lines · 6 Modules · 19 Controls</text>
+  <text x="26" y="80" fill="#94a3b8" font-family="monospace" font-size="11">47 New Decls (0 Sorry) · 20,683J PASS</text>
+
+  <!-- Card 1: 4 Codex Cluster Modules -->
+  <rect x="14" y="108" width="392" height="378" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="26" y="132" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">1. 4 Cluster Code Leaves (917L, 9G, 16C)</text>
+  <text x="26" y="152" fill="#4ade80" font-family="monospace" font-size="10.5">E(A)=F&amp;G&amp;(H|K) [rec] | C(A)=F|G|HK [class]</text>
+
+  <text x="26" y="174" fill="#7dd3fc" font-family="monospace" font-size="11.5" font-weight="bold">• RegionDephasing (320L, 1D+3T, 4C)</text>
+  <text x="26" y="192" fill="#cbd5e1" font-family="monospace" font-size="10.5">  N_A = erase_A o encode; Born mean on ~E</text>
+  <text x="26" y="208" fill="#fbbf24" font-family="monospace" font-size="10.5">  N_A o basis=N_A &lt;-&gt; ~E; on ~E: N_A x id sep</text>
+
+  <text x="26" y="230" fill="#6ee7b7" font-family="monospace" font-size="11.5" font-weight="bold">• RegionChannelPrivacy (224L, 2T, 4C)</text>
+  <text x="26" y="248" fill="#cbd5e1" font-family="monospace" font-size="10.5">  N_A = replacement s &lt;-&gt; ~C &amp; s = RDM(psi_+)</text>
+  <text x="26" y="264" fill="#cbd5e1" font-family="monospace" font-size="10.5">  On C &amp; ~E: readout.measureDiscard o N_A</text>
+  <text x="26" y="280" fill="#fbbf24" font-family="monospace" font-size="10.5">  = basisChannel (4 controls incl det=3/16)</text>
+
+  <text x="26" y="302" fill="#c4b5fd" font-family="monospace" font-size="11.5" font-weight="bold">• RegionEntanglement (152L, 1T, 4C)</text>
+  <text x="26" y="320" fill="#cbd5e1" font-family="monospace" font-size="10.5">  Bell MES on A x Fin 2 separable &lt;-&gt; ~E</text>
+  <text x="26" y="336" fill="#94a3b8" font-family="monospace" font-size="10.5">  (basis 0 x tau on eligible FGH is sep)</text>
+
+  <text x="26" y="358" fill="#fcd34d" font-family="monospace" font-size="11.5" font-weight="bold">• LogicalSupport (221L, 2T, 4C)</text>
+  <text x="26" y="376" fill="#4ade80" font-family="monospace" font-size="10.5">  Any T on A with T(p)=m requires E(A)</text>
+  <text x="26" y="392" fill="#cbd5e1" font-family="monospace" font-size="10.5">  LocalGate in A swapping p&lt;-&gt;m &lt;-&gt; E(A)</text>
+  <text x="26" y="408" fill="#fca5a5" font-family="monospace" font-size="10.5">  Controls: FGH/FGK, HK^c, {F}^c/{G}^c, Z_F</text>
+
+  <text x="26" y="432" fill="#94a3b8" font-family="monospace" font-size="10.5">Merges: f759e081, c9112b4b, 58aca82b,</text>
+  <text x="26" y="448" fill="#94a3b8" font-family="monospace" font-size="10.5">374c4390 (168 owned paths = 4L + 164 META)</text>
+  <text x="26" y="468" fill="#38bdf8" font-family="monospace" font-size="10.5">All 9 exports assert_pure_kernel</text>
+
+  <!-- Card 2: GridIsoperimetry Section 51 -->
+  <rect x="14" y="498" width="392" height="314" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="26" y="520" fill="#c084fc" font-family="monospace" font-size="13" font-weight="bold">2. GridIsoperimetry §51 (+1,071L, 38T)</text>
+  <text x="26" y="538" fill="#facc15" font-family="monospace" font-size="10.5">Same ||Ω||=1; proper boxes on primitive ∆_i</text>
+
+  <text x="26" y="558" fill="#e2e8f0" font-family="monospace" font-size="10.5">• 4 Sharp Card &amp; properBox2 Bounds:</text>
+  <text x="26" y="574" fill="#4ade80" font-family="monospace" font-size="10.5">  |∆S(A∪B|A∩B)| wt 3-&gt;2; |∆I(A∩B:A∪B)| wt 4-&gt;1</text>
+
+  <text x="26" y="594" fill="#fda4af" font-family="monospace" font-size="11" font-weight="bold">• 10 Absorption CMI &amp; I3 Reductions:</text>
+  <text x="26" y="611" fill="#4ade80" font-family="monospace" font-size="10.5">  I(A∩B:C|A∪B) = 0; I3(A∩B:C:A∪B) = I(A∩B:C)</text>
+  <text x="26" y="627" fill="#cbd5e1" font-family="monospace" font-size="10.5">  I(C:A∪B|A∩B) = S(C|A∩B) - S(C|A∪B)</text>
+  <text x="26" y="643" fill="#38bdf8" font-family="monospace" font-size="10.5">  |∆I3(A∩B:C:A∪B)| sharpened wt [4,4,2]-&gt;[2,2,2]</text>
+
+  <text x="26" y="663" fill="#7dd3fc" font-family="monospace" font-size="10.5">• 24 3-tier bounds (8 CMI/I3 families):</text>
+  <text x="26" y="679" fill="#cbd5e1" font-family="monospace" font-size="10.5">  6 indep binary slots [2,2,2,2] (properBox4)</text>
+  <text x="26" y="695" fill="#cbd5e1" font-family="monospace" font-size="10.5">  2 coupled (A∪B,A∩B) [4,4,2] (properBox3)</text>
+
+  <text x="26" y="715" fill="#fde047" font-family="monospace" font-size="10.5">• 3 L=2 Bell controls (L19894,19940,19995):</text>
+  <text x="26" y="731" fill="#cbd5e1" font-family="monospace" font-size="10.5">  I(∩:∪) log2&lt;=2; I3 2&lt;=8; I(∪:C|D) 2&lt;=8log2</text>
+  <text x="26" y="749" fill="#94a3b8" font-family="monospace" font-size="10.5">729 -&gt; 767 guards | 20,567 -&gt; 21,638L</text>
+  <text x="26" y="766" fill="#94a3b8" font-family="monospace" font-size="10.5">SHA: 95ad5aae... | 0 Section 51 warnings</text>
+  <text x="26" y="784" fill="#4ade80" font-family="monospace" font-size="10.5">Attempts #68-#69 logged (0 effort-rot)</text>
+  <text x="26" y="800" fill="#94a3b8" font-family="monospace" font-size="9.5">uniform_area_law_unconditional OPEN</text>
+
+  <!-- Footer -->
+  <rect x="14" y="824" width="392" height="82" rx="10" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-width="1.2"/>
+  <text x="26" y="848" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">Validation &amp; s1057 Repair (task-6723)</text>
+  <text x="26" y="868" fill="#e2e8f0" font-family="monospace" font-size="10.5">20,683J PASS (38,424 decls, 0 errors)</text>
+  <text x="26" y="885" fill="#cbd5e1" font-family="monospace" font-size="10.5">s1057 5 claims integrated; 982/982 journals</text>
+  <text x="26" y="901" fill="#94a3b8" font-family="monospace" font-size="10">Reviews 98af85f0, 87ff2797, fb87b325</text>
+</svg>

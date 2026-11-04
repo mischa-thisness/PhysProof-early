@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-04T14:43:11.386266+00:00",
- "lean_max_mtime": 1793800668.3019788,
- "scanned": 68062,
- "pure": 67492,
+ "generated": "2026-11-04T15:57:48.176704+00:00",
+ "lean_max_mtime": 1793806721.956849,
+ "scanned": 68200,
+ "pure": 67630,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -1016,12 +1016,16 @@
    "PhysProof.Targets.GridThreeBoxClusterGapObstruction",
    "PhysProof.Targets.GridThreeBoxClusterGround",
    "PhysProof.Targets.GridThreeBoxClusterLogicalPauli",
+   "PhysProof.Targets.GridThreeBoxClusterLogicalSupport",
    "PhysProof.Targets.GridThreeBoxClusterMarginals",
    "PhysProof.Targets.GridThreeBoxClusterMixedRecovery",
    "PhysProof.Targets.GridThreeBoxClusterPhaseLoss",
    "PhysProof.Targets.GridThreeBoxClusterReadout",
+   "PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy",
    "PhysProof.Targets.GridThreeBoxClusterRegionClassification",
    "PhysProof.Targets.GridThreeBoxClusterRegionDecoder",
+   "PhysProof.Targets.GridThreeBoxClusterRegionDephasing",
+   "PhysProof.Targets.GridThreeBoxClusterRegionEntanglement",
    "PhysProof.Targets.GridThreeBoxClusterRegionInformation",
    "PhysProof.Targets.GridThreeBoxClusterRegionReadout",
    "PhysProof.Targets.GridThreeBoxClusterRegionRecovery",
@@ -1204,7 +1208,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 68062,
+  "declarations": 68200,
   "complete": true
  },
  "impure": {
@@ -10187,7 +10191,7 @@
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 796,
+   "pure": 834,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerEntropy": {
@@ -10282,6 +10286,10 @@
    "pure": 41,
    "impure": 0
   },
+  "PhysProof.Targets.GridThreeBoxClusterLogicalSupport": {
+   "pure": 44,
+   "impure": 0
+  },
   "PhysProof.Targets.GridThreeBoxClusterMarginals": {
    "pure": 3,
    "impure": 0
@@ -10298,12 +10306,24 @@
    "pure": 44,
    "impure": 0
   },
+  "PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy": {
+   "pure": 15,
+   "impure": 0
+  },
   "PhysProof.Targets.GridThreeBoxClusterRegionClassification": {
    "pure": 24,
    "impure": 0
   },
   "PhysProof.Targets.GridThreeBoxClusterRegionDecoder": {
    "pure": 56,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridThreeBoxClusterRegionDephasing": {
+   "pure": 36,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridThreeBoxClusterRegionEntanglement": {
+   "pure": 5,
    "impure": 0
   },
   "PhysProof.Targets.GridThreeBoxClusterRegionInformation": {
@@ -11031,8 +11051,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793800720.433043,
+ "olean_max_mtime": 1793806845.998646,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "f20e59e9d0d5a483ba99823be38ac314332518c2386dc20e61ad7cfe895e6d08",
- "census_id": "f13d521d2cb984cce8de65460ce7de2cf5767d4c6a51629dfc9246a651a8df3e"
+ "binding_sha256": "cc4f6338514f2f77b551f9a72d4201175948f864b1abc4f7ef8fb14565591499",
+ "census_id": "920cc4db2702ab9267512beb43f8aa0c3a2f71f74a77712b4b6eadc62de94485"
 }

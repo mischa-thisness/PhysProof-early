@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T13:04:04.507041+00:00",
+  "generated": "2026-11-04T14:46:50.158722+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2558,11 +2558,16 @@
     "PhysProof.Targets.GridThreeBoxClusterErasure": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterGapObstruction": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterGround": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterLogicalPauli": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterMarginals": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterMixedRecovery": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterPhaseLoss": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterReadout": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterRegionClassification": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterRegionDecoder": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterRegionInformation": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterRegionReadout": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterRegionRecovery": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterTwoBody": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterWitness": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxGHZControls": "kernel-pure",
@@ -2743,9 +2748,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1189,
-    "modules": 1189,
-    "import_edges": 2439,
+    "files_scanned": 1194,
+    "modules": 1194,
+    "import_edges": 2450,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2764,14 +2769,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1106,
+      "kernel-pure": 1111,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
       "kernel-pure": 93.0,
       "compiler-trusted-direct": 0.5,
-      "compiler-trusted-transitive": 6.5
+      "compiler-trusted-transitive": 6.4
     },
     "headline_anchors": 19,
     "headline_direct": 0,

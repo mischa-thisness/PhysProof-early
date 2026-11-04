@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T07:39:57.838649",
+  "generated": "2026-11-04T08:55:09.929279",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38307,9 +38307,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 67,
-      "last_attempt": "2026-11-04T07:01:01.744350",
-      "last_attempt_notes": "[partial] direct:cluster-region-recovery-and-five-module-integration-followup: Followup to Attempt #66 recording the 5th merged Session 1057 Codex leaf GridThreeBoxClusterRegionRecovery.lean (218 lines, SHA-256 0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3, merged --no-ff -S at f1f9cded3722b3b630e12f61c526098ef4771133 from 22a1c6db2960d3b2446ee4b9a6fa041ce4318efb, source fc001af4287ec0e9facc2e94fd89d1430460905f, base 8dc19002ae89863d4513cb9e8e46e5d9bcc504d9, manifest 3947b15275d357ca77ee4745b93960e26d067c97e80581d91a6b53d2c977f4bf, 1 def + 3 theorems = 4 assert_pure_kernel guards + 4 controls) and incremental full canonical build task-6330 (20,675 jobs, exit 0; .last-build-output SHA-256 ba6b496764bfc1aa4b98db8aabb4874cf4b9f8599984c56f6490c69abdb9592b, 14,942,019 bytes; task-6330.log SHA-256 6a23c3b7d0c966b4a3ed3e713aab4c0e9278d4bba62d148089064fb00550a3fe, 15,099,933 bytes): proves threeBoxClusterRegionErasure, threeBoxClusterRegionDecoder_channel_identity, threeBoxClusterRegionDecoder_reference_recovery, and threeBoxCluster_region_correction_iff_complement_private. Total Session 1057 Lean delta: +2,050 lines across 6 Lean modules (1,182 Codex + 863 GridIsoperimetry.lean Section 50 + 5 PhysProof.lean), 54 new pure-kernel declarations (16 Codex + 38 Section 50), 23 inline controls (20 Codex + 3 Section 50).",
+      "attempts": 69,
+      "last_attempt": "2026-11-04T08:43:29.742809",
+      "last_attempt_notes": "[partial] direct:cluster-region-dephasing-privacy-entanglement-logical-support-and-section-51-inter-union-cmi: 1) Integrated 4 Codex 3-box cluster proof packages (GridThreeBoxClusterRegionDephasing.lean 320L f3d6c08a at 21f299c4 merged f759e081, GridThreeBoxClusterRegionChannelPrivacy.lean 224L e29ece29 at b2f3e942 merged c9112b4b, GridThreeBoxClusterRegionEntanglement.lean 152L 5dae1d5e at a38f147d merged 58aca82b, GridThreeBoxClusterLogicalSupport.lean 221L b93297a6 at 084bb22d merged 374c4390; 168 owned paths = 4 Lean + 164 META, 917 Lean lines, 1 public def + 8 public theorems, 16 inline controls). 2) Proved Section (51) of PhysProof/Targets/GridIsoperimetry.lean (+1,071 lines, 20,567 -> 21,638 lines, SHA-256 95ad5aae929c5d82040df806176eb8a24eec7fac23ec4ef29a4f6917426bd15b, 38 new pure-kernel theorems at L17909-18685 + 3 L=2 bellGridState controls at L19894, L19940, L19995, #checks at L20738-20786, guards at L21588-21636, 729 -> 767 guards). 3) Full canonical build task-6723 (20,683 jobs, exit 0, .last-build-output SHA-256 d74878ce..., metadata SHA-256 6c7f196e..., source fingerprint 42ece5ab... across 1,202 input blobs, 0 errors in 38,424 declarations, 85 inherited warnings in GridIsoperimetry.lean with 0 in Section 51, 4 Copyright too short header warnings at 1:1 on the 4 new leaves, 1 inherited warning in PhysProof.lean:1660:100 out of 17,646 raw warning lines); conditional-form 24/4 (0 new), axiom-discharge 54/104 (0 new), exfalso 1 low/0 high (0 new), test-session exit 0. uniform_area_law_unconditional at GridAreaLaw.lean:60 remains open.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38875,6 +38875,23 @@
           "timestamp": "2026-11-04T07:01:01.744350",
           "lines_written": 2050,
           "key_error": "0 errors across both full canonical builds task-6241 (20,673 jobs) and task-6330 (20,675 jobs)"
+        },
+        {
+          "session": 1058,
+          "strategy": "Session 1058 integration of 4 Codex 3-box cluster proof packages (GridThreeBoxClusterRegionDephasing.lean 320L f3d6c08a at 21f299c4 merged f759e081, GridThreeBoxClusterRegionChannelPrivacy.lean 224L e29ece29 at b2f3e942 merged c9112b4b, GridThreeBoxClusterRegionEntanglement.lean 152L 5dae1d5e at a38f147d merged 58aca82b, GridThreeBoxClusterLogicalSupport.lean 221L b93297a6 at 084bb22d merged 374c4390; 168 owned paths = 4 Lean + 164 META, 917 Lean lines, 1 public def + 8 public theorems, 16 inline controls) and authoring of Section (51) of PhysProof/Targets/GridIsoperimetry.lean (+1,071 lines, 20,567 -> 21,638 lines, SHA-256 95ad5aae929c5d82040df806176eb8a24eec7fac23ec4ef29a4f6917426bd15b, 38 new pure-kernel theorems at L17909-18685 + 3 L=2 bellGridState controls at L19894, L19940, L19995, 729 -> 767 guards)",
+          "result": "partial",
+          "reason": "Full canonical build task-6723 (20,683 jobs, exit 0, .last-build-output SHA-256 d74878ce..., metadata SHA-256 6c7f196e..., source fingerprint 42ece5ab... across 1,202 input blobs, 0 errors in 38,424 declarations, 85 inherited warnings in GridIsoperimetry.lean with 0 in Section 51, 4 Copyright too short header warnings at 1:1 on the 4 new leaves, 1 inherited warning in PhysProof.lean:1660:100 out of 17,646 raw warning lines); conditional-form 24/4 (0 new), axiom-discharge 54/104 (0 new), exfalso 1 low/0 high (0 new), test-session exit 0. uniform_area_law_unconditional at GridAreaLaw.lean:60 remains open.",
+          "timestamp": "2026-11-04T08:42:53.684506",
+          "lines_written": 1992
+        },
+        {
+          "session": 1058,
+          "strategy": "direct:cluster-region-dephasing-privacy-entanglement-logical-support-and-section-51-inter-union-cmi",
+          "result": "partial",
+          "reason": "1) Integrated 4 Codex 3-box cluster proof packages (GridThreeBoxClusterRegionDephasing.lean 320L f3d6c08a at 21f299c4 merged f759e081, GridThreeBoxClusterRegionChannelPrivacy.lean 224L e29ece29 at b2f3e942 merged c9112b4b, GridThreeBoxClusterRegionEntanglement.lean 152L 5dae1d5e at a38f147d merged 58aca82b, GridThreeBoxClusterLogicalSupport.lean 221L b93297a6 at 084bb22d merged 374c4390; 168 owned paths = 4 Lean + 164 META, 917 Lean lines, 1 public def + 8 public theorems, 16 inline controls). 2) Proved Section (51) of PhysProof/Targets/GridIsoperimetry.lean (+1,071 lines, 20,567 -> 21,638 lines, SHA-256 95ad5aae929c5d82040df806176eb8a24eec7fac23ec4ef29a4f6917426bd15b, 38 new pure-kernel theorems at L17909-18685 + 3 L=2 bellGridState controls at L19894, L19940, L19995, #checks at L20738-20786, guards at L21588-21636, 729 -> 767 guards). 3) Full canonical build task-6723 (20,683 jobs, exit 0, .last-build-output SHA-256 d74878ce..., metadata SHA-256 6c7f196e..., source fingerprint 42ece5ab... across 1,202 input blobs, 0 errors in 38,424 declarations, 85 inherited warnings in GridIsoperimetry.lean with 0 in Section 51, 4 Copyright too short header warnings at 1:1 on the 4 new leaves, 1 inherited warning in PhysProof.lean:1660:100 out of 17,646 raw warning lines); conditional-form 24/4 (0 new), axiom-discharge 54/104 (0 new), exfalso 1 low/0 high (0 new), test-session exit 0. uniform_area_law_unconditional at GridAreaLaw.lean:60 remains open.",
+          "timestamp": "2026-11-04T08:43:29.742809",
+          "lines_written": 1992,
+          "key_error": "task-6706 targeted build (18,372 jobs, exit 0, 5c1a0857...) had 5 longLine warnings in Section 51 (lines 18017, 18024, 18027, 18057, 18129); wrapped those 5 lines in 95ad5aae... before full canonical build task-6723 (20,683 jobs, exit 0, 0 Section 51 warnings)"
         }
       ],
       "proof_kind": "open",
