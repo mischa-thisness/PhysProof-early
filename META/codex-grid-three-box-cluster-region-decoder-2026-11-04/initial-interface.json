@@ -1,0 +1,24 @@
+{
+  "source_sha256": "fac478152dba55794c14c74492b9bf136c1ce43359fb20637f6d6c8e635d2373",
+  "exports": [
+    {
+      "name": "threeBoxClusterRegionDecoder",
+      "header": " (A : Finset (Vertex 3))\n    (hA : (1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)) :\n    CPTPMap (RegionConfiguration 2 A) (Fin 2) "
+    },
+    {
+      "name": "threeBoxClusterRegionDecoder_recovers",
+      "header": " (A : Finset (Vertex 3))\n    (hA : (1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A))\n    (\u03c8 : Ket (Fin 2)) :\n    threeBoxClusterRegionDecoder A hA\n      (reducedMState (threeBoxClusterLogicalState \u03c8) (threeBoxClusterLogicalState_norm \u03c8) A) =\n      MState.pure \u03c8 "
+    },
+    {
+      "name": "threeBoxCluster_region_decoder_exists_iff",
+      "header": " (A : Finset (Vertex 3)) :\n    (\u2203 D : CPTPMap (RegionConfiguration 2 A) (Fin 2), \u2200 \u03c8 : Ket (Fin 2),\n      D (reducedMState (threeBoxClusterLogicalState \u03c8)\n        (threeBoxClusterLogicalState_norm \u03c8) A) = MState.pure \u03c8) \u2194\n    (1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A) "
+    }
+  ],
+  "controls": [
+    " :\n    threeBoxClusterRegionDecoder SH (by decide)\n      (reducedMState (threeBoxClusterLogicalState (phaseKet Complex.I (by simp)))\n        (threeBoxClusterLogicalState_norm _) SH) = MState.pure (phaseKet Complex.I (by simp)) \u2227\n    threeBoxClusterRegionDecoder SK (by decide)\n      (reducedMState (threeBoxClusterLogicalState (phaseKet Complex.I (by simp)))\n        (threeBoxClusterLogicalState_norm _) SK) = MState.pure (phaseKet Complex.I (by simp)) ",
+    " : \u2203 D : CPTPMap\n    (RegionConfiguration 2 ({(1, 2), (1, 1), (0, 0), (2, 2)} : Finset (Vertex 3))) (Fin 2),\n    \u2200 \u03c8 : Ket (Fin 2), D (reducedMState (threeBoxClusterLogicalState \u03c8)\n      (threeBoxClusterLogicalState_norm \u03c8) {(1, 2), (1, 1), (0, 0), (2, 2)}) = MState.pure \u03c8 ",
+    " :\n    binarySuccess\n      (reducedMState threeBoxClusterCoherentPlus threeBoxClusterCoherent_norm_orthogonal.1\n        ({(1, 2)} : Finset (Vertex 3)))\n      (reducedMState threeBoxClusterCoherentMinus threeBoxClusterCoherent_norm_orthogonal.2.1\n        ({(1, 2)} : Finset (Vertex 3))) threeBoxClusterCoherentReadout = 1 \u2227\n    \u00ac \u2203 D : CPTPMap (RegionConfiguration 2 ({(1, 2)} : Finset (Vertex 3))) (Fin 2),\n      \u2200 \u03c8 : Ket (Fin 2), D (reducedMState (threeBoxClusterLogicalState \u03c8)\n        (threeBoxClusterLogicalState_norm \u03c8) {(1, 2)}) = MState.pure \u03c8 ",
+    " :\n    (\u00ac \u2203 D : CPTPMap (RegionConfiguration 2 (\u2205 : Finset (Vertex 3))) (Fin 2),\n      \u2200 \u03c8 : Ket (Fin 2), D (reducedMState (threeBoxClusterLogicalState \u03c8)\n        (threeBoxClusterLogicalState_norm \u03c8) \u2205) = MState.pure \u03c8) \u2227\n    (\u2203 D : CPTPMap (RegionConfiguration 2 (Finset.univ : Finset (Vertex 3))) (Fin 2),\n      \u2200 \u03c8 : Ket (Fin 2), D (reducedMState (threeBoxClusterLogicalState \u03c8)\n        (threeBoxClusterLogicalState_norm \u03c8) Finset.univ) = MState.pure \u03c8) "
+  ],
+  "statement_check": "One actual CPTP map before every unknown logical Ket; exact geometric criterion E. Restriction and mirror derive actual reductions, necessity uses true logical plus/minus whose encodings are \u03a9/\u039e. No mixed/reference claim. Controls inhabit both branches, spectator superset, classical-vs-quantum distinction and empty/full."
+}

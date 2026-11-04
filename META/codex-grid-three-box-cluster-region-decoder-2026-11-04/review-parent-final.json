@@ -1,0 +1,66 @@
+{
+  "reviewed_utc": "2026-11-04T12:40:42.908406+00:00",
+  "task": "codex-grid-three-box-cluster-region-decoder-2026-11-04",
+  "source_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+  "parent_full_source_and_all_adjacent_deltas_read": true,
+  "source_scope_review": "Actual marginal restriction and H/K coefficient Gram transport reuse the decoder; one D chosen before every logical Ket; encoded logical plus/minus necessity, not only basis labels.",
+  "controls": 4,
+  "public_headers": [
+    {
+      "name": "threeBoxClusterRegionDecoder",
+      "byte_identical": true
+    },
+    {
+      "name": "threeBoxClusterRegionDecoder_recovers",
+      "byte_identical": true
+    },
+    {
+      "name": "threeBoxCluster_region_decoder_exists_iff",
+      "byte_identical": true
+    }
+  ],
+  "pins_exact": 40,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "fac478152dba55794c14c74492b9bf136c1ce43359fb20637f6d6c8e635d2373",
+      "raw_sha256": "7683e65109bc0e10e5cc108fef74f5ec3037f48d47de382c3df639a0a9e785ca"
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "source_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "raw_sha256": "f5edea4a3315de729dc45f049bcd1236a0c545cc0026dc1813981dcaf8c67543"
+    }
+  ],
+  "axiom_reports": [
+    {
+      "name": "threeBoxClusterRegionDecoder",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "threeBoxClusterRegionDecoder_recovers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "threeBoxCluster_region_decoder_exists_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "own_final_diagnostics": [],
+  "grade": "Parent independent source/delta and retained author targeted build evidence review, not independent clean replay or external kernel acceptance.",
+  "findings": []
+}

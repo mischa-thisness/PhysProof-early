@@ -1,0 +1,26 @@
+{
+  "base": "bbee0b057fc0bbc5f0deca21356676758751678b",
+  "source_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+  "public_headers_and_control_headers_equal_modulo_whitespace": true,
+  "four_control_blocks_byte_identical": true,
+  "public_proof_delta": "Only recovers changes deprecated dif_pos/dif_neg to current dite_eq_left/dite_eq_right. The constructor and iff proof bodies are unchanged.",
+  "private_delta": "Removed orientation-changing eq_comm in basis indicator simp; coefficient identity adds rfl; concrete coefficient factors replace underdetermined field notation; unused simp arguments removed.",
+  "doc_delta": "Shortened long iff doc line without changing scope.",
+  "protected_inputs": [
+    {
+      "path": "PhysProof.lean",
+      "sha256": "5dde6cd32e4aeaa27ffa9e693b91314e2164b3645017619060bc222db02791ee"
+    },
+    {
+      "path": ".sorry-db",
+      "sha256": "3286733a03eeabbb977d012564e40864b5d0f0e09d400cd3cce9e86acb8bef54"
+    },
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f"
+    }
+  ],
+  "protected_and_dependency_mismatches": [],
+  "new_admission_or_budget_override": false,
+  "root_or_imported_source_edit": false
+}
