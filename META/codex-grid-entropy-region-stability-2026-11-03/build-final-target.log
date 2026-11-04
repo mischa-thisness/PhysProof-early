@@ -1,0 +1,31 @@
+ℹ [18347/18348] Built PhysProof.Physics.Quantum.GridEntropyRegionStability (3.3s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/PhysProof/Physics/Quantum/GridEntropyRegionStability.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropyRegionStability.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropyRegionStability.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/build/ir/PhysProof/Physics/Quantum/GridEntropyRegionStability.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03/.lake/build/ir/PhysProof/Physics/Quantum/GridEntropyRegionStability.setup.json --json
+info: PhysProof/Physics/Quantum/GridEntropyRegionStability.lean:168:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_region_sub_le {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A A' B : Finset (Vertex L)) :
+  |vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B - (vonNeumannEntropy Ω (A' ∪ B) - vonNeumannEntropy Ω B)| ≤
+    vonNeumannEntropy Ω (A ∆ A' \ B)
+info: PhysProof/Physics/Quantum/GridEntropyRegionStability.lean:169:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_region_sub_le_card {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A A' B : Finset (Vertex L)) :
+  |vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B - (vonNeumannEntropy Ω (A' ∪ B) - vonNeumannEntropy Ω B)| ≤
+    ↑(A ∆ A' \ B).card * Real.log ↑q
+info: PhysProof/Physics/Quantum/GridEntropyRegionStability.lean:170:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_mutual_region_sub_le {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A A' B : Finset (Vertex L)) :
+  |vonNeumannEntropy Ω A + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A ∪ B) -
+        (vonNeumannEntropy Ω A' + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A' ∪ B))| ≤
+    vonNeumannEntropy Ω (A ∆ A') + vonNeumannEntropy Ω (A ∆ A' \ B)
+info: PhysProof/Physics/Quantum/GridEntropyRegionStability.lean:171:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_mutual_region_sub_le_card {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A A' B : Finset (Vertex L)) :
+  |vonNeumannEntropy Ω A + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A ∪ B) -
+        (vonNeumannEntropy Ω A' + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A' ∪ B))| ≤
+    2 * ↑(A ∆ A').card * Real.log ↑q
+info: PhysProof/Physics/Quantum/GridEntropyRegionStability.lean:176:0: 'PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_region_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridEntropyRegionStability.lean:177:0: 'PhysProof.GridQuantumState.abs_vonNeumannEntropy_mutual_region_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridEntropyRegionStability.lean:178:0: 'PhysProof.GridQuantumState.abs_vonNeumannEntropy_mutual_region_sub_le_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18348/18348] Ran PhysProof.Physics.Quantum.GridEntropyRegionStability:irArts
+Build completed successfully (18348 jobs).
