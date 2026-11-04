@@ -1,0 +1,297 @@
+{
+  "reviewer": "Codex /root/half_cut",
+  "observed_utc": "2026-11-04T15:14:42.518173+00:00",
+  "verdict": "PASS; no actionable findings",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04",
+  "base": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+  "source": {
+    "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+    "sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45",
+    "bytes": 10669,
+    "lines": 221,
+    "initial_current_attempt1_identical": true,
+    "delta": "None. Both complete public declarations/proofs and all four complete controls are byte-identical because the entire source is unchanged."
+  },
+  "full_source_review": {
+    "initial_receipt": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/half-cut-logical-support-initial-review.json",
+    "initial_receipt_sha256": "711a3e5437f1b7c13e94f423fe32717cfc9f94585751b99d8973dc453a9d818c",
+    "coverage": "Read all 221 lines including every helper, public proof, control, check, guard and explicit axiom report. Read actual coefficient-matrix, cross-zero, norm, support extension and full-gate dependency APIs.",
+    "findings": [],
+    "mathematics": [
+      "The one-way theorem genuinely needs only arbitrary complex SupportedOn T A and actual T p=m. coefficientMatrix_liftLocal gives a*Kp=Km. Off E, the earned Kp*Km-adjoint zero implies rho_m=0 by selective first-factor substitution, contradicted by trace=norm(m)^2=1.",
+      "The full K-side X tensor X tensor Z uses all eight local configurations, actual reindexing, and four actual occupied branches. Exterior gluing is earned; no global512 configuration enumeration or sparse-as-unitary substitution.",
+      "The exact existence iff has real H/K full unitary witnesses exchanging both columns; necessity uses actual support monotonicity. No assumed Hermiticity, reverse action or cardinality premise contaminates the first theorem.",
+      "Four controls cover both attained triples, seven-site H/K complement, both eight-site F/G complements, and genuine singleton Z. Scope does not claim elementary gate arity/depth or generic quantum code distance."
+    ]
+  },
+  "validation": {
+    "grade": "Independent source/API review plus observed author targeted seeded incremental compilation, not independent clean replay, integration or publication",
+    "attempts": [
+      {
+        "attempt": 1,
+        "receipt_sha256": "150d6a514d6a651d1503558696d6a93094596be36dca7befcb3b4727d7e995e3",
+        "snapshot_sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45",
+        "raw_sha256": "55e0d736428c101514a38aafbc33bc7674e5350bc3ce42f3a4db0beeb92457ac",
+        "raw_bytes": 2429515,
+        "wrapper_sha256": "55e0d736428c101514a38aafbc33bc7674e5350bc3ce42f3a4db0beeb92457ac",
+        "receipt_exit": 0,
+        "author_exit": 0,
+        "wrapper_exit": 0
+      }
+    ],
+    "attempt_exits": [
+      0
+    ],
+    "own_source_compiler_invocation_observed": true,
+    "jobs": 18430,
+    "own_seconds": 5.0,
+    "checks": 2,
+    "guards": 2,
+    "complete_axiom_reports": {
+      "threeBoxClusterLogicalX_support_eligible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "threeBoxClusterLogicalXGate_exists_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "controls": 4,
+    "own_diagnostics": [],
+    "budget": "ordinary lakefile maxHeartbeats500000; no source or runner override",
+    "no_failed_attempts_or_synthetic_delta": true
+  },
+  "pins": [
+    {
+      "kind": "manuals",
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "matches": true
+    },
+    {
+      "kind": "manuals",
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "unchanged_vs_previous_full_reading": true,
+      "actual_sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+      "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "actual_sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "actual_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef",
+      "actual_sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "actual_sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "actual_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "actual_sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "actual_sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+      "actual_sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9",
+      "actual_sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "actual_sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "actual_sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e",
+      "actual_sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "actual_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "matches": true
+    },
+    {
+      "kind": "dependencies",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "actual_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "matches": true
+    }
+  ],
+  "protected_exact_base": [
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "equal_base": true
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sha256": "f616b874e78d1f1bc7d5b1612b30aa1ec280fafdcff0a88ef59e1a7b8eae07fc",
+      "equal_base": true
+    },
+    {
+      "path": "PhysProof.lean",
+      "sha256": "5eebdbf5bb8d7ad3c6412c7a9f2dfe817f30489abbd814ef5243318bcee202a4",
+      "equal_base": true
+    },
+    {
+      "path": ".sorry-db",
+      "sha256": "fdf5c11560bbcfee29c7d9d185cd11183ed300fe5a08be5a64762b1314af1580",
+      "equal_base": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "equal_base": true
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "equal_base": true
+    }
+  ],
+  "cache": "Read private-cache/setup receipt; observed nonsymlink private .lake and distinct representative PhaseLoss.olean inode from seed. Seeded cache is not clean replay.",
+  "actions": "No reviewer repository edits, builds, mailbox or registry actions; only private receipts and immutable private source snapshot."
+}

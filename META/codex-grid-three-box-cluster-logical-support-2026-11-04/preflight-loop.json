@@ -1,0 +1,154 @@
+{
+  "reviewer": "codex /root/loop_review",
+  "kind": "read-only source/API mathematical feasibility; not implemented or compiled",
+  "captured_at_utc": "2026-11-04T15:08:35.345720+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-entanglement-2026-11-04",
+  "head": "a38f147dd1ce335c7e761a9e9ee01879515f0bd8",
+  "decision": "PASS as a bounded two-export proposal; parent owns any claim and author choice",
+  "proposed_leaf": "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+  "imports": [
+    "PhysProof.Targets.GridThreeBoxClusterLogicalPauli",
+    "PhysProof.Targets.GridThreeBoxClusterPhaseLoss"
+  ],
+  "sites": {
+    "F": [
+      1,
+      2
+    ],
+    "G": [
+      1,
+      1
+    ],
+    "H": [
+      0,
+      1
+    ],
+    "K": [
+      0,
+      0
+    ]
+  },
+  "criterion": "F \u2208 A \u2227 G \u2208 A \u2227 (H \u2208 A \u2228 K \u2208 A)",
+  "public_scope": [
+    {
+      "name_provisional": "threeBoxClusterLogicalX_supported_criterion",
+      "statement": "For every complex Operator T and region A, SupportedOn T A and asMap T coherentPlus = coherentMinus imply E(A). No Hermitian, unitary, reverse-action, cardinality or normalization premise is added."
+    },
+    {
+      "name_provisional": "threeBoxClusterLogicalX_localGate_exists_iff",
+      "statement": "(\u2203 g : LocalGate 3 2, g.support \u2286 A \u2227 g.apply coherentPlus = coherentMinus \u2227 g.apply coherentMinus = coherentPlus) \u2194 E(A). One gate serves both inputs. Its support need only be contained in A."
+    }
+  ],
+  "necessity": [
+    "Unpack SupportedOn as a regional matrix a with T=liftLocal A a.",
+    "Apply coefficientMatrix to T p=m and use public coefficientMatrix_liftLocal to obtain a*Kp=Km.",
+    "Assume not E(A). Public PhaseLoss cross-zero iff gives Kp*Km.conjTranspose=0 (the first ordered cross matrix).",
+    "Compute reducedDensity m A = Km*Km\u1d34 = (a*Kp)*Km\u1d34 = a*(Kp*Km\u1d34)=0.",
+    "Contradict reducedDensity_trace_re m A and threeBoxClusterCoherent_norm_orthogonal.2.1.",
+    "This is stronger and shorter than the valid original \u03a9/\u039e reconstruction route; no polarized trace helper is necessary."
+  ],
+  "sufficiency": [
+    "H case: reuse existing public full eight-dimensional threeBoxClusterLogicalXGate and specialize threeBoxClusterLogicalPauli_action at (1,0) and (0,1).",
+    "K case: private S={F,G,K}; coordinates x=(xF,(xG,xK)); actual local matrix is reindexUnitary coordinates of Qubit.X \u2297 (Qubit.X \u2297 Qubit.Z). Prove unitarity by existing Kronecker unitary construction.",
+    "The four occupied local columns are 000,001,110,111; permutation of branch indices is [2,3,0,1], signs [1,-1,1,-1]. Check all eight local output configurations per occupied column by finite local cases, never enumerate 512 global configurations.",
+    "Exterior agreement holds because the branch permutation changes F/G and leaves H/K plus all spectators unchanged; the K-local gate therefore preserves its actual exterior H.",
+    "Use existing basis_action pattern plus coherent p=r(b0+b1), m=r(b2-b3) expansion to prove both exchanges. The gate remains defined and unitary on all eight local configurations, including four unused ones.",
+    "For arbitrary A satisfying E, choose H or K gate and prove its concrete triple support is contained in A."
+  ],
+  "controls_recommended": [
+    "Both FGH and FGK attained by full local unitary exchange.",
+    "A wrong triple such as {F,H,K}, or an eight-site complement of F, admits no one-way supported transition.",
+    "Singleton F still implements logical Z, preventing a generic code-distance-three interpretation.",
+    "Omitting the Z phase gives the wrong Bell sign, reusing or adapting the existing no-Z control; identity does not exchange the normalized orthogonal code columns."
+  ],
+  "pitfalls": [
+    "SupportedOn is an upper-bound certificate; do not describe arbitrary A as minimal support.",
+    "LocalGate.support \u2286 A avoids requiring an unnecessary unitary padding construction.",
+    "The sparse E20+E02-E31-E13 observable also exchanges the occupied code columns but is zero on four unused local configurations; it is not a substitute for a claimed full local unitary.",
+    "Cardinality at least three alone is not sufficient: E specifies the actual sites.",
+    "This is a fixed code/operator support classification, not circuit depth, elementary interaction arity, generic distance/QEC, recovery or an area-law result."
+  ],
+  "duplicate_search": "Bounded search over Quantum physics and cluster target leaves found existing card>=3 lower bound and exact cross-zero/RDM classifications, but no exact logical-X supported-action or gate-existence E iff theorem.",
+  "implementation_risk": "Default-budget feasibility only, not a compile prediction. K coordinate proof should resemble existing bounded 8-local-configuration proof; no global enumeration or new mathematical assumption is needed.",
+  "original_route_checked": {
+    "theorem": "threeBoxCluster_reducedDensity_ne_iff",
+    "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+    "line": 126,
+    "finding": "Both-exchange reconstruction gives original \u03a9 and \u039e opposite eigenvalues; their equal regional density outside E would contradict equal arbitrary-complex supported expectations. Sound but unnecessary for the shorter one-way route."
+  },
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+      "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "bytes": 11292,
+      "lines": 235
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "bytes": 13289,
+      "lines": 262
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef",
+      "bytes": 11698,
+      "lines": 230
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "bytes": 11157,
+      "lines": 242
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "bytes": 14177,
+      "lines": 279
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "bytes": 7031,
+      "lines": 140
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+      "bytes": 5467,
+      "lines": 129
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9",
+      "bytes": 5656,
+      "lines": 127
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "bytes": 7533,
+      "lines": 162
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "bytes": 3638,
+      "lines": 80
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "bytes": 4531,
+      "lines": 115
+    }
+  ],
+  "activity_limits": {
+    "repository_writes": false,
+    "builds_or_tests": false,
+    "mailbox_or_registry": false,
+    "network": false,
+    "private_receipt_only": true
+  }
+}

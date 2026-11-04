@@ -1,0 +1,120 @@
+{
+  "author": "Codex /root/maximal_cut",
+  "observed_utc": "2026-11-04T15:04:57.674127+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-entanglement-2026-11-04",
+  "head_observed": "a38f147dd1ce335c7e761a9e9ee01879515f0bd8",
+  "grade": "Bounded read-only source/math/API proposal; no implementation or compiler validation.",
+  "verdict": "Substantive and feasible; no duplicate exact support theorem found.",
+  "duplicate_check": "Full LogicalPauli235line source inspected. Existing public lower_bound169 uses only card<=2 supported-energy theorem; its private helpers do not classify arbitrary supports. Bounded Physics/Targets search found no other logical-X existence/exact-support declaration.",
+  "criterion": "E(A) := F in A and G in A and (H in A or K in A), F=12,G=11,H=01,K=00.",
+  "proposed_leaf": "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+  "minimal_imports": [
+    "PhysProof.Targets.GridThreeBoxClusterLogicalPauli",
+    "PhysProof.Targets.GridThreeBoxClusterPhaseLoss"
+  ],
+  "proposed_exports": [
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterLogicalX_support_eligible",
+      "signature": "{T : Operator 3 2} {A : Finset (Vertex 3)} (hT : SupportedOn T A) (hp : asMap T threeBoxClusterCoherentPlus = threeBoxClusterCoherentMinus) : E(A)",
+      "strength": "Only one exact transition is needed; arbitrary complex operator, no reverse action, Hermiticity, unitarity, norm, or cardinality premise."
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterLogicalXGate_exists_iff",
+      "signature": "(A : Finset (Vertex 3)) : (exists g : LocalGate 3 2, g.support subset A and g.apply coherentPlus = coherentMinus and g.apply coherentMinus = coherentPlus) iff E(A)",
+      "strength": "Actually attained by a full8D local unitary on FGH or FGK. Containment is an honest support certificate; no claim that a gate must have declared support exactly A."
+    }
+  ],
+  "necessity_route": {
+    "credit": "Short direct coefficient-matrix route independently proposed by loop_review and checked against actual public APIs by maximal_cut.",
+    "steps": [
+      "Unpack SupportedOn T A into a local matrix a and T=liftLocal A a.",
+      "Apply coefficientMatrix at A to hp. Public coefficientMatrix_liftLocal gives a*Kp=Km.",
+      "Assuming notE, public PhaseLoss.cross_reducedDensity_zero_iff gives Kp*Km.conjTranspose=0.",
+      "Use a calc that rewrites only the left factor: rho_m=Km*Km.conjTranspose=(a*Kp)*Km.conjTranspose=a*(Kp*Km.conjTranspose)=0.",
+      "Public reducedDensity_trace_re and coherentMinus norm1 contradict zero trace."
+    ],
+    "anchors": [
+      "GridLocalAction.lean:35",
+      "GridThreeBoxClusterPhaseLoss.lean:188",
+      "GridState.lean:102",
+      "GridEntropy.lean:45",
+      "GridThreeBoxClusterCoherentPair.lean:126"
+    ]
+  },
+  "alternative_two_way_route": "Using both exchange actions, reconstruct originalOmega/Xi as r(p+m),r(p-m), yielding eigenvalues+1/-1. Original RegionClassification126 gives equal RDM offE; public LocalExpectations29 yields equal arbitrary-complex supported expectations, contradict1=-1. This also works without copying any private polarized helper, but is weaker/longer than the one-way coefficient proof.",
+  "attainment_route": [
+    "For H in A, reuse public threeBoxClusterLogicalXGate and threeBoxClusterLogicalPauli_action specialized to (1,0)/(0,1). Its support FGH lies in A.",
+    "For K in A, earn a private full8D X tensor X tensor Z unitary on FGK by direct coordinate reindexing, adapting attributed LogicalPauli35-100 finite column/gluing proof. Existing fullH helper names are private, so do not call them from the new leaf.",
+    "Actual branches obey c_i(K)=c_i(H) for every i:Fin4. The K Pauli maps c0->c2 positively,c1->c3 negatively,c2->c0 positively,c3->c1 negatively, with exterior unchanged because only F/G change.",
+    "Actual coherent expansions p=r(b0+b1),m=r(b2-b3) then give both exchanges and all-complex span action. Only8local configurations and4occupied columns; no512configuration enumeration.",
+    "For necessity of gate existence, T=liftLocal g.support g.unitary.val is SupportedOn g.support, enlarged to A via public SupportedOn.mono54; then apply the one-way theorem."
+  ],
+  "smaller_alternative": "If parent wants only arbitrary-operator existence, private sparse E20+E02-E31-E13 on FGK also attains exchange with less unitary plumbing. It is zero on four unused local patterns and MUST NOT be called full Pauli or unitary. Full LocalGate witness is preferred for the stated task.",
+  "controls": [
+    "Both explicit minimal supports FGH and FGK attain exchange.",
+    "Seven-site complement of H/K cannot even map p to m despite containing F/G and five spectators.",
+    "Each eight-site complement of F or G cannot map p to m despite large cardinality.",
+    "Existing singleton Z_F still acts nontrivially; no code-distance-three interpretation."
+  ],
+  "pitfalls": [
+    "Actual full X_F X_G Z_H and X_F X_G Z_K agree on this code span, not as global operators.",
+    "SupportedOn containment differs from elementary gate arity or circuit depth.",
+    "Do not label exact supported-operator classification generic code distance or quantum error-correction theorem.",
+    "The public necessity can be one-way, but the attained witness should genuinely exchange both columns.",
+    "Use selective first-factor matrix rewriting to avoid rewriting both Km occurrences and obscuring the known cross-zero identity."
+  ],
+  "source_pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+      "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e"
+    }
+  ],
+  "remaining_obligation": "Earn the mirrored K-side full local gate columns and exterior gluing. No mathematical blocker; tactic/compile feasibility is not yet validated.",
+  "actions": "Read-only repository source/search/hash; private proposal only. No builds, source edits, claims, mailbox or registry."
+}
