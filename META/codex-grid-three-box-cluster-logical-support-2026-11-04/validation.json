@@ -1,0 +1,75 @@
+{
+  "source": "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+  "source_sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45",
+  "line_count": 221,
+  "public_definitions": 0,
+  "public_theorems": 2,
+  "controls": 4,
+  "exports": [
+    {
+      "name": "threeBoxClusterLogicalX_support_eligible",
+      "line": 136,
+      "kind": "theorem",
+      "header_sha256": "6f9154ea339d2626b26f4700cc0e14d4a18be034688c56d27a8d57d1ddc2d40b",
+      "complete_declaration_initial_final_byte_identical": true,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterLogicalXGate_exists_iff",
+      "line": 159,
+      "kind": "theorem",
+      "header_sha256": "04244dfbb65ac470e74f879e517965ee4da7626ca10de3f04939757bf66f939d",
+      "complete_declaration_initial_final_byte_identical": true,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "source_sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45",
+      "raw_sha256": "55e0d736428c101514a38aafbc33bc7674e5350bc3ce42f3a4db0beeb92457ac",
+      "raw_bytes": 2429515,
+      "actual_own_compiler_invocation": true,
+      "jobs": 18430,
+      "own_time": "5.0s",
+      "owned_diagnostics": [],
+      "axiom_reports": {
+        "threeBoxClusterLogicalX_support_eligible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "threeBoxClusterLogicalXGate_exists_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "grade": "Whole-package clean PASS; first attempt, no failed attempt or source delta."
+    }
+  ],
+  "exit_sequence": [
+    0
+  ],
+  "final": {
+    "checks": 2,
+    "guards": 2,
+    "explicit_axiom_reports": 2,
+    "owned_errors": 0,
+    "owned_warnings": 0
+  },
+  "pins": {
+    "manuals": 12,
+    "dependencies": 14,
+    "protected_fresh_base_inputs": 6,
+    "all_unchanged": true
+  },
+  "new_admissions_or_axioms": false,
+  "budget_overrides": false,
+  "grade": "Author targeted private-seeded incremental build plus independent source/log review; not independent clean replay, external kernel replay, integration or publication."
+}

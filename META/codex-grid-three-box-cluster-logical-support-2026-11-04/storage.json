@@ -1,0 +1,27 @@
+{
+  "lossless_artifacts": [
+    {
+      "raw_name": "build-attempt-1.log",
+      "gzip_name": "build-attempt-1.log.gz",
+      "raw_sha256": "55e0d736428c101514a38aafbc33bc7674e5350bc3ce42f3a4db0beeb92457ac",
+      "raw_bytes": 2429515,
+      "gzip_sha256": "c0bc88c5378d57a61dcc2325ec4323766c49d9fb0f1e3f93888ee090213a4662",
+      "gzip_bytes": 224020,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "raw_name": "wrapper-attempt-1.log",
+      "gzip_name": "wrapper-attempt-1.log.gz",
+      "raw_sha256": "55e0d736428c101514a38aafbc33bc7674e5350bc3ce42f3a4db0beeb92457ac",
+      "raw_bytes": 2429515,
+      "gzip_sha256": "c0bc88c5378d57a61dcc2325ec4323766c49d9fb0f1e3f93888ee090213a4662",
+      "gzip_bytes": 224020,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    }
+  ],
+  "plain_logs_retained_until_review": true,
+  "excerpts": "Own-target human-readable excerpt strips trailing whitespace; full raw bytes are retained losslessly.",
+  "final_storage": "Plain raw streams removed only after all three final reviews and exact gzip roundtrip checks. Snapshots, sidecars and readable excerpt remain."
+}
