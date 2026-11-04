@@ -1,0 +1,68 @@
+{
+  "initial_sha256": "6e41e6ee4b3b065df8f9ab51de9121b689da801a49988015f7e05d8a3651ff17",
+  "final_sha256": "ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29",
+  "source_lines_initial_final": [
+    140,
+    140
+  ],
+  "public_declarations": [
+    {
+      "name": "diagonal_uniqueGround_eq_phase_productGround",
+      "line": 61,
+      "header": "theorem diagonal_uniqueGround_eq_phase_productGround\n    (d : Configuration L q \u2192 \u2102) {\u03a9 : State L q} {E\u2080 : \u211d}\n    (hground : UniqueGround (Matrix.diagonal d) \u03a9 E\u2080) :\n    \u2203 c : Configuration L q, \u2203 \u03b8 : \u211d, \u03a9 = phase \u03b8 \u2022 productGround c",
+      "declaration": "theorem diagonal_uniqueGround_eq_phase_productGround\n    (d : Configuration L q \u2192 \u2102) {\u03a9 : State L q} {E\u2080 : \u211d}\n    (hground : UniqueGround (Matrix.diagonal d) \u03a9 E\u2080) :\n    \u2203 c : Configuration L q, \u2203 \u03b8 : \u211d, \u03a9 = phase \u03b8 \u2022 productGround c := by\n  classical\n  obtain \u27e8c, hc\u27e9 : \u2203 c : Configuration L q, \u03a9 c \u2260 0 := by\n    by_contra! hzero\n    have hz : \u03a9 = 0 := by ext x; exact hzero x\n    simpa [hz] using hground.1\n  have he := congrArg (fun \u03c8 : State L q => \u03c8 c) hground.2.1\n  change asMap (Matrix.diagonal d) \u03a9 c = (E\u2080 : \u2102) * \u03a9 c at he\n  rw [diagonal_apply] at he\n  have hd : d c = (E\u2080 : \u2102) := mul_right_cancel\u2080 hc he\n  have hb : asMap (Matrix.diagonal d) (productGround c) =\n      (E\u2080 : \u2102) \u2022 productGround c := by rw [diagonal_basis, hd]\n  obtain \u27e8\u03b8, h\u03b8\u27e9 := hground.2.2.2 (productGround c) (productGround_norm c) hb\n  refine \u27e8c, -\u03b8, ?_\u27e9\n  have hi := congrArg (fun \u03c8 : State L q => phase (-\u03b8) \u2022 \u03c8) h\u03b8\n  simpa only [smul_smul, phase_inverse, one_smul] using hi.symm",
+      "header_sha256": "6329e9b4e86acd6d03f83cdf868f478bc748d3b24522851501970193436cc006",
+      "header_byte_identical": true,
+      "complete_declaration_byte_identical": true
+    },
+    {
+      "name": "diagonal_uniqueGround_entropy_zero",
+      "line": 82,
+      "header": "theorem diagonal_uniqueGround_entropy_zero\n    (d : Configuration L q \u2192 \u2102) {\u03a9 : State L q} {E\u2080 : \u211d}\n    (hground : UniqueGround (Matrix.diagonal d) \u03a9 E\u2080) (A : Finset (Vertex L)) :\n    vonNeumannEntropy \u03a9 A = 0",
+      "declaration": "theorem diagonal_uniqueGround_entropy_zero\n    (d : Configuration L q \u2192 \u2102) {\u03a9 : State L q} {E\u2080 : \u211d}\n    (hground : UniqueGround (Matrix.diagonal d) \u03a9 E\u2080) (A : Finset (Vertex L)) :\n    vonNeumannEntropy \u03a9 A = 0 := by\n  obtain \u27e8c, \u03b8, rfl\u27e9 := diagonal_uniqueGround_eq_phase_productGround d hground\n  rw [entropy_unit_smul _ (by exact Complex.norm_exp_ofReal_mul_I \u03b8)\n    _ (productGround_norm c), vonNeumannEntropy_productGround]",
+      "header_sha256": "95e694a261dc5f9d7927be543c73e4bf7e0ed308fe39e14030186bd183e2f70f",
+      "header_byte_identical": true,
+      "complete_declaration_byte_identical": true
+    }
+  ],
+  "controls": [
+    {
+      "name": null,
+      "line": 91,
+      "header": "example (c : Configuration L q) :\n    UniqueGround (productHamiltonian c) (productGround c) 0 \u2227\n      FullSystemGap (productHamiltonian c) (productGround c) 0 1 \u2227\n      \u2200 A : Finset (Vertex L), vonNeumannEntropy (productGround c) A = 0",
+      "declaration": "example (c : Configuration L q) :\n    UniqueGround (productHamiltonian c) (productGround c) 0 \u2227\n      FullSystemGap (productHamiltonian c) (productGround c) 0 1 \u2227\n      \u2200 A : Finset (Vertex L), vonNeumannEntropy (productGround c) A = 0 := by\n  refine \u27e8productHamiltonian_uniqueGround c, productHamiltonian_gap c, ?_\u27e9\n  intro A\n  have hg := productHamiltonian_uniqueGround c\n  rw [productHamiltonian_diagonal] at hg\n  exact diagonal_uniqueGround_entropy_zero _ hg A",
+      "header_sha256": "38f490d72de5e1f397b72c1d4888a0166f37ae5737a2791ad5550ac6e07d5914",
+      "header_byte_identical": true,
+      "complete_declaration_byte_identical": false
+    },
+    {
+      "name": null,
+      "line": 102,
+      "header": "example : \u2016bellGridState\u2016 = 1 \u2227\n    asMap (0 : Operator 2 2) bellGridState = 0 \u2227\n    (\u2200 \u03c8 : State 2 2, 0 \u2264 (inner \u2102 \u03c8 (asMap (0 : Operator 2 2) \u03c8)).re) \u2227\n    vonNeumannEntropy bellGridState {(0, 1)} = Real.log 2 \u2227\n    \u00ac UniqueGround (0 : Operator 2 2) bellGridState 0",
+      "declaration": "example : \u2016bellGridState\u2016 = 1 \u2227\n    asMap (0 : Operator 2 2) bellGridState = 0 \u2227\n    (\u2200 \u03c8 : State 2 2, 0 \u2264 (inner \u2102 \u03c8 (asMap (0 : Operator 2 2) \u03c8)).re) \u2227\n    vonNeumannEntropy bellGridState {(0, 1)} = Real.log 2 \u2227\n    \u00ac UniqueGround (0 : Operator 2 2) bellGridState 0 := by\n  refine \u27e8bellGridState_norm, by simp [asMap], by simp [asMap], bellGridState_entropy, ?_\u27e9\n  intro hg\n  have hdiag : UniqueGround (Matrix.diagonal (fun _ : Configuration 2 2 => (0 : \u2102)))\n      bellGridState 0 := by simpa using hg\n  have hz := diagonal_uniqueGround_entropy_zero _ hdiag {(0, 1)}\n  rw [bellGridState_entropy] at hz\n  exact (ne_of_gt (Real.log_pos (by norm_num : (1 : \u211d) < 2))) hz",
+      "header_sha256": "1546c155843051050abcfaa622ce6ee7370636bdca4bce33bc780d2bd705a9a5",
+      "header_byte_identical": true,
+      "complete_declaration_byte_identical": true
+    },
+    {
+      "name": null,
+      "line": 116,
+      "header": "example (c : Configuration L q) (A : Finset (Vertex L)) :\n    \u2016Complex.I \u2022 productGround c\u2016 = 1 \u2227\n      reducedDensity (Complex.I \u2022 productGround c) A = reducedDensity (productGround c) A \u2227\n      vonNeumannEntropy (Complex.I \u2022 productGround c) A = 0",
+      "declaration": "example (c : Configuration L q) (A : Finset (Vertex L)) :\n    \u2016Complex.I \u2022 productGround c\u2016 = 1 \u2227\n      reducedDensity (Complex.I \u2022 productGround c) A = reducedDensity (productGround c) A \u2227\n      vonNeumannEntropy (Complex.I \u2022 productGround c) A = 0 := by\n  refine \u27e8by simp [norm_smul], reducedDensity_unit_smul _ (by simp) _ _, ?_\u27e9\n  rw [entropy_unit_smul _ (by simp) _ (productGround_norm c), vonNeumannEntropy_productGround]",
+      "header_sha256": "13e7d289de748dbb6fce61ed9923fafc30483a22272941ab314a106f0b54decd",
+      "header_byte_identical": true,
+      "complete_declaration_byte_identical": true
+    },
+    {
+      "name": null,
+      "line": 124,
+      "header": "example : \u2203 c : Configuration 0 0,\n    UniqueGround (productHamiltonian c) (productGround c) 0 \u2227\n      \u2200 A : Finset (Vertex 0), vonNeumannEntropy (productGround c) A = 0",
+      "declaration": "example : \u2203 c : Configuration 0 0,\n    UniqueGround (productHamiltonian c) (productGround c) 0 \u2227\n      \u2200 A : Finset (Vertex 0), vonNeumannEntropy (productGround c) A = 0 := by\n  let c : Configuration 0 0 := fun v => Fin.elim0 v.1\n  refine \u27e8c, productHamiltonian_uniqueGround c, ?_\u27e9\n  intro A\n  have hg := productHamiltonian_uniqueGround c\n  rw [productHamiltonian_diagonal] at hg\n  exact diagonal_uniqueGround_entropy_zero _ hg A",
+      "header_sha256": "0f1aea472b540dd4f450f9932ea55c7c4e88a5c108322545e325a0d9bbe13b16",
+      "header_byte_identical": true,
+      "complete_declaration_byte_identical": false
+    }
+  ],
+  "delta": "Only first/fourth control tactic sequencing changed; both complete public declarations and all control headers exact.",
+  "header_parser": "Balanced parentheses/brackets/braces; top-level := terminates the header."
+}
