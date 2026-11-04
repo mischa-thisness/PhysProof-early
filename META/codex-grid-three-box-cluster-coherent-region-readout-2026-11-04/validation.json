@@ -1,0 +1,54 @@
+{
+  "base": "7e199727ee8ad16c161acf02207d8aea3f112fd8",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+  "source_sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+  "source_lines": 419,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "exit_code": 1,
+      "source_sha256": "7e867c1bc0d3e331a1399371913f4e7629298dc3180f4b6b3a08f2f3f7a0602f",
+      "raw_sha256": "a979c6c9a1a0708ce718ca99526e2f192a458f55f7247d1b90b0748e9ffcfd59",
+      "raw_bytes": 2312997,
+      "own_error_lines": 3,
+      "own_warning_lines": 10
+    },
+    {
+      "attempt": 2,
+      "status": "PASS",
+      "exit_code": 0,
+      "source_sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+      "raw_sha256": "0c585a500c3e43791a6f39a290a89ae22a5f65f8103844c001bbfa2bdad7490a",
+      "raw_bytes": 2309071,
+      "own_error_lines": 0,
+      "own_warning_lines": 0
+    }
+  ],
+  "final_attempt": 2,
+  "jobs": 18418,
+  "own_leaf_seconds": 3.1,
+  "exports": [
+    "threeBoxClusterCoherentRegionReadout",
+    "threeBoxClusterCoherentRegionReadout_perfect",
+    "threeBoxClusterCoherent_perfect_region_readout_iff"
+  ],
+  "definitions": 1,
+  "theorems": 2,
+  "checks": 3,
+  "guards": 3,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": 5,
+  "heartbeat_override": false,
+  "new_admission": false,
+  "native_decide": false,
+  "manual_pins": 12,
+  "dependency_toolchain_pins": 12,
+  "external_template": "template-attribution.json pins the read-only, nonimported original RegionReadout proof pattern. Coherent energy helpers copied privately from imported Classification.",
+  "grade": "Author targeted incremental wrapper compilation from private seeded cache, plus independent source/delta and observed-author-build reviews. Not independent clean replay, canonical integration or publication."
+}
