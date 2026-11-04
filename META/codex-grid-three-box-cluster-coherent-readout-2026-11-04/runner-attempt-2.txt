@@ -1,0 +1,141 @@
+{"attempt": 2, "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-readout-2026-11-04", "base": "008fad11872b7399cf7f4014f07007232fdf9666", "command": ["bash", "scripts/lake-build.sh", "PhysProof.Targets.GridThreeBoxClusterCoherentReadout"], "identity": {"PHYSPROOF_AGENT": "codex", "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-coherent-readout-2026-11-04", "PHYSPROOF_COORDINATION_ROLE": "worker", "LAKE_NO_EMIT": "1"}, "PHYSPROOF_SESSION_ID": "unset", "started_utc": "2026-11-04T09:46:10.136639+00:00", "finished_utc": "2026-11-04T09:46:16.117720+00:00", "elapsed_seconds": 5.981, "exit_code": 1, "sources": {"target": {"path": "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean", "snapshot": "source-attempt-2.target.lean.txt", "sha256": "d485e0efd8c29051ac51f1579312f8862ed2d8e24869a6c42425f3a61df562c0"}}, "raw_log": "build-attempt-2.log", "raw_log_sha256": "a00ac3f36e01282e0aeccd71321639aae2121fcc85758be8a5e802f8747e1e27", "raw_log_bytes": 2306634}
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:65:2: unsolved goals
+case pos
+x : d
+hx : x ⟨(1, 2), ⋯⟩ = 0
+⊢ (HermitianMat.diagonal ℂ indicator) x x = 2⁻¹ * (1 + 1)
+
+case neg
+x : d
+hx : ¬x ⟨(1, 2), ⋯⟩ = 0
+⊢ (HermitianMat.diagonal ℂ indicator) x x = 0
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:68:2: unsolved goals
+case neg
+x y : d
+hxy : ¬x = y
+⊢ (HermitianMat.diagonal ℂ indicator) x y = 0
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:68:2: unsolved goals
+case neg
+x y : d
+hxy : ¬x = y
+⊢ (HermitianMat.diagonal ℂ indicator) x y = 0
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:69:2: unsolved goals
+case pos
+x : d
+hx : x ⟨(1, 2), ⋯⟩ = 0
+⊢ (1 - HermitianMat.diagonal ℂ indicator) x x = 0
+
+case neg
+x : d
+hx : ¬x ⟨(1, 2), ⋯⟩ = 0
+⊢ (1 - HermitianMat.diagonal ℂ indicator) x x = 2⁻¹ * (1 + 1)
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:69:2: unsolved goals
+case pos
+x : d
+hx : x ⟨(1, 2), ⋯⟩ = 0
+⊢ (1 - HermitianMat.diagonal ℂ indicator) x x = 0
+
+case neg
+x : d
+hx : ¬x ⟨(1, 2), ⋯⟩ = 0
+⊢ (1 - HermitianMat.diagonal ℂ indicator) x x = 2⁻¹ * (1 + 1)
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:72:2: unsolved goals
+case neg
+x y : d
+hxy : ¬x = y
+⊢ (1 - HermitianMat.diagonal ℂ indicator) x y = 0
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:72:2: unsolved goals
+case neg
+x y : d
+hxy : ¬x = y
+⊢ (1 - HermitianMat.diagonal ℂ indicator) x y = 0
+warning: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:67:15: This simp argument is unused:
+  indicator
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E, Z_matrix, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:71:15: This simp argument is unused:
+  indicator
+
+warning: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:67:15: This simp argument is unused:
+  indicator
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E, Z_matrix, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:71:15: This simp argument is unused:
+  indicator
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E, Z_matrix, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:139:70: No goals to be solved
+warning: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:71:15: This simp argument is unused:
+  indicator
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E, Z_matrix, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:139:70: No goals to be solved
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:182:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout : POVM (Fin 2) (RegionConfiguration 2 {(1, 2)})
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:183:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_perfect :
+  have ρ := reducedMState threeBoxClusterCoherentPlus ⋯ {(1, 2)};
+  have σ := reducedMState threeBoxClusterCoherentMinus ⋯ {(1, 2)};
+  ↑((threeBoxClusterCoherentReadout.measure ρ) 0) = 1 ∧
+    ↑((threeBoxClusterCoherentReadout.measure ρ) 1) = 0 ∧
+      ↑((threeBoxClusterCoherentReadout.measure σ) 0) = 0 ∧
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:139:70: No goals to be solved
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:182:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout : POVM (Fin 2) (RegionConfiguration 2 {(1, 2)})
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:183:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_perfect :
+  have ρ := reducedMState threeBoxClusterCoherentPlus ⋯ {(1, 2)};
+  have σ := reducedMState threeBoxClusterCoherentMinus ⋯ {(1, 2)};
+  ↑((threeBoxClusterCoherentReadout.measure ρ) 0) = 1 ∧
+    ↑((threeBoxClusterCoherentReadout.measure ρ) 1) = 0 ∧
+      ↑((threeBoxClusterCoherentReadout.measure σ) 0) = 0 ∧
+        ↑((threeBoxClusterCoherentReadout.measure σ) 1) = 1 ∧ binarySuccess ρ σ threeBoxClusterCoherentReadout = 1
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:184:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_original_half :
+  have ρ := reducedMState threeBoxClusterState threeBoxClusterState_norm {(1, 2)};
+  have σ := reducedMState threeBoxClusterPartner ⋯ {(1, 2)};
+  ↑((threeBoxClusterCoherentReadout.measure ρ) 0) = 1 / 2 ∧
+    ↑((threeBoxClusterCoherentReadout.measure ρ) 1) = 1 / 2 ∧
+      ↑((threeBoxClusterCoherentReadout.measure σ) 0) = 1 / 2 ∧
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:186:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_perfect' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:187:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_original_half' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:188:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:189:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_perfect' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:190:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_original_half' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+✔ [18416/18416] Ran PhysProof.Targets.GridThreeBoxClusterCoherentReadout:irArts
+Some required targets logged failures:
+- PhysProof.Targets.GridThreeBoxClusterCoherentReadout
+error: build failed
+error: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:187:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_original_half' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:188:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:189:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_perfect' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:190:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_original_half' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+✔ [18416/18416] Ran PhysProof.Targets.GridThreeBoxClusterCoherentReadout:irArts
+Some required targets logged failures:
+- PhysProof.Targets.GridThreeBoxClusterCoherentReadout
+error: build failed
+ Classical.choice,
+ Quot.sound]
+✔ [18416/18416] Ran PhysProof.Targets.GridThreeBoxClusterCoherentReadout:irArts
+Some required targets logged failures:
+- PhysProof.Targets.GridThreeBoxClusterCoherentReadout
+error: build failed

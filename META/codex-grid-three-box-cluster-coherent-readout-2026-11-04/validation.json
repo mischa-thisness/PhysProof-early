@@ -1,0 +1,67 @@
+{
+  "base": "008fad11872b7399cf7f4014f07007232fdf9666",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean",
+  "source_sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457",
+  "source_lines": 192,
+  "final_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "status": "FAILED",
+      "source_sha256": "ce353dc8ac6c369510f41d102acfc3cde286dcea81a4e91fad764b9b578d2480",
+      "raw_sha256": "1469cbf00aa3ca57792db14a044d1c1dfefc7afdc3147a520a5d87c88b4dd127",
+      "own_error_lines": 33,
+      "own_warning_lines": 4
+    },
+    {
+      "attempt": 2,
+      "exit": 1,
+      "status": "FAILED",
+      "source_sha256": "d485e0efd8c29051ac51f1579312f8862ed2d8e24869a6c42425f3a61df562c0",
+      "raw_sha256": "a00ac3f36e01282e0aeccd71321639aae2121fcc85758be8a5e802f8747e1e27",
+      "own_error_lines": 7,
+      "own_warning_lines": 2
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "status": "PASS",
+      "source_sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457",
+      "raw_sha256": "0924ac0fa5a83ff208052e9dfdd67e19bff7d31e8325f665b8d1e95a1517f0ce",
+      "own_error_lines": 0,
+      "own_warning_lines": 0
+    }
+  ],
+  "jobs": 18416,
+  "own_leaf_seconds": 2.5,
+  "exports": [
+    "threeBoxClusterCoherentReadout",
+    "threeBoxClusterCoherentReadout_perfect",
+    "threeBoxClusterCoherentReadout_original_half"
+  ],
+  "export_kinds": {
+    "definitions": 1,
+    "theorems": 2
+  },
+  "controls": 3,
+  "checks": 3,
+  "guards": 3,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "own_final_warnings": 0,
+  "own_final_errors": 0,
+  "heartbeat_override": false,
+  "new_admission": false,
+  "native_decide": false,
+  "scope": "Actual fixed singleton binary POVM; normalized coherent plus/minus deterministic Born laws and success one; original pair four half-laws and success one half.",
+  "grade": "Author targeted incremental compilation from private seeded cache, with independent source and observed-author-build review; not independent clean replay, canonical integration or publication.",
+  "pins": {
+    "manuals": 12,
+    "dependencies_and_toolchain": 9
+  }
+}
