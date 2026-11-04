@@ -1,0 +1,30 @@
+{
+  "source_sha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46",
+  "raw_log_sha256": "b005689f1f22349573b6c786a756ea65620d100e811b6fae152d5858c7d162ec",
+  "reviews": [
+    {
+      "reviewer": "parent",
+      "result": "PASS",
+      "receipt": "parent-review.json",
+      "sha256": "f6d8d18eab0ed65e0cf518a3bbc70bb682bb4d886d73c66fe7c0b505e7a1ed8e",
+      "source_receipt": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/coherent-region-information-parent-final-source-build-review.json",
+      "grade": "Independent source review plus observed author targeted incremental build; no independent clean replay, integration or publication."
+    },
+    {
+      "reviewer": "loop_review",
+      "result": "PASS",
+      "receipt": "review-loop.json",
+      "sha256": "e5fc96ae6507ee32a08abed9696f64f673768f037571a99d91a0721d13b99a08",
+      "source_receipt": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/coherent-region-information-final-loop-9eb2235d.json",
+      "grade": "Independent source review plus observed author targeted incremental build; no independent clean replay, integration or publication."
+    },
+    {
+      "reviewer": "maximal_cut",
+      "result": "PASS",
+      "receipt": "review-maximal.json",
+      "sha256": "471e86d05203873e27ccbaf7e7768750df7d82a0af8ade93db1ac5a583fef676",
+      "source_receipt": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/maximal-coherent-region-information-final-review.json",
+      "grade": "Independent source review plus observed author targeted incremental build; no independent clean replay, integration or publication."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "base": "c42b09692f13e79bb4c7e6795ae35e4d1e9b3afd",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+  "source_sha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46",
+  "source_lines": 149,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "PASS",
+      "exit_code": 0,
+      "source_sha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46",
+      "raw_sha256": "b005689f1f22349573b6c786a756ea65620d100e811b6fae152d5858c7d162ec",
+      "raw_bytes": 2313344,
+      "own_error_lines": 0,
+      "own_warning_lines": 0
+    }
+  ],
+  "final_attempt": 1,
+  "jobs": 18420,
+  "own_leaf_seconds": 21,
+  "exports": [
+    "threeBoxClusterCoherentRegionEnsemble",
+    "threeBoxClusterCoherentRegionReadout_information",
+    "threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion",
+    "threeBoxClusterCoherent_full_information_iff"
+  ],
+  "definitions": 1,
+  "theorems": 3,
+  "checks": 4,
+  "guards": 4,
+  "explicit_axiom_reports": 4,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": 5,
+  "heartbeat_override": false,
+  "new_admission": false,
+  "native_decide": false,
+  "manual_pins": 12,
+  "dependency_toolchain_pins": 11,
+  "external_template": "template-attribution.json pins the read-only, nonimported original RegionInformation proof pattern.",
+  "grade": "Author targeted incremental wrapper compilation from private seeded cache, plus independent source and observed-author-build reviews. Not independent clean replay, canonical integration or publication."
+}

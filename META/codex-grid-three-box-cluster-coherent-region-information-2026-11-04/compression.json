@@ -1,0 +1,36 @@
+{
+  "format": "gzip, mtime=0",
+  "reason": "Preserve exact complete logs including historical whitespace under normal hooks. No source delta exists.",
+  "files": [
+    {
+      "original": "build-attempt-1.log",
+      "stored": "build-attempt-1.log.gz",
+      "raw_sha256": "b005689f1f22349573b6c786a756ea65620d100e811b6fae152d5858c7d162ec",
+      "raw_bytes": 2313344,
+      "stored_sha256": "94fc307faa4fa182000a8248fb20a6d906ddda3448c31987fd3fcf4ad4f5b74a",
+      "stored_bytes": 219787,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "wrapper-attempt-1.log",
+      "stored": "wrapper-attempt-1.log.gz",
+      "raw_sha256": "b005689f1f22349573b6c786a756ea65620d100e811b6fae152d5858c7d162ec",
+      "raw_bytes": 2313344,
+      "stored_sha256": "94fc307faa4fa182000a8248fb20a6d906ddda3448c31987fd3fcf4ad4f5b74a",
+      "stored_bytes": 219787,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "runner-attempt-1.txt",
+      "stored": "runner-attempt-1.txt.gz",
+      "raw_sha256": "a2676c2d85815ce956b95a08ca22c6ce43f83861a7c7faa5c8c228c10e8c7710",
+      "raw_bytes": 1418,
+      "stored_sha256": "4bcbbc5457d5ff6bad6a7459538d4b897757a9aff5d855507327f2f5ad31efe2",
+      "stored_bytes": 753,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 0
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Readable final target excerpt; complete exact raw bytes are retained separately.
+ℹ [18419/18420] Built PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation (21s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:137:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionEnsemble (A : Finset (Vertex 3)) :
+  Fin 2 → MState (RegionConfiguration 2 A)
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:138:0: PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_information (A : Finset (Vertex 3))
+  (hA : (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A) :
+  measuredInformation ProbDistribution.uniform (threeBoxClusterCoherentRegionEnsemble A)
+      (threeBoxClusterCoherentRegionReadout A hA) =
+    Real.log 2
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:139:0: PhysProof.GridAreaLaw.threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion.{u_1} (A : Finset (Vertex 3))
+  (hA : ¬((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A)) {X : Type u_1} [Fintype X] [DecidableEq X]
+  (Λ : POVM X (RegionConfiguration 2 A)) :
+  measuredInformation ProbDistribution.uniform (threeBoxClusterCoherentRegionEnsemble A) Λ = 0
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:140:0: PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff (A : Finset (Vertex 3)) :
+  (∃ Λ, measuredInformation ProbDistribution.uniform (threeBoxClusterCoherentRegionEnsemble A) Λ = Real.log 2) ↔
+    (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:145:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionEnsemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:146:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:147:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean:148:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18420/18420] Ran PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation:irArts
+Build completed successfully (18420 jobs).

@@ -1,0 +1,29 @@
+{
+  "reviewer": "Codex loop_review",
+  "utc": "2026-11-04T10:48:30.057006+00:00",
+  "result": "PASS; no actionable findings",
+  "source": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-information-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+  "source_sha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46",
+  "lines": 149,
+  "raw_log_sha256": "b005689f1f22349573b6c786a756ea65620d100e811b6fae152d5858c7d162ec",
+  "raw_log_bytes": 2313344,
+  "source_snapshot_equal": true,
+  "source_delta": "None; final bytes exactly initial fully reviewed source",
+  "attempt_exits": [
+    0
+  ],
+  "jobs": 18420,
+  "own_leaf_seconds": 21,
+  "own_diagnostics": [],
+  "exports_checks_guards_prints": {
+    "threeBoxClusterCoherentRegionEnsemble": true,
+    "threeBoxClusterCoherentRegionReadout_information": true,
+    "threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion": true,
+    "threeBoxClusterCoherent_full_information_iff": true
+  },
+  "controls": 5,
+  "pins_revalidated": 23,
+  "scope": "Specified actual POVM log2 under F or G or HK; every finite outcome POVM zero outside; binary full-information existence iff criterion. Actual coherent normalized reductions and uniform prior, no conclusions assumed.",
+  "grade": "Independent complete source/API review and observed author targeted incremental wrapper; no independent clean replay/integration/publication",
+  "writes": "Private review receipt only; no repository writes/builds/mailbox/registry"
+}
