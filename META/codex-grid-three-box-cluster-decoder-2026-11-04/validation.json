@@ -1,0 +1,150 @@
+{
+  "source_sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+  "source_lines": 337,
+  "exports": [
+    {
+      "name": "threeBoxClusterLogicalState",
+      "kind": "def",
+      "line": 32,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterLogicalState_norm",
+      "kind": "theorem",
+      "line": 36,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterDecoder",
+      "kind": "def",
+      "line": 63,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterDecoder_recovers",
+      "kind": "theorem",
+      "line": 253,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    }
+  ],
+  "inline_controls": 4,
+  "final": {
+    "attempt": 5,
+    "exit": 0,
+    "jobs": 18414,
+    "leaf_seconds": 8.5,
+    "checks": 4,
+    "guards": 4,
+    "explicit_axiom_reports": 4,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_diagnostics": 0,
+    "budget": "ordinary500000; no source overrides",
+    "grade": "Author targeted incremental private-cache wrapper compilation; not independent clean replay, external kernel verification, integration or publication."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "eef406b86691d219e4583b70ca87424329a55cd238e5afae640f34fee39c1f0a",
+      "raw_sha256": "9324b8970b92192e035d5f6ebfc127600c2db4465c8d24741e4e50b831532690",
+      "raw_bytes": 2366124,
+      "exit": 1,
+      "own_error_lines": 23,
+      "own_warning_lines": 9,
+      "public_headers_exact_initial": true,
+      "control_headers_exact_initial": true
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "1c76db7ffa11428681320fe66ccbf3f17941d18ff91fba54ea2dc94c6d19ccf1",
+      "raw_sha256": "77131f0c1340730d7ce7328b2176b6dfc48fcc4b847fd7b2b4d20095b6a9a0d5",
+      "raw_bytes": 2359036,
+      "exit": 1,
+      "own_error_lines": 11,
+      "own_warning_lines": 5,
+      "public_headers_exact_initial": true,
+      "control_headers_exact_initial": true
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "8792eb83532b40d2907c0c9a5b08ddaf6d477b7b53ad9bd256fa4415c9c42920",
+      "raw_sha256": "2372af05e7ed14fb8d44209c34601c0a978e441bf3cc6bb530d68ebb7c7f2014",
+      "raw_bytes": 2365091,
+      "exit": 1,
+      "own_error_lines": 2,
+      "own_warning_lines": 4,
+      "public_headers_exact_initial": true,
+      "control_headers_exact_initial": true
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "8b18d3ae22f1b9d169878c8adc6488920701ef8f8bf0d610b29e6871d644ee7f",
+      "raw_sha256": "c0351dabfadc4778e74ccc90ffed48c13d42d16a97ce8df978420b2e47a6bcef",
+      "raw_bytes": 2362300,
+      "exit": 1,
+      "own_error_lines": 2,
+      "own_warning_lines": 0,
+      "public_headers_exact_initial": true,
+      "control_headers_exact_initial": true
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "raw_sha256": "a994f592036af6d18df9f9b9f916d29039a5cc6f9d275b898b63b4949facbf64",
+      "raw_bytes": 2354127,
+      "exit": 0,
+      "own_error_lines": 0,
+      "own_warning_lines": 0,
+      "public_headers_exact_initial": true,
+      "control_headers_exact_initial": true
+    }
+  ],
+  "preservation": {
+    "all_public_headers_exact": true,
+    "all_control_headers_exact": true,
+    "public_proofs": "LogicalState_norm removes unused simp arguments; recovery body has parser/line-wrap repair. Public definitions are unchanged; proof-body byte identity is not claimed.",
+    "initial_lines": 314,
+    "final_lines": 337
+  },
+  "pins_reverified": {
+    "manuals": 12,
+    "dependencies": 16,
+    "protected": 3
+  },
+  "source_whitespace": {
+    "trailing_space_or_tab_lines": 0,
+    "exactly_one_final_newline": true
+  },
+  "reviews": [
+    {
+      "path": "review-parent.json",
+      "sha256": "35e7eb3341ff27caf4130e9b757181e0ac53fdc8c6fc63257b0785a4f1735007",
+      "verdict": "PASS",
+      "grade": "Independent source/delta review plus observed author incremental build"
+    },
+    {
+      "path": "review-half-cut.json",
+      "sha256": "5c9a719ec3cace9c2ac05762f5414248e5a86bdcc4dd42b90ef9ae1d4f7c4c87",
+      "verdict": "PASS",
+      "grade": "Independent source/delta review plus observed author incremental build"
+    },
+    {
+      "path": "review-loop.json",
+      "sha256": "522625d4bd8dc8112613529655639ce22e450bc5d3be1e5bede13e596af448b6",
+      "verdict": "PASS",
+      "grade": "Independent source/delta review plus observed author incremental build"
+    }
+  ],
+  "source_commit": "8a92a9f9ac796d415684461babd9f3cd99cf96cb"
+}
