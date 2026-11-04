@@ -1,0 +1,55 @@
+{
+  "source": "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+  "source_sha256": "308851e9f75ef9b0fd7e6653e2c22d840ff2bd05a8a030228e0c3fc49045b689",
+  "source_snapshot_exact": true,
+  "base": "5f2e53c7ff3fd289853b833df7eb8cda722e2e75",
+  "dependency_task": "codex-grid-three-box-cluster-circuit-2026-11-03",
+  "final_raw_log_sha256": "be58d8afd8dc82ab38484302760162302ad7e05910467e1568572d8f6d0e0084",
+  "exit_code": 0,
+  "jobs": 18396,
+  "own_leaf_seconds": 2.8,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "exports": {
+    "definitions": 4,
+    "theorems": 5
+  },
+  "guards": [
+    "threeBoxClusterGroundUnitary",
+    "threeBoxClusterGroundTerm",
+    "threeBoxClusterGroundHamiltonian",
+    "threeBoxClusterGroundSupport",
+    "threeBoxClusterGroundTerm_properties",
+    "threeBoxClusterGroundTerm_commute",
+    "threeBoxClusterGroundTerm_supported",
+    "threeBoxClusterGround_total",
+    "threeBoxClusterGround_ground_gap"
+  ],
+  "inline_controls": 4,
+  "explicit_axiom_reports": 3,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "default_heartbeat_budget": 500000,
+  "budget_overrides": false,
+  "attempt_exits": [
+    0,
+    0
+  ],
+  "attempt_own_warning_counts": [
+    7,
+    0
+  ],
+  "evidence_grade": "author targeted incremental wrapper compilation with private seeded cache; independent source and observed-author-build reviews, not independent clean replay, external-kernel acceptance, full integration or publication",
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "source_commit": "47185e52c2da09a95905b31cdf2bc5953eb29ae2",
+  "source_commit_signature": "G",
+  "source_commit_hooks": {
+    "secret_scan": "passed",
+    "bound_widening": "passed; zero validation files",
+    "sorry_db_guard": "warning only: catalogue scan drift; catalogue not modified or staged",
+    "bypass_used": false
+  }
+}
