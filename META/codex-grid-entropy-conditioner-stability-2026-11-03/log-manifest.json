@@ -1,0 +1,35 @@
+{
+  "logs": [
+    {
+      "attempt": 1,
+      "raw_path_at_build": "build-attempt-1.log",
+      "stored_path": "build-attempt-1.log.gz",
+      "raw_sha256": "438578026c5ec707d0733825ef4f9c563431bb75661a63e789a8f03d86783898",
+      "raw_bytes": 1678462,
+      "stored_sha256": "cd5f73927bd9edf2c978841257ef9694c65a8384e65b14fdefb2b1999eee6414",
+      "stored_bytes": 187155,
+      "roundtrip_verified": true,
+      "actual_exit": 1,
+      "own_errors": 1,
+      "own_warnings": 2,
+      "raw_trailing_whitespace_lines": 13,
+      "grade": "FAILED: one Bell control; public guards passed but package did not"
+    },
+    {
+      "attempt": 2,
+      "raw_path_at_build": "build-attempt-2.log",
+      "stored_path": "build-attempt-2.log.gz",
+      "raw_sha256": "0e098919b657c2decb8e24b9450b8304cd2304870775d4e8ec87121726eb9f13",
+      "raw_bytes": 1676844,
+      "stored_sha256": "fc331ec88057a4c8ccf6e5ec8288d81caffd1bd2c457ffdb390432e4baf9a319",
+      "stored_bytes": 186820,
+      "roundtrip_verified": true,
+      "actual_exit": 0,
+      "own_errors": 0,
+      "own_warnings": 0,
+      "raw_trailing_whitespace_lines": 13,
+      "grade": "PASS: zero own diagnostics"
+    }
+  ],
+  "compression": "gzip mtime=0; exact decompressed raw bytes verified, including trailing whitespace"
+}

@@ -1,0 +1,22 @@
+Readable target excerpt; exact full raw bytes are preserved separately.
+ℹ [18347/18348] Built PhysProof.Physics.Quantum.GridEntropyConditionerStability (3.6s)
+info: PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean:198:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton {L q : ℕ} (Ω : State L q)
+  (hΩ : ‖Ω‖ = 1) (A B C C' : Finset (Vertex L)) :
+  |vonNeumannEntropy Ω (A ∪ C) + vonNeumannEntropy Ω (B ∪ C) - vonNeumannEntropy Ω (A ∪ B ∪ C) - vonNeumannEntropy Ω C -
+        (vonNeumannEntropy Ω (A ∪ C') + vonNeumannEntropy Ω (B ∪ C') - vonNeumannEntropy Ω (A ∪ B ∪ C') -
+          vonNeumannEntropy Ω C')| ≤
+    2 * ∑ x ∈ C ∆ C', vonNeumannEntropy Ω {x}
+info: PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean:199:0: PhysProof.GridQuantumState.abs_vonNeumannEntropy_cmi_conditioner_sub_le_card {L q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+  (A B C C' : Finset (Vertex L)) :
+  |vonNeumannEntropy Ω (A ∪ C) + vonNeumannEntropy Ω (B ∪ C) - vonNeumannEntropy Ω (A ∪ B ∪ C) - vonNeumannEntropy Ω C -
+        (vonNeumannEntropy Ω (A ∪ C') + vonNeumannEntropy Ω (B ∪ C') - vonNeumannEntropy Ω (A ∪ B ∪ C') -
+          vonNeumannEntropy Ω C')| ≤
+    2 * ↑(C ∆ C').card * Real.log ↑q
+info: PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean:202:0: 'PhysProof.GridQuantumState.abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean:203:0: 'PhysProof.GridQuantumState.abs_vonNeumannEntropy_cmi_conditioner_sub_le_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18348/18348] Ran PhysProof.Physics.Quantum.GridEntropyConditionerStability:irArts
+Build completed successfully (18348 jobs).

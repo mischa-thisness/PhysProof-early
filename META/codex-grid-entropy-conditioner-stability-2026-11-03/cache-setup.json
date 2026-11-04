@@ -1,0 +1,25 @@
+{
+  "task": "codex-grid-entropy-conditioner-stability-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditioner-stability-2026-11-03",
+  "branch": "codex/grid-entropy-conditioner-stability-2026-11-03",
+  "base": "45ce18eebe46d6836b478ab3f62d9269bee6d2cb",
+  "base_reason": "Fresh fetched origin/main; required conditional/region-distance/submodularity dependencies already integrated. No unlanded source dependency.",
+  "cache_seed": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03",
+  "cache_copy": "private cp -a --reflink=always under shared seed .lake-build.lock",
+  "sample_distinct_inode": ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropyConditional.olean",
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-conditioner-stability-2026-11-03",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "PHYSPROOF_SESSION_ID": "unset",
+  "scope": [
+    "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean",
+    "META/codex-grid-entropy-conditioner-stability-2026-11-03"
+  ],
+  "setup_output": "Setting up worktree for parallel proof work...\n  Main repo: /home/mischa/projects/PhysProof\n  Worktree:  /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-conditioner-stability-2026-11-03\n  .lake already exists\n\nWorktree ready. Run 'bash scripts/lake-build.sh PhysProof.Module.Name' to verify.\n",
+  "created_at": "2026-11-04T05:50:51.963458+00:00",
+  "state": "claimed",
+  "claim_private": "grid-entropy-conditioner-stability-claim.json"
+}
