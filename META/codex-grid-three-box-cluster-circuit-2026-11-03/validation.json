@@ -1,0 +1,48 @@
+{
+  "source": "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+  "source_sha256": "de7e2988dee081b4ec3ee8e79658857620d9f370e03c82e73c6a6259a1ed9350",
+  "source_snapshot_exact": true,
+  "final_raw_log_sha256": "fc013a1a894e0285918eeb192fcd692b8b0d0dbd4fc1cfd93a97b26dc84df060",
+  "base": "0ad37dfb557993b426a7b504f663a0f1d62bb66a",
+  "dependency_task": "codex-grid-three-box-cluster-controls-2026-11-03",
+  "exit_code": 0,
+  "jobs": 18394,
+  "own_leaf_seconds": 12,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "exports": {
+    "definitions": 2,
+    "theorems": 4
+  },
+  "guards": [
+    "threeBoxClusterCZ",
+    "threeBoxClusterCZ_apply",
+    "threeBoxClusterCircuit",
+    "threeBoxClusterCircuit_prepares",
+    "threeBoxClusterCircuit_resources",
+    "threeBoxClusterCircuit_information"
+  ],
+  "inline_controls": 4,
+  "explicit_axiom_reports": 3,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "default_heartbeat_budget": 500000,
+  "budget_overrides": false,
+  "attempt_exits": [
+    1,
+    0
+  ],
+  "evidence_grade": "author targeted incremental wrapper compilation with private seeded cache; source and observed-author-build reviews, not independent clean replay, external-kernel acceptance, full integration or publication",
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "source_commit": "0a058a1e267ee7e68e7200ea58c1a0bace37a338",
+  "source_commit_signature": "G",
+  "source_commit_hooks": {
+    "secret_scan": "passed",
+    "bound_widening": "passed; zero validation files",
+    "sorry_db_guard": "warning only: catalogue scan drift; catalogue not modified or staged",
+    "bypass_used": false
+  }
+}
