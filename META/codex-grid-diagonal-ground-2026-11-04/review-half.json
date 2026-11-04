@@ -1,0 +1,132 @@
+{
+  "reviewer": "Codex /root/half_cut",
+  "utc": "2026-11-04T16:26:40.396185+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-diagonal-ground-2026-11-04",
+  "base": "2614e5ec7139938e097fb4c25d3ace7cb33a07f7",
+  "verdict": "PASS final independent source/delta/API/evidence review, no findings.",
+  "source_sha256": "ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29",
+  "source_lines": 140,
+  "final_snapshot_exact": true,
+  "initial_review": "half-cut-grid-diagonal-ground-initial-review.json",
+  "initial_review_sha256": "443ed2434ff0da452ffbec4b6252f0b3d2b0a01bd2ebaa2442e8983c50ff9abe",
+  "coverage": "Read full initial140 lines, all final140 lines, complete1to2 delta and each own target-output block including multiline axiom reports. Recomputed every source/raw receipt hash, both actual exit sidecars, current pins and protected exact-base blobs.",
+  "delta": "Exactly two identical replacements in first/fourth control bodies: rewrite the already constructed ground hypothesis to diagonal form before applying the general entropy theorem. No mathematical weakening; all other source bytes identical.",
+  "public_declarations": [
+    {
+      "name": "diagonal_uniqueGround_eq_phase_productGround",
+      "complete_declaration_byte_identical": true,
+      "complete_declaration_sha256": "e2314f45ddb8789cc517a79a660571a9f3a86dace5dc67f6eecb08f4eb08a31f"
+    },
+    {
+      "name": "diagonal_uniqueGround_entropy_zero",
+      "complete_declaration_byte_identical": true,
+      "complete_declaration_sha256": "eeff2bfcd5ca51e33913af01cb0f99a74bb7647000bcabf12eb86373f4beb53f"
+    }
+  ],
+  "control_headers_byte_identical": true,
+  "control_header_sha256": [
+    "38f490d72de5e1f397b72c1d4888a0166f37ae5737a2791ad5550ac6e07d5914",
+    "1546c155843051050abcfaa622ce6ee7370636bdca4bce33bc780d2bd705a9a5",
+    "13e7d289de748dbb6fce61ed9923fafc30483a22272941ab314a106f0b54decd",
+    "0f1aea472b540dd4f450f9932ea55c7c4e88a5c108322545e325a0d9bbe13b16"
+  ],
+  "mathematics": "Initial review retained: actual nonzero coordinate, diagonal eigen equation, normalized basis witness and uniqueness earn phase-basis ray; actual unit-phase coefficient Gram equality earns zero entropy. Controls preserve actual product-ground/gap, normalized positive-entropy Bell degeneracy, nonreal phase RDM, and inhabited emptygridq0. No added dimensional/Hermitian/gap/locality premise or unrestricted area-law claim.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "6e41e6ee4b3b065df8f9ab51de9121b689da801a49988015f7e05d8a3651ff17",
+      "raw_sha256": "0f78656f4e2c4d4616fa947555c92850ea0573817de334952854ad0bfbec3fda",
+      "raw_bytes": 1532363,
+      "actual_dual_exits": [
+        0,
+        0
+      ],
+      "result": "PASS with two multiGoal warnings",
+      "jobs": 18306,
+      "own_timing": "22s",
+      "warnings": [
+        "warning: PhysProof/Physics/Quantum/GridDiagonalGround.lean:98:2: The following tactic starts with 2 goals and ends with 2 goals, 1 of which is not operated on.",
+        "warning: PhysProof/Physics/Quantum/GridDiagonalGround.lean:131:2: The following tactic starts with 2 goals and ends with 2 goals, 1 of which is not operated on."
+      ],
+      "errors": [],
+      "checks": 2,
+      "guards": 2,
+      "complete_axiom_reports": [
+        {
+          "name": "diagonal_uniqueGround_eq_phase_productGround",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridQuantumState.diagonal_uniqueGround_eq_phase_productGround' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "name": "diagonal_uniqueGround_entropy_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridQuantumState.diagonal_uniqueGround_entropy_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29",
+      "raw_sha256": "a7fc2921f2426d9aae7408c04048f6725789f449cf279380cb2a4061e628772b",
+      "raw_bytes": 1531173,
+      "actual_dual_exits": [
+        0,
+        0
+      ],
+      "result": "PASS zero own diagnostics",
+      "jobs": 18306,
+      "own_timing": "5.2s",
+      "warnings": [],
+      "errors": [],
+      "checks": 2,
+      "guards": 2,
+      "complete_axiom_reports": [
+        {
+          "name": "diagonal_uniqueGround_eq_phase_productGround",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridQuantumState.diagonal_uniqueGround_eq_phase_productGround' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "name": "diagonal_uniqueGround_entropy_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridQuantumState.diagonal_uniqueGround_entropy_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    }
+  ],
+  "attempt_exit_sequence": [
+    0,
+    0
+  ],
+  "failed_attempts": [],
+  "pins_rehashed": {
+    "manuals": 12,
+    "dependencies_toolchain": 17,
+    "protected": 6
+  },
+  "default_budgets": true,
+  "private_cache_receipt_read": true,
+  "grade": "Independent source/API/delta review plus observed author targeted incremental compilation; no reviewer build, clean replay, external kernel verification, canonical integration or publication.",
+  "actions": {
+    "repository_writes": false,
+    "builds": false,
+    "claims_mail_registry": false,
+    "private_receipt_only": true
+  }
+}

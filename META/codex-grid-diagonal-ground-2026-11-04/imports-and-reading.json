@@ -1,0 +1,156 @@
+{
+  "base": "2614e5ec7139938e097fb4c25d3ace7cb33a07f7",
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "unchanged_vs_previous_full_reading": true
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sha256": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridUnitaryGround.lean",
+      "sha256": "86a5ddbbc6d9486ccbeb56da8ece4777349beb617356938e2558cfdbb808609d",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEdgeGround.lean",
+      "sha256": "66a60a3680f55941f35de9da0fd1aa11a0837462eaca41de250c18fad2a9b5d7",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellControl.lean",
+      "sha256": "d6725bc38d13bdf88f53fd7238ef118db9ca5b58414cfad79c5e54ad88f342ba",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGate.lean",
+      "sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+      "sha256": "5f91617fdb08809c7abf8db264460606581fa672c95d10c97dd3425c27085413",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Basic.lean",
+      "sha256": "ff16c23fbaa763a5e612e7e2760f518fd9224e18f636ac86ab64cc859940816c",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Exponential.lean",
+      "sha256": "bdff01e77ff0ec6bab2d2914903b651ccc10da8d4ede57c79fabd9339c670d87",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Trigonometric.lean",
+      "sha256": "f6f2c2bb6da4d7dac960bef8d07dc2e337c474b417726c1fd15e30c6b74caafb",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean",
+      "sha256": "5cc9f07847537c5878d6a66b2f1901a8d4b7b30538749306d3c004c628ce1cd8",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "role": "Read-only source/API observation; not necessarily a direct import."
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    }
+  ],
+  "reading_basis": "All12 routed manuals fully read earlier in this continuous collaboration; exact copies revalidated unchanged. Source/API portions for this task were read directly.",
+  "imports": [
+    "PhysProof.Physics.Quantum.GridProductGround",
+    "PhysProof.Physics.Quantum.GridBellControl"
+  ],
+  "scope": "Physics-only new leaf; Targets consulted read-only for original-target scope, no Targets import."
+}

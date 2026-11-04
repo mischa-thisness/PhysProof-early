@@ -1,0 +1,200 @@
+{
+  "reviewer": "Codex /root/half_cut",
+  "utc": "2026-11-04T16:17:07.061197+00:00",
+  "canonical_observed_head": "2614e5ec7139938e097fb4c25d3ace7cb33a07f7",
+  "kind": "Bounded read-only mathematical/API preflight, not implementation or Lean acceptance",
+  "verdict": "Sound substantive restricted theorem: actual unique ground of a computationally diagonal matrix is a basis ray, so every actual regional entropy is zero. No locality/gap premise is needed for that structural conclusion.",
+  "actual_definition": {
+    "path": "PhysProof/Physics/Quantum/GridState.lean",
+    "lines": [
+      74,
+      77,
+      87,
+      95,
+      100,
+      109
+    ],
+    "UniqueGround": "norm1 AND E0 eigen equation AND global Rayleigh lower bound AND every normalized E0 eigenvector equals phase(theta) times Omega.",
+    "GroundState": "No separate GridQuantumState.GroundState definition found in the bounded GridState/Quantum search; do not invent one.",
+    "phase": "Complex.exp ((theta:Complex)*Complex.I)",
+    "entropy": "Spectral sum of the actual coefficient-Gram reducedDensity; not an assumed entropy quantity."
+  },
+  "proposed_uncompiled_core_headers": [
+    "theorem uniqueGround_diagonal_basis_ray {L q : Nat} (d : Configuration L q \u2192 Complex) (Omega : State L q) (E0 : Real) (hground : UniqueGround (Matrix.diagonal d) Omega E0) : \u2203 c : Configuration L q, \u2203 theta : Real, Omega = phase theta \u2022 productGround c",
+    "theorem vonNeumannEntropy_uniqueGround_diagonal {L q : Nat} (d : Configuration L q \u2192 Complex) (Omega : State L q) (E0 : Real) (hground : UniqueGround (Matrix.diagonal d) Omega E0) (A : Finset (Vertex L)) : vonNeumannEntropy Omega A = 0"
+  ],
+  "statement_scope": [
+    "Complex diagonal entries are mathematically sufficient: the norm/eigen/uniqueness fields alone force the result. Real diagonal entries or an additional Hermitian premise are acceptable physically narrower variants but not needed by the argument.",
+    "The computational grid basis matters. Arbitrary unitary diagonalizability is not sufficient, since it holds for every Hermitian matrix and the diagonalizing unitary may entangle sites.",
+    "No assertion about every ground state of an arbitrary diagonal Hamiltonian; uniqueness up to phase is essential.",
+    "Do not modify or relabel the open UniformAreaLaw target. This is an independent diagonal subclass, stronger zero-entropy conclusion but strictly stronger Hamiltonian restriction."
+  ],
+  "proof_route": [
+    "From hground.1 obtain Omega\u22600; by extensionality there is a configuration c with Omega c\u22600. This derives the required inhabited index from the actual normalized vector, without a q>0 or Nonempty premise.",
+    "Evaluate hground.2.1 at c. Matrix.mulVec_diagonal gives d c * Omega c = E0 * Omega c; cancel the nonzero coordinate to obtain d c=E0.",
+    "The actual productGround c is norm1 and an E0 eigenvector of the diagonal operator, via Matrix.diagonal_mulVec_single or pointwise mulVec_diagonal. Apply hground.2.2.2 to obtain productGround c=phase(theta)\u2022Omega.",
+    "The phase scalar is nonzero; its norm1 also follows simply from norms of the two normalized vectors. Invert the scalar to express Omega as a unit scalar times productGround c. Complex.norm_eq_one_iff converts that scalar to the source phase convention if an existential real angle is desired.",
+    "For entropy, prove the small actual matrix identity reducedDensity(z\u2022Psi,A)=((norm z)^2:Complex)\u2022reducedDensity(Psi,A). CoefficientMatrix respects smul definitionally; Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul and Complex.mul_conj' close the Gram calculation.",
+    "At norm z=1, actual reduced matrices coincide. Either rewrite the entropy definition using this equality/proof irrelevance, or use reducedMState matrix extensionality and vonNeumannEntropy_eq_library; then apply existing vonNeumannEntropy_productGround."
+  ],
+  "existing_proved_api": [
+    {
+      "path": "GridProductGround.lean",
+      "line": 61,
+      "name": "productGround_norm",
+      "use": "Actual basis vector is normalized; no q positivity premise because c itself witnesses existence."
+    },
+    {
+      "path": "GridProductGround.lean",
+      "line": 179,
+      "name": "productHamiltonian_kernel",
+      "use": "Specific mismatch Hamiltonian basis kernel; not already the arbitrary diagonal theorem."
+    },
+    {
+      "path": "GridProductGround.lean",
+      "line": 197,
+      "name": "productHamiltonian_uniqueGround",
+      "use": "Inhabited actual diagonal Hamiltonian example with the full UniqueGround predicate."
+    },
+    {
+      "path": "GridProductGround.lean",
+      "line": 214,
+      "name": "splitKet_productGround",
+      "use": "Actual product factorization across every cut."
+    },
+    {
+      "path": "GridProductGround.lean",
+      "line": 235,
+      "name": "reducedMState_productGround",
+      "use": "Every basis reduction is actual pure state."
+    },
+    {
+      "path": "GridProductGround.lean",
+      "line": 242,
+      "name": "vonNeumannEntropy_productGround",
+      "use": "Checked zero regional entropy endpoint."
+    },
+    {
+      "path": "GridEntropy.lean",
+      "line": 75,
+      "name": "vonNeumannEntropy_eq_library",
+      "use": "Actual entropy bridge if matrix-equality rewriting through eigenvalue proof fields is awkward."
+    },
+    {
+      "path": "Mathlib/Data/Matrix/Mul.lean",
+      "line": 777,
+      "name": "Matrix.mulVec_diagonal",
+      "use": "Pointwise diagonal eigen equation."
+    },
+    {
+      "path": "Mathlib/Data/Matrix/Mul.lean",
+      "line": 879,
+      "name": "Matrix.diagonal_mulVec_single",
+      "use": "Basis eigenvector calculation."
+    },
+    {
+      "path": "Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean",
+      "line": 74,
+      "name": "Complex.norm_eq_one_iff",
+      "use": "Exact phase parametrization already used in productHamiltonian_uniqueGround."
+    },
+    {
+      "path": "Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "line": 285,
+      "name": "Matrix.conjTranspose_smul",
+      "use": "Conjugate scalar in actual reduced Gram."
+    },
+    {
+      "path": "Mathlib/Analysis/Complex/Basic.lean",
+      "line": 353,
+      "name": "Complex.mul_conj'",
+      "use": "Unit scalar cancels in reduced matrix."
+    }
+  ],
+  "missing_small_bridges": [
+    "Arbitrary diagonal normalized unique-ground to basis-ray argument",
+    "Actual unit-scalar invariance of reducedDensity/entropy; no public Grid version found in bounded search"
+  ],
+  "edge_cases": [
+    {
+      "case": "q=0 and L>0",
+      "result": "Vertex L is inhabited, so Configuration L 0 is empty and the state space has only the zero vector. UniqueGround norm1 is impossible. The theorem stays logically correct and its coordinate-existence proof derives the contradiction without an added q>0 premise."
+    },
+    {
+      "case": "L=0, including q=0",
+      "result": "The vertex type is empty; there is exactly one empty configuration, hence a one-dimensional complex state space. A normalized unique ground is possible and all regions are empty. Product-ground and entropy-zero statements remain nonvacuous."
+    },
+    {
+      "case": "q=1",
+      "result": "Exactly one configuration for every L. All normalized states are the same basis ray and regional entropy is zero; uniqueness can hold."
+    },
+    {
+      "case": "Degenerate ground eigenspace",
+      "result": "Zero diagonal Hamiltonian on a nontrivial grid admits Bell-like normalized eigenvectors and lower-bound witnesses, but fails UniqueGround uniqueness. A real diagonal Hamiltonian with a tied minimum similarly allows entangled superpositions."
+    },
+    {
+      "case": "Gap/locality/norm bounds",
+      "result": "Unused for the structural diagonal-unique-ground theorem. May remain in an explicitly restricted area-law corollary only to match the target setting; they must not be presented as the proof mechanism."
+    }
+  ],
+  "restricted_area_law": "If desired, after the zero theorem a diagonal-total-Hamiltonian corollary gets S(Omega,A)=0\u2264C*boundary A for any C\u22650. To match the original target requirement 0<C choose C=1, uniform in L,q,J,Delta, using actual cut_nonneg (HolographicEntropyCone424). This does not discharge UniformAreaLaw, which has no diagonality premise.",
+  "suggested_controls": [
+    "Actual productHamiltonian c with its existing uniqueGround/gap and basis entropy theorem",
+    "A nontrivial unit phase on a basis state has identical actual reduced matrices",
+    "Degenerate zero diagonal Hamiltonian admits an entangled normalized eigenstate but not UniqueGround",
+    "Empty-grid q0 or one-configuration q1 endpoint, without adding artificial positivity assumptions"
+  ],
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "pins": [
+    {
+      "path": "/home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sha256": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/PhysProof/Physics/Quantum/GridVariational.lean",
+      "sha256": "cf6d1193f30992a4e9f63049867d931585443206ca230014e355020921770908"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/PhysProof/Targets/HolographicEntropyCone.lean",
+      "sha256": "03fbe301b778e5323ccbb0957a1423999d676f04de2dff06ff5b1048f0823292"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Diagonal.lean",
+      "sha256": "f2fb264894c4bacb90a4b4af8dbdadc364f57369d3e6bdea84cf87ebac4e57bd"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.lake/packages/mathlib/Mathlib/Analysis/Complex/Basic.lean",
+      "sha256": "ff16c23fbaa763a5e612e7e2760f518fd9224e18f636ac86ab64cc859940816c"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean",
+      "sha256": "5cc9f07847537c5878d6a66b2f1901a8d4b7b30538749306d3c004c628ce1cd8"
+    }
+  ],
+  "actions": {
+    "repository_writes": false,
+    "builds": false,
+    "claims_mail_registry": false,
+    "private_receipt_only": true
+  }
+}
