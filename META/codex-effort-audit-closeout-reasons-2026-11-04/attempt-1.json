@@ -1,0 +1,67 @@
+{
+  "sources": [
+    {
+      "path": "scripts/end-session.sh",
+      "sha256": "abdb5217cb7375a60d8d875fb81ca043b2e01ca2c102c64ffe4362eaa170719a",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-1-shell.txt"
+    },
+    {
+      "path": "tests/test-effort-audit-closeout.py",
+      "sha256": "99c4583a4270206b703215e1ac4283d118119649fcda185058e4ab1a02973555",
+      "snapshot": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-1-tests.txt"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/test-effort-audit-closeout.py",
+        "-v"
+      ],
+      "start": "2026-11-04T12:02:55.432169+00:00",
+      "finish": "2026-11-04T12:02:58.038950+00:00",
+      "exit_code": 0,
+      "raw_path": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-1-check-1.log",
+      "raw_sha256": "32c75ec004983443fc14ebfa0b98afcf3eb16d1b6ad13b60e9769da0c103d752",
+      "tail": "code (__main__.EffortCloseout.test_raw_error_text_cannot_become_event_or_shell_code) ... ok\ntest_red_classifier_error_is_not_clean_or_unlogged (__main__.EffortCloseout.test_red_classifier_error_is_not_clean_or_unlogged) ... ok\ntest_red_failure_is_not_mislabeled_as_missing_attempts (__main__.EffortCloseout.test_red_failure_is_not_mislabeled_as_missing_attempts) ... ok\ntest_render_failure_retains_raw_diagnostics_and_verdict (__main__.EffortCloseout.test_render_failure_retains_raw_diagnostics_and_verdict) ... ok\ntest_unlogged_failure_keeps_actual_human_details (__main__.EffortCloseout.test_unlogged_failure_keeps_actual_human_details) ... ok\ntest_unrecognized_nonzero_and_top_level_errors_stay_blocking (__main__.EffortCloseout.test_unrecognized_nonzero_and_top_level_errors_stay_blocking) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 2.556s\n\nOK\n"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/end-session.sh"
+      ],
+      "start": "2026-11-04T12:02:55.432411+00:00",
+      "finish": "2026-11-04T12:02:55.434883+00:00",
+      "exit_code": 0,
+      "raw_path": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-1-check-2.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test-session-governance.py"
+      ],
+      "start": "2026-11-04T12:02:55.432666+00:00",
+      "finish": "2026-11-04T12:02:56.616205+00:00",
+      "exit_code": 0,
+      "raw_path": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-1-check-3.log",
+      "raw_sha256": "cdf7ee9f0522ad765f0b7fa5846dfdf2871fc33714f024dad89183843f3c9bc1",
+      "tail": "............................\n----------------------------------------------------------------------\nRan 28 tests in 1.114s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-workflow.py"
+      ],
+      "start": "2026-11-04T12:02:55.432766+00:00",
+      "finish": "2026-11-04T12:02:55.866300+00:00",
+      "exit_code": 0,
+      "raw_path": "META/codex-effort-audit-closeout-reasons-2026-11-04/attempt-1-check-4.log",
+      "raw_sha256": "d6e05e88578af9e8918f192807743dde95e1ab445a845f21419618d5dffc3aa4",
+      "tail": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 0.302s\n\nOK\n"
+    }
+  ],
+  "grade": "Actual isolated tests and shell syntax, not real closeout, integration or publication."
+}
