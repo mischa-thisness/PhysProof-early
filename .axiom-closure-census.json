@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-04T03:32:36.864283+00:00",
- "lean_max_mtime": 1793762050.826759,
- "scanned": 67040,
- "pure": 66470,
+ "generated": "2026-11-04T04:30:01.484036+00:00",
+ "lean_max_mtime": 1793765956.0008745,
+ "scanned": 67141,
+ "pure": 66571,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -912,7 +912,9 @@
    "PhysProof.Physics.Quantum.GridEdgeCircuit",
    "PhysProof.Physics.Quantum.GridEdgeGround",
    "PhysProof.Physics.Quantum.GridEntropy",
+   "PhysProof.Physics.Quantum.GridEntropyConditional",
    "PhysProof.Physics.Quantum.GridEntropyContinuity",
+   "PhysProof.Physics.Quantum.GridEntropyRegionDistance",
    "PhysProof.Physics.Quantum.GridEntropySubadditivity",
    "PhysProof.Physics.Quantum.GridEntropySubmodularity",
    "PhysProof.Physics.Quantum.GridLocalAction",
@@ -996,6 +998,7 @@
    "PhysProof.Targets.GridSwapBoundary",
    "PhysProof.Targets.GridSwapSharpness",
    "PhysProof.Targets.GridThreeBoxBellControls",
+   "PhysProof.Targets.GridThreeBoxClusterControls",
    "PhysProof.Targets.GridThreeBoxGHZControls",
    "PhysProof.Targets.GridTwoLayerGapFidelity",
    "PhysProof.Targets.GridTwoLayerGapObstruction",
@@ -1173,7 +1176,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 67040,
+  "declarations": 67141,
   "complete": true
  },
  "impure": {
@@ -7636,7 +7639,7 @@
    "impure": 0
   },
   "PhysProof.Foundations.Complexity.CookLevin.TableauQueries": {
-   "pure": 48,
+   "pure": 47,
    "impure": 0
   },
   "PhysProof.Foundations.Complexity.CookLevin.TimedTableau": {
@@ -9839,8 +9842,16 @@
    "pure": 30,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.GridEntropyConditional": {
+   "pure": 6,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.GridEntropyContinuity": {
    "pure": 5,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GridEntropyRegionDistance": {
+   "pure": 8,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.GridEntropySubadditivity": {
@@ -10132,7 +10143,7 @@
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 527,
+   "pure": 552,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerEntropy": {
@@ -10169,6 +10180,10 @@
   },
   "PhysProof.Targets.GridThreeBoxBellControls": {
    "pure": 38,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridThreeBoxClusterControls": {
+   "pure": 63,
    "impure": 0
   },
   "PhysProof.Targets.GridThreeBoxGHZControls": {
@@ -10876,8 +10891,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793762126.7755573,
+ "olean_max_mtime": 1793766097.0848312,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "b4e5750770afb7e36d51bd55d117150142137de9dbbb9dd6a4add53d44ebc935",
- "census_id": "8e3187e17afa822cf8b03bd53e1e312437cdc773f941c8d6f34d6015891f3034"
+ "binding_sha256": "919f8fba1a1558cce96134ebf16ec4b914b4afc5512518358e23b09751b0f8a9",
+ "census_id": "e0a20e424b9f04ff3b4d2a88a28f1f58d840d8edd6c3a643b8a6b91d3b774c2b"
 }

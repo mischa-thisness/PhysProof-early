@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "session-1050-unrestricted-submodularity-mi-properbox3-and-cluster-tripartite-controls",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1050",
+  "investigation_id": "gemini-unrestricted-submodularity-mi-and-cluster-integration-2026-11-03",
+  "investigation_ids": [
+    "gemini-unrestricted-submodularity-mi-and-cluster-integration-2026-11-03",
+    "codex-grid-entropy-region-distance-2026-11-03",
+    "codex-grid-entropy-conditional-2026-11-03",
+    "codex-grid-three-box-cluster-controls-2026-11-03",
+    "codex-grid-entropy-subadditivity-2026-11-03",
+    "codex-grid-three-box-ghz-controls-2026-11-03",
+    "codex-grid-entropy-submodularity-2026-11-03",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1050 — Unrestricted submodularity MI, overlap-free properBox₂/everyLine_properBox₂, surcharge-free three-box properBox₃ hierarchy, difference-region MI bounds (25 theorems), region-distance/conditional entropy & L=3 cluster negative-I_3 control (16 new Codex guards: 14 theorems + 2 definitions, plus 3 s1049 ancestry merges) & R4 latticeGapSurvivesContinuumLimit_unconditional re-derivation",
+  "outcome": "Proved 25 new pure-kernel theorems (0 definitions; +975 lines, 13,619 -> 14,594 lines; 497 assert_pure_kernel guards total) and 2 compiled L=2 bellGridState example declarations in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 e46718a4d44b4b59e89176267c038090398cb89520a7d4e0cd8e6a660e156361, Attempts #46-#47 on uniform_area_law_unconditional), reviewed and byte-identically integrated 3 new Session 1050 Codex worker leaves under pexp-1027-01 across 3 new Lean modules (16 assert_pure_kernel guards = 14 public theorems + 2 public definitions and 16 compiled inline example controls: PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean at b980f12c6042e0afcd23a01cb913597f5a780b20, PhysProof/Physics/Quantum/GridEntropyConditional.lean at 06d3877af4e5ca45d0f8be85640420a263afde90, and PhysProof/Targets/GridThreeBoxClusterControls.lean at 0ad37dfb557993b426a7b504f663a0f1d62bb66a) alongside --no-ff Git ancestry merges of the 3 already-landed Session 1049 Codex leaves (e888fbb74, f0f343003, f756230a3, preserving all 16+29+22=67 owned files byte-identically for registry closure), and completed the Session 1050 R4 blocker re-derivation of latticeGapSurvivesContinuumLimit_unconditional (PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:198, Attempt #36).",
+  "changes": [
+    "PhysProof.lean: wired PhysProof.Physics.Quantum.GridEntropyRegionDistance, PhysProof.Physics.Quantum.GridEntropyConditional, and PhysProof.Targets.GridThreeBoxClusterControls into the root import graph.",
+    "PhysProof/Targets/GridIsoperimetry.lean: wired GridEntropySubmodularity, GridEntropyRegionDistance, and GridEntropyConditional and proved 25 pure-kernel theorems (0 definitions) and 2 compiled L=2 bellGridState example declarations across 4 blocks (+975 lines, 497 assert_pure_kernel guards total, SHA-256 e46718a4d44b4b59e89176267c038090398cb89520a7d4e0cd8e6a660e156361): Block A (5 theorems: vonNeumannEntropy_inter_le_mutualInformation, mutualInformation_nonneg, abs_mutualInformation_eq, abs_mutualInfo_biUnion_union_le_add_min_colRow_log_bdry_of_properBox_everyLine₂, abs_mutualInfo_biUnion_union_edge_circuit_le_add_min_depth_properBox_everyLine₂), Block B (10 theorems: vonNeumannEntropy_biUnion_union_biUnion_le_add_min_colRow_log_bdry_of_properBox₂, vonNeumannEntropy_biUnion_union_biUnion_edge_circuit_le_add_min_depth_properBox₂, mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_properBox₂, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_properBox₂, abs_mutualInfo_biUnion_union_le_add_min_colRow_log_bdry_of_everyLine_properBox₂, abs_mutualInfo_biUnion_union_edge_circuit_le_add_min_depth_everyLine_properBox₂, condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_everyLine_properBox₂, condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_properBox₂, abs_condMutualInfo_biUnion_union_compl_le_add_min_colRow_bdry_of_everyLine_properBox₂, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_properBox₂), Block C (8 theorems: mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_properBox₃, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_properBox₃, abs_mutualInfo_biUnion_union_le_add_min_colRow_log_bdry_of_properBox₃, abs_mutualInfo_biUnion_union_edge_circuit_le_add_min_depth_properBox₃, condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_properBox₃, condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox₃, abs_condMutualInfo_biUnion_union_compl_le_add_min_colRow_bdry_of_properBox₃, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox₃), and Block D (2 theorems: mutualInformation_le_add_vonNeumannEntropy_sdiff_left, mutualInformation_le_add_vonNeumannEntropy_sdiff_right); compiled 2 L=2 bellGridState examples at lines 13593-13635 instantiating vonNeumannEntropy_inter_le_mutualInformation and abs_mutualInfo_biUnion_union_le_add_min_colRow_log_bdry_of_properBox₃.",
+    "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean (126 lines, source commit edd4aa7595a579e6810393e411f2ff85ff756f3a, SHA-256 328533b2ba077e9b3f2b40704542fd18d4079c8be68e592bf226c39be4507ec1, 5 guards = 5 thms vonNeumannEntropy_posimodular, vonNeumannEntropy_symmDiff_le_add, abs_vonNeumannEntropy_sub_le_symmDiff, abs_vonNeumannEntropy_sub_le_card_symmDiff, vonNeumannEntropy_symmDiff_triangle + 5 inline controls), PhysProof/Physics/Quantum/GridEntropyConditional.lean (138 lines, source commit 6c247fe055e33b67a4fe889f0c1356657678fa76, SHA-256 0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7, 3 guards = 3 thms vonNeumannEntropy_conditional_antitone, abs_vonNeumannEntropy_conditional_le_sdiff, abs_vonNeumannEntropy_conditional_le_card_sdiff + 7 inline controls), and PhysProof/Targets/GridThreeBoxClusterControls.lean (402 lines, source commit e19f00d334791d225f04e25bfc831c73fc986a45, SHA-256 3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b, 8 guards = 2 defs threeBoxClusterConfiguration, threeBoxClusterState + 6 thms threeBoxClusterState_norm, threeBoxCluster_reduced_two, threeBoxCluster_reduced_four, threeBoxCluster_entropies, threeBoxCluster_tripartiteInformation, threeBoxCluster_tripartiteInformation_neg + 4 inline controls): byte-identically integrated 3 new Session 1050 Codex leaves b980f12c6, 06d3877af, and 0ad37dfb5 alongside --no-ff Git ancestry merges of 3 Session 1049 tips e888fbb74, f0f343003, and f756230a3.",
+    ".sorry-db: logged Attempt #46 (partial, 975 lines written) on uniform_area_law_unconditional and Attempt #36 (verification:rederivation, 0 lines written) on latticeGapSurvivesContinuumLimit_unconditional.",
+    "JOURNAL/session-1050.md, JOURNAL/session-1050.svg, JOURNAL/session-1050.mobile.svg, heartbeats.md: authored Session 1050 journal, desktop/mobile SVGs, and Heartbeat #837."
+  ],
+  "uncertainty": "Whether the symmetric-difference continuity bound abs_vonNeumannEntropy_sub_le_symmDiff (GridEntropyRegionDistance.lean) and conditional entropy bound abs_vonNeumannEntropy_conditional_le_sdiff (GridEntropyConditional.lean) yield perturbation-stability bounds for |I_Ω(A : B) - I_Ω(A' : B)| under properBox and everyLine boundary constraints on A Δ A'.",
+  "next_decision": "In Session 1051, prove symmetric-difference perturbation stability bounds for mutual information |I_Ω(A : B) - I_Ω(A' : B)| and conditional entropy |S_Ω(A | B) - S_Ω(A' | B)| in GridIsoperimetry.lean using GridEntropyRegionDistance and GridEntropyConditional, and integrate codex-grid-three-box-cluster-circuit-2026-11-03 once submitted.",
+  "evidence": [
+    {
+      "label": "Twenty-five pure-kernel unrestricted submodularity MI and properBox₃ theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Grid entropy posimodularity and symmetric-difference distance bounds",
+      "path": "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean"
+    },
+    {
+      "label": "Grid conditional entropy antitonicity and difference-region bounds",
+      "path": "PhysProof/Physics/Quantum/GridEntropyConditional.lean"
+    },
+    {
+      "label": "L=3 four-qubit linear cluster negative-I_3 (-log 2) three-box control",
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean"
+    },
+    {
+      "label": "Session 1050 narrative journal",
+      "path": "JOURNAL/session-1050.md"
+    },
+    {
+      "label": "Session 1050 desktop architecture SVG",
+      "path": "JOURNAL/session-1050.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T04:23:00Z"
+}

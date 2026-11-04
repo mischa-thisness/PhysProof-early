@@ -1,0 +1,16 @@
+{
+  "type": "strategy",
+  "target": "uniform_area_law_unconditional",
+  "message": "Wire GridEntropySubmodularity, GridEntropyRegionDistance, and GridEntropyConditional into GridIsoperimetry.lean to prove 25 pure-kernel theorems across 4 blocks: Block A (vonNeumannEntropy_inter_le_mutualInformation, mutualInformation_nonneg, abs_mutualInformation_eq, and surcharge-free properBox_everyLine₂ two-sided union MI without Disjoint), Block B (arbitrary-overlap properBox₂ union entropy and everyLine_properBox₂ MI/CMI), Block C (three-separate-box properBox₃ union MI and 3-partition CMI), and Block D (overlap-safe sdiff MI upper bounds); merge e888fbb74, 0ad37dfb5, and 06d3877af via -",
+  "timestamp": "2026-11-04T04:08:17.147944+00:00",
+  "git_hash": "8231f131f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Once strong subadditivity proves that the mutual information between any two overlapping grid regions is at least the entropy of their overlap S(A∩B) ≥ 0, the negative-pan surcharge drops out of every two-sided mutual information bound even when the regions overlap, and any three families inside three separate proper boxes can be bounded simultaneously by summing their three individual doorway widths.",
+  "analogy_conf": 93,
+  "analogy_breaks": "Overlapping conditional mutual information I(F:G|H) can still be negative (-log 2 on Bell when F=G={(0,1)}, H=Fᶜ), so 3-partition complementary CMI still requires Disjoint F (G∪H).",
+  "event_id": "dd28ed32-1b59-4727-9074-588b9104467e",
+  "session_id": "1050",
+  "attribution": "explicit"
+}

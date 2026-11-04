@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T03:32:12.358796+00:00",
+  "generated": "2026-11-04T04:38:20.172277+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -905,7 +905,9 @@
     "PhysProof.Physics.Quantum.GridEdgeCircuit",
     "PhysProof.Physics.Quantum.GridEdgeGround",
     "PhysProof.Physics.Quantum.GridEntropy",
+    "PhysProof.Physics.Quantum.GridEntropyConditional",
     "PhysProof.Physics.Quantum.GridEntropyContinuity",
+    "PhysProof.Physics.Quantum.GridEntropyRegionDistance",
     "PhysProof.Physics.Quantum.GridEntropySubadditivity",
     "PhysProof.Physics.Quantum.GridEntropySubmodularity",
     "PhysProof.Physics.Quantum.GridLocalAction",
@@ -989,6 +991,7 @@
     "PhysProof.Targets.GridSwapBoundary",
     "PhysProof.Targets.GridSwapSharpness",
     "PhysProof.Targets.GridThreeBoxBellControls",
+    "PhysProof.Targets.GridThreeBoxClusterControls",
     "PhysProof.Targets.GridThreeBoxGHZControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerGapObstruction",
@@ -7828,8 +7831,16 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridEntropyConditional",
+      "to": "PhysProof.Physics.Quantum.GridEntropyRegionDistance"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridEntropyContinuity",
       "to": "PhysProof.Physics.Quantum.GridEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridEntropyRegionDistance",
+      "to": "PhysProof.Physics.Quantum.GridEntropySubmodularity"
     },
     {
       "from": "PhysProof.Physics.Quantum.GridEntropySubadditivity",
@@ -8377,6 +8388,18 @@
     },
     {
       "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Physics.Quantum.GridEntropySubmodularity"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Physics.Quantum.GridEntropyRegionDistance"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Physics.Quantum.GridEntropyConditional"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -8446,6 +8469,10 @@
     {
       "from": "PhysProof.Targets.GridThreeBoxBellControls",
       "to": "PhysProof.Targets.GridBellLayerEntropy"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterControls",
+      "to": "PhysProof.Targets.GridThreeBoxGHZControls"
     },
     {
       "from": "PhysProof.Targets.GridThreeBoxGHZControls",
@@ -10769,12 +10796,12 @@
     }
   ],
   "stats": {
-    "node_count": 1163,
-    "edge_count": 2400,
+    "node_count": 1166,
+    "edge_count": 2406,
     "external_count": 610,
-    "total_bytes": 34979874,
-    "avg_bytes_per_module": 30077.3,
-    "root_count": 185,
+    "total_bytes": 35079918,
+    "avg_bytes_per_module": 30085.7,
+    "root_count": 184,
     "leaf_count": 58,
     "max_fan_in": 368,
     "max_fan_out": 88,
@@ -10791,8 +10818,8 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 348,
-      "Targets": 44,
+      "Physics": 350,
+      "Targets": 45,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11261,7 +11288,6 @@
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CoulombCharge",
-    "PhysProof.Physics.Quantum.GridEntropySubmodularity",
     "PhysProof.Physics.Quantum.HOMDetectionResponse",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
@@ -11276,7 +11302,7 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
-    "PhysProof.Targets.GridThreeBoxGHZControls",
+    "PhysProof.Targets.GridThreeBoxClusterControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerPhaseEntropy",
     "PhysProof.Targets.ItFromBitUAT",

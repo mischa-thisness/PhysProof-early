@@ -1,0 +1,15 @@
+{
+  "type": "insight",
+  "target": "abs_mutualInfo_biUnion_union_le_add_min_colRow_log_bdry_of_properBox₃",
+  "message": "Unrestricted submodularity S_Ω(A ∪ B) + S_Ω(A ∩ B) ≤ S_Ω(A) + S_Ω(B) and unrestricted subadditivity S_Ω(A ∪ B) ≤ S_Ω(A) + S_Ω(B) jointly eliminate both the left-right disjointness premise on |I_Ω(F : G ∪ H)| and the middle-right disjointness premise between G and H: every properBox₃ triple pays solely its own box width ∑ᵢ (min |Sᵢ| |Rᵢ| log q) ∑ ∂ with zero disjointness assumptions for two-sided MI and only Disjoint F (G ∪ H) for complementary-union CMI, while the new L=3 4-qubit linear cluster control proves I₃(F : G : H) = -log 2 < 0 on the accepted four-partition.",
+  "timestamp": "2026-11-04T04:22:07.763397+00:00",
+  "git_hash": "4e767780e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "By combining unrestricted entropy submodularity and subadditivity, our three-box mutual-information bounds no longer require the regions to be non-overlapping, and our new 4-qubit cluster state completes the sign trichotomy (-log 2, 0, +log 2) of three-way shared information on the 3×3 grid.",
+  "event_id": "bb13da3a-7bc3-415a-a586-c479861a10c7",
+  "session_id": "1050",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}

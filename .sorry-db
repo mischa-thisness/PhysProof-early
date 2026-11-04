@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T20:30:00.707788",
+  "generated": "2026-11-03T21:36:13.678385",
   "stats": {
     "total": 9,
     "open": 8,
@@ -31494,9 +31494,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 35,
-      "last_attempt": "2026-11-02T15:13:36.391788",
-      "last_attempt_notes": "[partial] Session 1030 R4 blocker re-derivation (unit 3/4): re-verified LatticeLimit.lean:198 and LatticeLimitStatementAudit.lean rungs 1-3 against current Constructive/WilsonTransferL2SquareRoot.lean and WilsonBlockDynamics.lean: Confirmed s856 statement-bug classification: Rung 1 (TargetConclusion \u2194 \u2203 x : \u211d, 0 < x) and Rung 2 (existential ev\u2080/ev\u2081) remain gameable by constant/exponential witnesses, while Rung 3 requires a defined infinite-volume 4-D Wilson transfer-matrix eigenvalue pair ev\u2080(a)/ev\u2081(a) uniformly across lattice spacing a > 0 (finite-torus positive self-adjoint transfer operator and L\u00b2 square root are proved in WilsonTransferL2SquareRoot.lean)",
+      "attempts": 36,
+      "last_attempt": "2026-11-03T21:20:07.397915",
+      "last_attempt_notes": "[partial] verification:rederivation: Session 1050 R4 blocker re-derivation (unit 1/1): re-verified LatticeLimit.lean:198-204 (SHA-256 15fc7a8c) against LatticeLimitStatementAudit.lean:118-239 (e8db5e92), MassGapFromLattice.lean:936-976/1002-1022/1566-1593 (94e8c7bc), TransferMatrix.lean:406-422/1166-1240 (600613f9), and WilsonTransferL2SquareRoot.lean:14-26 (958351b5). Raw target conclusion is degenerately TRUE (targetConclusion_iff_exists_pos \u2194 \u2203 x : \u211d, 0 < x; Group/TopologicalSpace/CompactSpace binders inert), and formula-pinned existential ev\u2080/ev\u2081 remains gameable via exp(-a)/exp(-2a) (formulaPinned_existential_is_gameable); constant/exponential witness escapes remain refused per LatticeLimit.lean:225-230 and .refused-escapes.json:11-17. Exact object-boundary qualifications correcting Attempt #35 stale scope: (1) MassGapFromLattice.lean:936-976 already defines sSup candidate eigenvalues and separates needed analytic premises at :1011-1022, while latticeMassGap (:1002-1009) uses fixed \u03b2 and spacing only as 1/a, so lattice_massGap_uniform_hbound_unsatisfiable (:1566-1593) refutes a uniform floor for ALL a > 0 via large a without refuting a small-spacing renormalized \u03b2(a) continuum gap; (2) TransferMatrix.lean:1166/1230-1239 is explicitly 2-D SU(N) with gap = g\u00b2N/2, and the Mercer axiom (:406-422) asks only for a bare-function square root on raw functions (choice-witness retirement is not spectral construction); (3) WilsonTransferL2SquareRoot.lean:14-26 defines the positive L\u00b2 square root of the raw side-four link-reflection Gram operator without partition-function normalization, physical time evolution, spectral gap, or continuum limit.",
       "tags": [
         "honest-unconditional",
         "statement-bug",
@@ -31777,6 +31777,15 @@
           "timestamp": "2026-11-02T15:13:36.391788",
           "lines_written": 0,
           "key_error": "Statement-bug holding pattern confirmed (s856 decision): 2-D SU(N) is closed at Rung 3 (latticeGapSurvives_2D_SUN_export), while 4-D Rung 3 awaits defined infinite-volume eigenvalue functions"
+        },
+        {
+          "session": 1050,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "Session 1050 R4 blocker re-derivation (unit 1/1): re-verified LatticeLimit.lean:198-204 (SHA-256 15fc7a8c) against LatticeLimitStatementAudit.lean:118-239 (e8db5e92), MassGapFromLattice.lean:936-976/1002-1022/1566-1593 (94e8c7bc), TransferMatrix.lean:406-422/1166-1240 (600613f9), and WilsonTransferL2SquareRoot.lean:14-26 (958351b5). Raw target conclusion is degenerately TRUE (targetConclusion_iff_exists_pos \u2194 \u2203 x : \u211d, 0 < x; Group/TopologicalSpace/CompactSpace binders inert), and formula-pinned existential ev\u2080/ev\u2081 remains gameable via exp(-a)/exp(-2a) (formulaPinned_existential_is_gameable); constant/exponential witness escapes remain refused per LatticeLimit.lean:225-230 and .refused-escapes.json:11-17. Exact object-boundary qualifications correcting Attempt #35 stale scope: (1) MassGapFromLattice.lean:936-976 already defines sSup candidate eigenvalues and separates needed analytic premises at :1011-1022, while latticeMassGap (:1002-1009) uses fixed \u03b2 and spacing only as 1/a, so lattice_massGap_uniform_hbound_unsatisfiable (:1566-1593) refutes a uniform floor for ALL a > 0 via large a without refuting a small-spacing renormalized \u03b2(a) continuum gap; (2) TransferMatrix.lean:1166/1230-1239 is explicitly 2-D SU(N) with gap = g\u00b2N/2, and the Mercer axiom (:406-422) asks only for a bare-function square root on raw functions (choice-witness retirement is not spectral construction); (3) WilsonTransferL2SquareRoot.lean:14-26 defines the positive L\u00b2 square root of the raw side-four link-reflection Gram operator without partition-function normalization, physical time evolution, spectral gap, or continuum limit.",
+          "timestamp": "2026-11-03T21:20:07.397915",
+          "lines_written": 0,
+          "key_error": "Statement-bug holding pattern confirmed (s856 decision): raw conclusion degenerately true (\u2194 \u2203 x : \u211d, 0 < x) with constant/exponential escapes refused; 4-D Rung 3 requires renormalized spacing-dependent transfer spectrum beyond fixed-\u03b2 MassGapFromLattice and raw reflection-Gram WilsonTransferL2SquareRoot"
         }
       ],
       "proof_kind": "open",
@@ -38246,9 +38255,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 45,
-      "last_attempt": "2026-11-03T20:14:12.471687",
-      "last_attempt_notes": "[partial] tactic:subadditivity_bridge_and_two_sided_tripartite_info: Integrated GridEntropySubadditivity (vonNeumannEntropy_union_le_add, 1 thm), GridEntropySubmodularity (vonNeumannEntropy_submodular + vonNeumannEntropy_union_le_add_general, 2 thms), and GridThreeBoxGHZControls (4 defs + 7 thms = 11 guards, threeBoxGHZ_tripartiteInformation = log 2), and proved 24 new theorems + 2 controls in GridIsoperimetry.lean (surcharge-free disjoint two-sided union MI and 3-partition complementary-union CMI, disjoint dual-properBox union entropy without a common proper box, 3-box everyLine-left/disjoint-dual-properBox-right MI/CMI, separate-box dual-everyLine union MI, and negative/two-sided 3-box tripartite information).",
+      "attempts": 47,
+      "last_attempt": "2026-11-03T21:33:06.889591",
+      "last_attempt_notes": "[partial] direct:unrestricted-submodularity-mi-and-properBox3: Session 1050: integrated 3 new Codex leaves (GridEntropyRegionDistance.lean +5 pure-kernel theorems, GridEntropyConditional.lean +3 pure-kernel theorems, GridThreeBoxClusterControls.lean +8 pure-kernel guards = 2 defs + 6 theorems proving I\u2083(F:G:H) = -log 2 and I\u2083 < 0 on accepted L=3, q=2 four-partition with active chain F-G-H-K = ((1,2),(1,1),(0,1),(0,0))) plus ancestry merges of 3 Session 1049 leaves (16+29+22=67 owned files preserved byte-identically), and proved 25 new pure-kernel theorems + 2 compiled L=2 bellGridState controls in GridIsoperimetry.lean (+975 lines, 497 assert_pure_kernel guards total) upgrading mutualInformation_nonneg and abs_mutualInformation_eq to unrestricted regions via vonNeumannEntropy_submodular, proving S_\u03a9(A \u2229 B) \u2264 I_\u03a9(A : B), dropping Disjoint (t.biUnion g) (u.biUnion h) across properBox\u2082 and everyLine_properBox\u2082 two-sided union MI and complementary-union CMI bounds, proving the 8-theorem properBox\u2083 family, and proving difference-region MI bounds I_\u03a9(A:B) \u2264 S_\u03a9(A)+S_\u03a9(A\\B) and S_\u03a9(B)+S_\u03a9(B\\A).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38628,6 +38637,24 @@
           "reason": "Integrated GridEntropySubadditivity (vonNeumannEntropy_union_le_add, 1 thm), GridEntropySubmodularity (vonNeumannEntropy_submodular + vonNeumannEntropy_union_le_add_general, 2 thms), and GridThreeBoxGHZControls (4 defs + 7 thms = 11 guards, threeBoxGHZ_tripartiteInformation = log 2), and proved 24 new theorems + 2 controls in GridIsoperimetry.lean (surcharge-free disjoint two-sided union MI and 3-partition complementary-union CMI, disjoint dual-properBox union entropy without a common proper box, 3-box everyLine-left/disjoint-dual-properBox-right MI/CMI, separate-box dual-everyLine union MI, and negative/two-sided 3-box tripartite information).",
           "timestamp": "2026-11-03T20:14:12.471687",
           "lines_written": 1196
+        },
+        {
+          "session": 1050,
+          "strategy": "tactic:unrestricted_submodularity_mi_and_properBox3",
+          "result": "partial",
+          "reason": "Session 1050: integrated 3 new Codex leaves (GridEntropyRegionDistance.lean +5 pure-kernel theorems, GridEntropyConditional.lean +3 pure-kernel theorems, GridThreeBoxClusterControls.lean +8 pure-kernel guards = 2 defs + 6 theorems proving I\u2083(F:G:H) = -log 2 < 0 on accepted L=3, q=2 four-partition) plus ancestry merges of 3 Session 1049 leaves (67 owned files preserved byte-identically), and proved 25 new pure-kernel theorems + 2 compiled L=2 bellGridState controls in GridIsoperimetry.lean (+975 lines, 497 assert_pure_kernel guards total) upgrading mutualInformation_nonneg and abs_mutualInformation_eq to unrestricted regions via vonNeumannEntropy_submodular, proving S_\u03a9(A \u2229 B) \u2264 I_\u03a9(A : B), dropping Disjoint (t.biUnion g) (u.biUnion h) across properBox\u2082 and everyLine_properBox\u2082 two-sided union MI and complementary-union CMI bounds, proving the 8-theorem properBox\u2083 family, and proving difference-region MI bounds I_\u03a9(A:B) \u2264 S_\u03a9(A)+S_\u03a9(A\\B) and S_\u03a9(B)+S_\u03a9(B\\A).",
+          "timestamp": "2026-11-03T21:20:09.558729",
+          "lines_written": 975,
+          "key_error": "Full dynamical Hamiltonian spectral-gap-to-AGSP bridge for arbitrary local Hamiltonians remains open"
+        },
+        {
+          "session": 1050,
+          "strategy": "direct:unrestricted-submodularity-mi-and-properBox3",
+          "result": "partial",
+          "reason": "Session 1050: integrated 3 new Codex leaves (GridEntropyRegionDistance.lean +5 pure-kernel theorems, GridEntropyConditional.lean +3 pure-kernel theorems, GridThreeBoxClusterControls.lean +8 pure-kernel guards = 2 defs + 6 theorems proving I\u2083(F:G:H) = -log 2 and I\u2083 < 0 on accepted L=3, q=2 four-partition with active chain F-G-H-K = ((1,2),(1,1),(0,1),(0,0))) plus ancestry merges of 3 Session 1049 leaves (16+29+22=67 owned files preserved byte-identically), and proved 25 new pure-kernel theorems + 2 compiled L=2 bellGridState controls in GridIsoperimetry.lean (+975 lines, 497 assert_pure_kernel guards total) upgrading mutualInformation_nonneg and abs_mutualInformation_eq to unrestricted regions via vonNeumannEntropy_submodular, proving S_\u03a9(A \u2229 B) \u2264 I_\u03a9(A : B), dropping Disjoint (t.biUnion g) (u.biUnion h) across properBox\u2082 and everyLine_properBox\u2082 two-sided union MI and complementary-union CMI bounds, proving the 8-theorem properBox\u2083 family, and proving difference-region MI bounds I_\u03a9(A:B) \u2264 S_\u03a9(A)+S_\u03a9(A\\B) and S_\u03a9(B)+S_\u03a9(B\\A).",
+          "timestamp": "2026-11-03T21:33:06.889591",
+          "lines_written": 975,
+          "key_error": "Full dynamical Hamiltonian spectral-gap-to-AGSP bridge for arbitrary local Hamiltonians remains open"
         }
       ],
       "proof_kind": "open",
