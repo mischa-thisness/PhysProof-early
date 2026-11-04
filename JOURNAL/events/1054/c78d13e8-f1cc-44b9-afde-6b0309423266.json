@@ -1,0 +1,14 @@
+{
+  "type": "counterexample",
+  "target": "exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox",
+  "message": "Refutes the naive Heartbeat #840 co-box hypothesis (f k ∆ f' k)ᶜ ⊆ R × S at L = 2 on bellGridState: f 0 = {(0, 1)}, f 1 = ∅ and f' 0 = univ, f' 1 = {(0, 1)}ᶜ satisfy f k ∆ f' k = univ, so (f k ∆ f' k)ᶜ = ∅ ⊆ {0} × {0} and ∑_k boundary(f k ∆ f' k) = 0, yet |S_Ω(⋃_k f_k) - S_Ω(⋃_k f'_k)| = log 2 > 0. Also proves the dual finite-intersection counterexample exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff where S_Ω(f k ∆ f' k) = 0 for all k yet |S_Ω(s.inf f) - S_Ω(s.inf f')| = log 2 > 0. || Knowing that the complement of each change is tiny says nothing if each change is the enti",
+  "timestamp": "2026-11-04T09:30:30.011486+00:00",
+  "git_hash": "c1e016d1e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Knowing that the complement of each change is tiny says nothing if each change is the entire universe; you must constrain the complements of both endpoints themselves so their symmetric difference stays inside the box.",
+  "event_id": "c78d13e8-f1cc-44b9-afde-6b0309423266",
+  "session_id": "1054",
+  "attribution": "explicit"
+}

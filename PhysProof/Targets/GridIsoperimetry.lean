@@ -15010,6 +15010,872 @@ theorem exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff :
       vonNeumannEntropy_univ bellGridState bellGridState_norm, add_zero, sub_zero, abs_of_pos hlog]
     exact hlog
 
+/-! ## Section 47: Finite-intersection (`Finset.inf`) perturbation and co-box Loomis-Whitney transport -/
+
+/-- **De Morgan identity for finite intersections (`Finset.inf`) and indexed unions (`biUnion`):**
+For any index set `s` and region family `f : ι → Finset (Vertex L)`, the complement of the
+finite intersection `s.inf f` is the indexed union of the individual complements `(f k)ᶜ`. -/
+theorem compl_inf_eq_biUnion_compl
+    {ι : Type*} (s : Finset ι) (f : ι → Finset (Vertex L)) :
+    (s.inf f)ᶜ = s.biUnion (fun k => (f k)ᶜ) := by
+  ext x
+  simp [Finset.mem_inf]
+
+/-- **Complement-union duality for symmetric differences of finite intersections (`Finset.inf`):**
+By De Morgan's law (`compl_inf_eq_biUnion_compl`) and complement invariance of symmetric
+difference (`symmDiff_compl_compl`), the symmetric difference of two finite intersections equals
+the symmetric difference of the corresponding indexed unions of complements:
+`(s.inf f) ∆ (s.inf f') = (s.biUnion (fun k => (f k)ᶜ)) ∆ (s.biUnion (fun k => (f' k)ᶜ))`. -/
+theorem symmDiff_inf_eq_symmDiff_biUnion_compl
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    symmDiff (s.inf f) (s.inf f') =
+      symmDiff (s.biUnion (fun k => (f k)ᶜ)) (s.biUnion (fun k => (f' k)ᶜ)) := by
+  rw [← compl_inf_eq_biUnion_compl s f, ← compl_inf_eq_biUnion_compl s f',
+    symmDiff_compl_compl]
+
+/-- **Symmetric difference of finite intersections (`Finset.inf`) is contained in the indexed
+union of indexwise symmetric differences:**
+`(s.inf f) ∆ (s.inf f') ⊆ s.biUnion (fun k => f k ∆ f' k)`. -/
+theorem symmDiff_inf_subset_biUnion_symmDiff
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    symmDiff (s.inf f) (s.inf f') ⊆
+      s.biUnion (fun k => symmDiff (f k) (f' k)) := by
+  rw [symmDiff_inf_eq_symmDiff_biUnion_compl]
+  simpa only [symmDiff_compl_compl] using
+    symmDiff_biUnion_subset s (fun k => (f k)ᶜ) (fun k => (f' k)ᶜ)
+
+/-- **Cardinality subadditivity for symmetric differences of finite intersections (`Finset.inf`):**
+`|(s.inf f) ∆ (s.inf f')| ≤ ∑ k ∈ s, |f k ∆ f' k|`. -/
+theorem card_symmDiff_inf_le
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    (symmDiff (s.inf f) (s.inf f')).card ≤
+      ∑ k ∈ s, (symmDiff (f k) (f' k)).card :=
+  (Finset.card_le_card (symmDiff_inf_subset_biUnion_symmDiff s f f')).trans
+    Finset.card_biUnion_le
+
+/-- **Singleton-entropy subadditivity for symmetric differences of finite intersections
+(`Finset.inf`):**
+`∑ x ∈ (s.inf f) ∆ (s.inf f'), S_Ω({x}) ≤ ∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x})`. -/
+theorem sum_singleton_symmDiff_inf_le
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    ∑ x ∈ symmDiff (s.inf f) (s.inf f'), vonNeumannEntropy Ω {x} ≤
+      ∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x} :=
+  (sum_singleton_vonNeumannEntropy_le_of_subset Ω hΩ
+    (symmDiff_inf_subset_biUnion_symmDiff s f f')).trans
+    (sum_singleton_vonNeumannEntropy_biUnion_le Ω hΩ s (fun k => symmDiff (f k) (f' k)))
+
+/-- **Co-support inclusion of symmetric difference:**
+Because `A ∆ A' = Aᶜ ∆ A'ᶜ ⊆ Aᶜ ∪ A'ᶜ`, every element of `A ∆ A'` belongs to `Aᶜ ∪ A'ᶜ`. -/
+theorem symmDiff_subset_union_compl (A A' : Finset (Vertex L)) :
+    symmDiff A A' ⊆ Aᶜ ∪ A'ᶜ := by
+  intro x hx
+  rw [← symmDiff_compl_compl, Finset.mem_symmDiff] at hx
+  rw [Finset.mem_union]
+  rcases hx with ⟨h1, _⟩ | ⟨h1, _⟩
+  · exact Or.inl h1
+  · exact Or.inr h1
+
+/-- **Predicate transfer from endpoint complements `Aᶜ` and `A'ᶜ` to `A ∆ A'`:**
+If every vertex of `Aᶜ` and every vertex of `A'ᶜ` satisfies `P`, then every vertex of
+`A ∆ A'` satisfies `P`. -/
+theorem mem_of_mem_symmDiff_of_compl
+    {A A' : Finset (Vertex L)} {P : Vertex L → Prop}
+    (hA : ∀ x ∈ Aᶜ, P x) (hA' : ∀ x ∈ A'ᶜ, P x)
+    {x : Vertex L} (hx : x ∈ symmDiff A A') : P x := by
+  have h := symmDiff_subset_union_compl A A' hx
+  rw [Finset.mem_union] at h
+  rcases h with h | h
+  · exact hA x h
+  · exact hA' x h
+
+/-- **Co-box endpoint Loomis-Whitney bound on the sum of symmetric-difference cardinalities:**
+When both endpoint complements `(f k)ᶜ` and `(f' k)ᶜ` lie inside a proper box `R × S` for every
+`k ∈ s`, their symmetric difference `f k ∆ f' k = (f k)ᶜ ∆ (f' k)ᶜ ⊆ (f k)ᶜ ∪ (f' k)ᶜ` also
+lies inside `R × S`, giving
+`∑ k ∈ s, |f k ∆ f' k| ≤ min(|S|, |R|) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_compl_properBox
+    {ι : Type*} (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S)
+    (hf'S : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R)
+    (hf'R : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R) :
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) ≤
+      min (S.card : ℝ) (R.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) :=
+  sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox s f f' S R hproperS hproperR
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfS k hk x.1 x.2 hx) (fun x hx => hf'S k hk x.1 x.2 hx) hij)
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfR k hk x.1 x.2 hx) (fun x hx => hf'R k hk x.1 x.2 hx) hij)
+
+/-- **Co-box endpoint (`(f k)ᶜ, (f' k)ᶜ ⊆ R × S`) Loomis-Whitney perturbation bound for
+indexed unions (`biUnion`):**
+Whereas assuming only `(f k ∆ f' k)ᶜ ⊆ R × S` fails to control
+`|S_Ω(s.biUnion f) - S_Ω(s.biUnion f')|`
+(see `exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox`),
+constraining both endpoint complements `(f k)ᶜ, (f' k)ᶜ ⊆ R × S` forces `f k ∆ f' k ⊆ R × S` and
+yields the single-boundary Loomis-Whitney bound:
+`|S_Ω(s.biUnion f) - S_Ω(s.biUnion f')| ≤
+  (min(|S|, |R|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem abs_vonNeumannEntropy_biUnion_sub_le_min_colRow_log_bdry_of_compl_properBox
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S)
+    (hf'S : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R)
+    (hf'R : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R) :
+    |vonNeumannEntropy Ω (s.biUnion f) - vonNeumannEntropy Ω (s.biUnion f')| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) :=
+  abs_vonNeumannEntropy_biUnion_sub_le_min_colRow_log_bdry_of_properBox Ω hΩ s f f' S R
+    hproperS hproperR
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfS k hk x.1 x.2 hx) (fun x hx => hf'S k hk x.1 x.2 hx) hij)
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfR k hk x.1 x.2 hx) (fun x hx => hf'R k hk x.1 x.2 hx) hij)
+
+/-- **Pure-state De Morgan entropy duality (`S_Ω(s.inf f) = S_Ω(s.biUnion (fun k => (f k)ᶜ))`):**
+For any normalized state `‖Ω‖ = 1`, the von Neumann entropy of a finite intersection `s.inf f`
+equals the von Neumann entropy of the indexed union of the complements `(f k)ᶜ`. -/
+theorem vonNeumannEntropy_inf_eq_biUnion_compl
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f : ι → Finset (Vertex L)) :
+    vonNeumannEntropy Ω (s.inf f) =
+      vonNeumannEntropy Ω (s.biUnion (fun k => (f k)ᶜ)) := by
+  rw [← compl_inf_eq_biUnion_compl, ← vonNeumannEntropy_compl Ω hΩ]
+
+/-- **Exact equality between finite-intersection and complement-union entropy perturbations:**
+`|S_Ω(s.inf f) - S_Ω(s.inf f')| =
+  |S_Ω(s.biUnion (fun k => (f k)ᶜ)) - S_Ω(s.biUnion (fun k => (f' k)ᶜ))|`. -/
+theorem abs_vonNeumannEntropy_inf_sub_eq_biUnion_compl
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    |vonNeumannEntropy Ω (s.inf f) - vonNeumannEntropy Ω (s.inf f')| =
+      |vonNeumannEntropy Ω (s.biUnion (fun k => (f k)ᶜ)) -
+        vonNeumannEntropy Ω (s.biUnion (fun k => (f' k)ᶜ))| := by
+  rw [vonNeumannEntropy_inf_eq_biUnion_compl Ω hΩ s f,
+    vonNeumannEntropy_inf_eq_biUnion_compl Ω hΩ s f']
+
+/-- **Finite-intersection (`Finset.inf`) singleton-entropy perturbation bound for
+`vonNeumannEntropy`:**
+`|S_Ω(s.inf f) - S_Ω(s.inf f')| ≤ ∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x})`. -/
+theorem abs_vonNeumannEntropy_inf_sub_le_sum_singleton
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    |vonNeumannEntropy Ω (s.inf f) - vonNeumannEntropy Ω (s.inf f')| ≤
+      ∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x} :=
+  (abs_vonNeumannEntropy_sub_le_sum_singleton Ω hΩ (s.inf f) (s.inf f')).trans
+    (sum_singleton_symmDiff_inf_le Ω hΩ s f f')
+
+/-- **Finite-intersection (`Finset.inf`) cardinality perturbation bound for
+`vonNeumannEntropy`:**
+`|S_Ω(s.inf f) - S_Ω(s.inf f')| ≤ (∑ k ∈ s, |f k ∆ f' k|) * log q`. -/
+theorem abs_vonNeumannEntropy_inf_sub_le_card
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L)) :
+    |vonNeumannEntropy Ω (s.inf f) - vonNeumannEntropy Ω (s.inf f')| ≤
+      (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) * Real.log q := by
+  refine (abs_vonNeumannEntropy_sub_le_card_symmDiff Ω hΩ (s.inf f) (s.inf f')).trans ?_
+  have hc : ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      ∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le s f f'
+  exact mul_le_mul_of_nonneg_right hc (Real.log_natCast_nonneg q)
+
+/-- **Finite-intersection (`Finset.inf`) proper-box single-boundary perturbation bound for
+`vonNeumannEntropy`:**
+When each indexwise perturbation `f k ∆ f' k` (`k ∈ s`) lies in a proper box `R × S`,
+`|S_Ω(s.inf f) - S_Ω(s.inf f')| ≤
+  (min(|S|, |R|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_properBox
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R) :
+    |vonNeumannEntropy Ω (s.inf f) - vonNeumannEntropy Ω (s.inf f')| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) := by
+  have hcard := abs_vonNeumannEntropy_inf_sub_le_card Ω hΩ s f f'
+  have hiso := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    s f f' S R hproperS hproperR hfS hfR
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right hiso hlog
+  nlinarith
+
+/-- **Finite-intersection (`Finset.inf`) co-box endpoint (`(f k)ᶜ, (f' k)ᶜ ⊆ R × S`)
+single-boundary perturbation bound for `vonNeumannEntropy`:**
+When each region `f k` and `f' k` (`k ∈ s`) is co-supported in a proper box `R × S`
+(`(f k)ᶜ ⊆ R × S` and `(f' k)ᶜ ⊆ R × S`),
+`|S_Ω(s.inf f) - S_Ω(s.inf f')| ≤
+  (min(|S|, |R|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k)`. -/
+theorem abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_compl_properBox
+    {q : ℕ} {ι : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hfS : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S)
+    (hf'S : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S)
+    (hfR : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R)
+    (hf'R : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R) :
+    |vonNeumannEntropy Ω (s.inf f) - vonNeumannEntropy Ω (s.inf f')| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) :=
+  abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_properBox Ω hΩ s f f' S R
+    hproperS hproperR
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfS k hk x.1 x.2 hx) (fun x hx => hf'S k hk x.1 x.2 hx) hij)
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfR k hk x.1 x.2 hx) (fun x hx => hf'R k hk x.1 x.2 hx) hij)
+
+/-- **Two-family finite-intersection (`Finset.inf`) singleton-entropy perturbation bound for
+`conditionalEntropy`:**
+`|S_Ω(s.inf f | t.inf g) - S_Ω(s.inf f' | t.inf g')| ≤
+  ∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) + 2 * ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x})`. -/
+theorem abs_conditionalEntropy_inf_both_sub_le_sum_singleton
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |conditionalEntropy Ω (s.inf f) (t.inf g) -
+        conditionalEntropy Ω (s.inf f') (t.inf g')| ≤
+      (∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        2 * ∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x} := by
+  have h0 := abs_conditionalEntropy_both_sub_le_sum_singleton Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g')
+  have hs := sum_singleton_symmDiff_inf_le Ω hΩ s f f'
+  have ht := sum_singleton_symmDiff_inf_le Ω hΩ t g g'
+  linarith
+
+/-- **Two-family finite-intersection (`Finset.inf`) cardinality perturbation bound for
+`conditionalEntropy`:**
+`|S_Ω(s.inf f | t.inf g) - S_Ω(s.inf f' | t.inf g')| ≤
+  ((∑ k ∈ s, |f k ∆ f' k|) + 2 * ∑ l ∈ t, |g l ∆ g' l|) * log q`. -/
+theorem abs_conditionalEntropy_inf_both_sub_le_card
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |conditionalEntropy Ω (s.inf f) (t.inf g) -
+        conditionalEntropy Ω (s.inf f') (t.inf g')| ≤
+      ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        2 * ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) * Real.log q := by
+  refine (abs_conditionalEntropy_both_sub_le_card Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g')).trans ?_
+  have hs : ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      ∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le s f f'
+  have ht : ((symmDiff (t.inf g) (t.inf g')).card : ℝ) ≤
+      ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le t g g'
+  exact mul_le_mul_of_nonneg_right (by linarith) (Real.log_natCast_nonneg q)
+
+/-- **Separate-box `properBox₂` single-boundary perturbation bound for two-family
+finite-intersection (`Finset.inf`) `conditionalEntropy`:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`) and `g l ∆ g' l ⊆ R₂ × S₂` (`l ∈ t`),
+`|S_Ω(s.inf f | t.inf g) - S_Ω(s.inf f' | t.inf g')| ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_conditionalEntropy_inf_both_sub_le_add_min_colRow_log_bdry_of_properBox₂
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂) :
+    |conditionalEntropy Ω (s.inf f) (t.inf g) -
+        conditionalEntropy Ω (s.inf f') (t.inf g')| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have hcard := abs_conditionalEntropy_inf_both_sub_le_card Ω hΩ s f f' t g g'
+  have hiso₁ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    s f f' S₁ R₁ hproperS₁ hproperR₁ hfS₁ hfR₁
+  have hiso₂ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    t g g' S₂ R₂ hproperS₂ hproperR₂ hgS₂ hgR₂
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+      2 * ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ) ≤
+    min (S₁.card : ℝ) (R₁.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+      2 * (min (S₂.card : ℝ) (R₂.card : ℝ) * ∑ l ∈ t, boundary (symmDiff (g l) (g' l)))) hlog
+  nlinarith
+
+/-- **Co-box endpoint `compl_properBox₂` single-boundary perturbation bound for two-family
+finite-intersection (`Finset.inf`) `conditionalEntropy`:**
+When `(f k)ᶜ, (f' k)ᶜ ⊆ R₁ × S₁` (`k ∈ s`) and `(g l)ᶜ, (g' l)ᶜ ⊆ R₂ × S₂` (`l ∈ t`),
+`|S_Ω(s.inf f | t.inf g) - S_Ω(s.inf f' | t.inf g')| ≤
+  (min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_conditionalEntropy_inf_both_sub_le_add_min_colRow_log_bdry_of_compl_properBox₂
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S₁)
+    (hf'S₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R₁)
+    (hf'R₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → j ∈ S₂)
+    (hg'S₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → i ∈ R₂)
+    (hg'R₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → i ∈ R₂) :
+    |conditionalEntropy Ω (s.inf f) (t.inf g) -
+        conditionalEntropy Ω (s.inf f') (t.inf g')| ≤
+      (min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) :=
+  abs_conditionalEntropy_inf_both_sub_le_add_min_colRow_log_bdry_of_properBox₂ Ω hΩ
+    s f f' t g g' S₁ R₁ S₂ R₂ hproperS₁ hproperR₁
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfS₁ k hk x.1 x.2 hx) (fun x hx => hf'S₁ k hk x.1 x.2 hx) hij)
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfR₁ k hk x.1 x.2 hx) (fun x hx => hf'R₁ k hk x.1 x.2 hx) hij)
+    hproperS₂ hproperR₂
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgS₂ l hl x.1 x.2 hx) (fun x hx => hg'S₂ l hl x.1 x.2 hx) hij)
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgR₂ l hl x.1 x.2 hx) (fun x hx => hg'R₂ l hl x.1 x.2 hx) hij)
+
+/-- **Two-family finite-intersection (`Finset.inf`) singleton-entropy perturbation bound for
+`mutualInformation`:**
+`|I_Ω(s.inf f : t.inf g) - I_Ω(s.inf f' : t.inf g')| ≤
+  2 * (∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) + ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x}))`. -/
+theorem abs_mutualInformation_inf_both_sub_le_sum_singleton
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |mutualInformation Ω (s.inf f) (t.inf g) -
+        mutualInformation Ω (s.inf f') (t.inf g')| ≤
+      2 * ((∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        ∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x}) := by
+  have h0 := abs_mutualInformation_both_sub_le_sum_singleton Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g')
+  have hs := sum_singleton_symmDiff_inf_le Ω hΩ s f f'
+  have ht := sum_singleton_symmDiff_inf_le Ω hΩ t g g'
+  linarith
+
+/-- **Two-family finite-intersection (`Finset.inf`) cardinality perturbation bound for
+`mutualInformation`:**
+`|I_Ω(s.inf f : t.inf g) - I_Ω(s.inf f' : t.inf g')| ≤
+  2 * ((∑ k ∈ s, |f k ∆ f' k|) + ∑ l ∈ t, |g l ∆ g' l|) * log q`. -/
+theorem abs_mutualInformation_inf_both_sub_le_card
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L)) :
+    |mutualInformation Ω (s.inf f) (t.inf g) -
+        mutualInformation Ω (s.inf f') (t.inf g')| ≤
+      2 * ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) * Real.log q := by
+  refine (abs_mutualInformation_both_sub_le_card Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g')).trans ?_
+  have hs : ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      ∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le s f f'
+  have ht : ((symmDiff (t.inf g) (t.inf g')).card : ℝ) ≤
+      ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le t g g'
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    ((symmDiff (s.inf f) (s.inf f')).card : ℝ) +
+      (symmDiff (t.inf g) (t.inf g')).card ≤
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+      ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) hlog
+  linarith
+
+/-- **Separate-box `properBox₂` single-boundary perturbation bound for two-family
+finite-intersection (`Finset.inf`) `mutualInformation`:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`) and `g l ∆ g' l ⊆ R₂ × S₂` (`l ∈ t`),
+`|I_Ω(s.inf f : t.inf g) - I_Ω(s.inf f' : t.inf g')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂) :
+    |mutualInformation Ω (s.inf f) (t.inf g) -
+        mutualInformation Ω (s.inf f') (t.inf g')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) := by
+  have hcard := abs_mutualInformation_inf_both_sub_le_card Ω hΩ s f f' t g g'
+  have hiso₁ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    s f f' S₁ R₁ hproperS₁ hproperR₁ hfS₁ hfR₁
+  have hiso₂ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    t g g' S₂ R₂ hproperS₂ hproperR₂ hgS₂ hgR₂
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+      ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ) ≤
+    min (S₁.card : ℝ) (R₁.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+      min (S₂.card : ℝ) (R₂.card : ℝ) * ∑ l ∈ t, boundary (symmDiff (g l) (g' l))) hlog
+  nlinarith
+
+/-- **Co-box endpoint `compl_properBox₂` single-boundary perturbation bound for two-family
+finite-intersection (`Finset.inf`) `mutualInformation`:**
+When `(f k)ᶜ, (f' k)ᶜ ⊆ R₁ × S₁` (`k ∈ s`) and `(g l)ᶜ, (g' l)ᶜ ⊆ R₂ × S₂` (`l ∈ t`),
+`|I_Ω(s.inf f : t.inf g) - I_Ω(s.inf f' : t.inf g')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l)`. -/
+theorem abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₂
+    {q : ℕ} {ι κ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S₁)
+    (hf'S₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R₁)
+    (hf'R₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → j ∈ S₂)
+    (hg'S₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → i ∈ R₂)
+    (hg'R₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → i ∈ R₂) :
+    |mutualInformation Ω (s.inf f) (t.inf g) -
+        mutualInformation Ω (s.inf f') (t.inf g')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) :=
+  abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂ Ω hΩ
+    s f f' t g g' S₁ R₁ S₂ R₂ hproperS₁ hproperR₁
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfS₁ k hk x.1 x.2 hx) (fun x hx => hf'S₁ k hk x.1 x.2 hx) hij)
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfR₁ k hk x.1 x.2 hx) (fun x hx => hf'R₁ k hk x.1 x.2 hx) hij)
+    hproperS₂ hproperR₂
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgS₂ l hl x.1 x.2 hx) (fun x hx => hg'S₂ l hl x.1 x.2 hx) hij)
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgR₂ l hl x.1 x.2 hx) (fun x hx => hg'R₂ l hl x.1 x.2 hx) hij)
+
+/-- **Three-family finite-intersection (`Finset.inf`) singleton-entropy perturbation bound for
+`conditionalMutualInformation`:**
+`|I_Ω(s.inf f : t.inf g | u.inf h) - I_Ω(s.inf f' : t.inf g' | u.inf h')| ≤
+  2 * (∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) +
+    ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x}) +
+    ∑ m ∈ u, ∑ x ∈ h m ∆ h' m, S_Ω({x}))`. -/
+theorem abs_conditionalMutualInformation_inf₃_sub_le_sum_singleton
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |conditionalMutualInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        conditionalMutualInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        (∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x}) +
+        (∑ m ∈ u, ∑ x ∈ symmDiff (h m) (h' m), vonNeumannEntropy Ω {x})) := by
+  have h0 := abs_conditionalMutualInformation_three_sub_le_two_sum_singleton Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g') (u.inf h) (u.inf h')
+  have hs := sum_singleton_symmDiff_inf_le Ω hΩ s f f'
+  have ht := sum_singleton_symmDiff_inf_le Ω hΩ t g g'
+  have hu := sum_singleton_symmDiff_inf_le Ω hΩ u h h'
+  linarith
+
+/-- **Three-family finite-intersection (`Finset.inf`) cardinality perturbation bound for
+`conditionalMutualInformation`:**
+`|I_Ω(s.inf f : t.inf g | u.inf h) - I_Ω(s.inf f' : t.inf g' | u.inf h')| ≤
+  2 * ((∑ k ∈ s, |f k ∆ f' k|) + (∑ l ∈ t, |g l ∆ g' l|) + ∑ m ∈ u, |h m ∆ h' m|) * log q`. -/
+theorem abs_conditionalMutualInformation_inf₃_sub_le_card
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |conditionalMutualInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        conditionalMutualInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+        (∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ))) * Real.log q := by
+  refine (abs_conditionalMutualInformation_three_sub_le_card Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g') (u.inf h) (u.inf h')).trans ?_
+  have hs : ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      ∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le s f f'
+  have ht : ((symmDiff (t.inf g) (t.inf g')).card : ℝ) ≤
+      ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le t g g'
+  have hu : ((symmDiff (u.inf h) (u.inf h')).card : ℝ) ≤
+      ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le u h h'
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    ((symmDiff (s.inf f) (s.inf f')).card : ℝ) +
+      (symmDiff (t.inf g) (t.inf g')).card +
+      (symmDiff (u.inf h) (u.inf h')).card ≤
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+      (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+      ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ)) hlog
+  linarith
+
+/-- **Three-box `properBox₃` single-boundary perturbation bound for three-family
+finite-intersection (`Finset.inf`) `conditionalMutualInformation`:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`), `g l ∆ g' l ⊆ R₂ × S₂` (`l ∈ t`), and
+`h m ∆ h' m ⊆ R₃ × S₃` (`m ∈ u`),
+`|I_Ω(s.inf f : t.inf g | u.inf h) - I_Ω(s.inf f' : t.inf g' | u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_conditionalMutualInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → i ∈ R₃) :
+    |conditionalMutualInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        conditionalMutualInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) := by
+  have hcard := abs_conditionalMutualInformation_inf₃_sub_le_card Ω hΩ s f f' t g g' u h h'
+  have hiso₁ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    s f f' S₁ R₁ hproperS₁ hproperR₁ hfS₁ hfR₁
+  have hiso₂ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    t g g' S₂ R₂ hproperS₂ hproperR₂ hgS₂ hgR₂
+  have hiso₃ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    u h h' S₃ R₃ hproperS₃ hproperR₃ hhS₃ hhR₃
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+      (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+      ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ) ≤
+    min (S₁.card : ℝ) (R₁.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+      min (S₂.card : ℝ) (R₂.card : ℝ) * ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+      min (S₃.card : ℝ) (R₃.card : ℝ) * ∑ m ∈ u, boundary (symmDiff (h m) (h' m))) hlog
+  nlinarith
+
+/-- **Co-box endpoint `compl_properBox₃` single-boundary perturbation bound for three-family
+finite-intersection (`Finset.inf`) `conditionalMutualInformation`:**
+When `(f k)ᶜ, (f' k)ᶜ ⊆ R₁ × S₁` (`k ∈ s`), `(g l)ᶜ, (g' l)ᶜ ⊆ R₂ × S₂` (`l ∈ t`), and
+`(h m)ᶜ, (h' m)ᶜ ⊆ R₃ × S₃` (`m ∈ u`),
+`|I_Ω(s.inf f : t.inf g | u.inf h) - I_Ω(s.inf f' : t.inf g' | u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_conditionalMutualInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S₁)
+    (hf'S₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R₁)
+    (hf'R₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → j ∈ S₂)
+    (hg'S₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → i ∈ R₂)
+    (hg'R₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → j ∈ S₃)
+    (hh'S₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → i ∈ R₃)
+    (hh'R₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → i ∈ R₃) :
+    |conditionalMutualInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        conditionalMutualInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) :=
+  abs_conditionalMutualInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃ Ω hΩ
+    s f f' t g g' u h h' S₁ R₁ S₂ R₂ S₃ R₃ hproperS₁ hproperR₁
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfS₁ k hk x.1 x.2 hx) (fun x hx => hf'S₁ k hk x.1 x.2 hx) hij)
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfR₁ k hk x.1 x.2 hx) (fun x hx => hf'R₁ k hk x.1 x.2 hx) hij)
+    hproperS₂ hproperR₂
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgS₂ l hl x.1 x.2 hx) (fun x hx => hg'S₂ l hl x.1 x.2 hx) hij)
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgR₂ l hl x.1 x.2 hx) (fun x hx => hg'R₂ l hl x.1 x.2 hx) hij)
+    hproperS₃ hproperR₃
+    (fun m hm _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hhS₃ m hm x.1 x.2 hx) (fun x hx => hh'S₃ m hm x.1 x.2 hx) hij)
+    (fun m hm _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hhR₃ m hm x.1 x.2 hx) (fun x hx => hh'R₃ m hm x.1 x.2 hx) hij)
+
+/-- **Three-family finite-intersection (`Finset.inf`) singleton-entropy perturbation bound for
+`tripartiteInformation`:**
+`|I₃(s.inf f : t.inf g : u.inf h) - I₃(s.inf f' : t.inf g' : u.inf h')| ≤
+  2 * (∑ k ∈ s, ∑ x ∈ f k ∆ f' k, S_Ω({x}) +
+    ∑ l ∈ t, ∑ x ∈ g l ∆ g' l, S_Ω({x}) +
+    ∑ m ∈ u, ∑ x ∈ h m ∆ h' m, S_Ω({x}))`. -/
+theorem abs_tripartiteInformation_inf₃_sub_le_sum_singleton
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |tripartiteInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        tripartiteInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy Ω {x}) +
+        (∑ l ∈ t, ∑ x ∈ symmDiff (g l) (g' l), vonNeumannEntropy Ω {x}) +
+        (∑ m ∈ u, ∑ x ∈ symmDiff (h m) (h' m), vonNeumannEntropy Ω {x})) := by
+  have h0 := abs_tripartiteInformation_three_sub_le_sum_singleton Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g') (u.inf h) (u.inf h')
+  have hs := sum_singleton_symmDiff_inf_le Ω hΩ s f f'
+  have ht := sum_singleton_symmDiff_inf_le Ω hΩ t g g'
+  have hu := sum_singleton_symmDiff_inf_le Ω hΩ u h h'
+  linarith
+
+/-- **Three-family finite-intersection (`Finset.inf`) cardinality perturbation bound for
+`tripartiteInformation`:**
+`|I₃(s.inf f : t.inf g : u.inf h) - I₃(s.inf f' : t.inf g' : u.inf h')| ≤
+  2 * ((∑ k ∈ s, |f k ∆ f' k|) + (∑ l ∈ t, |g l ∆ g' l|) + ∑ m ∈ u, |h m ∆ h' m|) * log q`. -/
+theorem abs_tripartiteInformation_inf₃_sub_le_card
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L)) :
+    |tripartiteInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        tripartiteInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      2 * ((∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+        (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+        (∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ))) * Real.log q := by
+  refine (abs_tripartiteInformation_three_sub_le_card Ω hΩ
+    (s.inf f) (s.inf f') (t.inf g) (t.inf g') (u.inf h) (u.inf h')).trans ?_
+  have hs : ((symmDiff (s.inf f) (s.inf f')).card : ℝ) ≤
+      ∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le s f f'
+  have ht : ((symmDiff (t.inf g) (t.inf g')).card : ℝ) ≤
+      ∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le t g g'
+  have hu : ((symmDiff (u.inf h) (u.inf h')).card : ℝ) ≤
+      ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ) := by
+    exact_mod_cast card_symmDiff_inf_le u h h'
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    ((symmDiff (s.inf f) (s.inf f')).card : ℝ) +
+      (symmDiff (t.inf g) (t.inf g')).card +
+      (symmDiff (u.inf h) (u.inf h')).card ≤
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+      (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+      ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ)) hlog
+  linarith
+
+/-- **Three-box `properBox₃` single-boundary perturbation bound for three-family
+finite-intersection (`Finset.inf`) `tripartiteInformation`:**
+When `f k ∆ f' k ⊆ R₁ × S₁` (`k ∈ s`), `g l ∆ g' l ⊆ R₂ × S₂` (`l ∈ t`), and
+`h m ∆ h' m ⊆ R₃ × S₃` (`m ∈ u`),
+`|I₃(s.inf f : t.inf g : u.inf h) - I₃(s.inf f' : t.inf g' : u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ symmDiff (f k) (f' k) → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ symmDiff (g l) (g' l) → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ symmDiff (h m) (h' m) → i ∈ R₃) :
+    |tripartiteInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        tripartiteInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) := by
+  have hcard := abs_tripartiteInformation_inf₃_sub_le_card Ω hΩ s f f' t g g' u h h'
+  have hiso₁ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    s f f' S₁ R₁ hproperS₁ hproperR₁ hfS₁ hfR₁
+  have hiso₂ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    t g g' S₂ R₂ hproperS₂ hproperR₂ hgS₂ hgR₂
+  have hiso₃ := sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_properBox
+    u h h' S₃ R₃ hproperS₃ hproperR₃ hhS₃ hhR₃
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right (by linarith :
+    (∑ k ∈ s, ((symmDiff (f k) (f' k)).card : ℝ)) +
+      (∑ l ∈ t, ((symmDiff (g l) (g' l)).card : ℝ)) +
+      ∑ m ∈ u, ((symmDiff (h m) (h' m)).card : ℝ) ≤
+    min (S₁.card : ℝ) (R₁.card : ℝ) * ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+      min (S₂.card : ℝ) (R₂.card : ℝ) * ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+      min (S₃.card : ℝ) (R₃.card : ℝ) * ∑ m ∈ u, boundary (symmDiff (h m) (h' m))) hlog
+  nlinarith
+
+/-- **Co-box endpoint `compl_properBox₃` single-boundary perturbation bound for three-family
+finite-intersection (`Finset.inf`) `tripartiteInformation`:**
+When `(f k)ᶜ, (f' k)ᶜ ⊆ R₁ × S₁` (`k ∈ s`), `(g l)ᶜ, (g' l)ᶜ ⊆ R₂ × S₂` (`l ∈ t`), and
+`(h m)ᶜ, (h' m)ᶜ ⊆ R₃ × S₃` (`m ∈ u`),
+`|I₃(s.inf f : t.inf g : u.inf h) - I₃(s.inf f' : t.inf g' : u.inf h')| ≤
+  (2 * min(|S₁|, |R₁|) * log q) * ∑ k ∈ s, boundary (f k ∆ f' k) +
+    (2 * min(|S₂|, |R₂|) * log q) * ∑ l ∈ t, boundary (g l ∆ g' l) +
+    (2 * min(|S₃|, |R₃|) * log q) * ∑ m ∈ u, boundary (h m ∆ h' m)`. -/
+theorem abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
+    {q : ℕ} {ι κ μ : Type*} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (s : Finset ι) (f f' : ι → Finset (Vertex L))
+    (t : Finset κ) (g g' : κ → Finset (Vertex L))
+    (u : Finset μ) (h h' : μ → Finset (Vertex L))
+    (S₁ R₁ S₂ R₂ S₃ R₃ : Finset (Fin L))
+    (hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁) (hproperR₁ : ∃ i₀ : Fin L, i₀ ∉ R₁)
+    (hfS₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → j ∈ S₁)
+    (hf'S₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → j ∈ S₁)
+    (hfR₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f k)ᶜ → i ∈ R₁)
+    (hf'R₁ : ∀ k ∈ s, ∀ i j : Fin L, (i, j) ∈ (f' k)ᶜ → i ∈ R₁)
+    (hproperS₂ : ∃ j₀ : Fin L, j₀ ∉ S₂) (hproperR₂ : ∃ i₀ : Fin L, i₀ ∉ R₂)
+    (hgS₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → j ∈ S₂)
+    (hg'S₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → j ∈ S₂)
+    (hgR₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g l)ᶜ → i ∈ R₂)
+    (hg'R₂ : ∀ l ∈ t, ∀ i j : Fin L, (i, j) ∈ (g' l)ᶜ → i ∈ R₂)
+    (hproperS₃ : ∃ j₀ : Fin L, j₀ ∉ S₃) (hproperR₃ : ∃ i₀ : Fin L, i₀ ∉ R₃)
+    (hhS₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → j ∈ S₃)
+    (hh'S₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → j ∈ S₃)
+    (hhR₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h m)ᶜ → i ∈ R₃)
+    (hh'R₃ : ∀ m ∈ u, ∀ i j : Fin L, (i, j) ∈ (h' m)ᶜ → i ∈ R₃) :
+    |tripartiteInformation Ω (s.inf f) (t.inf g) (u.inf h) -
+        tripartiteInformation Ω (s.inf f') (t.inf g') (u.inf h')| ≤
+      (2 * min (S₁.card : ℝ) (R₁.card : ℝ) * Real.log q) *
+          ∑ k ∈ s, boundary (symmDiff (f k) (f' k)) +
+        (2 * min (S₂.card : ℝ) (R₂.card : ℝ) * Real.log q) *
+          ∑ l ∈ t, boundary (symmDiff (g l) (g' l)) +
+        (2 * min (S₃.card : ℝ) (R₃.card : ℝ) * Real.log q) *
+          ∑ m ∈ u, boundary (symmDiff (h m) (h' m)) :=
+  abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃ Ω hΩ
+    s f f' t g g' u h h' S₁ R₁ S₂ R₂ S₃ R₃ hproperS₁ hproperR₁
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfS₁ k hk x.1 x.2 hx) (fun x hx => hf'S₁ k hk x.1 x.2 hx) hij)
+    (fun k hk _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hfR₁ k hk x.1 x.2 hx) (fun x hx => hf'R₁ k hk x.1 x.2 hx) hij)
+    hproperS₂ hproperR₂
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgS₂ l hl x.1 x.2 hx) (fun x hx => hg'S₂ l hl x.1 x.2 hx) hij)
+    (fun l hl _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hgR₂ l hl x.1 x.2 hx) (fun x hx => hg'R₂ l hl x.1 x.2 hx) hij)
+    hproperS₃ hproperR₃
+    (fun m hm _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hhS₃ m hm x.1 x.2 hx) (fun x hx => hh'S₃ m hm x.1 x.2 hx) hij)
+    (fun m hm _ _ hij => mem_of_mem_symmDiff_of_compl
+      (fun x hx => hhR₃ m hm x.1 x.2 hx) (fun x hx => hh'R₃ m hm x.1 x.2 hx) hij)
+
+/-- **Counterexample refuting the naive `(f k ∆ f' k)ᶜ ⊆ R × S` co-box perimeter bound:**
+At `L = 2` on `bellGridState`, taking `f 0 = ∅, f 1 = {(0, 1)}` and `f' 0 = univ, f' 1 = {(0, 1)}ᶜ`
+gives `f k ∆ f' k = univ` for each `k ∈ Fin 2`. Consequently `(f k ∆ f' k)ᶜ = ∅ ⊆ {0} × {0}`
+satisfies the naive symmetric-difference co-box condition for the proper box `R = S = {0}`, and
+`∑ k, boundary (f k ∆ f' k) = 0`, yet `|S_Ω(⋃ k, f k) - S_Ω(⋃ k, f' k)| = log 2 > 0`. This proves
+that `(f k ∆ f' k)ᶜ ⊆ R × S` is insufficient for co-box Loomis-Whitney transport, whereas the
+endpoint co-box condition `(f k)ᶜ, (f' k)ᶜ ⊆ R × S`
+(`abs_vonNeumannEntropy_biUnion_sub_le_min_colRow_log_bdry_of_compl_properBox`) is a sufficient
+repair. -/
+theorem exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox :
+    ∃ (f f' : Fin 2 → Finset (Vertex 2)) (S R : Finset (Fin 2)),
+      (∃ j₀ : Fin 2, j₀ ∉ S) ∧ (∃ i₀ : Fin 2, i₀ ∉ R) ∧
+      (∀ k ∈ (Finset.univ : Finset (Fin 2)),
+        ∀ i j : Fin 2, (i, j) ∈ (symmDiff (f k) (f' k))ᶜ → j ∈ S ∧ i ∈ R) ∧
+      (∑ k ∈ (Finset.univ : Finset (Fin 2)), boundary (symmDiff (f k) (f' k)) = 0) ∧
+      |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).biUnion f) -
+        vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).biUnion f')| =
+          Real.log 2 ∧
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log (2 : ℕ)) *
+          ∑ k ∈ (Finset.univ : Finset (Fin 2)), boundary (symmDiff (f k) (f' k)) <
+        |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).biUnion f) -
+          vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).biUnion f')| := by
+  let f : Fin 2 → Finset (Vertex 2) := fun k => if k = 0 then ∅ else {(0, 1)}
+  let f' : Fin 2 → Finset (Vertex 2) :=
+    fun k => if k = 0 then Finset.univ else ({(0, 1)} : Finset (Vertex 2))ᶜ
+  have h0 : symmDiff (f 0) (f' 0) = Finset.univ := by decide
+  have h1 : symmDiff (f 1) (f' 1) = Finset.univ := by decide
+  have hbdry : ∑ k ∈ (Finset.univ : Finset (Fin 2)), boundary (symmDiff (f k) (f' k)) = 0 := by
+    rw [Fin.sum_univ_two, h0, h1, boundary_univ]
+    ring
+  have hent : |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).biUnion f) -
+      vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).biUnion f')| =
+      Real.log 2 := by
+    have hu : (Finset.univ : Finset (Fin 2)).biUnion f = {(0, 1)} := by decide
+    have hu' : (Finset.univ : Finset (Fin 2)).biUnion f' = Finset.univ := by decide
+    have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    rw [hu, hu', bellGridState_entropy, vonNeumannEntropy_univ bellGridState bellGridState_norm,
+      sub_zero, abs_of_pos hlog]
+  refine ⟨f, f', {0}, {0}, ⟨1, by decide⟩, ⟨1, by decide⟩, by decide, hbdry, hent, ?_⟩
+  rw [hbdry, hent, mul_zero]
+  exact Real.log_pos (by norm_num)
+
+/-- **Dual finite-intersection (`Finset.inf`) counterexample to whole-region symmetric-difference
+subadditivity:**
+Taking complements of `exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff`
+at `L = 2` on `bellGridState` (`f 0 = univ, f 1 = {(0, 1)}ᶜ` with `univ.inf f = {(0, 1)}ᶜ`, and
+`f' 0 = ∅, f' 1 = {(0, 1)}` with `univ.inf f' = ∅`) gives `f k ∆ f' k = univ`
+(`S_Ω(f k ∆ f' k) = 0`) for each `k ∈ Fin 2`, whereas
+`|S_Ω(univ.inf f) - S_Ω(univ.inf f')| = log 2 > 0`, while the singleton-entropy intersection
+bound `abs_vonNeumannEntropy_inf_sub_le_sum_singleton` holds (`log 2 ≤ 4 log 2`). -/
+theorem exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff :
+    ∃ f f' : Fin 2 → Finset (Vertex 2),
+      (∑ k ∈ (Finset.univ : Finset (Fin 2)),
+        vonNeumannEntropy bellGridState (symmDiff (f k) (f' k)) = 0) ∧
+      |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f) -
+        vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f')| =
+          Real.log 2 ∧
+      (∑ k ∈ (Finset.univ : Finset (Fin 2)),
+        vonNeumannEntropy bellGridState (symmDiff (f k) (f' k)) <
+          |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f) -
+            vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f')|) ∧
+      |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f) -
+        vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f')| ≤
+          ∑ k ∈ (Finset.univ : Finset (Fin 2)),
+            ∑ x ∈ symmDiff (f k) (f' k), vonNeumannEntropy bellGridState {x} := by
+  let f : Fin 2 → Finset (Vertex 2) :=
+    fun k => if k = 0 then Finset.univ else ({(0, 1)} : Finset (Vertex 2))ᶜ
+  let f' : Fin 2 → Finset (Vertex 2) := fun k => if k = 0 then ∅ else {(0, 1)}
+  have h0 : symmDiff (f 0) (f' 0) = Finset.univ := by decide
+  have h1 : symmDiff (f 1) (f' 1) = Finset.univ := by decide
+  have hsum : ∑ k ∈ (Finset.univ : Finset (Fin 2)),
+      vonNeumannEntropy bellGridState (symmDiff (f k) (f' k)) = 0 := by
+    rw [Fin.sum_univ_two, h0, h1, vonNeumannEntropy_univ bellGridState bellGridState_norm]
+    ring
+  have hent : |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f) -
+      vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f')| = Real.log 2 := by
+    have hi : (Finset.univ : Finset (Fin 2)).inf f = ({(0, 1)} : Finset (Vertex 2))ᶜ := by decide
+    have hi' : (Finset.univ : Finset (Fin 2)).inf f' = ∅ := by decide
+    have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    rw [hi, hi', vonNeumannEntropy_compl bellGridState bellGridState_norm,
+      bellGridState_entropy, vonNeumannEntropy_empty bellGridState bellGridState_norm,
+      sub_zero, abs_of_pos hlog]
+  refine ⟨f, f', hsum, hent, ?_,
+    abs_vonNeumannEntropy_inf_sub_le_sum_singleton bellGridState bellGridState_norm
+      Finset.univ f f'⟩
+  rw [hsum, hent]
+  exact Real.log_pos (by norm_num)
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -15656,6 +16522,117 @@ example :
     ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
     ⟨1, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide)
 
+-- Nonzero two-index (`Fin 2`) finite-intersection (`Finset.inf`) co-box endpoint perturbation
+-- witness at `L = 2` on `bellGridState`: `f 0 = {(0, 1)}ᶜ, f 1 = univ` (`univ.inf f = {(0, 1)}ᶜ`),
+-- `f' 0 = univ, f' 1 = univ` (`univ.inf f' = univ`), with `(f k)ᶜ, (f' k)ᶜ ⊆ {0} × {1}` for all
+-- `k ∈ Fin 2`, `|S_Ω(univ.inf f) - S_Ω(univ.inf f')| = log 2`, and RHS `2 log 2`.
+example :
+    let f : Fin 2 → Finset (Vertex 2) :=
+      fun k => if k = 0 then ({(0, 1)} : Finset (Vertex 2))ᶜ else Finset.univ
+    let f' : Fin 2 → Finset (Vertex 2) := fun _ => Finset.univ
+    |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f) -
+        vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f')| =
+        Real.log 2 ∧
+      |vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f) -
+          vonNeumannEntropy bellGridState ((Finset.univ : Finset (Fin 2)).inf f')| ≤
+        (min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+            Real.log (2 : ℕ)) *
+          ∑ k ∈ (Finset.univ : Finset (Fin 2)), boundary (symmDiff (f k) (f' k)) := by
+  dsimp only
+  refine ⟨?_,
+    abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_compl_properBox
+      bellGridState bellGridState_norm
+      (Finset.univ : Finset (Fin 2))
+      (fun k => if k = 0 then ({(0, 1)} : Finset (Vertex 2))ᶜ else Finset.univ)
+      (fun _ => Finset.univ)
+      ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+      ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide) (by decide)⟩
+  have hi : (Finset.univ : Finset (Fin 2)).inf
+      (fun k : Fin 2 => if k = 0 then ({(0, 1)} : Finset (Vertex 2))ᶜ else Finset.univ) =
+      ({(0, 1)} : Finset (Vertex 2))ᶜ := by decide
+  have hi' : (Finset.univ : Finset (Fin 2)).inf
+      (fun _ : Fin 2 => (Finset.univ : Finset (Vertex 2))) = Finset.univ := by decide
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  rw [hi, hi', vonNeumannEntropy_compl bellGridState bellGridState_norm,
+    bellGridState_entropy, vonNeumannEntropy_univ bellGridState bellGridState_norm,
+    sub_zero, abs_of_pos hlog]
+
+-- Two-family finite-intersection (`Finset.inf`) co-box `compl_properBox₂` mutual-information
+-- perturbation witness at `L = 2` on `bellGridState`: `f 0 : univ → {(0, 1)}ᶜ`
+-- (`(f' 0)ᶜ = {(0, 1)} ⊆ {0} × {1}`) and `g 0 : univ → {(1, 0)}ᶜ`
+-- (`(g' 0)ᶜ = {(1, 0)} ⊆ {1} × {0}`).
+example :
+    |mutualInformation bellGridState
+        (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2)))) -
+      mutualInformation bellGridState
+        (({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ))
+        (({0} : Finset (Fin 1)).inf (fun _ => ({(1, 0)} : Finset (Vertex 2))ᶜ))| ≤
+      (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))ᶜ) +
+      (2 * min (({0} : Finset (Fin 2)).card : ℝ) (({1} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(1, 0)} : Finset (Vertex 2))ᶜ) :=
+  abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₂
+    bellGridState bellGridState_norm
+    ({0} : Finset (Fin 1))
+    (fun _ => (Finset.univ : Finset (Vertex 2)))
+    (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ)
+    ({0} : Finset (Fin 1))
+    (fun _ => (Finset.univ : Finset (Vertex 2)))
+    (fun _ => ({(1, 0)} : Finset (Vertex 2))ᶜ)
+    ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ({0} : Finset (Fin 2)) ({1} : Finset (Fin 2))
+    ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide) (by decide)
+    ⟨1, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide) (by decide) (by decide)
+
+-- Three-family finite-intersection (`Finset.inf`) co-box `compl_properBox₃` tripartite-information
+-- perturbation witness at `L = 2` on `bellGridState`: `f 0 : univ → {(0, 0)}ᶜ`
+-- (`(f' 0)ᶜ = {(0, 0)} ⊆ {0} × {0}`), `g 0 : univ → {(0, 1)}ᶜ`
+-- (`(g' 0)ᶜ = {(0, 1)} ⊆ {0} × {1}`), and `h 0 : univ → {(1, 0)}ᶜ`
+-- (`(h' 0)ᶜ = {(1, 0)} ⊆ {1} × {0}`).
+example :
+    |tripartiteInformation bellGridState
+        (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2))))
+        (({0} : Finset (Fin 1)).inf (fun _ => (Finset.univ : Finset (Vertex 2)))) -
+      tripartiteInformation bellGridState
+        (({0} : Finset (Fin 1)).inf (fun _ => ({(0, 0)} : Finset (Vertex 2))ᶜ))
+        (({0} : Finset (Fin 1)).inf (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ))
+        (({0} : Finset (Fin 1)).inf (fun _ => ({(1, 0)} : Finset (Vertex 2))ᶜ))| ≤
+      (2 * min (({0} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(0, 0)} : Finset (Vertex 2))ᶜ) +
+      (2 * min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))ᶜ) +
+      (2 * min (({0} : Finset (Fin 2)).card : ℝ) (({1} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        ∑ _ ∈ ({0} : Finset (Fin 1)),
+          boundary (symmDiff (Finset.univ : Finset (Vertex 2)) ({(1, 0)} : Finset (Vertex 2))ᶜ) :=
+  abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
+    bellGridState bellGridState_norm
+    ({0} : Finset (Fin 1))
+    (fun _ => (Finset.univ : Finset (Vertex 2)))
+    (fun _ => ({(0, 0)} : Finset (Vertex 2))ᶜ)
+    ({0} : Finset (Fin 1))
+    (fun _ => (Finset.univ : Finset (Vertex 2)))
+    (fun _ => ({(0, 1)} : Finset (Vertex 2))ᶜ)
+    ({0} : Finset (Fin 1))
+    (fun _ => (Finset.univ : Finset (Vertex 2)))
+    (fun _ => ({(1, 0)} : Finset (Vertex 2))ᶜ)
+    ({0} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ({0} : Finset (Fin 2)) ({1} : Finset (Fin 2))
+    ⟨1, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide) (by decide)
+    ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide) (by decide)
+    ⟨1, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide) (by decide) (by decide)
+
 #check @zeroHamiltonian_gap_control
 #check vonNeumannEntropy_le_half_log_boundary_sq
 #check eq_empty_or_eq_univ_of_boundary_eq_zero
@@ -16183,6 +17160,39 @@ set_option linter.style.longLine false in
 #check abs_tripartiteInformation_biUnion₃_sub_le_card
 #check abs_tripartiteInformation_biUnion₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
 #check exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff
+#check compl_inf_eq_biUnion_compl
+#check symmDiff_inf_eq_symmDiff_biUnion_compl
+#check symmDiff_inf_subset_biUnion_symmDiff
+#check card_symmDiff_inf_le
+#check sum_singleton_symmDiff_inf_le
+#check symmDiff_subset_union_compl
+#check mem_of_mem_symmDiff_of_compl
+#check sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_compl_properBox
+#check abs_vonNeumannEntropy_biUnion_sub_le_min_colRow_log_bdry_of_compl_properBox
+#check vonNeumannEntropy_inf_eq_biUnion_compl
+#check abs_vonNeumannEntropy_inf_sub_eq_biUnion_compl
+#check abs_vonNeumannEntropy_inf_sub_le_sum_singleton
+#check abs_vonNeumannEntropy_inf_sub_le_card
+#check abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_properBox
+#check abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_compl_properBox
+#check abs_conditionalEntropy_inf_both_sub_le_sum_singleton
+#check abs_conditionalEntropy_inf_both_sub_le_card
+#check abs_conditionalEntropy_inf_both_sub_le_add_min_colRow_log_bdry_of_properBox₂
+#check abs_conditionalEntropy_inf_both_sub_le_add_min_colRow_log_bdry_of_compl_properBox₂
+#check abs_mutualInformation_inf_both_sub_le_sum_singleton
+#check abs_mutualInformation_inf_both_sub_le_card
+#check abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+#check abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₂
+#check abs_conditionalMutualInformation_inf₃_sub_le_sum_singleton
+#check abs_conditionalMutualInformation_inf₃_sub_le_card
+#check abs_conditionalMutualInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+#check abs_conditionalMutualInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
+#check abs_tripartiteInformation_inf₃_sub_le_sum_singleton
+#check abs_tripartiteInformation_inf₃_sub_le_card
+#check abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+#check abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
+#check exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox
+#check exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -16804,5 +17814,49 @@ assert_pure_kernel abs_tripartiteInformation_biUnion₃_sub_le_card
 set_option linter.style.longLine false in
 assert_pure_kernel abs_tripartiteInformation_biUnion₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
 assert_pure_kernel exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff
+assert_pure_kernel compl_inf_eq_biUnion_compl
+assert_pure_kernel symmDiff_inf_eq_symmDiff_biUnion_compl
+assert_pure_kernel symmDiff_inf_subset_biUnion_symmDiff
+assert_pure_kernel card_symmDiff_inf_le
+assert_pure_kernel sum_singleton_symmDiff_inf_le
+assert_pure_kernel symmDiff_subset_union_compl
+assert_pure_kernel mem_of_mem_symmDiff_of_compl
+assert_pure_kernel sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_compl_properBox
+set_option linter.style.longLine false in
+assert_pure_kernel abs_vonNeumannEntropy_biUnion_sub_le_min_colRow_log_bdry_of_compl_properBox
+assert_pure_kernel vonNeumannEntropy_inf_eq_biUnion_compl
+assert_pure_kernel abs_vonNeumannEntropy_inf_sub_eq_biUnion_compl
+assert_pure_kernel abs_vonNeumannEntropy_inf_sub_le_sum_singleton
+assert_pure_kernel abs_vonNeumannEntropy_inf_sub_le_card
+assert_pure_kernel abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_properBox
+set_option linter.style.longLine false in
+assert_pure_kernel abs_vonNeumannEntropy_inf_sub_le_min_colRow_log_bdry_of_compl_properBox
+assert_pure_kernel abs_conditionalEntropy_inf_both_sub_le_sum_singleton
+assert_pure_kernel abs_conditionalEntropy_inf_both_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalEntropy_inf_both_sub_le_add_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalEntropy_inf_both_sub_le_add_min_colRow_log_bdry_of_compl_properBox₂
+assert_pure_kernel abs_mutualInformation_inf_both_sub_le_sum_singleton
+assert_pure_kernel abs_mutualInformation_inf_both_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_properBox₂
+set_option linter.style.longLine false in
+assert_pure_kernel abs_mutualInformation_inf_both_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₂
+assert_pure_kernel abs_conditionalMutualInformation_inf₃_sub_le_sum_singleton
+assert_pure_kernel abs_conditionalMutualInformation_inf₃_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
+assert_pure_kernel abs_tripartiteInformation_inf₃_sub_le_sum_singleton
+assert_pure_kernel abs_tripartiteInformation_inf₃_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_properBox₃
+set_option linter.style.longLine false in
+assert_pure_kernel abs_tripartiteInformation_inf₃_sub_le_add_two_min_colRow_log_bdry_of_compl_properBox₃
+set_option linter.style.longLine false in
+assert_pure_kernel exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox
+assert_pure_kernel exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

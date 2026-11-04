@@ -1,0 +1,14 @@
+{
+  "type": "pattern",
+  "target": "symmDiff_inf_subset_biUnion_symmDiff",
+  "message": "De Morgan intersection-perturbation bridge: (s.inf f)ᶜ = s.biUnion (fun k => (f k)ᶜ) and symmDiff_compl_compl give symmDiff (s.inf f) (s.inf f') = symmDiff (s.biUnion (fun k => (f k)ᶜ)) (s.biUnion (fun k => (f' k)ᶜ)) ⊆ s.biUnion (fun k => symmDiff (f k) (f' k)), lifting the entire singleton-entropy, cardinality, properBox, and co-box endpoint (f k)ᶜ, (f' k)ᶜ ⊆ R × S Loomis-Whitney perturbation hierarchy to finite intersections s.inf f across S_Ω, S(A|B), I(A:B), I(A:B|C), and I₃(A:B:C). || Passing through complements turns an intersection of regions into a union of holes, so perturbing a stack",
+  "timestamp": "2026-11-04T09:30:30.600893+00:00",
+  "git_hash": "c1e016d1e",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Passing through complements turns an intersection of regions into a union of holes, so perturbing a stack of overlapping masks can only flip pixels that flipped in at least one mask.",
+  "event_id": "97d358e7-a945-4954-8742-858547aa5564",
+  "session_id": "1054",
+  "attribution": "explicit"
+}

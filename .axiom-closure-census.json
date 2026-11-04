@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-04T08:45:45.087634+00:00",
- "lean_max_mtime": 1793779789.300361,
- "scanned": 67463,
- "pure": 66893,
+ "generated": "2026-11-04T10:11:11.499427+00:00",
+ "lean_max_mtime": 1793785138.370974,
+ "scanned": 67578,
+ "pure": 67008,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -1010,6 +1010,9 @@
    "PhysProof.Targets.GridThreeBoxClusterGround",
    "PhysProof.Targets.GridThreeBoxClusterMarginals",
    "PhysProof.Targets.GridThreeBoxClusterReadout",
+   "PhysProof.Targets.GridThreeBoxClusterRegionClassification",
+   "PhysProof.Targets.GridThreeBoxClusterRegionInformation",
+   "PhysProof.Targets.GridThreeBoxClusterRegionReadout",
    "PhysProof.Targets.GridThreeBoxClusterTwoBody",
    "PhysProof.Targets.GridThreeBoxClusterWitness",
    "PhysProof.Targets.GridThreeBoxGHZControls",
@@ -1189,7 +1192,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 67463,
+  "declarations": 67578,
   "complete": true
  },
  "impure": {
@@ -10172,7 +10175,7 @@
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 641,
+   "pure": 675,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerEntropy": {
@@ -10241,6 +10244,18 @@
   },
   "PhysProof.Targets.GridThreeBoxClusterReadout": {
    "pure": 44,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridThreeBoxClusterRegionClassification": {
+   "pure": 24,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridThreeBoxClusterRegionInformation": {
+   "pure": 8,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridThreeBoxClusterRegionReadout": {
+   "pure": 49,
    "impure": 0
   },
   "PhysProof.Targets.GridThreeBoxClusterTwoBody": {
@@ -10956,8 +10971,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793779983.981424,
+ "olean_max_mtime": 1793785237.9938977,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "5d5db80ea42012366a1f851e4e1c2c022ab4b1a027788e227b3144912f807999",
- "census_id": "3fa06e0234374efcb4edd727ea4d324631a0f5c30f1d1fe619c8737f7fe8c411"
+ "binding_sha256": "0229f53210e1b63add1b9c2847219a5c6c9d86382e67e7ed2d63c18e9f78aec3",
+ "census_id": "2c0027bc86cc9027140af503411e0929a023e598554a4ef5328c068b93fb8aad"
 }

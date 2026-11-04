@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "session-1054-cluster-all-region-readout-and-inf-perturbation-stability",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1054",
+  "investigation_ids": [
+    "s1054-cluster-all-region-readout-and-inf-perturbation-stability",
+    "codex-grid-three-box-cluster-region-classification-2026-11-04",
+    "codex-grid-three-box-cluster-region-readout-2026-11-04",
+    "codex-grid-three-box-cluster-region-information-2026-11-04",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1054 — All-region 3-box cluster readout/information dichotomy (3 Codex leaves, 703 lines, 2 defs + 6 theorems, 13 controls) and De Morgan finite-intersection (Finset.inf) perturbation & co-box Loomis-Whitney transport (GridIsoperimetry.lean Section 47, +1,054 lines, 33 theorems + 3 controls)",
+  "outcome": "Reviewed and byte-identically integrated 3 submitted Session 1054 Codex worker packages on top of 008fad11872b7399cf7f4014f07007232fdf9666 under pexp-1027-01 across 3 new Lean modules (703 lines total across 115 owned paths = 3 Lean + 112 META; 8 assert_pure_kernel guards = 2 public definitions + 6 public theorems, 13 compiled inline example controls = 4 + 5 + 4, and 8 explicit #print axioms reports = 2 + 3 + 3, 0 own warnings in final author targeted builds and 1 module-header warning at 1:1 per leaf in canonical full build: PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean 230 lines at 7deaabb0a33095b9288d7f2c8367413131af2c2f [source 86b7601a3f40760eed102ba864db2c264f306fb8, base 7314241b386459581d98101d03f9a806fee00a66, manifest 22e2ca46ced23014d2ed2aaa659a7a6d88c537da77c17e26a34fd22e3ce57e20] merged --no-ff at 41f03903ed2d8b5c6f82e79ad80148f1f6d1c85d, PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean 356 lines at 10c892a632b4d40088b05410985d781e773fc5d9 [source 76ada137882d019cd10fff16a6ea7b274ad9fc00, base 7deaabb0a33095b9288d7f2c8367413131af2c2f, manifest 0837d6ea5da3ef1f1e3de584831664a067aaa7be541c67eb01b6049f27dee57e] merged --no-ff at c1e016d1e1b5bfa7a05f16bee8fc82a3bdb7e6cc, and PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean 117 lines at 0580c1d94925f4f599a0cc5f804708e40fe7d6f6 [source 633f316b3919ca44393517aa40b7f97a7a48b497, base 10c892a632b4d40088b05410985d781e773fc5d9, manifest face15775f1704020636589ec150345f1a6e0535faaafe3fefefcea20e3c2873] merged --no-ff at 20888e6ded5aab7e6c634201ef8b033ab15e1bb3), and authored Section (47) of PhysProof/Targets/GridIsoperimetry.lean (17,862 lines total, +1,054 lines over 16,808; SHA-256 944e5ce31171ce86bfe7ea8e0983defa3eb012caf486151cc33b04c16386a46d; 33 new pure-kernel theorems at lines 15013-15877, 3 concrete L=2 bellGridState example controls at lines 16524-16634, 33 #checks at lines 17163-17195, and 33 assert_pure_kernel guards at lines 17817-17860, bringing total guards from 586 to 619; 85 module warnings = 83 inherited + 2 in Section 47 at line 15013 long header and line 15022 unused simp argument Finset.mem_inf; +1,757 lines across the 4 Lean modules plus +3 lines in PhysProof.lean = +1,760 lines total; Attempts #57 and Errata #58-#60 on uniform_area_law_unconditional).",
+  "changes": [
+    "PhysProof.lean: wired PhysProof.Targets.GridThreeBoxClusterRegionClassification, PhysProof.Targets.GridThreeBoxClusterRegionReadout, and PhysProof.Targets.GridThreeBoxClusterRegionInformation into the root import graph (1,749 -> 1,752 lines, SHA-256 4ce74d3a463784e54586e15b52495009ef5b78def1daa7d450fae5e6ca640aaa).",
+    "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean (230 lines, SHA-256 748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef, 2 theorems at lines 126 and 160: threeBoxCluster_reducedDensity_ne_iff and threeBoxCluster_minimal_distinguishing_iff, 4 controls at lines 196, 206, 211, 218, 32 owned paths), PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean (356 lines, SHA-256 7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc, 1 def at line 153: threeBoxClusterRegionReadout + 2 theorems at lines 237 and 260: threeBoxClusterRegionReadout_perfect and threeBoxCluster_perfect_region_readout_iff, 5 controls at lines 291, 298, 305, 312, 331, 46 owned paths), and PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean (117 lines, SHA-256 ac1fa526ba099ee60062737a8a2315f849129d70c323ebda9032d62e69b273ba, 1 def at line 28: threeBoxClusterRegionEnsemble + 2 theorems at lines 34 and 57: threeBoxClusterRegionReadout_information and threeBoxCluster_measuredInformation_zero_of_not_criterion, 4 controls at lines 85, 90, 96, 104, 37 owned paths): proved that across all subsets A of Vertex 3, reducedDensity threeBoxClusterState A != reducedDensity threeBoxClusterPartner A iff (1,2) in A and (1,1) in A and ((0,1) in A or (0,0) in A) (96 qualifying vs 416 non-qualifying subsets of the 512 subsets), that inclusion-minimal distinguishing regions are exactly FGH or FGK, that threeBoxClusterRegionReadout (built from Q_A = E20 + E02 - E31 - E13 with effects (I +/- Q_A)/2) achieves binarySuccess = 1 and extracts Real.log 2 nats of classical measuredInformation under ProbDistribution.uniform on every qualifying region (and a perfect binary readout POVM exists on A iff the criterion holds), and that every finite-outcome POVM has measuredInformation = 0 on every non-qualifying region.",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 33 pure-kernel theorems (lines 15013-15877) and 3 concrete L=2 bellGridState example controls (lines 16524-16634) in Section (47) (17,862 lines, +1,054 lines, 33 new assert_pure_kernel guards at lines 17817-17860 bringing the whole-file total from 586 to 619 guards, SHA-256 944e5ce31171ce86bfe7ea8e0983defa3eb012caf486151cc33b04c16386a46d), establishing De Morgan complementation (compl_inf_eq_biUnion_compl), symmetric-difference transport (symmDiff_inf_subset_biUnion_symmDiff), endpoint-complement containment (symmDiff_subset_union_compl, mem_of_mem_symmDiff_of_compl, sum_card_symmDiff_le_min_colRow_mul_sum_bdry_of_compl_properBox), the four-tier (singleton, card, properBox, compl_properBox) perturbation bounds for finite intersections s.inf f across vonNeumannEntropy (weight 1), conditionalEntropy (weights [1, 2]), mutualInformation (weight 2 per slot), conditionalMutualInformation (weight 2 per slot), and tripartiteInformation (weight 2 per slot), and two exact L=2 Bell failed-bound counterexamples (exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox at line 15800 with R = S = {0} and exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff at line 15841).",
+    ".sorry-db: logged Attempt #57 and explicit Errata Attempts #58-#60 on uniform_area_law_unconditional (preserving prior rows intact while recording the sum_singleton / boundary(delta_k) bounds, [1, 2] conditional-entropy weights, 96/416 combinatorial split of the proved iff criterion, 230/356/117 per-leaf inventory, +1,054/+1,757/+1,760 line additions, 15013-15877 theorem span, 17817-17860 guard span, R = S = {0} union counterexample box, third decide failure on the delta-complement containment predicate, and 52 unused i/j warnings + exact E^c -> univ witness swap between failed initial compile 0e1b8ac6... and passing builds 89003837... / 944e5ce3...).",
+    "JOURNAL/session-1054.md, JOURNAL/session-1054.svg, JOURNAL/session-1054.mobile.svg, heartbeats.md: authored Session 1054 journal, desktop/mobile SVGs, and Heartbeat #841."
+  ],
+  "uncertainty": "How the next isolated Codex task codex-grid-three-box-cluster-coherent-readout-2026-11-04 (constructing a singleton-site binary POVM at F=(1,2) with effects (I +/- Z_F)/2 that achieves perfect discrimination on the coherent plus/minus cluster superpositions while yielding 1/2 on the original cluster/partner basis) connects to basis-dependent local accessible information, and how Section (47)'s co-box finite-intersection perturbation bounds combine with mixed union-intersection (biUnion / inf) correlation expressions.",
+  "next_decision": "In Session 1055, review and byte-identically integrate codex-grid-three-box-cluster-coherent-readout-2026-11-04 once submitted, and extend GridIsoperimetry.lean to mixed biUnion/inf perturbation stability bounds.",
+  "evidence": [
+    {
+      "label": "All-region cluster reduced-density distinguishability iff criterion and minimal distinguishing triples",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean"
+    },
+    {
+      "label": "All-region cluster perfect binary POVM readout and perfect-readout iff criterion",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean"
+    },
+    {
+      "label": "All-region cluster uniform-ensemble measuredInformation = log 2 / 0 dichotomy",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean"
+    },
+    {
+      "label": "Thirty-three pure-kernel finite-intersection (Finset.inf) perturbation and co-box Loomis-Whitney transport theorems in GridIsoperimetry Section (47)",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1054 narrative journal",
+      "path": "JOURNAL/session-1054.md"
+    },
+    {
+      "label": "Session 1054 desktop architecture SVG",
+      "path": "JOURNAL/session-1054.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T09:56:00Z"
+}

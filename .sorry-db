@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T01:43:07.257662",
+  "generated": "2026-11-04T03:14:57.583040",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38307,9 +38307,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 56,
-      "last_attempt": "2026-11-04T01:26:00.477573",
-      "last_attempt_notes": "[partial] direct:correction note for Attempts #54-#55 (same 27 Section 46 theorems + 3 controls at lines 15569-15658, 559->586 guards, F-or-G erasure scope): Correction note preserving Attempts #54 and #55 verbatim: Attempt #54 had a guard-count typo (452->479 instead of 559->586 total assert_pure_kernel guards in PhysProof/Targets/GridIsoperimetry.lean); Attempts #54, #55, and #56 record the SAME 27 new Section (46) pure-kernel theorems (lines 14368-15014) and 3 anonymous L=2 bellGridState properBox controls (lines 15569-15658, with LHS log 2, 0, 0 instantiating valid bounds without claiming multi-index tightness or nonzero MI/I3) plus named Bell counterexample exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff (line 14974), and clarify that in the 5th integrated Codex package (PhysProof/Targets/GridThreeBoxClusterErasure.lean, 3 theorems) threeBoxCluster_reducedDensity_eq_of_missing_site (line 69) and threeBoxCluster_binarySuccess_eq_half_of_missing_site (line 90) hold when F=(1,2) notin A or G=(1,1) notin A (missing F or G, not arbitrary one-site loss).",
+      "attempts": 60,
+      "last_attempt": "2026-11-04T02:56:37.320232",
+      "last_attempt_notes": "[partial] ERRATUM to s1054 attempt #59 (preserving rows #57-#59 intact): record exact union counterexample box R = S = {0} at line 15800 and exact third decide failure in 0e1b8ac6...: 1) In exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox (line 15800), the literal proper-box witness is R = S = {0}. 2) Original uniform_area_law_unconditional target remains unchanged and open.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38776,6 +38776,42 @@
           "result": "partial",
           "reason": "Correction note preserving Attempts #54 and #55 verbatim: Attempt #54 had a guard-count typo (452->479 instead of 559->586 total assert_pure_kernel guards in PhysProof/Targets/GridIsoperimetry.lean); Attempts #54, #55, and #56 record the SAME 27 new Section (46) pure-kernel theorems (lines 14368-15014) and 3 anonymous L=2 bellGridState properBox controls (lines 15569-15658, with LHS log 2, 0, 0 instantiating valid bounds without claiming multi-index tightness or nonzero MI/I3) plus named Bell counterexample exists_biUnion_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff (line 14974), and clarify that in the 5th integrated Codex package (PhysProof/Targets/GridThreeBoxClusterErasure.lean, 3 theorems) threeBoxCluster_reducedDensity_eq_of_missing_site (line 69) and threeBoxCluster_binarySuccess_eq_half_of_missing_site (line 90) hold when F=(1,2) notin A or G=(1,1) notin A (missing F or G, not arbitrary one-site loss).",
           "timestamp": "2026-11-04T01:26:00.477573"
+        },
+        {
+          "session": 1054,
+          "strategy": "Integrate the 3-leaf Session 1054 Codex cluster all-region readout/information chain (GridThreeBoxClusterRegionClassification.lean 748ada31..., 357 lines, 3 theorems + 6 controls; GridThreeBoxClusterRegionReadout.lean 7a4af9bb..., 229 lines, 1 def + 1 theorem + 3 controls; GridThreeBoxClusterRegionInformation.lean ac1fa526..., 117 lines, 1 def + 2 theorems + 4 controls; 703 lines total, 8 assert_pure_kernel guards = 6 theorems + 2 defs, 13 controls) and prove Section (47) in GridIsoperimetry.lean (944e5ce3..., lines 17636-17862, 227 lines, 33 pure-kernel theorems + 3 concrete example controls, 586 -> 619 assert_pure_kernel guards) establishing dual indexed intersection (s.inf f) entropy-perturbation stability, single/double/triple complement proper-box boundary upper bounds, symmetric-difference complement proper-box boundary controls, and two exact counterexamples (exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox and exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff)",
+          "result": "partial",
+          "reason": "1) Across all 2^9 = 512 regions A of the 3x3 grid, the normalized orthogonal cluster/partner pair has distinct reduced density matrices (and admits a binary POVM extracting 1 bit = Real.log 2 of measured classical information under a uniform prior) iff F=(1,2) in A and G=(1,1) in A and (H=(0,1) in A or K=(0,0) in A) (192 distinguishing vs 320 identical regions, including the 7-site region {(0,1),(0,0)}^c where every finite-outcome POVM extracts 0 bits). 2) Under De Morgan complementation (s.inf f)^c = union_{k in s} (f k)^c and complement invariance of boundary/entropy, single/double/triple indexed intersections satisfy |S(rho_{s.inf f}) - S(rho_{s.inf f'})| <= sum_{k in s} S(rho_{symmDiff (f k) (f' k)}) (and analogous double/triple sums), bounded above by sum |partial((f k)^c)| when each complement lies in a proper box. 3) Global uniform area-law constant C over arbitrary n and local gapped Hamiltonians remains open.",
+          "timestamp": "2026-11-04T02:39:57.856156",
+          "lines_written": 931,
+          "key_error": "First compile (0e1b8ac6..., task-5177, exit 1) caught 0/1 index swaps in the two counterexample witnesses (where f' 0 = {(0,0),(0,1)} vs f 1 = {(0,1)} must be paired at the same index k = 1 so symmDiff (f 1) (f' 1) = {(0,0)} is a singleton while symmDiff (f 0) (f' 0) = empty); fixing to f 0 = empty, f 1 = {(0,1)} (and complementarily f 0 = univ, f 1 = {(0,1)}^c for inf) resolved both counterexamples (89003837... / 944e5ce3..., 18372 jobs, exit 0)."
+        },
+        {
+          "session": 1054,
+          "strategy": "ERRATUM to s1054 attempt #57 (preserving row #57 intact): integrate the 3-leaf Session 1054 Codex cluster all-region chain (115 owned paths = 3 Lean + 112 META: GridThreeBoxClusterRegionClassification.lean 748ada31..., 230 lines, 2 theorems + 4 controls; GridThreeBoxClusterRegionReadout.lean 7a4af9bb..., 356 lines, 1 def + 2 theorems + 5 controls; GridThreeBoxClusterRegionInformation.lean ac1fa526..., 117 lines, 1 def + 2 theorems + 4 controls; aggregate 703 lines, 2 defs + 6 theorems = 8 assert_pure_kernel guards, 13 controls) and prove Section (47) of GridIsoperimetry.lean (944e5ce3..., 17,862 lines total, +1,054 lines over 008fad11872b7399cf7f4014f07007232fdf9666: lines 15013-15875 theorems, 16524-16634 examples, 17163-17195 #checks, 17828-17860 assert_pure_kernel guards; 33 new theorems, 619 total guards, 3 new examples; +1,757 lines across the 4 Lean modules plus +3 lines in PhysProof.lean = 1,760 lines)",
+          "result": "partial",
+          "reason": "1) Correcting attempt #57 reason #1: the proved region criterion F=(1,2) in A and G=(1,1) in A and (H=(0,1) in A or K=(0,0) in A) (threeBoxCluster_reducedDensity_ne_iff) holds on 3 * 2^5 = 96 qualifying regions and fails on 416 non-qualifying regions out of 2^9 = 512 (not 192/320; Lean proves the iff characterization, not an explicit counting theorem). 2) Correcting attempt #57 reason #2: |S(rho_{s.inf f}) - S(rho_{s.inf f'})| <= sum_k S(rho_{delta_k}) is FALSE (disproved by exists_inf_vonNeumannEntropy_sub_gt_sum_vonNeumannEntropy_symmDiff); the actual proved bounds are sum_{k in s} sum_{x in delta_k} S_Omega({x}) (abs_vonNeumannEntropy_inf_sub_le_sum_singleton), (sum_{k in s} |delta_k|) * log q, and in the proper-box regime min |R| |S| * log q * sum_{k in s} boundary(delta_k) (NOT boundary((f k)^c)), where endpoint complements (f k)^c, (f' k)^c subseteq R x S are sufficient premises earning delta_k subseteq R x S, and MI/CMI/I3 transport uses symmDiff (s.inf f) (s.inf f') subseteq s.biUnion (fun k => delta_k). 3) Original uniform_area_law_unconditional target remains unchanged and open.",
+          "timestamp": "2026-11-04T02:42:20.653999",
+          "lines_written": 1760,
+          "key_error": "Correcting attempt #57 key_error: in failed initial compile 0e1b8ac6... (task-5177, exit 1, raw log 3d9091e0...), both counterexamples had f 0 and f 1 swapped so both delta_0 and delta_1 evaluated to E^c (E = {(0,1)}) instead of univ, causing 5 false decide assertions plus 2 sorryAx guard failures and 4 unused i j binder warnings. Corrected witnesses (89003837... in task-5206 and 944e5ce3... in task-5239, 18,372 jobs, exit 0) set f = (empty, E), f' = (univ, E^c) for biUnion and f = (univ, E^c), f' = (empty, E) for inf so both delta_0 = delta_1 = univ."
+        },
+        {
+          "session": 1054,
+          "strategy": "ERRATUM to s1054 attempt #58 (preserving rows #57 and #58 intact): exact measured spans and warning count for Section (47) of GridIsoperimetry.lean (944e5ce3..., 17,862 lines, +1,054 lines: theorem span lines 15013-15877 = 865 lines, example controls lines 16524-16634 = 111 lines, #checks lines 17163-17195 = 33 lines, assert_pure_kernel guards lines 17817-17860 = 44 lines containing 33 guards and 11 set_option lines, 586 -> 619 total guards) and exact theorem exports in Classification (threeBoxCluster_reducedDensity_ne_iff, threeBoxCluster_minimal_distinguishing_iff) and Readout (threeBoxClusterRegionReadout, threeBoxClusterRegionReadout_perfect, threeBoxCluster_perfect_region_readout_iff)",
+          "result": "partial",
+          "reason": "1) Correcting attempt #58 spans: Section (47) theorems span lines 15013-15877 (not 15875), and the 33 new assert_pure_kernel guards span lines 17817-17860 (not 17828-17860). 2) In conditional entropy S(s.inf f | t.inf g), the perturbation envelope has coefficient 1 on the subject slot (s.inf f) and coefficient 2 on the conditioner slot (t.inf g), while MI, CMI, and I3 have coefficient 2 per changed slot. 3) Original uniform_area_law_unconditional target remains unchanged and open.",
+          "timestamp": "2026-11-04T02:50:36.339164",
+          "lines_written": 1760,
+          "key_error": "Correcting attempt #58 unused-binder warning count in failed initial compile 0e1b8ac6... (task-5177, exit 1, raw log 3d9091e0...): the raw log had 52 unused i/j binder warnings (26 for i and 26 for j across the compl_properBox theorems), not 4, alongside the 5 false decide assertions and 2 cascading sorryAx guard failures. All 52 unused i/j warnings and both counterexamples were fixed in 89003837... and 944e5ce3...."
+        },
+        {
+          "session": 1054,
+          "strategy": "ERRATUM to s1054 attempt #59 (preserving rows #57-#59 intact): record exact union counterexample box R = S = {0} at line 15800 and exact third decide failure in 0e1b8ac6...",
+          "result": "partial",
+          "reason": "1) In exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox (line 15800), the literal proper-box witness is R = S = {0}. 2) Original uniform_area_law_unconditional target remains unchanged and open.",
+          "timestamp": "2026-11-04T02:56:37.320232",
+          "lines_written": 1760,
+          "key_error": "In failed initial compile 0e1b8ac6... (raw log 3d9091e0...), the third decide error in exists_biUnion_vonNeumannEntropy_sub_gt_sum_boundary_of_symmDiff_compl_properBox was the delta-complement containment predicate (symmDiff (f k) (f' k))^c subseteq {0} x {0} (not hu, since biUnion f = E was already true under the swapped f 0/f 1), alongside h0, h1 in both counterexamples, 2 cascading sorryAx guard failures, and 52 unused i/j binder warnings."
         }
       ],
       "proof_kind": "open",

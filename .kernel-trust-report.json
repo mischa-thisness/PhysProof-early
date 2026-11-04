@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T07:23:53.894816+00:00",
+  "generated": "2026-11-04T08:49:22.967848+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2463,6 +2463,7 @@
     "PhysProof.Physics.Quantum.GridEntropySubadditivity": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropySubmodularity": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalAction": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridLocalExpectations": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalOperator": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalSupport": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalUnitary": "kernel-pure",
@@ -2545,10 +2546,15 @@
     "PhysProof.Targets.GridSwapSharpness": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxBellControls": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterCircuit": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentPair": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterControls": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterErasure": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterGapObstruction": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterGround": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterMarginals": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterReadout": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxClusterTwoBody": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterWitness": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxGHZControls": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapFidelity": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapObstruction": "kernel-pure",
@@ -2727,9 +2733,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1173,
-    "modules": 1173,
-    "import_edges": 2417,
+    "files_scanned": 1179,
+    "modules": 1179,
+    "import_edges": 2424,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2748,14 +2754,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1090,
+      "kernel-pure": 1096,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 92.9,
+      "kernel-pure": 93.0,
       "compiler-trusted-direct": 0.5,
-      "compiler-trusted-transitive": 6.6
+      "compiler-trusted-transitive": 6.5
     },
     "headline_anchors": 19,
     "headline_direct": 0,

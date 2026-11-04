@@ -446,6 +446,9 @@ import PhysProof.Targets.GridThreeBoxClusterWitness
 import PhysProof.Targets.GridThreeBoxClusterCoherentPair
 import PhysProof.Targets.GridThreeBoxClusterReadout
 import PhysProof.Targets.GridThreeBoxClusterErasure
+import PhysProof.Targets.GridThreeBoxClusterRegionClassification
+import PhysProof.Targets.GridThreeBoxClusterRegionReadout
+import PhysProof.Targets.GridThreeBoxClusterRegionInformation
 import PhysProof.Targets.GridStripSharpness
 import PhysProof.Targets.GridCheegerProfile
 import PhysProof.Targets.GridCheeger

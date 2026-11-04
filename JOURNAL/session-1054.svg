@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <!-- LAYOUT
+    (44, 54, 752, 19, "SESSION 1054: ALL-REGION CLUSTER READOUT & FINSET.INF PERTURBATION")
+    (44, 84, 850, 13, "3 Codex Leaves (703L, 2 Defs + 6 Thms, 13 Controls) + GridIsoperimetry Sec 47 (+1,054L, 33 Thms + 3 Controls)")
+    (44, 156, 480, 16, "1. All-Region Cluster Readout & Information (703L)")
+    (44, 182, 382, 12, "Criterion on A subseteq Vertex 3 (96 of 512 subsets):")
+    (44, 204, 432, 12, "(1,2) in A  AND  (1,1) in A  AND  ((0,1) in A OR (0,0) in A)")
+    (60, 246, 406, 13, "RegionClassification.lean (230L, 2 Thms, 4 Controls)")
+    (60, 270, 363, 11, "- reducedDensity_ne_iff: rho_A != sigma_A iff Criterion")
+    (60, 292, 356, 11, "- minimal_distinguishing_iff: minimal A are FGH or FGK")
+    (60, 358, 413, 13, "RegionReadout.lean (356L, 1 Def + 2 Thms, 5 Controls)")
+    (60, 382, 370, 11, "- RegionReadout_perfect: constructed POVM has P_succ = 1")
+    (60, 404, 416, 11, "- perfect_region_readout_iff: exists perfect POVM iff Criterion")
+    (60, 470, 445, 13, "RegionInformation.lean (117L, 1 Def + 2 Thms, 4 Controls)")
+    (60, 494, 403, 11, "- Qualifying: constructed POVM extracts log 2 (uniform prior)")
+    (60, 516, 403, 11, "- Outside (incl. 7-site): 0 nats for ALL finite-outcome POVMs")
+    (632, 156, 470, 16, "2. GridIsoperimetry Section 47 (17,862L, +1,054L)")
+    (632, 182, 353, 12, "De Morgan Duality & Proper Co-Box Loomis-Whitney:")
+    (632, 204, 403, 12, "(s.inf f)^c = biUnion (f k)^c,  delta_k = f k Delta f' k")
+    (648, 246, 390, 13, "De Morgan & Proper Co-Box Containment (9 Theorems)")
+    (648, 270, 363, 11, "- (s.inf f) Delta (s.inf f') subseteq s.biUnion delta_k")
+    (648, 292, 429, 11, "- Proper box (f k)^c, (f' k)^c subseteq R x S => delta_k in R x S")
+    (648, 358, 413, 13, "Finset.inf Perturbation Bounds (22 Thms + 3 Controls)")
+    (648, 382, 429, 11, "- ||Omega||=1, R,S!=univ: |Delta S| <= min(|R|,|S|) log q sum |bdry|")
+    (648, 404, 396, 11, "- Lifts: S(A|B) [1,2] and I(A:B), I(A:B|C), I_3 [2 per slot]")
+    (648, 470, 406, 13, "Two Failed Bounds at L = 2 on bellGridState (2 Thms)")
+    (648, 494, 409, 11, "- Weak (delta_k)^c subseteq R x S fails: |Delta S| = log 2 > 0")
+    (648, 516, 376, 11, "- Naive sum_k S(delta_k) = 0 < log 2 = |Delta S(s.inf f)|")
+    (44, 616, 907, 14, "VERIFIED: Full Build 20,651/20,651 Jobs PASS | 41 New Pure-Kernel Decls (2 Defs + 39 Thms) | 16 New Controls")
+    (44, 642, 850, 12, "Merges: 41f03903, c1e016d1, 20888e6d | Sec 47: 944e5ce3 (619 Guards) | 0 Sorry in 41 New Exports (AreaLaw Target Open)")
+  -->
+  <rect x="0" y="0" width="1200" height="680" fill="#0b1120"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="20" width="1152" height="84" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="44" y="54" fill="#f8fafc" font-family="monospace" font-size="19" font-weight="bold">SESSION 1054: ALL-REGION CLUSTER READOUT &amp; FINSET.INF PERTURBATION</text>
+  <text x="44" y="84" fill="#94a3b8" font-family="monospace" font-size="13">3 Codex Leaves (703L, 2 Defs + 6 Thms, 13 Controls) + GridIsoperimetry Sec 47 (+1,054L, 33 Thms + 3 Controls)</text>
+
+  <!-- Left Column: 3-Leaf All-Region Cluster Dichotomy -->
+  <rect x="24" y="124" width="564" height="440" rx="10" fill="#111827" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="44" y="156" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. All-Region Cluster Readout &amp; Information (703L)</text>
+  <text x="44" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">Criterion on A subseteq Vertex 3 (96 of 512 subsets):</text>
+  <text x="44" y="204" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">(1,2) in A  AND  (1,1) in A  AND  ((0,1) in A OR (0,0) in A)</text>
+
+  <rect x="44" y="222" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="246" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">RegionClassification.lean (230L, 2 Thms, 4 Controls)</text>
+  <text x="60" y="270" fill="#e2e8f0" font-family="monospace" font-size="11">- reducedDensity_ne_iff: rho_A != sigma_A iff Criterion</text>
+  <text x="60" y="292" fill="#e2e8f0" font-family="monospace" font-size="11">- minimal_distinguishing_iff: minimal A are FGH or FGK</text>
+
+  <rect x="44" y="334" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="358" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">RegionReadout.lean (356L, 1 Def + 2 Thms, 5 Controls)</text>
+  <text x="60" y="382" fill="#4ade80" font-family="monospace" font-size="11">- RegionReadout_perfect: constructed POVM has P_succ = 1</text>
+  <text x="60" y="404" fill="#f87171" font-family="monospace" font-size="11">- perfect_region_readout_iff: exists perfect POVM iff Criterion</text>
+
+  <rect x="44" y="446" width="524" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="470" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">RegionInformation.lean (117L, 1 Def + 2 Thms, 4 Controls)</text>
+  <text x="60" y="494" fill="#4ade80" font-family="monospace" font-size="11">- Qualifying: constructed POVM extracts log 2 (uniform prior)</text>
+  <text x="60" y="516" fill="#f87171" font-family="monospace" font-size="11">- Outside (incl. 7-site): 0 nats for ALL finite-outcome POVMs</text>
+
+  <!-- Right Column: Section 47 Finset.inf Perturbation -->
+  <rect x="612" y="124" width="564" height="440" rx="10" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="632" y="156" fill="#c084fc" font-family="monospace" font-size="16" font-weight="bold">2. GridIsoperimetry Section 47 (17,862L, +1,054L)</text>
+  <text x="632" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">De Morgan Duality &amp; Proper Co-Box Loomis-Whitney:</text>
+  <text x="632" y="204" fill="#e9d5ff" font-family="monospace" font-size="12" font-weight="bold">(s.inf f)^c = biUnion (f k)^c,  delta_k = f k Delta f' k</text>
+
+  <rect x="632" y="222" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="246" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">De Morgan &amp; Proper Co-Box Containment (9 Theorems)</text>
+  <text x="648" y="270" fill="#e2e8f0" font-family="monospace" font-size="11">- (s.inf f) Delta (s.inf f') subseteq s.biUnion delta_k</text>
+  <text x="648" y="292" fill="#e2e8f0" font-family="monospace" font-size="11">- Proper box (f k)^c, (f' k)^c subseteq R x S =&gt; delta_k in R x S</text>
+
+  <rect x="632" y="334" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="358" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">Finset.inf Perturbation Bounds (22 Thms + 3 Controls)</text>
+  <text x="648" y="382" fill="#4ade80" font-family="monospace" font-size="11">- ||Omega||=1, R,S!=univ: |Delta S| &lt;= min(|R|,|S|) log q sum |bdry|</text>
+  <text x="648" y="404" fill="#e2e8f0" font-family="monospace" font-size="11">- Lifts: S(A|B) [1,2] and I(A:B), I(A:B|C), I_3 [2 per slot]</text>
+
+  <rect x="632" y="446" width="524" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="470" fill="#f87171" font-family="monospace" font-size="13" font-weight="bold">Two Failed Bounds at L = 2 on bellGridState (2 Thms)</text>
+  <text x="648" y="494" fill="#e2e8f0" font-family="monospace" font-size="11">- Weak (delta_k)^c subseteq R x S fails: |Delta S| = log 2 &gt; 0</text>
+  <text x="648" y="516" fill="#e2e8f0" font-family="monospace" font-size="11">- Naive sum_k S(delta_k) = 0 &lt; log 2 = |Delta S(s.inf f)|</text>
+
+  <!-- Footer Verification Bar -->
+  <rect x="24" y="584" width="1152" height="72" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="44" y="616" fill="#4ade80" font-family="monospace" font-size="14" font-weight="bold">VERIFIED: Full Build 20,651/20,651 Jobs PASS | 41 New Pure-Kernel Decls (2 Defs + 39 Thms) | 16 New Controls</text>
+  <text x="44" y="642" fill="#94a3b8" font-family="monospace" font-size="12">Merges: 41f03903, c1e016d1, 20888e6d | Sec 47: 944e5ce3 (619 Guards) | 0 Sorry in 41 New Exports (AreaLaw Target Open)</text>
+</svg>

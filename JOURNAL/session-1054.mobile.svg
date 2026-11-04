@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 860" width="600" height="860">
+  <!-- LAYOUT
+    (32, 48, 326, 16, "SESSION 1054: CLUSTER & FINSET.INF")
+    (32, 72, 317, 12, "3 Codex Leaves (703L, 8 Guards, 13 Controls)")
+    (32, 92, 324, 12, "+ GridIsoperimetry Sec 47 (+1,054L, 33T + 3C)")
+    (32, 150, 342, 15, "1. All-Region Cluster Dichotomy (703L)")
+    (32, 176, 468, 11, "Crit: F=(1,2), G=(1,1) in A & (H=(0,1) or K=(0,0) in A)")
+    (44, 216, 312, 13, "RegionClassification.lean (230L, 2T, 4C)")
+    (44, 240, 323, 11, "rho_A != sigma_A iff Criterion; minimal: FGH, FGK")
+    (44, 298, 281, 13, "RegionReadout.lean (356L, 1D+2T, 5C)")
+    (44, 322, 330, 11, "Constructed POVM P_succ=1; exists perfect iff Crit")
+    (44, 380, 312, 13, "RegionInformation.lean (117L, 1D+2T, 4C)")
+    (44, 404, 376, 11, "This POVM: log 2 (uniform) | Outside: all finite POVMs 0")
+    (32, 496, 369, 15, "2. Section 47: Finset.inf Transport (33T)")
+    (32, 522, 429, 11, "(s.inf f)^c = biUnion (f k)^c, delta_k = symmDiff(f k,f' k)")
+    (44, 562, 468, 11, "Proper Co-Box (||Omega||=1, R!=univ, S!=univ): (f k)^c,(f' k)^c in RxS")
+    (44, 584, 383, 11, "|Delta S(s.inf)| <= min(|R|,|S|) log q sum |bdry(delta_k)|")
+    (44, 636, 302, 12, "Four-Tier Lifts (22 Theorems + 3 Controls)")
+    (44, 658, 337, 11, "S(A|B) [1,2] and I(A:B), I(A:B|C), I_3 [2 per slot]")
+    (44, 710, 302, 12, "Two Failed Bounds at L = 2 (bellGridState)")
+    (44, 730, 337, 11, "Weak (delta_k)^c & naive sum_k S(delta_k)=0 < log 2")
+    (32, 802, 396, 12, "PASS: 20,651 Jobs | 41 New Decls (0 Sorry) | 619 Guards")
+    (32, 826, 363, 11, "Merges: 41f03903, c1e016d1, 20888e6d | Sec 47: 944e5ce3")
+  -->
+  <rect x="0" y="0" width="600" height="860" fill="#0b1120"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="568" height="88" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="32" y="48" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="bold">SESSION 1054: CLUSTER &amp; FINSET.INF</text>
+  <text x="32" y="72" fill="#94a3b8" font-family="monospace" font-size="12">3 Codex Leaves (703L, 8 Guards, 13 Controls)</text>
+  <text x="32" y="92" fill="#94a3b8" font-family="monospace" font-size="12">+ GridIsoperimetry Sec 47 (+1,054L, 33T + 3C)</text>
+
+  <!-- Card 1: Cluster All-Region Chain -->
+  <rect x="16" y="120" width="568" height="330" rx="10" fill="#111827" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="32" y="150" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">1. All-Region Cluster Dichotomy (703L)</text>
+  <text x="32" y="176" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">Crit: F=(1,2), G=(1,1) in A &amp; (H=(0,1) or K=(0,0) in A)</text>
+
+  <rect x="32" y="192" width="536" height="72" rx="6" fill="#1e293b"/>
+  <text x="44" y="216" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">RegionClassification.lean (230L, 2T, 4C)</text>
+  <text x="44" y="240" fill="#e2e8f0" font-family="monospace" font-size="11">rho_A != sigma_A iff Criterion; minimal: FGH, FGK</text>
+
+  <rect x="32" y="274" width="536" height="72" rx="6" fill="#1e293b"/>
+  <text x="44" y="298" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">RegionReadout.lean (356L, 1D+2T, 5C)</text>
+  <text x="44" y="322" fill="#e2e8f0" font-family="monospace" font-size="11">Constructed POVM P_succ=1; exists perfect iff Crit</text>
+
+  <rect x="32" y="356" width="536" height="76" rx="6" fill="#1e293b"/>
+  <text x="44" y="380" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">RegionInformation.lean (117L, 1D+2T, 4C)</text>
+  <text x="44" y="404" fill="#e2e8f0" font-family="monospace" font-size="11">This POVM: log 2 (uniform) | Outside: all finite POVMs 0</text>
+
+  <!-- Card 2: Section 47 Finset.inf Perturbation -->
+  <rect x="16" y="466" width="568" height="292" rx="10" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="32" y="496" fill="#c084fc" font-family="monospace" font-size="15" font-weight="bold">2. Section 47: Finset.inf Transport (33T)</text>
+  <text x="32" y="522" fill="#e9d5ff" font-family="monospace" font-size="11">(s.inf f)^c = biUnion (f k)^c, delta_k = symmDiff(f k,f' k)</text>
+
+  <rect x="32" y="538" width="536" height="64" rx="6" fill="#1e293b"/>
+  <text x="44" y="562" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">Proper Co-Box (||Omega||=1, R!=univ, S!=univ): (f k)^c,(f' k)^c in RxS</text>
+  <text x="44" y="584" fill="#e2e8f0" font-family="monospace" font-size="11">|Delta S(s.inf)| &lt;= min(|R|,|S|) log q sum |bdry(delta_k)|</text>
+
+  <rect x="32" y="612" width="536" height="64" rx="6" fill="#1e293b"/>
+  <text x="44" y="636" fill="#d8b4fe" font-family="monospace" font-size="12" font-weight="bold">Four-Tier Lifts (22 Theorems + 3 Controls)</text>
+  <text x="44" y="658" fill="#e2e8f0" font-family="monospace" font-size="11">S(A|B) [1,2] and I(A:B), I(A:B|C), I_3 [2 per slot]</text>
+
+  <rect x="32" y="686" width="536" height="56" rx="6" fill="#1e293b"/>
+  <text x="44" y="710" fill="#f87171" font-family="monospace" font-size="12" font-weight="bold">Two Failed Bounds at L = 2 (bellGridState)</text>
+  <text x="44" y="730" fill="#e2e8f0" font-family="monospace" font-size="11">Weak (delta_k)^c &amp; naive sum_k S(delta_k)=0 &lt; log 2</text>
+
+  <!-- Footer -->
+  <rect x="16" y="774" width="568" height="70" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="32" y="802" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">PASS: 20,651 Jobs | 41 New Decls (0 Sorry) | 619 Guards</text>
+  <text x="32" y="826" fill="#94a3b8" font-family="monospace" font-size="11">Merges: 41f03903, c1e016d1, 20888e6d | Sec 47: 944e5ce3</text>
+</svg>
