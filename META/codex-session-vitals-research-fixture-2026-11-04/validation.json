@@ -1,0 +1,26 @@
+{
+  "task": "codex-session-vitals-research-fixture-2026-11-04",
+  "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "source": {
+    "path": "tests/session-vitals-ui.mjs",
+    "sha256": "b6c48d5d87dd2fa8d3becd6d35684e7ab81a8cf9c69466268f1744254fed0226",
+    "lines": 125
+  },
+  "baseline": {
+    "exit_code": 1,
+    "reason": "ReferenceError: scResearchContext is not defined",
+    "receipt": "baseline.json"
+  },
+  "final_attempt": {
+    "number": 1,
+    "receipt": "attempt-1.json",
+    "focused_checks": 15,
+    "focused_exit": 0,
+    "syntax_exit": 0,
+    "continuity_smoke_exit": 0,
+    "warning": "Existing Node MODULE_TYPELESS_PACKAGE_JSON warning for unchanged dashboard/src/html/client-app.js import; retained and not suppressed."
+  },
+  "preservation": "Two inserted fixture-context lines only; removing those exact bytes recovers complete baseline. All existing real renderer extraction and assertions unchanged.",
+  "aggregate": "Not rerun at this base: separate Atlas fixture failure still precedes this test in make test-session. Combined integrated aggregate remains unverified.",
+  "grade": "Local isolated focused execution, syntax check and existing isolated continuity-rendering smoke. No independent replay, canonical integration, full suite, deployment, Lean build or publication claim."
+}

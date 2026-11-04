@@ -1,0 +1,20 @@
+PASS Live displays numbered project elapsed from measurement/start, not receipt age
+PASS completed session clock freezes
+PASS legacy conversation-age payload cannot appear as project elapsed
+PASS missing and unknown clock remains unavailable
+PASS fresh delivery does not renew queued old measurement
+PASS stale delivery is unavailable
+PASS future, malformed, non-UTC and impossible timestamps are unavailable
+PASS invalid elapsed and inconsistent clock states are unavailable
+PASS mismatched or missing published session cannot inherit timing/proofs
+PASS fresh attributed start supplies current id before first journal push
+PASS journal index can establish current id; ghost start cannot supersede it
+PASS historical and investigation selection never inherit current metrics
+PASS unverified harness fields cannot be presented as agents
+PASS known zero proofs differs from unknown count and rate
+PASS age ticker refreshes elapsed and completion without a full Live render
+15 session vitals UI checks passed
+(node:3953596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04/dashboard/src/html/client-app.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/PhysProof-worktrees/codex-session-vitals-research-fixture-2026-11-04/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
