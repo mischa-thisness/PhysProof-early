@@ -1,0 +1,40 @@
+{
+  "reviewer": "Codex parent",
+  "utc": "2026-11-04T11:22:33.232232+00:00",
+  "status": "PASS",
+  "source_sha256": "a8335de931f51d50d2c8a4387607d76a7b2cd998e9c8d2338d8da71c0ee7eb02",
+  "lines": 148,
+  "exports": 2,
+  "guards": 2,
+  "controls": 4,
+  "attempt_exits": [
+    1,
+    1,
+    0
+  ],
+  "source_scope": "Entire initial147-line source reviewed, then sole empty-endpoint control proof delta; public declarations including bodies byte-identical.",
+  "mathematics": "Actual RDM equality/separation duality across complementary regions, and actual binary full-bit witness/every-finite-outcome zero dichotomy. Same-region both-full-bit countercontrol prevents broader exclusivity reading.",
+  "source_preserved": true,
+  "raw_final_sha256": "71def7a69c388ac7f86fedec91b3fd6df5e523ce7fbd95bd6e28539db4126c1a",
+  "axiom_reports": {
+    "threeBoxCluster_complementary_reducedDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_complementary_information_dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "own_diagnostics": [],
+  "pins_verified": 24,
+  "private_cache": true,
+  "limits": [
+    "Private incremental targeted wrapper build, not clean replay or external-kernel verification.",
+    "Two failed whole-file attempts retained despite individual exports passing.",
+    "No integration/publication claim.",
+    "Default500000 from pinned baseline; no heartbeat/resource override in target."
+  ]
+}

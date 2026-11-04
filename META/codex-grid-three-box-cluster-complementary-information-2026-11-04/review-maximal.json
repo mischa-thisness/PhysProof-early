@@ -1,0 +1,48 @@
+{
+  "reviewer": "Codex maximal_cut",
+  "reviewed_utc": "2026-11-04T11:23:48.205150+00:00",
+  "verdict": "PASS",
+  "actionable_findings": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-complementary-information-2026-11-04",
+  "source_path": "PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean",
+  "source_sha256": "a8335de931f51d50d2c8a4387607d76a7b2cd998e9c8d2338d8da71c0ee7eb02",
+  "source_lines": 148,
+  "raw_log_sha256": "71def7a69c388ac7f86fedec91b3fd6df5e523ce7fbd95bd6e28539db4126c1a",
+  "raw_log_bytes": 2369316,
+  "review_scope": [
+    "Complete initial147-line source, current148-line source and complete1\u21922\u21923 proof delta",
+    "Actual original/coherent classification and measured-information readout/zero API signatures and proofs",
+    "All24 routed-manual/dependency pins rehashed; source equals attempt3 snapshot",
+    "All three attempt source/raw hashes, receipt bytes and dual exit sidecars verified"
+  ],
+  "mathematical_assessment": [
+    "The region predicates are Boolean complements under finset complement: F and G and (H or K) iff not (complement F or complement G or (complement H and complement K)).",
+    "The two actual reduced-density classifications yield the exact crossed RDM inequivalence/equality equivalence without adding assumptions.",
+    "Each operational branch uses the actual specified binary POVM at a qualifying region and the every-finite-outcome zero-information theorem outside the other criterion. The outcome universe is retained.",
+    "Uniform priors refer to separate original/coherent preparations. Same-region FGH admits both readouts, as the meaningful countercontrol explicitly demonstrates. No simultaneous-measurement, general uncertainty, recovery or QEC statement is claimed."
+  ],
+  "preservation": {
+    "both_public_declarations_including_proofs_byte_identical": true,
+    "all_four_control_headers_byte_identical": true,
+    "only_final_delta": "One empty/full endpoint control uses actual coherent classification directly instead of dependent univ-complement simplification."
+  },
+  "observed_author_validation": {
+    "attempt_exits": [
+      1,
+      1,
+      0
+    ],
+    "prior_failures": "Attempts1 and2 failed the same endpoint-control elaboration despite both export guards passing; neither was a validated whole package.",
+    "final_exit": 0,
+    "jobs": 18432,
+    "own_leaf_seconds": 2.7,
+    "checks": 2,
+    "pure_kernel_guards": 2,
+    "explicit_standard_trio_axiom_reports": 2,
+    "controls": 4,
+    "own_warnings_or_errors": [],
+    "budget_overrides": false,
+    "actual_compiler_path_is_current_worktree": true
+  },
+  "evidence_grade": "Independent source/delta review plus observed author targeted incremental compilation; not an independent clean replay, integration or publication. No reviewer builds or repository writes."
+}

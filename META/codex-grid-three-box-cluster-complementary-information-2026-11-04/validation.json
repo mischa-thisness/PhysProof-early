@@ -1,0 +1,65 @@
+{
+  "base": "1ac41d1febefb7fef9dec39e01995bc58bbd1827",
+  "source": "PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean",
+  "source_sha256": "a8335de931f51d50d2c8a4387607d76a7b2cd998e9c8d2338d8da71c0ee7eb02",
+  "source_lines": 148,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "exit_code": 1,
+      "source_sha256": "e0278db50b8774e7bd481cb232e9f0f362727a5018b73eedd7bfbd848a10a5bd",
+      "raw_sha256": "10732f4db76a9e134bb91ffd26843a40abfebaa7202a8e559e8b62d83a739eb0",
+      "raw_bytes": 2369913,
+      "own_error_lines": 1,
+      "own_warning_lines": 0,
+      "boundary": "Whole package failed on an endpoint control despite two export guard passes."
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED",
+      "exit_code": 1,
+      "source_sha256": "34becb6f203f14383fe1786238153c21bc03b815de6087fee7ee0a4b0317294e",
+      "raw_sha256": "b07296b2f6ccfde00588960a70b69efe9d5062405e9dbbdbc81b5e44ced80710",
+      "raw_bytes": 2370138,
+      "own_error_lines": 1,
+      "own_warning_lines": 0,
+      "boundary": "Whole package failed on an endpoint control despite two export guard passes."
+    },
+    {
+      "attempt": 3,
+      "status": "PASS",
+      "exit_code": 0,
+      "source_sha256": "a8335de931f51d50d2c8a4387607d76a7b2cd998e9c8d2338d8da71c0ee7eb02",
+      "raw_sha256": "71def7a69c388ac7f86fedec91b3fd6df5e523ce7fbd95bd6e28539db4126c1a",
+      "raw_bytes": 2369316,
+      "own_error_lines": 0,
+      "own_warning_lines": 0,
+      "boundary": "Whole targeted package passed."
+    }
+  ],
+  "final_attempt": 3,
+  "jobs": 18432,
+  "own_leaf_seconds": 2.7,
+  "exports": [
+    "threeBoxCluster_complementary_reducedDensity",
+    "threeBoxCluster_complementary_information_dichotomy"
+  ],
+  "definitions": 0,
+  "theorems": 2,
+  "checks": 2,
+  "guards": 2,
+  "explicit_axiom_reports": 2,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": 4,
+  "heartbeat_override": false,
+  "new_admission": false,
+  "native_decide": false,
+  "manual_pins": 12,
+  "dependency_toolchain_pins": 12,
+  "grade": "Author targeted incremental wrapper compilation from private seeded cache plus independent source and observed-author-build reviews; not independent clean replay, canonical integration or publication."
+}

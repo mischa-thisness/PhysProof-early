@@ -1,0 +1,27 @@
+{
+  "source_sha256": "a8335de931f51d50d2c8a4387607d76a7b2cd998e9c8d2338d8da71c0ee7eb02",
+  "raw_sha256": "71def7a69c388ac7f86fedec91b3fd6df5e523ce7fbd95bd6e28539db4126c1a",
+  "reviews": [
+    {
+      "reviewer": "parent",
+      "receipt": "parent-review.json",
+      "sha256": "b1df4181ec9161e8f7922ffaadd209f81d16e4e9e9795ff92eb2dbdf717aae8d",
+      "status": "PASS",
+      "grade": "Independent source and exact-delta review plus observed author targeted incremental build; not independent clean replay, integration or publication."
+    },
+    {
+      "reviewer": "loop_review",
+      "receipt": "review-loop.json",
+      "sha256": "d1ae8d4ef934e75e63285273b1d86820e8b07f79f109f69e95dd5ddc2ffdecb8",
+      "status": "PASS",
+      "grade": "Independent source and exact-delta review plus observed author targeted incremental build; not independent clean replay, integration or publication."
+    },
+    {
+      "reviewer": "maximal_cut",
+      "receipt": "review-maximal.json",
+      "sha256": "e0a89b274128304f160b2c832f1311aff195cf43857024205ace1c2e941dc68f",
+      "status": "PASS",
+      "grade": "Independent source and exact-delta review plus observed author targeted incremental build; not independent clean replay, integration or publication."
+    }
+  ]
+}
