@@ -1,0 +1,123 @@
+{
+  "reviewer": "Codex /root/half_cut",
+  "observed_utc": "2026-11-04T15:35:49.132465+00:00",
+  "worktree": "/home/mischa/projects/PhysProof",
+  "observed_head": "374c43900ee6f790543e0f66e04357ff4caf0744",
+  "grade": "Read-only source/math/API preflight; no implementation or compiler validation",
+  "verdict": "PASS; substantive and bounded",
+  "candidate_leaf": "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+  "minimal_import": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification",
+  "criterion": "C(A)=F in A or G in A or (H in A and K in A), F12 G11 H01 K00",
+  "proposed_headers": [
+    "theorem threeBoxCluster_supported_distinct_eigenvalues_eligible {T : Operator 3 2}\n    {A : Finset (Vertex 3)} {lambda mu : \u2102} (hT : SupportedOn T A)\n    (hp : asMap T threeBoxClusterCoherentPlus = lambda \u2022 threeBoxClusterCoherentPlus)\n    (hm : asMap T threeBoxClusterCoherentMinus = mu \u2022 threeBoxClusterCoherentMinus)\n    (hne : lambda \u2260 mu) :\n    (1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)",
+    "theorem threeBoxClusterLogicalZGate_exists_iff (A : Finset (Vertex 3)) :\n    (\u2203 g : LocalGate 3 2, g.support \u2286 A \u2227\n      g.apply threeBoxClusterCoherentPlus = threeBoxClusterCoherentPlus \u2227\n      g.apply threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus) \u2194\n      (1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)"
+  ],
+  "proof_routes": [
+    "Necessity: not C gives rho_p(A)=rho_m(A) by actual CoherentRegionClassification165. Unpack T=liftLocal A a. GridLocalExpectations29 equates full complex expectations. hp/hm, inner_smul_right and actual norm1 reduce this equality to lambda=mu.",
+    "Gate necessity uses lambda=1,mu=-1 on liftLocal(g.support,g.unitary.val), enlarging support to A using SupportedOn.mono54.",
+    "F witness reuses actual public PhaseGate39 and coherent_phase_eigen_expectation153. G witness mirrors diagonal \u00b11 construction at G, with actual G bit equal F on four occupied branches.",
+    "HK full unitary is reindexUnitary of Qubit.X tensor Qubit.X. It swaps branch indices0/1 and2/3 positively, preserving the exterior. Actual p=r(b0+b1),m=r(b2-b3) give signs+/- under linear action. Four local configurations only; no sparse observable substitution or global512 enumeration."
+  ],
+  "controls": [
+    "Actual exact supportsF,G,HK attain signs+/- (can bundle all3).",
+    "Both six-site complements FGH and FGK forbid even arbitrary-complex distinct-eigenvalue action.",
+    "Singleton H and singleton K cannot support Z despite their pair HK attaining it.",
+    "A non-Hermitian complex scalar multiple i of the actual singleton phase has eigenvalues i,-i; alternatively arbitrary complex code coefficients retain the exact logical Z action."
+  ],
+  "counterexamples_and_scope": [
+    "A single eigencondition is insufficient: identity supported on empty fixes p.",
+    "Equal eigenvalues are insufficient: any scalar identity on empty gives both equal eigenvalues.",
+    "The old sparse HK exchange is not unitary on the full4D local space; use full X tensor X, which also swaps01/10.",
+    "This fixed-pair support criterion does not claim generic code distance, circuit depth, recovery or QEC.",
+    "Necessity uses the complex trace, not only real energy, because lambda and mu may be nonreal."
+  ],
+  "api_anchors": {
+    "GridLocalExpectations.lean": 29,
+    "GridLocalSupport.lean": 54,
+    "GridCircuitEntropy.lean": 18,
+    "GridBellGate.lean": 18,
+    "GridProductGround.lean": 24,
+    "CoherentPair PhaseGate": 39,
+    "CoherentPair norm": 126,
+    "CoherentPair Zaction": 153,
+    "CoherentRegionClassification iff": 165,
+    "Mathlib inner_smul_right": 255,
+    "Mathlib kronecker_mem_unitary": 80,
+    "Qubit X": 58,
+    "Qubit Z": 54
+  },
+  "duplicate_search": "Bounded project/quantumInfo logical-Z and support/eigen declaration search found existing singleton F phase and code Pauli action but no all-region exact Z LocalGate support iff or this distinct-eigenvalue support criterion. ThreeQutrit logicalZ concerns a different code.",
+  "source_pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+      "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+      "sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGate.lean",
+      "sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sha256": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+      "sha256": "589ad79cb355e1386f5e80d167ea4e25eb80b8b58457eed03547d66316c8a39f"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "sha256": "1cd82a3742b60afb50e16c42d6a9b14bb96a047e9c1f852e9509bce40236201d"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    }
+  ],
+  "peer_check": "maximal_cut independently confirmed full HK permutation, G signs, and arbitrary-complex necessity; no mathematical blocker.",
+  "remaining_obligations": "Actual private G/HK full gate action and finite-coordinate/gluing elaboration must still be proved; no compiler acceptance asserted.",
+  "actions": "Source reads/search/hash and private receipt only; no build, repository write, mail or registry."
+}

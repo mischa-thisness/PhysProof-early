@@ -1,0 +1,363 @@
+{
+  "reviewer": "codex/loop_review",
+  "observed_utc": "2026-11-04T15:46:12.806917+00:00",
+  "verdict": "PASS; no actionable findings",
+  "grade": "Independent complete source/API review plus observed author targeted local incremental compilation; no reviewer build, clean replay, external-kernel, canonical integration or publication claim.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04",
+  "base": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+  "source": {
+    "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+    "sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f",
+    "bytes": 11871,
+    "lines": 264,
+    "initial_exact": true,
+    "attempt1_snapshot_exact": true,
+    "delta": "none; all public declarations including proofs and all four controls byte-identical"
+  },
+  "review": {
+    "read_complete_source": true,
+    "necessity": "For any complex supported T with genuinely distinct complex eigenvalues on normalized coherent p/m, actual complex trace pairing and equal-RDM classification force C(A). No Hermiticity, real-spectrum or unitarity assumption is smuggled in.",
+    "F_attainment": "Existing actual singleton F phase gate gives p eigenvalue +1 and m -1.",
+    "G_attainment": "Earned actual diagonal singleton G phase unitary; branch bits 0,0,1,1 and genuine basis action yield p+,m-.",
+    "HK_attainment": "Actual full four-dimensional X tensor X, reindexed by H,K coordinates; columns and exterior agreement yield branch swaps0<->1,2<->3. It also swaps unused01/10 patterns; not sparse Q.",
+    "existence": "One genuine LocalGate supported within A exists iff F in A or G in A or both H,K in A. Support inclusion uses actual SupportedOn.mono.",
+    "nonvacuity_controls": [
+      "Explicit F singleton, G singleton, HK pair gates with exact supports.",
+      "Both maximal private six-site complements forbid arbitrary complex Z +/- operators.",
+      "H and K singly forbid the same action while HK attains it.",
+      "HK gate acts on every complex coefficient combination; universal coefficients include nonreal cases."
+    ],
+    "scope_limits": [
+      "Fixed code action; no generic code-distance, elementary gate arity, circuit-depth or recovery theorem.",
+      "Controls2/3 specifically exclude +/- action; they do not separately instantiate general unequal nonreal eigenvalues. No explicit non-Hermitian numerical control claimed."
+    ],
+    "minimal_import": "GridThreeBoxClusterCoherentRegionClassification only; external LogicalSupport proof-pattern read is not an imported dependency."
+  },
+  "exports": [
+    {
+      "name": "threeBoxCluster_supported_distinct_eigenvalues_eligible",
+      "declaration": [
+        173
+      ],
+      "check": [
+        258
+      ],
+      "guard": [
+        260
+      ],
+      "print": [
+        262
+      ],
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check_report": true
+    },
+    {
+      "name": "threeBoxClusterLogicalZGate_exists_iff",
+      "declaration": [
+        197
+      ],
+      "check": [
+        259
+      ],
+      "guard": [
+        261
+      ],
+      "print": [
+        263
+      ],
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "check_report": true
+    }
+  ],
+  "control_lines": [
+    218,
+    227,
+    240,
+    251
+  ],
+  "pins": [
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+      "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+      "sha256": "fa77af0b6f887f1e7cefbc50ffe3abc982030525f65a5ce4fab260607e85e9a9",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Physics/Quantum/GridBellGate.lean",
+      "sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sha256": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/quantumInfo/QuantumInfo/Finite/Qubit/Basic.lean",
+      "sha256": "ad08878de2c6d5d6bdd19d6ff30c8dcee190986a81745c73e8c594aa22ed0c8e",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/mathlib/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+      "sha256": "589ad79cb355e1386f5e80d167ea4e25eb80b8b58457eed03547d66316c8a39f",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "sha256": "1cd82a3742b60afb50e16c42d6a9b14bb96a047e9c1f852e9509bce40236201d",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "matches": true
+    },
+    {
+      "group": "external_patterns",
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+      "sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45",
+      "matches": true
+    }
+  ],
+  "pin_count": {
+    "local": 28,
+    "external_pattern": 1,
+    "manuals": 12
+  },
+  "manual_reading_grade": "Previously fully read12 routed manuals in this continuous collaboration; exact hashes revalidated here. Not a claim of new full rereading.",
+  "protected": [
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "pin_matches": true,
+      "base_exact": true
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sha256": "f616b874e78d1f1bc7d5b1612b30aa1ec280fafdcff0a88ef59e1a7b8eae07fc",
+      "pin_matches": true,
+      "base_exact": true
+    },
+    {
+      "path": "PhysProof.lean",
+      "sha256": "5eebdbf5bb8d7ad3c6412c7a9f2dfe817f30489abbd814ef5243318bcee202a4",
+      "pin_matches": true,
+      "base_exact": true
+    },
+    {
+      "path": ".sorry-db",
+      "sha256": "fdf5c11560bbcfee29c7d9d185cd11183ed300fe5a08be5a64762b1314af1580",
+      "pin_matches": true,
+      "base_exact": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "pin_matches": true,
+      "base_exact": true
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "pin_matches": true,
+      "base_exact": true
+    }
+  ],
+  "attempt": {
+    "receipt_path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04/META/codex-grid-three-box-cluster-logical-z-support-2026-11-04/attempt-1.json",
+    "receipt_sha256": "6a68b6bfcfc357e4fb645e13d080c8f5a8137bbf71460287fd93852d857d9ef3",
+    "receipt": {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-z-support-2026-11-04",
+      "base": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-logical-z-support-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T15:41:25.601197+00:00",
+      "finished_utc": "2026-11-04T15:41:44.191714+00:00",
+      "elapsed_seconds": 18.591,
+      "exit_code": 0,
+      "sources": {
+        "target": {
+          "path": "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+          "snapshot": "source-attempt-1.target.lean.txt",
+          "sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f"
+        }
+      },
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "ddd6887b24323ecd279af4e5203edf7131ea091a42e79a52a02cb831cef61264",
+      "raw_log_bytes": 2405891
+    },
+    "raw_sha256": "ddd6887b24323ecd279af4e5203edf7131ea091a42e79a52a02cb831cef61264",
+    "raw_bytes": 2405891,
+    "actual_dual_exit_sidecars": [
+      [
+        "build-attempt-1.log.exit",
+        "0"
+      ],
+      [
+        "build-attempt-1.exit",
+        "0"
+      ]
+    ],
+    "jobs": 18418,
+    "own_compile": "13s",
+    "own_compiler_path_present": true,
+    "errors": [],
+    "warnings": [],
+    "successful_completion": true,
+    "attempt_boundary": "Only one attempt, clean PASS; no failure/delta invented."
+  },
+  "default_budget": 500000,
+  "source_budget_overrides": [],
+  "actions": "Read only worktree; wrote only this private reviewer receipt."
+}

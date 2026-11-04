@@ -1,0 +1,53 @@
+{
+  "source_sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f",
+  "source_lines": 264,
+  "attempts": [
+    {
+      "number": 1,
+      "result": "PASS",
+      "exit_code": 0,
+      "log_exit_code": 0,
+      "raw_sha256": "ddd6887b24323ecd279af4e5203edf7131ea091a42e79a52a02cb831cef61264",
+      "raw_bytes": 2405891,
+      "jobs": 18418,
+      "own_leaf_seconds": 13,
+      "wrapper_elapsed_seconds": 18.591,
+      "own_warnings": 0,
+      "own_errors": 0,
+      "public_checks": 2,
+      "pure_guards": 2,
+      "inline_controls": 4,
+      "axiom_reports": [
+        {
+          "name": "threeBoxCluster_supported_distinct_eigenvalues_eligible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxCluster_supported_distinct_eigenvalues_eligible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "name": "threeBoxClusterLogicalZGate_exists_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "complete_report": "'PhysProof.GridAreaLaw.threeBoxClusterLogicalZGate_exists_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    }
+  ],
+  "prior_failures": [],
+  "source_delta": null,
+  "budgets": "Default runner/source limits; no overrides.",
+  "inherited_messages": "Full raw stream retains dependency diagnostics and replayed seed-path traces; zero own diagnostics does not mean zero dependency warnings.",
+  "grade": "Author targeted incremental wrapper compilation using private seeded cache; independent source/evidence review, not reviewer compilation, clean replay, external kernel, canonical integration or publication.",
+  "pin_counts": {
+    "manuals": 12,
+    "local_dependencies_and_toolchain": 16,
+    "external_pattern": 1,
+    "protected_base_inputs": 6
+  }
+}
