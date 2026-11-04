@@ -1,0 +1,85 @@
+{
+  "transport": "Lossless gzip; raw log SHA-256 remains the source-bound evidence identity. No whitespace normalization. All original bytes survive verified decompression; gzip copies replace plain full logs.",
+  "logs": [
+    {
+      "raw_path": "build-attempt-1.log",
+      "gzip_path": "build-attempt-1.log.gz",
+      "raw_bytes": 2104038,
+      "raw_sha256": "a8f10bba4c95cbb438e89bd7684bb8e472e5716584a5557eb68f90f860bf8073",
+      "gzip_bytes": 210328,
+      "gzip_sha256": "4cf405721fc2f4e4cefa66ad81af973bdfaa1133c45a72869cce2e78b7c0801f",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "build-attempt-2.log",
+      "gzip_path": "build-attempt-2.log.gz",
+      "raw_bytes": 2096095,
+      "raw_sha256": "176d56f95f1ca8ba2b28877992b50f83c3c69281660c420afeeb0af4c560976a",
+      "gzip_bytes": 209109,
+      "gzip_sha256": "6297de3692718bc915a33db9d30a0f048c2de226e0350ae9642ef42a73ea831e",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "build-attempt-3.log",
+      "gzip_path": "build-attempt-3.log.gz",
+      "raw_bytes": 2090167,
+      "raw_sha256": "7ebb1fb0d4a18e344babc490e5eb7c5610abf5e9097b29c68bd8dfa6356bb211",
+      "gzip_bytes": 208681,
+      "gzip_sha256": "dbdd7af3e8603b74d3b616223dc29a26b93c4e14375605692478ff369efd49f6",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "build-attempt-4.log",
+      "gzip_path": "build-attempt-4.log.gz",
+      "raw_bytes": 2087738,
+      "raw_sha256": "2a1e5d19359e61b7fb9f87761ebec902bc316c13394c329c6f37dc2c0ae5a9c6",
+      "gzip_bytes": 208487,
+      "gzip_sha256": "714e9158bdd21eb73d3ac060de9535993d86e5d273b6dad7df45cd87b77b7ac1",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "wrapper-attempt-1.log",
+      "gzip_path": "wrapper-attempt-1.log.gz",
+      "raw_bytes": 2104038,
+      "raw_sha256": "a8f10bba4c95cbb438e89bd7684bb8e472e5716584a5557eb68f90f860bf8073",
+      "gzip_bytes": 210328,
+      "gzip_sha256": "4cf405721fc2f4e4cefa66ad81af973bdfaa1133c45a72869cce2e78b7c0801f",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "wrapper-attempt-2.log",
+      "gzip_path": "wrapper-attempt-2.log.gz",
+      "raw_bytes": 2096095,
+      "raw_sha256": "176d56f95f1ca8ba2b28877992b50f83c3c69281660c420afeeb0af4c560976a",
+      "gzip_bytes": 209109,
+      "gzip_sha256": "6297de3692718bc915a33db9d30a0f048c2de226e0350ae9642ef42a73ea831e",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "wrapper-attempt-3.log",
+      "gzip_path": "wrapper-attempt-3.log.gz",
+      "raw_bytes": 2090167,
+      "raw_sha256": "7ebb1fb0d4a18e344babc490e5eb7c5610abf5e9097b29c68bd8dfa6356bb211",
+      "gzip_bytes": 208681,
+      "gzip_sha256": "dbdd7af3e8603b74d3b616223dc29a26b93c4e14375605692478ff369efd49f6",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "wrapper-attempt-4.log",
+      "gzip_path": "wrapper-attempt-4.log.gz",
+      "raw_bytes": 2087738,
+      "raw_sha256": "2a1e5d19359e61b7fb9f87761ebec902bc316c13394c329c6f37dc2c0ae5a9c6",
+      "gzip_bytes": 208487,
+      "gzip_sha256": "714e9158bdd21eb73d3ac060de9535993d86e5d273b6dad7df45cd87b77b7ac1",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    }
+  ]
+}
