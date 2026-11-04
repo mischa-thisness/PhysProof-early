@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source_sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457",
+  "raw_log_sha256": "0924ac0fa5a83ff208052e9dfdd67e19bff7d31e8325f665b8d1e95a1517f0ce",
+  "reviewers": [
+    {
+      "reviewer": "parent /root",
+      "file": "parent-review.json"
+    },
+    {
+      "reviewer": "/root/loop_review",
+      "file": "review-loop.json"
+    },
+    {
+      "reviewer": "/root/maximal_cut",
+      "file": "review-maximal.json"
+    }
+  ],
+  "author_transcription": "Peer JSON receipts are authored summaries of the independent review messages; no reviewer filesystem writes were performed. Parent JSON copied byte-for-byte from its supplied private receipt.",
+  "limits": "Independent source and observed author incremental build only; no independent replay or integration/publication."
+}

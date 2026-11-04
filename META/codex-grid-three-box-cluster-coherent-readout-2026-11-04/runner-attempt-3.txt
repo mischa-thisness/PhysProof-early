@@ -1,0 +1,7 @@
+{"attempt": 3, "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-readout-2026-11-04", "base": "008fad11872b7399cf7f4014f07007232fdf9666", "command": ["bash", "scripts/lake-build.sh", "PhysProof.Targets.GridThreeBoxClusterCoherentReadout"], "identity": {"PHYSPROOF_AGENT": "codex", "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-coherent-readout-2026-11-04", "PHYSPROOF_COORDINATION_ROLE": "worker", "LAKE_NO_EMIT": "1"}, "PHYSPROOF_SESSION_ID": "unset", "started_utc": "2026-11-04T09:47:04.779972+00:00", "finished_utc": "2026-11-04T09:47:11.293024+00:00", "elapsed_seconds": 6.513, "exit_code": 0, "sources": {"target": {"path": "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean", "snapshot": "source-attempt-3.target.lean.txt", "sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457"}}, "raw_log": "build-attempt-3.log", "raw_log_sha256": "0924ac0fa5a83ff208052e9dfdd67e19bff7d31e8325f665b8d1e95a1517f0ce", "raw_log_bytes": 2304468}
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean:191:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentReadout_original_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18416/18416] Ran PhysProof.Targets.GridThreeBoxClusterCoherentReadout:irArts
+Build completed successfully (18416 jobs).

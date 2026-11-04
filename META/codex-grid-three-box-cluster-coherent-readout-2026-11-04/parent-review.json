@@ -1,0 +1,67 @@
+{
+  "reviewer": "Codex parent",
+  "observed_at": "2026-11-04T09:44:44.953909+00:00",
+  "source_sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457",
+  "lines": 192,
+  "grade": "Complete source/delta review plus verified author targeted wrapper receipts; no independent build/replay/externalkernel",
+  "result": "PASS",
+  "findings": [],
+  "scope": [
+    "Diagonal indicator effect and complementary positivity earn an actual normalized binary POVM at singletonF",
+    "Actual effects(IplusZ)/2 and(IminusZ)/2 plus normalizedtrace derive Born probabilities from actuallocal expectation",
+    "Coherent phaseexpectations\u00b11 yield fourdeterministicoutcomes andsuccess1",
+    "Originalpair phaseexpectations0 yield fourhalves andsuccess1/2 for the SAME measurement",
+    "Controls: singleton actualMState inequality; both effects are projectors; successdifference1/2"
+  ],
+  "exports": {
+    "definitions": 1,
+    "theorems": 2,
+    "checks": 3,
+    "guards": 3,
+    "prints": 3,
+    "controls": 3
+  },
+  "reviewed_at": "2026-11-04T09:48:52.745229+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "source_sha256": "ce353dc8ac6c369510f41d102acfc3cde286dcea81a4e91fad764b9b578d2480",
+      "raw_sha256": "1469cbf00aa3ca57792db14a044d1c1dfefc7afdc3147a520a5d87c88b4dd127",
+      "raw_bytes": 2311072
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "source_sha256": "d485e0efd8c29051ac51f1579312f8862ed2d8e24869a6c42425f3a61df562c0",
+      "raw_sha256": "a00ac3f36e01282e0aeccd71321639aae2121fcc85758be8a5e802f8747e1e27",
+      "raw_bytes": 2306634
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "source_sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457",
+      "raw_sha256": "0924ac0fa5a83ff208052e9dfdd67e19bff7d31e8325f665b8d1e95a1517f0ce",
+      "raw_bytes": 2304468
+    }
+  ],
+  "final_jobs": 18416,
+  "own_compile_seconds": 2.5,
+  "own_diagnostics": [],
+  "three_pure_guards_and_explicit_standard_trio": true,
+  "public_theorem_headers_unchanged": true,
+  "all_controls_byte_identical": true,
+  "definition_header_note": "Initial public POVM type failed elaboration because dimension could not be inferred. Final adds explicit Finset(Vertex3) annotation matching existing construction; initial and final header bytes differ.",
+  "proof_repairs": [
+    "Explicit HermitianMat to Matrix coercion normalization in private effects lemma",
+    "Removed redundant norm_num after simp closed original_half success goal"
+  ],
+  "final_command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Targets.GridThreeBoxClusterCoherentReadout"
+  ],
+  "budget": "default500000; no override",
+  "unassigned_session": true,
+  "worker_noemit": true
+}
