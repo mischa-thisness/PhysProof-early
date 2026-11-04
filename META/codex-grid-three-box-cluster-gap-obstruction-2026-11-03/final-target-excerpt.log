@@ -1,0 +1,25 @@
+ℹ [18397/18398] Built PhysProof.Targets.GridThreeBoxClusterGapObstruction (3.8s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterGapObstruction.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterGapObstruction.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterGapObstruction.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-gap-obstruction-2026-11-03/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterGapObstruction.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:256:0: PhysProof.GridAreaLaw.threeBoxClusterPartner : State 3 2
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:257:0: PhysProof.GridAreaLaw.threeBoxClusterPartner_norm_orthogonal :
+  ‖threeBoxClusterPartner‖ = 1 ∧ inner ℂ threeBoxClusterState threeBoxClusterPartner = 0
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:258:0: PhysProof.GridAreaLaw.threeBoxCluster_supported_energy_eq {T : Operator 3 2} {S : Finset (Vertex 3)}
+  (hT : SupportedOn T S) (hS : S.card ≤ 2) :
+  inner ℂ threeBoxClusterState ((asMap T) threeBoxClusterState) =
+    inner ℂ threeBoxClusterPartner ((asMap T) threeBoxClusterPartner)
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:259:0: PhysProof.GridAreaLaw.threeBoxCluster_local_energy_eq {J : ℝ} {hv : Vertex 3 → Operator 3 2}
+  {he : Edge 3 → Operator 3 2} (hlocal : IsGridHamiltonian J hv he) :
+  inner ℂ threeBoxClusterState ((asMap (Hamiltonian hv he)) threeBoxClusterState) =
+    inner ℂ threeBoxClusterPartner ((asMap (Hamiltonian hv he)) threeBoxClusterPartner)
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:260:0: PhysProof.GridAreaLaw.threeBoxCluster_local_gap_nonpos {J E₀ Δ : ℝ} {hv : Vertex 3 → Operator 3 2}
+  {he : Edge 3 → Operator 3 2} (hlocal : IsGridHamiltonian J hv he)
+  (heigen : (asMap (Hamiltonian hv he)) threeBoxClusterState = ↑E₀ • threeBoxClusterState)
+  (hgap : FullSystemGap (Hamiltonian hv he) threeBoxClusterState E₀ Δ) : Δ ≤ 0
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:261:0: PhysProof.GridAreaLaw.threeBoxCluster_not_uniqueGround {J E₀ : ℝ} {hv : Vertex 3 → Operator 3 2}
+  {he : Edge 3 → Operator 3 2} (hlocal : IsGridHamiltonian J hv he) :
+  ¬UniqueGround (Hamiltonian hv he) threeBoxClusterState E₀
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:268:0: 'PhysProof.GridAreaLaw.threeBoxCluster_supported_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:269:0: 'PhysProof.GridAreaLaw.threeBoxCluster_local_gap_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean:270:0: 'PhysProof.GridAreaLaw.threeBoxCluster_not_uniqueGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18398/18398] Ran PhysProof.Targets.GridThreeBoxClusterGapObstruction:irArts
+Build completed successfully (18398 jobs).
