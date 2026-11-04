@@ -1,0 +1,105 @@
+{
+  "task": "codex-grid-two-layer-stability-2026-11-03",
+  "agent": "Codex two layer stability worker",
+  "branch": "codex/grid-two-layer-stability-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-two-layer-stability-2026-11-03",
+  "base": "0b9dd8a50a9cec5d0478363467b40442f9bb9408",
+  "dependency_task": "codex-grid-two-layer-gap-2026-11-03",
+  "source_commit": "e35b720f79c589937164dc24feadc85440bbebb9",
+  "source_paths": {
+    "physics": "PhysProof/Physics/Quantum/GridOrthogonalGapStability.lean",
+    "target": "PhysProof/Targets/GridTwoLayerGapStability.lean"
+  },
+  "source_sha256": {
+    "physics": "503b4f33f95c5847457d2a86978cb27e9d8af8e1d99a516bf3f9d6dabca26865",
+    "target": "d504f9d11ce0ddd651d06cd5ac493c136fa9512172347a0a9f1212d6c67f90fb"
+  },
+  "final_log_path": "META/codex-grid-two-layer-stability-2026-11-03/build-attempt-2.log",
+  "final_log_sha256": "bffa2a9f13283856c0f80587f37cf332cfa21f5addb15f48981bd67121ec4b8c",
+  "final_exit_code": 0,
+  "jobs": 18358,
+  "own_leaf_seconds": {
+    "physics": 4.8,
+    "target": 2.9
+  },
+  "public_theorems": 6,
+  "public_definitions": 0,
+  "guards": 6,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "own_warning_count": 0,
+  "own_error_count": 0,
+  "project_maxHeartbeats": 500000,
+  "source_budget_overrides": false,
+  "exact_final_snapshots": true,
+  "build_command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex two layer stability worker' PHYSPROOF_COORDINATION_ROLE=worker PHYSPROOF_INVESTIGATION_ID=codex-grid-two-layer-stability-2026-11-03 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/codex-grid-two-layer-stability-2026-11-03/build-attempt-2.log bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridOrthogonalGapStability PhysProof.Targets.GridTwoLayerGapStability",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "sources": {
+        "physics": "3a17cfda7b7370386da5afb55306c48843447dd1ecc594f50e14f60d89a61324",
+        "target": "d504f9d11ce0ddd651d06cd5ac493c136fa9512172347a0a9f1212d6c67f90fb"
+      },
+      "log_sha256": "3f7284dc8c0a3a74d02622f8d66d68b36320946ae376d3f8d1cc58a959616191",
+      "outcome_note": "Exit1: private overlap helper simplification failed; its exported guards rejected compiler placeholders. The two-leaf package was not validated."
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "sources": {
+        "physics": "503b4f33f95c5847457d2a86978cb27e9d8af8e1d99a516bf3f9d6dabca26865",
+        "target": "d504f9d11ce0ddd651d06cd5ac493c136fa9512172347a0a9f1212d6c67f90fb"
+      },
+      "log_sha256": "bffa2a9f13283856c0f80587f37cf332cfa21f5addb15f48981bd67121ec4b8c",
+      "outcome_note": "Exit0: direct Cauchy-Schwarz simplification fixed the private helper; both own leaves compiled, all exports and controls passed with zero own diagnostics."
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "parent /root",
+      "result": "PASS; no actionable findings",
+      "source_sha256": {
+        "physics": "503b4f33f95c5847457d2a86978cb27e9d8af8e1d99a516bf3f9d6dabca26865",
+        "target": "d504f9d11ce0ddd651d06cd5ac493c136fa9512172347a0a9f1212d6c67f90fb"
+      },
+      "observed_log_sha256": "bffa2a9f13283856c0f80587f37cf332cfa21f5addb15f48981bd67121ec4b8c",
+      "evidence_grade": "Independent source review plus observed author targeted incremental build; not independent compiler replay."
+    },
+    {
+      "reviewer": "peer /root/half_cut",
+      "result": "PASS; no actionable findings",
+      "source_sha256": {
+        "physics": "503b4f33f95c5847457d2a86978cb27e9d8af8e1d99a516bf3f9d6dabca26865",
+        "target": "d504f9d11ce0ddd651d06cd5ac493c136fa9512172347a0a9f1212d6c67f90fb"
+      },
+      "observed_log_sha256": "bffa2a9f13283856c0f80587f37cf332cfa21f5addb15f48981bd67121ec4b8c",
+      "evidence_grade": "Independent source review plus observed author targeted incremental build; not independent compiler replay."
+    },
+    {
+      "reviewer": "peer /root/loop_review",
+      "result": "PASS; no actionable findings",
+      "source_sha256": {
+        "physics": "503b4f33f95c5847457d2a86978cb27e9d8af8e1d99a516bf3f9d6dabca26865",
+        "target": "d504f9d11ce0ddd651d06cd5ac493c136fa9512172347a0a9f1212d6c67f90fb"
+      },
+      "observed_log_sha256": "bffa2a9f13283856c0f80587f37cf332cfa21f5addb15f48981bd67121ec4b8c",
+      "evidence_grade": "Independent source review plus observed author targeted incremental build; not independent compiler replay."
+    }
+  ],
+  "scope_limits": [
+    "Normalized exact eigenvector equation and FullSystemGap; no approximate eigen-equation or residual tolerance.",
+    "Ordinary vector-norm distance to the fixed finite target; no trace-distance/Fannes estimate.",
+    "Constants not asserted optimal; no dimension-uniform local-term rate or general area-law claim.",
+    "Seeded targeted incremental author build, not independent clean replay, full integration, external-kernel verification or publication."
+  ],
+  "whitespace_check": {
+    "authored_sources": "PASS",
+    "final_raw_log": "12 trailing-whitespace lines retained unchanged as exact compiler evidence"
+  },
+  "hook_note": "Normal signed source commit passed gitleaks and widening checks; sorry-db guard emitted its expected catalogue-drift WARN without modifying .sorry-db. No hook/signing bypass or global catalogue regeneration."
+}
