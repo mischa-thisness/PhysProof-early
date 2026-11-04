@@ -1,0 +1,29 @@
+{
+  "commit": "abdb5aa3c51d66585626379febadc8bc5f8f2cf7",
+  "parent": "a9970749a25249fbaf92407f886d098ea8580664",
+  "signature_status": "G",
+  "branch": "codex/grid-three-box-cluster-marginals-2026-11-03",
+  "changed_paths": [
+    "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+    "PhysProof/Targets/GridThreeBoxClusterMarginals.lean"
+  ],
+  "sources": [
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "bytes": 3638
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMarginals.lean",
+      "sha256": "52915aa8212bf4ed3087cc456cf6d110267229c69eb6f7e85149ab8517681d53",
+      "bytes": 4999
+    }
+  ],
+  "normal_hooks": {
+    "gitleaks": "PASS, no leaks",
+    "bound_widening": "PASS, no changed validation bounds",
+    "sorry_db_guard": "WARN: newly staged Lean declarations would change generated catalogue; hook explicitly left working .sorry-db unchanged. No bypass used and catalogue outside claimed scope was not edited.",
+    "commit_exit_code": 0
+  },
+  "agent_trailer": "Codex cluster marginals worker"
+}

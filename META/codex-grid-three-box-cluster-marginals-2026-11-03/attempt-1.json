@@ -1,0 +1,37 @@
+{
+  "attempt": 1,
+  "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-marginals-2026-11-03",
+  "base": "a9970749a25249fbaf92407f886d098ea8580664",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.Quantum.GridLocalExpectations",
+    "PhysProof.Targets.GridThreeBoxClusterMarginals"
+  ],
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-marginals-2026-11-03",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "PHYSPROOF_SESSION_ID": "unset",
+  "started_utc": "2026-11-04T06:49:23.039101+00:00",
+  "finished_utc": "2026-11-04T06:49:48.717421+00:00",
+  "elapsed_seconds": 25.678,
+  "exit_code": 1,
+  "sources": {
+    "physics": {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "snapshot": "source-attempt-1.physics.lean.txt",
+      "sha256": "fd9e123ec1857642dabd3e493a9f5bed8fbf2930137ab752cbe0e7f967cbda92"
+    },
+    "target": {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMarginals.lean",
+      "snapshot": "source-attempt-1.target.lean.txt",
+      "sha256": "52915aa8212bf4ed3087cc456cf6d110267229c69eb6f7e85149ab8517681d53"
+    }
+  },
+  "raw_log": "build-attempt-1.log",
+  "raw_log_sha256": "03145b007344ee184bdd9bbe0fec73e5af17b8bc9d3f210293d4bad3aff417e3",
+  "raw_log_bytes": 2106530
+}
