@@ -1,0 +1,19 @@
+{
+  "source_commit": "5f32b1a5b22c4c8b0a9b648fd215dc4c4d57c55d",
+  "base": "2a14b16af3b0cbef0fb86ee8596d171cd88ba396",
+  "source_path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+  "source_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+  "signature": "G",
+  "normal_hooks": true,
+  "observed_hook_results": [
+    "gitleaks pass",
+    "bound-widening pass",
+    "sorry-db guard warning: new Lean declaration changes catalogue; .sorry-db was not modified; canonical catalogue regeneration belongs to integrator",
+    "pre-commit checks passed"
+  ],
+  "hook_capture_grade": "Observed terminal output; full source-commit hook stream was not separately redirected.",
+  "source_commit_only_paths": [
+    "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean"
+  ],
+  "utc": "2026-11-04T13:31:10.813388+00:00"
+}

@@ -1,0 +1,248 @@
+{
+  "source_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "source_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "raw_log_sha256": "2440d1fef2ae73cf157b94db9f8838b15b33ac4f310f17d861f25836caeda982",
+      "raw_log_bytes": 2400270
+    }
+  ],
+  "jobs": 18426,
+  "own_leaf_compile_seconds": 7.4,
+  "own_diagnostics": [],
+  "budget": "default wrapper500000; no source override",
+  "exports": [
+    {
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterCoherent_cross_reducedDensity_zero_iff",
+      "kind": "theorem",
+      "source_line": 188,
+      "check_present": true,
+      "guard_present": true,
+      "print_present": true,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "successful_target_compilation_accepts_guard": true
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_dephased",
+      "kind": "theorem",
+      "source_line": 204,
+      "check_present": true,
+      "guard_present": true,
+      "print_present": true,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "successful_target_compilation_accepts_guard": true
+    }
+  ],
+  "inline_controls": 4,
+  "evidence_grade": "Author targeted incremental wrapper build using private reflink cache, plus independent source and observed-log review. Not a full-root build, independent clean replay, external kernel verification, integration or publication.",
+  "pins_revalidated": [
+    {
+      "group": "manuals",
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "matches": true
+    },
+    {
+      "group": "manuals",
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Pinching.lean",
+      "sha256": "6516de0388f666d64e7db44dc924af7b9711a03a6129fcbe7c40da086979b507",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "matches": true
+    },
+    {
+      "group": "dependencies",
+      "path": "scripts/setup-worktree.sh",
+      "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+      "matches": true
+    }
+  ],
+  "protected": [
+    {
+      "path": "PhysProof.lean",
+      "sha256": "d286fbc99e3934e14a78ae10f8fa1e4e88be773662e9913028e81f1d86062292",
+      "equal_base": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "equal_base": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "equal_base": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "equal_base": true
+    }
+  ],
+  "execution_context": "Recorded actual cwd, explicit codex/task/worker identity, LAKE_NO_EMIT=1 and unset session in attempt1.json; wrapper and raw streams retained separately.",
+  "observed_utc": "2026-11-04T13:28:44.809869+00:00"
+}

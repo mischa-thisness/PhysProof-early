@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-11-04T13:28:16.059197+00:00",
+  "status": "PASS",
+  "full_initial_source_review": "phase-loss-parent-initial-review.json",
+  "source_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+  "initial_snapshot_attempt_and_current_byte_identical": true,
+  "raw_log_sha256": "2440d1fef2ae73cf157b94db9f8838b15b33ac4f310f17d861f25836caeda982",
+  "raw_log_bytes": 2400270,
+  "actual_dual_exits": [
+    0,
+    0
+  ],
+  "attempts": [
+    0
+  ],
+  "jobs": 18426,
+  "owned_compile_seconds": 7.4,
+  "owned_errors": 0,
+  "owned_warnings": 0,
+  "public_exports": [
+    "threeBoxClusterCoherent_cross_reducedDensity_zero_iff",
+    "threeBoxClusterCoherent_reducedDensity_dephased"
+  ],
+  "axioms": {
+    "threeBoxClusterCoherent_cross_reducedDensity_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterCoherent_reducedDensity_dephased": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks_guards": 2,
+  "controls": 4,
+  "pins_verified": 29,
+  "protected_exact_base": [
+    "PhysProof/Targets/GridAreaLaw.lean",
+    "lakefile.toml",
+    "lean-toolchain",
+    "lake-manifest.json"
+  ],
+  "default_heartbeat_budget": 500000,
+  "limits": "Parent complete source review plus observed author targeted wrapper build. No independent clean replay/external kernel, canonical integration or publication."
+}

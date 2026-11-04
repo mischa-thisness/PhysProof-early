@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-11-04T13:25:40.337051+00:00",
+  "source_sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+  "lines": 262,
+  "full_source_read": true,
+  "status": "Parent statement/source review PASS; no compiler result claimed",
+  "public_exports": [
+    "threeBoxClusterCoherent_cross_reducedDensity_zero_iff",
+    "threeBoxClusterCoherent_reducedDensity_dephased"
+  ],
+  "source_findings": [
+    "Actual separate pTm and mTp cancellation for arbitrary complex SupportedOn T; no Hermitian premise. Missing F/G entrywise support disagreement; HK-complement pairs separately cancel.",
+    "Polarized trace bridge orientation correct: Kp Km-conjTranspose corresponds to inner m T p. Test all local complex matrices through trace duality.",
+    "Exact cross-vanishing iff not E; converse reconstructs actual original cluster/partner from coefficients r,r and r,-r and uses their earned region criterion. No recovery premise or generic QEC theorem.",
+    "Weighted RDM has arbitrary complex coefficients without normalization or bounded card premise; retains distinct diagonal marginals on classical-only regions.",
+    "Four controls: two eight-site complements, seven-site cancellation with 2 and i and unequal diagonals, HK unequal-diagonal arbitrary complex mixture, eligible FGH countercontrol.",
+    "Two checks, guards, complete print requests; compile and axiom outputs still pending."
+  ],
+  "scope": "Fixed actual coherent 3x3 cluster code. Matrix privacy/phase loss, not general erasure recovery or channel capacity."
+}

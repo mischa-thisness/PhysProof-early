@@ -1,0 +1,19 @@
+ℹ [18425/18426] Built PhysProof.Targets.GridThreeBoxClusterPhaseLoss (7.4s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterPhaseLoss.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterPhaseLoss.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterPhaseLoss.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-phase-loss-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterPhaseLoss.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean:256:0: PhysProof.GridAreaLaw.threeBoxClusterCoherent_cross_reducedDensity_zero_iff (A : Finset (Vertex 3)) :
+  coefficientMatrix threeBoxClusterCoherentPlus A * (coefficientMatrix threeBoxClusterCoherentMinus A)ᴴ = 0 ∧
+      coefficientMatrix threeBoxClusterCoherentMinus A * (coefficientMatrix threeBoxClusterCoherentPlus A)ᴴ = 0 ↔
+    ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))
+info: PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean:257:0: PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_dephased (A : Finset (Vertex 3))
+  (hA : ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))) (α β : ℂ) :
+  reducedDensity (α • threeBoxClusterCoherentPlus + β • threeBoxClusterCoherentMinus) A =
+    ↑(‖α‖ ^ 2) • reducedDensity threeBoxClusterCoherentPlus A +
+      ↑(‖β‖ ^ 2) • reducedDensity threeBoxClusterCoherentMinus A
+info: PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean:260:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherent_cross_reducedDensity_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean:261:0: 'PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_dephased' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18426/18426] Ran PhysProof.Targets.GridThreeBoxClusterPhaseLoss:irArts
+Build completed successfully (18426 jobs).
