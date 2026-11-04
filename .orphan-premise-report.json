@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T10:20:57.339639+00:00",
+  "generated": "2026-11-04T11:49:49.923083+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -1308,6 +1308,180 @@
       "signature_preview": "{a kappa : \u211d} {N : \u2115} (ha : 0 < a) (hak : a ^ 2 < kappa ^ 2) (hN : SupportedRadialDegree N) (hbranch : 0 < N \u2228 kappa < 0) : (finitePolynomialLevel ha hak hN hbranch).p.natDegree = N := natDegree_eq_of_le_of_coeff_ne_zero"
     },
     {
+      "name": "PhysProof.GridAreaLaw.Q_positive",
+      "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "line": 132,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.GridAreaLaw.eligible"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.GridAreaLaw.eligible",
+          "base": "eligible",
+          "bracket": "(",
+          "binder": "hA : eligible A",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
+          "defined_kind": "abbrev"
+        }
+      ],
+      "signature_preview": "(A : Finset (Vertex 3)) (hA : eligible A) : (1 + Q A).PosSemidef \u2227 (1 - Q A).PosSemidef := by classical by_cases hF : (1, 2) \u2208 A \u00b7 simpa only [Q, dite_eq_left hF] using bit_positive A (1, 2) hF by_cases hG : (1, 1) \u2208 A \u00b7"
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.minus_effect_matrix",
+      "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "line": 147,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.GridAreaLaw.eligible"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.GridAreaLaw.eligible",
+          "base": "eligible",
+          "bracket": "(",
+          "binder": "hA : eligible A",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
+          "defined_kind": "abbrev"
+        }
+      ],
+      "signature_preview": "(A : Finset (Vertex 3)) (hA : eligible A) : (1 - plusEffect A hA).mat = (1 / 2 : \u2102) \u2022 (1 - Q A) := by change (1 : Matrix (d A) (d A) \u2102) - (1 / 2 : \u2102) \u2022 (1 + Q A) = _ ext x y simp only [Matrix.sub_apply, Matrix.add_apply,"
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.plusEffect_bounds",
+      "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "line": 153,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.GridAreaLaw.eligible"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.GridAreaLaw.eligible",
+          "base": "eligible",
+          "bracket": "(",
+          "binder": "hA : eligible A",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
+          "defined_kind": "abbrev"
+        }
+      ],
+      "signature_preview": "(A : Finset (Vertex 3)) (hA : eligible A) : 0 \u2264 plusEffect A hA \u2227 plusEffect A hA \u2264 1 := by constructor \u00b7 exact HermitianMat.zero_le_iff.mpr ((Q_positive A hA).1.smul half_nonneg) \u00b7 apply sub_nonneg.mp apply HermitianMat"
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.Q_expectations",
+      "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "line": 254,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.GridAreaLaw.eligible"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.GridAreaLaw.eligible",
+          "base": "eligible",
+          "bracket": "(",
+          "binder": "hA : eligible A",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
+          "defined_kind": "abbrev"
+        }
+      ],
+      "signature_preview": "(A : Finset (Vertex 3)) (hA : eligible A) : inner \u2102 threeBoxClusterCoherentPlus (asMap (liftLocal A (Q A)) threeBoxClusterCoherentPlus) = 1 \u2227 inner \u2102 threeBoxClusterCoherentMinus (asMap (liftLocal A (Q A)) threeBoxCluste"
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.effects",
+      "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "line": 269,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.GridAreaLaw.eligible"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.GridAreaLaw.eligible",
+          "base": "eligible",
+          "bracket": "(",
+          "binder": "hA : eligible A",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
+          "defined_kind": "abbrev"
+        }
+      ],
+      "signature_preview": "(A : Finset (Vertex 3)) (hA : eligible A) : ((threeBoxClusterCoherentRegionReadout A hA).mats 0).mat = (1 / 2 : \u2102) \u2022 (1 + Q A) \u2227 ((threeBoxClusterCoherentRegionReadout A hA).mats 1).mat = (1 / 2 : \u2102) \u2022 (1 - Q A) := \u27e8rfl,"
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.born_pair",
+      "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "line": 274,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.GridAreaLaw.eligible"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.GridAreaLaw.eligible",
+          "base": "eligible",
+          "bracket": "(",
+          "binder": "hA : eligible A",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
+          "defined_kind": "abbrev"
+        }
+      ],
+      "signature_preview": "(A : Finset (Vertex 3)) (hA : eligible A) (\u03c1 : MState (d A)) : ((threeBoxClusterCoherentRegionReadout A hA).measure \u03c1 0 : \u211d) = (1 + ((Q A) * \u03c1.m).trace.re) / 2 \u2227 ((threeBoxClusterCoherentRegionReadout A hA).measure \u03c1 1 :"
+    },
+    {
       "name": "PhysProof.GridAreaLaw.restriction_injective",
       "file": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean",
       "line": 43,
@@ -1330,7 +1504,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1359,7 +1533,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1388,7 +1562,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1417,7 +1591,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1446,7 +1620,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1475,7 +1649,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1504,7 +1678,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1533,7 +1707,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -1562,7 +1736,7 @@
           "binder": "hA : eligible A",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
+          "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
           "defined_kind": "abbrev"
         }
       ],
@@ -5569,6 +5743,16 @@
       "is_opaque_prop": false
     },
     {
+      "symbol": "PhysProof.GridAreaLaw.eligible",
+      "base": "eligible",
+      "state": "unsuppliable",
+      "defined_kind": "abbrev",
+      "defined_at": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:27",
+      "consumer_count": 15,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
       "symbol": "PhysProof._root_.Seminorm.IsHilbertian",
       "base": "IsHilbertian",
       "state": "unsuppliable",
@@ -5585,16 +5769,6 @@
       "defined_kind": "def",
       "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
       "consumer_count": 10,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
-      "symbol": "PhysProof.GridAreaLaw.eligible",
-      "base": "eligible",
-      "state": "unsuppliable",
-      "defined_kind": "abbrev",
-      "defined_at": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:31",
-      "consumer_count": 9,
       "producer_count": 0,
       "is_opaque_prop": false
     },
@@ -6031,16 +6205,16 @@
   ],
   "skipped_external": {
     "distinct_symbols": 336,
-    "total_occurrences": 18427,
+    "total_occurrences": 18591,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        2911
+        3064
       ],
       [
         "Fin",
-        1555
+        1558
       ],
       [
         "List",
@@ -6060,11 +6234,11 @@
       ],
       [
         "MState",
-        503
+        505
       ],
       [
         "Fintype",
-        448
+        450
       ],
       [
         "h",
@@ -6100,7 +6274,7 @@
       ],
       [
         "DecidableEq",
-        261
+        263
       ],
       [
         "TopologicalSpace",
@@ -6132,7 +6306,7 @@
       ],
       [
         "POVM",
-        158
+        160
       ],
       [
         "\u03b1",
@@ -6158,7 +6332,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 260,
-    "total_occurrences": 9266,
+    "total_occurrences": 9304,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -6167,7 +6341,7 @@
       ],
       [
         "State",
-        675
+        705
       ],
       [
         "E",
@@ -6223,7 +6397,7 @@
       ],
       [
         "Operator",
-        120
+        124
       ],
       [
         "Edge",
@@ -6340,29 +6514,29 @@
     ]
   },
   "stats": {
-    "files_scanned": 1182,
-    "declarations_parsed": 36888,
+    "files_scanned": 1186,
+    "declarations_parsed": 37016,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7480,
+    "definition_sites": 7489,
     "producer_symbols": 2007,
-    "theorems_with_premises": 14980,
+    "theorems_with_premises": 15046,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 9266,
+    "data_alias_premises_skipped": 9304,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
-    "findings_total": 143,
+    "findings_total": 149,
     "by_tier": {
-      "unreachable_theorem": 54,
+      "unreachable_theorem": 60,
       "premise_currently_unsuppliable": 67,
       "instance_premise_no_instance": 22
     },
     "by_severity": {
-      "high": 54,
+      "high": 60,
       "medium": 67,
       "low": 22
     },
-    "closed_unreachable": 54,
+    "closed_unreachable": 60,
     "done_and_unreachable": 6
   }
 }

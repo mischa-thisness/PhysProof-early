@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <!-- LAYOUT
+    (44, 54, 790, 19, "SESSION 1056: CLUSTER PRIVACY/DECODER & SYMMDIFF/SDIFF STABILITY")
+    (44, 84, 930, 13, "3 Codex Cluster Leaves (671L, 8 Guards, 12C) + Closeout Fix (66/66) + Sec 49 (+840L, 38 Thms + 3C)")
+    (44, 156, 480, 16, "1. Coherent Cluster Privacy & CPTP Decoder (671L)")
+    (44, 182, 430, 12, "Split-Access Secret Sharing on F=(1,2), G=(1,1), H=(0,1), K=(0,0):")
+    (44, 204, 432, 12, "Private (~C) iff F notin A & G notin A & (H notin A or K notin A)")
+    (60, 246, 470, 13, "ComplementaryInformation.lean (148L, 2 Thms, 4 Controls)")
+    (60, 270, 440, 11, "- complementary_reducedDensity: orig ne on A iff coh eq on A^c")
+    (60, 292, 440, 11, "- dichotomy: orig A=log2 & coh A^c=0, or orig A=0 & coh A^c=log2")
+    (60, 358, 450, 13, "CodePrivacy.lean (186L, 2 Thms, 4 Controls)")
+    (60, 382, 440, 11, "- linearCombination (~C(A)): RDM_A(a p+b m) = (|a|^2+|b|^2) rho_+")
+    (60, 404, 430, 11, "- code_private_iff: scalar RDM identity for all a,b iff ~C(A)")
+    (60, 470, 470, 13, "Decoder.lean (337L, 2 Defs + 2 Thms, 4 Controls)")
+    (60, 494, 430, 11, "- threeBoxClusterDecoder: FGH CPTP via controlled-(X x Z) + Tr_GH")
+    (60, 516, 440, 11, "- Decoder_recovers: pure-input FGH recovers MState.pure psi")
+    (632, 156, 480, 16, "2. GridIsoperimetry Section 49 (19,704L, +840L)")
+    (632, 182, 450, 12, "Binary symmDiff (A Delta B) & sdiff (A \\ B) Stability (38 Thms):")
+    (632, 204, 420, 12, "Both (A op B) Delta (A' op B') subseteq (A Delta A') U (B Delta B')")
+    (648, 246, 450, 13, "1-Slot Combinators & Binary Delta/sdiff Bridges (14 Thms)")
+    (648, 270, 440, 11, "- 2 generic S_Omega combinators + union singleton subadditivity")
+    (648, 292, 440, 11, "- 11 symmDiff & sdiff subset/card/singleton/properBox2 bridges")
+    (648, 358, 440, 13, "Three-Tier Stability Across 8 Correlation Families (24 Thms)")
+    (648, 382, 430, 11, "- S(A Delta B), S(A\\B) [1,1]; CE [1,1,2]; MI [2,2,2] (properBox2/3)")
+    (648, 404, 450, 11, "- Joint S(A Delta B | A\\B) weight 3; Joint I(A Delta B : A\\B) weight 4")
+    (648, 470, 430, 13, "Three L = 2 bellGridState Controls (3 Examples)")
+    (648, 494, 450, 11, "- Exact shifts: |Delta S(A Delta B)| = log 2, |Delta MI| = 2 log 2")
+    (648, 516, 440, 11, "- Joint S(A Delta B | A\\B): empty\\{(0,1)} = empty gives shift log 2")
+    (44, 616, 920, 14, "VERIFIED: Full Build 20,665/20,665 Jobs PASS | 46 New Pure-Kernel Decls (2 Defs + 44 Thms) | 15 New Controls")
+    (44, 642, 980, 12, "Merges: 74415f7f, 4c0d800f, 61b4817d (66/66), 449116f8 (5 Claims, 194 Paths) | 691 Module Guards (+38 in Sec 49)")
+  -->
+  <rect x="0" y="0" width="1200" height="680" fill="#0b1120"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="20" width="1152" height="84" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="44" y="54" fill="#f8fafc" font-family="monospace" font-size="19" font-weight="bold">SESSION 1056: CLUSTER PRIVACY/DECODER &amp; SYMMDIFF/SDIFF STABILITY</text>
+  <text x="44" y="84" fill="#94a3b8" font-family="monospace" font-size="13">3 Codex Cluster Leaves (671L, 8 Guards, 12C) + Closeout Fix (66/66) + Sec 49 (+840L, 38 Thms + 3C)</text>
+
+  <!-- Left Column: Coherent Cluster Privacy & Decoder -->
+  <rect x="24" y="124" width="564" height="440" rx="10" fill="#111827" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="44" y="156" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold">1. Coherent Cluster Privacy &amp; CPTP Decoder (671L)</text>
+  <text x="44" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">Split-Access Secret Sharing on F=(1,2), G=(1,1), H=(0,1), K=(0,0):</text>
+  <text x="44" y="204" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">Private (~C) iff F notin A &amp; G notin A &amp; (H notin A or K notin A)</text>
+
+  <rect x="44" y="222" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="246" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">ComplementaryInformation.lean (148L, 2 Thms, 4 Controls)</text>
+  <text x="60" y="270" fill="#e2e8f0" font-family="monospace" font-size="11">- complementary_reducedDensity: orig ne on A iff coh eq on A^c</text>
+  <text x="60" y="292" fill="#e2e8f0" font-family="monospace" font-size="11">- dichotomy: orig A=log2 &amp; coh A^c=0, or orig A=0 &amp; coh A^c=log2</text>
+
+  <rect x="44" y="334" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="358" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CodePrivacy.lean (186L, 2 Thms, 4 Controls)</text>
+  <text x="60" y="382" fill="#4ade80" font-family="monospace" font-size="11">- linearCombination (~C(A)): RDM_A(a p+b m) = (|a|^2+|b|^2) rho_+</text>
+  <text x="60" y="404" fill="#f87171" font-family="monospace" font-size="11">- code_private_iff: scalar RDM identity for all a,b iff ~C(A)</text>
+
+  <rect x="44" y="446" width="524" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="470" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">Decoder.lean (337L, 2 Defs + 2 Thms, 4 Controls)</text>
+  <text x="60" y="494" fill="#4ade80" font-family="monospace" font-size="11">- threeBoxClusterDecoder: FGH CPTP via controlled-(X x Z) + Tr_GH</text>
+  <text x="60" y="516" fill="#4ade80" font-family="monospace" font-size="11">- Decoder_recovers: pure-input FGH recovers MState.pure psi</text>
+
+  <!-- Right Column: Section 49 Binary symmDiff & sdiff Perturbation -->
+  <rect x="612" y="124" width="564" height="440" rx="10" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="632" y="156" fill="#c084fc" font-family="monospace" font-size="16" font-weight="bold">2. GridIsoperimetry Section 49 (19,704L, +840L)</text>
+  <text x="632" y="182" fill="#cbd5e1" font-family="monospace" font-size="12">Binary symmDiff (A Delta B) &amp; sdiff (A \ B) Stability (38 Thms):</text>
+  <text x="632" y="204" fill="#e9d5ff" font-family="monospace" font-size="12" font-weight="bold">Both (A op B) Delta (A' op B') subseteq (A Delta A') U (B Delta B')</text>
+
+  <rect x="632" y="222" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="246" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">1-Slot Combinators &amp; Binary Delta/sdiff Bridges (14 Thms)</text>
+  <text x="648" y="270" fill="#e2e8f0" font-family="monospace" font-size="11">- 2 generic S_Omega combinators + union singleton subadditivity</text>
+  <text x="648" y="292" fill="#e2e8f0" font-family="monospace" font-size="11">- 11 symmDiff &amp; sdiff subset/card/singleton/properBox2 bridges</text>
+
+  <rect x="632" y="334" width="524" height="98" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="358" fill="#d8b4fe" font-family="monospace" font-size="13" font-weight="bold">Three-Tier Stability Across 8 Correlation Families (24 Thms)</text>
+  <text x="648" y="382" fill="#4ade80" font-family="monospace" font-size="11">- S(A Delta B), S(A\B) [1,1]; CE [1,1,2]; MI [2,2,2] (properBox2/3)</text>
+  <text x="648" y="404" fill="#e2e8f0" font-family="monospace" font-size="11">- Joint S(A Delta B | A\B) weight 3; Joint I(A Delta B : A\B) weight 4</text>
+
+  <rect x="632" y="446" width="524" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="648" y="470" fill="#4ade80" font-family="monospace" font-size="13" font-weight="bold">Three L = 2 bellGridState Controls (3 Examples)</text>
+  <text x="648" y="494" fill="#e2e8f0" font-family="monospace" font-size="11">- Exact shifts: |Delta S(A Delta B)| = log 2, |Delta MI| = 2 log 2</text>
+  <text x="648" y="516" fill="#e2e8f0" font-family="monospace" font-size="11">- Joint S(A Delta B | A\B): empty\{(0,1)} = empty gives shift log 2</text>
+
+  <!-- Footer Verification Bar -->
+  <rect x="24" y="584" width="1152" height="72" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="44" y="616" fill="#4ade80" font-family="monospace" font-size="14" font-weight="bold">VERIFIED: Full Build 20,665/20,665 Jobs PASS | 46 New Pure-Kernel Decls (2 Defs + 44 Thms) | 15 New Controls</text>
+  <text x="44" y="642" fill="#94a3b8" font-family="monospace" font-size="12">Merges: 74415f7f, 4c0d800f, 61b4817d (66/66), 449116f8 (5 Claims, 194 Paths) | 691 Module Guards (+38 in Sec 49)</text>
+</svg>

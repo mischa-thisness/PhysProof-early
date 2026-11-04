@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 860" width="600" height="860">
+  <!-- LAYOUT
+    (32, 48, 410, 16, "SESSION 1056: CLUSTER DECODER & SYMMDIFF")
+    (32, 72, 480, 12, "3 Codex Cluster Leaves (671L, 8 Guards, 12C) + Closeout Fix (66/66)")
+    (32, 92, 360, 12, "+ GridIsoperimetry Sec 49 (+840L, 38T + 3C)")
+    (32, 150, 380, 15, "1. Coherent Cluster Privacy & Decoder (671L)")
+    (32, 176, 480, 11, "Private (~C) iff F notin A & G notin A & (H notin A or K notin A)")
+    (44, 216, 420, 13, "ComplementaryInformation.lean (148L, 2T, 4C)")
+    (44, 240, 440, 11, "orig ne on A iff coh eq on A^c; orig A vs coh A^c log 2 / 0 split")
+    (44, 298, 360, 13, "CodePrivacy.lean (186L, 2T, 4C)")
+    (44, 322, 430, 11, "Under ~C(A): RDM_A(a p+b m) = (|a|^2+|b|^2) rho_+ (iff ~C(A))")
+    (44, 380, 390, 13, "Decoder.lean (337L, 2D+2T, 4C)")
+    (44, 404, 450, 11, "Pure-input FGH: ctrl-(X x Z) + Tr_GH recovers MState.pure psi")
+    (32, 496, 390, 15, "2. Section 49: Binary symmDiff/sdiff (38T)")
+    (32, 522, 460, 11, "Both (A op B) Delta (A' op B') subseteq (A Delta A') U (B Delta B')")
+    (44, 562, 450, 11, "2 generic S_Omega combinators + union singleton subadditivity")
+    (44, 584, 440, 11, "11 symmDiff & sdiff subset/card/singleton/properBox2 bridges")
+    (44, 636, 360, 12, "24 Three-Tier Stability Bounds (8 Families)")
+    (44, 658, 460, 11, "S(A Delta B), S(A\\B), CE, MI + Joint weight-3 CE & weight-4 MI")
+    (44, 710, 340, 12, "Three L = 2 Controls on bellGridState")
+    (44, 730, 450, 11, "Exact shifts: |Delta S| = log 2, |Delta CE| = log 2, |Delta MI| = 2 log 2")
+    (32, 802, 470, 12, "PASS: 20,665 Jobs | 46 New Decls (0 Sorry) | 691 Module Guards (+38)")
+    (32, 826, 490, 11, "Merges: 74415f7f, 4c0d800f, 61b4817d (66/66), 449116f8 (5 Claims)")
+  -->
+  <rect x="0" y="0" width="600" height="860" fill="#0b1120"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="568" height="88" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="32" y="48" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="bold">SESSION 1056: CLUSTER DECODER &amp; SYMMDIFF</text>
+  <text x="32" y="72" fill="#94a3b8" font-family="monospace" font-size="12">3 Codex Cluster Leaves (671L, 8 Guards, 12C) + Closeout Fix (66/66)</text>
+  <text x="32" y="92" fill="#94a3b8" font-family="monospace" font-size="12">+ GridIsoperimetry Sec 49 (+840L, 38T + 3C)</text>
+
+  <!-- Card 1: Coherent Cluster Privacy & Decoder -->
+  <rect x="16" y="120" width="568" height="330" rx="10" fill="#111827" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="32" y="150" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">1. Coherent Cluster Privacy &amp; Decoder (671L)</text>
+  <text x="32" y="176" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">Private (~C) iff F notin A &amp; G notin A &amp; (H notin A or K notin A)</text>
+
+  <rect x="32" y="192" width="536" height="72" rx="6" fill="#1e293b"/>
+  <text x="44" y="216" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">ComplementaryInformation.lean (148L, 2T, 4C)</text>
+  <text x="44" y="240" fill="#e2e8f0" font-family="monospace" font-size="11">orig ne on A iff coh eq on A^c; orig A vs coh A^c log 2 / 0 split</text>
+
+  <rect x="32" y="274" width="536" height="72" rx="6" fill="#1e293b"/>
+  <text x="44" y="298" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">CodePrivacy.lean (186L, 2T, 4C)</text>
+  <text x="44" y="322" fill="#e2e8f0" font-family="monospace" font-size="11">Under ~C(A): RDM_A(a p+b m) = (|a|^2+|b|^2) rho_+ (iff ~C(A))</text>
+
+  <rect x="32" y="356" width="536" height="76" rx="6" fill="#1e293b"/>
+  <text x="44" y="380" fill="#7dd3fc" font-family="monospace" font-size="13" font-weight="bold">Decoder.lean (337L, 2D+2T, 4C)</text>
+  <text x="44" y="404" fill="#e2e8f0" font-family="monospace" font-size="11">Pure-input FGH: ctrl-(X x Z) + Tr_GH recovers MState.pure psi</text>
+
+  <!-- Card 2: Section 49 Binary symmDiff / sdiff Perturbation -->
+  <rect x="16" y="466" width="568" height="292" rx="10" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="32" y="496" fill="#c084fc" font-family="monospace" font-size="15" font-weight="bold">2. Section 49: Binary symmDiff/sdiff (38T)</text>
+  <text x="32" y="522" fill="#e9d5ff" font-family="monospace" font-size="11">Both (A op B) Delta (A' op B') subseteq (A Delta A') U (B Delta B')</text>
+
+  <rect x="32" y="538" width="536" height="64" rx="6" fill="#1e293b"/>
+  <text x="44" y="562" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">2 generic S_Omega combinators + union singleton subadditivity</text>
+  <text x="44" y="584" fill="#e2e8f0" font-family="monospace" font-size="11">11 symmDiff &amp; sdiff subset/card/singleton/properBox2 bridges</text>
+
+  <rect x="32" y="612" width="536" height="64" rx="6" fill="#1e293b"/>
+  <text x="44" y="636" fill="#d8b4fe" font-family="monospace" font-size="12" font-weight="bold">24 Three-Tier Stability Bounds (8 Families)</text>
+  <text x="44" y="658" fill="#e2e8f0" font-family="monospace" font-size="11">S(A Delta B), S(A\B), CE, MI + Joint weight-3 CE &amp; weight-4 MI</text>
+
+  <rect x="32" y="686" width="536" height="56" rx="6" fill="#1e293b"/>
+  <text x="44" y="710" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">Three L = 2 Controls on bellGridState</text>
+  <text x="44" y="730" fill="#e2e8f0" font-family="monospace" font-size="11">Exact shifts: |Delta S| = log 2, |Delta CE| = log 2, |Delta MI| = 2 log 2</text>
+
+  <!-- Footer -->
+  <rect x="16" y="774" width="568" height="70" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="32" y="802" fill="#4ade80" font-family="monospace" font-size="12" font-weight="bold">PASS: 20,665 Jobs | 46 New Decls (0 Sorry) | 691 Module Guards (+38)</text>
+  <text x="32" y="826" fill="#94a3b8" font-family="monospace" font-size="11">Merges: 74415f7f, 4c0d800f, 61b4817d (66/66), 449116f8 (5 Claims)</text>
+</svg>

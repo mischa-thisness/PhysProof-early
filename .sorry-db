@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T04:43:32.744286",
+  "generated": "2026-11-04T05:57:48.730929",
   "stats": {
     "total": 9,
     "open": 8,
@@ -38307,9 +38307,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 64,
-      "last_attempt": "2026-11-04T04:42:56.896754",
-      "last_attempt_notes": "[fail] ERRATUM to s1055 attempt #62 (preserving rows #61-#63 intact): Section (48) theorem span in GridIsoperimetry.lean (9fb2197c..., 18,864 lines) is lines 15879-16645 (ending at line 16645, not 16642) and the 3 example controls in lines 17400-17552 are declared at lines 17407, 17461, 17514: 1) Correcting attempt #62 theorem end-line and control anchor lines for Section (48): the 34 theorems span lines 15879-16645 (declared at 15883, 15891, 15900, 15916, 15934, 15950, 15968, 15981, 15995, 16008, 16026, 16041, 16060, 16075, 16093, 16110, 16128, 16160, 16191, 16208, 16226, 16258, 16289, 16306, 16324, 16356, 16390, 16411, 16435, 16478, 16520, 16541, 16565, 16608, ending at 16645), and the 3 controls span lines 17400-17552 with example declarations at lines 17407, 17461, 17514. 2) Original uniform_area_law_unconditional target remains unchanged and open.",
+      "attempts": 65,
+      "last_attempt": "2026-11-04T05:35:20.637970",
+      "last_attempt_notes": "[fail] Integrate the 3-leaf Session 1056 Codex cluster complementary-information / code-privacy / CPTP-decoder chain plus the 2-claim effort-audit closeout fix (4 merged branches covering 5 claims and 194 owned paths = 3 Lean + 3 code/test + 188 META: GridThreeBoxClusterComplementaryInformation.lean a8335de9..., 148 lines, 2 theorems + 4 controls; GridThreeBoxClusterCodePrivacy.lean b11642ab..., 186 lines, 2 theorems + 4 controls; GridThreeBoxClusterDecoder.lean 71a74c51..., 337 lines, 2 defs + 2 theorems + 4 controls; 671 Lean module lines + 3 root imports = 674 Lean lines, 8 assert_pure_kernel guards, 12 controls) and prove Section (49) in GridIsoperimetry.lean (c08390f5..., 18,864 -> 19,704 lines, +840 lines, lines 16643-17259, 38 pure-kernel theorems + 3 concrete L=2 bellGridState example controls at lines 18176, 18215, 18260, #checks at lines 18904-18947, guards at lines 19657-19702, 653 -> 691 module assert_pure_kernel guards) establishing single-slot vonNeumannEntropy perturbation combinators, union singleton-entropy subadditivity, binary symmDiff & sdiff perturbation bridges, and 24 three-tier stability bounds across 8 correlation families (including weight-3 joint S_Omega(A Delta B | A \\ B) and weight-4 joint I_Omega(A Delta B : A \\ B) bounds): 1) Across all 512 regions of the 3x3 grid, the coherent cluster code is completely private (every normalized superposition has identical RDM_A) iff F notin A or G notin A or (H notin A and K notin A), while on FGH = {(1,2),(1,1),(0,1)} the explicit CPTP map controlled-(X otimes Z) followed by GH partial trace recovers MState.pure psi for every normalized logical ket psi. 2) Both (A Delta B) Delta (A' Delta B') and (A \\ B) Delta (A' \\ B') lie in (A Delta A') cup (B Delta B'), giving three-tier (sum_singleton, card, properBox) stability across 8 correlation families with combined weight 1+2=3 for S_Omega(A Delta B | A \\ B) and 2+2=4 for I_Omega(A Delta B : A \\ B). 3) Unconditional uniform area law uniform_area_law_unconditional remains open.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38848,6 +38848,15 @@
           "timestamp": "2026-11-04T04:42:56.896754",
           "lines_written": 2063,
           "key_error": "Section (48) ends at line 16645 (not 16642) and the 3 controls are declared at lines 17407, 17461, 17514."
+        },
+        {
+          "session": 1056,
+          "strategy": "Integrate the 3-leaf Session 1056 Codex cluster complementary-information / code-privacy / CPTP-decoder chain plus the 2-claim effort-audit closeout fix (4 merged branches covering 5 claims and 194 owned paths = 3 Lean + 3 code/test + 188 META: GridThreeBoxClusterComplementaryInformation.lean a8335de9..., 148 lines, 2 theorems + 4 controls; GridThreeBoxClusterCodePrivacy.lean b11642ab..., 186 lines, 2 theorems + 4 controls; GridThreeBoxClusterDecoder.lean 71a74c51..., 337 lines, 2 defs + 2 theorems + 4 controls; 671 Lean module lines + 3 root imports = 674 Lean lines, 8 assert_pure_kernel guards, 12 controls) and prove Section (49) in GridIsoperimetry.lean (c08390f5..., 18,864 -> 19,704 lines, +840 lines, lines 16643-17259, 38 pure-kernel theorems + 3 concrete L=2 bellGridState example controls at lines 18176, 18215, 18260, #checks at lines 18904-18947, guards at lines 19657-19702, 653 -> 691 module assert_pure_kernel guards) establishing single-slot vonNeumannEntropy perturbation combinators, union singleton-entropy subadditivity, binary symmDiff & sdiff perturbation bridges, and 24 three-tier stability bounds across 8 correlation families (including weight-3 joint S_Omega(A Delta B | A \\ B) and weight-4 joint I_Omega(A Delta B : A \\ B) bounds)",
+          "result": "fail",
+          "reason": "1) Across all 512 regions of the 3x3 grid, the coherent cluster code is completely private (every normalized superposition has identical RDM_A) iff F notin A or G notin A or (H notin A and K notin A), while on FGH = {(1,2),(1,1),(0,1)} the explicit CPTP map controlled-(X otimes Z) followed by GH partial trace recovers MState.pure psi for every normalized logical ket psi. 2) Both (A Delta B) Delta (A' Delta B') and (A \\ B) Delta (A' \\ B') lie in (A Delta A') cup (B Delta B'), giving three-tier (sum_singleton, card, properBox) stability across 8 correlation families with combined weight 1+2=3 for S_Omega(A Delta B | A \\ B) and 2+2=4 for I_Omega(A Delta B : A \\ B). 3) Unconditional uniform area law uniform_area_law_unconditional remains open.",
+          "timestamp": "2026-11-04T05:35:20.637970",
+          "lines_written": 1514,
+          "key_error": "Initial full build task-5973 on c41d21e3... (19,704 lines) compiled all 38 Section (49) theorems cleanly with 0 errors and 0 new warnings, failing only at line 18206 in Control 1 because bellGridState_entropy is stated for {(0,1)} rather than {(0,0)}; replacing {(0,0)} with {(0,1)} in Control 1 produced c08390f5... (task-5985, 20,665 jobs, exit 0, 85 inherited warnings + 0 new Section 49 warnings)."
         }
       ],
       "proof_kind": "open",

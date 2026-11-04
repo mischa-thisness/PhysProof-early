@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T10:47:58.742624+00:00",
-  "source_revision": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "generated_at": "2026-11-04T12:16:27.104204+00:00",
+  "source_revision": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1054-cluster-all-region-readout-and-inf-perturbation-stability",
-        "session_id": "1054",
-        "title": "Session 1054 — All-region 3-box cluster readout/information dichotomy (3 Codex leaves, 703 lines, 2 defs + 6 theorems, 13 controls) and De Morgan finite-intersection (Finset.inf) perturbation & co-box Loomis-Whitney transport (GridIsoperimetry.lean Section 47, +1,054 lines, 33 theorems + 3 controls)",
-        "outcome": "Reviewed and byte-identically integrated 3 submitted Session 1054 Codex worker packages on top of 008fad11872b7399cf7f4014f07007232fdf9666 under pexp-1027-01 across 3 new Lean modules (703 lines total across 115 owned paths = 3 Lean + 112 META; 8 assert_pure_kernel guards = 2 public definitions + 6 public theorems, 13 compiled inline example controls = 4 + 5 + 4, and 8 explicit #print axioms reports = 2 + 3 + 3, 0 own warnings in final author targeted builds and 1 module-header warning at 1:1 per leaf in canonical full build: PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean 230 lines at 7deaabb0a33095b9288d7f2c8367413131af2c2f [source 86b7601a3f40760eed102ba864db2c264f306fb8, base 7314241b386459581d98101d03f9a806fee00a66, manifest 22e2ca46ced23014d2ed2aaa659a7a6d88c537da77c17e26a34fd22e3ce57e20] merged --no-ff at 41f03903ed2d8b5c6f82e79ad80148f1f6d1c85d, PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean 356 lines at 10c892a632b4d40088b05410985d781e773fc5d9 [source 76ada137882d019cd10fff16a6ea7b274ad9fc00, base 7deaabb0a33095b9288d7f2c8367413131af2c2f, manifest 0837d6ea5da3ef1f1e3de584831664a067aaa7be541c67eb01b6049f27dee57e] merged --no-ff at c1e016d1e1b5bfa7a05f16bee8fc82a3bdb7e6cc, and PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean 117 lines at 0580c1d94925f4f599a0cc5f804708e40fe7d6f6 [source 633f316b3919ca44393517aa40b7f97a7a48b497, base 10c892a632b4d40088b05410985d781e773fc5d9, manifest face15775f1704020636589ec150345f1a6e0535faaafe3fefefcea20e3c2873] merged --no-ff at 20888e6ded5aab7e6c634201ef8b033ab15e1bb3), and authored Section (47) of PhysProof/Targets/GridIsoperimetry.lean (17,862 lines total, +1,054 lines over 16,808; SHA-256 944e5ce31171ce86bfe7ea8e0983defa3eb012caf486151cc33b04c16386a46d; 33 new pure-kernel theorems at lines 15013-15877, 3 concrete L=2 bellGridState example controls at lines 16524-16634, 33 #checks at lines 17163-17195, and 33 assert_pure_kernel guards at lines 17817-17860, bringing total guards from 586 to 619; 85 module warnings = 83 inherited + 2 in Section 47 at line 15013 long header and line 15022 unused simp argument Finset.mem_inf; +1,757 lines across the 4 Lean modules plus +3 lines in PhysProof.lean = +1,760 lines total; Attempts #57 and Errata #58-#60 on uniform_area_law_unconditional).",
+        "id": "session-1055-cluster-coherent-region-chain-and-mixed-biunion-inf-stability",
+        "session_id": "1055",
+        "title": "Session 1055 — Coherent 3-box cluster readout/information chain (4 Codex leaves, 1,057 lines, 3 defs + 9 theorems, 17 controls), statement-repair routing & Atlas/JS fixture fixes (99/99 affected checks), and generic regional-perturbation combinators & mixed biUnion / Finset.inf stability (GridIsoperimetry.lean Section 48, +1,002 lines, 34 theorems + 3 controls)",
+        "outcome": "Reviewed and byte-identically integrated 4 submitted Session 1055 Codex proof packages on top of 5e0ee4a493d0442c54e725e0ce25963dbad2839f under pexp-1027-01 across 4 new Lean modules (1,057 lines total across 159 owned paths = 4 Lean + 155 META; 12 assert_pure_kernel guards = 3 public definitions + 9 public theorems, 17 compiled inline example controls = 3 + 4 + 5 + 5, 12 #print axioms reports = 3 + 2 + 3 + 4, 0 own warnings in final author targeted builds and 1 module-header warning at 1:1 per leaf in canonical full build .last-build-output 1075a568f4071d86fdcfa7050f367c1d2e11fa96ea4a1b6c1291b04f9d4362c1: PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean 192 lines at 7dbab4d5941ec1d9826f7c149f5949926ac3bfba [source 15f962b2a33315777dfaa3759911d0a8bdd68c49, base 008fad11872b7399cf7f4014f07007232fdf9666, manifest ecf6f0852cd049401b1285986889a15c8525b36ceb1874682df740bc364d87e2] merged --no-ff -S at 8027489e5835fd65484e96d998bf10e9a39e846f, PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean 297 lines at 7e199727ee8ad16c161acf02207d8aea3f112fd8 [source 8972e9f11c88c0f254651be960fa70b68deba84a, base 008fad11872b7399cf7f4014f07007232fdf9666, manifest 735a428ad572eaef00ba1f0e98fd693b01a4cbbc5d9e52f41b628d04cc6b90ca] merged --no-ff -S at 359ebe16c66e5bb08e9ef4ec78e4084aaa0d6699, PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean 419 lines at c42b09692f13e79bb4c7e6795ae35e4d1e9b3afd [source 3faa6fe07c266aaf6017164a1158623504671955, base 7e199727ee8ad16c161acf02207d8aea3f112fd8, manifest ca00b893ba8f0ab47d9a2ddf7aa9217da373aa5ca2d227a87b745616744f8168] merged --no-ff -S at 4d1760bfdd9f65d245180a3cdd552208877fa990, and PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean 149 lines at df3d6090477f0c3d431ba4cc61d9ca3bcf80f321 [source 3a57a644e8e3f09d5d792b78f4d63e514b2e1cc1, base c42b09692f13e79bb4c7e6795ae35e4d1e9b3afd, manifest 36eb62888c9f71099484fef42823489851c0d5f6b4bd5599dda727c3ca614efd] merged --no-ff -S at 1ac41d1febefb7fef9dec39e01995bc58bbd1827), integrated 3 Codex tooling/test packages across 145 owned paths = 7 code/test + 138 META (99/99 affected checks OK: statement-repair routing 3d78c4f8f004503bbeace6992794c1457e50acf5 merged --no-ff -S at bf3217fbe3debd28af2343ecbc4cab3b6c92ebe2 [52/52 tests], Atlas root census fixture e0e381f01f55265a67d2702c32bcf1cd9046cba5 merged --no-ff -S at 283aea6db4902d07ea8d2e3c01137024df5d4e6f [32/32 tests], and session-vitals UI fixture 68890af311459735e3b031836a32299c16c1899d merged --no-ff -S at f10369ab786b5e9dca440cda822f8cd5fdb66732 [15/15 checks]), and authored Section (48) of PhysProof/Targets/GridIsoperimetry.lean (18,864 lines total, +1,002 net lines over 17,862-line baseline 944e5ce31171ce86bfe7ea8e0983defa3eb012caf486151cc33b04c16386a46d; SHA-256 9fb2197c138e976e64bca8001dd0cf1ba0876ac00c7eae2a34dea49a2df462ff; 34 new pure-kernel theorems at lines 15879-16645, 3 concrete L=2 bellGridState example controls at lines 17400-17552 [examples at 17407, 17461, 17514], 34 #checks at lines 18113-18153, and 34 assert_pure_kernel guards at lines 18819-18862, bringing the whole-module guard total from 619 to 653; 85 module warnings = 85 inherited + 0 in Section 48; +2,059 lines across the 5 Lean modules plus +4 lines in PhysProof.lean = +2,063 Lean lines total; Attempts #61 and Errata #62-#64 on uniform_area_law_unconditional).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-04T09:56:00Z",
-        "record_path": "JOURNAL/continuity/session-1054-cluster-all-region-readout-and-inf-perturbation-stability.json",
+        "recorded_at": "2026-11-04T11:28:30Z",
+        "record_path": "JOURNAL/continuity/session-1055-cluster-coherent-region-chain-and-mixed-biunion-inf-stability.json",
         "investigation_id": null,
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1054",
+    "latest_session": "1055",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+      "to_revision": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+          "to_revision": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+      "revision": "07bbf78c1b8debc6f2efa9f7ad84ea406907233d",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "e906aad94412d2d0cd566f504d83c06b8be263e333fe1f7ba5c8e9fb2c81d639"
+      "fingerprint": "e5b0f62e93ca2860373b5ee8f0221dbbcda4d496f9a2814f792e572e1f9cda1f"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 6813decfacde).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current c81f8feea7e2).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "6813decfacdedd21fc5e29b0102040c9ad50d83faf1c9c4dbd8be99eff2a7641"
+      "current_fingerprint": "c81f8feea7e211b5fb66a6af7b5014d1823dd99765efcf589a2056b8f22d4b02"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-04T09:40:38.615903+00:00",
+      "recorded_at": "2026-11-04T11:06:46.220677+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1597,11 +1597,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1183,
+      "modules_measured": 1187,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 16835
+      "excluded_unresolved_consumers": 16966
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1859,
+    "review_lag_commits": 1881,
     "fingerprints": {
-      "lean_sources": "e906aad94412d2d0cd566f504d83c06b8be263e333fe1f7ba5c8e9fb2c81d639",
-      "census": "3de9cc0aa94b23157e324720bc34100aab27f2883c0c0267f0a22d5bcee7b502",
+      "lean_sources": "e5b0f62e93ca2860373b5ee8f0221dbbcda4d496f9a2814f792e572e1f9cda1f",
+      "census": "c5bbff1b27486c8480cbf7040a548ba5d898394007e289c7ba87ee69a0a302ab",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

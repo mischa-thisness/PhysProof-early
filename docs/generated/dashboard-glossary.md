@@ -182,7 +182,7 @@ Source review needs renewal · source changed: DIRECTIVES.md
 <p>Some such declarations have cheap proofs of their literal propositions; the intended philosophical question lives in accompanying prose. A proof of that weak encoding would not answer the intended question. These markers are not evidence that the literal proposition is mathematically unprovable.</p>
 <p>The collection includes the In-Verse Elephant admissions and admissions in other papers. Follow the applicable preservation policy and revise the corresponding paper before changing what an admission asserts. Intuition: an annotated missing piece records a limitation rather than disguising it as a finished result.</p>
 
-Source review needs renewal · source changed: AGENTS.md
+Source review needs renewal · source changed: scripts/_sorry_classify.py; source changed: AGENTS.md
 
 ## fatigued blocker {#fatigued-blocker}
 
@@ -200,7 +200,7 @@ Source review needs renewal · source changed: docs/YANG-MILLS-CONSTRUCTION.md
 <p>The label schedules proof effort; it does not establish that the statement is true, easy or ready for a particular tactic. Statement verification and prerequisite discovery still come first.</p>
 <p>It is a place in the work queue, not a certificate that the road is clear.</p>
 
-Source review needs renewal · source changed: AGENTS.md
+Source review needs renewal · source changed: scripts/_sorry_classify.py; source changed: AGENTS.md
 
 ## RevElephant correspondence {#revelephant}
 
