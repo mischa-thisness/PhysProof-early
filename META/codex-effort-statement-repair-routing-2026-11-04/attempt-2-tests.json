@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-04T10:54:59.241130+00:00",
+  "sources": [
+    {
+      "path": "scripts/_sorry_classify.py",
+      "sha256": "bcca37c36ed205c7179cbbe01d4470fc31d593c14acc1660b38082449a4ddef4"
+    },
+    {
+      "path": "scripts/meta-orchestrator.py",
+      "sha256": "9bbf643f6e53c3754423795cb6b2ccbf9e68ff59a00df88af294ed23ff113151"
+    },
+    {
+      "path": "scripts/effort-session-audit.py",
+      "sha256": "e20a034fa37f589e1099268095c3f328399ef5c3355c5ce7eebff297416e8521"
+    },
+    {
+      "path": "scripts/tests/test-session-governance.py",
+      "sha256": "6a38ca1aabe3fd164ada2182571cfaa69dc79065f7df600b7cb3b77025a96970"
+    },
+    {
+      "path": "tests/test-repository-maintenance.py",
+      "sha256": "1f7e1190785e113d8071eb7ee65e514f359c61a23fce288ab3a1c3f92fa4f454"
+    }
+  ],
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test-session-governance.py"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-1.log",
+      "sha256": "0ac0e56d48c28705e09513fd077d2a51300e33dd4d11e4e4bb052fa867904974"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-repository-maintenance.py"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-2.log",
+      "sha256": "b59133767afabb2cd4abce736a303b33e52f740ed89cf1531d39e6ac1dd55b10"
+    },
+    {
+      "command": [
+        "python3",
+        "META/codex-effort-statement-repair-routing-2026-11-04/compare-frozen-inputs.py"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-3.log",
+      "sha256": "66ce8aa4494be1d62b67607cd2cd88d62c072f7b59acf4aeeb0055deb31ad0c9"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-4.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "gzip": "base-activity.log.gz",
+    "gzip_sha256": "28ef88c39547bbad96e1a176bd95a4f6086952e4b0c248c19f44f47e23f7c374",
+    "raw_sha256": "33ca07c51dfb37f9ee19d50f5d07705508d327e4dadecf03f53afdca3605d64b",
+    "raw_bytes": 2267302,
+    "roundtrip_equal": true
+  },
+  {
+    "gzip": "base-sorry-db.json.gz",
+    "gzip_sha256": "f4c36fce1c823712a7046ed8f2dd0a57b0656a2b0623d0c21a955988b42bb5b5",
+    "raw_sha256": "74f4e5d621a7b88c313042b72cdd9e225fbafa2d7aecc18e62f51971bcc43c88",
+    "raw_bytes": 3838448,
+    "roundtrip_equal": true
+  },
+  {
+    "gzip": "observed-canonical-sorry-db.json.gz",
+    "gzip_sha256": "122c23a1bc85dd29d74b863479f11ba3588af837f79e2f3fd1392ac048e130db",
+    "raw_sha256": "892669d0890c6b78d2a87a573d2d9ff2b1f65d4b92a87a92cade2ca01416a597",
+    "raw_bytes": 3838448,
+    "roundtrip_equal": true
+  },
+  {
+    "gzip": "attempt-1.diff.gz",
+    "gzip_sha256": "bbfa7bd3b2a6e9fbd60fe3b3fac757de8d54076d707d7558f796925c00108626",
+    "raw_sha256": "f139a1433b635c2a80fed6714c74b8261edb66ed587c4bb47b91b20d7665fd09",
+    "raw_bytes": 14838,
+    "roundtrip_equal": true,
+    "reason": "Preserve exact diff context whitespace while normal hooks reject trailing whitespace."
+  },
+  {
+    "gzip": "attempt-2.diff.gz",
+    "gzip_sha256": "71f0f6e24b45d6ef5ad86f05db3b77f254826e00d164ee47c21baffff09f3706",
+    "raw_sha256": "54df68376836aaeac77fac4f68f22b498647ff18b0f3ca1c78e95cd3b9aaf0a3",
+    "raw_bytes": 18586,
+    "roundtrip_equal": true,
+    "reason": "Preserve exact diff context whitespace while normal hooks reject trailing whitespace."
+  }
+]

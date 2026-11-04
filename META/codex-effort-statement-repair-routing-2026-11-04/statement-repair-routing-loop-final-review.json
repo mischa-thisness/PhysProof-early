@@ -1,0 +1,187 @@
+{
+  "reviewer": "Codex loop_review",
+  "utc": "2026-11-04T10:56:40.403150+00:00",
+  "result": "PASS; no remaining actionable findings",
+  "base": "5e0ee4a493d0442c54e725e0ce25963dbad2839f",
+  "sources": [
+    {
+      "path": "scripts/_sorry_classify.py",
+      "sha256": "bcca37c36ed205c7179cbbe01d4470fc31d593c14acc1660b38082449a4ddef4"
+    },
+    {
+      "path": "scripts/meta-orchestrator.py",
+      "sha256": "9bbf643f6e53c3754423795cb6b2ccbf9e68ff59a00df88af294ed23ff113151"
+    },
+    {
+      "path": "scripts/effort-session-audit.py",
+      "sha256": "e20a034fa37f589e1099268095c3f328399ef5c3355c5ce7eebff297416e8521"
+    },
+    {
+      "path": "scripts/tests/test-session-governance.py",
+      "sha256": "6a38ca1aabe3fd164ada2182571cfaa69dc79065f7df600b7cb3b77025a96970"
+    },
+    {
+      "path": "tests/test-repository-maintenance.py",
+      "sha256": "1f7e1190785e113d8071eb7ee65e514f359c61a23fce288ab3a1c3f92fa4f454"
+    }
+  ],
+  "all_final_snapshots_equal_current": true,
+  "complete_diff_reviewed": true,
+  "resolved_finding": {
+    "description": "Missing/malformed repair registry caused strict audit exit0 and summary clean through swallowed red_rot.error",
+    "resolution": "Visible RED effort audit unavailable in plain/summary output and strict exit1 on red_rot.error; six isolated missing/malformed-by-output tests and genuine ordinary-attempt positive control",
+    "before_fix_receipt_sha256": "af98b2362fbca6e52f7635df77cf8e70c1a9753343bf75da5889b97c27f81cc0"
+  },
+  "semantics": [
+    "Reuses exact existing s920 active repair matcher, with declaration/file normalization unchanged",
+    "Permanent, orphaned and fatigued classifier precedence preserved; repair routing independent of roads flag",
+    "Closed/migrated repairs immediately stop registry routing; prior refused/history evidence still applies",
+    "Repair work earns no ordinary proof effort credit; touched-target attempt logging unchanged",
+    "Meta skip reason preserves explicit repair and decision IDs",
+    "No theorem, history, registry, canonical lifecycle or publication changes"
+  ],
+  "focused_validation": [
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test-session-governance.py"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-1.log",
+      "sha256": "0ac0e56d48c28705e09513fd077d2a51300e33dd4d11e4e4bb052fa867904974"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-repository-maintenance.py"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-2.log",
+      "sha256": "b59133767afabb2cd4abce736a303b33e52f740ed89cf1531d39e6ac1dd55b10"
+    },
+    {
+      "command": [
+        "python3",
+        "META/codex-effort-statement-repair-routing-2026-11-04/compare-frozen-inputs.py"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-3.log",
+      "sha256": "66ce8aa4494be1d62b67607cd2cd88d62c072f7b59acf4aeeb0055deb31ad0c9"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "log": "attempt-2-test-4.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "focused_suite_counts": [
+    28,
+    24
+  ],
+  "frozen_input_comparison": {
+    "sha256": "7abc9c36164a796a7a9851e642203b0d6f128b9a4275b85424416a609f1ff029",
+    "runtime_and_db_and_output_pins_verified": true,
+    "baseline_pool": [
+      "horizontalLift_unique",
+      "uniform_area_law_unconditional"
+    ],
+    "fixed_pool": [
+      "uniform_area_law_unconditional"
+    ],
+    "all_strict_exits": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "boundary": "Counterfactual code comparison on exact retained inputs; not a new historical audit PASS"
+  },
+  "broader_validation": {
+    "make_test_session": "FAILED at AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it; not accepted as full-suite pass",
+    "log_sha256": "91a2ff34e6672f8227c6eabf5dbb455c108aa76a72cee29c2e8502ecec97243c",
+    "unchanged_base_failure_reproduced_by_author": true,
+    "baseline_failure_log_sha256": "558c886961682f157aff5a20bcf5cebabf36d561a40eb8224bf733e5f7151dd0",
+    "separate_checks": "5 claims-concurrency tests and statement-repair registry static check passed"
+  },
+  "manual_reading": {
+    "prior_full_continuous_session_and_revalidated": [
+      "AGENTS.md",
+      "DIRECTIVES.md",
+      "AUTONOMY.md",
+      "docs/SESSION-CONTINUITY.md",
+      "docs/COORDINATION.md"
+    ],
+    "new_full_reads": [
+      "OPERATIONS.md",
+      "docs/SESSION-PROTOCOL.md",
+      "docs/LAND-CRITERIA.md",
+      "docs/NEXT-LOOP-INSTRUCTIONS.md",
+      "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+      "docs/BRIEFING-SYSTEM.md",
+      "docs/DOCUMENTATION-CONTRACT.md",
+      "docs/STATEMENT-REPAIRS.md"
+    ],
+    "pins": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+      },
+      {
+        "path": "DIRECTIVES.md",
+        "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+      },
+      {
+        "path": "AUTONOMY.md",
+        "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+      },
+      {
+        "path": "docs/SESSION-CONTINUITY.md",
+        "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+      },
+      {
+        "path": "docs/COORDINATION.md",
+        "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+      },
+      {
+        "path": "OPERATIONS.md",
+        "sha256": "6f26a9bb5f98d4322a1803c3803624e3bdf15ab3acefc00d87bbed1fda5c654b"
+      },
+      {
+        "path": "docs/SESSION-PROTOCOL.md",
+        "sha256": "40a3d4aa4daf048f0b0e33b1e42d54bf75778f7839a958a980771b2d51beefa1"
+      },
+      {
+        "path": "docs/LAND-CRITERIA.md",
+        "sha256": "53276c0d5627185993e10705b825df34fad82feeab3bdc716551af8ebcbbffb5"
+      },
+      {
+        "path": "docs/NEXT-LOOP-INSTRUCTIONS.md",
+        "sha256": "65c7f03d8de5f8e0c05124820cc42a557a630d763dc815100f2e50dbdc21cc5a"
+      },
+      {
+        "path": "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+        "sha256": "1703465495f48e991a5f2cb8246694594cc0d80a2c50a079092d02b967abe25a"
+      },
+      {
+        "path": "docs/BRIEFING-SYSTEM.md",
+        "sha256": "51044a21e6af5857bf532ac29d4f44f0c44a1ebc55160da8aff5c6ffceed0640"
+      },
+      {
+        "path": "docs/DOCUMENTATION-CONTRACT.md",
+        "sha256": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4"
+      },
+      {
+        "path": "docs/STATEMENT-REPAIRS.md",
+        "sha256": "8d53ddaaaa67f5e38a9231b7bef0a0d5f02a4f25af7036989ccecc8ef28d9f01"
+      }
+    ],
+    "transcript_verifier": "unverified; no fabricated transcript or self-certification"
+  },
+  "grade": "Independent complete source/diff review plus observation of author isolated test results and frozen-input comparisons. No independent test rerun, canonical integration, lifecycle or publication certification.",
+  "writes": "This private receipt only; no repository writes, builds, tests, mailbox or registry commands."
+}

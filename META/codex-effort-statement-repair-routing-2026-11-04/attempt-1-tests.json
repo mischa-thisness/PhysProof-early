@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-04T10:49:52.818988+00:00",
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test-session-governance.py"
+      ],
+      "exit": 0,
+      "log": "attempt-1-test-1.log",
+      "sha256": "2ff0608ea9aa5ff1c747f159d1a37e36f27dde3e1fef5ba033d2fee24467d1ae"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-repository-maintenance.py"
+      ],
+      "exit": 0,
+      "log": "attempt-1-test-2.log",
+      "sha256": "984c0dc5332c082170ad31ad86cfc67434b6fa28ab5fbcb97d4255eb5934546a"
+    }
+  ]
+}
