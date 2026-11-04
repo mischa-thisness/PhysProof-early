@@ -1,0 +1,47 @@
+{
+  "base": "7314241b386459581d98101d03f9a806fee00a66",
+  "source": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+  "source_sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef",
+  "source_snapshot_exact": true,
+  "final_raw_log_sha256": "a53c3f04cb4d7894b231481f02ffdf343b005d78aca4feceabaf34683aef5997",
+  "attempt_exits": [
+    1,
+    0
+  ],
+  "exit_code": 0,
+  "jobs": 18406,
+  "own_leaf_seconds": 4.1,
+  "own_warning_lines": 0,
+  "own_error_lines": 0,
+  "definitions": 0,
+  "theorems": 2,
+  "controls": 4,
+  "checks": [
+    "threeBoxCluster_reducedDensity_ne_iff",
+    "threeBoxCluster_minimal_distinguishing_iff"
+  ],
+  "guards": [
+    "threeBoxCluster_reducedDensity_ne_iff",
+    "threeBoxCluster_minimal_distinguishing_iff"
+  ],
+  "explicit_axiom_reports": {
+    "threeBoxCluster_reducedDensity_ne_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_minimal_distinguishing_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "budget_overrides": false,
+  "default_max_heartbeats": 500000,
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "evidence_grade": "Author targeted incremental wrapper build with private seeded cache; independent full source/delta review and observed author logs. Not independent clean replay, external-kernel acceptance, canonical integration or publication.",
+  "review_receipt": "reviews.json",
+  "source_commit": "86b7601a3f40760eed102ba864db2c264f306fb8",
+  "source_commit_signature": "G",
+  "commit_hooks": "Normal signed source hooks passed: gitleaks clean, no bound widening; catalogue guard advisory retained, .sorry-db unchanged. No bypass or worker catalogue regeneration."
+}
