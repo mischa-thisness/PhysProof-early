@@ -1,0 +1,60 @@
+{
+  "public": [
+    {
+      "declaration": "def threeBoxClusterWitnessRegion",
+      "initial_header": "def threeBoxClusterWitnessRegion : Finset (Vertex 3) ",
+      "final_header": "def threeBoxClusterWitnessRegion : Finset (Vertex 3) ",
+      "raw_header_equal": true,
+      "whitespace_normalized_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "def threeBoxClusterWitnessRestriction",
+      "initial_header": "def threeBoxClusterWitnessRestriction (i : Fin 4) :\n    RegionConfiguration 2 threeBoxClusterWitnessRegion ",
+      "final_header": "def threeBoxClusterWitnessRestriction (i : Fin 4) :\n    RegionConfiguration 2 threeBoxClusterWitnessRegion ",
+      "raw_header_equal": true,
+      "whitespace_normalized_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "def threeBoxClusterWitnessMatrix",
+      "initial_header": "def threeBoxClusterWitnessMatrix :\n    Matrix (RegionConfiguration 2 threeBoxClusterWitnessRegion)\n      (RegionConfiguration 2 threeBoxClusterWitnessRegion) ℂ ",
+      "final_header": "def threeBoxClusterWitnessMatrix :\n    Matrix (RegionConfiguration 2 threeBoxClusterWitnessRegion)\n      (RegionConfiguration 2 threeBoxClusterWitnessRegion) ℂ ",
+      "raw_header_equal": true,
+      "whitespace_normalized_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "theorem threeBoxClusterWitness_entries",
+      "initial_header": "theorem threeBoxClusterWitness_entries :\n    reducedDensity threeBoxClusterState threeBoxClusterWitnessRegion\n      (threeBoxClusterWitnessRestriction 0) (threeBoxClusterWitnessRestriction 2) = (1 / 4 : ℂ) ∧\n    reducedDensity threeBoxClusterPartner threeBoxClusterWitnessRegion\n      (threeBoxClusterWitnessRestriction 0) (threeBoxClusterWitnessRestriction 2) = -(1 / 4 : ℂ) ",
+      "final_header": "theorem threeBoxClusterWitness_entries :\n    reducedDensity threeBoxClusterState threeBoxClusterWitnessRegion\n      (threeBoxClusterWitnessRestriction 0) (threeBoxClusterWitnessRestriction 2) = (1 / 4 : ℂ) ∧\n    reducedDensity threeBoxClusterPartner threeBoxClusterWitnessRegion\n      (threeBoxClusterWitnessRestriction 0) (threeBoxClusterWitnessRestriction 2) =\n        -(1 / 4 : ℂ) ",
+      "raw_header_equal": false,
+      "whitespace_normalized_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "theorem threeBoxClusterWitness_observable",
+      "initial_header": "theorem threeBoxClusterWitness_observable :\n    threeBoxClusterWitnessMatrix.IsHermitian ∧\n    inner ℂ threeBoxClusterState\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterWitnessMatrix)\n        threeBoxClusterState) = (1 / 2 : ℂ) ∧\n    inner ℂ threeBoxClusterPartner\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterWitnessMatrix)\n        threeBoxClusterPartner) = -(1 / 2 : ℂ) ",
+      "final_header": "theorem threeBoxClusterWitness_observable :\n    threeBoxClusterWitnessMatrix.IsHermitian ∧\n    inner ℂ threeBoxClusterState\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterWitnessMatrix)\n        threeBoxClusterState) = (1 / 2 : ℂ) ∧\n    inner ℂ threeBoxClusterPartner\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterWitnessMatrix)\n        threeBoxClusterPartner) = -(1 / 2 : ℂ) ",
+      "raw_header_equal": true,
+      "whitespace_normalized_header_equal": true,
+      "body_equal": true
+    },
+    {
+      "declaration": "theorem threeBoxClusterWitness_distinguishes",
+      "initial_header": "theorem threeBoxClusterWitness_distinguishes :\n    threeBoxClusterWitnessRegion.card = 3 ∧\n    reducedDensity threeBoxClusterState threeBoxClusterWitnessRegion ≠\n      reducedDensity threeBoxClusterPartner threeBoxClusterWitnessRegion ",
+      "final_header": "theorem threeBoxClusterWitness_distinguishes :\n    threeBoxClusterWitnessRegion.card = 3 ∧\n    reducedDensity threeBoxClusterState threeBoxClusterWitnessRegion ≠\n      reducedDensity threeBoxClusterPartner threeBoxClusterWitnessRegion ",
+      "raw_header_equal": true,
+      "whitespace_normalized_header_equal": true,
+      "body_equal": true
+    }
+  ],
+  "control_headers": [
+    "example : threeBoxClusterWitnessRestriction 0 ≠ threeBoxClusterWitnessRestriction 2 :=",
+    "example : reducedDensity threeBoxClusterState {(1, 2), (0, 1)} =\n      reducedDensity threeBoxClusterPartner {(1, 2), (0, 1)} ∧\n    reducedDensity threeBoxClusterState threeBoxClusterWitnessRegion ≠\n      reducedDensity threeBoxClusterPartner threeBoxClusterWitnessRegion :=",
+    "example : (liftLocal threeBoxClusterWitnessRegion threeBoxClusterWitnessMatrix).IsHermitian ∧\n    inner ℂ threeBoxClusterState\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterWitnessMatrix)\n        threeBoxClusterState) -\n    inner ℂ threeBoxClusterPartner\n      (asMap (liftLocal threeBoxClusterWitnessRegion threeBoxClusterWitnessMatrix)\n        threeBoxClusterPartner) = 1 :=",
+    "example : reducedDensity threeBoxClusterState {(1, 1), (0, 1), (0, 0)} =\n    reducedDensity threeBoxClusterPartner {(1, 1), (0, 1), (0, 0)} :="
+  ],
+  "all_four_control_headers_exact": true,
+  "note": "One public theorem header is line-wrapped only; raw bytes differ, whitespace-normalized signatures and all six declaration bodies unchanged. All controls unchanged."
+}
