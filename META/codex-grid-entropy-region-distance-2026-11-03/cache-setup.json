@@ -1,0 +1,23 @@
+{
+  "task": "codex-grid-entropy-region-distance-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-distance-2026-11-03",
+  "branch": "codex/grid-entropy-region-distance-2026-11-03",
+  "base": "f756230a3755339882155b5a1b809b8ff232eb46",
+  "origin_main_observed": "67e461cf821d89ec78298be9b158051164d16a78",
+  "base_reason": "Reviewed submitted logical predecessor f756230 supplies actual normalized-grid entropy submodularity; fresh origin67e lacks it. Registry dependency recorded.",
+  "cache_seed": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-submodularity-2026-11-03",
+  "cache_copy": "cp -a --reflink=always under shared seed .lake-build.lock",
+  "sample_distinct_inode": ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropySubmodularity.olean",
+  "setup_output": "Setting up worktree for parallel proof work...\n  Main repo: /home/mischa/projects/PhysProof\n  Worktree:  /home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-distance-2026-11-03\n  .lake already exists\n\nWorktree ready. Run 'bash scripts/lake-build.sh PhysProof.Module.Name' to verify.\n",
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-region-distance-2026-11-03",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "PHYSPROOF_SESSION_ID": "unset",
+  "scope": [
+    "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean",
+    "META/codex-grid-entropy-region-distance-2026-11-03"
+  ]
+}

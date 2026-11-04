@@ -1,0 +1,31 @@
+{
+  "initial_snapshot": "source-attempt-1.lean.txt",
+  "final_snapshot": "source-attempt-2.lean.txt",
+  "public_headers_byte_identical": true,
+  "public_proofs_byte_identical": true,
+  "definitions": 0,
+  "theorems": 5,
+  "exports": [
+    {
+      "name": "vonNeumannEntropy_posimodular",
+      "header": "(\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1)\n    (A B : Finset (Vertex L)) :\n    vonNeumannEntropy \u03a9 (A \\ B) + vonNeumannEntropy \u03a9 (B \\ A) \u2264\n      vonNeumannEntropy \u03a9 A + vonNeumannEntropy \u03a9 B"
+    },
+    {
+      "name": "vonNeumannEntropy_symmDiff_le_add",
+      "header": "(\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1)\n    (A B : Finset (Vertex L)) :\n    vonNeumannEntropy \u03a9 (A \u2206 B) \u2264 vonNeumannEntropy \u03a9 A + vonNeumannEntropy \u03a9 B"
+    },
+    {
+      "name": "abs_vonNeumannEntropy_sub_le_symmDiff",
+      "header": "(\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1)\n    (A B : Finset (Vertex L)) :\n    |vonNeumannEntropy \u03a9 A - vonNeumannEntropy \u03a9 B| \u2264\n      vonNeumannEntropy \u03a9 (A \u2206 B)"
+    },
+    {
+      "name": "abs_vonNeumannEntropy_sub_le_card_symmDiff",
+      "header": "(\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1)\n    (A B : Finset (Vertex L)) :\n    |vonNeumannEntropy \u03a9 A - vonNeumannEntropy \u03a9 B| \u2264\n      (A \u2206 B).card * Real.log q"
+    },
+    {
+      "name": "vonNeumannEntropy_symmDiff_triangle",
+      "header": "(\u03a9 : State L q) (h\u03a9 : \u2016\u03a9\u2016 = 1)\n    (A B C : Finset (Vertex L)) :\n    vonNeumannEntropy \u03a9 (A \u2206 C) \u2264\n      vonNeumannEntropy \u03a9 (A \u2206 B) + vonNeumannEntropy \u03a9 (B \u2206 C)"
+    }
+  ],
+  "delta": "Only three inline control simp lists changed: Finset.symmDiff_def, Finset.bot_eq_empty and Finset.top_eq_univ."
+}

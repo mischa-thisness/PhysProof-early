@@ -1,0 +1,111 @@
+{
+  "task": "codex-grid-entropy-region-distance-2026-11-03",
+  "base": "f756230a3755339882155b5a1b809b8ff232eb46",
+  "base_reason": "Exact reviewed, signed, pushed and submitted submodularity predecessor; fresh origin/main 67e lacks this logical dependency.",
+  "branch": "codex/grid-entropy-region-distance-2026-11-03",
+  "registered_dependency": "codex-grid-entropy-submodularity-2026-11-03",
+  "source": "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean",
+  "source_sha256": "328533b2ba077e9b3f2b40704542fd18d4079c8be68e592bf226c39be4507ec1",
+  "source_matches_snapshot": true,
+  "public_definitions": 0,
+  "public_theorems": 5,
+  "guards": 5,
+  "checks": 5,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-distance-2026-11-03",
+      "base": "f756230a3755339882155b5a1b809b8ff232eb46",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropyRegionDistance"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-region-distance-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T03:13:47.668755+00:00",
+      "finished_utc": "2026-11-04T03:14:06.279066+00:00",
+      "elapsed_seconds": 18.61,
+      "exit_code": 1,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "da2e3e8ee5b9076b749751b6b97ecc610bbe54234ad6a3b141e7fa6556aa588f",
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "f5fd59379bfc0606c7aa5e6e64dae1071e62cbf7e96a96c1c805aa10d324aa34",
+      "raw_log_bytes": 1671954
+    },
+    {
+      "attempt": 2,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-distance-2026-11-03",
+      "base": "f756230a3755339882155b5a1b809b8ff232eb46",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropyRegionDistance"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-region-distance-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T03:14:27.188825+00:00",
+      "finished_utc": "2026-11-04T03:14:48.186978+00:00",
+      "elapsed_seconds": 20.998,
+      "exit_code": 0,
+      "source_snapshot": "source-attempt-2.lean.txt",
+      "source_sha256": "328533b2ba077e9b3f2b40704542fd18d4079c8be68e592bf226c39be4507ec1",
+      "raw_log": "build-attempt-2.log",
+      "raw_log_sha256": "f36d60e185f82979238abe074055c2e1a51b88ee655cb2706ad569abc46e58ab",
+      "raw_log_bytes": 1668946
+    }
+  ],
+  "final_attempt": 2,
+  "attempt_statuses": [
+    "FAILED",
+    "PASS"
+  ],
+  "attempt_summary": {
+    "1": "Five exported proofs/guards and reports passed, but three inline finite-set normalization controls failed; entire package FAILED with actual exit1. Two unused simp warnings accompanied the failed control.",
+    "2": "Only three control simplification lists changed; entire package passed with actual exit0 and zero own diagnostics."
+  },
+  "jobs": 18344,
+  "own_leaf_seconds_reported": 13,
+  "own_diagnostics": [],
+  "source_budget_overrides": false,
+  "actual_compiler_path_in_own_worktree": true,
+  "controls": [
+    "Actual Bell endpoint saturates both bounds positively at log2",
+    "Direct actual Bell cardinality-bound instantiation",
+    "Basis-product distance is zero",
+    "Identical regions have zero distance",
+    "Complementary regions have zero distance"
+  ],
+  "scope": "One normalized global pure grid vector; arbitrary regions and natural q. Region changes, not state changes. No mixed-global extension, separating metric, Hamiltonian, gap or area-law claim. No metric instance constructed.",
+  "evidence_grade": "Author targeted incremental compilation on private seeded cache; not independent clean replay, external-kernel replay, full integration or publication.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "ownership": "Parent coordinates worker review/mailbox/registry submission. Named Gemini integrator owns canonical integration/lifecycle/publication.",
+  "state_at_receipt": "Frozen successful source normally signed after parent and two peer PASS reviews; evidence prepared for normally signed commit and branch handoff. Registry, integration and publication remain separate stages.",
+  "reviews": "reviews.json",
+  "manual_and_dependency_hashes_reverified_before_commit": true,
+  "full_raw_logs_storage": "Lossless gzip; log-manifest.json binds exact raw/stored hashes and sizes. Readable target excerpt is supplemental.",
+  "source_commit": "edd4aa7595a579e6810393e411f2ff85ff756f3a",
+  "source_commit_signature": "G",
+  "normal_hooks": {
+    "gitleaks": "PASS",
+    "bound_widening": "PASS",
+    "catalogue_guard": "WARN: fresh catalogue would change; working .sorry-db explicitly not modified. Foreign catalogue not staged; no bypass."
+  }
+}

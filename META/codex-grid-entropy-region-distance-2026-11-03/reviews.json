@@ -1,0 +1,25 @@
+{
+  "source_sha256": "328533b2ba077e9b3f2b40704542fd18d4079c8be68e592bf226c39be4507ec1",
+  "raw_final_log_sha256": "f36d60e185f82979238abe074055c2e1a51b88ee655cb2706ad569abc46e58ab",
+  "evidence_grade": "Independent source review plus observed author targeted incremental build, not independent clean replay, external-kernel replay, integration or publication.",
+  "reviews": [
+    {
+      "reviewer": "Codex parent /root",
+      "result": "PASS",
+      "findings": [],
+      "scope": "Read complete initial 126-line source and all three control-only revisions. Verified exact attempt2 source/log hashes and actual exit0. All five public proofs/signatures unchanged; full final source and observed build accepted."
+    },
+    {
+      "reviewer": "Codex peer /root/loop_review",
+      "result": "PASS",
+      "findings": [],
+      "scope": "Read complete initial source and complete final delta; final bytes equal attempt2 snapshot. All five public proofs/statements byte-identical. Genuine pure-state complement entropy and SSA give posimodularity; actual union-SA and XOR cancellation give difference/triangle bounds, no added q-positive/disjoint/state-change premise. Bell positive saturation, product and self/complement controls remain meaningful. Observed exact raw log, receipt/sidecar exit0, 18,344 jobs, leaf13s, five guards/checks, three standard-trio reports, zero own diagnostics/no overrides. Actual exits [1,0] preserve failed controls in attempt1. No reviewer writes/builds."
+    },
+    {
+      "reviewer": "Codex peer /root/maximal_cut",
+      "result": "PASS",
+      "findings": [],
+      "scope": "Read complete initial source and complete final delta; only three inline finite-set simplification controls changed. Verified snapshot equality, genuine posimodularity, XOR-derived absolute difference/triangle and hnorm-only volume bound. Scope is a fixed normalized global pure vector, not state distance or separating metric. Observed receipt/sidecar exit0, correct own compiler invocation, 18,344 jobs,13s,five guards/checks, three complete standard-trio reports, zero own diagnostics/no override. Attempt1 remains failed despite named guard passes. No reviewer writes/builds."
+    }
+  ]
+}
