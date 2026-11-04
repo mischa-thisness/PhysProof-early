@@ -1,0 +1,49 @@
+{
+  "public_theorems": [
+    {
+      "name": "minimizing_vector_eigen",
+      "leaf": "physics",
+      "complete_declaration_sha256": "70a2c683a3e0ad62c4fafd44e792271f0d1b6cea6e0e156081b21bb91be6a8bd",
+      "header_and_body_byte_identical_from_attempt_1": true
+    },
+    {
+      "name": "not_uniqueGround_of_orthogonal_equal_energy",
+      "leaf": "physics",
+      "complete_declaration_sha256": "156531328527015de3aa18a1d51f9d75671ce80d5a034586f123e1c371e2c256",
+      "header_and_body_byte_identical_from_attempt_1": true
+    },
+    {
+      "name": "threeBoxCluster_twoBody_energy_eq",
+      "leaf": "target",
+      "complete_declaration_sha256": "74e99d2d1ae5d43486634a6d19213e296ea82e21df3c282801019f7bde505b98",
+      "header_and_body_byte_identical_from_attempt_1": true
+    },
+    {
+      "name": "threeBoxCluster_twoBody_gap_nonpos",
+      "leaf": "target",
+      "complete_declaration_sha256": "7760909fa5a18997f4a6167ed696a91c688569a5436a07b3d617548769f11a52",
+      "header_and_body_byte_identical_from_attempt_1": true
+    },
+    {
+      "name": "threeBoxCluster_twoBody_not_uniqueGround",
+      "leaf": "target",
+      "complete_declaration_sha256": "466459b46d4d05ca94060d015e57c1cb604cfc3454b66aa5c7a5499c06bb8e2d",
+      "header_and_body_byte_identical_from_attempt_1": true
+    },
+    {
+      "name": "threeBoxClusterGround_no_twoBody_decomposition",
+      "leaf": "target",
+      "complete_declaration_sha256": "c95e316e3bfe060bb6e8c843db271d951d2dee5cb845d82fc35d25b6a72b4106",
+      "header_and_body_byte_identical_from_attempt_1": true
+    }
+  ],
+  "public_theorem_count": 6,
+  "public_definitions": 0,
+  "controls": {
+    "physics_count": 2,
+    "target_count": 4,
+    "physics_headers_byte_identical": true,
+    "target_headers_byte_identical": false,
+    "scope_preservation": "Target empty-sum binders i→_i are alpha-renamings. Explicit ForwardAdjacent (L := 3) resolves the original intended L3 nonadjacency control; the initial version failed elaboration. Generic basis control only gains explicit State 1 2 body annotations. All other changes remove unused simp arguments; one missing gap axiom print was added. No mathematical statement weakened."
+  }
+}

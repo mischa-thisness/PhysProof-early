@@ -1,0 +1,25 @@
+{
+  "source_hashes": {
+    "physics": "cf6d1193f30992a4e9f63049867d931585443206ca230014e355020921770908",
+    "target": "6178b964fcf3b5cac2076b93b167658fc95ab07c447475836e9d10357186dcdc"
+  },
+  "raw_final_log_sha256": "14df6c057e44d7f4bdd32edf7bdb0994ccc46ec726dd943b1b702ad38754659f",
+  "grade": "Independent source review plus observed author seeded targeted compilation, not independent clean replay/integration/publication.",
+  "reviews": [
+    {
+      "reviewer": "/root",
+      "result": "PASS",
+      "finding": "Full original pair and complete final delta reviewed. Actual final compiler invocations, six reports, 18402 jobs/exit0 verified. Six theorem headers and proof bodies unchanged. Target control headers intentionally differ by alpha rename and explicit L3 annotation. One distinct PosDef module-format warning occurs twice; no tactic/linter warning."
+    },
+    {
+      "reviewer": "/root/maximal_cut",
+      "result": "PASS",
+      "finding": "Read complete original pair and full initial-to-final delta; exact final snapshots and stable hashes verified. Genuine shifted PSD minimizer, total-only Hermiticity uniqueness obstruction, arbitrary complex finite two-site sums and accepted-parent decomposition contradiction sound. All six controls meaningful. Verified all four source/raw hashes and exits [1,1,0,0]. Final six checks/guards/reports, 1.9s+2.8s, correct own compiler paths; one distinct PosDef warning twice, zero other own diagnostics. No writes/builds."
+    },
+    {
+      "reviewer": "/root/loop_review",
+      "result": "PASS",
+      "finding": "Complete original pair and final delta read; six public theorem headers/bodies unchanged. Control type/simp fixes preserve nonconstant separated AND, empty endpoint and actual basis/unnormalized controls. Variational implication, total-only Hermiticity and arbitrary finite two-site scope sound. Every raw hash matched receipts; actual exits [1,1,0,0], final 18402 jobs/1.9s+2.8s, six checks/guards/reports, one distinct PosDef module warning twice and no tactic/linter diagnostics. No writes/builds."
+    }
+  ]
+}
