@@ -1,0 +1,112 @@
+{
+  "reviewer": "codex /root/maximal_cut",
+  "utc": "2026-11-04T16:00:26.647936+00:00",
+  "verdict": "PASS: exact APIs support arbitrary-complex compression necessity and matrix action; no hidden real or Hermitian assumption.",
+  "grade": "Read-only source-led feasibility; snippets below are proposed and were not compiled.",
+  "prior_proposal": {
+    "path": "maximal-cluster-operator-access-preflight.json",
+    "sha256": "8c2e63fc0cd9878a3ac59a9272bd14ac241b5a03dfa823de3e3dfc598a64b7f3"
+  },
+  "conventions": [
+    "Mathlib inner is conjugate-linear in its first input (Defs252) and complex-linear in its second (Defs255). Thus K(T)_{ij}=<v_i,Tv_j> is complex-linear in T and gives the ordinary column-oriented logical matrix.",
+    "For arbitrary vectors Omega,Psi, <Omega,Psi>=trace(K_Psi K_Omega^H), with Psi factor first. No normalization or Hermitian premise.",
+    "For arbitrary complex local a, <Omega,liftLocal(a)Psi>=trace(a*(K_Psi K_Omega^H)); associativity alone gives this orientation."
+  ],
+  "private_helper_statements": [
+    {
+      "name": "inner_eq_trace_coefficients",
+      "statement": "(Omega Psi : State 3 2) (A : Finset (Vertex 3)) : inner Complex Omega Psi = Matrix.trace (coefficientMatrix Psi A * (coefficientMatrix Omega A).conjTranspose)",
+      "proof_route": "Copy/adapt attributed existing GridLocalExpectations17\u201326 / PhaseLoss118\u2013127: change inner to finite sum Psi x * star(Omega x); rewrite via configurationEquiv A sum_comp; Fintype.sum_prod_type and Matrix.trace; rfl. No Hermitian, norm, positivity or real-part operation."
+    },
+    {
+      "name": "inner_liftLocal_eq_trace_cross",
+      "statement": "(Omega Psi : State 3 2) (A : Finset (Vertex 3)) (a : Matrix (RegionConfiguration 2 A) (RegionConfiguration 2 A) Complex) : inner Complex Omega (asMap (liftLocal A a) Psi) = Matrix.trace (a * (coefficientMatrix Psi A * (coefficientMatrix Omega A).conjTranspose))",
+      "proof_route": "Exactly rw [inner_eq_trace_coefficients Omega _ A, coefficientMatrix_liftLocal, Matrix.mul_assoc], as in PhaseLoss129\u2013134."
+    },
+    {
+      "name": "supported_cross_zero",
+      "statement": "{T : Operator 3 2} {A : Finset (Vertex 3)} (hT : SupportedOn T A) (hnE : not E(A)) : inner Complex p (asMap T m)=0 and inner Complex m (asMap T p)=0",
+      "proof_route": "Unpack hT as <a,rfl>. Let hz := (threeBoxClusterCoherent_cross_reducedDensity_zero_iff A).mpr hnE. First ordered inner uses hz.2 (K_m K_p^H); second uses hz.1 (K_p K_m^H). Rewrite each via polarized trace, Matrix.mul_zero and Matrix.trace_zero. Never use inner conjugate symmetry to swap T, since T is arbitrary complex."
+    },
+    {
+      "name": "supported_equal_diagonal",
+      "statement": "{T : Operator 3 2} {A : Finset (Vertex 3)} (hT : SupportedOn T A) (hnC : not C(A)) : inner Complex p (asMap T p)=inner Complex m (asMap T m)",
+      "proof_route": "Get actual rho_p(A)=rho_m(A) by contradiction from threeBoxClusterCoherent_reducedDensity_ne_iff A and hnC. Unpack SupportedOn, rewrite both sides using public inner_liftLocal_eq_trace_reducedDensity, then this equality. No complex-to-real projection."
+    },
+    {
+      "name": "compression_of_code_action",
+      "statement": "For M:Matrix(Fin2)(Fin2) Complex, hp:T p=M00*p+M10*m and hm:T m=M01*p+M11*m imply CodeCompression T=M.",
+      "proof_route": "Four Fin2 cases, inner_add_right and inner_smul_right. Actual norm1/orthogonality from CoherentPair126 supplies diagonal inner1 and both offdiagonal inner0; reverse overlap follows inner_conj_symm once on the fixed pair. Coefficients are not conjugated because they occur in the second inner argument."
+    }
+  ],
+  "action_api": {
+    "definition": "GridState66: asMap a := Matrix.toEuclideanCLM a",
+    "exact_type": "Matrix.toEuclideanCLM : Matrix n n Complex equiv-star-algebra[Complex] (EuclideanSpace Complex n ->L[Complex] EuclideanSpace Complex n)",
+    "anchor": "Mathlib/Analysis/CStarAlgebra/Matrix.lean101\u2013106",
+    "complex_scalar_preservation": "StarAlgEquiv explicitly has map_smul prime for all r:R at StarAlgHom627\u2013630. Here R=Complex, so no real-linearity restriction. AlgHomClass.linearMapClass Hom61\u201364 also exposes map_smul.",
+    "product": "asMap(T*U) psi = asMap T (asMap U psi), via simp only [asMap,map_mul,ContinuousLinearMap.mul_apply]; exact in-house precedent GridUnitaryGround55\u201360. Order is T after U.",
+    "sum": "asMap(T+U) psi = asMap T psi + asMap U psi by map_add followed by pointwise add; in-house precedent GapObstruction138\u2013139.",
+    "scalar": "asMap(z smul T) psi = z smul asMap T psi from map_smul and pointwise continuous-linear-map scalar action.",
+    "identity": "asMap(1) psi=psi from map_one and identity endomorphism action.",
+    "column_finishing": "Unfold only asMap algebraic combinators, rewrite earned X/Z column actions, then module/ring over Complex. The coefficient of ZX=(M01-M10)/2 has correct sign because Z(Xp)=-m while Z(Xm)=p."
+  },
+  "scope_and_hypotheses": [
+    "The two necessity helpers use arbitrary supported complex T and no adjoint/Hermitian/unitary/operator-norm hypothesis.",
+    "Fixed p/m normalization is used only to extract matrix entries from an exact column action and prove compression(I)=I; it is already an earned theorem, not a new premise on T.",
+    "Compression constraints do not imply that this same T preserves the code; exact realization constructs a representative.",
+    "All snippets are fixed-grid finite formulas, no 512-configuration enumeration or new spectral API.",
+    "A future leaf still waits for a Gemini-integrated common dependency base; this note does not authorize source work."
+  ],
+  "pins": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/PhysProof/Physics/Quantum/GridUnitaryGround.lean",
+      "sha256": "86a5ddbbc6d9486ccbeb56da8ece4777349beb617356938e2558cfdbb808609d"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Matrix.lean",
+      "sha256": "0b05add8a4934bc60de8452aa56193d699c28dc80a10e67faaefbf1be069b683"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "sha256": "1cd82a3742b60afb50e16c42d6a9b14bb96a047e9c1f852e9509bce40236201d"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/.lake/packages/mathlib/Mathlib/Algebra/Algebra/Hom.lean",
+      "sha256": "839f7471fed0a18fbe9d132c70eee788f5003e621ba59e649c8d7ea7bfbc34d8"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-support-2026-11-04/.lake/packages/mathlib/Mathlib/Algebra/Star/StarAlgHom.lean",
+      "sha256": "d78a9874dc874e39544fb04235497b992b8568c4e43a2fcbd221f613dec565b3"
+    }
+  ],
+  "actions": {
+    "builds": 0,
+    "repository_writes": 0,
+    "claims_mail_registry": false,
+    "private_note_only": true
+  }
+}

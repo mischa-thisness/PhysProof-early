@@ -1,0 +1,62 @@
+{
+  "reviewer": "codex /root",
+  "utc": "2026-11-04T16:48:45.347543+00:00",
+  "source_sha256": "8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a",
+  "source_lines": 292,
+  "scope": "Parent read all 292 final source lines, full initial-to-final diff, both attempt receipts and runner, final own build output including complete axiom reports. Mathematical scope accepted.",
+  "public_declarations_entirely_preserved": true,
+  "four_control_headers_preserved": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "dual_exits": [
+        1,
+        1
+      ],
+      "source_sha256": "ecaad73083c1200f7224492bfe44d0019b262a296f5c42290ad8e0170bcded90",
+      "raw_sha256": "511e85188bfca5c01d27fde5bb4ba3aa68d05719d3aacc8151f2c2dd88df27b1",
+      "raw_bytes": 2472212
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "dual_exits": [
+        0,
+        0
+      ],
+      "source_sha256": "8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a",
+      "raw_sha256": "e33f706f0d67ee8d9bd1ffb5e2aee24a6e718df6d85281148fd8c3c65e463781",
+      "raw_bytes": 2467419
+    }
+  ],
+  "axioms": {
+    "threeBoxClusterCodeCompression": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_supported_compression_constraints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_supported_code_action_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": 3,
+  "guards": 3,
+  "controls": 4,
+  "final_owned_diagnostics": [],
+  "evidence_grade": "Default-budget targeted incremental private-cache build; not full integration build, independent clean replay or external-kernel acceptance.",
+  "scope_findings": [
+    "Arbitrary complex SupportedOn constraints, using polarized trace separately for each off-diagonal; no Hermitian assumption.",
+    "Exact physical representative realizes both code columns. Product Z*X acts X first; no global anticommutation assumption.",
+    "Four controls include genuine physical non-Hermitian E01 on both triples and actual one-site Z_H with zero compression but square compression identity.",
+    "Compression is not generally multiplicative or necessarily code-preserving.",
+    "Scalar/diagonal/full matrix trichotomy is a mathematical consequence of exact constraints; no separate cardinality theorem asserted."
+  ]
+}

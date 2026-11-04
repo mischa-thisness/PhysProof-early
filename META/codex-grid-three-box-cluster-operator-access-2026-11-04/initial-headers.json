@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "def",
+    "line": 31,
+    "header": "def threeBoxClusterCodeCompression (T : Operator 3 2) : Matrix (Fin 2) (Fin 2) \u2102",
+    "sha256": "529d1bad6ca42b4ed095c86454b668449528796b999618d2b31e9a0fe859504b"
+  },
+  {
+    "kind": "theorem",
+    "line": 55,
+    "header": "theorem threeBoxCluster_supported_compression_constraints\n    {T : Operator 3 2} {A : Finset (Vertex 3)} (hT : SupportedOn T A) :\n    (\u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)) \u2192\n      threeBoxClusterCodeCompression T 0 1 = 0 \u2227\n      threeBoxClusterCodeCompression T 1 0 = 0) \u2227\n    (\u00ac ((1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)) \u2192\n      threeBoxClusterCodeCompression T 0 0 =\n      threeBoxClusterCodeCompression T 1 1)",
+    "sha256": "3925ec3aa74b2d623cd125e4b4a8340e0f00165a118979d75f504ad6a79e28b3"
+  },
+  {
+    "kind": "theorem",
+    "line": 113,
+    "header": "theorem threeBoxCluster_supported_code_action_iff\n    (A : Finset (Vertex 3)) (M : Matrix (Fin 2) (Fin 2) \u2102) :\n    (\u2203 T : Operator 3 2, SupportedOn T A \u2227\n      asMap T threeBoxClusterCoherentPlus =\n        M 0 0 \u2022 threeBoxClusterCoherentPlus + M 1 0 \u2022 threeBoxClusterCoherentMinus \u2227\n      asMap T threeBoxClusterCoherentMinus =\n        M 0 1 \u2022 threeBoxClusterCoherentPlus + M 1 1 \u2022 threeBoxClusterCoherentMinus) \u2194\n    (\u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)) \u2192\n      M 0 1 = 0 \u2227 M 1 0 = 0) \u2227\n    (\u00ac ((1, 2) \u2208 A \u2228 (1, 1) \u2208 A \u2228 ((0, 1) \u2208 A \u2227 (0, 0) \u2208 A)) \u2192\n      M 0 0 = M 1 1)",
+    "sha256": "65ad44ed909bb868010af9a64202d0f58b00ac306498aef39c233e5cd5f05194"
+  },
+  {
+    "kind": "example",
+    "line": 163,
+    "header": "example :\n    (\u2200 a : \u2102, \u2203 T : Operator 3 2, SupportedOn T \u2205 \u2227\n      asMap T p = a \u2022 p \u2227 asMap T m = a \u2022 m) \u2227\n    \u00ac (\u2203 T : Operator 3 2, SupportedOn T \u2205 \u2227 asMap T p = p \u2227 asMap T m = -m)",
+    "sha256": "a77a57275bb7b888c8ed41fd773dc12bbb82f08e8d2ee30b8927f06d94d24675"
+  },
+  {
+    "kind": "example",
+    "line": 178,
+    "header": "example :\n    (\u2203 T : Operator 3 2, SupportedOn T {(1, 2)} \u2227 asMap T p = p \u2227 asMap T m = -m) \u2227\n    \u00ac (\u2203 T : Operator 3 2, SupportedOn T {(1, 2)} \u2227 asMap T p = 0 \u2227 asMap T m = p)",
+    "sha256": "cbe50037fb96fece9e7e06328d36ab6b0cb29111681d07fdda621a366fb3a344"
+  },
+  {
+    "kind": "example",
+    "line": 193,
+    "header": "example : \u2200 t \u2208 ({(0, 1), (0, 0)} : Finset (Vertex 3)),\n    \u2203 T : Operator 3 2, SupportedOn T {(1, 2), (1, 1), t} \u2227\n      asMap T p = 0 \u2227 asMap T m = p \u2227 \u00ac T.IsHermitian",
+    "sha256": "85168d8cc2e05bdda44629991604d1ecfd3a922168ab77814ce1792aa4b16b86"
+  },
+  {
+    "kind": "example",
+    "line": 263,
+    "header": "example : SupportedOn zH H \u2227 threeBoxClusterCodeCompression zH = 0 \u2227\n    threeBoxClusterCodeCompression (zH * zH) = 1",
+    "sha256": "35277f7f2ab723d588b8424709be4d6e1c90e267d072640b38b44cf76a5fb015"
+  }
+]
