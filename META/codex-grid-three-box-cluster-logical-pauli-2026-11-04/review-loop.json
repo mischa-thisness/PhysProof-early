@@ -1,0 +1,128 @@
+{
+  "reviewer": "Codex loop review worker",
+  "reviewed_utc": "2026-11-04T13:03:27.236840+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-logical-pauli-2026-11-04",
+  "result": "PASS",
+  "findings": [],
+  "source_path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+  "source_sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+  "lines": 235,
+  "current_matches_frozen_snapshot": true,
+  "public_complete_declarations_exact_from_initial": {
+    "def threeBoxClusterLogicalXGate": true,
+    "theorem threeBoxClusterLogicalPauli_action": true,
+    "theorem threeBoxClusterLogicalX_support_lower_bound": true
+  },
+  "all_four_control_headers_exact": true,
+  "delta_review": "Read all235final lines, initial229-line source via complete final plus full initial-final delta, and every adjacent1->2->3->4delta. Changes are private coordinate/basis-action normalization, named p/m expansion, doc wrapping and wrong-phase control scalar simplification; no public header or public proof change.",
+  "math_review": [
+    "Actual coordinates are F12,G11,H01, distinct and exhaustive for the local region. Reindex orientation agrees with concrete full8D X tensor X tensor Z.",
+    "Four branch restriction columns000,001,110,111 give 0->2,1->-3,2->0,3->-1. Exterior agreement plus local restriction equality earns full global basis action; no global configuration enumeration or postulated marginal.",
+    "Complex linearity gives arbitrary-complex coherent-span X action, including zero/unnormalized coefficients. Prior actual singleton phase yields logicalZ.",
+    "For any arbitrary complex SupportedOn T A implementing the two column swaps, original normalized Omega/Xi become eigenvectors+1/-1. Existing all-at-most-two-site complex expectation equality then yields1=-1, forcingcardA>=3. Neither Hermiticity nor unitarity is assumed for competitors.",
+    "Four controls earn both columnswaps, failure after droppingZH, actual singletonZ and anticommutation on all code vectors.",
+    "Scope is fixed-code logicalX support cardinality. FullXFXGZH factors into onsitePaulis; no elementary arity/depth optimality or code-distance-three claim. No decoder/generalQEC/newHamiltonian claim."
+  ],
+  "api_sources_read": [
+    "GridBellGate.reindexUnitary",
+    "GridCircuitEntropy.LocalGate and LocalGate.apply",
+    "GridThreeBoxClusterGapObstruction.threeBoxCluster_supported_energy_eq",
+    "GridThreeBoxClusterCoherentPair.threeBoxClusterPhaseGate and threeBoxClusterCoherent_phase_eigen_expectation",
+    "quantumInfo Qubit.Basic actualX/Z matrices",
+    "Mathlib.LinearAlgebra.UnitaryGroup.kronecker_mem_unitary"
+  ],
+  "pins": {
+    "manuals": 12,
+    "dependencies": 12,
+    "protected_inputs": 3,
+    "mismatch": [],
+    "reading_basis": "Revalidated unchanged routed manuals against earlier complete readings in this continuous review session; no fresh complete rereading or transcript-verification claim."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "3a98d4e067d9272263434099295e16bd171698677625247744f8012587e48809",
+      "raw_sha256": "2a3dee7eb0450abb66a4d2a079bc9089a3889523bce4091ce987f747bce1cdbf",
+      "raw_bytes": 2359993,
+      "exit_code": 1,
+      "snapshot_receipt_raw_hashes_match": true,
+      "dual_exit_match": true,
+      "own_error_lines": [
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:64:6: Tactic `rewrite` failed: motive is not type correct:",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:82:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:110:6: Failed to rewrite using equation theorems for `threeBoxClusterCoherentPlus`",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:125:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:194:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:224:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterLogicalPauli_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ],
+      "own_warning_lines": [
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:129:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "95b12e2cb75b21be6bfa24bc53d6e3ba9b373386208e3c104af65f1a7a023370",
+      "raw_sha256": "1902f21822f0898fcd7060f93d7ba8b3419af2b767f7b6454e86b0f2885b7257",
+      "raw_bytes": 2409388,
+      "exit_code": 1,
+      "snapshot_receipt_raw_hashes_match": true,
+      "dual_exit_match": true,
+      "own_error_lines": [
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:63:70: unsolved goals",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:84:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:231:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterLogicalPauli_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ],
+      "own_warning_lines": [
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:206:26: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:206:45: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:206:2: `simp [b, productGround, PiLp.single_apply, h23, Ne.symm h23] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form."
+      ]
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "f2176b222260262ad263bcbdb3a965bd9921ea682129d2c6720280a4e6a9ff0b",
+      "raw_sha256": "12b7fc2a3d946cb1e36dcad663532844d0e4f16a07cd09dce53e30d494110cd3",
+      "raw_bytes": 2358251,
+      "exit_code": 1,
+      "snapshot_receipt_raw_hashes_match": true,
+      "dual_exit_match": true,
+      "own_error_lines": [
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:79:39: unsolved goals",
+        "error: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:233:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterLogicalPauli_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ],
+      "own_warning_lines": [
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:102:29: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:102:71: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:103:6: This simp argument is unused:",
+        "warning: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean:103:15: This simp argument is unused:"
+      ]
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "raw_sha256": "ef8a947a0aca814ab90f161dde1bdb750595d95332d683d4fdae537da24f2cb8",
+      "raw_bytes": 2355285,
+      "exit_code": 0,
+      "snapshot_receipt_raw_hashes_match": true,
+      "dual_exit_match": true,
+      "own_error_lines": [],
+      "own_warning_lines": []
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 18414,
+    "own_compile_seconds": 5.1,
+    "checks": 3,
+    "pure_guards": 3,
+    "explicit_standard_trio_reports": 3,
+    "controls": 4,
+    "own_diagnostics": 0,
+    "source_budget_overrides": false,
+    "actual_compiler_own_path_observed": true,
+    "cwd_identity_session_unset_reviewed": true,
+    "private_cache_setup_receipt_reviewed": true
+  },
+  "evidence_grade": "Independent source/delta/API review plus observed author targeted incremental build. No reviewer compilation/test, independent clean replay, external kernel, integration or publication certification.",
+  "writes": "Private review receipt only; worker repository untouched."
+}
