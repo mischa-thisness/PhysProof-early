@@ -1,0 +1,90 @@
+{
+  "source": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+  "source_sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+  "base": "a9970749a25249fbaf92407f886d098ea8580664",
+  "dependency_task": "codex-grid-three-box-cluster-gap-obstruction-2026-11-03",
+  "source_snapshot_exact": true,
+  "final_raw_log_sha256": "8f7ab39ff312419b937204edf0f6ad63e8e13dbc525fca9920a5c1a7995829d3",
+  "exit_code": 0,
+  "jobs": 18400,
+  "own_leaf_seconds": 3.2,
+  "own_warnings": 0,
+  "own_errors": 0,
+  "definitions": 3,
+  "theorems": 4,
+  "checks": 7,
+  "guards": [
+    "threeBoxClusterPhaseGate",
+    "threeBoxClusterPhaseGate_exchanges",
+    "threeBoxClusterPhaseGate_matrix_elements",
+    "threeBoxClusterCoherentPlus",
+    "threeBoxClusterCoherentMinus",
+    "threeBoxClusterCoherent_norm_orthogonal",
+    "threeBoxClusterCoherent_phase_eigen_expectation"
+  ],
+  "explicit_axiom_reports": {
+    "PhysProof.GridAreaLaw.threeBoxClusterPhaseGate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterPhaseGate_exchanges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterPhaseGate_matrix_elements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherentPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherentMinus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_norm_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_phase_eigen_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "inline_controls": 4,
+  "attempt_exits": [
+    1,
+    1,
+    0
+  ],
+  "attempt_warning_counts": [
+    6,
+    0,
+    0
+  ],
+  "attempt_error_counts": [
+    8,
+    4,
+    0
+  ],
+  "budget_overrides": false,
+  "default_max_heartbeats": 500000,
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "evidence_grade": "Author targeted incremental wrapper compilation with private seeded cache; independent source/delta and observed-author-build reviews. No independent clean replay, external-kernel acceptance, canonical integration or publication.",
+  "source_commit": "d2231c2d15fe631c2403018ee601cf7ddc1550ff",
+  "source_commit_signature": "G",
+  "source_commit_hooks": {
+    "secret_scan": "passed",
+    "bound_widening": "passed; zero validation files in source commit",
+    "sorry_db_guard": "warning only, catalogue left unmodified; no catalogue staged",
+    "bypass_used": false
+  }
+}

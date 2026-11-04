@@ -1,0 +1,11 @@
+--- attempt-2
++++ attempt-3
+@@ -71,7 +71,7 @@
+   by_cases hx : x = c i
+   · subst x
+     rw [hbit]
+-    split_ifs <;> norm_num
++    by_cases hi : i < 2 <;> simp [hi]
+   · simp [b, productGround, hx]
+ 
+ /-- A genuine singleton unitary exchanges the two actual orthogonal vectors. -/
