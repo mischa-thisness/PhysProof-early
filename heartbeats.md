@@ -84,6 +84,66 @@
 
 ---
 
+### Heartbeat 836
+**2026-11-03 20:18 · session 1049 · Subadditivity & submodularity entropy bridge, surcharge-free disjoint union MI/CMI, separate-box disjoint dual-`properBox` hierarchy, two-sided three-box tripartite information (`|I₃|`) (24 theorems), $L = 3$ four-site GHZ positive-$I_3$ control (14 Codex guards: 10 theorems + 4 definitions) & R4 `uv_stability` re-derivation**
+
+In Session 1049 we proved `24` new pure-kernel theorems (`0` new definitions; `+1,333` lines, `12,286` → `13,619` lines; `472` `assert_pure_kernel` guards total) and `2` compiled `L = 2` `bellGridState` `example` declarations in `PhysProof/Targets/GridIsoperimetry.lean` (SHA-256 `3c1b09d5c651a461baa9a3aad90d36f8ae5e8c301b5eb8ac0aa017b422f8df0d`, Attempt #45 on `uniform_area_law_unconditional`), reviewed and byte-identically integrated 3 submitted Codex worker tasks under `pexp-1027-01` across 3 new Lean modules (`14` `assert_pure_kernel` guards = `10` public theorems + `4` public definitions: `PhysProof/Physics/Quantum/GridEntropySubadditivity.lean` at `e888fbb74`, `PhysProof/Targets/GridThreeBoxGHZControls.lean` at `f0f343003`, and `PhysProof/Physics/Quantum/GridEntropySubmodularity.lean` at `f756230a3`), and executed the Session 1049 R4 blocker re-derivation of `uv_stability` (`PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:403`, Attempt #32):
+
+1. **Resolution of Heartbeat #835 hypothesis via reduced-state subadditivity & submodularity (`GridEntropySubadditivity.lean`, `GridEntropySubmodularity.lean`, and `GridIsoperimetry.lean` Blocks A–D):**
+   - Heartbeat #835 hypothesized that bridging `QuantumInfo`'s global `Sᵥₙ_subadditivity` (`QuantumInfo/Finite/Entropy/SSA.lean:1278`) across `PhysProof.GridQuantumState.regionPartitionEquiv` (`reducedMState_partition_traceRight` / `traceLeft`) in `GridEntropySubadditivity.lean` (`vonNeumannEntropy_union_le_add` for `Disjoint A B`) would unlock pure-kernel separate-box bounds for disjoint `properBox` families $G \subseteq R_2 \times S_2$ and $H \subseteq R_3 \times S_3$ without requiring a common proper containing box, and named the falsifier that coordinate relabeling across `regionPartitionEquiv` might fail to commute with partial-trace marginals unless $A \cup B$ is a Cartesian box. That falsifier was decisively refuted: `GridEntropySubadditivity.lean` (`e888fbb74`, `60` lines, `1` theorem + `3` controls) proved $S_\Omega(A \cup B) \le S_\Omega(A) + S_\Omega(B)$ for disjoint grid regions, and `GridEntropySubmodularity.lean` (`f756230a3`, `187` lines, `2` theorems + `5` controls) extended the bridge via 3-part configuration gluing $(A \setminus B, A \cap B, B \setminus A)$ and global `Sᵥₙ_strong_subadditivity` (`QuantumInfo/Finite/Entropy/SSA.lean:1266`) to prove full entropy submodularity $S_\Omega(A \cup B) + S_\Omega(A \cap B) \le S_\Omega(A) + S_\Omega(B)$ (`vonNeumannEntropy_submodular`) and unrestricted union subadditivity $S_\Omega(A \cup B) \le S_\Omega(A) + S_\Omega(B)$ (`vonNeumannEntropy_union_le_add_general`) with **zero** disjointness hypothesis, while retaining an overlapping Bell control ($F = G = \{(0,1)\}, H = F^c$) whose four-entropy CMI expression equals $-\log 2 < 0$.
+   - **Blocks A–D in `GridIsoperimetry.lean` (`24` theorems + `2` controls):** Wired `GridEntropySubadditivity` to prove `mutualInformation_nonneg_of_disjoint` and `abs_mutualInformation_eq_of_disjoint` ($|I_\Omega(A:B)| = I_\Omega(A:B)$ under `Disjoint A B`), eliminating the $\max(w_1, \min(w_2, w_3))$ negative-pan surcharge from the 3-box `properBox_everyLine₂` two-sided union MI and 3-partition complementary-union CMI bounds (**Block A**, `6` theorems); proved the disjoint dual-`properBox` union entropy bounds (`vonNeumannEntropy_biUnion_union_biUnion_le_add_min_colRow_log_bdry_of_disjoint_properBox₂`, valid including cases where the union of the two families spans every row or every column so no box proper in both coordinate supports contains that union) and the 3-box `everyLine`-left / disjoint dual-`properBox`-right union MI and surcharge-free complementary-union CMI bounds (**Block B**, `10` theorems); proved the surcharge-free separate-box dual-`everyLine₂` (left-and-middle, unrestricted right) union MI bounds (**Block C**, `4` theorems); and proved the negative-pan (`-I₃`, paying $(w_2+w_3, w_2+w_{23}, w_3+w_{23})$) and two-sided (`|I₃|`, where $F$ pays $\max(w_1+w_{23}, w_2+w_3)$) 3-box tripartite information bounds (**Block D**, `4` theorems), alongside `2` compiled `L = 2` `bellGridState` bound `example` declarations (`lines 12641–12718`).
+
+2. **Four-site GHZ positive-$I_3$ control (`GridThreeBoxGHZControls.lean`) & R4 `uv_stability` re-derivation:**
+   - `GridThreeBoxGHZControls.lean` (`f0f343003`, `225` lines, `11` guards = `4` defs `threeBoxGHZActive`, `threeBoxGHZFlipped`, `threeBoxGHZState`, `threeBoxGHZEmbedding` + `7` thms `threeBoxGHZState_norm`, `threeBoxGHZEmbedding_isometry`, `threeBoxGHZ_reduced`, `threeBoxGHZ_entropy_of_split`, `threeBoxGHZ_entropies`, `threeBoxGHZ_tripartiteInformation`, `threeBoxGHZ_tripartiteInformation_pos` + `3` controls) constructs the balanced four-site GHZ state on `threeBoxGHZActive = {(1,2),(1,1),(0,1),(0,0)}` across the accepted $L = 3, q = 2$ three-box partition $(F, G, H, K)$ from `GridThreeBoxBellControls.lean` (`F = B₁ᶜ` `everyLine`, `G = {(1,1)}` and `H = {(0,1)}` proper singleton boxes), proving that every cut splitting the active GHZ sites has reduced state `embedState (threeBoxGHZEmbedding A) ... MState.uniform` (`S = log 2` on all 7 cuts) and therefore `threeBoxGHZ_tripartiteInformation : I_3(F : G : H) = log 2 > 0` (contrasting with $I_3 = 0$ on `threeBoxBellState`).
+   - Re-derived `uv_stability` (`RenormalizationGroup.lean:403`, Attempt #32): verified `RECORD HOLDS` (`BalabanPolymerRepresentation`, `BalabanOscillationBound`, and `BalabanLargeFieldSuppression` remain opaque `Prop` placeholders; `BlockSpinTransformation.effectiveCoupling` at `RenormalizationGroup.lean:162` remains a freely chosen positivity-preserving `ℝ → ℝ` function field; `RenormalizationGroupStatementAudit.lean:1–526` at `lines 194, 234, 384, 431` with guards at `lines 519–524` certifies that raw `RGStep` and the specific two-envelope / `CouplingRecursion` repair remain gameable, supporting our diagnosis that closing `uv_stability` awaits a concrete Wilson-action fluctuation-integral RG map at rung 3; `DO NOT CLOSE` in `.refused-escapes.json`).
+
+Think of bounding two-sided mutual information $|I_\Omega(F : G \cup H)|$ across disjoint regions like weighing cargo with a two-pan balance scale after locking the negative pan at zero: once subadditivity certifies that mutual information cannot dip below zero ($I_\Omega(F : G \cup H) \ge 0$), the negative-pan counterweight $\max(w_1, \min(w_2, w_3))$ maximum surcharge drops out of the equation completely, and when two separate cargo crates $G \subseteq R_2 \times S_2$ and $H \subseteq R_3 \times S_3$ are loaded side by side, subadditivity lets each crate pay only its own narrow doorway width ($w_2$ and $w_3$) even when the two crates together stretch across every aisle and every row of the warehouse floor (analogy confidence 92/100).
+<!-- plg: conf=92 breaks="Physical cargo crates do not exhibit quantum GHZ four-party redundancy (I_3 = +log 2 > 0) vs two-Bell cancellation (I_3 = 0) or negative four-entropy CMI (-log 2 < 0) on overlapping subsets." -->
+
+**Hypothesis:** Wiring `PhysProof.Physics.Quantum.GridEntropySubmodularity` (`vonNeumannEntropy_union_le_add_general` and `vonNeumannEntropy_submodular`) into `GridIsoperimetry.lean` in Session 1050 will remove the `Disjoint` hypothesis from `mutualInformation_nonneg`, `abs_mutualInformation_eq`, `vonNeumannEntropy_biUnion_union_biUnion_le_add_min_colRow_log_bdry_of_properBox₂`, and the 3-box `everyLine`-left / dual-`properBox`-right MI bounds, while eliminating the $\max(w_1, w_2)$ and $\max(w_1, w_3)$ negative-pan surcharges on two-sided union MI even when $F, G, H$ overlap. **Falsifier:** Removing `Disjoint (s.biUnion f) (t.biUnion g ∪ u.biUnion h)` from the 3-partition complementary-union CMI transfer `conditionalMutualInformation_compl_union_eq_mutualInformation` fails because $(F \cup R) \cup (F \cup R)^c$ no longer decomposes $F \cup (F \cup R)^c$ as $R^c$ when $F \cap R \ne \emptyset$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230">
+  <rect width="820" height="230" rx="10" fill="#0f172a"/>
+  <text x="24" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">Session 1049 · Subadditivity/Submodularity Bridge, Two-Sided |I₃| &amp; L=3 GHZ Control</text>
+  <rect x="24" y="44" width="376" height="166" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="66" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry (+24 thms, 472 guards)</text>
+  <text x="38" y="88" fill="#e2e8f0" font-family="monospace" font-size="11">Block A: Disjoint F R ⇒ |I(F:R)|=I(F:R), zero max</text>
+  <text x="38" y="108" fill="#e2e8f0" font-family="monospace" font-size="11">Block B: Disjoint dual-properBox₂ S(G∪H) ≤ S(G)+S(H)</text>
+  <text x="38" y="128" fill="#e2e8f0" font-family="monospace" font-size="11">Block C: Dual-everyLine₂ |I(F:G∪H)| surcharge-free</text>
+  <text x="38" y="148" fill="#34d399" font-family="monospace" font-size="11">Block D: -I₃ &amp; |I₃| F pays max(w₁+w₂₃, w₂+w₃)log q</text>
+  <text x="38" y="168" fill="#94a3b8" font-family="monospace" font-size="11">• L=2 bellGridState: 2 compiled bound examples</text>
+  <text x="38" y="188" fill="#cbd5e1" font-family="monospace" font-size="11">SHA-256: 3c1b09d5... (+1,333 lines, 0 sorry)</text>
+  <rect x="420" y="44" width="376" height="166" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="434" y="66" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Codex: 3 leaves, 14 guards (10 thms, 4 defs)</text>
+  <text x="434" y="88" fill="#e2e8f0" font-family="monospace" font-size="11">• GridEntropySubadditivity (e888fbb74, 1 thm):</text>
+  <text x="434" y="106" fill="#94a3b8" font-family="monospace" font-size="11">  Disjoint A B ⇒ S(A∪B) ≤ S(A) + S(B)</text>
+  <text x="434" y="126" fill="#e2e8f0" font-family="monospace" font-size="11">• GridEntropySubmodularity (f756230a3, 2 thms):</text>
+  <text x="434" y="144" fill="#94a3b8" font-family="monospace" font-size="11">  S(A∪B)+S(A∩B) ≤ S(A)+S(B) for arbitrary A,B</text>
+  <text x="434" y="164" fill="#fbbf24" font-family="monospace" font-size="11">• GHZ Control (f0f343003): GHZ I₃=+log 2; Bell I₃=0</text>
+  <text x="434" y="186" fill="#cbd5e1" font-family="monospace" font-size="11">R4: uv_stability #32 (RenormalizationGroup:403)</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="460" height="320">
+  <rect width="460" height="320" rx="10" fill="#0f172a"/>
+  <text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">s1049 · Submodularity, |I₃| &amp; GHZ Control</text>
+  <rect x="20" y="42" width="420" height="126" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="34" y="64" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">GridIsoperimetry (+24 thms, 472 guards)</text>
+  <text x="34" y="84" fill="#e2e8f0" font-family="monospace" font-size="11">• Disjoint F R ⇒ |I(F:R)|=I(F:R) (zero max)</text>
+  <text x="34" y="102" fill="#e2e8f0" font-family="monospace" font-size="11">• Disjoint dual-properBox₂ S(G∪H) ≤ S(G)+S(H)</text>
+  <text x="34" y="120" fill="#34d399" font-family="monospace" font-size="11">• -I₃ &amp; |I₃|: F pays max(w₁+w₂₃, w₂+w₃) log q</text>
+  <text x="34" y="138" fill="#94a3b8" font-family="monospace" font-size="11">• L=2 bellGridState: 2 compiled bound examples</text>
+  <text x="34" y="156" fill="#cbd5e1" font-family="monospace" font-size="11">SHA-256: 3c1b09d5... (+1,333 lines, 0 sorry)</text>
+  <rect x="20" y="180" width="420" height="124" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="34" y="202" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">3 Codex Modules (14 guards) &amp; R4 (#32)</text>
+  <text x="34" y="222" fill="#e2e8f0" font-family="monospace" font-size="11">• Subadditivity (e888fbb74): Disjoint union SA</text>
+  <text x="34" y="240" fill="#e2e8f0" font-family="monospace" font-size="11">• Submodularity (f756230a3): S(A∪B)+S(A∩B)≤S(A)+S(B)</text>
+  <text x="34" y="258" fill="#fbbf24" font-family="monospace" font-size="11">• GHZ Control (f0f343003): GHZ I₃=+log 2; Bell I₃=0</text>
+  <text x="34" y="276" fill="#94a3b8" font-family="monospace" font-size="11">• Overlap Bell 4-entropy CMI = -log 2 &lt; 0</text>
+  <text x="34" y="294" fill="#cbd5e1" font-family="monospace" font-size="11">R4: uv_stability #32 (RECORD HOLDS)</text>
+</svg>
+
+---
+
 ### Heartbeat 835
 **2026-11-03 19:21 · session 1048 · Dual-`everyLine₂` complement intersection, three-box (`R₁ × S₁`, `R₂ × S₂`, `R₃ × S₃`) MI/CMI & one-sided tripartite information hierarchy (20 theorems), equal-entropy phase / three-box Bell controls (21 Codex guards: 12 theorems + 9 definitions) & R4 `horizontalLift_unique` re-derivation**
 

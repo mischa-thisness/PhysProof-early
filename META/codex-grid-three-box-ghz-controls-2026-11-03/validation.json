@@ -1,0 +1,164 @@
+{
+  "task": "codex-grid-three-box-ghz-controls-2026-11-03",
+  "branch": "codex/grid-three-box-ghz-controls-2026-11-03",
+  "base": "ee4da62680c2ebcb2d3b19e5a6ea779c6a7d6079",
+  "base_reason": "Exact reviewed/signed Bell-controls predecessor supplies actual F/G/H/K definitions; dependency explicitly registered by parent.",
+  "registry_dependency": "codex-grid-three-box-bell-controls-2026-11-03",
+  "source": "PhysProof/Targets/GridThreeBoxGHZControls.lean",
+  "source_sha256": "f8da8fcdbad263ec1d372d751e33285022911fe425efe3b4674495f3ec2f379d",
+  "source_matches_snapshot": true,
+  "public_definitions": 4,
+  "public_theorems": 7,
+  "guards": 11,
+  "checks": 3,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-ghz-controls-2026-11-03",
+      "base": "ee4da62680c2ebcb2d3b19e5a6ea779c6a7d6079",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxGHZControls"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-ghz-controls-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T02:26:44.421325+00:00",
+      "finished_utc": "2026-11-04T02:27:03.126646+00:00",
+      "elapsed_seconds": 18.705,
+      "exit_code": 1,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "19acdc43db603a2afb5a2322b32f59a1af1797d31513854716dd200bd77ca4a4",
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "a6dc400bb8b4e20e738ed34c36c15a0a62f49ea6b8295fff39fc591ce8f12e41",
+      "raw_log_bytes": 2089823
+    },
+    {
+      "attempt": 2,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-ghz-controls-2026-11-03",
+      "base": "ee4da62680c2ebcb2d3b19e5a6ea779c6a7d6079",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxGHZControls"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-ghz-controls-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T02:28:12.205601+00:00",
+      "finished_utc": "2026-11-04T02:28:19.393012+00:00",
+      "elapsed_seconds": 7.187,
+      "exit_code": 1,
+      "source_snapshot": "source-attempt-2.lean.txt",
+      "source_sha256": "9e12135c12e3f3f28689820e95d5431b560698151b272c7654d7e2e5c10ae834",
+      "raw_log": "build-attempt-2.log",
+      "raw_log_sha256": "ec2e5681e9f0e13a0c52f130e1848e8e7bdedfd6520318d6d6150c75504aaa5e",
+      "raw_log_bytes": 2087703
+    },
+    {
+      "attempt": 3,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-ghz-controls-2026-11-03",
+      "base": "ee4da62680c2ebcb2d3b19e5a6ea779c6a7d6079",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxGHZControls"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-ghz-controls-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T02:28:54.338466+00:00",
+      "finished_utc": "2026-11-04T02:29:01.235178+00:00",
+      "elapsed_seconds": 6.897,
+      "exit_code": 1,
+      "source_snapshot": "source-attempt-3.lean.txt",
+      "source_sha256": "59c73d182d79551c072277eb80e8523bcf25ccb6dc54049022c65249432fe73f",
+      "raw_log": "build-attempt-3.log",
+      "raw_log_sha256": "7fe8f97061a30237a05a8386a4f6f9e2a07143eea4217c49c75c76058581d5e5",
+      "raw_log_bytes": 2085179
+    },
+    {
+      "attempt": 4,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-ghz-controls-2026-11-03",
+      "base": "ee4da62680c2ebcb2d3b19e5a6ea779c6a7d6079",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxGHZControls"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-ghz-controls-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T02:29:18.407997+00:00",
+      "finished_utc": "2026-11-04T02:29:24.581862+00:00",
+      "elapsed_seconds": 6.174,
+      "exit_code": 0,
+      "source_snapshot": "source-attempt-4.lean.txt",
+      "source_sha256": "f8da8fcdbad263ec1d372d751e33285022911fe425efe3b4674495f3ec2f379d",
+      "raw_log": "build-attempt-4.log",
+      "raw_log_sha256": "bea8671c5fa892c4e410bc82852400af4f83853d5d6b3d38be66bc97e13eb8da",
+      "raw_log_bytes": 2084260
+    }
+  ],
+  "final_attempt": 4,
+  "attempt_statuses": [
+    "FAILED",
+    "FAILED",
+    "FAILED",
+    "PASS"
+  ],
+  "failed_attempt_summary": {
+    "1": "Matrix notation scope, scalar/norm arithmetic, basis-delta equality orientation and explicit empty norm premise; guards rejected propagated unsolved dependencies.",
+    "2": "Complex norm-square cast and directed basis equality simplification remained.",
+    "3": "Only complex-power-to-real-power normalization before scalar rewrite remained.",
+    "4": "Full package passed unchanged public statements at ordinary budgets."
+  },
+  "jobs": 18390,
+  "own_leaf_seconds_reported": 2.6,
+  "own_diagnostics": [],
+  "local_budget_overrides": false,
+  "actual_compiler_path_in_own_worktree": true,
+  "controls": [
+    "K is nonempty and has entropy log2",
+    "Empty/full cuts entropy0",
+    "Accepted two-Bell state I3zero"
+  ],
+  "scope": "Actual normalized four-active-site GHZ vector, earned embedded uniform-qubit marginals on split cuts, seven log2 entropies and positive I3. No abstract entropy-vector surrogate, general three-box bound, Hamiltonian/gap/depth/sharpness claim.",
+  "evidence_grade": "Author targeted incremental wrapper build on private reflink cache plus independent source reviews/observed-author-log checks; not independent clean replay, full integration or publication.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "ownership": "Parent coordinates worker mailbox and registry submission; named Gemini integrator alone owns canonical integration, lifecycle and publication.",
+  "review_results": {
+    "parent": "PASS",
+    "independent_peers": 2,
+    "result": "PASS",
+    "receipt": "reviews.json"
+  },
+  "state_at_receipt": "Source committed with normal signing/hooks; reviewed evidence prepared for a separate signed commit and fixed-tip worker handoff. Final tip supplied outside self-hashed receipt.",
+  "source_commit": "6afedec1637a0dc256019f292f68a3ba5fa4fcec",
+  "source_commit_signature": "G",
+  "hook_observation": "Normal source commit passed. Catalogue guard WARN reported scan drift and explicitly left working-tree .sorry-db unchanged; no bypass or foreign catalogue edits."
+}

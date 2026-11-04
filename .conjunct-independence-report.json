@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T01:05:51.661453+00:00",
+  "generated": "2026-11-04T02:27:09.575056+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -15425,6 +15425,107 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "threeBoxBell_boxes",
+      "file": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+      "line": 67,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        null,
+        null,
+        "threeBoxBellBox2",
+        "threeBoxBellBox3",
+        "threeBoxBellF\u1d9c",
+        "threeBoxBellG",
+        "threeBoxBellH"
+      ],
+      "proof_components": 7,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 5,
+          "text_i": "threeBoxBellBox2 \u2286 threeBoxBellBox1",
+          "text_j": "threeBoxBellG = threeBoxBellBox2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`threeBoxBellG` (conjunct 6) is defined in this file and its body mentions `threeBoxBellBox2` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 6,
+          "text_i": "threeBoxBellBox3 \u2286 threeBoxBellBox1",
+          "text_j": "threeBoxBellH = threeBoxBellBox3",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`threeBoxBellH` (conjunct 7) is defined in this file and its body mentions `threeBoxBellBox3` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "threeBoxBell_partition",
+      "file": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+      "line": 81,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 10,
+      "top_level_arity": 10,
+      "conjunct_heads": [
+        null,
+        "A.Nonempty",
+        "threeBoxBellF",
+        "threeBoxBellK",
+        null,
+        null,
+        "threeBoxBellF.card",
+        "threeBoxBellG.card",
+        "threeBoxBellH.card",
+        "threeBoxBellK.card"
+      ],
+      "proof_components": 10,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "threeBoxBellF \u222a (threeBoxBellG \u222a threeBoxBellH) \u222a threeBoxBellK = Finset.univ",
+          "text_j": "threeBoxBellK = {(0, 0), (1, 0)}",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`threeBoxBellK` (conjunct 4) is defined in this file and its body mentions `threeBoxBellF` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "(\u2200 i : Fin 3, \u2203 j, (i, j) \u2208 threeBoxBellF)",
+          "text_j": "(\u2200 j : Fin 3, \u2203 i, (i, j) \u2208 threeBoxBellF)",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 5 and 6 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "casini_bekenstein_from_relative_entropy_unconditional",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
       "line": 383,
@@ -29977,16 +30078,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 1158,
-    "declarations_scanned": 33508,
+    "files_scanned": 1160,
+    "declarations_scanned": 33554,
     "predicates_with_arity_ge_3": 174,
     "arity_earned": 2,
     "arity_partially_earned": 3,
     "arity_unaudited": 153,
     "predicates_with_suspicious_pairs": 14,
-    "theorem_conjunctions_seen": 3024,
-    "theorem_conjunctions_flagged": 255,
+    "theorem_conjunctions_seen": 3028,
+    "theorem_conjunctions_flagged": 257,
     "instance_duplicate_components": 58,
-    "total_findings": 327
+    "total_findings": 329
   }
 }

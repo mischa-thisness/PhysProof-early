@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T02:23:51.148769+00:00",
+  "generated": "2026-11-04T03:32:12.358796+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -906,6 +906,8 @@
     "PhysProof.Physics.Quantum.GridEdgeGround",
     "PhysProof.Physics.Quantum.GridEntropy",
     "PhysProof.Physics.Quantum.GridEntropyContinuity",
+    "PhysProof.Physics.Quantum.GridEntropySubadditivity",
+    "PhysProof.Physics.Quantum.GridEntropySubmodularity",
     "PhysProof.Physics.Quantum.GridLocalAction",
     "PhysProof.Physics.Quantum.GridLocalOperator",
     "PhysProof.Physics.Quantum.GridLocalSupport",
@@ -987,6 +989,7 @@
     "PhysProof.Targets.GridSwapBoundary",
     "PhysProof.Targets.GridSwapSharpness",
     "PhysProof.Targets.GridThreeBoxBellControls",
+    "PhysProof.Targets.GridThreeBoxGHZControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerGapObstruction",
     "PhysProof.Targets.GridTwoLayerGapStability",
@@ -7829,6 +7832,14 @@
       "to": "PhysProof.Physics.Quantum.GridEntropy"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridEntropySubadditivity",
+      "to": "PhysProof.Physics.Quantum.GridPureRegion"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridEntropySubmodularity",
+      "to": "PhysProof.Physics.Quantum.GridPureRegion"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridLocalAction",
       "to": "PhysProof.Physics.Quantum.GridLocalOperator"
     },
@@ -8362,6 +8373,10 @@
     },
     {
       "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Physics.Quantum.GridEntropySubadditivity"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -8431,6 +8446,14 @@
     {
       "from": "PhysProof.Targets.GridThreeBoxBellControls",
       "to": "PhysProof.Targets.GridBellLayerEntropy"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxGHZControls",
+      "to": "PhysProof.Targets.GridThreeBoxBellControls"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxGHZControls",
+      "to": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMInformation"
     },
     {
       "from": "PhysProof.Targets.GridTwoLayerGapFidelity",
@@ -10746,12 +10769,12 @@
     }
   ],
   "stats": {
-    "node_count": 1160,
-    "edge_count": 2395,
+    "node_count": 1163,
+    "edge_count": 2400,
     "external_count": 610,
-    "total_bytes": 34868556,
-    "avg_bytes_per_module": 30059.1,
-    "root_count": 184,
+    "total_bytes": 34979874,
+    "avg_bytes_per_module": 30077.3,
+    "root_count": 185,
     "leaf_count": 58,
     "max_fan_in": 368,
     "max_fan_out": 88,
@@ -10768,8 +10791,8 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 346,
-      "Targets": 43,
+      "Physics": 348,
+      "Targets": 44,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11238,6 +11261,7 @@
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CoulombCharge",
+    "PhysProof.Physics.Quantum.GridEntropySubmodularity",
     "PhysProof.Physics.Quantum.HOMDetectionResponse",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
@@ -11252,7 +11276,7 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
-    "PhysProof.Targets.GridThreeBoxBellControls",
+    "PhysProof.Targets.GridThreeBoxGHZControls",
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerPhaseEntropy",
     "PhysProof.Targets.ItFromBitUAT",

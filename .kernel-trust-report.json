@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T01:06:05.911720+00:00",
+  "generated": "2026-11-04T02:27:23.849447+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2536,9 +2536,11 @@
     "PhysProof.Targets.GridStripSharpness": "kernel-pure",
     "PhysProof.Targets.GridSwapBoundary": "kernel-pure",
     "PhysProof.Targets.GridSwapSharpness": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxBellControls": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapFidelity": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapObstruction": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapStability": "kernel-pure",
+    "PhysProof.Targets.GridTwoLayerPhaseEntropy": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerSharpness": "kernel-pure",
     "PhysProof.Targets.HolographicEntropy": "compiler-trusted-transitive",
     "PhysProof.Targets.HolographicEntropyCone": "kernel-pure",
@@ -2712,9 +2714,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1158,
-    "modules": 1158,
-    "import_edges": 2391,
+    "files_scanned": 1160,
+    "modules": 1160,
+    "import_edges": 2395,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2733,7 +2735,7 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1075,
+      "kernel-pure": 1077,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },

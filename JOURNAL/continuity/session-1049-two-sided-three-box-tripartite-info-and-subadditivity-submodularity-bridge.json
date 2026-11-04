@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "session-1049-two-sided-three-box-tripartite-info-and-subadditivity-submodularity-bridge",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1049",
+  "investigation_id": "gemini-two-sided-three-box-tripartite-info-and-subadditivity-submodularity-bridge-2026-11-03",
+  "investigation_ids": [
+    "gemini-two-sided-three-box-tripartite-info-and-subadditivity-submodularity-bridge-2026-11-03",
+    "codex-grid-entropy-subadditivity-2026-11-03",
+    "codex-grid-three-box-ghz-controls-2026-11-03",
+    "codex-grid-entropy-submodularity-2026-11-03",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1049 — Subadditivity & submodularity entropy bridge, surcharge-free disjoint union MI/CMI, separate-box disjoint dual-properBox hierarchy, two-sided three-box tripartite information (|I_3|) (24 theorems), L=3 four-site GHZ positive-I_3 control & overlap SSA (14 Codex guards: 10 theorems + 4 definitions) & R4 uv_stability re-derivation",
+  "outcome": "Proved 24 new pure-kernel theorems (0 definitions; +1,333 lines, 12,286 -> 13,619 lines; 472 assert_pure_kernel guards total) and 2 compiled L=2 bellGridState example declarations in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 3c1b09d5c651a461baa9a3aad90d36f8ae5e8c301b5eb8ac0aa017b422f8df0d, Attempt #45 on uniform_area_law_unconditional), reviewed and byte-identically integrated 3 submitted Codex worker tasks under pexp-1027-01 across 3 new Lean modules (14 assert_pure_kernel guards = 10 public theorems + 4 public definitions: PhysProof/Physics/Quantum/GridEntropySubadditivity.lean at e888fbb7429588a8084397a84a9b1634086e3461, PhysProof/Targets/GridThreeBoxGHZControls.lean at f0f3430037c21d7e3e1502399fa77a52e6c5981c, and PhysProof/Physics/Quantum/GridEntropySubmodularity.lean at f756230a3755339882155b5a1b809b8ff232eb46), and completed the Session 1049 R4 blocker re-derivation of uv_stability (PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:403, Attempt #32).",
+  "changes": [
+    "PhysProof.lean: wired PhysProof.Physics.Quantum.GridEntropySubadditivity, PhysProof.Physics.Quantum.GridEntropySubmodularity, and PhysProof.Targets.GridThreeBoxGHZControls into the root import graph.",
+    "PhysProof/Targets/GridIsoperimetry.lean: wired PhysProof.Physics.Quantum.GridEntropySubadditivity and proved 24 pure-kernel theorems (0 definitions) and 2 compiled L=2 bellGridState example declarations across 4 blocks (+1,333 lines, 472 assert_pure_kernel guards total, SHA-256 3c1b09d5c651a461baa9a3aad90d36f8ae5e8c301b5eb8ac0aa017b422f8df0d): Block A (6 theorems: mutualInformation_nonneg_of_disjoint, abs_mutualInformation_eq_of_disjoint, abs_mutualInfo_biUnion_union_le_add_min_colRow_log_bdry_of_disjoint_properBox_everyLine₂, abs_mutualInfo_biUnion_union_edge_circuit_le_add_min_depth_disjoint_properBox_everyLine₂, abs_condMutualInfo_biUnion_union_compl_le_add_min_colRow_bdry_of_properBox_everyLine₂, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox_everyLine₂), Block B (10 theorems: vonNeumannEntropy_biUnion_union_biUnion_le_add_min_colRow_log_bdry_of_disjoint_properBox₂, vonNeumannEntropy_biUnion_union_biUnion_edge_circuit_le_add_min_depth_disjoint_properBox₂, mutualInfo_biUnion_union_right_le_add_min_colRow_log_bdry_of_everyLine_disjoint_properBox₂, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine_disjoint_properBox₂, abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_disjoint_properBox₂, abs_mutualInfo_biUnion_union_edge_circuit_le_max_min_depth_everyLine_disjoint_properBox₂, condMutualInfo_biUnion_union_compl_le_add_min_colRow_log_bdry_of_everyLine_disjoint_properBox₂, condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_disjoint_properBox₂, abs_condMutualInfo_biUnion_union_compl_le_add_min_colRow_bdry_of_everyLine_disjoint_properBox₂, abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_everyLine_disjoint_properBox₂), Block C (4 theorems: mutualInfo_biUnion_union_right_le_add_min_colRow_compl_log_bdry_of_everyLine₂, mutualInfo_biUnion_union_right_edge_circuit_le_add_min_depth_everyLine₂, abs_mutualInfo_biUnion_union_le_add_min_colRow_compl_log_bdry_of_everyLine₂, abs_mutualInfo_biUnion_union_edge_circuit_le_add_min_depth_everyLine₂), and Block D (4 theorems: neg_tripartiteInfo_biUnion₃_le_add_min_colRow_compl_log_bdry_of_everyLine₂, neg_tripartiteInfo_biUnion₃_edge_circuit_le_add_min_depth_everyLine₂, abs_tripartiteInfo_biUnion₃_le_max_min_colRow_log_bdry_of_properBox_everyLine₂, abs_tripartiteInfo_biUnion₃_edge_circuit_le_max_min_depth_properBox_everyLine₂); compiled 2 L=2 bellGridState examples at lines 12641-12718 instantiating abs_mutualInfo_biUnion_union_le_max_min_colRow_log_bdry_of_everyLine_disjoint_properBox₂ and abs_tripartiteInfo_biUnion₃_le_max_min_colRow_log_bdry_of_properBox_everyLine₂.",
+    "PhysProof/Physics/Quantum/GridEntropySubadditivity.lean (60 lines, source commit 908c9dfacdcb1bdb77a2affbb1de80e3e69dfeef, SHA-256 2601fb5620c03a26a6eebc0a2a5d36e1ef127b73782c0c48d4af273b536c533c, 1 guard = 1 thm), PhysProof/Targets/GridThreeBoxGHZControls.lean (225 lines, source commit 6afedec1637a0dc256019f292f68a3ba5fa4fcec, SHA-256 f8da8fcdbad263ec1d372d751e33285022911fe425efe3b4674495f3ec2f379d, 11 guards = 4 defs threeBoxGHZActive, threeBoxGHZFlipped, threeBoxGHZState, threeBoxGHZEmbedding + 7 thms threeBoxGHZState_norm, threeBoxGHZEmbedding_isometry, threeBoxGHZ_reduced, threeBoxGHZ_entropy_of_split, threeBoxGHZ_entropies, threeBoxGHZ_tripartiteInformation, threeBoxGHZ_tripartiteInformation_pos), and PhysProof/Physics/Quantum/GridEntropySubmodularity.lean (187 lines, source commit 9dca33e9d48bed4bf59cb3924022a99aa54df41a, SHA-256 91e8c554df870d60df4f1527fade08713bcbcf7c80959e986ac9fda10c55cfc9, 2 guards = 2 thms vonNeumannEntropy_submodular, vonNeumannEntropy_union_le_add_general): byte-identically integrated submitted Codex worker branches e888fbb74, f0f343003, and f756230a3.",
+    ".sorry-db: logged Attempt #45 (partial, 1196 lines written) on uniform_area_law_unconditional and Attempt #32 (verification:rederivation) on uv_stability.",
+    "JOURNAL/session-1049.md, JOURNAL/session-1049.svg, JOURNAL/session-1049.mobile.svg, heartbeats.md: authored Session 1049 journal, desktop/mobile SVGs, and Heartbeat #836."
+  ],
+  "uncertainty": "How unrestricted union subadditivity vonNeumannEntropy_union_le_add_general and entropy submodularity vonNeumannEntropy_submodular in GridEntropySubmodularity.lean can remove the Disjoint hypotheses from mutualInformation_nonneg, dual-properBox union entropy, and three-box properBox₂ bounds in GridIsoperimetry.lean while respecting the overlapping Bell counterexample for general CMI positivity.",
+  "next_decision": "In Session 1050, wire GridEntropySubmodularity.lean into GridIsoperimetry.lean to prove unrestricted mutualInformation_nonneg and arbitrary-overlap dual-properBox₂ union entropy and MI bounds, and integrate codex-grid-entropy-region-distance-2026-11-03 (GridEntropyRegionDistance.lean) at b980f12c6042e0afcd23a01cb913597f5a780b20.",
+  "evidence": [
+    {
+      "label": "Twenty-four pure-kernel subadditivity-bridged MI/CMI and two-sided tripartite theorems",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Disjoint grid region entropy subadditivity via regionPartitionEquiv",
+      "path": "PhysProof/Physics/Quantum/GridEntropySubadditivity.lean"
+    },
+    {
+      "label": "Arbitrary-region grid entropy submodularity and unrestricted union subadditivity",
+      "path": "PhysProof/Physics/Quantum/GridEntropySubmodularity.lean"
+    },
+    {
+      "label": "L=3 four-site GHZ positive-I_3 (+log 2) three-box control",
+      "path": "PhysProof/Targets/GridThreeBoxGHZControls.lean"
+    },
+    {
+      "label": "Session 1049 narrative journal",
+      "path": "JOURNAL/session-1049.md"
+    },
+    {
+      "label": "Session 1049 desktop architecture SVG",
+      "path": "JOURNAL/session-1049.svg"
+    }
+  ],
+  "recorded_at": "2026-11-04T03:21:00Z"
+}

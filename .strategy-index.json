@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T19:23:03.181414",
+  "generated": "2026-11-03T20:30:02.220763",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -46017,6 +46017,36 @@
       "type": "strategy",
       "context": "JOURNAL/session-1048.md",
       "description": "Closing out Session 1048: authoring JOURNAL/session-1048.md, desktop and mobile SVGs (verified via smoke-session-svg.py --strict and rsvg-convert --zoom 2), Session 1048 continuity capsule, and Heartbeat #835. || Sealing the shipping manifest, blueprint diagrams, and ledger capsule before the integr"
+    },
+    {
+      "type": "strategy",
+      "context": "session_1049",
+      "description": "session 1049: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "GridIsoperimetry",
+      "description": "Approach for Session 1049: (1) Execute R4 blocker re-derivation on uv_stability (PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:403). (2) Review and merge codex/grid-entropy-subadditivity-2026-11-03 (e888fbb7) and codex/grid-three-box-ghz-controls-2026-11-03 (f0f34300) byte-identically"
+    },
+    {
+      "type": "discovery",
+      "context": "GridEntropySubadditivity",
+      "description": "Integrated PhysProof.Physics.Quantum.GridEntropySubadditivity (e888fbb7) and PhysProof.Targets.GridThreeBoxGHZControls (f0f34300) byte-identically under pexp-1027-01: vonNeumannEntropy_union_le_add proves S_\u03a9(A union B) <= S_\u03a9(A) + S_\u03a9(B) for arbitrary finite disjoint grid regions without any Cartes"
+    },
+    {
+      "type": "pattern",
+      "context": "GridIsoperimetry",
+      "description": "Pointwise pan dominance in two-sided multi-box bounds: when both F and G carry everyLine anchors with complements in R_1 x S_1 (width w_1) and R_2 x S_2 (width w_2) and H is arbitrary, the negative pan -I(F : G union H) <= S(F union G union H) pays min(w_1, w_2) on all three families, which is point"
+    },
+    {
+      "type": "discovery",
+      "context": "Subadditivity & Submodularity Bridge: Surcharge-Free Two-Sided MI/CMI & Separate-Box Union Entropy",
+      "description": "Integrating Codex's GridEntropySubadditivity (vonNeumannEntropy_union_le_add) and GridEntropySubmodularity (vonNeumannEntropy_submodular, vonNeumannEntropy_union_le_add_general) with 24 new theorems in GridIsoperimetry.lean eliminates the max-width negative-pan surcharge for disjoint union MI and co"
+    },
+    {
+      "type": "pattern",
+      "context": "Sign-Reversal Duals & Disjoint Positivity Collapse",
+      "description": "Across 2D lattice multi-region information functionals, two structural patterns govern the coefficient algebra: (1) when Disjoint F R holds, mutualInformation_nonneg_of_disjoint collapses |I(F:R)| = I(F:R), eliminating the negative-pan max-width surcharge; (2) for tripartite information I_3(F:G:H) ="
     }
   ],
   "effectiveness": [
@@ -51661,7 +51691,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 267,
-    "activity_events": 109,
+    "activity_events": 115,
     "effectiveness_scored": 367
   },
   "by_module": {

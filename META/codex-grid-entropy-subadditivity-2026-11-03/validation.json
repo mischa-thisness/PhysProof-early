@@ -1,0 +1,83 @@
+{
+  "task": "codex-grid-entropy-subadditivity-2026-11-03",
+  "base": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+  "branch": "codex/grid-entropy-subadditivity-2026-11-03",
+  "source": "PhysProof/Physics/Quantum/GridEntropySubadditivity.lean",
+  "source_sha256": "2601fb5620c03a26a6eebc0a2a5d36e1ef127b73782c0c48d4af273b536c533c",
+  "source_matches_final_snapshot": true,
+  "public_exports": [
+    {
+      "name": "PhysProof.GridQuantumState.vonNeumannEntropy_union_le_add",
+      "kind": "theorem"
+    }
+  ],
+  "public_export_count": 1,
+  "pure_kernel_guards": 1,
+  "explicit_axiom_reports": 1,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-subadditivity-2026-11-03",
+      "base": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropySubadditivity"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-subadditivity-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T02:15:58.900808+00:00",
+      "finished_utc": "2026-11-04T02:16:17.655385+00:00",
+      "elapsed_seconds": 18.755,
+      "exit_code": 0,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "2601fb5620c03a26a6eebc0a2a5d36e1ef127b73782c0c48d4af273b536c533c",
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "3a313a1f4462913d29357a2984602f8c6f7965bc243a6e3c9cab64b396ac9894",
+      "raw_log_bytes": 1664980
+    }
+  ],
+  "final_attempt": 1,
+  "failed_attempts": [],
+  "jobs": 18342,
+  "own_leaf_seconds_reported": 12,
+  "own_diagnostics": [],
+  "ordinary_budget": true,
+  "source_budget_overrides": false,
+  "actual_compiler_path_in_own_worktree": true,
+  "controls": [
+    "Basis product-state entropy equality on arbitrary regions",
+    "Empty-region instantiation of new theorem",
+    "Strict actual Bell singleton/complement entropy inequality"
+  ],
+  "scope": "Normalized grid vector; disjoint regions. No pure-marginal, product-input, Hamiltonian or gap premise. No overlapping-region or area-law theorem.",
+  "evidence_grade": "Author targeted incremental wrapper build with seeded private cache and source-bound pure-kernel guard; peer source review separate. Not independent clean replay, full integration or publication.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "ownership": "Parent coordinates worker review/mailbox and registry submission. The named Gemini integrator owns canonical integration, lifecycle and publication.",
+  "state_at_receipt": "Source committed with normal hooks/signing; reviewed evidence packaged for a separate signed commit and parent fixed-tip submission. Final worker tip is supplied outside this self-hashed receipt.",
+  "peer_reviews": {
+    "count": 2,
+    "result": "PASS",
+    "receipt": "reviews.json"
+  },
+  "source_commit": "908c9dfacdcb1bdb77a2affbb1de80e3e69dfeef",
+  "source_commit_signature": "G",
+  "review_results": {
+    "parent": "PASS",
+    "independent_peers": 2,
+    "result": "PASS",
+    "receipt": "reviews.json"
+  },
+  "hook_observation": "Normal source commit passed secret/bound checks; sorry-db guard WARN reported catalogue scan drift without editing working-tree catalogue. No hook bypass or foreign catalogue edits."
+}

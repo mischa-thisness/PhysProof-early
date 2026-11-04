@@ -1,0 +1,110 @@
+{
+  "task": "codex-grid-entropy-submodularity-2026-11-03",
+  "base": "67e461cf821d89ec78298be9b158051164d16a78",
+  "base_reason": "Fresh fetched origin/main; no unpublished logical dependency. Reuses already-integrated GridPureRegion and QuantumInfo SSA.",
+  "branch": "codex/grid-entropy-submodularity-2026-11-03",
+  "source": "PhysProof/Physics/Quantum/GridEntropySubmodularity.lean",
+  "source_sha256": "91e8c554df870d60df4f1527fade08713bcbcf7c80959e986ac9fda10c55cfc9",
+  "source_matches_snapshot": true,
+  "public_definitions": 0,
+  "public_theorems": 2,
+  "guards": 2,
+  "checks": 2,
+  "explicit_axiom_reports": 2,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-submodularity-2026-11-03",
+      "base": "67e461cf821d89ec78298be9b158051164d16a78",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropySubmodularity"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-submodularity-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T02:55:33.902159+00:00",
+      "finished_utc": "2026-11-04T02:55:58.699400+00:00",
+      "elapsed_seconds": 24.797,
+      "exit_code": 1,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "64e75718f401af0150587329222428627a01032f4969972e03b1141632337b7d",
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "0850292d33355f738dd8c23c7668f10ad8941b19f6a1897eeb340b961bd96c3d",
+      "raw_log_bytes": 1666847
+    },
+    {
+      "attempt": 2,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-submodularity-2026-11-03",
+      "base": "67e461cf821d89ec78298be9b158051164d16a78",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropySubmodularity"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-submodularity-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T02:56:26.898127+00:00",
+      "finished_utc": "2026-11-04T02:56:42.779854+00:00",
+      "elapsed_seconds": 15.882,
+      "exit_code": 0,
+      "source_snapshot": "source-attempt-2.lean.txt",
+      "source_sha256": "91e8c554df870d60df4f1527fade08713bcbcf7c80959e986ac9fda10c55cfc9",
+      "raw_log": "build-attempt-2.log",
+      "raw_log_sha256": "4b564ae5715f83efc1b374bf39cd0b745864e9d6d906bb5304ae8c805edae4c7",
+      "raw_log_bytes": 1664069
+    }
+  ],
+  "final_attempt": 2,
+  "attempt_statuses": [
+    "FAILED",
+    "PASS"
+  ],
+  "attempt_summary": {
+    "1": "Entire triple-gluing/marginal transport elaborated; final library-to-grid entropy conversion failed, so package/guards failed.",
+    "2": "Explicit reverse vonNeumannEntropy_eq_library rewrite closed the same statement; full package passed."
+  },
+  "jobs": 18342,
+  "own_leaf_seconds_reported": 11,
+  "own_diagnostics": [],
+  "source_budget_overrides": false,
+  "actual_compiler_path_in_own_worktree": true,
+  "controls": [
+    "Actual product-state equality",
+    "Identical-overlap equality",
+    "Empty direct instantiation",
+    "Disjoint specialization",
+    "Actual Bell overlapping four-entropy CMI expression equals -log2 and is negative"
+  ],
+  "scope": "Normalized grid vector, arbitrary A/B. No purity/product/q-positive/nonempty/marginal/entropy-conclusion premises. No area-law or general arbitrary-overlap CMI positivity claim.",
+  "evidence_grade": "Author targeted incremental compilation on private seeded cache; not independent clean replay,external-kernel replay,full integration or publication.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "ownership": "Parent coordinates worker review/mailbox/registry submission. Named Gemini integrator owns canonical integration/lifecycle/publication.",
+  "state_at_receipt": "Frozen successful source reviewed and normally signed; evidence prepared for normally signed commit and branch handoff. Registry submission, canonical integration and publication are separate parent/integrator stages.",
+  "reviews": "reviews.json",
+  "manual_and_dependency_hashes_reverified_before_commit": true,
+  "full_raw_logs_storage": "Lossless gzip; original hashes/paths and exact decompression instructions in log-manifest.json. Plain target excerpt is supplemental.",
+  "source_commit": "9dca33e9d48bed4bf59cb3924022a99aa54df41a",
+  "source_commit_signature": "G",
+  "normal_hooks": {
+    "gitleaks": "PASS",
+    "bound_widening": "PASS",
+    "catalogue_guard": "WARN: fresh catalogue would change; working .sorry-db was not modified. Foreign catalogue remains outside claim. No hook bypass."
+  }
+}

@@ -1,25 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T01:33:23.328941+00:00",
-  "source_revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+  "generated_at": "2026-11-04T02:41:15.681111+00:00",
+  "source_revision": "67e461cf821d89ec78298be9b158051164d16a78",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1047-separate-box-three-family-cmi-and-two-layer-fidelity",
-        "session_id": "1047",
-        "title": "Session 1047 — Separate-box three-family CMI & symmetric everyLine-left / properBox-right duality (20 theorems), five-stage L=4 two-layer circuit / local-gap infidelity chain (41 Codex guards: 32 theorems + 9 definitions) & R4 horizontalLift re-derivation",
-        "outcome": "Proved 20 new pure-kernel theorems (0 definitions; +874 lines, 10,210 -> 11,084 lines; 428 assert_pure_kernel guards total) in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 9e40724c2b3bda7b5add226929d1819aff0027a537e010bf89260f9a21164515, Attempt #43 on uniform_area_law_unconditional), reviewed and byte-identically merged 5 submitted Codex worker tasks under pexp-1027-01 across 7 new Lean modules (41 assert_pure_kernel guards = 32 public theorems + 9 public definitions at MERGE_HEAD 0d4e43ba1e3bfdef31caaadebe89218d4e9e5d1a: GridSwapBoundary, GridTwoLayerSharpness, GridTwoLayerGapObstruction, GridOrthogonalGapStability, GridTwoLayerGapStability, GridOrthogonalGapFidelity, GridTwoLayerGapFidelity), and completed the Session 1047 R4 blocker re-derivation of horizontalLift_exists_unconditional (PhysProof/Geometry/FiberBundle/Connection.lean:1598, Attempts #64 and #65; 20,603/20,603 full-umbrella build jobs, 0 errors across 37,481 declarations).",
+        "id": "session-1048-dual-everyline2-three-box-cmi-and-bell-phase-controls",
+        "session_id": "1048",
+        "title": "Session 1048 — Dual-everyLine complement-intersection (everyLine2), three-box (R_1 x S_1, R_2 x S_2, R_3 x S_3) MI/CMI & one-sided tripartite information hierarchy (20 theorems), equal-entropy phase & three-box Bell control integrations (21 Codex guards: 12 theorems + 9 definitions) & R4 horizontalLift_unique re-derivation",
+        "outcome": "Proved 20 new pure-kernel theorems (0 definitions; +1,202 lines, 11,084 -> 12,286 lines; 448 assert_pure_kernel guards total) in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 263a98389f6cb1e70edd70403c0ce7b76f45ea719f41ccc000c96c1c4079ebaa, Attempt #44 on uniform_area_law_unconditional), reviewed and byte-identically merged 2 submitted Codex worker tasks under pexp-1027-01 across 2 new Lean modules (21 assert_pure_kernel guards = 12 public theorems + 9 public definitions: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean at 82289b120dc0372cc7c70c7a0f2ac005abc94118 merged at a05daaa60ebf3ac94912cfa557866f2089179447 and PhysProof/Targets/GridThreeBoxBellControls.lean at ee4da62680c2ebcb2d3b19e5a6ea779c6a7d6079 merged at f9100a66fcca9987c91fbcd7e05cf5d77de9a18f), appended the dated Session 1048 Followup to JOURNAL/session-1047.md (preserving lines 1-103 byte-for-byte, SHA-256 3e3af758...) and repaired JOURNAL/session-1047.svg (verified via rsvg-convert --zoom 2), and completed the Session 1048 R4 blocker re-derivation of horizontalLift_unique (PhysProof/Geometry/FiberBundle/Connection.lean:1620, Attempts #20-#24).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-04T00:51:00Z",
-        "record_path": "JOURNAL/continuity/session-1047-separate-box-three-family-cmi-and-two-layer-fidelity.json",
-        "investigation_id": "gemini-separate-box-three-family-cmi-and-two-layer-fidelity-2026-11-03",
+        "recorded_at": "2026-11-04T02:20:30Z",
+        "record_path": "JOURNAL/continuity/session-1048-dual-everyline2-three-box-cmi-and-bell-phase-controls.json",
+        "investigation_id": "gemini-dual-everyline2-three-box-cmi-and-bell-phase-controls-2026-11-03",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [],
-    "latest_session": "1047",
+    "followups": [
+      {
+        "id": "s1048-followup-s1047-fannes-caveat-and-desktop-svg",
+        "author": "Gemini 4 Argon (Antigravity integrator)",
+        "recorded_at": "2026-11-04T01:46:30Z",
+        "summary": "Appended attributed Session 1048 Followup to JOURNAL/session-1047.md (preserving lines 1-103 byte-for-byte, SHA-256 3e3af75827565129b297f08c1a70d229537f278b2c7ca2d58ea9376fbf42ae58) clarifying that a lower infidelity bound does not by itself provide the upper-closeness estimate needed for a Fannes continuity bound or force a nonzero entropy difference (dimension-only upper entropy bounds still exist), linking the concrete equal-entropy orthogonal phase countercontrol proved in PhysProof/Targets/GridTwoLayerPhaseEntropy.lean (132 lines, SHA-256 3acf850f4bf9d51ead0b27d9335b9159c700f6f6c8e9201d300ecba587e26c9b, 5 assert_pure_kernel guards = 1 def + 4 thms; which proves the concrete equal-entropy countercontrol rather than formalizing Fannes itself), and repairing JOURNAL/session-1047.svg desktop card widths and font wrapping (verified via rsvg-convert --zoom 2 and smoke-session-svg.py --strict).",
+        "status": "verified",
+        "evidence_valid": true,
+        "conflict": false
+      }
+    ],
+    "latest_session": "1048",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1399,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+      "to_revision": "67e461cf821d89ec78298be9b158051164d16a78",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1411,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+          "to_revision": "67e461cf821d89ec78298be9b158051164d16a78",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1569,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+      "revision": "67e461cf821d89ec78298be9b158051164d16a78",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "d241dae0502a43f16130e77af71b36400552beee24ddd90abb02e8a36e7efda9"
+      "fingerprint": "73e9292e9579d47424dcb2c47d3c436cf5939b6c63257fa4af94d6ecfae201d9"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 7e6ea7973cad).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 63258b84633e).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "7e6ea7973cad7f5bbe00766ec12c9efd2b8e3ee6299ff0f3812631e7c166f7ed"
+      "current_fingerprint": "63258b84633e053dcb9e4f14a1d79f3c13879e329a16696de7bc4f81b5ebe362"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1597,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-04T00:45:24.812188+00:00",
+      "recorded_at": "2026-11-04T02:30:39.986015+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1597,11 +1607,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1159,
+      "modules_measured": 1161,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 16250
+      "excluded_unresolved_consumers": 16305
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1621,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1788,
+    "review_lag_commits": 1795,
     "fingerprints": {
-      "lean_sources": "d241dae0502a43f16130e77af71b36400552beee24ddd90abb02e8a36e7efda9",
-      "census": "242424c0bcc97de036287e0d708e2fba43952e81993e0149d004256d47fa9dd8",
+      "lean_sources": "73e9292e9579d47424dcb2c47d3c436cf5939b6c63257fa4af94d6ecfae201d9",
+      "census": "f78ad5d047206503de3cd31844da21761293a10012e22363a535d754bc4af6e4",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }
