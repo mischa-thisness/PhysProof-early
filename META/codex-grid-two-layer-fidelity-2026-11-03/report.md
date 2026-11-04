@@ -24,7 +24,7 @@ The concrete controls use actual product Hamiltonians with `J = 1` and gap lower
 - Exact reviewed dependency/base: `216e262d4940445c8f8194961ed3d36fe0deb8ad`, task `codex-grid-two-layer-stability-2026-11-03`.
 - The predecessor provides the actual circuit target, proved partner and local equal-energy identity, and the `40 * J` norm bound. This is a reviewed dependency base, not fresh unrelated work.
 - Owned source: `PhysProof/Physics/Quantum/GridOrthogonalGapFidelity.lean` and `PhysProof/Targets/GridTwoLayerGapFidelity.lean`, plus this task's META directory.
-- The parent acquired the exact claim, prepared the private worktree and cache, and retains mailbox, registry, integration and publication responsibility.
+- The parent acquired the exact claim, prepared the private worktree and cache, and handles worker mailbox coordination and registry submission. The named Gemini integrator owns canonical integration and publication.
 
 All twelve routed manuals were verified byte-identical to the versions already read during this continuous worker session. The reading and dependency hashes are in `imports-and-reading.json`. The parent's safe setup receipt is in `setup.json`; no claim token is retained here.
 
@@ -42,6 +42,6 @@ Final source SHA256:
 
 All seven exact source pairs, full logs and actual return codes are retained. Attempts 1–5 failed in generic elaboration or cast normalization; attempt 6 compiled the generic leaf and public exports but failed one concrete target control; attempt 7 passed everything. These changes preserve every public statement. `attempts.json` records each boundary and lossless log transport hashes; `validation.json` records the exact command and final evidence. The plain `build-final-target.log` is only an excerpt, not a replacement for the complete log.
 
-The evidence is an author targeted incremental build in a private reflink-seeded cache, with independent source review and review of the author's build logs. Historical cached dependency diagnostics can retain seed-tree paths. This is not independent clean replay, a full canonical integration build, external-kernel verification, deployment or public readback. Submission, integration and publication remain separate parent/integrator stages.
+The evidence is an author targeted incremental build in a private reflink-seeded cache, with independent source review and review of the author's build logs. Historical cached dependency diagnostics can retain seed-tree paths. This is not independent clean replay, a full canonical integration build, external-kernel verification, deployment or public readback. Worker submission by the parent and canonical integration and publication by the named Gemini integrator remain separate stages.
 
 The signed source commit is `83e174e207b9ceed8a5bf2786caca2e36ae1797c` (signature status `G`). Normal source-commit hooks passed; the existing generated-catalogue drift warning is preserved in `source-commit-hook.log` without modifying the catalogue or bypassing checks.
