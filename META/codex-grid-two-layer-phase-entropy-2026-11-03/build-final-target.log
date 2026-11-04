@@ -1,0 +1,16 @@
+Target-only excerpt from exact build-attempt-2.log; dependency replay output and long compiler invocation omitted. Full original bytes retained separately.
+
+ℹ [18353/18354] Built PhysProof.Targets.GridTwoLayerPhaseEntropy (3.0s)
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:45:0: PhysProof.GridAreaLaw.twoLayerPhaseGate : LocalGate 4 2
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:84:0: PhysProof.GridAreaLaw.twoLayerPhaseGate_apply (Ω : State 4 2) (x : Configuration 4 2) :
+  (twoLayerPhaseGate.apply Ω).ofLp x = (if x (0, 0) = 0 then 1 else -1) * Ω.ofLp x
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:85:0: PhysProof.GridAreaLaw.twoLayerPhaseGate_prepares : twoLayerPhaseGate.apply twoLayerOutput = twoLayerPhasePartner
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:86:0: PhysProof.GridAreaLaw.twoLayerPhasePartner_entropy (A : Finset (Vertex 4)) :
+  vonNeumannEntropy twoLayerPhasePartner A = vonNeumannEntropy twoLayerOutput A
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:87:0: PhysProof.GridAreaLaw.twoLayerPhasePartner_cut_entropy :
+  vonNeumannEntropy twoLayerPhasePartner swapBoundaryCut = 8 * Real.log 2
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:128:0: 'PhysProof.GridAreaLaw.twoLayerPhaseGate_prepares' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:129:0: 'PhysProof.GridAreaLaw.twoLayerPhasePartner_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridTwoLayerPhaseEntropy.lean:130:0: 'PhysProof.GridAreaLaw.twoLayerPhasePartner_cut_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18354/18354] Ran PhysProof.Targets.GridTwoLayerPhaseEntropy:irArts
+Build completed successfully (18354 jobs).
