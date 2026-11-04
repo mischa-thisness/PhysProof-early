@@ -1,0 +1,64 @@
+{
+  "initial_snapshot": "source-attempt-1.lean.txt",
+  "final_snapshot": "source-attempt-4.lean.txt",
+  "public_headers_byte_identical": true,
+  "definitions": 4,
+  "theorems": 7,
+  "exports": [
+    {
+      "kind": "def",
+      "name": "threeBoxGHZActive",
+      "header": ": Finset (Vertex 3)"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxGHZFlipped",
+      "header": ": Configuration 3 2"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxGHZState",
+      "header": ": State 3 2"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxGHZState_norm",
+      "header": ": \u2016threeBoxGHZState\u2016 = 1"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxGHZEmbedding",
+      "header": "(A : Finset (Vertex 3)) :\n    Matrix (RegionConfiguration 2 A) (Fin 2) \u2102"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxGHZEmbedding_isometry",
+      "header": "(A : Finset (Vertex 3))\n    (hA : (A \u2229 threeBoxGHZActive).Nonempty) :\n    (threeBoxGHZEmbedding A)\u1d34 * threeBoxGHZEmbedding A = 1"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxGHZ_reduced",
+      "header": "(A : Finset (Vertex 3))\n    (hA : (A \u2229 threeBoxGHZActive).Nonempty)\n    (hAc : (A\u1d9c \u2229 threeBoxGHZActive).Nonempty) :\n    reducedMState threeBoxGHZState threeBoxGHZState_norm A =\n      embedState (threeBoxGHZEmbedding A) (threeBoxGHZEmbedding_isometry A hA)\n        (MState.uniform : MState (Fin 2))"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxGHZ_entropy_of_split",
+      "header": "(A : Finset (Vertex 3))\n    (hA : (A \u2229 threeBoxGHZActive).Nonempty)\n    (hAc : (A\u1d9c \u2229 threeBoxGHZActive).Nonempty) :\n    vonNeumannEntropy threeBoxGHZState A = Real.log 2"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxGHZ_entropies",
+      "header": ":\n    vonNeumannEntropy threeBoxGHZState threeBoxBellF = Real.log 2 \u2227\n    vonNeumannEntropy threeBoxGHZState threeBoxBellG = Real.log 2 \u2227\n    vonNeumannEntropy threeBoxGHZState threeBoxBellH = Real.log 2 \u2227\n    vonNeumannEntropy threeBoxGHZState (threeBoxBellF \u222a threeBoxBellG) = Real.log 2 \u2227\n    vonNeumannEntropy threeBoxGHZState (threeBoxBellF \u222a threeBoxBellH) = Real.log 2 \u2227\n    vonNeumannEntropy threeBoxGHZState (threeBoxBellG \u222a threeBoxBellH) = Real.log 2 \u2227\n    vonNeumannEntropy threeBoxGHZState (threeBoxBellF \u222a threeBoxBellG \u222a threeBoxBellH) =\n      Real.log 2"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxGHZ_tripartiteInformation",
+      "header": ":\n    tripartiteInformation threeBoxGHZState threeBoxBellF threeBoxBellG threeBoxBellH =\n      Real.log 2"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxGHZ_tripartiteInformation_pos",
+      "header": ":\n    0 < tripartiteInformation threeBoxGHZState threeBoxBellF threeBoxBellG threeBoxBellH"
+    }
+  ]
+}
