@@ -1,0 +1,16 @@
+{
+  "public_headers": {
+    "threeBoxClusterLogicalState": "def threeBoxClusterLogicalState (\u03c8 : Ket (Fin 2)) : State 3 2 ",
+    "threeBoxClusterLogicalState_norm": "theorem threeBoxClusterLogicalState_norm (\u03c8 : Ket (Fin 2)) :\n    \u2016threeBoxClusterLogicalState \u03c8\u2016 = 1 ",
+    "threeBoxClusterDecoder": "def threeBoxClusterDecoder :\n    CPTPMap (RegionConfiguration 2 ({(1, 2), (1, 1), (0, 1)} : Finset (Vertex 3)))\n      (Fin 2) ",
+    "threeBoxClusterDecoder_recovers": "theorem threeBoxClusterDecoder_recovers (\u03c8 : Ket (Fin 2)) :\n    threeBoxClusterDecoder\n      (reducedMState (threeBoxClusterLogicalState \u03c8) (threeBoxClusterLogicalState_norm \u03c8)\n        ({(1, 2), (1, 1), (0, 1)} : Finset (Vertex 3))) = MState.pure \u03c8 "
+  },
+  "control_headers": [
+    "example : threeBoxClusterLogicalState (Ket.basis 0) = threeBoxClusterCoherentPlus \u2227\n    threeBoxClusterLogicalState (Ket.basis 1) = threeBoxClusterCoherentMinus \u2227\n    \u2200 i : Fin 2, threeBoxClusterDecoder\n      (reducedMState (threeBoxClusterLogicalState (Ket.basis i))\n        (threeBoxClusterLogicalState_norm (Ket.basis i)) S) = MState.pure (Ket.basis i) ",
+    "example : threeBoxClusterDecoder\n    (reducedMState (threeBoxClusterLogicalState (phaseKet Complex.I (by simp)))\n      (threeBoxClusterLogicalState_norm _) S) = MState.pure (phaseKet Complex.I (by simp)) ",
+    "example :\n    threeBoxClusterLogicalState (phaseKet 1 (by simp)) = threeBoxClusterState \u2227\n    threeBoxClusterLogicalState (phaseKet (-1) (by simp)) = threeBoxClusterPartner \u2227\n    threeBoxClusterDecoder (reducedMState threeBoxClusterState threeBoxClusterState_norm S) =\n      MState.pure (phaseKet 1 (by simp)) \u2227\n    threeBoxClusterDecoder (reducedMState threeBoxClusterPartner\n      threeBoxClusterPartner_norm_orthogonal.1 S) = MState.pure (phaseKet (-1) (by simp)) ",
+    "example (\u03c8 : Ket (Fin 2)) :\n    CPTPMap.ofUnitary decodingUnitary\n      (CPTPMap.ofEquiv tripleCoords\n        (reducedMState (threeBoxClusterLogicalState \u03c8) (threeBoxClusterLogicalState_norm \u03c8) S)) =\n      (MState.pure \u03c8).prod\n        ((MState.pure (Ket.basis 0)).prod (MState.uniform : MState (Fin 2))) "
+  ],
+  "all_attempts_exact": true,
+  "public_body_note": "LogicalState_norm removes unused simp arguments; recovery body has parser/line-wrap repair. Public definitions are unchanged; proof-body byte identity is not claimed."
+}

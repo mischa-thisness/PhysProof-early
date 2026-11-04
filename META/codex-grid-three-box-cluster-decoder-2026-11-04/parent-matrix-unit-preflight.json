@@ -1,0 +1,81 @@
+{
+  "at": "2026-11-04T12:01:55.709510+00:00",
+  "grade": "Exact rational finite-algebra preflight, not Lean theorem or channel API verification",
+  "source_pinned": "CoherentPair plus/minus branch expansions previously fully source-reviewed",
+  "unitary_basis_action": "U|f,g,h> = (-1)^(f*h) |f,g xor f,h>",
+  "full_eight_basis_permutation": true,
+  "signed_involution": true,
+  "encoded_basis": "|a> maps to sum_h (-1)^(a*h)|a,a,h,h>/sqrt2, spectators zero",
+  "reduction": "Trace K and spectator sites, apply U on FGH, trace GH",
+  "all_four_matrix_units": [
+    {
+      "encoded_matrix_unit": [
+        0,
+        0
+      ],
+      "decoded_matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "encoded_matrix_unit": [
+        0,
+        1
+      ],
+      "decoded_matrix": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "encoded_matrix_unit": [
+        1,
+        0
+      ],
+      "decoded_matrix": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "encoded_matrix_unit": [
+        1,
+        1
+      ],
+      "decoded_matrix": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "exact": true
+    }
+  ],
+  "conclusion": "Exact algebra predicts logical identity including off-diagonal complex coherence; formal source must still earn all norm, reindex, channel and grid bridges."
+}

@@ -1,0 +1,89 @@
+{
+  "reviewer": "Codex loop_review",
+  "reviewed_utc": "2026-11-04T12:17:50.141938+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-decoder-2026-11-04",
+  "source": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+  "source_sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+  "source_lines": 337,
+  "final_snapshot_exact": true,
+  "verdict": "PASS",
+  "actionable_findings": [],
+  "scope": "Actual fixed FGH CPTP decoder recovers every normalized logical Ket in the actual coherent plus/minus encoding; no mixed input, reference-system, arbitrary-region, circuit-depth or arbitrary-code theorem claimed.",
+  "source_review": [
+    "Read complete 337-line final source and all four adjacent attempt deltas.",
+    "Actual F/G/H coordinate equivalence and K-indexed exterior isometry derive the actual marginal coefficient Gram.",
+    "Controlled X_G tensor Z_H conditioned on F removes the encoded sign and resets G, preserving arbitrary complex logical off-diagonal coefficients.",
+    "Actual CPTP constructors ofEquiv/ofUnitary/traceRight were checked for orientation; output is pure logical Ket tensor pure zero tensor uniform qubit before tracing GH.",
+    "Four substantive controls include basis encodings, nonreal relative phase, original cluster/partner as logical plus/minus, and pre-trace factorization."
+  ],
+  "preservation": {
+    "four_public_headers_equal_modulo_whitespace": true,
+    "four_control_headers_equal_modulo_whitespace": true,
+    "public_proof_changes": "Normalization simp cleanup and recovery proof line wrapping; no claim of byte-identical public bodies.",
+    "no_new_assumptions_or_source_budget_overrides": true
+  },
+  "pins": {
+    "manuals_revalidated": 12,
+    "dependencies_toolchain_revalidated": 16,
+    "protected_inputs_revalidated": 3,
+    "mismatches": [],
+    "manual_reading_basis": "Prior full reads during continuous session, revalidated here; no fresh full-reread or independently available transcript-verification claim."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "eef406b86691d219e4583b70ca87424329a55cd238e5afae640f34fee39c1f0a",
+      "raw_sha256": "9324b8970b92192e035d5f6ebfc127600c2db4465c8d24741e4e50b831532690",
+      "raw_bytes": 2366124,
+      "exit_code": 1
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "1c76db7ffa11428681320fe66ccbf3f17941d18ff91fba54ea2dc94c6d19ccf1",
+      "raw_sha256": "77131f0c1340730d7ce7328b2176b6dfc48fcc4b847fd7b2b4d20095b6a9a0d5",
+      "raw_bytes": 2359036,
+      "exit_code": 1
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "8792eb83532b40d2907c0c9a5b08ddaf6d477b7b53ad9bd256fa4415c9c42920",
+      "raw_sha256": "2372af05e7ed14fb8d44209c34601c0a978e441bf3cc6bb530d68ebb7c7f2014",
+      "raw_bytes": 2365091,
+      "exit_code": 1
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "8b18d3ae22f1b9d169878c8adc6488920701ef8f8bf0d610b29e6871d644ee7f",
+      "raw_sha256": "c0351dabfadc4778e74ccc90ffed48c13d42d16a97ce8df978420b2e47a6bcef",
+      "raw_bytes": 2362300,
+      "exit_code": 1
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "raw_sha256": "a994f592036af6d18df9f9b9f916d29039a5cc6f9d275b898b63b4949facbf64",
+      "raw_bytes": 2354127,
+      "exit_code": 0
+    }
+  ],
+  "final_build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Targets.GridThreeBoxClusterDecoder"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-decoder-2026-11-04",
+    "receipt": "META/codex-grid-three-box-cluster-decoder-2026-11-04/attempt-5.json",
+    "actual_exit": 0,
+    "jobs": 18414,
+    "own_compile_seconds": 8.5,
+    "checks": 4,
+    "guards": 4,
+    "explicit_standard_trio_reports": 4,
+    "own_diagnostics": [],
+    "dependency_warnings_retained": true,
+    "environment": "Explicit codex worker identity, task investigation ID, LAKE_NO_EMIT=1, session unset as recorded in runner and receipt."
+  },
+  "evidence_grade": "Independent complete source/delta review plus observed author targeted incremental build. No reviewer build, independent clean replay, external-kernel replay, integration or publication certification.",
+  "review_actions": "Read-only worker-tree inspection; only this private receipt written."
+}
