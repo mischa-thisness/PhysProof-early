@@ -1,0 +1,57 @@
+Target-only excerpt from exact final raw log; dependency output and long compiler invocation omitted. Full bytes retained separately.
+
+ℹ [18377/18378] Built PhysProof.Targets.GridThreeBoxBellControls (6.8s)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:169:0: PhysProof.GridAreaLaw.threeBoxBellBox1 : Finset (Vertex 3)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:170:0: PhysProof.GridAreaLaw.threeBoxBellBox2 : Finset (Vertex 3)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:171:0: PhysProof.GridAreaLaw.threeBoxBellBox3 : Finset (Vertex 3)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:172:0: PhysProof.GridAreaLaw.threeBoxBellF : Finset (Vertex 3)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:173:0: PhysProof.GridAreaLaw.threeBoxBellG : Finset (Vertex 3)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:174:0: PhysProof.GridAreaLaw.threeBoxBellH : Finset (Vertex 3)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:175:0: PhysProof.GridAreaLaw.threeBoxBellK : Finset (Vertex 3)
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:176:0: PhysProof.GridAreaLaw.threeBoxBellState : State 3 2
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:177:0: PhysProof.GridAreaLaw.threeBoxBell_boxes :
+  (∀ B ∈ [threeBoxBellBox1, threeBoxBellBox2, threeBoxBellBox3],
+      (∀ (i : Fin 3), (i, 2) ∉ B) ∧ ∀ (j : Fin 3), (2, j) ∉ B) ∧
+    List.Pairwise (fun B C ↦ B ≠ C) [threeBoxBellBox1, threeBoxBellBox2, threeBoxBellBox3] ∧
+      threeBoxBellBox2 ⊆ threeBoxBellBox1 ∧
+        threeBoxBellBox3 ⊆ threeBoxBellBox1 ∧
+          threeBoxBellFᶜ = threeBoxBellBox1 ∧ threeBoxBellG = threeBoxBellBox2 ∧ threeBoxBellH = threeBoxBellBox3
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:178:0: PhysProof.GridAreaLaw.threeBoxBell_partition :
+  List.Pairwise Disjoint [threeBoxBellF, threeBoxBellG, threeBoxBellH, threeBoxBellK] ∧
+    (∀ A ∈ [threeBoxBellF, threeBoxBellG, threeBoxBellH, threeBoxBellK], A.Nonempty) ∧
+      threeBoxBellF ∪ (threeBoxBellG ∪ threeBoxBellH) ∪ threeBoxBellK = Finset.univ ∧
+        threeBoxBellK = {(0, 0), (1, 0)} ∧
+          (∀ (i : Fin 3), ∃ j, (i, j) ∈ threeBoxBellF) ∧
+            (∀ (j : Fin 3), ∃ i, (i, j) ∈ threeBoxBellF) ∧
+              threeBoxBellF.card = 5 ∧ threeBoxBellG.card = 1 ∧ threeBoxBellH.card = 1 ∧ threeBoxBellK.card = 2
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:179:0: PhysProof.GridAreaLaw.threeBoxBellState_norm : ‖threeBoxBellState‖ = 1
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:180:0: PhysProof.GridAreaLaw.threeBoxBell_entropies :
+  vonNeumannEntropy threeBoxBellState threeBoxBellF = 2 * Real.log 2 ∧
+    vonNeumannEntropy threeBoxBellState threeBoxBellG = Real.log 2 ∧
+      vonNeumannEntropy threeBoxBellState threeBoxBellH = Real.log 2 ∧
+        vonNeumannEntropy threeBoxBellState threeBoxBellK = 0 ∧
+          vonNeumannEntropy threeBoxBellState (threeBoxBellG ∪ threeBoxBellH) = 2 * Real.log 2 ∧
+            vonNeumannEntropy threeBoxBellState (threeBoxBellF ∪ (threeBoxBellG ∪ threeBoxBellH)) = 0 ∧
+              vonNeumannEntropy threeBoxBellState (threeBoxBellF ∪ threeBoxBellG) = Real.log 2 ∧
+                vonNeumannEntropy threeBoxBellState (threeBoxBellF ∪ threeBoxBellH) = Real.log 2
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:181:0: PhysProof.GridAreaLaw.threeBoxBell_mutualInformation :
+  mutualInformation threeBoxBellState threeBoxBellF (threeBoxBellG ∪ threeBoxBellH) = 4 * Real.log 2
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:182:0: PhysProof.GridAreaLaw.threeBoxBell_conditionalMutualInformation :
+  conditionalMutualInformation threeBoxBellState threeBoxBellF (threeBoxBellG ∪ threeBoxBellH) threeBoxBellK =
+    4 * Real.log 2
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:183:0: PhysProof.GridAreaLaw.threeBoxBell_each_family_information :
+  mutualInformation threeBoxBellState threeBoxBellF threeBoxBellG = 2 * Real.log 2 ∧
+    mutualInformation threeBoxBellState threeBoxBellF threeBoxBellH = 2 * Real.log 2
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:184:0: PhysProof.GridAreaLaw.threeBoxBell_information_pos :
+  0 < mutualInformation threeBoxBellState threeBoxBellF (threeBoxBellG ∪ threeBoxBellH) ∧
+    0 < conditionalMutualInformation threeBoxBellState threeBoxBellF (threeBoxBellG ∪ threeBoxBellH) threeBoxBellK ∧
+      0 < mutualInformation threeBoxBellState threeBoxBellF threeBoxBellG ∧
+        0 < mutualInformation threeBoxBellState threeBoxBellF threeBoxBellH
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:201:0: 'PhysProof.GridAreaLaw.threeBoxBell_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:202:0: 'PhysProof.GridAreaLaw.threeBoxBell_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:203:0: 'PhysProof.GridAreaLaw.threeBoxBell_mutualInformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxBellControls.lean:204:0: 'PhysProof.GridAreaLaw.threeBoxBell_conditionalMutualInformation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18378/18378] Ran PhysProof.Targets.GridThreeBoxBellControls:irArts
+Build completed successfully (18378 jobs).

@@ -1,0 +1,129 @@
+{
+  "task": "codex-grid-three-box-bell-controls-2026-11-03",
+  "base": "2f1985effb244c5ec9ae427a07fd288c6e9fda8e",
+  "branch": "codex/grid-three-box-bell-controls-2026-11-03",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-bell-controls-2026-11-03",
+  "owned_paths": [
+    "PhysProof/Targets/GridThreeBoxBellControls.lean",
+    "META/codex-grid-three-box-bell-controls-2026-11-03/"
+  ],
+  "source": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+  "source_sha256": "4d5a648f3c84ca76bb3f9db382b51066e2064d0c9df5944c5d0d71f36c53464b",
+  "exports": [
+    {
+      "kind": "def",
+      "name": "threeBoxBellBox1"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxBellBox2"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxBellBox3"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxBellF"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxBellG"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxBellH"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxBellK"
+    },
+    {
+      "kind": "def",
+      "name": "threeBoxBellState"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBell_boxes"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBell_partition"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBellState_norm"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBell_entropies"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBell_mutualInformation"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBell_conditionalMutualInformation"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBell_each_family_information"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxBell_information_pos"
+    }
+  ],
+  "guards": [
+    "threeBoxBellBox1",
+    "threeBoxBellBox2",
+    "threeBoxBellBox3",
+    "threeBoxBellF",
+    "threeBoxBellG",
+    "threeBoxBellH",
+    "threeBoxBellK",
+    "threeBoxBellState",
+    "threeBoxBell_boxes",
+    "threeBoxBell_partition",
+    "threeBoxBellState_norm",
+    "threeBoxBell_entropies",
+    "threeBoxBell_mutualInformation",
+    "threeBoxBell_conditionalMutualInformation",
+    "threeBoxBell_each_family_information",
+    "threeBoxBell_information_pos"
+  ],
+  "public_definition_count": 8,
+  "public_theorem_count": 8,
+  "printed_axioms": [
+    "threeBoxBell_partition",
+    "threeBoxBell_entropies",
+    "threeBoxBell_mutualInformation",
+    "threeBoxBell_conditionalMutualInformation"
+  ],
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final_attempt": 3,
+  "final_jobs": 18378,
+  "final_leaf_seconds": 6.8,
+  "attempt_outcomes": {
+    "1": "FAILED: two bundled finite-decide recursion-depth failures and positivity invoked on a conjunction; dependent guards rejected sorryAx.",
+    "2": "FAILED: remaining empty-list membership branches and positivity tactic sequencing; dependent guards rejected sorryAx.",
+    "3": "PASS: all exports and controls; zero own warnings/errors."
+  },
+  "source_budget_overrides": false,
+  "project_maxHeartbeats": 500000,
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lakefile_sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "evidence_grade": "Author targeted incremental private-cache wrapper build plus independent source review and observed author logs. Not independent clean/external replay, canonical integration, publication, or compilation of Gemini new three-box bound signatures.",
+  "source_commit": "9b07cd8eafdae26b16be45f4b05c766052f49a0e",
+  "source_commit_signature_status": "G",
+  "log_manifest": "log-manifest.json",
+  "review_receipts": "reviews.json",
+  "statement_preservation": "statement-preservation.json",
+  "source_commit_hook_note": "Normal hooks and signing passed. The sorry catalogue guard warned about a fresh-scan difference and explicitly left the working catalogue unchanged; no hook bypass or catalogue regeneration."
+}
