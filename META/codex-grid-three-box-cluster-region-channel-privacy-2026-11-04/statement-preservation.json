@@ -1,0 +1,60 @@
+{
+  "initial_source_sha256": "11f937fb51ea6259fb41a76c39fcb50d6d8d2cec4550d7701bdaf38ed932786d",
+  "final_source_sha256": "e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166",
+  "public": [
+    {
+      "name": "threeBoxClusterRegionNoise_replacement_iff",
+      "kind": "theorem",
+      "initial_header_sha256": "bb9d5c398fc7770351e92565ac7e4c4cba12422053a0576b1237950469f555a0",
+      "final_header_sha256": "bb9d5c398fc7770351e92565ac7e4c4cba12422053a0576b1237950469f555a0",
+      "header_byte_identical": true,
+      "complete_declaration_all_attempts_byte_identical": true,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    },
+    {
+      "name": "threeBoxClusterCoherentRegionReadout_channel",
+      "kind": "theorem",
+      "initial_header_sha256": "2f2ca734fba0636830ea008a11454258a7c8e15fe22c1da13a27ef0ad1b531ca",
+      "final_header_sha256": "2f2ca734fba0636830ea008a11454258a7c8e15fe22c1da13a27ef0ad1b531ca",
+      "header_byte_identical": true,
+      "complete_declaration_all_attempts_byte_identical": true,
+      "check_present": true,
+      "guard_present": true,
+      "explicit_axiom_report_present": true
+    }
+  ],
+  "controls": [
+    {
+      "number": 1,
+      "header_byte_identical": true,
+      "header_whitespace_normalized_equal": true,
+      "initial_header_sha256": "29d9d5ebe13d852b418892a1e33bed660757f6981301acb3368f9baa6598bff3",
+      "final_header_sha256": "29d9d5ebe13d852b418892a1e33bed660757f6981301acb3368f9baa6598bff3"
+    },
+    {
+      "number": 2,
+      "header_byte_identical": true,
+      "header_whitespace_normalized_equal": true,
+      "initial_header_sha256": "8faef4daae8dd4bd5e8fb3a6326b6bc5a09fb3bc0cb6f77a1492731996b1439f",
+      "final_header_sha256": "8faef4daae8dd4bd5e8fb3a6326b6bc5a09fb3bc0cb6f77a1492731996b1439f"
+    },
+    {
+      "number": 3,
+      "header_byte_identical": true,
+      "header_whitespace_normalized_equal": true,
+      "initial_header_sha256": "b926a46d06f1b1ab974421ede5408b9274e55e9707758fed5e1c26ad97051b15",
+      "final_header_sha256": "b926a46d06f1b1ab974421ede5408b9274e55e9707758fed5e1c26ad97051b15"
+    },
+    {
+      "number": 4,
+      "header_byte_identical": false,
+      "header_whitespace_normalized_equal": true,
+      "initial_header_sha256": "82c2c6d11c9680b6bfca4ecd5ff947c73276242653cf888c27205697b958068b",
+      "final_header_sha256": "53c9ed9fcddcfe50c55ab7ccc90bf77f8646c9874d545cb0f2b76c9f40f51d9a"
+    }
+  ],
+  "parser": "Balanced parentheses/brackets/braces; final top-level := by delimiter, not nested named arguments or a let-value :=.",
+  "delta": "Explicit diagonal-index cases; private unused-simp cleanup; explicit FGH composition associativity; complex determinant normalization; final unused tactic removal and one control-header whitespace wrap. All public declarations including proofs remain exact."
+}
