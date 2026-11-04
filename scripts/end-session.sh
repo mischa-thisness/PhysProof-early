@@ -757,33 +757,87 @@ if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
 fi
 
 # ── Effort Protocol gate (session 248+) ──────────────────────────────
-# Blocks `make end` if any target was touched this session without an
-# attempt_history entry. Override with EFFORT_AUDIT_SKIP=1 for emergencies.
+# Preserve the strict audit's verdict (unlogged targets, RED progression,
+# or audit errors). Report its actual causes, including when overridden.
+# Override with EFFORT_AUDIT_SKIP=1 for emergencies.
 # See docs/EFFORT-PROTOCOL.md.
 SESSION_NUM_FOR_AUDIT="$CURRENT_SID"
 if [ -n "$SESSION_NUM_FOR_AUDIT" ]; then
     # Separate assignment from exit-code capture: under `set -e`, we need
     # the `&& / ||` construct so a non-zero audit exit doesn't abort the script.
     AUDIT_EXIT=0
-    AUDIT_OUT=$(python3 scripts/effort-session-audit.py --session "$SESSION_NUM_FOR_AUDIT" --strict 2>&1) || AUDIT_EXIT=$?
+    AUDIT_OUT=$(python3 scripts/effort-session-audit.py --session "$SESSION_NUM_FOR_AUDIT" --strict --json 2>&1) || AUDIT_EXIT=$?
+    if [ "$AUDIT_EXIT" -ne 0 ]; then
+        # Format the SAME result that supplied the exit code; a second audit
+        # could observe changed inputs. These labels never decide the gate.
+        # Keep report text out of event labels and never evaluate it as code.
+        AUDIT_FORMATTED=$(python3 -B -c '
+import contextlib
+import io
+import json
+import runpy
+import sys
+
+raw = sys.stdin.read()
+causes = []
+display = raw
+try:
+    result = json.loads(raw)
+    if not isinstance(result, dict):
+        raise ValueError("report is not an object")
+    unlogged = result["unlogged_targets"]
+    rr = result["red_rot"]
+    if (not isinstance(unlogged, list) or not isinstance(rr, dict)
+            or type(rr.get("violation")) is not bool
+            or not (rr.get("error") is None or isinstance(rr["error"], str))):
+        raise ValueError("invalid cause fields")
+    if unlogged:
+        causes.append("unlogged targets")
+    if rr["violation"]:
+        causes.append("RED progression failure")
+    if rr.get("error"):
+        causes.append("RED audit error")
+    if result.get("error") or not causes:
+        causes.append("audit execution/report error")
+    # Reuse the unchanged human renderer, without calling audit() again.
+    # A broken renderer falls back to the raw report, not a clean verdict.
+    try:
+        rendered = io.StringIO()
+        with contextlib.redirect_stdout(rendered):
+            sys.path.insert(0, "scripts")
+            module = runpy.run_path("scripts/effort-session-audit.py")
+            module["print_report"](result)
+        display = rendered.getvalue()
+    except Exception:
+        causes.append("audit report rendering error")
+except (ValueError, KeyError, TypeError):
+    causes = ["audit execution/report error"]
+print("; ".join(causes))
+print(display, end="")
+' <<< "$AUDIT_OUT" 2>/dev/null) || AUDIT_FORMATTED=$'audit execution/report error\n'"$AUDIT_OUT"
+        AUDIT_REASON="${AUDIT_FORMATTED%%$'\n'*} (exit $AUDIT_EXIT)"
+        AUDIT_OUT="${AUDIT_FORMATTED#*$'\n'}"
+    fi
     if [ "$AUDIT_EXIT" -eq 0 ]; then
         SUMMARY=$(python3 scripts/effort-session-audit.py --session "$SESSION_NUM_FOR_AUDIT" --summary 2>/dev/null || echo 'skipped')
         echo "  Effort audit: $SUMMARY"
     elif [ "${EFFORT_AUDIT_SKIP:-0}" = "1" ]; then
-        echo "  Effort audit: !! OVERRIDDEN via EFFORT_AUDIT_SKIP=1"
-        echo "$AUDIT_OUT" | head -20 | sed 's/^/     /'
-        bash scripts/emit.sh note "effort_audit_skip" "session $SESSION_NUM_FOR_AUDIT: make end ran with EFFORT_AUDIT_SKIP=1 (touched-but-unlogged targets)" 2>/dev/null || true
+        echo "  Effort audit: !! OVERRIDDEN via EFFORT_AUDIT_SKIP=1 — $AUDIT_REASON"
+        # Consume all input even though the preview is bounded, avoiding a
+        # producer SIGPIPE under pipefail for large reports.
+        printf '%s\n' "$AUDIT_OUT" | sed -n '1,20{s/^/     /;p;}'
+        bash scripts/emit.sh note "effort_audit_skip" "session $SESSION_NUM_FOR_AUDIT: make end ran with EFFORT_AUDIT_SKIP=1 ($AUDIT_REASON)" 2>/dev/null || true
     else
         echo ""
-        echo "  !! EFFORT AUDIT FAILED — targets touched without logged attempts"
+        echo "  !! EFFORT AUDIT FAILED — $AUDIT_REASON"
         echo ""
-        echo "$AUDIT_OUT" | sed 's/^/     /'
+        printf '%s\n' "$AUDIT_OUT" | sed 's/^/     /'
         echo ""
-        echo "     To fix: log the missing attempts via scripts/attempt-log.py (see above)"
+        echo "     Resolve the reported audit failure(s) above before retrying."
         echo "     To override (use sparingly): EFFORT_AUDIT_SKIP=1 make end MSG=\"$MSG\""
         echo "     Full protocol: docs/EFFORT-PROTOCOL.md"
         echo ""
-        bash scripts/emit.sh pipeline_step "effort_audit_fail" "session $SESSION_NUM_FOR_AUDIT: make end blocked — touched-but-unlogged targets" 2>/dev/null || true
+        bash scripts/emit.sh pipeline_step "effort_audit_fail" "session $SESSION_NUM_FOR_AUDIT: make end blocked — $AUDIT_REASON" 2>/dev/null || true
         exit 1
     fi
 fi
