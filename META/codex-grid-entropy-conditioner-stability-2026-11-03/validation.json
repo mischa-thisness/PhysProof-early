@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "task": "codex-grid-entropy-conditioner-stability-2026-11-03",
+  "base": "45ce18eebe46d6836b478ab3f62d9269bee6d2cb",
+  "source": "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean",
+  "source_sha256": "b711f51dc1951bf60a96701b595111ecf5b5388d48cf751b48012d2c1a14ac01",
+  "public_exports": [
+    "PhysProof.GridQuantumState.abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton",
+    "PhysProof.GridQuantumState.abs_vonNeumannEntropy_cmi_conditioner_sub_le_card"
+  ],
+  "public_theorems": 2,
+  "public_definitions": 0,
+  "guards": 2,
+  "checks": 2,
+  "axiom_reports": 2,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inline_controls": 5,
+  "attempt_exits": [
+    1,
+    0
+  ],
+  "final_attempt": 2,
+  "final_raw_log_sha256": "0e098919b657c2decb8e24b9450b8304cd2304870775d4e8ec87121726eb9f13",
+  "jobs": 18348,
+  "own_leaf_seconds": 3.6,
+  "final_own_diagnostics": [],
+  "budget_overrides": false,
+  "new_admissions": false,
+  "wrapper_command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.Quantum.GridEntropyConditionerStability"
+  ],
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-conditioner-stability-2026-11-03",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "session_id": "unset",
+  "evidence_grade": "Source-bound targeted incremental wrapper compilation in a private seeded cache; not independent clean replay, external-kernel verification, canonical full build, integration or publication.",
+  "cache_limit": "Private reflink seed includes inherited dependency artifacts/traces from predecessor worktrees; final own leaf actually compiled in this worktree.",
+  "remaining": "Parent fixed-tip verification and registry/mail handoff; Gemini canonical integration/full validation/publication.",
+  "original_area_law_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+  "original_area_law_unchanged_vs_base": true,
+  "manual_hashes_reverified": 12,
+  "dependency_hashes_reverified": 9,
+  "source_commit": "6493b75d4e76b16086cae9e0d25033fe927a2e46",
+  "source_signature_status": "G",
+  "normal_hooks": "Normal hooks and signing enabled; gitleaks and bound check passed. Catalogue guard warned that a future full scan would change the catalogue; it explicitly did not modify .sorry-db. No bypass or catalogue edit."
+}

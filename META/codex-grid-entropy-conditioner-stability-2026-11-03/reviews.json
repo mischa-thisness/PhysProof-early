@@ -1,0 +1,27 @@
+{
+  "source_sha256": "b711f51dc1951bf60a96701b595111ecf5b5388d48cf751b48012d2c1a14ac01",
+  "final_raw_log_sha256": "0e098919b657c2decb8e24b9450b8304cd2304870775d4e8ec87121726eb9f13",
+  "reviews": [
+    {
+      "reviewer": "Codex maximal_cut",
+      "status": "PASS",
+      "scope": "Read complete initial source and full final delta; exact snapshot and raw author log, receipts, exit sidecars, own compiler invocation inspected. All public headers and proof bodies and five control headers unchanged. Genuine singleton overlap cases, antitone use, finite additions and intersection comparison; actual sharpness/negative-overlap controls sound. No actionable findings.",
+      "evidence_grade": "Independent source review plus observed author seeded targeted compilation; not independent replay, integration or publication.",
+      "writes_or_builds": false
+    },
+    {
+      "reviewer": "Codex loop_review",
+      "status": "PASS",
+      "scope": "Complete initial source and final delta reviewed; exact snapshot and raw final log/receipts/exits observed. Both public signatures and proof bodies and all five control statements unchanged. Genuine coefficient-two singleton argument, arbitrary overlap/norm-only scope, sharp Bell and false2SDelta controls sound. No actionable findings.",
+      "evidence_grade": "Independent source review plus observed author targeted incremental compilation; not independent clean replay, integration or publication.",
+      "writes_or_builds": false
+    },
+    {
+      "reviewer": "Codex parent coordinator",
+      "status": "PASS",
+      "scope": "Complete source/delta/log/report review at final source and raw log hashes. Both public statements and proof bodies preserved; five control headers unchanged. Failed attempt1 retained; actual own compiler path, final exit0, two complete standard-trio outputs,18,348 jobs and zero own diagnostics observed. Authorized normal signed scoped commits and push.",
+      "evidence_grade": "Source review plus observed author targeted incremental build; not independent replay, canonical full build, integration or publication.",
+      "writes_or_builds": false
+    }
+  ]
+}

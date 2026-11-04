@@ -1,0 +1,243 @@
+{
+  "base": "45ce18eebe46d6836b478ab3f62d9269bee6d2cb",
+  "new_leaf_direct_imports": [
+    "PhysProof.Physics.Quantum.GridEntropyConditional"
+  ],
+  "physproof_import_closure_count": 32,
+  "cycles": [],
+  "imports_GridIsoperimetry": false,
+  "targets_in_inherited_closure": [],
+  "files": [
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean",
+      "sha256": "b711f51dc1951bf60a96701b595111ecf5b5388d48cf751b48012d2c1a14ac01",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridEntropyConditional"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyConditional.lean",
+      "sha256": "0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridEntropyRegionDistance"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean",
+      "sha256": "328533b2ba077e9b3f2b40704542fd18d4079c8be68e592bf226c39be4507ec1",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridEntropySubmodularity"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropySubmodularity.lean",
+      "sha256": "91e8c554df870d60df4f1527fade08713bcbcf7c80959e986ac9fda10c55cfc9",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridPureRegion"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridPureRegion.lean",
+      "sha256": "cc7944b1665c9c1f81ea15eec809c4b73cf093675d0d37146fae44250e879498",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridBellControl",
+        "PhysProof.Physics.Quantum.GridComplementEntropy",
+        "PhysProof.Physics.Quantum.PureMarginal",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellControl.lean",
+      "sha256": "d6725bc38d13bdf88f53fd7238ef118db9ca5b58414cfad79c5e54ad88f342ba",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridRegionState",
+        "PhysProof.Physics.Quantum.GridProductGround"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridRegionState.lean",
+      "sha256": "1250880d45d09e37156514ae8b14b8e144996f5f509ec4d2367b5ab3a35dbf04",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridNestedReduction"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridNestedReduction.lean",
+      "sha256": "51150ec0322dca21bd3bffd19c9caff95edc17979729a4dde3ecef99ddad2b88",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridLocalSupport",
+        "PhysProof.Physics.Quantum.LocalEntropyChange"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridUnitaryGround"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridUnitaryGround.lean",
+      "sha256": "86a5ddbbc6d9486ccbeb56da8ece4777349beb617356938e2558cfdbb808609d",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridLocalUnitary",
+        "PhysProof.Physics.Quantum.GridProductGround"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalUnitary.lean",
+      "sha256": "81c0c9a1007079353a4ac5810a11d3d5045f868bdde51058d88ed85b4f6016e9",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridLocalAction"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean",
+      "sha256": "955ec52cd3326ae8479aaf8d85f6936c7add7d02e6f20b22a75340bcee19a11b",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridLocalOperator"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalOperator.lean",
+      "sha256": "3cecbabdfc45332ba7be11cf9a1042dcdcde7013769927cb36720d351158ea89",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridEntropy"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridState",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "imports": []
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "imports": []
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sha256": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridEntropy"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/LocalEntropyChange.lean",
+      "sha256": "a9e84125da28d0d2070f74c7b1b94afa2b53c130cb6503acbdee6a72fecf8d57",
+      "imports": [
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridComplementEntropy.lean",
+      "sha256": "cf5826f8c41d291d7bdbcfc30917b6e5cf1fde79c8175196b19f04dc13a9fe1d",
+      "imports": [
+        "PhysProof.Physics.Quantum.GridEntropy"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PureMarginal.lean",
+      "sha256": "0dcad902bf060bad7e1d62b1891d98a0a87e1731d240bbc9cf9deda2ebb0e0dd",
+      "imports": [
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "sha256": "bb46028ee4183bc363e81c81ce52c44c2d84ec39bddab6ee70ff4687f11b99d2",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "sha256": "91bbc8bf2b7187c2c3b367af4ff536fe9a4512996d21a9eb3804546e0ce4c5d3",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "sha256": "8692f69cc2315eb1db6c51bc72361facc698ecba30182002eeb6c5911f2def50",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "imports": [
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "sha256": "67d5ca31cd2698ec288baecb378597afa24043a1f7cad7fed09346aebb520057",
+      "imports": [
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
+        "PhysProof.Foundations.InformationTheory.CrossEntropyKL"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "sha256": "55e3a1441ce0f019077a437e117f7d0082a43a7a7a9d70e3b31671773566a228",
+      "imports": [
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "sha256": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d",
+      "imports": [
+        "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "sha256": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29",
+      "imports": [
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    }
+  ],
+  "scope": "Sole new direct import is Physics GridEntropyConditional. Existing inherited target dependencies are recorded without claiming an entirely Targets-free transitive closure."
+}
