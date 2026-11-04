@@ -1,0 +1,45 @@
+{
+  "reviewer": "Codex /root/maximal_cut",
+  "observed_utc": "2026-11-04T14:56:17.951871+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-entanglement-2026-11-04",
+  "base": "21f299c45613c34601ee89844eca5fbc8026f962",
+  "verdict": "PASS; no actionable mathematical, scope, statement or evidence finding.",
+  "source": "PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean",
+  "source_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+  "source_lines": 152,
+  "source_initial_attempt1_current_exact": true,
+  "source_delta": "None; complete public declaration and all four controls unchanged from reviewed initial source.",
+  "initial_review_sha256": "92a3d9b6231636eed638c9249a36a642691f11f493ebe5432c4d87b60d19baf5",
+  "full_source_review": "All152lines read in initial review and unchanged final bytes independently verified. Actual same-index decoded product mixture, positive normalized weight and pure-state extremality earn the MES contradiction; no image injectivity or regional purity premise.",
+  "controls": "Actual FGH/FGK nonseparability, eight-site separation loss, empty/full endpoints, and arbitrary-reference product input on recovering FGH.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "dual_exit_verified": true,
+      "source_snapshot_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+      "raw_sha256": "0a08c46c2b251456e12d0e7bc41e536624f2365f9276815dd4f968b0d91003d3",
+      "raw_bytes": 2431610,
+      "own_actual_compiler_invocation": true,
+      "jobs": 18440,
+      "own_time": "12s",
+      "owned_diagnostics": [],
+      "check_count": 1,
+      "guard_count": 1,
+      "complete_axiom_reports": {
+        "threeBoxClusterRegionNoise_mes_separable_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "whole_package": "PASS first attempt, no earlier failed attempt or delta."
+    }
+  ],
+  "pins_rehashed": 25,
+  "protected_base_inputs_rehashed": 6,
+  "no_new_budget_overrides_or_admissions": true,
+  "grade": "Independent complete source/API review plus observed author targeted incremental wrapper compilation; not independent clean replay, external kernel replay, integration or publication.",
+  "scope": "Fixed actual Fin2 MES witness iff not E; arbitrary-reference notE sufficiency inherited. No generic EB API, capacity, or every-input entanglement claim.",
+  "actions": "No reviewer builds, repository writes, mailbox or registry; private receipt only."
+}

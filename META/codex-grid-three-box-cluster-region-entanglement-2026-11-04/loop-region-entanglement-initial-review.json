@@ -1,0 +1,189 @@
+{
+  "reviewer": "Codex /root/loop_review",
+  "reviewed_utc": "2026-11-04T14:55:05.269034+00:00",
+  "result": "INITIAL SOURCE-ONLY PASS",
+  "findings": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-entanglement-2026-11-04",
+  "base": "21f299c45613c34601ee89844eca5fbc8026f962",
+  "source_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+  "lines": 152,
+  "snapshot": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-entanglement-2026-11-04/META/codex-grid-three-box-cluster-region-entanglement-2026-11-04/source-initial.lean.txt",
+  "ending_live_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+  "live_equals_initial": true,
+  "coverage": "Complete 152-line immutable initial source read, with pinned actual IsSeparable/eq_of_sum_eq_pure/kron-map and regional-recovery APIs read during immediately preceding independent preflight.",
+  "math_assessment": [
+    "The pure-decoding helper retains original finite mixture index S and earns a strictly positive weight from normalization; no decoder injectivity or distinct output-pair assumption.",
+    "Hermitian real-linear finite-sum transport converts actual separable rho into a mixture of actual decoded products. Pure-extreme summand equality gives an actual product=MES contradiction.",
+    "Reference recovery is from genuine constructed regional decoder and actual encoded regional noise; the reference is explicitly Fin2 in the public converse.",
+    "The iff has precisely not E(A), without extra region/cardinality assumptions; sufficiency reuses the actual arbitrary-reference separability theorem.",
+    "Controls exercise both FGH and FGK, eight-site complement, empty/full, and separability of actual product input on eligible FGH; no assertion that every eligible-region input is entangled.",
+    "One public theorem, four controls, one check/guard/axiom print; no new generic EB/capacity/QEC/elementary-depth claim."
+  ],
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "unchanged_vs_previous_full_reading": true,
+      "kind": "manuals",
+      "observed_sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+      "sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+      "kind": "dependencies",
+      "observed_sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "kind": "dependencies",
+      "observed_sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "kind": "dependencies",
+      "observed_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "kind": "dependencies",
+      "observed_sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6",
+      "kind": "dependencies",
+      "observed_sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "kind": "dependencies",
+      "observed_sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "kind": "dependencies",
+      "observed_sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "kind": "dependencies",
+      "observed_sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Inner.lean",
+      "sha256": "c06ce5cfcc48644c9c18f8f9c548c863afec922d69f763de34de07b825adafeb",
+      "kind": "dependencies",
+      "observed_sha256": "c06ce5cfcc48644c9c18f8f9c548c863afec922d69f763de34de07b825adafeb"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf",
+      "kind": "dependencies",
+      "observed_sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      "sha256": "6e3729de582d0087db6e0323c32b3b1d5a645aa04eb1c2245b6ce75b449eff1c",
+      "kind": "dependencies",
+      "observed_sha256": "6e3729de582d0087db6e0323c32b3b1d5a645aa04eb1c2245b6ce75b449eff1c"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "kind": "dependencies",
+      "observed_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "kind": "dependencies",
+      "observed_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    }
+  ],
+  "reading_basis": "Prior full reading in this continuous collaboration; all twelve manual hashes revalidated. No new full reread or transcript-verification assertion.",
+  "compiler_status": "No successful wrapper evidence reviewed for this initial receipt. Compilation and any later source revisions remain separate.",
+  "actions": "No repo edits, builds, network, mailbox, registry or lifecycle actions. Private receipt only."
+}

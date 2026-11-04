@@ -1,0 +1,52 @@
+{
+  "grade": "Author targeted seeded incremental wrapper build; not independent clean replay, external-kernel acceptance, canonical integration or publication.",
+  "source_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+  "source_lines": 152,
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Targets.GridThreeBoxClusterRegionEntanglement"
+  ],
+  "identity": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-entanglement-2026-11-04",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1"
+  },
+  "session": "unset",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 0,
+      "dual_exits": [
+        0,
+        0
+      ],
+      "source_sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+      "raw_sha256": "0a08c46c2b251456e12d0e7bc41e536624f2365f9276815dd4f968b0d91003d3",
+      "raw_bytes": 2431610,
+      "jobs": 18440,
+      "own_leaf_seconds": 12,
+      "own_errors": 0,
+      "own_warnings": 0,
+      "grade": "Complete package clean PASS on first attempt"
+    }
+  ],
+  "named_checks": [
+    "threeBoxClusterRegionNoise_mes_separable_iff"
+  ],
+  "pure_kernel_guards": [
+    "threeBoxClusterRegionNoise_mes_separable_iff"
+  ],
+  "explicit_axiom_reports": {
+    "threeBoxClusterRegionNoise_mes_separable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": 4,
+  "budget": "Default; no source or runner budget/recursion override.",
+  "snapshot_initial_current_equal": true,
+  "scope_note": "Existing arbitrary-reference sufficiency plus actual pure-MES local-decoding obstruction; public converse is fixed reference Fin 2, with no generic EB or every-input entanglement claim."
+}
