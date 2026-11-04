@@ -1,0 +1,31 @@
+{
+  "reviews": [
+    {
+      "path": "review-parent.json",
+      "sha256": "fe33856b7583b60c0e4249fba09eef828a99216c1fab73ed3995389e6117510a",
+      "status": "PASS",
+      "source_sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+      "raw_log_sha256": "3acab90d84f9166190cdd9200c007ede79cd897610864911bb89bcbeabe10ec5"
+    },
+    {
+      "path": "review-loop.json",
+      "sha256": "810754328edea507d83eadd2dde130bf43b992c952a3d7eedf696cd8f4020325",
+      "status": "PASS",
+      "source_sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+      "raw_log_sha256": "3acab90d84f9166190cdd9200c007ede79cd897610864911bb89bcbeabe10ec5"
+    },
+    {
+      "path": "review-maximal.json",
+      "sha256": "c94a1f9fa24cd3f73e135f42de183290d929becf56b2524002561e4a83f37bbf",
+      "status": "PASS",
+      "source_sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+      "raw_log_sha256": "3acab90d84f9166190cdd9200c007ede79cd897610864911bb89bcbeabe10ec5"
+    }
+  ],
+  "retained_attempt2_reviews": [
+    "review-parent-attempt2.json",
+    "review-loop-attempt2.json",
+    "review-maximal-attempt2.json"
+  ],
+  "grade": "Independent source/delta review plus observed author targeted incremental build; not independent replay, integration or publication."
+}

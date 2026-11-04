@@ -1,0 +1,23 @@
+{
+  "check": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit_code": 2,
+  "message": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean:357: new blank line at EOF.",
+  "commit_attempted": false,
+  "hooks_invoked": false,
+  "resolution": "Unstaged only owned source, removed exactly one final LF, retained attempt2 success, compiled exact attempt3 source normally.",
+  "source2_equals_source3_plus_one_lf": true,
+  "evidence_snapshot_check": {
+    "exit_code": 2,
+    "paths": [
+      "source-attempt-1.target.lean.txt",
+      "source-attempt-2.target.lean.txt"
+    ],
+    "issue": "Exact historical snapshots retain the same extra EOF blank line.",
+    "resolution": "Losslessly gzip the original snapshot bytes, preserving original hashes/attempt receipts. Final attempt3 snapshot remains plain. No source edit or rebuild."
+  }
+}

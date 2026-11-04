@@ -1,0 +1,230 @@
+{
+  "reviewer": "Codex maximal_cut independent reviewer",
+  "reviewer_task": "/root/maximal_cut",
+  "reviewed_at_utc": "2026-11-04T08:42:00.330090+00:00",
+  "status": "PASS",
+  "findings": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-readout-2026-11-04",
+  "base": "7deaabb0a33095b9288d7f2c8367413131af2c2f",
+  "source": {
+    "path": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean",
+    "sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+    "lines": 356,
+    "matches_final_snapshot": true
+  },
+  "review_scope": [
+    "Read complete initial 353-line source at 11f282be033667b504bc1f529af40408361e86022bb962e58c1da7f3ae773f20 and complete initial-to-final delta.",
+    "Checked actual effectPOVM, binarySuccess, identical_control, reducedMState, local expectation trace identity, liftLocal and exact region-classification APIs.",
+    "Independently byte-compared all three complete public declarations and all five controls; they are unchanged.",
+    "Final delta adds only four explicit curried pair-coordinate applications in private Q_entry; these instantiate the already proved actual exterior equalities.",
+    "Verified both attempt source/raw hashes, raw sizes, receipt exit codes and exit sidecars; final own-worktree compiler invocation and all complete explicit axiom reports observed.",
+    "Final attempt 2-to-3 delta verified byte-for-byte: source2 equals source3 plus exactly one trailing LF. Public declarations and all controls are untouched. Attempt-2 PASS remains historical acceptance."
+  ],
+  "mathematical_review": [
+    "Eligibility F and G and either H or K earns four distinct restricted branch labels and actual exterior agreement for the 02 and 13 coherences.",
+    "The two explicit Gram decompositions plus the unused-configuration diagonal prove positivity of both I+Q and I-Q throughout the local configuration space, not only on the occupied span.",
+    "The resulting Hermitian effect is bounded between zero and one; effectPOVM supplies actual positivity and normalization of both complementary effects.",
+    "The actual four-branch vector expansions earn complex expectations +1 and -1. The trace pairing and normalized reduced mixed states then give all four deterministic Born laws and equal-prior success one.",
+    "The converse uses actual reduced-state equality, exact region classification and the identical-state binary-success theorem. It does not assert that arbitrary unequal mixed states are perfectly distinguishable.",
+    "Controls genuinely instantiate FGH, FGK, full grid with spectators, the nondistinguishing seven-site region and an unused FGK basis pattern with both probabilities one half."
+  ],
+  "public_exports": {
+    "definitions": 1,
+    "theorems": 2,
+    "checks": 3,
+    "pure_kernel_guards": 3,
+    "explicit_axiom_reports": 3,
+    "names": [
+      "threeBoxClusterRegionReadout",
+      "threeBoxClusterRegionReadout_perfect",
+      "threeBoxCluster_perfect_region_readout_iff"
+    ]
+  },
+  "inline_controls": 5,
+  "statement_preservation": {
+    "all_public_declarations_including_bodies_byte_identical": true,
+    "all_controls_byte_identical": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "11f282be033667b504bc1f529af40408361e86022bb962e58c1da7f3ae773f20",
+      "raw_log_sha256": "82d62f42adb17026c32d404175d64828790bcadcfb1bb2f99b0b126f917d6d93",
+      "raw_log_bytes": 2122236,
+      "exit_code": 1
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "ca647b77b7fa6cb671e1e9ec684b8274961a0ec7e12d93f22266eb02a7df9013",
+      "raw_log_sha256": "3311c2b766f6b9ec21ce2b554c025e05a12bfaaf694f94dd6b4c86e312713785",
+      "raw_log_bytes": 2120833,
+      "exit_code": 0
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+      "raw_log_sha256": "3acab90d84f9166190cdd9200c007ede79cd897610864911bb89bcbeabe10ec5",
+      "raw_log_bytes": 2120805,
+      "exit_code": 0
+    }
+  ],
+  "attempt_boundary": "Attempt 1 failed overall: private Q_entry had unresolved goals and both theorem guards inherited sorryAx, although the POVM definition guard passed. Attempt 2 was the first whole-package PASS. Attempt 3 is an additional clean whole-package PASS after removing exactly one extra EOF LF; attempt 2 remains PASS.",
+  "final_build": {
+    "exit_code": 0,
+    "jobs": 18408,
+    "own_leaf_seconds": 4.0,
+    "own_warning_error_lines": 0,
+    "standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_source_budget_overrides": true,
+    "correct_own_compiler_path_observed": true
+  },
+  "hash_pin_checks": [
+    {
+      "kind": "routed_manual",
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d"
+    },
+    {
+      "kind": "routed_manual",
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+      "sha256": "d96ca3a43a11045ad2d651f936973c13fe57e126dbd5e962de9ceb438c0905a2"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Targets/GridThreeBoxClusterMarginals.lean",
+      "sha256": "52915aa8212bf4ed3087cc456cf6d110267229c69eb6f7e85149ab8517681d53"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+      "sha256": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738"
+    },
+    {
+      "kind": "dependency",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "3edf374a04e43edc229673f7b9d796c6d318399093611fec6f627b694fcf2f73"
+    },
+    {
+      "kind": "dependency",
+      "path": ".lake/packages/mathlib/Mathlib/Data/Finset/Defs.lean",
+      "sha256": "5d029194bff92f931ac68ec0909da6156e38008e3ad83fc9c905cdc2f4149763"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f"
+    },
+    {
+      "kind": "dependency",
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb"
+    },
+    {
+      "kind": "dependency",
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "kind": "dependency",
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    }
+  ],
+  "external_proof_template_hash_checked": "3c28580fcad58d9cfd945bd581113c3ca5978f489d1989942c99c2aca097a4fd",
+  "evidence_grade": "Independent mathematical/source and delta review plus observation of retained author targeted incremental compilation. No independent clean replay, integration or publication claim.",
+  "limits": [
+    "Fixed cluster/partner pair on the 3x3 qubit grid.",
+    "Actual classical binary discrimination; no coherent recovery or general error-correction theorem.",
+    "No claim that the constructed effects are globally projective or that Q is globally unitary.",
+    "Inherited cached dependency diagnostics are distinct from the actual own-target compiler invocation."
+  ],
+  "reviewer_actions": {
+    "builds_run": 0,
+    "source_files_changed": 0,
+    "mailbox_or_registry_actions": 0,
+    "only_authorized_project_write": "META/codex-grid-three-box-cluster-region-readout-2026-11-04/review-maximal.json"
+  },
+  "prior_review_preserved": {
+    "path": "META/codex-grid-three-box-cluster-region-readout-2026-11-04/review-maximal-attempt2.json",
+    "sha256": "dde16da3a133603adec1e478b7c74d152da963e79ad7ed871ac71b9e8d87b277"
+  }
+}
