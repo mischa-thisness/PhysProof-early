@@ -1,0 +1,141 @@
+{
+  "task": "codex-grid-entropy-region-stability-2026-11-03",
+  "base": "06d3877af4e5ca45d0f8be85640420a263afde90",
+  "base_reason": "Reviewed signed and submitted conditional-entropy predecessor supplies the region-distance dependency and actual Bell controls. Fresh origin/main 8231 observed at setup lacked these dependencies.",
+  "branch": "codex/grid-entropy-region-stability-2026-11-03",
+  "registered_dependency": "codex-grid-entropy-conditional-2026-11-03",
+  "source": "PhysProof/Physics/Quantum/GridEntropyRegionStability.lean",
+  "source_sha256": "a166ce40f085ebc049460a53da576e02f6e84d53992a024f188295dfbb6da5de",
+  "source_matches_snapshot": true,
+  "public_definitions": 0,
+  "public_theorems": 4,
+  "guards": 4,
+  "checks": 4,
+  "explicit_axiom_reports": 3,
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03",
+      "base": "06d3877af4e5ca45d0f8be85640420a263afde90",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropyRegionStability"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-region-stability-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T04:38:57.550067+00:00",
+      "finished_utc": "2026-11-04T04:39:16.994791+00:00",
+      "elapsed_seconds": 19.445,
+      "exit_code": 1,
+      "source_snapshot": "source-attempt-1.lean.txt",
+      "source_sha256": "abdcff05b9c816cfd5419655fe65f5657db9fb54c29fb591e9b6c94d40ed811a",
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "4a3d21957bcfd70d2a599782e85937a2db0e4d67e4da80f632b0229718f6d14d",
+      "raw_log_bytes": 1681029
+    },
+    {
+      "attempt": 2,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03",
+      "base": "06d3877af4e5ca45d0f8be85640420a263afde90",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropyRegionStability"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-region-stability-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T04:39:52.238064+00:00",
+      "finished_utc": "2026-11-04T04:40:04.656565+00:00",
+      "elapsed_seconds": 12.418,
+      "exit_code": 0,
+      "source_snapshot": "source-attempt-2.lean.txt",
+      "source_sha256": "b51b5e529dc81bfc283f3c189b299d60af863959901846491bd3f8131d33e1d6",
+      "raw_log": "build-attempt-2.log",
+      "raw_log_sha256": "818bb86d90b1747614823035cf966857a86789eb62320c6c66d0ad6baaaed22e",
+      "raw_log_bytes": 1679965
+    },
+    {
+      "attempt": 3,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-entropy-region-stability-2026-11-03",
+      "base": "06d3877af4e5ca45d0f8be85640420a263afde90",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.GridEntropyRegionStability"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-entropy-region-stability-2026-11-03",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T04:40:31.826631+00:00",
+      "finished_utc": "2026-11-04T04:40:39.163852+00:00",
+      "elapsed_seconds": 7.337,
+      "exit_code": 0,
+      "source_snapshot": "source-attempt-3.lean.txt",
+      "source_sha256": "a166ce40f085ebc049460a53da576e02f6e84d53992a024f188295dfbb6da5de",
+      "raw_log": "build-attempt-3.log",
+      "raw_log_sha256": "be13776d6faf187e4c877e9a55cc5f79b077dd8cfe4629d6e67b09ecaef98c33",
+      "raw_log_bytes": 1678664
+    }
+  ],
+  "final_attempt": 3,
+  "attempt_statuses": [
+    "FAILED",
+    "PASS_WITH_WARNINGS",
+    "PASS"
+  ],
+  "attempt_summary": {
+    "1": "Actual exit 1. Unicode prime U+2032 was invalid in bound identifiers, so all four public declarations/guards were unelaborated; a Bell absolute-value control also failed, with unused simp warnings. Initial source review was mathematical only.",
+    "2": "Actual exit 0; complete package passed with four own linter warning lines for two unnecessary tactic-sequencing operators. Bound identifiers changed to ASCII prime by alpha-renaming, with no mathematical premise or conclusion change.",
+    "3": "Actual exit 0 and zero own diagnostics after replacing those sequencing operators with equivalent sequential tactics. Public header bytes match attempt 2; all mathematical signatures agree with initial source modulo alpha-renaming."
+  },
+  "jobs": 18348,
+  "own_leaf_seconds_reported": 3.3,
+  "own_diagnostics": [],
+  "source_budget_overrides": false,
+  "actual_compiler_path_in_own_worktree": true,
+  "controls": [
+    "Actual Bell one-site MI factor2 cardinality saturation",
+    "Signed positive and negative log2 conditional changes",
+    "Actual Bell counterexample to mutual expression bound2*S(D)",
+    "Actual Bell counterexample to conditional expression bound2*S(D)",
+    "Actual product-state zero changes",
+    "Identical-region zero changes",
+    "Both changed regions contained in B give zero conditional change",
+    "Direct normalized Bell instantiation of the MI cardinality theorem"
+  ],
+  "scope": "Fixed normalized global pure grid vector, arbitrary finite A/A-prime/B and natural q. Conditional cost S((A symmetricDifference A-prime) minus B), mutual expression cost S(D)+S(D minus B). No new information definitions, state-continuity, mixed-global, geometry, Hamiltonian, gap or area-law claim.",
+  "evidence_grade": "Author targeted incremental compilation on private seeded cache plus independent source review and observed author logs; not independent clean replay, external-kernel replay, full canonical integration or publication.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "ownership": "Parent handles worker coordination, mailbox and registry submission. Named Gemini integrator alone owns canonical integration, lifecycle and publication.",
+  "state_at_receipt": "Frozen source accepted by parent and both peers, committed with verified G signature. Evidence prepared for normal signed commit and authorized branch push. Parent handles fixed-tip registry submission; canonical integration and publication remain separate Gemini-owned stages.",
+  "reviews": "reviews.json",
+  "manual_and_dependency_hashes_reverified_before_commit": true,
+  "full_raw_logs_storage": "Lossless gzip; log-manifest.json binds exact raw/stored hashes and sizes. Readable target excerpt is supplemental.",
+  "source_commit": "43a957f189340ba91a1ed79c65bfac927ae237a9",
+  "source_commit_signature": "G",
+  "normal_hooks": {
+    "source_commit": "Passed normal hooks and signing without bypass. Gitleaks and bound-widening checks passed. sorry-db-guard emitted WARN because a regenerated catalogue would change; the check explicitly left working .sorry-db unchanged. No catalogue edit was made.",
+    "evidence_commit": "Normal hooks and signing required; final commit outcome reported separately with the pushed fixed tip."
+  }
+}

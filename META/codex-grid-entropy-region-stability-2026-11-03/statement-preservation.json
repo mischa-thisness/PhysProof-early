@@ -1,0 +1,30 @@
+{
+  "initial_snapshot": "source-attempt-1.lean.txt",
+  "final_snapshot": "source-attempt-3.lean.txt",
+  "initial_raw_public_headers_byte_identical": false,
+  "mathematical_headers_preserved_after_bound_identifier_alpha_rename": true,
+  "alpha_rename": "Unicode prime U+2032 in A′ and hA′ was lexically invalid; replaced by ASCII apostrophe in A' and hA'. No binder type, premise or conclusion changed.",
+  "attempt_2_to_3_headers_byte_identical": true,
+  "eight_control_statements_preserved_after_alpha_rename": true,
+  "definitions": 0,
+  "theorems": 4,
+  "exports": [
+    {
+      "name": "abs_vonNeumannEntropy_conditional_region_sub_le",
+      "header": "(Ω : State L q) (hΩ : ‖Ω‖ = 1) (A A' B : Finset (Vertex L)) :\n    |(vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B) -\n      (vonNeumannEntropy Ω (A' ∪ B) - vonNeumannEntropy Ω B)| ≤\n      vonNeumannEntropy Ω ((A ∆ A') \\ B)"
+    },
+    {
+      "name": "abs_vonNeumannEntropy_conditional_region_sub_le_card",
+      "header": "(Ω : State L q) (hΩ : ‖Ω‖ = 1) (A A' B : Finset (Vertex L)) :\n    |(vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B) -\n      (vonNeumannEntropy Ω (A' ∪ B) - vonNeumannEntropy Ω B)| ≤\n      ((A ∆ A') \\ B).card * Real.log q"
+    },
+    {
+      "name": "abs_vonNeumannEntropy_mutual_region_sub_le",
+      "header": "(Ω : State L q) (hΩ : ‖Ω‖ = 1) (A A' B : Finset (Vertex L)) :\n    |(vonNeumannEntropy Ω A + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A ∪ B)) -\n      (vonNeumannEntropy Ω A' + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A' ∪ B))| ≤\n      vonNeumannEntropy Ω (A ∆ A') + vonNeumannEntropy Ω ((A ∆ A') \\ B)"
+    },
+    {
+      "name": "abs_vonNeumannEntropy_mutual_region_sub_le_card",
+      "header": "(Ω : State L q) (hΩ : ‖Ω‖ = 1) (A A' B : Finset (Vertex L)) :\n    |(vonNeumannEntropy Ω A + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A ∪ B)) -\n      (vonNeumannEntropy Ω A' + vonNeumannEntropy Ω B - vonNeumannEntropy Ω (A' ∪ B))| ≤\n      2 * (A ∆ A').card * Real.log q"
+    }
+  ],
+  "delta": "Beyond bound-identifier alpha-renaming: one Bell absolute-value proof normalized, unused control simp arguments removed, conditional proof uses equivalent sequential convert/congr/ring. Attempt1 declarations did not elaborate; initial review was mathematical source review only."
+}
