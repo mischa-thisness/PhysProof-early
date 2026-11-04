@@ -1,0 +1,68 @@
+{
+  "initial_sha256": "9f151d66a5c84ec73be17b3bde0e8520655a666d177e99367cc2e38fce8a3e27",
+  "final_sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+  "public_headers": [
+    {
+      "name": "threeBoxClusterRegionNoise",
+      "initial_sha256": "e134da188693445f68edabd1cd520df2748b1089cb46a8acc1246f1a1f8c4254",
+      "final_sha256": "e134da188693445f68edabd1cd520df2748b1089cb46a8acc1246f1a1f8c4254",
+      "byte_identical": true,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "name": "threeBoxClusterRegionNoise_measure_prepare",
+      "initial_sha256": "5ba869ede2b615cd56d7059975790c2b30e334aafb72c515662f834f126ab17e",
+      "final_sha256": "47ecdfbc5e22f88cb0a56000c46cf294f810d92d3b39704f587c181efe216e06",
+      "byte_identical": false,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "name": "threeBoxClusterRegionNoise_dephasing_iff",
+      "initial_sha256": "2ae15df2b9405a172a98463c3fb76c3490f3fcee8b729455173a879dac4b949f",
+      "final_sha256": "2ae15df2b9405a172a98463c3fb76c3490f3fcee8b729455173a879dac4b949f",
+      "byte_identical": true,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "name": "threeBoxClusterRegionNoise_reference_separable",
+      "initial_sha256": "5da6ea0201e852d4af730839a4041bea263f893828933793433c4933174b6eac",
+      "final_sha256": "5da6ea0201e852d4af730839a4041bea263f893828933793433c4933174b6eac",
+      "byte_identical": true,
+      "whitespace_normalized_equal": true
+    }
+  ],
+  "public_header_summary": "All four mathematical headers unchanged; measure-prepare header has whitespace wrapping only.",
+  "controls": [
+    {
+      "number": 1,
+      "header_byte_identical": true,
+      "initial_header_sha256": "975534871e68a620d911a6c7d2b06dac85ab04ac0fab73c41d6b70cc8e1097b0",
+      "final_header_sha256": "975534871e68a620d911a6c7d2b06dac85ab04ac0fab73c41d6b70cc8e1097b0"
+    },
+    {
+      "number": 2,
+      "header_byte_identical": true,
+      "initial_header_sha256": "e8547d237ecce89c8c305f6e613857c65494d72ea02b1e30e13b6dc443bf7eaa",
+      "final_header_sha256": "e8547d237ecce89c8c305f6e613857c65494d72ea02b1e30e13b6dc443bf7eaa"
+    },
+    {
+      "number": 3,
+      "header_byte_identical": true,
+      "initial_header_sha256": "9aebc6f444ed8b2d1d970e12530c5b11dab68df21eea8c6bf9139a699fbbf784",
+      "final_header_sha256": "9aebc6f444ed8b2d1d970e12530c5b11dab68df21eea8c6bf9139a699fbbf784"
+    },
+    {
+      "number": 4,
+      "header_byte_identical": false,
+      "initial_header_sha256": "a92d4306bdb4a5ca29fbab255ac4ab468a5d6abe60f088f3981ff7fe48ee8b0a",
+      "final_header_sha256": "2e66cb3da9f89c48ca5d05a50c84bf95804bb48362eb1b24c4389f7405e14421"
+    }
+  ],
+  "control_four_change": "Parent-requested strengthening: actual pointerPrior(basis0.prod tau) 1 = 0 conjoined with the entire unchanged original product-output equation. No weakening.",
+  "proof_delta": "Explicit scalar/coercion normalization; earned spectral matrix coercion; Kronecker notation scope; explicit Fin2/reference delta sums; exact relabel witness coercion; endpoint control proof; final unused simp removal.",
+  "counts": {
+    "definitions": 1,
+    "theorems": 3,
+    "controls": 4
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "unchanged_vs_previous_full_reading": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "unchanged_vs_previous_full_reading": true
+    }
+  ],
+  "basis": "Full reading earlier in this continuous collaboration; hashes revalidated, no new complete reread claim. Earlier parent and peer reading receipts retain the same hashes. Transcript reading verification remains unavailable.",
+  "base": "f1f9cded3722b3b630e12f61c526098ef4771133",
+  "dependencies": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6"
+    }
+  ],
+  "search": "Read exact PhaseLoss/RegionRecovery, Mathlib finite sums/equivalences and QuantumInfo channels, spectral decomposition and separability; actual pointer dephasing and cq APIs reused. No generic EB interface exists; no admitted piProd or general Kraus-existence API used."
+}

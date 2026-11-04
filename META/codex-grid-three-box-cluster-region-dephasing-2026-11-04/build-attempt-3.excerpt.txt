@@ -1,0 +1,26 @@
+ℹ [18437/18438] Built PhysProof.Targets.GridThreeBoxClusterRegionDephasing (6.1s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.setup.json --json
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:308:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise (A : Finset (Vertex 3)) : CPTPMap (Fin 2) (RegionConfiguration 2 A) ℂ
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:309:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare (A : Finset (Vertex 3))
+  (hA : ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))) (ρ : MState (Fin 2)) :
+  (threeBoxClusterRegionNoise A) ρ =
+    ensembleMean (basisPOVM.measure ρ)
+      ![reducedMState threeBoxClusterCoherentPlus ⋯ A, reducedMState threeBoxClusterCoherentMinus ⋯ A]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:310:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff (A : Finset (Vertex 3)) :
+  threeBoxClusterRegionNoise A∘ₘbasisChannel = threeBoxClusterRegionNoise A ↔
+    ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:311:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable.{u_1} (A : Finset (Vertex 3))
+  (hA : ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))) {R : Type u_1} [Fintype R] [DecidableEq R]
+  (ω : MState (Fin 2 × R)) : ((threeBoxClusterRegionNoise A⊗ᶜᵖCPTPMap.id) ω).IsSeparable
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:316:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:317:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:318:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:319:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [18438/18438] Ran PhysProof.Targets.GridThreeBoxClusterRegionDephasing:irArts
+Build completed successfully (18438 jobs).

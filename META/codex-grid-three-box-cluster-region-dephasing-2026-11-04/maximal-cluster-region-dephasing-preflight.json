@@ -1,0 +1,295 @@
+{
+  "created_utc": "2026-11-04T14:01:41.057796+00:00",
+  "reviewer": "Codex /root/maximal_cut",
+  "grade": "Bounded read-only source/math/API feasibility. No new theorem, code, compilation, kernel verification, integration or publication claim.",
+  "root": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04",
+  "git_head": "22a1c6db2960d3b2446ee4b9a6fa041ce4318efb",
+  "working_tree_status": "",
+  "verdict": "Viable bounded 1-definition + 3-theorem leaf; no mathematical blocker found. Exact Lean elaboration and axiom guards remain untested.",
+  "candidate_path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+  "minimal_imports": [
+    "PhysProof.Targets.GridThreeBoxClusterRegionRecovery",
+    "PhysProof.Targets.GridThreeBoxClusterPhaseLoss"
+  ],
+  "import_note": "Static project import closure already contains basisChannel, ensembleMean, POVMInformation and SpectrumBroadcastPointerDephasing. No additional generic CPTP construction or dependency on an unclaimed future leaf is required.",
+  "notation": {
+    "E(A)": "F in A and G in A and (H in A or K in A)",
+    "F": [
+      1,
+      2
+    ],
+    "G": [
+      1,
+      1
+    ],
+    "H": [
+      0,
+      1
+    ],
+    "K": [
+      0,
+      0
+    ],
+    "p": "threeBoxClusterCoherentPlus",
+    "m": "threeBoxClusterCoherentMinus",
+    "sigma_i": "actual reducedMState of p for i=0 and m for i=1, using threeBoxClusterCoherent_norm_orthogonal"
+  },
+  "proposed_exports": [
+    {
+      "kind": "def",
+      "name": "threeBoxClusterRegionNoise",
+      "type": "(A : Finset (Vertex 3)) : CPTPMap (Fin 2) (RegionConfiguration 2 A)",
+      "body": "threeBoxClusterRegionErasure A composed with threeBoxClusterEncodingChannel"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterRegionNoise_measure_prepare",
+      "scope": "For every A with not E(A) and every rho : MState (Fin 2), N_A rho = ensembleMean (basisPOVM.measure rho) ![sigma_0(A),sigma_1(A)].",
+      "content": "Actual normalized measurement-and-preparation state. ensembleMean is cqState.traceLeft; equivalent entry formula is rho00*sigma0 + rho11*sigma1, derived rather than assumed."
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterRegionNoise_dephasing_iff",
+      "scope": "For every A, (N_A composed with basisChannel = N_A) iff not E(A).",
+      "content": "Bundled equality of actual CPTP maps, all mixed states. Not an assertion that regional output matrices are computational-basis diagonal."
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterRegionNoise_reference_separable",
+      "scope": "For A with not E(A), arbitrary finite R with DecidableEq, and every joint omega : MState (Fin 2 times R), ((N_A.prod (CPTPMap.id (dIn := R))) omega).IsSeparable.",
+      "content": "Arbitrary correlated/entangled reference inputs; explicit identity type and actual binary product. No named IsEntanglementBreaking interface is currently available."
+    }
+  ],
+  "source_anchors": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "lines": [
+        48,
+        59,
+        63,
+        71,
+        92
+      ],
+      "meaning": "Earned encoder-pure and erasure bridges; actual erasure definition; proved spectral helper; actual recovery channel identity."
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "lines": [
+        188,
+        204
+      ],
+      "meaning": "Both ordered cross Grams vanish iff not E; exact arbitrary-complex dephased marginal identity."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "lines": [
+        114,
+        121,
+        276,
+        286,
+        291,
+        305,
+        318
+      ],
+      "meaning": "Actual projective Kraus channel, map formula, basis projectivity, basisChannel, coherence erasure, concrete nonidentity, normalized cqState."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "lines": [
+        214,
+        318,
+        319,
+        321
+      ],
+      "meaning": "xState matrix; actual basis states and actual basis POVM."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "lines": [
+        303,
+        307
+      ],
+      "meaning": "Born trace identity and actual ensembleMean matrix formula."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "lines": [
+        114,
+        119
+      ],
+      "meaning": "ensembleMean definition as cq traceLeft and entrywise weighted sum."
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "lines": [
+        84,
+        99,
+        128,
+        135,
+        149,
+        154
+      ],
+      "meaning": "Actual pointer dephasing, entry formula, zero blocks, normalized conditional state, weighted block formula and actual cq reconstruction."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "lines": [
+        153,
+        156,
+        165
+      ],
+      "meaning": "measureDiscard and its normalized classical output are proved; measureForget_eq_kraus is proof_wanted and must not be used."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "lines": [
+        83,
+        87,
+        91,
+        104,
+        164,
+        170,
+        286,
+        343,
+        359,
+        430
+      ],
+      "meaning": "Matrix action/funext/composition and identity laws, replacement, proved binary product; piProd TP admitted; IsEntanglementBreaking only commented out."
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "lines": [
+        482,
+        673,
+        679,
+        861
+      ],
+      "meaning": "Proved spectral decomposition; separability as finite product-state mixture; product separability; pure-state separability criterion."
+    }
+  ],
+  "proof_plan": [
+    "Privately reconstruct the short actual encoding-pure and erasure-pure bridges from RegionRecovery, with attribution; their predecessor helper names are private.",
+    "Compute basisChannel.map X = diagonal(fun i => X i i) for arbitrary complex Fin2 matrix X using ludersChannel_map and four finite entries. Derive basisPOVM Born probabilities equal the input diagonal. No global configurations are enumerated.",
+    "For pure logical psi use PhaseLoss at alpha=psi0 and beta=psi1 and the actual bridges. Extend to every MState with proved spectralDecomposition and HPMap real-linearity, comparing finite sums and actual Born diagonal entries. This earns the normalized ensembleMean formula.",
+    "Use that formula and dephasing preserves the two Born probabilities to prove N_A composed with basisChannel = N_A by CPTPMap.funext.",
+    "For the converse suppose E(A), compose the alleged factorization on the left by the actual RegionDecoder and use its channel_identity. This would give basisChannel=id; contradict the existing actual xState nonidentity control. No capacity or general recovery theorem is invoked.",
+    "Reference bridge: prove basisChannel.prod id_R equals pointerDephasingChannel on Fin2 times R by the matrix entry formula; combine channel product/composition distributivity with the proved factorization.",
+    "Apply pointerDephase_eq_cq to arbitrary joint omega. Map this cq state with N_A.prod id using map_sum/map_smul and kron_map_of_kron_state; obtain sum_i w_i sigma_i prod tau_i with actual pointerPrior and pointerConditional, including zero weights.",
+    "Supply a private binary-mixture IsSeparable helper: equal product-pair branch collapses by normalization to IsSeparable_prod; distinct-pair branch uses Fin2 equivalence with the two-element Finset and relabeled probabilities to construct the exact IsSeparable witness."
+  ],
+  "controls": [
+    "Singleton F: not E but actual sigma0 differs from sigma1 (coherent classification), so dephasing does not mean a replacement/constant channel.",
+    "A genuinely nonreal logical pure input and a full-rank mixed input instantiate the actual ensembleMean formula; the weights are earned Born probabilities.",
+    "Empty region satisfies factorization; fixed FGH/full region fail factorization, confirming the iff is not vacuous and does not erase a recoverable qubit.",
+    "Actual MES input is nonseparable and the singleton-F output is separable by the arbitrary-reference theorem; use existing formal MES/pure-separability evidence, not merely the state name."
+  ],
+  "pitfalls_and_limits": [
+    "Dephase logical computational basis (coherent p/m encoding basis), not the original Omega/Xi labeling basis or output regional computational basis.",
+    "Do not use spectral pinching of the maximally mixed logical density as basis dephasing: degenerate spectrum gives identity pinching.",
+    "Equal original plus/minus reduced states alone do not kill both complex cross terms; PhaseLoss explicitly earns both ordered cross matrices.",
+    "N_A composed with dephasing is the correctly typed order; dephasing composed with N_A is generally ill-typed.",
+    "No declaration named CPTPMap.IsEntanglementBreaking exists in the pinned source; the interface is commented out. State the direct quantified IsSeparable result.",
+    "Do not use admitted piProd, generic MatrixMap.exists_kraus, or unproved measureForget_eq_kraus; existing explicit Kraus and binary product suffice.",
+    "Reference separability is not automatic from a pure-input output formula alone: product-channel equality, arbitrary-joint cq reconstruction and actual finite-mixture witness remain required.",
+    "No capacity, approximate, asymptotic, all-code, minimum-support or circuit-depth claim."
+  ],
+  "collaboration": "half_cut independently agrees on the 1+3 scope and checked arbitrary-reference zero-block/finite-mixture route. Parent decides claim and authoring; this receipt grants none.",
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "bytes": 11207
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "bytes": 13289
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "bytes": 9026
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "bytes": 14177
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "bytes": 9281
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "bytes": 11157
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3",
+      "bytes": 21250
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "bytes": 16325
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+      "bytes": 35642
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+      "bytes": 34817
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d",
+      "bytes": 27499
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "sha256": "91bbc8bf2b7187c2c3b367af4ff536fe9a4512996d21a9eb3804546e0ce4c5d3",
+      "bytes": 40358
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad",
+      "bytes": 7748
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "bytes": 36568
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "bytes": 17766
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "bytes": 20156
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "bytes": 65942
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Pinching.lean",
+      "sha256": "6516de0388f666d64e7db44dc924af7b9711a03a6129fcbe7c40da086979b507",
+      "bytes": 20106
+    }
+  ],
+  "actions": {
+    "repository_writes": false,
+    "builds_or_tests": false,
+    "mailbox_or_registry": false,
+    "private_receipt_only": true
+  }
+}

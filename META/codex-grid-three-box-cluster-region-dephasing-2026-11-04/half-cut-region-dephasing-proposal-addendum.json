@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "parent_proposal_sha256": "b3cd2d8ce5a992a35f8791eed7c0337c5c7b94b90978036dbd04f17c66c3b3ec",
+  "note": "Source-verified simplifications after independent maximal review, no builds or repo writes.",
+  "apis": [
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "line": 305,
+      "name": "overlapping_active_control.2",
+      "use": "Direct actual witness basisChannel(xState half) != xState half contradicts Delta=id in factorization iff necessity; no new pure-state control construction needed."
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+      "line": 307,
+      "name": "ensembleMean_matrix",
+      "use": "Actual normalized ensemble mean equals complex-weighted sum of record density matrices; already in target import closure."
+    }
+  ],
+  "peer_receipt": {
+    "name": "maximal-cluster-region-dephasing-preflight.json",
+    "sha256": "bea0605ece0ead5cbe3365db7db8557e6742b6919638509d4f98bb4b9fb9cedc"
+  }
+}

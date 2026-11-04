@@ -1,0 +1,79 @@
+{
+  "observed_utc": "2026-11-04T14:20:56.529467+00:00",
+  "reviewer": "Codex parent",
+  "source_sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+  "lines": 320,
+  "verdict": "PASS source and author targeted evidence",
+  "read": "Full initial302lines, complete initial-to-final diff, complete final target output and all four multiline axiom reports; attempts1errors and2warning inspected.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "raw_sha256": "f1908cef4a8b25affbcc9b329d80f9a3116d794adfef159c94ffaeb902393985",
+      "source_sha256": "9f151d66a5c84ec73be17b3bde0e8520655a666d177e99367cc2e38fce8a3e27"
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "raw_sha256": "41e6b5588f69c732f8e29261f695d6453d6efb09ceb75e785001b6f555963744",
+      "source_sha256": "20fad7cf3768a4a0a5b60f6dcd79d2a4be7ac8cda3a21f44749727d65e380776"
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "raw_sha256": "f0d2518e70248993dd512a334c444da5066216303548deddf495f79636508fe5",
+      "source_sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9"
+    }
+  ],
+  "final_validation": {
+    "jobs": 18438,
+    "own_compile_seconds": 6.1,
+    "own_errors": 0,
+    "own_warnings": 0,
+    "checks": 4,
+    "guards": 4,
+    "standard_axiom_reports": 4,
+    "controls": 4,
+    "default_maxHeartbeats": 500000
+  },
+  "headers": [
+    {
+      "name": "threeBoxClusterRegionNoise",
+      "initial_sha256": "e134da188693445f68edabd1cd520df2748b1089cb46a8acc1246f1a1f8c4254",
+      "final_sha256": "e134da188693445f68edabd1cd520df2748b1089cb46a8acc1246f1a1f8c4254",
+      "byte_identical": true,
+      "normalized_equal": true,
+      "complete_header": "def threeBoxClusterRegionNoise (A : Finset (Vertex 3)) :\n    CPTPMap (Fin 2) (RegionConfiguration 2 A) "
+    },
+    {
+      "name": "threeBoxClusterRegionNoise_measure_prepare",
+      "initial_sha256": "5ba869ede2b615cd56d7059975790c2b30e334aafb72c515662f834f126ab17e",
+      "final_sha256": "47ecdfbc5e22f88cb0a56000c46cf294f810d92d3b39704f587c181efe216e06",
+      "byte_identical": false,
+      "normalized_equal": true,
+      "complete_header": "theorem threeBoxClusterRegionNoise_measure_prepare (A : Finset (Vertex 3))\n    (hA : \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)))\n    (\u03c1 : MState (Fin 2)) :\n    threeBoxClusterRegionNoise A \u03c1 = ensembleMean (basisPOVM.measure \u03c1)\n      ![reducedMState threeBoxClusterCoherentPlus threeBoxClusterCoherent_norm_orthogonal.1 A,\n        reducedMState threeBoxClusterCoherentMinus threeBoxClusterCoherent_norm_orthogonal.2.1\n          A] "
+    },
+    {
+      "name": "threeBoxClusterRegionNoise_dephasing_iff",
+      "initial_sha256": "2ae15df2b9405a172a98463c3fb76c3490f3fcee8b729455173a879dac4b949f",
+      "final_sha256": "2ae15df2b9405a172a98463c3fb76c3490f3fcee8b729455173a879dac4b949f",
+      "byte_identical": true,
+      "normalized_equal": true,
+      "complete_header": "theorem threeBoxClusterRegionNoise_dephasing_iff (A : Finset (Vertex 3)) :\n    threeBoxClusterRegionNoise A \u2218\u2098 basisChannel = threeBoxClusterRegionNoise A \u2194\n      \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)) "
+    },
+    {
+      "name": "threeBoxClusterRegionNoise_reference_separable",
+      "initial_sha256": "5da6ea0201e852d4af730839a4041bea263f893828933793433c4933174b6eac",
+      "final_sha256": "5da6ea0201e852d4af730839a4041bea263f893828933793433c4933174b6eac",
+      "byte_identical": true,
+      "normalized_equal": true,
+      "complete_header": "theorem threeBoxClusterRegionNoise_reference_separable (A : Finset (Vertex 3))\n    (hA : \u00ac ((1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)))\n    {R : Type*} [Fintype R] [DecidableEq R] (\u03c9 : MState (Fin 2 \u00d7 R)) :\n    (((threeBoxClusterRegionNoise A).prod (CPTPMap.id (dIn := R))) \u03c9).IsSeparable "
+    }
+  ],
+  "control_change": "Fourth control strengthened by pointerPrior(basis0.prod tau)1=0 conjunction; original product-output equation retained. Other control headers unchanged.",
+  "pins_rehashed": 33,
+  "protected_rehashed": 6,
+  "evidence_correction_requested": "Header extraction stopped at nested dIn := R; author asked to regenerate complete header metadata before manifest. Full theorem signature unchanged by independent top-level scan.",
+  "grade_limits": "Observed private-cache author targeted build. Not an independent clean replay, external kernel replay, canonical integration or publication.",
+  "evidence_correction_resolved": "Author regenerated balanced top-level signature extraction; all complete public-header hashes now agree with independent parent scanner, including nested dIn := R."
+}

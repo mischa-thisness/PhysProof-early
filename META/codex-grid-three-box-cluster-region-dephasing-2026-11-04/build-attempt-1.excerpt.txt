@@ -1,0 +1,110 @@
+✖ [18437/18438] Building PhysProof.Targets.GridThreeBoxClusterRegionDephasing (4.1s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean -o /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.olean -i /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/lib/lean/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.ilean -c /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.c --setup /home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04/.lake/build/ir/PhysProof/Targets/GridThreeBoxClusterRegionDephasing.setup.json --json
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:78:19: unsolved goals
+A : Finset (Vertex 3)
+a : ℂ
+X : Matrix (Fin 2) (Fin 2) ℂ
+⊢ (a * X 0 0) • (records A 0).m + (a * X 1 1) • (records A 1).m =
+    ((RingHom.id ℂ) a * X 0 0) • (records A 0).m + ((RingHom.id ℂ) a * X 1 1) • (records A 1).m
+warning: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:88:8: declaration uses `sorry`
+warning: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:80:16: declaration uses `sorry`
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:96:4: Type mismatch: After simplification, term
+  congrArg HermitianMat.mat hρ
+ has type
+  @Eq (Matrix (Fin 2) (Fin 2) ℂ) (↑↑ρ) (∑ x, ↑(ρ.spectrum x) • ↑↑(MState.pure (ψs x)))
+but is expected to have type
+  @Eq (Matrix (Fin 2) (Fin 2) ℂ) ρ.m (∑ i, ↑(ρ.spectrum i) • (MState.pure (ψs i)).m)
+warning: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:128:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:153:11: typeclass instance problem is stuck
+  HSMul ℂ ?m.227 ?m.234
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `HSMul` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:159:72: unsolved goals
+case «0».«0»
+R : Type u_1
+inst✝¹ : Fintype R
+inst✝ : DecidableEq R
+ω : MState (Fin 2 × R)
+x y : R
+⊢ (∑ x_1, ∑ x_2, if x_1 = x ∧ x_2 = y then ω.m (0, x_1) (0, x_2) else 0) = ω.m (0, x) (0, y)
+
+case «1».«1»
+R : Type u_1
+inst✝¹ : Fintype R
+inst✝ : DecidableEq R
+ω : MState (Fin 2 × R)
+x y : R
+⊢ (∑ x_1, ∑ x_2, if x_1 = x ∧ x_2 = y then ω.m (1, x_1) (1, x_2) else 0) = ω.m (1, x) (1, y)
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:214:4: Type mismatch: After simplification, term
+  hρ
+ has type
+  ↑ρ = ∑ i, ↑(DFunLike.coe.{1, 1, 1} w i) • ↑(σ i ⊗ᴹ τ i)
+but is expected to have type
+  ↑ρ =
+    ∑ i,
+      ↑(DFunLike.coe.{max (u_1 + 1) (u_2 + 1), max (u_1 + 1) (u_2 + 1), 1} ⟨fun b ↦ w (e.symm b), ⋯⟩ (e i)) •
+        (↑(↑(e i)).1).kronecker ↑(↑(e i)).2
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:239:58: expected token
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:239:4: Application type mismatch: The argument
+  (MState.ofClassical (ProbDistribution.constant i)).m
+has type
+  Matrix.{0, 0, 0} (Fin 2) (Fin 2) ℂ
+of sort `Type` but is expected to have type
+  Matrix.{u_1, u_1, 0} (Fin 2 × R) (Fin 2 × R) ℂ
+of sort `Type u_1` in the application
+  (((((threeBoxClusterRegionNoise A).toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map.kron
+      (((CPTPMap.id.toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map)
+    (MState.ofClassical (ProbDistribution.constant i)).m
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:275:2: failed to synthesize
+  Decidable
+    (¬((1, 2) ∈ ∅ ∧ (1, 1) ∈ ∅ ∧ ((0, 1) ∈ ∅ ∨ (0, 0) ∈ ∅)) ∧
+      threeBoxClusterRegionNoise {(1, 2), (1, 1), (0, 1)}∘ₘbasisChannel ≠
+        threeBoxClusterRegionNoise {(1, 2), (1, 1), (0, 1)})
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:286:36: expected token
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:285:9: Type mismatch
+  (((((threeBoxClusterRegionNoise {(1, 2)}).toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map.kron
+      (((CPTPMap.id.toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map)
+    ?m.114
+has type
+  Matrix (RegionConfiguration 2 {(1, 2)} × R) (RegionConfiguration 2 {(1, 2)} × R) ℂ
+of sort `Type u_1` but is expected to have type
+  Prop
+of sort `Type`
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:290:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise (A : Finset (Vertex 3)) : CPTPMap (Fin 2) (RegionConfiguration 2 A) ℂ
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:291:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare (A : Finset (Vertex 3))
+  (hA : ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))) (ρ : MState (Fin 2)) :
+  (threeBoxClusterRegionNoise A) ρ =
+    ensembleMean (basisPOVM.measure ρ)
+      ![reducedMState threeBoxClusterCoherentPlus ⋯ A, reducedMState threeBoxClusterCoherentMinus ⋯ A]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:292:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff (A : Finset (Vertex 3)) :
+  threeBoxClusterRegionNoise A∘ₘbasisChannel = threeBoxClusterRegionNoise A ↔
+    ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:293:0: PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable.{u_1} (A : Finset (Vertex 3))
+  (hA : ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))) {R : Type u_1} [Fintype R] [DecidableEq R]
+  (ω : MState (Fin 2 × R)) : ((threeBoxClusterRegionNoise A⊗ᶜᵖCPTPMap.id) ω).IsSeparable
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:295:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:296:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:297:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:298:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:299:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:300:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean:301:0: 'PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+✔ [18438/18438] Ran PhysProof.Targets.GridThreeBoxClusterRegionDephasing:irArts
+Some required targets logged failures:
+- PhysProof.Targets.GridThreeBoxClusterRegionDephasing
+error: build failed
