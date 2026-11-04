@@ -1,0 +1,14 @@
+{
+  "initial_sha256": "fa2876fb6ba4425fef935210664d67af41fac02dcbf3a1cd6f2ac257856bac4d",
+  "final_sha256": "de7e2988dee081b4ec3ee8e79658857620d9f370e03c82e73c6a6259a1ed9350",
+  "public_headers_unchanged": true,
+  "public_headers": {
+    "threeBoxClusterCZ": "def threeBoxClusterCZ : EdgeGate 3 2",
+    "threeBoxClusterCZ_apply": "theorem threeBoxClusterCZ_apply (\u03a9 : State 3 2) (x : Configuration 3 2) : threeBoxClusterCZ.toLocalGate.apply \u03a9 x = (if x (0, 1) = 1 \u2227 x (1, 1) = 1 then (-1 : \u2102) else 1) * \u03a9 x",
+    "threeBoxClusterCircuit": "def threeBoxClusterCircuit : List (EdgeLayer 3 2)",
+    "threeBoxClusterCircuit_prepares": "theorem threeBoxClusterCircuit_prepares : runEdgeLayers threeBoxClusterCircuit (productGround (fun _ => 0)) = threeBoxClusterState",
+    "threeBoxClusterCircuit_resources": "theorem threeBoxClusterCircuit_resources : threeBoxClusterCircuit.length = 2 \u2227 ((threeBoxClusterCircuit.map EdgeLayer.gates).flatten).length = 3 \u2227 (((threeBoxClusterCircuit.map EdgeLayer.gates).flatten).map EdgeGate.edge).Nodup \u2227 \u2200 e : Edge 3, (((threeBoxClusterCircuit.map EdgeLayer.gates).flatten).map EdgeGate.edge).count e \u2264 1",
+    "threeBoxClusterCircuit_information": "theorem threeBoxClusterCircuit_information : tripartiteInformation (runEdgeLayers threeBoxClusterCircuit (productGround (fun _ => 0))) threeBoxBellF threeBoxBellG threeBoxBellH = -Real.log 2 \u2227 tripartiteInformation (runEdgeLayers threeBoxClusterCircuit (productGround (fun _ => 0))) threeBoxBellF threeBoxBellG threeBoxBellH < 0"
+  },
+  "scope": "Both attempts contain the complete six-export candidate; attempt1 fails actual vector-proof helpers and dependent guards, attempt2 passes all controls and guards."
+}

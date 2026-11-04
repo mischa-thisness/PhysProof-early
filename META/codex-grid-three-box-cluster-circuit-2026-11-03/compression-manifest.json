@@ -1,0 +1,55 @@
+{
+  "transport": "Lossless gzip preserves every original log/diff byte; raw hashes remain the evidence identities. No whitespace normalization.",
+  "artifacts": [
+    {
+      "raw_path": "build-attempt-1.log",
+      "gzip_path": "build-attempt-1.log.gz",
+      "raw_bytes": 2098028,
+      "raw_sha256": "52bcf1cea030c9ebaaac5c40d23dfd06de7cee5633601acd294d7b9f202d696e",
+      "gzip_bytes": 209973,
+      "gzip_sha256": "550469ae286e3045aeb51e52fd53cf3b01eabd48595d58637f43eead6c212827",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "build-attempt-2.log",
+      "gzip_path": "build-attempt-2.log.gz",
+      "raw_bytes": 2092342,
+      "raw_sha256": "fc013a1a894e0285918eeb192fcd692b8b0d0dbd4fc1cfd93a97b26dc84df060",
+      "gzip_bytes": 209023,
+      "gzip_sha256": "c356033379a8acbc08e0cf4537e10248b180aa64806d9ce1e09faddf1ab688b7",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "initial-to-final.diff",
+      "gzip_path": "initial-to-final.diff.gz",
+      "raw_bytes": 3961,
+      "raw_sha256": "faf6cdc00a426ee67554ed18eedab01ea3c8bcbe53e021dd507d57cd53726882",
+      "gzip_bytes": 1479,
+      "gzip_sha256": "28b34c1b22d19e58920fd4614a01aca0cff7baecc18007d6de2daff42b17f510",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 4
+    },
+    {
+      "raw_path": "wrapper-attempt-1.log",
+      "gzip_path": "wrapper-attempt-1.log.gz",
+      "raw_bytes": 2098028,
+      "raw_sha256": "52bcf1cea030c9ebaaac5c40d23dfd06de7cee5633601acd294d7b9f202d696e",
+      "gzip_bytes": 209973,
+      "gzip_sha256": "550469ae286e3045aeb51e52fd53cf3b01eabd48595d58637f43eead6c212827",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    },
+    {
+      "raw_path": "wrapper-attempt-2.log",
+      "gzip_path": "wrapper-attempt-2.log.gz",
+      "raw_bytes": 2092342,
+      "raw_sha256": "fc013a1a894e0285918eeb192fcd692b8b0d0dbd4fc1cfd93a97b26dc84df060",
+      "gzip_bytes": 209023,
+      "gzip_sha256": "c356033379a8acbc08e0cf4537e10248b180aa64806d9ce1e09faddf1ab688b7",
+      "roundtrip_exact": true,
+      "raw_trailing_whitespace_lines": 17
+    }
+  ]
+}
