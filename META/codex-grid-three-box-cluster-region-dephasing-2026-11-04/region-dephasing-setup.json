@@ -1,0 +1,29 @@
+{
+  "task": "codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+  "owner": "Codex cluster region dephasing worker",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+  "base": "f1f9cded3722b3b630e12f61c526098ef4771133",
+  "branch": "codex/grid-three-box-cluster-region-dephasing-2026-11-04",
+  "scopes": [
+    "META/codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+    "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean"
+  ],
+  "dependencies": [
+    "codex-grid-three-box-cluster-region-recovery-2026-11-04",
+    "codex-grid-three-box-cluster-phase-loss-2026-11-04"
+  ],
+  "session_id": null,
+  "state": "active",
+  "created_at": "2026-11-04T14:09:48.975851+00:00",
+  "heartbeat_at": "2026-11-04T14:09:48.975867+00:00",
+  "expires_at": 1793808588.9758706,
+  "history": [],
+  "evidence": [],
+  "observed_utc": "2026-11-04T14:09:49.096672+00:00",
+  "base_reason": "Reviewed explicit dependency base f1f9cded: signed canonical merge contains exact submitted RegionRecovery22a1 and PhaseLoss8f74, all 233 worker paths independently verified; dependent synthesis only. Geometry/root dirty additions are excluded from this base. Not a published-session claim.",
+  "author": "/root/half_cut",
+  "reviewers": [
+    "/root/maximal_cut",
+    "/root/loop_review"
+  ]
+}

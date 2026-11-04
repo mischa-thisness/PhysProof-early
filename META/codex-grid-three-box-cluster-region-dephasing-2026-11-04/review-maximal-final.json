@@ -1,0 +1,459 @@
+{
+  "utc": "2026-11-04T14:20:36.434487+00:00",
+  "reviewer": "Codex /root/maximal_cut",
+  "verdict": "Final PASS; no actionable findings",
+  "grade": "Independent full source and complete attempt-delta review plus observed author targeted local incremental build. No reviewer replay/build, clean-cache verification, integration or publication.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+  "source_sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+  "source_lines": 320,
+  "current_equals_final_snapshot": true,
+  "raw_final_sha256": "f0d2518e70248993dd512a334c444da5066216303548deddf495f79636508fe5",
+  "initial_review": {
+    "path": "/home/mischa/.codex/tmp/codex-gemini-collab-2026-11-03/maximal-region-dephasing-initial-review.json",
+    "sha256": "4cbd8fc56df39c1e481ec29dda6e5fb504168e2932cdca9f270da06ba23e9574"
+  },
+  "complete_initial_and_all_deltas_read": true,
+  "delta_assessment": [
+    "Kronecker scope, RingHom.id_apply and MState.mat_M restore explicit algebra/coercion normalization.",
+    "Factorization iff proof supplies actual record matrix types to its existing scalar expression; public header unchanged.",
+    "Arbitrary-reference diagonal sums now simplify nested indicators via ite_and; final removes one unused finite-sum argument.",
+    "Distinct-product separability proof now makes sum transport and e.symm(e i) explicit; same genuine witness and weights.",
+    "Measure-prepare public header only wraps one line.",
+    "Fourth control is intentionally strengthened to prove actual pointerPrior zero in addition to retaining the original product-output identity; no weakening. Three other control headers exact."
+  ],
+  "public_header_preservation": {
+    "threeBoxClusterRegionNoise": {
+      "raw_header_equal": true,
+      "whitespace_normalized_equal": true
+    },
+    "threeBoxClusterRegionNoise_measure_prepare": {
+      "raw_header_equal": false,
+      "whitespace_normalized_equal": true
+    },
+    "threeBoxClusterRegionNoise_dephasing_iff": {
+      "raw_header_equal": true,
+      "whitespace_normalized_equal": true
+    },
+    "threeBoxClusterRegionNoise_reference_separable": {
+      "raw_header_equal": true,
+      "whitespace_normalized_equal": true
+    }
+  },
+  "control_header_preservation": [
+    {
+      "control": 1,
+      "raw_header_equal": true,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "control": 2,
+      "raw_header_equal": true,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "control": 3,
+      "raw_header_equal": true,
+      "whitespace_normalized_equal": true
+    },
+    {
+      "control": 4,
+      "raw_header_equal": false,
+      "whitespace_normalized_equal": false
+    }
+  ],
+  "public_body_limit": "Do not claim all public proof bodies byte-identical: factorization iff body explicitly supplies record matrices.",
+  "control4_strengthening": "New explicit pointerPrior((basis0).prod tau)1=0 AND the original product-output equality. Proven via principalBlock_trace and actual zero basis matrix entry.",
+  "math_review": [
+    "The actual single-Kraus encoder and configuration erasure genuinely yield the PhaseLoss pure formula; proved spectral decomposition and complex-linear map action extend it to every logical MState.",
+    "Actual POVM probabilities and normalized ensembleMean earn measure-and-prepare output. No hidden separability, factorization or output-state assumption.",
+    "Bundled factorization is exactly equivalent to not E(A), with necessity using the actual regional decoder and a genuinely nonidentity dephaser.",
+    "Reference result applies to every finite joint omega. Delta tensor identity is shown by entries, then proved cq conditional reconstruction and product-map linearity give an actual finite product-state mixture.",
+    "Zero-weight blocks are handled by genuine positivity/zero-block predecessor lemmas; duplicate product pairs are separately collapsed. No piProd or generic admitted Kraus theorem used.",
+    "MES, surviving singleton label, empty/FGH factorization and explicit zero-probability product controls delimit scope."
+  ],
+  "counts": {
+    "public_defs": 1,
+    "public_theorems": 3,
+    "checks": 4,
+    "pure_guards": 4,
+    "explicit_axiom_reports": 4,
+    "controls": 4
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "receipt_sha256": "27e94cce84c2f95bd613dfabaded9eca09428d8cb2dd640abfd6c0fe0c5ba4b4",
+      "source_sha256": "9f151d66a5c84ec73be17b3bde0e8520655a666d177e99367cc2e38fce8a3e27",
+      "source_matches_receipt": true,
+      "raw_sha256": "f1908cef4a8b25affbcc9b329d80f9a3116d794adfef159c94ffaeb902393985",
+      "raw_bytes": 2433702,
+      "raw_matches_receipt": true,
+      "receipt_exit": 1,
+      "actual_dual_exits": [
+        1,
+        1
+      ],
+      "owned_errors": 13,
+      "owned_warnings": 3,
+      "explicit_axiom_reports": {
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "own_compile_line": "\u2716 [18437/18438] Building PhysProof.Targets.GridThreeBoxClusterRegionDephasing (4.1s)",
+      "own_trace_cwd_present": true,
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterRegionDephasing"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "session_id": "unset"
+    },
+    {
+      "attempt": 2,
+      "receipt_sha256": "9a21b81562ab4af6983571c453c1989d9bd1f940759be3f1f49f94585cf1924b",
+      "source_sha256": "20fad7cf3768a4a0a5b60f6dcd79d2a4be7ac8cda3a21f44749727d65e380776",
+      "source_matches_receipt": true,
+      "raw_sha256": "41e6b5588f69c732f8e29261f695d6453d6efb09ceb75e785001b6f555963744",
+      "raw_bytes": 2427987,
+      "raw_matches_receipt": true,
+      "receipt_exit": 0,
+      "actual_dual_exits": [
+        0,
+        0
+      ],
+      "owned_errors": 0,
+      "owned_warnings": 1,
+      "explicit_axiom_reports": {
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "own_compile_line": "\u26a0 [18437/18438] Built PhysProof.Targets.GridThreeBoxClusterRegionDephasing (8.8s)",
+      "own_trace_cwd_present": true,
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterRegionDephasing"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "session_id": "unset"
+    },
+    {
+      "attempt": 3,
+      "receipt_sha256": "c4e9f9e520ef2de993881d34aa47897e2e0e2795e50c1359ec937bce21a80631",
+      "source_sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+      "source_matches_receipt": true,
+      "raw_sha256": "f0d2518e70248993dd512a334c444da5066216303548deddf495f79636508fe5",
+      "raw_bytes": 2428871,
+      "raw_matches_receipt": true,
+      "receipt_exit": 0,
+      "actual_dual_exits": [
+        0,
+        0
+      ],
+      "owned_errors": 0,
+      "owned_warnings": 0,
+      "explicit_axiom_reports": {
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_measure_prepare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_dephasing_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_reference_separable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "own_compile_line": "\u2139 [18437/18438] Built PhysProof.Targets.GridThreeBoxClusterRegionDephasing (6.1s)",
+      "own_trace_cwd_present": true,
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterRegionDephasing"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-dephasing-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "session_id": "unset"
+    }
+  ],
+  "attempt_boundaries": "[1,0,0]. Attempt1 whole-package FAILED with10 elaboration/control error diagnostics and3 propagated sorryAx guards plus3 warnings. Attempt2 full PASS with1 unused-simp warning. Attempt3 clean own-leaf PASS.",
+  "final_build": {
+    "jobs": 18438,
+    "own_compile_seconds": 6.1,
+    "owned_errors": 0,
+    "owned_warnings": 0,
+    "guards": 4,
+    "complete_standard_axiom_trios": 4,
+    "default_maxHeartbeats": 500000,
+    "source_budget_overrides": false
+  },
+  "pin_counts": {
+    "manuals": 12,
+    "dependencies_toolchain": 21,
+    "protected": 6
+  },
+  "pin_checks": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "matches_pin": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "matches_pin": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "matches_pin": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf",
+      "matches_pin": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "matches_pin": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+      "matches_pin": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Unbundled.lean",
+      "sha256": "7fe671b3752c3aba92676b308ea96ba1c3275f3f9425c0d7da3bd52856d617f6",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sha256": "c08390f5ab8c1620161e21f3a1507873bbd73ca3043c104718efa0afa5200c20",
+      "matches_pin": true
+    },
+    {
+      "path": "PhysProof.lean",
+      "sha256": "d286fbc99e3934e14a78ae10f8fa1e4e88be773662e9913028e81f1d86062292",
+      "matches_pin": true
+    },
+    {
+      "path": ".sorry-db",
+      "sha256": "0cc89a4a21c377a60caad2f6e6372bde1d7ee7acd4cd3c40658b80137537a9fd",
+      "matches_pin": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+      "matches_pin": true
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "matches_pin": true
+    }
+  ],
+  "repository_writes": false,
+  "reviewer_builds": false,
+  "mailbox_registry_actions": false
+}

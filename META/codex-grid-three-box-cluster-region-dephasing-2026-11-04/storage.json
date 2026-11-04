@@ -1,0 +1,106 @@
+{
+  "lossless_artifacts": [
+    {
+      "original": "build-attempt-1.log",
+      "compressed": "build-attempt-1.log.gz",
+      "raw_sha256": "f1908cef4a8b25affbcc9b329d80f9a3116d794adfef159c94ffaeb902393985",
+      "raw_bytes": 2433702,
+      "gzip_sha256": "a7295c1e8a56a23c5103322b33cedaabfcac027673a2cdb208394a722b2b7891",
+      "gzip_bytes": 224964,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "wrapper-attempt-1.log",
+      "compressed": "wrapper-attempt-1.log.gz",
+      "raw_sha256": "f1908cef4a8b25affbcc9b329d80f9a3116d794adfef159c94ffaeb902393985",
+      "raw_bytes": 2433702,
+      "gzip_sha256": "a7295c1e8a56a23c5103322b33cedaabfcac027673a2cdb208394a722b2b7891",
+      "gzip_bytes": 224964,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "build-attempt-2.log",
+      "compressed": "build-attempt-2.log.gz",
+      "raw_sha256": "41e6b5588f69c732f8e29261f695d6453d6efb09ceb75e785001b6f555963744",
+      "raw_bytes": 2427987,
+      "gzip_sha256": "3cd9705fabcc92967bf2bd6a15d4896c9f2cdb6a8e551200ede76b22f54d4b61",
+      "gzip_bytes": 223878,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "wrapper-attempt-2.log",
+      "compressed": "wrapper-attempt-2.log.gz",
+      "raw_sha256": "41e6b5588f69c732f8e29261f695d6453d6efb09ceb75e785001b6f555963744",
+      "raw_bytes": 2427987,
+      "gzip_sha256": "3cd9705fabcc92967bf2bd6a15d4896c9f2cdb6a8e551200ede76b22f54d4b61",
+      "gzip_bytes": 223878,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "build-attempt-3.log",
+      "compressed": "build-attempt-3.log.gz",
+      "raw_sha256": "f0d2518e70248993dd512a334c444da5066216303548deddf495f79636508fe5",
+      "raw_bytes": 2428871,
+      "gzip_sha256": "20e6547c47f8e9d271156661140bf645bc1805e6c2b0acca4c413aa94be37382",
+      "gzip_bytes": 223201,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "wrapper-attempt-3.log",
+      "compressed": "wrapper-attempt-3.log.gz",
+      "raw_sha256": "f0d2518e70248993dd512a334c444da5066216303548deddf495f79636508fe5",
+      "raw_bytes": 2428871,
+      "gzip_sha256": "20e6547c47f8e9d271156661140bf645bc1805e6c2b0acca4c413aa94be37382",
+      "gzip_bytes": 223201,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 17
+    },
+    {
+      "original": "source-attempt-1-to-2.diff",
+      "compressed": "source-attempt-1-to-2.diff.gz",
+      "raw_sha256": "dfdcc45c4ff577aec82bc6366d04ba8e948b6e95ae1522c9d24164863c1cd6aa",
+      "raw_bytes": 5165,
+      "gzip_sha256": "184e38e126273f07fab2eb366ac5ffee3217a59d9e64820477f9fc9374363056",
+      "gzip_bytes": 1840,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 6
+    },
+    {
+      "original": "source-attempt-2-to-3.diff",
+      "compressed": "source-attempt-2-to-3.diff.gz",
+      "raw_sha256": "69aa132fc74f439dd376dbb69930fe271ca8bd12ccd43204cc566ed703668b70",
+      "raw_bytes": 408,
+      "gzip_sha256": "3fa00cc9f4b17cbe7302f06bc2ae962f1a74f488d8b67df845ed1bcba40382bc",
+      "gzip_bytes": 260,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 1
+    },
+    {
+      "original": "source-attempt-1-to-3.diff",
+      "compressed": "source-attempt-1-to-3.diff.gz",
+      "raw_sha256": "538acd80ced6b3d9a3aedc3d1d516a8c386dffe0cc1f22f8c2a2ce1224fcc0a0",
+      "raw_bytes": 5147,
+      "gzip_sha256": "873333c30f8f9a8d743144a78ccbdc9d9f898a598578c5ea201a60fef1b62916",
+      "gzip_bytes": 1842,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 6
+    },
+    {
+      "original": "source-commit.log",
+      "compressed": "source-commit.log.gz",
+      "raw_sha256": "f7caab0a7ee4a4fb3da2334e13de50479c0c63a0d7744475f14e56fdaa58bfae",
+      "raw_bytes": 2035,
+      "gzip_sha256": "4f5529e260850fe8b00846fe0e4cdcd0edcd0fac186480029c5e834adda59fcf",
+      "gzip_bytes": 982,
+      "roundtrip_exact": true,
+      "trailing_whitespace_lines_preserved": 0
+    }
+  ],
+  "readable_excerpt_grade": "Own-target excerpt with trailing whitespace removed; raw byte streams retained losslessly as gzip.",
+  "plain_raw_removal": "After final reviews, raw logs/diffs stored losslessly as gzip with exact hash/size/roundtrip and whitespace counts."
+}

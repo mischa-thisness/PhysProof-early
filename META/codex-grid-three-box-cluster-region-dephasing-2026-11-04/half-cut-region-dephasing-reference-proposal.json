@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "kind": "read-only source-derived proposal, not compiled theorem",
+  "created_utc": "2026-11-04T14:01:35.621217+00:00",
+  "author": "Codex /root/half_cut",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-recovery-2026-11-04",
+  "head": "22a1c6db2960d3b2446ee4b9a6fa041ce4318efb",
+  "quantumInfo_head": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+  "scope": "One proposed GridThreeBoxClusterRegionDephasing leaf: fixed actual coherent cluster encoder, actual retained-region erasure, logical basis dephasing, and reference separability. No edits/builds/claims/mail performed.",
+  "definitions": {
+    "F": "(1,2)",
+    "G": "(1,1)",
+    "H": "(0,1)",
+    "K": "(0,0)",
+    "E(A)": "F in A and G in A and (H in A or K in A)",
+    "N_A": "threeBoxClusterRegionErasure A composed with threeBoxClusterEncodingChannel",
+    "Delta": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.basisChannel",
+    "sigma0": "actual reducedMState coherentPlus A with proved norm",
+    "sigma1": "actual reducedMState coherentMinus A with proved norm"
+  },
+  "proposed_public_exports": [
+    {
+      "kind": "def",
+      "name": "threeBoxClusterRegionNoise",
+      "type": "(A : Finset (Vertex 3)) -> CPTPMap (Fin 2) (RegionConfiguration 2 A)",
+      "body": "N_A above: composition of two existing actual CPTP maps"
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterRegionNoise_measure_prepare",
+      "statement": "For not E(A) and every rho : MState (Fin 2), N_A rho = ensembleMean (basisPOVM.measure rho) ![sigma0(A), sigma1(A)].",
+      "equivalent": "ensembleMean p records is definitionally (cqState p records).traceLeft; its matrix is rho00*sigma0.m + rho11*sigma1.m. This is a normalized actual Born-measure/prepare formula."
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterRegionNoise_dephasing_iff",
+      "statement": "N_A composed with Delta = N_A iff not E(A)."
+    },
+    {
+      "kind": "theorem",
+      "name": "threeBoxClusterRegionNoise_reference_separable",
+      "statement": "For not E(A), every finite decidable R and every joint omega : MState (Fin 2 x R), ((N_A.prod (CPTPMap.id (dIn := R))) omega).IsSeparable."
+    }
+  ],
+  "primary_proof_obligations": [
+    "Earn actual encoding-pure and regional-erasure-pure bridges, adapting attributed private predecessor calculations via local explicit coherent columns; do not reference inaccessible private names.",
+    "Use PhaseLoss arbitrary-complex reducedDensity_dephased on each actual pure logical input; pure probabilities are absolute coefficient squares. Use MState.spectralDecomposition and linearity to extend to all MStates, or earn four matrix-unit images directly.",
+    "Compute actual basisChannel entries with ludersChannel_map and effectBranch_map, and actual basisPOVM.measure entries; only logical Fin2 enumeration is needed.",
+    "The dephasing iff forward obstruction can use earned recovery D_A N_A=id under E(A), yielding Delta=id, contradicted by basisChannel_xState and existing xState/zState entry computation. Alternatively PhaseLoss cross-zero iff and matrix-unit images gives the exact converse.",
+    "Prove Delta.prod id_R agrees on joint inputs with pointerDephasingChannel for pointer Fin2; entrywise finite delta sums handle arbitrary R without enumerating its cardinality.",
+    "Use pointerDephase_eq_cq and actual conditional_weighted/principalBlock_zero to include zero-weight blocks. Apply N_A.prod id_R by map_sum/map_smul/kron_map_of_kron_state to obtain the actual two-product mixture sum_i w_i sigma_i.prod(tau_i).",
+    "Private binary-mixture separability helper: z_i=(sigma_i,tau_i). If z0=z1, normalized weights collapse to one product and IsSeparable_prod applies. Otherwise construct e:Fin2 equiv subtype({z0,z1}), use distribution w.relabel e.symm and e.sum_comp to provide the exact IsSeparable finite-set witness. No unproved generic separability convexity theorem is needed."
+  ],
+  "reusable_apis": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "lines": [
+        187,
+        214
+      ],
+      "names": [
+        "threeBoxClusterCoherent_cross_reducedDensity_zero_iff",
+        "threeBoxClusterCoherent_reducedDensity_dephased"
+      ],
+      "status": "proved exports, both ordered cross terms; unnormalized complex vectors"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "lines": [
+        90,
+        123
+      ],
+      "names": [
+        "effectBranch_map",
+        "projective_kraus_normalized",
+        "ludersChannel",
+        "ludersChannel_map"
+      ],
+      "status": "actual Kraus construction and matrix action"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "lines": [
+        276,
+        299
+      ],
+      "names": [
+        "basisReadout_projective",
+        "basisChannel",
+        "basisChannel_xState"
+      ],
+      "status": "actual logical dephasing channel; coherence-loss control"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "lines": [
+        318,
+        330
+      ],
+      "names": [
+        "cqState"
+      ],
+      "status": "actual normalized positive finite mixture"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "lines": [
+        114,
+        123
+      ],
+      "names": [
+        "ensembleMean",
+        "ensembleMean_apply"
+      ],
+      "status": "actual quantum marginal and explicit weighted entries"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "lines": [
+        84,
+        158
+      ],
+      "names": [
+        "pointerDephasingChannel",
+        "pointerPrior",
+        "pointerDephase_apply",
+        "principalBlock_zero",
+        "pointerConditional",
+        "conditional_weighted",
+        "conditional_weighted_apply",
+        "pointerDephase_eq_cq"
+      ],
+      "status": "proved actual arbitrary-reference block decomposition including zero weights"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "lines": [
+        673,
+        681
+      ],
+      "names": [
+        "MState.IsSeparable",
+        "MState.IsSeparable_prod"
+      ],
+      "status": "definition and proved product control"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "lines": [
+        860,
+        863
+      ],
+      "names": [
+        "MState.pure_separable_iff_IsProd"
+      ],
+      "status": "proved pure-state criterion"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "lines": [
+        324,
+        324
+      ],
+      "names": [
+        "Ket.MES_isEntangled"
+      ],
+      "status": "proved actual non-product maximally entangled Ket for nontrivial dimension"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "lines": [
+        276,
+        284
+      ],
+      "names": [
+        "MatrixMap.kron_map_of_kron_state"
+      ],
+      "status": "proved binary map action on product matrices"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "lines": [
+        151,
+        154
+      ],
+      "names": [
+        "ProbDistribution.relabel"
+      ],
+      "status": "proved finite distribution transport"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "lines": [
+        153,
+        156
+      ],
+      "names": [
+        "POVM.measureDiscard",
+        "POVM.measureDiscard_apply"
+      ],
+      "status": "actual CPTP measurement to classical output; optional alternate representation"
+    }
+  ],
+  "obstacles_and_exclusions": [
+    "CPTPMap.IsEntanglementBreaking is commented out at CPTP.lean430-439; do not cite it as an API or introduce a broad generic interface merely for this fixed code.",
+    "MState.lean1005 has TODO for convexity of separable states; the explicit two-product finite-set witness is still required. The reference result is proposed, not already obtained from PhaseLoss.",
+    "POVM.measureForget_eq_kraus at165 is proof_wanted; CPTPMap.piProd contains an admission. Neither is needed; use proved binary prod, actual basisChannel and actual matrix actions.",
+    "The exact measure-prepare formula and arbitrary-reference separability are not currently formal exports. Pure PhaseLoss alone does not justify announcing them before the channel/block bridges compile.",
+    "Not E(A) does not imply constant output or no classical information: A={F} distinguishes coherent basis labels. Retained output can be separable from reference yet classically correlated.",
+    "Reference orientation is Fin2 x R -> RegionConfiguration A x R, with explicit id dIn := R. No capacity, general recovery-equivalence or approximate-noise claim."
+  ],
+  "meaningful_controls": [
+    "Actual MState.pure(Ket.MES(Fin2)) is not IsSeparable (pure_separable_iff_IsProd + MES_isEntangled), while N_{F} prod id or N_{complement F} prod id outputs an IsSeparable state. This pairs a truly entangled input with earned mixed-output separability.",
+    "A={F} has not E(A) but sigma0 != sigma1 by actual coherent-region classification; dephasing need not be replacement/constant.",
+    "FGH has E(A), so the dephasing factorization fails; empty region satisfies it. These instantiate both sides of the exact iff.",
+    "Input pure basis0 prod arbitrary reference tau has one zero pointer weight; its output sigma0 prod tau tests the zero-safe conditional fallback. No inverse of a zero Born weight is assumed."
+  ],
+  "grade": "Bounded source/API/mathematical feasibility only. No Lean execution, source changes, independent compilation or new theorem result. Primary scope agreed with maximal_cut; parent decides ownership/base.",
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "bytes": 11207
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "bytes": 13289
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "bytes": 9026
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "bytes": 14177
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "bytes": 14727
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "bytes": 11157
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "92c26d042da2194d02bbddf4c6d7d8895e334a54729f354bb545e36f1044b1d3",
+      "bytes": 21250
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "bytes": 16325
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+      "bytes": 34817
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d",
+      "bytes": 27499
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082",
+      "bytes": 65942
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6",
+      "bytes": 16626
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "sha256": "3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad",
+      "bytes": 7748
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75",
+      "bytes": 36568
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "sha256": "ffc3008660a7212714790afad8d88f6be3f0174d71c0a1a9f7fc2e0fd409f1da",
+      "bytes": 17766
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/MatrixMap.lean",
+      "sha256": "d7edbb39a8a0d8440e6a3cd20119f26086d0f6b47de6a7c43c468b05742ed9aa",
+      "bytes": 20156
+    },
+    {
+      "path": ".lake/packages/quantumInfo/ClassicalInfo/Distribution.lean",
+      "sha256": "01138958e121a383af525294e390e3034ac76e408e3819ca1778eb3321cadbdf",
+      "bytes": 12924
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "bytes": 29
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "bytes": 3503
+    }
+  ]
+}
