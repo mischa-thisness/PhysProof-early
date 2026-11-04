@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardPurple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e1065" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardEmerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="920" fill="url(#bg)"/>
+
+  <!-- Header Banner -->
+  <rect x="28" y="22" width="1144" height="84" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="46" y="54" fill="#f8fafc" font-family="monospace" font-size="16.5" font-weight="bold">SESSION 1057 · 3-Box Cluster Regional Recovery, Dephasing &amp; Pauli Gates + Binary ∩/∪ Absorption</text>
+  <text x="46" y="82" fill="#94a3b8" font-family="monospace" font-size="12">+2,050 Lean Lines · 6 Modules (5 Codex Leaves 1,182L + GridIsoperimetry §50 +863L + Root +5L) · 54 Pure-Kernel Decls · 23 Controls · 20,675J PASS</text>
+
+  <!-- Left Panel: 5 Codex 3-Box Cluster Leaves (1,182 Lines, 16 Guards, 20 Controls) -->
+  <rect x="28" y="122" width="558" height="638" rx="12" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="46" y="152" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">1. 3-Box Cluster Quantum Code &amp; Recovery (1,182L, 16G, 20C)</text>
+  <text x="46" y="174" fill="#4ade80" font-family="monospace" font-size="10.5">E(A): F in A &amp; G in A &amp; (H or K) [recovery] | C(A): F in A or G in A or HK [coh]</text>
+
+  <!-- Subcard 1A: RegionDecoder (279L) -->
+  <rect x="46" y="190" width="522" height="104" rx="8" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+  <text x="58" y="212" fill="#7dd3fc" font-family="monospace" font-size="11.5" font-weight="bold">A. GridThreeBoxClusterRegionDecoder.lean (279L, 1D+2T, 4C)</text>
+  <text x="58" y="232" fill="#e2e8f0" font-family="monospace" font-size="10">• Explicit CPTP decoder threeBoxClusterRegionDecoder A hA on every</text>
+  <text x="58" y="249" fill="#cbd5e1" font-family="monospace" font-size="10">  eligible region E(A): (1,2) in A &amp; (1,1) in A &amp; ((0,1) in A or (0,0) in A)</text>
+  <text x="58" y="266" fill="#fbbf24" font-family="monospace" font-size="10">• threeBoxCluster_region_decoder_exists_iff: pure-ket recovery iff E(A)</text>
+  <text x="58" y="283" fill="#94a3b8" font-family="monospace" font-size="9.5">  (SH branch via restrictChannel; SK branch via localSwap / reduced_swap)</text>
+
+  <!-- Subcard 1B: MixedRecovery (188L) + RegionRecovery (218L) -->
+  <rect x="46" y="304" width="522" height="142" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+  <text x="58" y="325" fill="#6ee7b7" font-family="monospace" font-size="11.5" font-weight="bold">B. MixedRecovery (188L, 2D+2T, 4C) &amp; RegionRecovery (218L, 1D+3T, 4C)</text>
+  <text x="58" y="344" fill="#e2e8f0" font-family="monospace" font-size="10">• Single-Kraus isometric encoder threeBoxClusterEncodingChannel +</text>
+  <text x="58" y="361" fill="#cbd5e1" font-family="monospace" font-size="10">  erasure channels threeBoxClusterFGHErasure &amp; threeBoxClusterRegionErasure A</text>
+  <text x="58" y="378" fill="#e2e8f0" font-family="monospace" font-size="10">• Channel identity D o erase_A o encode = CPTPMap.id via spectralDecomposition</text>
+  <text x="58" y="395" fill="#cbd5e1" font-family="monospace" font-size="10">• Reference recovery: ((D x id_R) o (erase_A x id_R) o (encode x id_R)) w = w</text>
+  <text x="58" y="413" fill="#fbbf24" font-family="monospace" font-size="10">• threeBoxCluster_region_correction_iff_complement_private: exact earned</text>
+  <text x="58" y="430" fill="#fde68a" font-family="monospace" font-size="10">  equivalence between CPTP correction on A (E(A)) &amp; code privacy on A^c (~C(A^c))</text>
+
+  <!-- Subcard 1C: LogicalPauli (235L) -->
+  <rect x="46" y="456" width="522" height="114" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="58" y="477" fill="#c4b5fd" font-family="monospace" font-size="11.5" font-weight="bold">C. GridThreeBoxClusterLogicalPauli.lean (235L, 1D+2T, 4C)</text>
+  <text x="58" y="497" fill="#e2e8f0" font-family="monospace" font-size="10">• Logical X = 3-site unitary X_F X_G Z_H on FGH: swaps |psi_+&gt; &lt;-&gt; |psi_-&gt;</text>
+  <text x="58" y="515" fill="#cbd5e1" font-family="monospace" font-size="10">• Logical Z = 1-site Z_F at F=(1,2): fixes |psi_+&gt;, negates |psi_-&gt;</text>
+  <text x="58" y="533" fill="#fbbf24" font-family="monospace" font-size="10">• threeBoxClusterLogicalX_support_lower_bound: ANY operator T with</text>
+  <text x="58" y="551" fill="#fde68a" font-family="monospace" font-size="10">  SupportedOn T A swapping |psi_+&gt; &lt;-&gt; |psi_-&gt; satisfies 3 &lt;= A.card</text>
+
+  <!-- Subcard 1D: PhaseLoss (262L) -->
+  <rect x="46" y="580" width="522" height="164" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+  <text x="58" y="601" fill="#fcd34d" font-family="monospace" font-size="11.5" font-weight="bold">D. GridThreeBoxClusterPhaseLoss.lean (262L, 2T, 4C)</text>
+  <text x="58" y="620" fill="#e2e8f0" font-family="monospace" font-size="10">• Both ordered cross partial traces vanish iff outside recovery ~E(A):</text>
+  <text x="58" y="638" fill="#4ade80" font-family="monospace" font-size="10">  (M_+ M_-^H = 0 &amp; M_- M_+^H = 0) &lt;-&gt; ~((1,2) in A &amp; (1,1) in A &amp; (H or K))</text>
+  <text x="58" y="656" fill="#cbd5e1" font-family="monospace" font-size="10">• threeBoxClusterCoherent_reducedDensity_dephased: under ~E(A),</text>
+  <text x="58" y="674" fill="#e2e8f0" font-family="monospace" font-size="10">  RDM_A(a|psi_+&gt; + b|psi_-&gt;) = |a|^2 rho_A(psi_+) + |b|^2 rho_A(psi_-)</text>
+  <text x="58" y="693" fill="#f87171" font-family="monospace" font-size="10">• 4 Controls (L215, L229, L239, L248): 8-site {F}^c &amp; {G}^c dephase;</text>
+  <text x="58" y="711" fill="#fca5a5" font-family="monospace" font-size="10">  7-site HK^c (2*p + I*m -&gt; 4*rho_+ + rho_-) &amp; 2-site HK keep rho_+ != rho_-;</text>
+  <text x="58" y="729" fill="#94a3b8" font-family="monospace" font-size="9.5">  3-site recovery triple FGH={(1,2),(1,1),(0,1)} retains nonzero cross terms</text>
+
+  <!-- Right Panel: GridIsoperimetry Section 50 (+863 Lines, 38 Theorems, 3 Controls) -->
+  <rect x="614" y="122" width="558" height="638" rx="12" fill="url(#cardPurple)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="632" y="152" fill="#c084fc" font-family="monospace" font-size="14" font-weight="bold">2. GridIsoperimetry §50 (+863L, 38T + 3C, 729 Guards)</text>
+  <text x="632" y="172" fill="#facc15" font-family="monospace" font-size="10.5">Binary ∩/∪ &amp; Absorption (same normalized state ||Ω||=1; properBox on symmDiff)</text>
+
+  <!-- Subcard 2A: 10 Subset/Card/Box2 Bridges -->
+  <rect x="632" y="186" width="522" height="122" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+  <text x="644" y="208" fill="#d8b4fe" font-family="monospace" font-size="11.5" font-weight="bold">A. Binary ∩ and ∪ Perturbation Bridges (10 Theorems, L17266-17373)</text>
+  <text x="644" y="229" fill="#4ade80" font-family="monospace" font-size="10">• (A ∩ B) ∆ (A' ∩ B') ⊆ (A ∆ A') ∪ (B ∆ B')  [symmDiff_inter_subset_union]</text>
+  <text x="644" y="247" fill="#4ade80" font-family="monospace" font-size="10">• (A ∪ B) ∆ (A' ∪ B') ⊆ (A ∆ A') ∪ (B ∆ B')  [symmDiff_union_subset_union]</text>
+  <text x="644" y="266" fill="#e2e8f0" font-family="monospace" font-size="10">• Nat/Real card bounds: |(A op B) ∆ (A' op B')| &lt;= |A ∆ A'| + |B ∆ B'|</text>
+  <text x="644" y="285" fill="#cbd5e1" font-family="monospace" font-size="10">• Singleton-entropy sum &amp; properBox2 min(|S_i|,|R_i|)*bdry(∆_i) bridges</text>
+
+  <!-- Subcard 2B: 24 Three-Tier Bounds across 8 Families -->
+  <rect x="632" y="318" width="522" height="148" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="644" y="339" fill="#7dd3fc" font-family="monospace" font-size="11.5" font-weight="bold">B. 24 Three-Tier Stability Bounds across 8 Families (L17394-17812)</text>
+  <text x="644" y="360" fill="#e2e8f0" font-family="monospace" font-size="10">• Single-slot S_Omega(A ∩ B) &amp; S_Omega(A ∪ B) [wt 1, properBox2]</text>
+  <text x="644" y="378" fill="#cbd5e1" font-family="monospace" font-size="10">• Two-slot S_Omega(A ∩ B | C) &amp; S_Omega(A ∪ B | C) [wt (1,1,2), properBox3]</text>
+  <text x="644" y="396" fill="#e2e8f0" font-family="monospace" font-size="10">• Two-slot I_Omega(A ∩ B : C) &amp; I_Omega(A ∪ B : C) [wt (2,2,2), properBox3]</text>
+  <text x="644" y="415" fill="#facc15" font-family="monospace" font-size="10">• Joint single-pair S_Omega(A ∪ B | A ∩ B) [generic combinator wt 1+2 = 3]</text>
+  <text x="644" y="433" fill="#facc15" font-family="monospace" font-size="10">• Joint single-pair I_Omega(A ∩ B : A ∪ B) [generic combinator wt 2+2 = 4]</text>
+  <text x="644" y="451" fill="#94a3b8" font-family="monospace" font-size="9.5">  Same state ||Ω||=1; properBox2/3 requires stated proper boxes on A∆A', B∆B', C∆C'</text>
+
+  <!-- Subcard 2C: 4 Lattice-Absorption Collapse & Sharpening Theorems -->
+  <rect x="632" y="476" width="522" height="150" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="644" y="497" fill="#fda4af" font-family="monospace" font-size="11.5" font-weight="bold">C. Lattice-Absorption Collapse &amp; Singleton Sharpenings (L17837-17891)</text>
+  <text x="644" y="517" fill="#fde047" font-family="monospace" font-size="10">Inclusion A ∩ B ⊆ A ∪ B forces absorption (A ∩ B) ∪ (A ∪ B) = A ∪ B:</text>
+  <text x="644" y="536" fill="#4ade80" font-family="monospace" font-size="10">1. conditionalEntropy_inter_union_eq_zero: S_Omega(A ∩ B | A ∪ B) = 0</text>
+  <text x="644" y="555" fill="#4ade80" font-family="monospace" font-size="10">2. mutualInformation_inter_union_eq_vonNeumannEntropy_inter:</text>
+  <text x="644" y="573" fill="#86efac" font-family="monospace" font-size="10">   I_Omega(A ∩ B : A ∪ B) = S_Omega(A ∩ B)  (collapses 3-term MI to 1 term!)</text>
+  <text x="644" y="592" fill="#38bdf8" font-family="monospace" font-size="10">3. abs_conditionalEntropy_union_inter_sub_le_two_sum_singleton: wt 3 -&gt; 2</text>
+  <text x="644" y="611" fill="#38bdf8" font-family="monospace" font-size="10">4. abs_mutualInformation_inter_union_sub_le_sum_singleton_sharp: wt 4 -&gt; 1</text>
+
+  <!-- Subcard 2D: 3 Concrete L=2 Bell Controls -->
+  <rect x="632" y="636" width="522" height="110" rx="8" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
+  <text x="644" y="656" fill="#fde047" font-family="monospace" font-size="11.5" font-weight="bold">D. 3 L=2 bellGridState Nonzero Examples (Loose Bounds, L18944-19074)</text>
+  <text x="644" y="676" fill="#e2e8f0" font-family="monospace" font-size="10">• Control 1 (L18949): |∆ S(A ∩ B)| = log 2 &lt;= 2 log 2 (properBox2)</text>
+  <text x="644" y="694" fill="#cbd5e1" font-family="monospace" font-size="10">• Control 2 (L18988): |∆ S(A ∪ B | A ∩ B)| = log 2 &lt;= 6 log 2 (wt-3 properBox2)</text>
+  <text x="644" y="712" fill="#4ade80" font-family="monospace" font-size="10">• Control 3 (L19033): |∆ I(A ∪ B : C)| = 2 log 2 &lt;= 8 log 2 (properBox3)</text>
+  <text x="644" y="730" fill="#94a3b8" font-family="monospace" font-size="9.5">  Nonzero-shift witnesses with loose box bounds (not claiming optimal constants)</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="28" y="776" width="1144" height="120" rx="12" fill="url(#cardEmerald)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="46" y="805" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="bold">Session 1057 Validation, Strict Effort Audit (step-6430 Exit 0) &amp; Heartbeat #843 Falsifier Resolution</text>
+  <text x="46" y="828" fill="#e2e8f0" font-family="monospace" font-size="10.5">• Heartbeat #843 confirmed: SK recovery reuses SH decoder via localSwap/reduced_swap; mixed recovery uses spectralDecomposition; §50 proved with singleton sharpenings.</text>
+  <text x="46" y="850" fill="#cbd5e1" font-family="monospace" font-size="10.5">• Incremental Full Builds: task-6241 (20,673J, 4 leaves) &amp; task-6330 (20,675J, all 5 leaves + §50, 0 errors in 38,329 decls) | Reviews ee0f622a..9a9891e0.</text>
+  <text x="46" y="872" fill="#94a3b8" font-family="monospace" font-size="10.5">• Detectors: conditional-form (24/4, 0 new) · axiom-discharge (54/104, 0 new) · exfalso (1 low, 0 high) · make test-session OK · strict audit step-6430 exit 0 (0 rot).</text>
+</svg>

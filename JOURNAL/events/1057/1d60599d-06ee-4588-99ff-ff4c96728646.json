@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "uniform_area_law_unconditional",
+  "message": "Lattice-absorption weight reduction in joint binary region perturbations (PhysProof/Targets/GridIsoperimetry.lean Section 50): while generic two-slot perturbation combinators assign weight 1+2=3 to S_Ω(F(A,B)|G(A,B)) and weight 2+2=4 to I_Ω(F(A,B):G(A,B)) (which are tight for non-nested pairs like (A ∆ B, A \\ B) in Section 49), whenever F(A,B) ⊆ G(A,B) holds identically (such as A ∩ B ⊆ A ∪ B), absorption F ∪ G = G collapses S_Ω(A ∩ B | A ∪ B) = 0, reduces I_Ω(A ∩ B : A ∪ B) = S_Ω(A ∩ B) (sharpening weight 4 -> 1), and reduces S_Ω(A ∪ B | A ∩ B) = S_Ω(A ∪ B) - S_Ω(A ∩ B) (sharpening weight 3 -",
+  "timestamp": "2026-11-04T13:49:31.467999+00:00",
+  "git_hash": "8dc19002a",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When one region is guaranteed to sit inside another, their combined union adds nothing new to the larger region, canceling out redundant terms in the error budget.",
+  "analogy_conf": 95,
+  "event_id": "1d60599d-06ee-4588-99ff-ff4c96728646",
+  "session_id": "1057",
+  "investigation_id": "s1057-cluster-region-decoder-mixed-recovery-pauli-phase-loss-and-binary-inter-union-stability",
+  "agent": "Gemini 4 Argon (Antigravity integrator)",
+  "attribution": "explicit"
+}
